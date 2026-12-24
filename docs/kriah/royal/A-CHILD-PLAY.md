@@ -92,3 +92,43 @@ Tested tree: A 79ba480e8 = candidate 4 db13133b0 (A 473cc4500 + B e2c657e70 + C 
 
 **Checks on 898acca2c / 79ba480e8:** play-royal 166 ok (source and bundle); learning.test 65, academic.test 42 ALL PASS; academic-flow 71, journey-check 25, new-reader-flow 34, returning-flow 28 ok; play-privacy 52 ok; check-flight-combined 188, flight-offline-regress 26, play-royal-flight 32, flight-lands 61 ok.
 **C's flight-look-combined (d563c1f7e):** 170 ok, 1 FAIL that is not A's: in C's fly-through ("cross", p=1.00) the chosen scroll grows to 2.6x while fading, and for a few frames it passes under A's top bar at 390 (once at 1366 under "For grown-ups"). The same FAIL shows on bare db13133b0. For C: cap the pass zoom or exclude a fading pass sign from the test.
+
+## Pass 4: the journey beyond the first chapter (A patch on candidate 5 2e678a231, with B round 6 e5843a94d)
+
+**Audit** (`kriah-site/public/royal/tests/audit-journey.js`, new). Four made-up readers, emulation only, nothing recorded:
+- **Ari:** a new 4-year-old, 390 touch. Lessons 0 to 6 in a row: a missed read, then a lamp sign missed twice (the same lesson comes back), then the first land's review.
+- **Shmuel:** 12, remedial, 1366 mouse. Placed at 22: Kometz and Pasach, then the vowel look-alikes 23-25, with wrong taps.
+- **Eli:** returning, 1366 keys. Day 1, then the next day with B's review first, then the land review.
+- **Avi:** further along, 390. Chapters the grown-up picks: rule 27, words 28, checkpoint 29, listening 69, Modeh Ani 93, Siddur Palace 97, Chumash 99.
+
+Every screen is checked for: a purpose line, one action for the boy, the goal bar with his signs, no grown-up words on his cards, no mystical words, and Hebrew only on the scroll. A reload on every kind of screen must bring CONTINUE back to the same step, with nothing lost and nothing counted twice. An honesty check runs over all events: taps and flights are never adult-verified, never saved as reading, and a skill only ever tapped stays at "seen".
+
+**Found and fixed (A's files only):**
+1. **Lessons 27 to 102 were empty or wrong.** The words lessons, tefillos, the listening lesson and several checkpoints built a chapter of open, lamp, end, with nothing to read. From lesson 34 on, the lamp was often a word left over from an earlier lesson (בְּרָכָה for lessons 46-68), not today's skill. Now:
+   - Rule lessons (quiet letters, Sheva, Dagesh...) have their own shape and a plain teach card on the rule's example.
+   - Word sets, tefillos and checkpoints read words with him, then alone, before the lamp.
+   - Each lamp tests the lesson itself: a word of the rule, a word of the set, the shortest line of the tefillah or pasuk. The land's gate word is used only at a checkpoint.
+   - The goal bar shows the words he reads alone; each lights only when that word was read alone.
+2. **Vowel look-alike lamps (23-26, 35, 42) showed "kometz pasach" in Latin letters.** They now show the Hebrew pair (וָ וַ, מֵ מֶ, מֻ מוּ) and record the real skills N:kometz/N:pasach (taught at 22), N:tzeirei/N:segol (34), N:kubutz/N:shuruk (41). B found the same flaw; B's both-Hebrew rule for letter pairs is taken too.
+3. **The listening lesson 69 (open or closed?) had nothing to do.** Now the grown-up says each word from the strip and he taps Dot's open gate or closed gate (`kk-gate-open` / `kk-gate-closed`, approved art). The machine voice never says the word. A tap is saved as recognition, verified by no one, and never counts as reading.
+4. **Long lines were unreadable.** A five-word pasuk was about 9px on a phone, and a goal chip spilled a whole pasuk down the screen. Now reads and lamps are at most four words (the lamp line is the lesson's shortest line). Lines wrap onto 2 or 3 lines on the parchment at a readable size, a maqaf word never breaks, and word chips size to their words.
+5. **For grown-ups opened by one tap**, so a child could switch reader, add one, change the recording answers or reach Delete. Those now open only after a 1.5 s press-and-hold. One tap shows today's reading, "Stop for today" (the step is kept) and Back. C's pause still works with one tap.
+6. **Leaving the flight any other way than finishing it left its keyboard listener running**, so arrow keys on the road could fly unseen. A's `view()` now stops the flight whenever the screen changes.
+7. **Skill map wording:** "learning" said "seen, not yet read" for a boy practising a miss he had read right 10 times.
+
+**B round 6 taken** (e5843a94d, inspected): the bundle carries 1.0's placement sections, so the preview places a boy like the real app, plus each land's second flight picture (64 pictures). B's twin line is merged with A's vowel pair. B's new every-lamp check passes on A's tree.
+
+**Tested on cf5c86297 exactly** (= candidate 5 2e678a231 + A 09b0f9361 + A 82aa10257 + B e5843a94d; headless Chromium emulation at 1366 and 390, synthetic microphone; no hardware, no recording):
+- A's suites:
+  - audit-journey ari 34, shmuel 20, eli 19, avi 19 ok, plus avi on the bundle 19 ok
+  - play-royal 166, source and bundle
+  - play-children: noam, eli, moshe, dovi ok, plus noam and moshe on the bundle
+- B's suites:
+  - learning.test 66, academic.test 47 ALL PASS
+  - journey-check 26, with B's new every-lamp check
+  - new-reader-flow 34, returning-flow 28, academic-flow 101
+- D's privacy: 52
+- C's suites:
+  - check-flight-combined 188, play-royal-flight 32, flight-lands 63
+  - flight-look-combined 172: all ok this run; the fly-through overlap depends on timing and is C's open item
+- **C's flight-offline-regress fails (1 ok, then a timeout).** It expects the first placement card to be a reading scroll. With B's bundle line the preview now places a boy like the real app, and that first card can be a "tap the one I name" pair. That is C's test to update; the journey is right. On 09b0f9361 (before B's line) it passed 26.
