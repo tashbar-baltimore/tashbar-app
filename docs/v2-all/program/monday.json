@@ -176,7 +176,8 @@
   "LOOK-M8": "session_011zsETL54W8wz3VReiHyLNA (claimed 14:08 UTC; released 15:40 UTC): exp9 slope9 recorded; 10 not passed (pieces/LOOK-M8-HANDOFF.md); pv.css fold fix 7f608253c + ang9 data9 tran9 fix 2d6edc368 on claude/stoic-carson-8iyqos for COORD to merge after LIVE-TEST1 with a replay",
   "LOOK-M345": "session_01GJ5WbC7PiR5LP4hi6bmBb2 (claimed 2026-12-23 15:00 UTC; built and fixed none of them): checks + look for g4-math/add5, g3-math/dec3, g5-math/mfr6; DONE ~15:30 UTC, 3 looks recorded at d8a0e8d13",
   "LOOK-M8C": "session_01GJ5Wb9rCr5kTm3eaSPBo7d (claimed 2026-12-23 15:08 UTC; lock claude/claim-look-m8c; built and fixed none of them)",
-  "FIX-R73": "session_011zsETKtNL2BzQzdSm2JrYd (claimed 2026-12-24 05:30 UTC; lock claude/claim-fix-r73, work branch claude/hopeful-pascal-xa5eve; did not find it, look goes to another session)"
+  "FIX-R73": "released 05:45 UTC by session_011zsETKtNL2BzQzdSm2JrYd: superseded by CORE58-FIX-R73 + FIX-SORT-FOLD",
+  "REV-HOVER-G2": "session_011zsETKtNL2BzQzdSm2JrYd (claimed 2026-12-24 05:45 UTC; independent review of race10; built none of it)"
  },
  "owner": {
   "Math": {
