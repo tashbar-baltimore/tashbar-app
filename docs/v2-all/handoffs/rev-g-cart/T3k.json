@@ -1,0 +1,339 @@
+{
+"mode": "keys",
+"lv": "T3",
+"size": "1366x768",
+"gates": [
+{
+"gi": 0,
+"kind": "fact",
+"re": false,
+"card": "5 \u00d7 9 = ? Fly through the answer.",
+"chips": [
+"14",
+"90",
+"45"
+],
+"solveHow": "fact",
+"plan": "right",
+"want": 2,
+"v0": 24.3,
+"place0": 3,
+"how": "keys",
+"secs": 6.4,
+"result": "right",
+"lane": 2,
+"after": "5 \u00d7 9 = 45 Yes! Fly!"
+},
+{
+"gi": 1,
+"kind": "story",
+"re": false,
+"card": "9 bags. 6 apples in each bag. How many apples?",
+"chips": [
+"36",
+"54",
+"15"
+],
+"solveHow": "story",
+"plan": "wrong",
+"want": 0,
+"v0": 25.2,
+"place0": 1,
+"how": "keys",
+"secs": 6.3,
+"result": "wrong",
+"lane": 0,
+"after": "9 \u00d7 6 = 54 3 \u00d7 9 is 27. Double it. 10 \u00d7 6 is 60. Take away one 6: 54."
+},
+{
+"gi": 2,
+"kind": "miss",
+"re": false,
+"card": "? \u00d7 4 = 16 Which number is missing?",
+"chips": [
+"2",
+"4",
+"3"
+],
+"solveHow": "miss",
+"plan": "slow",
+"want": 1,
+"v0": 9.5,
+"place0": 1,
+"how": "keys",
+"secs": 8.6,
+"result": "right",
+"lane": 1,
+"after": "4 \u00d7 4 = 16 Yes! Fly!"
+},
+{
+"gi": 3,
+"kind": "near",
+"re": false,
+"card": "10 \u00d7 4 = 40. 9 \u00d7 4 = ?",
+"chips": [
+"39",
+"36",
+"40"
+],
+"solveHow": "given",
+"plan": "right",
+"want": 1,
+"v0": 25,
+"place0": 1,
+"how": "keys",
+"secs": 6.3,
+"result": "right",
+"lane": 1,
+"after": "9 \u00d7 4 = 36 Right! Boost!"
+},
+{
+"gi": 5,
+"kind": "miss",
+"re": false,
+"card": "? \u00d7 5 = 35 Which number is missing?",
+"chips": [
+"5",
+"7",
+"6"
+],
+"solveHow": "miss",
+"plan": "right",
+"want": 1,
+"v0": 7.1,
+"place0": 1,
+"how": "keys",
+"secs": 14.1,
+"result": "right",
+"lane": 1,
+"after": "7 \u00d7 5 = 35 Right! Boost!"
+},
+{
+"gi": 6,
+"kind": "fact",
+"re": true,
+"card": "9 \u00d7 6 = ? Fly through the answer.",
+"chips": [
+"54",
+"15",
+"36"
+],
+"solveHow": "fact",
+"plan": "right",
+"want": 0,
+"v0": 15,
+"place0": 2,
+"how": "keys",
+"secs": 12,
+"result": "right",
+"lane": 0,
+"after": "9 \u00d7 6 = 54 Right! Boost!"
+},
+{
+"gi": 7,
+"kind": "story",
+"re": false,
+"card": "4 karts. 8 stickers on each kart. How many stickers?",
+"chips": [
+"12",
+"32",
+"23"
+],
+"solveHow": "story",
+"plan": "wrong",
+"want": 0,
+"v0": 15,
+"place0": 2,
+"how": "keys",
+"secs": 12.7,
+"result": "wrong",
+"lane": 0,
+"after": "4 \u00d7 8 = 32 That is 4 + 8. This is times. 4 \u00d7 4 is 16. Double 16 is 32."
+},
+{
+"gi": 8,
+"kind": "fact",
+"re": false,
+"card": "6 \u00d7 3 = ? Fly through the answer.",
+"chips": [
+"9",
+"18",
+"81"
+],
+"solveHow": "fact",
+"plan": "right",
+"want": 1,
+"v0": 11.9,
+"place0": 3,
+"how": "keys",
+"secs": 13.6,
+"result": "right",
+"lane": 1,
+"after": "6 \u00d7 3 = 18 Right! Boost!"
+},
+{
+"gi": 9,
+"kind": "fact",
+"re": false,
+"card": "3 \u00d7 4 = ? Fly through the answer.",
+"chips": [
+"21",
+"12",
+"7"
+],
+"solveHow": "fact",
+"plan": "right",
+"want": 1,
+"v0": 12,
+"place0": 4,
+"how": "keys",
+"secs": 15.7,
+"result": "right",
+"lane": 1,
+"after": "3 \u00d7 4 = 12 Right! Boost!"
+},
+{
+"gi": 10,
+"kind": "fact",
+"re": true,
+"card": "4 \u00d7 8 = ? Fly through the answer.",
+"chips": [
+"12",
+"20",
+"32"
+],
+"solveHow": "fact",
+"plan": "right",
+"want": 2,
+"v0": 15,
+"place0": 4,
+"how": "keys",
+"secs": 12.7,
+"result": "right",
+"lane": 2,
+"after": "4 \u00d7 8 = 32 Right! Boost!"
+},
+{
+"gi": 11,
+"kind": "miss",
+"re": false,
+"card": "5 \u00d7 ? = 20 Which number is missing?",
+"chips": [
+"4",
+"2",
+"3"
+],
+"solveHow": "miss",
+"plan": "right",
+"want": 0,
+"v0": 15,
+"place0": 4,
+"how": "keys",
+"secs": 11.3,
+"result": "right",
+"lane": 0,
+"after": "5 \u00d7 4 = 20 Yes! Fly!"
+}
+],
+"solveMismatch": [],
+"pause": {
+"paused": true,
+"held": 0,
+"resumed": true,
+"text": "Paused Take a break. Nothing moves until you go on. Go on Skip this question"
+},
+"turbo": [
+{
+"bank0": 2,
+"bank1": 1,
+"on": true,
+"v0": 17.3,
+"v1": 32.2
+},
+{
+"bank0": 1,
+"bank1": 0,
+"on": true,
+"v0": 10.5,
+"v1": 18.1
+}
+],
+"brakeTest": {
+"v0": 9.5,
+"v1": 8,
+"gateStillOpen": true
+},
+"idleSeen": [],
+"howto": 0,
+"errs": [],
+"end": {
+"end": {
+"stars": 1,
+"place": 4,
+"right": 9,
+"first": 7,
+"time": 202.80860000001317,
+"rep": {
+"right": 9,
+"wrong": 2,
+"caught": {
+"undefined": 2
+},
+"facts": {
+"5 \u00d7 9": {
+"right": 1,
+"wrong": 0
+},
+"9 \u00d7 6": {
+"right": 1,
+"wrong": 1
+},
+"4 \u00d7 4": {
+"right": 1,
+"wrong": 0
+},
+"9 \u00d7 4": {
+"right": 1,
+"wrong": 0
+},
+"7 \u00d7 5": {
+"right": 1,
+"wrong": 0
+},
+"4 \u00d7 8": {
+"right": 1,
+"wrong": 1
+},
+"6 \u00d7 3": {
+"right": 1,
+"wrong": 0
+},
+"3 \u00d7 4": {
+"right": 1,
+"wrong": 0
+},
+"5 \u00d7 4": {
+"right": 1,
+"wrong": 0
+}
+}
+}
+},
+"box": "\u2605\u2605\u2605 $0.18 earned (preview) \u00b7 9 on the Gates You didn't give up! Mission not yet: Rockslide! Hit 1 rock or fewer. You finished 4th! 9 of 12 gates right (2 on the second try). Time 202.8 s. You fixed 9 \u00d7 6 and got it right the next time! Next course: Ice Bends Race Ice BendsDone",
+"cents": 18
+},
+"raceSecs": 208,
+"summary": {
+"gates": 11,
+"perMin": 3.2,
+"kinds": {
+"fact": 5,
+"story": 2,
+"miss": 3,
+"near": 1
+},
+"planVsResult": [],
+"idle": [],
+"avgSecs": 10.9
+}
+}

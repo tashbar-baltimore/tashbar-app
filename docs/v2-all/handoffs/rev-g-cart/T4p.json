@@ -1,0 +1,345 @@
+{
+"mode": "pad",
+"lv": "T4",
+"size": "1366x768",
+"gates": [
+{
+"gi": 0,
+"kind": "more",
+"re": false,
+"card": "6 \u00d7 4 = 24. 7 \u00d7 4 = ?",
+"chips": [
+"28",
+"25",
+"24"
+],
+"solveHow": "given",
+"plan": "right",
+"want": 0,
+"v0": 24.4,
+"place0": 3,
+"how": "pad",
+"secs": 7.4,
+"result": "right",
+"lane": 0,
+"after": "4 \u00d7 7 = 28 Boost!"
+},
+{
+"gi": 1,
+"kind": "fact",
+"re": false,
+"card": "4 \u00d7 2 = ? Fly through the answer.",
+"chips": [
+"8",
+"10",
+"4"
+],
+"solveHow": "fact",
+"plan": "wrong",
+"want": 1,
+"v0": 6.8,
+"place0": 1,
+"how": "pad",
+"secs": 9,
+"result": "wrong",
+"lane": 1,
+"after": "4 \u00d7 2 = 8 That is 5 rows of 2. One row too many. Double 2 is 4. Double 4 is 8."
+},
+{
+"gi": 2,
+"kind": "more",
+"re": false,
+"card": "7 \u00d7 2 = 14. 8 \u00d7 2 = ?",
+"chips": [
+"18",
+"22",
+"16"
+],
+"solveHow": "given",
+"plan": "slow",
+"want": 2,
+"v0": 17.9,
+"place0": 1,
+"how": "pad",
+"secs": 6.4,
+"result": "right",
+"lane": 2,
+"after": "2 \u00d7 8 = 16 Yes! Fly!"
+},
+{
+"gi": 3,
+"kind": "fact",
+"re": false,
+"card": "2 \u00d7 6 = ? Fly through the answer.",
+"chips": [
+"12",
+"6",
+"21"
+],
+"solveHow": "fact",
+"plan": "right",
+"want": 0,
+"v0": 7.7,
+"place0": 1,
+"how": "pad",
+"secs": 7.1,
+"result": "right",
+"lane": 0,
+"after": "2 \u00d7 6 = 12 Right! Boost!"
+},
+{
+"gi": 5,
+"kind": "more",
+"re": false,
+"card": "8 \u00d7 7 = 56. 9 \u00d7 7 = ?",
+"chips": [
+"65",
+"63",
+"57"
+],
+"solveHow": "given",
+"plan": "right",
+"want": 1,
+"v0": 7.1,
+"place0": 2,
+"how": "pad",
+"secs": 14.7,
+"result": "right",
+"lane": 1,
+"after": "7 \u00d7 9 = 63 Right! Boost!"
+},
+{
+"gi": 6,
+"kind": "fact",
+"re": true,
+"card": "4 \u00d7 2 = ? Fly through the answer.",
+"chips": [
+"8",
+"4",
+"6"
+],
+"solveHow": "fact",
+"plan": "right",
+"want": 0,
+"v0": 15,
+"place0": 3,
+"how": "pad",
+"secs": 10.6,
+"result": "right",
+"lane": 0,
+"after": "4 \u00d7 2 = 8 Right! Boost!"
+},
+{
+"gi": 7,
+"kind": "more",
+"re": false,
+"card": "9 \u00d7 9 = 81. 10 \u00d7 9 = ?",
+"chips": [
+"91",
+"90",
+"99"
+],
+"solveHow": "given",
+"plan": "wrong",
+"want": 0,
+"v0": 18.3,
+"place0": 3,
+"how": "pad",
+"secs": 9.4,
+"result": "wrong",
+"lane": 0,
+"after": "10 \u00d7 9 = 90 Add one 9, not 10: 90. 10 \u00d7 10 is 100. Take away one 10: 90."
+},
+{
+"gi": 8,
+"kind": "more",
+"re": false,
+"card": "8 \u00d7 3 = 24. 9 \u00d7 3 = ?",
+"chips": [
+"24",
+"25",
+"27"
+],
+"solveHow": "given",
+"plan": "right",
+"want": 2,
+"v0": 11.9,
+"place0": 3,
+"how": "pad",
+"secs": 9.4,
+"result": "right",
+"lane": 2,
+"after": "9 \u00d7 3 = 27 Right! Boost!"
+},
+{
+"gi": 9,
+"kind": "story",
+"re": false,
+"card": "6 rows of flags. 8 flags in each row. How many flags?",
+"chips": [
+"48",
+"84",
+"14"
+],
+"solveHow": "story",
+"plan": "right",
+"want": 0,
+"v0": 17.8,
+"place0": 3,
+"how": "pad",
+"secs": 12.5,
+"result": "right",
+"lane": 0,
+"after": "6 \u00d7 8 = 48 Right! Boost!"
+},
+{
+"gi": 10,
+"kind": "fact",
+"re": true,
+"card": "10 \u00d7 9 = ? Fly through the answer.",
+"chips": [
+"90",
+"19",
+"9"
+],
+"solveHow": "fact",
+"plan": "right",
+"want": 0,
+"v0": 21.9,
+"place0": 3,
+"how": "pad",
+"secs": 8.4,
+"result": "right",
+"lane": 0,
+"after": "10 \u00d7 9 = 90 Right! Boost!"
+},
+{
+"gi": 11,
+"kind": "fact",
+"re": false,
+"card": "2 \u00d7 3 = ? Fly through the answer.",
+"chips": [
+"6",
+"5",
+"4"
+],
+"solveHow": "fact",
+"plan": "right",
+"want": 0,
+"v0": 15,
+"place0": 3,
+"how": "pad",
+"secs": 11.3,
+"result": "right",
+"lane": 0,
+"after": "2 \u00d7 3 = 6 Yes! Fly!"
+}
+],
+"solveMismatch": [],
+"pause": {
+"paused": true,
+"held": 0,
+"resumed": true,
+"text": "Paused Take a break. Nothing moves until you go on. Go on Skip this question"
+},
+"turbo": [
+{
+"bank0": 3,
+"bank1": 2,
+"on": true,
+"v0": 17.7,
+"v1": 32
+},
+{
+"bank0": 2,
+"bank1": 1,
+"on": true,
+"v0": 18.5,
+"v1": 25.3
+},
+{
+"bank0": 1,
+"bank1": 0,
+"on": true,
+"v0": 11.4,
+"v1": 18.3
+}
+],
+"brakeTest": {
+"v0": 17.9,
+"v1": 15,
+"gateStillOpen": true
+},
+"idleSeen": [],
+"howto": 0,
+"errs": [],
+"end": {
+"end": {
+"stars": 1,
+"place": 4,
+"right": 9,
+"first": 7,
+"time": 190.27570000001003,
+"rep": {
+"right": 9,
+"wrong": 2,
+"caught": {
+"undefined": 2
+},
+"facts": {
+"4 \u00d7 7": {
+"right": 1,
+"wrong": 0
+},
+"4 \u00d7 2": {
+"right": 1,
+"wrong": 1
+},
+"2 \u00d7 8": {
+"right": 1,
+"wrong": 0
+},
+"2 \u00d7 6": {
+"right": 1,
+"wrong": 0
+},
+"7 \u00d7 9": {
+"right": 1,
+"wrong": 0
+},
+"10 \u00d7 9": {
+"right": 1,
+"wrong": 1
+},
+"9 \u00d7 3": {
+"right": 1,
+"wrong": 0
+},
+"6 \u00d7 8": {
+"right": 1,
+"wrong": 0
+},
+"2 \u00d7 3": {
+"right": 1,
+"wrong": 0
+}
+}
+}
+},
+"box": "\u2605\u2605\u2605 $0.18 earned (preview) \u00b7 9 on the Gates You stuck with it! Mission not yet: Beat Sam the Champ to the finish. You finished 4th! 9 of 12 gates right (2 on the second try). Time 190.3 s. You fixed 4 \u00d7 2 and got it right the next time! Race againDone",
+"cents": 18
+},
+"raceSecs": 195,
+"summary": {
+"gates": 11,
+"perMin": 3.4,
+"kinds": {
+"more": 5,
+"fact": 5,
+"story": 1
+},
+"planVsResult": [],
+"idle": [],
+"avgSecs": 9.7
+}
+}

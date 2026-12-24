@@ -1,0 +1,365 @@
+{
+"mode": "keys",
+"lv": "T2",
+"size": "1366x768",
+"gates": [
+{
+"gi": 0,
+"kind": "fact",
+"re": false,
+"card": "9 \u00d7 6 = ? Fly through the answer.",
+"chips": [
+"54",
+"36",
+"15"
+],
+"solveHow": "fact",
+"plan": "right",
+"want": 0,
+"v0": 24.4,
+"place0": 3,
+"how": "keys",
+"secs": 7.5,
+"result": "right",
+"lane": 0,
+"after": "9 \u00d7 6 = 54 Boost!"
+},
+{
+"gi": 1,
+"kind": "miss",
+"re": false,
+"card": "? \u00d7 4 = 20 Which number is missing?",
+"chips": [
+"5",
+"6",
+"4"
+],
+"solveHow": "miss",
+"plan": "right",
+"want": 0,
+"v0": 25,
+"place0": 1,
+"how": "keys",
+"secs": 6.3,
+"result": "right",
+"lane": 0,
+"after": "5 \u00d7 4 = 20 Right! Boost!"
+},
+{
+"gi": 2,
+"kind": "fact",
+"re": false,
+"card": "4 \u00d7 4 = ? Fly through the answer.",
+"chips": [
+"8",
+"61",
+"16"
+],
+"solveHow": "fact",
+"plan": "right",
+"want": 2,
+"v0": 25,
+"place0": 1,
+"how": "keys",
+"secs": 6.4,
+"result": "right",
+"lane": 2,
+"after": "4 \u00d7 4 = 16 Boost!"
+},
+{
+"gi": 3,
+"kind": "fact",
+"re": false,
+"card": "5 \u00d7 7 = ? Fly through the answer.",
+"chips": [
+"12",
+"70",
+"35"
+],
+"solveHow": "fact",
+"plan": "right",
+"want": 2,
+"v0": 25,
+"place0": 1,
+"how": "keys",
+"secs": 6.3,
+"result": "right",
+"lane": 2,
+"after": "5 \u00d7 7 = 35 Boost!"
+},
+{
+"gi": 4,
+"kind": "dbl",
+"re": false,
+"card": "2 \u00d7 8 = 16. 3 \u00d7 8 = ?",
+"chips": [
+"24",
+"32",
+"48"
+],
+"solveHow": "given",
+"plan": "right",
+"want": 0,
+"v0": 25,
+"place0": 1,
+"how": "keys",
+"secs": 6.3,
+"result": "right",
+"lane": 0,
+"after": "3 \u00d7 8 = 24 Right! Boost!"
+},
+{
+"gi": 5,
+"kind": "fact",
+"re": false,
+"card": "5 \u00d7 8 = ? Fly through the answer.",
+"chips": [
+"13",
+"40",
+"80"
+],
+"solveHow": "fact",
+"plan": "right",
+"want": 1,
+"v0": 22.2,
+"place0": 1,
+"how": "keys",
+"secs": 7.1,
+"result": "right",
+"lane": 1,
+"after": "5 \u00d7 8 = 40 Right! Boost!"
+},
+{
+"gi": 6,
+"kind": "dbl",
+"re": false,
+"card": "2 \u00d7 8 = 16. 3 \u00d7 8 = ?",
+"chips": [
+"32",
+"48",
+"24"
+],
+"solveHow": "given",
+"plan": "right",
+"want": 2,
+"v0": 25,
+"place0": 1,
+"how": "keys",
+"secs": 6.3,
+"result": "right",
+"lane": 2,
+"after": "8 \u00d7 3 = 24 Yes! Fly!"
+},
+{
+"gi": 7,
+"kind": "miss",
+"re": false,
+"card": "4 \u00d7 ? = 20 Which number is missing?",
+"chips": [
+"6",
+"4",
+"5"
+],
+"solveHow": "miss",
+"plan": "right",
+"want": 2,
+"v0": 25,
+"place0": 1,
+"how": "keys",
+"secs": 7.9,
+"result": "right",
+"lane": 2,
+"after": "4 \u00d7 5 = 20 Yes! Fly!"
+},
+{
+"gi": 8,
+"kind": "fact",
+"re": false,
+"card": "3 \u00d7 5 = ? Fly through the answer.",
+"chips": [
+"30",
+"15",
+"8"
+],
+"solveHow": "fact",
+"plan": "right",
+"want": 1,
+"v0": 25,
+"place0": 1,
+"how": "keys",
+"secs": 6.2,
+"result": "right",
+"lane": 1,
+"after": "3 \u00d7 5 = 15 Yes! Fly!"
+},
+{
+"gi": 9,
+"kind": "miss",
+"re": false,
+"card": "? \u00d7 3 = 21 Which number is missing?",
+"chips": [
+"5",
+"6",
+"7"
+],
+"solveHow": "miss",
+"plan": "right",
+"want": 2,
+"v0": 25,
+"place0": 1,
+"how": "keys",
+"secs": 7.1,
+"result": "right",
+"lane": 2,
+"after": "7 \u00d7 3 = 21 Yes! Fly!"
+},
+{
+"gi": 10,
+"kind": "fact",
+"re": false,
+"card": "5 \u00d7 5 = ? Fly through the answer.",
+"chips": [
+"50",
+"25",
+"10"
+],
+"solveHow": "fact",
+"plan": "right",
+"want": 1,
+"v0": 26.8,
+"place0": 1,
+"how": "keys",
+"secs": 6.1,
+"result": "right",
+"lane": 1,
+"after": "5 \u00d7 5 = 25 Boost!"
+},
+{
+"gi": 11,
+"kind": "fact",
+"re": false,
+"card": "8 \u00d7 5 = ? Fly through the answer.",
+"chips": [
+"13",
+"80",
+"40"
+],
+"solveHow": "fact",
+"plan": "right",
+"want": 2,
+"v0": 25,
+"place0": 1,
+"how": "keys",
+"secs": 7.3,
+"result": "right",
+"lane": 2,
+"after": "8 \u00d7 5 = 40 Yes! Fly!"
+}
+],
+"solveMismatch": [],
+"pause": {
+"paused": true,
+"held": 0,
+"resumed": true,
+"text": "Paused Take a break. Nothing moves until you go on. Go on Skip this question"
+},
+"turbo": [
+{
+"bank0": 2,
+"bank1": 1,
+"on": true,
+"v0": 19.3,
+"v1": 32.4
+},
+{
+"bank0": 1,
+"bank1": 0,
+"on": true,
+"v0": 17.4,
+"v1": 24.9
+}
+],
+"brakeTest": null,
+"idleSeen": [],
+"howto": 0,
+"errs": [],
+"end": {
+"end": {
+"stars": 3,
+"place": 1,
+"right": 12,
+"first": 12,
+"time": 143.4611000000001,
+"rep": {
+"right": 12,
+"wrong": 0,
+"caught": {},
+"facts": {
+"9 \u00d7 6": {
+"right": 1,
+"wrong": 0
+},
+"5 \u00d7 4": {
+"right": 1,
+"wrong": 0
+},
+"4 \u00d7 4": {
+"right": 1,
+"wrong": 0
+},
+"5 \u00d7 7": {
+"right": 1,
+"wrong": 0
+},
+"3 \u00d7 8": {
+"right": 1,
+"wrong": 0
+},
+"5 \u00d7 8": {
+"right": 1,
+"wrong": 0
+},
+"8 \u00d7 3": {
+"right": 1,
+"wrong": 0
+},
+"4 \u00d7 5": {
+"right": 1,
+"wrong": 0
+},
+"3 \u00d7 5": {
+"right": 1,
+"wrong": 0
+},
+"7 \u00d7 3": {
+"right": 1,
+"wrong": 0
+},
+"5 \u00d7 5": {
+"right": 1,
+"wrong": 0
+},
+"8 \u00d7 5": {
+"right": 1,
+"wrong": 0
+}
+}
+}
+},
+"box": "\u2605\u2605\u2605 $0.44 earned (preview) \u00b7 12 on the Gates You've got this skill now! Mission done: Pass both twins. A right double gate slows them both. You won Eagle Ridge! 12 of 12 gates right. Time 143.5 s. Every gate on the first try. That is real speed! Your name is on the Cup! Next course: Canyon Drop Race Canyon DropDone",
+"cents": 44
+},
+"raceSecs": 148,
+"summary": {
+"gates": 12,
+"perMin": 4.9,
+"kinds": {
+"fact": 7,
+"miss": 3,
+"dbl": 2
+},
+"planVsResult": [],
+"idle": [],
+"avgSecs": 6.7
+}
+}
