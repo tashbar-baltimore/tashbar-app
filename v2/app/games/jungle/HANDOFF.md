@@ -45,9 +45,12 @@
 - STARTED 2026-12-24: playable end to end, three stages, title, model, coached, run, check, end card, pause, skip, calm, turbo, paints, map, sounds.
 - **Fresh review 1** (`docs/v2-gallery/reviews/jungle-gjungle-rev1.json`, cold play, built none of it): 0 wrong answers; scores 4,4,3,3,4,3,4,4,3 (none below 3); 5 MUSTs, **all 5 fixed** in `0e594b499`: the ridge mirror slip named; flares are places he flies to (red dot on the map, replies locked until he is over it); the coached line uses the winch's own test; touch hints and phone Pause; edge rulers so the axis numbers are always readable. SHOULDs done: the coached glow, dimmed used replies, "That point is" wording, the gap mark, Stage 2 "Find the camps' rule" (no rule written), hover-snap, brighter night, one 0 at the corner.
 - **Stakes, after review 1:** the flood rises with each point he finishes (suspense, never a clock: nothing is lost); an optional medicine kit drifts across the valley every half minute or so: fly through it to catch it (the earned turbo now has a purpose); kits caught show on the end card.
-- NOT done: a second fresh review of the fixes; a real Chromebook frame rate; Meir's look; `half.js` and the server entry (asks below).
+- **Fresh review 2** (`docs/v2-gallery/reviews/jungle-gjungle-rev2.json`): 0 wrong answers (33,600 points checked); all 5 review-1 MUSTs fixed; scores 5,4,4,4,4,3,1,4,4 (the 1 was only the mirror miss wording). 3 new MUSTs, **all fixed**: mirror points are shown before he tries one (river and ridge, both before the check) and then coached; the mirror lines use his numbers; the same named mistake on two points sends him back to watch, then coached (TEACH-PRACTICE-DEEPEN). SHOULDs done: keys 1-3 before the flare say so; Stage 3 card names the river and the ridge.
+- Still open (SHOULDs): Stage 2 'find' points could ask for far camps; rulers and boards both show sometimes; a marker on the water under the flare; the shared end card says "you did it" after a failed check (ask of the stage owner).
+- NOT done: a third cold look at the rev2 fixes (not yet looked at as a boy in pictures by me: only the checks); a real Chromebook frame rate; Meir's look; `half.js` and the server entry (asks below).
 
 ## Asks of shared owners (not edited here)
+- **stage.js owner:** `S.finish(stars)` says "you did it" even when the check did not pass (2 of 4): please a "not yet" line for a stage not opened.
 - `games/half.js` (owner seat): Jungle Rescue as a second game for g4-math/grid5 (L1), g5-math/cgrid6 (L2), g6-math/quad7 (L3); `?from=lesson&lv=L1` posts `half-done`.
 - The server (`TLS.gameAuto`): game id `jungle` must be known to pay; until then the jar says preview.
 

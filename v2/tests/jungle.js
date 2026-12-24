@@ -106,6 +106,32 @@ module.exports = async function (browser) {
       if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
       f.length ? out.fails.push('Jungle Rescue Stage 3: ' + f.join('; ')) : out.oks.push('Jungle Rescue Stage 3 (storm): a lost minus is named ("' + why + '")');
       await ctx.close(); }
+    /* 2d. Stage 3: the first mirror point is shown before he tries it; the same mistake on two points sends him back to watch (REV-G-JUNGLE-2) */
+    { const { ctx, pg, errs } = await page(1366, 768, 'games/jungle/index.html?lv=L3'); const f = [];
+      const step = () => pg.waitForFunction(() => { const s = JR.state(); return s.phase === 'model' || s.phase === 'end' || (s.phase === 'play' || s.phase === 'check') && s.item && !JR.W.busy() && !document.querySelector('.jr-radio.ok'); }, null, { timeout: 40000 });
+      const who = () => pg.evaluate(() => (document.querySelector('.jr-radio .who span') || {}).textContent || '');
+      const skip = async () => { await pg.click('#skip'); await ready(pg); };
+      let it = await pg.evaluate(() => JR.state().item), guard = 0, shown = '';
+      while (guard++ < 10) { await go(pg, true); await step(); if (await pg.evaluate(() => JR.state().phase === 'model')) { shown = await who(); await skip(); break; } }
+      it = await pg.evaluate(() => JR.state().item);
+      if (!/mirror point/.test(shown) || !it || it.kind !== 'mirror' || !it.coach) f.push('the first mirror point was not shown first (card "' + shown + '", then ' + (it && it.kind) + ')');
+      else { await nudge(pg); await at(pg, -it.x, -it.y); await pg.waitForTimeout(80); await pg.keyboard.press('Space'); await pg.waitForSelector('.jr-radio .why', { timeout: 20000 });
+        const why = await pg.evaluate(() => document.querySelector('.jr-radio .why').textContent);
+        if (!/^Over the (river|ridge): (across|up) stays \u2212?\d, (up|across) \u2212?\d becomes \u2212?\d\.$/.test(why)) f.push('the wrong mirror line says "' + why + '"');
+        await go(pg, true); await step(); }
+      /* a lost minus on two points */
+      let n = 0, again = ''; guard = 0;
+      while (n < 2 && guard++ < 12) { it = await pg.evaluate(() => JR.state().item);
+        if (await pg.evaluate(() => JR.state().phase === 'model')) { await skip(); continue; }
+        if (it.kind !== 'rescue4' || (!it.x && !it.y)) { await go(pg, true); await step(); continue; }
+        await nudge(pg); await at(pg, it.x ? -it.x : it.x, it.x ? it.y : -it.y); await pg.waitForTimeout(80); await pg.keyboard.press('Space'); await pg.waitForSelector('.jr-radio .why', { timeout: 20000 }); n++;
+        if (n === 2) { await pg.waitForFunction(() => JR.state().phase === 'model', null, { timeout: 8000 }).catch(() => {}); again = await who(); }
+        else { await go(pg, true); await step(); } }
+      if (!/Watch me again/.test(again)) f.push('the same mistake on two points did not send him back to watch (card "' + again + '")');
+      else { await skip(); const c = await pg.evaluate(() => JR.state().item); if (!c || !c.coach || c.kind !== 'rescue4') f.push('after watching again, his own point is not coached'); }
+      if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
+      f.length ? out.fails.push('Jungle Rescue teach again: ' + f.join('; ')) : out.oks.push('Jungle Rescue teach again: the first mirror point is shown first and then coached; the wrong mirror line is said with his numbers; a lost minus on two points sends him back to watch, then his point is coached');
+      await ctx.close(); }
     /* 2d. the lesson run to its end: Back to the lesson posts half-done */
     { const { ctx, pg, errs } = await page(1366, 768, 'games/jungle/index.html?lv=L1&from=lesson'); const f = [];
       for (let i = 0; i < 20; i++) { const s = await pg.evaluate(() => JR.state()); if (s.phase === 'end') break; await go(pg, true); if ((await pg.evaluate(() => JR.state().phase)) === 'end') break; await ready(pg); }
