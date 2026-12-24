@@ -10,8 +10,8 @@
 | Status | **Started, not done.** Playable vertical slice, 3 stages, built and played by its builder (emulated, SwiftShader). Needs a fresh cold play (REV-ADV-HEIST) and a real Chromebook. |
 
 ## The game in one page
-- **Story:** the great lamp of Gull Point lighthouse is gone on the night the ship comes home. He is the detective, Reb Chaim walks with him. Nobody stole it: Berel the dock man carried it to Mendel the glass maker to fix its cracked glass, as a surprise. No crime is taught or done.
-- **First 30 seconds:** the title IS the harbour at dusk (camera gliding over the quay, the boy and Reb Chaim walking, boats bobbing). One gold button. Then Reb Chaim says the one rule ("A clue is a small fact that helps solve the mystery"), the camera visits the three things on the dock, shows which one helps and why, the clue's light runs to a door, and the door is his.
+- **Story:** the great lamp of Gull Point lighthouse is gone on the night the ship comes home. He is the detective, Reb Ezra walks with him. Nobody stole it: Berel the dock man carried it to Mendel the glass maker to fix its cracked glass, as a surprise. No crime is taught or done.
+- **First 30 seconds:** the title IS the harbour at dusk (camera gliding over the quay, the boy and Reb Ezra walking, boats bobbing). One gold button. Then Reb Ezra says the one rule ("A clue is a small fact that helps solve the mystery"), the camera visits the three things on the dock, shows which one helps and why, the clue's light runs to a door, and the door is his.
 - **The loop (the reading is the move):** each case is its own stretch of quay. He walks (arrows/WASD, tap the ground, tap a label, or the touch pad), reads what is there, and chooses by going to a place and pressing Space / the gold button. Right: light, sparks, the door glows, the found line, the next stretch's lanterns light and they walk on. Wrong: the world shows it (the door rattles), one line why (GKIT.miss, 10 words or fewer), he tries again at once; two misses light the place to look.
 - **Three stages that differ (different action, different place, different weather):**
   1. **The Docks, dusk: find the clue** (RDG.L03.09, lesson `reading/r3-9`; also r3-3). Three things, one clue; then the door the clue points to (half the clues name the place, half make him infer it: a saw handle → the tool shed, bread smell → the bakery).
@@ -40,9 +40,9 @@ Proposal for COORD (not done, shared file): point `reading/r3-9`, `r3-3`, `r3-4`
 ## Next step
 1. Phone look (390x844) of all three stages; fix what is cut off.
 2. A fresh cold play (REV-ADV-HEIST): a seat that did not build it plays 5+ minutes at 1366 and 390, keys and touch, wrong/idle/pause, and judges fun and clarity.
-3. Art order (not sent yet): painted cut-outs for Reb Chaim and the young detective (walk poses), the glass shop, Mendel; the 3D boy and guide models are blocky stand-ins.
+3. Art order (not sent yet): painted cut-outs for Reb Ezra and the young detective (walk poses), the glass shop, Mendel; the 3D boy and guide models are blocky stand-ins.
 4. Real recorded sounds for waves and footsteps if the library gets them (now: splash, door, key, sparkle, horn from the library).
 5. Chromebook FPS.
 
 ## Open problems
-- The boy and Reb Chaim are the library's simple 3D models (made in code earlier, catalogued); they walk and swing their arms but look blocky next to Dot's painted art.
+- The boy and Reb Ezra are the library's simple 3D models (made in code earlier, catalogued); they walk and swing their arms but look blocky next to Dot's painted art.

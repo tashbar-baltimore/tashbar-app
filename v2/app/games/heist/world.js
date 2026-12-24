@@ -1,6 +1,6 @@
 /* v2/app/games/heist/world.js: THE GREAT HEIST MYSTERY, the harbour of Gull Point in 3D (three.js, 2.0's own copy in v2/app/lib).
-   The detective WALKS the harbour (the boy model, arms and legs swinging, his lantern lighting the stones around him), Reb Chaim walks
-   beside him, the camera follows from over the water. Each case has its own stretch of quay: three things to read (a crate, a boat, a
+   The detective WALKS the harbour (Dot's painted Sky Bridges boy, his walk poses, his lantern lighting the stones around him), Reb Ezra
+   walks beside him, the camera follows from over the water. Each case has its own stretch of quay: three things to read (a crate, a boat, a
    post, a lantern, planks, a stone, a gate) and three doors or arches. Solving a case lights the lanterns along the next stretch.
    Stage 1 at dusk on the docks; stage 2 in night fog in the fish market (the arches are the thoughts); stage 3 a storm on the lighthouse
    pier: waves sweep over the stones, the witnesses wait at the stops, the great lamp waits at the end.
@@ -10,7 +10,8 @@
    /pics/game-harbour-tex-limestone.webp /pics/game-tex-water.webp /pics/game-tex-granite.webp /pics/game-tex-planks.webp
    /pics/game-sky-dusk-1.webp /pics/game-sky-night-1.webp /pics/game-sky-gold-1.webp /pics/game-harbour-keeper.webp
    /pics/game-harbour-docker.webp /pics/game-harbour-boy-rope.webp /pics/game-harbour-pilot-front.webp /pics/case-note-paper.webp
-   /models/game-boy.glb /models/game-guide.glb /models/game-house-2.glb /models/game-shul-2.glb /models/game-lantern-2.glb
+   /pics/game-sky-boy-sheet-1.webp /pics/game-sky-boy-sheet-2.webp /pics/game-sky-guide-sheet-1.webp /pics/game-sky-guide-sheet-2.webp
+   /models/game-house-2.glb /models/game-shul-2.glb /models/game-lantern-2.glb
    /models/game-crate-chute-2.glb /models/game-boat-2.glb /models/game-boat-3.glb /models/game-bollard-2.glb /models/game-gate-2.glb
    /models/game-plank-2.glb /models/game-stone-2.glb /models/game-rock-2.glb */
 import * as THREE from '../../lib/three.module.min.js';
@@ -39,7 +40,7 @@ export async function createHarbour(canvas, box) {
   const mat = (name, rx, ry, o) => new THREE.MeshStandardMaterial(Object.assign({ map: tex(name, rx, ry), roughness: 0.92, metalness: 0 }, o || {}));
   const loader = new GLTFLoader(), MODELS = {};
   const loadM = (n) => new Promise((ok) => loader.load('/models/' + n + '.glb', (g) => ok(g.scene), undefined, () => ok(new THREE.Group())));
-  const names = ['game-boy', 'game-guide', 'game-house-2', 'game-shul-2', 'game-lantern-2', 'game-crate-chute-2', 'game-boat-2', 'game-boat-3', 'game-bollard-2', 'game-gate-2', 'game-plank-2', 'game-stone-2', 'game-rock-2'];
+  const names = ['game-house-2', 'game-shul-2', 'game-lantern-2', 'game-crate-chute-2', 'game-boat-2', 'game-boat-3', 'game-bollard-2', 'game-gate-2', 'game-plank-2', 'game-stone-2', 'game-rock-2'];
   (await Promise.all(names.map(loadM))).forEach((m, i) => { MODELS[names[i]] = m; m.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); });
   const crateM = MODELS['game-crate-chute-2']; crateM.traverse((o) => { if (o.name === 'chute' || o.name === 'cords') o.visible = false; });
   function copy(n, s) { const m = MODELS[n].clone(true); if (s) m.scale.setScalar(s); return m; }
@@ -172,21 +173,34 @@ export async function createHarbour(canvas, box) {
     rain = new THREE.Points(g, new THREE.PointsMaterial({ color: 0x9fb8dc, size: 0.06, transparent: true, opacity: 0.45, depthWrite: false })); rain.frustumCulled = false; root.add(rain);
   }
 
-  /* ---------- the detective and Reb Chaim ---------- */
-  const hero = new THREE.Group(), boy = copy('game-boy', 1.55); hero.add(boy); scene.add(hero);
-  const guide = new THREE.Group(), gm = copy('game-guide', 1.4); guide.add(gm); scene.add(guide);
-  function fitFeet(m) { const b = new THREE.Box3().setFromObject(m); m.position.y -= b.min.y; }
-  fitFeet(boy); fitFeet(gm);
-  const limbs = (m) => { const o = {}; m.traverse((n) => { if (/^(armL|armR|legL|legR|head)$/.test(n.name)) o[n.name] = n; }); return o; };
-  const BL = limbs(boy), GL = limbs(gm);
-  const P = { x: 0, z: 2, face: 0, speed: 0, walkT: 0, target: null, push: 0 }, G = { x: -2, z: 4, face: 0, walkT: 0, speed: 0 };
-  function swing(L, t, amt) { const s = Math.sin(t) * amt; if (L.legL) L.legL.rotation.x = s; if (L.legR) L.legR.rotation.x = -s; if (L.armL) L.armL.rotation.x = -s * 0.8; if (L.armR) L.armR.rotation.x = s * 0.8; }
+  /* ---------- the detective and Reb Ezra: Dot's painted Sky Bridges cast (GAMES-SKY-4 sheets: stand, walk x2, think, cheer, oops;
+     Reb Ezra: stand, walk x2, point, clap), cut-outs that face the camera; code only picks the pose, flips the way he walks and bobs ---------- */
+  function sheetSprite(pics, cells, h) {
+    const maps = pics.map((n) => { const t = tex(n, 1, 1).clone(); t.repeat.set(1 / cells, 1); t.needsUpdate = true; return t; });
+    const m = new THREE.MeshStandardMaterial({ map: maps[0], transparent: true, alphaTest: 0.4, roughness: 1, emissive: 0xffffff, emissiveMap: maps[0], emissiveIntensity: 0.35, side: THREE.DoubleSide });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(h / 2, h), m); mesh.position.y = h / 2;
+    const blob = new THREE.Mesh(new THREE.CircleGeometry(h * 0.2, 20), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35, depthWrite: false }));
+    blob.rotation.x = -Math.PI / 2; blob.position.y = 0.03; blob.scale.set(1.3, 0.7, 1);
+    const g = new THREE.Group(); g.add(mesh); g.add(blob); let cur = -1;
+    g.pose = (k) => { if (k === cur) return; cur = k; const sh = Math.floor(k / cells), c = k % cells, t = maps[sh]; t.offset.x = c / cells; m.map = t; m.emissiveMap = t; m.needsUpdate = true; };
+    g.flip = (left) => { mesh.scale.x = left ? -1 : 1; };
+    g.mesh = mesh; g.pose(0); return g;
+  }
+  const hero = sheetSprite(['game-sky-boy-sheet-1', 'game-sky-boy-sheet-2'], 4, 1.55); scene.add(hero);
+  const guide = sheetSprite(['game-sky-guide-sheet-1', 'game-sky-guide-sheet-2'], 3, 1.85); scene.add(guide);
+  const BOY = { stand: 0, w1: 1, w2: 2, think: 3, cheer: 4, oops: 5 }, EZRA = { stand: 0, w1: 1, w2: 2, point: 3, clap: 4 };
+  const P = { x: 0, z: 2, face: 0, speed: 0, walkT: 0, target: null, push: 0, left: false, act: null, actT: 0 }, G = { x: -2, z: 4, face: 0, walkT: 0, speed: 0, left: false, act: null, actT: 0 };
+  function poseOf(o, set, think) {   /* walking: stand, step, stand, step; a moment (cheer, oops, point, clap) holds about a second */
+    if (o.actT > 0) return set[o.act];
+    if (o.speed > 0.6) { const ph = Math.floor(o.walkT * 1.1) % 4; return ph === 1 ? set.w1 : ph === 3 ? set.w2 : set.stand; }
+    return think && set.think != null ? set.think : set.stand;
+  }
 
   /* ---------- camera: from over the water, a little behind, following him along the quay ---------- */
   const cam = { x: 0, y: 8, z: -14, lx: 0, ly: 1.4, lz: 3, shot: null };
   function aim(dt, snap) {
     const portrait = (box.clientHeight || 1) > (box.clientWidth || 1);
-    const back = kind === 3 ? 12.5 : 14, up = kind === 3 ? 7 : 8.2, k = snap ? 1 : 1 - Math.exp(-3 * dt);
+    const back = kind === 3 ? 11 : 12, up = kind === 3 ? 6 : 7, k = snap ? 1 : 1 - Math.exp(-3 * dt);
     const side = portrait ? 0 : W.side; if (camera.fov !== (portrait ? 60 : 46)) { camera.fov = portrait ? 60 : 46; camera.updateProjectionMatrix(); }
     let tx = P.x + 2.2 - side, ty = up * (portrait ? 1.5 : 1), tz = P.z - back * (portrait ? 1.35 : 1), lx = P.x + 1.5 - side, ly = 1.6, lz = P.z + (kind === 3 ? 0 : 4.2);
     if (cam.shot) { tx = cam.shot.p.x; ty = cam.shot.p.y; tz = cam.shot.p.z; lx = cam.shot.l.x; ly = cam.shot.l.y; lz = cam.shot.l.z; }
@@ -202,7 +216,7 @@ export async function createHarbour(canvas, box) {
   /* ---------- the frame loop ---------- */
   let last = 0, t = 0, flash = 0, sweep = 0, lit = false;
   const W = {
-    THREE, camera, scene, renderer, Q, M, labels, fx, P, side: 3.2, areas: () => areas, kind: () => kind, paused: false, frozen: false, calm: GFX.calm(), lampBoost: 1, sparkle: 3.2,
+    THREE, camera, scene, renderer, Q, M, labels, fx, P, side: 3.2, areas: () => areas, kind: () => kind, paused: false, frozen: false, calm: GFX.calm(), lampBoost: 1, thinking: false, sparkle: 3.2,
     setMood, onFrame: null, onWave: null,
     build(stageN, items) { clearStage(); waves = []; tower = null; rain = null; if (stageN === 3) buildPier(items); else buildQuay(items, stageN);
       P.x = -8; P.z = stageN === 3 ? 0 : 1.5; P.face = 0; P.target = null; G.x = -10; G.z = stageN === 3 ? -0.8 : 4; cam.shot = null; setMood(stageN === 1 ? 'dusk' : stageN === 2 ? 'fog' : 'storm'); place(); aim(0, true); },
@@ -241,6 +255,7 @@ export async function createHarbour(canvas, box) {
       const A = areas[a]; A.done = true; (A.trail || []).forEach((d) => { d.material.opacity = 0.25; }); A.spots.forEach((s) => s.label.el.classList.add('hx-done')); A.doors.forEach((d) => d.label.el.classList.add('hx-done')); if (A.witness) A.witness.label.el.classList.add('hx-done');
       const N = areas[a + 1]; if (N) N.lamps.forEach((c, k) => setTimeout(() => { c.visible = true; fx.sparks(c.position, 12, 0xffd27a); }, 250 + k * 280)); },
     focus(a) { areas.forEach((A, k) => { const on = k === a; A.spots.forEach((s) => { s.label.hide = !on; s.ring.visible = on; }); A.doors.forEach((d) => { d.label.hide = !on; d.ring.visible = on; }); if (A.witness) { A.witness.label.hide = !on; A.witness.ring.visible = on; } }); },
+    moment(who, what) { const o = who === 'guide' ? G : P; o.act = what; o.actT = 1.1; },
     shot(p, l) { cam.shot = p ? { p, l } : null; },
     shake(s) { if (!W.calm) W._shake = Math.max(W._shake || 0, s); },
     lightTower(on) { lit = on; },
@@ -248,7 +263,7 @@ export async function createHarbour(canvas, box) {
     towerX: () => (tower ? tower.position.x : 0),
     place
   };
-  function place() { hero.position.set(P.x, 0, P.z); hero.rotation.y = P.face; guide.position.set(G.x, 0, G.z); guide.rotation.y = G.face; }
+  function place() { hero.position.set(P.x, 0, P.z); guide.position.set(G.x, 0, G.z); }
 
   function step(dt) {
     t += dt;
@@ -262,13 +277,13 @@ export async function createHarbour(canvas, box) {
     if (P.push) { P.x -= P.push * dt * 5; P.push = Math.max(0, P.push - dt * 1.6); }
     P.x = clamp(P.x, minX, maxX); P.z = clamp(P.z, zLo, zHi);
     for (const s of solid) { const dx = P.x - s.x, dz = P.z - s.z, d = Math.hypot(dx, dz), r = s.r + 0.35; if (d < r && d > 0.0001) { P.x = s.x + dx / d * r; P.z = s.z + dz / d * r; } }
-    P.walkT += P.speed * dt * 2.1; swing(BL, P.walkT, Math.min(0.75, P.speed / WALK * 0.75)); boy.position.y = Math.abs(Math.sin(P.walkT)) * 0.05 * (P.speed / WALK);
+    P.walkT += P.speed * dt * 1.15; if (Math.abs(vx) > 0.2) P.left = vx < 0; P.actT = Math.max(0, P.actT - dt); hero.flip(P.left); hero.pose(poseOf(P, BOY, W.thinking)); hero.mesh.position.y = 1.55 / 2 + (P.speed > 0.6 ? Math.abs(Math.sin(P.walkT * Math.PI)) * 0.04 : 0);
     /* Reb Chaim keeps a step behind, on the house side */
     const gx = P.x - 2.2, gz = kind === 3 ? P.z - (P.z > 0 ? 1.4 : -1.4) : clamp(P.z + 1.6, zLo, zHi), gd = Math.hypot(gx - G.x, gz - G.z);
     const gs = gd > 0.3 ? Math.min(WALK * 1.05, gd * 2.2) : 0; G.speed = lerp(G.speed, gs, 1 - Math.exp(-8 * dt));
     if (gd > 0.05) { G.x += (gx - G.x) / gd * G.speed * dt; G.z += (gz - G.z) / gd * G.speed * dt; const f = Math.atan2(gx - G.x, gz - G.z); if (G.speed > 0.3) G.face = lerp(G.face, f, 0.15); }
     if (G.speed < 0.3) { let d = Math.atan2(P.x - G.x, P.z - G.z) - G.face; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; G.face += d * 0.08; }
-    G.walkT += G.speed * dt * 1.9; swing(GL, G.walkT, Math.min(0.6, G.speed / WALK * 0.6));
+    G.walkT += G.speed * dt * 1.0; if (G.speed > 0.3 && Math.abs(gx - G.x) > 0.05) G.left = gx < G.x; else if (G.speed <= 0.3) G.left = P.x < G.x; G.actT = Math.max(0, G.actT - dt); guide.flip(G.left); guide.pose(poseOf(G, EZRA, false)); guide.mesh.position.y = 1.85 / 2 + (G.speed > 0.6 ? Math.abs(Math.sin(G.walkT * Math.PI)) * 0.03 : 0);
     place();
     lamp.position.set(P.x + 0.4, 1.6, P.z - 0.2);
     glowL.intensity = Math.max(0, glowL.intensity - dt * 2.2);

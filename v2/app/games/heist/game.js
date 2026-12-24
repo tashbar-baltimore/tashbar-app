@@ -2,14 +2,14 @@
    Ask, Meir's words: "The Great Heist Mystery: detective exploration: read clues, compare evidence, infer and solve mysteries; no
    instructions to commit crime." "An actual moving world ... the game should look exciting before the first academic question."
    THE GAME LOOP: the great lamp of Gull Point lighthouse is gone on the night the ship comes home. He walks the harbour as the detective
-   with Reb Chaim. Each case is a stretch of quay: he walks to the things there and reads them; THE READING IS THE MOVE:
+   with Reb Ezra. Each case is a stretch of quay: he walks to the things there and reads them; THE READING IS THE MOVE:
      Stage 1 (dusk, the docks): he marks the one thing that is a clue (walk to it, Space / tap "This is the clue"); its light runs to a door;
        he walks into the door the clue points to.
      Stage 2 (fog, the fish market): he reads three clues by lantern light, walks through the arch of what he thinks, then goes back to
        the clue that proves it.
      Stage 3 (storm, the lighthouse pier): waves sweep the stones (wait, then dash); at each stop a witness, a note or the log book:
        he taps the sentence that proves it, then what we can tell that it does not say. The last proof lights the great lamp.
-   Teaching: each stage opens with one worked case (Reb Chaim shows the move, then the next part is his); a miss shows why in one line
+   Teaching: each stage opens with one worked case (Reb Ezra shows the move, then the next part is his); a miss shows why in one line
    (GKIT.miss) and he tries again at once; two misses on one step light the place to look. No timer on his thinking; idle earns nothing.
    Money: only the shared stage and the server (S.right / S.wrong; a game pays a little). Pause: P or the Break button (all stops).
    Test hooks: window.__heist (state, B, act, go). Test: v2/tests/heist.js. */
@@ -29,7 +29,7 @@ const GEAR = [
   { id: 'lamp', st: 2, name: 'The storm lantern', what: 'Your light reaches much farther.' },
   { id: 'badge', st: 3, name: 'The Harbour Detective badge', what: 'Every case in Gull Point is open to you.' }
 ];
-const QUIP = {   /* Reb Chaim, after a case is solved: warm, short, never about a miss */
+const QUIP = {   /* Reb Ezra, after a case is solved: warm, short, never about a miss */
   1: ['A real detective reads everything.', 'The gulls are watching you work.', 'Good eyes! I almost missed that one.', 'My grandfather solved cases on this dock.', 'Write it in your notebook. Well, my notebook.'],
   2: ['Thinking AND proving. That is a detective.', 'Even in fog, you see clearly.', 'The fish smell is strong. Your thinking is stronger.', 'One clue, one reason. Perfect.'],
   3: ['Hold your hat! Here comes the spray!', 'The ship is close. I can hear it.', 'Proof, not guessing. Well done.', 'One more stop. The lamp is waiting.']
@@ -53,7 +53,7 @@ function hudHTML() {
 }
 function cardHTML() {
   const it = R.it, st = R.n;
-  let h = '<div class="hx-case' + (it.big ? ' hx-big' : '') + '"><p class="hx-tag">' + (it.big ? 'The big case' : it.model ? 'Watch Reb Chaim' : 'Case ' + (R.a + (R.items[0].model ? 0 : 1))) + '</p>';
+  let h = '<div class="hx-case' + (it.big ? ' hx-big' : '') + '"><p class="hx-tag">' + (it.big ? 'The big case' : it.model ? 'Watch Reb Ezra' : 'Case ' + (R.a + (R.items[0].model ? 0 : 1))) + '</p>';
   if (st !== 3) h += '<p class="hx-t">' + esc(it.t) + '</p>';
   h += '<p class="hx-qq">' + esc(R.step === 'reason' ? 'Why do you think so? Go to the clue that shows it.' : st === 3 ? 'Walk to ' + it.name + '.' : it.q) + '</p>';
   if (st === 2) h += '<ol class="hx-notes">' + it.spots.map((s, i) => '<li class="' + (R.read[i] ? 'got' : '') + '">' + (R.read[i] ? esc(s.line) : '<i>Clue ' + (i + 1) + ': not read yet</i>') + '</li>').join('') + '</ol>';
@@ -94,11 +94,11 @@ function startCase(a) {
   if (it.model) model();
 }
 
-/* the worked case: Reb Chaim shows the move once, then the next part is his */
+/* the worked case: Reb Ezra shows the move once, then the next part is his */
 function model() {
   R.busy = true; actBtn(''); redraw(); W.input(0, 0);
   const it = R.it, a = R.a, wait = (ms) => new Promise((ok) => setTimeout(ok, ms / (window.GKIT_SPEED || 1)));
-  const say = (t) => { note(t, 3200); S.speak(t); };
+  const say = (t) => { note(t, 3200); S.speak(t); W.moment('guide', 'point'); };
   (async () => {
     if (R.n === 1) {
       say(R.S.line); await wait(2600);
@@ -130,6 +130,7 @@ function frame() {
 }
 function onNear() {
   const it = R.it;
+  W.thinking = !!near && near.type === 'spot';
   if (!near) { actBtn(''); return; }
   if (near.type === 'spot') {
     W.readSpot(R.a, near.i, true); const s = it.spots[near.i];
@@ -164,8 +165,8 @@ function answer(v, show, undo, what) {
   S.item(); if (R.again) S.paid = true;   /* a step he missed before does not pay twice */
   R.asked += R.again ? 0 : 1; R.log.push({ t: performance.now(), ok: v.ok, step: R.step, again: !!R.again });
   show();
-  if (v.ok) { if (!R.again) R.first++; S.right($('#act'), { what }); K.sound(SOUND.right, 0.6); K.music.level(S.streak); R.again = false; R.tries = 0; return; }
-  R.misses++; R.tries++; R.again = true; S.wrong($('#act'));
+  if (v.ok) { W.moment('hero', 'cheer'); W.moment('guide', 'clap'); if (!R.again) R.first++; S.right($('#act'), { what }); K.sound(SOUND.right, 0.6); K.music.level(S.streak); R.again = false; R.tries = 0; return; }
+  R.misses++; R.tries++; R.again = true; W.moment('hero', 'oops'); S.wrong($('#act'));
   K.miss({ host: ui, line: v.why || 'Read it again. Does it help?', howTo: howTo, onGo: () => { undo(); hint(); }, at: 'top' });
 }
 function howTo(h) { const steps = { 1: ['Read the mystery: what is missing?', 'Walk to each thing. Read its line.', 'A clue helps find it. The others do not.', 'Follow the clue to the door.'],
@@ -183,7 +184,7 @@ function solved() {
   W.solved(a); K.sound(SOUND.key, 0.6);
   if (it.found) { note(it.found, 3400); S.speak(it.found); } else { const q = QUIP[R.n]; const l = q[(P.solved + a) % q.length]; note(l, 2600); }
   R.tries = 0; R.again = false;
-  /* then he and Reb Chaim walk on along the quay to the next stretch, its lanterns lighting as they come (he can take over the keys) */
+  /* then he and Reb Ezra walk on along the quay to the next stretch, its lanterns lighting as they come (he can take over the keys) */
   setTimeout(() => { if (!R || R.a !== a) return; if (a + 1 >= R.items.length) return endStage();
     W.limit((a + 1) * 28 + (R.n === 3 ? 6 : 12)); W.walkTo((a + 1) * 28 - (R.n === 3 ? 4 : 9), R.n === 3 ? 0 : 1.5);
     const t0 = performance.now(), go = () => { if (!R || R.a !== a) return; if (W.arrived() || performance.now() - t0 > 6000) { R.busy = false; startCase(a + 1); } else setTimeout(go, 120); }; go();
