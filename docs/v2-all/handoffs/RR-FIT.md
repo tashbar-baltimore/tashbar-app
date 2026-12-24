@@ -64,3 +64,14 @@ Their rows stay in needs-fix.json until that reviewer clears them.
   - the story under the picture is readable, and the longest plays scroll inside their box;
   - the proof notes on the picture are fitting and never show in the check;
   - phones are unchanged except for the notes.
+
+## Update 2026-12-24 ~04:40 UTC: aligned with the board (v2-all 66e0a5bdd)
+
+- **This is row CORE29-FIX-RR8**, which names this session as owner. The **reviewer the board names** (CORE29-LOOK-AFTER) is **session_01DTZeS6fHAK3NWaT6FKnWgp**. I do not clear anything myself.
+- **New candidate: ef7531ab3.** The fix commits are now b0269a0bb, 852251c69, e1b2dbd7e and ef7531ab3.
+- **Added (the RR8 row asked for it):** t0026's answer-giving hints. "Find where he is." (answer: "Where he is") and the pick hint that listed the three choices now read "Read the first words of the story. What can he see from there?".
+  - Changed in the source `review-room/lessons/T-0026.json`, then regenerated with `rr2stage.js T-0026 T-0033 T-0040 T-0047` (t0033, t0040 and t0047 carry the same story). Regenerating an unchanged source gives identical files, so nothing else moved.
+  - hint-answer: 0 Review Room rows. mistakes: 0 on the 4. Robot 8 plays to Done, FAILS 0.
+- **r4-7 is COORD's** (row CORE29-FIX-R47, claimed 01:59 UTC: take the capital items out, plus a scene that grows). My r4-7.js change (naming the strand in the "I can" line) is **withdrawn**: r4-7.js equals v2-all again.
+  - **Offered to COORD for R47:** the rd-unit card line-break fix, the `wordOf`/`wordItem` change in `v2/app/reading/rd-unit.js` in commit b0269a0bb (3 lines). It fixes "KaganCalled: ... ZhetelDied:" in the tap view.
+- **Affected pages: still 77** (the 51 Review Room pages plus the 26 rd-unit pages, listed above). The lesson files changed are t0026, t0033, t0040 and t0047.
