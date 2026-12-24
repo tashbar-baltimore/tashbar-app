@@ -5,7 +5,7 @@
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box',
  places: [ { x: 50, y: 5, w: 13.5, h: 12, top: true }, { x: 63.5, y: 5, w: 13.5, h: 12, top: true }, { x: 77, y: 5, w: 13.5, h: 12, top: true }, { x: 90.5, y: 5, w: 13.5, h: 12, top: true } ],
- at: { x: 50, y: 84, w: 92 },
+ at: { x: 66, y: 84, w: 16 },
  grows: { pieces: ['/pics/ws6-cut-poster.webp'], size: 6, n: 12, path: [[6,93],[60,93],0] } },
 cast: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp' } ],
 build: true,
