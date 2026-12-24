@@ -20,3 +20,5 @@ Reuse (no order): `game-e3-station` (stations), `game-e3-signalman` (the bridge-
 library models `game-pine-2`, `game-house-2`, `game-rock-2`, `game-lantern-2`, `game-shul-2`, textures `game-tex-*`.
 Until these arrive the game uses signs and code-built shapes; nothing waits on them.
 Sent: 2026-12-24 by email to the image account (subject "Picture order GAME-RX-1: Runaway Express destinations (5 pictures)"); references named by library path (attachments not possible from the session).
+
+Art desk receipt (2026-12-24 01:32 ET): verified the original school email and matched all five exact files to this order; none are in the Art Inbox yet. All five are OPEN, queued for normal image capacity to return. Existing authorized GAME-E3 reference art remains available; continue mechanics and playtesting with existing assets until replacement art can be delivered. No duplicate submissions; this receipt is not delivery.
