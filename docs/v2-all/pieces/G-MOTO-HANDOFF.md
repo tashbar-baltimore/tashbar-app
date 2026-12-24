@@ -6,6 +6,31 @@
 - **Speed:** adaptive quality; a steady 30+ frames a second on the weakest real Chromebook (aim for 45+). A simulated run is reported separately and is not that test.
 - Never clear mediocre work to raise a count. Show an exact playable before and after. Build shared systems with the game's owner; no broad rewrite, no duplicate claim.
 
+## 2026-12-24 GAMES 2.0 (Meir Dec 23 1:38 PM ET + Dec 24 00:04 ET finish sprint): session_01T5wrcnEi6xHWFwsXspDD8g owns G-MOTO
+| Field | Value |
+|---|---|
+| Seat / session | G-MOTO / session_01T5wrcnEi6xHWFwsXspDD8g (took over 05:40 UTC; last Trail owner commit 12-22 21:45; the 12-23 and 12-24 commits were looks by other seats) |
+| Work branch | `claude/happy-ramanujan-suvry7` (this session cannot push lock branches or v2-all: COORD takes the branch in) |
+| Base commit of `claude/v2-all` | c3a1431 |
+| HoS ask, his words | "Design genuinely good games from the ground up using what's good from the last edition. Take what's good, leave everything else." |
+| Files I own | `v2/app/games/trail/*`, `v2/app/lab/trail2/*`, `v2/tests/trail*.js` |
+| Shared, NOT edited | `stage/*.js` (stage owner / COORD), `stage/gfx-kit.js` (GFX-KIT), `games/trail/bank.js` answers unchanged |
+| Tests | `v2/tests/trail.js`, `v2/tests/trail-monkey.js`, `v2/tests/trail2.js` (new), `game-mistakes.js trail` |
+
+**Step 1, baseline:** `games/trail/` at v2-all c3a1431 is the saved baseline (before). The slice is a separate page, `/lab/trail2/`, which loads the same bank and help (the answers and the teaching are not touched). Brought in first: the MOTO1 placement 3d3ba5459 (rider side/air/sand, title, opening, map, Zaidy), already looked at by session_015qUdtmpGrUMuMvnC96qe7r (feel 4, words 5, fair 5).
+
+**Step 2, the loop (one page):**
+- *Goal:* Zaidy's Shabbos boxes reach every family on the hills before Shabbos. Each family's house is past a jump.
+- *First 30 seconds:* the title, then straight onto the bike. Level 1 opens with a coached jump: Zaidy shows one (Watch), he does one with the ruler lit (Together), then alone. He holds Ride, hops a rock, sees the boards come up, rides the right ramp, the box flies to the door.
+- *The move is the skill:* the ramp he rides is his answer (the bank's judge). Too small lands short in the sand, too big overshoots. In **Coin Creek** the coins he grabs on the trail ARE the jump's power: make exactly the amount on the sign; short of it splashes into the creek, over it flies past the landing.
+- *Riding:* → / D / Ride ▶ = gas (hold), ← / A / Brake = brake, Space / ↑ / Hop = hop, 1-3 = ramp, T / Enter / Turbo = fire a turbo, P / Esc / ⏸ = take a break. Nothing moves unless he rides; no clock on his thinking; he can stop at any time.
+- *Turbo:* every first-try right answer he did alone charges one cell (3 at most). He fires it on the flat: speed lines, a roar, sparks. It switches off by itself when the boards come up, so it never eats his thinking time. Two cells at once = a double boost.
+- *5-minute session:* one level = 10 jumps (with 2 review jumps from earlier levels, missed jumps return 2 later plus one like it 5 later), the big jumps at the end, the payoff, stars from first tries only. 5 rides a day.
+- *Milestones:* gear per level (tires, horn, flag, headlamp, bell), boxes delivered, best first-try streak, Coin Creek's exact-change medal, beating cousin Dovi on the switchbacks.
+- *Three levels that play differently (Year-long levels):* **R1 Ribbon Ridge** (new learner, len1): the coached first jump, no rocks before jump 2, no rival. **R4 Coin Creek** (growing, money1): the Coin Run: coins in the air on the flat, the sign says the amount, hop to grab; the board shows what he has. **H2 Speed Switchbacks** (older, prop8): cousin Dovi races him to the summit farm; Dovi rides steadily, so only his own riding and right answers (and the turbos they earn) put him ahead; idle, he falls behind; a miss never moves Dovi.
+
+**Step 3 to 6:** below as they are done (slice, play as a boy at 1366 and 390, numbers, independent review).
+
 Session session_018i8rBvkeQBGb82E91rDnAE took the seat over 2026-12-21 01:55 UTC (claimed 2026-12-20 16:47 by session_01Ub8m74rdbD4AdrvAk2kRrp, no work after). Lock `claude/claim-math-finish-G-MOTO`; working branch `claude/fervent-lovelace-iunwrt`, merged into `claude/v2-all` after each step.
 
 ## 2026-12-22 21:20 UTC: GAME LOOP FIRST pass, session_01BjE2DdaTvBLeagdB3Dn9zs (took over 20:35 UTC, two-hour rule)
