@@ -134,7 +134,9 @@ RDR(Object.assign({ code: 'RDG.RR0047.L05', game: { game: 'word-tower', skill: '
      "proof": [
       "He did not move until the bugle woke him."
      ],
-     "hint": "Does a log on the ground ever move? Now read what Chaim did all night."
+     "hint": "Does a log on the ground ever move? Now read what Chaim did all night.",
+     "pic": "/pics/wooden-bunk-beds-dorm-room.webp",
+     "alt": "A room with wooden bunk beds, made up neatly"
     },
     "proofAll": true
    }
@@ -207,7 +209,9 @@ RDR(Object.assign({ code: 'RDG.RR0047.L05', game: { game: 'word-tower', skill: '
      "proof": [
       "All night the wind blew hard off the lake."
      ],
-     "hint": "A rocking chair creaks when something pushes it. Read what was pushing on the cabin."
+     "hint": "A rocking chair creaks when something pushes it. Read what was pushing on the cabin.",
+     "pic": "/pics/lake-cabins-and-dock.webp",
+     "alt": "Small wooden cabins among the trees beside a lake, with a long dock"
     }
    }
   },
@@ -734,7 +738,7 @@ RDR(Object.assign({ code: 'RDG.RR0047.L05', game: { game: 'word-tower', skill: '
      "proof": [
       "From the back row of the hall"
      ],
-     "hint": "Is it about where he is, what he was told, or how he feels? Find where he is."
+     "hint": "Read the first words of the story. What can he see from there?"
     }
    }
   }

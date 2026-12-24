@@ -752,7 +752,9 @@ RDR(Object.assign({ code: 'RDG.RR0005.L07', game: { game: 'word-tower', skill: '
      "proof": [
       "Bentzy jumped and covered his ears."
      ],
-     "hint": "Who shrieks? Someone loud and upset. Read what Bentzy did."
+     "hint": "Who shrieks? Someone loud and upset. Read what Bentzy did.",
+     "pic": "/pics/kettle-with-steam.webp",
+     "alt": "A copper kettle on the stove with white steam coming out of its spout"
     }
    }
   },

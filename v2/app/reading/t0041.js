@@ -698,7 +698,9 @@ RDR(Object.assign({ code: 'RDG.RR0041.L06', game: { game: 'word-tower', skill: '
      "proof": [
       "Everybody knows our bus driver, Mr. Fine, is the grumpiest man in Baltimore."
      ],
-     "hint": "Split facts from judging words. Find how the narrator judges Mr. Fine."
+     "hint": "Split facts from judging words. Find how the narrator judges Mr. Fine.",
+     "pic": "/pics/row-of-yellow-buses.webp",
+     "alt": "A long row of yellow buses parked under trees"
     }
    }
   },
