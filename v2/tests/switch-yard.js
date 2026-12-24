@@ -153,7 +153,10 @@ module.exports = async function (browser) {
     await ctx.close();
   } catch (e) { out.fails.push('Switch Yard 1366: ' + String(e).slice(0, 200)); }
   const run390 = L390.filter(has);
-  for (let q = 0; q < run390.length; q += 4) await Promise.all(run390.slice(q, q + 4).map(async lv => {   /* four lines at a time: each car is now pulled on its own lever, so one by one takes too long */
+  /* lines at a time: 4 when one machine plays all 48; ONE in a shard's share (SWONLY), because run 51662898584 showed 4 heavy 3D pages at once on a
+     GitHub machine time out everywhere, even page.goto (SWPAR=n sets it) */
+  const PAR = Math.max(1, Number(process.env.SWPAR) || (share !== undefined ? 1 : 4));
+  for (let q = 0; q < run390.length; q += PAR) await Promise.all(run390.slice(q, q + PAR).map(async lv => {
     try {
       const { ctx, f, errs } = await open(390, 844, 'http://v2.test/games/switch-yard/index.html?lv=' + lv);
       await f.waitForSelector('.sw-intro #go'); await f.click('.sw-intro #go');
