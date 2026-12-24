@@ -405,9 +405,9 @@
   }
   /* G-CABLE (rev4 item 8, progress he keeps): every stop he finishes sends a postcard of its own place (the stop's painting). The end card
      shows the trip's postcards (a new one flips in), and the map keeps them all: "Postcards: 4 of 9". */
-  /* GAME-MEAS-2 (Dot's keepsakes, placed 2026-12-23): each stop also gives a keepsake of its own, pinned on its postcard (one 9-cell sheet) */
+  /* GAME-MEAS-2 (Dot's keepsakes, placed 2026-12-23): each stop also gives a keepsake of its own, pinned on its postcard (one 3x3 sheet, repacked 2026-12-24 for the 1100 px art limit) */
   var KEEP = ['a pine cone', 'a treehouse key', 'a lake stone', 'an apple', 'a fair flag', 'a sea shell', 'a coil of rope', 'a brass bell', 'a little cable car'];
-  function keep(l) { var i = B.levels.indexOf(l); return i < 0 || i > 8 ? '' : '<b class="cc-ks" role="img" aria-label="' + KEEP[i] + '" style="background-position:' + (i * 12.5) + '% 0"></b>'; }
+  function keep(l) { var i = B.levels.indexOf(l); return i < 0 || i > 8 ? '' : '<b class="cc-ks" role="img" aria-label="' + KEEP[i] + '" style="background-position:' + (i % 3) * 50 + '% ' + Math.floor(i / 3) * 50 + '%"></b>'; }
   function card(l, cls) { var p = P[l.place]; return '<figure class="cc-pc ' + (cls || '') + '"><i style="background-image:url(' + p[0] + ');background-position:' + p[2] + '"></i>' + keep(l) + '<figcaption>' + esc(l.name) + '</figcaption></figure>'; }
   function cardsHtml(path, fresh) {
     return '<div class="cc-pcs" aria-label="Postcards from this trip">' + path.map(function (l, i) { var nw = fresh.indexOf(l.id) >= 0;

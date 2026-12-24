@@ -307,7 +307,7 @@ body.st{background:#1d2a3d;overflow:hidden}
 .cc-bal b{position:absolute;top:66%;transform:translate(-50%,-50%);background:#fffbe9;color:#3a2510;border:2px solid #c9a14a;border-radius:8px;padding:2px 6px;font-size:15px;white-space:nowrap;transition:top .6s}
 .cc-bal .pl{left:21%}.cc-bal .pr{left:79%}
 .cc-bal.tip-l{transform:rotate(-7deg)}.cc-bal.tip-r{transform:rotate(7deg)}
-.cc-ks{position:absolute;left:-12px;bottom:14px;width:44px;height:44px;background:url(/pics/cc-keepsakes.webp) 0 0/900% 100% no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.cc-ks{position:absolute;left:-12px;bottom:14px;width:44px;height:44px;background:url(/pics/cc-keepsakes.webp) 0 0/300% 300% no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
 .cc-pc.mini .cc-ks{left:auto;right:-8px;bottom:-8px;width:22px;height:22px}
 @media (max-width:700px){.cc-jug>img{width:26px;height:26px}.cc-proof .cc-qts{grid-template-columns:repeat(2,10px)}.cc-qts img{width:10px;height:10px}.cc-bal{width:min(220px,70%)}.cc-bal b{font-size:13px}.cc-ks{width:34px;height:34px}.cc-pc.mini .cc-ks{width:16px;height:16px}}
 .gk-still .cc-bal{transition:none}
