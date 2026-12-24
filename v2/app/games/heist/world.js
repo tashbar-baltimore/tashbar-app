@@ -216,7 +216,7 @@ export async function createHarbour(canvas, box) {
   /* ---------- the frame loop ---------- */
   let last = 0, t = 0, flash = 0, sweep = 0, lit = false;
   const W = {
-    THREE, camera, scene, renderer, Q, M, labels, fx, P, side: 3.2, areas: () => areas, kind: () => kind, paused: false, frozen: false, calm: GFX.calm(), lampBoost: 1, thinking: false, sparkle: 3.2,
+    THREE, camera, scene, renderer, Q, M, labels, fx, P, side: 3.2, areas: () => areas, waves: () => waves, kind: () => kind, paused: false, frozen: false, calm: GFX.calm(), lampBoost: 1, thinking: false, sparkle: 3.2,
     setMood, onFrame: null, onWave: null,
     build(stageN, items) { clearStage(); waves = []; tower = null; rain = null; if (stageN === 3) buildPier(items); else buildQuay(items, stageN);
       P.x = -8; P.z = stageN === 3 ? 0 : 1.5; P.face = 0; P.target = null; G.x = -10; G.z = stageN === 3 ? -0.8 : 4; cam.shot = null; setMood(stageN === 1 ? 'dusk' : stageN === 2 || stageN === 4 ? 'fog' : 'storm'); place(); aim(0, true); },

@@ -38,7 +38,7 @@ Proposal for COORD (not done, shared file): point `reading/r3-9`, `r3-3`, `r3-4`
 - Looked at 1366 (title, stage 1 model, a wrong door miss, the found note, stage 2 model and proof, stage 3 reading card and pier walk).
 
 ## Next step
-1. DONE: cold review rev1 (docs/v2-all/reviews/heist-rev1.md) MUST-FIX 1-4 fixed (pad hidden over cards, no trail in his own cases, labels pushed out from under the card, umbrella case airtight) + SHOULD: 'You think: X' on the reason step, HUD slot count, tap words on touch, finale shows the lit tower, 6 content lines. Still open SHOULD: waves cost nothing; shops look alike (needs art). Next: a second cold review (rev2).
+1. DONE: cold review rev1 (docs/v2-all/reviews/heist-rev1.md) MUST-FIX 1-4 fixed (pad hidden over cards, no trail in his own cases, labels pushed out from under the card, umbrella case airtight) + SHOULD: 'You think: X' on the reason step, HUD slot count, tap words on touch, finale shows the lit tower, 6 content lines. Waves now send him back to the start of the wet stretch (not in Calm, not on the auto walk-on). Still open SHOULD: shops look alike (needs art). Next: a second cold review (rev2).
 2. Phone look (390x844) of all four stages after the fixes.
 3. Bring `v2/app/games/heist/` + `v2/tests/heist.js` into claude/v2-all (new files only); ask COORD for the private look.
 4. Next year-long level: Market 2 (RDG.L04.02, a witness's motive) as stage 5, same engine.

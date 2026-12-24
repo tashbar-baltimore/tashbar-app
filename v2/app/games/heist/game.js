@@ -356,7 +356,9 @@ function title() {
   W = await createHarbour($('#world'), $('#stagebox'));
   W.onFrame = frame;
 setInterval(() => { const el = $('#pad'); if (el) el.style.visibility = (W && W.paused) || (R && (R.open || R.done)) || $('.gk-miss') ? 'hidden' : ''; }, 150);
-  W.onWave = () => { if (!R || R.open) return; R.waves++; K.sound(SOUND.wave, 0.6); if (W.calm) { note('Splash! Just spray this time.', 1600); return; } W.P.push = 1.1; W.shake(0.4); note(['Brr! Wet socks! Wait, then go.', 'Whoosh! Wait for the wave to pass.', 'Splash! Watch the spray, then dash.'][R.waves % 3], 2200); };
+  W.onWave = (w) => { if (!R || R.open) return; R.waves++; K.sound(SOUND.wave, 0.6); if (W.calm || R.busy) { note('Splash! Just spray this time.', 1600); return; }
+  /* a wave sends him back to the start of the wet stretch: wait for the spray to fall, then dash */
+  W.input(0, 0); W.put(w.x0 - 1.2, 0); W.P.push = 1.1; W.shake(0.4); note(['Splash! Back you go. Wait, then dash.', 'Whoosh! Wait for the wave to pass.', 'Watch the spray. When it falls, run!'][R.waves % 3], 2400); };
   $('#stagebox').addEventListener('pointerdown', tapWorld);
   window.__heist = { B, W: () => W, state: () => ({ R, near, P, paused: W.paused, step: R && R.step, a: R && R.a, it: R && R.it, open: R && !!R.open, busy: R && R.busy }), act, pick, start: startStage, title, pause, resume, goTo };
   const st = +(Q.get('st') || 0);
