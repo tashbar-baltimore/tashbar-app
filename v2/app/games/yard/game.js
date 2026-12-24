@@ -23,6 +23,10 @@ const BOSS = {
   c1: { n: RACE, pass: RACE_PASS, name: 'The Gate Raising', tag: 'The big day', go: 'Raise the gate!', open: ['The Gate Raising! Orders from every site.', 'Get ' + RACE_PASS + ' of ' + RACE + ' right to raise the gate.'], win: 'The gate is raised!', winSay: 'The gate is raised! The family is home for Pesach.', lose: 'Almost raised!' },
   c2: { n: 10, pass: 9, name: 'The Great Cornerstone', tag: 'The quarry’s big day', go: 'Cut the cornerstone!', open: ['The great cornerstone! The city gate needs the biggest stone in the land.', 'Get 9 of 10 before dark.'], win: 'The cornerstone is set!', winSay: 'The great cornerstone is set in the gate!', lose: 'Dark came too soon!' } };
 const Y_CH = { c00: 'The Tiny Yard', c0: 'The Little Yard', c2: 'The Quarry' };
+/* K OR OLDER (Meir 00:44: "distinguish K/older remedial mode"): an older boy who needs a Level K skill gets the same math, pieces and wall,
+   but not the little-children story: ?older=1, a Grade 1-8 lesson that opened the game, or a boy who already passed a Grade 2 or higher level */
+const OLDER_Q = (() => { if (/[?&]older=1(&|$)/.test(location.search)) return true; try { return window.parent !== window && /\/g[1-8]-/.test(parent.location.pathname); } catch (e) { return false; } })();
+const olderNow = () => OLDER_Q || B.levels.some(l => (l.ch === 'c1' || l.ch === 'c2') && P.lv[l.id] && P.lv[l.id].pass);
 const bossOf = race => race === true ? 'c1' : race;   /* start(null, true) is still The Gate Raising */
 const SITES = { A1: 'the tool shed', A2: 'the mule stable', A3: 'the water trough', A4: 'the yard fence', A5: 'the gatekeeper’s hut', A6: 'the woodshed', A7: 'the scale house', A8: 'the rope store', AW: 'the book shelf', A9: 'the tool rack', B1: 'the first house', B2: 'the second house', B3: 'the third house', B4: 'the fourth house', E1: 'the well', E2: 'the well house roof', E3: 'the bakery oven',
   C1: 'the market hall', C2: 'the market roof', J1: 'the street of houses', J2: 'the scaffold tower', J3: 'the stonecutter’s bench', J4: 'the new Beis Midrash', D1: 'the market stalls', D2: 'the cobbler’s shop', D3: 'the school house', D4: 'the water tower', Q1: 'the quarry face', Q2: 'the stone scales', Q3: 'the quarry ramp',
@@ -34,7 +38,8 @@ const SITES = { A1: 'the tool shed', A2: 'the mule stable', A3: 'the water troug
   M1: 'the number gate', M2: 'the tall tower', M3: 'the counting house', M4: 'the round yard', M5: 'the adding mill', M6: 'the taking-away mill', M7: 'the lookout',
   N1: 'the two-row wall', Z1: 'the riddle stone', G1: 'the meeting hall', U1: 'the cube store', U2: 'the map wall', U3: 'the measuring post', U4: 'the screw bins' };
 /* a level added later without a site still gets one (never 'undefined') */
-const siteOf = id => SITES[id] || 'the new site';
+const OLD_SITES = { K8: 'the gravel pile', K1: 'the tool chest', K2: 'the supply shelf', K3: 'the cart shed', K6: 'the work bench', K7: 'the yard bench', K4: 'the lookout post' };   /* an older boy's Level K sites: yard work, not toys */
+const siteOf = id => (OLD_SITES[id] && olderNow() ? OLD_SITES[id] : SITES[id]) || 'the new site';
 /* THREE MISSIONS (Meir 00:44): Level K counts and brings blocks for a wall; tens and ones (A, B, E) build a tower; adding, taking away and trading build a bridge */
 const missionOf = id => { const L = id && B.level(id); if (!L) return 'wall'; return L.ch === 'c00' ? 'wall' : (L.ch === 'c0' || /^[BE]\d/.test(id)) ? 'tower' : 'bridge'; };
 const MISSION = { wall: { a: 'a wall around', stones: 'Wall stones', done: 'The wall is finished!' }, tower: { a: 'a tower by', stones: 'Tower stones', done: 'The tower is finished! Up goes the roof.' }, bridge: { a: 'a bridge to', stones: 'Bridge stones', done: 'The bridge is finished! Wagons can cross.' } };
@@ -214,7 +219,7 @@ const CH_STORY = {
   c2: [{ bg: '/pics/game-e5-quarry.webp', alt: 'A stone quarry in the hills, big blocks ready, the golden city far away', line: 'The great gate needs the biggest stones in the land.', who: [{ pic: '/pics/game-e5-reb-avraham.webp', alt: 'Reb Avraham, the master builder', side: 'left', flip: true }] },
     { bg: '/pics/game-e5-quarry.webp', focus: { x: 40, y: 65, zoom: 1.6 }, alt: 'Big square blocks of stone in the quarry', line: 'In the quarry a cube is a thousand blocks. Cut every load just right!', who: [{ pic: '/pics/game-e5-workers.webp', alt: 'Two stone workers ready to cut stone', side: 'right', h: 58 }] }] };
 function start(id, race) {
-  { const ch = !race && id && B.level(id) && B.level(id).ch; if (ch && CH_STORY[ch] && !(P.chSeen || {})[ch] && window.GKIT && !FROM) { (P.chSeen = P.chSeen || {})[ch] = true; save(); ui.innerHTML = ''; S.speak(''); GKIT.opening({ title: Y_CH[ch] || 'The Builders’ Yard', onDone: () => start(id), scenes: CH_STORY[ch] }); return; } }
+  { const ch = !race && id && B.level(id) && B.level(id).ch; if (ch && CH_STORY[ch] && !(P.chSeen || {})[ch] && window.GKIT && !FROM && !(ch === 'c00' && olderNow())) { (P.chSeen = P.chSeen || {})[ch] = true; save(); ui.innerHTML = ''; S.speak(''); GKIT.opening({ title: Y_CH[ch] || 'The Builders’ Yard', onDone: () => start(id), scenes: CH_STORY[ch] }); return; } }
   MUSIC.play(race ? 'game-music-boss' : 'game-music-city'); if (W) { W.day(race ? 'B' : id.charAt(0)); W.big(id === 'K5' ? 1.5 : /^K/.test(id) ? 2.4 : 0); W.quarry(QUARRY(id));   /* Level K: big pieces he can count; up to 9 beams stack lower */ W.dusk(race ? 0.35 : 0); W.glint(false); }
   race = race ? bossOf(race) : false; const BS = race && BOSS[race];
   if (W) { if (race && FK[race]) W.finaleStep(FK[race], 0); else W.finaleClear(); }
