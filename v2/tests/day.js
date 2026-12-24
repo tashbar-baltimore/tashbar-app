@@ -3,7 +3,7 @@
    Each day: the day page shows two steps, Learn and Play, and one gold Start; Start opens the lesson (?day=); a passed check marks Learn
    and its gold button goes on to the game at the same skill (or "Coming soon"); the game ends after one round (the round is made short
    here) and hands back; the lesson's end shows "Day done" back to the day page, which says Day done and names tomorrow's lesson.
-   Day 1 in Math first misses the check twice: the second set comes, then Finish, never the game, and Learn stays to do.
+   Day 1 in Math first misses every check set: the second set, then it is taught again and a third set, then Finish; never the game, and Learn stays to do.
    The next day is made by moving the saved dates back one day. Pictures: DAYSHOTS=<dir>. Run alone: node v2/tests/day.js. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..');
@@ -22,7 +22,7 @@ module.exports = async function (browser) {
       if (u.host === 'v2.test') { let f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
         if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.fulfill({ status: 404, body: '' }); }
       return r.abort(); });
-    const pg = await ctx.newPage(), errs = []; pg.on('pageerror', e => errs.push(e.message));
+    const pg = await ctx.newPage(), errs = []; pg.on('pageerror', e => errs.push(e.message)); pg.setDefaultTimeout(30000);   /* no wait without a limit */
     for (const [s, l] of PLAN) {
       const tag = `Day ${s} L${l} ${w}`, dayUrl = `http://v2.test/day/?s=${s}&l=${l}`;
       for (let day = 1; day <= 3; day++) {
@@ -36,14 +36,23 @@ module.exports = async function (browser) {
           await Promise.all([pg.waitForNavigation(), pg.click('#start')]);
           await pg.waitForFunction(() => window.PV && window.HALF && window.HALF_PLAN && document.querySelector('#next'), null, { timeout: 30000 });
           const k = await pg.evaluate(() => location.pathname.replace(/^\//, '').replace(/\.html$/, ''));
-          if (s === 'math' && day === 1) {   /* a missed check: set B, then Finish; never the game; Learn not done */
-            const miss = await pg.evaluate(() => new Promise(res => { PV.ask = (sc, it, k2, cb) => cb(false, it, 'x'); const L = [];
-              PV.check({ id: 'check', sec: 'check', label: 'On your own' }, () => [1, 2, 3, 4, 5, 6].map(n => ({ say: 'q' + n, n: n })), st => res({ L, st }));
-              setTimeout(() => { L.push(document.querySelector('#next').textContent); document.querySelector('#next').click();
-                setTimeout(() => { L.push(document.querySelector('#next').textContent); document.querySelector('#next').click(); }, 200); }, 200); }));
+          if (s === 'math' && day === 1) {   /* a missed check: set B, taught again, set C, then Finish; never the game; Learn not done */
+            /* A missed check (TEACH-PRACTICE-DEEPEN F3, HoS 2026-12-20, engine f3f570921): set A missed -> "Try a new set" (set B); set B missed ->
+               "Learn it again" (teach it again, then set C); set C missed -> "Finish" (his teacher sees it). Never the game; Learn stays to do.
+               The gold button is pressed until the check ends, at most 60 presses and 20 s, so a change in the path FAILS here and never hangs. */
+            const miss = await pg.evaluate(() => new Promise(res => { PV.ask = (sc, it, k2, cb) => cb(false, it, 'x'); const L = []; let fin = null, k = 0;
+              PV.check({ id: 'check', sec: 'check', label: 'On your own' }, () => [1, 2, 3, 4, 5, 6].map(n => ({ say: 'q' + n, n: n })), st => { fin = st; });
+              const t0 = Date.now(), tick = () => { if (fin !== null) return res({ L, done: true, game: !!document.querySelector('.half-game iframe') });
+                if (++k > 60 || Date.now() - t0 > 20000) return res({ L, done: false, game: !!document.querySelector('.half-game iframe') });
+                const n = document.querySelector('#next'); if (n && !n.disabled) { L.push(n.textContent.trim()); n.click(); } setTimeout(tick, 250); };
+              setTimeout(tick, 200); }));
             const x = await pg.evaluate(() => HALF.day.get());
-            if (miss.L.join('|') !== 'Try a new set|Finish' || x.learn) throw new Error('a missed check showed ' + miss.L.join(', ') + (x.learn ? ' and marked Learn done' : ''));
-            out.oks.push(tag + ': a missed check gives the second set, then Finish, not the game; Learn stays to do');
+            const seq = miss.L.join('|');
+            if (!miss.done) throw new Error('a missed check never ended (gold buttons: ' + seq + ')');
+            if (miss.L[0] !== 'Try a new set' || miss.L.indexOf('Learn it again') < 1 || miss.L[miss.L.length - 1] !== 'Finish' || miss.L.indexOf('Finish') !== miss.L.length - 1)
+              throw new Error('a missed check showed ' + seq + ' (wanted: Try a new set, then Learn it again, then Finish)');
+            if (miss.game || x.learn) throw new Error('a missed check ' + (miss.game ? 'opened the game' : 'marked Learn done') + ' (' + seq + ')');
+            out.oks.push(tag + ': a missed check gives the second set, then teaches it again, then a third set, then Finish, never the game; Learn stays to do (' + seq + ')');
             await pg.goto(dayUrl); await pg.waitForFunction(() => window.__day, null, { timeout: 15000 });
             if (await pg.evaluate(() => !document.querySelector('.step.now') || !/Learn/.test(document.querySelector('.step.now .num').textContent))) throw new Error('after a missed check the day does not show Learn next');
             await Promise.all([pg.waitForNavigation(), pg.click('#start')]);

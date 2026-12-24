@@ -1,0 +1,35 @@
+{
+  "game": "River Rapids (G-WATER)",
+  "chapter": "fractions on a number line, W1-W4",
+  "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS (independent; built none of the River)",
+  "date": "2026-12-24",
+  "commit": "ead836392",
+  "how": "Emulated only: local build of the exact SHA (V2_OUT build), headless Chromium with software GL, my own drivers. No hardware, no real data, nothing recorded or published.",
+  "results": {
+    "touch_390_W1": "Full run to the harbour: 25 items, 3:46, stage star in all 3 stages, beat Reb Mendel, 7 crates saved, 3 boosts used, 0 page errors. Wrong answers at items 6 (rope), 10 (crate) and 16 (gorge) each gave the how-to card with a number line and the mistake marked, then a fresh rope. End card: 9 of 12 first try, 1 star of 3, 'Get 10 of 12 right to pass'.",
+    "keys_1366_W4": "Full run, 3:59, wrong at 5, 10, 17, 0 page errors. Pause at rope 4: boat position (Tr 506.38) did not move while paused. 8 of 12 first try, 1 star, stage 1 star withheld (honest). Boost used 2 times.",
+    "idle_1366_W1": "72 s with no input: boat waits at rope 1, 0 asked, $0.00, no credit.",
+    "slow_390_numpad_W2": "12 s think before each answer: no timeout, no false credit; a wrong 9/4 shows 'Count every fourth from 0. 9/4 = 2 1/4.' My driver then stayed on the 'Next rope' bar (driver limit, not the game), so this run covers only 3 ropes.",
+    "teaching": "Every rope needs the skill (find a fraction or a sum of like fractions on the line). The how-to card draws the line, marks his wrong place in red and the right place in green, and says the rule in 3 short lines. Review ropes (tenths) come back in later stages.",
+    "frame_rate": "Not judged. My driver logged only the smoothed render time per frame (about 0.8 ms on software GL, read at the end card), not frames per second, so I have no frame rate for this run. It needs a real Chromebook look."
+  },
+  "scores": {
+    "fun": 4,
+    "pace": 4,
+    "depth": 4,
+    "visual_motion": 4,
+    "honesty": 5,
+    "words": 4
+  },
+  "verdict": "PASSED WITH SHOULDS (no MUST found). Ready for the owner to fix the SHOULDs and go to the next gate; the frame rate needs a hardware look.",
+  "fixes": [
+    "SHOULD 1 (390): the 'Watch me' line at the bottom is drawn under the Pause button, which covers 'Steer to it, then' (t-st2crate).",
+    "SHOULD 2 (390): the stage banner 'Stage 1 star! 3 of 4 right on the first try' runs off the screen edge.",
+    "SHOULD 3: the same answer set came twice within 3 ropes in W4 stage 3 (choices 3/8, 6/8, 7/8, answer 7/8 at ropes 23 and 25). Keep a recent list so a set does not come back within 4 ropes unless it is the retry of a miss.",
+    "SHOULD 4 (words): the end card says 'You beat Reb Mendel!' and then 'The fast water was too hard this time' and 'You stuck with it!' in one card: too many lines for a boy who reads slowly. Keep the stars, the first-try count and one line.",
+    "NICE 1: game.js:197 shows the boost hint 3.2 s after the stage starts and reads R.bank then, so a boy who already used his boosts reads 'You have 0 boosts. On open water, tap the rocket'. Check R.bank > 0 when it fires.",
+    "NICE 2: number signs on the ropes are small at 1366 and a standing man can cover one ('0.5' in k-st3rope)."
+  ],
+  "pictures": "Kept in my scratch folder only (not in the project): t-st1rope, t-st2crate, t-miss, t-why, t-end (390); k-st1rope, k-st2crate, k-st3rope, k-paused, k-miss, k-why, k-end (1366).",
+  "route": "G-WATER owner (session_01JPKZXDSYPw7HZBdZUg2t7c, branch claude/festive-wright-71rmhk-rapids). I do not clear the row."
+}

@@ -1,0 +1,101 @@
+{
+ "game": "Runaway Express (v2/app/games/switch-yard/express)",
+ "chapter": "Grammar lines S1 sentence or fragment (The Yard), AV2 how/when/where (Countryside Freight), E10 plurals that change (Bridge and Tunnel, 2 manifests)",
+ "reviewer": "fresh (built and fixed none of the railway): REV-FLAG-RAIL, session_01RanvkmNQFv2F4bBDimMPvS",
+ "date": "2026-12-24",
+ "commit": "15b9f56d4 on claude/epic-thompson-97y461 (G-SWITCH session_01T4M7Xo9QfW6QFwW3JAYjCo); still the owner's latest at review time",
+ "how": "Built with v2/build.js from a clean worktree of 15b9f56d4; headless Chromium with swiftshader (emulation only: no Chromebook, no phone, no sound heard, no person). My own driver (not v2/tests/switch-yard-express.js): number keys and held Up/Down at 1366; tile taps, Go/Brake pedals and Boost at 390; one wrong per run with a back-up retry; a wrong then a second wrong on the retry at a 3-way switch; key 4 at a 2-way switch and at the manifest; Pause the moment a right crossing locks; a slow thinker waiting 12 s at every switch.",
+ "results": {
+  "full_run_1366_keys": "all 3 stages, 15 switches + 2 manifests, 14 of 15 first try, 5 cars coupled, 6 freight, 3 smooth goat stops, 6:02, 1 page error (key 4, fix 2)",
+  "full_run_390_touch": "all 3 stages, 13 of 15 first try (2 planned misses, both backed up and fixed), 5:00, 0 page errors; second run with slow thinker 6:11, 0 errors",
+  "slow_thinker": "12 s at each of 15 switches: the train stops at the red signal (v 0), nothing is asked or credited while he waits",
+  "retry_one_wrong": "wrong branch: stops at the buffer, kid-words why ('Wrong platform! The clock tower did not order this. Quickly tells how Hop ran. It goes to How.'), wrong button disabled, backs up, takes the right branch, no pay",
+  "second_wrong": "FAILS (fix 1)",
+  "key4": "2-way switch: ignored, no error. Manifest: page error (fix 2)",
+  "pause_after_right": "FAILS (fix 3)",
+  "fresh_facts": "bank 20 / 20 / 16 sentences per line; about 5-6 used per stage, a missed car comes back later in the stage",
+  "rank": "No rival or rank in this game: progress is cars, freight, manifests, goats and per-stage stars",
+  "frame_rate": "swiftshader only: 1366 13 fps, 390 30-31 fps"
+ },
+ "scores": {
+  "right_answers": {
+   "score": 5
+  },
+  "keyboard": {
+   "score": 3,
+   "why": "1-3, Up/Down, T, P work; key 4 crashes the manifest (fix 2)."
+  },
+  "touch_390": {
+   "score": 4,
+   "why": "Big buttons and pedals; the wrong-answer card covers the top half of the scene."
+  },
+  "misses_and_retry": {
+   "score": 1,
+   "why": "A second wrong on the retry is praised and credited (fix 1)."
+  },
+  "pause": {
+   "score": 3,
+   "why": "Exact for the train; a car still couples while paused (fix 3)."
+  },
+  "slow_thinker": {
+   "score": 5
+  },
+  "skill_in_the_action": {
+   "score": 5,
+   "why": "The answer is the switch; the train really takes that branch; manifests make him find the wrong line."
+  },
+  "words": {
+   "score": 4,
+   "why": "Plain; quips fit the place."
+  },
+  "look": {
+   "score": 4,
+   "why": "Painted valleys, mountains, a real green engine and growing train; signs in the world are small, the buttons carry the words."
+  },
+  "feel": {
+   "score": 4,
+   "why": "A real journey, 3-4 decisions a minute, cars and crates you see; no rival, so pace comes only from the switches and goats."
+  }
+ },
+ "verdict": "NOT PASSED: 3 MUST fixes, all three of Dot's 05:00 ET source findings reproduce in play. Everything else holds across both sizes: all three stages, back-up retry, slow thinker with no idle credit, brake and goats, stars from unaided accuracy, all answers right.",
+ "fixes": [
+  {
+   "n": 1,
+   "level": "MUST",
+   "where": "backUp(k) / reverse end -> pendingRight (express.js 377-389, 468-472)",
+   "what": "390, 3-way switch (Countryside 'Hop ran quickly.', right How): wrong When, then on the retry wrong Where. The train backs up and runs to the Harbor sheds, says 'That's it, you figured it out!' and 'Right platform!', and 'fixed after a miss' goes 0 -> 1 (t2-second-wrong.png). Re-judge the retry: a wrong retry stops at that buffer with its why, and he backs up again; credit only the right branch."
+  },
+  {
+   "n": 2,
+   "level": "MUST",
+   "where": "keydown 1-4 -> pickRow(3) (express.js 420+, 565+)",
+   "what": "1366, key 4 at the bridge-keeper's manifest (3 rows): page error \"Cannot read properties of undefined (reading 'bad')\", and m.tries++ already ran, so his real first pick no longer counts as first try (Bridge and Tunnel asked 5, not 6). Ignore keys past the last row (and past the last lever) before anything counts."
+  },
+  {
+   "n": 3,
+   "level": "MUST",
+   "where": "setTimeout(() => arrive(j), 900) in cross()",
+   "what": "1366, P pressed the moment a right crossing locked: paused, train position unchanged (862.9), but the car count went 6 -> 7 during the pause (k-pausedafter.png). Run arrive() from the game clock (or on resume), so nothing happens while paused."
+  },
+  {
+   "n": 4,
+   "level": "SHOULD",
+   "where": "end card 'with help: N fixed after a miss'",
+   "what": "390: 2 misses -> 'with help: 4 fixed after a miss' (the back-up retry and the comeback car each count). Count each missed car once."
+  },
+  {
+   "n": 5,
+   "level": "SHOULD",
+   "where": "phone card",
+   "what": "After a wrong answer on 390 the card plus the why fills the top half and covers the branches he must look at; shrink or collapse the why once he starts backing up."
+  },
+  {
+   "n": 6,
+   "level": "NICE",
+   "where": "world signs",
+   "what": "Branch signs in the world are about 10 px text at both sizes; the buttons carry the words, so this is only for feel."
+  }
+ ],
+ "pictures": "Kept outside the project: /tmp/claude-0/s/969531421502/scratchpad/rail/sh/ (k-title, k-junc-st0, k-junc-st1, k-manifest, t-junc-st2, t-retry, t2-second-wrong, k-pausedafter, k-end, t-end).",
+ "route": "Fixes to G-SWITCH (session_01T4M7Xo9QfW6QFwW3JAYjCo) on the MONDAY board. Nothing cleared; after the fixes another cold play (any seat but the builder) confirms."
+}
