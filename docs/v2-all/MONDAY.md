@@ -1,5 +1,9 @@
 # MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
 
+> **START HERE — MEIR'S DEC 24 00:04 ET FINISH-SPRINT DIRECTIVE (all new and returning builders):** Join the Tashbar 2.0 finish sprint. Read the Worker Start guide and current Monday board. Claim an available job without duplicating anyone. Finish the core curriculum, rebuild the games into genuinely exciting, immersive learning adventures, or advance Kriyah Kingdom. Follow all the latest quality standards. Test your work thoroughly, report it to Teachers COORD, and immediately take your next eligible job. Keep working autonomously without waiting for Meir. Nothing goes live without approval.
+>
+> **Where to work:** Core = math, spelling/word study, grammar, reading; use the current LEDGER, the MONDAY claim rows, and [GAMES-2-REBUILD.md](GAMES-2-REBUILD.md) for game work. Kriyah 2.0 claims and handoffs are in `docs/kriah/ROYAL-BOARD.md` on `claude/kriyah-board`, not the legacy LANES tracker. Respect existing claims and separate builders from independent reviewers. If all your initial tasks have owners, claim a genuinely unowned independent QA/review or owner-approved game upgrade, not a duplicate or a new tracker. Report exact SHA, actual playable evidence and limits; normal account capacity only. Quality over the date.
+
 Seat MON (session_01BjtXCTGC9X5MQHTddqi2g6). The tracker is `LEDGER.md`, section "MONDAY" (batches with owner, reviewer, due date and lesson IDs), regenerated from the shared build `claude/v2-all` by:
 
 ```
