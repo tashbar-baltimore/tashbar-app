@@ -62,4 +62,18 @@ Not changed (left for G-SWITCH):
 | End card: On your own 12 of 13, With help 1 of 2 | ok | ok |
 | Page errors | 0 | 0 |
 
-The kit test `v2/tests/switch-yard.js` and the phone end-card fit are in section 4 below.
+The kit test and the phone end-card fit are in section 4.
+
+## 4. Kit test and adoption
+
+- **Kit test `v2/tests/switch-yard.js`** (emulation, swiftshader, local), checked again on v2-all b9d7aa37d, where Switch Yard has not changed since my merge:
+  - The bank (208 lines, 4317 cars), 1366 from the lesson to the end card and back, all 48 phone lines and G6 (25 random taps at CPU 4x, no errors) pass, except one line.
+  - **One fail: `390 EX3: no WHY card after a miss`.** The unchanged v2-all build fails the same way with `SW_ONLY=390:EX3`, so this change did not cause it. It looks like the "It goes to …" line (`game.js:673/677`) does not show when the right track is an end mark (? or !). That belongs to G-SWITCH; it is not touched here.
+  - A whole run in one browser crashes this machine's emulated browser after about 14 parts ("browser has been closed"). Run in parts (`SW_ONLY=390:A,B,...`), every part passes as above. GitHub runs it on its own machines.
+- **Phone end card:** at 390x844 all 3 end buttons are now on the screen with no scroll (sw.css, max-width 560). Evidence: `after-390-end.json`.
+- **Evidence:** `switch-yard-rev/after-390.json`, `after-1366.json`, `after-390-end.json` (robot `swfix.js`). There are no screenshots in the project.
+- **Adopt:** game commits 83b9426e8 (pause, his pick named, way on, on his own vs with help) and 1df8757ba (phone end card), on `claude/gifted-franklin-3i71t7`. They touch only `v2/app/games/switch-yard/{game.js,sw.css}` and one line in `v2/tests/switch-yard.js`.
+- **Not done (needs the owner or the world):** Skip is not built, because dropping a car already in the world needs a world change; the EX3 reason line; the year-long levels task now on the G-SWITCH row.
+- **Board line for COORD (G-SWITCH row):** `SWITCH-YARD-REV (gifted-franklin, owner quiet since 16:07): pause with exact resume, his own pick named on a miss, a Next car shown at once, "On your own" apart from "With help" on the end card, phone end card fits; adopt 83b9426e8 + 1df8757ba; the EX3 "no WHY card" fail is already in v2-all; handoff docs/v2-all/handoffs/SWITCH-YARD-REV.md`.
+- **Also for COORD:** the Cedar Peak 2.0 handoff `docs/v2-all/handoffs/CEDAR-PEAK-2.md`, final commit 737be7b2b, same branch, one adoption, no duplicate.
+- Emulation only: no hardware, no release, no merge.
