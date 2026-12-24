@@ -277,7 +277,7 @@ function partsOf(it){ if(!it) return []; if(it.parts) return it.parts;
 function gateOf(L){ const n = (L.meet || []).map(m => m.kind === 'let' ? m.glyph : null).filter(Boolean);
   if(n.length) return {show:n.join(' '), say:(L.meet || []).map(m => m.name).join(', '), kind:'name', skills:n.map(g => 'L:' + g)};
   const sh = shapeOfLesson(L), twm = sh === 'twins' && (L.meet || []).find(m => m.twins && m.twins[0]), tw = twm && twm.twins;
-  if(tw && /[\u05D0-\u05EA]/.test(tw[0][0])){ const [x, y] = tw[0]; return {show:x + ' ' + y, say:letterIt(x).say + ', ' + letterIt(y).say, kind:'name', skills:['L:' + x, 'L:' + y]}; }   // lane B: a look-alike lesson's lamp is earned by reading its pair alone, both signs in one go
+  if(tw && /^[\u05D0-\u05EA]/.test(tw[0][0]) && /^[\u05D0-\u05EA]/.test(tw[0][1])){ const [x, y] = tw[0]; return {show:x + ' ' + y, say:letterIt(x).say + ', ' + letterIt(y).say, kind:'name', skills:['L:' + x, 'L:' + y]}; }   // lane B: a look-alike lesson's lamp is earned by reading its pair alone, both signs in one go
   if(tw){ const [a, b] = String(twm.glyph || '').split(/\s+/); if(a && b) return {show:a + ' ' + b, say:sayIn(L, a) + ', ' + sayIn(L, b), kind:'beat', skills:['N:' + tw[0][0], 'N:' + tw[0][1]]}; }   // two nekudos that look alike (Kometz and Pasach): the pair in Hebrew, never their names
   const pool = [].concat(L.check || [], L.youdo || []), line = pool.filter(x => x && x.kind === 'line' && x.show && x.say && nW(x.show) >= 2).sort((a, b) => nW(a.show) - nW(b.show))[0];   // the shortest whole line of the tefillah or pasuk
   if(line && (sh === 'words' || sh === 'review')) return line;   // a tefillah or a pasuk: the lamp is a whole line of it, read alone
