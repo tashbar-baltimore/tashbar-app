@@ -16,6 +16,7 @@ const P = {
   returning:  {key: 'synth-returning-7', age: 7,  label: 'Returning reader, age 7 (made up)',    upTo: 1,
     legacy1: {course: {at: 1}, sys: {r: {'L:א': [[20440, 1, 0, 'l'], [20441, 1, 0, 'l'], [20442, 1, 0, 'w']], 'L:בּ': [[20440, 0, 0, 'l'], [20441, 1, 1, 'l']], 'L:ג': [[20442, 1, 0, 'k']]}}}},
   novice11:   {key: 'synth-novice-11',   age: 11, label: 'Older new reader, reads nothing yet (made up)', upTo: 0},
+  twin10:     {key: 'synth-twin-10',     age: 10, label: 'Reads lessons 0-11, one slip on a look-alike at the lamp (made up)', upTo: 12},
   fluent12:   {key: 'synth-fluent-12',   age: 12, label: 'Fluent older reader, age 12 (made up)', upTo: 1e9},
   /* more made-up older readers for the placement acceptance (academic.test.js) */
   letters7:   {key: 'synth-letters-7',   age: 7,  label: 'Knows every letter, no nekudos yet (made up)', upTo: 22},

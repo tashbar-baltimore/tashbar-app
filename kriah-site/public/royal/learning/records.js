@@ -70,7 +70,8 @@ function add(R, ev){
   const key = itemKey(ev.itemId, ev);
   if(ev.aidUsed){ O.aided[key] = (O.aided[key] || 0) + 1; O.last = {day, right: true, aid: true}; settle(s, day); return {ok: true, why: 'right with help: guided, not mastery'}; }
   O.right[key] = (O.right[key] || 0) + 1; O.since[key + '@' + day] = 1; O.last = {day, right: true, aid: false};
-  const wasRepair = s.repair; s.repair = false;
+  const wasRepair = s.repair; if(s.repair && s.due != null && day < s.due) return (settle(s, day), {ok: true, why: 'right the same day as his Not yet: counted, the repair stays for the next day (an echo right after the reteach does not clear it)'});
+  s.repair = false;
   if(!wasRepair && (s.status === 'independent' || s.status === 'retained') && s.due != null && day >= s.due){   // a spaced check passed
     s.step = Math.min(s.step + 1, SPACING.length - 1); s.due = day + SPACING[s.step]; s.status = 'retained'; s.repair = false; return {ok: true, why: 'spaced check right: retained'}; }
   settle(s, day); return {ok: true, why: 'unaided right read'};
