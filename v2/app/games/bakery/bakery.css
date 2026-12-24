@@ -302,6 +302,8 @@ button{font-family:inherit}
 .bk-rctl .bk-plain{margin:0}
 .bk-rctl.lining #rjump,.bk-rctl.lining #rstop{display:none}
 .bk-rctl .bk-rdrop{margin:0;font-size:20px;padding:8px 20px}
+.bk-rsign.pie{height:auto;line-height:0;min-width:0;padding:5px}
+.bk-rsign.pie svg{width:74px;height:74px;display:block}
 .bk-rfrac{display:block;font-size:44px;line-height:1.05;color:#2a1a08}
 .bk-pause{position:absolute;inset:0;z-index:9;background:#24160a;display:grid;place-items:center}
 .bk-pause>div{background:#fffdf6;color:#3a2600;border-radius:20px;padding:22px 30px;text-align:center;max-width:min(460px,90vw)}
@@ -318,6 +320,8 @@ button{font-family:inherit}
   .bk-rctl .bk-plain{font-size:15px;padding:7px 11px}
   .bk-rctl .bk-rdrop{font-size:15px;padding:7px 10px}
   .bk-rfrac{font-size:32px}
+  .bk-rsign.pie{min-width:0;height:auto;line-height:0;padding:4px}
+  .bk-rsign.pie svg{width:54px;height:54px}
   .bk-rcount{font-size:72px}
 }
 @media (prefers-reduced-motion:reduce){.bk-rbox.bk-in,.bk-rcount.pop{animation:none}}

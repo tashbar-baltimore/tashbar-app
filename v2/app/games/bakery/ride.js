@@ -29,10 +29,10 @@
   var NOPE = ['Not ours!', 'Not our order!', 'That is not what we asked for!'];
   var BUMP = { cat: ['Mrrrow! The cat wins.', 'The cat is not in a hurry!', 'Watch the cat!'], plank: ['Bump! Hop over the plank next time.', 'Oof! A plank!', 'Bumpy!'] };
   var TR = { left: 'counting the light pieces', whole: 'the whole cake', size: 'the wrong size of piece', flip: 'top and bottom swapped', rest: 'the bottom without the dark pieces', lines: 'counting the cut lines', other: 'another number',
-    bottom: 'changing only the bottom', top: 'changing only the top', add: 'adding to the top and the bottom', near: 'a miscount', trays: 'counting the trays as the top', one: 'one tray, not all of them', fewer: 'fewer pieces', same: 'the same as your box', bigbottom: 'a bigger bottom (smaller pieces)', posts: 'counting the posts, not the jumps', back: 'counting from the 1 end' };
+    bottom: 'changing only the bottom', top: 'changing only the top', add: 'adding to the top and the bottom', near: 'a miscount', trays: 'counting the trays as the top', one: 'one tray, not all of them', fewer: 'fewer pieces', same: 'the same as your box', bigbottom: 'a bigger bottom (smaller pieces)', posts: 'counting the posts, not the jumps', uneq: 'pieces that are not the same size', count: 'the wrong number of pieces', back: 'counting from the 1 end' };
   /* step 7: what each level asks (BAKEBANK.ride) */
-  var ASK = { name: 'Ride into the lane of the family with the label for your box.', equal: 'Ride to the family whose order is the same amount as your box.', wholes: 'Ride to the family whose order is every piece in your trays.', more: 'Ride to the family who ordered more than your box.', line: 'At each block, move along the block to your order and drop the box there.' },
-    KIND = { B3: 'line', B3B: 'equal', B3C: 'wholes', B3D: 'more' };
+  var ASK = { name: 'Ride into the lane of the family with the label for your box.', equal: 'Ride to the family whose order is the same amount as your box.', wholes: 'Ride to the family whose order is every piece in your trays.', more: 'Ride to the family who ordered more than your box.', fair: 'Ride to the pie that is fair for them: equal pieces, one for each.', line: 'At each block, move along the block to your order and drop the box there.' },
+    KIND = { B2: 'fair', B3: 'line', B3B: 'equal', B3C: 'wholes', B3D: 'more' };
   var SHORT = 'Bottom: count all the pieces. Top: count the dark ones. Then tap that family.';
   var HOW = ['Count all the equal pieces: that is the bottom (the name of the piece).', 'Count the dark pieces: that is the top.', 'Ride to the family whose label says it.'];
   var BEST = {}; try { BEST = JSON.parse(localStorage.getItem('bk-ride') || '{}'); } catch (e) {}
@@ -84,9 +84,10 @@
 
   /* the box in his basket: a fresh cake each time a box goes out (BAKEBANK.rush: the right label and the real look-alikes) */
   function newBox() { var was = G.r && G.r.kind, r = G.r = B.ride ? B.ride(G.lv) : B.rush(G.lv), m = $('#rmodel'), sp = $('#rbox > span'); G.miss = 0; S.item();
-    if (sp) sp.textContent = r.kind === 'line' ? 'Drop it at' : r.kind === 'equal' ? 'Same amount as' : r.kind === 'more' ? 'Ride to MORE than' : 'In your basket';
+    if (sp) sp.textContent = r.kind === 'fair' ? 'Share it fairly' : r.kind === 'line' ? 'Drop it at' : r.kind === 'equal' ? 'Same amount as' : r.kind === 'more' ? 'Ride to MORE than' : 'In your basket';
     if (G.l.boss && was && was !== r.kind) hint(ASK[r.kind || 'name']);   /* the Erev Shabbos rush: say when the kind of box changes */
-    if (r.model === 'line') m.innerHTML = '<b class="bk-rfrac">' + esc(r.right) + '</b><b class="bk-rshow">of the block</b>';
+    if (r.model === 'fair') m.innerHTML = '<b class="bk-rfrac">' + r.d + '</b><b class="bk-rshow">' + esc(r.who) + ' share one pie</b>';
+    else if (r.model === 'line') m.innerHTML = '<b class="bk-rfrac">' + esc(r.right) + '</b><b class="bk-rshow">of the block</b>';
     else if (r.model === 'trays') { var t = ''; for (var j = 0; j < r.w; j++) t += H.bar('ridebar' + j, r.d, r.d, false); m.innerHTML = '<div class="bk-trays n' + r.w + '">' + t + '</div><b class="bk-rshow">' + esc(r.show) + '</b>'; }
     else if (r.model === 'pie') { var st = Math.floor(Math.random() * r.d); m.innerHTML = H.pieSvg('ridepie', r.d);
       [].forEach.call(m.querySelectorAll('.bk-pc'), function (p, i) { if ((i - st + r.d) % r.d < r.k) p.classList.add('dark'); }); }
@@ -101,7 +102,8 @@
     for (var i = 0; i < 3; i++) labels.push(i === rl ? r.right : looks[li] ? looks[li++].t : null);   /* rev2: looks with the top smaller than the bottom come first, so 'skip the top-heavy labels' is no shortcut */
     labels.forEach(function (t, i) { var el = null;
       var wrap = null;   /* the slot moves with the street; the label inside it can shake or glow without losing its place */
-      if (t != null) { wrap = document.createElement('div'); wrap.className = 'bk-rslot'; el = document.createElement('button'); el.type = 'button'; el.className = 'bk-rsign'; el.textContent = t; el.setAttribute('aria-label', 'Lane ' + (i + 1) + ': the family waiting for ' + t);
+      if (t != null) { wrap = document.createElement('div'); wrap.className = 'bk-rslot'; el = document.createElement('button'); el.type = 'button'; el.className = 'bk-rsign'; el.dataset.t = t; if (r.kind === 'fair') { el.className += ' pie'; el.innerHTML = pieSign(t); el.setAttribute('aria-label', 'Lane ' + (i + 1) + ': ' + pieSay(t)); }
+        else { el.textContent = t; el.setAttribute('aria-label', 'Lane ' + (i + 1) + ': the family waiting for ' + t); }
         el.onclick = function () { steer(i); if (G.waiting) go(); }; wrap.appendChild(el); $('#rsigns').appendChild(wrap); }
       row.lanes.push({ t: t, el: el, wrap: wrap, who: G.people[(G.seed++ + i) % G.people.length] }); });
     G.rows.push(row); return row; }
@@ -165,7 +167,7 @@
     if (row && play && row.line) { if (!G.lineRow && row.x - G.dist <= 0) enterLine(row); }
     else if (row && play) { var gapPx = row.x - G.dist, need = G.stopPref || G.miss >= 2 || !G.acted;
       if (need && !G.waiting && G.stopFor !== row && ((gapPx < Math.min(L.bw * 1.9, L.W * 0.8 - L.bx) && gapPx > L.bw * 0.6) || (!G.acted && gapPx < L.bw * 0.55))) { G.waiting = true; G.stopFor = row; G.v *= 0.3;   /* the families are on the screen (a phone too) */
-        hint(G.miss >= 2 ? 'Take your time. ' + (G.r && G.r.how ? G.r.how[1] + ' Then tap that family.' : SHORT) : !G.acted && !G.stopPref ? (G.miss && G.coach ? G.coach + ' Then steer to that family and tap them.' : 'Which family gets your box? Steer to them, then tap them' + (G.L.ph ? '.' : ' (or press Enter).')) : 'Pick the lane, then tap its family (or press Enter).'); }
+        hint(G.miss >= 2 ? 'Take your time. ' + (G.r && G.r.how ? G.r.how[1] + ' Then tap that family.' : SHORT) : !G.acted && !G.stopPref ? (G.miss && G.coach ? G.coach + ' Then steer to that family and tap them.' : (G.r && G.r.kind === 'fair' ? 'Which pie is fair for them? Steer to it, then tap it' : 'Which family gets your box? Steer to them, then tap them') + (G.L.ph ? '.' : ' (or press Enter).')) : 'Pick the lane, then tap its family (or press Enter).'); }
       if (!G.waiting && gapPx < L.bw * 0.55 && G.acted) resolve(row); }
     G.haz.forEach(function (h) { if (h.kind === 'cat') { var sx = h.x - G.dist; if (!h.dir && sx < L.W * 0.9) h.dir = h.lane < 1 ? 1 : -1; h.lane += h.dir * dt * 0.55; }
       var d = h.x - G.dist; if (!h.hit && d < L.bw * 0.7 && d > L.bw * 0.15 && Math.abs(h.lane - G.y) < 0.55) { h.hit = true;
@@ -201,6 +203,15 @@
     if (k >= 3) G.pace = Math.min(1.6, G.pace * 1.12); else if (k <= 1) G.pace = Math.max(0.65, G.pace * 0.82);
     G.adapt.push([k, +p0.toFixed(2), +G.pace.toFixed(2)]); }
   function bubble(row, lane, line) { if (G.L.ph) return; G.bub = { row: row, lane: lane, line: line, t: 1.6 }; }   /* a phone has no room beside the praise: the words stay in the hint */
+  /* step 10, FAIR SHARES (B2, frac1): each lane's sign is a pie, 'e3' cut in 3 equal pieces, 'u3' in 3 pieces that are not the same size.
+     Simple drawn models (like the bars), turned a different way each time, so he must look at the pieces, not the picture. */
+  var UNEQ = { 2: [[250, 110], [240, 120]], 3: [[200, 100, 60], [190, 115, 55], [210, 90, 60]], 4: [[150, 110, 60, 40], [160, 90, 70, 40], [140, 120, 55, 45]] };   /* clearly not equal at sign size */
+  function pieSign(t) { var n = +t.slice(1), eq = t[0] === 'e', a = eq ? Array.apply(null, Array(n)).map(function () { return 360 / n; }) : UNEQ[n][Math.floor(Math.random() * UNEQ[n].length)],
+      s = Math.random() * 360, g = '', pt = function (d) { var r = (d - 90) * Math.PI / 180; return (Math.cos(r) * 40).toFixed(1) + ',' + (Math.sin(r) * 40).toFixed(1); };
+    a.forEach(function (w, i) { var e = s + w; g += '<path d="M0,0 L' + pt(s) + ' A40,40 0 ' + (w > 180 ? 1 : 0) + ',1 ' + pt(e) + ' Z" fill="' + (i % 2 ? '#e8b464' : '#dea04c') + '"/>'; s = e; });
+    return '<svg viewBox="-46 -46 92 92" aria-hidden="true"><circle r="44" fill="#fff6e2"/>' + g + '<g stroke="#5a3410" stroke-width="3" fill="none"><circle r="40"/>' +
+      a.reduce(function (acc, w) { acc.s += w; acc.p += '<line x1="0" y1="0" x2="' + pt(acc.s).replace(',', '" y2="') + '"/>'; return acc; }, { s: s, p: '' }).p + '</g></svg>'; }
+  function pieSay(t) { return 'a pie in ' + t.slice(1) + ' pieces' + (t[0] === 'e' ? ', all the same size' : ', not the same size'); }
   /* step 9, THE NUMBER LINE BLOCK (B3, frac3a): the block from corner 0 to corner 1 is a number line cut by lamp posts into d equal jumps.
      The bike stops at 0 (clock stopped, no pressure while he counts). He moves it one jump at a time (Right / Left, or tap a post) and
      drops the box (Enter, Space, or Drop it here). Only BAKEBANK.judgeRush says right; a miss is coached by where he dropped it, and the

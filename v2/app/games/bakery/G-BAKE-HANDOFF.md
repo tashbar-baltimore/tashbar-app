@@ -123,6 +123,13 @@ B3 ("The babka line", MATH.FRAC.L04.01, fractions on a number line) used to ride
 | B4 Erev Shabbos rush | boss · BAKE.FINAL.L4 | the kiddush mix | mixed boxes, the basket title changes with each kind; last box to the shul (baker) | boss music, gold sky, shul finish |
 Three truly different rides now playable: B1 (new learner: name it), B3 (growing: place it on a number line), B4 (fluent: four kinds mixed). Still the same loop: B1 / B2 / B3E (naming lanes). Next differentiator: B2 fair shares; then B4 can mix in the number line block.
 
+## Step 10 (2026-12-24, same session): FAIR SHARES ride for B2 (frac1, BAKE.FRAC.L02)
+B2 no longer rides the naming lanes. The basket says "Share it fairly: 3 brothers share one pie" (2 boys / 3 brothers / 4 cousins, the lesson's own families). Each lane's sign is a pie (drawn model, turned a new way each time): the right one is cut in n equal pieces; the look-alikes are n pieces that are clearly not the same size (`uneq`: "Those pieces are not the same size. That is not fair!") or equal pieces in the wrong number (`count`: "Equal pieces, but count them: 3 brothers need 3 pieces."). The wait asks "Which pie is fair for them?". Bank `RIDE.fair` (600 rounds checked: right pie e<n>, an unequal n always among the look-alikes); `BK_LV=RIDE` rides B2 by keys at 1366 (one wrong on purpose, coached, 9 first tries) and by tapping pies at 390. Looked at 1366 and 390. Now four truly different rides: B1 name it, B2 pick the fair cut, B3 place it on a line, B3B-D compare/convert, B4 mixed.
+
+## Next (exact, after step 10)
+1. **rev4** (not this session): steps 8, 9, 10: `BK_LV=RIDESTILL,RIDE,RIDE3`, `v2/tests/bake-rev3/ride.js` idle/stop/slow; play B2 and B3 by keys and touch; person look; Chromebook FPS.
+2. Add the number line block and the fair-share pies to the B4 mix (update the B4 tap test); B1 vs B3E still share the naming loop (B1 Grade 1 words half/quarter, B3E Grade 3 top/bottom), acceptable as their skills are naming.
+
 ## Next (exact, after step 9)
 1. **rev4** (not this session): step 8 (Pause, no passive answers) and step 9 (number line block): `BK_LV=RIDESTILL,RIDE3`, `v2/tests/bake-rev3/ride.js` idle/stop/slow, play B3 by keys and by touch; person look; Chromebook FPS.
 2. B2 fair-share ride (see the table), then add the number line block to the B4 mix (update the B4 tap test).

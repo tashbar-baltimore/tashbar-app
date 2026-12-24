@@ -65,7 +65,7 @@ module.exports = async function (browser) {
   else out.oks.push('Bakery Ticket Rush bank: ' + B.levels.length * 400 + ' rounds; every look-alike is a real mistake, never the same amount');
   /* G-BAKE step 7: the Delivery Run rounds (BAKEBANK.ride): each Grade 3 level asks its own skill; the right label is right, no look-alike is */
   const fv = t => { const m = /^(\d+)\/(\d+)$/.exec(t); return m ? +m[1] / +m[2] : NaN; }, eq = (a, b) => Math.abs(a - b) < 1e-9, kinds = {}, db = [];
-  for (const l of B.levels) for (let i = 0; i < 600; i++) { const r = B.ride(l.id), want = { B3: 'line', B3B: 'equal', B3C: 'wholes', B3D: 'more' }[l.id];
+  for (const l of B.levels) for (let i = 0; i < 600; i++) { const r = B.ride(l.id), want = { B2: 'fair', B3: 'line', B3B: 'equal', B3C: 'wholes', B3D: 'more' }[l.id];
     kinds[r.kind] = (kinds[r.kind] || 0) + 1;
     if (want && r.kind !== want) db.push(l.id + ' rode ' + r.kind);
     if (!B.judgeRush(r, r.right).ok || r.looks.length < 2) db.push(l.id + ' ' + r.right + ': right not taken or fewer than 2 look-alikes');
@@ -73,11 +73,12 @@ module.exports = async function (browser) {
       if (r.kind === 'equal' && eq(fv(x.t), fv(r.right))) db.push(l.id + ' ' + x.t + ' = ' + r.right);
       if (r.kind === 'wholes' && eq(fv(x.t), r.w)) db.push(l.id + ' ' + x.t + ' is ' + r.w + ' trays');
       if (r.kind === 'more' && fv(x.t) > r.k / r.d + 1e-9) db.push(l.id + ' ' + x.t + ' is more than ' + r.k + '/' + r.d); }
+    if (r.kind === 'fair' && (r.right !== 'e' + r.d || r.looks.some(x => x.t === r.right || !/^[eu][234]$/.test(x.t)) || !r.looks.some(x => x.t === 'u' + r.d))) db.push(l.id + ' fair ' + r.right + ': wrong right pie or look-alikes ' + JSON.stringify(r.looks));
     if (r.kind === 'line' && (!eq(fv(r.right), r.k / r.d) || r.k < 1 || r.k >= r.d || r.looks.some(x => fv(x.t) < 0 || fv(x.t) > 1))) db.push(l.id + ' ' + r.right + ': not k/d inside the block, or a look-alike off the block');
     if (r.kind === 'equal' && !eq(fv(r.right), r.k / r.d)) db.push(l.id + ' ' + r.right + ' is not ' + r.k + '/' + r.d);
     if (r.kind === 'wholes' && !eq(fv(r.right), r.w)) db.push(l.id + ' ' + r.right + ' is not ' + r.w + ' trays');
     if (r.kind === 'more' && !(fv(r.right) > r.k / r.d && (r.right.split('/')[1] === String(r.d) || r.right.split('/')[0] === String(r.k)))) db.push(l.id + ' ' + r.right + ' is not more with the same top or bottom'); }
-  if (!kinds.equal || !kinds.wholes || !kinds.more || !kinds.name || !kinds.line) db.push('a ride kind never came: ' + JSON.stringify(kinds));
+  if (!kinds.equal || !kinds.wholes || !kinds.more || !kinds.name || !kinds.line || !kinds.fair) db.push('a ride kind never came: ' + JSON.stringify(kinds));
   if (db.length) out.fails.push('Bakery Delivery Run bank: ' + [...new Set(db)].slice(0, 6).join('; '));
   else out.oks.push('Bakery Delivery Run bank: ' + B.levels.length * 600 + ' rounds ' + JSON.stringify(kinds) + '; each Grade 3 level rides its own skill, the right label only');
   if (!browser) return out;
@@ -266,7 +267,7 @@ module.exports = async function (browser) {
           continue; }
         const r = st.labels.indexOf(st.right), wrong = st.labels.findIndex((t, i) => t != null && i !== r), aim = !missed ? wrong : r;
         if (st.gap != null && st.gap < w * 0.9 && aim >= 0) {
-          if (how === 'tap') { const ok = await pg.evaluate(t => { const e = [].slice.call(document.querySelectorAll('.bk-rsign')).filter(x => x.textContent === t && x.parentNode.style.visibility !== 'hidden')[0]; if (!e) return false; e.click(); return true; }, st.labels[aim]); if (ok) { await pg.waitForTimeout(500); continue; } }
+          if (how === 'tap') { const ok = await pg.evaluate(t => { const e = [].slice.call(document.querySelectorAll('.bk-rsign')).filter(x => (x.dataset.t || x.textContent) === t && x.parentNode.style.visibility !== 'hidden')[0]; if (!e) return false; e.click(); return true; }, st.labels[aim]); if (ok) { await pg.waitForTimeout(500); continue; } }
           else while ((await pg.evaluate(() => window.BAKERIDE.state().lane)) !== aim) { await pg.keyboard.press(aim < (await pg.evaluate(() => window.BAKERIDE.state().lane)) ? 'ArrowUp' : 'ArrowDown'); }
           if (SHOTS && shots < 2 && st.gap < w * 0.5) await pg.screenshot({ path: path.join(SHOTS, tag + '-' + shots++ + '-ride.png') });
           const got0 = st.got, m0 = st.misses; let k = 0; while (k++ < 200) { const s2 = await pg.evaluate(() => window.BAKERIDE.state()); if (!s2 || s2.got !== got0 || s2.misses !== m0 || s2.mode === 'end') break; if (s2.waiting) await pg.keyboard.press('Enter'); await pg.waitForTimeout(30); }
@@ -311,7 +312,7 @@ module.exports = async function (browser) {
           if (s2.got || s2.misses || !s2.waiting || Math.abs(s2.t - t0) > 0.01) out.fails.push('Bakery ' + tag + ': idle 2.5 s more: ' + JSON.stringify({ got: s2.got, misses: s2.misses, waiting: s2.waiting, t0: t0, t: s2.t }));
           else if (!/Which family/.test(ask)) out.fails.push('Bakery ' + tag + ': the wait does not ask him to choose (' + ask + ')');
           else { const r = s2.labels.indexOf(s2.right);
-            if (w < 700) await pg.evaluate(t => { const e = [].slice.call(document.querySelectorAll('.bk-rsign')).filter(x => x.textContent === t && x.parentNode.style.visibility !== 'hidden')[0]; if (e) e.click(); }, s2.labels[r]);
+            if (w < 700) await pg.evaluate(t => { const e = [].slice.call(document.querySelectorAll('.bk-rsign')).filter(x => (x.dataset.t || x.textContent) === t && x.parentNode.style.visibility !== 'hidden')[0]; if (e) e.click(); }, s2.labels[r]);
             else { while ((await st()).lane !== r) await pg.keyboard.press(r < (await st()).lane ? 'ArrowUp' : 'ArrowDown'); await pg.keyboard.press('Enter'); }
             let s3 = null; k = 0; while (k++ < 100) { s3 = await st(); if (s3.got || s3.misses) break; await pg.waitForTimeout(40); }
             if (s3.got !== 1 || s3.misses) out.fails.push('Bakery ' + tag + ': after his choice the box did not go to the family: ' + JSON.stringify({ got: s3.got, misses: s3.misses }));
@@ -341,7 +342,7 @@ module.exports = async function (browser) {
     await ctx.close();
   }
   if (want('RIDESTILL')) { await rideStill(1366, 768, 'B3C', 'idle'); await rideStill(390, 844, 'B4', 'idle'); await rideStill(1366, 768, 'B1', 'pause'); await rideStill(390, 844, 'B3D', 'pause'); }
-  if (want('RIDE')) { await ridePlay(1366, 768, 'B1', 'right', 10); await ridePlay(1366, 768, 'B3E', 'middle', 10); await ridePlay(390, 844, 'B2', 'tap', 3); }
+  if (want('RIDE')) { await ridePlay(1366, 768, 'B1', 'right', 10); await ridePlay(1366, 768, 'B3E', 'middle', 10); await ridePlay(390, 844, 'B2', 'tap', 3); await ridePlay(1366, 768, 'B2', 'right', 10); }
   /* G-BAKE step 7: each Grade 3 level rides on its own skill (BAKEBANK.ride): the same amount, whole trays, more; B4 mixes them */
   if (want('RIDE3')) { for (const lv of ['B3', 'B3B', 'B3C', 'B3D']) await ridePlay(1366, 768, lv, 'right', 10); await ridePlay(1366, 768, 'B3D', 'middle', 10); await ridePlay(390, 844, 'B4', 'tap', 4); await ridePlay(390, 844, 'B3C', 'tap', 3); await ridePlay(390, 844, 'B3', 'tap', 3); }
   return out;
