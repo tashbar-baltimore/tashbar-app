@@ -61,7 +61,7 @@ module.exports = async function (browser) {
       await pg.waitForSelector('#ridebtn', { timeout: 20000 }); await pg.waitForTimeout(4200);
       const sat = await pg.evaluate(() => window.__trail.W.speedNow());
       if (sat > 0.3) out.fails.push(tag + ': the bike rode by itself (speed ' + sat.toFixed(1) + ') before he held Ride'); else out.oks.push(tag + ': the bike waits until he holds Ride');
-      const pads = await pg.evaluate(() => [...document.querySelectorAll('.tr-pad')].map(b => { const r = b.getBoundingClientRect(); return Math.min(r.width, r.height); }));
+      const pads = await pg.evaluate(() => [...document.querySelectorAll('.tr-pad:not([hidden])')].map(b => { const r = b.getBoundingClientRect(); return Math.min(r.width, r.height); }));
       if (pads.length !== 2 || pads.some(x => x < 44)) out.fails.push(tag + ': Ride and Hop buttons missing or under 44px: ' + JSON.stringify(pads));
       await pg.keyboard.down('ArrowRight');
       let done = 0, misses = 0, slip = null, taught = false;
