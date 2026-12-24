@@ -39,7 +39,7 @@ const SFX = (function () {
   function thud(f, dur, vol) { const a = A(); if (!a) return; const b = a.createBuffer(1, a.sampleRate * dur, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
     const s = a.createBufferSource(); s.buffer = b; const fl = a.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = f; const g = a.createGain(); g.gain.value = vol; s.connect(fl); fl.connect(g); g.connect(a.destination); s.start(); }
   return { ac: A, stamp() { if (!SND.play('sfx-thunk', 0.55)) thud(520, 0.18, 0.7); }, tap() { thud(2400, 0.04, 0.25); }, paper() { if (!SND.play('sfx-paper-1', 0.3)) thud(5000, 0.12, 0.12); }, lamp(n) { const i = Math.min(n || 0, 14), st = 12 * Math.floor(i / 7) + [0, 2, 4, 5, 7, 9, 11][i % 7], rate = 0.5 * Math.pow(2, st / 12); SND.rates.push(+rate.toFixed(3)); if (!SND.play('sfx-bell-2', 0.32, rate)) S.tone([[880, .08, .07], [1320, .14, .06]]); },   /* each lantern rings one step higher: the street climbs as he lights it, 20 steps for 20 lanterns (GDIR Sound) */
-    fizzle() { thud(900, 0.45, 0.3); SND.play('game-sfx-soft-miss', 0.5); setTimeout(() => SND.play('game-sfx-wind', 0.35), 250); } };   /* a miss: a soft puff and two falling notes, a little funny */
+    fizzle() { thud(900, 0.45, 0.3); SND.play('game-sfx-soft-miss', 0.5); later(() => SND.play('game-sfx-wind', 0.35), 250); } };   /* a miss: a soft puff and two falling notes, a little funny */
 })();
 
 /* GDIR change 2 (Sound, RULES 16-17): real sounds from the shared library (art/sounds, served at /sounds), never only made-up tones.
@@ -64,7 +64,7 @@ const SND = (function () {
   /* k from 0 to 1: how close the case is in this run */
   function tension(k) { open = Math.max(0, Math.min(1, k)); if (!mus) return; const t = mus.a.currentTime; mus.f.frequency.setTargetAtTime(900 + open * 7000, t, 0.5); mus.s.playbackRate.setTargetAtTime(0.97 + open * 0.08, t, 0.8); }
   setInterval(() => { if (mus) mus.g.gain.setTargetAtTime(S.mute ? 0 : mus.vol, mus.a.currentTime, 0.1); }, 300);
-  document.addEventListener('visibilitychange', () => { const a = SFX.ac(); if (a && !S.mute) { if (document.hidden) a.suspend(); else a.resume(); } });
+  document.addEventListener('visibilitychange', () => { const a = SFX.ac(); if (a && !S.mute) { if (document.hidden) a.suspend(); else if (!PZ.on) a.resume(); } });
   ['sfx-thunk', 'sfx-whoosh-2', 'game-sfx-page', 'game-sfx-soft-miss', 'game-sfx-wind'].forEach(n => setTimeout(() => get(n), 50));
   function preload() { SOUNDS.forEach(u => get(u.slice(8, -4))); }
   const rates = [];   /* the bell's rate at each lantern, for the test */
@@ -72,6 +72,38 @@ const SND = (function () {
 })();
 const $ = s => document.querySelector(s), ui = $('#ui');
 let W = null, R = null, cur = null, armed = false, seq = 0, inp = null;
+/* G-CASE Games 2.0 (2026-12-24): PAUSE / TAKE A BREAK. Every game timer goes through later(), so a break holds each one with the
+   time it had left; the town and the chase draw nothing while he rests (world.js reads window.__cfHold); the sound stops; keys and taps
+   do not reach the note. "Keep going" (or Enter, Space, P, Escape) goes on from exactly there. A break earns nothing. */
+const PZ = { on: false, live: [], at: 0 };
+function later(fn, ms) { const t = { fn, left: ms || 0 }; PZ.live.push(t); arm(t); return t; }
+function arm(t) { t.at = Date.now(); if (PZ.on) return; t.id = setTimeout(() => { const i = PZ.live.indexOf(t); if (i >= 0) PZ.live.splice(i, 1); t.fn(); }, t.left); }
+function unlater(t) { if (!t || typeof t !== 'object') return; clearTimeout(t.id); const i = PZ.live.indexOf(t); if (i >= 0) PZ.live.splice(i, 1); }
+function canPause() { return !!(R && ui.querySelector('.cf-run')); }
+function pause(on) {
+  on = !!on; if (on === PZ.on || (on && !canPause())) return;
+  PZ.on = on; window.__cfHold = on; document.body.classList.toggle('cf-paused', on);
+  const a = SFX.ac();
+  if (on) { PZ.at = Date.now(); PZ.live.forEach(t => { clearTimeout(t.id); t.left = Math.max(0, t.left - (PZ.at - t.at)); });
+    try { if (a) a.suspend(); } catch (e) {} try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    const c = document.createElement('div'); c.className = 'cf-pause'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-modal', 'true'); c.setAttribute('aria-label', 'Taking a break');
+    c.innerHTML = '<div class="cf-pausecard"><b>Taking a break</b><p>The note waits right here.</p><button type="button" class="st-go" id="pzgo">Keep going</button></div>';
+    document.body.appendChild(c); c.querySelector('#pzgo').onclick = () => pause(false); setTimeout(() => { const b = $('#pzgo'); if (b) b.focus(); }, 30); }
+  else { const gone = Date.now() - PZ.at; if (R) { R.t0 += gone; R.lastIn = performance.now(); }
+    const c = document.querySelector('.cf-pause'); if (c) c.remove();
+    try { if (a && !S.mute && !document.hidden) a.resume(); } catch (e) {}
+    PZ.live.forEach(arm); const b = $('#pz'); if (b) b.focus(); }
+}
+function pzBtn() { if ($('#pz')) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'cf-pz'; b.id = 'pz'; b.setAttribute('aria-label', 'Pause');
+  b.innerHTML = '<i class="cf-pzi"></i>Pause'; b.onclick = () => pause(true); const r = ui.querySelector('.cf-run'); if (r) r.appendChild(b); }
+addEventListener('keydown', e => {
+  if (PZ.on) { if (e.key === 'Tab') { e.preventDefault(); const b = $('#pzgo'); if (b) b.focus(); }
+    else if (['Escape', 'p', 'P', 'Enter', ' '].includes(e.key) && !e.repeat) { e.preventDefault(); pause(false); } else if (!e.ctrlKey && !e.metaKey) e.preventDefault();
+    e.stopImmediatePropagation(); return; }
+  if ((e.key === 'p' || e.key === 'P' || e.key === 'Escape') && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && canPause()) { e.preventDefault(); e.stopImmediatePropagation(); pause(true); }
+}, true);
+['pointerdown', 'pointerup', 'touchstart', 'click'].forEach(ev => addEventListener(ev, e => { if (PZ.on && !(e.target.closest && e.target.closest('.cf-pause'))) { e.preventDefault(); e.stopImmediatePropagation(); } }, true));
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
 S.mount({ grower: { label: 'Lantern row', slots: RUN }, key: 'case' });
 function go(label, id, dis) { return '<button class="st-go" id="' + (id || 'go') + '"' + (dis ? ' disabled' : '') + '>' + esc(label) + '</button>'; }
 function bubble(lines) { return '<div class="cf-bubble"><b class="cf-who">Reb Tzvi</b>' + lines.map(l => '<p>' + esc(l) + '</p>').join('') + '</div>'; }
@@ -170,7 +202,7 @@ function start(id, boss) {
   S.mount({ grower: { label: boss ? 'Clue board' : 'Lantern row', slots: n }, key: 'case' });
   W.setChapter(ch); W.light(0); W.shot('walk');
   SND.preload(); W.dark(0); W.chase(false, true); W.pace(0); SND.tension(0); SND.music(boss ? 'mus-rock-think' : 'mus-silly-think', boss ? 0.22 : 0.3);
-  ui.innerHTML = '<img class="cf-host cf-host-l" id="hostT" src="' + PIC.tzvi + '" alt="Reb Tzvi"><img class="cf-host cf-host-r" id="hostB" src="' + PIC.boys + '" alt="Avi and Dov"><div class="cf-run"><div id="hud"></div><div class="cf-case" id="case"></div><div class="cf-desk" id="desk"></div><div class="cf-why" id="why" hidden></div></div>';
+  ui.innerHTML = '<img class="cf-host cf-host-l" id="hostT" src="' + PIC.tzvi + '" alt="Reb Tzvi"><img class="cf-host cf-host-r" id="hostB" src="' + PIC.boys + '" alt="Avi and Dov"><div class="cf-run"><div id="hud"></div><div class="cf-case" id="case"></div><div class="cf-desk" id="desk"></div><div class="cf-why" id="why" hidden></div></div>'; pzBtn();
   hud(); caseStrip();
   W.crew(!matchMedia('(min-width:1101px)').matches);
   const st = H.STORY[ch], lines = boss ? [st[0] + ': crack the clue!', 'Get ' + BOSS_PASS + ' of ' + BOSS + ' right. Only one slip, or the trail goes cold!'] : [st[0] + '. ' + st[1], 'Today: ' + stop(B.level(id).name)];
@@ -179,9 +211,9 @@ function start(id, boss) {
   S.speak(lines.join(' ')); W.talk();
   const run = R;
   if (NOTE_CHASE && CH) { ui.classList.add('cf-chase'); document.body.classList.add('cf-chasing'); W0.alt(CH); CH.begin(ch); R.chase = true;
-    const touch = matchMedia('(pointer:coarse)').matches; setTimeout(() => { if (R === run) caseStrip(touch ? 'Swipe or tap a side to steer. Swipe up to jump. Catch my note!' : 'Steer with \u2190 \u2192. Jump with Space. Catch my note!', true); }, 2600);
-    setTimeout(() => { if (R !== run) return; $('#desk').innerHTML = ''; CH.section(() => { if (R === run) next(); }, 0); }, 3000); return; }
-  setTimeout(() => { if (R === run) next(); }, 3000);
+    const touch = matchMedia('(pointer:coarse)').matches; later(() => { if (R === run) caseStrip(touch ? 'Swipe or tap a side to steer. Swipe up to jump. Catch my note!' : 'Steer with \u2190 \u2192. Jump with Space. Catch my note!', true); }, 2600);
+    later(() => { if (R !== run) return; $('#desk').innerHTML = ''; CH.section(() => { if (R === run) next(); }, 0); }, 3000); return; }
+  later(() => { if (R === run) next(); }, 3000);
 }
 /* the case stays on screen while he reads: the clues pinned so far, the place, and now and then a word from Reb Tzvi (CASE-1 review) */
 /* every 4 first-try right documents he finds a note for the case (5 in a run): the case grows on screen, not once a chapter (CASE-1-FIX) */
@@ -322,7 +354,7 @@ function right(it, el) {
   else if (!it.again && R.boss) caseStrip(R.right >= BOSS_PASS ? 'Cracked! Finish the last notes.' : BOSS_PASS - R.right + ' more to crack the clue.', true);
   R.streak++; R.best = Math.max(R.best, R.streak); P.docs++; W.pace(R.streak);   /* the walkers speed up with his streak; 5 in a row and they jog */
   const fast = !it.again && !it.how && !!it.t0 && performance.now() - it.t0 < fastMs(it);   /* he knew it: zoom and a trick (no money for speed: the server pays only for right) */
-  W.zoom(fast); if (fast) trickPop(W.trick()); if (STREAK[R.streak]) popT = setTimeout(() => trickPop(STREAK[R.streak], true), fast ? 520 : 0);
+  W.zoom(fast); if (fast) trickPop(W.trick()); if (STREAK[R.streak]) popT = later(() => trickPop(STREAK[R.streak], true), fast ? 520 : 0);
   const rv = B.reveal(it.lv, it.i);
   if (rv.at != null && rv.at >= 0 && typeof rv.fixed === 'string') { const w = document.querySelector('.cf-w[data-i="' + rv.at + '"]'); if (w) { w.textContent = words(rv.fixed)[rv.at]; w.classList.add('fixed'); } }
   if (it.kind === 'pick') { const g = $('#gap'); if (g) { g.textContent = gapText(rv.right); g.classList.add('fixed'); } }
@@ -331,10 +363,10 @@ function right(it, el) {
     if (R.big && (it.again || R.right % NOTE)) chaseLine(left ? 'step' : 'got'); }
   else if (R.big) { const left = R.q.length - R.k + R.again.length; W.chaseTo(left); if (it.again || R.right % NOTE) chaseLine(left ? 'step' : 'got'); }   /* the runaway note: one dash closer; none left = caught */
   if (STREAK[R.streak] || (!it.again && !R.boss && R.right % NOTE === 0)) W.fireworks(R.streak >= 8 ? 4 : 2);   /* a streak name or a case note: fireworks over the street */
-  SFX.lamp(W.lit()); SND.play('sfx-whoosh-2', 0.22, 1.25); SND.tension(R.big ? 1 : R.right / (R.boss ? BOSS : RUN)); W.light(Math.min(R.boss ? BOSS : RUN, W.lit() + 1), true); W.cheer(); setTimeout(hud, 460);
-  const run = R, my = seq; if (chaseOn()) { setTimeout(() => { if (R === run && seq === my) $('#desk').classList.add('cf-away'); }, 900);   /* G-CASE-3 playtest: a short street section could bring the next note inside 0.9 s; the old timer then hid the NEW note and its Next (the run stalled) */
+  SFX.lamp(W.lit()); SND.play('sfx-whoosh-2', 0.22, 1.25); SND.tension(R.big ? 1 : R.right / (R.boss ? BOSS : RUN)); W.light(Math.min(R.boss ? BOSS : RUN, W.lit() + 1), true); W.cheer(); later(hud, 460);
+  const run = R, my = seq; if (chaseOn()) { later(() => { if (R === run && seq === my) $('#desk').classList.add('cf-away'); }, 900);   /* G-CASE-3 playtest: a short street section could bring the next note inside 0.9 s; the old timer then hid the NEW note and its Next (the run stalled) */
   CH.section(() => { if (R === run) next(); }, R.k / R.q.length); save(); return; }
-  setTimeout(() => { if (R === run) next(); }, W.zooming() ? 600 : 1100);
+  later(() => { if (R === run) next(); }, W.zooming() ? 600 : 1100);
   save();
 }
 /* ZOOM AND TRICKS (HoS 2026-12-18): a right first try, quick for the length of the note (2.5 s and a quarter second a word, at most 7 s),
@@ -344,7 +376,7 @@ const fastMs = it => Math.min(7000, 2500 + 250 * String(it.text || '').split(' '
 let popT = 0;   /* the pending streak name: a miss cancels it (RULES 20: a miss never gets a show) */
 const STREAK = { 3: '3 in a row!', 5: 'Sharp eyes!', 8: 'On fire!', 12: 'Unstoppable!', 16: 'Top detective!' };   /* streak names: never the word Grade */
 function trickPop(name, streak) { const d = document.createElement('div'); d.className = 'cf-trick' + (streak ? ' streak' : ''); d.textContent = name; document.body.appendChild(d);
-  SND.play('game-sfx-sparkle', 0.25, streak ? 1 : 1.3); setTimeout(() => d.remove(), 1100); }
+  SND.play('game-sfx-sparkle', 0.25, streak ? 1 : 1.3); later(() => d.remove(), 1100); }
 /* the note's wrong word: strike only what is wrong; a missing mark (comma, apostrophe, talking mark) gets a red caret where it goes,
    so a right word is never struck out (CASE-1 review). A word mostly changed (totally -> completely) is struck whole. */
 function strike(x, y) { let p = 0; while (p < x.length && p < y.length && x[p] === y[p]) p++;
@@ -360,18 +392,18 @@ const same = (a, b) => String(a).replace(/[’‘]/g, "'").replace(/[“”]/g, 
 const hisStamp = (it, rv) => typeof it.sent === 'string' && (it.kind === 'pick' || it.kind === 'fix') && !same(it.sent, rv.right) ? it.sent : null;
 function showOnPaper(it, rv) {
   if (rv.kind === 'order') { const s = $('#seal'); if (!s) return; s.classList.add('bad');
-    setTimeout(() => { s.classList.remove('bad'); s.classList.add('fixed'); s.innerHTML = rv.fixed.map((p, k) => '<li style="animation-delay:' + (k * 0.12) + 's">' + esc(p) + '</li>').join(''); }, 1100); return; }
+    later(() => { s.classList.remove('bad'); s.classList.add('fixed'); s.innerHTML = rv.fixed.map((p, k) => '<li style="animation-delay:' + (k * 0.12) + 's">' + esc(p) + '</li>').join(''); }, 1100); return; }
   document.querySelectorAll('.cf-stamp').forEach(b => { if (same(b.dataset.a, rv.right)) b.classList.add('right'); });
   /* HIS stamp goes on the note first, struck in red, then the right one in gold (CASE-GDIR-1 review: what he did and the fix, in one place) */
   const his = hisStamp(it, rv);
-  if (rv.kind === 'pick') { const g = $('#gap'); if (g) { g.classList.add('bad'); if (his) g.innerHTML = his === 'No mark' ? '<s>No mark</s> ' + esc(rv.right) : strike(gapText(his), gapText(rv.right)); setTimeout(() => { g.classList.remove('bad'); g.textContent = gapText(rv.right); g.classList.add('fixed', 'pop'); }, 1100); } return; }
+  if (rv.kind === 'pick') { const g = $('#gap'); if (g) { g.classList.add('bad'); if (his) g.innerHTML = his === 'No mark' ? '<s>No mark</s> ' + esc(rv.right) : strike(gapText(his), gapText(rv.right)); later(() => { g.classList.remove('bad'); g.textContent = gapText(rv.right); g.classList.add('fixed', 'pop'); }, 1100); } return; }
   const a = words(rv.shown), b = words(rv.fixed);
   if (rv.shown === rv.fixed) { const p = $('#paper'); if (p) p.classList.add('clean'); return; }   /* it was clean: the paper glows clean, the Clean stamp glows */
   const els = [...document.querySelectorAll('#paper .cf-w')];
-  if (a.length !== b.length) { const p = $('#paper .cf-text'); if (p) setTimeout(() => { p.innerHTML = esc(rv.fixed); p.classList.add('fixed'); }, 1100); return; }
+  if (a.length !== b.length) { const p = $('#paper .cf-text'); if (p) later(() => { p.innerHTML = esc(rv.fixed); p.classList.add('fixed'); }, 1100); return; }
   if (it.kind === 'multi') { const want = new Set(String(rv.right).split(',').map(Number)); inp.picks.forEach(k => { if (!want.has(k) && els[k]) els[k].classList.add('no'); }); }
   a.forEach((x, k) => { if (x === b[k] || !els[k]) return; const e = els[k]; e.classList.remove('glow', 'on', 'no'); e.classList.add('bad'); e.innerHTML = strike(his && k === it.glow ? his : x, b[k]);
-    setTimeout(() => { e.classList.remove('bad'); e.textContent = b[k]; e.classList.add('fixed', 'pop'); }, 1100); });
+    later(() => { e.classList.remove('bad'); e.textContent = b[k]; e.classList.add('fixed', 'pop'); }, 1100); });
 }
 function whyCard(it, rv) {   /* the full card, behind "How to do it" after a miss: the note, the fixed note, the rule */
   const h = H.howTo(it.lv), w = $('#why'); w.hidden = false;
@@ -390,20 +422,20 @@ function miss(it, el) {
   if (!it.again) { P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; }
   if (R.boss && !it.again) { R.slips = (R.slips || 0) + 1; if (R.slips > BOSS - BOSS_PASS) R.cold = true; caseStrip(R.cold ? 'The trail went cold. We will find it next time!' : 'Careful! No more slips.'); }   /* REV2 Suspense: the test can be lost */
   react('no');
-  clearTimeout(popT); document.querySelectorAll('.cf-trick').forEach(d => d.remove());   /* CASE-ZOOM note: no streak name over a miss */
-  R.streak = 0; W.pace(0); W.zoom(false); S.wrong(el); W.miss(); if (R.big) { W.gust(); chaseLine('gust'); }   /* the runaway note: a funny gust lifts it further off */ SFX.fizzle(); setTimeout(hud, 160);
+  unlater(popT); document.querySelectorAll('.cf-trick').forEach(d => d.remove());   /* CASE-ZOOM note: no streak name over a miss */
+  R.streak = 0; W.pace(0); W.zoom(false); S.wrong(el); W.miss(); if (R.big) { W.gust(); chaseLine('gust'); }   /* the runaway note: a funny gust lifts it further off */ SFX.fizzle(); later(hud, 160);
   if (!it.again) { const n = B.level(it.lv).count, inRun = new Set(R.q.map(x => x.lv + ':' + x.i).concat(R.again.map(a => a.it.lv + ':' + a.it.i)));   /* at most two more: the same document soon, then a new one of the same rule, never one this run already holds */
     let free = []; for (let x = 0; x < n; x++) if (x !== it.i && !inRun.has(it.lv + ':' + x)) free.push(x);
     { const rk = ruleOf(it.lv, it.i), same = free.filter(x => ruleOf(it.lv, x) === rk); if (same.length) free = same; }   /* the sister note is the same rule when the level has one */ R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i, R.deal + 2) });   /* a fresh tile order, so the second try is read, not 'the other spot' */
     if (free.length) R.again.push({ at: R.k + 7, it: B.item(it.lv, free[Math.floor(Math.random() * free.length)], R.deal + 1), sister: true }); }   /* REV3: no sister note when none is left (never the same note a third time) */
   const rv = B.reveal(it.lv, it.i), d = $('.cf-doc');
   { const mk = it.lv + ':' + (sameRule(it).length ? 'r:' + ruleOf(it.lv, it.i) : mistakeOf(rv)); R.mist[mk] = (R.mist[mk] || 0) + 1; if (R.mist[mk] === 2) R.teach = it; }   /* F1: the same mistake twice: the teaching comes back */
-  if (chaseOn()) { if (gateLane != null) CH.gateResult(false, gateLane, it.tiles.findIndex(t => same(t, rv.right))); gateLane = null; CH.cardKeys(false); setTimeout(() => { if (chaseOn()) CH.jog(true); }, 700); }
+  if (chaseOn()) { if (gateLane != null) CH.gateResult(false, gateLane, it.tiles.findIndex(t => same(t, rv.right))); gateLane = null; CH.cardKeys(false); later(() => { if (chaseOn()) CH.jog(true); }, 700); }
   showOnPaper(it, rv);
   $('#how').onclick = () => whyCard(it, rv);
   /* one short line, after he has seen it happen (rule 15: at most one short line of words) */
   const run = R, my = seq;
-  setTimeout(() => { if (R !== run || seq !== my || !d) return;
+  later(() => { if (R !== run || seq !== my || !d) return;
     /* the line and Next take the tools' place, so the desk does not grow over Reb Tzvi and the boys (they shake their heads there);
        a pick with no gap on the note keeps the right stamp, glowing, at the front of the line: it is the fix he must see */
     const t = $('#tools'), keep = rv.kind === 'pick' && !/_{2,}/.test(rv.shown), his = hisStamp(it, rv), a = document.createElement('div');
@@ -528,7 +560,7 @@ function finishCard() {
       '<p class="cf-res2">' + (pass ? 'Level passed: ' + esc(B.level(r.lv).name).replace(/[?:.!]+$/, '') + '.' + (opens ? ' The clue at ' + esc(chName(r.ch)) + ' is ready to crack!' : '') : 'Get ' + PASS + ' of ' + RUN + ' to pass. Try again!') + '</p>';
     say = pass ? 'Notes read!' + (opens ? ' Now crack the clue!' : '') : 'Good work! Get ' + PASS + ' right to pass. Try again!';
   }
-  save(); W.dark(0); W.chase(false); W.light(r.boss ? (win ? 20 : W.lit()) : W.lit()); W.shot('end'); if (win) setTimeout(() => W.fireworks(6), 700);
+  save(); W.dark(0); W.chase(false); W.light(r.boss ? (win ? 20 : W.lit()) : W.lit()); W.shot('end'); if (win) later(() => W.fireworks(6), 700);
   /* the finale sting: the case closed plays the big winner music; a clue found, the chapter jingle; a level passed, a sparkle */
   const closedNow = r.boss && win && r.ch === 'c7';
   SND.music(closedNow ? 'mus-win-epic' : null, 0.4, false);
