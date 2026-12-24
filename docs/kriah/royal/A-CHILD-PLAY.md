@@ -185,3 +185,19 @@ no recording; bundle 82 files, 69 pictures, fingerprint 9bd312c30adc8fbd; privat
 ids but fewer than 3 written items. The run adds `run:` reads of the same sign on the same day (read:בּ, gate:בּ כּ, run:בּ), so the check
 fires although the statuses are not inflated ("guided" / "learning"; records.js itemKey counts the sign once a day). Suggested: count with
 records.itemKey plus the day, or flag only when the resolved status is independent or retained.
+
+### Pass 5b: the attempt id and lane B's contract (COORD 034e5918, Dot a1b37efe, B CONTRACT.md b23cc57fd), `eca53f40e`
+- **attemptId (A defines):** `att-<reader>-<n>`, one per grown-up press (R / N) or tap, the same on every skill event of that press,
+  saved with them in the same step (a reload never re-sends it); the flight's taps get one id per tap. The road run moves one step and
+  counts one read per press, never per skill. Tested: every event of every made-up reader carries its press's id, no id mixes two reads
+  or repeats a skill; in the run, one Right on a word = all its skill events with one id, one step; a reload brings back the same sign
+  with no new events.
+- **The run on B's contract:** `arcade:<sign>` for an unaided read, `again:<sign>` for the fresh retry, `repair:<sign>` with aidUsed for
+  the read together; every run event has `run` (`run-<lesson id>-<time>`); the grown-up's rate leaves out gaps over 60 s and shows only
+  with 5+ unaided reads (B's precision view will derive it once wired, candidate 7).
+- **Tested on `eca53f40e`** (same scope as above; bundle fp ed078dc2166f817f; owner-only page version 1798112480-c8be): A play-royal 170 +
+  170 bundle; play-children all + bundle; audit plan 2, ari 85, shmuel 50, eli 42, avi 70, avi bundle 70. B learning 66, academic 47,
+  new-reader 34, returning 28, academic-flow 101; journey-check 25 + the same 1 GAP (now `arcade:בּ`). D privacy 52. C check-flight-combined
+  192, play-royal-flight 32, flight-lands 63; flight-look 1 FAIL (known fly-through overlap), flight-offline-regress (pick first card).
+- **Not wired yet (candidate 7, after B and C post test SHAs):** B's precision.js / listener.js and C's RoyalRun (royal/run). The road run is
+  A's own and can hand its movement to RoyalRun by press (attemptId) when C's part is ready.
