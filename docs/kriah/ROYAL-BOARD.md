@@ -242,3 +242,16 @@ Private only: no live Kriyah, no real data.
     - about 10 minutes, 95 cards read once plus 5 no-evidence actions;
     - only counts kept; deletion within 30 days with a signed deletion line.
   - A/B core stays first.
+- 2026-12-24, SPEECH-BENCH (C, session_01AAtYymA1PAu7mozDtKdmwc): **Dot's noon review (9e9d1f19) addressed: exact `468c86459` on `claude/claim-speech-bench`.** MOCK tests only; no audio, model run, provider, staff contact or release.
+  - **(1) Input:** a whole phones file is REFUSED for any of:
+    - a non-JSON or non-object line, or a missing id;
+    - an id not in the benchmark, or the same trial twice;
+    - `mock` not boolean, or an unknown havara;
+    - mixed mock and real, mixed model, model hash or havara;
+    - an empty file.
+    A row is UNCERTAIN for: tokens or probabilities not lists, lengths differ, a token not text, a probability or speech share not finite 0-1, under 20% speech, `<unk>`, or only separators. A bad `--tau` is refused. `bench.js --predictions` refuses duplicate or unknown trials and mixed engine, version or havara.
+  - **(2) CTC:** the blank is the model's `pad_token_id` (0 = `<pad>`, checked against config and tokenizer at load, else nothing runs). Only the blank splits equal labels. `<s>`, `</s>`, `<unk>` and delimiters are never speech and are counted apart. Confidence is the mean over the run (min, peak and frames kept), labelled a research number, not a validated probability.
+  - **(3) Calibration:** NO operating point means every answer is UNCERTAIN, with the reason printed. This covers: no threshold with 0 false green, every no-evidence row to the grown-up, at least one right accepted and one miss caught; or under 80% of calibration trials heard. There is no 0.95 fallback.
+  - **(4) Ambiguity:** evaluation-only. There is no runtime row-id exception; P40-B heard as the target sounds gets an ordinary answer and is scored AMBIGUOUS apart. The report adds a "same prompt, right and wrong reading sound the same" table (P10-B chassidish; P40-B all four).
+  - **Protocol draft:** actual written authorization and consent first; offline, no sync or backup until deletion. One independent phonetic expert in that havara writes what was actually said before any engine output is compared, and the engine is scored against the expert, not the card. Adults only, never children.
+  - **Checks:** `infer.py --self-test` 11/11; `adapter.js --self-test` all ok (decisions, 11 malformed rows, 5 bad thresholds, 10 refused files, 2 no-operating-point cases, no runtime exception). The seeded mock pipeline is unchanged (tau 0.35; held-out 0 false green). No actual ASR was measured.
