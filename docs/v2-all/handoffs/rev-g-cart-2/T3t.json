@@ -1,0 +1,384 @@
+{
+ "mode": "touch",
+ "lv": "T3",
+ "size": "390x844",
+ "startTxt": "The Mountain Cup · Course 3 of 5 Canyon Drop Times 7, 8 and 9 Start from a fact you know: 10, 5 or 4 rows. Mission: Rockslide! Each right answer clears the next rocks. Clear 5 rockslides. Fly through the portal with the answer. Win, and your name goes on the Cup! Tap an answer to fly to it Hold Gas or Brake Tap the road to jump Start Gates that wait for me",
+ "gates": [
+  {
+   "gi": 0,
+   "kind": "near",
+   "re": false,
+   "card": "4 × 7 = 28. 8 × 7 = ?",
+   "chips": [
+    "49",
+    "56",
+    "32"
+   ],
+   "solveHow": "given",
+   "plan": "right",
+   "want": 1,
+   "t0": 1798113490047,
+   "log0": 0,
+   "idle0": 0,
+   "v0": 14.9,
+   "place0": 4,
+   "how": "tap",
+   "done": true,
+   "secs": 13.9,
+   "result": "right",
+   "lane": 1,
+   "after": "7 × 8 = 56 Boost!"
+  },
+  {
+   "gi": 1,
+   "kind": "story",
+   "re": false,
+   "card": "3 shelves. 7 seforim on each shelf. How many seforim?",
+   "chips": [
+    "12",
+    "10",
+    "21"
+   ],
+   "solveHow": "story",
+   "plan": "wrong",
+   "want": 0,
+   "t0": 1798113505308,
+   "log0": 1,
+   "idle0": 0,
+   "v0": 15,
+   "place0": 4,
+   "how": "tap",
+   "done": true,
+   "secs": 11.3,
+   "result": "wrong",
+   "lane": 0,
+   "after": "3 × 7 = 21 The digits are turned around. 5 × 3 is 15. 2 × 3 is 6. 15 + 6 = 21."
+  },
+  {
+   "gi": 2,
+   "kind": "miss",
+   "re": false,
+   "card": "8 × ? = 64 Which number is missing?",
+   "chips": [
+    "9",
+    "8",
+    "10"
+   ],
+   "solveHow": "miss",
+   "plan": "slow",
+   "want": 1,
+   "t0": 1798113519808,
+   "log0": 2,
+   "idle0": 0,
+   "v0": 11.4,
+   "place0": 4,
+   "how": "tap",
+   "done": true,
+   "secs": 11.3,
+   "result": "right",
+   "lane": 1,
+   "after": "8 × 8 = 64 Right! Boost!"
+  },
+  {
+   "gi": 3,
+   "kind": "near",
+   "re": false,
+   "card": "10 × 7 = 70. 9 × 7 = ?",
+   "chips": [
+    "63",
+    "69",
+    "49"
+   ],
+   "solveHow": "given",
+   "plan": "right",
+   "want": 0,
+   "t0": 1798113532410,
+   "log0": 3,
+   "idle0": 0,
+   "v0": 15,
+   "place0": 4,
+   "how": "tap",
+   "done": true,
+   "secs": 8.3,
+   "result": "right",
+   "lane": 0,
+   "after": "9 × 7 = 63 Yes! Fly!"
+  },
+  {
+   "gi": 5,
+   "kind": "fact",
+   "re": false,
+   "card": "7 × 7 = ? Fly through the answer.",
+   "chips": [
+    "49",
+    "94",
+    "14"
+   ],
+   "solveHow": "fact",
+   "plan": "right",
+   "want": 0,
+   "t0": 1798113552751,
+   "log0": 4,
+   "idle0": 1,
+   "v0": 12,
+   "place0": 4,
+   "how": "tap",
+   "done": true,
+   "secs": 13.2,
+   "result": "right",
+   "lane": 0,
+   "after": "7 × 7 = 49 Boost!"
+  },
+  {
+   "gi": 6,
+   "kind": "fact",
+   "re": true,
+   "card": "3 × 7 = ? Fly through the answer.",
+   "chips": [
+    "10",
+    "21",
+    "12"
+   ],
+   "solveHow": "fact",
+   "plan": "right",
+   "want": 1,
+   "t0": 1798113567210,
+   "log0": 5,
+   "idle0": 1,
+   "v0": 15,
+   "place0": 4,
+   "how": "tap",
+   "done": true,
+   "secs": 11.4,
+   "result": "right",
+   "lane": 1,
+   "after": "3 × 7 = 21 Boost!"
+  },
+  {
+   "gi": 7,
+   "kind": "near",
+   "re": false,
+   "card": "5 × 6 = 30. 7 × 6 = ?",
+   "chips": [
+    "36",
+    "42",
+    "48"
+   ],
+   "solveHow": "given",
+   "plan": "wrong",
+   "want": 0,
+   "t0": 1798113579888,
+   "log0": 6,
+   "idle0": 1,
+   "v0": 15,
+   "place0": 4,
+   "how": "tap",
+   "done": true,
+   "secs": 12.1,
+   "result": "wrong",
+   "lane": 0,
+   "after": "7 × 6 = 42 That is 6 groups. 5 and 2 more is 7: 42. 5 × 6 is 30. 2 × 6 is 12. 30 + 12 = 42."
+  },
+  {
+   "gi": 8,
+   "kind": "fact",
+   "re": false,
+   "card": "9 × 9 = ? Fly through the answer.",
+   "chips": [
+    "81",
+    "72",
+    "18"
+   ],
+   "solveHow": "fact",
+   "plan": "right",
+   "want": 0,
+   "t0": 1798113595206,
+   "log0": 7,
+   "idle0": 1,
+   "v0": 11.9,
+   "place0": 4,
+   "how": "tap",
+   "done": true,
+   "secs": 12.9,
+   "result": "right",
+   "lane": 0,
+   "after": "9 × 9 = 81 Yes! Fly!"
+  },
+  {
+   "gi": 9,
+   "kind": "fact",
+   "re": false,
+   "card": "6 × 4 = ? Fly through the answer.",
+   "chips": [
+    "42",
+    "24",
+    "10"
+   ],
+   "solveHow": "fact",
+   "plan": "right",
+   "want": 1,
+   "t0": 1798113609465,
+   "log0": 8,
+   "idle0": 1,
+   "v0": 12,
+   "place0": 4,
+   "how": "tap",
+   "done": true,
+   "secs": 14,
+   "result": "right",
+   "lane": 1,
+   "after": "6 × 4 = 24 Boost!"
+  },
+  {
+   "gi": 10,
+   "kind": "fact",
+   "re": true,
+   "card": "7 × 6 = ? Fly through the answer.",
+   "chips": [
+    "13",
+    "42",
+    "24"
+   ],
+   "solveHow": "fact",
+   "plan": "right",
+   "want": 1,
+   "t0": 1798113624811,
+   "log0": 9,
+   "idle0": 1,
+   "v0": 15,
+   "place0": 4,
+   "how": "tap",
+   "done": true,
+   "secs": 11.3,
+   "result": "right",
+   "lane": 1,
+   "after": "7 × 6 = 42 Boost!"
+  },
+  {
+   "gi": 11,
+   "kind": "near",
+   "re": false,
+   "card": "10 × 7 = 70. 9 × 7 = ?",
+   "chips": [
+    "70",
+    "56",
+    "63"
+   ],
+   "solveHow": "given",
+   "plan": "right",
+   "want": 2,
+   "t0": 1798113637329,
+   "log0": 10,
+   "idle0": 1,
+   "v0": 15,
+   "place0": 4,
+   "how": "tap",
+   "done": true,
+   "secs": 11.3,
+   "result": "right",
+   "lane": 2,
+   "after": "7 × 9 = 63 Yes! Fly!"
+  }
+ ],
+ "solveMismatch": [],
+ "pause": {
+  "paused": true,
+  "held": 0,
+  "resumed": true,
+  "text": "Paused Take a break. Nothing moves until you go on. Go on Skip this question"
+ },
+ "turbo": [
+  {
+   "bank0": 2,
+   "bank1": 1,
+   "on": true,
+   "v0": 15,
+   "v1": 23.4
+  },
+  {
+   "bank0": 1,
+   "bank1": 0,
+   "on": true,
+   "v0": 16.9,
+   "v1": 23.8
+  }
+ ],
+ "brakeTest": {
+  "v0": 11.4,
+  "v1": 9.6,
+  "gateStillOpen": true
+ },
+ "idleSeen": [],
+ "howto": 0,
+ "errs": [],
+ "end": {
+  "end": {
+   "stars": 1,
+   "place": 4,
+   "right": 9,
+   "first": 7,
+   "time": 199.24200000001363,
+   "rep": {
+    "right": 9,
+    "wrong": 2,
+    "caught": {
+     "undefined": 2
+    },
+    "facts": {
+     "7 × 8": {
+      "right": 1,
+      "wrong": 0
+     },
+     "3 × 7": {
+      "right": 1,
+      "wrong": 1
+     },
+     "8 × 8": {
+      "right": 1,
+      "wrong": 0
+     },
+     "9 × 7": {
+      "right": 1,
+      "wrong": 0
+     },
+     "7 × 7": {
+      "right": 1,
+      "wrong": 0
+     },
+     "7 × 6": {
+      "right": 1,
+      "wrong": 1
+     },
+     "9 × 9": {
+      "right": 1,
+      "wrong": 0
+     },
+     "6 × 4": {
+      "right": 1,
+      "wrong": 0
+     },
+     "7 × 9": {
+      "right": 1,
+      "wrong": 0
+     }
+    }
+   }
+  },
+  "box": "★★★ $0.18 earned (preview) · 9 on the Gates Your careful work got it right. Mission done: Rockslide! Each right answer clears the next rocks. Clear 5 rockslides. You finished 4th! 9 of 12 gates right (2 on the second try). Time 199.2 s. You fixed 3 × 7 and got it right the next time! Next course: Ice Bends Race Ice BendsDone",
+  "cents": 18
+ },
+ "raceSecs": 204,
+ "summary": {
+  "gates": 11,
+  "perMin": 3.2,
+  "kinds": {
+   "near": 4,
+   "story": 1,
+   "miss": 1,
+   "fact": 5
+  },
+  "planVsResult": [],
+  "idle": [],
+  "avgSecs": 11.9
+ }
+}

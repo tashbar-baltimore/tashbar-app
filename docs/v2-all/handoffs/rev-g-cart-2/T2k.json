@@ -1,0 +1,347 @@
+{
+ "mode": "keys",
+ "lv": "T2",
+ "size": "1366x768",
+ "startTxt": "The Mountain Cup · Course 2 of 5 Eagle Ridge Times 3, 4 and 6 Use a fact you know. Double it. Mission: Finish ahead of both twins. A right double gate slows them both. Fly through the portal with the answer. Win, and your name goes on the Cup! ←→ steer Space gas B brake J jump T turbo P pause Start Gates that wait for me",
+ "gates": [
+  {
+   "gi": 0,
+   "kind": "dbl",
+   "re": false,
+   "card": "2 × 5 = 10. 4 × 5 = ?",
+   "chips": [
+    "25",
+    "30",
+    "20"
+   ],
+   "solveHow": "given",
+   "plan": "right",
+   "want": 2,
+   "t0": 1798113489249,
+   "log0": 0,
+   "idle0": 0,
+   "v0": 24.3,
+   "place0": 3,
+   "how": "keys",
+   "done": true,
+   "secs": 6.7,
+   "result": "right",
+   "lane": 2,
+   "after": "4 × 5 = 20 Right! Boost!"
+  },
+  {
+   "gi": 1,
+   "kind": "fact",
+   "re": false,
+   "card": "4 × 3 = ? Fly through the answer.",
+   "chips": [
+    "12",
+    "7",
+    "21"
+   ],
+   "solveHow": "fact",
+   "plan": "wrong",
+   "want": 1,
+   "t0": 1798113496984,
+   "log0": 1,
+   "idle0": 0,
+   "v0": 14.8,
+   "place0": 1,
+   "how": "keys",
+   "done": true,
+   "secs": 7.8,
+   "result": "wrong",
+   "lane": 1,
+   "after": "4 × 3 = 12 That is 4 + 3. This is times. Double 3 is 6. Double 6 is 12."
+  },
+  {
+   "gi": 2,
+   "kind": "fact",
+   "re": false,
+   "card": "5 × 4 = ? Fly through the answer.",
+   "chips": [
+    "9",
+    "20",
+    "40"
+   ],
+   "solveHow": "fact",
+   "plan": "slow",
+   "want": 1,
+   "t0": 1798113508033,
+   "log0": 2,
+   "idle0": 0,
+   "v0": 22.9,
+   "place0": 1,
+   "how": "keys",
+   "done": true,
+   "secs": 7.9,
+   "result": "right",
+   "lane": 1,
+   "after": "5 × 4 = 20 Boost!"
+  },
+  {
+   "gi": 3,
+   "kind": "dbl",
+   "re": false,
+   "card": "2 × 7 = 14. 3 × 7 = ?",
+   "chips": [
+    "15",
+    "21",
+    "28"
+   ],
+   "solveHow": "given",
+   "plan": "right",
+   "want": 1,
+   "t0": 1798113517294,
+   "log0": 3,
+   "idle0": 0,
+   "v0": 25,
+   "place0": 1,
+   "how": "keys",
+   "done": true,
+   "secs": 6.3,
+   "result": "right",
+   "lane": 1,
+   "after": "7 × 3 = 21 Boost!"
+  },
+  {
+   "gi": 5,
+   "kind": "dbl",
+   "re": false,
+   "card": "2 × 7 = 14. 4 × 7 = ?",
+   "chips": [
+    "28",
+    "35",
+    "42"
+   ],
+   "solveHow": "given",
+   "plan": "right",
+   "want": 0,
+   "t0": 1798113534888,
+   "log0": 4,
+   "idle0": 1,
+   "v0": 11.3,
+   "place0": 1,
+   "how": "keys",
+   "done": true,
+   "secs": 9.7,
+   "result": "right",
+   "lane": 0,
+   "after": "7 × 4 = 28 Yes! Fly!"
+  },
+  {
+   "gi": 7,
+   "kind": "story",
+   "re": false,
+   "card": "4 karts. 6 stickers on each kart. How many stickers?",
+   "chips": [
+    "10",
+    "24",
+    "42"
+   ],
+   "solveHow": "story",
+   "plan": "wrong",
+   "want": 0,
+   "t0": 1798113557165,
+   "log0": 5,
+   "idle0": 2,
+   "v0": 11,
+   "place0": 1,
+   "how": "keys",
+   "done": true,
+   "secs": 13.2,
+   "result": "wrong",
+   "lane": 0,
+   "after": "4 × 6 = 24 That is 4 + 6. This is times. 3 × 4 is 12. Double 12 is 24."
+  },
+  {
+   "gi": 8,
+   "kind": "fact",
+   "re": true,
+   "card": "4 × 3 = ? Fly through the answer.",
+   "chips": [
+    "21",
+    "7",
+    "12"
+   ],
+   "solveHow": "fact",
+   "plan": "right",
+   "want": 2,
+   "t0": 1798113573582,
+   "log0": 6,
+   "idle0": 2,
+   "v0": 12,
+   "place0": 1,
+   "how": "keys",
+   "done": true,
+   "secs": 13.5,
+   "result": "right",
+   "lane": 2,
+   "after": "4 × 3 = 12 Right! Boost!"
+  },
+  {
+   "gi": 9,
+   "kind": "dbl",
+   "re": false,
+   "card": "3 × 3 = 9. 6 × 3 = ?",
+   "chips": [
+    "18",
+    "27",
+    "21"
+   ],
+   "solveHow": "given",
+   "plan": "right",
+   "want": 0,
+   "t0": 1798113588450,
+   "log0": 7,
+   "idle0": 2,
+   "v0": 12,
+   "place0": 4,
+   "how": "keys",
+   "done": true,
+   "secs": 13.1,
+   "result": "right",
+   "lane": 0,
+   "after": "3 × 6 = 18 Right! Boost!"
+  },
+  {
+   "gi": 10,
+   "kind": "fact",
+   "re": true,
+   "card": "4 × 6 = ? Fly through the answer.",
+   "chips": [
+    "24",
+    "42",
+    "10"
+   ],
+   "solveHow": "fact",
+   "plan": "right",
+   "want": 0,
+   "t0": 1798113602940,
+   "log0": 8,
+   "idle0": 2,
+   "v0": 15,
+   "place0": 4,
+   "how": "keys",
+   "done": true,
+   "secs": 11.2,
+   "result": "right",
+   "lane": 0,
+   "after": "4 × 6 = 24 Yes! Fly!"
+  },
+  {
+   "gi": 11,
+   "kind": "dbl",
+   "re": false,
+   "card": "2 × 3 = 6. 3 × 3 = ?",
+   "chips": [
+    "9",
+    "7",
+    "6"
+   ],
+   "solveHow": "given",
+   "plan": "right",
+   "want": 0,
+   "t0": 1798113615514,
+   "log0": 9,
+   "idle0": 2,
+   "v0": 15,
+   "place0": 4,
+   "how": "keys",
+   "done": true,
+   "secs": 11.6,
+   "result": "right",
+   "lane": 0,
+   "after": "3 × 3 = 9 Boost!"
+  }
+ ],
+ "solveMismatch": [],
+ "pause": {
+  "paused": true,
+  "held": 0,
+  "resumed": true,
+  "text": "Paused Take a break. Nothing moves until you go on. Go on Skip this question"
+ },
+ "turbo": [
+  {
+   "bank0": 1,
+   "bank1": 0,
+   "on": true,
+   "v0": 17.5,
+   "v1": 21.2
+  }
+ ],
+ "brakeTest": {
+  "v0": 22.9,
+  "v1": 8.2,
+  "gateStillOpen": true
+ },
+ "idleSeen": [],
+ "howto": 0,
+ "errs": [],
+ "end": {
+  "end": {
+   "stars": 1,
+   "place": 4,
+   "right": 8,
+   "first": 6,
+   "time": 189.74240000001004,
+   "rep": {
+    "right": 8,
+    "wrong": 2,
+    "caught": {
+     "undefined": 2
+    },
+    "facts": {
+     "4 × 5": {
+      "right": 1,
+      "wrong": 0
+     },
+     "4 × 3": {
+      "right": 1,
+      "wrong": 1
+     },
+     "5 × 4": {
+      "right": 1,
+      "wrong": 0
+     },
+     "7 × 3": {
+      "right": 1,
+      "wrong": 0
+     },
+     "7 × 4": {
+      "right": 1,
+      "wrong": 0
+     },
+     "4 × 6": {
+      "right": 1,
+      "wrong": 1
+     },
+     "3 × 6": {
+      "right": 1,
+      "wrong": 0
+     },
+     "3 × 3": {
+      "right": 1,
+      "wrong": 0
+     }
+    }
+   }
+  },
+  "box": "★★★ $0.16 earned (preview) · 8 on the Gates You took your time and got it. Mission not yet: Finish ahead of both twins. A right double gate slows them both. You finished 4th! 8 of 12 gates right (2 on the second try). Time 189.7 s. You fixed 4 × 3 and got it right the next time! Get 9 gates right to open the next course. Race againDone",
+  "cents": 16
+ },
+ "raceSecs": 195,
+ "summary": {
+  "gates": 10,
+  "perMin": 3.1,
+  "kinds": {
+   "dbl": 5,
+   "fact": 4,
+   "story": 1
+  },
+  "planVsResult": [],
+  "idle": [],
+  "avgSecs": 10.1
+ }
+}

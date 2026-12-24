@@ -1,0 +1,411 @@
+{
+ "mode": "keys",
+ "lv": "T2",
+ "size": "1366x768",
+ "startTxt": "The Mountain Cup · Course 2 of 5 Eagle Ridge Times 3, 4 and 6 Use a fact you know. Double it. Mission: Finish ahead of both twins. A right double gate slows them both. Fly through the portal with the answer. Win, and your name goes on the Cup! ←→ steer Space gas B brake J jump T turbo P pause Start Gates that wait for me",
+ "gates": [
+  {
+   "gi": 0,
+   "kind": "dbl",
+   "re": false,
+   "card": "2 × 7 = 14. 3 × 7 = ?",
+   "chips": [
+    "28",
+    "15",
+    "21"
+   ],
+   "solveHow": "given",
+   "plan": "right",
+   "want": 2,
+   "t0": 1798113830966,
+   "log0": 0,
+   "idle0": 0,
+   "v0": 24.3,
+   "place0": 3,
+   "how": "keys",
+   "done": true,
+   "secs": 6.6,
+   "result": "right",
+   "lane": 2,
+   "after": "3 × 7 = 21 Boost!"
+  },
+  {
+   "gi": 1,
+   "kind": "dbl",
+   "re": false,
+   "card": "3 × 9 = 27. 6 × 9 = ?",
+   "chips": [
+    "45",
+    "27",
+    "54"
+   ],
+   "solveHow": "given",
+   "plan": "right",
+   "want": 2,
+   "t0": 1798113838700,
+   "log0": 1,
+   "idle0": 0,
+   "v0": 15,
+   "place0": 1,
+   "how": "keys",
+   "done": true,
+   "secs": 7.8,
+   "result": "right",
+   "lane": 2,
+   "after": "9 × 6 = 54 Right! Boost!"
+  },
+  {
+   "gi": 2,
+   "kind": "fact",
+   "re": false,
+   "card": "6 × 4 = ? Fly through the answer.",
+   "chips": [
+    "42",
+    "24",
+    "10"
+   ],
+   "solveHow": "fact",
+   "plan": "right",
+   "want": 1,
+   "t0": 1798113847814,
+   "log0": 2,
+   "idle0": 0,
+   "v0": 11.7,
+   "place0": 1,
+   "how": "keys",
+   "done": true,
+   "secs": 7.9,
+   "result": "right",
+   "lane": 1,
+   "after": "6 × 4 = 24 Boost!"
+  },
+  {
+   "gi": 3,
+   "kind": "story",
+   "re": false,
+   "card": "3 karts. 9 stickers on each kart. How many stickers?",
+   "chips": [
+    "72",
+    "12",
+    "27"
+   ],
+   "solveHow": "story",
+   "plan": "right",
+   "want": 2,
+   "t0": 1798113857076,
+   "log0": 3,
+   "idle0": 0,
+   "v0": 25,
+   "place0": 1,
+   "how": "keys",
+   "done": true,
+   "secs": 6.3,
+   "result": "right",
+   "lane": 2,
+   "after": "3 × 9 = 27 Boost!"
+  },
+  {
+   "gi": 4,
+   "kind": "miss",
+   "re": false,
+   "card": "5 × ? = 40 Which number is missing?",
+   "chips": [
+    "9",
+    "8",
+    "10"
+   ],
+   "solveHow": "miss",
+   "plan": "right",
+   "want": 1,
+   "t0": 1798113864698,
+   "log0": 4,
+   "idle0": 0,
+   "v0": 25,
+   "place0": 1,
+   "how": "keys",
+   "done": true,
+   "secs": 7.3,
+   "result": "right",
+   "lane": 1,
+   "after": "5 × 8 = 40 Right! Boost!"
+  },
+  {
+   "gi": 5,
+   "kind": "dbl",
+   "re": false,
+   "card": "2 × 3 = 6. 4 × 3 = ?",
+   "chips": [
+    "15",
+    "12",
+    "18"
+   ],
+   "solveHow": "given",
+   "plan": "right",
+   "want": 1,
+   "t0": 1798113873115,
+   "log0": 5,
+   "idle0": 0,
+   "v0": 25,
+   "place0": 1,
+   "how": "keys",
+   "done": true,
+   "secs": 8.1,
+   "result": "right",
+   "lane": 1,
+   "after": "4 × 3 = 12 Boost!"
+  },
+  {
+   "gi": 6,
+   "kind": "story",
+   "re": false,
+   "card": "4 laps. 6 pine trees on each lap. How many trees?",
+   "chips": [
+    "42",
+    "10",
+    "24"
+   ],
+   "solveHow": "story",
+   "plan": "right",
+   "want": 2,
+   "t0": 1798113882396,
+   "log0": 6,
+   "idle0": 0,
+   "v0": 25,
+   "place0": 1,
+   "how": "keys",
+   "done": true,
+   "secs": 6.4,
+   "result": "right",
+   "lane": 2,
+   "after": "4 × 6 = 24 Boost!"
+  },
+  {
+   "gi": 7,
+   "kind": "fact",
+   "re": false,
+   "card": "4 × 4 = ? Fly through the answer.",
+   "chips": [
+    "8",
+    "16",
+    "61"
+   ],
+   "solveHow": "fact",
+   "plan": "right",
+   "want": 1,
+   "t0": 1798113890005,
+   "log0": 7,
+   "idle0": 0,
+   "v0": 25,
+   "place0": 1,
+   "how": "keys",
+   "done": true,
+   "secs": 6.3,
+   "result": "right",
+   "lane": 1,
+   "after": "4 × 4 = 16 Right! Boost!"
+  },
+  {
+   "gi": 8,
+   "kind": "dbl",
+   "re": false,
+   "card": "2 × 7 = 14. 3 × 7 = ?",
+   "chips": [
+    "21",
+    "28",
+    "14"
+   ],
+   "solveHow": "given",
+   "plan": "right",
+   "want": 0,
+   "t0": 1798113897579,
+   "log0": 8,
+   "idle0": 0,
+   "v0": 25,
+   "place0": 1,
+   "how": "keys",
+   "done": true,
+   "secs": 6.2,
+   "result": "right",
+   "lane": 0,
+   "after": "3 × 7 = 21 Right! Boost!"
+  },
+  {
+   "gi": 9,
+   "kind": "fact",
+   "re": false,
+   "card": "4 × 9 = ? Fly through the answer.",
+   "chips": [
+    "36",
+    "22",
+    "13"
+   ],
+   "solveHow": "fact",
+   "plan": "right",
+   "want": 0,
+   "t0": 1798113905122,
+   "log0": 9,
+   "idle0": 0,
+   "v0": 25,
+   "place0": 1,
+   "how": "keys",
+   "done": true,
+   "secs": 6.4,
+   "result": "right",
+   "lane": 0,
+   "after": "4 × 9 = 36 Right! Boost!"
+  },
+  {
+   "gi": 10,
+   "kind": "story",
+   "re": false,
+   "card": "6 boxes. 8 cones in each box. How many cones?",
+   "chips": [
+    "84",
+    "14",
+    "48"
+   ],
+   "solveHow": "story",
+   "plan": "right",
+   "want": 2,
+   "t0": 1798113912721,
+   "log0": 10,
+   "idle0": 0,
+   "v0": 25,
+   "place0": 1,
+   "how": "keys",
+   "done": true,
+   "secs": 5.7,
+   "result": "right",
+   "lane": 2,
+   "after": "6 × 8 = 48 Right! Boost!"
+  },
+  {
+   "gi": 11,
+   "kind": "dbl",
+   "re": false,
+   "card": "2 × 7 = 14. 4 × 7 = ?",
+   "chips": [
+    "21",
+    "14",
+    "28"
+   ],
+   "solveHow": "given",
+   "plan": "right",
+   "want": 2,
+   "t0": 1798113919750,
+   "log0": 11,
+   "idle0": 0,
+   "v0": 20.3,
+   "place0": 1,
+   "how": "keys",
+   "done": true,
+   "secs": 6.7,
+   "result": "right",
+   "lane": 2,
+   "after": "7 × 4 = 28 Boost!"
+  }
+ ],
+ "solveMismatch": [],
+ "pause": {
+  "paused": true,
+  "held": 0,
+  "resumed": true,
+  "text": "Paused Take a break. Nothing moves until you go on. Go on Skip this question"
+ },
+ "turbo": [
+  {
+   "bank0": 2,
+   "bank1": 1,
+   "on": true,
+   "v0": 18.9,
+   "v1": 32.4
+  },
+  {
+   "bank0": 1,
+   "bank1": 0,
+   "on": true,
+   "v0": 17.4,
+   "v1": 25.2
+  }
+ ],
+ "brakeTest": null,
+ "idleSeen": [],
+ "howto": 0,
+ "errs": [],
+ "end": {
+  "end": {
+   "stars": 3,
+   "place": 1,
+   "right": 12,
+   "first": 12,
+   "time": 143.8943000000002,
+   "rep": {
+    "right": 12,
+    "wrong": 0,
+    "caught": {},
+    "facts": {
+     "3 × 7": {
+      "right": 2,
+      "wrong": 0
+     },
+     "9 × 6": {
+      "right": 1,
+      "wrong": 0
+     },
+     "6 × 4": {
+      "right": 1,
+      "wrong": 0
+     },
+     "3 × 9": {
+      "right": 1,
+      "wrong": 0
+     },
+     "5 × 8": {
+      "right": 1,
+      "wrong": 0
+     },
+     "4 × 3": {
+      "right": 1,
+      "wrong": 0
+     },
+     "4 × 6": {
+      "right": 1,
+      "wrong": 0
+     },
+     "4 × 4": {
+      "right": 1,
+      "wrong": 0
+     },
+     "4 × 9": {
+      "right": 1,
+      "wrong": 0
+     },
+     "6 × 8": {
+      "right": 1,
+      "wrong": 0
+     },
+     "7 × 4": {
+      "right": 1,
+      "wrong": 0
+     }
+    }
+   }
+  },
+  "box": "★★★ $0.44 earned (preview) · 12 on the Gates You've got this skill now! Mission done: Finish ahead of both twins. A right double gate slows them both. You won Eagle Ridge! 12 of 12 gates right. Time 143.9 s. Every gate on the first try. That is real speed! Your name is on the Cup! Next course: Canyon Drop Race Canyon DropDone",
+  "cents": 44
+ },
+ "raceSecs": 149,
+ "summary": {
+  "gates": 12,
+  "perMin": 4.8,
+  "kinds": {
+   "dbl": 5,
+   "fact": 3,
+   "story": 3,
+   "miss": 1
+  },
+  "planVsResult": [],
+  "idle": [],
+  "avgSecs": 6.8
+ }
+}

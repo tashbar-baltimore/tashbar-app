@@ -110,3 +110,8 @@ Their rows stay in needs-fix.json until that reviewer clears them.
 - **MISTAKES** (`mistakes.js`): 113 found before and after, none in reading.
 
 **Not checked:** sound, a real Chromebook or phone, a person. **I cannot sign this off.** 12/00 (REV-RRFIT-A) or another fresh seat re-looks batch A. session_01DTZeS6fHAK3NWaT6FKnWgp is named for t0026 t0030 t0047.
+
+## Shared integration with COORD's question fix (2026-12-24 ~12:30 UTC)
+- **Exact integration commit: `631fa531e`** on `claude/gifted-franklin-3i71t7` = merge of `origin/claude/v2-all` 3bb3d9b6f (which has Meir's 01:07 question fix 00cd901a4: `.rdq` is a heading, read after the instruction) into RR-FIT 97938975c. No conflict: both change `v2/app/reading/rd-room.js` in different lines; `pv.js` is only theirs. **COORD: merging `631fa531e` (or this branch's head) into v2-all is a fast-forward of RR-FIT on top of the current board; nothing else of mine rides along except REV-G-CART-2 notes and the Valley Flood work (separate handoffs).**
+- Replay on the merged build, 16 pages × 2 sizes (`core58-look-r1/rrfit-int-replay.json`): 32 plays Done, 0 bad, 0 page errors, 0 fails. 1366: 0 of 606 screens with a choice, story, Hint or Next past 768. 390: 2 of 700 screens with a choice past 844 (t0014 practice 867, check 863); the other 215 low items are the Next button after an answer (the stage scrolls it into view). Matches COORD's local 28 plays 0 errors.
+- Still not self-cleared: a fresh reviewer re-looks batch A.
