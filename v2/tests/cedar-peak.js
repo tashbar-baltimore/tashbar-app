@@ -68,7 +68,7 @@ module.exports = async function (browser) {
           if (m.some(d => d > 1 && d < 8) && W.jump()) rec.jump++; if (s.R && s.R.sec != null) rec.secs[s.R.sec] = 1; if (s.armed && W.gatesUp() && document.querySelector('.cp-hat:not(.out)')) rec.hatOver++; if (s.R) { rec.slide = Math.max(rec.slide, s.R.slides || 0); rec.oops = Math.max(rec.oops, s.R.rivalOops || 0); } }, 100); });
       await pg.evaluate(() => { const r = window.__cpThr = { max: 1, turbo: 0 }; setInterval(() => { const s = window.__peak.state(); r.max = Math.max(r.max, window.__peak.W.stats().thr); if (s.R) r.turbo = Math.max(r.turbo, s.R.turbo || 0); }, 100); });
       let made = {}, missed = 0, again = false, sawChart = false;
-      let coached = 0;
+      let coached = 0, supply = 0;
       for (let g = 0; g < gates + coached; g++) {
         await pg.waitForFunction(() => { const s = window.__peak.state(); return !s.R || (s.armed && window.__peak.W.gatesUp()); }, null, { timeout: 60000 });
         const s = await pg.evaluate(() => { const s = window.__peak.state(); return { R: !!s.R, cur: s.cur }; });
@@ -76,6 +76,13 @@ module.exports = async function (browser) {
         if (g === 0 && !s.cur.coach) out.fails.push(tag + ': the first gate of a new level is not the coached Together gate (Coach shows you first)');
         if (s.cur.coach) { coached = 1; const sc = await pg.evaluate(() => { const r = window.__peak.state().R; return { right: r.right, asked: r.asked, k: r.k }; }); if (sc.right || sc.asked) out.fails.push(tag + ': Watch me counted in his score'); }
         if (JSON.stringify(s.cur).indexOf('"a"') >= 0) out.fails.push(tag + ': the item on the page holds its key');
+        if (s.cur.build) {   /* SUPPLY RUN (stage 2): one row per non-zero digit; ski to the flag worth that place; a row is not a gate of its own */
+          const b = s.cur.build, pl = b.places[b.row], want = String(b.dig[pl] * [100, 10, 1][pl]), w2 = await pg.evaluate(() => window.__peak.W.stats().gates);
+          if (!w2.includes(want) || w2.filter(x => /^\d+$/.test(x) && +x % (b.dig[pl]) === 0).length !== 3) out.fails.push(tag + ': a supply row does not show its digit in the three places: ' + w2.join('/'));
+          supply++; coached++; const seq1 = await pg.evaluate(() => window.__peak.state().seq);
+          await pg.keyboard.press(String(w2.indexOf(want) + 1));
+          await pg.waitForFunction(([q, r]) => { const s = window.__peak.state(); return !s.R || s.seq !== q || (s.cur && s.cur.build && s.cur.build.row > r && s.armed); }, [seq1, b.row], { timeout: 30000 });
+          continue; }
         const words = await pg.evaluate(() => window.__peak.W.stats().gates), j = B.judge(s.cur.lv, s.cur.i, '');
         let lane = words.indexOf(j.right);
         /* miss on purpose (big screen): the first two times a gate's mistake matches one he already made, or the first two misses */
@@ -89,6 +96,7 @@ module.exports = async function (browser) {
           if (missed === 2) { await pg.waitForSelector('.cp-again', { timeout: 5000 }).then(() => { again = true; }).catch(() => {}); await shot('again'); await pg.click('#gotit').catch(() => {}); }
         } else { await pg.keyboard.press(String(lane + 1)); await pg.waitForFunction(q => !window.__peak.state().R || window.__peak.state().seq !== q, seq0, { timeout: 30000 }); }
       }
+      if (gates > 10 && !supply) out.fails.push(tag + ': Build the number had no supply run (stage 2)');
       if (gates > 10) {   /* 5. the turbo is banked, never automatic */
         const t = await pg.evaluate(() => window.__cpThr);
         if (!t.turbo) out.fails.push(tag + ': 5 clean gates in a row banked no turbo'); else if (t.max > 1) out.fails.push(tag + ': the speed went up by itself (throttle ' + t.max + ') with no turbo fired'); else out.oks.push(tag + ': a turbo was banked (' + t.turbo + ') and nothing sped him up by itself');

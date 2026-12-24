@@ -67,3 +67,4 @@
 .cp-ball{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#d6e9fb);box-shadow:0 1px 3px rgba(0,0,0,.35);transition:left .45s cubic-bezier(.3,.6,.4,1),transform .45s;z-index:3}
 .cp-ball.go{transform:translateY(-14px) scale(1.2)}
 @media (max-width:600px){.cp-snow{right:auto;left:12px;bottom:154px;min-width:120px;font-size:18px}}
+.cp-supply .cp-chart td{min-width:40px;height:40px;font-size:26px}@media (max-width:600px){.cp-supply .cp-chart td{min-width:32px;height:32px;font-size:21px}}

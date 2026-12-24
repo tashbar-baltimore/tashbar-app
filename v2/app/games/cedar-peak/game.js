@@ -31,7 +31,7 @@ const SECTIONS = [
 ];
 const SEC_GATES = 4;
 /* CHIZUK (stage.js praise): what he did, by the kind of problem ("You worked out the parts!"); never the number itself (REV-CHIZUK SMALL 4) */
-const WHAT = { parts: 'the number', unsaid: 'the number', mixed: 'the number', worth: 'the worth', squeeze: 'the number', gap: 'the number', jumble: 'the number', stretch: 'the parts', cmp: 'the bigger side', top3: 'the biggest number', jump: 'the jump' };
+const WHAT = { supply: 'the load', parts: 'the number', unsaid: 'the number', mixed: 'the number', worth: 'the worth', squeeze: 'the number', gap: 'the number', jumble: 'the number', stretch: 'the parts', cmp: 'the bigger side', top3: 'the biggest number', jump: 'the jump' };
 const RUN = 20, REVIEW = 4, PASS = 17, RACE = 10, RACE_PASS = 9;
 const SLOPE = {   /* Coach Shimon's lines per run (chapter) */
   c1: ['Lodge Run, the first run of the Cup.', 'Every clean gate adds tzedakah for the ambulance.']
@@ -224,6 +224,31 @@ function teachCard(it, small) {   /* the card while Coach explains: the rule, th
   card('<div class="sl-q cp-teach"><img class="sl-face" src="/pics/ski-coach.webp" alt=""><div class="sl-qt"><small>Watch me first</small><h2>' + t.q + '</h2>' +
     '<ol class="cp-tlines">' + t.lines.map(l => '<li>' + esc(l) + '</li>').join('') + '</ol>' + HP.chart(t.rows, t.lit) + '</div>' + go('Show me', 'showme') + '</div>');
 }
+/* ---------- SUPPLY RUN (G-SKI Games 2.0, stage 2; GAMES-2-REBUILD "Place value: assemble the hundreds, tens and ones of an actual
+   supply order"). In Build the number (P1), two gates a run become a supply order for the new ambulance: rows of 100 / 10 / 1 flags rise,
+   each flag he skis through loads that much onto the sled, and the place chart fills as he goes. Exactly the order = one right answer;
+   a flag that makes it too much is a miss that says why. The number is never on a gate: he builds it with his skis. ---------- */
+const SUPPLY_AT = [5, 13], SUPPLY_WHAT = ['bandages', 'blankets', 'ice packs', 'water bottles', 'warm socks'];
+function supplyRow(b) { const pl = b.places[b.row], d = b.dig[pl]; return shuffle([String(d), String(d * 10), String(d * 100)]); }   /* the digit in all three places: he skis to the one this place is worth */
+function supplyItem(id) {
+  const L = B.level(id), ok = []; (L.items || []).forEach((x, i) => { const it = B.item(id, i), n = +B.judge(id, i, '').right; if (it.kind === 'parts' && n >= 100 && n < 1000) ok.push({ it, n }); });
+  if (!ok.length) return null; const o = ok[Math.floor(Math.random() * ok.length)], dig = String(o.n).split('').map(Number), places = [0, 1, 2].filter(k => dig[k] > 0);
+  const b = { target: o.n, sum: 0, dig, places, row: 0 };
+  return { lv: id, i: -2, kind: 'supply', q: dig[0] + ' hundreds, ' + dig[1] + ' tens, ' + dig[2] + ' ones', say: 'Supply run! Load ' + dig[0] + ' hundreds, ' + dig[1] + ' tens and ' + dig[2] + ' ones of ' + pick(SUPPLY_WHAT) + '.',
+    gates: supplyRow(b), build: b };
+}
+function supplyCard(it) { const b = it.build, pl = b.places[b.row], nm = ['hundreds', 'tens', 'ones'][pl];
+  card('<div class="sl-q cp-supply"><img class="sl-face" src="/pics/ski-coach.webp" alt=""><div class="sl-qt"><small>Supply run: load ' + esc(it.q) + '</small><h2>' + (pl == null ? 'Loaded!' : 'Now the ' + nm + ': ' + b.dig[pl] + ' ' + nm) + '</h2>' +
+    HP.chart([{ n: b.sum, lab: 'on the sled' }], pl == null ? -1 : pl) + '</div></div>'); }
+function supplyStep(lane, words) {   /* one row: the flag he skis through goes on the sled */
+  const it = cur, b = it.build, pl = b.places[b.row], d = b.dig[pl], want = d * [100, 10, 1][pl], w = +words[lane]; armed = false; input(); const h = $('#hint'); if (h) h.hidden = true;
+  if (w !== want) {   /* the digit in the wrong place: it is worth something else */
+    it.ok = false; it.right = String(b.target); it.chosen = String(b.sum + w); it.mistake = 'over';
+    it.x = { sum: b.sum + want, p: pl, say: 'The ' + d + ' is in the ' + ['hundreds', 'tens', 'ones'][pl] + '. It is worth ' + want + ', not ' + w + '.' };
+    W.commit(lane, false, words.indexOf(String(want)), false); SFX.carve(); return; }
+  b.sum += w; b.row++;
+  if (b.row >= b.places.length) { it.ok = true; it.right = String(b.target); it.chosen = String(b.sum); W.commit(lane, true, lane, false); SFX.carve(); trickPop('Supply loaded: ' + b.target + '!'); supplyCard(it); return; }
+  it.part = true; W.commit(lane, true, lane, false); SFX.carve(); SFX.pole(); supplyCard(it); }
 function start(id, race) {
   const lv = race ? null : B.level(id), ch = race ? id : lv.ch;
   R = { lv: race ? null : id, ch, race: !!race, q: pickRun(id, race), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], tuck: false, pace: [], t0: performance.now() };
@@ -274,7 +299,8 @@ function next() {
   if (R.teach && R.teach.length) it = R.teach.shift(); else {
   const due = R.again.findIndex(a => a.at <= R.k);
   if (due >= 0 && R.asked >= 1 && !(cur && R.again[due].it.lv === cur.lv && R.again[due].it.i === cur.i && R.k < R.q.length)) { const a = R.again.splice(due, 1)[0]; it = a.it; again = a.skip ? a.wasAgain : !a.more; more = a.skip ? a.wasMore : !!a.more; }   /* never the gate he just had, twice in a row */
-  else if (R.k < R.q.length) { const x = R.q[R.k]; it = B.item(x.lv, x.i); it.review = x.review; R.k++; }
+  else if (R.k < R.q.length) { const x = R.q[R.k]; it = B.item(x.lv, x.i); it.review = x.review; R.k++;
+    if (!R.race && R.lv === 'P1' && SUPPLY_AT.indexOf(R.k) >= 0) { const sp = supplyItem('P1'); if (sp) it = sp; } }
   else if (R.again.length) { const a = R.again.shift(); it = a.it; again = a.skip ? a.wasAgain : !a.more; more = a.skip ? a.wasMore : !!a.more; }   /* review 5 SMALL 7: a NEW gate with the same rule is a real gate: it counts and pays */
   else return afterBanner(finish); }   /* the end card waits until a banner ('20 in a row! +$1.00') has gone, so it never covers the summary (review 3) */
   if (!again && !R.race && !R.stretch && R.q.length >= STRETCH * 2 && R.k === R.q.length - STRETCH + 1) stretchStart();
@@ -283,7 +309,7 @@ function next() {
   course(again || more);
   it.again = again; it.more = more; cur = it; armed = false; seq++; S.item(); if (again || it.demo || it.coach) { S.paid = true; }   /* Watch me and Together never pay */   /* a gate that comes back does not pay twice */
   const p = it.demo ? { say: it.say } : HP.prompt(it), lvName = (B.level(it.lv) || {}).name || '';
-  if (it.demo) teachCard(it); else card('<div class="sl-q"><img class="sl-face" src="/pics/ski-coach.webp" alt=""><div class="sl-qt"><small>' + esc(again ? 'Again: ' + p.tag : it.coach ? 'Together: your turn, with help' : more ? 'One more like it' : it.review ? (('Review: ' + lvName).length > 24 ? 'Review: ' + p.tag : 'Review: ' + lvName) : p.tag) + '</small><h2>' + p.html + '</h2>' + (it.coach ? '<ol class="cp-tlines">' + HP.howTo(it).steps.map(l => '<li>' + esc(l) + '</li>').join('') + '</ol>' : '') + '</div>' +
+  if (it.demo) teachCard(it); else if (it.build) supplyCard(it); else card('<div class="sl-q"><img class="sl-face" src="/pics/ski-coach.webp" alt=""><div class="sl-qt"><small>' + esc(again ? 'Again: ' + p.tag : it.coach ? 'Together: your turn, with help' : more ? 'One more like it' : it.review ? (('Review: ' + lvName).length > 24 ? 'Review: ' + p.tag : 'Review: ' + lvName) : p.tag) + '</small><h2>' + p.html + '</h2>' + (it.coach ? '<ol class="cp-tlines">' + HP.howTo(it).steps.map(l => '<li>' + esc(l) + '</li>').join('') + '</ol>' : '') + '</div>' +
     '<button class="sl-hear" id="hear" aria-label="Hear it again"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#5a3d0a"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#5a3d0a" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><button class="sl-how" id="how">How to do it</button></div>');
   if ($('#hear')) $('#hear').onclick = () => SP(p.say);
   if ($('#how')) $('#how').onclick = () => howTo(it);
@@ -322,6 +348,7 @@ function teachAgain(it, then) {
 function choose(lane) {
   if (!armed || !cur || !W.gatesUp()) return;
   const words = W.stats().gates, it = cur, chosen = words[lane]; if (chosen == null) return;
+  if (it.build) return supplyStep(lane, words);
   const v = B.judge(it.lv, it.i, chosen);          /* THE JUDGE decides, never the screen */
   const rightLane = words.indexOf(v.right);
   armed = false; P.lv.__taught = 1; input(); if (it.t0) R.pace.push(Math.round(performance.now() - it.t0)); const h = $('#hint'); if (h) h.hidden = true;
@@ -452,6 +479,7 @@ function bumped(hit, rock, d) {
 }
 function passed(ok) {
   const it = cur; if (!it) return;
+  if (it.part) { it.part = false; it.ok = null; const run = R; setTimeout(() => { if (R !== run || cur !== it) return; it.gates = supplyRow(it.build); W.spawnGates(it.gates); }, 350); return; }   /* the next row of flags; the load is not an answer yet */
   if (it.demo) { trickPop('That is how!'); TELL('Your turn now. I will help.'); const run = R; setTimeout(() => { if (R === run) next(); }, 900); return; }   /* Watch me: Coach's ride, never his score */
   if (it.coach) { P.taught = P.taught || {}; P.taught[it.lv] = 1; save();   /* Together: cheered or coached, never scored, never paid, nothing comes back */
     if (ok) { SFX.pole(); S.right(spot(), { what: WHAT[it.kind] }); TELL('You did it! Now the run is all yours.'); const run = R; setTimeout(() => { if (R === run) next(); }, 900); return; }
@@ -478,7 +506,7 @@ function passed(ok) {
     if (!it.again && !it.more) { R.answers.push(0); } if (!it.again) P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; R.asked += it.again || it.more ? 0 : 1;
     if (!it.again) chaseStep(false);
     R.streak = 0; W.tuck(false); SFX.wind(true, 0.04); SFX.whump(); S.wrong(spot()); setTimeout(hud, 160); SFX.level(0); if (R.stretch && !R.stretch.done) { R.stretch.faced++; R.stretch.tg = 0; SFX.bells(); }   /* the sled's bells close in after a miss in the final stretch */
-    if (!it.again) {   /* at most two more tries: the same gate soon, then a new gate with the same rule */
+    if (!it.again && !it.build) {   /* at most two more tries: the same gate soon, then a new gate with the same rule */
       const L = B.level(it.lv), inRun = new Set(R.q.filter(x => x.lv === it.lv).map(x => x.i).concat(R.again.filter(a => a.it.lv === it.lv).map(a => a.it.i))),   /* review 6: nor one already waiting to come back */ all = L.items.map((x, i) => i).filter(i => i !== it.i), fresh = all.filter(i => !inRun.has(i)), others = fresh.length ? fresh : all, j =   /* J4 review 1: never a gate still waiting in this run (WS1#37 came twice in a row) */ others.length ? others[Math.floor(Math.random() * others.length)] : it.i;
       R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j), more: true });
     }
@@ -665,7 +693,7 @@ function pauseOff(quiet) { if (!PZ) return; const p = PZ, lost = performance.now
   if (R) { R.t0 += lost; R.lastIn = performance.now(); R.paused = (R.paused || 0) + 1; } if (cur && cur.t0) cur.t0 += lost;   /* the break is not his time: not idle, not slow */
   W.__raw(W.__why()); if (R) SFX.wind(true, TB ? 0.1 : 0.04); ctlBtns(); if (!quiet && p.next) next(); }
 function skipGate() { const it = cur; if (!R || !it || it.ok != null || !W.gatesUp()) return pauseOff();
-  const back = B.item(it.lv, it.i); back.review = it.review; R.skips = (R.skips || 0) + 1;
+  const back = it.build ? supplyItem(it.lv) || B.item(it.lv, 0) : B.item(it.lv, it.i); back.review = it.review; R.skips = (R.skips || 0) + 1;
   R.again.push({ at: R.k + 3, it: back, skip: true, wasAgain: !!it.again, wasMore: !!it.more });   /* unattempted: no score, no miss, no money; it comes back */
   W.dropGates(); cur = null; armed = false; card(''); const h = $('#hint'); if (h) h.hidden = true; pauseOff(true); const run = R; setTimeout(() => { if (R === run) next(); }, 400); }
 function stopRun() { pauseOff(true); turboOff(); const rc = $('#race'); if (rc) rc.remove(); W.dropGates(); W.sled(null); if (W.goal) W.goal(null); R = null; cur = null; armed = false; ctlBtns(); map(); }
@@ -709,7 +737,7 @@ function ctlBtns() {
     armed = true; cur.t0 = performance.now(); if (!P.lv.__taught) hint();
     const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { SP(HP.prompt(it).say); hint(); } setTimeout(nudge, 12000); };   /* he waits: the word again, and where to tap */
     setTimeout(nudge, 12000); });
-  window.__peak = { W, B, bumped, jumped, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, gates: cur.gates, kind: cur.kind, coach: !!cur.coach, demo: !!cur.demo }, armed, P, stage: S.state() }), choose, start, map, title };
+  window.__peak = { W, B, bumped, jumped, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, gates: cur.gates, kind: cur.kind, coach: !!cur.coach, demo: !!cur.demo, build: cur.build ? Object.assign({}, cur.build) : null }, armed, P, stage: S.state() }), choose, start, map, title };
   document.body.classList.add('sl-ready');
   /* the handoff: a 2.0 lesson opens its rung's level by itself (?lv=<level id> or ?skill=<rung id>) */
   const q = new URLSearchParams(location.search), want = B.level((q.get('lv') || '').split(',')[0]) || B.levels.find(l => l.skill === q.get('skill'));

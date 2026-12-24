@@ -4,7 +4,7 @@
 (function () {
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function dg(n) { return [Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10]; }
-  var TAG = { parts: 'Build the number', unsaid: 'Build the number', mixed: 'Build the number', worth: 'What is it worth?', squeeze: 'Squeeze it', gap: 'Squeeze it', jumble: 'Squeeze it', stretch: 'Stretch it', cmp: 'Which is bigger?', top3: 'Which is biggest?', jump: 'Jump it' };
+  var TAG = { supply: 'Supply run', parts: 'Build the number', unsaid: 'Build the number', mixed: 'Build the number', worth: 'What is it worth?', squeeze: 'Squeeze it', gap: 'Squeeze it', jumble: 'Squeeze it', stretch: 'Stretch it', cmp: 'Which is bigger?', top3: 'Which is biggest?', jump: 'Jump it' };
   var HOW = {
     build: ['Find the hundreds, the tens and the ones.', 'Write one digit for each place: hundreds, tens, ones.', 'A place with nothing gets a 0.'],
     worth: ['Find the digit\u2019s place.', 'In the ones it is worth just itself.', 'In the tens add one 0. In the hundreds add two 0s.'],
@@ -28,6 +28,7 @@
       case 'asSaid': return 'Put each part in its own place.';
       case 'swap': return 'The tens and the ones got switched.';
       case 'swapHT': return 'The hundreds and the tens got switched.';
+      case 'over': return it.kind === 'supply' ? 'That digit went in the wrong place.' : 'Too much! The load needs exactly ' + a + '.';
       case 'swapHO': return 'The hundreds and the ones got switched.';
       case 'stack': return 'Write one digit in each place.';
       case 'digit': return it.kind === 'worth' ? 'The ' + dg(x.n)[x.p] + ' is in the ' + ['hundreds', 'tens', 'ones'][x.p] + '. It is worth ' + a + '.' : 'The ' + dg(x.n)[1] + ' is in the tens. It is worth ' + dg(x.n)[1] * 10 + '.';
@@ -57,6 +58,7 @@
   }
   function why(it, a, m) {
     var x = it.x || {};
+    if (it.kind === 'supply') return chart([{ n: +a, lab: 'the order' }, { n: x.sum, lab: 'right so far' }], x.p) + '<p class="cp-sum">' + esc(x.say) + '</p>';
     if (it.kind === 'cmp') { var A = dg(x.n1), Bd = dg(x.n2), k = x.n1 < 100 || x.n2 < 100 ? 0 : A[0] !== Bd[0] ? 0 : A[1] !== Bd[1] ? 1 : 2;
       return chart([{ n: x.n1 }, { n: x.n2 }], m === 'notSame' ? -1 : k) + '<p class="cp-sum">' + esc(x.n1 + ' ' + a + ' ' + x.n2) + '</p>'; }
     if (it.kind === 'top3') return chart(x.ns.map(function (n) { return { n: n, lab: String(n) === String(a) ? 'biggest' : '' }; }), m === 'ones' ? 1 : 0) + '<p class="cp-sum">' + esc(a) + ' is the biggest.</p>';
