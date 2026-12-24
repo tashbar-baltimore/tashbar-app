@@ -276,7 +276,9 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
      "proof": [
       "It was like a rock rolled off my chest, and I could breathe again."
      ],
-     "hint": "A plain fact would be “I found it.” What does he compare it to?"
+     "hint": "A plain fact would be “I found it.” What does he compare it to?",
+     "pic": "/pics/lang-gram-siddur-shelf.webp",
+     "alt": "A boy puts his siddur back in its cubby on a neat classroom shelf while another boy reads a small guide booklet"
     }
    }
   },

@@ -75,3 +75,38 @@ Their rows stay in needs-fix.json until that reviewer clears them.
 - **r4-7 is COORD's** (row CORE29-FIX-R47, claimed 01:59 UTC: take the capital items out, plus a scene that grows). My r4-7.js change (naming the strand in the "I can" line) is **withdrawn**: r4-7.js equals v2-all again.
   - **Offered to COORD for R47:** the rd-unit card line-break fix, the `wordOf`/`wordItem` change in `v2/app/reading/rd-unit.js` in commit b0269a0bb (3 lines). It fixes "KaganCalled: ... ZhetelDied:" in the tap view.
 - **Affected pages: still 77** (the 51 Review Room pages plus the 26 rd-unit pages, listed above). The lesson files changed are t0026, t0033, t0040 and t0047.
+
+## Update 2026-12-24 ~09:30 UTC: fixes for REV-RRFIT-A D1-D4 and phones (row CORE29-FIX-RR8). Not self-cleared
+
+**New candidate:** the commit that adds this section on `claude/gifted-franklin-3i71t7`. Its exact SHA is reported to 12/00 and COORD. It replaces ef7531ab3.
+- Shared causes are fixed once, in `v2/app/reading/rd-room.js`.
+- The pictures come from source data (`review-room/lessons/T-00NN.json`, regenerated with `docs/v2-all/program/rr2stage.js`).
+- `r4-7.js` is untouched (COORD's CORE29-FIX-R47).
+
+**The fixes:**
+- **D1, notes about an old story on a new picture:**
+  - Each proof note keeps the story it came from.
+  - The picture shows only the notes for the story on screen; the count still counts them all.
+  - A screen with no story page shows no notes.
+- **D2, the generic storybook picture:**
+  - **43 twin stories** in t0010 t0022 t0026 t0027 t0030 t0032 t0034 t0043 t0047 t0048 t0052 now use approved library pictures that show the story. t0005 t0014 t0021 t0041 t0050 get the same pictures in their review. Each picture was checked against its question, so none shows the answer. No cut-outs.
+  - "Watch me prove it" now uses the first twin that has its own picture. **None of the 8 batch-A pages, nor t0026 t0030 t0047, shows the storybook on Watch me prove it** (screens viewed).
+  - **50 twins have no fair library picture.** They are ordered exactly in `docs/art-orders/RR-TWINS.md`: file name, screen, size and prompt for each, and no prompt shows the answer. It is not emailed (no outside messages in this session). Until a picture arrives, those twins keep the storybook picture when they come back after a miss.
+- **D3, no sign of more text:** a story box that scrolls shows a fade and a "▼ Scroll down for more" button at its bottom until the end is in view. A tap on the button scrolls the box, and it is a real button that keyboard users can reach. It works on both sizes.
+- **D4, a strip picture covered by notes:**
+  - On wide screens the picture is never under 150 px.
+  - Under 190 px, only the "⭐ n proofs found" count shows (no notes over faces).
+- **Phones (D5, routed as existing; fixed here because the rule is the same: choices you can reach at both sizes):**
+  - First the picture gets shorter (never under 160 px), then the story letters step from 19 to 17 px, then the choices get one step smaller. Then the picture goes down to 120 px, and last the story scrolls in its own box (never under 120 px, with the cue).
+  - It fits again whenever a line comes in after a tap: a choice that loads late, the "not quite" line, Hint or Next.
+  - It fits again whenever a new picture loads. Before, the load listener stayed on the first picture only.
+- **Hints:** `docs/v2-all/program/hint-answer.js` finds no Review Room hint that holds its answer (it found none before either; t0026 was fixed in ef7531ab3).
+
+**Replay: 16 pages, both sizes** (`core58-look-r1/rdlookv.js` + `robotv.js`, screen-size shots; the meter skips sentences clipped inside a scrolling story box). Numbers are in `core58-look-r1/rrfit-a-replay.json`.
+- **All 32 plays reached Done, with 0 fails and 0 page errors.**
+- **1366:** 0 of 610 screens have a choice, the story, Hint or Next past 768.
+- **390:** 4 of 718 screens have a choice past 844, by 7-39 px (t0032 one, t0014 three).
+  - The Next button that comes after an answer is past 844 on 10-20 screens per page. The stage already scrolls the answer line into view, and Next sits right under it.
+- **MISTAKES** (`mistakes.js`): 113 found before and after, none in reading.
+
+**Not checked:** sound, a real Chromebook or phone, a person. **I cannot sign this off.** 12/00 (REV-RRFIT-A) or another fresh seat re-looks batch A. session_01DTZeS6fHAK3NWaT6FKnWgp is named for t0026 t0030 t0047.

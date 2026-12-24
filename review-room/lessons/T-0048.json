@@ -178,7 +178,9 @@
       "and up the cabinets.",
       "Even Abba’s shoes turned white."
      ],
-     "hint": "A spill stays small. Read how far the flour went."
+     "hint": "A spill stays small. Read how far the flour went.",
+     "pic": "g2-flour-bag-torn",
+     "alt": "Flour spills from a torn bag. One boy stamps his foot; another runs for a broom."
     }
    }
   },
@@ -252,7 +254,9 @@
      "proof": [
       "It took its time and made a soft golden pile on his challah."
      ],
-     "hint": "Think of a splash. Now read how fast the honey moved, and how it landed."
+     "hint": "Think of a splash. Now read how fast the honey moved, and how it landed.",
+     "pic": "honey-jars-and-honeycomb",
+     "alt": "Jars of golden honey, a wooden honey dipper and a piece of honeycomb on a wooden board"
     }
    },
    "picAfter": true
@@ -288,7 +292,9 @@
      "proof": [
       "By morning, only two posts stood in the river."
      ],
-     "hint": "Read what was left of the bridge the next day."
+     "hint": "Read what was left of the bridge the next day.",
+     "pic": "game-flight-bridge",
+     "alt": "A flooded river has broken a wooden bridge and a loaded truck cannot cross."
     }
    }
   },
@@ -521,7 +527,9 @@
       "proof": [
        "Bentzy jumped and covered his ears."
       ],
-      "hint": "Who shrieks? Someone loud and upset. Read what Bentzy did."
+      "hint": "Who shrieks? Someone loud and upset. Read what Bentzy did.",
+      "pic": "kettle-with-steam",
+      "alt": "A copper kettle on the stove with white steam coming out of its spout"
      }
     },
     {

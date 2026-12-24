@@ -180,7 +180,9 @@
      "proof": [
       "Moshe made a card for Bubby while Abba watched."
      ],
-     "hint": "Reread. Who is named before she?"
+     "hint": "Reread. Who is named before she?",
+     "pic": "kitchen-white-fridge",
+     "alt": "A small kitchen with a sink, a stove and a tall white fridge"
     }
    }
   },
@@ -373,7 +375,9 @@
      "proof": [
       "Mendel stood on the ledge, a flat shelf of rock on the cliff."
      ],
-     "hint": "Read on. Look at the words right after the new word."
+     "hint": "Read on. Look at the words right after the new word.",
+     "pic": "rock-layers-cliff",
+     "alt": "A cliff of rock in flat stripes, with trees growing on top"
     }
    }
   },
@@ -493,7 +497,9 @@
       "proof": [
        "It fell on the rocks and did not crack."
       ],
-      "hint": "Break the long word into parts: un, break, able."
+      "hint": "Break the long word into parts: un, break, able.",
+      "pic": "diamond-kite-in-sky",
+      "alt": "A striped kite with a long tail high in the sky"
      }
     }
    ],

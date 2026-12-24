@@ -197,7 +197,9 @@
       "But in a hot, dry summer, the water dries up.",
       "Then the frogs hop away to find a wetter home."
      ],
-     "hint": "Find what changes the pond. What happens because of it?"
+     "hint": "Find what changes the pond. What happens because of it?",
+     "pic": "bullfrog",
+     "alt": "A green bullfrog sitting at the edge of a pond"
     }
    }
   },
@@ -240,7 +242,9 @@
       "Never swat at it.",
       "Walk away slowly once it flies off."
      ],
-     "hint": "Find the danger first. What does the rest of the part tell you to do?"
+     "hint": "Find the danger first. What does the rest of the part tell you to do?",
+     "pic": "bees-on-flower-pollen",
+     "alt": "Two honey bees on a white flower with a yellow middle"
     }
    }
   },
@@ -286,7 +290,9 @@
      ],
      "proofAll": true,
      "partNote": "Yes, one part of the plan. Now find the other part.",
-     "hint": "Find what was hard at first. Then find what fixed it."
+     "hint": "Find what was hard at first. Then find what fixed it.",
+     "pic": "t2c-handrail-concrete-steps",
+     "alt": "A metal handrail curves along a few concrete steps."
     }
    }
   },
@@ -453,7 +459,9 @@
      "proof": [
       "Its neck has extra bones that let it twist so far."
      ],
-     "hint": "Skip the but sentence. What do the other sentences tell about?"
+     "hint": "Skip the but sentence. What do the other sentences tell about?",
+     "pic": "barn-owl",
+     "alt": "A barn owl with a round white face"
     }
    }
   },
@@ -589,7 +597,9 @@
       "proof": [
        "When the duck pushes back, the skin opens wide, like a fan."
       ],
-      "hint": "Which part of the foot changes shape as the duck paddles?"
+      "hint": "Which part of the foot changes shape as the duck paddles?",
+      "pic": "mallard-duck-on-pond",
+      "alt": "A mallard duck with a green head on a pond"
      }
     }
    ],

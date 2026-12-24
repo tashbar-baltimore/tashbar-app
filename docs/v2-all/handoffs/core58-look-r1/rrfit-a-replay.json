@@ -1,0 +1,264 @@
+{
+ "t0010@1366": {
+  "screens": 43,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 0,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0010@390": {
+  "screens": 48,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 11,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0022@1366": {
+  "screens": 36,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 0,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0022@390": {
+  "screens": 42,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 15,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0026@1366": {
+  "screens": 37,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 0,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0026@390": {
+  "screens": 43,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 16,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0027@1366": {
+  "screens": 28,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 0,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0027@390": {
+  "screens": 33,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 10,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0030@1366": {
+  "screens": 37,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 0,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0030@390": {
+  "screens": 41,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 14,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0032@1366": {
+  "screens": 38,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 0,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0032@390": {
+  "screens": 42,
+  "choices_or_story_past_fold": [
+   851
+  ],
+  "next_after_answer_past_fold": 12,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0034@1366": {
+  "screens": 32,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 0,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0034@390": {
+  "screens": 38,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 12,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0043@1366": {
+  "screens": 39,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 0,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0043@390": {
+  "screens": 44,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 15,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0047@1366": {
+  "screens": 34,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 0,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0047@390": {
+  "screens": 41,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 13,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0048@1366": {
+  "screens": 42,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 0,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0048@390": {
+  "screens": 49,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 17,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0052@1366": {
+  "screens": 40,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 0,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0052@390": {
+  "screens": 46,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 10,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0005@1366": {
+  "screens": 42,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 0,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0005@390": {
+  "screens": 49,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 17,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0014@1366": {
+  "screens": 35,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 0,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0014@390": {
+  "screens": 42,
+  "choices_or_story_past_fold": [
+   855,
+   879,
+   883
+  ],
+  "next_after_answer_past_fold": 16,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0021@1366": {
+  "screens": 45,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 0,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0021@390": {
+  "screens": 51,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 20,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0041@1366": {
+  "screens": 39,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 0,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0041@390": {
+  "screens": 44,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 15,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0050@1366": {
+  "screens": 41,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 0,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ },
+ "t0050@390": {
+  "screens": 48,
+  "choices_or_story_past_fold": [],
+  "next_after_answer_past_fold": 16,
+  "bad": 0,
+  "errs": 0,
+  "fails": 0
+ }
+}

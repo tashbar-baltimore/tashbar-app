@@ -170,7 +170,7 @@
       else if (s.type === 'page' && !warmDone && /review/i.test(s.title || '') && s.ask) { warmDone = s;
         S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var it = askItem(s.text, P, s.ask, { leaf: null, warm: true }); PV.nextHint = it.hint ? [esc(it.hint), true] : null; PV.ask(sc, it, 'learn', PV.go, { head: H('From the lesson before', '#8a5cc2') }); } }); }
       else if (s.type === 'watch') { S.push({ id: id('teach'), sec: 'learn', label: 'Watch me', run: function (sc) { watch(sc, s); } });
-        var tp = sc0.filter(function (x) { return x.type === 'page' && x.ask && x.ask.twin && x !== warmDone && !/review/i.test(x.title || ''); })[0];
+        var tps = sc0.filter(function (x) { return x.type === 'page' && x.ask && x.ask.twin && x !== warmDone && !/review/i.test(x.title || ''); }), tp = tps.filter(function (x) { return x.ask.twin.pic; })[0] || tps[0];   /* REV-RRFIT-A D2: the first twin with its own picture (no storybook stand-in on Watch me prove it) */
         if (tp) { seenTw[tp.ask.twin.text] = 1; S.push({ id: id('teach'), sec: 'learn', label: 'Watch me prove it', run: function (sc) { var tw = tp.ask.twin; if (tw.pic) setPic(pic(tw.pic), tw.alt); else setPic(TWIN_PIC.src, TWIN_PIC.alt); prove(sc, tw); } }); } }
       else if (s.type === 'page') {
         if (!s.ask) S.push({ id: id('read'), sec: 'together', label: 'Read', run: function (sc) { setPic(P.src, P.alt); leafOf(s); PV.show(sc, (s.title ? big(s.title, 'Read this page.') : '') + pageHtml(s.text, leafOf(s), '')); PV.info('Read this page. Then turn it.'); PV.next('Turn the page'); } });
@@ -255,13 +255,13 @@
      then the story's letters a step smaller (never under 17 px), then the choices a step smaller, then the picture down to 120 px,
      then the story scrolls in its own box (with its cue) */
   var phone = function (page, img, task, wrap) {
-    var over = function () { var b = 0; task.querySelectorAll('.pk, #next, .hintb, .st-go').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.height) b = Math.max(b, r.bottom); }); return b - (innerHeight - 8); };   /* the choices, Hint and Next */
+    var over = function () { var b = 0; task.querySelectorAll('.pk, #next, .hintb, .st-go, .rdpage:not(.rdleaf .rdpage)').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.height) b = Math.max(b, r.bottom); }); return b - (innerHeight - 8); };   /* the choices, Hint and Next */
     if (over() <= 0) return;
     if (img && img.offsetHeight) { img.style.height = Math.max(160, Math.round(img.offsetHeight - over())) + 'px'; img.style.objectFit = 'cover'; }
     for (var f = 19; page && f >= 17 && over() > 0; f--) page.style.fontSize = f + 'px';
     if (over() > 0) wrap.classList.add('rdtight');   /* the choices a step smaller */
     if (img && img.offsetHeight > 120 && over() > 0) img.style.height = Math.max(120, Math.round(img.offsetHeight - over())) + 'px';
-    if (page && over() > 0) { page.style.maxHeight = Math.max(190, Math.round(page.offsetHeight - over())) + 'px'; page.style.overflowY = 'auto'; }
+    if (page && over() > 0) { page.style.maxHeight = Math.max(120, Math.round(page.offsetHeight - over())) + 'px'; page.style.overflowY = 'auto'; }
     if (img && !img._rrfit) { img._rrfit = 1; img.addEventListener('load', function () { fit(); }); }   /* once per picture element: setPic swaps its src, and each new picture fits again */
   };
   var fit = function () {
