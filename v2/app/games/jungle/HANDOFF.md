@@ -50,4 +50,6 @@
 - The server (`TLS.gameAuto`): game id `jungle` must be known to pay; until then the jar says preview.
 
 ## Checks run
-(filled in below by each pass)
+- 2026-12-24 `node v2/tests/jungle.js` (simulated, SwiftShader): **6 ok, 0 fails**: the bank (2,520 points, every crossing tried: one right each, slips named, miss lines 10 words or fewer); Stage 1 at 1366 (idle and a winch with no flying score nothing, a held arrow flies, the up-first swap is a miss with its why, a fixed miss does not pay, a first-try right does, Pause stops and Go on resumes); Stage 2 (times-done-as-add named); Stage 3 storm (a lost minus named); the lesson run to "Back to the lesson" (posts half-done); 390x844 (card, map and gold button on screen and apart).
+- Robot pilot with REAL keys only (arrows, Space, digits), every stage start to end at 1366: Stage 1 214 s (idle 8 s + Space = 0; one deliberate swap miss; check 4 of 4; passed; third turbo tank + green paint), Stage 2 161 s (check 3 of 4; gold paint), Stage 3 224 s (storm, wind; check 4 of 4; Rescue Master wings). No page errors. The robot found a double-answer bug (a second Space in the moment after a right answer skipped a point): fixed (`it.done`).
+- Looked at (scale 1): title over the live valley, the model, the coached step, Stage 1 run, a miss, Stage 2 camps with the rule table, Stage 3 storm with the searchlight. Software GL runs about 20 fps here with quality dropped to 0; not a Chromebook measure.

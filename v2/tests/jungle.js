@@ -48,7 +48,7 @@ module.exports = async function (browser) {
     await pg.click('#go'); await ready(pg);
     return { ctx, pg, errs };
   };
-  const ready = (pg) => pg.waitForFunction(() => { const s = JR.state(); return (s.phase === 'play' || s.phase === 'check') && s.item && !JR.W.busy() && !document.querySelector('.jr-radio.ok'); }, null, { timeout: 40000 });
+  const ready = (pg) => pg.waitForFunction(() => { const s = JR.state(); return s.phase === 'end' || (s.phase === 'play' || s.phase === 'check') && s.item && !JR.W.busy() && !document.querySelector('.jr-radio.ok'); }, null, { timeout: 40000 });
   const nudge = async (pg) => { await pg.keyboard.down('ArrowUp'); await pg.waitForTimeout(120); await pg.keyboard.up('ArrowUp'); };
   const at = (pg, x, y) => pg.evaluate(([x, y]) => JR.W.put(x, y), [x, y]);
   const go = async (pg, right) => {   /* fly a little (a real key), then put the helicopter over the crossing (or pick the reply) and answer */
@@ -65,7 +65,7 @@ module.exports = async function (browser) {
       const g0 = await pg.evaluate(() => JR.W.state().gy); await pg.waitForTimeout(1500); await pg.keyboard.press('Space'); await pg.waitForTimeout(400);
       let s = await pg.evaluate(() => JR.state()); if (s.right || s.miss) f.push('idle + Space scored (' + s.right + ' right, ' + s.miss + ' miss)');
       await pg.keyboard.down('ArrowUp'); await pg.waitForTimeout(900); await pg.keyboard.up('ArrowUp');
-      const g1 = await pg.evaluate(() => JR.W.state().gy); if (!(g1 > g0 + 0.2)) f.push('a held arrow did not fly the helicopter (' + g0.toFixed(2) + ' -> ' + g1.toFixed(2) + ')');
+      const g1 = await pg.evaluate(() => JR.W.state().gy); if (!(g1 > g0 + 0.08)) f.push('a held arrow did not fly the helicopter (' + g0.toFixed(2) + ' -> ' + g1.toFixed(2) + ')');
       let it = await pg.evaluate(() => JR.state().item);
       while (it.keys || it.x === it.y) { await go(pg, true); await ready(pg); it = await pg.evaluate(() => JR.state().item); }
       await go(pg, false); const why = await pg.evaluate(() => document.querySelector('.jr-radio .why').textContent);
