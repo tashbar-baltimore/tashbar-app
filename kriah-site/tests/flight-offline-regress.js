@@ -61,8 +61,15 @@ async function toFlight(p, how){
   await p.click('.rj-go'); await p.waitForSelector('#rjname'); await p.fill('#rjname', 'Testflight'); await p.click('.rj-go');
   await p.waitForSelector('.rp-teacher, .rj-adult, .rj-meter', {timeout:8000}); if(await p.$('.rp-teacher')){ await p.click('.rp-teacher'); }
   await p.waitForSelector('.rj-adult, .rj-meter', {timeout:8000}); if(await p.$('.rj-adult')) await p.click('.rj-adult'); else await p.click('.rj-go');
-  await p.waitForSelector('.rj-scroll .rj-heb', {timeout:12000});
-  for(let n = 0; n < 15 && !(await p.$('.rj-card .rj-big')); n++){ await p.waitForSelector('.rj-strip.on', {timeout:8000}); await p.keyboard.press('n'); await p.waitForTimeout(150); }
+  /* placement as it is now (A cf5c86297): a reading scroll (the grown-up says Not yet) OR a look-alike pair he taps; a new reader is placed at the start */
+  await p.waitForSelector('.rj-scroll .rj-heb, .rj-signs .rj-sign', {timeout:12000});
+  for(let n = 0; n < 15 && !(await p.$('.rj-card .rj-big')); n++){
+    await p.waitForSelector('.rj-on .rj-heb, .rj-signs .rj-sign:not([disabled]), .rj-card .rj-big', {timeout:8000}); if(await p.$('.rj-card .rj-big')) break;
+    if(await p.$('.rj-signs .rj-sign:not([disabled])')){   // the pair: he taps the one the grown-up did NOT name (a new reader does not know it yet)
+      const w = await p.evaluate(() => { const m = ((document.querySelector('.rj-line') || {}).textContent || '').match(/Which one is ([^?]+)\?/), N = (window.KriahCourse && window.KriahCourse.NAME) || {}, o = [...document.querySelectorAll('.rj-signs .rj-sign:not([disabled])')].map(b => b.dataset.o);
+        const r = o.find(x => N[x] === (m && m[1].trim())) || o[0]; return o.find(x => x !== r) || o[0]; });
+      await p.click(`.rj-signs .rj-sign[data-o="${w}"]`); await p.waitForTimeout(700); continue; }
+    await p.waitForSelector('.rj-strip.on', {timeout:8000}); await p.keyboard.press('n'); await p.waitForTimeout(150); }
   await p.click('.rj-go');
   for(let n = 0; n < 60; n++){ const t = await step(p);
     if(t === 'fly' && await p.$('.rj-flight .rf-sign')) return true;

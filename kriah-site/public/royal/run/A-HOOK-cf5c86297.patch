@@ -1,0 +1,12 @@
+diff --git a/kriah-site/public/royal/journey.js b/kriah-site/public/royal/journey.js
+index 36d9edcf3..edd341e85 100644
+--- a/kriah-site/public/royal/journey.js
++++ b/kriah-site/public/royal/journey.js
+@@ -30,6 +30,7 @@ function attempt(it, o){ const r = R(); if(!r) return;
+ /* every event goes to the reader's list; lane B's records (royal/learning/records.js) check it against the contract and keep a refusal list */
+ function keep(r, ev){ const RR = window.RoyalRecords; if(RR && r.rec && r.rec.version !== RR.VERSION){ r.rec = RR.empty(r.key); r.events.forEach(e => RR.add(r.rec, e)); }   // lane B rj-records-2: rebuilt by the new rule
+   r.events.push(ev);
++  if(window.RoyalJourney && window.RoyalJourney.run) try{ window.RoyalJourney.run.advance(ev); }catch(e){}   // lane C royal/run: the moving world shows a verified read at once (it ignores every other event and records nothing)
+   if(window.RoyalRecords){ try{ r.rec = r.rec && r.rec.reader === r.key ? r.rec : window.RoyalRecords.empty(r.key); const res = window.RoyalRecords.add(r.rec, ev); if(!res.ok) r.refused = (r.refused || 0) + 1; }catch(e){ r.refused = (r.refused || 0) + 1; } } }
+ 
+ /* the status of each skill, from events only (pure) */
