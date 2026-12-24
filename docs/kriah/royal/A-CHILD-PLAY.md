@@ -212,3 +212,10 @@ records.itemKey plus the day, or flag only when the resolved status is independe
   1798116378-6680): A play-royal 170 + 170 bundle; play-children all + bundle; audit plan 2, ari 92, shmuel 54, eli 45, avi 76, avi bundle 76.
   B learning 66, academic 47, new-reader 34, returning 28, academic-flow 101, journey-check 25 + the same 1 GAP. D privacy 52. C
   check-flight-combined 192, play-royal-flight 32, flight-lands 63; flight-look 1 FAIL (known overlap), flight-offline-regress (pick card).
+
+### Pass 5d: B's two clock notes on d566b57f3, `de1bd64f7`
+The page coming back to the front no longer restarts the clock while a panel is open, and any panel (For grown-ups, D's microphone
+pause) stops it (a watcher on the page's panels). Tested: with the grown-up panel open, a visibility change in the middle gives no time
+(activeMs ~850 of ~2700 ms). Full suite on `de1bd64f7` the same as d566b57f3 (bundle fp 8d1d8643b895ca17, page version 1798120319-049d):
+A 170 + 170, play-children all + bundle, audit plan 2/ari 92/shmuel 54/eli 45/avi 76/avi bundle 76; B 66, 47, 34, 28, 101, journey-check
+25 + 1 GAP (B fixed it on its own branch 38801a738: itemKey + day); D 52; C 192/32/63, flight-look 1 FAIL known, offline-regress pick card.
