@@ -260,7 +260,9 @@ function next() {
     '<button class="yd-hear" id="hear" aria-label="Hear it again">🔊</button><button class="yd-how" id="how">How to do it</button></div>';
   $('#card').classList.toggle('yd-muted', !!S.mute);
   $('#hear').onclick = () => S.speak(sh.say); $('#how').onclick = () => { it.helped = true; howTo(it); };   /* How to do it turns zoom off for this order */
-  S.speak((it.rush ? 'Rush order! ' : '') + sh.say); W.talk(); if (it.rush) SFX.creak();
+  S.speak((it.rush ? 'Rush order! ' : '') + sh.say); W.talk();
+  if (R.k === 1 && !R.right && !R.nudged) { const run = R, at = R.k; later(() => {   /* a clear first action (Meir 00:44): his very first order, 5 s with no touch: the + buttons glow, nothing said, no answer shown */
+    if (R !== run || R.k !== at || R.touched) return; R.nudged = true; document.querySelectorAll('.yd-pm[data-d="1"]').forEach(b => b.classList.add('yd-nudge')); }, 5000); } if (it.rush) SFX.creak();
   /* the wagons for this order */
   W.crate(it.lv === 'U1' ? d[1] : null, d[2], d[3], d[0] === 2);   /* U1: the empty crate by the wagon (YARD-CS9 note 2) */
   W.noTags(it.lv === 'K8'); if (R && R.race) W.big(it.lv === 'K5' ? 1.5 : /^K/.test(it.lv) ? 2.4 : 0);   /* a finale mixes levels: Level K pieces and its close camera per order (review 5) */
@@ -328,7 +330,7 @@ function panel(it) {
   } else if (op === 'build' || op === 'est' || op === 'near' || op === 'sum' || op === 'place' || op === 'join' || op === 'jump' || op === 'hop' || op === 'part') {
     p.innerHTML = '<div class="yd-pegs' + (QUARRY(it.lv) ? ' yd-four' : '') + '">' + (QUARRY(it.lv) ? [['Cubes', 'thousands', 'm']] : []).concat([['Slabs', 'hundreds', 'h'], ['Beams', 'tens', 't'], ['Blocks', 'ones', 'o']]).filter(r => !(SMALL(it.lv) && r[2] === 'h') && !(it.lv === 'K3' && r[2] === 't'))   /* K3 (YARD-K review): no beam row: the beam comes only from ten blocks */.map(r =>
       '<div class="yd-peg yd-k' + r[2] + '" data-k="' + r[2] + '"><button class="yd-pname" data-k="' + r[2] + '" aria-label="' + r[0] + ': ' + VALSAY[r[2]] + ' each"><i class="yd-ico yd-' + r[2] + '"></i><small>' + r[0].toLowerCase().slice(0, -1) + '</small><b>' + VALN[r[2]] + '</b></button><button class="yd-pm" data-k="' + r[2] + '" data-d="-1" aria-label="One less ' + r[0] + '">−</button><span class="yd-tally" id="tal-' + r[2] + '"></span><button class="yd-pm" data-k="' + r[2] + '" data-d="1" aria-label="One more ' + r[0] + '">+</button></div>').join('') + '</div>' + go('Send the load', 'send', true);
-    p.querySelectorAll('.yd-pm').forEach(b => b.onclick = () => { if (armed) change(b.dataset.k, +b.dataset.d); });
+    p.querySelectorAll('.yd-pm').forEach(b => b.onclick = () => { if (armed) { if (R) R.touched = true; document.querySelectorAll('.yd-nudge').forEach(x => x.classList.remove('yd-nudge')); change(b.dataset.k, +b.dataset.d); } });
     p.querySelectorAll('.yd-pname').forEach(b => b.onclick = () => S.speak(VALSAY[b.dataset.k]));   /* tap the piece's name: it says its value */
     tally();
   } else if (op === 'div' && /^V[356]$/.test(it.lv)) {   /* M3 seat (GREAT-GAMES 10): long division ON a board. He writes each answer digit over its place; the board does
