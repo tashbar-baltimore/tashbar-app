@@ -240,6 +240,7 @@ function right(it, first, el) {
   if (it.keys) { const s = radio.querySelector('.keys'); if (s) s.innerHTML = '<div class="step">Base copies ' + esc(B.P(it.x, it.y)) + '. A boat is on the way!</div>'; }
   if (R.phase === 'play' && counts && Math.random() < 0.55) say(pick(BASE[R.lv]));
   adapt(); drawHud(); updateAct();
+  rise();
   R.i++; setTimeout(next, it.keys ? 1100 : 650);
 }
 function wrong(it, v, el) {
@@ -280,7 +281,7 @@ function finish() {
   const g = GEAR[R.lv], gear = pass && !was && g ? '<div class="jr-gear">' + (g.pic ? '<img src="' + g.pic + '" alt="Gold pilot wings">' : '') + '<div><b>New: ' + esc(g.name) + '</b><br>' + esc(g.what) + (g.also ? '<br>And: ' + esc(g.also) + '.' : '') + '</div></div>' : '';
   const nextL = B.levels[L.n + 1];
   ui.innerHTML = '<div class="jr-screen"><div class="jr-card"><h2>' + (pass ? 'Stage done!' : 'Good flying!') + '</h2>' + S.finish(stars) +
-    '<p>Check: <b>' + R.checkRight + ' of 4</b> on your own the first time.' + (pass ? '' : ' 3 of 4 opens the next stage.') + '</p>' + gear +
+    (R.kits ? '<p>Medicine kits caught: <b>' + R.kits + '</b></p>' : '') + '<p>Check: <b>' + R.checkRight + ' of 4</b> on your own the first time.' + (pass ? '' : ' 3 of 4 opens the next stage.') + '</p>' + gear +
     (FROM ? '<button class="jr-go" id="lesson">Back to the lesson</button><br>' : pass && nextL ? '<button class="jr-go" id="nx">Next: ' + esc(nextL.name) + '</button><br>' : '<button class="jr-go" id="again">Fly again</button><br>') +
     (FROM || (pass && nextL) ? '<button class="jr-plain" id="again">Fly again</button>' : '') + '<button class="jr-plain" id="stages">Stages</button></div></div>';
   if ($('#lesson')) $('#lesson').onclick = () => { K.hush && K.hush(); window.parent.postMessage('half-done', location.origin); };
@@ -311,6 +312,11 @@ function say(t) { note.textContent = t; note.hidden = false; noteT = 2.6; }
 function flash(t) { say(t); }
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const wait = (ms) => new Promise(r => setTimeout(r, ms));
+/* the flood rises a little with each point he finishes (suspense, never a clock: it cannot cost him anything) */
+function rise() { const L = B.level(R.lv); if (L.mood === 'gold') return; const f = Math.min(1, (R.right + 1) / 14); W.flood(f);
+  if (f >= 0.5 && !R.warned) { R.warned = true; setTimeout(() => say(L.mood === 'storm' ? 'The river is over its banks! Keep going!' : 'The water is rising! Keep going, Rescue One!'), 900); } }
+const KITSAY = { L1: 'A medicine kit is floating by! Catch it if you can.', L2: 'A lost supply kit! Grab it on the way.', L3: 'A first-aid kit in the wind! Catch it!' };
+function onKit() { R.kits = (R.kits || 0) + 1; sfx('win', 0.5); say(pick(['Got the kit! The clinic says thank you.', 'Kit caught! Nice flying.', 'Medicine kit safe!'])); }
 function onBird() { if (!R) return; sfx('bump', 0.4); say(pick(BIRD)); }
 function fireTurbo() { if (!R || !R.bank || W.paused() || W.busy()) return; R.bank--; W.turbo(2.2); sfx('turbo', 0.5); say('Turbo!'); updateTurbo(); }
 
@@ -361,6 +367,7 @@ function tick() {
     if ((cur.coach || cur.helped) && $('#cstep')) $('#cstep').textContent = coachLine();
     const s = W.state(); $('#act').classList.toggle('ready', !cur.keys && s.ok && cur.moved);
     if (now - lastMove > 20000 && !W.busy()) { lastMove = now; say(document.body.classList.contains('touch') ? 'Drag on the screen to fly. Tap the gold button.' : 'Arrows to fly. Space for the winch.'); }
+    R.kitT = (R.kitT == null ? 14 : R.kitT) - dt; if (R.kitT <= 0 && !P.calm) { R.kitT = 26 + Math.random() * 10; if (W.kit(onKit)) say(KITSAY[R.lv] || KITSAY.L1); }
     R.birdT -= dt; if (R.birdT <= 0 && R.phase === 'play' && !P.calm) { R.birdT = 22 - (R.press || 0) * 5 + Math.random() * 8; W.flock(Math.random() < 0.5 ? 1 : -1); }
     if (bed.a && !S.mute) bed.a.playbackRate = 0.85 + Math.min(0.5, W.state().speed / 40);
   }

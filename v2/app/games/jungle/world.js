@@ -298,6 +298,16 @@ export async function createWorld(canvas, opts = {}) {
   rainG.setAttribute('position', new THREE.BufferAttribute(rainP, 3));
   const rain = new THREE.LineSegments(rainG, new THREE.LineBasicMaterial({ color: 0xaac4dd, transparent: true, opacity: 0.5 })); rain.visible = false; rain.frustumCulled = false; scene.add(rain);
 
+  /* ---------- medicine kits drifting down the flood (optional; caught by flying through; the turbo he earned helps) ---------- */
+  const kits = [];
+  function kit(onCatch) {
+    if (kits.length) return false;
+    const g = new THREE.Group(), box = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.0, 1.0), new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0x332222 }));
+    const crossM = new THREE.MeshBasicMaterial({ color: 0x2fbf5a }); const c1m = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.62, 1.02), crossM), c2m = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.2, 1.02), crossM);
+    const halo = new THREE.Mesh(new THREE.RingGeometry(1.6, 2.1, 28), new THREE.MeshBasicMaterial({ color: 0x7dff8a, transparent: true, opacity: 0.7, depthWrite: false })); halo.rotation.x = -Math.PI / 2; halo.position.y = -0.4;
+    g.add(box, c1m, c2m, halo); const dir = Math.random() < 0.5 ? 1 : -1, zRow = wz(L.min + 1 + Math.random() * (L.max - L.min - 2));
+    g.position.set(wx(dir > 0 ? L.min : L.max) - dir * 16, CRUISE - 1, zRow); scene.add(g); kits.push({ g, dir, onCatch, t: 0 }); return true;
+  }
   /* ---------- flight ---------- */
   const st = { vel: new THREE.Vector3(), input: new THREE.Vector2(), alt: CRUISE, altT: CRUISE, turbo: 0, busy: false, paused: false, calm: false, wind: new THREE.Vector3(), windOn: 0,
     gust: 0, gustT: 4, bump: 0, auto: null, attract: false, t: 0, mood: 'day', speed: 1, steer: 0, onBird: null, onLightning: null, light: 0, flashT: 6, rotorRate: 1 };
@@ -313,7 +323,7 @@ export async function createWorld(canvas, opts = {}) {
     renderer.toneMappingExposure = night ? 1.25 : 1.18;
   }
   function setLevel(l) {
-    L = { min: l.min, max: l.max }; cx = (l.min + l.max) / 2; buildGrid(); buildQuad(); clearSpots(); clearFlares(); setRuleLine(null); guide(null);
+    L = { min: l.min, max: l.max }; cx = (l.min + l.max) / 2; st.flood = 0; kits.forEach(k => scene.remove(k.g)); kits.length = 0; buildGrid(); buildQuad(); clearSpots(); clearFlares(); setRuleLine(null); guide(null);
     heli.position.set(wx(l.min < 0 ? 0 : l.min), CRUISE, wz(l.min < 0 ? -1 : l.min) + 6); st.vel.set(0, 0, 0); setMood(l.mood || 'day');
   }
   function guide(g) {
@@ -362,6 +372,7 @@ export async function createWorld(canvas, opts = {}) {
   }
   function step(dt) {
     const t = st.t;
+    { const want = (st.flood || 0) * 0.95; water.position.y = lerp(water.position.y, want, Math.min(1, dt * 0.8)); gridG.position.y = water.position.y; }
     T.water.offset.x += dt * 0.012; T.water.offset.y += dt * 0.007; falls.forEach(f => { f.offset.y += dt * 0.9; });
     rotor.rotation.y += dt * 38 * st.rotorRate; tailR.rotation.x += dt * 60; heli.userData.nav.visible = (t % 1.2) < 0.15;
     clouds.forEach(c => { c.position.x += dt * 1.5; if (c.position.x > 400) c.position.x = -400; });
@@ -416,6 +427,9 @@ export async function createWorld(canvas, opts = {}) {
       if (b.userData.wl) b.userData.wl.rotation.z = f; if (b.userData.wr) b.userData.wr.rotation.z = -f;
       if (!b.userData.hit && b.position.distanceTo(heli.position) < 3.4) { b.userData.hit = true; st.bump = 1; st.vel.multiplyScalar(0.4); if (st.onBird) st.onBird(); }
       if (Math.abs(b.position.x) > 110) { scene.remove(b); birds.splice(i, 1); } }
+    for (let i = kits.length - 1; i >= 0; i--) { const k = kits[i]; k.t += dt; k.g.position.x += k.dir * 4.2 * dt; k.g.position.y = CRUISE - 1 + Math.sin(k.t * 2) * 0.5; k.g.rotation.y += dt;
+      if (k.g.position.distanceTo(heli.position) < 3.6) { burst(k.g.position.x, k.g.position.y, k.g.position.z, 40, [0x7dff8a, 0xffffff, 0xffd23a], 8); scene.remove(k.g); kits.splice(i, 1); k.onCatch && k.onCatch(); continue; }
+      if (Math.abs(k.g.position.x - wx(cx)) > (L.max - L.min) / 2 * U + 20) { scene.remove(k.g); kits.splice(i, 1); } }
     /* sparks */
     for (let i = 0; i < NS; i++) { const s = spV[i]; if (s.life <= 0) continue; s.life -= dt; s.v.y -= 14 * dt;
       spP[i * 3] += s.v.x * dt; spP[i * 3 + 1] += s.v.y * dt; spP[i * 3 + 2] += s.v.z * dt; if (s.life <= 0) spP[i * 3 + 1] = -999; }
@@ -436,7 +450,8 @@ export async function createWorld(canvas, opts = {}) {
   /* ---------- what the game uses ---------- */
   const toScreen = (gx, gy, y = 2) => { const p = new THREE.Vector3(wx(gx), y, wz(gy)).project(camera); return { x: (p.x + 1) / 2 * canvas.clientWidth, y: (1 - p.y) / 2 * canvas.clientHeight, on: p.z < 1 && Math.abs(p.x) < 1 && Math.abs(p.y) < 1 }; };
   return {
-    U, setLevel, setMood, guide, flare, clearFlares, crate: (x, y) => crate(x, y), winch, autoTo, flock, burst: (gx, gy, n, cols, sp) => burst(wx(gx), 3, wz(gy), n || 40, cols || [0xffd23a, 0xff7a3d, 0x7dff8a, 0x4aa3ff], sp),
+    U, kit, flood: (f) => { st.flood = clamp(f, 0, 1); },
+    setLevel, setMood, guide, flare, clearFlares, crate: (x, y) => crate(x, y), winch, autoTo, flock, burst: (gx, gy, n, cols, sp) => burst(wx(gx), 3, wz(gy), n || 40, cols || [0xffd23a, 0xff7a3d, 0x7dff8a, 0x4aa3ff], sp),
     addSpot, removeSpot, clearSpots, spot: (x, y) => spots[k2(x, y)], smoke: (gx, gy, color) => smokers.push({ x: wx(gx), z: wz(gy), c: color || 0x8aff9a }), clearSmoke: () => { smokers.length = 0; },
     ruleLine: setRuleLine, nearest, toScreen,
     input: (x, y) => st.input.set(clamp(x, -1, 1), clamp(y, -1, 1)),
