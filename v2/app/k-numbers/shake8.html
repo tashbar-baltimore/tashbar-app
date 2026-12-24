@@ -50,7 +50,16 @@ async function check() {
   await FR.say('Now the yellow ones.'); light(1); await K.bumpAll(cs.filter(c => !c.userData.red), i => FR.say(FR.Word(i + 1) + ',', { noRepeat: true }));
   light(-1); await FR.say(FR.Word(R.r) + ' red, ' + FR.word(y) + ' yellow. Fix the hands.'); open();
 }
-const PLAN = [[5, 3], [5, 1], [4, 2], [5, 4], [3, 2], [5, 2]];
+let PLAN = [[5, 3], [5, 1], [4, 2], [5, 4], [3, 2], [5, 2]];
+/* a fresh deal each game (G-KNUM: the old game spilled these same six every time): wholes 3 to 5, each part 5 or less, no spill twice, a part never the same three times running */
+function deal() {
+  const all = []; for (let n = 3; n <= 5; n++) for (let r = Math.max(1, n - 5); r <= Math.min(5, n - 1); r++) all.push([n, r]);
+  for (let t = 0; t < 4000; t++) { const p = FR.shuffle(all).slice(0, 6), y = p.map(([n, r]) => n - r);
+    if (y.some((v, i) => i > 1 && v === y[i - 1] && v === y[i - 2]) || p.some(([n, r], i) => i > 1 && r === p[i - 1][1] && r === p[i - 2][1])) continue;
+    if (!p.some(([n]) => n === 5) || p.filter(([n]) => n === 5).length < 2) continue;   /* five, the unit's number, at least twice */
+    if (new Set(p.map(([n]) => n)).size < 3) continue; return p; }
+  return PLAN;
+}
 function play(F, i) {
   return new Promise(async res => {
     const [n, r] = PLAN[i]; R = { n, r, misses: 0, stage: 'shake' }; done = res; GAME.phase = 'busy'; F.lock(true);
@@ -61,6 +70,7 @@ function play(F, i) {
 }
 FR.game({
   id: 'u8-shake', title: 'Shake and Spill', rounds: 6,
+  reset() { PLAN = deal(); },
   hero: '<div class="hero6"><img src="art/dovid-happy.png" alt=""></div>',
   init() {
     K = mount($('world'), { band }); K.showCup(true); K.cupSpot();
