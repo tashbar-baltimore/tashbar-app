@@ -1,6 +1,7 @@
 // Lane B ACADEMIC acceptance in the real page (royal/index.html), made-up readers only, synthetic mic stand-in, nothing recorded.
 // A made-up child LEARNS what a chapter teaches (after the teaching he knows this lesson's signs) but keeps his real gaps.
 //   novice4    (4, new reader)            1366 keys
+//   novice11   (11, older new reader)     390 touch
 //   remedial12 (12, mixes Beis and Kaf)   390 touch
 //   sheva13    (13, stops at Sheva)       1366 keys
 // Each: quick start (reads, taps, seconds to the first chapter screen), decodable scope on every screen, reading aloud vs taps,
@@ -35,10 +36,12 @@ async function run(b, profile, phone){ const W = phone ? 390 : 1366, T = s => `$
   const pl = await p.evaluate(() => window.RoyalJourney.reader().place); await tap('.rj-go'); await p.waitForSelector('.rj-scene'); const secs = (Date.now() - t0) / 1000;
   info(T(`placed at lesson ${pl.start} after ${reads} reads + ${tapsPlace} taps; ${taps} presses and ${secs.toFixed(1)} s (robot) from START to the first chapter screen; "${String(pl.why).slice(0, 90)}"`));
   ok(reads + tapsPlace <= 16 && taps <= 24, T(`quick start: ${reads + tapsPlace} placement answers (cap 16), ${taps} presses before the chapter`));
-  // the chapter: he learns this lesson's signs; gaps stay
-  const lesson = pl.start, learner = await p.evaluate(([id, L]) => { const P = window.RoyalProfiles[id]; window.__knows = it => { const C = window.KriahCourse, ids = [...C.skillsOf(it.show, it.kind, it.answer)];
+  let slip = ['novice4', 'novice11'].includes(profile) ? 1 : 0;   // a new reader's one deliberate slip on his first sign read alone (day 1)
+  const playDay = async dn => { const Td = s => T(`day ${dn}: ${s}`);
+  // one day's chapter: he learns this lesson's signs; his gaps stay. Day 2 is the real next lesson, with its chazara first.
+  const lesson = await p.evaluate(() => { const r = window.RoyalJourney.reader(); return r.ch ? r.ch.lesson : r.place.start; }), ev0 = await p.evaluate(() => window.RoyalJourney.reader().events.length), learner = await p.evaluate(([id, L]) => { const P = window.RoyalProfiles[id]; window.__knows = it => { const C = window.KriahCourse, ids = Array.isArray(it.skills) && it.skills.length ? it.skills.slice() : [...C.skillsOf(it.show, it.kind, it.answer)];
       return ids.length > 0 && ids.every(x => !(P.gaps || []).includes(x) && C.teachOf(x) >= 0 && C.teachOf(x) <= Math.max(L, P.upTo - 1)); }; return true; }, [profile, lesson]);
-  const notTaught = [], seen = [], misses = {}, order = []; let loops = 0, slip = profile === 'novice4' ? 1 : 0;   // novice4: one deliberate miss on his first sign read alone (a new reader's first slip)
+  const notTaught = [], seen = [], misses = {}, order = []; let loops = 0;   // novice4: one deliberate miss on his first sign read alone (a new reader's first slip)
   const NIK = /[\u05B0-\u05BB\u05C7]/, base = id => String(id).replace(/^[a-z]+:/, '').replace(/#\d+$/, '');   // A's row ids end '#n' (the lit sign's place)
   for(let n = 0; n < 120; n++){ const s = await step(p); if(!s || !s.t) break; const cur = await p.evaluate(() => { const c = window.RoyalJourney.reader().ch; const x = c.steps[c.k]; return {t:x.t, it:x.it || null, review:x.review || null, n:x.n || 0}; });
     seen.push(cur.t + (cur.review ? '(' + cur.review + ')' : '')); if(seen.length > 60) loops++;
@@ -52,29 +55,35 @@ async function run(b, profile, phone){ const W = phone ? 390 : 1366, T = s => `$
     const lit = s.t === 'row' ? await p.$eval('.rj-track .rj-part.now', el => el.textContent.trim()).catch(() => null) : null;   // a row is scored one lit sign at a time
     const asked = lit ? {show:lit, kind:NIK.test(lit) ? 'read' : 'name', answer:lit} : cur.it;
     const aided = ['teach', 'together', 'repair'].includes(s.t); let right = aided ? true : await p.evaluate(it => window.__knows(it), asked);
-    if(!aided && right && slip && ['row', 'read'].includes(s.t) && !cur.it.again){ slip = 0; right = false; info(T(`deliberate miss: Not yet on ${asked.show} (${s.t})`)); }
+    if(!aided && right && slip && ['row', 'read'].includes(s.t) && !cur.it.again){ slip = 0; right = false; info(Td(`deliberate miss: Not yet on ${asked.show} (${s.t})`)); }
     if(!right){ const k = asked.show; misses[k] = (misses[k] || 0) + 1; }
     if(!aided) order.push({t:s.t, show:asked.show, right});
     await sc(right); await p.waitForTimeout(s.t === 'gate' ? 1900 : 700); }
-  ok(!notTaught.length, T(`decodable: every sign shown in lesson ${lesson} uses only what is taught by then` + (notTaught.length ? ' (' + [...new Set(notTaught)].slice(0, 4).join('; ') + ')' : '')));
-  ok(!loops, T(`the chapter ends (${seen.length} steps), never loops`));
-  const ev = await p.evaluate(() => window.RoyalJourney.reader().events), ch = await p.evaluate(() => window.RoyalJourney.reader().ch);
+  ok(!notTaught.length, Td(`decodable: every sign shown in lesson ${lesson} uses only what is taught by then` + (notTaught.length ? ' (' + [...new Set(notTaught)].slice(0, 4).join('; ') + ')' : '')));
+  ok(!loops, Td(`the chapter ends (${seen.length} steps), never loops`));
+  const ev = (await p.evaluate(() => window.RoyalJourney.reader().events)).slice(ev0), ch = await p.evaluate(() => window.RoyalJourney.reader().ch);
   for(const [show, n] of Object.entries(misses)){   // the miss is on the sign he read; the repair teaches THAT sign; then a fresh read alone
     const sk = await p.evaluate(x => [...window.KriahCourse.skillsOf(x, /[\u05B0-\u05BB\u05C7]/.test(x) ? 'read' : 'name')], show);
     const iMiss = ev.findIndex(e => e.mode === 'read' && !e.aidUsed && e.result === 'notyet' && sk.includes(e.skillId) && /^(read|again|row|gate):/.test(e.itemId));
     const iRep = ev.findIndex((e, j) => j > iMiss && e.itemId === 'repair:' + show);
     const fresh = ev.filter((e, j) => j > iRep && iRep >= 0 && e.mode === 'read' && !e.aidUsed && /^again:/.test(e.itemId) && sk.includes(e.skillId));
     const recRep = await p.evaluate(ids => ids.map(id => { const s = window.RoyalJourney.reader().rec.skills[id]; return id + ' ' + (s ? s.status + (s.repair ? ', repair next day' : '') : 'none'); }).join('; '), sk);
-    info(T(`missed ${show} ${n} time(s): Not yet saved ${iMiss >= 0 ? 'yes (' + ev[iMiss].itemId + ')' : 'NO'}; repair ${iRep >= 0 ? ev[iRep].itemId : 'none'}; fresh read alone after it: ${fresh.map(e => e.itemId + '=' + e.result).join(' ') || 'none'}; records: ${recRep}`));
-    ok(iMiss >= 0 && iRep > iMiss && n <= 2 && (n >= 2 || fresh.length > 0), T(`miss -> reteach of the sign itself (repair:${show}) -> ${n >= 2 ? 'second miss: "come back next time", no loop' : 'a fresh read alone (' + (fresh.map(e => e.result).join('/') || 'none') + ')'}`));
-    ok(!fresh.length || fresh.every(e => !/^repair:/.test(e.itemId)) , T(`the fresh read after the reteach is unaided and adult-scored, not the repair itself`)); }
-  if(!Object.keys(misses).length) info(T('no miss in this chapter (he knew every read)'));
+    info(Td(`missed ${show} ${n} time(s): Not yet saved ${iMiss >= 0 ? 'yes (' + ev[iMiss].itemId + ')' : 'NO'}; repair ${iRep >= 0 ? ev[iRep].itemId : 'none'}; fresh read alone after it: ${fresh.map(e => e.itemId + '=' + e.result).join(' ') || 'none'}; records: ${recRep}`));
+    ok(iMiss >= 0 && iRep > iMiss && n <= 2 && (n >= 2 || fresh.length > 0), Td(`miss -> reteach of the sign itself (repair:${show}) -> ${n >= 2 ? 'second miss: "come back next time", no loop' : 'a fresh read alone (' + (fresh.map(e => e.result).join('/') || 'none') + ')'}`));
+    ok(!fresh.length || fresh.every(e => !/^repair:/.test(e.itemId)) , Td(`the fresh read after the reteach is unaided and adult-scored, not the repair itself`)); }
+  if(!Object.keys(misses).length) info(Td('no miss in this chapter (he knew every read)'));
   // mastery only from reading aloud
   const st = await p.evaluate(() => { const r = window.RoyalJourney.reader(), RR = window.RoyalRecords, o = []; Object.keys(r.rec.skills).forEach(id => { const s = r.rec.skills[id]; if(s.status === 'independent' || s.status === 'retained') o.push([id, Object.keys(s.oral.since).length]); }); return o; });
-  ok(st.every(([, n]) => n >= 3), T(`"reads it alone" only with 3 different reads heard by the grown-up (${st.map(x => x.join(' ')).join(', ') || 'none yet'})`));
+  ok(st.every(([, n]) => n >= 3), Td(`"reads it alone" only with 3 different reads heard by the grown-up (${st.map(x => x.join(' ')).join(', ') || 'none yet'})`));
   const inflated = await p.evaluate(() => { const r = window.RoyalJourney.reader(), o = []; Object.keys(r.rec.skills).forEach(id => Object.keys(r.rec.skills[id].oral.since).forEach(k => { if(/#\d+@/.test(k)) o.push(id + ' ' + k); })); return o; });
-  ok(!inflated.length, T(`a sign lit in a row counts as that sign, not as a new item per place (${inflated.slice(0, 3).join('; ') || 'no place-keys'})`));
-  ok(!ev.some(e => /^(fly|pick|probe):/.test(e.itemId) && e.mode === 'recognize' && e.verifiedBy !== 'none'), T('every tap and flight is recognition with no grown-up verification'));
+  ok(!inflated.length, Td(`a sign lit in a row counts as that sign, not as a new item per place (${inflated.slice(0, 3).join('; ') || 'no place-keys'})`));
+  ok(!ev.some(e => /^(fly|pick|probe):/.test(e.itemId) && e.mode === 'recognize' && e.verifiedBy !== 'none'), Td('every tap and flight is recognition with no grown-up verification'));
+  const gates = ev.filter(e => /^gate:/.test(e.itemId)), gsk = [...new Set(gates.map(e => e.skillId))];
+  const pairs = await p.evaluate(L => ((window.KriahCourse.SEQ[L] || {}).teaches || []).filter(x => /^TW:/.test(x)).map(x => x.slice(3).split('|').map(g => 'L:' + g)), lesson);
+  info(Td(`lamp sign: ${[...new Set(gates.map(e => e.itemId))].join(', ') || 'none'} (${gates.map(e => e.result).join('/') || '-'}); lesson ${lesson} done: ${await p.evaluate(L => { const r = window.RoyalJourney.reader(); return !!(r.done || {})[window.KriahCourse.SEQ[L].id]; }, lesson)}`));
+  if(pairs.length) ok(pairs.some(pr => pr.every(id => gsk.includes(id))), Td(`look-alike lesson: the lamp sign makes him tell a pair apart (${pairs.map(x => x.join('/')).join(', ')}); lamp read: ${gsk.join(', ') || 'none'}`));
+  return lesson; };
+  await playDay(1); const done1 = await p.evaluate(L => !!(window.RoyalJourney.reader().done || {})[window.KriahCourse.SEQ[L].id], pl.start);
   // next day: chazara starts with what he missed (a skill that ended on Not yet)
   if(await p.$('.rj-done .rj-go')) await tap('.rj-done .rj-go');
   const missedSkills = await p.evaluate(() => { const r = window.RoyalJourney.reader(), C = window.KriahCourse, L = r.ch.lesson; return Object.keys(r.rec.skills).filter(id => r.rec.skills[id].repair && C.teachOf(id) < L); });
@@ -82,11 +91,18 @@ async function run(b, profile, phone){ const W = phone ? 390 : 1366, T = s => `$
   if((await step(p)).t === 'open'){ await press(p, phone, '.rj-go'); await p.waitForTimeout(300); }
   const plan = await p.evaluate(() => { const c = window.RoyalJourney.reader().ch; return c.steps.filter(x => x.review).map(x => ({why:x.review, show:x.it.show, skill:x.it.skill})); });
   info(T(`next day, lesson ${await p.evaluate(() => window.RoyalJourney.reader().ch.lesson)}: chazara ${plan.map(x => x.why + ' ' + x.show).join(', ') || 'none'}; skills left on Not yet: ${missedSkills.join(', ') || 'none'}`));
-  ok(!missedSkills.length || (plan[0] && plan[0].why === 'repair' && missedSkills.includes(plan[0].skill)), T('next day: chazara starts with a skill he missed'));
+  const L1 = await p.evaluate(() => window.RoyalJourney.reader().ch.lesson), taughtToday = await p.evaluate(L => { const C = window.KriahCourse, o = new Set(); ((C.SEQ[L] || {}).teaches || []).forEach(x => { o.add(x); if(/^TW:/.test(x)) x.slice(3).split('|').forEach(g => o.add('L:' + g)); }); return [...o]; }, L1);
+  const teachSteps = await p.evaluate(() => window.RoyalJourney.reader().ch.steps.filter(x => x.t === 'teach').map(x => x.it.glyph || x.it.show).join(' '));
+  const outside = missedSkills.filter(id => !taughtToday.includes(id)), inside = missedSkills.filter(id => taughtToday.includes(id));
+  ok(!outside.length || (plan[0] && plan[0].why === 'repair' && outside.includes(plan[0].skill)), T(`next day: chazara starts with a skill he missed (${outside.join(', ') || 'none outside today\'s lesson'})`));
+  if(inside.length) ok(inside.every(id => teachSteps.includes(id.slice(2))), T(`next day: ${inside.join(', ')} is taught again by today's own lesson ${L1} (teach: ${teachSteps}), not asked cold as chazara first`));
+  const L2 = await playDay(2), done2 = await p.evaluate(() => Object.keys(window.RoyalJourney.reader().done || {}).length);
+  ok(L2 === pl.start + (done1 ? 1 : 0) && done2 >= (done1 ? 2 : 0), T(`day 2 is the real next lesson: ${done1 ? 'lamp lit, so lesson ' + (pl.start + 1) : 'lamp NOT lit, so lesson ' + pl.start + ' again'} (got ${L2}), played to its end (${done2} lessons done)`));
+  info(T(`after 2 days, reads it alone: ${await p.evaluate(() => { const r = window.RoyalJourney.reader(); return Object.keys(r.rec.skills).filter(id => /^(independent|retained)$/.test(r.rec.skills[id].status)).map(id => id + ' [' + Object.keys(r.rec.skills[id].oral.since).join(', ') + ']').join('; ') || 'none'; })}`));
   ok(!p.errs.length, T(`no page errors (${p.errs.length}${p.errs.length ? ': ' + p.errs[0] : ''})`));
   await ctx.close(); }
 
 (async () => { await new Promise(r => srv.listen(0, r)); const b = await chromium.launch({args:['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']});
   info(`${process.env.LABEL || '(unlabelled)'}; Chromium ${b.version()} EMULATION; synthetic mic stand-in; no Chromebook, no child, nothing recorded`);
-  for(const [id, phone] of [['novice4', false], ['remedial12', true], ['sheva13', false]].filter(x => !process.env.ONLY || process.env.ONLY.split(',').includes(x[0]))) await run(b, id, phone).catch(e => ok(false, `${phone ? 390 : 1366} ${id}: run stopped: ${String(e.message).split('\n')[0]}`));
+  for(const [id, phone] of [['novice4', false], ['novice11', true], ['remedial12', true], ['sheva13', false]].filter(x => !process.env.ONLY || process.env.ONLY.split(',').includes(x[0]))) await run(b, id, phone).catch(e => ok(false, `${phone ? 390 : 1366} ${id}: run stopped: ${String(e.message).split('\n')[0]}`));
   await b.close(); srv.close(); const {gaps, errs} = H.stats(); console.log(gaps || errs ? `${gaps} GAP, ${errs} page errors` : 'all ok'); process.exit(gaps || errs ? 1 : 0); })();
