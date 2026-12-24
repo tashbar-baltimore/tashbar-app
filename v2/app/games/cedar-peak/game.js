@@ -517,14 +517,14 @@ function finish() {
 }
 function endCard(r, html, say, win) {
   if (FROM && !r.race) {   /* opened by a lesson (games/half.js): the gold button takes him back to the lesson's Done and stars */
-    ui.innerHTML = '<div class="sl-end"><div class="sl-endcard">' + html + (win ? '<div class="sl-sledrun"><img src="/pics/ski-cup.webp" alt="the Cedar Peak Cup"></div>' : '') +
+    ui.innerHTML = '<div class="sl-end"><div class="sl-endcard">' + html + (win ? '<div class="cp-cup"><img src="/pics/ski-cup.webp" alt="the Cedar Peak Cup"></div>' : '') +
       '<div class="sl-endbtns">' + go('Back to the lesson') + '<button class="sl-plain" id="again">' + (win ? 'Ski on' : 'Ski it again') + '</button></div></div></div>';
     if (!win) SP(say);   /* a win already said its line in the payoff */
     $('#go').onclick = backToLesson;
     $('#again').onclick = () => win ? start((nextLevel() || B.level(r.lv)).id) : start(r.lv);
     return;
   }
-  ui.innerHTML = '<div class="sl-end"><div class="sl-endcard">' + html + (win ? '<div class="sl-sledrun"><img src="/pics/ski-cup.webp" alt="the Cedar Peak Cup"></div>' : '') +
+  ui.innerHTML = '<div class="sl-end"><div class="sl-endcard">' + html + (win ? '<div class="cp-cup"><img src="/pics/ski-cup.webp" alt="the Cedar Peak Cup"></div>' : '') +
     '<div class="sl-endbtns">' + go(win ? 'Next' : 'Ski it again') + '<button class="sl-plain" id="tomap">The mountain</button></div></div></div>';
   if (!win) SP(say);   /* a win already said its line in the payoff */
   $('#go').onclick = () => { if (!win) return r.race ? start(r.ch, true) : start(r.lv); const c = chOf((nextLevel() || {}).ch); return passedIn(c.id) && !P.races[c.id] ? map() : start(nextLevel().id); };

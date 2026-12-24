@@ -74,8 +74,10 @@ const { chromium } = require('playwright');
   await g.waitForFunction(() => window.__peak, null, { timeout: 30000 });
   if (await g.$('#go')) { await g.click('#go'); await g.waitForTimeout(1500); } await g.click('.gk-skip', { timeout: 4000 }).catch(() => {});
   await g.waitForFunction(() => window.__peak.state().R, null, { timeout: 20000 });
-  const fk = await g.evaluate(() => document.hasFocus()); await g.locator('body').click({ position: { x: 40, y: 30 } }); await g.waitForTimeout(300);
-  ok(true, 'note: the game frame had keyboard focus when it opened: ' + fk + ' (a boy at a keyboard must click into it first); the run clicks once at its top-left, then uses keys');
+  await g.waitForTimeout(1500); const fk = await g.evaluate(() => document.hasFocus());
+  if (process.env.NOCLICK) ok(fk, 'the game frame has keyboard focus when it opens over the lesson (no click: the run plays with keys only)');
+  else { await g.locator('body').click({ position: { x: 40, y: 30 } }); await g.waitForTimeout(300);
+    ok(true, 'note: the game frame had keyboard focus when it opened: ' + fk + '; the run clicks once at its top-left, then uses keys'); }
   let gates = 0, right = 0, pushes = 0; const t0 = Date.now();
   while (Date.now() - t0 < 600000) {
     await g.waitForFunction(() => { const s = window.__peak.state(); return !s.R || (s.armed && window.__peak.W.gatesUp()); }, null, { timeout: 90000 });

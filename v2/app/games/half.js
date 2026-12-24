@@ -891,6 +891,9 @@
       document.body.appendChild(d);
       try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
       var f = d.firstChild, timer = null;
+      /* COORD 2026-12-24 (finish+give real play): the game gets the keyboard as soon as it loads, so a boy pressing 1-3 or Space plays
+         without first clicking into it. */
+      f.addEventListener('load', function () { try { f.focus(); if (f.contentWindow) f.contentWindow.focus(); } catch (e) {} });
       /* SAFETY EXIT (REV3, BLEND-1): a game that does not load, or never says 'half-done', must never trap him. A small "Back to the
          lesson" shows on the overlay if the game has not loaded in 20 s, or after 6 minutes of play. */
       var x = document.createElement('button');
