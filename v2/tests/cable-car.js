@@ -140,6 +140,11 @@ module.exports = async function (browser) {
     const { ctx, pg, errs } = await page(1366, 768, 'games/cable-car/index.html?skill=MATH.MEAS.L04.07&lv=T1,U2&from=lesson');
     await pg.click('#go'); const f = []; let s, keySet = false, cmpSteps = false, rode = false, rideJob = false, arrived = false;
     const tot = (h, m) => (h % 12) * 60 + m;
+    /* Pause (GAMES-2-REBUILD universal features, G-CABLE 2026-12-24): P covers the job and holds every timer; Escape goes on from there */
+    { await ready(pg); await pg.keyboard.press('p'); await pg.waitForTimeout(300); const a0 = await pg.evaluate(() => ({ p: window.__cable.paused(), cover: !!document.querySelector('.cc-pause'), seq: window.__cable.state().seq }));
+      await pg.keyboard.press('5'); await pg.waitForTimeout(1500); const a1 = await pg.evaluate(() => ({ seq: window.__cable.state().seq, typed: (document.querySelector('.cc-typed, #cc-typed') || {}).textContent || '' }));
+      await pg.keyboard.press('Escape'); await pg.waitForTimeout(300); const a2 = await pg.evaluate(() => !window.__cable.paused() && !document.querySelector('.cc-pause'));
+      if (!(a0.p && a0.cover && a1.seq === a0.seq && !/5/.test(a1.typed) && a2)) f.push('Pause: ' + JSON.stringify([a0, a1, a2])); else out.oks.push('Cable Car 1366: P pauses under a cover (no key reaches the job), Escape goes on'); }
     for (let n = 0; n < 40 && !(keySet && cmpSteps && arrived); n++) {
       s = await ready(pg);
       if (s.move) { arrived = rode && rideJob; await pg.click('.cc-move .st-go'); continue; }
