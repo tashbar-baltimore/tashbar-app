@@ -47,6 +47,16 @@
     var marks = [];   /* [{ text, pic, alt, got: {sentence: true} }]: the story pages, with the sentences he proved */
     var leafOf = function (sc) { for (var i = 0; i < marks.length; i++) if (marks[i].text === sc.text) return marks[i]; var m = { text: sc.text, pic: pic(sc.pic), alt: sc.alt, got: {} }; marks.push(m); return m; };
     var setPic = function (src, alt) { if (!src) return; if (PV.L && PV.L.scene) { PV.L.scene.pic = src; if (alt) PV.L.scene.alt = alt; } var im = document.querySelector('#pvsc .pv-scene-bg'); if (im && im.getAttribute('src') !== src) { im.src = src; if (alt) im.alt = alt; } };
+    /* RR-FIT 2026-12-24 (CORE58-LOOK-R1 / LOOK-RDX5: "nothing grows; a worksheet with a picture beside it"): every sentence he proves
+       is pinned on the picture as a note, the newest stamped in, with a count; the scene fills up with his proof (the rd-unit board).
+       Never in the check (a note there could show an answer), and not the warm-up (the lesson before's story). */
+    var proofs = [], drawnN = 0, onCheck = false;
+    var noteOf = function (t) { var w = strip(String(t)).replace(/\*/g, '').split(/\s+/).filter(Boolean); return esc(w.slice(0, 12).join(' ') + (w.length > 12 ? ' \u2026' : '')); };
+    var boardHtml = function (grew) {
+      if (onCheck || !proofs.length) return '';
+      var fresh = grew && proofs.length > drawnN; drawnN = proofs.length; var last = proofs.slice(-2);
+      return '<div class="rdboard"><b class="rdcount">\u2B50 ' + proofs.length + (proofs.length > 1 ? ' proofs' : ' proof') + ' found</b>' +
+        last.map(function (x, i) { return '<div class="rdnote' + (fresh && i === last.length - 1 ? ' new' : '') + (i < last.length - 1 ? ' old' : '') + '">' + x + '</div>'; }).join('') + '</div>'; };
     var missed = [];   /* asks he missed: their twins come back */
     var paid = 0;
     /* the story page as HTML: sentences (tappable when tap = 's'), or words (tap = 'w') */
@@ -98,6 +108,7 @@
               end(ok, words[+b.dataset.rw], b); }; });
           };
           var end = function (ok, ans, el) { if (ok && leaf && !quiet) { Object.keys(got).forEach(function (k) { leaf.got[k] = true; }); }
+            if (ok && !quiet && !onCheck && !o.warm) proofs.push(noteOf(G ? Object.keys(got).map(function (k) { return ss[k].t; }).join(' ') || proofTxt : a.answer));   /* RR-FIT: pin it on the picture */
             if (!ok && o.twin && a.twin && !seenTw[a.twin.text]) missed.push([a.twin, a.kind]); finish(ok, ans, el, why); };
           paint();
         },
@@ -156,7 +167,7 @@
       var id = function (b) { n++; return b + n; }, P = { src: pic(s.pic), alt: s.alt };
       if (s.type === 'hook') S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) { setPic(P.src, P.alt); PV.show(sc, big(s.title, 'Today we read a story.') + '<div class="rdhook"><p>' + esc(s.say) + '</p></div>'); PV.next(s.button || 'Let\'s read'); } });
       else if (s.type === 'page' && !warmDone && /review/i.test(s.title || '') && s.ask) { warmDone = s;
-        S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var it = askItem(s.text, P, s.ask, { leaf: null }); PV.nextHint = it.hint ? [esc(it.hint), true] : null; PV.ask(sc, it, 'learn', PV.go, { head: H('From the lesson before', '#8a5cc2') }); } }); }
+        S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var it = askItem(s.text, P, s.ask, { leaf: null, warm: true }); PV.nextHint = it.hint ? [esc(it.hint), true] : null; PV.ask(sc, it, 'learn', PV.go, { head: H('From the lesson before', '#8a5cc2') }); } }); }
       else if (s.type === 'watch') { S.push({ id: id('teach'), sec: 'learn', label: 'Watch me', run: function (sc) { watch(sc, s); } });
         var tp = sc0.filter(function (x) { return x.type === 'page' && x.ask && x.ask.twin && x !== warmDone && !/review/i.test(x.title || ''); })[0];
         if (tp) { seenTw[tp.ask.twin.text] = 1; S.push({ id: id('teach'), sec: 'learn', label: 'Watch me prove it', run: function (sc) { var tw = tp.ask.twin; if (tw.pic) setPic(pic(tw.pic), tw.alt); else setPic(TWIN_PIC.src, TWIN_PIC.alt); prove(sc, tw); } }); } }
@@ -206,7 +217,7 @@
       if (w === 0) { var a = shuf(checkS.asks).map(function (a) { var it = askItem(checkS.text, { src: pic(checkS.pic), alt: checkS.alt }, a, { hint: false }); delete it.hint; return it; }); a = a.concat(fromBank(6 - a.length)); return a.concat(fresh(Math.max(0, 6 - a.length))); }
       if (bk >= bank.length && bank.length >= 6) bk = 0;   /* set C, after he learns it again: the bank from the top (set A's new stories, not set B's) */
       var b = fromBank(6); return b.concat(fresh(6 - b.length)); };
-    if (checkS) S.push({ id: 'check', sec: 'check', label: 'Check', run: function (sc) {
+    if (checkS) S.push({ id: 'check', sec: 'check', label: 'Check', run: function (sc) { onCheck = true;
       PV.show(sc, STAGE.say('Now the <em>check</em>. No hints.') + '<p style="font-size:22px">New stories. 6 questions. You may miss 1.</p>');
       PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); }); } });
     var done = sc0.filter(function (s) { return s.type === 'done'; })[0] || { say: 'You did it!', pic: sc0[0].pic, alt: sc0[0].alt };
@@ -219,9 +230,29 @@
       window.__pv.done = true; } });
     window.addEventListener('DOMContentLoaded', function () {
       var css = document.createElement('style'); css.textContent = RR_CSS; document.head.appendChild(css);
+      /* RR-FIT 2026-12-24 (COORD 08:02 point 2; LOOK-RDX5 and CORE58-LOOK-R1: 27-39 of ~44 screens ran past 768 px at 1366, so he
+         scrolled to reach the choices): on a wide screen the story page goes under the picture in the left column, the picture gives
+         up its height to it, and the question and the choices keep the right column, so all of it sits on one Chromebook screen. */
+      window.addEventListener('resize', function () { fit(); });
       var hook = sc0[0];
-      PV.run({ id: L.id, lean: LEAN, code: L.code, skill: L.skill, builds: L.builds, game: L.game, grower: { label: 'Proof shelf', slots: 40 }, photos: [], scene: { pic: pic(hook.pic), alt: hook.alt, work: true, off: /^done$/ }, screens: S });
+      PV.run({ id: L.id, lean: LEAN, code: L.code, skill: L.skill, builds: L.builds, game: L.game, grower: { label: 'Proof shelf', slots: 40 }, photos: [], scene: { pic: pic(hook.pic), alt: hook.alt, work: true, off: /^done$/, draw: boardHtml }, screens: S });
+      var show0 = PV.show; PV.show = function (sc, html) { show0(sc, html); fit(); }; fit();   /* RR-FIT: PV.run makes PV.show, so the wrap comes after it */
     });
+  };
+  var fit = function () {
+    var wrap = document.querySelector('.pv-scwrap'), scene = wrap && wrap.querySelector('.pv-scene'), task = wrap && wrap.querySelector('.pv-task');
+    if (!scene || !task) return;
+    var wide = innerWidth >= 1000 && innerWidth > innerHeight, left = wrap.querySelector('.rdleft'), page = wrap.querySelector('.rdpage:not(.rdleaf .rdpage)');
+    var img = scene.querySelector('.pv-scene-bg');
+    if (!wide || !page) { if (left && page && left.contains(page)) task.insertBefore(page, task.querySelector('.picks,.st-fb') || null); wrap.classList.remove('rdsplit'); if (img) img.style.maxHeight = ''; if (page) page.style.fontSize = ''; return; }
+    if (!left) { left = document.createElement('div'); left.className = 'rdleft'; wrap.insertBefore(left, scene); left.appendChild(scene); }
+    if (page.parentNode !== left) left.appendChild(page);
+    wrap.classList.add('rdsplit');
+    var room = function () { return innerHeight - 10 - left.getBoundingClientRect().top; };
+    page.style.fontSize = ''; if (img) img.style.maxHeight = '';
+    /* the picture shrinks first (never under 100 px), then the story's letters (never under 17 px) */
+    if (img) img.style.maxHeight = Math.max(100, room() - page.offsetHeight - 12) + 'px';
+    for (var f = 21; f >= 17 && left.offsetHeight > room(); f--) { page.style.fontSize = f + 'px'; if (img) img.style.maxHeight = Math.max(100, room() - page.offsetHeight - 12) + 'px'; }
   };
   var RR_CSS = '.rdpage{background:#fffaf0;border:2px solid #e8d9b5;border-radius:16px;padding:14px 16px;font-size:22px;line-height:1.75;margin:8px 0}' +
     '.rds,.rdw{font:inherit;color:#2b2b2b;background:none;border:0;border-radius:8px;padding:2px 3px;margin:0 -2px;text-align:left;display:inline;line-height:inherit}' +
@@ -233,5 +264,17 @@
     '.rdone{list-style:none;padding:0;font-size:22px;font-weight:700;color:#2c6aad;min-height:3em}mark.rdhl{background:#ffe08a;border-radius:6px;padding:0 3px}mark.rdno{background:#e8e4dc;color:#7a7266;text-decoration:line-through}.rdbec{font-size:21px;margin:8px 0;line-height:1.6}.rdbec span{display:inline-block;min-width:80px;border-bottom:3px solid #e6b400;font-weight:700}' +
     '.rdbook{display:grid;gap:10px;margin:6px 0 10px}.rdleaf{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center}.rdleaf img{width:120px;border-radius:10px}.rdleaf .rdpage{font-size:17px;margin:0}' +
     '.rdgap{display:block;height:.6em}.rdline{display:block;margin:2px 0}.rdline.rdh{font-size:1.12em;font-weight:900;color:#1f4f86}.rdline.rdcap{font-size:.85em;font-style:italic;color:#5b5b5b}b.rdb,.rdw.rdb{font-weight:900}' +
+    /* RR-FIT: the split (story under the picture) and choices of one steady size, so the task column fits 1366x768 */
+    '.pv-scwrap.rdsplit{align-items:start}.rdleft{display:flex;flex-direction:column;gap:8px;min-width:0}.rdsplit .pv-scene{position:relative;top:0}' +
+    '.rdsplit .pv-scene-bg{object-fit:cover;width:100%}.rdsplit .rdleft>.rdpage{margin:0;font-size:21px;line-height:1.55;padding:10px 14px}' +
+    '@media (min-width:1000px) and (orientation:landscape){.pv-sc .pv-task .rdq{font-size:21px;padding:8px 12px}.pv-sc .pv-task .picks{gap:8px;margin-top:8px}.pv-sc .pv-task .pk{font-size:19px;line-height:1.25;padding:8px 14px;min-height:48px;border-width:3px}' +
+    '.pv-sc .pv-task .hintline,.pv-sc .pv-task .st-fb{font-size:18px}.pv-sc .pv-task .rdbec{font-size:19px;margin:6px 0;line-height:1.45}}' +
+    '.rdboard{position:absolute;left:10px;bottom:10px;max-width:70%;display:grid;gap:6px;justify-items:start}' +
+    '.rdcount{background:#e6a700;color:#fff;font-size:15px;padding:3px 10px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.3)}' +
+    '.rdnote{position:relative;background:#fff8d6;color:#3a2d10;font-size:16px;line-height:1.3;padding:7px 10px 7px 28px;border-radius:4px;box-shadow:0 3px 8px rgba(0,0,0,.35);transform:rotate(-1.5deg)}' +
+    '.rdnote::before{content:"";position:absolute;left:9px;top:9px;width:11px;height:11px;border-radius:50%;background:#d23b2e;box-shadow:0 1px 2px rgba(0,0,0,.5)}' +
+    '.rdnote.old{opacity:.8;transform:rotate(1deg) scale(.94);transform-origin:left}.rdnote.new{animation:rdstamp .55s cubic-bezier(.2,1.6,.4,1)}' +
+    '@keyframes rdstamp{0%{transform:scale(1.7) rotate(-8deg);opacity:0}100%{transform:rotate(-1.5deg);opacity:1}}@media (prefers-reduced-motion:reduce){.rdnote.new{animation:none}}' +
+    '@media (max-width:700px){.rdnote{font-size:13px}.rdnote.old{display:none}.rdcount{font-size:13px}.rdboard{max-width:85%}}' +
     '@media (max-width:700px){.rdpage{font-size:19px;padding:10px 12px;line-height:1.6}.rdleaf{grid-template-columns:80px 1fr}.rdleaf img{width:80px}}';
 })();
