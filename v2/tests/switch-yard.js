@@ -6,9 +6,12 @@
       at 1366x768 to its end card with 2 misses, then "Back to the lesson" posts 'half-done'; at 390x844 S5 (two words), E10 (pick the
       word for the gap) and J3 (4 tracks), each with a miss. Checks: no page errors; a miss shows the WHY card and the car comes back (no pay);
       one pay (preview) per first-try right car; every lever at least 64px tall; nothing wider than the screen.
-   Run alone: node v2/tests/switch-yard.js (NOBROWSER=1 for the bank only). Returns { fails, oks }. */
+   Run alone: node v2/tests/switch-yard.js (NOBROWSER=1 for the bank only; SWONLY=1366,g6,EX3 for some parts, see PARTS). Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..');
+/* every browser part, in order (tests/v2shard.js shares these out: require('v2/tests/switch-yard.js').PARTS) */
+const SW_L390 = ['S5', 'E10', 'J3', 'K4', 'SS4', 'CP4', 'CS4', 'CX4', 'PL4', 'V14', 'RO4', 'PO4', 'W17', 'IS2', 'HH2', 'Y3', 'AG4', 'HV4', 'LV4', 'CM4', 'CT2', 'OW2', 'CP2', 'AV2', 'JN2', 'CB3', 'CF3', 'EX3', 'TP3', 'SM3', 'JV3', 'LK3', 'CN3', 'HV3', 'CX3', 'BW3', 'HD3', 'PN3', 'PA3', 'SP3', 'ED3', 'PL5', 'SN3', 'PP3', 'VB3', 'IR3', 'PR3', 'TF3'];
+const SW_PARTS = ['1366', 'g6'].concat(SW_L390);
 module.exports = async function (browser) {
   const out = { fails: [], oks: [] }, D = path.join(R, 'v2', 'app', 'games', 'switch-yard');
   const win = {}; new Function('window', fs.readFileSync(path.join(D, 'bank.js'), 'utf8'))(win); const B = win.SWBANK;
@@ -56,6 +59,7 @@ module.exports = async function (browser) {
   if (bad.length) out.fails.push('Switch Yard bank: ' + bad.length + ' problems, e.g. ' + bad.slice(0, 6).join('; '));
   else out.oks.push('Switch Yard bank: ' + B.levels.length + ' lines in order, all ' + n + ' cars: keys, levers, judge and reasons right; every Level 2 grammar lesson opens a line');
   if (!browser) return out;
+  if (process.env.SWONLY !== undefined && !process.env.SWONLY.trim()) { out.oks.push('Switch Yard: no browser parts in this share (SWONLY empty): the bank only'); return out; }
 
   const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2sw-'));
   try { cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' }); }
@@ -74,6 +78,9 @@ module.exports = async function (browser) {
     }
     await pg.goto(url); await pg.waitForFunction(() => window.__sw, null, { timeout: 60000 }); return { ctx, pg, f: pg, errs };
   }
+  /* the WHY card after a miss: the reason, and the right answer named ("It goes to ...", "It ends with ?", or the whole right sentence) */
+  const WHY = a => { const c = document.querySelector('.sw-why.no'); if (!c) return false; const p = c.querySelector('p'), r = c.querySelector('.sw-right'), w = c.querySelector('.sw-whole');
+    return !!p && p.textContent.trim().length >= 8 && (!!r || (!!w && w.textContent.trim() === a)); };
   /* plays cars with real taps; miss: the car numbers (0 = first) he gets wrong on purpose. Stops at the end card or after max cars. */
   async function play(f, tag, miss, max) {
     let k = 0, missed = 0, small = '', wide = false, again = 0, sawWhy = false, golds = 0, cuts = 0, cutSmall = '', cutC0 = 0, cutMiss = false, cutAgain = false; const firstRight = [];
@@ -91,7 +98,7 @@ module.exports = async function (browser) {
         small = small || await f.evaluate(() => { const b = [...document.querySelectorAll('.sw-lv')].find(b => b.getBoundingClientRect().height < 63.5); return b ? Math.round(b.getBoundingClientRect().height) + 'px' : ''; });
         if (it.levers.length < 2) cutSmall = cutSmall || 'a car with ' + it.levers.length + ' levers';
         await f.click('.sw-lv[data-k="' + it.levers.indexOf(pick) + '"]');
-        if (m) { missed++; cutMiss = true; await f.waitForSelector('#nextcar', { timeout: 60000 }); sawWhy = sawWhy || await f.evaluate(() => /goes to/.test((document.querySelector('.sw-why.no') || {}).textContent || ''));
+        if (m) { missed++; cutMiss = true; await f.waitForSelector('#nextcar', { timeout: 60000 }); sawWhy = sawWhy || await f.evaluate(WHY, a);
           const mid = await f.evaluate(() => window.__sw.state().stage.cents); if (cut.k < cut.n - 1 && mid !== cutC0) firstRight.push(false);   /* nothing is paid in the middle of a cut */
           await f.click('#nextcar'); }
         else { if (cut.k < cut.n - 1) { const mid = await f.evaluate(() => window.__sw.state().stage.cents); if (mid !== cutC0) firstRight.push(false); }
@@ -106,7 +113,7 @@ module.exports = async function (browser) {
       small = small || await f.evaluate(() => { const b = [...document.querySelectorAll('.sw-lv')].find(b => b.getBoundingClientRect().height < 63.5); return b ? Math.round(b.getBoundingClientRect().height) + 'px' : ''; });
       const c0 = s.stage.cents;
       await f.click('.sw-lv[data-k="' + it.levers.indexOf(pick) + '"]');
-      if (m) { missed++; await f.waitForSelector('#nextcar', { timeout: 30000 }); sawWhy = sawWhy || await f.evaluate(() => /goes to/.test((document.querySelector('.sw-why.no') || {}).textContent || ''));
+      if (m) { missed++; await f.waitForSelector('#nextcar', { timeout: 30000 }); sawWhy = sawWhy || await f.evaluate(WHY, a);
         await f.click('#nextcar'); }
       else { await f.waitForFunction(q => window.__sw.state().seq !== q || !window.__sw.state().lv, s.seq, { timeout: 60000 });
         const c1 = await f.evaluate(() => window.__sw.state().stage.cents); firstRight.push(s.cur.again ? c1 === c0 : c1 > c0); }
@@ -120,8 +127,18 @@ module.exports = async function (browser) {
     if (firstRight.some(x => !x)) out.fails.push('Switch Yard ' + tag + ': pay wrong (a first-try right car unpaid, or a car that came back paid)');
     return { cars: k, missed, golds, cuts };
   }
-  const ONLY = process.env.SW_ONLY || '';   /* SW_ONLY=1366 | 390:S5,J3 | g6: run one part (a builder's quick check); unset runs all */
-  if (!ONLY || ONLY === '1366') try {   /* 1366x768: from a lesson, a whole line to the end card, then back to the lesson */
+  /* SHARING OUT (FIX-SWITCH-YARD-TEST 2026-12-24: alone it did not end in 50 min on GitHub): PARTS is every browser part, the 1366 line, the
+     G6 tapping and each 390 line. SWONLY=1366,g6,S5,EX3 runs only those parts (tests/v2shard.js SPLIT gives each shard its share of PARTS, so
+     the shards together play every part once); SWONLY set but empty: the bank only (a shard with no share). Unset: every part.
+     SW_ONLY (older): 1366 | 390:S5,J3 | g6. */
+  const L390 = SW_L390;
+  const PARTS = SW_PARTS;
+  const old = process.env.SW_ONLY || '', share = process.env.SWONLY;
+  const want = share !== undefined ? share.split(',').map(x => x.trim()).filter(Boolean)
+    : old === '1366' || old === 'g6' ? [old] : old.startsWith('390:') ? old.slice(4).split(',') : PARTS;
+  const unknown = want.filter(x => PARTS.indexOf(x) < 0); if (unknown.length) out.fails.push('Switch Yard: SWONLY names parts that do not exist: ' + unknown.join(','));
+  const has = x => want.indexOf(x) >= 0;
+  if (has('1366')) try {   /* 1366x768: from a lesson, a whole line to the end card, then back to the lesson */
     const { ctx, pg, f, errs } = await open(1366, 768, 'http://v2.test/games/switch-yard/index.html?skill=GRAM.L02.01&from=lesson', true);
     await f.waitForSelector('#go'); const t = await f.textContent('.sw-intro h1'); await f.click('#go');
     const r = await play(f, '1366 S1', [1, 5], 40);
@@ -134,8 +151,8 @@ module.exports = async function (browser) {
     else out.oks.push('Switch Yard 1366x768: from the lesson (GRAM.L02.01) ' + r.cars + ' cars with ' + r.missed + ' misses and ' + r.golds + ' golden cars to the end card (' + stars + ' stars), back to the lesson');
     await ctx.close();
   } catch (e) { out.fails.push('Switch Yard 1366: ' + String(e).slice(0, 200)); }
-  const L390 = (ONLY.startsWith('390:') ? ONLY.slice(4).split(',') : ONLY ? [] : ['S5', 'E10', 'J3', 'K4', 'SS4', 'CP4', 'CS4', 'CX4', 'PL4', 'V14', 'RO4', 'PO4', 'W17', 'IS2', 'HH2', 'Y3', 'AG4', 'HV4', 'LV4', 'CM4', 'CT2', 'OW2', 'CP2', 'AV2', 'JN2', 'CB3', 'CF3', 'EX3', 'TP3', 'SM3', 'JV3', 'LK3', 'CN3', 'HV3', 'CX3', 'BW3', 'HD3', 'PN3', 'PA3', 'SP3', 'ED3', 'PL5', 'SN3', 'PP3', 'VB3', 'IR3', 'PR3', 'TF3']);
-  for (let q = 0; q < L390.length; q += 4) await Promise.all(L390.slice(q, q + 4).map(async lv => {   /* four lines at a time: each car is now pulled on its own lever, so one by one takes too long */
+  const run390 = L390.filter(has);
+  for (let q = 0; q < run390.length; q += 4) await Promise.all(run390.slice(q, q + 4).map(async lv => {   /* four lines at a time: each car is now pulled on its own lever, so one by one takes too long */
     try {
       const { ctx, f, errs } = await open(390, 844, 'http://v2.test/games/switch-yard/index.html?lv=' + lv);
       await f.waitForSelector('.sw-intro #go'); await f.click('.sw-intro #go');
@@ -147,7 +164,7 @@ module.exports = async function (browser) {
     } catch (e) { out.fails.push('Switch Yard 390 ' + lv + ': ' + String(e).slice(0, 200)); }
   }));
   /* G6: random tapping on a 4x slower computer (G6=1: the full 5 minutes; otherwise 30 seconds), then a right lever still works */
-  if (!ONLY || ONLY === 'g6') try {
+  if (has('g6')) try {
     const { ctx, pg, f, errs } = await open(1366, 768, 'http://v2.test/games/switch-yard/index.html');
     const cdp = await ctx.newCDPSession(pg); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
     const secs = process.env.G6 ? 300 : 30, t0 = Date.now(); let taps = 0; const seqs = new Set();
@@ -172,6 +189,7 @@ module.exports = async function (browser) {
   try { fs.rmSync(dist, { recursive: true, force: true }); } catch (e) {}
   return out;
 };
+module.exports.PARTS = SW_PARTS;
 if (require.main === module) (async () => {
   const { chromium } = require('playwright'); const b = process.env.NOBROWSER ? null : await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const r = await module.exports(b); if (b) await b.close(); r.oks.forEach(x => console.log('ok   ' + x)); r.fails.forEach(x => console.log('FAIL ' + x)); process.exit(r.fails.length ? 1 : 0);

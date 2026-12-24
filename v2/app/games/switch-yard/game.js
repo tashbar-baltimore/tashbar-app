@@ -671,8 +671,11 @@
       '<p class="sw-ex"><b>Another one:</b> ' + esc(ex.text) + ' ' + esc(ex.why) + (ex.right ? ' It goes to <b>' + esc(ex.right) + '</b>' + (/[.?!]$/.test(ex.right) ? '' : '.') : '') + '</p></details>';
     return '<details class="sw-how"' + (t ? ' open' : '') + '><summary>' + (t ? 'Same mistake again. Here is how.' : 'How to do it') + '</summary><ol>' + h.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
       (t && h.exSent ? '<p class="sw-ex"><b>Example:</b> ' + esc(h.exSent) + ' ' + esc(h.exRest || '') + '</p>' : '') + '</details>'; }
-  function goesTo(it, right, rk) { var w = it.pair ? right : B.label(right); if (it.pair && /[.?!]$/.test(w)) return '';   /* the whole sentence is already shown above */
-    return '<p class="sw-right">It goes to <b style="color:' + colorsOf(it.lv)[rk] + '">' + esc(w) + '</b>.</p>'; }
+  /* a miss always names the right answer (FIX-SWITCH-YARD-TEST 2026-12-24: EX3's end marks named none; the "?" was only the last letter of the sentence) */
+  function goesTo(it, right, rk, rv) { var w = it.pair ? right : B.label(right), col = colorsOf(it.lv)[rk];
+    if (it.pair && /^[.?!]$/.test(w)) return '<p class="sw-right">It ends with <b class="sw-mark" style="color:' + col + '">' + esc(w) + '</b></p>';
+    if (it.pair && /[.?!]$/.test(w)) return rv && rv.whole === w ? '' : '<p class="sw-right">The right one: <b style="color:' + col + '">' + esc(w) + '</b></p>';   /* a whole-sentence lever already shown above needs no second copy */
+    return '<p class="sw-right">It goes to <b style="color:' + col + '">' + esc(w) + '</b>.</p>'; }
   function backBtn(t) { if (!t || !FROM) return; var w = document.querySelector('.sw-nextwrap'); if (!w) return; w.insertAdjacentHTML('beforeend', plainBtn('Back to the lesson', 'backles')); $('#backles').onclick = backToLesson; }
   function plainBtn(label, id) { return '<button class="sw-plain" id="' + id + '">' + esc(label) + '</button>'; }
   function bubble(lines) { return '<div class="sw-bubble"><b class="sw-who">Reb Yona</b>' + lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>'; }
@@ -1001,7 +1004,7 @@
       if (!G.wrong) { G.wrong = true; S.wrong(btn); }   /* one miss per cut on the stage: the cut is the question that counts */
       var t2 = twice(it, pick, right);
       $('#card').innerHTML = cutHead(G) + cardHtml(it) + '<div class="sw-why no"><p>' + esc(rv.why) + '</p>' + (rv.whole ? '<p class="sw-whole">' + esc(rv.whole) + '</p>' : '') +
-        goesTo(it, right, rk) +
+        goesTo(it, right, rk, rv) +
         howHtml(it, t2) + '</div>';
       speak(rv.why);
       R.queue.splice(Math.min(2, R.queue.length), 0, { lv: it.lv, i: it.i, again: true });   /* it comes back in a later cut (no pay) */
@@ -1045,7 +1048,7 @@
       cur.missed = true; R.streak = 0; W.streak(0); W.signal('#e0662f'); S.wrong(btn); steamUp(false, true);
       var t2 = twice(it, pick, right);
       $('#card').innerHTML = cardHtml(it) + '<div class="sw-why no"><p>' + esc(rv.why) + '</p>' + (rv.whole ? '<p class="sw-whole">' + esc(rv.whole) + '</p>' : '') +
-        goesTo(it, right, rk) +
+        goesTo(it, right, rk, rv) +
         howHtml(it, t2) + '</div>';
       speak(rv.why);
       /* it comes back 2 cars later (no pay), and a fresh car of the same track later still */
