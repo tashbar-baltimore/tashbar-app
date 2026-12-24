@@ -27,11 +27,54 @@
     ['{a} trays. {b} rolls on each tray.', 'How many rolls?']
   ];
   /* which kinds he may meet: by race (0 = his first race today) and pressure step (0 = warm-up) */
-  function kinds(race, step) {
-    if (race === 0 && step === 0) return { fact: 6, story: 1 };
-    if (race === 0) return { fact: 5, story: 2, miss: 1 };
-    if (step < 2) return { fact: 4, story: 2, miss: 2, make: 1 };
-    return { fact: 3, story: 2, miss: 3, make: 2 };
+  function kinds(race, step, lv) {
+    var w = race === 0 && step === 0 ? { fact: 6, story: 1 } : race === 0 ? { fact: 5, story: 2, miss: 1 } : step < 2 ? { fact: 4, story: 2, miss: 2, make: 1 } : { fact: 3, story: 2, miss: 3, make: 2 };
+    var L = LEVELS[lv]; if (L) w[L.kind] = w.fact + 1;   /* YEAR-LONG LEVELS: the level's own gate is there from the first race */
+    return w;
+  }
+  /* YEAR-LONG LEVELS (Meir 2026-12-23 6:40 PM, GAMES-2-REBUILD.md last section; G-CART, session_01RanvkmNQFv2F4bBDimMPvS, 2026-12-24).
+     half.js maps g3-math times1-4 to this game; each level keeps the race and adds ONE gate that is the lesson's own way, so knowing the
+     way is how he clears it, and starts on its own course (new ground from the first race):
+       T1 times 0, 1, 2, 5, 10 (new learner)  skip  Count by 5: 5, 10, 15, ?          wrong gates: one step short, one step too far
+       T2 times 3, 4, 6 (growing)            dbl   3 × 7 = 21. 6 × 7 = ?            wrong: forgot to double, one group too many
+       T3 times 7, 8, 9 (growing)            near  10 × 8 = 80. 9 × 8 = ?           wrong: took away 1 (not one 8), one group off
+       T4 every fact (fluent, older)          more  6 × 7 = 42. 7 × 7 = ?            wrong: added 1 (not one 7), added the other number */
+  var LEVELS = {
+    T1: { kind: 'skip', course: 0, mission: 'Count by 2s, 5s and 10s to find the answer.' },
+    T2: { kind: 'dbl', course: 1, mission: 'Use a fact you know. Double it.' },
+    T3: { kind: 'near', course: 2, mission: 'Start from a fact you know: 10, 5 or 4 rows.' },
+    T4: { kind: 'more', course: 4, mission: 'Use the fact before. Add one more group.' }
+  };
+  /* the level's own gate: { kind, card, sub, say, items } or null (no fair one for this fact: the caller asks the plain fact) */
+  function levelAsk(lv, i, kind, n, rnd) {
+    var it = B.item(lv, i), a = it.a, b = it.b, p = product(lv, i), w = way(it, lv), k = w.k, c = w.cols, kp, card, q, say, bad = [];
+    if (a === 0 || b === 0 || a === 1 || b === 1) return null;
+    if (kind === 'skip') { if ([2, 5, 10].indexOf(k) < 0 || c < 3) return null;
+      var seq = []; for (var j = 1; j < c; j++) seq.push(k * j);
+      card = 'Count by ' + k + ': ' + seq.join(', ') + ', ...'; q = 'What comes next?'; say = 'Count by ' + k + '. ' + seq.join(', ') + '. What comes next?';
+      bad = [[p - k, 'You counted ' + (c - 1) + ' times. Count ' + c + ' times: ' + p + '.'], [p + k, 'You counted ' + (c + 1) + ' times. Stop at ' + c + ': ' + p + '.'], [p - 2 * k, 'You counted ' + (c - 2) + ' times. Count ' + c + ' times: ' + p + '.'], [p + 2 * k, 'You counted ' + (c + 2) + ' times. Stop at ' + c + ': ' + p + '.']]; }
+    else if (kind === 'dbl') { var h = k === 4 ? 2 : k === 6 ? 3 : k === 3 ? 2 : 0; if (!h) return null;
+      kp = h * c; card = h + ' × ' + c + ' = ' + kp + '.'; q = k + ' × ' + c + ' = ?'; say = h + ' times ' + c + ' is ' + kp + '. What is ' + k + ' times ' + c + '?';
+      bad = k === 3 ? [[kp, 'That is still 2 groups. Add one more ' + c + ': ' + p + '.'], [kp + 2 * c, 'That is 4 groups. 3 groups is ' + p + '.'], [c, 'That is 1 group. 3 groups is ' + p + '.'], [kp + 1, 'Add one more ' + c + ', not 1: ' + p + '.'], [2 * p, 'That doubled 3 groups. 3 groups is ' + p + '.']]
+        : [[kp, 'You did not double it yet. ' + kp + ' + ' + kp + ' = ' + p + '.'], [p + c, 'Double ' + kp + ' is ' + kp + ' + ' + kp + ' = ' + p + '.'], [p - c, 'Double ' + kp + ' is ' + kp + ' + ' + kp + ' = ' + p + '.'], [p + kp, 'Double ' + kp + ' is ' + kp + ' + ' + kp + ' = ' + p + '.']]; }
+    else if (kind === 'near') { if (k === 9) { kp = 10 * c; card = '10 × ' + c + ' = ' + kp + '.'; q = '9 × ' + c + ' = ?'; bad = [[kp - 1, 'Take away one ' + c + ', not 1: ' + p + '.'], [kp + c, 'That is 11 groups. 9 is one less than 10: ' + p + '.'], [p - c, 'That is 8 groups. Take away just one ' + c + ': ' + p + '.'], [kp, 'That is 10 groups. Take away one ' + c + ': ' + p + '.'], [p - 2 * c, 'That is 7 groups. Take away just one ' + c + ': ' + p + '.']]; }
+      else if (k === 8) { kp = 4 * c; card = '4 × ' + c + ' = ' + kp + '.'; q = '8 × ' + c + ' = ?'; bad = [[kp + 4, 'Double ' + kp + ', do not add 4: ' + p + '.'], [p + c, 'That is 9 groups. Double ' + kp + ' is ' + p + '.'], [p - c, 'That is 7 groups. Double ' + kp + ' is ' + p + '.'], [p + 2 * c, 'That is 10 groups. Double ' + kp + ' is ' + p + '.']]; }
+      else if (k === 7) { kp = 5 * c; card = '5 × ' + c + ' = ' + kp + '.'; q = '7 × ' + c + ' = ?'; bad = [[kp + 2, 'Add 2 more ' + c + 's, not 2: ' + p + '.'], [p + c, 'That is 8 groups. 5 and 2 more is 7: ' + p + '.'], [p - c, 'That is 6 groups. 5 and 2 more is 7: ' + p + '.'], [kp + c + 2 * c, 'That is 8 groups. 5 and 2 more is 7: ' + p + '.']]; }
+      else return null;
+      say = (card + ' ' + q).replace(/×/g, 'times').replace('= ?', 'is what?'); }
+    else if (kind === 'more') { var m = Math.max(a, b), o = Math.min(a, b); if (m < 3) return null;
+      kp = (m - 1) * o; card = (m - 1) + ' × ' + o + ' = ' + kp + '.'; q = m + ' × ' + o + ' = ?'; say = (m - 1) + ' times ' + o + ' is ' + kp + '. What is ' + m + ' times ' + o + '?';
+      bad = [[kp + 1, 'One more group is one more ' + o + ', not 1: ' + p + '.'], [kp + m, 'Add one ' + o + ', not ' + m + ': ' + p + '.'], [kp, 'That is still ' + (m - 1) + ' groups. Add one ' + o + ': ' + p + '.'], [p + o, 'That is ' + (m + 1) + ' groups. Add just one ' + o + ': ' + p + '.']]; }
+    else return null;
+    var seen = {}; seen[p] = 1; n = Math.max(1, Math.min(2, n || 2));
+    bad = bad.filter(function (x) { if (x[0] < 1 || seen[x[0]]) return false; seen[x[0]] = 1; return true; });
+    /* where the right number sits (smallest, middle, biggest) is chosen first, so its size is never the tell */
+    var lo = shuffle(bad.filter(function (x) { return x[0] < p; }), rnd), hi = shuffle(bad.filter(function (x) { return x[0] > p; }), rnd), modes = [];
+    if (n === 1) { bad = shuffle(bad, rnd).slice(0, 1); }
+    else { if (lo.length && hi.length) modes.push([lo[0], hi[0]]); if (hi.length >= 2) modes.push(hi.slice(0, 2)); if (lo.length >= 2) modes.push(lo.slice(0, 2));
+      if (!modes.length) return null; bad = modes[Math.floor(rnd() * modes.length)]; }
+    var items = [{ v: String(p), right: true, why: '' }].concat(bad.map(function (x) { return { v: String(x[0]), right: false, why: x[1] }; }));
+    return { kind: kind, it: it, p: p, card: card, q: q, sub: q, say: say, items: shuffle(items, rnd) };   /* shown like a story: what he knows, then the question */
   }
   function pickKind(w, last, rnd) {   /* never the same kind 3 times running (unless only facts are open) */
     var ks = Object.keys(w).filter(function (k) { return !(last.length >= 2 && last[last.length - 1] === k && last[last.length - 2] === k && Object.keys(w).length > 1); });
@@ -43,6 +86,7 @@
   function ask(lv, i, kind, n, close, rnd) {
     rnd = rnd || Math.random; n = Math.max(1, Math.min(2, n || 2));
     var it = B.item(lv, i), a = it.a, b = it.b, p = product(lv, i);
+    if (kind === 'skip' || kind === 'dbl' || kind === 'near' || kind === 'more') { var lq = levelAsk(lv, i, kind, n, rnd); if (lq) return lq; kind = 'fact'; }
     if ((kind === 'miss' || kind === 'make') && (a === 0 || b === 0)) kind = 'fact';   /* "0 × ? = 0" has many right answers */
     if (kind === 'story' && (a < 2 || b < 2)) kind = 'fact';   /* "1 box" or "0 cones in each" is not a real story */
     if (kind === 'fact' || kind === 'story') {
@@ -94,6 +138,7 @@
   /* is this gate right? fact/story: the bank's judge; miss/make: against the product the judge names */
   function check(lv, i, q, v) {
     if (q.kind === 'fact' || q.kind === 'story') return !!B.judge(lv, i, v).ok;
+    if (LEVEL_KINDS.indexOf(q.kind) >= 0) return Number(v) === product(lv, i);
     var p = product(lv, i);
     if (q.kind === 'miss') { var known = /^\?/.test(q.card) ? q.it.b : q.it.a; return Number(v) * known === p && Number(v) === (/^\?/.test(q.card) ? q.it.a : q.it.b); }
     var m = /^(\d+) × (\d+)$/.exec(String(v)); return !!m && Number(m[1]) * Number(m[2]) === p && [q.it.a, q.it.b].sort().join() === [Number(m[1]), Number(m[2])].sort().join();
@@ -119,5 +164,6 @@
     }
     return { k: a, rows: a, cols: b, steps: [a + ' rows of ' + b + ' is ' + r + '.'] };
   }
-  root.CARTFORMS = { ask: ask, check: check, kinds: kinds, pickKind: pickKind, way: way, product: product, STORY: STORY };
+  var LEVEL_KINDS = ['skip', 'dbl', 'near', 'more'];
+  root.CARTFORMS = { LEVELS: LEVELS, ask: ask, check: check, kinds: kinds, pickKind: pickKind, way: way, product: product, STORY: STORY };
 })(typeof window !== 'undefined' ? window : globalThis);

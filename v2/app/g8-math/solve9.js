@@ -56,7 +56,7 @@
         short: 'how many ' + BR(a, b) + '=' + LIN(c, d), why: w }); },
     /* the boxes of challah */
     story: function () { var m = R(3, 5), k = R(1, m - 1), x = R(3, 12), e = R(1, 9), f = (m - k) * x + e;
-      return { kind: 'pad', n: x, max: 2, say: 'How many challos in a box?', show: tell('Shmuli has ' + m + ' boxes and ' + e + ' more challos. Eli has ' + k + (k === 1 ? ' box' : ' boxes') + ' and ' + f + ' more. They have the same. Each box holds the same.'),
+      return { kind: 'pad', n: x, max: 2, say: 'How many challos in a box?', show: tell('Shmuli has ' + m + ' boxes and ' + e + (e === 1 ? ' more challah. ' : ' more challos. ') + 'Eli has ' + k + (k === 1 ? ' box' : ' boxes') + ' and ' + f + ' more. They have the same. Each box holds the same.'),
         short: 'boxes ' + m + ',' + e + ',' + k + ',' + f, why: LIN(m, e) + ' = ' + LIN(k, f) + '. ' + X(m - k) + ' = ' + (f - e) + '. x = <b>' + x + '</b>.' }; }
   };
   /* ---- BOTH SIDES ON THE COUNTER (L68-REST 2026-12-22, check S1; the two-sides act of g7-math eq8, now with x on both sides).
@@ -100,16 +100,17 @@
   /* the act: a boxes and b rolls = c boxes and d rolls (a > c, d > b, (a − c)x = d − b). o: { a, b, c, d, x, eq, say, show, short, why } */
   var sidesAct = function (o) {
     var it = { kind: 'sides2', act: true, drawn: 1, ans: o.x, n: 'x = ' + o.x, say: o.say, show: o.show, short: o.short, pay: 'x = ' + o.x + '!', why: o.why };
-    it.draw = function (sc, head, finish) { var L = { lb: o.a, lr: o.b, rb2: o.c, rr: o.d }, g = 1, typed = '', took = [0, 0];
-      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns" id="ebt"><button class="trade" id="sxb">Take a box from both</button><button class="trade" id="sxr">Take a roll from both</button>' +
+    it.draw = function (sc, head, finish, quiet) { var L = { lb: o.a, lr: o.b, rb2: o.c, rr: o.d }, g = 1, typed = '', took = [0, 0], moved = false;
+      /* LOOK-M8 (2026-12-23): in the check (quiet) the hint goes and the line starts as the equation he was given; he does the tidying */
+      PV.show(sc, head + STAGE.say(it.say) + (quiet && o.hint ? '' : it.show) + '<div class="runline" id="rl"></div><div class="hopbtns" id="ebt"><button class="trade" id="sxb">Take a box from both</button><button class="trade" id="sxr">Take a roll from both</button>' +
         '<button class="trade" id="sxm">More rows</button><button class="trade" id="sxf">Fewer rows</button><button class="trade" id="sxk">Each box is alone</button></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking');
       var alone = function () { return !L.rb2 && !L.lr && g === L.lb; };
-      var show = function () { var e = eqTxt(L);
+      var show = function () { var e = quiet && !moved && o.eq ? o.eq : eqTxt(L);
         draw2(L, alone() ? 'In each row: x = ?' : g > 1 ? g + ' rows: ' + e : e, g);
         $1('#rl').textContent = typed ? 'x = ' + typed : alone() ? 'x = ?' : (took[0] || took[1] ? 'Taken from both: ' + took[0] + (took[0] === 1 ? ' box' : ' boxes') + ', ' + took[1] + (took[1] === 1 ? ' roll. ' : ' rolls. ') : '') + e; };
-      $1('#sxb').onclick = function () { if (!L.lb || !L.rb2) { PV.info('One side has no box left.'); return; } L.lb--; L.rb2--; took[0]++; STAGE.tone([[400 + L.lb * 40, .05, .08, 'sine']]); show(); };
-      $1('#sxr').onclick = function () { if (!L.lr || !L.rr) { PV.info('One side has no roll left.'); return; } L.lr--; L.rr--; took[1]++; STAGE.tone([[440 + L.rr * 10, .05, .08, 'sine']]); show(); };
-      $1('#sxm').onclick = function () { if (g < 6) { g++; show(); } };
+      $1('#sxb').onclick = function () { if (!L.lb || !L.rb2) { PV.info('One side has no box left.'); return; } L.lb--; L.rb2--; took[0]++; moved = true; STAGE.tone([[400 + L.lb * 40, .05, .08, 'sine']]); show(); };
+      $1('#sxr').onclick = function () { if (!L.lr || !L.rr) { PV.info('One side has no roll left.'); return; } L.lr--; L.rr--; took[1]++; moved = true; STAGE.tone([[440 + L.rr * 10, .05, .08, 'sine']]); show(); };
+      $1('#sxm').onclick = function () { if (g < 6) { g++; moved = true; show(); } };
       $1('#sxf').onclick = function () { if (g > 1) { g--; show(); } };
       $1('#sxk').onclick = function () {
         if (!alone()) { PV.info(L.rb2 ? 'Not yet. There are boxes on the right. Take a box from both.' : L.lr ? 'Not yet. There are rolls on the left. Take a roll from both.' : 'Not yet. Make one row for each box.'); return; }   /* fresh review: an early tap is a nudge, not a wrong answer */
@@ -130,17 +131,17 @@
     /* x on both sides */
     both: function () { var a, c, x, b, d; for (;;) { a = R(2, 5); c = R(1, a - 1); x = R(2, 6); b = R(0, 6); d = (a - c) * x + b; if (d <= 24) break; }
       var eq = LIN(a, b) + ' = ' + LIN(c, d);
-      return sidesAct({ a: a, b: b, c: c, d: d, x: x, say: 'Solve ' + eq + '. Get each box alone.', show: tell('Take the smaller x part first.'), short: 'counter ' + eq,
+      return sidesAct({ a: a, b: b, c: c, d: d, x: x, eq: eq, hint: true, say: 'Solve ' + eq + '. Get each box alone.', show: tell('Take the smaller x part first.'), short: 'counter ' + eq,
         why: 'Take ' + X(c) + ' from both: ' + LIN(a - c, b) + ' = ' + d + '. ' + (b ? 'Take ' + b + ': ' + X(a - c) + ' = ' + (d - b) + '. ' : '') + (a - c > 1 ? 'Share into ' + (a - c) + ' rows: ' : '') + 'x = <b>' + x + '</b>.' }); },
     /* like terms on one side: the boxes go together */
     like: function () { var a, c, x, b, d; for (;;) { a = R(1, 3); c = R(1, 3); x = R(2, 6); b = R(1, 6); d = (a + c) * x + b; if (d <= 26) break; }
       var eq = X(a) + ' + ' + b + ' + ' + X(c) + ' = ' + d;
-      return sidesAct({ a: a + c, b: b, c: 0, d: d, x: x, say: 'Solve ' + eq + '.', show: tell(X(a) + ' and ' + X(c) + ' are ' + (a + c) + ' boxes together.'), short: 'counter like ' + eq,
+      return sidesAct({ a: a + c, b: b, c: 0, d: d, x: x, eq: eq, hint: true, say: 'Solve ' + eq + '.', show: tell(X(a) + ' and ' + X(c) + ' are ' + (a + c) + ' boxes together.'), short: 'counter like ' + eq,
         why: X(a) + ' + ' + X(c) + ' = ' + X(a + c) + '. Take ' + b + ' from both: ' + X(a + c) + ' = ' + (d - b) + '. Share into ' + (a + c) + ' rows: x = <b>' + x + '</b>.' }); },
     /* brackets, then x on both sides: the sharing is shown, then he works the counter */
     brk2: function () { var a, b, c, x, d; for (;;) { a = R(2, 4); b = R(1, 3); c = R(1, a - 1); x = R(2, 6); d = a * (x + b) - c * x; if (d <= 26) break; }
       var eq = BR(a, b) + ' = ' + LIN(c, d);
-      return sidesAct({ a: a, b: a * b, c: c, d: d, x: x, say: 'Solve ' + eq + '.', show: tell('Share first: ' + BR(a, b) + ' is ' + a + ' boxes and ' + a * b + ' rolls.'), short: 'counter ' + eq,
+      return sidesAct({ a: a, b: a * b, c: c, d: d, x: x, eq: eq, hint: true, say: 'Solve ' + eq + '.', show: tell('Share first: ' + BR(a, b) + ' is ' + a + ' boxes and ' + a * b + ' rolls.'), short: 'counter ' + eq,
         why: 'Share: ' + LIN(a, a * b) + '. Take ' + X(c) + ' from both: ' + LIN(a - c, a * b) + ' = ' + d + '. Take ' + a * b + ': ' + X(a - c) + ' = ' + (d - a * b) + '. x = <b>' + x + '</b>.' }); },
     /* the boxes of challah rolls */
     story: function () { var m, k, x, e, f; for (;;) { m = R(3, 5); k = R(1, m - 1); x = R(2, 6); e = R(1, 6); f = (m - k) * x + e; if (f <= 24) break; }

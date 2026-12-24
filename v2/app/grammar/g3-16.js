@@ -15,7 +15,7 @@ GRU({
   alt: { 'I feel joy when I see Pickle.': ['I feel happiness when I see Pickle.', 'I feel excitement when I see Pickle.'] },
   skill: 'I can tell concrete nouns from abstract nouns.',
   builds: 'Level 3, Lesson 15: nouns',
-  photos: [['/pics/g2-turtle-c1p4.webp', 'Abba explains while Eli holds the little turtle carefully in both hands and Shmuli listens'], ['/pics/g2-turtle-c3p4.webp', 'Abba, Shmuli and Eli watch from a rock as Pickle swims happily in a pond'], ['/pics/g2-turtle-c2p3.webp', 'Eli holds out a piece of apple and Pickle takes a bite while Eli and Shmuli laugh']],
+  photos: [['/pics/g2-turtle-c1p4.webp', 'Abba explains while Eli holds the little turtle carefully in both hands and Shmuli listens'], ['/pics/g2-turtle-c3p4.webp', 'Abba, Shmuli and Eli watch from a rock as Pickle swims happily in a pond'], ['/pics/g2-turtle-c2p3.webp', 'Eli holds out a piece of apple and Pickle eats it while Eli and Shmuli laugh']],
   hook: { label: 'Touch it?', title: 'Can you <em>touch</em> it?',
     pic: '/pics/g2-turtle-c1p4.webp', alt: 'By the front steps, Abba explains while Eli holds the little turtle carefully in both hands and Shmuli listens',
     pair: [{ text: 'Eli held the <b>turtle</b>.' }, { text: 'Eli felt <b>joy</b>.' }], point: 'You can touch a turtle: a concrete noun. You cannot touch joy: an abstract noun.',
@@ -99,6 +99,6 @@ GRU({
     P(WA, sh('Eli had an idea about the tub.'), ['idea', 'Eli', 'tub'], 0, 'You cannot touch an <b>idea</b>.'),
     T('The boys felt sadness and worry.', ['sadness', 'worry'], TA, 'Feelings: <b>sadness, worry</b>.')
   ],
-  done: { say: 'I can tell concrete from abstract!', pic: '/pics/g2-turtle-c2p3.webp', alt: 'Eli holds out a piece of apple and Pickle takes a bite while Eli and Shmuli laugh',
+  done: { say: 'I can tell concrete from abstract!', pic: '/pics/g2-turtle-c2p3.webp', alt: 'Eli holds out a piece of apple and Pickle eats it while Eli and Shmuli laugh',
     made: 'Eli\'s note about Pickle', home: 'Name three things you can touch and three feelings.' }
 });

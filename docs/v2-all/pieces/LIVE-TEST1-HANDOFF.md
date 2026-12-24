@@ -34,7 +34,34 @@ Two acceptance checks on the Chromebooks are different and are tested apart: (A)
 - Rollback: site -> main ad0d95ee6 (front d0ec0e750 content); server -> revert #1543.
 - Not yet verified live by COORD (this session cannot open *.web.app): the synthetic sign-in -> assign (level) -> lesson -> game -> finish -> reopen -> staff log on a test Chromebook. Give Work (B) is not in this release.
 
-## Update 22:00 UTC (private branches, not in the release)
+## Update 21:45 UTC (private branches, not in the release)
 - `claude/v2-finish-honest` **c88c736e9** (main merged): new fix: the desk tile showed "✓ Done" when he passed the check and left before the game; now Done only after lesson + game + confirmed save. fin4 at 1366 and 390: fail -> Try again; pass then leave -> Start; game saved -> next lesson; save fails, retry -> next lesson. pv-live-qa 11/0 on the merged branch. Open problem: fin4's 'gamepiece-exit' case can no longer find the Cedar tile after batch 2 (test needs its selector updated). PR after #1543 is live.
 - `claude/v2-give-server` **fb14237b5** (main merged): v2give 9/0, v2signup 14/0. Next: the staff Give Work 2.0 screen, then one PR with finish-honest.
 - ARENA-RACE: Yosef owns it (399d002c2); COORD's claim withdrawn.
+
+## Update 22:11 UTC
+- **#1543** (server, 51 approved): test parts 2 and 3 green; part 1 failed only on "k-kriyah u9g3 (chromebook): the screen looks blank (5 colours)", a 1.0 Kriyah screenshot this diff (only V2_APPROVED in src/V2Ladder.js) does not touch; the same lesson passed its other checks in that run. One re-run of part 1 started (run 51439590112). If it fails again on the same check: reproduce on main and fix in its own PR. Not live until green.
+- `claude/v2-give-server` **ecf10b55e**: the staff part is built: Give Work > "2.0 lessons" (pick 2.0 test boys, approved lessons, due day; Give; list Given/Opened/Done; Take back), calling v2bGiveSetup/v2bGive/v2bGiven/v2bUngive. Preview teacher (7777) at 1366 and 390: give, give again (already given), take back; no page errors. Separate approval candidate with `claude/v2-finish-honest` c88c736e9; not in this release.
+- Kriyah candidate 2 **f1b845988** (B e4f1e6665 + itemSkills line): all flows ok.
+
+## Update 23:25 UTC: server half live
+- **#1543 merged as af15fc1ec** (part 1 re-run green; all parts green); **firebase-deploy run 51460770906 success**. main's V2_APPROVED = 51. Site (9e440a783 content) and server now both carry the 51 lessons. Rollback: revert af15fc1ec (server back to the 4 PV lessons).
+- Scope unchanged: three test Chromebooks, made-up test students only.
+- Still owed (needs a person on a test Chromebook; this session cannot open *.web.app): sign-in -> level -> lesson + game -> finish ("✓ Saved") -> reopen (next lesson) -> staff log, once with a PV lesson and once with a batch 2 lesson.
+- Not in the release: `claude/v2-finish-honest` c88c736e9 and `claude/v2-give-server` ecf10b55e (separate approval). The Give Work branch changes src/ (server), which would publish by itself on green tests, so it is NOT opened as a pull request until Meir approves it.
+
+## Update 00:55 UTC (Dec 24): finish + Give Work, one private candidate
+- `claude/v2-finish-give` **3cf949c71** = Give Work (ecf10b55e) + honest finish (c88c736e9) + main af15fc1ec + one fix found by the end-to-end run (the staff Given list did not refresh). NOT a pull request: it changes src/ (server), which would publish by itself on green tests; it waits for Meir's separate approval.
+- Evidence: `tools/e2e-finish-give.js` (real 2.0 page + real server code on a stand-in Firestore; made-up teacher and boy) at 1366 and 390, FAILS 0: give -> his desk shows it first -> opens (staff: Opened) -> check passed, left before the game -> "Play the game to finish" -> game with nomoney -> "✓ Saved" -> reopen: not waiting -> staff "✓ Done"; server row done; no money call; no page errors. Shortcut: the lesson and game steps send their own finish messages (not played through). Also v2give 9/0, v2signup 14/0, fin4 4 cases at both sizes, preview teacher give/give-again/take-back.
+
+## Update 01:55 UTC (Dec 24): finish + Give Work, REAL play end-to-end
+- `claude/v2-finish-give` **(see branch tip)**: `tools/e2e-finish-give-real.js` replaces the shortcut (removed). At 1366 and 390, FAILS 0, made-up teacher and boy, real 2.0 page + real server code on a stand-in Firestore, no deploy, no pull request:
+  give on the screen -> first on his desk -> opens (staff Opened) -> he answers the whole lesson and check with taps, 6 of 6 -> the game opens over the lesson by itself (staff Opened, not Done) -> 20 gates skied with number keys + Space at normal speed (293 s at 1366, 119 s at 390) -> end card "Back to the lesson" -> "✓ Saved" -> sign in again: not waiting -> staff "✓ Done"; server row done. Refused: boy gives, unapproved lesson, no due day, boy reads the staff list, no sign-in. No money call, no page errors.
+- How it answers (honest): the 2.0 robot's answer loop (right answer read from the stage, real taps); the game's right gate looked up in its bank on the test side. 390 used keys, not touch.
+- Found: the game frame has no keyboard focus when it opens (G-SKI row). Waits for Meir's separate approval; changes src/, so no pull request before that.
+
+## Update 04:31 UTC (Dec 24): Finish + Give with the Cedar Peak fixes, a separate private candidate
+
+- **Branch `claude/v2-finish-give-cedar`, version 1430fb8d1** = Finish + Give 31e16af15 + faaa62941 (the game frame gets the keyboard when it opens over the lesson, half.js; Cedar Peak's end card has its own Cup, no slide-in from off the card) + 1430fb8d1 (the Cup row is the card's full width, so the Cup is centred). Private: no pull request, nothing published. 31e16af15 stays as it was.
+- **Real play, keys only, no click into the game** (`NOCLICK=1 tools/e2e-finish-give-real.js`, made-up teacher and boy, local test server): the teacher gives Zeidy's Slips; the boy opens it, answers the lesson and the check by tapping (6 of 6); the game opens over the lesson **with keyboard focus**; 20 gates by number key + Space at normal speed (1366: 320 s; 390: 121 s); the end card shows the whole Cup in the middle (Cup centre = card centre: 683 at 1366, 195 at 390); Back to the lesson, then ✓ Saved; sign in again: not waiting; staff list ✓ Done; server row done. Refused: boy gives work, unapproved lesson, no due day, boy reads the staff list, no sign-in. No money call, no page errors. **FAILS 0 at 1366 and at 390.**
+- Honest limits: answers come from the robot loop and the game's bank on the test side; 390 used keys, not touch; Chromium emulation, not a real Chromebook.

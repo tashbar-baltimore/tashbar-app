@@ -204,7 +204,9 @@
      "proof": [
       "Birds with long legs eat fish."
      ],
-     "hint": "Each animal has its own food. Find the long-legged birds' food."
+     "hint": "Each animal has its own food. Find the long-legged birds' food.",
+     "pic": "calm-pond-green-trees",
+     "alt": "A calm pond with green trees and grass around it"
     }
    }
   },
@@ -248,7 +250,9 @@
      "proof": [
       "a flat part a fish swims with"
      ],
-     "hint": "Find the line that starts with the bold word. Read what comes after it."
+     "hint": "Find the line that starts with the bold word. Read what comes after it.",
+     "pic": "aquarium-with-plants",
+     "alt": "A fish tank with green water plants and small fish"
     }
    }
   },
@@ -357,7 +361,9 @@
      "proof": [
       "A duck swims."
      ],
-     "hint": "Read the caption. Then read the rest. What is only in the caption?"
+     "hint": "Read the caption. Then read the rest. What is only in the caption?",
+     "pic": "mallard-duck-on-pond",
+     "alt": "A mallard duck with a green head on a pond"
     }
    }
   },
@@ -399,7 +405,9 @@
      "proof": [
       "Then squirrels will come each day."
      ],
-     "hint": "Find the word Then. What will the squirrels do after your jobs?"
+     "hint": "Find the word Then. What will the squirrels do after your jobs?",
+     "pic": "squirrel-carrying-nut",
+     "alt": "A squirrel running along the top of a wooden fence"
     }
    }
   },
@@ -501,8 +509,8 @@
      "kind": "caption",
      "twin": {
       "text": "# Penguins\n\nPenguins swim in cold seas. Fat keeps them warm.\n\n^ A penguin stands on the ice.",
-     "pic": "ws-w-penguin",
-     "alt": "A penguin stands on a piece of ice.",
+      "pic": "ws-w-penguin",
+      "alt": "A penguin stands on a piece of ice.",
       "q": "Which line tells about the one penguin in the picture? Tap it.",
       "answer": "A penguin stands on the ice.",
       "hint": "The caption tells about a picture. Which line is about the penguin you see?"

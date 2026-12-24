@@ -123,7 +123,9 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
      "also": [
       "brown bird"
      ],
-     "hint": "Read what Dov found when he pushed the leaves apart."
+     "hint": "Read what Dov found when he pushed the leaves apart.",
+     "pic": "/pics/sparrow-on-blossom-branch.webp",
+     "alt": "A small brown sparrow sitting on a branch"
     }
    }
   },
@@ -171,7 +173,9 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
      ],
      "hint": "You need two pieces: what Yaakov wants, and whose puppy it is.",
      "proofAll": true,
-     "partNote": "Good. Now find the other piece."
+     "partNote": "Good. Now find the other piece.",
+     "pic": "/pics/ws-u24-walk.webp",
+     "alt": "Two boys walk a leashed puppy past chalk circles, stars and a hopscotch grid as a red ball rolls ahead."
     },
     "proofAll": true,
     "partNote": "Good. Now find the other piece."
@@ -192,13 +196,13 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
   {
    "type": "page",
    "pic": "/pics/g2-turtle-c2p3.webp",
-   "alt": "Eli holds out a piece of apple. Pickle takes a little bite, then a big bite, and the boys laugh.",
-   "text": "Eli gave Pickle a bit of apple. Pickle took a little bite. Then he took a big bite. The boys began to giggle.",
+   "alt": "Eli holds out a piece of apple. Pickle eats a tiny piece, then a big piece, and the boys laugh.",
+   "text": "Eli gave Pickle a bit of apple. Pickle ate a tiny piece. Then he ate a big piece. The boys began to giggle.",
    "ask": {
     "q": "How do Shmuli and Eli feel about their new pet?",
     "choices": [
      "They love having him.",
-     "They are scared he will bite.",
+     "They are scared he will hurt them.",
      "They are surprised he eats so little."
     ],
     "answer": "They love having him.",
@@ -206,7 +210,7 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
      "The boys began to giggle."
     ],
     "pickHint": "Read how the boys acted when Pickle ate.",
-    "hint": "Tap what the boys did when Pickle took a big bite.",
+    "hint": "Tap what the boys did when Pickle ate a big piece.",
     "twin": {
      "text": "Zevi's new fish swam in a circle. Zevi pressed his nose to the glass. He smiled and called Ima to come and see.",
      "q": "How does Zevi feel about his new fish?",
@@ -220,7 +224,9 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
       "Zevi pressed his nose to the glass.",
       "He smiled and called Ima to come and see."
      ],
-     "hint": "Look at what Zevi does with his face. What does that show?"
+     "hint": "Look at what Zevi does with his face. What does that show?",
+     "pic": "/pics/aquarium-with-plants.webp",
+     "alt": "A fish tank with green water plants and small fish"
     }
    }
   },
@@ -311,7 +317,9 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
      ],
      "hint": "You need two pieces: where her eyes go, and what Ima says.",
      "proofAll": true,
-     "partNote": "Good. Now find the other piece."
+     "partNote": "Good. Now find the other piece.",
+     "pic": "/pics/tabby-cat-resting.webp",
+     "alt": "A gray striped cat lying down and looking ahead"
     }
    }
   },
@@ -347,7 +355,9 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
      "proof": [
       "Instead, he walked it to the address on the tag."
      ],
-     "hint": "Find the word that shows he changed his mind. Where did he go?"
+     "hint": "Find the word that shows he changed his mind. Where did he go?",
+     "pic": "/pics/dog-sitting-on-grass.webp",
+     "alt": "A brown and black dog with long floppy ears sitting on the grass by a lake"
     }
    }
   },
@@ -408,7 +418,7 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
   {
    "type": "because",
    "pic": "/pics/g2-turtle-c2p3.webp",
-   "alt": "Eli holds out a piece of apple. Pickle takes a bite, and the boys smile.",
+   "alt": "Eli holds out a piece of apple. Pickle eats a piece, and the boys smile.",
    "q": "Why did Eli let Pickle go? Say it with proof.",
    "answers": [
     {
@@ -527,7 +537,9 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
       ],
       "hint": "You need two pieces: why he could have kept it, and what he did.",
       "proofAll": true,
-      "partNote": "Good. Now find the other piece."
+      "partNote": "Good. Now find the other piece.",
+      "pic": "/pics/read-comp-lost-siddur.webp",
+      "alt": "A smiling older man hands a dark blue siddur from a lost-and-found box to a happy boy"
      },
      "proofAll": true,
      "partNote": "Good. Now find the other piece."

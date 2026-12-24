@@ -20,3 +20,6 @@
 | Pause/reconnect | player pause = he waits; teacher pause = room stops; rejoin no bonus | reconnect done; pause not yet | building both now |
 
 **Hover owner:** race7 is G-HOVER-FLIGHT's newest game; my proof still flies race6's course (imported read-only). I do not edit lab/race6 or lab/race7; when you adopt, race7 should export its course/options from one file so the room page uses it.
+
+## Update 23:00 UTC: proof 2 = your protocol's client half, tested (commit **2408e166e**, same branch)
+Place from room-checked right answers (idle pilot last); your ability numbers (3 first-try in a row, one held, 20 s cool-down, 15 s per target, shield blocks one, 1.5 s slow that lands only in the reply to the target's next answer; leader cannot send); teacher pause (room clock stops) and own pause (only him); answer outbox for drops. `node v2/tests/arena-room.js` 23/0 (4 synthetic pilots), `node v2/tests/arena-race.js` 29/0 (teacher + 3 pilots: keyboard, touch with a drop, idle). Details: ARENA-RACE-HANDOFF.md, section Proof 2. Still asking: adopt or say what differs; I build nothing on the server side.

@@ -1,4 +1,171 @@
-# G-HOVER-FLIGHT: the Hover Run's free flight (lab/race6) and road + sky (lab/race7)
+# G-HOVER-FLIGHT: the Hover Run: race6 free flight, race7 road + sky, race8 (current)
+
+## SKY COMMAND patch 4 (2026-12-24, on top of reviewed d274c28dc): scene and words
+- Asked (13:53 ET): the far storm blocks, the blurry end picture (approved assets only), a landing instruction that stays, a short clear flow.
+- Done: where the coast meets the next land its walls rise over 240 units, not 50 (no block in the sea); the end shot stands in front of the plane on
+  the village road looking back down the valley to the dusk sky (the road runs on under where he stops); while he thinks the card keeps the part's
+  instruction ("Take your time. Land through the gate with the answer."); the end screen hides the flight buttons, tiles and readouts (one gold next
+  step); reward names without a stray full stop. No new art or sound; no test changed except added drivers.
+- Evidence (emulated): results.json patch4_scene_words; shotfix.js (sea ahead, landing card, landed, end) at 1366 and 390; full L1 keys 1366 and L2
+  touch 390 with misses; pause and idle exact.
+
+## SKY COMMAND proof 3 (2026-12-24, lab/sky1): landing decision, clean sea boulders, softer wind
+- Asked (11:00 ET): a meaningful landing decision, clean boulder collision, polished wind, independent proof; no new art or audio.
+- Built: THE LANDING: three gateways (the summit gateway model, already approved) on the dusk valley floor before the village road; he lands
+  through the gate with the answer (keys, tiles, steering). A miss: fog closes that gate, he is lifted over, the rows picture shows, and the same
+  fact (with a new wrong number and the answer moved) comes back at a second gate row that opens only after a miss. No eagles after the summit.
+  Sea boulders keep their near edge outside his lane. Wind columns: 14 smaller puffs, soft at both ends, fading near the camera. `?part=4` = landing.
+- Measured (results.json proof3_*): landing miss then right (keys 1366), landing right (touch 390), full L3 keys 1366 and L4 touch 390 with misses,
+  pause and idle exact, no page errors. Open: the wind still reads loosely as columns; no person, Chromebook or sound check.
+- Independent check of 6b88175c5 (subagent, did not build it): landing real and fair; MUST plane above the gates; fixed next commit (flies into the
+  opening), with sea edges kept off rocks and cliff, passed eagles hidden on the phone, tighter wind columns. Full L1 numpad 1366 and L3 touch 390 pass.
+
+## SKY COMMAND proof 2 (2026-12-24, lab/sky1): speed, routes, equipment, hawks, throttle, Boost tested
+- Asked: optimize the 15-20 fps desktop render without flattening it; canyon walls and answers visible; real-looking eagles; distinct routes and
+  skill-linked difficulty and earned equipment per level; test real Boost (next choice right after), Faster/Slower, touch and number pad, and a slow
+  thinker finishing with no time cap or penalty; approved art only, exact orders where missing.
+- Done: weak-GPU path (no MSAA, cheaper materials, auto 0.6 render scale only if under 29 fps): 1366 single browser 19 -> 32-33 fps median (p10 25-29).
+  Canyons: 5 rock towers, 4 openings, his own line closed by fog. Eagles: Dot's painted hawk (Midbar Dash order 7), 6 flap frames, glide, drawn nearer.
+  Routes per level (ROUTES): L1 pass/coast/storm, L2 coast/red canyon/storm, L3 red canyon/evening bay/storm, L4 bay/snow pass/storm. HARD per level:
+  faster boats, swaying wind columns, eagles farther ahead, gusts. Pace grows with his first-try streak. Faster/Slower (E/Q, numpad +/-, held buttons),
+  Slow flying (Pause or L). Earned equipment shown on the start: boost tank 4, Supply Ace chute, Storm wings, Pass Pilot rudder, gold trail.
+  Found and fixed in testing: a tapped right boat could still get a splashed crate at high speed; now the crate lands on the boat he chose.
+- Measured (`v2/tests/sky1-input/results.json` proof2, emulated only): keys L1 25/26 with misses, Boost 24 times; touch 390 L2 28/28, 353 s; numpad L4
+  28/28, 373 s; Boost after every answer and the next choice opened each time; Faster 1 -> 1.35 (v 30 -> 54), Slower 0.5; slow thinker L3 (slow mode,
+  8 s at every choice, 2 misses) finished in 774 s, 3 stars, 1st place. No page errors.
+- Art: three orders written, not sent (`docs/art-orders/G-HOVER-SKY.md`: cliff face, storm granite, start hangar). COORD or the HoS sends them.
+- Independent cold play (a fresh subagent that did not build it, on d8e3acfce): feel 3, math 4, fairness 5, words 3, visibility 2. Its 3 MUSTs and
+  most SHOULDs fixed in the next commit: rows picture for every fact to 10 x 10; eagles climb above the answers while a choice is open; near a choice
+  the camera rises and centres so all 3 answers show (phone fully); the blank-sky start (a negative first time step) fixed; "You chose X." shows at
+  once; one plain wrong line; lighter fog and the right canyon sparkles; wind columns bright and rising while he thinks; phone card below the readouts;
+  big tank needs 2 stars. Regression: keys L1 1366 with 3 misses 393 s, touch L4 390 369 s, Boost and Faster/Slower, pause and idle exact, no errors.
+- Still open from the cold play (SHOULD/NICE): boat labels can float away from their boats at a distance; the summit camera passes a wall; the village
+  is one far box; the race is easy (1st even with misses); a wrong check answer is not explained; mostly low flying in valleys.
+- Second independent re-check (9b271cd20): 1, 4, 5 fixed; the rest partly; one new MUST (phone: his plane off the screen at the edge). Fixed after it:
+  phone camera keeps his plane on screen; behind canyon towers the camera follows straight behind him; a wrong canyon lifts him over the fog; numbers
+  hide as he passes; the fact again swaps the number he chose for a near fact and moves the right answer; the storm race is earned (all storm first
+  tries wrong: 4th, no Storm Racer; all right: 1st); shorter start and end words; village houses seated. Results: results.json proof2_recheck_fixes.
+- Still open (SHOULD/NICE): wind puffs blocky up close; the landing has nothing to do; plane can pass a sea boulder; rows dots small on a phone.
+- Not done: a person; a real Chromebook; sound heard by a person.
+
+## SKY COMMAND proof 1 (2026-12-24, lab/sky1): the racing / flying flagship (MONDAY top row 1, GAMES-2-REBUILD.md 30284e87 adventure #1)
+- Asked (Meir via COORD): a full immersive flight, not another ring reskin: one continuous 5-minute mission in 3 stages that truly differ, terrain, route goals
+  and vehicle movement that change, boosts and unlocks earned by the skill, an exciting camera, natural flying, approved art only, keep the race12 input
+  and teaching fixes, teach and prove each mode, independent cold play before "complete". Before: race11 `6018ba865` (and race12 `85a6f3dea`).
+- Built (new page, nothing shared changed): `v2/app/lab/sky1/index.html` + `flight-look.js` (race12's land, three small options). One flight in
+  Dot's red mail plane (3D model, spinning propeller, banks into turns, noses up to climb), chase camera that swings with the turn and widens with speed:
+  1. THE MOUNTAIN PASS: rock towers split the pass into canyons; he flies into the canyon with the answer (fog closes a wrong one).
+  2. THE SEA RUN: three boats sail below with crate numbers; he drops parachute crates on the boat with the answer (they fall for real; Space or Drop,
+     or tap the number and the plane lines up and drops). A crate that misses every boat splashes; the boats come round again.
+  3. THE STORM RACE: three eagles race him to the summit; three columns of rising cloud; the right one lifts him over the ridge and past an eagle, the
+     wrong one lets him sink and an eagle passes. Boosts (one per first-try right, tank 3, then 4) pass eagles too. Then he glides down at dusk and lands
+     on the village road by the shul.
+- Kept: CARTBANK (B.judge only), race12's why line + rows picture, the fact back AT ONCE (counted once), twice-missed panel to the lesson, the level's
+  own short check (3 of 4; mastery 5 of 6) opening the next level, exact Pause, keys/number pad/tiles/steering.
+- Thinking time, no idle credit: near a choice he has not picked, time slows, then stops (he can still steer); no choice ever stands on his line
+  (4 openings, his own is closed by fog), so a still boy answers nothing; the eagles move only with answers and boosts; "Watch me" never moves him on.
+- Teach each mode: the first choice of each part is "Watch me" (the answer, its rows, the plane does it), then "Your turn".
+- Earned: stars, badges (Pass Pilot, Supply Ace, Storm Racer), a bigger boost tank, a gold boost trail; levels open by the check (`sky-command` on the device).
+- Measured: `v2/tests/sky1-input/results.json` (emulated Chromium only). Driver `play.js`, pause/idle `pause.js`. `?level=1..4`, `?part=2|3` for tests.
+- Not done: independent cold play (required before "done"); a person; a real Chromebook (emulated 1366 runs 15-20 fps with two browsers at once);
+  sound heard by a person. Camera framing in the pass still shows much canyon wall; eagles are small in the dark storm.
+- Next: after the cold play, its fixes; then a second mission per level (new land order and new set pieces from the same parts), so a level is not one route.
+
+## PROOF 12 (2026-12-24, lab/race12): REV-G-HOVER fixes
+- Asked: hover-race10-rev1.json MUSTs 1-3 (comebacks not a second first-try error; the check covers the level's own facts; no 0-of-0 race) and fixes 4-9; keep race11's changes; independent reviewer required.
+- Done: race12 = race11 + all of them (header comment lists each). Also found and fixed: Go on after a check kept the ?lv= link, so Level 2 asked Level 1 facts; a question the race ended on counted against a slow thinker's stars.
+- Measured: `v2/tests/hover12-input/results.json` (whole path keys 1366 and touch 390 to Times Master, misses, pause, number pad, slow thinker, failed check, skip practice, ignored steering lesson, idle). Driver `v2/tests/hover12-input/play12.js`. Emulated only.
+- Next: independent re-review of race12 (not me, not REV-G-HOVER's own fixes rule: any seat that did not build Hover); then a person play and a Chromebook.
+
+## PROOF 11 (2026-12-24, lab/race11): the race10 hosted-play fixes
+- Asked (Dot relay 11 PM ET, COORD 03:55 UTC): (1) a wrong 10 × 0 read "10 rows of 0. That is 1 too many": show empty rows and name what he chose; (2) the near ring filled the screen while far labels were tiny: answers readable at every distance, the rider never covers an answer.
+- Done: race11 = race10 + (1) the wrong line is "You chose X. a rows of b is P." with a small rows picture (empty dashed rows for times 0, crystals for up to 5 rows of 10); (2) `race-loop.js` opt-in `portals.minPx` (a far answer grows to 40 px, 30 on a phone, capped at the gap to the next lane so answers never overlap) and `portals.nearRing` [2, 7, 0.25] (the ring he is about to fly through thins to see-through). Labels stay on top of the rider (labelsOnTop). race10 and every other page unchanged.
+- Checked: `v2/tests/hover11-input/results.json` (1366 keys L1 and L4 with wrong answers, 390 touch L1 12/12 and check 4/4, no page errors). Emulated only.
+- Next: the REV-G-HOVER reviewer's findings on race10 (still running) go into race11/race12; a person play; a real Chromebook.
+
+## PROOF 10: level 4 (every fact), the short check, the level path (2026-12-24, session_015qUdtmpGrUMuMvnC96qe7r)
+`/lab/race10/` (race9 kept as reviewed; no race-loop change). Everything from race9 kept (child-fired turbo, Space gas, B brake, Pause exact, road and sky routes, big rings and question).
+- **Level 4 Mountain Rescue** (T4 `MATH.OPS.L04.01`, g3-math/times4, every fact to 10 × 10, mixed): all four lands (forest road, sea, red canyon, storm pass, evening village); every other gate a missing factor; every 3rd gate a **rescue call** (orange rings, "Rescue call!" on the card): a 7, 8 or 9 fact, or a fact he missed earlier. Right the first time: "Rescue! The climber is safe." Missed: "This call comes back." Fastest rivals (1.04-1.24). Missions: 4 rescues, 4 missing numbers, all first try, top 2.
+- **The short check** (independent): after a race with 3 of every 4 right the first time, the end card offers "Take the check to open Level N" (Level 4: "the mastery check"). 4 fresh facts of the level (not the race's last 4), 3 answers, tap or keys 1 2 3; no rings, no clock, no help, no reward during it; the result at the end. 3 of 4 opens the next level (Level 4: the Times Master medal). Not yet: "Learn these: 7 × 8 = 56 ..." and "Play Level N again, then try the check." Every check is kept in the hangar (`HG.checks`).
+- **The level path**: a start screen before every race (nothing moves until Start or Enter): the 4 levels with stars or "Locked", the level's skill in plain words ("Times 7, 8 and 9"), its goal, and how the next level opens. Stars come only from first-try accuracy (8+ questions: 3 = all, 2 = 3 of 4, 1 = half), never from speed or place; the same path is on the end card.
+- **Thinking time is never punished**: braking to 7 m/s all race and answering every ring about 22 s after it shows still gives 3 stars and the check (L1 13/13, L3 12/12, both 4th place). Place is only the race. Idle: no stars, no check, no rescues, 0 right.
+
+**Measured (emulation; `v2/tests/hover10-input/results.json`, driver `play10.js`, which presses Start and answers the check with pauses):**
+
+| Run | Result |
+|---|---|
+| New player 1366, 6 min 4 s | L1 12/12 → check 4/4 → L2 13/13 → check 4/4 → L3 12/12 → check 4/4 → L4 11/11 (3 rescues) → mastery check 4/4: Times Master; no errors |
+| L4 keys 1366 / numpad 1366 / touch 390 | 9/9 2nd / 11/11 1st / 11/11 2nd; mastery check 4/4 each |
+| L4 two wrong 1366 | 9/11, 4th, 1 star, no check offered |
+| L4 pause 4 s + skip | 532.35 = 532.35 m, clock 19.08 = 19.08, same card, overlay on; skip counted |
+| L4 idle 390 (Start, then nothing) | 0 right, 4th, 0 stars, no check, 0 rescues |
+| L1 check with 2 wrong (twice) | "Not yet." with the facts to learn; Level 2 stays locked |
+| Slow thinker L1 1366 / L3 390 | 13/13 / 12/12, answer window 22.5 s, 4th place, 3 stars, check passed |
+| L2 touch 390 | 13/13, 2nd (this run was before the end-card fix: the check button was below the phone screen; fixed, L4 touch rerun after it opened the check) |
+
+Emulated fps 12-18 at 1366, 30-41 at 390 (not a Chromebook). **Pending, not claimed:** an independent person plays all four levels and the check; a real Chromebook (fps, sound, touch); real motor recordings.
+
+## PROOF 9: three levels that change the play (2026-12-24, session_015qUdtmpGrUMuMvnC96qe7r)
+Meir 6:40-6:41 PM (GAMES-2-REBUILD.md 8dcfb5cca, last section): "the level is not merely a different question bank". `/lab/race9/` (race8 unchanged; no race-loop change). All of race8 kept: banked turbo he fires (T / Enter / numpad + / button), Space gas, B brake, Pause exact, rank by racing, big rings and question.
+
+**Skill map (data: `LEVELS` at the top of race9's script; one row per level):**
+
+| Level | Skill (half.js / bank) | Route and scenery | The skill tool (changes the play) | Challenge | Abilities, reward |
+|---|---|---|---|---|---|
+| 1 Village Delivery (new learner) | T1 `MATH.OPS.L04.04` g3-math/times1 (×0 1 2 5 10) | road only: forest road, farm lane (trail), village (cobbles) | the question shows a rows of b crystals (Dot's Sky Bridges crystal, up to 5 rows); each right answer loads that many crystals: "You brought 171 crystals to the village!" | calm rivals (pace 0.86-1.05), no height to manage | turbo; missions: 5 in a row, bring 150 crystals, top 2, all first try |
+| 2 Sea Cliff Run (growing) | T2 `MATH.OPS.L04.05` times2 (×3 4 6) | race8's course: road, take-off over the sea and sea rocks, pass with 2 ridges, village | a fact crystal floats up high before each gate: he CHOOSES to climb into it for the fact he knows ("2 × 8 = 16. Double it." / "5 × 6 = 30. One more 6."), or skips it and gets a bonus turbo; a miss shows the same known fact | side winds (safe, never in a ring's last 45 m), rivals push | turbo, Gust; missions: 4 right without help, double turbo, gust, beat Sam, top 2 |
+| 3 Storm Canyon (fluent) | T3 `MATH.OPS.L04.06` times3 (×7 8 9; T4 via ?lv=T4) | red canyon (game-tex-canyon, canyon sky), storm pass in snow with 2 ridges (storm sky), village at evening | every other gate hides a factor: "7 × ? = 56" (rings show factors; the bank's judge decides: 7 × his number must be the answer); rings high, low and between | fast rivals (1.0-1.22): gas alone is not enough, turbos needed; storm winds | turbo, Gust, Shield (4 in a row; blocks the next wind); fireworks at the finish; missions: shield, 4 missing numbers, top 2, all first try |
+
+A level opens when he gets 3 of every 4 right the first time (8+ questions) in the level before; the end screen has the level picker (`?level=N` opens any level for a test). Missions are per level. Next: T4 (every fact) as level 4 from the same data (a "rescue" mission with mixed facts), and the transfer check (a short no-ring quiz of 4 facts before a level opens).
+
+**Measured (emulation, real key/numpad/touch events; `v2/tests/hover9-input/results.json`, driver `play9.js`):**
+
+| Run | Result |
+|---|---|
+| L1 keys 1366 / touch 390 (tutorial) | 12/12 1st / 11/11 1st; cargo 228 / 235; level 2 opens |
+| L2 keys 1366, no help / takes every crystal | 13/13 1st, 11 right with no help / 13/13, 12 helps taken, 0 bonus (help only when he climbs to it) |
+| L2 keys 390 | 13/13 1st |
+| L3 keys 1366 / numpad 1366 / touch 390 | 12/12 1st, 6 missing numbers / 11/11 1st / 11/11 2nd; winds 2-3, shields blocked 2 |
+| Two wrong: L1 1366 / L3 390 | 11/13, 2nd / 10/12, 4th (fast rivals) |
+| Idle (no tutorial, no practice): L1 1366 / L3 390 | 0 right, 4th / 0 right, 4th (14 / 13 nones) |
+| Pause 4 s mid-question, L3 1366 | s 531.66 → 531.66, clock 19.40 → 19.40, same card, overlay on, moved 28.8 m after Go on; Skip counted |
+| Sustained 1366 | 5 min 18 s, 4 races: L1 12/12 → L2 opens → L2 13/13 → L3 opens → L3 12/12, 12/12; Falcon, Helicopter, Skybolt earned; no errors |
+
+Answer window 3.6-4.1 s min, 3.9-4.9 s median. Emulated fps 12-14 at 1366, 31-39 at 390 (not a Chromebook). **Pending, not claimed:** a person playing the three levels (the board's rule: "A person plays the 3 before it counts"), a real Chromebook (fps, sound, touch), real motor recordings (no network change requested), new art (none made; HOVER-ART-6 still queued).
+
+## PROOF 8 (lab/race8), session_015qUdtmpGrUMuMvnC96qe7r, 2026-12-23 evening: Meir's race7 play (2:46-2:53 PM ET) + Dot QA, the acceptance list in the MONDAY row
+
+**21:55 tester findings, checked on race8 (emulation):** a wrong practice ring now repeats the practice ("That was X. Fly into 5. Try again."; driver mode `pracwrong`: practice shown twice, practiceMiss 1); the "why" line says "rows of" (2 rows of 1); rivals fly in a band 4.8-6.6 m, above the cruising rings; idle rank is 4th (last), 0 right. wrong2 rerun after these: 11 right, 3rd, no errors.
+**Asked:** no automatic turbo (bank it, fire it, double, never eats answer time); Space hold = gas, separate brake, turbo key, numpad, no clashes; rider not covering labels; place from fair racing; rings big at cruising height; per-craft sound with pitch, brake/bump/landing/boost/success, mute; Pause exact resume, Skip = unattempted; earned capped abilities (gust etc.); missions and upgrades.
+**Built** (`v2/app/lab/race8/`, race-loop opt-ins only; race4-7 and the Downhill Run unchanged):
+- **Banked turbo:** a first-try right answer banks one (meter top left, 2 tanks; a 3rd tank is a mission upgrade, never in `?arena=1`). He fires it: **T**, Enter or number pad +, or the **Turbo** button; firing again while it burns = DOUBLE turbo. It burns only while the next ring is over 70 m away (measured: never closer than 69 m), so it cannot eat his reading time. A right answer no longer changes his speed.
+- **Pedals:** **Space held** = gas (number pad 0), let go = cruise 20; **B** = brake to 7 (number pad .); on screen **Gas** and **Brake** (hold). Arrows/WASD/number pad 4 6 8 2 steer and climb; 1 2 3 or a tile tap picks a ring; **P** or Esc pauses; **G** gust. Tutorial: steer, gas, brake.
+- **Rings at his cruising height**, all three; no up/down held = he eases back to that height (no forced dive). Rider smaller (1.42 x 1.9, was 1.9 x 2.53), one forward picture per craft banked by a smooth tilt (no picture swapping), camera higher (up 3.5, aim 2.6): rings show above him. A passed ring goes at once.
+- **Fair place:** rivals 22.6 / 25 / 27.8 m/s; idle (20) = 4th; all right with gas and no turbo = 2nd; all right with turbos = 1st; two wrong = 3rd (measured below). A rival right behind sometimes pushes hard (suspense).
+- **Pause** (button, P, Esc): race clock, rivals, sound and voice stop; **Go on** resumes exactly; **Skip this question** leaves it unattempted and brings it back 2 questions later.
+- **Wind gust** (3 right in a row, one at a time, G or button): the rival just ahead slows for a moment; it never touches an answer.
+- **Mission each race** (5 in a row, double turbo, use a gust, top 2, all first try, pass Sam before the cliffs); 2 missions = 3rd turbo tank, 4 = longer gust (solo only).
+- **Sound** (library recordings): a motor and air rush whose pitch and loudness follow his speed, louder in a turbo; brake, bump (near miss), landing (village), turbo, right, soft miss, ready, mission fanfare; all drop low while the voice speaks; stop in Pause; volume button loud / soft / off (kept). **Per-craft real motors (rotor, drone, car) are NOT in the library:** pixabay.com is refused by this session's network (a network change to allow it was offered at 23:40 UTC and declined, so this stays open); every craft uses the small engine until then.
+- Rolling hills on the forest and village roads.
+
+**Measured** (local build, Playwright + SwiftShader EMULATION, real key / touch events; driver `v2/tests/hover8-input/play8.js`, results `results.json`):
+| Run | Result |
+|---|---|
+| Arrows + Space + T, 1366 | 12 of 12 right, 1st, 11 turbos fired by hand, answer window min 3.7 s / median 3.9 s at full gas, mission done |
+| Number pad (4 6 8 2, 0, +), 1366 | 12 of 12, 1st |
+| Two deliberate wrong rings, 1366 | 10 of 12 first try, 3rd, why line each, window median 5.0 s |
+| Touch 390 (side hold, Gas/Brake/Turbo buttons, tile taps) | 11 of 11, 2nd, 10 turbos |
+| Keys at 390 | 13 of 13, 1st |
+| Pause mid-question 4 s, 1366 and 390 | position and race clock unchanged, same question, overlay on, moves on after Go on; Skip: 1 skipped, comes back |
+| Gas held, never turbo, all right | 2nd (turbo decides 1st) |
+| Idle (tutorial on) 1366 / 390 | 4th, 0 answers (the tutorial waits) |
+| Idle, `?tut=0&practice=0` | 4th, 0 right, 14 gates refused, the same question kept |
+| Turbo near a ring | never burned closer than 69 m (limit 70) |
+| Emulated fps | 13 at 1366, 32-38 at 390 (SwiftShader, not a GPU) |
+Sustained 3-race session: see results.json (`sustain-1366`).
+
+**NOT done / honest status:** no Chromebook (fps, sound, touch) and no person play yet; sounds heard only as counts in emulation (no listening test); real motor recordings missing; rivals and sea rocks are still the old art; the high scenic flight (item 6) is not built (Chromebook cost first). HOVER-ART-6 is queued at the art desk (image tool limited until Dec 26).
+**Next step:** a person plays `/lab/race8/` on the board link at 1366 and on a phone for 5 minutes, then a Chromebook; if pixabay.com is allowed, add real rotor / drone / car / brake recordings (catalog rows, licence) and map them per craft (`CRAFTS[*].sound`).
 
 ## PROOF 7 (lab/race7), session_015qUdtmpGrUMuMvnC96qe7r, took the seat over 2026-12-23 17:45 UTC (two-hour rule)
 Work branch `claude/vigilant-newton-uzx0a5` (commits 9c268ce47, e1016e69d, bb9586ae7), also copied into `claude/v2-all` for the board look link `/lab/race7/`. race5 and race6 are unchanged.

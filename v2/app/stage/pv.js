@@ -321,7 +321,11 @@
       app.innerHTML = STAGE.frame(sc.sec, sc.label, idx + 1, total) + (scn ? '<main class="st-card pv-sc' + (L.scene.tall ? ' tallsc' : '') + '"><div class="pv-scwrap">' + PV.sceneHtml() + '<div class="pv-task">' + inner + '</div></div></main>' : '<main class="st-card">' + inner + '</main>');
       STAGE.wire(); window.scrollTo(0, 0);
       var hb = $('#hintb'); if (hb) hb.onclick = function () { hb.hidden = true; $('#hintt').hidden = false; STAGE.speak(hn.text); };
-      var h = $('.st-cmd h1'); if (h) setTimeout(function () { STAGE.speak(h.innerHTML); }, 200);
+      /* Meir 2026-12-24 01:07 ET: a screen's question (.pv-ask, a heading, never a choice) is read after its instruction, by itself and from the
+         speaker; only its own words (its first line of text), never an answer shown inside it later */
+      var h = $('.st-cmd h1'), qa = $('.pv-ask'), qt = qa ? String((qa.firstChild && qa.firstChild.nodeType === 3 ? qa.firstChild.textContent : qa.getAttribute('data-ask')) || '').trim() : '';
+      if (qt) { var sb0 = $('.st-cmd .st-say'); if (sb0) sb0.setAttribute('data-say', (sb0.getAttribute('data-say') || '') + ' ' + qt); }
+      if (h) setTimeout(function () { STAGE.speak(h.innerHTML + (qt ? ' ' + qt : '')); }, 200);
     };
     PV.next = function (label, cb) { var n = $('#nav'); n.innerHTML = '<button class="st-go" id="next">' + (label || 'Next') + '</button>'; $('#next').onclick = cb || function () { PV.go(); }; };   /* PV.go, so PV.reteach can step its own screens */
     var go = PV.go = function () { idx++; if (idx < total) start(); };
@@ -382,7 +386,11 @@
   /* keep the boxes drawn on the scene inside the picture: on a phone, part boxes can grow wider than their spot and run off an edge */
   PV.keepIn = function (host) {
     var el = host && host.querySelector('.pv-onsc'); if (!el) return;
-    var fit = function () { el.style.marginLeft = '0px'; var pr = host.getBoundingClientRect(), bx = el.querySelectorAll('.spbox'), a = (bx[0] || el).getBoundingClientRect(), b = (bx[bx.length - 1] || el).getBoundingClientRect(), r = { left: a.left, right: b.right, width: b.right - a.left }, d = 0;
+    var fit = function () { el.style.marginLeft = '0px';
+      /* FIX-ONSC-PHONE (2026-12-24): a letter box narrower than 22 px cannot be read (a long word on a phone): the strip widens to 92% of
+         the picture, centred, so each letter gets room. Where the boxes already fit (every lesson at 1366) nothing changes. */
+      var b0 = el.querySelector('.spbox:not(.chunk)'); if (b0 && !el.dataset.wide && host.getBoundingClientRect().width > 150 && b0.getBoundingClientRect().width > 0 && b0.getBoundingClientRect().width < 22) { el.dataset.wide = String(Math.round(b0.getBoundingClientRect().width)); el.style.left = '50%'; el.style.width = '92%'; }
+      var pr = host.getBoundingClientRect(), bx = el.querySelectorAll('.spbox'), a = (bx[0] || el).getBoundingClientRect(), b = (bx[bx.length - 1] || el).getBoundingClientRect(), r = { left: a.left, right: b.right, width: b.right - a.left }, d = 0;
       if (r.width > pr.width - 8) d = (pr.left + pr.width / 2) - (r.left + r.width / 2);
       else if (r.left < pr.left + 4) d = pr.left + 4 - r.left; else if (r.right > pr.right - 4) d = pr.right - 4 - r.right;
       if (d) el.style.marginLeft = (d * 2) + 'px'; };   /* translate(-50%) halves a margin-left shift, so move by 2d */
@@ -1047,7 +1055,8 @@
         '<div style="text-align:right"><button class="trade" id="fck" style="font-size:22px;padding:12px 26px">Check</button></div>');
       var drawCu = function () { var h = ''; for (var k = 1; k <= cp; k++) h += '<button class="fbp' + (cs[k] ? ' on' : '') + '" data-cs="' + k + '" aria-label="piece ' + k + '"></button>';
         $('#fcs').innerHTML = h; $('#fcl').textContent = quiet ? '?' : (csn() ? csn() + '/' + cp : String(cp));
-        if (!quiet) $('#rl').innerHTML = cp === it.d ? (csn() ? csn() + ' of ' + cp + ' equal parts' : 'Now shade ' + it.a + '.') : (cp === 1 ? 'One whole piece' : cp + ' equal parts') + '. We need ' + it.d + '.';
+        if (!quiet && it.blind) $('#rl').innerHTML = csn() ? csn() + ' of ' + cp + ' parts shaded' : (cp === 1 ? 'One whole piece' : cp + ' parts');   /* FRAC3E 12-24 it.blind: he finds the count on the picture (Avi's or Zeidy's strip), so the line never names it */
+        else if (!quiet) $('#rl').innerHTML = cp === it.d ? (csn() ? csn() + ' of ' + cp + ' equal parts' : 'Now shade ' + it.a + '.') : (cp === 1 ? 'One whole piece' : cp + ' equal parts') + '. We need ' + it.d + '.';
         $$('#fcs [data-cs]').forEach(function (b) { b.onclick = function () { var k = +b.dataset.cs; cs[k] = !cs[k]; STAGE.tone([[480 + k * 35, .03, .05, 'sine']]); drawCu(); }; }); };
       $$('[data-cu]').forEach(function (b) { b.onclick = function () { cp = Math.max(1, Math.min(12, cp + +b.dataset.cu)); cs = {}; STAGE.tone([[400 + cp * 30, .04, .06, 'sine']]); drawCu(); }; });
       drawCu();
@@ -1315,13 +1324,19 @@
       var place = it.cards.map(function () { return -1; }), selS = -1;
       /* ON THE SCENE (Word Study 2026-12-20, check S1): it.places = [{x, y, w, h}] in %, one per pile: the piles are places in the
          scene (three shelves, three carts, three doors), and the cards go onto them there. */
-      var soSc = null;
+      var soSc = null, soSide = false;
       var drawSo = function () {
         var binsH = it.bins.map(function (b, j) { var pl = soSc ? it.places[j] : null; return '<div class="sobin' + (pl ? ' pv-onbin' : '') + '" data-sb="' + j + '" role="button" tabindex="0"' + (pl ? ' style="left:' + pl.x + '%;top:' + pl.y + '%;width:' + (pl.w || 28) + '%;min-height:' + (pl.h || 20) + '%' + (pl.top ? ';transform:translate(-50%,0)' : '') + '"' : '')   /* pl.top: y is the top edge, it grows down (stacked shelves) */ + '><b>' + b + '</b><span>' + it.cards.map(function (c, i) { return place[i] === j ? '<button class="sochip" data-sr="' + i + '">' + c[0] + '</button>' : ''; }).join('') + '</span></div>'; }).join('');
         if (soSc) soSc.innerHTML = binsH;
         $('#sow').innerHTML = '<div class="socards">' + it.cards.map(function (c, i) { return place[i] < 0 ? '<button class="card socard' + (selS === i ? ' pick' : '') + '" data-so="' + i + '">' + c[0] + '</button>' : ''; }).join('') + '</div>' +
           (soSc ? '' : '<div class="sobins">' + binsH + '</div>') +
           '<div style="text-align:right"><button class="trade" id="sok" style="font-size:22px;padding:12px 26px">Check</button></div>';
+        /* FIX-SORT-FOLD (2026-12-24), only for a lesson that asks (PV.run sortSide: true): on a wide screen, when the piles would push Check below the fold (a long play or passage above
+           them, reading/r7-3), the piles go in the picture's column, under the picture, so he never scrolls to answer. Only then. */
+        if (!soSc && PV.L && PV.L.sortSide && $('#pvsc') && innerWidth >= 1100) { var sb = $('#sow .sobins'), ck = $('#sok');
+          if (soSide || (ck && ck.getBoundingClientRect().bottom > innerHeight - 8)) { soSide = true; var hold = $('#soside');
+            if (!hold) { hold = document.createElement('div'); hold.id = 'soside'; hold.className = 'soside'; $('#pvsc').insertAdjacentElement('afterend', hold); }
+            hold.innerHTML = ''; if (sb) hold.appendChild(sb); } }
         $$('[data-so]').forEach(function (b) { b.onclick = function () { selS = +b.dataset.so; STAGE.tone([[600, .04, .06, 'sine']]); drawSo(); }; });
         $$('[data-sr]').forEach(function (b) { b.onclick = function (e) { if (selS >= 0) return; e.stopPropagation(); place[+b.dataset.sr] = -1; drawSo(); };   /* with a card picked, a tap anywhere on the pile places it */ });
         $$('[data-sb]').forEach(function (b) { b.onclick = function () { if (selS < 0) { PV.info('Tap a card first.'); return; } place[selS] = +b.dataset.sb; selS = -1; STAGE.tone([[700, .05, .08, 'triangle']]); drawSo(); }; });
@@ -1840,6 +1855,11 @@
   /* the same question, whatever order its choices come in (no hint, pay or head; FRESH CHECK) */
   PV.qkey = function (x) { try { return JSON.stringify(x, function (k, v) { if (typeof v === 'function' || k.charAt(0) === '_' || /^(hint|hintBtn|pay|head|right|res|keepDraw|cheerWhat)$/.test(k)) return undefined; if (k === 'opts' && Array.isArray(v)) return v.map(function (o) { return JSON.stringify(o); }).sort(); return v; }) || ''; } catch (e) { return ''; } };
   PV.check = function (sc, makeSet, done) {
+    /* THE LESSON PLAYER (docs/world-home/LESSON-PLAYER.md, HoS 2026-12-23 live test): opened inside the Royal Road (in=2), the lesson tells
+       the player how the check went, {tl2:'done', right, of, passed}, so the player records that a signed-in 2.0 boy finished it (v2bFinished)
+       and moves him up his ladder. Outside the player nothing is sent. */
+    var ckEnd = { right: 0, of: 0, pass: false }, done0 = done;
+    done = function () { try { if (window.parent !== window && /[?&]in=2(&|$)/.test(location.search)) window.parent.postMessage({ tl2: 'done', right: ckEnd.right, of: ckEnd.of, passed: ckEnd.pass }, location.origin); } catch (e) {} return done0.apply(this, arguments); };
     var mk0 = makeSet; makeSet = function () { var set, t = 0, J = function (x) { return JSON.stringify(x); };   /* never the same question twice in a row */
       /* and a new set never repeats a question of the set he just did (L23-VER 2026-12-22: len1's set B opened with set A's last question) */
       /* FRESH CHECK (Meir 2026-12-22: "a fresh check he does alone on something new"): of the sets drawn, keep the one with the fewest
@@ -1862,9 +1882,11 @@
     var after = function (res, which) {
       var right = res.filter(function (r) { return r.ok; }).length, pass = right >= res.length - 1;
       PV.log['check' + which] = right;
+      ckEnd = { right: right, of: res.length, pass: !!pass };
       /* POOL-CHK-M58 12-23: a sort's n is a code of pile numbers ('10222' showed in real9's Look again); it shows nothing there, its reason names the piles */
+      /* FIX-MISTAKES-KREAD 12-24: a sort now carries its real answer (ansText); when its reason already names the piles, it is not said twice */
       /* REV-M5 12-22: an item with no n (a point he plots, g5 cgrid6) showed 'undefined' here; its reason below names the answer */
-      var slips = res.filter(function (r) { return !r.ok; }).map(function (r) { return '<li>' + (r.it.say || r.it.short || '').replace(/<[^>]+>/g, '') + ' <b>' + (r.it.ansText != null ? r.it.ansText : r.it.kind === 'sort' ? '' : r.it.opts && typeof r.it.opts[r.it.right] === 'string' ? r.it.opts[r.it.right] : r.it.n != null ? r.it.n : '') + '</b><br><small>' + PV.whyOf(r.it, r.ans) + '</small></li>'; }).join('');
+      var slips = res.filter(function (r) { return !r.ok; }).map(function (r) { return '<li>' + (r.it.say || r.it.short || '').replace(/<[^>]+>/g, '') + ' <b>' + (r.it.kind === 'sort' && r.it.why ? '' : r.it.ansText != null ? r.it.ansText : r.it.kind === 'sort' ? '' : r.it.opts && typeof r.it.opts[r.it.right] === 'string' ? r.it.opts[r.it.right] : r.it.n != null ? r.it.n : '') + '</b><br><small>' + PV.whyOf(r.it, r.ans) + '</small></li>'; }).join('');
       PV.show(sc, STAGE.say(pass ? 'You got <em>' + right + ' of ' + res.length + '</em>. ' + STAGE.praise(which === 'A' ? 'mastery' : 'effort', { end: true }) : 'You got <em>' + right + ' of ' + res.length + '</em>. ' + PV.pick(['Let\'s look.', 'Let\'s look together.', 'Let\'s see what to fix.'])) +
         (slips ? '<div class="order"><b>Look again:</b><ul class="why">' + slips + '</ul></div>' : (PV.L && PV.L.scene ? '' : '<div class="big3">' + PV.pieces(1, 0, 0, 12) + '</div>')));   /* a scene lesson shows no stray hundred block (HoS 2026-12-20: nothing decorative) */
       if (pass) { STAGE.burst($('.st-cmd'), 30); STAGE.glow(); STAGE.tone([[523, .1], [659, .1], [784, .1], [1047, .34]]);   /* the check passed: the big celebration */ if (STAGE.passed) STAGE.passed(which, right, res.length);   /* the pass pays (src/V2Money.js) */

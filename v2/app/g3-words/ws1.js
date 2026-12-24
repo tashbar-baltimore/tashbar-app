@@ -292,9 +292,9 @@ WSU({
 "notes": [
 "c, l at the start.",
 "Short i.",
-"f at the end. Write two f's."
+"f at the end. Write two f's. But <b>if</b> has one f."
 ],
-"end": "Short vowel, then f at the end: ff."
+"end": "Short vowel, then f at the end: most often ff."
 }
 ],
 "who": {
@@ -361,13 +361,13 @@ WSU({
 "alt": "Dovid",
 "wrote": "Do not go near the <b>clif</b>.",
 "opts": [
-"Short vowel, then f at the end: ff.",
+"Short vowel, then f at the end: most often ff.",
 "He left out the l.",
 "Cliff ends with e."
 ],
 "right": 0,
 "n": "ff",
-"why": "Short i, then f: write <b>ff</b>. cl-i-ff.",
+"why": "Short i, then f: most often <b>ff</b>. cl-i-ff. But <b>if</b> has one f.",
 "pay": "Cliff has ff!",
 "w": "cliff"
 },

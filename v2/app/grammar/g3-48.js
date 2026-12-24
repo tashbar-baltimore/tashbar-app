@@ -23,7 +23,7 @@ GRU({
     'Pickle hid when Hop peeked in.': LAST },
   skill: 'I can put a comma in a complex sentence.',
   builds: 'Level 3, Lesson 47: because, when, if',
-  photos: [['/pics/g2-turtle-c1p2.webp', 'A boy in red rain boots lands in a big puddle with a splash'], ['/pics/g2-turtle-c2p3.webp', 'A boy holds out a piece of apple. A little turtle takes a bite'], ['/pics/g2-turtle-c3p1.webp', 'A boy holds his head beside an empty tub of pebbles and water']],
+  photos: [['/pics/g2-turtle-c1p2.webp', 'A boy in red rain boots lands in a big puddle with a splash'], ['/pics/g2-turtle-c2p3.webp', 'A boy holds out a piece of apple. A little turtle eats it'], ['/pics/g2-turtle-c3p1.webp', 'A boy holds his head beside an empty tub of pebbles and water']],
   hook: { label: 'Pickle the Turtle', title: 'First or last? It <em>matters</em>.',
     pic: '/pics/g2-turtle-cover.webp', alt: 'After rain, two boys in boots crouch by a puddle where a small green turtle peeks out',
     pair: [{ text: 'Eli jumped when the rain stopped.' }, { text: 'When the rain stopped<b>,</b> Eli jumped.' }], point: 'The second one starts with the leaning part. A comma comes after it.',
@@ -46,7 +46,7 @@ GRU({
   ],
   we: [
     T('After Eli found the turtle Abba smiled.', ['turtle'], AFTER, 'The leaning part ends at turtle: <b>After Eli found the turtle,</b> Abba smiled.', { hint: 'Where does the after part end?' }),
-    P(RW, '', ['The boys laughed when Pickle took a big bite.', 'The boys laughed, when Pickle took a big bite.', 'The boys laughed when, Pickle took a big bite.'], 0, 'The leaning part is last: <b>no comma</b>.', { hint: 'Is the leaning part first or last?' }),
+    P(RW, '', ['The boys laughed when Pickle ate a big piece.', 'The boys laughed, when Pickle ate a big piece.', 'The boys laughed when, Pickle ate a big piece.'], 0, 'The leaning part is last: <b>no comma</b>.', { hint: 'Is the leaning part first or last?' }),
     W('Does it need a comma? Who\'s right?', S('If Pickle gets cold the boys will move the tub.'), ['Avi', 'Yes. The if part comes first: a comma after cold.'], ['Chaim', 'No. It is one sentence.'], 0, 'The if part is first: <b>If Pickle gets cold,</b> the boys will move the tub.', { c: ['Eli', 'Yes. A comma after Pickle.'], hint: 'Where is the if part?', pay: 'Avi is right!' }),
     So(NEED, BINS, [['When the rain stopped Eli ran out.', 0], ['Eli ran out when the rain stopped.', 1], ['If Pickle is hungry Eli will feed the turtle.', 0], ['Eli will feed the turtle if Pickle is hungry.', 1]], 'Leaning part first: a comma. Leaning part last: no comma.', { hint: 'Is the leaning part first?' })
   ],
@@ -99,7 +99,7 @@ GRU({
   check: [
     P(RW, '', ['When Abba came out, Eli showed the turtle.', 'When Abba came out Eli showed the turtle.', 'When, Abba came out Eli showed the turtle.'], 0, 'The when part is first: a comma after <b>out</b>.'),
     T('Because Pickle liked water Eli made a little pool.', ['water'], AFTER, '<b>Because Pickle liked water,</b> Eli made a little pool.'),
-    P(RW, '', ['Eli laughed when Pickle took a bite.', 'Eli laughed, when Pickle took a bite.', 'Eli laughed when, Pickle took a bite.'], 0, 'The when part is last: <b>no comma</b>.'),
+    P(RW, '', ['Eli laughed when Pickle ate a piece.', 'Eli laughed, when Pickle ate a piece.', 'Eli laughed when, Pickle ate a piece.'], 0, 'The when part is last: <b>no comma</b>.'),
     So(NEED, BINS, [['If the tub is empty Eli will cry.', 0], ['Eli will cry if the tub is empty.', 1], ['When the boys looked Pickle was gone.', 0]], 'Leaning part first: a comma. Leaning part last: no comma.'),
     W('Does it need a comma? Who\'s right?', S('Pickle hid in the shell when Hop peeked in.'), ['Chaim', 'No. The when part is last.'], ['Naftali', 'Yes. A comma after shell.'], 0, 'The when part is last: <b>no comma</b>.', { c: ['Avi', 'Yes. A comma after when.'] }),
     B('After the rain stopped, Eli held Pickle.', FIRST, 'The after part first, then a comma.', [], { show: S('Eli held Pickle after the rain stopped.') }),

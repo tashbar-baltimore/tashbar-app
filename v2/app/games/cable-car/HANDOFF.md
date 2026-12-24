@@ -2,6 +2,16 @@
 
 Seat: session_018i8rBuPTtxk7ezJUKMibRk, 2026-12-20; taken over 2026-12-21 04:05 UTC by session_018i8rBufPMNMpzCDEAbRbME. Card: `docs/v2-all/pieces/cable-car.md`.
 
+
+## G-CABLE: Games 2.0 pass (2026-12-24, session_01T5wrcioM3B3xQJACpttZ34)
+- **Baseline:** `v2/app/lab/cable-car-base/` (bank.js, game.js, cable.css, index.html as they were on claude/v2-all before this pass).
+- **Pause / Take a break:** a Pause button on every job screen and on the ride (`.cc-pz`, phones top right under the header), P or Escape, and leaving the tab. Time stops: every game timer goes through `later()` and is held with its time left (`PZ`), the voice and music stop, CSS motion stops (`.cc-paused`), keys do not reach the job; "Keep going" (or Enter, Space, P, Escape) goes on from exactly there. No points for a break. `window.__cable.pause(on)` / `paused()` for tests.
+- **Turbo:** none. The game has no speed for him to control (the day moves with the work, never a timer), so there is nothing a turbo could speed up. Written here so nobody adds an automatic one.
+- **Year-long levels (already there, checked in bank.js):** T1 read and set the watch, T2 minutes later (turn the hands on), T3 how long (count on from start to end), U1 big units to small (multiply), U2 small to big (divide, compare), U3 change units (multiply, then add), U4 two parts, U5 compare (change to the small unit first), FN everything before the last car home. Each stop changes the job, not only the numbers.
+- **game-accept** (`node v2/perf/game-accept.js`): before (baseline) FAIL pause at 1366 and 390; after: no FAIL at both sizes (picture frozen, question unchanged, idle gains nothing, 0 errors).
+- **Checks:** `node v2/tests/cable-car.js` 6 ok, 0 fails (new: "P pauses under a cover (no key reaches the job), Escape goes on").
+- **Open:** a fresh look by another seat (Pause at 1366 and 390), then a Chromebook. The bigger experience-first rebuild of the ride (GAMES-2-REBUILD) is still open for whoever takes it next.
+
 ## Done
 - The game, playable end to end (bank.js, game.js, cable.css, index.html): 9 stops (T1-T3 time, U1-U5 units, FN the last cable car).
 - half.js: g3-math/time3 (lv T1,T2,T3), g3-math/unit3 (lv U1,U2), g4-math/unit5 (lv U3,U4,U5) open it; taken over from The Sky Bridges (its EL and UN levels stay in its bank, unmapped). program.json and mk.py (GID 'last cable car') changed; plan.js and data.js made again with `python3 docs/v2-all/program/mk.py`.

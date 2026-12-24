@@ -149,7 +149,9 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
      "proof": [
       "Birds with long legs eat fish."
      ],
-     "hint": "Each animal has its own food. Find the long-legged birds' food."
+     "hint": "Each animal has its own food. Find the long-legged birds' food.",
+     "pic": "/pics/calm-pond-green-trees.webp",
+     "alt": "A calm pond with green trees and grass around it"
     }
    }
   },
@@ -193,7 +195,9 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
      "proof": [
       "a flat part a fish swims with"
      ],
-     "hint": "Find the line that starts with the bold word. Read what comes after it."
+     "hint": "Find the line that starts with the bold word. Read what comes after it.",
+     "pic": "/pics/aquarium-with-plants.webp",
+     "alt": "A fish tank with green water plants and small fish"
     }
    }
   },
@@ -302,7 +306,9 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
      "proof": [
       "A duck swims."
      ],
-     "hint": "Read the caption. Then read the rest. What is only in the caption?"
+     "hint": "Read the caption. Then read the rest. What is only in the caption?",
+     "pic": "/pics/mallard-duck-on-pond.webp",
+     "alt": "A mallard duck with a green head on a pond"
     }
    }
   },
@@ -344,7 +350,9 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
      "proof": [
       "Then squirrels will come each day."
      ],
-     "hint": "Find the word Then. What will the squirrels do after your jobs?"
+     "hint": "Find the word Then. What will the squirrels do after your jobs?",
+     "pic": "/pics/squirrel-carrying-nut.webp",
+     "alt": "A squirrel running along the top of a wooden fence"
     }
    }
   },

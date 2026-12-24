@@ -36,7 +36,7 @@
   /* ON THE ROAD (S1-FIX 2026-12-22, check S1): a 0-10 grid lies over the field beside the road to Bubby (x: miles along the stops,
      y: dollars). He puts points of the line on it: where it crosses the y-axis (b), the point for a given x, the next point
      from b and m, or b from two points. Every first-try right answer adds a coin to the fare on the sidewalk. */
-  var BOX = [51, 2, 99.5, 88];   /* the picture is 1100 x 620: 48.5% wide = 86% high, square cells */
+  var BOX = [54.4, 8, 99.5, 88];   /* LOOK-M8: top down from 2% so the b label at (0, 10) shows (80% high = 45.1% wide, square cells) */   /* the picture is 1100 x 620: 48.5% wide = 86% high, square cells */
   var onRoad = function (o) { return { kind: 'plot', box: BOX, min: 0, max: 10, panel: true, readout: true, pts: o.pts || [],   /* M8-FIX2 (REV-M8): a pale board so the bus-stop dots never look like points; his point in words */
      path: o.path, at: o.at, say: o.say, show: o.show || '', n: pt(o.at[0], o.at[1]), short: o.short, why: o.why, pay: o.pay }; };
   /* m and b with the line inside 0..10 for x from 0 to 4 */
@@ -114,8 +114,13 @@
   } });
   /* M8-FIX2 (TEACH-PRACTICE-DEEPEN 1b): each way is shown, then done together at once, on the road grid where it can be */
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: m and b', run: function (sc) {
-    G4.worked(sc, 'y = <em>m</em>x + <em>b</em>.', [Bs('y = 2x + 1'), Bs('y = 2x + 1') + Bs('m = 2: the slope'), GRID(0, 1, 3, 7) + Bs('b = 1: it crosses at 1')],
-      ['Every straight line has an equation like this.', 'm is the number with x. It is the slope.', 'b is where the line crosses the y-axis.'], 'm is the slope. b is where it crosses the y-axis.');
+    G4.worked(sc, 'y = <em>m</em>x + <em>b</em>.', [Bs('y = 2x + 1'), Bs('y = 2x + 1') + Bs('m = 2: the slope'), GRID(0, 1, 3, 7) + Bs('b = 1: the y-intercept')],
+      ['Every straight line has an equation like this.', 'm is the number with x. It is the slope.', 'b is where the line crosses the y-axis. Its name is the y-intercept.'], 'm is the slope. b is the y-intercept: where it crosses the y-axis.');
+  } });
+  /* LOOK-M8 (2026-12-23): y = x, y = −x + 7 and y = 2x are asked, so the hidden 1, the hidden −1 and the missing b are taught first */
+  S.push({ id: 'teach7', sec: 'learn', label: 'Learn: hidden numbers', run: function (sc) {
+    G4.worked(sc, 'Some numbers are <em>hidden</em>.', [Bs('y = x') + Bs('m = 1, b = 0'), Bs('y = −x + 7') + Bs('m = −1, b = 7'), Bs('y = 2x') + Bs('m = 2, b = 0')],
+      ['x alone means 1x. So m = 1. No + b means b = 0.', '−x means −1x. So m = −1. b = 7.', 'No + b: b = 0. It crosses at (0, 0).'], 'x alone is 1x. No + b means b = 0.');
   } });
   S.push({ id: 'teach6', sec: 'learn', label: 'Watch me: draw it', run: function (sc) {
     PV.playDemo(sc, 'Draw y = 2x + 3. Start at b.', onRoad({ pts: [[0, 3, 'b']], at: [1, 5], say: '', show: Bs('y = 2x + 3'), short: 'demo line', pay: '', why: '' }), [
@@ -139,7 +144,7 @@
     G4.worked(sc, 'From a graph: <em>b first</em>, then the slope.', [GRID(0, 2, 2, 8), GRID(0, 2, 2, 8) + Bs('b = 2'), GRID(0, 2, 2, 8) + Bs('6 ÷ 2 = 3: y = 3x + 2')],
       ['Find where the line crosses the y-axis.', 'It crosses at (0, 2). So b = 2.', 'Rise 6, run 2. The slope is 3.'], 'Read b where it crosses. Then rise ÷ run is m.');
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Where does it cross? That is b.', true]; PV.ask(sc, I.graphEq(), 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Where does it cross the y-axis? That is b, the y-intercept.', true]; PV.ask(sc, I.graphEq(), 'learn', PV.go); } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Learn: two points', run: function (sc) {
     G4.worked(sc, 'Two points: <em>m first</em>, then b.', [Bs('(1, 5) and (3, 11)'), Bs('m = 6 ÷ 2 = 3'), Bs('b = 5 − 3 × 1 = 2')],
       ['We know two points on the line.', 'Rise ÷ run: (11 − 5) ÷ (3 − 1) = 3.', 'Use one point: b = y − m × x = 2.'], 'm = rise ÷ run. b = y − m × x.');
@@ -153,7 +158,7 @@
   S.push({ id: 'practice', sec: 'practice', label: 'Try it', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* no big moment, What went wrong or mixed review: the Sky Bridges does the practice, the mistakes and the mixing (1b) */
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: '<em>m</em> is the slope. <em>b</em> is the crossing.', pic: PIC.scene, alt: PIC.alt, title: 'Your rides and lines', home: 'Find a price with a start fee. Write its y = mx + b.' }, box);
+  G4.done(S, { say: '<em>m</em> is the slope. <em>b</em> is the y-intercept.', pic: PIC.scene, alt: PIC.alt, title: 'Your rides and lines', home: 'Find a price with a start fee. Write its y = mx + b.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
     /* every first-try right answer puts one more coin for the ride on the sidewalk */
     grows: { pieces: ['/pics/ws-w-coin.webp'], size: 3.5, n: 12, path: [[3, 94], [40, 94], 0] } }, game: { game: 'sky-bridges', skill: 'MATH.FUNC.L09.02' }, shufPicks: true, id: 'g8-line9', skill: 'I can write and use a line\'s equation: y = mx + b.', builds: 'Level 8: slope and rate of change', grower: { label: 'Lines', slots: 40 }, screens: S }); });

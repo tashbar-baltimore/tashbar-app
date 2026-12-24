@@ -691,7 +691,9 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
       "Most people who are struck by lightning live through it.",
       "Many have burns or trouble hearing for a while, and then they heal."
      ],
-     "hint": "Watch the big word “always.” Does the article say that everyone dies?"
+     "hint": "Watch the big word “always.” Does the article say that everyone dies?",
+     "pic": "/pics/lightning.webp",
+     "alt": "Bright lightning bolts flashing from a dark cloud at night"
     }
    }
   },

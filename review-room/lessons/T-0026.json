@@ -337,7 +337,9 @@
      "proof": [
       "It was like a rock rolled off my chest, and I could breathe again."
      ],
-     "hint": "A plain fact would be “I found it.” What does he compare it to?"
+     "hint": "A plain fact would be “I found it.” What does he compare it to?",
+     "pic": "lang-gram-siddur-shelf",
+     "alt": "A boy puts his siddur back in its cubby on a neat classroom shelf while another boy reads a small guide booklet"
     }
    }
   },
@@ -459,7 +461,7 @@
       "proof": [
        "From the back row of the hall"
       ],
-      "hint": "Is it about where he is, what he was told, or how he feels? Find where he is."
+      "hint": "Read the first words of the story. What can he see from there?"
      }
     },
     {
@@ -514,7 +516,7 @@
        "proof": [
         "From the high branch of the oak tree"
        ],
-       "pickHint": "Is it about where he is, what he was told, or how he feels?",
+       "pickHint": "Read the first words of the story. What can he see from there?",
        "hint": "Find where the teller is.",
        "slot": "spot",
        "icon": "where",

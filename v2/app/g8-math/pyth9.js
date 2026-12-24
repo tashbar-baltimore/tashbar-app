@@ -43,7 +43,7 @@
     var h = '', U = o.U, lab = function (x, y, t, al) { return t === '' || t === null || t === undefined ? '' : '<div style="position:absolute;left:' + x + '%;top:' + y + '%;transform:translate(' + (al || '-50%') + ',-50%);font-weight:900;font-size:clamp(13px,2vw,21px);color:' + (t === '?' ? '#ffd23f' : '#fff') + ';text-shadow:0 0 4px #2a1a08,0 0 3px #2a1a08;white-space:nowrap">' + t + (typeof t === 'number' ? ' ft' : '') + '</div>'; };
     for (var r = 0; r < 16; r++) for (var q = 0; q < 2; q++) h += '<img src="' + BRICK + '" alt="" style="position:absolute;left:' + (XW - 0.4 + q * 5.6) + '%;top:' + (YG - (r + 1) * 4.9 - 2.2) + '%;width:5.6%;pointer-events:none">';
     if (o.a != null) { var xf = XW - o.a * U * ASP; h += '<div style="position:absolute;left:' + xf + '%;top:' + YG + '%;width:' + (XW - xf) + '%;border-top:4px dashed #ffd23f"></div>' + lab((xf + XW) / 2, YG + 3.5, o.lab[0]); }
-    if (o.b != null) { var yt = YG - o.b * U; h += '<div style="position:absolute;left:' + (XW - 0.6) + '%;top:' + yt + '%;height:' + (YG - yt) + '%;border-left:4px dashed #ffd23f"></div>' + lab(XW - 1.5, (yt + YG) / 2, o.lab[1], '-100%'); }
+    if (o.b != null) { var yt = YG - o.b * U; h += '<div style="position:absolute;left:' + (XW - 0.6) + '%;top:' + yt + '%;height:' + (YG - yt) + '%;border-left:4px dashed #ffd23f"></div>' + lab(XW + 11.8, (yt + YG) / 2, o.lab[1], '0%'); }   /* LOOK-M8: the height label right of the brick wall: on the left a steep ladder covered it (12 ft read 2 ft) */
     if (o.ladder && o.a != null && o.b != null) {   /* the picture's ladder runs corner to corner of its box at 24.7° from upright, 1059 px long */
       var len = Math.sqrt(o.a * o.a + o.b * o.b) * U, ang = Math.atan2(o.a, o.b) * 180 / Math.PI, s = len / 1059, cx = XW - o.a * U * ASP / 2, cy = YG - o.b * U / 2;
       h += '<img src="' + LADDER + '" alt="a ladder" style="position:absolute;left:' + cx + '%;top:' + cy + '%;height:' + 1024 * s + '%;width:' + 512 * s * ASP + '%;transform:translate(-50%,-50%) rotate(' + (ang - 24.7) + 'deg);pointer-events:none">' +
@@ -74,7 +74,9 @@
     return it; };
   /* ladder triples: the long side at most 17, so the tape fits */
   var LT = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [4, 3, 5], [8, 6, 10], [12, 5, 13], [12, 9, 15]];
-  var lastL = {}, ltrip = function (id) { var t; do { t = LT[R(0, LT.length - 1)]; } while (t === lastL[id]); lastL[id] = t; return t; };
+  var lastL = {}, ltrip = function (id, P) { P = P || LT; var t; do { t = P[R(0, P.length - 1)]; } while (t === lastL[id]); lastL[id] = t; return t; };
+  /* LOOK-M8 (2026-12-23): the check never uses a ladder he was shown worked (3-4-5, 6-8-10, 5-12-13) */
+  var CT = [[8, 15, 17], [15, 8, 17], [9, 12, 15], [12, 9, 15]];
 
   var I = {
     /* a² + b² */
@@ -110,13 +112,14 @@
   I.long = function () { return ladderAct({ t: ltrip('lo'), mode: 'long' }); };
   I.top = function () { return ladderAct({ t: ltrip('tp'), mode: 'top' }); };
   I.foot = function () { return ladderAct({ t: ltrip('ft'), mode: 'foot' }); };
+  var C = function (mode) { return function () { return ladderAct({ t: ltrip('c' + mode, CT), mode: mode }); }; };
   /* the short try (a game level follows): the ladder's length, then a missing leg, then a mix */
   var LEVELS = [
     { name: 'The long side', n: 2, gen: function (k) { return [I.long, I.right][k](); } },
     { name: 'A missing leg', n: 2, gen: function (k) { return [I.top, I.foot][k](); } },
     { name: 'All three', n: 2, gen: function (k) { return [I.long, I.est][k](); } }
   ];
-  var checkSet = function () { return [I.long(), I.top(), I.right(), I.foot(), I.top(), I.long()]; };
+  var checkSet = function () { return [C('long')(), C('top')(), I.right(), C('foot')(), I.est(), C('long')()]; };   /* LOOK-M8: fresh ladders; one 'between which two' in place of a second top */
   var demo = function (sc, title, steps) {   /* "I do" on the yard: each step { line, t, lab } */
     PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0, sh = function (o) { yard({ U: 72 / (o.t[2] + 1), a: o.t[0], b: o.t[1], ladder: true, lab: o.lab }); }; sh(steps[0]);
     var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', steps.done || function () { PV.go(); }); return; } var o = steps[k++]; sh(o);
@@ -147,11 +150,11 @@
   } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: the sides and the rule', run: function (sc) {
     G4.worked(sc, 'The rule: <em>a² + b² = c²</em>.', [tri(3, 4, [3, 4, 5]), Bs('3² + 4² = 5²'), Bs('9 + 16 = 25')],
-      ['The legs meet at the square corner. The long side is across.', 'Leg squared plus leg squared: 3² + 4² = 5².', 'It works: 9 + 16 = 25.'], 'Leg squared plus leg squared: long side squared.');
+      ['The legs meet at the right angle, the square corner. The long side across is the hypotenuse.', 'Leg squared plus leg squared: 3² + 4² = 5².', 'It works: 9 + 16 = 25.'], 'The Pythagorean theorem: leg² + leg² = hypotenuse².');
   } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Square each one. Does a² + b² = c²?', true]; PV.ask(sc, I.right(), 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: the long side', run: function (sc) {
-    demo(sc, 'Find the <em>long side</em>.', [
+    demo(sc, 'Find the <em>hypotenuse</em>, the long side.', [
       { line: 'Foot 6 ft out. Top 8 ft up.', t: [6, 8, 10], lab: [6, 8, '?'] },
       { line: 'Square each leg: 36 and 64.', t: [6, 8, 10], lab: ['6² = 36', '8² = 64', '?'] },
       { line: 'Add them: 36 + 64 = 100.', t: [6, 8, 10], lab: [6, 8, '?² = 100'] },

@@ -1,3 +1,71 @@
+# HANDOFF: The Downhill Run, YEAR-LONG LEVELS, seat G-CART (session_01RanvkmNQFv2F4bBDimMPvS), 2026-12-24
+
+Took over 03:15 UTC (no focus-cart commit since 12-23 02:43; two-hour rule). Ask (Meir 12-23 6:40-6:41 PM, GAMES-2-REBUILD.md last
+section): every level gets ONE real change that uses the skill, academic and adventure both; not a reskin, not only new questions.
+
+## The level map (half.js -> level -> loop -> the change -> transfer -> next)
+| half.js lesson | skill | level | the change he meets (forms.js LEVELS, levelAsk) | wrong gates are | starts on |
+|---|---|---|---|---|---|
+| g3-math/times1 | MATH.OPS.L04.04 | T1 times 0, 1, 2, 5, 10 (new learner) | **skip**: "Count by 5: 5, 10, 15, ... What comes next?" | one or two steps short or too far | Pine Pass (course 1) |
+| g3-math/times2 | MATH.OPS.L04.05 | T2 times 3, 4, 6 (growing) | **dbl**: "3 × 7 = 21. 6 × 7 = ?" (double the fact he knows; 3 = 2 groups and one more) | forgot to double, one group too many or short | Eagle Ridge (2) |
+| g3-math/times3 | MATH.OPS.L04.06 | T3 times 7, 8, 9 (growing) | **near**: "10 × 8 = 80. 9 × 8 = ?", "4 × 8 = 32. 8 × 8 = ?", "5 × 8 = 40. 7 × 8 = ?" (the lesson's way) | took away 1 not one 8, added 4 not doubled, one group off | Canyon Drop (3) |
+| g3-math/times4 | MATH.OPS.L04.01 | T4 every fact (fluent, older) | **more**: "6 × 7 = 42. 7 × 7 = ?" (one more group) | added 1, added the other number, no group or two groups added | Summit Sprint (5) |
+
+- Loop unchanged (steer, speed, jump; fly through the answer's portal; right = boost, wrong = skid and the way). The level gate comes
+  from the first race (weight 3 of 10 at warm-up, 4 after) beside fact, story, miss and make; each wrong gate's line names the slip.
+- Transfer: the plain fact comes back 3 gates later (as before), so the way he used turns into the fact he knows.
+- Next: 9 right opens the next course (as before); the start card names the level's mission in one line.
+- Tests: `node v2/tests/focus-run.js` now also asks every level's own gate over every fact: one right gate, the judge agrees, no lane
+  or size tell (20-47%), and the level gate is in the first race: 3 ok.
+
+## Part 2 (same seat, 2026-12-24): each level changes the RACE, not only the gate (run.js LPLAY)
+| level | the race change, driven by the skill | mission (start card, top-left line, end card) |
+|---|---|---|
+| T1 count by 2, 5, 10 | THE SUPPLY RUN: each right gate loads its answer of cones (equal groups) onto his craft; a live "Cones: 35 of 120" meter | Deliver 120 cones |
+| T2 double (3, 4, 6) | THE TWINS: Max and Eli race side by side at one pace; a right double gate slows BOTH twins ("Double! Both twins slow down.") | Pass both twins |
+| T3 7, 8, 9 | THE ROCKSLIDE: 1.7 times the rock fields on Canyon Drop; a right gate built from a fact he knows clears the next rock field (spray, rocks gone, no bump) | Hit 1 rock or fewer |
+| T4 every fact | SAM THE CHAMP: a faster rival (pace 1.09) who pushes hard when he is close behind; a third turbo tank (earned ability) | Beat Sam the Champ |
+
+Universal fixes (GAMES-2-REBUILD universal features, 2:46-2:47 PM), in this game's own code (the shared loop's pedals are flight-only):
+- **Turbo he saves and fires:** no automatic surge after a right answer (`noAutoBoost`); 2 first-try gates in a row save one (tank of 2,
+  3 at T4); T, Enter or number-pad + (or the Turbo pad) fires it; a fired turbo waits while a gate is near (loop's `turbo.safe`, 70 m), so
+  it never eats his reading time; Turbo twice = DOUBLE TURBO. Meter top right.
+- **Space = gas (held), B = brake**, J = jump (and a tap in the middle of the road), arrows still steer and ↑ ↓ still work; touch pads
+  Brake, Turbo, Gas. On a phone the pads sit in a row under the answer tiles (a tap on an answer never lands on Gas).
+- **Pause:** the ⏸ button in the top bar, P or Escape: everything stops (race, rivals, voice, the day's clock); Go on resumes from exactly
+  there (the feedback timer shifts too); "Skip this question" leaves it unattempted and it comes back 2 gates later.
+- **Rank by racing:** a rival far ahead no longer eases off for him (was a passive catch-up); a gate he never steered to or tapped is
+  no answer: no pay, no rank help, it comes back ("Steer or tap to choose."). The idle count is `__run.G.idle`.
+- Tests: `node v2/tests/focus-run.js`: the gates (every level's own gate over every fact, no lane or size tell) and, at 1366 and 390
+  calm, right pays with no surge, Space gas, B brake, T fires a saved turbo, P pauses with the craft not moving and resumes: 3 ok.
+
+## Part 3 (same seat, 2026-12-24): each level's race feels like its skill (feel.js, library art only)
+| Level | Skill | What is different on the road | Skill link |
+|---|---|---|---|
+| T1 | count by 2s, 5s, 10s | rows of 3 crystals (art/models/game-crystal.glb) in one lane between gates; the count pops up as he grabs them (5, 10, 15) | each row counts by 2, 5 or 10; goal 200 crystals (crystals + right gate answers) |
+| T2 | doubles | name tags over Max and Eli | a right double gate slows both twins (part 2) |
+| T3 | from 10, 5 or 4 rows | real rocks (loop model game-rock-2, not road posts), steeper hills; each rock field falls onto the road ahead ("Rockslide ahead!") | a right near-fact gate clears the next field (part 2) |
+| T4 | one more group | a gold "Sam the Champ" tag; racing close behind Sam for 1.6 s fills one turbo (once in 10 s) | a right "one more group" gate gives one more turbo |
+Mission bar moved to 100 px at 1366 (it sat over the top-left message). Unchanged: Space gas, B brake, saved turbo (T), exact Pause, no credit for an untouched gate.
+Checks: `node v2/tests/focus-run.js` 3 ok; bot (emulated Chromium, not hardware) T1 1366: 66 crystals, 9-12 grabbed without aiming, meter counts; T3 1366: 22-24 fields fell in 35-40 s, 1-2 cleared, no errors; T4 390: Sam tag seen. Not yet: a person, sound on real play, Chromebook FPS with the crystals and falling rocks.
+
+### Independent play (fresh Claude reviewer, not the builder; emulated headless Chromium, not a person or hardware), 2026-12-24
+Feel: T2 4, T1 3, T3 3, T4 3. Pause, turbo (saved after 2 right, fired by T), Space gas, wrong reveal and comeback worked; no page errors.
+Its findings, fixed in the same pass:
+- T3: no rockslide seen (a right "near" gate cleared rocks only 25-170 m ahead). Now it clears the next rock field ahead, however far; bot run at 390: 2 cleared in 45 s.
+- T3/T1: the level's own gate was rare (about 30%). Now it is weighted one above plain facts (about half the gates), so the mission always ties to the skill.
+- T4: Sam was hard to see. The mission bar now reads "Sam the Champ: N m ahead" / "You lead Sam by N m!" every second.
+- Phone: the mission bar touched the answers (raised to 166 px), and "Turbo saved!" ran off the screen (it now wraps).
+- Test: the wrong-gate step now keeps its lane through curves and always presses a key (the idle rule rightly refuses an untouched gate).
+- Words: "That is 11 steps. Too many." and "One 4 short" rewritten plainly ("You counted 8 times. Stop at 7: 35." / "Double 12 is 12 + 12 = 24.").
+Still open from it: T1, T3 and T4 still feel close to each other; the idle line was not seen by the reviewer.
+
+## Waiting on
+- A person plays the 3 representative levels (T1, T2/T3, T4) before it counts (Meir); a fresh review by another seat; HOS LOOK.
+- Not done here: section 2 adventure for each level (a new obstacle or rival move per level). The courses already change per level.
+
+---
+
 # HANDOFF: The Downhill Run, GAME LOOP FIRST, seat G-CART (session_015qUdtmpGrUMuMvnC96qe7r), 2026-12-23
 
 Took over 02:00 UTC (quiet since 12-22 17:09, two-hour rule); lock `claude/claim-g-cart-2`, work branch `claude/vigilant-newton-uzx0a5` (merged into v2-all).
@@ -149,3 +217,11 @@ Claim: lock branch `claude/claim-game-C-FOCUS`. Work lands on `claude/v2-all` (a
 
 ## How to check
 `V2_OUT=/tmp/site node v2/build.js`, serve it, open `/games/focus-cart/index.html?lv=T3&fresh=1` (`&skip=1` skips the story, `&ms=60000` a 1-minute session).
+
+## Part 4: REV-G-CART MUSTs fixed (2026-12-24, session_01RanvkmNQFv2F4bBDimMPvS, the builder)
+REV-G-CART (03, on `322053c6b`) found three MUSTs. Fixed in `run.js` only:
+1. **T2 false "done" at 4th.** The mission was latched the moment he once passed both twins. Now it is judged at the finish (`twinsAhead() === 0`), the HUD says "Both twins behind you. Stay ahead to the finish!" / "One twin still ahead." and unlatches with "A twin passed you. Catch him!". Mission words: "Finish ahead of both twins." Probe: twins behind for 2.5 s (latched), then ahead to the finish: end card "Mission not yet ... You finished 4th!".
+2. **T3 "hit 1 rock or fewer" could not be won** while steering to right answers. The mission is now the skill's own: every right answer clears the next rockslide (not only the level gate); "Clear 5 rockslides" (HUD "Rockslides cleared: N of 5"). Bot 1366 and 390: 11 right, cleared 11, mission done; rock hits still 6-8 but no longer decide the mission.
+3. **T3 bank.** The level's own gate (near: 10, 5 or 4 rows) now opens the race and comes at least every third gate (not on comeback or review facts); review facts at most 2 a race and none in the first 3 gates (15%). Bot: T3 near gates 5-6 of 12, review 0 and 2; every non-review fact has a 7, 8 or 9 (bank check: 33 own facts all 7/8/9).
+Checks: `v2/tests/focus-run.js` 3 ok, 0 fails; bot T2/T3 at 1366 and 390, 0 page errors. Emulated Chromium only.
+**Next:** a fresh reviewer who is not session_01RanvkmNQ re-plays T2 and T3 (and spot-checks T1/T4, which share the level-gate change) at 1366 and 390.

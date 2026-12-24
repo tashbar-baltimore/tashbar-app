@@ -80,7 +80,7 @@
       c.show = '<div class="rdpage rdq">' + (q ? q[1] : t) + '</div>' + (q ? '<p class="rdask">' + q[2] + '</p>' : ''); };
     var setPic = function (src, alt) { if (!src) return; curPic = src; if (PV.L && PV.L.scene) { PV.L.scene.pic = src; if (alt) PV.L.scene.alt = alt; } var im = document.querySelector('#pvsc .pv-scene-bg'); if (im && im.getAttribute('src') !== src) { im.src = src; if (alt) im.alt = alt; } };
     var pageHtml = function (P, tap) {
-      return '<div class="rdpage' + (P.ss.length >= 7 ? ' rdlong' : '') + '" role="group" aria-label="The story">' + P.ss.map(function (s, i) { var on = P.page >= 0 && marks[P.page] && marks[P.page][i];
+      return '<div class="rdpage' + (P.ss.length >= 7 ? ' rdlong' : '') + '" role="group" aria-label="The story">' + P.ss.map(function (s, i) { var on = !onCheck && P.page >= 0 && marks[P.page] && marks[P.page][i];   /* LOOK-RDFIX7 12-23: no stars in the check (a starred line there was the answer: r3-2 'It is a gift for Zeidy!', r3-5 'Eli says, Wait.') */
         return (tap ? '<button class="rds' + (on ? ' proved' : '') + '" data-rs="' + i + '">' : '<span class="rds' + (on ? ' proved' : '') + '">') + s + (tap ? '</button>' : '</span>'); }).join(' ') + '</div>';
     };
     /* the proof item, made fresh at ask time (functions do not survive a copy) */
@@ -104,7 +104,7 @@
     var wordOf = function (it) {
       if (!it || it.kind !== 'pick' || it.proof === false || WORDQ.test(strip(it.say))) return null;
       var T = strip(it.show); if (!T || /^(Fix it|The note says):/.test(T)) return null;
-      var key = norm(it.opts[it.right]).split(' ').filter(function (w) { return w && !STOPW.test(w); }), toks = T.split(/\s+/);
+      var key = norm(it.opts[it.right]).split(' ').filter(function (w) { return w && !STOPW.test(w); }), toks = strip(String(it.show).replace(/<br\s*\/?>/gi, ' \u00b6 ')).split(/\s+/);   /* RR-FIT 2026-12-24: a card's lines stay lines (\u00b6 = a line break; r4-7 read "KaganCalled: ... ZhetelDied:") */
       if (!key.length || key.length > 3) return null;
       var has = function (w) { return toks.some(function (t) { return norm(t) === w; }); };
       if (!key.every(has)) return null;
@@ -116,13 +116,13 @@
       return { kind: 'proof', act: true, drawn: 1, say: src.say, n: strip(src.opts[src.right]), ansText: strip(src.opts[src.right]), why: why, short: strip(src.say) + ' / tap', pay: src.pay,
         draw: function (sc, head, finish, quiet) {
           if (freshQ(src)) toCheck(); else goPage(pageOf(src));   /* RD3-FIX: a word tap on the new story shows its picture too */
-          PV.show(sc, head + STAGE.say(src.say) + '<p class="rdtap">👆 Tap the answer in the story.</p><div class="rdpage">' + W.toks.map(function (t, i) { return '<button class="rds rdw" data-rw="' + i + '">' + t + '</button>'; }).join(' ') + '</div>');
+          PV.show(sc, head + STAGE.say(src.say) + '<p class="rdtap">👆 Tap the answer in the story.</p><div class="rdpage">' + W.toks.map(function (t, i) { return t === '\u00b6' ? '<br>' : '<button class="rds rdw" data-rw="' + i + '">' + t + '</button>'; }).join(' ') + '</div>');
           PV.$$('[data-rw]').forEach(function (b) { b.onclick = function () { var pg = b.closest('.rdpage'); if (pg.classList.contains('done')) return; pg.classList.add('done');
             var ok = W.key.indexOf(norm(W.toks[+b.dataset.rw])) >= 0; b.classList.add('pick');
             if (!ok && !quiet) PV.$$('[data-rw]').forEach(function (x) { if (W.key.indexOf(norm(W.toks[+x.dataset.rw])) >= 0) x.classList.add('show'); });
             finish(ok, W.toks[+b.dataset.rw], b, why); }; });
         },
-        auto: function (wrong) { var j = -1; W.toks.forEach(function (t, i) { var v = norm(t); if (j < 0 && v && (wrong ? W.key.indexOf(v) < 0 && !STOPW.test(v) : W.key.indexOf(v) >= 0)) j = i; }); var b = document.querySelector('[data-rw="' + j + '"]'); if (b) b.click(); } };
+        auto: function (wrong) { var j = -1; W.toks.forEach(function (t, i) { var v = t === '\u00b6' ? '' : norm(t); if (j < 0 && v && (wrong ? W.key.indexOf(v) < 0 && !STOPW.test(v) : W.key.indexOf(v) >= 0)) j = i; }); var b = document.querySelector('[data-rw="' + j + '"]'); if (b) b.click(); } };
     };
     var make = function (it) { var P = proofOf(it, story); if (P) return proofItem(it, P); var W = wordOf(it); if (W) return wordItem(it, W); var c = copy(it); if (freshQ(it)) c.keepDraw = toCheck; else { var pg = pageOf(it); if (pg >= 0) c.keepDraw = function () { goPage(pg); }; }
       if (C.board !== false) compact(c); return c; };   /* RD-NEWCHECK: a plain choice on the new story shows its picture */
@@ -178,7 +178,8 @@
     var checkSet = function () { if (!sets || set % 2 === 0) sets = mkSets(); var s = sets[set % 2]; set++; return s.map(function (it) { var c = make(it); delete c.hint; return c; }); };
     var stars = 1;
     S.push({ id: 'check', sec: 'check', label: 'Check', run: function (sc) {
-      if (C.checkStory) { curPage = -1; onCheck = true; setPic(C.checkStory.pic, C.checkStory.alt); }
+      onCheck = true;   /* every check: no proof stars on the page and no proof notes on the picture (they would show the answer) */
+      if (C.checkStory) { curPage = -1; setPic(C.checkStory.pic, C.checkStory.alt); }
       PV.show(sc, STAGE.say('Now the <em>check</em>. No hints.') + (C.checkStory ? '<p style="font-size:22px">A new story: <b>' + C.checkStory.title + '</b>.</p>' : '') + '<p style="font-size:22px">6 questions. Get 5 right to pass.</p>');
       PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); }); } });
     S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {

@@ -28,7 +28,7 @@ SENT: {
  than: 'Dovid is taller ___ Eli.', then: 'First we daven, ___ we eat.', quite: 'The test was ___ easy.'
 },
 CLUE: { loosen: 'to make less tight', then: 'next, after that', than: 'a word to compare two things', quite: 'very or really', losing: 'not winning', quieter: 'with less noise' },
-RHY: [ ['choose', ['lose', 'shoes'], ['loose', 'chase']], ['moose', ['loose', 'juice'], ['lose', 'mouse']], ['bite', ['quite', 'kite'], ['quiet', 'bit']] ],
+RHY: [ ['choose', ['lose', 'shoes'], ['loose', 'chase']], ['moose', ['loose', 'juice'], ['lose', 'mouse']], ['white', ['quite', 'kite'], ['quiet', 'wit']] ],
 warm: [ ['effect', 'The medicine had a good effect.'], ['accept', 'Please accept this gift.'] ],
 review: [ ['memory', 'I have a good memory of that trip.'], ['popular', 'Soccer is a popular game.'] ],
 heart: [ ['separate', 'Keep the meat and milk dishes separate.'], ['definitely', 'I will definitely come.'] ],

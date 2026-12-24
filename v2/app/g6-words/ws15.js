@@ -5,7 +5,7 @@
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a press, and three blank plaques on the wall',
  places: [ { x: 55, y: 5, w: 16, h: 12, top: true }, { x: 73, y: 5, w: 16, h: 12, top: true }, { x: 90, y: 5, w: 16, h: 12, top: true } ],
- at: { x: 48, y: 85, w: 36 },
+ at: { x: 50, y: 85, w: 92 },
  grows: { pieces: ['/pics/ws6-cut-type.webp'], size: 6, n: 12, path: [[30,60],[70,60],0] } },
 cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
 shufPicks: true,
@@ -27,7 +27,7 @@ SENT: {
  noticeable: 'The stain on his shirt was very ___.', manageable: 'The homework was long but ___.', changeable: 'The weather is ___: sun, then rain, then sun.', replaceable: 'A lost pencil is easy to replace. It is ___.'
 },
 CLUE: { useless: 'no good for anything', safety: 'being kept safe from harm', noticeable: 'easy to see', changeable: 'it changes a lot', basement: 'the room under a house', careful: 'paying close attention so nothing goes wrong' },
-RHY: [ ['taking', ['making', 'baking'], ['take', 'writing']], ['biting', ['writing', 'lighting'], ['bite', 'closing']], ['hoping', ['coping', 'roping'], ['hope', 'closing']] ],
+RHY: [ ['taking', ['making', 'baking'], ['take', 'writing']], ['riding', ['hiding', 'sliding'], ['ride', 'closing']], ['hoping', ['coping', 'roping'], ['hope', 'closing']] ],
 warm: [ ['agreement', 'The boys came to an agreement.'], ['ability', 'He has the ability to swim far.'] ],
 review: [ ['creative', 'He made a creative card for Bubby.'], ['imaginative', 'He told an imaginative story.'] ],
 heart: [ ['necessary', 'A coat is necessary in the snow.'], ['library', 'We borrow books from the library.'] ],

@@ -1,0 +1,15 @@
+{
+ "gates": 20,
+ "right": 17,
+ "wrong": 3,
+ "turboEarned": 2,
+ "turboFired": 2,
+ "pauses": 1,
+ "runs": 1,
+ "ends": 0,
+ "decisionsPerMin": 4,
+ "medianThinkS": 8.1,
+ "errs": [],
+ "size": "1366x768",
+ "mode": "keys"
+}

@@ -18,7 +18,7 @@ module.exports = async function (browser) {
   const out = { fails: [], oks: [] }, w = load(), B = w.CARTBANK, FM = w.CARTFORMS;
   /* 1. the gate kinds */
   const bad = [], st = {};
-  for (const l of B.levels) for (const kind of ['fact', 'story', 'miss', 'make']) for (let i = 0; i < l.count; i++) for (let s = 0; s < 12; s++) {
+  for (const l of B.levels) for (const kind of ['fact', 'story', 'miss', 'make'].concat(FM.LEVELS[l.id] ? [FM.LEVELS[l.id].kind] : [])) for (let i = 0; i < l.count; i++) for (let s = 0; s < 12; s++) {
     const q = FM.ask(l.id, i, kind, 2, 2), k = q.kind, it = B.item(l.id, i);
     const r = q.items.filter((x) => x.right), rc = q.items.filter((x) => FM.check(l.id, i, q, x.v));
     if (r.length !== 1 || rc.length !== 1 || r[0] !== rc[0]) bad.push(`${l.id} ${k} "${q.card}": ${r.length} right, judge ${rc.length}`);
@@ -33,7 +33,8 @@ module.exports = async function (browser) {
   for (const k in st) { const s = st[k]; ['lane', 'rank'].forEach((t) => s[t].forEach((c, j) => { const f = c / s.n; if (f < 0.2 || f > 0.47) bad.push(`${k}: the right gate is ${t} ${j} in ${Math.round(f * 100)}% of ${s.n} deals`); })); }
   const k0 = FM.kinds(0, 0), k9 = FM.kinds(3, 3);
   if (k0.miss || k0.make || !k9.miss || !k9.make) bad.push('the kinds do not open in order (first race: ' + Object.keys(k0) + '; later: ' + Object.keys(k9) + ')');
-  if (bad.length) out.fails.push('Downhill Run gates: ' + bad.slice(0, 6).join(' | ')); else out.oks.push('Downhill Run gates: 4 kinds over every fact, one right gate each (the judge agrees), no lane or size tell (20-47% each), short stories, kinds open in order');
+  for (const l of B.levels) { const L = FM.LEVELS[l.id]; if (!L) { bad.push(l.id + ': no level gate (YEAR-LONG LEVELS)'); continue; } if (!(st[L.kind] && st[L.kind].n)) bad.push(l.id + ': its level gate ' + L.kind + ' never asked'); if (!FM.kinds(0, 0, l.id)[L.kind]) bad.push(l.id + ': its level gate is not in the first race'); }
+  if (bad.length) out.fails.push('Downhill Run gates: ' + bad.slice(0, 6).join(' | ')); else out.oks.push('Downhill Run gates: 4 kinds plus each level\'s own gate over every fact, one right gate each (the judge agrees), no lane or size tell (20-47% each), short stories, kinds open in order');
   if (!browser) return out;
   /* 2. the page, as a boy */
   const site = fs.mkdtempSync(path.join(os.tmpdir(), 'fr-'));
@@ -69,19 +70,35 @@ module.exports = async function (browser) {
         const c0 = await pg.evaluate(() => window.STAGE.cents);
         await pg.waitForFunction((i) => window.__run.G.log.length > i, g1.i, { timeout: 30000 });
         const r1 = await pg.evaluate(() => ({ log: window.__run.G.log.slice(-1)[0], cents: window.STAGE.cents, boost: window.__run.R.P.boost, card: document.getElementById('card').className }));
-        if (!r1.log.ok || r1.cents <= c0 || r1.boost < 0.5 || r1.card !== 'ok') out.fails.push(`Downhill Run ${tag}: a tap on the right answer: ${JSON.stringify(r1)}`);
+        if (!r1.log.ok || r1.cents <= c0 || r1.boost > 0.5 || r1.card !== 'ok')   /* G-CART part 2 (Meir 2:46 PM): a right answer no longer surges him forward; turbo is saved and fired by him */ out.fails.push(`Downhill Run ${tag}: a tap on the right answer: ${JSON.stringify(r1)}`);
         await pg.waitForFunction(() => { const g = window.__run.R.G.list.find((x) => x.q && !x.done); return g && g.i === 1; }, null, { timeout: 30000 });
         const g2 = await pg.evaluate(() => { const g = window.__run.R.G.list.find((x) => x.q && !x.done); return { rk: g.q.items.findIndex((x) => x.right), fi: window.__run.G.cur[1].fi }; });
+        /* the skid starts at the miss and runs down in about a second, but the log line can come seconds later (COORD 2026-12-24: read 4-8 s after on
+           both the board and the candidate): note the biggest skid on every frame from here, and judge that */
+        await pg.evaluate(() => { window.__skidMax = 0; const f = () => { const k = window.__run.R.P.skid; if (k > window.__skidMax) window.__skidMax = k; requestAnimationFrame(f); }; f(); });
         const wk = (g2.rk + 1) % 3, want = [-3.7, 0, 3.7][wk];
         for (let t = 0; t < 40; t++) { const o = await pg.evaluate(() => window.__run.R.P.off), d = want - o; if (Math.abs(d) < 0.5) break; const key = d < 0 ? 'ArrowLeft' : 'ArrowRight'; await pg.keyboard.down(key); await pg.waitForTimeout(Math.min(250, Math.abs(d) * 70)); await pg.keyboard.up(key); }
+        await pg.keyboard.press(want < 0 ? 'ArrowLeft' : 'ArrowRight');   /* he chooses even when he is already in that lane: a gate he never steered or tapped for does not count (idle rule) */
+        for (let t = 0; t < 120; t++) { const o = await pg.evaluate(() => [window.__run.R.P.off, window.__run.G.log.length]); if (o[1] > 1) break; const d = want - o[0]; if (Math.abs(d) > 0.6) { const key = d < 0 ? 'ArrowLeft' : 'ArrowRight'; await pg.keyboard.down(key); await pg.waitForTimeout(Math.min(200, Math.abs(d) * 60)); await pg.keyboard.up(key); } else await pg.waitForTimeout(150); }   /* he holds his lane through the curves until the gate */
         await pg.waitForFunction(() => window.__run.G.log.length > 1, null, { timeout: 30000 });
-        const r2 = await pg.evaluate(() => ({ log: window.__run.G.log[1], card: document.getElementById('card').className, text: document.getElementById('card').textContent, rightLane: !!document.querySelector('#lanes span.right'), skid: window.__run.R.P.skid, back: window.__run.G.back.slice() }));
+        const r2 = await pg.evaluate(() => ({ log: window.__run.G.log[1], card: document.getElementById('card').className, text: document.getElementById('card').textContent, rightLane: !!document.querySelector('#lanes span.right'), skid: window.__skidMax, back: window.__run.G.back.slice() }));
         if (r2.log.ok || r2.card !== 'why' || !/=/.test(r2.text) || !r2.rightLane || !(r2.skid > 0) || !r2.back.some((b) => b.fi === g2.fi && b.at === 4)) out.fails.push(`Downhill Run ${tag}: a wrong gate: ${JSON.stringify(r2)}`);
         await pg.keyboard.up('ArrowUp');
+        /* G-CART part 2: Space = gas, B = brake, T fires a saved turbo, P pauses exactly where he is */
+        await pg.keyboard.down('Space'); const gas = await pg.evaluate(() => window.__run.R.ctx.held.up); await pg.keyboard.up('Space');
+        await pg.keyboard.down('KeyB'); const brk = await pg.evaluate(() => window.__run.R.ctx.held.dn); await pg.keyboard.up('KeyB');
+        const air0 = await pg.evaluate(() => window.__run.R.P.air);
+        await pg.evaluate(() => { window.__run.R.P.bank = 1; }); await pg.keyboard.press('KeyT');
+        const tb = await pg.evaluate(() => ({ bank: window.__run.R.P.bank, turbo: window.__run.R.P.turbo, air: window.__run.R.P.air }));
+        await pg.keyboard.press('KeyP'); const s1 = await pg.evaluate(() => window.__run.R.P.s); await pg.waitForTimeout(700);
+        const ps = await pg.evaluate(() => ({ s: window.__run.R.P.s, on: document.getElementById('paused').className, paused: window.__run.R.paused }));
+        await pg.keyboard.press('KeyP'); await pg.waitForTimeout(500); const s2 = await pg.evaluate(() => ({ s: window.__run.R.P.s, paused: window.__run.R.paused }));
+        if (gas !== 1 || brk !== 1 || tb.bank !== 0 || !(tb.turbo > 0) || ps.s !== s1 || ps.on !== 'on' || !ps.paused || s2.paused || !(s2.s > s1) || (tb.air && !air0))
+          out.fails.push(`Downhill Run ${tag}: pedals, turbo, pause: ${JSON.stringify({ gas, brk, tb, s1, ps, s2 })}`);
         const q = await pg.evaluate(() => ({ q: !!window.__run.R.Q, fps: window.__run.R.M ? Math.round(window.__run.R.M.fps) : null }));
         if (!q.q) out.fails.push(`Downhill Run ${tag}: no adaptive quality`);
         if (errs.length) out.fails.push(`Downhill Run ${tag}: page errors ${errs.slice(0, 3).join(' | ')}`);
-        else out.oks.push(`Downhill Run ${tag}: keys steer, a tap flies to its answer, right pays and boosts, wrong skids and shows the way, the fact comes back, answers clear of the top bar`);
+        else out.oks.push(`Downhill Run ${tag}: keys steer, a tap flies to its answer, right pays (no surge), Space gas, B brake, T fires a saved turbo, P pauses exactly, wrong skids and shows the way, the fact comes back, answers clear of the top bar`);
       } catch (e) { out.fails.push(`Downhill Run ${tag}: ${String(e).slice(0, 200)}`); }
       await ctx.close();
     }
