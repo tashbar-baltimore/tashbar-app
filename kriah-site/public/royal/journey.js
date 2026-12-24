@@ -526,7 +526,7 @@ const DOOR = {'kk-fortress':[.5, .86], 'kk-bridge':[.22, .9], 'kk-gate':[.5, .8]
 function runPlace(s){ const w = $('.rj-walker', scene), img = $('.rj-bg img.on'); if(!w || !img) return; const [dx, dy] = DOOR[land().pic] || [.5, .85];
   const b = img.getBoundingClientRect(), sc = scene.getBoundingClientRect(), k = Math.max(b.width / 1100, b.height / 619), W = 1100 * k, H = 619 * k;
   const doorX = b.left + (b.width - W) * dx + dx * W - sc.left, doorY = Math.min(sc.height - 4, b.top + (b.height - H) * .5 + dy * H - sc.top), ww = w.offsetWidth || 60;
-  const x0 = Math.min(sc.width * .05, doorX - ww * 3), x1 = doorX - ww * 1.15, f = Math.min(1, s.n / Math.max(1, s.goal));
+  const x0 = Math.max(6, Math.min(sc.width * .05, doorX - ww * 3)), x1 = doorX - ww * 1.15, f = Math.min(1, s.n / Math.max(1, s.goal));
   w.style.left = (x0 + (x1 - x0) * f).toFixed(0) + 'px'; w.style.top = doorY.toFixed(0) + 'px'; w.style.setProperty('--z', (1 - .22 * f).toFixed(2)); }   // a little smaller as he nears the door
 function run(s, c){ if(s.done || !c.passed) return step(); const r = R();
   if(!s.q){ Object.assign(s, runPlan(c, r), {n:0, k:0, tries:0, right:0, act:0, miss:{}}); save(); if(!s.goal){ s.done = 1; save(); return step(); } }
