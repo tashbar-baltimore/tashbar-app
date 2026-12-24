@@ -120,7 +120,7 @@ export async function createYard(canvas) {
   const gateG = new THREE.Group(); gateG.position.set(0, 0, -9); scene.add(gateG);
   const stoneM = mat('dressed-stone', 1, 1), stoneTop = new THREE.MeshStandardMaterial({ map: tex('goldstone', 1), color: 0xffe9a8, roughness: 0.6, metalness: 0.15, emissive: 0x332200 });
   /* GAME-E5-4: the footing is a row of the same dressed stones the gate is built of (was one long sandstone slab) */
-  for (let i = 0; i < 6; i++) { const f = box(1.48, 0.4, 2.6, stoneM); f.position.set(-3.75 + i * 1.5, 0.2, 0); gateG.add(f); }
+  const foot = []; for (let i = 0; i < 6; i++) { const f = box(1.48, 0.4, 2.6, stoneM); f.position.set(-3.75 + i * 1.5, 0.2, 0); gateG.add(f); foot.push(f); }
   const COURSES = 9, SW = 1.5, SH = 0.62;
   let slots = [];   /* 20 stones: 9 courses x 2 piers, then the 2 lintel halves; in the Gate Raising the piers stand and 9 arch stones go up (archMode) */
   for (let c = 0; c < COURSES; c++) for (const side of [-1, 1]) slots.push({ x: side * 2.6 + (c % 2 ? 0.05 : -0.05) * side, y: 0.4 + SH / 2 + c * SH, w: SW, h: SH, d: 1.6 });
@@ -131,6 +131,34 @@ export async function createYard(canvas) {
   { const top = 0.4 + COURSES * SH, R = 2.6, N = 9, order = [0, 8, 1, 7, 2, 6, 3, 5, 4];
     order.forEach(k => { const a = Math.PI - (k + 0.5) * Math.PI / N, key = k === 4;
       ARCH.push({ x: Math.cos(a) * R, y: top + Math.sin(a) * R, w: key ? 1.05 : 0.88, h: key ? 0.95 : 0.72, d: 1.6, r: a - Math.PI / 2 }); }); }
+  /* THREE MISSIONS (Meir 00:44: "three different missions ... a recognizable structure that grows"): each level builds one real thing from his loads, at the site under the crane.
+     wall: count and bring blocks (Level K): a stone wall, 5 courses of 4, laid like bricks, then a gold top.
+     tower: tens and ones (A, B, E): a tower 2 stones wide, 9 courses and 2 top stones, then its tiled roof goes on.
+     bridge: add, take away, trade (the rest): two low ends, a 9-stone arch over the water, then the road on top. 20 stones each, like the gate. */
+  const WALLS = [], TOWER = [], BRIDGE = [];
+  for (let c = 0; c < 5; c++) for (let j = 0; j < 4; j++) WALLS.push({ x: -2.4 + j * 1.6 + (c % 2 ? 0.8 : 0) - (c % 2 && j === 3 ? 6.4 : 0), y: 0.4 + 0.36 + c * 0.72, w: 1.55, h: 0.7, d: 1.4 });
+  for (let c = 0; c < 9; c++) for (const side of [-1, 1]) TOWER.push({ x: side * 0.78 + (c % 2 ? 0.08 : -0.08), y: 0.4 + SH / 2 + c * SH, w: 1.5, h: SH, d: 1.6 });
+  TOWER.push({ x: -0.78, y: 0.4 + 9 * SH + 0.3, w: 1.6, h: 0.6, d: 1.8 }, { x: 0.78, y: 0.4 + 9 * SH + 0.3, w: 1.6, h: 0.6, d: 1.8 });
+  { for (let c = 0; c < 2; c++) for (const side of [-1, 1]) BRIDGE.push({ x: side * 3.3, y: 0.1 + 0.8 + c * 1.6, w: 1.5, h: 1.58, d: 1.8 });   /* two tall ends; the road rests on them */
+    const cy = 0.75, R = 2.55, N = 9; [0, 8, 1, 7, 2, 6, 3, 5, 4].forEach(k => { const a = Math.PI - (k + 0.5) * Math.PI / N; BRIDGE.push({ x: Math.cos(a) * R, y: cy + Math.sin(a) * R * 0.85, w: 0.95, h: 0.7, d: 1.8, r: a - Math.PI / 2 }); });
+    const dy = 3.3 + 0.2; [-3, 3, -2, 2, -1, 1, 0].forEach(k => BRIDGE.push({ x: k * 1.12, y: dy, w: 1.1, h: 0.4, d: 2 })); }
+  const BRIDGE2 = [];   /* the Quarry's big bridge (Meir: "a larger structure"): three piers, two arches of 5, a road of 4 long stones */
+  { for (let c = 0; c < 2; c++) for (const x of [-4.6, 4.6, 0]) BRIDGE2.push({ x, y: 0.1 + 0.8 + c * 1.6, w: 1.4, h: 1.58, d: 1.8 });
+    for (const [k, side] of [[0, -1], [0, 1], [4, -1], [4, 1], [1, -1], [1, 1], [3, -1], [3, 1], [2, -1], [2, 1]]) { const a = Math.PI - (k + 0.5) * Math.PI / 5, R = 1.55;   /* each arch springs between its two piers (inner faces 0.7 and 3.9 out) and its top meets the road */
+      BRIDGE2.push({ x: side * 2.3 + Math.cos(a) * R, y: 1.4 + Math.sin(a) * R, w: 0.86, h: 0.58, d: 1.8, r: a - Math.PI / 2 }); }
+    [-1, 1, -3, 3].forEach(k => BRIDGE2.push({ x: k * 1.35 * (Math.abs(k) === 3 ? 1.02 : 1), y: 3.5, w: 2.6, h: 0.4, d: 2 })); }
+  const roofM = mat('rooftile', 2, 1), water = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 4.4), new THREE.MeshStandardMaterial({ map: tex('water', 2, 2), color: 0xa8c8c8, roughness: 0.3, metalness: 0.05 }));
+  water.rotation.x = -Math.PI / 2; water.position.set(0, 0.06, 0); water.visible = false; gateG.add(water);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(2.4, 2.2, 4), roofM); roof.rotation.y = Math.PI / 4; roof.position.set(0, 0.4 + 9 * SH + 0.6 + 1.1, 0); roof.visible = false; roof.castShadow = true; gateG.add(roof);
+  let MISSION = null, crown = null, crownK = 0, crosser = null, crossK = 0, crossW = 4.8;
+  function mission(kind) { MISSION = kind || null; slots = kind === 'tower' ? TOWER : kind === 'bridge' ? BRIDGE : kind === 'bridge2' ? BRIDGE2 : kind === 'wall' ? WALLS : LINTEL; gateTo(0);
+    const wet = kind === 'bridge' || kind === 'bridge2'; foot.forEach(f => { f.visible = !wet; }); water.visible = wet; water.scale.x = kind === 'bridge2' ? 2 : 1; roof.visible = false; crown = null; if (crosser) { gateG.remove(crosser); crosser = null; } }
+  function finish() {   /* the last stone is in: the roof drops on the tower; a gold top on the wall; the road on the bridge shines */
+    if (!MISSION || laid.length < slots.length) return false; crownK = 0;
+    if (MISSION === 'tower') { roof.visible = true; roof.scale.setScalar(0.01); crown = roof; }
+    if ((MISSION === 'bridge' || MISSION === 'bridge2') && !crosser) { crossW = MISSION === 'bridge2' ? 6 : 4.8; crosser = paint('game-e5-mule', 1.7, 997 / 921); crosser.position.set(-crossW, 3.7, 0.1); gateG.add(crosser); crossK = 0; }   /* the first one over his bridge: the yard mule walks across the road he built */
+    else laid.slice(MISSION === 'wall' ? -4 : MISSION === 'bridge2' ? -4 : -7).forEach(l => l.m.traverse(o => { if (o.isMesh && o.material === stoneM) o.material = capM; }));
+    const v = new THREE.Vector3(); gateG.getWorldPosition(v); sparkle(v.x, 6, v.z + 1); sparkle(v.x - 2, 4, v.z + 1); sparkle(v.x + 2, 4, v.z + 1); return true; }
   const laid = []; let ARCHON = false;
   /* M3: the finished gate, painted (GAME-E5-4 line 5): when the keystone goes in, the painted gate stands where his stones were, and the family walks through it */
   const archPic = paint('game-e5-gate-arch', 9.6, 1536 / 1024); archPic.position.set(0, 0.3, 0.9); archPic.visible = false; gateG.add(archPic);
@@ -401,8 +429,54 @@ export async function createYard(canvas) {
     if (combo % 4 === 0) tr = { n: 'Big lift!', spin: 2, swing: 1, bounce: 1 };
     else { let k; do { k = Math.floor(Math.random() * TRICKS.length); } while (k === lastTrick); lastTrick = k; tr = TRICKS[k]; }
     if (lift) lift.trick = tr; nextBounce = tr.bounce ? 1 : 0; onTrick(tr.n, combo % 4 === 0); }
-  function liftTo(wi, onDone, onLifted) {   /* onLifted: the load is off the wagon (the next order may roll in while the crane swings) */
-    if (lift) { const p = lift; lift = null; if (p.ld) sling.remove(p.ld); if (p.onLifted) p.onLifted(); if (p.onDone) p.onDone(); }   /* a quick boy: the last stone is laid at once */
+  /* MEIR 2026-12-24 00:44 ("the crane ... fails to physically catch its load and then magically turns it into an unrelated block"): the hook
+     comes down over the middle of HIS load, four sling ropes take it, and the SAME pieces (his tens and ones, labels and all) are set into the
+     wall; nothing is swapped for a stone. */
+  let carried = null; const ropeG = new THREE.Group(); hook.add(ropeG); const bb = new THREE.Box3(), bv = new THREE.Vector3(), bc = new THREE.Vector3();
+  function ropes(on, ld) { while (ropeG.children.length) ropeG.remove(ropeG.children[0]); if (!on) return;
+    bb.setFromObject(ld); const inv = new THREE.Matrix4().copy(hook.matrixWorld).invert(), c = [];
+    [[bb.min.x, bb.min.z], [bb.min.x, bb.max.z], [bb.max.x, bb.min.z], [bb.max.x, bb.max.z]].forEach(([x, z]) => c.push(new THREE.Vector3(x, bb.max.y, z).applyMatrix4(inv)));
+    c.forEach(v => { const len = v.length(), r = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, len, 5), ropeM); r.position.copy(v).multiplyScalar(0.5); r.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.clone().normalize()); ropeG.add(r); }); }
+  function grip(ld) { ld.position.set(0, 0, 0); ld.updateMatrixWorld(true); hook.updateMatrixWorld(true);   /* centre his load under the hook, its top a little below it */
+    bb.setFromObject(ld); bb.getCenter(bc); const inv = new THREE.Matrix4().copy(sling.matrixWorld).invert(), top = new THREE.Vector3(bc.x, bb.max.y, bc.z).applyMatrix4(inv);
+    ld.position.set(-top.x, -top.y - 0.7, -top.z); ld.updateMatrixWorld(true); ropes(true, ld); }
+  function setLoadInWall(i, gold) {   /* the wall slot gets a stone bed (so the wall reads as a wall) and HIS load set into its face */
+    const s = slots[i]; if (!s || !carried) return null; const ld = carried; carried = null;
+    const holder = new THREE.Group(); holder.position.set(s.x, s.y, 0); if (s.r) holder.rotation.z = s.r; gateG.add(holder); holder.updateMatrixWorld(true);
+    const bed = box(s.w, s.h, s.d * 0.7, gold ? capM : stoneM); bed.position.z = -s.d * 0.15; holder.add(bed);
+    holder.attach(ld); const q0 = ld.quaternion.clone(); ld.quaternion.identity(); ld.updateMatrixWorld(true);
+    bb.setFromObject(ld); { const sz = new THREE.Vector3(); bb.getSize(sz); if (sz.y > sz.x * 1.05) ld.rotation.z = -Math.PI / 2; }   /* standing beams lie down along the wall, like courses of stone */
+    const q1 = ld.quaternion.clone(); ld.updateMatrixWorld(true); bb.setFromObject(ld); const inv = new THREE.Matrix4().copy(holder.matrixWorld).invert(); bb.applyMatrix4(inv); bb.getSize(bv); bb.getCenter(bc);
+    const f = Math.min(s.w * 0.94 / Math.max(bv.x, 1e-3), s.h * 0.9 / Math.max(bv.y, 1e-3), 1.6 / Math.max(bv.z, 1e-3));
+    const to = { p: ld.position.clone().sub(bc).multiplyScalar(f).add(new THREE.Vector3(0, 0, s.d * 0.2 + bv.z * f * 0.5 - (bc.z - ld.position.z) * 0)), s: ld.scale.clone().multiplyScalar(f) };
+    fits.push({ o: ld, p0: ld.position.clone(), s0: ld.scale.clone(), q0, q1, to, k: 0 }); ld.quaternion.copy(q0);
+    laid.push({ m: holder, y: s.y, k: 0, load: true }); dust(s.x, s.y + 0.2, -9 + 1, 16); return holder; }
+  const fits = [], trades = [];
+  function trade(i, from) {   /* Meir 00:44: the trade is taught and seen: ten real pieces slide together and become the bigger one, on his wagon */
+    const w = wagons[i], L = w && w.load; if (!L) return; const up = { block: 'beam', beam: 'slab' }[from]; if (!up) return;
+    const big = L.children.filter(o => o.userData && o.userData.kind === up).pop(); if (!big) return;
+    const flat = Math.abs(big.rotation.z) > 0.1, ten = [];
+    for (let j = 0; j < 10; j++) { const o = piece(from, 'look');
+      const p0 = from === 'block' ? (flat ? new THREE.Vector3(big.position.x - 4.5 * U + j * (U + 0.06), big.position.y, big.position.z + 0.02) : new THREE.Vector3(big.position.x + 1.5 * U + j * (U + 0.06), U / 2, 0.25)) : new THREE.Vector3(big.position.x + 0.6 + j * (U + 0.05), 5 * U, 0.25);
+      const p1 = from === 'block' && flat ? new THREE.Vector3(big.position.x - 4.5 * U + j * U, big.position.y, big.position.z) : from === 'block' ? new THREE.Vector3(big.position.x, (j + 0.5) * U, big.position.z)
+        : new THREE.Vector3(big.position.x - 4.5 * U + j * U, big.position.y, big.position.z);
+      o.position.copy(p0); L.add(o); ten.push({ o, p0, p1 }); }
+    big.visible = false; L.userData.tags.forEach(t => { t.visible = false; });
+    trades.push({ L, big, ten, k: 0, w }); }
+  function breakUp(i, to) {   /* the other way: one beam (or slab) splits into ten; nine stay on his wagon, the one he took lifts off */
+    const w = wagons[i], L = w && w.load; if (!L) return; const up = { block: 'beam', beam: 'slab' }[to]; if (!up) return;
+    const small = L.children.filter(o => o.userData && o.userData.kind === to).slice(-9); if (!small.length) return;
+    const flat = BIG && to === 'block', a = small[0].position, ten = [];
+    for (let j = 0; j < 10; j++) { const o = piece(to, 'look');
+      const p0 = to === 'block' ? (flat ? new THREE.Vector3(a.x + j * U, a.y, a.z + 0.02) : new THREE.Vector3(a.x, (j + 0.5) * U, a.z + 0.02)) : new THREE.Vector3(a.x + j * U, a.y, a.z + 0.02);
+      const p1 = j < small.length ? small[j].position.clone() : new THREE.Vector3(a.x + 4 * U, a.y + 12 * U, 0.3);
+      o.position.copy(p0); L.add(o); ten.push({ o, p0, p1, gone: j >= small.length }); }
+    small.forEach(o => { o.visible = false; }); L.userData.tags.forEach(t => { t.visible = false; });
+    trades.push({ L, ten, small, k: 0, w, down: true }); }
+
+  function liftTo(wi, onDone, onLifted) {
+    if (carried) { if (carried.parent) carried.parent.remove(carried); carried = null; }   /* onLifted: the load is off the wagon (the next order may roll in while the crane swings) */
+    if (lift) { const p = lift; lift = null; ropes(false); if (p.ld) { carried = p.ld; } if (p.onLifted) p.onLifted(); if (p.onDone) p.onDone(); if (carried && carried === p.ld) { sling.remove(carried); carried = null; } }   /* a quick boy: his last load goes straight into the wall */   /* a quick boy: the last stone is laid at once */
     const w = wagons[wi]; if (!w || !w.load) { if (onLifted) onLifted(); if (onDone) onDone(); return; }
     lift = { w, stage: 0, k: 0, onDone, onLifted };
   }
@@ -411,10 +485,10 @@ export async function createYard(canvas) {
   }
   function gateTo(n, gold) { while (laid.length > n) { const l = laid.pop(); gateG.remove(l.m); } for (let i = laid.length; i < Math.min(n, slots.length); i++) { setStone(i, gold && i >= slots.length - 2); laid[i].k = 1; laid[i].m.position.y = laid[i].y; } }
 
-  let REST = false;   /* THE HAUL (haul.js): while he drives the quarry road the yard is hidden; it does not draw (Chromebook frame rate) */
+  let REST = false, FREEZE = false;   /* THE HAUL (haul.js): while he drives the quarry road the yard is hidden; it does not draw (Chromebook frame rate) */
   function loop(now) {
     requestAnimationFrame(loop);
-    if (REST) { last = now; return; }
+    if (REST || FREEZE) { last = now; return; }   /* FREEZE: Pause (game.js): the yard holds still on its last picture */
     const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now; t += dt;
     FX.viewHeight(canvas.clientHeight || innerHeight); FX.tick(dt);
     if (poof > 0) { poof = Math.max(0, poof - dt); workers.rotation.z = Math.sin(t * 16) * 0.1 * poof; }   /* raw: wagons and camera keep real time on a slow machine */
@@ -451,18 +525,31 @@ export async function createYard(canvas) {
       const gate = { a: Math.atan2(-(gateG.position.z - crane.position.z), gateG.position.x - crane.position.x), arm: Math.hypot(gateG.position.x - crane.position.x, gateG.position.z - crane.position.z) };
       L.k += raw * sp;   /* real time: the next order never waits on a slow machine (MISTAKES 29) */
       const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
-      if (L.stage === 0) { const e = ease(L.k / 0.8); crn.slewA += (to.a - crn.slewA) * e; crn.arm += (to.arm - crn.arm) * e; crn.drop = 3 + e * 4.6; if (L.k > 0.9) { L.stage = 1; L.k = 0; const ld = w.load; w.g.userData.cargo.remove(ld); w.load = null; ld.position.set(-0.6 * ld.scale.x * (ld.userData.w || 1) / 1.2, -1.15, 0); sling.add(ld); L.ld = ld; dust(wp.x, 0.9, wp.z, 10); } }
+      if (L.stage === 0) { const e = ease(L.k / 0.8); crn.slewA += (to.a - crn.slewA) * e; crn.arm += (to.arm - crn.arm) * e; crn.drop = 3 + e * 4.6; if (L.k > 0.9) { L.stage = 1; L.k = 0; const ld = w.load; w.g.userData.cargo.remove(ld); w.load = null; sling.add(ld); grip(ld); L.ld = ld; dust(wp.x, 0.9, wp.z, 10); } }
       else if (L.stage === 1) { const e = ease(L.k / 0.7); crn.drop = 7.6 - e * 5.4; if (L.k > 0.75) { L.stage = 2; L.k = 0; L.a0 = crn.slewA; L.r0 = crn.arm; if (L.onLifted) { const f = L.onLifted; L.onLifted = null; f(); } } }
       else if (L.stage === 2) { const e = ease(L.k / 0.9); crn.slewA = L.a0 + (gate.a - L.a0) * e + (TR && TR.swing ? Math.PI * 2 * e : 0); crn.arm = L.r0 + (gate.arm - L.r0) * e;
         if (TR && L.ld) { if (TR.spin) L.ld.rotation.y = TR.spin * Math.PI * 2 * e; if (TR.flip) L.ld.rotation.x = Math.PI * 2 * e; }   /* the trick, on the way to the gate */
         if (L.k > 0.95) { L.stage = 3; L.k = 0; if (L.ld) L.ld.rotation.set(0, 0, 0); } }
-      else if (L.stage === 3) { const e = ease(L.k / 0.5); crn.drop = 2.2 + e * 1.2; if (L.k > 0.55) { sling.remove(L.ld); const done = L.onDone; lift = null; if (done) done(); } }
+      else if (L.stage === 3) { const e = ease(L.k / 0.5); crn.drop = 2.2 + e * 1.2; if (L.k > 0.55) { carried = L.ld; ropes(false); const done = L.onDone; lift = null; if (done) done(); if (carried === L.ld) { sling.remove(carried); carried = null; } } }   /* lay() sets this same load into the wall; nothing else takes it away */
       wheel.rotation.z += dt * 3 * sp;
       poseCrane();
     } else { crn.drop += (3 - crn.drop) * Math.min(1, dt * 1.5); poseCrane(); }
     /* stones settle into place */
     crateStep(raw);   /* real time, so a slow Chromebook still sees the crate fill on time */
-    laid.forEach(l => { if (l.k < 1) { l.k = Math.min(1, l.k + dt * 2.2); l.m.position.y = l.y + (1 - l.k) * (1 - l.k) * 1.2; }
+    if (crosser && crossK < 1) { crossK = Math.min(1, crossK + dt / 4.5); crosser.position.x = -crossW + 2 * crossW * crossK; crosser.position.y = 3.7 + Math.abs(Math.sin(crossK * 30)) * 0.07; }
+    if (crown && crownK < 1) { crownK = Math.min(1, crownK + dt / 0.9); const e = 1 - Math.pow(1 - crownK, 3); crown.scale.setScalar(Math.max(0.01, e)); crown.position.y = 0.4 + 9 * SH + 1.7 + (1 - e) * 3; }
+    for (let j = trades.length - 1; j >= 0; j--) { const T = trades[j]; T.k = Math.min(1, T.k + dt / 1.8);
+      if (T.down) { const e0 = Math.max(0, Math.min(1, (T.k - 0.2) / 0.6)), e = e0 * e0 * (3 - 2 * e0);
+        T.ten.forEach((t, n) => { const d = Math.max(0, Math.min(1, e * 1.25 - n * 0.025)); t.o.position.lerpVectors(t.p0, t.p1, d); t.o.position.y += Math.sin(Math.PI * d) * 2 * U; if (t.gone) t.o.scale.setScalar(Math.max(0.01, 1 - d)); });
+        if (T.k >= 1 || T.w.load !== T.L) { T.ten.forEach(t => T.L.remove(t.o)); T.small.forEach(o => { o.visible = true; }); T.L.userData.tags.forEach(t => { t.visible = true; }); trades.splice(j, 1); }
+        continue; }   /* dt, not raw: on a slow Chromebook it still plays out, never skips */   /* 0-0.15 they stand in a row, 0.15-0.75 slide together, then they become one */
+      const e0 = Math.max(0, Math.min(1, (T.k - 0.15) / 0.6)), e = e0 * e0 * (3 - 2 * e0);
+      T.ten.forEach((t, n) => { const d = Math.max(0, Math.min(1, e * 1.25 - n * 0.025)); t.o.position.lerpVectors(t.p0, t.p1, d); t.o.position.y += Math.sin(Math.PI * d) * 2 * U; });
+      if (T.k >= 0.8 && T.ten.length) { T.ten.forEach(t => T.L.remove(t.o)); T.ten.length = 0; T.big.visible = true; T.big.scale.setScalar(1.25); T.L.userData.tags.forEach(t => { t.visible = true; }); const v = new THREE.Vector3(); T.big.getWorldPosition(v); sparkle(v.x, v.y + 0.3, v.z); }
+      if (!T.ten.length) T.big.scale.setScalar(1 + 0.25 * (1 - (T.k - 0.8) / 0.2));
+      if (T.k >= 1 || T.w.load !== T.L) { T.ten.forEach(t => T.L.remove(t.o)); T.big.visible = true; T.big.scale.setScalar(1); T.L.userData.tags.forEach(t => { t.visible = true; }); trades.splice(j, 1); } }
+    for (let j = fits.length - 1; j >= 0; j--) { const F = fits[j]; F.k = Math.min(1, F.k + raw * 3); const e = F.k * F.k * (3 - 2 * F.k); F.o.position.lerpVectors(F.p0, F.to.p, e); F.o.scale.lerpVectors(F.s0, F.to.s, e); F.o.quaternion.slerpQuaternions(F.q0, F.q1, e); if (F.k >= 1) fits.splice(j, 1); }   /* his load slides into its place in the wall */
+    laid.forEach(l => { if (l.load && l.k < 1) { l.k = Math.min(1, l.k + dt * 4); return; } if (l.k < 1) { l.k = Math.min(1, l.k + dt * 2.2); l.m.position.y = l.y + (1 - l.k) * (1 - l.k) * 1.2; }
       else if (l.b > 0) { l.b = Math.max(0, l.b - dt * 1.6); l.m.position.y = l.y + Math.abs(Math.sin(l.b * Math.PI * 2)) * 0.5 * l.b; } });   /* Bounce! the new stone hops twice and settles */
     /* the boy and the foreman breathe; a cheer lifts the boy's arms */
     if (boyP.armL && boyP.armR) { const c = cheer > 0 ? 1 : 0; boyP.armL.rotation.z = c ? 2.6 : 0.05 + Math.sin(t * 1.6) * 0.03; boyP.armR.rotation.z = c ? -2.6 : -0.05 - Math.sin(t * 1.6) * 0.03; }
@@ -504,7 +591,7 @@ export async function createYard(canvas) {
     /* GREAT-GAMES 7: each chapter is a different day in the yard (A early morning, B golden afternoon, E bright noon, C a windy day, J late afternoon),
        and the Gate Raising is Erev Pesach at sunset: dusk(k), k = 0..1 how far the gate is raised */
     day(name) { DAY = DAYS[name] || DAYS.B; this.dusk(duskK); },
-    rest(on) { REST = !!on; },
+    rest(on) { REST = !!on; }, freeze(on) { FREEZE = !!on; },
     big(k) { BIG = k || 0; },
     noTags(on) { NOTAG = !!on; },
     quarry(on) { QQ = !!on; },   /* The Quarry: on a phone the wagon sits higher, clear of the four-piece panel */   /* Level K: the load's scale (0: normal) */
@@ -517,11 +604,11 @@ export async function createYard(canvas) {
     findAt(cx, cy) { if (!find) return false; proj.set(find.x, 0.2, find.z); proj.project(camera); const r = canvas.getBoundingClientRect(), x = r.left + (proj.x + 1) / 2 * r.width, y = r.top + (1 - proj.y) / 2 * r.height;
       if (Math.hypot(x - cx, y - cy) > 48) return false; sparkle(find.x, 0.2, find.z); find = null; return true; },
     follow() { cam.pos.x -= 5; cam.pos.z += 1.5; },   /* the camera rides in with the wagon (GREAT-GAMES 3: varied camera) */
-    shot, wagonsIn, setLoad, relabel, liftTo, gateTo, clearWagons, quarterTo, houses() { return quarter.filter(q => q.on).length; },
+    shot, wagonsIn, setLoad, breakUp, mission, finish, full() { return !!MISSION && laid.length >= slots.length; }, recross() { if (crosser) { crossK = 0; crosser.position.x = -crossW; return true; } return false; }, missionNow() { return MISSION; }, trade, trading() { return trades.length; }, relabel, liftTo, gateTo, clearWagons, quarterTo, houses() { return quarter.filter(q => q.on).length; },
     stones() { return laid.length; },
     /* the Gate Raising: piers up, the arch stones next (on), or the everyday gate with its lintel (off); never while stones are laid */
-    archMode(on) { archPic.visible = false; gateTo(0); ARCHON = !!on; slots = on ? PIER.concat(ARCH) : LINTEL; if (!on) { walk = null; family.position.set(2.6, 0, -11.4); } },
-    keyIn() { return slots === LINTEL ? false : laid.length >= slots.length; },
+    archMode(on) { archPic.visible = false; MISSION = null; foot.forEach(f => { f.visible = true; }); water.visible = roof.visible = false; crown = null; gateTo(0); ARCHON = !!on; slots = on ? PIER.concat(ARCH) : LINTEL; if (!on) { walk = null; family.position.set(2.6, 0, -11.4); } },
+    keyIn() { return ARCHON && laid.length >= slots.length; },
     /* M3 review 4 (suspense): during a finale the prize comes closer with each right order: the little cart rolls in from the right, the mule from the left,
        the cornerstone comes down on its rope over the gate's corner; payoff() then finishes it */
     finaleStep(kind, k) { k = Math.max(0, Math.min(1, k)); if (!fin || fin.kind !== kind) { this.finaleClear(); fin = { kind, o: finMake(kind) }; scene.add(fin.o); if (kind === 'stone') { fin.o.position.set(0, 12, -8.2); } else { fin.o.position.set(14, 0, -6); } }
@@ -530,9 +617,9 @@ export async function createYard(canvas) {
     payoff(kind) { if (!fin || fin.kind !== kind) this.finaleStep(kind, 1); const o = fin.o; fin = null; if (pay) scene.remove(pay.o); pay = null;
       if (kind === 'stone') { pay = { o, stone: true, t: 0, dur: 2.6, y0: o.position.y, y1: 0.4 }; return; }
       pay = { o, t: 0, dur: 6, x0: o.position.x, x1: -8 }; },   /* both cross to the left */   /* the cart's shaft leads it left; the mule faces right */
-    walkIn() { archPic.visible = true; laid.forEach(l => { l.m.visible = false; }); family.position.set(1.2, 0, -12.6); walk = { t: 0, leg: 1.5, path: [[1.2, -12.6], [0, -10.6], [0, -7.4], [0.9, -5.6]] }; },
+    walkIn() { if (!laid.some(l => l.load)) { archPic.visible = true; laid.forEach(l => { l.m.visible = false; }); }   /* Meir 00:44: the gate he built stays; the painted arch only when no load of his is in it */ family.position.set(1.2, 0, -12.6); walk = { t: 0, leg: 1.5, path: [[1.2, -12.6], [0, -10.6], [0, -7.4], [0.9, -5.6]] }; },
     zoom(on) { zoomK = on ? 1.9 : 1; if (!on) combo = 0; }, trick() { startTrick(); }, onTrick(f) { onTrick = f; }, zooming() { return zoomK > 1; },
-    lay(gold, key) { const i = laid.length; if (i >= slots.length) return; if (slots !== LINTEL && i === slots.length - 1) { if (!key) return; gold = true; }   /* the keystone only on the winning load, always gold */ const m = setStone(i, gold); if (nextBounce && laid.length) { laid[laid.length - 1].b = 1; nextBounce = 0; } const s = slots[i]; sparkle(s.x, s.y + 0.4, -9 + 1); return m; },
+    lay(gold, key) { const i = laid.length; if (i >= slots.length) return; if (ARCHON && i === slots.length - 1) { if (!key) return; gold = true; }   /* the keystone only on the winning load, always gold */ const m = carried ? setLoadInWall(i, gold) : setStone(i, gold); if (nextBounce && laid.length) { laid[laid.length - 1].b = 1; nextBounce = 0; } const s = slots[i]; sparkle(s.x, s.y + 0.4, -9 + 1); return m; },
     unlay() { const l = laid.pop(); if (!l) return; const m = l.m, y0 = m.position.y, r0 = m.rotation.z, t0 = performance.now();   /* RULES 20: a miss takes his last stone away: it slips off and drops, about half a second, no bounce */
       (function f(t) { const k = Math.min(1, (t - t0) / 450); m.position.y = y0 - 1.6 * k * k; m.rotation.z = r0 + 0.35 * k; if (k < 1) requestAnimationFrame(f); else gateG.remove(m); })(t0); },
     cheer() { cheer = 1.4; cheerK++; },

@@ -55,3 +55,55 @@ The three SHOULDs that haul review 1 left open, all in `haul.js` only:
 1. A fresh review (not me) of these three changes.
 2. Still waits on a person: Chromebook FPS, a person look on `/games/yard/index.html?lv=K1`.
 - **Fresh review 2** (`docs/v2-gallery/reviews/yard-haul-rev2.json`, not me): Pass, no MUST; 0 bad deals in 200k per range. SHOULDs done: the bump line from 1 bump; Calm keeps random lanes and the gentle 0.9 s slow. Open: the 1.9x upscaled painting on wide screens (a person's Chromebook FPS and look decide; a wider quarry painting is the fix).
+
+## 2026-12-24 06:10 UTC: taken over by session_01GJ5WbBe1vtrKfmhdu1cc34 (quiet since 12-23 16:07); work branch `claude/blissful-cerf-xqlk7q`, lock `claude/claim-g-yard-3`
+Base: `claude/v2-all` dde92ffb5 (= the Games 2.0 baseline for the Yard: same link, any commit before this one).
+HoS ask (Dec 23 2:33 PM, GAMES-2-REBUILD "Universal game features"): "one obvious Pause/Take a break (time stops, exact resume, no points from it)". COORD's game-accept run: Builders' Yard FAIL pause.
+### Built: Pause / Take a break (game.js, haul.js, world.js, yard.css only)
+- A Pause button (bottom left; on a phone under the order card, and bottom left on the quarry road), P on the keyboard, and leaving the tab. The break screen: "Paused. Take a break. Your load waits right here." with one gold Keep building (Escape or P also).
+- While paused nothing moves: the 3D yard holds its last picture (`W.freeze`), the quarry road and the mule hold (`YDHAUL.pause`), every next step waits (`later()` in game.js and haul.js: a step that comes due runs when he comes back), CSS animations (the rush bell) stop, voice and music stop. Keys and taps go to the break screen only.
+- Back: the same order, his load as he left it; the rush bell and the fast-load clock do not count the break; he hears the order again; the music comes back. The break pays nothing and changes nothing.
+### Checks (emulated Chromium, not a Chromebook)
+- `node v2/perf/game-accept.js .../games/yard/index.html?lv=K2`: **before (dde92ffb5) 2 FAIL (pause, both sizes); after: no FAIL** (pause: picture frozen, text unchanged at 1366 and 390; idle 30 s no gain; question 6 of 6; 0 errors).
+- `node v2/tests/yard-haul.js`: FAILS 0, with a new pause check (an order, a load in the air, the quarry road; Escape, P, Keep building). `YARD_ONLY=play node v2/tests/yard.js`: FAILS 0.
+- Looked at: K2 order 1366 and 390, the break screen 390, the quarry road 1366 and 390 (the button clear of Hop, the load card and the answers).
+### Next (exact)
+1. Games 2.0 slice: 3 levels that truly differ (new learner / growing / fluent), per GAMES-2-REBUILD "Year-long mastery play", on the existing loop (orders + THE HAUL).
+2. Fresh review (not me) and a person look; Chromebook FPS.
+### Built (2): the trot is banked and fired by him (haul.js, game.js, yard.css)
+HoS (Dec 23 2:33 PM): "turbo or any speed reward is banked and fired by him, never automatic, and never eats the answer time". Before: first tries made the mule trot by itself all haul, and each apple gave an automatic burst.
+- Now first tries before a haul (2 = one trot, 3 = two) and a first-try delivery put TROTS in his bag (at most 3); every 3 apples on the road add one. He fires one when the road is clear: the gold **Trot!** button (shows how many), → or D or T, or a swipe right. The mule trots 2.6 s at 1.5x with dust lines, a whoosh and "Trot! (1 left)". A trot he keeps rides to his next haul. At the fork the trot stops (no clock while he counts). Space/Enter still hop; at the fork → is Go.
+- `YDHAUL.state` now shows `spd, trot, trots, slow` (tests).
+- Checks: `v2/tests/yard-haul.js` FAILS 0 with a new trot check (banked 2, not trotting until →; then it fires and the bag goes down); looked at 1366 (fired: "Trot! (1 left)" above the bump word, the button dims while trotting) and 390 (Trot! 2 between Pause and Hop, clear of the hint).
+### 06:20 UTC: Meir's 00:44 Yard verdict (MONDAY top) changes the plan
+"crane ... fails to physically catch its load and then magically turns it into an unrelated block; donkey/mule haul is lame". So: the build-the-order haul I had started is dropped (not committed; patch kept outside the repo); Pause and the banked trot stay. The G-YARD claim stays with session_01T4M7XoQFsLuFqVXaYwoq4j until 08:00 UTC (COORD 05:49); this branch preps the flagship meanwhile and is theirs to take if they return.
+### Built (3): the crane grips, carries and sets HIS load (world.js only)
+- The hook comes down over the middle of his load; four sling ropes go from the hook to the load's top corners; the load rides up and across.
+- At the gate the SAME pieces (his beams and blocks, their 10 / 1 labels) are set into the wall slot: they slide into place and lie along the wall like courses, on a stone bed (gold bed for a rush stone). Nothing is swapped for a dressed stone. A quick boy's next lift sets the last load at once (no loss). A miss still takes the last course away (the same holder falls).
+- Not yet: the camera follows the crane only on big stones; the finished-gate picture still replaces the courses at the keystone; the trade and the three missions are next.
+
+## Built (4): the trade is seen (Meir 00:44 "teach that trade explicitly")
+- `W.trade(i, from)` (world.js): when his + makes ten blocks (or ten beams), ten real pieces stand on his wagon, hop and slide together (into a lying beam on Level K, a standing column on the others, side by side into a slab), then become the one bigger piece with a sparkle; the spoken line "Ten blocks make one beam!" stays. Runs on the capped frame clock, so a slow Chromebook still plays it all. `W.trading()` for tests.
+- Phone: Pause now sits just under the order card (it covered "make 10." on a two-line question).
+- Checks: YARD_ONLY=play yard.js and yard-haul.js 0 fails; looked at K3 1366/390 and B1 1366.
+- Next: the three missions (wall by counting, bridge/tower by tens and ones, bigger build by trading); the gate walk-in still swaps his laid loads for a painted arch (fix); no haul in the flagship mission; K vs older; unlocks.
+- Gate walk-in (06:30): the arch he built stays (his loads in each stone); the painted arch shows only when no load of his is in the wall. YARD_ONLY=race yard.js ok at 1366 and 390; looked at the walk-in.
+
+## Built (5): three missions, three real structures (Meir 00:44)
+- `missionOf(id)` (game.js): Level K (chapter c00) builds a **stone wall** (5 courses of 4, laid like bricks); tens and ones (chapter c0, B, E) build a **tower** (2 wide, 9 courses, 2 top stones, then its tiled roof drops on); adding, taking away and trading (C, J, D, W, R and the Quarry) build an **arch bridge** over water (2 tall ends, 9 arch stones, 7 road stones). 20 stones each, one per right load, each holding HIS load (setLoadInWall).
+- World (world.js): `W.mission(kind)`, `W.finish()` (roof drop on the tower; gold top on the wall; gold road on the bridge; sparkles), `W.full()`, `W.missionNow()`. Textures only from the library (dressed-stone, goldstone, rooftile, water). The Gate Raising and the menu gate are unchanged (`archMode` and `mission(null)` reset it).
+- Words: start "Today: build a tower by the mule stable."; bar "Tower stones"; the 20th stone: "The tower is finished! Up goes the roof." (wall / bridge lines alike); end card "A tower by ... is built." A pass with fewer than 20 right: the crew sets the rest, the finished build shows for 4 s (Skip) before the card.
+- Checks: YARD_ONLY=play and race yard.js, yard-haul.js: 0 fails. Played A2 and D1 and K1 at 1366, B1 at 390 to the end; looked at half and finished builds.
+- Next: no haul in the flagship mission (Meir: "no pointless donkey lane signs"); K vs older; unlock a machine or a route per finished build; ask COORD for a look link; REV-FLAG-BUILD cold play.
+- No haul in the normal run (Meir 00:44 "no pointless donkey lane signs"): the road trip runs only with `?haul=1` (kept, tested in yard-haul.js, for a later decision). The banked trot lives in the haul, so the crane's own boost (zoom and tricks) is what he has now; a banked crane boost is a next step. game-accept A2: no FAIL at 1366 and 390.
+- K or older (Meir 00:44 "distinguish K/older remedial mode"): `olderNow()` = `?older=1`, or a Grade 1-8 lesson opened the game (parent path `/g1-` to `/g8-`), or he already passed a Grade 2+ level. Then a Level K skill keeps its math, pieces and wall, but skips the little-children story and its sites are yard work (the tool chest, the cart shed, the lookout post ...), not toys. yard.js play: 8 ok, 0 fails.
+- Payoffs and sound (07:05): the ten pieces click into one (`game-sfx-couple`); a finished build sounds (`game-sfx-water` bridge, `game-sfx-horn` tower, `game-sfx-sparkle` wall); on a finished bridge the yard mule (`game-e5-mule`) walks across the road he built, again during the 5 s payoff before the card ("The bridge is finished! Here comes the mule."). yard.js play + race: 0 fails.
+- The other way (07:10): taking one when he has no blocks splits a beam into ten blocks on the wagon (`W.breakUp`): ten stand as the beam, spread out into nine on the wagon, the one he took lifts off; a slab into ten beams the same way. Spoken line unchanged ("One beam breaks into ten blocks!").
+- Clear first action (07:20): on his very first order of a run, 5 s with no touch, the + buttons glow and pulse (no words, no answer shown; still glow with reduced motion); the first tap clears it. game-accept A2: no FAIL. (Playwright needs `{ force: true }` to click a pulsing button.)
+- Keyboard and number pad on the piece panel (07:25): ← → pick blocks / beams / slabs (blue ring), ↑ or + puts one on, ↓ or − takes one off, Enter sends. Tested: built 16 by keys, sent, scored right.
+- His builds across the year (07:30): each passed level counts its build (`P.built`); the end card shows "Your builds: 3 walls · 1 tower · 2 bridges".
+- The larger structure (07:45, Meir "use trade/regroup for a larger structure"): the Quarry levels (chapter c2, Grades 3-5) build a **big bridge**: three piers, two arches of 5, a road of 4 long stones, water twice as wide; the mule crosses it ("The big bridge is finished! Here comes the mule."). Missions now: wall (K) → tower (tens and ones) → bridge (+, −, trading to 1,000) → big bridge (the Quarry).
+
+## 08:01 UTC: G-YARD taken over (board + lock `claude/claim-g-yard-3`), owner quiet since 12-23 16:07 per COORD 05:49. REV-FLAG-BUILD pointed at `f4a9824a3`.
+- Machines unlock by build (08:10): his first finished tower brings the second treadwheel (crane lifts faster), his first bridge the yard lanterns, his first big bridge the golden capstones (or their rungs, as before); "New for your yard" on the card. Checked on A2.
+- Next: person look link (ask COORD on the row), REV-FLAG-BUILD cold play, Chromebook FPS; then year-long per-level changes inside each build kind.
