@@ -140,7 +140,7 @@ body.st,body{background:#d8e8f2}
 .tr-ride.on,.tr-pad:active{transform:scale(.94);filter:brightness(1.12)}
 @media (max-width:600px){.tr-run .tr-hint{margin-bottom:104px;max-width:92%}.tr-pads{right:10px;bottom:10px;gap:8px}.tr-pad{width:78px;height:78px;font-size:18px}.tr-hop{width:64px;height:64px;font-size:16px}}
 /* Pause and Turbo (GAMES-2-REBUILD universal features, G-MOTO 2026-12-24) */
-.tr-pz{position:fixed;left:10px;top:10px;z-index:7;font:800 17px Andika,system-ui,sans-serif;color:#fff;background:rgba(40,28,10,.72);border:2px solid rgba(255,255,255,.8);border-radius:12px;padding:6px 12px;cursor:pointer}
+.tr-pz{position:absolute;left:10px;top:10px;z-index:7;font:800 17px Andika,system-ui,sans-serif;color:#fff;background:rgba(40,28,10,.72);border:2px solid rgba(255,255,255,.8);border-radius:12px;padding:6px 12px;cursor:pointer}
 .tr-pzi{display:inline-block;width:12px;height:14px;margin-right:7px;vertical-align:-1px;border-left:4px solid currentColor;border-right:4px solid currentColor;box-sizing:border-box}
 .tr-pause{position:fixed;inset:0;z-index:2147483200;background:rgba(20,14,6,.96);display:grid;place-items:center}
 .tr-pause>div{background:#fffdf6;color:#2a1c0c;border-radius:20px;padding:22px 30px;text-align:center;max-width:min(460px,90vw)}

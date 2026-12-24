@@ -226,7 +226,7 @@ export async function createWorld(canvas) {
 
   /* ---------- the camera: from the side, a little above; wide enough to see the gate, the ramp and the gap ---------- */
   let narrow = false;
-  function resize() { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); F.viewHeight(h); camera.aspect = w / h; narrow = w / h < 0.9; camera.fov = narrow ? 58 : 44; camera.updateProjectionMatrix(); }
+  function resize() { st.pr = false; const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); F.viewHeight(h); camera.aspect = w / h; narrow = w / h < 0.9; camera.fov = narrow ? 58 : 44; camera.updateProjectionMatrix(); }
   addEventListener('resize', resize);
   const cam = { x: 0, y: 3, look: new THREE.Vector3() };
   function camGoal() { const X = st.j >= 0 ? JX(st.j) : st.x + 12;
@@ -236,7 +236,9 @@ export async function createWorld(canvas) {
   /* ---------- the loop ---------- */
   let last = performance.now();
   function frame(now) {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now; st.t += dt; MET.tick(now);
+    const dt0 = (now - last) / 1000; last = now;
+    if (st.paused) { if (st.pr) { requestAnimationFrame(frame); return; } st.pr = true; } else st.pr = false;   /* paused: one last frame, then nothing draws (a still picture, a rested Chromebook) */
+    const dt = Math.min(0.05, dt0); st.t += dt; MET.tick(now);
     if (st.stop > 0) st.stop -= dt; else if (!st.paused) step(dt);
     if (st.kick > 0) st.kick = Math.max(0, st.kick - dt * 1.4);
     /* bike on screen */
