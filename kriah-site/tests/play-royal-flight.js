@@ -55,6 +55,9 @@ const shot=async(p,n)=>{ if(shots) await p.screenshot({path:path.join(shots,n+'.
   await waitPh(p,'fly'); const s3=await S(p); ok(s3.ans===s2.ans && s3.spot!==s2.spot, tag+'fresh retry: the same letter ('+s3.ans+') in a new place ('+s2.spot+' -> '+s3.spot+')');
   /* the retry: no key, no tap: the ring is moved onto the sign by finger drag (phone) or keys (desktop), then he simply waits: it flies through when the signs arrive */
   const k3=await rightK(p);
+  /* a boy's finger comes after he sees the ring: wait until it is shown (C 2026-12-24: COORD's run read its box in the same moment as 'Fly again') */
+  await p.waitForFunction(()=>{ const r=document.querySelector('.rf-ring'); return r && r.getClientRects().length; },null,{timeout:5000});
+  ok(await p.evaluate(()=>__rf.ctl.state.phase==='fly' && document.querySelector('.rf-ring').style.display!=='none'), tag+'after "Fly again" the gold ring is shown at once with the new signs');
   if(touch){ const bb=await (await p.$('.rf-sign[data-k="'+k3+'"]')).boundingBox(); const r=await (await p.$('.rf-ring')).boundingBox();
     await p.dispatchEvent('.rf-sky','pointerdown',{clientX:r.x+40,clientY:r.y+40}); await p.waitForTimeout(100);
     for(let i=0;i<30;i++){ const sb=await (await p.$('.rf-sign[data-k="'+k3+'"]')).boundingBox(); await p.dispatchEvent('.rf-sky','pointermove',{clientX:sb.x+sb.width/2,clientY:sb.y+sb.height/2}); await p.waitForTimeout(80); if(await p.$('.rf-sign[data-k="'+k3+'"].near')) break; }
