@@ -2006,12 +2006,10 @@
 "v2/app/g2-words/ws15.js"
 ],
 "look": {
-"at": "36bf231c6",
+"at": "b9d7aa37d",
 "ok": true,
-"reviewer": "session_011zsETGENyZkiAU3QYzCzpR",
-"stale": [
-"v2/app/g2-words/ws15.js"
-],
+"reviewer": "session_01DTZeS6fHAK3NWaT6FKnWgp",
+"stale": [],
 "why": ""
 },
 "play": {
@@ -2031,12 +2029,10 @@
 "v2/app/g2-words/ws16.js"
 ],
 "look": {
-"at": "eef7d9eb8",
+"at": "b9d7aa37d",
 "ok": true,
-"reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
-"stale": [
-"v2/app/g2-words/ws16.js"
-],
+"reviewer": "session_01DTZeS6fHAK3NWaT6FKnWgp",
+"stale": [],
 "why": ""
 },
 "play": {
@@ -6005,7 +6001,7 @@
 "stale": []
 },
 "rules": {
-"at": "fa1574b43",
+"at": "87205ee1c",
 "ok": true,
 "stale": []
 }
@@ -6661,12 +6657,12 @@
 ],
 "look": {
 "at": "886c02da7",
-"ok": true,
+"ok": false,
 "reviewer": "session_01DTZeSAPqb1TExNZCfAHQRR",
 "stale": [
 "v2/app/g6-words/ws15.js"
 ],
-"why": ""
+"why": "NEEDS FIX: an independent replay found defects on 2026-12-24 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
 "at": "9ed8fa0f3",
@@ -6870,12 +6866,12 @@
 ],
 "look": {
 "at": "886c02da7",
-"ok": true,
+"ok": false,
 "reviewer": "session_01DTZeSAPqb1TExNZCfAHQRR",
 "stale": [
 "v2/app/g6-words/ws9.js"
 ],
-"why": ""
+"why": "NEEDS FIX: an independent replay found defects on 2026-12-24 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
 "at": "9ed8fa0f3",
@@ -7216,12 +7212,10 @@
 "v2/app/g7-words/ws10.js"
 ],
 "look": {
-"at": "51c6d2932",
+"at": "b9d7aa37d",
 "ok": true,
-"reviewer": "session_01T5wrcnaidNoUAFBazPzoZQ",
-"stale": [
-"v2/app/g7-words/ws10.js"
-],
+"reviewer": "session_01DTZeS6fHAK3NWaT6FKnWgp",
+"stale": [],
 "why": ""
 },
 "play": {
@@ -8986,21 +8980,19 @@
 "v2/app/grammar/g3-11.js"
 ],
 "look": {
-"at": "d06510ec9",
+"at": "3a4e53e4b",
 "ok": true,
-"reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
-"stale": [
-"v2/app/grammar/g3-11.js"
-],
+"reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+"stale": [],
 "why": ""
 },
 "play": {
-"at": "048f38a0d",
+"at": "3a4e53e4b",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "fa1574b43",
+"at": "6e01ea0e2",
 "ok": true,
 "stale": []
 }
@@ -9220,21 +9212,19 @@
 "v2/app/grammar/g3-20.js"
 ],
 "look": {
-"at": "d06510ec9",
+"at": "3a4e53e4b",
 "ok": true,
-"reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
-"stale": [
-"v2/app/grammar/g3-20.js"
-],
+"reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+"stale": [],
 "why": ""
 },
 "play": {
-"at": "048f38a0d",
+"at": "3a4e53e4b",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "fa1574b43",
+"at": "6e01ea0e2",
 "ok": true,
 "stale": []
 }
@@ -9314,21 +9304,19 @@
 "v2/app/grammar/g3-24.js"
 ],
 "look": {
-"at": "d06510ec9",
+"at": "3a4e53e4b",
 "ok": true,
-"reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
-"stale": [
-"v2/app/grammar/g3-24.js"
-],
+"reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+"stale": [],
 "why": ""
 },
 "play": {
-"at": "048f38a0d",
+"at": "3a4e53e4b",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "fa1574b43",
+"at": "6e01ea0e2",
 "ok": true,
 "stale": []
 }
@@ -9454,21 +9442,19 @@
 "v2/app/grammar/g3-3.js"
 ],
 "look": {
-"at": "d06510ec9",
+"at": "3a4e53e4b",
 "ok": true,
-"reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
-"stale": [
-"v2/app/grammar/g3-3.js"
-],
+"reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+"stale": [],
 "why": ""
 },
 "play": {
-"at": "048f38a0d",
+"at": "3a4e53e4b",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "fa1574b43",
+"at": "6e01ea0e2",
 "ok": true,
 "stale": []
 }
@@ -10148,21 +10134,19 @@
 "v2/app/grammar/g3-57.js"
 ],
 "look": {
-"at": "89021d5c0",
+"at": "3a4e53e4b",
 "ok": true,
-"reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
-"stale": [
-"v2/app/grammar/g3-57.js"
-],
+"reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+"stale": [],
 "why": ""
 },
 "play": {
-"at": "048f38a0d",
+"at": "3a4e53e4b",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "fa1574b43",
+"at": "6e01ea0e2",
 "ok": true,
 "stale": []
 }
@@ -10173,21 +10157,19 @@
 "v2/app/grammar/g3-58.js"
 ],
 "look": {
-"at": "89021d5c0",
+"at": "3a4e53e4b",
 "ok": true,
-"reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
-"stale": [
-"v2/app/grammar/g3-58.js"
-],
+"reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+"stale": [],
 "why": ""
 },
 "play": {
-"at": "048f38a0d",
+"at": "3a4e53e4b",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "fa1574b43",
+"at": "6e01ea0e2",
 "ok": true,
 "stale": []
 }
@@ -10568,21 +10550,19 @@
 "v2/app/grammar/g3-8.js"
 ],
 "look": {
-"at": "d06510ec9",
+"at": "3a4e53e4b",
 "ok": true,
-"reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
-"stale": [
-"v2/app/grammar/g3-8.js"
-],
+"reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+"stale": [],
 "why": ""
 },
 "play": {
-"at": "048f38a0d",
+"at": "3a4e53e4b",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "fa1574b43",
+"at": "6e01ea0e2",
 "ok": true,
 "stale": []
 }
@@ -11559,21 +11539,19 @@
 "v2/app/grammar/g5-10.js"
 ],
 "look": {
-"at": "e838092a0",
+"at": "3a4e53e4b",
 "ok": true,
-"reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
-"stale": [
-"v2/app/grammar/g5-10.js"
-],
+"reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+"stale": [],
 "why": ""
 },
 "play": {
-"at": "048f38a0d",
+"at": "3a4e53e4b",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "fa1574b43",
+"at": "6e01ea0e2",
 "ok": true,
 "stale": []
 }
@@ -11653,21 +11631,19 @@
 "v2/app/grammar/g5-14.js"
 ],
 "look": {
-"at": "e838092a0",
+"at": "3a4e53e4b",
 "ok": true,
-"reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
-"stale": [
-"v2/app/grammar/g5-14.js"
-],
+"reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+"stale": [],
 "why": ""
 },
 "play": {
-"at": "048f38a0d",
+"at": "3a4e53e4b",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "fa1574b43",
+"at": "6e01ea0e2",
 "ok": true,
 "stale": []
 }
@@ -15236,7 +15212,7 @@
 "stale": []
 },
 "rules": {
-"at": "fa1574b43",
+"at": "6e01ea0e2",
 "ok": true,
 "stale": []
 }
@@ -15926,17 +15902,18 @@
 "ok": false,
 "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
 "stale": [
+"v2/app/reading/r5-1.html",
 "v2/app/reading/r5-1.js"
 ],
 "why": "NEEDS FIX: an independent replay found defects on 2026-12-23 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
-"at": "1ad63c032",
+"at": "6c0b8ad24",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "fa1574b43",
+"at": "62533133b",
 "ok": true,
 "stale": []
 }
@@ -16250,17 +16227,18 @@
 "ok": false,
 "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
 "stale": [
+"v2/app/reading/r7-2.html",
 "v2/app/reading/r7-2.js"
 ],
 "why": "NEEDS FIX: an independent replay found defects on 2026-12-23 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
-"at": "1ad63c032",
+"at": "6c0b8ad24",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "e7dc87848",
+"at": "62533133b",
 "ok": true,
 "stale": []
 }
@@ -16271,12 +16249,12 @@
 "v2/app/reading/r7-3.js"
 ],
 "play": {
-"at": "385185e2a",
+"at": "6c0b8ad24",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "506ad6308",
+"at": "62533133b",
 "ok": true,
 "stale": []
 }
@@ -17016,7 +16994,7 @@
 "stale": []
 },
 "rules": {
-"at": "fa1574b43",
+"at": "87205ee1c",
 "ok": true,
 "stale": []
 }
@@ -17112,7 +17090,7 @@
 "stale": []
 },
 "rules": {
-"at": "fa1574b43",
+"at": "87205ee1c",
 "ok": true,
 "stale": []
 }
@@ -17509,7 +17487,7 @@
 "stale": []
 },
 "rules": {
-"at": "fa1574b43",
+"at": "87205ee1c",
 "ok": true,
 "stale": []
 }
