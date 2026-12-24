@@ -107,3 +107,14 @@ HoS (Dec 23 2:33 PM): "turbo or any speed reward is banked and fired by him, nev
 ## 08:01 UTC: G-YARD taken over (board + lock `claude/claim-g-yard-3`), owner quiet since 12-23 16:07 per COORD 05:49. REV-FLAG-BUILD pointed at `f4a9824a3`.
 - Machines unlock by build (08:10): his first finished tower brings the second treadwheel (crane lifts faster), his first bridge the yard lanterns, his first big bridge the golden capstones (or their rungs, as before); "New for your yard" on the card. Checked on A2.
 - Next: person look link (ask COORD on the row), REV-FLAG-BUILD cold play, Chromebook FPS; then year-long per-level changes inside each build kind.
+
+## 2026-12-24 22:50 UTC: G-YARD-4, taken over by session_011zsETKcnCbpNDTD9c64vte (owner quiet since 08:09); lock `claude/claim-g-yard-4`, work branch `claude/eager-lovelace-pq7c9r`
+Base: the flagship `74bcd3eaf` merged onto `claude/v2-all` (board files kept from the board). Job: REV-FLAG-BUILD's 3 MUSTs (`docs/v2-gallery/reviews/yard-flag-rev1.json` on `claude/clever-ptolemy-mkkphy`).
+- **MUST 1, the crane (9a3dafffd, world.js + game.js):** the hook always came down 7.6, so his load hung below the wagon bed (signs under the wagon, the 1 on the ground). Now the hook comes over the middle of HIS load and stops just above it; the load is gripped where it sits (`sling.attach`, no jump), rises, swings and is set in the build. His first 3 loads of a run are carried in full before the next wagon comes (`R.shown`); later loads keep the fast pace. Tricks turn the load from its own pose. Looked at frame by frame: B1 1366 first and sixth load, B1 390 first.
+- **MUST 2, honesty (9a3dafffd, game.js `right()`):** an order answered after How to do it is not right the first time (no pass, stars or unlock from it; the server already had ok:false). A fresh order of the same job comes 2 later, tagged "On your own" (at most 8 a run); the How to do it card says so.
+- **MUST 3, three parts (02a3cde1c, game.js `stageOf`, `nearOf`):** a build job's run: part 1 (orders 1-7) Load it; part 2 (8-14) Check the wagons: three loaded wagons (the order and two real near misses), signs "Wagon 1/2/3" only, he counts the pieces and sends one; part 3 (15-20) Fix the load: the crew's near miss is on his wagon, he puts on and takes off pieces. Each part opens with a banner, fireworks and a spoken line. What he sends is still a number: judge, server check and pay unchanged. Not for reviews, again orders, the Gate Raising, keypad, K3, D5.
+- Tests: `v2/tests/yard.js` now requires parts 2 and 3 in the B1 run.
+### Next (exact)
+1. Fresh review of 9a3dafffd + 02a3cde1c (not me).
+2. SHOULDs left: part 2 at 1366 the pieces are small to count (a closer 3-wagon shot); the tiles work before the wagons have rolled in; a reload mid-run starts over (rev1 SHOULD 1); end card says two counts (rev1 SHOULD 2).
+3. Person look at 1366 and 390; Chromebook FPS.
