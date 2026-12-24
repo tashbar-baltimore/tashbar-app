@@ -35,6 +35,14 @@ Meir 00:14 ET (MONDAY.md a6448bb91): build the whole core into the real 2.0 app 
 
 The robot answers through the page; nothing is injected. These are emulation runs, not the physical Chromebook.
 
+## Full test kit (`node tests/run.js`): NOT PASSED yet (2026-12-24 13:15 UTC)
+- **Art check: 0 fails** (cc-keepsakes.webp repacked 768×768 by the Cable Car owner, 5d93be8a5).
+- GitHub's own test kit, started by hand on this branch (a hand run never publishes; there is no pull request): runs 51564429903 (868ab7ae0), 51570004467 (8ccd4278f), 51574669431 (ee7768f8c), 51584487696 (00b92553d). **Every part died of a full disk on GitHub's machine at about 22-25 minutes, and GitHub lost the logs.**
+- Locally the same kit stops at the same point and never ends: inside the board test `v2/tests/day.js`, which hangs on the board itself too (before and after COORD's stage change). Its missed-check step waits with no time limit (lines 40-43). Routed: free seat FIX-DAY-TEST (MONDAY 13:14 UTC).
+- Board tests that fail on the board itself (no gate ever ran them; main's kit runs every `v2/tests` file): K ABC unit1-4, unitra and look expect unit menus; the menu shows only the calm-way p row since 5d1c7070e. Routed: free seat FIX-KABC-TESTS (MONDAY 11:54 UTC). Slow or failing under load here, to re-run alone after day.js: half.js, g2-math-pv.js, g1-math-unit2.js.
+- Fixed in this branch for the kit: the 47 2.0 Kingdom pictures declared after a look (Kriyah check 0 fails); the board's checker programs (`docs/v2-all/program`) and two documents its tests read are synced; each 2.0 test's temp folders are removed after it (a full-core site copy is about 315 MB); a disk watchdog (its own process). Fixed on the board: the Chumash Lab tile opens the lab and its test follows the middle door (af0753dfd).
+- Until the full kit passes on GitHub, this candidate is not ready for Meir. The candidate's own checks still pass (scope 7, Give Work server 9, v2give 12, sign-up 14, v2check, ladder, e2e scope and Finish + Give at 1366 and 390, rules audit 772/772).
+
 ## Size, cache, versions, rollback
 - Site: 5,516 files (fdb09c945), about 315 MB (live 2.0: 1,373 files, 85 MB). Hosting uploads only new files.
 - First load is the same as live: the front page is 50 requests, 4.3 MB; one lesson is about 0.9 MB (16-17 requests).
