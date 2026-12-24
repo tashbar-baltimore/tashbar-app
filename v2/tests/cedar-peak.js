@@ -68,10 +68,13 @@ module.exports = async function (browser) {
           if (m.some(d => d > 1 && d < 8) && W.jump()) rec.jump++; if (s.R && s.R.sec != null) rec.secs[s.R.sec] = 1; if (s.armed && W.gatesUp() && document.querySelector('.cp-hat:not(.out)')) rec.hatOver++; if (s.R) { rec.slide = Math.max(rec.slide, s.R.slides || 0); rec.oops = Math.max(rec.oops, s.R.rivalOops || 0); } }, 100); });
       await pg.evaluate(() => { const r = window.__cpThr = { max: 1, turbo: 0 }; setInterval(() => { const s = window.__peak.state(); r.max = Math.max(r.max, window.__peak.W.stats().thr); if (s.R) r.turbo = Math.max(r.turbo, s.R.turbo || 0); }, 100); });
       let made = {}, missed = 0, again = false, sawChart = false;
-      for (let g = 0; g < gates; g++) {
+      let coached = 0;
+      for (let g = 0; g < gates + coached; g++) {
         await pg.waitForFunction(() => { const s = window.__peak.state(); return !s.R || (s.armed && window.__peak.W.gatesUp()); }, null, { timeout: 60000 });
         const s = await pg.evaluate(() => { const s = window.__peak.state(); return { R: !!s.R, cur: s.cur }; });
         if (!s.R) break;
+        if (g === 0 && !s.cur.coach) out.fails.push(tag + ': the first gate of a new level is not the coached Together gate (Coach shows you first)');
+        if (s.cur.coach) { coached = 1; const sc = await pg.evaluate(() => { const r = window.__peak.state().R; return { right: r.right, asked: r.asked, k: r.k }; }); if (sc.right || sc.asked) out.fails.push(tag + ': Watch me counted in his score'); }
         if (JSON.stringify(s.cur).indexOf('"a"') >= 0) out.fails.push(tag + ': the item on the page holds its key');
         const words = await pg.evaluate(() => window.__peak.W.stats().gates), j = B.judge(s.cur.lv, s.cur.i, '');
         let lane = words.indexOf(j.right);
