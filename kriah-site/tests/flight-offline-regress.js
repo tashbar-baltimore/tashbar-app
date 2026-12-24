@@ -17,6 +17,10 @@ function build(){
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rf-offline-')), B = path.join(dir, 'bundle'), OUT = path.join(dir, 'single');
   if(process.env.FROM) fs.cpSync(process.env.FROM, B, {recursive:true});   // a bundle folder already built (for example the private preview's)
   else execFileSync('node', [path.join(AROOT, 'kriah-site', 'public', 'royal', 'tests', 'bundle.js'), B], {stdio:'pipe'});   // this checkout's page, every loader file inlined
+  /* this branch's flight.js and flight.css replace the bundle's copies (as the header says), wherever the bundle keeps them */
+  let swapped = 0; const walk = d => fs.readdirSync(d, {withFileTypes:true}).forEach(e => { const f = path.join(d, e.name); if(e.isDirectory()) return walk(f);
+    if(e.name === 'flight.js' || e.name === 'flight.css'){ fs.copyFileSync(path.join(FLIGHT, e.name), f); swapped++; } }); walk(B);
+  if(swapped < 2) throw new Error('the bundle has no flight.js / flight.css to replace (' + swapped + ')');
   const read = f => fs.readFileSync(path.join(B, f), 'utf8'), js = t => t.replace(/<\/script/gi, '<\\/script');
   const art = {}; fs.readdirSync(path.join(B, 'art')).forEach(f => { art[f] = 'data:image/' + (/\.png$/.test(f) ? 'png' : 'webp') + ';base64,' + fs.readFileSync(path.join(B, 'art', f)).toString('base64'); });
   const shim = `(function(){ var M = ${JSON.stringify(art)};
@@ -57,8 +61,15 @@ async function toFlight(p, how){
   await p.click('.rj-go'); await p.waitForSelector('#rjname'); await p.fill('#rjname', 'Testflight'); await p.click('.rj-go');
   await p.waitForSelector('.rp-teacher, .rj-adult, .rj-meter', {timeout:8000}); if(await p.$('.rp-teacher')){ await p.click('.rp-teacher'); }
   await p.waitForSelector('.rj-adult, .rj-meter', {timeout:8000}); if(await p.$('.rj-adult')) await p.click('.rj-adult'); else await p.click('.rj-go');
-  await p.waitForSelector('.rj-scroll .rj-heb', {timeout:12000});
-  for(let n = 0; n < 15 && !(await p.$('.rj-card .rj-big')); n++){ await p.waitForSelector('.rj-strip.on', {timeout:8000}); await p.keyboard.press('n'); await p.waitForTimeout(150); }
+  /* placement as it is now (A cf5c86297): a reading scroll (the grown-up says Not yet) OR a look-alike pair he taps; a new reader is placed at the start */
+  await p.waitForSelector('.rj-scroll .rj-heb, .rj-signs .rj-sign', {timeout:12000});
+  for(let n = 0; n < 15 && !(await p.$('.rj-card .rj-big')); n++){
+    await p.waitForSelector('.rj-on .rj-heb, .rj-signs .rj-sign:not([disabled]), .rj-card .rj-big', {timeout:8000}); if(await p.$('.rj-card .rj-big')) break;
+    if(await p.$('.rj-signs .rj-sign:not([disabled])')){   // the pair: he taps the one the grown-up did NOT name (a new reader does not know it yet)
+      const w = await p.evaluate(() => { const m = ((document.querySelector('.rj-line') || {}).textContent || '').match(/Which one is ([^?]+)\?/), N = (window.KriahCourse && window.KriahCourse.NAME) || {}, o = [...document.querySelectorAll('.rj-signs .rj-sign:not([disabled])')].map(b => b.dataset.o);
+        const r = o.find(x => N[x] === (m && m[1].trim())) || o[0]; return o.find(x => x !== r) || o[0]; });
+      await p.click(`.rj-signs .rj-sign[data-o="${w}"]`); await p.waitForTimeout(700); continue; }
+    await p.waitForSelector('.rj-strip.on', {timeout:8000}); await p.keyboard.press('n'); await p.waitForTimeout(150); }
   await p.click('.rj-go');
   for(let n = 0; n < 60; n++){ const t = await step(p);
     if(t === 'fly' && await p.$('.rj-flight .rf-sign')) return true;
@@ -112,6 +123,21 @@ async function readable(p, tag){   // goal and signs on screen and readable, tar
     await touch('touchStart', [{x:t.x, y:t.y}]); await p.waitForTimeout(60); await touch('touchEnd', []);
     await p.waitForFunction(n => (window.RoyalJourney.reader() || {events:[]}).events.filter(e => /^fly:/.test(e.itemId)).length > n, e3, {timeout:6000}).catch(() => {});
     const e4 = await flyEvents(p); ok(e4.length === e3 + 1 && /^right/.test(e4[e4.length - 1]), `touch 390: a plain tap on the right sign flies through it (${e4.slice(e3).join(',') || 'no event'})`);
+    /* the cold bundle, a phone: a boy who touches nothing answers nothing; a miss, the repair, Fly again (the ring at once), and the retry by a finger
+       drag that starts on a scroll and rests on the right one: exactly notyet then right+aid, no attempt lost or added */
+    { await waitFly(p); s = await fl(p); const e5 = (await flyEvents(p)).length; await p.waitForTimeout(7000); const e6 = (await flyEvents(p)).length;
+      const dbg = e6 === e5 ? '' : ' ' + JSON.stringify(await p.evaluate(() => { const f = window.RoyalJourney.flight, s = f.state, r = window.RoyalJourney.reader(); return {last:r.events.slice(-1)[0], ph:s.phase, gate:s.gate, acted:s.acted, pick:s.pick, commit:s.commit, tx:s.tx}; })).slice(0, 500);
+      ok(e6 === e5, `bundle 390: 7 s with no touch counts no attempt (${e5}->${e6})` + dbg);
+      const tapAt = async (x, y, id) => { await touch('touchStart', [{x, y, id}]); await p.waitForTimeout(60); await touch('touchEnd', []); };
+      const wr = await signCenter(p, (s.k + 1) % 2); await tapAt(wr.x, wr.y, 3);
+      await p.waitForSelector('.rf-card.in .rf-pair', {timeout:8000}); const rp = await p.$eval('.rf-card', c => c.textContent.replace(/\s+/g, ' ').trim());
+      const go = await (await p.$('.rf-card.in .rf-go')).boundingBox(); await tapAt(go.x + go.width / 2, go.y + go.height / 2, 4);
+      const shown = await p.evaluate(() => new Promise(res => { const t0 = performance.now(), f = () => { const g = window.RoyalJourney.flight; if(g && g.state.phase === 'fly'){ const r = document.querySelector('.rf-ring'); return res(!!(r && r.getClientRects().length)); } if(performance.now() - t0 > 5000) return res(null); requestAnimationFrame(f); }; f(); }));
+      s = await fl(p); const rr = await (await p.$('.rf-ring')).boundingBox(); await touch('touchStart', [{x:rr.x + rr.width / 2, y:rr.y + rr.height / 2, id:5}]);
+      for(let i = 0; i < 40; i++){ const c2 = await signCenter(p, s.k); await touch('touchMove', [{x:c2.x, y:c2.y, id:5}]); await p.waitForTimeout(80); if(await p.$(`.rf-sign[data-k="${s.k}"].near`)) break; }
+      await touch('touchEnd', []); for(let i = 0; i < 60 && (await flyEvents(p)).length < e5 + 2; i++) await p.waitForTimeout(200); await p.waitForTimeout(800);
+      const ev = (await flyEvents(p)).slice(e5);
+      ok(shown === true && ev.join(',') === 'notyet,right+aid' && /Fly again/.test(rp), `bundle 390: miss -> repair "${rp.slice(0, 70)}" -> Fly again (ring shown at once: ${shown}) -> finger drag rests on the right scroll: ${ev.join(',') || 'no event'}`); }
     ok(!errs.length, `offline 390: no page errors ${errs.slice(0, 2).join(' / ')}`);
     ok(!nets.length, `offline 390: no network request at all (${nets.length}${nets.length ? ': ' + nets.slice(0, 2).join(', ') : ''})`);
     await ctx.close(); }

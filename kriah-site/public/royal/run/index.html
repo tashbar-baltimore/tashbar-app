@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Royal Run: private test page (Lane C, made-up reader)</title>
+<link rel="stylesheet" href="run.css">
+<style>html,body{margin:0;height:100%;font:16px system-ui,sans-serif;background:#111}#h{position:absolute;inset:0 0 64px 0}
+.strip{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;gap:10px;align-items:center;justify-content:center;background:#fff8e6}
+.strip button{font:700 18px system-ui;padding:10px 22px;border-radius:10px;border:2px solid #1b2440;background:#fff}.strip .ok{background:#e6f6e6}.strip .no{background:#fde8e8}</style></head>
+<body><div id="h"></div>
+<div class="strip"><span>Grown-up:</span><button class="ok" type="button">Right (R)</button><button class="no" type="button">Not yet (N)</button></div>
+<script src="run.js"></script>
+<script>
+/* made-up reader only. This page stands in for A's journey: each grown-up press (R / N) writes one event per skill of the sign, all with the
+   same attemptId (A's attempt()), and keeps them in this tab's sessionStorage like A's save, so a reload can be tried. run.js itself saves nothing. */
+const q = new URLSearchParams(location.search), KEY = 'rr-test-events', skills = +q.get('skills') || 3;
+window.__events = JSON.parse(sessionStorage.getItem(KEY) || '[]'); window.__goals = []; let n = __events.length;
+window.__mount = () => (window.__run = RoyalRun.mount(document.getElementById('h'), {land: q.get('land') || 'fortress', goal: +q.get('goal') || 10, calm: q.get('calm') === '1', history: __events, onGoal: s => { window.__goals.push(s); window.__goal = s; }}));
+__mount();
+function adult(ok, aid){ const id = 'att-synthetic-' + (++n), out = [];
+  for (let k = 0; k < skills; k++) { const ev = {syntheticReaderKey: 'synthetic-run', skillId: ['L:x', 'N:y', 'B:z'][k % 3], itemId: 'arcade:' + n, mode: 'read', aidUsed: !!aid, verifiedBy: 'adult', result: ok ? 'right' : 'notyet', at: new Date().toISOString(), attemptId: id};
+    __events.push(ev); out.push(__run.advance(ev)); }
+  sessionStorage.setItem(KEY, JSON.stringify(__events)); return out; }
+window.__adult = adult;
+document.querySelector('.ok').onclick = () => adult(true); document.querySelector('.no').onclick = () => adult(false);
+addEventListener('keydown', e => { if (e.repeat) return; if (e.key === 'r' || e.key === 'R') adult(true); if (e.key === 'n' || e.key === 'N') adult(false); if (e.key === 'h') adult(true, true); });
+</script></body></html>

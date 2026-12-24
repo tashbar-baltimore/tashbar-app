@@ -1,0 +1,22 @@
+/* ROYAL RUN (Lane C): the moving world for A's reading mission. Pictures only from the library; nothing here is a button. */
+.rr{position:relative;overflow:hidden;background:#2f4f86;contain:strict}
+.rr-sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rr-row{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:6px;max-width:calc(100% - 24px);pointer-events:none}
+.rr-row i{flex:1 1 0;min-width:0;width:72px;max-width:72px;aspect-ratio:1024/320;display:block;opacity:.55;transition:opacity .2s}
+.rr-row i img{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.rr-row i.rr-in{opacity:1;animation:rr-pop .32s cubic-bezier(.2,1.6,.4,1)}
+.rr-row i.rr-was{animation:none}
+.rr::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 90px 24px rgba(120,190,255,.75)}
+.rr-help::after{animation:rr-help .9s ease-out}
+@keyframes rr-help{30%{opacity:1}100%{opacity:0}}
+@keyframes rr-pop{0%{transform:translateY(-60px) scale(1.8)}100%{transform:none}}
+.rr-door{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;transition:opacity .4s,transform .7s ease-out;pointer-events:none}
+.rr-door img{position:absolute;inset:0;width:100%;height:100%}
+.rr-dl{transform-origin:12% 50%;transition:transform .8s .35s ease-in-out}.rr-dr{transform-origin:88% 50%;transition:transform .8s .35s ease-in-out}
+.rr-was .rr-door,.rr-was .rr-dl,.rr-was .rr-dr{transition:none}
+.rr-open .rr-door{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.rr-open .rr-dl{transform:perspective(900px) rotateY(70deg)}.rr-open .rr-dr{transform:perspective(900px) rotateY(-70deg)}
+.rr-nope .rr-row{animation:rr-sway .35s ease-out}
+@keyframes rr-sway{25%{transform:translateX(calc(-50% - 6px))}75%{transform:translateX(calc(-50% + 6px))}}
+.rr-calm .rr-row i.rr-in,.rr-calm.rr-nope .rr-row{animation:none}.rr-calm.rr-help::after{animation:rr-help .9s step-end}.rr-calm .rr-door,.rr-calm .rr-dl,.rr-calm .rr-dr{transition:none}
+@media (prefers-reduced-motion:reduce){.rr-row i.rr-in,.rr-nope .rr-row{animation:none}.rr-help::after{animation:rr-help .9s step-end}.rr-door,.rr-dl,.rr-dr{transition:none}}

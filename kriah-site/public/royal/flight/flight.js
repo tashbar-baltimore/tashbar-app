@@ -170,6 +170,7 @@ function play(host, opts){
     const goal = host.querySelector('.rf-goal'), hp = host.querySelector('.rf-help'); if (!goal || !hp) return;
     if (hp.textContent && !hp.classList.contains('gone') && hp.textContent !== helpText()) hp.textContent = helpText();   // phone words on a phone, after a resize too
     const top = goal.offsetTop + goal.offsetHeight + 8, bottom = H - (hp.classList.contains('gone') || !hp.textContent ? 8 : H - hp.offsetTop + 8);
+    G.top = top; G.bot = bottom;   // the band the scrolls live in: the fly-through zoom never leaves it
     const band = Math.max(60, bottom - top), want = phone ? 150 : 200;
     const col = W < 600 && H > W * 1.25 && band > 300;
     if (col !== G.col) { G.col = col; if (st.spots && els.length) { st.spots = layout(els.length, null, R, spotList()); const ri = els.findIndex(d => d.dataset.letter === (cur() || {}).answer); if (ri > 0) [st.spots[0], st.spots[ri]] = [st.spots[ri], st.spots[0]]; st.swap = null; } }
@@ -201,10 +202,14 @@ function play(host, opts){
   function placeSigns(){
     if (st.phase === 'fly' || st.phase === 'cross') els.forEach((d, k) => { const c = spotXY(k), base = G.base;
       let sc = c.sc, op = 1; if (st.phase === 'cross' && k === st.crossK) { const t = Math.min(1, st.crossT / (calm ? .35 : .6)); sc *= st.crossOk ? (calm ? 1 : 1 + t * 1.6) : 1; op = st.crossOk ? 1 - t : 1; }
-      const sz = Math.max(G.floor, base * sc) * (c.m || 1); /* far away a scroll is never smaller than its letter needs (it shrinks only while two change places) */
+      let sz = Math.max(G.floor, base * sc) * (c.m || 1); /* far away a scroll is never smaller than its letter needs (it shrinks only while two change places) */
+      if (st.phase === 'cross' && k === st.crossK && G.bot) { /* the fly-through zoom stays inside the band and the screen: never over the goal bar, the top bar or a grown-up button */
+        const room = .9 * Math.min(2 * Math.min(c.y - G.top, G.bot - c.y) - 12, 2 * (Math.min(c.x, W - c.x) - 12) / AS);   /* .9: room for its tilt */ sz = Math.min(sz, Math.max(Math.max(G.floor, base * c.sc) * (c.m || 1), room)); }
       const un = calm ? 1 : Math.min(1, ((st.tm || 0) - (st.dealT || 0)) / .45), ue = 1 - Math.pow(1 - un, 3), w = sz * AS * (.22 + .78 * ue);   // it unrolls as it comes out
       d.style.width = w + 'px'; d.style.height = sz + 'px'; d.style.transform = 'translate(' + (c.x - w / 2) + 'px,' + (c.y - sz / 2) + 'px) rotate(' + (c.tilt || 0).toFixed(2) + 'deg)'; d.style.opacity = op;
       const b = d.querySelector('b'); b.style.fontSize = Math.max(30, sz * .56) + 'px'; b.style.opacity = un < 1 ? Math.max(0, (un - .5) * 2).toFixed(2) : ''; d.style.zIndex = String(10 + Math.round(sc * 10)); }); }
+  /* his gold ring: placed and shown in the same moment the phase changes (no frame with the phase 'fly' and the ring hidden) */
+  function placeRing(){ const r = ringXY(); const rh = (G.ring || 80) / 2; ring.style.transform = 'translate(' + (r.x - rh) + 'px,' + (r.y - rh) + 'px)'; ring.style.display = st.phase === 'fly' || st.phase === 'cross' ? '' : 'none'; }
   /* the shields of one sign */
   function deal(){
     const it = cur(); if (!it) return finish();
@@ -217,7 +222,7 @@ function play(host, opts){
       if (pool.length) { ch.push(pool[0]); if (!st.saidThree) { st.saidThree = true; setTimeout(() => cheer('Now there are three signs!'), 50); } } }
     const sp = layout(ch.length, st.lastSpots || st.lastSpot, R, spotList());   // never where the right one started or ended last time
     const ri = ch.indexOf(it.answer); [sp[0], sp[ri]] = [sp[ri], sp[0]];   // sp[ri] is the right one's place: layout() keeps index 0 off the last place
-    st.spots = sp; st.lastSpot = sp[ri]; st.lastSpots = [sp[ri]]; st.dealT = st.tm || 0; st.p = 0; st.commit = false; st.hold = 0; st.crossK = -1; st.pick = -1; st.qt = Date.now(); st.phase = 'fly';
+    st.spots = sp; st.lastSpot = sp[ri]; st.lastSpots = [sp[ri]]; st.dealT = st.tm || 0; st.p = 0; st.commit = false; st.hold = 0; st.crossK = -1; st.pick = -1; st.acted = false; st.qt = Date.now(); st.phase = 'fly';
     /* its partner: on a wide screen a scroll in the next column, so their path never crosses the third scroll (upright phone: any, they pass at the sides) */
     const SPl = spotList(), oth = ch.map((_, j) => j).filter(j => j !== ri), near = G.col ? oth : oth.filter(j => Math.abs(SPl[sp[j]][0] - SPl[sp[ri]][0]) <= 1.01), pool = near.length ? near : oth;
     st.swap = st.level >= 2 && !calm && ch.length > 1 ? {at: .3 + R() * .12, a: ri, b: pool[Math.floor(R() * pool.length)], e: -1} : null;
@@ -236,7 +241,7 @@ function play(host, opts){
       d.addEventListener('click', e => { e.stopPropagation(); if (e.detail === 0 && st.phase === 'fly' && !paused()) fly(); });   // Enter or Space on a focused sign, or an accessibility click: that sign (pointer taps are handled on pointerdown/up)
       signs.appendChild(d); return d; });
     placeSigns();
-    $('.rf-name').textContent = nameIt(it); $('.rf-gu').textContent = isSound(it.answer) ? 'Grown-up: say the sound.' : 'Grown-up: say the name.'; $('.rf-ask').textContent = isSound(it.answer) ? 'Fly through the one that says' : 'Fly through'; $('.rf-goal').classList.toggle('again', !!st.retry); pips(); geom(); placeSigns(); sayGoal(); }
+    $('.rf-name').textContent = nameIt(it); $('.rf-gu').textContent = isSound(it.answer) ? 'Grown-up: say the sound.' : 'Grown-up: say the name.'; $('.rf-ask').textContent = isSound(it.answer) ? 'Fly through the one that says' : 'Fly through'; $('.rf-goal').classList.toggle('again', !!st.retry); pips(); geom(); placeSigns(); placeRing(); sayGoal(); }
   /* where shield k is: grid units (gx, gy) and on screen */
   /* far away the signs already stand apart enough for a full-size letter on each (F0 of their near spread) */
   const vp = () => ({x: W / 2, y: G.cy});
@@ -276,7 +281,7 @@ function play(host, opts){
     if (down && (e.key === ' ' || e.key === 'Enter') && st.phase === 'fly') { st.pick = -1; st.commit = true; st.taps++; e.preventDefault(); } };
   const kd = onKey(true), ku = onKey(false); root.addEventListener('keydown', kd); root.addEventListener('keyup', ku);
   let drag = false;
-  const toGrid = e => { const r = host.getBoundingClientRect(), v = vp(), sp = spread(), f = persp(); st.ty = Math.max(-1.15, Math.min(1.15, (e.clientY - r.top - v.y) / (sp.y * f))); st.tx = Math.max(-1.3, Math.min(1.3, (e.clientX - r.left - v.x) / (sp.x * f) - G.shear * st.ty)); };
+  const toGrid = e => { st.acted = true; const r = host.getBoundingClientRect(), v = vp(), sp = spread(), f = persp(); st.ty = Math.max(-1.15, Math.min(1.15, (e.clientY - r.top - v.y) / (sp.y * f))); st.tx = Math.max(-1.3, Math.min(1.3, (e.clientX - r.left - v.x) / (sp.x * f) - G.shear * st.ty)); };
   cv.addEventListener('pointerdown', e => { if (st.phase !== 'fly' || paused()) return; drag = true; st.taps++; st.commit = false; st.pick = -1; toGrid(e); });
   cv.addEventListener('pointermove', e => { if (drag && st.phase === 'fly') toGrid(e); });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => cv.addEventListener(ev, () => { drag = false; }));
@@ -352,11 +357,12 @@ function play(host, opts){
       if (!ax && !ay && st.tx != null) { const dx = st.tx - st.rx, dy = st.ty - st.ry; ax = Math.abs(dx) < .02 ? 0 : Math.max(-1, Math.min(1, dx * 4)); ay = Math.abs(dy) < .02 ? 0 : Math.max(-1, Math.min(1, dy * 4)); }
       const vm = st.pick >= 0 ? 3.4 : 2.4; st.vx += (ax * vm - st.vx) * Math.min(1, dt * 9); st.vy += (ay * vm * .8 - st.vy) * Math.min(1, dt * 9);
       st.rx = Math.max(-1.3, Math.min(1.3, st.rx + st.vx * dt)); st.ry = Math.max(-1.15, Math.min(1.15, st.ry + st.vy * dt));
+      if (keys.l || keys.r || keys.u || keys.d || drag) st.acted = true;   // he moved the ring himself on this sign
       const o = over(); els.forEach((d, k) => d.classList.toggle('near', k === o));
       if (o >= 0 && st.tx == null && !drag && !(keys.l || keys.r || keys.u || keys.d)) { const g = gridOf(o); st.tx = g[0]; st.ty = g[1]; }   // let go near a sign: the ring settles on it (he brought it there)
       /* he flies through when the signs have come close and his ring sits on one (a short hold), or at once when he chose (tap, Space, Enter, ↑) */
       if (st.pick >= 0) { const g = gridOf(st.pick); st.tx = g[0]; st.ty = g[1]; if (st.p > .55 && (calm || Math.hypot(g[0] - st.rx, (g[1] - st.ry) * 1.4) < .2)) cross(st.pick); }   /* a tapped scroll: the ring flies to it (following it if it moves) and goes through it when it gets there */
-      else { if (o >= 0 && st.p >= 1) { st.hold += dt; if (st.hold > .35) cross(o); } else st.hold = 0;
+      else { if (o >= 0 && st.p >= 1 && st.acted) { st.hold += dt;   /* only a ring HE moved there: a ring that merely starts on a scroll never answers for him */ if (st.hold > .35) cross(o); } else st.hold = 0;
         if (o >= 0 && st.commit && st.p > .55 && st.phase === 'fly') cross(o); }
       void prog; }
     else if (st.phase === 'cross') { st.crossT += dt; if (st.crossT > (calm ? .35 : .6)) { if (st.crossOk) { st.gate++; st.retry = false; deal(); } else repair(st.crossChose); } }
@@ -383,7 +389,7 @@ function play(host, opts){
     /* the shields */
     placeSigns();
     /* his gold ring */
-    const r = ringXY(); const rh = (G.ring || 80) / 2; ring.style.transform = 'translate(' + (r.x - rh) + 'px,' + (r.y - rh) + 'px)'; ring.style.display = st.phase === 'fly' || st.phase === 'cross' ? '' : 'none';
+    placeRing();
     /* sparks */
     for (let i = sparks.length - 1; i >= 0; i--) { const s = sparks[i]; s.t += dt; if (s.t > s.life) { sparks.splice(i, 1); continue; } s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 260 * dt;
       cx.globalAlpha = 1 - s.t / s.life; cx.fillStyle = i % 3 ? '#ffd34d' : '#fff6c8'; cx.fillRect(s.x - 2, s.y - 2, 4, 4); }

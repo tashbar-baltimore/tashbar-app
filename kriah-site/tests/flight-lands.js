@@ -108,4 +108,28 @@ srv.listen(0, async () => { const b = await chromium.launch();
         if(r.f) swaps++; frames += r.f; worst = Math.max(worst, r.w); off += r.o; three = Math.max(three, r.n); if(r.f) minLetter = Math.min(minLetter, r.ml); await p.close(); }
       ok(swaps >= 4 && three === 3 && worst <= 2 && !off, `${vp.width} swap: ${swaps} swaps with ${three} scrolls, ${frames} frames: worst overlap ${Math.round(worst)} px, ${off} off screen or over the goal, letters ${minLetter} px+ while they pass`); } }
 
+  /* 8. the fly-through (a right sign zooms as he passes it): on every frame the zoomed scroll stays on screen, under the goal and above the
+     help line, so it never covers a bar or a grown-up button around the flight; 1366 and 390, two and three scrolls, every right sign */
+  for(const vp of [{width:1366, height:768}, {width:390, height:844}]) { let crosses = 0, frames = 0, out = 0, worst = '', grow = 0;
+    for(const o of [{lesson:1, gates:5, seed:'z1'}, {lesson:7, gates:5, seed:'z2', history:Array.from({length:4}, (_, i) => ({version:'royal-flight-1', skillId:'L:י', result:'right', aidUsed:false, itemId:'x' + i}))}]){
+      const p = await start(b, o, vp); await ready(p);
+      await p.evaluate(() => { window.__fx = {c:0, f:0, o:0, w:'', g:0}; let was = ''; const mon = () => { const s = __c.state;
+        if(s.phase === 'cross' && s.crossOk){ const d = document.querySelectorAll('.rf-sign')[s.crossK]; if(was !== 'cross') __fx.c++; __fx.f++;
+          if(d && +d.style.opacity > .05){ const a = d.getBoundingClientRect(), g = document.querySelector('.rf-goal').getBoundingClientRect().bottom, hp = document.querySelector('.rf-help'),
+              hb = hp && hp.textContent && !hp.classList.contains('gone') && hp.getClientRects().length ? hp.getBoundingClientRect().top : innerHeight;
+            __fx.g = Math.max(__fx.g, a.height);
+            const bad = Math.max(-a.left, a.right - innerWidth, g - a.top, a.bottom - hb); if(bad > 2){ __fx.o++; if(!__fx.w) __fx.w = Math.round(bad) + ' px at ' + [a.left, a.top, a.right, a.bottom].map(Math.round).join(','); } } }
+        was = s.phase; if(s.phase !== 'end') requestAnimationFrame(mon); }; requestAnimationFrame(mon); });
+      for(let g = 0; g < 6; g++){ try { await p.waitForFunction(() => __c.state.phase === 'fly' && __c.state.p > .3, null, {timeout:9000}); } catch(e){ break; }
+        const k = await p.evaluate(() => { const it = __c.items[__c.state.gate]; return [...document.querySelectorAll('.rf-sign')].findIndex(d => d.dataset.letter === it.answer); });
+        await p.dispatchEvent('.rf-sign[data-k="' + k + '"]', 'pointerdown'); await p.waitForFunction(() => __c.state.phase !== 'cross' && __c.state.phase !== 'fly' || __c.state.phase === 'fly' && __c.state.p < .2, null, {timeout:9000}).catch(() => {}); await p.waitForTimeout(150); }
+      const r = await p.evaluate(() => __fx); crosses += r.c; frames += r.f; out += r.o; worst = worst || r.w; grow = Math.max(grow, r.g); await p.close(); }
+    ok(crosses >= 6 && !out, `${vp.width} fly-through: ${crosses} right signs, ${frames} frames, zoomed scroll up to ${Math.round(grow)} px tall, ${out} frames past the goal, the help line or the screen edge${worst ? ' (' + worst + ')' : ''}`); }
+
+  /* 9. a ring he never moved answers nothing: with no key, tap or finger, the signs arrive and wait (on a phone the ring starts on a scroll) */
+  for(const vp of [{width:1366, height:768}, {width:390, height:844}]) { let att = 0, arrived = 0;
+    for(const seed of ['n1', 'n2', 'n3']){ const p = await start(b, {lesson:1, gates:4, seed}, vp); await ready(p); await p.waitForTimeout(9000);
+      const r = await p.evaluate(() => ({n:__ev.length, p:__c.state.p, ph:__c.state.phase})); att += r.n; if(r.p >= 1 && r.ph === 'fly') arrived++; await p.close(); }
+    ok(!att && arrived === 3, `${vp.width} no input: the signs arrived ${arrived} of 3 times and ${att} attempts were counted (a ring he did not move never answers)`); }
+
   await b.close(); srv.close(); console.log(fails ? fails + ' FAIL' : 'all ok'); process.exit(fails ? 1 : 0); });
