@@ -17896,6 +17896,66 @@
    "teaching": "pass",
    "date": "2026-12-24T00:05Z",
    "note": "Claude look, not a person's (CORE58-LOOK-G2): robot 2 plays FAILS 0 at 1366 (all right) and 390 (with misses), emulated Chromium, not hardware or a child; every screen viewed on contact sheets; fold scan: every Check button above 768 at 1366; hint-answer, fresh-check and S1 clean; check has no hints. Note: build items show the first word capitalized for him (it.low), so the sentence capital is taught only by the tap tasks."
+  },
+  {
+   "lesson": "g2-words/ws15",
+   "commit": "b9d7aa37d",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS6fHAK3NWaT6FKnWgp",
+   "builder": "Word Study builders; POOL-BITE text swaps by session_01RanvkmNQFv2F4bBDimMPvS",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-24T00:45Z",
+   "note": "Claude look (seat CORE58-LOOK-W, built and fixed none): robot play of a LOCAL build of claude/v2-all in emulated Chromium (not the board channel, not a Chromebook), 1366 all right 3 stars + 390 with misses 2 stars, FAILS 0; every 390 screen viewed on a contact sheet, answers on the picture zoomed; POOL-BITE swaps read right for the skill (snack; gnat 'a tiny bug that flies'; white/quite/kite vs quiet/wit); mistakes 0."
+  },
+  {
+   "lesson": "g2-words/ws16",
+   "commit": "b9d7aa37d",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS6fHAK3NWaT6FKnWgp",
+   "builder": "Word Study builders; POOL-BITE text swaps by session_01RanvkmNQFv2F4bBDimMPvS",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-24T00:45Z",
+   "note": "Claude look (seat CORE58-LOOK-W, built and fixed none): robot play of a LOCAL build of claude/v2-all in emulated Chromium (not the board channel, not a Chromebook), 1366 all right 3 stars + 390 with misses 2 stars, FAILS 0; every 390 screen viewed on a contact sheet, answers on the picture zoomed; POOL-BITE swaps read right for the skill (snack; gnat 'a tiny bug that flies'; white/quite/kite vs quiet/wit); mistakes 0."
+  },
+  {
+   "lesson": "g7-words/ws10",
+   "commit": "b9d7aa37d",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS6fHAK3NWaT6FKnWgp",
+   "builder": "Word Study builders; POOL-BITE text swaps by session_01RanvkmNQFv2F4bBDimMPvS",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-24T00:45Z",
+   "note": "Claude look (seat CORE58-LOOK-W, built and fixed none): robot play of a LOCAL build of claude/v2-all in emulated Chromium (not the board channel, not a Chromebook), 1366 all right 3 stars + 390 with misses 2 stars, FAILS 0; every 390 screen viewed on a contact sheet, answers on the picture zoomed; POOL-BITE swaps read right for the skill (snack; gnat 'a tiny bug that flies'; white/quite/kite vs quiet/wit); mistakes 0."
   }
  ]
 }

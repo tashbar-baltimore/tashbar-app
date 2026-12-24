@@ -123,6 +123,22 @@
    ],
    "note": "the core is good: on a real market photo he taps the sign to do first, then writes what that part makes, on the bill of lulav, esrog and hadassim",
    "owner": "G5 math builder (G5-ORD6) or a free builder: cut to today, warm-up, watch me + together for each way, the short try, the check (model frev.js), then a fresh look"
+  },
+  "g6-words/ws9": {
+   "date": "2026-12-24T02:10Z",
+   "by": "CORE58-LOOK-W fresh look (session_01DTZeS6fHAK3NWaT6FKnWgp, built and fixed none), emulated Chromium at 1366 and 390",
+   "defects": [
+    "at 390 the answer boxes on the picture (scene.at x 66, y 84, w 16) are too narrow: 'supervisor' shows as about 10px boxes and he cannot read his own spelling (1366 is fine). Same fault as g5-words/ws4 (fixed by widening its spot). Shared fix proposed in MONDAY row FIX-ONSC-PHONE; a lesson-level fix is to widen scene.at to about 48-60% where the picture allows"
+   ],
+   "owner": "open: MONDAY row FIX-ONSC-PHONE (shared) or any builder per lesson; then a fresh look by a session that did not fix it"
+  },
+  "g6-words/ws15": {
+   "date": "2026-12-24T02:10Z",
+   "by": "CORE58-LOOK-W fresh look (session_01DTZeS6fHAK3NWaT6FKnWgp, built and fixed none), emulated Chromium at 1366 and 390",
+   "defects": [
+    "at 390 the answer boxes on the picture (scene.at x 48, y 85, w 36) are too narrow: 'noticeable' shows as about 10px boxes and he cannot read his own spelling (1366 is fine). Same fault as g5-words/ws4 (fixed by widening its spot). Shared fix proposed in MONDAY row FIX-ONSC-PHONE; a lesson-level fix is to widen scene.at to about 48-60% where the picture allows"
+   ],
+   "owner": "open: MONDAY row FIX-ONSC-PHONE (shared) or any builder per lesson; then a fresh look by a session that did not fix it"
   }
  }
 }
