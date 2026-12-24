@@ -47,8 +47,8 @@ module.exports = async function (browser) {
       if (s.done) break;
       if (s.m) { nm++; const other = (s.m.bad + 1) % 3; await pg.click('.rx-mrow[data-m="' + other + '"]');
         const t = await pg.textContent('#card'); if (nm === 1 && !/That line is right/.test(t)) man = 'a right line tapped did not say "That line is right"';
-        await pg.click('.rx-mrow[data-m="' + s.m.bad + '"]'); await pg.waitForFunction(() => !window.__rx.state().m);
-        const t2 = await pg.textContent('#card'); if (!/Fixed!/.test(t2)) man = 'the fixed manifest did not say Fixed!'; continue; }
+        await pg.click('.rx-mrow[data-m="' + s.m.bad + '"]'); const t2 = await pg.textContent('#card');
+        if (!/Fixed!/.test(t2)) man = 'the fixed manifest did not say Fixed! (' + nm + ': ' + t2.slice(-160) + ')'; await pg.waitForFunction(() => !window.__rx.state().m); continue; }
       if (s.j.retry) { await pg.click('.rx-sw[data-k="' + rightK(s.j) + '"]'); await pg.waitForFunction(() => { const j = window.__rx.state().j; return !j || !j.retry; }); continue; }
       nj++; const k = rightK(s.j);
       if (nj === 1) { if (!s.j.worked) worked = 'the first junction is not the worked move';

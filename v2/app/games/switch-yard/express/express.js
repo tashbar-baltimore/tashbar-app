@@ -57,11 +57,12 @@ const STAGES = [
 function tracksOf(lv) { const l = B.level(lv); return B.PAIR[l.op] ? null : B.tracks[l.op]; }
 /* a car: the bank's own item; the branches are its levers (sort lines: the tracks; word lines: the two words) */
 function deal(lv, n, avoid) {
-  const l = B.level(lv), idx = []; for (let i = 0; i < l.count; i++) if (!avoid[lv + '#' + i]) idx.push(i);
-  for (let t = 0; t < 60; t++) { const a = shuffle(idx.slice()).slice(0, n); let ok = true;
+  const l = B.level(lv); let idx = []; for (let i = 0; i < l.count; i++) if (!avoid[lv + '#' + i]) idx.push(i);
+  if (idx.length < n) { idx = []; for (let i = 0; i < l.count; i++) idx.push(i); }   /* one short line for all three stages: cars may ride again in a later stage */
+  for (let t = 0; t < 60 && idx.length >= n; t++) { const a = shuffle(idx.slice()).slice(0, n); let ok = true;
     for (let k = 2; k < a.length; k++) { const r = (x) => B.judge(lv, x, '').right; if (r(a[k]) === r(a[k - 1]) && r(a[k]) === r(a[k - 2])) ok = false; }
     if (ok) { a.forEach((i) => { avoid[lv + '#' + i] = 1; }); return a.map((i) => ({ lv, i })); } }
-  return shuffle(idx).slice(0, n).map((i) => ({ lv, i }));
+  const out = []; while (out.length < n) shuffle(idx.slice()).forEach((i) => { if (out.length < n) out.push({ lv, i }); }); return out;
 }
 
 /* ---------- 2. the railway: one long line, laid out from the stages ---------- */
@@ -304,8 +305,8 @@ function placeTrain() {
 /* the camera: behind and above the engine, looking ahead; it pulls back for the bridge and on a phone */
 const CAM = { p: new THREE.Vector3(), l: new THREE.Vector3(), init: false, shake: 0 };
 function camUpdate(dt) {
-  const tall = innerWidth / innerHeight < 0.9, wide = inBridge(R.s) ? 1.5 : 1, back = (tall ? 9 : 7.6) * wide, hgt = (tall ? 9.5 : 7.2) * wide, side = (tall ? 2.2 : 3.6) * wide;
-  const behind = R.s - back, pc = P3(behind, offAt(behind) + side, hgt), la = P3(R.s + (tall ? 16 : 13), offAt(R.s + 12) * 0.8, 1.0);
+  const tall = innerWidth / innerHeight < 0.9, wide = inBridge(R.s) ? 1.5 : 1, back = (tall ? 12 : 7.6) * wide, hgt = (tall ? 6.2 : 7.2) * wide, side = (tall ? 1.6 : 3.6) * wide;
+  const behind = R.s - back, pc = P3(behind, offAt(behind) + side, hgt), la = P3(R.s + (tall ? 34 : 13), offAt(R.s + 12) * 0.8, tall ? 3.5 : 1.0);
   if (!CAM.init) { CAM.p.copy(pc); CAM.l.copy(la); CAM.init = true; }
   const k = 1 - Math.exp(-4 * dt); CAM.p.lerp(pc, k); CAM.l.lerp(la, k);
   camera.position.copy(CAM.p); if (CAM.shake > 0 && !calm()) { CAM.shake -= dt; camera.position.x += (Math.random() - 0.5) * 0.25; camera.position.y += (Math.random() - 0.5) * 0.2; }
@@ -445,7 +446,7 @@ function step(dt) {
   /* where must he stop? a red signal (switch not set), a manifest not fixed, the buffer of a wrong branch, the end */
   const j = nextJ(); let stopS = Infinity;
   const m = EV.find((e) => e.kind === 'm' && !e.ok && e.s > R.s - 2);
-  if (j) { if (!j.shown && j.s - R.s < 150 && !armedM && !(m && m.s < j.s)) showJ(j); if (j.set == null || armedJ !== j) stopS = j.s - 11; }
+  if (j) { if (!j.shown && j.s - R.s < 150 && !armedM && !(m && m.s < j.s) && !EV.some((e) => e.kind === 'm' && e.shown && !e.done && e.s < j.s)) showJ(j); if (j.set == null || armedJ !== j) stopS = j.s - 11; }
   if (m) { if (!m.shown && m.s - R.s < 60 && (!j || j.passed || j.s > m.s)) showManifest(m); if (!m.ok) stopS = Math.min(stopS, m.s - 6); }
   if (armedJ && armedJ.stopAt) stopS = Math.min(stopS, armedJ.stopAt - 3);
   const end = EV.find((e) => e.kind === 'end'); stopS = Math.min(stopS, end.s);
@@ -461,7 +462,7 @@ function step(dt) {
   if (j && j.set != null && armedJ === j && j.took == null && R.s >= j.s) { if (j.pendingRight) { j.took = j.set; j.ok = true; R.decisions.push({ ok: true, first: false, ms: performance.now() - j.t0 }); R.fix++; S.right(document.querySelector('.rx-sw.set')); arrive(j); } else cross(j); }
   if (j && j.took != null && R.s > j.s + 46 && j.ok) { j.passed = true; armedJ = null; (j.pins || []).forEach((p) => LBL.drop(p)); j.pins = null; $('#card').hidden = true; $('#switches').innerHTML = ''; comeback(); }
   if (armedJ && armedJ.stopAt && R.v < 0.05 && armedJ.stopAt - R.s < 5 && !armedJ.retry && !R.reverse) retryPick();
-  if (m && m.ok && R.s > m.s + 4) { m.done = true; $('#card').hidden = true; }
+  EV.forEach((e) => { if (e.kind === 'm' && e.ok && !e.done && R.s > e.s + 4) { e.done = true; if (!armedJ) $('#card').hidden = true; } });
   if (R.s >= end.s - 0.5 && R.v < 0.1) finish();
 }
 R.comeback = [];

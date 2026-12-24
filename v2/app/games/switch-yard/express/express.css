@@ -62,8 +62,10 @@ body.rx-driving .rx-gauge{display:block;left:14px;right:auto;bottom:118px}
 .rx-btns{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.rx-plain{min-height:48px;border-radius:12px;border:2px solid #1f5a3c;background:#fff;font:inherit;font-weight:700;padding:0 16px;cursor:pointer}
 /* phone: the card on top, the switches across the bottom, Brake and Go above them */
 @media (max-width:760px){
-  #hud{top:auto;bottom:calc(var(--swh,80px) + 118px);left:auto;right:8px;transform:none}
-  .rx-card{left:8px;right:8px;top:60px;width:auto;padding:10px 12px;max-height:calc(100vh - 60px - var(--swh,80px) - 130px)}
+  #hud{top:4px}
+  .rx-tools{top:auto;bottom:calc(var(--swh,70px) + 108px);right:8px;flex-direction:column}
+  .rx-earn{top:44%;width:80vw}
+  .rx-card{left:8px;right:8px;top:62px;width:auto;padding:10px 12px;max-height:calc(100vh - 62px - var(--swh,80px) - 130px)}
   .rx-q{font-size:21px}.rx-q.long{font-size:18px}.rx-ask{font-size:15px}
   .rx-switches{left:8px;right:8px;transform:none;bottom:10px;max-width:none;flex-wrap:wrap;gap:8px}
   .rx-sw{flex:1 1 40%;min-width:0;min-height:58px}.rx-sw b{font-size:17px}

@@ -314,3 +314,34 @@ No MUST; 0 wrong keys (58 F1/F2 cars re-solved by hand); Calm forced ~100 s with
 3. Waits on a person: real Chromebook FPS with the route geometry (adds about 60 meshes per car, rebuilt on each car).
 ### Fresh review of the routes (`docs/v2-gallery/reviews/switch-yard-routes-rev1.json`, a reviewer that did not build it, at 0348e76b): Pass, no MUST
 Scores fun 4, clarity 4, never blocks 5, Calm 5, Chromebook 3. SHOULDs done: materials made once (no leak per car), the bridge deck is one instanced mesh (one draw call), "Push Go!" quip changed (the car never stalls), express sparks only with a car. Open: downhill without the brake can reach the screech; a person's look says if that feels fair. Re-checked: switch-yard.js 1366 and 390 (S5, E10, J3) FAILS 0; own play 7 cars, errors 0.
+
+## THE RUNAWAY EXPRESS (railway flagship, adventure #5), session_01T4M7Xo9QfW6QFwW3JAYjCo, 2026-12-24
+Meir 00:35 ET (his words, short): Switch Yard "fails" (annoying, unclear, stick figures, static word cards, no movement). Build a real 3D railway:
+the camera follows the engine, wheels move, visible switches, junctions, signals, yard → countryside → bridge/tunnel; the grammar decides the
+actual route and cargo; one simple control; no waiting or speed pressure on thinking; 3 truly different levels; fast recovery; pause; no idle credit.
+COORD 05:49 UTC gave this seat the Railway flagship (MONDAY line 22). Before: the board's Switch Yard at `a0f81ba7e` (still at `../index.html`).
+
+**Where:** `express/index.html`, `express/express.js`, `express/express.css`; test `v2/tests/switch-yard-express.js`. Uses `../bank.js` (all
+208 lines, judge, why lines, How to do it), the 2.0 stage (preview money, streak, cheers), `stage/gfx-kit.js` (quality, particles, labels, meter),
+`stage/race-loop.js` course(), library models and textures. Open: `/games/switch-yard/express/index.html` (showcase S1 → AV2 → E10),
+`?skill=GRAM.L02.01` or `?lv=AV2` (one line for all three stages), `&from=lesson` in a frame → "Back to the lesson" posts `half-done`.
+
+**How it plays (one continuous run, ~4-5 min at normal speed):** the train rolls by itself; Go (hold Up / pedal) speeds up, Brake (Down) slows.
+Before each junction the card shows a car's sentence and the branch signs stand in the world (track name + place: Main line, Repair depot,
+The workshop, Clock tower, Harbor sheds; word lines: the two words). He throws the switch (button, 1-4, Left/Right); the signal turns green.
+If he sets nothing the train stops at the red signal and waits (no clock, nothing counted). Crossing the points is the answer:
+right → the train takes that branch (stage 1: a car couples on, the train grows; stage 2: freight unloaded at the platform; stage 3: through the open tunnel);
+wrong → it runs to that branch's buffer, the why shows, he picks the right track, the train backs up and takes it (with help, no pay); the car comes back later.
+Stage 1 The Yard (6 junctions, sidings with parked wagons, first junction = worked move with only the right switch live);
+Stage 2 Countryside Freight (6, hills, a goat on the line: brake for it; the steam boost is earned with 3+ first-try rights);
+Stage 3 Bridge and Tunnel (4 junctions with tunnel portals; the bridge-keeper's MANIFEST twice: tap the wrong line to fix it; the bridge over a gorge;
+the brass headlamp earned with 7+). Then the city station, fireworks, end card: on your own X of N, with help, couplings, freight, manifests, run time,
+decisions a minute; engine paints unlock with stars (localStorage `rx1`). Pause (P/Esc/button), Slow mode (S/button).
+
+**Checks run (2026-12-24):** look script played the whole run at 1366 and 390 (0 page errors; idle at the red signal: v 0, nothing counted;
+miss → back up → right; 2 manifests; end card). `node v2/tests/switch-yard-express.js`: FAILS 0 (1366 whole run: 16 junctions, 2 manifests, stages 1-3, worked move, no idle credit, miss + back up, end card; 390 GRAM.L02.01 by taps, card clear of the switches, Pause holds the train).
+**Art:** order GAME-RX-1 (5 destination pictures + tunnel portal) sent 2026-12-24 (`docs/art-orders/GAME-RX-1.md` on claude/v2-all); the engine
+is built from shapes to Dot's `game-e3-engine` until a model exists. Nothing waits on the art.
+**Next (exact):** (1) the test green at both sizes; (2) ask COORD for a private look of the pushed SHA and REV-FLAG-RAIL for the cold play;
+(3) place GAME-RX-1 pictures at the branch ends when they arrive (`placeName` → a cutout at `P3(j.s + 60, j.offs[k], 0)`); (4) point the game
+half (games/half.js) at the Express only after the review passes (the old yard stays the baseline until then).
