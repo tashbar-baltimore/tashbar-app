@@ -1,0 +1,22 @@
+{
+  "what": "Sky Command proof 1 (lab/sky1). Claude in emulated Chromium (SwiftShader) with real key, number-pad, arrow and touch events. NOT a person, NOT a Chromebook, no sound heard. Emulated fps at 1366: 15-20 (two browsers at once), at 390: 34-39.",
+  "mission": "one flight: part 1 the mountain pass (canyon choice, 10 choices), part 2 the sea run (crate drop on moving boats, 10), part 3 the storm race (rising wind, 3 eagles, 10), then the landing at the village. The first choice of each part is Watch me (not counted).",
+  "runs": [
+    { "run": "Level 1, number row 1-2-3, 1366", "result": "whole mission 27 of 27 first try, 3 stars, 1st place, 276 s of flight, no page errors" },
+    { "run": "Level 2, touch tiles, 390x844", "result": "whole mission 27 of 27, 1st place, 284 s, no page errors, no splash (after the fix below)" },
+    { "run": "Level 3, steering with the arrow keys into canyons and winds (boats by keys), misses on purpose (questions 2, 3, 9), 1366", "result": "whole mission, 23 of 25 first askings right, the missed fact came back at once, the same fact missed twice opened the lesson panel, 3 stars, 1st place, no page errors" },
+    { "run": "Level 1, number pad 1-2-3, misses on purpose (3, 15), 1366", "result": "whole mission, 23 of 25 first try, 3 stars, 1st place, 284.5 s, no page errors" },
+    { "run": "Level 2 from part 2 (?part=2), touch 390, miss on purpose (2)", "result": "sea run and into the storm race, 13 answers, 1 wrong, no splash, no page errors (boat lanes moved left of the cliff)" },
+    { "run": "Level 4, slow thinker: Slow mode on, answers only after time has slowed in front of each choice, misses on purpose (4, 12), 1366", "result": "600 s driver cap reached in part 3 (18 answers, 2 wrong, no page errors): 8 to 13 s of thinking time at every choice, nothing chosen for him, no penalty; the mission is longer for him" },
+    { "run": "Pause (P), parts 1 and 3, 1366", "result": "exact: distance 251.9 = 251.9 and clock 12.59 = 12.59 over 4 s (part 3: 3606.6 = 3606.6, 9.33 = 9.33), overlay on, moves after Go on" },
+    { "run": "Idle (no input 48 s), parts 1 and 3, 1366", "result": "time stops 9 units before the choice; 0 answers; eagles 26, 52, 78 unchanged; place 4 of 4; card: Take your time. Press 1, 2 or 3, or steer." }
+  ],
+  "found_and_fixed": [
+    "a crate that missed every boat left the boats beside him with time stopped: stuck. Now the boats come round ahead again.",
+    "a late tap could end in the wrong canyon (the plane had no time to slide over). Now time stays slow until the plane lines up.",
+    "a plane already in the right canyon gave a steering boy nothing to do. Now no choice stands on his line: 4 openings, his own closed by fog.",
+    "Watch me in part 3 moved him past an eagle with no answer. Now it shows the lift only.",
+    "the race12 banks (sky-bridges/bank.js, stage/focus.js) were missing from the first draft; added."
+  ],
+  "not_done": ["independent cold play at 1366 and 390 (required before done)", "a person", "a real Chromebook", "sound heard", "the Boost button pressed by a driver (boosts were earned in every run; none spent)"]
+}

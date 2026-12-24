@@ -136,7 +136,7 @@ const STAGES = [{ s0: 0, s1: 1700, th: 'pass', name: 'The Mountain Pass', kind: 
 const SUMMIT = 5100, LAND_S = LEN - 150;
 const ENC = []; [[220, 1580, 140, 0], [1880, 3260, 150, 1], [3580, 4980, 150, 2]].forEach(([a, b, d, st]) => { let k = 0; for (let s = a; s <= b; s += d, k++) ENC.push({ s, st, k }); });
 const RIDGES = ENC.filter((e) => e.st === 2).map((e, i) => ({ s: e.s + 60, h: 2.6 + i * 0.45, w: 26 }));
-const OFFS = [[-12, 0, 12], [-12, 0, 12], [-10, 0, 10]];
+const OFFS = [[-12, 0, 12], [-15, -5, 5], [-10, 0, 10]];   /* the boats keep clear of the cliff on the right */
 /* NEVER ON HIS LINE (as in Hover): a canyon or wind choice uses 3 of 4 openings, never the one he is flying in (fog closes that one), so a still boy answers nothing */
 const SLOTS = [[-13.5, -4.5, 4.5, 13.5], null, [-12, -4, 4, 12]];
 const stageAt = (s) => (s < 1700 ? 0 : s < 3400 ? 1 : s < SUMMIT ? 2 : 3);
@@ -293,7 +293,8 @@ function judge(j, how) {
 function effect(st, ok, j) { const c = cur, sp = c.sp;
   if (st === 0) { if (ok) { snd('gate', 0.8); F.sparks(pt(c.e.s, sp[j], 3), 40); } else { snd('fog', 0.9); $('fog').style.opacity = 0.92; setTimeout(() => { $('fog').style.opacity = 0; }, 650); if (!calm()) shake = 0.5; }
     (c.clouds || []).forEach((m, k) => { if (m && k < 3 && (k !== j || !ok)) { m.visible = true; m.userData.grow = 1; } }); }
-  if (st === 2) { if (ok) { P.lift = 3.2; P.surge = Math.max(P.surge, 2.2); snd('rise', 0.9); EG.forEach((g) => { g.to -= 28; }); toast(passed() ? 'You passed an eagle!' : 'Up and away!'); }
+  if (st === 2) { if (c.worked) { P.lift = 3.2; snd('rise', 0.9); return; }   /* "Watch me" shows the lift; it never moves him past an eagle */
+    if (ok) { P.lift = 3.2; P.surge = Math.max(P.surge, 2.2); snd('rise', 0.9); EG.forEach((g) => { g.to -= 28; }); toast(passed() ? 'You passed an eagle!' : 'Up and away!'); }
     else { P.sink = 2.2; EG.forEach((g) => { g.to += 14; }); toast('An eagle went by. Use the right wind next time.'); } }
 }
 let shake = 0;
