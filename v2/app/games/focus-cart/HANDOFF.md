@@ -39,6 +39,16 @@ Universal fixes (GAMES-2-REBUILD universal features, 2:46-2:47 PM), in this game
 - Tests: `node v2/tests/focus-run.js`: the gates (every level's own gate over every fact, no lane or size tell) and, at 1366 and 390
   calm, right pays with no surge, Space gas, B brake, T fires a saved turbo, P pauses with the craft not moving and resumes: 3 ok.
 
+### Independent play (fresh Claude reviewer, not the builder; emulated headless Chromium, not a person or hardware), 2026-12-24
+Feel: T2 4, T1 3, T3 3, T4 3. Pause, turbo (saved after 2 right, fired by T), Space gas, wrong reveal and comeback worked; no page errors.
+Its findings, fixed in the same pass:
+- T3: no rockslide seen (a right "near" gate cleared rocks only 25-170 m ahead). Now it clears the next rock field ahead, however far; bot run at 390: 2 cleared in 45 s.
+- T3/T1: the level's own gate was rare (about 30%). Now it is weighted one above plain facts (about half the gates), so the mission always ties to the skill.
+- T4: Sam was hard to see. The mission bar now reads "Sam the Champ: N m ahead" / "You lead Sam by N m!" every second.
+- Phone: the mission bar touched the answers (raised to 166 px), and "Turbo saved!" ran off the screen (it now wraps).
+- Test: the wrong-gate step now keeps its lane through curves and always presses a key (the idle rule rightly refuses an untouched gate).
+Still open from it: feedback lines such as "That is 11 steps. Too many." and "One 4 short" are hard for Grade 3 (next: rewrite the slip lines in forms.js levelAsk plainly); T1, T3 and T4 still feel close to each other; the idle line was not seen by the reviewer.
+
 ## Waiting on
 - A person plays the 3 representative levels (T1, T2/T3, T4) before it counts (Meir); a fresh review by another seat; HOS LOOK.
 - Not done here: section 2 adventure for each level (a new obstacle or rival move per level). The courses already change per level.

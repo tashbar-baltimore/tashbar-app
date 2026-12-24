@@ -311,7 +311,8 @@ function levelRight(q) {
   if (LP.clear && q.kind === 'near') clearRocks();
 }
 function clearRocks() {   /* T3: the next rock field ahead is cleared (a puff where each rock stood, then it is gone); it never touches his answers */
-  const X = R.ctx, RK = X.ROCKS || [], s0 = R.P.s, idx = []; RK.forEach((r, i) => { if (!r.hit && r.s > s0 + 25 && r.s < s0 + 170) idx.push(i); });
+  const X = R.ctx, RK = X.ROCKS || [], s0 = R.P.s, idx = []; const nx = RK.filter((r) => !r.hit && r.s > s0 + 25).reduce((m, r) => Math.min(m, r.s), Infinity);   /* the next rock field ahead, however far */
+  RK.forEach((r, i) => { if (!r.hit && r.s >= nx && r.s < nx + 60) idx.push(i); });
   if (!idx.length) return;   idx.forEach((i) => { const r = RK[i]; r.hit = true; if (X.F && X.F.spray) X.F.spray(X.pt(r.s, r.off, 0.4), 1, 14); });
   X.scene.traverse((m) => { if (m.isInstancedMesh && m.count === RK.length) { const z = m.matrixWorld.clone().makeScale(0, 0, 0); idx.forEach((i) => m.setMatrixAt(i, z)); m.instanceMatrix.needsUpdate = true; } });
   LVS.cleared++; setTimeout(() => say('Rockslide cleared! The road ahead is open.'), 700);
@@ -327,10 +328,12 @@ function missionShow() { const el = $('mission'); if (!el || !LP.mission) return
   if (LP.cones) el.textContent = 'Cones: ' + Math.min(LVS.cones, 999) + ' of ' + LP.cones;
   else if (LP.twins) el.textContent = LVS.twinsPassed ? 'Both twins passed!' : 'Pass both twins (Max and Eli).';
   else if (LP.rocks) el.textContent = 'Rocks hit: ' + ((R && R.P.hits) || 0) + ' (1 or fewer)';
-  else if (LP.champ) el.textContent = 'Beat Sam the Champ.';
+  else if (LP.champ) { const sam = R && R.ctx.rivals.find((x) => x.name === 'Sam'), d = sam ? Math.round(sam.s - R.P.s) : 0;
+    el.textContent = !sam || !G.started ? 'Beat Sam the Champ.' : d > 0 ? 'Sam the Champ: ' + d + ' m ahead' : 'You lead Sam by ' + (-d) + ' m!'; }
   el.className = (LP.cones && LVS.cones >= LP.cones) || (LP.twins && LVS.twinsPassed) ? 'done' : ''; }
 setInterval(() => { if (!R || R.paused || R.P.done || !G.started) return;
   if (LP.twins && !LVS.twinsPassed && R.ctx.rivals.filter((x) => (x.name === 'Max' || x.name === 'Eli') && x.s > R.P.s).length === 0 && R.P.s > 300) { LVS.twinsPassed = true; say('You passed both twins!'); }
+  if (LP.champ || LP.rocks) missionShow();
   if (LP.champ) { const sam = R.ctx.rivals.find((x) => x.name === 'Sam'), d = sam ? R.P.s - sam.s : 99; if (sam && d > 1 && d < 20 && !(sam.kick > 0) && Math.random() < 0.25) { sam.kick = 1.6; say('Sam the Champ is pushing hard!', 'Sam'); } }
   missionShow(); }, 1000);
 function onTurbo(lvl) { banner('<b>' + (lvl === 2 ? 'DOUBLE TURBO!' : 'TURBO!') + '</b>'); K.sound('sfx-whoosh-2', 0.6);

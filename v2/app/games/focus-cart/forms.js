@@ -29,7 +29,7 @@
   /* which kinds he may meet: by race (0 = his first race today) and pressure step (0 = warm-up) */
   function kinds(race, step, lv) {
     var w = race === 0 && step === 0 ? { fact: 6, story: 1 } : race === 0 ? { fact: 5, story: 2, miss: 1 } : step < 2 ? { fact: 4, story: 2, miss: 2, make: 1 } : { fact: 3, story: 2, miss: 3, make: 2 };
-    var L = LEVELS[lv]; if (L) w[L.kind] = race === 0 && step === 0 ? 3 : 4;   /* YEAR-LONG LEVELS: the level's own gate is there from the first race */
+    var L = LEVELS[lv]; if (L) w[L.kind] = w.fact + 1;   /* YEAR-LONG LEVELS: the level's own gate is there from the first race */
     return w;
   }
   /* YEAR-LONG LEVELS (Meir 2026-12-23 6:40 PM, GAMES-2-REBUILD.md last section; G-CART, session_01RanvkmNQFv2F4bBDimMPvS, 2026-12-24).
