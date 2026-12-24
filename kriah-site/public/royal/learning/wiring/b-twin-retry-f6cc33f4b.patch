@@ -1,0 +1,14 @@
+diff --git a/kriah-site/public/royal/journey.js b/kriah-site/public/royal/journey.js
+index 5250db13f..8fa19459c 100644
+--- a/kriah-site/public/royal/journey.js
++++ b/kriah-site/public/royal/journey.js
+@@ -420,7 +420,8 @@ function gate(s, c){ if(s.done) return step(); const it = s.it; room(c.lesson, '
+       $('.rj-gatesign').classList.add('open'); setTimeout(step, RM() ? 300 : 1750); }
+     else { const n = c.misses['gate'] = (c.misses['gate'] || 0) + 1; save();
+       if(n >= 2){ c.passed = false; save(); return step(); }
+-      c.steps.splice(c.k + 1, 0, {t:'repair', it, n:1}, {t:'gate', it}); save(); step(); } }); }
++      const fresh = it.skills && it.skills.length === 2 && /\s/.test(it.show) ? Object.assign({}, it, {show:it.show.split(/\s+/).reverse().join(' '), say:String(it.say).split(', ').reverse().join(', '), skills:it.skills.slice().reverse()}) : it;   // lane B: a look-alike pair comes back in the other order, so the retry is a fresh read, not an echo of what was just said
++      c.steps.splice(c.k + 1, 0, {t:'repair', it, n:1}, {t:'gate', it:fresh}); save(); step(); } }); }
+ 
+ /* the approved learning scroll (kk-scroll-open) on the room's podium: what he reads sits in its blank area, as large as fits */
+ const fitCq = (t, row) => { const n = row ? t : String(t).split(/\s+/).filter(Boolean).reduce((a, w) => a + Math.max(1, (w.match(/[\u05D0-\u05EA]/g) || []).length), 0) + (row ? 0 : String(t).split(/\s+/).filter(Boolean).length - 1) * .5;
