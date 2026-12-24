@@ -6,7 +6,7 @@
       (nothing moves for 3 seconds with no input); a wrong site is crossed out and he goes round; the right site delivers; the yard's next
       order comes; no page errors; the frame rate is reported.
    3. A phone (390x844, A3, the robot drives): all three signs are on the screen at the fork and the load card covers none of them.
-   4. ?haul=0: no haul. ?calm=1: the haul runs calm.
+   4. no haul unless ?haul=1 (Meir 00:44). ?calm=1: the haul runs calm.
    Run alone: node v2/tests/yard-haul.js. Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..');
@@ -51,7 +51,7 @@ module.exports = async function (browser) {
       if (k < 2) await pg.waitForFunction(q => window.__yard.state().seq !== q && window.__yard.state().armed, q, { timeout: 60000 }); }
   }
   /* 2. the boy drives */
-  try { const { ctx, pg, errs } = await open(1366, 768, 'lv=K1');
+  try { const { ctx, pg, errs } = await open(1366, 768, 'lv=K1&haul=1');
     await three(pg);
     await pg.waitForFunction(() => window.YDHAUL && window.YDHAUL.running && window.YDHAUL.state, null, { timeout: 30000 });
     const l0 = await pg.evaluate(() => window.YDHAUL.state.lane);
@@ -84,7 +84,7 @@ module.exports = async function (browser) {
     await ctx.close();
   } catch (e) { out.fails.push('Yard haul 1366: ' + String(e).slice(0, 200)); }
   /* 3. a phone: every sign on the screen, none under the load card */
-  try { const { ctx, pg, errs } = await open(390, 844, 'lv=A3', { fork: 'right', speed: 1 });
+  try { const { ctx, pg, errs } = await open(390, 844, 'lv=A3&haul=1', { fork: 'right', speed: 1 });
     await three(pg);
     await pg.waitForFunction(() => window.YDHAUL && window.YDHAUL.state && window.YDHAUL.state.phase === 'fork', null, { timeout: 60000 });
     const st = await pg.evaluate(() => window.YDHAUL.state), card = await pg.evaluate(() => { const r = document.querySelector('.yh-load').getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; });
@@ -97,17 +97,17 @@ module.exports = async function (browser) {
     await ctx.close();
   } catch (e) { out.fails.push('Yard haul 390: ' + String(e).slice(0, 200)); }
   /* 4. off, and calm */
-  try { const { ctx, pg } = await open(1366, 768, 'lv=K1&haul=0');
+  try { const { ctx, pg } = await open(1366, 768, 'lv=K1');
     await three(pg); await pg.waitForFunction(() => window.__yard.state().armed && window.__yard.state().R.right === 3, null, { timeout: 30000 }).catch(() => {});
-    if (await pg.evaluate(() => !!(window.YDHAUL && window.YDHAUL.stats.hauls))) out.fails.push('Yard haul: ?haul=0 still sent him out'); else out.oks.push('Yard haul: ?haul=0 turns it off');
+    if (await pg.evaluate(() => !!(window.YDHAUL && window.YDHAUL.stats.hauls))) out.fails.push('Yard haul: with no ?haul=1 it still sent him out'); else out.oks.push('Yard haul: off unless ?haul=1');
     await ctx.close();
-    const c2 = await open(1366, 768, 'lv=K1&calm=1', { fork: 'right', speed: 4 });
+    const c2 = await open(1366, 768, 'lv=K1&haul=1&calm=1', { fork: 'right', speed: 4 });
     await three(c2.pg); await c2.pg.waitForFunction(() => window.YDHAUL && window.YDHAUL.legs.length === 1, null, { timeout: 60000 });
     const leg = await c2.pg.evaluate(() => window.YDHAUL.legs[0]); if (!leg.calm) out.fails.push('Yard haul: ?calm=1 did not make the haul calm'); else out.oks.push('Yard haul: calm haul ran (' + leg.secs + ' s)');
     await c2.ctx.close();
   } catch (e) { out.fails.push('Yard haul off/calm: ' + String(e).slice(0, 200)); }
   try {   /* Pause / Take a break (HoS 2026-12-23): on an order, mid-load and on the quarry road nothing moves; Keep building goes on from the same place */
-    const { ctx, pg, errs } = await open(1366, 768, 'lv=K1');
+    const { ctx, pg, errs } = await open(1366, 768, 'lv=K1&haul=1');
     const seq = () => pg.evaluate(() => window.__yard.state().seq);
     await pg.keyboard.press('p'); const a0 = await seq(); await pg.waitForTimeout(3000);
     if (!(await pg.$('.yd-pause')) || await seq() !== a0) out.fails.push('Yard pause: P did not hold the order');

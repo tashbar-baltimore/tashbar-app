@@ -286,7 +286,7 @@ function next() {
    First tries before it make the mule trot; three fast first tries open the quarry shortcut. Nothing here is paid or judged by the server:
    the orders stay the run's only answers (pay, mastery and progress unchanged). ?haul=0 turns it off. */
 const QUARRY_CH = lv => { const L = B.level(lv); return !L || L.ch === 'c2'; };   /* rev1: the haul's fork reads a load (counting and place value): not in The Quarry (Grades 3-5 skills) */
-const HAUL_ON = () => !/[?&]haul=0(&|$)/.test(location.search);
+const HAUL_ON = () => /[?&]haul=1(&|$)/.test(location.search);   /* Meir 00:44 ("no pointless donkey lane signs"): the flagship mission is the crane and the build; the road trip only with ?haul=1 */
 const HAUL_KINDS = ['road', 'goats', 'hill'], RANGE = {}, HAUL_SITES = ['the well', 'the bakery oven', 'the new house', 'the woodshed', 'the mule stable', 'the yard fence', 'the tool shed', 'the water trough', 'the gatekeeper’s hut'];
 function haulRange(lv) {   /* the biggest number the level works with: its loads are read in that range (K: to 10 or 20; Grade 1: to 99; Grade 2 up: to 999) */
   if (RANGE[lv] != null) return RANGE[lv]; const L = B.level(lv); let mx = 0;
