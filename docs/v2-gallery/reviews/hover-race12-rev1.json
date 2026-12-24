@@ -1,0 +1,118 @@
+{
+ "game": "hover run (v2/app/lab/race12)",
+ "chapter": "Grade 3 times facts: L1 Village Delivery (MATH.OPS.L04.04, g3-math/times1), L2 Sea Cliff Run (L04.05, times2), L3 Storm Canyon (L04.06, times3), L4 Mountain Rescue (L04.01, times4)",
+ "reviewer": "fresh (did not build or fix any of Hover Run): REV-G-HOVER, session_01RanvkmNQFv2F4bBDimMPvS",
+ "date": "2026-12-24",
+ "commit": "afeb0db6d on claude/v2-all (race12 copied from 85a6f3dea, built by G-HOVER-FLIGHT session_015qUdtmpGrUMuMvnC96qe7r)",
+ "how": "Built with v2/build.js from a clean worktree of afeb0db6d and played in headless Chromium (emulation only: no Chromebook, no phone, no sound heard, no person). Real Playwright key, number-pad and CDP touch events, a fresh made-up boy each run. Author's play12.js re-run for the long paths (whole path 1366 keys with 2 misses, whole path 390 touch with 1 miss, numpad-mode, pause, check fail, idle 230 s), plus my own probes: slow thinker braking 12 s and 25 s per question, Numpad 1/2/3 in the race, lesson links for each level, and one screenshot per level at 1366 and 390. 10-12 fps at 1366 and 34 fps at 390 under swiftshader.",
+ "results": {
+  "whole_path_1366_keys": "L1 10/12, L2 11/13, L3 10/12, L4 9/11 (2 forced misses each race), checks 4/4, 4/4, 4/4, mastery 6/6 -> Times Master; 0 page errors",
+  "whole_path_390_touch": "L1 11/12, L2 12/13, L3 11/12, L4 10/11, all checks passed, Times Master; answer tile under Gas/Brake: 0 px; 0 page errors",
+  "stars": "3 stars only at 100% first try; one miss -> 2 stars (every race above). A comeback after a miss is not a second error (race10 fix 1 holds).",
+  "checks": "L1 4x0 9x1 10x5 3x2; L2 4x5 7x6 3x4 9x4; L3 8x8 3x9 7x4 8x6; L4 6 facts with 6,7,8,9 (race10 fix 2 holds). Check fail 2/4: 'Not yet.', each fact on its own line with rows, Open the lesson, level stays locked.",
+  "lesson_links": "L1-L4 -> /g3-math/times1..4.html, all 200 in the build",
+  "slow_thinker": "Brake held 12 s on each of 11 questions: question stayed up every time, all 11 counted first try, 3 stars. Brake held 25 s: question still up.",
+  "idle": "No input 230 s: race ends 'No answers this race. Fly through a ring to answer.', 4th, no stars, no check, race not counted (race10 fix 3 holds)",
+  "pause": "Exact: position and clock unchanged over 4 s, same card, overlay on; moves after Go on",
+  "twice": "Same fact missed twice pauses: 'You missed this one twice', the fact with its rows, Open the lesson / Go on racing",
+  "numpad": "Number-pad 4/6/8/2 steer, 0 gas, . brake, + turbo; in the race Numpad 1/2/3 do not pick (2 is down) by the author's decision; the check takes Numpad 1/2/3",
+  "pace": "8-10 questions a minute with gas; answer window median 4-6 s at speed, unlimited with brake; turbo never burns inside 70 m of a ring in the tile runs"
+ },
+ "scores": {
+  "right_answers": {
+   "score": 5
+  },
+  "keyboard": {
+   "score": 5
+  },
+  "touch_390": {
+   "score": 4,
+   "why": "Tiles clear of the pedals now; the level name bubble floats over the track (fix 7)."
+  },
+  "numpad": {
+   "score": 3,
+   "why": "Steering only in the race (author's decision); fine for the check."
+  },
+  "gates_and_checks": {
+   "score": 4,
+   "why": "Stars, checks and idle are honest now; a skipped question keeps 3 stars (fix 3)."
+  },
+  "slow_thinker": {
+   "score": 5,
+   "why": "Brake gives all the time he needs; nothing is forced."
+  },
+  "link_to_the_lesson": {
+   "score": 3,
+   "why": "Every level links its lesson and the twice/Not-yet screens send him there, but L3/L4 ask missing factors the lessons do not teach (fix 1)."
+  },
+  "goal_and_game_variety": {
+   "score": 3,
+   "why": "L1 and L2 really differ (crystals loaded; sea, rocks, crystal help). L3 and L4 look and play almost the same (fix 5)."
+  },
+  "words_grade_3": {
+   "score": 4,
+   "why": "Short, plain lines; one why line mixes rows and groups (fix 2)."
+  },
+  "look_1366": {
+   "score": 4,
+   "why": "Big card and tiles, rider never over the rings in my shots; canyon walls are stretched stripes."
+  },
+  "feel": {
+   "score": 4,
+   "why": "Nonstop motion, rivals called by name, every gate needs the fact; a near-perfect boy can still come last on L3/L4 (fix 4)."
+  }
+ },
+ "verdict": "No MUST left from race10: all four levels play to Times Master with keys and touch, and the gates, stars, checks, idle race, pause and slow thinker are honest. Ready for a person to play (sound and real steering on a Chromebook are not checked here). SHOULD fixes 1-5 go to the owner; 6-8 are small. All answers are right.",
+ "fixes": [
+  {
+   "n": 1,
+   "level": "SHOULD",
+   "where": "LEVELS[2..3] tool 'missing'/'rescue' (index.html:257-265); g3-math/times3.js, times4.js",
+   "what": "Half the L3 and L4 gates hide a factor ('9 x ? = 63'), but times3 and times4 have no missing-factor screen (0 matches) and the check asks only plain facts. A boy who misses one twice is sent to a lesson that does not show it. Either add a short 'watch me, then together' for 7 x ? = 56 (count rows of 7 to 56) before the first missing gate, or keep L3 to plain 7/8/9 facts and make missing factors a later deepen level after a lesson that teaches them."
+  },
+  {
+   "n": 2,
+   "level": "SHOULD",
+   "where": "why line, index.html:457 (c.hint)",
+   "what": "'7 x 3 = 21. You chose 10. 7 rows of 3 is 21. 2 x 7 = 14. One more 7.' The help counts 7s while the rows are 3s (the race7 rows/groups mix-up). Build the help from the same rows: '6 rows of 3 is 18. One more row of 3: 21.'"
+  },
+  {
+   "n": 3,
+   "level": "SHOULD",
+   "where": "onDone pct = firstTry / askedFirst; pause 'Skip this question'",
+   "what": "Pause, Skip this question, answer it when it comes back: end card '11 of 11 answers right (1 on the second try)' and 3 stars. He never answered it wrong, and he can skip every hard fact and keep 3 stars. Count a skipped first asking as not first try (one star lower) and say '1 skipped'."
+  },
+  {
+   "n": 4,
+   "level": "SHOULD",
+   "where": "rival pace on L3/L4 (phone run)",
+   "what": "390 touch: L4 10 of 11 right -> 4th of 4; L3 11 of 12 -> 3rd; both fail 'Finish 1st or 2nd'. A boy who knows his facts should not come last (GAMES-2-REBUILD Dec 24: fair to newer learners, rank apart from mastery). Tie rival pace to his right answers/turbos, or give L3/L4 a mission he controls."
+  },
+  {
+   "n": 5,
+   "level": "SHOULD",
+   "where": "L4 scene and mission",
+   "what": "L3 Storm Canyon and L4 Mountain Rescue: same red canyon, same 'Find the missing number' card, same mission 'Finish 1st or 2nd' (sea floor on the phone shot). L4 needs its own place (mountain/snow from the art library) and its own mission (e.g. rescue 3 climbers) so the year-long levels really change."
+  },
+  {
+   "n": 6,
+   "level": "NICE",
+   "where": "tile .aim mark",
+   "what": "The ▲ on a tile (the ring he is lined up with) can read as a hint: in 3 of 3 screenshots it sat on a wrong number. Show it only after he picks, or explain it once in the steering lesson."
+  },
+  {
+   "n": 7,
+   "level": "NICE",
+   "where": "phone #lvname",
+   "what": "'Level 4: Mountain Rescue' floats mid-right over the track just above Turbo; put it with the place/right chips at the top."
+  },
+  {
+   "n": 8,
+   "level": "NOTE",
+   "where": "steering",
+   "what": "My arrow-key steering bot at 10-12 fps flew 9 into 8 x 1 on a bend (2 of 6 wrong both runs). That is the emulator's frame rate as much as the game; a person should try arrows and number-pad steering through the curves on a Chromebook."
+  }
+ ],
+ "pictures": "Kept outside the project (no screenshots stored): /tmp/claude-0/s/969531421502/scratchpad/h12/sh/ (k2-why1, k2-twice, s-why2, cf-check1, i2-end, L2/L3/L4-1366-q2, L4-390-q2, t-ring44).",
+ "route": "Fixes to G-HOVER-FLIGHT (session_015qUdtmpGrUMuMvnC96qe7r) via the MONDAY row. Nothing cleared; a person plays the 3 levels before it counts."
+}
