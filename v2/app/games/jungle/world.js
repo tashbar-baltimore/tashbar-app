@@ -101,7 +101,7 @@ export async function makeWorld(o) {
   function ribbon(za, zb, y, w, step) {
     const pts = [], uv = [], idx = []; let n = 0;
     for (let z = za; z >= zb; z -= step) { const x = riverX(z); pts.push(x - w / 2, y, z, x + w / 2, y, z); uv.push(0, -z / 14, w / 14, -z / 14); n++; }
-    for (let i = 0; i < n - 1; i++) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+    for (let i = 0; i < n - 1; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }   /* faces up (seen from the helicopter) */
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g; }
   const waterMat = new THREE.MeshLambertMaterial({ map: waterT, color: 0x9fd0d6, transparent: true, opacity: 0.92 });
   const river = new THREE.Mesh(ribbon(70, ZONES.fall + 1, -0.7, 13, 3), waterMat), river2 = new THREE.Mesh(ribbon(ZONES.fall - 2, -1110, 39.3, 11, 3), waterMat);
