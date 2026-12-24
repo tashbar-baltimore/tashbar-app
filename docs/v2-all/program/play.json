@@ -1747,8 +1747,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "889f5865c",
-   "date": "2026-12-23"
+   "commit": "50ad327be",
+   "date": "2026-12-24"
   },
   "g8-math/root9": {
    "both": true,
@@ -2649,8 +2649,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "9ed8fa0f3",
-   "date": "2026-12-23"
+   "commit": "50ad327be",
+   "date": "2026-12-24"
   },
   "g6-words/ws13": {
    "both": true,
@@ -5960,8 +5960,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "9ed8fa0f3",
-   "date": "2026-12-23"
+   "commit": "50ad327be",
+   "date": "2026-12-24"
   },
   "g7-words/ws3": {
    "both": true,

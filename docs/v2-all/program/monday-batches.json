@@ -29,11 +29,23 @@
   "id": "M8-VERIFY-L68-REST",
   "sn": "Math",
   "g": "8",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "g8-math/solve9"
+  ],
+  "owner": "L68-REST",
+  "rev": "L-45-MEAS",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "M8-VERIFY-L68-REST",
+  "sn": "Math",
+  "g": "8",
   "m": "VERIFY (look)",
-  "n": 4,
+  "n": 3,
   "ids": [
    "g8-math/fn9",
-   "g8-math/solve9",
    "g8-math/sys9",
    "g8-math/est9"
   ],
@@ -58,7 +70,7 @@
   "id": "WS6-VERIFY-WS1-CONNEC",
   "sn": "Word Study and Spelling",
   "g": "6",
-  "m": "VERIFY (look)",
+  "m": "VERIFY (checks)",
   "n": 2,
   "ids": [
    "g6-words/ws9",
@@ -66,7 +78,7 @@
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",
-  "due": "2026-12-27"
+  "due": "2026-12-26"
  },
  {
   "id": "GR2-VERIFY-GR2-FIX",
