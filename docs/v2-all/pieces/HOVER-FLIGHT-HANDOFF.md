@@ -242,5 +242,5 @@ On 73a6e6581, only `v2/app/lab/sky1/flight-look.js` and `v2/app/lab/sky1/index.h
    above his flying height, never across an answer; lightning every 3.5-8 s that lights the rock (an ambient flash, light only; none in
    Calm, none while paused) with the library thunder (`sfx-thunder-1`, `onLightning`).
 Seen at 1366x768 and 390x844 (`?part=2`, `?part=3`, `?part=4`, a lightning frame): 0 page errors. Full flights (`v2/tests/sky1-input/play.js` on a local build): 1366 keys with misses at 2 and 4: 23 of 25 first try, 3 stars, 1st, 256 s; 390 touch: 27 of 27, 3 stars, 1st, 245 s. Not touched: the landing's
-lavender fog wedge, the Mountain Pass, small boats (reviewer SHOULDs). Next: a fresh cold play (REV-SKY-COMMAND-P5) by a seat that built
+lavender fog wedge only softened (dusk fog 90-620: the right hillside is clean; a pale band remains on the left ridge at both sizes, likely the hemisphere light, not fog), the Mountain Pass, small boats (reviewer SHOULDs). Next: a fresh cold play (REV-SKY-COMMAND-P5) by a seat that built
 none of it; a real Chromebook frame rate.
