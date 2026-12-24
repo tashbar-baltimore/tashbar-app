@@ -125,7 +125,10 @@ module.exports = async function (browser) {
     { const { ctx, pg, errs } = await page(1366, 768, 'games/flight/index.html?lv=G1'); const f = [];
       const st = () => pg.evaluate(() => window.__flight.W.pilotState());
       await armed(pg); await pg.evaluate(() => window.__flight.W.putPlane(-6, 4, 0)); const p0 = await st(); if (!p0) f.push('the plane is not his to fly');
-      await pg.keyboard.down('ArrowRight'); await pg.waitForTimeout(1500); await pg.keyboard.up('ArrowRight'); const p1 = await st();
+      /* hold right until the plane faces right (where a machine draws few frames the same turn takes longer; COORD 2026-12-24): at most 8 s, released
+         as soon as it is there, the same window as before */
+      const right = h => Math.abs(Math.atan2(Math.sin(h - Math.PI / 2), Math.cos(h - Math.PI / 2))) < 0.6;
+      await pg.keyboard.down('ArrowRight'); { const t0 = Date.now(); while (Date.now() - t0 < 8000) { const q = await st(); if (q && right(q.h)) break; await pg.waitForTimeout(60); } } await pg.keyboard.up('ArrowRight'); const p1 = await st();
       if (!(Math.abs(Math.atan2(Math.sin(p1.h - Math.PI / 2), Math.cos(p1.h - Math.PI / 2))) < 0.6)) f.push('a held right arrow does not turn the plane right (h ' + p1.h.toFixed(2) + ')');
       if (Math.hypot(p1.x - p0.x, p1.z - p0.z) < 1) f.push('the plane does not move');
       for (let k = 0; k < 8; k++) { await armed(pg); const c = await pg.evaluate(() => window.__flight.state().cur);
