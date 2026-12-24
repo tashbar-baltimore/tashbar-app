@@ -38,6 +38,9 @@ const SND = {}; let muteAll = false;
 function sfx(n, v) { if (S.mute || muteAll) return; try { const a = (SND[n] = SND[n] || new Audio('/sounds/' + n + '.mp3')).cloneNode(); a.volume = v == null ? 0.6 : v; const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
 const MUS = { a: null, on: false };
 function music(on) { MUS.on = on; try { if (!MUS.a) { MUS.a = new Audio('/sounds/game-music-play.mp3'); MUS.a.loop = true; MUS.a.volume = 0.25; } if (on && !S.mute) { const p = MUS.a.play(); if (p && p.catch) p.catch(() => {}); } else MUS.a.pause(); } catch (e) {} }
+/* the rails clatter with the train's speed; the wind blows on the bridge */
+const LOOP = {}; function loop(n, vol) { try { const a = LOOP[n] || (LOOP[n] = Object.assign(new Audio('/sounds/' + n + '.mp3'), { loop: true, volume: 0 }));
+  const v = S.mute || muteAll ? 0 : clamp(vol, 0, 1); a.volume = lerp(a.volume, v, 0.15); if (a.volume > 0.02 && a.paused) { const p = a.play(); if (p && p.catch) p.catch(() => {}); } else if (a.volume <= 0.02 && !a.paused) a.pause(); } catch (e) {} }
 setInterval(() => { if (MUS.a && MUS.on) { if (S.mute && !MUS.a.paused) MUS.a.pause(); else if (!S.mute && MUS.a.paused) music(true); } }, 800);
 
 /* ---------- 1. what he practises: the line the lesson asked for, or the showcase run ---------- */
@@ -491,6 +494,7 @@ function draw(dt) {
   /* inside a tunnel the world goes dark for a moment; the earned headlamp keeps it brighter */
   const inT = JUNCS.some((j) => j.tunnel && R.s > j.s + 49 && R.s < j.s + 76), dim = inT ? (R.earn.lamp ? 0.45 : 0.2) : 1;
   WORLD.dim = lerp(WORLD.dim == null ? 1 : WORLD.dim, dim, Math.min(1, dt * 4)); if (WORLD.hemi) { WORLD.hemi.intensity = 1.25 * WORLD.dim; WORLD.sun.intensity = 2.1 * WORLD.dim; }
+  loop('game-sfx-rails', R.started && !R.paused && !R.done ? Math.abs(R.v) / 22 * 0.55 : 0); loop('game-sfx-wind', R.started && !R.paused && inBridge(R.s) ? 0.45 : 0);
   CRATES.forEach((c) => { c.t += dt; c.o.position.y = Math.max(c.y0, c.o.position.y - dt * 6); });
   for (const e of EV) if (e.kind === 'm' && e.lamp == null && LBL) { e.lamp = 1; e.pin = LBL.pin(signPlate('Bridge-keeper', 'manifest check', '#6b4a1a'), P3(e.s - 4, -3.4, 3.2), { minPx: 26 }); }
   const g = $('#gauge'); if (g) { g.style.setProperty('--v', clamp(R.v / 22, 0, 1).toFixed(3)); const lb = g.querySelector('b'), j = nextJ();
