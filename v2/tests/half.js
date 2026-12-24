@@ -115,7 +115,15 @@ module.exports = async function (browser) {
     for (let k = 0; k < 40; k++) {
       await fr.waitForFunction(() => { const s = window.__peak.state(); return !s.R || (s.armed && window.__peak.W.gatesUp()); }, null, { timeout: 90000 });
       const s = await fr.evaluate(() => { const s = window.__peak.state(); return { R: !!s.R, cur: s.cur, seq: s.seq, gates: window.__peak.W.stats().gates }; }); if (!s.R) break;
-      await fr.evaluate(l => window.__peak.choose(l), s.gates.indexOf(B.judge(s.cur.lv, s.cur.i, '').right));
+      if (s.cur && s.cur.build) {   /* SUPPLY RUN (G-SKI stage 2, 3b71ee935): one row per non-zero digit, ski to the flag that digit is worth (as cedar-peak.js plays it) */
+        const b = s.cur.build, pl = b.places[b.row], want = String(b.dig[pl] * [100, 10, 1][pl]), lane = s.gates.indexOf(want);
+        if (lane < 0) { out.fails.push('Handoff ' + tag + ': a Supply Run row has no flag worth ' + want + ' (' + s.gates.join('/') + ')'); break; }
+        await fr.evaluate(l => window.__peak.choose(l), lane);
+        await fr.waitForFunction(([q, r]) => { const s = window.__peak.state(); return !s.R || s.seq !== q || (s.cur && s.cur.build && s.cur.build.row > r && s.armed); }, [s.seq, b.row], { timeout: 30000 });
+        continue; }
+      const lane = s.gates.indexOf(B.judge(s.cur.lv, s.cur.i, '').right);
+      if (lane < 0) { out.fails.push('Handoff ' + tag + ': the right answer is not on a gate (' + s.gates.join('/') + ')'); break; }
+      await fr.evaluate(l => window.__peak.choose(l), lane);
       await fr.waitForFunction(q => !window.__peak.state().R || window.__peak.state().seq !== q, s.seq, { timeout: 60000 });
     }
     await fr.waitForFunction(() => document.querySelector('.gk-pay, .sl-end'), null, { timeout: 90000 });

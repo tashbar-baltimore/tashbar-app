@@ -106,17 +106,32 @@ function unitTest(UNIT, GAMES, o = {}) { const NOWRONG = o.noWrong || [], NAME =
     errs.forEach(e => bad(label + ': page error: ' + e)); outside.forEach(x => bad(label + ': reached an outside website: ' + x));
     await ctx.close();
   }
-  /* the menu: Unit 1 has a picture button for every game, in order */
+  /* the menu: Unit 1 has a picture button for every game, in order. FIX-KABC-TESTS (2026-12-24): since 5d1c7070e (11-30, the calm way) the K ABC
+     page shows only the calm letter rows, and the unit games open from the Kindergarten reading lessons (games/half.js, ?from=lesson) and from
+     each other (the Next button follows the unit's ORDER). So when the page has no row for this unit, the test checks the doors the games have now:
+     every game is in the unit's ORDER in this order (the way Next takes him; the menu pictures belonged to menu buttons, so they are not needed without a row), every lesson door for this unit opens one
+     of its games, and the unit has at least one lesson door. Games with no lesson door are named in the result (reached only by Next). */
   if (!o.noMenu) { const { ctx, pg, errs } = await open(browser, dist, 1366, 768, '/k-abc/');   /* Units 5-7 are played from their lessons (games/half.js), not the menu */
+    let rowShown = false;
     try { await pg.waitForSelector('a.game', { timeout: 20000 });
       const tiles = await pg.evaluate(u => [...document.querySelectorAll('[data-unit="' + u + '"] a.game')].map(a => ({ href: a.getAttribute('href'), img: a.querySelector('img') && a.querySelector('img').getAttribute('src') })), String(UNIT));
-      const ids = tiles.map(t => (t.href.match(/[?&]g=([a-z0-9-]+)/) || [])[1]);
-      if (ids.join() !== GAMES.join()) bad('the menu shows Unit ' + UNIT + ' games ' + ids.join(', ') + ' (should be ' + GAMES.join(', ') + ')');
-      tiles.forEach(t => { if (!t.img || !fs.existsSync(path.join(dist, 'k-abc', t.img))) bad('the menu button ' + t.href + ' has no picture'); });
+      rowShown = tiles.length > 0;
+      if (rowShown) { const ids = tiles.map(t => (t.href.match(/[?&]g=([a-z0-9-]+)/) || [])[1]);
+        if (ids.join() !== GAMES.join()) bad('the menu shows Unit ' + UNIT + ' games ' + ids.join(', ') + ' (should be ' + GAMES.join(', ') + ')');
+        tiles.forEach(t => { if (!t.img || !fs.existsSync(path.join(dist, 'k-abc', t.img))) bad('the menu button ' + t.href + ' has no picture'); }); }
       errs.forEach(e => bad('menu: page error: ' + e));
-    } catch (e) { bad('menu: ' + String(e).slice(0, 200)); } finally { await ctx.close(); } }
+    } catch (e) { bad('menu: ' + String(e).slice(0, 200)); } finally { await ctx.close(); }
+    if (!rowShown) { const unitSrc = fs.readFileSync(path.join(dist, 'k-abc', 'units', 'u' + UNIT + '.js'), 'utf8'), om = unitSrc.match(/ORDER\s*=\s*\[([^\]]*)\]/);
+      const ORDER = om ? (om[1].match(/'([a-z0-9-]+)'/g) || []).map(x => x.slice(1, -1)) : [];
+      const pos = GAMES.map(g => ORDER.indexOf(g));
+      GAMES.forEach((g, k) => { if (pos[k] < 0) bad('Unit ' + UNIT + ' game ' + g + ' is not in the unit\'s ORDER (no way to reach it)'); else if (k && pos[k] < pos[k - 1]) bad('Unit ' + UNIT + ' game ' + g + ' comes before ' + GAMES[k - 1] + ' in the unit\'s ORDER (should be ' + GAMES.join(', ') + ')'); });
+      const half = fs.readFileSync(path.join(dist, 'games', 'half.js'), 'utf8'), doors = [...half.matchAll(/play\.html\?u=([a-z0-9]+)&g=([a-z0-9-]+)/g)].filter(m => m[1] === String(UNIT)).map(m => m[2]);
+      doors.forEach(g => { if (ORDER.indexOf(g) < 0) bad('a lesson door opens Unit ' + UNIT + ' game ' + g + ', which the unit does not have'); });
+      if (!doors.length) bad('Unit ' + UNIT + ' has no row on the K ABC page and no lesson door (a student cannot reach it)');
+      const noDoor = GAMES.filter(g => doors.indexOf(g) < 0);
+      out.doors = 'lesson doors: ' + (GAMES.filter(g => doors.indexOf(g) >= 0).join(', ') || 'none of these') + (noDoor.length ? '; reached only by Next: ' + noDoor.join(', ') : ''); } }
   fs.rmSync(dist, { recursive: true, force: true });
-  if (!out.fails.length) out.oks.push('2.0 K ABC ' + NAME + ': ' + (pn > 1 ? MINE.length + ' of the ' + GAMES.length + ' games (part ' + pk + ' of ' + pn + '; the other part plays the rest)' : 'all ' + GAMES.length + ' games') + ' play to the end at Chromebook and phone size with a real mouse; wrong moves get a gentle fix; perfect play earns 3 stars; short spoken lines; big buttons; menu in order');
+  if (!out.fails.length) out.oks.push('2.0 K ABC ' + NAME + ': ' + (pn > 1 ? MINE.length + ' of the ' + GAMES.length + ' games (part ' + pk + ' of ' + pn + '; the other part plays the rest)' : 'all ' + GAMES.length + ' games') + ' play to the end at Chromebook and phone size with a real mouse; wrong moves get a gentle fix; perfect play earns 3 stars; short spoken lines; big buttons; ' + (o.noMenu ? 'opened from lessons' : out.doors ? 'no menu row (the calm way): in the unit order, ' + out.doors : 'menu in order'));
   return out;
  }
 }

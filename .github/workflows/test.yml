@@ -57,9 +57,35 @@ jobs:
         run: node tests/run.js
         env:
           PART: ${{ matrix.part }}/3
+          V2SHARD: skip   # the 2.0 tests run in the 'v2shard' job below, each shard on its own machine (every part ran all 169 and filled the disk)
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'test-report-part-${{ matrix.part }}', path: tests/out/ }
+  v2shard:
+    # Every file in v2/tests, once: 12 shards (tests/v2shard.js, round-robin over the sorted list), each on a fresh machine; each test alone in its
+    # own browser, its name logged at start and end, a 25-minute limit per test, its temp folders removed after it.
+    name: 2.0 tests shard ${{ matrix.shard }} of 12
+    needs: scope
+    if: needs.scope.outputs.lane == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Run the 2.0 tests of this shard (made-up boys only)
+        run: node tests/v2shard.js
+        env:
+          V2SHARD: ${{ matrix.shard }}/12
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'test-report-v2shard-${{ matrix.shard }}', path: tests/out/, if-no-files-found: ignore }
   # Kriyah Kingdom (kriah-site/) is its own site: tests/run.js does not play its screens. When a pull request changes it, this job
   # plays every screen test in kriah-site/tests (play-*.js, made-up boys only; play-cloud.js and the privacy-rule tests run in their own
   # part on the Firebase emulators) on its own machines, at the same time as the kit. play-lessons.js (every one of the 62 lessons at both sizes, ~45 minutes
@@ -159,19 +185,19 @@ jobs:
   # The one check named `test`: auto-publish (workflow_run on this workflow) and v2-gate (check run "test") wait for it.
   # It passes only when every part passed (or, for a keser/ + art/ change, when the Keser lane passed).
   test:
-    needs: [scope, kit, keser, quick, kriyah]
+    needs: [scope, kit, v2shard, keser, quick, kriyah]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Every part of the test kit passed (or the Keser lane, for a keser/ + art/ change)
         run: |
-          echo "lane: ${{ needs.scope.outputs.lane }} · test kit parts: ${{ needs.kit.result }} · Keser lane: ${{ needs.keser.result }} · quick lane: ${{ needs.quick.result }}"
+          echo "lane: ${{ needs.scope.outputs.lane }} · test kit parts: ${{ needs.kit.result }} · 2.0 test shards: ${{ needs.v2shard.result }} · Keser lane: ${{ needs.keser.result }} · quick lane: ${{ needs.quick.result }}"
           [ "${{ needs.scope.result }}" = success ] || exit 1
           case "${{ needs.scope.outputs.lane }}" in
             keser) [ "${{ needs.keser.result }}" = success ] ;;
             quick) [ "${{ needs.quick.result }}" = success ] ;;
-            full)  [ "${{ needs.kit.result }}" = success ] ;;
+            full)  [ "${{ needs.kit.result }}" = success ] && [ "${{ needs.v2shard.result }}" = success ] ;;
             *) exit 1 ;;
           esac
           # Kriyah Kingdom's screens, when the pull request changes kriah-site/
