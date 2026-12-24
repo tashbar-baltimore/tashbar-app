@@ -1,7 +1,8 @@
 // Royal Flight (Lane C): chapter lands, challenge ladder, resume and missing pictures. Made-up flights, emulation only, nothing saved or sent.
 // Run: node kriah-site/tests/flight-lands.js [art/pics folder]   (default: this checkout's art/pics)
 const {chromium} = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
-const PUB = path.join(__dirname, '..', 'public'), PICS = path.resolve(process.argv[2] || path.join(__dirname, '..', '..', 'art', 'pics'));
+const PUB = process.env.PUB || path.join(__dirname, '..', 'public'),   // PUB=<checkout>/kriah-site/public tests that build's flight
+      PICS = path.resolve(process.argv[2] || path.join(__dirname, '..', '..', 'art', 'pics'));
 let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if(!c) fails++; };
 const LANDS = ['fortress', 'fortress2', 'letters3', 'tower', 'tower2', 'tower3', 'bridge', 'secrets', 'siddur', 'chumash'];
 let blockArt = false;
@@ -92,5 +93,19 @@ srv.listen(0, async () => { const b = await chromium.launch();
       ok(first && miss === 'notyet' && ev.result === 'right' && ev.aidUsed === true && end.arrive && !end.gu && !end.guShown && /open/.test(end.name) && !p.errs.length,
         `${tag}: first try right; a miss shows the repair and the retry counts with help; the gate opens ("${end.name}") with no grown-up cue${p.errs.length ? ' ERR ' + p.errs[0] : ''}`);
       await p.close(); } }
+
+  /* 7. the swap (4 first-try right in a row): while two scrolls change places, no two scrolls ever overlap, all stay on screen and below the
+     goal; 1366 and 390, three scrolls (lesson 7: a taught look-alike joins), several seeds */
+  { const hist = Array.from({length:4}, (_, i) => ({version:'royal-flight-1', skillId:'L:י', result:'right', aidUsed:false, itemId:'x' + i}));
+    for(const vp of [{width:1366, height:768}, {width:390, height:844}]) { let worst = 0, frames = 0, swaps = 0, off = 0, three = 0, minLetter = 999;
+      for(const seed of ['s1', 's2', 's3', 's4', 's5', 's6']){ const p = await start(b, {lesson:7, gates:8, startAt:4, history:hist, seed}, vp); await ready(p);
+        const r = await p.evaluate(() => new Promise(res => { let w = 0, f = 0, o = 0, n = 0, ml = 999; const g = document.querySelector('.rf-goal').getBoundingClientRect().bottom;
+          const tick = () => { const s = __c.state; if(s.swap && s.swap.e >= 0 && s.swap.e < 1){ f++; const R = [...document.querySelectorAll('.rf-sign')].map(d => d.getBoundingClientRect()); n = Math.max(n, R.length);
+              R.forEach(a => { if(a.left < -1 || a.right > innerWidth + 1 || a.top < g - 2 || a.bottom > innerHeight + 1) o++; });
+              document.querySelectorAll('.rf-sign b').forEach(x => { ml = Math.min(ml, parseFloat(x.style.fontSize)); });
+              R.forEach((a, i) => R.forEach((c, j) => { if(j <= i) return; const ow = Math.min(a.right, c.right) - Math.max(a.left, c.left), oh = Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top); if(ow > 0 && oh > 0) w = Math.max(w, Math.min(ow, oh)); })); }
+            if(s.swap && s.swap.e >= 1 || f > 400) return res({w, f, o, n, ml}); if(!s.swap && s.p >= 1) return res({w, f, o, n, ml}); requestAnimationFrame(tick); }; tick(); }));
+        if(r.f) swaps++; frames += r.f; worst = Math.max(worst, r.w); off += r.o; three = Math.max(three, r.n); if(r.f) minLetter = Math.min(minLetter, r.ml); await p.close(); }
+      ok(swaps >= 4 && three === 3 && worst <= 2 && !off, `${vp.width} swap: ${swaps} swaps with ${three} scrolls, ${frames} frames: worst overlap ${Math.round(worst)} px, ${off} off screen or over the goal, letters ${minLetter} px+ while they pass`); } }
 
   await b.close(); srv.close(); console.log(fails ? fails + ' FAIL' : 'all ok'); process.exit(fails ? 1 : 0); });

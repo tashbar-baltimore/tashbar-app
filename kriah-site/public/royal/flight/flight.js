@@ -201,7 +201,7 @@ function play(host, opts){
   function placeSigns(){
     if (st.phase === 'fly' || st.phase === 'cross') els.forEach((d, k) => { const c = spotXY(k), base = G.base;
       let sc = c.sc, op = 1; if (st.phase === 'cross' && k === st.crossK) { const t = Math.min(1, st.crossT / (calm ? .35 : .6)); sc *= st.crossOk ? (calm ? 1 : 1 + t * 1.6) : 1; op = st.crossOk ? 1 - t : 1; }
-      const sz = Math.max(G.floor, base * sc); /* far away a scroll is never smaller than its letter needs */
+      const sz = Math.max(G.floor, base * sc) * (c.m || 1); /* far away a scroll is never smaller than its letter needs (it shrinks only while two change places) */
       const un = calm ? 1 : Math.min(1, ((st.tm || 0) - (st.dealT || 0)) / .45), ue = 1 - Math.pow(1 - un, 3), w = sz * AS * (.22 + .78 * ue);   // it unrolls as it comes out
       d.style.width = w + 'px'; d.style.height = sz + 'px'; d.style.transform = 'translate(' + (c.x - w / 2) + 'px,' + (c.y - sz / 2) + 'px) rotate(' + (c.tilt || 0).toFixed(2) + 'deg)'; d.style.opacity = op;
       const b = d.querySelector('b'); b.style.fontSize = Math.max(30, sz * .56) + 'px'; b.style.opacity = un < 1 ? Math.max(0, (un - .5) * 2).toFixed(2) : ''; d.style.zIndex = String(10 + Math.round(sc * 10)); }); }
@@ -218,7 +218,9 @@ function play(host, opts){
     const sp = layout(ch.length, st.lastSpots || st.lastSpot, R, spotList());   // never where the right one started or ended last time
     const ri = ch.indexOf(it.answer); [sp[0], sp[ri]] = [sp[ri], sp[0]];   // sp[ri] is the right one's place: layout() keeps index 0 off the last place
     st.spots = sp; st.lastSpot = sp[ri]; st.lastSpots = [sp[ri]]; st.dealT = st.tm || 0; st.p = 0; st.commit = false; st.hold = 0; st.crossK = -1; st.pick = -1; st.qt = Date.now(); st.phase = 'fly';
-    st.swap = st.level >= 2 && !calm && ch.length > 1 ? {at: .3 + R() * .12, a: ri, b: (ri + 1 + Math.floor(R() * (ch.length - 1))) % ch.length, e: -1} : null;
+    /* its partner: on a wide screen a scroll in the next column, so their path never crosses the third scroll (upright phone: any, they pass at the sides) */
+    const SPl = spotList(), oth = ch.map((_, j) => j).filter(j => j !== ri), near = G.col ? oth : oth.filter(j => Math.abs(SPl[sp[j]][0] - SPl[sp[ri]][0]) <= 1.01), pool = near.length ? near : oth;
+    st.swap = st.level >= 2 && !calm && ch.length > 1 ? {at: .3 + R() * .12, a: ri, b: pool[Math.floor(R() * pool.length)], e: -1} : null;
     signs.innerHTML = ''; els = ch.map((x, k) => { const d = document.createElement('button'); d.type = 'button'; d.className = 'rf-sign'; d.dataset.k = k; d.dataset.letter = x;
       d.setAttribute('aria-label', 'sign ' + (k + 1)); d.innerHTML = '<img alt="" src="' + art + SCROLL + '.webp"><b lang="he" dir="rtl">' + x + '</b>'; d.querySelector('img').onerror = function(){ d.classList.add('rf-plain'); this.remove(); };   // no scroll picture (a copy without it): a plain parchment card, never a bare letter
       /* mouse: a press flies there. touch/pen: only a tap counts (lifted without moving); a finger that moves steers the ring; a cancelled touch does nothing */
@@ -242,12 +244,22 @@ function play(host, opts){
   /* a shield's place on the grid; during a swap two shields glide past each other */
   function gridOf(k){ const SP = spotList(), a = SP[st.spots[k]]; if (!st.swap || st.swap.e < 0 || st.swap.e >= 1 || (k !== st.swap.a && k !== st.swap.b)) return a;
     const b = SP[st.spots[k === st.swap.a ? st.swap.b : st.swap.a]], e = 1 - st.swap.e, q = e * e * (3 - 2 * e);   // st.spots is already swapped: glide from the old place
-    const lift = (k === st.swap.a ? -1 : 1) * (G.col ? 0 : .22) * Math.sin(Math.PI * st.swap.e), side = G.col ? (k === st.swap.a ? -1 : 1) * .55 * Math.sin(Math.PI * st.swap.e) : 0;   // upright phone: they pass side by side
-    return [a[0] + (b[0] - a[0]) * q + side, a[1] + (b[1] - a[1]) * q + lift]; }
+    return [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q]; }   // the straight line between the places (aiming, the ring); swapFx moves the picture aside
+  /* while two scrolls change places they never cover each other or the third: every scroll shrinks a little, and the two that move
+     step aside from their path in opposite directions (on an upright phone, to the left and right edges), then come back to full size */
+  const gpx = g => { const v = vp(), sp = spread(), f = persp(); return [v.x + (g[0] + G.shear * g[1]) * sp.x * f, v.y + g[1] * sp.y * f]; };
+  function swapFx(k){ const w = st.swap; if (!w || w.e < 0 || w.e >= 1) return {ox: 0, oy: 0, m: 1};
+    const t = Math.sin(Math.PI * w.e), mMin = G.col ? .35 : .45, m = 1 - (1 - mMin) * t; if (k !== w.a && k !== w.b) return {ox: 0, oy: 0, m};
+    const SP = spotList(), A = gpx(SP[st.spots[k]]), B = gpx(SP[st.spots[k === w.a ? w.b : w.a]]), dx = A[0] - B[0], dy = A[1] - B[1], L = Math.hypot(dx, dy) || 1;
+    const nx = -dy / L, ny = dx / L;   // the two travel in opposite directions, so the same turn puts them on opposite sides
+    const hm = G.base * mMin, wm = hm * AS;   // the size at the middle of the swap
+    const D = G.col ? W / 2 - wm / 2 - 6 : (hm / 2 + 10) / Math.max(Math.abs(ny), .35);
+    return {ox: nx * D * t, oy: ny * D * t, m}; }
   function spotXY(k){ const s = gridOf(k), e = Math.pow(st.p, 1.35), sc = .45 + .55 * e, v = vp(), sp = spread();
     const f = F0() + (1 - F0()) * e, w = calm ? 0 : e, t = st.tm || 0;   // natural motion: each sign rides the air more as it comes near (steady far away, where signs stand closest; none with reduced motion)
     const dx = w * Math.sin(t * 1.3 + k * 2.1) * .035 * sp.x, dy = w * Math.cos(t * 1.1 + k * 1.7) * (G.col ? .015 : .05) * sp.y;
-    return {gx: s[0], gy: s[1], x: v.x + (s[0] + G.shear * s[1]) * sp.x * f + dx * f, y: v.y + s[1] * sp.y * f + dy * f, sc, tilt: w * Math.sin(t * .9 + k) * 3}; }
+    const fx = swapFx(k);
+    return {gx: s[0], gy: s[1], x: v.x + (s[0] + G.shear * s[1]) * sp.x * f + dx * f + fx.ox, y: v.y + s[1] * sp.y * f + dy * f + fx.oy, sc, m: fx.m, tilt: w * Math.sin(t * .9 + k) * 3}; }
   const persp = () => F0() + (1 - F0()) * Math.pow(st.phase === 'fly' || st.phase === 'cross' ? st.p : 1, 1.35);   // the ring sits in the same depth as the signs
   const ringXY = () => { const v = vp(), sp = spread(), f = persp(); return {x: v.x + (st.rx + G.shear * st.ry) * sp.x * f, y: v.y + st.ry * sp.y * f}; };
   const over = () => { let best = -1, bd = 1e9; els.forEach((_, k) => { const s = gridOf(k), d = Math.hypot(s[0] - st.rx, (s[1] - st.ry) * 1.4); if (d < bd) { bd = d; best = k; } }); return bd < .42 ? best : -1; };
