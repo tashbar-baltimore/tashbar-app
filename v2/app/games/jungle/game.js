@@ -93,7 +93,7 @@ function intro(id) {
   const L = B.level(id); W.attract(false); W.setLevel(L); W.calm(P.calm || K.still()); K.music.play(L.mood === 'storm' ? 'game-music-boss' : 'game-music-play');
   const seed = (Date.now() & 0xffff) + L.n * 977;
   R = { lv: id, seed, items: B.run(id, seed), i: 0, phase: 'intro', right: 0, miss: 0, firstRight: 0, scored: 0, rescued: 0, bank: 0, streak: 0, checkRight: 0, checkN: 0, recent: [], birdT: 18, t0: Date.now() };
-  S.mount({ grower: { label: L.mood === 'gold' ? 'Crates' : 'Rescued', slots: R.items.length }, key: 'jungle-' + id }); drawHud();
+  S.mount({ grower: { label: L.mood === 'gold' ? 'Supply board' : 'Rescue board', slots: R.items.length }, key: 'jungle-' + id }); drawHud();
   setupWorld();
   ui.innerHTML = '<div class="jr-screen"><div class="jr-card"><p class="jr-sub" style="margin:0">Stage ' + (L.n + 1) + '</p><h2>' + esc(L.name) + '</h2>' +
     '<p><b>' + esc(L.can) + '</b></p><p>' + esc(story(id)) + '</p>' +
@@ -201,7 +201,7 @@ function coachLine() {   /* the coached step follows where he is: across first, 
 
 /* ---------- his answer ---------- */
 function act() {
-  if (!R || !cur || W.paused() || W.busy() || R.phase === 'model') return;
+  if (!R || !cur || cur.done || W.paused() || W.busy() || R.phase === 'model') return;
   if (cur.keys) return flash('Pick its point on the radio.');
   const s = W.state();
   if (!cur.moved) return flash('Fly there first. Then lower the winch.');
@@ -209,24 +209,25 @@ function act() {
   answer(s.x + ',' + s.y);
 }
 async function answer(k, el) {
-  const it = cur; if (!it || R.busy) return; R.busy = true;
+  const it = cur; if (!it || it.done || R.busy) return; R.busy = true;
   const v = B.judge(it, k), [x, y] = k.split(',').map(Number), first = it.tries === 0;
   it.tries++;
   if (!it.keys) {
     if (it.rule) { sfx('drop', 0.5); W.crate(x, y).then(() => { sfx('land', 0.4); if (v.ok) { W.smoke(x, y); W.addSpot(x, y, 'camp', 1); W.ruleLine(it.shown.concat([[x, y]])); } else W.smoke(x, y, 0xff8a6a); }); await wait(350); }
     else await W.winch(x, y, v.ok && !!(W.spot(x, y) || {}).people);
   }
-  R.busy = false; if (cur !== it) return;
+  R.busy = false; if (cur !== it || it.done) return;
   if (v.ok) return right(it, first, el);
   wrong(it, v, el);
 }
 function right(it, first, el) {
+  it.done = true;   /* answered: a second press in the moment before the next point counts nothing */
   const counts = first && !it.coach && !it.helped;
   R.right++; if (R.phase === 'check') { R.checkN++; if (first) R.checkRight++; }
   if (counts) { R.firstRight++; R.streak++; if (R.bank < tanks()) R.bank++; } else if (!first) R.streak = 0;
   if (R.phase === 'play') { R.scored++; if (!it.coach) R.recent.push(first ? 1 : 0); }
   R.rescued++; if (R.phase === 'play' && !it.coach) { R.playN = (R.playN || 0) + 1; if (counts) R.playFirst = (R.playFirst || 0) + 1; }
-  S.right(el || radio, { what: it.rule ? 'the camp' : it.keys ? 'the point' : 'the family' });
+  S.right(el || radio, { what: it.rule ? 'the next camp' : 'the point' });
   sfx(it.rule ? 'right' : 'win', 0.55); W.burst(it.x, it.y, R.streak >= 3 ? 70 : 40); K.music.level(R.streak);
   if (R.streak && R.streak % 5 === 0) { sfx('fan', 0.5); for (let i = 0; i < 3; i++) setTimeout(() => W.burst(it.x + (Math.random() - 0.5) * 3, it.y + (Math.random() - 0.5) * 3, 60), i * 250); }
   radio.classList.add('ok');

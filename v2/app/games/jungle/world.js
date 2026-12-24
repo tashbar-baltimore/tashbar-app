@@ -16,8 +16,8 @@ import { GLTFLoader } from '../../lib/GLTFLoader.js';
 export const U = 6;   /* one grid step = 6 metres */
 const CRUISE = 15, LOW = 8.5;
 const MOODS = {
-  day: { top: 0x3b7cc9, hor: 0xd8ecf0, fog: 0xbfd8d6, fogN: 90, fogF: 420, sun: 0xfff1d6, sunI: 2.6, hemi: 1.1, water: 0x5f7f5a },
-  gold: { top: 0x4a6aa8, hor: 0xffd7a6, fog: 0xe9c9a4, fogN: 80, fogF: 380, sun: 0xffc58a, sunI: 2.2, hemi: 0.95, water: 0x6e7a50 },
+  day: { top: 0x3b7cc9, hor: 0xd8ecf0, fog: 0xbfd8d6, fogN: 90, fogF: 420, sun: 0xfff1d6, sunI: 3.0, hemi: 1.45, water: 0x6f9468 },
+  gold: { top: 0x4a6aa8, hor: 0xffd7a6, fog: 0xe9c9a4, fogN: 80, fogF: 380, sun: 0xffc58a, sunI: 2.6, hemi: 1.25, water: 0x7c8a58 },
   storm: { top: 0x0f1626, hor: 0x2c3a4c, fog: 0x1f2a36, fogN: 40, fogF: 230, sun: 0x8fa6d0, sunI: 0.45, hemi: 0.42, water: 0x2f3f3c }
 };
 function rnd(seed) { let t = seed >>> 0; return () => { t += 0x6D2B79F5; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
@@ -69,7 +69,7 @@ export async function createWorld(canvas, opts = {}) {
   }
   G.setAttribute('color', new THREE.BufferAttribute(col, 3)); G.computeVertexNormals();
   const land = new THREE.Mesh(G, new THREE.MeshLambertMaterial({ map: T.meadow, vertexColors: true })); scene.add(land);
-  const waterMat = new THREE.MeshPhongMaterial({ map: T.water, color: 0x5f7f5a, shininess: 30, specular: 0x26302a, transparent: true, opacity: 0.94 });
+  const waterMat = new THREE.MeshPhongMaterial({ map: T.water, color: 0x5f7f5a, shininess: 30, specular: 0x26302a });
   const water = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), waterMat); water.rotation.x = -Math.PI / 2; water.position.y = 0; scene.add(water);
 
   /* waterfalls down the north cliff, with mist */
@@ -303,7 +303,7 @@ export async function createWorld(canvas, opts = {}) {
     skyU.top.value.setHex(M.top); skyU.hor.value.setHex(M.hor); skyU.sunC.value.setHex(M.sun); scene.fog.color.setHex(M.fog); scene.fog.near = M.fogN; scene.fog.far = M.fogF;
     sun.color.setHex(M.sun); sun.intensity = M.sunI; hemi.intensity = M.hemi; waterMat.color.setHex(M.water);
     const night = m === 'storm'; rain.visible = night && !st.calm; stormPano.visible = night; lightS.intensity = night ? 900 : 0; beam.visible = night; st.windOn = night ? 1 : 0;
-    renderer.toneMappingExposure = night ? 1.25 : 1.05;
+    renderer.toneMappingExposure = night ? 1.25 : 1.18;
   }
   function setLevel(l) {
     L = { min: l.min, max: l.max }; cx = (l.min + l.max) / 2; buildGrid(); buildQuad(); clearSpots(); clearFlares(); setRuleLine(null); guide(null);
