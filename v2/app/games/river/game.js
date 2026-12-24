@@ -182,7 +182,7 @@ function home() { const g = document.querySelector('#hud .st-grow'); if (!g || !
   W.goal(R.asked / RUN);   /* MONDAY 2026-12-22: the shul on the 3D horizon comes visibly closer rope by rope in every run; the bar shows the chapter */
   const im = document.createElement('img'); im.className = 'rv-home'; im.src = '/pics/game-harbour-shul-front.webp'; im.alt = 'The harbour shul, ' + Math.round(f * 100) + '% of the way';
   im.style.height = Math.round((innerWidth < 600 ? 30 : 26) + 22 * f) + 'px'; im.style.filter = 'brightness(' + (0.75 + 0.4 * f).toFixed(2) + ')'; g.appendChild(im); }
-function tag() { const t = $('#tag'); if (t && R) t.textContent = (R.stg ? 'Stage ' + R.stg + ' of 3 · ' + STAGES[R.stg - 1].name + ' · ' : '') + (R.stg === 2 ? '' : 'Rope ') + Math.min(RUN, R.asked + 1) + ' of ' + RUN + (R.streak >= 3 ? ' · ' + R.streak + ' in a row' : '') + (R.crates ? ' · crates: ' + R.crates : '') + raceTag(); }
+function tag() { const t = $('#tag'); if (t && R) t.textContent = (R.stg ? 'Stage ' + R.stg + ' of 3 · ' + stageName(R.stg) + ' · ' : '') + (R.stg === 2 ? '' : 'Rope ') + Math.min(RUN, R.asked + 1) + ' of ' + RUN + (R.streak >= 3 ? ' · ' + R.streak + ' in a row' : '') + (R.crates ? ' · crates: ' + R.crates : '') + raceTag(); }
 function raceTag() { const r = W && W.race && W.race(); return !r || !R || R.stg === 2 ? '' : r.lead > 0 ? ' · You are ahead!' : ' · Reb Mendel is ahead'; }
 function card(html) { const c = $('#card'); if (c) { c.innerHTML = html; c.style.visibility = ''; } }
 
@@ -190,6 +190,7 @@ function card(html) { const c = $('#card'); if (c) { c.innerHTML = html; c.style
    Stage 1 The Rope Bridges: steer to the place on each rope. Stage 2 Flood Rescue (after the flood surge): three crates float
    in the channels at once; he steers into the crate with the answer (a moving target, not a rope). Stage 3 The Gorge: the fast
    water to the harbour. A stage star only for 3 of 4 right on the first try (skill, never time). */
+const stageName = (k) => (k === 3 && R && !P.calm ? gorgeOf(R.lv).name : STAGES[k - 1].name);
 const STAGES = [{ name: 'The Rope Bridges' }, { name: 'Flood Rescue' }, { name: 'The Gorge' }];
 function stageNow() { return R.rapids || (R.k >= RUN - rapidsN() + 1) ? 3 : R.asked >= SURGE_AT ? 2 : 1; }
 function stageCheck() { const s = stageNow(); if (s === R.stg) return; const was = R.stg; R.stg = s; if (was) stageStar(was); tag();
@@ -213,7 +214,7 @@ function boostBtn() { const r = $('.rv-run') || document.querySelector('.rv-run'
   if (!b) { b = document.createElement('button'); b.id = 'boost'; b.type = 'button'; b.className = 'rv-boost'; b.onclick = fireBoost; r.appendChild(b); }
   b.hidden = !R.bank; b.textContent = '🚀 Boost ×' + R.bank; b.setAttribute('aria-label', 'Boost. You have ' + R.bank + '. Key B.'); }
 function fireBoost() { if (!R || !R.bank || W.isPaused()) return; if (!W.boost()) { hint('Boost before the rope comes close.'); return; }
-  R.bank--; R.fired++; K.sound('sfx-whoosh-2', 0.6); S.banner('<b>Boost!</b>', true); boostBtn(); }
+  R.bank--; R.fired++; K.sound('sfx-whoosh-2', 0.6); hint('Boost!'); boostBtn(); }
 addEventListener('keydown', e => { if ((e.key === 'b' || e.key === 'B') && R && !(e.target.closest && e.target.closest('input,textarea'))) { e.preventDefault(); fireBoost(); } });
 function caught(key) {
   const it = R && R.wave; if (!it || it !== cur || it.ok != null) return; R.wave = null;
@@ -266,7 +267,7 @@ function next() {
   $('#hear').onclick = () => SP(tog ? p.say + ' ' + tog.join(' ') : p.say);
   $('#how').onclick = () => howTo(it);
   SP((tog ? 'Together. ' + p.say + ' ' + tog.join(' ') : p.say) + (it.from && !wave ? ' Start at the light.' : '') + (it.rescue ? ' A man is stuck there.' : ''));
-  if (it.shade && !R.shadeTold) { R.shadeTold = 1; setTimeout(() => { if (R) S.banner('<b>Dark gorge!</b> Some boards are in the shadow. Count the marks.', true); }, 900); }
+  if (it.shade && !R.shadeTold) { R.shadeTold = 1; setTimeout(() => { if (R) S.banner('<b>Shadow!</b> Count the marks.', true); }, 900); }
   if (it.fog && !it.shade && !R.fogTold) { R.fogTold = 1; setTimeout(() => { if (R) S.banner('<b>Sea fog!</b> Only the end boards show. Count the marks.', true); }, 900); }
   W.speed(speedNow()); if (W.rivalSpeed) W.rivalSpeed(speedNow() * RIVAL);
   if (wave) { R.wave = it; setTimeout(() => { if (cur === it && R) spawnWave(it); }, 700); }
@@ -284,7 +285,7 @@ function gorgeMarks(it) { const g = gorgeOf(R.lv), full = it.line.full, lo = it.
   const marks = full.filter((m, j) => end(m) || (g.show === 'half' && j % 2 === 0));
   if (marks.length < it.line.marks.length) { it.line = Object.assign({}, it.line, { marks }); it.fog = true; it.shade = true; } }
 function rapidsStart() { R.rapids = { got: 0, miss: 0, done: false }; const g = gorgeOf(R.lv); W.rapids(!P.calm, isBoss(R.lv), P.calm ? null : g.rock); K.music.play('game-music-boss'); const boss = isBoss(R.lv);
-  S.banner('<b>Stage 3: ' + g.name + '!</b> ' + rapidsN() + ' ropes to the harbour. Men are stuck in the spray.'); SP(g.name + '! ' + (boss ? 'Six' : 'Four') + ' ropes in fast water. A man is stuck at the right place on each rope. Steer to him.'); }
+  S.banner('<b>Stage 3: ' + g.name + '!</b> Find the men in the spray.'); SP(g.name + '! ' + (boss ? 'Six' : 'Four') + ' ropes in fast water. A man is stuck at the right place on each rope. Steer to him.'); }
 const chOf = (id) => B.chapters.find(c => c.levels.indexOf(id) >= 0) || B.chapters[0];
 const isBoss = (id) => { const c = chOf(id); return c.levels[c.levels.length - 1] === id; };
 function rapidsN() { return R && isBoss(R.lv) ? 6 : RAPIDS; }   /* the chapter's last level is the boss: the gorge, longer and wilder */
@@ -506,7 +507,7 @@ function finish() {
       (r.flown ? ' · ropes you rowed right through: ' + r.flown : '') + (r.dodges ? ' · rocks you steered around: ' + r.dodges : '') + '</p>' +
     (r.raceEnd ? '<p class="rv-chal' + (won ? ' done' : '') + '">' + (won ? '🏁 You beat Reb Mendel to the harbour!' : '🏁 Reb Mendel got there first. Race him again!') + (P.raceWins ? ' · races you won: ' + P.raceWins : '') + (r.boosts ? ' · fast water: ' + r.boosts : '') + '</p>' : '') +
     (r.rapids ? '<p class="rv-chal' + (r.rapids.won ? ' done' : '') + '">' + (r.rapids.won ? '✓ You got through the fast water.' : 'The fast water was too hard this time. Try again next run!') + '</p>' : '') +
-    '<p class="rv-chal' + (r.stars.length === 3 ? ' done' : '') + '">' + STAGES.map((g, i) => (r.stars.indexOf(i + 1) >= 0 ? '⭐ ' : '☆ ') + g.name).join(' · ') + '</p>' +
+    '<p class="rv-chal' + (r.stars.length === 3 ? ' done' : '') + '">' + STAGES.map((g, i) => (r.stars.indexOf(i + 1) >= 0 ? '⭐ ' : '☆ ') + (i === 2 && !P.calm ? gorgeOf(r.lv).name : g.name)).join(' · ') + '</p>' +
     (r.resN ? '<p class="rv-chal done">Men you found in the spray on the first try: ' + r.res + ' of ' + r.resN + '</p>' : '') +
     (r.saved ? '<p class="rv-chal done">Crates you saved from the flood: ' + r.saved + (r.fired ? ' · boosts you used: ' + r.fired : '') + '</p>' : '') +
     (r.crates ? '<p class="rv-chal done">Crates for the shul: ' + r.crates + (r.skips ? ' · crates you let go by: ' + r.skips : '') + '</p>' : '') +
