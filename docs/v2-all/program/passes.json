@@ -5396,12 +5396,12 @@
 "why": "NEEDS FIX: an independent replay found defects on 2026-12-23 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
-"at": "889f5865c",
+"at": "518d08984",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "6fe77d3ab",
+"at": "c4ef4c3dc",
 "ok": true,
 "stale": []
 }
@@ -6670,11 +6670,9 @@
 "stale": []
 },
 "rules": {
-"at": "43a5e78e1",
+"at": "a2bbdee54",
 "ok": true,
-"stale": [
-"v2/app/g6-words/ws15.js"
-]
+"stale": []
 }
 },
 "g6-words/ws16": {
@@ -6881,11 +6879,9 @@
 "stale": []
 },
 "rules": {
-"at": "43a5e78e1",
+"at": "a2bbdee54",
 "ok": true,
-"stale": [
-"v2/app/g6-words/ws9.js"
-]
+"stale": []
 }
 },
 "g7-math/circ8": {
@@ -7782,11 +7778,9 @@
 "stale": []
 },
 "rules": {
-"at": "c856de2d4",
+"at": "c4ef4c3dc",
 "ok": true,
-"stale": [
-"v2/app/g8-math/solve9.js"
-]
+"stale": []
 }
 },
 "g8-math/sys9": {
