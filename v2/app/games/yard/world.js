@@ -423,7 +423,19 @@ export async function createYard(canvas) {
     const to = { p: ld.position.clone().sub(bc).multiplyScalar(f).add(new THREE.Vector3(0, 0, s.d * 0.2 + bv.z * f * 0.5 - (bc.z - ld.position.z) * 0)), s: ld.scale.clone().multiplyScalar(f) };
     fits.push({ o: ld, p0: ld.position.clone(), s0: ld.scale.clone(), q0, q1, to, k: 0 }); ld.quaternion.copy(q0);
     laid.push({ m: holder, y: s.y, k: 0, load: true }); dust(s.x, s.y + 0.2, -9 + 1, 16); return holder; }
-  const fits = [];
+  const fits = [], trades = [];
+  function trade(i, from) {   /* Meir 00:44: the trade is taught and seen: ten real pieces slide together and become the bigger one, on his wagon */
+    const w = wagons[i], L = w && w.load; if (!L) return; const up = { block: 'beam', beam: 'slab' }[from]; if (!up) return;
+    const big = L.children.filter(o => o.userData && o.userData.kind === up).pop(); if (!big) return;
+    const flat = Math.abs(big.rotation.z) > 0.1, ten = [];
+    for (let j = 0; j < 10; j++) { const o = piece(from, 'look');
+      const p0 = from === 'block' ? (flat ? new THREE.Vector3(big.position.x - 4.5 * U + j * (U + 0.06), big.position.y, big.position.z + 0.02) : new THREE.Vector3(big.position.x + 1.5 * U + j * (U + 0.06), U / 2, 0.25)) : new THREE.Vector3(big.position.x + 0.6 + j * (U + 0.05), 5 * U, 0.25);
+      const p1 = from === 'block' && flat ? new THREE.Vector3(big.position.x - 4.5 * U + j * U, big.position.y, big.position.z) : from === 'block' ? new THREE.Vector3(big.position.x, (j + 0.5) * U, big.position.z)
+        : new THREE.Vector3(big.position.x - 4.5 * U + j * U, big.position.y, big.position.z);
+      o.position.copy(p0); L.add(o); ten.push({ o, p0, p1 }); }
+    big.visible = false; L.userData.tags.forEach(t => { t.visible = false; });
+    trades.push({ L, big, ten, k: 0, w }); }
+
   function liftTo(wi, onDone, onLifted) {
     if (carried) { if (carried.parent) carried.parent.remove(carried); carried = null; }   /* onLifted: the load is off the wagon (the next order may roll in while the crane swings) */
     if (lift) { const p = lift; lift = null; ropes(false); if (p.ld) { carried = p.ld; } if (p.onLifted) p.onLifted(); if (p.onDone) p.onDone(); if (carried && carried === p.ld) { sling.remove(carried); carried = null; } }   /* a quick boy: his last load goes straight into the wall */   /* a quick boy: the last stone is laid at once */
@@ -486,6 +498,12 @@ export async function createYard(canvas) {
     } else { crn.drop += (3 - crn.drop) * Math.min(1, dt * 1.5); poseCrane(); }
     /* stones settle into place */
     crateStep(raw);   /* real time, so a slow Chromebook still sees the crate fill on time */
+    for (let j = trades.length - 1; j >= 0; j--) { const T = trades[j]; T.k = Math.min(1, T.k + dt / 1.8);   /* dt, not raw: on a slow Chromebook it still plays out, never skips */   /* 0-0.15 they stand in a row, 0.15-0.75 slide together, then they become one */
+      const e0 = Math.max(0, Math.min(1, (T.k - 0.15) / 0.6)), e = e0 * e0 * (3 - 2 * e0);
+      T.ten.forEach((t, n) => { const d = Math.max(0, Math.min(1, e * 1.25 - n * 0.025)); t.o.position.lerpVectors(t.p0, t.p1, d); t.o.position.y += Math.sin(Math.PI * d) * 2 * U; });
+      if (T.k >= 0.8 && T.ten.length) { T.ten.forEach(t => T.L.remove(t.o)); T.ten.length = 0; T.big.visible = true; T.big.scale.setScalar(1.25); T.L.userData.tags.forEach(t => { t.visible = true; }); const v = new THREE.Vector3(); T.big.getWorldPosition(v); sparkle(v.x, v.y + 0.3, v.z); }
+      if (!T.ten.length) T.big.scale.setScalar(1 + 0.25 * (1 - (T.k - 0.8) / 0.2));
+      if (T.k >= 1 || T.w.load !== T.L) { T.ten.forEach(t => T.L.remove(t.o)); T.big.visible = true; T.big.scale.setScalar(1); T.L.userData.tags.forEach(t => { t.visible = true; }); trades.splice(j, 1); } }
     for (let j = fits.length - 1; j >= 0; j--) { const F = fits[j]; F.k = Math.min(1, F.k + raw * 3); const e = F.k * F.k * (3 - 2 * F.k); F.o.position.lerpVectors(F.p0, F.to.p, e); F.o.scale.lerpVectors(F.s0, F.to.s, e); F.o.quaternion.slerpQuaternions(F.q0, F.q1, e); if (F.k >= 1) fits.splice(j, 1); }   /* his load slides into its place in the wall */
     laid.forEach(l => { if (l.load && l.k < 1) { l.k = Math.min(1, l.k + dt * 4); return; } if (l.k < 1) { l.k = Math.min(1, l.k + dt * 2.2); l.m.position.y = l.y + (1 - l.k) * (1 - l.k) * 1.2; }
       else if (l.b > 0) { l.b = Math.max(0, l.b - dt * 1.6); l.m.position.y = l.y + Math.abs(Math.sin(l.b * Math.PI * 2)) * 0.5 * l.b; } });   /* Bounce! the new stone hops twice and settles */
@@ -542,7 +560,7 @@ export async function createYard(canvas) {
     findAt(cx, cy) { if (!find) return false; proj.set(find.x, 0.2, find.z); proj.project(camera); const r = canvas.getBoundingClientRect(), x = r.left + (proj.x + 1) / 2 * r.width, y = r.top + (1 - proj.y) / 2 * r.height;
       if (Math.hypot(x - cx, y - cy) > 48) return false; sparkle(find.x, 0.2, find.z); find = null; return true; },
     follow() { cam.pos.x -= 5; cam.pos.z += 1.5; },   /* the camera rides in with the wagon (GREAT-GAMES 3: varied camera) */
-    shot, wagonsIn, setLoad, relabel, liftTo, gateTo, clearWagons, quarterTo, houses() { return quarter.filter(q => q.on).length; },
+    shot, wagonsIn, setLoad, trade, trading() { return trades.length; }, relabel, liftTo, gateTo, clearWagons, quarterTo, houses() { return quarter.filter(q => q.on).length; },
     stones() { return laid.length; },
     /* the Gate Raising: piers up, the arch stones next (on), or the everyday gate with its lintel (off); never while stones are laid */
     archMode(on) { archPic.visible = false; gateTo(0); ARCHON = !!on; slots = on ? PIER.concat(ARCH) : LINTEL; if (!on) { walk = null; family.position.set(2.6, 0, -11.4); } },

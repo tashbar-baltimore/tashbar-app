@@ -81,3 +81,9 @@ HoS (Dec 23 2:33 PM): "turbo or any speed reward is banked and fired by him, nev
 - The hook comes down over the middle of his load; four sling ropes go from the hook to the load's top corners; the load rides up and across.
 - At the gate the SAME pieces (his beams and blocks, their 10 / 1 labels) are set into the wall slot: they slide into place and lie along the wall like courses, on a stone bed (gold bed for a rush stone). Nothing is swapped for a dressed stone. A quick boy's next lift sets the last load at once (no loss). A miss still takes the last course away (the same holder falls).
 - Not yet: the camera follows the crane only on big stones; the finished-gate picture still replaces the courses at the keystone; the trade and the three missions are next.
+
+## Built (4): the trade is seen (Meir 00:44 "teach that trade explicitly")
+- `W.trade(i, from)` (world.js): when his + makes ten blocks (or ten beams), ten real pieces stand on his wagon, hop and slide together (into a lying beam on Level K, a standing column on the others, side by side into a slab), then become the one bigger piece with a sparkle; the spoken line "Ten blocks make one beam!" stays. Runs on the capped frame clock, so a slow Chromebook still plays it all. `W.trading()` for tests.
+- Phone: Pause now sits just under the order card (it covered "make 10." on a two-line question).
+- Checks: YARD_ONLY=play yard.js and yard-haul.js 0 fails; looked at K3 1366/390 and B1 1366.
+- Next: the three missions (wall by counting, bridge/tower by tens and ones, bigger build by trading); the gate walk-in still swaps his laid loads for a painted arch (fix); no haul in the flagship mission; K vs older; unlocks.

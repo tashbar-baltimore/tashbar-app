@@ -111,7 +111,10 @@ function pause(on) {
   const b = $('#ydpz'); if (b) b.blur();
 }
 (function () { const b = document.createElement('button'); b.id = 'ydpz'; b.className = 'yd-pz'; b.type = 'button'; b.setAttribute('aria-label', 'Pause');
-  b.innerHTML = '<i class="yd-pzi"></i>Pause'; b.onclick = () => pause(true); document.body.appendChild(b); })();
+  b.innerHTML = '<i class="yd-pzi"></i>Pause'; b.onclick = () => pause(true); document.body.appendChild(b);
+  /* phone: Pause sits just under the order card, whatever its height, so it never covers the question */
+  const place = () => { const c = $('#card'); b.style.top = innerWidth <= 700 && c && !document.body.classList.contains('yh-on') ? Math.round(c.getBoundingClientRect().bottom + 8) + 'px' : ''; };
+  const ro = new ResizeObserver(place); const mo = new MutationObserver(() => { const c = $('#card'); if (c && !c._pz) { c._pz = 1; ro.observe(c); } place(); }); mo.observe(document.body, { attributes: true, attributeFilter: ['class'] }); if (ui) mo.observe(ui, { childList: true }); addEventListener('resize', place); })();
 addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (PZ.on) { if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') pause(false); else if (e.key !== 'Tab' && !(e.key === 'Enter' || e.key === ' ') ) e.preventDefault(); e.stopImmediatePropagation(); return; }
   if ((e.key === 'p' || e.key === 'P') && canPause()) { pause(true); e.preventDefault(); e.stopImmediatePropagation(); } }, true);   /* first, before the yard's and the haul's own keys */
@@ -418,10 +421,12 @@ function change(k, d) {
   if (cur && cur.lv === 'D5' && d < 0 && inp.h * 100 + inp.t * 10 + inp.o - VALN[k] < inp.start) return;   /* count up (D5): the pieces he started with stay; he only puts on */
   if (cur && cur.lv === 'K3' && (k !== 'o' || (d < 0 && inp.t * 10 + inp.o <= inp.start))) return;   /* make ten (YARD-K review, MISTAKES 67): his k blocks stay; he only puts blocks on until ten trade into a beam */
   /* trades chain like real pieces: 99 + 1 (ten blocks make a beam, then ten beams make a slab), 100 - 1 (a slab breaks, then a beam) (YARD-2) */
+  let tr = null;
   if (d > 0 && inp[k] === 9) {
     const chain = []; let j = k; while (j && inp[j] === 9) { chain.push(j); j = UP[j]; }
     if (!j || (SMALL(cur && cur.lv) && j === 'h') || (j === 'm' && !QUARRY(cur && cur.lv))) return;
     chain.forEach(x => { inp[x] = 0; }); inp[j]++;
+    tr = NAME[chain[chain.length - 1]];   /* the world shows the trade: ten real pieces slide into one */
     tradeSay(chain.map(x => 'Ten ' + NAME[x] + 's make one ' + NAME[UP[x]] + '!').join(' '));
   } else if (d < 0 && inp[k] === 0) {
     const chain = []; let j = k; while (j && inp[j] === 0) { chain.push(j); j = UP[j]; }
@@ -429,7 +434,7 @@ function change(k, d) {
     inp[j]--; chain.forEach(x => { inp[x] = 9; });
     tradeSay(chain.slice().reverse().map(x => 'One ' + NAME[UP[x]] + ' breaks into ten ' + NAME[x] + 's!').join(' '));
   } else inp[k] += d;
-  SFX.block(d > 0); tally();
+  SFX.block(d > 0); tally(); if (tr && W.trade) W.trade(0, tr);
 }
 function tradeSay(t, say, big) { S.speak(say || t); const c = $('#trade'); if (c && inp && inp.cols && innerWidth < 600) return;   /* phone: the column board shows the trade itself; the bubble would cover its answer row (M3 review) */ if (c) { c.textContent = t; c.classList.toggle('yd-sign', !!big); c.hidden = false; clearTimeout(c._t); c._t = later(() => { c.hidden = true; }, 2200); } }
 function tally() {
