@@ -26,6 +26,29 @@
 (function () {
   'use strict';
   var B = window.CABLEBANK, S = window.STAGE, K = window.GKIT, $ = function (q, r) { return (r || document).querySelector(q); };
+  /* ---------- PAUSE / TAKE A BREAK (GAMES-2-REBUILD universal features; G-CABLE 2026-12-24, session_01T5wrcioM3B3xQJACpttZ34) ----------
+     The Pause button, P, or leaving the tab: every timer of the game waits (later() instead of setTimeout), every CSS motion stops, the voice
+     and the music stop, a cover hides the job; Keep going (or P, Escape) goes on from the same moment. A break never counts and earns nothing. */
+  var PZ = { on: false, live: [] };
+  function later(fn, ms) { var t = { fn: fn, left: ms || 0 }; PZ.live.push(t); arm(t); return t; }
+  function arm(t) { t.at = Date.now(); t.id = setTimeout(function () { var i = PZ.live.indexOf(t); if (i >= 0) PZ.live.splice(i, 1); t.fn(); }, t.left); }
+  function pause(on) {
+    on = !!on; if (on === PZ.on || !R || (on && $('.gk-pay'))) return; PZ.on = on;
+    if (on) { PZ.live.forEach(function (t) { clearTimeout(t.id); t.left = Math.max(0, t.left - (Date.now() - t.at)); });
+      try { K.hush(); } catch (e) {} K.music.play(null); document.body.classList.add('cc-paused');
+      var d = document.createElement('div'); d.className = 'cc-pause'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Paused');
+      d.innerHTML = '<div><h3>Taking a break</h3><p>The bunk and the cable car wait right here.</p><button type="button" class="st-go" id="pzgo">Keep going</button></div>';
+      document.body.appendChild(d); $('#pzgo').onclick = function () { pause(false); }; try { $('#pzgo').focus({ preventScroll: true }); } catch (e) {} return; }
+    var c = $('.cc-pause'); if (c) c.remove(); document.body.classList.remove('cc-paused');
+    PZ.live.forEach(arm); K.music.play(R.lv && R.lv.boss ? 'game-music-boss' : 'game-music-play');
+  }
+  function pzBtn() { return '<button type="button" class="cc-pz" id="pz" aria-label="Pause"><i class="cc-pzi"></i>Pause</button>'; }
+  function wirePz() { var b = $('#pz'); if (b) b.onclick = function () { pause(true); }; }
+  document.addEventListener('keydown', function (ev) {
+    if (!R || !$('.cc-root, .cc-rideroot') || $('.gk-pay')) return;
+    if (ev.key === 'p' || ev.key === 'P' || (ev.key === 'Escape' && PZ.on)) { ev.preventDefault(); ev.stopPropagation(); pause(!PZ.on); return; }
+    if (PZ.on) { ev.stopPropagation(); if (ev.key !== 'Tab') ev.preventDefault(); if (ev.key === 'Enter' || ev.key === ' ') pause(false); } }, true);   /* while paused no key reaches the game */
+  document.addEventListener('visibilitychange', function () { if (document.hidden && R && !PZ.on && $('.cc-root, .cc-rideroot')) pause(true); });
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var P = {
     peak: ['/pics/g1-cable-car-mountain-bg.webp', 'A snowy mountain slope with pine trees and red cable cars on a cable', '72% 40%', 'morning'],
@@ -171,8 +194,8 @@
   }
   function screen() {
     var l = R.lv;
-    ui().innerHTML = '<div class="cc-root' + (l.boss ? ' boss' : '') + '">' + bgHtml(l) + cast(l) + '<header class="cc-top">' + S.hud() + trail() + '</header><main class="cc-main"></main></div>';
-    S.wire(); walk();
+    ui().innerHTML = '<div class="cc-root' + (l.boss ? ' boss' : '') + '">' + bgHtml(l) + cast(l) + '<header class="cc-top">' + S.hud() + trail() + '</header>' + pzBtn() + '<main class="cc-main"></main></div>';
+    S.wire(); wirePz(); walk();
   }
 
   /* ---------- a run: one stop, or the lesson's stops in a row ---------- */
@@ -181,7 +204,7 @@
     R = { path: path, pi: i || 0, lv: path[i || 0], done: 0, misses: 0, slips: {}, taught: 0, t0: Date.now(), ride: null, rideN: 0 };
     S.mount({ grower: { label: 'Whole trip', slots: total }, key: 'cable-car' });   /* rev2: the dots are this stop; the bar is the whole trip */
     screen(); K.music.play(R.lv.boss ? 'game-music-boss' : 'game-music-play'); K.sound('game-jingle-start', 0.5);
-    S.banner('<b>' + esc(R.lv.name) + '</b>'); setTimeout(next, 900);
+    S.banner('<b>' + esc(R.lv.name) + '</b>'); later(next, 900);
   }
   function next() {
     var l = R.lv; if (!R.ride && R.done >= l.jobs) return stopDone();
@@ -234,12 +257,12 @@
     if (!j.ok && cur.kind === 'cmp' && cur.step === 2) { var ux = B.U[cur.u][3];   /* rev4: the strip already has both in the small unit */
       j.why = cur.ans === '=' ? 'They are the same: ' + B.fmt(cur.a) + ' ' + ux + '. Tap =.' : B.fmt(cur.a) + ' ' + ux + ' is ' + (cur.ans === '>' ? 'more' : 'less') + ' than ' + B.fmt(cur.b) + '. Tap ' + cur.ans + '.'; }
     if (j.ok && cur.step === 1) {   /* the first step of a compare: the table fills in, then both amounts go on the strip */
-      K.sound('game-sfx-crystal', 0.5); var c1 = $('.cc-cell'); if (c1) { c1.textContent = B.fmt(+cur.conv.ans); c1.className = 'cc-cell ok'; } proof(cur.conv); setTimeout(step2, 1500); return; }
+      K.sound('game-sfx-crystal', 0.5); var c1 = $('.cc-cell'); if (c1) { c1.textContent = B.fmt(+cur.conv.ans); c1.className = 'cc-cell ok'; } proof(cur.conv); later(step2, 1500); return; }
     if (j.ok) {
       var first = !S.miss; S.right(el); K.sound('game-sfx-crystal', 0.6); K.music.level(S.streak);
       if (watch) { $('.cc-card .cc-watch').classList.add('ok'); }
       $('.cc-card').classList.add('ok');
-      if (R.ride) { pose('yes'); var pr = proof(cur); setTimeout(rideOn, pr ? 1800 : 900); return; }   /* the ride's job: the car rides on */
+      if (R.ride) { pose('yes'); var pr = proof(cur); later(rideOn, pr ? 1800 : 900); return; }   /* the ride's job: the car rides on */
       R.done++; redrawTrail(); pose('yes'); K.sound('game-sfx-step', 0.5);
       var wk = $('.cc-walk'); if (wk) { wk.classList.remove('hop'); void wk.offsetWidth; wk.classList.add('hop'); }
       /* rev3 5: the scene pushes in a little on every right answer; on every 3 in a row the Rebbe and the boys cheer */
@@ -248,16 +271,16 @@
          Rebbe says how long is left until 6:45 (in order: FWIN). No second clock on screen: the minutes left are said, not shown on a dial. */
       var lv = R.lv, left = lv && lv.boss && cur.h != null ? 6 * 60 + 45 - ((cur.h % 12) * 60 + cur.m) : null;
       if (left != null && left > 0 && !(S.streak && S.streak % 3 === 0) && R.done < lv.jobs - 1) bubble('It is ' + cur.h + ':' + (cur.m < 10 ? '0' : '') + cur.m + '. ' + (left >= 60 ? '1 hour' + (left > 60 ? ' and ' + (left - 60) + (left === 61 ? ' minute' : ' minutes') : '') : left + (left === 1 ? ' minute' : ' minutes')) + ' to the last car!');
-      if (S.streak && S.streak % 3 === 0) { pose('cheer'); bubble(pickLine(S.streak === 9 ? 'nine' : S.streak === 6 ? 'six' : S.streak === 3 ? 'three' : 'more')); if (wk) wk.classList.add('cheer'); K.sound('game-sfx-sparkle', 0.5); setTimeout(function () { var w2 = $('.cc-walk'); if (w2) w2.classList.remove('cheer'); }, 900); }   /* rev2 6: the boys jump on a right answer */
+      if (S.streak && S.streak % 3 === 0) { pose('cheer'); bubble(pickLine(S.streak === 9 ? 'nine' : S.streak === 6 ? 'six' : S.streak === 3 ? 'three' : 'more')); if (wk) wk.classList.add('cheer'); K.sound('game-sfx-sparkle', 0.5); later(function () { var w2 = $('.cc-walk'); if (w2) w2.classList.remove('cheer'); }, 900); }   /* rev2 6: the boys jump on a right answer */
       if (first && quick) zoom();
       var shown = proof(cur);
-      setTimeout(next, shown ? 2000 : first && quick ? 1300 : 900);   /* G-CABLE: quicker on to the next job */
+      later(next, shown ? 2000 : first && quick ? 1300 : 900);   /* G-CABLE: quicker on to the next job */
     } else {
       S.wrong(el); R.misses++; R.stopMiss = (R.stopMiss || 0) + 1; showRight(j); pose('think');
-      if (R.done > 0 && !R.ride && !cur.cost) { cur.cost = 1; R.done--; setTimeout(redrawTrail, 350); }   /* the cost: the marker goes back one flag */
+      if (R.done > 0 && !R.ride && !cur.cost) { cur.cost = 1; R.done--; later(redrawTrail, 350); }   /* the cost: the marker goes back one flag */
       var twice = (R.slips[j.slip] = (R.slips[j.slip] || 0) + 1) >= 2 && j.slip !== 'other';   /* rev2: every repeat of a mistake goes back to the teaching */
       var go = $('#cc-go'); if (go) go.style.visibility = 'hidden';
-      setTimeout(function () {
+      later(function () {
         K.miss({ line: j.why, at: matchMedia('(max-width:700px)').matches ? 'top' : 'bottom', howTo: function () { K.miss.close(true); teach(job(), false); },
           onGo: function () { if (twice) teach(job(), true); else goOn(); } });
       }, 650);
@@ -291,17 +314,17 @@
     d.innerHTML = '<div class="cc-tbox"><img class="cc-trebbe" src="' + REBBE.think[0] + '" alt="' + esc(REBBE.think[1]) + '"><h2>' + (again ? 'Let\'s look at it again.' : 'How to do it') + '</h2><div class="cc-tpic">' + pic + '</div><ol>' + st.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
       '<div class="cc-tgo">' + (FROM && again ? '<button type="button" class="cc-back">Back to the lesson</button>' : '') + '<button type="button" class="st-go">Got it</button></div></div>';
     document.body.appendChild(d); var sv = $('.cc-tpic .cc-watch', d); if (sv) hands(sv, tot(e.h, e.m));
-    var lis = d.querySelectorAll('li'), k = 0, iv = setInterval(function () { if (k >= lis.length) return clearInterval(iv); lis[k].classList.add('on'); S.speak(st[k]); k++; }, 1500);
+    var lis = d.querySelectorAll('li'), k = 0, iv = { off: false }; later(function stepOn() { if (iv.off || k >= lis.length) return; lis[k].classList.add('on'); S.speak(st[k]); k++; later(stepOn, 1500); }, 1500);   /* G-CABLE Pause: a chain of pausable steps */
     lis[0].classList.add('on'); S.speak(st[0]); k = 1;
-    d.querySelector('.st-go').onclick = function () { clearInterval(iv); K.hush(); d.remove(); goOn(); };
-    var bk = d.querySelector('.cc-back'); if (bk) bk.onclick = function () { clearInterval(iv); backToLesson(); };
+    d.querySelector('.st-go').onclick = function () { iv.off = true; K.hush(); d.remove(); goOn(); };
+    var bk = d.querySelector('.cc-back'); if (bk) bk.onclick = function () { iv.off = true; backToLesson(); };
   }
   var TRICKS = ['rays', 'leaves', 'ring', 'sparks'];
   function zoom() {
     var p = $('.cc-place'); if (!p || K.still()) return; var t = TRICKS[trick++ % TRICKS.length];
     p.classList.remove('zoom'); void p.offsetWidth; p.classList.add('zoom'); var fx = $('.cc-fx'); fx.className = 'cc-fx t-' + t; void fx.offsetWidth; fx.classList.add('go');
     K.sound(t === 'leaves' ? 'game-sfx-wind' : t === 'ring' ? 'game-sfx-glide' : 'game-sfx-sparkle', 0.45);
-    setTimeout(function () { p.classList.remove('zoom'); fx.classList.remove('go'); }, 1400);
+    later(function () { p.classList.remove('zoom'); fx.classList.remove('go'); }, 1400);
   }
 
   /* ---------- G-CABLE (MONDAY section 2, 2026-12-22): compare in two steps, the ride between stops, Rebbe's warm humor ---------- */
@@ -340,7 +363,7 @@
   function bubble(t) {
     if (!t) return; var old = $('.cc-bubble'); if (old) old.remove(); var root = $('.cc-root'); if (!root) return;
     var b = document.createElement('div'); b.className = 'cc-bubble'; b.setAttribute('role', 'status'); b.textContent = t; root.appendChild(b);
-    setTimeout(function () { b.classList.add('out'); setTimeout(function () { b.remove(); }, 400); }, 3200);
+    later(function () { b.classList.add('out'); later(function () { b.remove(); }, 400); }, 3200);
   }
   /* THE RIDE: between two stops the bunk rides the cable car. The world slides by (the place he leaves, the place he comes to), the car
      sways on its cable, and half way something happens (a gust of wind, a bump at a tower, the car slows): the car stops, safe, and Rebbe
@@ -358,22 +381,22 @@
       '<i class="cc-light l-' + b[3] + '"></i><i class="cc-amb a-' + AMB[n.place] + '"></i>' +
       '<div class="cc-hang"><img class="cc-rcar" src="' + CAR + '" alt="The red cable car rides the cable to the next stop"></div>' +
       '<img class="cc-rebbe" src="' + REBBE.watch[0] + '" alt="' + esc(REBBE.watch[1]) + '">' +
-      '<header class="cc-top">' + S.hud() + '<div class="cc-trail"><b>' + esc(l.name) + ' \u2192 ' + esc(n.name) + '</b></div></header><main class="cc-main"></main></div>';
-    S.wire(); K.sound('game-jingle-chapter', 0.5); K.sound('game-sfx-glide', 0.5);
+      '<header class="cc-top">' + S.hud() + '<div class="cc-trail"><b>' + esc(l.name) + ' \u2192 ' + esc(n.name) + '</b></div></header>' + pzBtn() + '<main class="cc-main"></main></div>';
+    S.wire(); wirePz(); K.sound('game-jingle-chapter', 0.5); K.sound('game-sfx-glide', 0.5);
     var root = $('.cc-rideroot'); void root.offsetWidth; root.classList.add('go1');
-    setTimeout(function () {   /* half way: the event; the car stops, safe */
+    later(function () {   /* half way: the event; the car stops, safe */
       if (!R || R.ride === null || !$('.cc-rideroot')) return; root.classList.add('ev-' + ev.cls); var tb = $('.cc-rideroot .cc-trail'); if (tb) { tb.classList.add('alert'); tb.innerHTML = '<b>' + esc(ev.banner) + '</b>'; }   /* on the scene, never over the job */
       root.insertAdjacentHTML('beforeend', '<div class="cc-rlabel" role="status">' + esc(ev.lead) + '</div>');
       K.sound(ev.cls === 'gust' ? 'game-sfx-wind' : 'game-sfx-soft-miss', 0.5); pose('think');
       var phone = matchMedia('(max-width:700px)').matches;
-      setTimeout(function () { bubble(ev.line); root.classList.add('carded'); next(); }, calm ? 200 : phone ? 1800 : 900);
+      later(function () { bubble(ev.line); root.classList.add('carded'); next(); }, calm ? 200 : phone ? 1800 : 900);
     }, calm ? 400 : 2300);
   }
   function rideOn() {
     var root = $('.cc-rideroot'), rd = R.ride; if (!root || !rd) return; armed = false; pose('cheer');
     root.classList.remove('ev-' + rd.ev.cls); root.classList.add('go2'); var rl = $('.cc-rlabel'); if (rl) rl.remove(); var tb2 = $('.cc-rideroot .cc-trail'); if (tb2) { tb2.classList.remove('alert'); tb2.innerHTML = '<b>' + esc(rd.from.name) + ' \u2192 ' + esc(rd.to.name) + '</b>'; } $('.cc-main').innerHTML = ''; K.sound('game-sfx-glide', 0.55);
     bubble('We ride on! Next stop: ' + rd.to.name + '.');
-    setTimeout(function () {   /* the car comes in at the next stop */
+    later(function () {   /* the car comes in at the next stop */
       var n = rd.to, d = document.createElement('div'); d.className = 'cc-move';
       d.innerHTML = '<img src="' + P[n.place][0] + '" alt="' + esc(P[n.place][1]) + '" style="object-position:' + P[n.place][2] + '"><div class="cc-mwalk"><img src="' + WALK + '" alt="The bunk walks out of the car at the next stop"></div><div class="cc-mbox"><p>' + esc(rd.from.name) + ': done!</p><h2>Next: ' + esc(n.name) + '</h2><button type="button" class="st-go">Go on</button></div>';
       document.body.appendChild(d); K.sound('game-sfx-step', 0.5);
@@ -452,6 +475,7 @@
     $('#go').onclick = function () { if (seen) map(); else story(map); };
   }
   window.__cable = {
+    pause: function (on) { pause(on); }, paused: function () { return PZ.on; },
     state: function () { return { R: R && { lv: R.lv.id, done: R.done, jobs: R.lv.jobs, misses: R.misses, taught: R.taught, path: R.path.map(function (l) { return l.id; }), pi: R.pi }, cur: cur, armed: armed, seq: seq,
       end: !!$('.cc-end'), move: !!$('.cc-move'), ride: !!(R && R.ride), step: cur && cur.step, teach: !!$('.cc-teach'), miss: !!$('.gk-miss'), payoff: !!$('.gk-pay') }; },
     /* a test plays like a boy: the watch is turned to { h, m }, a number is typed, a sign is tapped */

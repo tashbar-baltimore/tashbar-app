@@ -311,3 +311,12 @@ body.st{background:#1d2a3d;overflow:hidden}
 .cc-pc.mini .cc-ks{left:auto;right:-8px;bottom:-8px;width:22px;height:22px}
 @media (max-width:700px){.cc-jug>img{width:26px;height:26px}.cc-proof .cc-qts{grid-template-columns:repeat(2,10px)}.cc-qts img{width:10px;height:10px}.cc-bal{width:min(220px,70%)}.cc-bal b{font-size:13px}.cc-ks{width:34px;height:34px}.cc-pc.mini .cc-ks{width:16px;height:16px}}
 .gk-still .cc-bal{transition:none}
+/* Pause / Take a break (GAMES-2-REBUILD universal features; G-CABLE 2026-12-24) */
+.cc-pz{position:absolute;right:12px;top:auto;bottom:14px;z-index:8;font:800 17px Andika,system-ui,sans-serif;color:#fff;background:rgba(20,30,50,.74);border:2px solid rgba(255,255,255,.85);border-radius:12px;padding:6px 12px;cursor:pointer}
+.cc-pzi{display:inline-block;width:12px;height:14px;margin-right:7px;vertical-align:-1px;border-left:4px solid currentColor;border-right:4px solid currentColor;box-sizing:border-box}
+.cc-pause{position:fixed;inset:0;z-index:2147483200;background:rgba(10,18,34,.96);display:grid;place-items:center}
+.cc-pause>div{background:#fffdf6;color:#1c2a3a;border-radius:20px;padding:22px 30px;text-align:center;max-width:min(460px,90vw)}
+.cc-pause h3{margin:0 0 6px;font-size:28px}.cc-pause p{font-size:21px;margin:0 0 10px}
+.cc-pause button:focus-visible{outline:4px solid #4ab3ff;outline-offset:3px}
+.cc-paused *,.cc-paused *::before,.cc-paused *::after{animation-play-state:paused!important}
+@media (max-width:700px){.cc-pz{font-size:15px;padding:4px 9px;right:8px;top:70px;bottom:auto}}
