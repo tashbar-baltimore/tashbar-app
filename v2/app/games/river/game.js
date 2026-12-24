@@ -192,6 +192,8 @@ function card(html) { const c = $('#card'); if (c) { c.innerHTML = html; c.style
 const STAGES = [{ name: 'The Rope Bridges' }, { name: 'Flood Rescue' }, { name: 'The Gorge' }];
 function stageNow() { return R.rapids || (R.k >= RUN - rapidsN() + 1) ? 3 : R.asked >= SURGE_AT ? 2 : 1; }
 function stageCheck() { const s = stageNow(); if (s === R.stg) return; const was = R.stg; R.stg = s; if (was) stageStar(was); tag();
+  if (s === 2 && W.rival && !P.calm) { W.rival(false); setTimeout(() => { if (R) say(PIC.mendel, 'My logs! The flood took my logs! Go on, I will catch up.'); }, 2600); }   /* the crates get the river to themselves */
+  if (s === 3 && was === 2 && W.rival && !P.calm) { W.rival(true, speedNow() * RIVAL); setTimeout(() => { if (R) say(PIC.mendel, 'I got my logs back! Race you to the harbour!'); }, 1600); }
   if (s === 2) { W.setMood(MOOD[R.lv] === 'c3' ? 'c2' : 'c3'); setTimeout(() => { if (R && R.stg === 2) { S.banner('<b>Stage 2: Flood rescue!</b> Catch the crate with the answer.', true); SP('Stage 2. Flood rescue! Catch the crate with the answer.'); } }, 300); } }
 function stageStar(s) { const sc = R.st[s] || [0, 0]; if (sc[1] && sc[0] >= Math.min(3, sc[1])) { R.stars.push(s); P.stageStars = (P.stageStars || 0) + 1; save();
     setTimeout(() => { if (R) S.banner('<b>⭐ Stage ' + s + ' star!</b> ' + sc[0] + ' of ' + sc[1] + ' right on the first try.', true); }, 1200); } }
@@ -236,12 +238,12 @@ function next() {
   const p0 = HP.prompt(it), lvl = B.level(it.lv), tog = it.together ? togetherSteps(it) : null;
   const p = wave ? { tag: 'Flood rescue', html: p0.html.replace(/^Steer to the answer:|^Steer to/, 'Catch the crate:'), say: p0.say.replace(/^Steer to the answer:|^Steer to/, 'Catch the crate:') } : p0;
   card('<div class="rv-q"><div class="rv-qt"><small>' + esc(it.watch ? 'Watch me' : it.together ? 'Together' : wave && !again && !more && !it.review ? p.tag : again ? 'Again: ' + p.tag : it.twin ? 'Twin rope: the same place' : more ? 'One more like it' : it.review ? 'Review: ' + lvl.name : p.tag) + '</small><h2>' + p.html + '</h2>' +
-    (it.from && !tog ? '<p class="rv-from"><i class="rv-fromdot"></i>Start at the light on ' + HP.nums(esc(it.from.label)) + '.</p>' : '') +
+    (it.from && !tog && !wave ? '<p class="rv-from"><i class="rv-fromdot"></i>Start at the light on ' + HP.nums(esc(it.from.label)) + '.</p>' : '') +
     (tog ? '<ol class="rv-tog">' + tog.map(x => '<li>' + HP.nums(x) + '</li>').join('') + '</ol>' : '') + '</div>' +
     '<button class="rv-hear" id="hear" aria-label="Hear it again">🔊</button><button class="rv-how" id="how">How to do it</button></div>');
   $('#hear').onclick = () => SP(tog ? p.say + ' ' + tog.join(' ') : p.say);
   $('#how').onclick = () => howTo(it);
-  SP((tog ? 'Together. ' + p.say + ' ' + tog.join(' ') : p.say) + (it.from ? ' Start at the light.' : ''));
+  SP((tog ? 'Together. ' + p.say + ' ' + tog.join(' ') : p.say) + (it.from && !wave ? ' Start at the light.' : ''));
   if (it.fog && !R.fogTold) { R.fogTold = 1; setTimeout(() => { if (R) S.banner('<b>Sea fog!</b> Only the end boards show. Count the marks.', true); }, 900); }
   W.speed(speedNow()); if (W.rivalSpeed) W.rivalSpeed(speedNow() * RIVAL);
   if (wave) { R.wave = it; setTimeout(() => { if (cur === it && R) spawnWave(it); }, 700); }
