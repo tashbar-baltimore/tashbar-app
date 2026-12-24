@@ -206,6 +206,14 @@ const MODELS = {
   'game-bollard-2': () => ({ parts: [P('bollard', merge(cyl(0.26, 0.26, 0.06, 14, C.funnel), cyl(0.2, 0.14, 0.24, 14, C.funnel, { y0: 0.06, open: true }), cyl(0.14, 0.16, 0.12, 14, C.funnel, { y0: 0.3, open: true }), cyl(0.16, 0.26, 0.07, 14, C.funnel, { y0: 0.42, open: true }), cyl(0.26, 0.2, 0.1, 14, C.funnel, { y0: 0.49 })))] }),
   /* The Valley Flight (C-GEO): Zeidy's small red mail plane, a high-wing bush plane; nose toward +z; one metre a unit.
      Parts: plane (body, wings, tail, wheels) and prop (the propeller, centred on its hub, so a game spins it about z). */
+  /* Canyon Wings (ADV-CANYON): a natural red-rock arch to fly under (span 14 m wide, 12 m clear under it, 4 m deep) and a hoodoo pillar */
+  'game-canyon-arch-2': () => { rs = 83; const leg = (x) => xf(cyl(2.6, 2.0, 13, 7, '#b5552f'), v => [v[0] * (1 + 0.12 * rnd()) + x, v[1], v[2] * 1.15]);
+    const span = []; for (let i = 0; i <= 8; i++) { const a = Math.PI * i / 8, x = -9 * Math.cos(a), y = 12 + 5.5 * Math.sin(a);
+      span.push(move(scale(ico(2.4, 0, '#c4643a', 0.18), 1.3, 0.85 + 0.25 * Math.sin(a), 1.1), x, y, 0)); }
+    return { parts: [P('arch', tex(merge(leg(-9), leg(9), ...span, move(scale(ico(3, 0, '#9e4a2a', 0.2), 1.4, 0.5, 1.3), -9, 0, 0), move(scale(ico(3, 0, '#9e4a2a', 0.2), 1.4, 0.5, 1.3), 9, 0, 0)), 'game-tex-canyon', 6))] }; },
+  'game-canyon-pillar-2': () => { rs = 89; const parts = [cyl(3.2, 2.4, 6, 7, '#a8502d'), move(cyl(2.4, 1.8, 7, 7, '#c4643a'), 0, 6, 0), move(cyl(1.9, 1.5, 6, 6, '#b5552f'), 0, 13, 0),
+      move(scale(ico(2.2, 0, '#d98a52', 0.15), 1.25, 0.55, 1.25), 0, 19.4, 0)];
+    return { parts: [P('pillar', tex(xf(merge(...parts), v => [v[0] * (1 + 0.08 * rnd()), v[1], v[2] * (1 + 0.08 * rnd())]), 'game-tex-canyon', 6))] }; },
   'game-plane-2': () => {
     const L = 5.2, z0 = -L / 2;
     const along = g => rotX(g, Math.PI / 2);   /* a cylinder made along y, laid along +z */
