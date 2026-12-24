@@ -1,0 +1,55 @@
+{
+ "seat": "REV-HOVER-G2",
+ "reviewer": "session_011zsETKtNL2BzQzdSm2JrYd (fresh; built none of the Hover Run, never edited race10 or race-loop.js)",
+ "date": "2026-12-24",
+ "page": "v2/app/lab/race10/ at 2d4db81 (claude/v2-all 1258dfb), race-loop.js same commit",
+ "how": "Built v2 (node v2/build.js), served v2/dist on localhost, played with my own Playwright driver (docs/v2-all/reviews/hover-race10-rev1-driver.js, NOT the builder's play10.js). The driver reads only what a boy sees (card text, tile labels, check text) and works out the right tile from the shown question; real key, number-pad and touch (CDP) events. Fresh localStorage each run. Chromium + SwiftShader in a cloud container: NOT a Chromebook, NOT a person, sound counted only (never heard). About 45 minutes of play over 20 runs.",
+ "runs": {
+  "keys 1366, all 4 levels + 4 checks (gas held, turbo fired after each pick)": "560 s, 94 picks, L1->check->L2->check->L3->check->L4->Times Master. All 4 checks 4/4. The game recorded wrong answers although the key press was the right tile (see MUST 1; this run predates my driver fix, so only the first miss of each chain counts).",
+  "touch 390, all 4 levels + 4 checks (tile taps, Gas/Turbo buttons)": "560 s, 72 picks, Times Master, 0 wrong. Finished 1st, 2nd, 3rd, 3rd with every answer right (place follows turbo use, not accuracy).",
+  "wrong on purpose (every 3rd question), L1 1366": "7 of 12 right, 1 star, no check offered: correct. Missed fact came back 3 times.",
+  "failed check, L1 1366": "2 of 4 -> 'Not yet.', Level 2 stays locked (hangar lvlOpen unset): correct.",
+  "slow thinker (brake held, 12 s per answer), L3 1366": "visible-question window 14-15 s, 0 wrong: braking protects him. Good.",
+  "idle 33 s, L1 first race (tutorial)": "0 right, stays 4th, tutorial waits. Pass.",
+  "idle 45 s, L2 returning player (tut=0)": "practice ring repeats, 0 right, 4th. Pass.",
+  "pause mid-question (P), 5 s": "position, speed and ring distance frozen exactly; Go on resumes from the same spot. Pass. Note: Digit1 while paused still aims the ring (aimK set) - nit.",
+  "skip from the pause card": "question counted unattempted (r5.skips 1) and comes back; but the skipped question stays on the card ~2.5 s after Skip - nit.",
+  "number pad 1366 (Numpad 4/6/8/2 steering, 0 gas, + turbo)": "inconclusive: my crude numpad steering driver missed rings itself (4 of 13). Not counted as a game defect; the builder's numpad run was 11/11.",
+  "A/B on the miss cause, L2-L3 1366": "gas only (2 runs): 0 wrong of 37; turbo only, no gas (1 run): 0 wrong of 21; gas + turbo (4 clean runs, counted from the game's own __raceLog): 8 wrong answers the driver did not choose, in 3 of the 4 runs. Earlier runs of my driver also pressed a key on a miss-feedback card after a miss (my bug, fixed), so only the first miss of those runs is counted as the game's."
+ },
+ "measured": {
+  "answer keys": "0 unsolved of about 300 questions: every question had exactly one right tile, and the shown right answer was correct.",
+  "visible-question window (card on screen -> ring crossed), L3": "no turbo: min 4.1 s, median 4.8 s; with turbo: min 2.4 s, median 4.6 s; slow (brake): min 14.1 s",
+  "decisions a minute": "about 7 (gas only, L1) to 10 (turbo, L2-L4); a fluent boy picks in about 1.4 s and then waits about 5-6 s for the ring",
+  "right answer position (keys + touch, 153 picks)": "left 43%, middle 34%, right 23% (chi-square 9.5, p<0.01): a boy who always picks the left tile beats chance",
+  "emulated fps (NOT a Chromebook)": "SwiftShader 6-8 fps at 1366, about 20 at 390; real Chromebook still untested",
+  "page errors": 0
+ },
+ "must": [
+  "MUST 1 (HoS 2:46 PM rule: a boost must never force an academic miss): with Space held and a saved turbo fired, the ring arrives while the next question's card is still hidden behind the last answer line (fbUntil: 0.9 s after a right, 2.6 s after a miss), so the visible window drops to about 2.4 s; a key press then aims too late and the craft crosses the lane it is in. The game records a WRONG answer he did not choose (FOCUS.note gets it too, stars drop, the fact is re-asked) and a miss can cause the next miss (P7: 9x6 missed 3 times in a row, P5: 5x9 then 6x9). Reproduce: driver mode keys, ?level=2 or 3, 170 s. Fix idea (owner's choice): while turbo is on or a ring is under about 4 s away, show the next card at once (cut the feedback line short), and/or end turbo and ease to cruise so every question gets at least the no-turbo window (4 s+); never cross a ring on an un-aimed lane without counting it as 'no ring' rather than a wrong pick.",
+  "MUST 2 (words, a boy reads these): '1 crystals loaded!' and '0 crystals loaded!'; miss line '1 rows of 1. That is 0 rows of 1. One row too few.' (plural with 1; 'That is' does not say it is HIS answer); 'Not yet.' card runs the facts together: 'Learn these: 10 × 1 = 10 2 × 6 = 12.' (needs a break or comma between facts); at 390 the toast says 'Wind gust ready! Press G.' on a phone with no keyboard (say 'Tap Gust')."
+ ],
+ "should": [
+  "At 390 the big white toasts ('Wind from the left! Steer back.', 'Wind gust ready! Press G.', 'Level 4: Every times fact...') sit over the middle of the track where the rings are, and the Level 4 one is hard to read over the light sky (no backing).",
+  "A boy with every answer right who never presses Turbo finishes 4th (keys run 1, 12/12, 4th; touch 13/13 2nd and 11/11 3rd): place follows turbo use. Fair as racing, but nudge him: when the tank is full, pulse the Turbo button / one line 'Tank full: press T'.",
+  "Right answer lands on the left tile 43% of the time and the right tile 23% (153 picks): even out the deal.",
+  "About 7-10 decisions a minute; a fluent boy waits 5-6 s per ring. For year-long fluency, let a fluent boy bring the next ring sooner (shorter gap after a quick right) without shrinking a slow boy's window.",
+  "The stray 🔊 'say it again' button floats at the top centre on the start screen with no question, and at 390 overlaps the card corner and the help line; the mission pill overlaps the card at 390.",
+  "Sea Cliff Run: the cliff wall on the right is a flat, stretched brown stripe texture (not a believable cliff) - an art/realism point for the owner and Dot."
+ ],
+ "good": [
+  "Four levels really change play: road delivery with crystals (L1), sea cliffs with high/low rings and a wind gust ability (L2), storm canyon with missing-factor rings and wind (L3), rescue calls mixing every fact (L4).",
+  "Start screen shows the path, the skill in plain words and how the next level opens; nothing moves until Start.",
+  "Practice ring first; a wrong practice does not move him on.",
+  "The check is calm (no clock, no rings, no help), 3 of 4 opens the next level, 'Not yet' names the facts to learn.",
+  "Braking gives a slow thinker all the time he needs (15 s windows, 0 wrong); stars come from first-try accuracy, not speed.",
+  "Pause freezes everything exactly; earned crafts, medals and missions give real replay goals."
+ ],
+ "scores": {
+  "feel": 3,
+  "words": 3,
+  "fairness_to_slow_thinker": 3
+ },
+ "scores_why": "feel 3: a real flying race with 4 distinct worlds and earned crafts, but turbo-caused misses, 5-6 s waits per ring and toasts over the track at 390. words 3: four wording faults in MUST 2. fairness 3: braking is fair (would be 4-5), but a boy who uses the turbo the game rewards him with gets wrong answers he did not choose.",
+ "verdict": "NOT PASSED for a Meir preview yet: fix MUST 1 and MUST 2, then a fresh look (any session that did not build or fix it). Not a person and not a Chromebook: sound, real fps and real touch still need Dot's device run."
+}
