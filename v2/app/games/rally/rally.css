@@ -1,0 +1,106 @@
+/* v2/app/games/rally/rally.css: Midbar Rally's own layout over the stage (../../stage/stage.css). The stage's buttons, jar and stars are
+   never restyled; the gate numbers are crisp DOM labels over the 3D world (GFX.labels). Calm (gk-still) stops the storm haze. */
+html,body.ra{margin:0;height:100%;overflow:hidden;background:#2b1a0e}
+#world{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none}
+#ui{position:fixed;inset:0;pointer-events:none;font-family:"Andika","Trebuchet MS",system-ui,sans-serif}
+#ui [hidden]{display:none!important}
+#ui button,#ui .ra-panel,#ui .ra-card,#ui .st-hud,#ui label{pointer-events:auto}
+.ra-loading{position:absolute;inset:0;display:grid;place-items:center;color:#ffe2a8;font-size:48px;font-weight:900;text-shadow:0 3px 12px #000}
+
+/* HUD: the stage's own (jar, streak, sound), then the stage name, the place and Pause */
+#hud{position:absolute;top:0;left:0;right:0}
+#hud .st-hud{background:linear-gradient(rgba(30,16,4,.55),rgba(30,16,4,0));padding-bottom:10px;max-width:none}
+.ra-top{display:flex;gap:10px;align-items:center;justify-content:flex-end;padding:0 12px;margin-top:-4px}
+.ra-stage,.ra-place{background:rgba(30,16,4,.62);color:#fff;border-radius:14px;padding:4px 12px;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.ra-stage b{font-size:18px;color:#ffd77a}.ra-stage span,.ra-place span{font-size:13px;opacity:.85}.ra-place b{font-size:22px}
+.ra-pause{font:700 16px Andika,system-ui,sans-serif;background:rgba(30,16,4,.72);color:#fff;border:2px solid rgba(255,255,255,.5);border-radius:14px;padding:8px 14px;cursor:pointer;min-height:44px}
+
+/* the question card: big, high in the sky, never over the gates */
+.ra-card{position:absolute;top:118px;left:16px;background:rgba(255,248,232,.95);color:#2b1a0e;border-radius:22px;padding:10px 26px;box-shadow:0 8px 26px rgba(0,0,0,.35);text-align:center;max-width:min(440px,40vw)}
+.ra-q{font-size:44px;font-weight:900;line-height:1.1}.ra-q b{color:#8a3b00}
+.ra-sub{font-size:19px;font-weight:700;color:#5a3a1a;margin-top:4px}
+.ra-typed{display:inline-block;min-width:1.6em;border-bottom:4px solid #c9781c;color:#1c5fb8}
+.ra-rows{display:flex;flex-direction:column;gap:3px;margin:6px auto 0;align-items:flex-start}
+.ra-rows div{display:flex;gap:3px;align-items:center}.ra-rows div.dim{opacity:.3}
+.ra-rows i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8f6ff,#2f9be0 70%);box-shadow:0 0 0 1px #1d6aa3}
+.ra-rows span{font-size:14px;font-weight:800;color:#1d6aa3;margin-left:6px}
+.ra-meter{display:flex;gap:10px;align-items:baseline;justify-content:center;margin-top:4px}
+.ra-meter span{font-size:16px;font-weight:700;color:#5a3a1a}.ra-meter b{font-size:34px;color:#1c5fb8}.ra-meter em{font-style:normal;font-size:16px;color:#1d6aa3;font-weight:700}
+
+/* the gate numbers (pinned to each gate's panel) */
+.ra-gate{position:absolute;left:0;top:0;transform-origin:center;font:900 40px Andika,system-ui,sans-serif;color:#3a1d00;background:linear-gradient(#ffe7b0,#f0c06a);border:3px solid #8a5a1c;border-radius:14px;padding:2px 16px;min-width:64px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.ra-gate.aim{outline:5px solid #fff;outline-offset:2px}
+.ra-gate.ok{background:linear-gradient(#fff3b8,#ffc83a);border-color:#b8860b;box-shadow:0 0 22px 6px rgba(255,210,70,.8)}
+.ra-gate.no{opacity:.45;text-decoration:line-through}
+
+/* lines: a miss (why, short), a tell (one line), a stage title */
+.ra-miss{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);background:rgba(255,246,226,.97);color:#3a1d00;border-left:8px solid #e08a1e;border-radius:16px;padding:10px 18px;font-size:21px;max-width:min(640px,92vw);text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.ra-tell{position:absolute;left:50%;top:44%;transform:translateX(-50%);background:rgba(30,16,4,.78);color:#fff;border-radius:16px;padding:10px 20px;font-size:22px;text-align:center;max-width:90vw}
+.ra-stagein{position:absolute;left:50%;top:30%;transform:translateX(-50%);text-align:center;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.8)}
+.ra-stagein small{display:block;font-size:18px;opacity:.9}.ra-stagein b{display:block;font-size:64px;color:#ffd77a;line-height:1}.ra-stagein span{display:block;font-size:24px;font-weight:700}
+.ra-stagein.go{animation:ra-in 2.6s ease-out both}
+@keyframes ra-in{0%{opacity:0;transform:translateX(-50%) scale(.8)}12%{opacity:1;transform:translateX(-50%) scale(1)}80%{opacity:1}100%{opacity:0}}
+
+/* touch controls: steer left, steer right, Turbo, Brake, Gas (big, at the edges, never over the gates) */
+.ra-ctl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.ra-ctl button{font:800 20px Andika,system-ui,sans-serif;border:3px solid rgba(255,255,255,.75);border-radius:20px;color:#fff;background:rgba(30,16,4,.55);min-width:74px;min-height:74px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.ra-ctl button.down{background:rgba(255,200,80,.6)}
+.ra-steer{font-size:30px!important}
+.ra-ctl .ra-turbo{margin-left:auto;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 14px;opacity:.55}
+.ra-turbo.ready{opacity:1;border-color:#7fe3ff;box-shadow:0 0 18px rgba(127,227,255,.7);background:rgba(10,60,90,.7)}
+.ra-turbo.pop{animation:ra-pop .5s ease-out}@keyframes ra-pop{50%{transform:scale(1.15)}}
+.ra-turbo em{font-style:normal;font-size:13px;opacity:.8}
+.ra-cells{display:flex;gap:4px}.ra-cells i{width:14px;height:18px;border-radius:4px;border:2px solid #7fe3ff}.ra-cells i.on{background:#7fe3ff;box-shadow:0 0 8px #7fe3ff}
+.ra-gas{background:rgba(30,110,40,.65)!important;min-width:96px!important}
+.ra-brake{background:rgba(140,40,20,.6)!important}
+@media (pointer:fine) and (min-width:900px){.ra-ctl .ra-steer,.ra-ctl .ra-gas,.ra-ctl .ra-brake{opacity:.55;min-width:60px;min-height:60px}}
+
+/* the number pad (the sandstorm): right of centre, big keys; the course stays in view */
+.ra-pad{position:absolute;right:14px;bottom:100px;display:grid;grid-template-columns:repeat(3,64px);gap:8px;background:rgba(30,16,4,.55);padding:10px;border-radius:18px}
+.ra-pad button{font:900 28px Andika,system-ui,sans-serif;height:60px;border-radius:14px;border:2px solid #fff;background:#fff8e8;color:#2b1a0e;cursor:pointer}
+.ra-pad button.go{background:#ffc83a;border-color:#b8860b}
+.ra-keys{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);background:rgba(30,16,4,.7);color:#fff;border-radius:14px;padding:8px 16px;font-size:17px;white-space:nowrap}
+.ra-keys kbd{background:#fff;color:#2b1a0e;border-radius:6px;padding:1px 7px;font:800 15px Andika,system-ui,sans-serif;margin:0 2px}
+
+/* the storm: blowing sand across the screen (art/pics/dash-storm-near-1), behind the HUD and the card */
+.ra-storm-fx{position:absolute;inset:0;opacity:0;transition:opacity 1.5s;background:url(/pics/dash-storm-near-1.webp) repeat-x 0 35%/120% 60%,url(/pics/dash-storm-near-2.webp) repeat-x 0 80%/140% 50%;pointer-events:none}
+body.ra-storm .ra-storm-fx{opacity:.55;animation:ra-wind 3s linear infinite}
+@keyframes ra-wind{to{background-position:-120vw 35%,-140vw 80%}}
+.gk-still .ra-storm-fx{display:none}
+
+/* the panels: title and garage, the first lesson, pause, the end */
+.ra-panel{position:absolute;inset:0;display:grid;place-items:center;overflow:auto;padding:16px}
+.ra-panel[hidden]{display:none}
+.ra-title,.ra-teach,.ra-pausebox,.ra-end{background:rgba(255,248,232,.94);color:#2b1a0e;border-radius:26px;padding:18px 26px;max-width:min(900px,94vw);text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.ra-title{background:linear-gradient(rgba(255,248,232,.9),rgba(255,240,210,.94))}
+.ra-title h1{font-size:62px;margin:0;color:#8a3b00;letter-spacing:1px;line-height:1}
+.ra-tag{font-size:20px;margin:4px 0 8px;font-weight:700}
+.ra-pick h2{font-size:18px;margin:8px 0 6px;color:#5a3a1a;text-transform:uppercase;letter-spacing:1px}
+.ra-crafts,.ra-levels{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.ra-craft{width:170px;border:3px solid #d9b77a;border-radius:18px;background:#fff;padding:6px;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center}
+.ra-craft img{height:110px;width:auto}.ra-craft b{font-size:18px}.ra-craft span{font-size:14px;color:#6a4a2a}
+.ra-craft.on{border-color:#e08a1e;box-shadow:0 0 0 4px #ffc83a}.ra-craft.locked img{filter:grayscale(1) brightness(.6)}
+.ra-lv{border:3px solid #d9b77a;border-radius:14px;background:#fff;padding:6px 12px;cursor:pointer;font-family:inherit;min-width:150px}
+.ra-lv b{display:block;font-size:16px}.ra-lv span{font-size:15px;color:#c98a10}
+.ra-lv.on{border-color:#e08a1e;box-shadow:0 0 0 4px #ffc83a}
+.ra-go{margin-top:14px;font-size:26px!important;padding:12px 56px!important}
+.ra-teach h2{font-size:32px;margin:4px 0}.ra-teach p{font-size:22px;margin:8px 0}.ra-teach .ra-rows i{width:22px;height:22px}.ra-teach .ra-rows span{font-size:20px}
+.ra-how{color:#8a3b00;font-weight:800}
+.ra-pausebox h2{font-size:40px;margin:0}.ra-pausebox p{font-size:20px}.ra-pausebox label{display:block;font-size:19px;margin:8px 0;text-align:left}
+.ra-pausebox input{width:22px;height:22px;vertical-align:middle;margin-right:8px}
+.ra-plain{display:block;margin:10px auto 0;font:700 18px Andika,system-ui,sans-serif;background:none;border:none;color:#5a3a1a;text-decoration:underline;cursor:pointer;min-height:44px}
+.ra-end{background-size:cover;background-position:center;color:#fff;min-width:min(620px,92vw)}
+.ra-end h2{font-size:40px;margin:4px 0;text-shadow:0 3px 10px #000}.ra-end p{font-size:20px;text-shadow:0 2px 6px #000}
+.ra-unlock{color:#ffe07a}.ra-endbtns{margin-top:10px}
+
+@media (max-width:700px){
+  .ra-card{top:126px;left:50%;transform:translateX(-50%);max-width:92vw;padding:6px 14px}.ra-q{font-size:34px}.ra-sub{font-size:16px}
+  .ra-gate{font-size:30px;padding:2px 10px;min-width:50px}
+  .ra-ctl{gap:6px;padding:8px}.ra-ctl button{min-width:62px;min-height:66px;font-size:17px}
+  .ra-pad{right:50%;transform:translateX(50%);bottom:92px;grid-template-columns:repeat(3,58px);gap:6px}.ra-pad button{height:50px}
+  .ra-miss{bottom:270px;font-size:18px}
+  body.ra-typing .ra-miss{bottom:auto;top:250px}
+  .ra-title h1{font-size:44px}.ra-craft{width:120px}.ra-craft img{height:80px}.ra-lv{min-width:130px}
+  .ra-stagein b{font-size:44px}.ra-stagein span{font-size:20px}
+  .ra-top{flex-wrap:wrap}
+}
