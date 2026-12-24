@@ -130,7 +130,7 @@ function coach(t) { const c = $('#coach'); if (!c) return; c.hidden = !t; if (t)
 function next() {
   const st = STAGES[R.stage];
   if (R.k >= R.items.length) { if (R.retry.length) { R.items.push(...R.retry); R.retry = []; } else return stageDone(); }
-  const it = R.cur = R.items[R.k]; it.tries = it.tries || 0; R.steered = false; R.asked++; S.item(); R.tq = performance.now();
+  const it = R.cur = R.items[R.k]; it.tries = it.tries || 0; R.steered = false; R.asked++; S.item(); R.tq = R.gt || 0;
   if (it.tries) { S.miss = true; S.prevMiss = true; }   /* a drop that comes back after a miss: practice, not a first try (no pay, no turbo) */
   if (st.key === 'supply') {
     card('<p class="jr-ask">' + esc(it.ask) + '</p><p class="jr-q">' + esc(it.q) + ' <span class="jr-hint">Fly through that ring.</span></p>' + sayBtn(it.say));
@@ -222,7 +222,7 @@ function hoistTick(dt) {
   else { h.len = Math.max(0, h.len - dt * (h.boy ? 16 : 26));
     if (h.boy) { h.boy.position.set(heli.x, heli.y - 1.6 - h.len - 1.4, heli.z); const a = W.part(h.boy, 'armL'), b = W.part(h.boy, 'armR'); if (a) a.rotation.z = 2.6 + Math.sin(performance.now() / 120) * 0.3; if (b) b.rotation.z = -2.6 - Math.sin(performance.now() / 120) * 0.3; }
     if (h.len <= 0) { if (h.boy) W.scene.remove(h.boy); const j = h.judged; R.hoist = null;
-      if (j && j.ok) { R.rescued++; addRescued(1); radio(st.key); R.k++; coach(''); later(0.5, next); }
+      if (j && j.ok) { R.rescued++; addRescued(1); radio(st.key); R.k++; R.cur = null; coach(''); later(0.5, next); }   /* no point to hoist for until the next radio call */
       else if (j && R.cur) { if (R.cur.tries >= 2) { R.cur.coach = true; R.cur.workedOut = R.cur.tries >= 3; } } } }
 }
 
@@ -230,12 +230,12 @@ function hoistTick(dt) {
 function right(el, what) {
   S.right(el || $('#card'), { what });
   if (R.cur && !R.cur.tries) { R.first++; heli.bank3 = Math.min(3, heli.bank3 + 1); }
-  R.log.push({ stage: STAGES[R.stage].key, ok: true, first: !R.cur.tries, ms: Math.round(performance.now() - R.tq) });
+  R.log.push({ stage: STAGES[R.stage].key, ok: true, first: !R.cur.tries, ms: Math.round(((R.gt || 0) - R.tq) * 1000) });
   K.music.level(S.streak || 0); hud();
 }
 function wrong(el, j, it) {
   R.misses++; R.slips[j.slip] = (R.slips[j.slip] || 0) + 1; it.tries = (it.tries || 0) + 1;
-  R.log.push({ stage: STAGES[R.stage].key, ok: false, slip: j.slip, ms: Math.round(performance.now() - R.tq) });
+  R.log.push({ stage: STAGES[R.stage].key, ok: false, slip: j.slip, ms: Math.round(((R.gt || 0) - R.tq) * 1000) });
   S.wrong(el || $('#card'));
   const host = $('.jr-run') || document.body;
   K.miss({ line: j.why, host, at: 'top', howTo: (h) => howTo(it, h), onGo: () => { if (STAGES[R.stage].key !== 'supply') coach(coachLine(it)); } });
@@ -262,7 +262,7 @@ function finish() {
   R.state = 'done'; K.music.play(null);
   const total = R.deal.find.length + R.deal.supply.length + R.deal.storm.length, pct = R.first / total, stars = pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : 1;
   try { if (stars > bestOf(R.M.id)) localStorage.setItem('jr-best-' + R.M.id, String(stars)); } catch (e) {}
-  const mins = (performance.now() - R.t0) / 60000, dpm = R.log.length / Math.max(0.5, mins);
+  const mins = (R.gt || 0) / 60, dpm = R.log.length / Math.max(0.5, mins);
   window.__jrEnd = { stars, first: R.first, total, decisionsPerMin: +dpm.toFixed(1), log: R.log.slice(), slips: Object.assign({}, R.slips) };
   K.payoff({ bg: PIC.base, alt: 'The rescue base', line: 'Every hiker is home safe. Great flying, pilot!', stars, go: 'Next', onDone: () => endCard(stars) });
 }
@@ -377,6 +377,7 @@ function radioLine(t) { const r = $('#radio'); if (!r) return; r.hidden = false;
 /* game-time waits: they stop when he pauses, and belong to this run only */
 function later(sec, f) { const run = R; R.wait = R.wait || []; R.wait.push({ t: sec, f, run }); }
 function sim(dt, now) {
+  R.gt = (R.gt || 0) + dt;   /* game time: what the decisions per minute and the answer times are measured in */
   if (R.wait) for (let i = R.wait.length - 1; i >= 0; i--) { const w = R.wait[i]; w.t -= dt; if (w.t <= 0) { R.wait.splice(i, 1); if (w.run === R && R.state !== 'done') w.f(); } }
   fly(dt); hoistTick(dt);
     /* crates fall on their parachutes to the camp; the camp cheers */

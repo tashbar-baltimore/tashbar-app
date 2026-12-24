@@ -59,7 +59,7 @@
     var seen = {};
     for (var k = 0; k < kinds.length; k++) {
       var f = pick(M.facts, r), g = int(M.groups[0], M.groups[1], r), th = things[k % things.length], camp = camps[k % camps.length], it;
-      if (seen[f + 'x' + g] || seen[g + 'x' + f]) { k--; continue; } seen[f + 'x' + g] = 1;
+      if (seen[f + 'x' + g] || seen[g + 'x' + f] || g * f === g + f) { k--; continue; } seen[f + 'x' + g] = 1;   /* never 2 x 2: adding gives the same answer */
       var one = th[0], many = one === 'boy' ? 'boys' : one + 's';
       if (kinds[k] === 'mul') {
         it = { stage: 'supply', kind: 'mul', a: g, b: f, ans: g * f, camp: camp,

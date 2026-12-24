@@ -90,6 +90,8 @@ export async function makeWorld(o) {
         vec3 aN = abs(vWN); vec2 sideUv = (aN.x > aN.z ? vWP.zy : vWP.xy) / 22.0;
         vec4 gR = mix(texture2D(rockMap, sideUv), texture2D(graniteMap, sideUv * 0.8), smoothstep(30.0, 70.0, vWP.y));
         float steep = smoothstep(0.84, 0.62, vWN.y);
+        vec4 ridge = texture2D(graniteMap, vWP.xz / 18.0) * vec4(0.9, 0.95, 0.9, 1.0);
+        gG = mix(gG, mix(gG, ridge, 0.75), smoothstep(30.0, 38.0, vWP.y) * (0.55 + 0.45 * texture2D(rockMap, vWP.xz / 40.0).r));   /* the ridge: rock with grass between */
         diffuseColor *= mix(gG, gR, steep);`);
   };
   const land = new THREE.Mesh(lg, landMat); land.receiveShadow = true; scene.add(land);
@@ -134,8 +136,8 @@ export async function makeWorld(o) {
     for (const c in by) { const list = by[c], P2 = GFX.propsFromModel(scene, model, list.length, Q); list.forEach((v, i) => P2.place(i, ...v));
       chunks.push({ c: +c, z1: z0 - c * CHUNK, z2: z0 - (+c + 1) * CHUNK, P: P2, n: list.length }); } }
   const flatRiver = (x, z) => Math.abs(x - riverX(z)) < 9;
-  scatter(M['game-jungle-tree-2'], 760, (x, z, h) => !flatRiver(x, z) && !inGrid(x, z) && !(Math.abs(x) < 80 && z > -150 && z < 45 && h < 1) && !(z < ZONES.fall && Math.abs(x) < 75 && z > -990 && h < 41) && Math.abs(x - riverX(z)) > 20 && !(Math.abs(z - ZONES.fall) < 45 && Math.abs(x - riverX(z)) < 48), [1.5, 2.6]);
-  scatter(M['game-palm-2'], 200, (x, z, h) => { const d = Math.abs(x - riverX(z)); return d > 8 && d < 22 && !inGrid(x, z) && Math.abs(z - ZONES.fall) > 45; }, [2.2, 3.2]);
+  scatter(M['game-jungle-tree-2'], 760, (x, z, h) => !flatRiver(x, z) && !inGrid(x, z) && !(Math.abs(x) < 80 && z > -150 && z < 45 && h < 1) && !(z < ZONES.fall && Math.abs(x) < 75 && z > -990 && h < 41) && Math.abs(x - riverX(z)) > (z < ZONES.gorge0 && z > ZONES.fall ? 31 : 20) && !(Math.abs(z - ZONES.fall) < 45 && Math.abs(x - riverX(z)) < 48), [1.5, 2.6]);
+  scatter(M['game-palm-2'], 200, (x, z, h) => { const d = Math.abs(x - riverX(z)); return d > 8 && d < 22 && !inGrid(x, z) && Math.abs(z - ZONES.fall) > 45 && !(z < ZONES.gorge0 && z > ZONES.fall && d < 27); }, [2.2, 3.2]);
   scatter(M['game-fern-2'], 260, (x, z, h) => !inGrid(x, z) && !flatRiver(x, z) && h < 3 && z > -160, [1.4, 2.4]);
   scatter(M['game-rock-2'], 120, (x, z, h) => { const d = Math.abs(x - riverX(z)); return d > 7 && d < 30; }, [1.5, 4]);
 
@@ -225,7 +227,7 @@ export async function makeWorld(o) {
     scene.fog.color.copy(cDay).lerp(cStorm, storm); scene.background.copy(bDay).lerp(bStorm, storm);
     scene.fog.near = lerp(140, 70, storm); scene.fog.far = lerp(760, 420, storm);
     flash = Math.max(0, flash - dt * 2.8);
-    hemi.intensity = lerp(1.05, 0.55, storm) + flash * 2.2; sun.intensity = lerp(2.1, 0.7, storm) + flash * 1.5;
+    hemi.intensity = lerp(1.05, 0.42, storm) + flash * 2.4; sun.intensity = lerp(2.1, 0.35, storm) + flash * 1.6; hemi.color.setHex(storm > 0.5 ? 0xb8c6dc : 0xdcecff);
     sun.position.set(focus.x + 60, focus.y + 120, focus.z + 40); sun.target.position.copy(focus);
     skyDay.position.x = skyStorm.position.x = focus.x; skyDay.position.z = skyStorm.position.z = focus.z;
     rain.visible = storm > 0.05; if (rain.visible) { rain.material.opacity = 0.5 * storm;
