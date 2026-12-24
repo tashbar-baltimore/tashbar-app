@@ -398,7 +398,7 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
       "proof": [
        "From the back row of the hall"
       ],
-      "hint": "Is it about where he is, what he was told, or how he feels? Find where he is."
+      "hint": "Read the first words of the story. What can he see from there?"
      }
     },
     {
@@ -453,7 +453,7 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
        "proof": [
         "From the high branch of the oak tree"
        ],
-       "pickHint": "Is it about where he is, what he was told, or how he feels?",
+       "pickHint": "Read the first words of the story. What can he see from there?",
        "hint": "Find where the teller is.",
        "slot": "spot",
        "icon": "where",

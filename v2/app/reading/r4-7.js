@@ -43,7 +43,7 @@ RDU({
   alts: ['The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923'],
   id: 'rd-r4-7', code: 'RDG.L04.07', game: { game: 'word-tower', skill: 'RDG.L04.07' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
-  skill: 'I can read a biography card: born, died and known for. Names get a capital.',   /* RR-FIT 2026-12-24: the lesson teaches and checks its capitals strand too (Watch me, Level 3, 2 check items), so the I can line names it */
+  skill: 'I can read a biography card: born, died and known for.',
   builds: 'Level 4, Lesson 6: steps in order',
   photos: [['/pics/chofetz-chaim-1923-photo.webp', 'The Chofetz Chaim walking with other men in 1923']],
   hook: { label: 'The Chofetz Chaim', title: 'A biography card',
