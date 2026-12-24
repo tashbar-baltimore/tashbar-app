@@ -1188,5 +1188,187 @@
    "errs": []
   },
   "pause_idle": "part1+part3 exact, idle frozen at dist 9, eagles unchanged, no errors"
+ },
+ "proof3_landing_boulder_wind": {
+  "note": "emulated Chromium only",
+  "built": [
+   "landing decision: three gateways (summit gateway model) on the dusk valley floor; he lands through the gate with the answer; a miss closes it with fog, lifts him over, and the fact comes back at a second gate row (opened only after a miss); after the summit no eagles and no auto-centering while a gate choice is open; ?part=4 starts at the landing",
+   "sea boulders: near edge kept outside the flying lane (laneClear 19)",
+   "wind columns: 14 smaller puffs per column, soft at both ends, fade when the camera is near"
+  ],
+  "L1_landing_miss_keys_1366": {
+   "mode": "keys",
+   "W": "1366",
+   "H": "768",
+   "secs": 36,
+   "end": {
+    "stars": 1,
+    "firstTry": 0,
+    "askedFirst": 1,
+    "right": 1,
+    "misses": 1,
+    "place": 4,
+    "ok": false,
+    "news": [],
+    "t": 31.6
+   },
+   "answers": 2,
+   "splash": 0,
+   "wrong": 1,
+   "twice": 0,
+   "fpsMed": 21,
+   "errs": []
+  },
+  "L2_landing_right_touch_390": {
+   "mode": "touch",
+   "W": "390",
+   "H": "844",
+   "secs": 31,
+   "end": {
+    "stars": 3,
+    "firstTry": 1,
+    "askedFirst": 1,
+    "right": 1,
+    "misses": 0,
+    "place": 4,
+    "ok": false,
+    "news": [
+     "Big boost tank: 4 boosts.",
+     "Gold boost trail."
+    ],
+    "t": 31.2
+   },
+   "answers": 1,
+   "splash": 0,
+   "wrong": 0,
+   "twice": 0,
+   "fpsMed": 39,
+   "errs": []
+  },
+  "y1_keys_L3_1366_WRONG4_11_26": {
+   "mode": "keys",
+   "W": "1366",
+   "H": "768",
+   "secs": 406,
+   "end": {
+    "stars": 2,
+    "firstTry": 21,
+    "askedFirst": 24,
+    "right": 24,
+    "misses": 3,
+    "place": 1,
+    "ok": true,
+    "news": [
+     "Big boost tank: 4 boosts.",
+     "Storm Racer: 1st at the summit.",
+     "Storm wings: a right wind lifts you farther."
+    ],
+    "t": 400.5
+   },
+   "answers": 27,
+   "splash": 0,
+   "wrong": 3,
+   "twice": 0,
+   "fpsMed": 23,
+   "errs": []
+  },
+  "y2_touch_L4_390_WRONG7": {
+   "mode": "touch",
+   "W": "390",
+   "H": "844",
+   "secs": 235,
+   "end": {
+    "stars": 3,
+    "firstTry": 26,
+    "askedFirst": 27,
+    "right": 27,
+    "misses": 1,
+    "place": 1,
+    "ok": true,
+    "news": [
+     "Big boost tank: 4 boosts.",
+     "Gold boost trail.",
+     "Storm Racer: 1st at the summit.",
+     "Storm wings: a right wind lifts you farther.",
+     "Pass Pilot: every canyon right the first time.",
+     "Quick rudder: sharper turns."
+    ],
+    "t": 234.5
+   },
+   "answers": 28,
+   "splash": 0,
+   "wrong": 1,
+   "twice": 0,
+   "fpsMed": 41,
+   "errs": []
+  },
+  "pause_idle": "part1+part3 exact, idle 0 answers, eagles unchanged, no errors"
+ },
+ "proof3_review_fixes": {
+  "review": "independent subagent on 6b88175c5: landing decision real and fair, but MUST: plane flew 1.5-4 above the gates; SHOULD: plane looked on boulders at left edge, pressed on the cliff at right; wind columns read as snow; passed eagles huge on the phone. Scores feel 3, math 4, fairness 5, words 4, visibility 3.",
+  "fixed": [
+   "plane flies down into the gate opening (y 0.9 at the gate, shotland.js)",
+   "sea: lane clear 22 and 0.65 of the boulder width; never past 12 toward the cliff",
+   "an eagle he has passed is hidden, not drawn huge",
+   "wind columns tighter (radius 0.6-1.5, 14 high) and bigger puffs"
+  ],
+  "z1_numpad_L1_1366_WRONG3_20": {
+   "mode": "numpad",
+   "W": "1366",
+   "H": "768",
+   "secs": 381,
+   "end": {
+    "stars": 3,
+    "firstTry": 22,
+    "askedFirst": 24,
+    "right": 24,
+    "misses": 3,
+    "place": 1,
+    "ok": true,
+    "news": [
+     "Big boost tank: 4 boosts.",
+     "Gold boost trail.",
+     "Storm Racer: 1st at the summit.",
+     "Storm wings: a right wind lifts you farther.",
+     "Supply Ace: every boat right the first time.",
+     "Long parachutes: crates glide onto the boat."
+    ],
+    "t": 376.2
+   },
+   "answers": 27,
+   "splash": 0,
+   "wrong": 3,
+   "fpsMed": 28,
+   "errs": []
+  },
+  "z2_touch_L3_390_WRONG6_27": {
+   "mode": "touch",
+   "W": "390",
+   "H": "844",
+   "secs": 247,
+   "end": {
+    "stars": 3,
+    "firstTry": 24,
+    "askedFirst": 26,
+    "right": 25,
+    "misses": 2,
+    "place": 1,
+    "ok": true,
+    "news": [
+     "Big boost tank: 4 boosts.",
+     "Gold boost trail.",
+     "Storm Racer: 1st at the summit.",
+     "Storm wings: a right wind lifts you farther.",
+     "Supply Ace: every boat right the first time.",
+     "Long parachutes: crates glide onto the boat."
+    ],
+    "t": 245.9
+   },
+   "answers": 27,
+   "splash": 0,
+   "wrong": 2,
+   "fpsMed": 44,
+   "errs": []
+  }
  }
 }
