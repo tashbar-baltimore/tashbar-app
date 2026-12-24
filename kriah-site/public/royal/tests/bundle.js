@@ -45,6 +45,7 @@ const text = own.map(f => fs.readFileSync(path.join(ROYAL, f), 'utf8')).join('\n
 const names2 = new Set((text.match(/\b(kk|game)-[a-z0-9-]+/g) || []).filter(x => !/-$/.test(x)));
 PICL.forEach(i => { const L = lessons[i], land = C.LANDS[L.u]; [land.pic + '-closed', land.pic + '-open', land.pic.replace(/^kk-/, 'kk-land-') + '-1', land.pic.replace(/^kk-/, 'kk-land-') + '-2', ...['wait-1', 'wait-2', 'light-off', 'light-on'].map(n => 'kk-room-' + land.id + '-' + n)].forEach(n => names2.add(n));
   (L.meet || []).forEach(m => { const pg = m.kind === 'nek' ? P.neks[m.t] : P.letters[m.glyph]; if(pg && pg.pic) names2.add(pg.pic); }); });
+(C.LANDS || []).forEach(l => l && l.pic && [l.pic + '-closed', l.pic + '-open'].forEach(n => names2.add(n)));   // the road run walks to every land's gate
 ['kk-gen-forward', 'kk-gen-cheer'].forEach(n => names2.add(n)); const names = names2;
 let n = 0, bytes = 0; const missing = []; for(const x of names){ const f = path.join(PICS, x + '.webp'); if(fs.existsSync(f)){ fs.copyFileSync(f, path.join(OUT, 'art', x + '.webp')); n++; bytes += fs.statSync(f).size; } else missing.push(x); }
 // a picture the page names but the library lacks is a broken screen: stop, never ship a blank home or a guide with no picture

@@ -538,6 +538,7 @@ function run(s, c){ if(s.done || !c.passed) return step(); const r = R();
 addEventListener('resize', () => { const c = R() && R().ch, s = c && c.steps[c.k]; if(s && s.t === 'run' && scene.classList.contains('run')) runPlace(s); });
 function runShow(s, c){ const it = s.q[s.k], host = $('.rj-runon', scene); if(!host) return;
   if(!it || s.n >= s.goal) return runEnd(s, c);
+  if(s.it !== it){ s.it = it; save(); }   // like every scored step, the run names the sign being read now (lane B's checks read it)
   const first = !s.n && !s.tries && !s.fix, t = 'Read each sign out loud. Each one takes you one step to the gate.';   // the first sign is already there: no extra screen; the one line is said once
   host.innerHTML = (first ? `<p class="rj-runcap">${t}</p>` : '') + scrollV(heb(it.show), s.fix ? 'rj-runfix' : '', fitCq(it.show)); s.ts = Date.now(); if(first && !s.said){ s.said = 1; save(); speak(t); }
   if(s.fix){ score(`Not yet. Read it together: <b>${esc(it.say)}</b>. Then press Right.`, ok => { runTime(s);
