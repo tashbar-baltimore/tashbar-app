@@ -1,0 +1,86 @@
+{
+ "t0010@1366:end": "You got 6 of 6. Wonderful work today!\n\ud83d\udd0a\nOn to The Word Tower",
+ "t0010@1366": {
+  "bad": [],
+  "errs": [],
+  "fails": [],
+  "oks": 0
+ },
+ "t0010@390:end": "You got 4 of 4. You stuck with it!\n\ud83d\udd0a\nOn to The Word Tower",
+ "t0010@390": {
+  "bad": [],
+  "errs": [],
+  "fails": [],
+  "oks": 0
+ },
+ "t0027@1366:end": "You got 6 of 6. You mastered it!\n\ud83d\udd0a\nOn to The Word Tower",
+ "t0027@1366": {
+  "bad": [],
+  "errs": [],
+  "fails": [],
+  "oks": 0
+ },
+ "t0027@390:end": "You got 5 of 5. Your careful work got it right.\n\ud83d\udd0a\nOn to The Word Tower",
+ "t0027@390": {
+  "bad": [],
+  "errs": [],
+  "fails": [],
+  "oks": 0
+ },
+ "t0032@1366:end": "You got 6 of 6. You mastered it!\n\ud83d\udd0a\nOn to The Word Tower",
+ "t0032@1366": {
+  "bad": [],
+  "errs": [],
+  "fails": [],
+  "oks": 0
+ },
+ "t0032@390:end": "You got 5 of 5. You kept thinking. It worked!\n\ud83d\udd0a\nOn to The Word Tower",
+ "t0032@390": {
+  "bad": [],
+  "errs": [],
+  "fails": [],
+  "oks": 0
+ },
+ "t0034@1366:end": "You got 6 of 6. Wonderful work today!\n\ud83d\udd0a\nOn to The Word Tower",
+ "t0034@1366": {
+  "bad": [],
+  "errs": [],
+  "fails": [],
+  "oks": 0
+ },
+ "t0034@390:end": "You got 6 of 6. You kept thinking. It worked!\n\ud83d\udd0a\nOn to The Word Tower",
+ "t0034@390": {
+  "bad": [],
+  "errs": [],
+  "fails": [],
+  "oks": 0
+ },
+ "t0052@1366:end": "You got 6 of 6. You've got this skill now!\n\ud83d\udd0a\nOn to The Word Tower",
+ "t0052@1366": {
+  "bad": [],
+  "errs": [],
+  "fails": [],
+  "oks": 0
+ },
+ "t0052@390:end": "You got 5 of 5. You kept thinking. It worked!\n\ud83d\udd0a\nOn to The Word Tower",
+ "t0052@390": {
+  "bad": [],
+  "errs": [],
+  "fails": [],
+  "oks": 0
+ },
+ "r4-7@1366:end": "You got 6 of 6. Be proud of that work!\n\ud83d\udd0a\nOn to The Word Tower",
+ "r4-7@1366": {
+  "bad": [],
+  "errs": [],
+  "fails": [],
+  "oks": 0
+ },
+ "r4-7@390:end": "You got 6 of 6. A hard one, and you did it!\n\ud83d\udd0a\nOn to The Word Tower",
+ "r4-7@390": {
+  "bad": [],
+  "errs": [],
+  "fails": [],
+  "oks": 0
+ }
+}
