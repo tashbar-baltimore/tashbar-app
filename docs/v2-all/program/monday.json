@@ -180,7 +180,7 @@
   "LOOK-M8C": "session_01GJ5Wb9rCr5kTm3eaSPBo7d (claimed 2026-12-23 15:08 UTC; lock claude/claim-look-m8c; built and fixed none of them)",
   "FIX-R73": "released 05:45 UTC by session_011zsETKtNL2BzQzdSm2JrYd: superseded by CORE58-FIX-R73 + FIX-SORT-FOLD",
   "REV-HOVER-G2": "session_011zsETKtNL2BzQzdSm2JrYd: DONE 2026-12-24, NOT PASSED (feel 3, words 3, fairness 3; MUST 1 turbo forces misses, MUST 2 words); reviews/hover-race10-rev1.json; claim released",
-  "REV-WATER-G2": "session_011zsETKtNL2BzQzdSm2JrYd (claimed 2026-12-24 08:00 UTC; fresh review of River pass 4, W1 W4 W12; built none of it)",
+  "REV-WATER-G2": "session_011zsETKtNL2BzQzdSm2JrYd: DONE 2026-12-24, NOT PASSED (feel 3, words 3, teaching 4; MUST repeating-decimal bar invisible, end card 3 stars on a fail, wrong slip in How to do it); reviews/river-pass4-rev1.json; claim released",
   "ADV-JUNGLE": "session_011zsETHmABJJzRRh41fRmMB",
   "ADV-HEIST": "session_01T5wrckFSCrPUyjnVgCnvHP (claimed 2026-12-24 06:15 UTC; The Great Heist Mystery, adventure #9; v2/app/games/heist/ only)"
  },
