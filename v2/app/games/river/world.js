@@ -196,7 +196,7 @@ export async function createWorld(canvas) {
   const crateT = texL.load('/pics/game-river-cargo-books.webp'); crateT.colorSpace = THREE.SRGBColorSpace;   /* review 10: the painted crates of sefarim (GAME-RIVER-2), not a box drawn in code */
   const snags = []; for (let i = 0; i < 5; i++) {   /* G-WATER pass 2: up to 3 rocks in a formation, plus room for the one before it to float away */
    const m = (rockS && fit(rockS.clone(), 2.6)) || new THREE.Group(); m.visible = false; scene.add(m); snags.push({ m, s: 0, x: 0, live: false, hit: false, told: false }); }
-  const logs = []; for (let i = 0; i < 2; i++) { const m = new THREE.Group(), box = new THREE.Sprite(new THREE.SpriteMaterial({ map: crateT, transparent: true })); box.scale.set(1.9, 1.9, 1); box.center.set(0.5, 0.15); box.position.y = 0; m.add(box);
+  const logs = []; for (let i = 0; i < 4; i++) {   /* G-WATER rapids mission: a flood wave is three crates at once */ const m = new THREE.Group(), box = new THREE.Sprite(new THREE.SpriteMaterial({ map: crateT, transparent: true })); box.scale.set(1.9, 1.9, 1); box.center.set(0.5, 0.15); box.position.y = 0; m.add(box);
     const bd = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ transparent: true })); bd.position.set(0, 1.75, 0); m.add(bd);
     m.visible = false; scene.add(m); logs.push({ m, bd, s: 0, x: 0, live: false, hit: false }); }
 
@@ -370,7 +370,7 @@ export async function createWorld(canvas) {
   /* ---------- the run ---------- */
   const st = { speed: 0, want: 10, ride: false, paused: false, x: 0, xTo: 0, bump: 0, slow: 0, zoom: 0, frames: 0, clock: 0, calm: false, rapids: 0, rapidsTo: 0,
     vx: 0, inX: 0, hard: false, brake: false, go: false, auto: 0, drift: 0, edge: 0, minNear: 99 };   /* G-WATER 12-22 GAME LOOP FIRST: he pilots the boat (inX: his steering, hard: rowing hard, go: he rowed on at this rope) */
-  let onNear = () => {}, onPass = () => {}, onBump = () => {}, onCommit = () => {}, onSnag = () => {};
+  let onWave = null, onNear = () => {}, onPass = () => {}, onBump = () => {}, onCommit = () => {}, onSnag = () => {};
   function setMood(ch) { M = MOODS[ch] || MOODS.c1; skyU.top.value.setHex(M.top); skyU.hor.value.setHex(M.hor); skyU.glow.value.setHex(M.sun); scene.fog.color.setHex(M.fog);
     land.forEach(p => { p.s = 0; }); scene.fog.near = M.near || 50; scene.fog.far = M.far || 320; sun.color.setHex(M.sun); sun.intensity = M.sunI; hemi.intensity = M.hemi; waterMat.color.setHex(M.water).lerp(new THREE.Color(0xffffff), 0.45); seedProps(); placeChunks(true); }
   function resize() { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
@@ -434,6 +434,11 @@ export async function createWorld(canvas) {
         if (d < -12) { L.live = false; L.m.visible = false; } }
       /* logs */
       for (const L of logs) { if (!L.live) continue; const d = L.s - Tr; L.m.position.set(L.x + Math.sin(st.clock * 0.7 + L.s) * 0.2, -0.05 + Math.sin(st.clock * 2 + L.s) * 0.06, -d); L.m.rotation.z = Math.sin(st.clock * 1.4 + L.s) * 0.05;
+        if (L.wave) { if (!L.hit && !L.wave.done && d < 1.2 && d > -1.2 && Math.abs(L.x - st.x) < 1.7) { L.hit = true; L.wave.done = true; L.m.visible = false; foam(L.x, -1, 34, 1.8, 1.8);
+            logs.forEach(o => { if (o.wave === L.wave && o !== L) o.gone = true; }); if (onWave) onWave(L.key); }
+          else if (!L.wave.done && d < -1.6 && logs.filter(o => o.wave === L.wave).every(o => o.s - Tr < -1.6)) { L.wave.done = true; if (onWave) onWave(null); }   /* he caught none: no answer */
+          if (L.gone) { L.m.position.y -= 0.6; L.m.visible = d > -3 && L.m.position.y > -2; }
+          if (d < -12) { L.live = false; L.m.visible = false; L.wave = null; L.gone = false; } continue; }
         if (!L.hit && d < 1.2 && d > -1.2 && Math.abs(L.x - st.x) < 1.9) { L.hit = true; L.m.visible = false; if (!L.good) { st.slow = 0.9; st.bump = 0.5; } foam(L.x, -1, 30, 1.6, 1.6); onBump(true, L.good, L.label); }
         if (!L.hit && d < -1.2 && !L.told) { L.told = true; onBump(false, L.good, L.label); }
         if (d < -12) { L.live = false; L.m.visible = false; } }
@@ -493,6 +498,14 @@ export async function createWorld(canvas) {
     snag() { if (st.calm) return false; const L = snags.find(l => !l.live); if (!L) return false; L.live = true; L.hit = false; L.told = false; L.s = Tr + 42;
       L.x = Math.max(-RW + 2.2, Math.min(RW - 2.2, st.x + (Math.random() - 0.5) * 2)); L.m.visible = true; return true; },
     /* a crate with a number: good = it equals his last answer (catch it), else a look-alike (steer around it) */
+    /* G-WATER rapids mission, stage 2 (Flood rescue): three crates float in the three channels at once, each with a number;
+       the one he steers into is his answer (onWave(key)); if he lets all three go by, onWave(null) and nothing is judged */
+    crateWave(list, dist) { const free = logs.filter(l => !l.live); if (free.length < list.length) return false; const w = { done: false };
+      list.forEach((c, i) => { const L = free[i]; L.live = true; L.hit = false; L.told = true; L.gone = false; L.wave = w; L.key = c.key; L.label = c.label; L.good = false; L.s = Tr + (dist || 60); L.x = [-4.6, 0, 4.6][i];
+        if (L.bd.material.map) L.bd.material.map.dispose(); L.bd.material.map = boardTex(c.label, 300, 210, false, c.glow ? '#e0a400' : null); L.bd.material.needsUpdate = true; L.bd.scale.setScalar(1.5 * BS()); L.bd.position.y = 1.4 + 0.7 * BS(); L.m.visible = true; });
+      return true; },
+    waveLanes: () => logs.filter(l => l.live && l.wave && !l.wave.done).map(l => ({ key: l.key, x: l.x, d: l.s - Tr })),
+    onWave(f) { onWave = f; },
     crate(label, good) { if (st.calm) return false; const L = logs.find(l => !l.live); if (!L) return false; L.live = true; L.hit = false; L.told = false; L.good = !!good; L.label = label; L.s = Tr + 40;
       L.x = Math.max(-RW + 2.5, Math.min(RW - 2.5, st.x + (Math.random() < 0.5 ? -1 : 1) * (Math.random() < 0.5 ? 0 : 3)));
       if (L.bd.material.map) L.bd.material.map.dispose(); L.bd.material.map = boardTex(label, 300, 210); L.bd.material.needsUpdate = true; L.bd.scale.setScalar(1.5 * BS()); L.bd.position.y = 1.4 + 0.7 * BS(); L.m.visible = true; return true; },
