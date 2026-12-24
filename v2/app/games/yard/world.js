@@ -458,6 +458,16 @@ export async function createYard(canvas) {
       o.position.copy(p0); L.add(o); ten.push({ o, p0, p1 }); }
     big.visible = false; L.userData.tags.forEach(t => { t.visible = false; });
     trades.push({ L, big, ten, k: 0, w }); }
+  function breakUp(i, to) {   /* the other way: one beam (or slab) splits into ten; nine stay on his wagon, the one he took lifts off */
+    const w = wagons[i], L = w && w.load; if (!L) return; const up = { block: 'beam', beam: 'slab' }[to]; if (!up) return;
+    const small = L.children.filter(o => o.userData && o.userData.kind === to).slice(-9); if (!small.length) return;
+    const flat = BIG && to === 'block', a = small[0].position, ten = [];
+    for (let j = 0; j < 10; j++) { const o = piece(to, 'look');
+      const p0 = to === 'block' ? (flat ? new THREE.Vector3(a.x + j * U, a.y, a.z + 0.02) : new THREE.Vector3(a.x, (j + 0.5) * U, a.z + 0.02)) : new THREE.Vector3(a.x + j * U, a.y, a.z + 0.02);
+      const p1 = j < small.length ? small[j].position.clone() : new THREE.Vector3(a.x + 4 * U, a.y + 12 * U, 0.3);
+      o.position.copy(p0); L.add(o); ten.push({ o, p0, p1, gone: j >= small.length }); }
+    small.forEach(o => { o.visible = false; }); L.userData.tags.forEach(t => { t.visible = false; });
+    trades.push({ L, ten, small, k: 0, w, down: true }); }
 
   function liftTo(wi, onDone, onLifted) {
     if (carried) { if (carried.parent) carried.parent.remove(carried); carried = null; }   /* onLifted: the load is off the wagon (the next order may roll in while the crane swings) */
@@ -523,7 +533,11 @@ export async function createYard(canvas) {
     crateStep(raw);   /* real time, so a slow Chromebook still sees the crate fill on time */
     if (crosser && crossK < 1) { crossK = Math.min(1, crossK + dt / 4.5); crosser.position.x = -4.8 + 9.6 * crossK; crosser.position.y = 3.7 + Math.abs(Math.sin(crossK * 30)) * 0.07; }
     if (crown && crownK < 1) { crownK = Math.min(1, crownK + dt / 0.9); const e = 1 - Math.pow(1 - crownK, 3); crown.scale.setScalar(Math.max(0.01, e)); crown.position.y = 0.4 + 9 * SH + 1.7 + (1 - e) * 3; }
-    for (let j = trades.length - 1; j >= 0; j--) { const T = trades[j]; T.k = Math.min(1, T.k + dt / 1.8);   /* dt, not raw: on a slow Chromebook it still plays out, never skips */   /* 0-0.15 they stand in a row, 0.15-0.75 slide together, then they become one */
+    for (let j = trades.length - 1; j >= 0; j--) { const T = trades[j]; T.k = Math.min(1, T.k + dt / 1.8);
+      if (T.down) { const e0 = Math.max(0, Math.min(1, (T.k - 0.2) / 0.6)), e = e0 * e0 * (3 - 2 * e0);
+        T.ten.forEach((t, n) => { const d = Math.max(0, Math.min(1, e * 1.25 - n * 0.025)); t.o.position.lerpVectors(t.p0, t.p1, d); t.o.position.y += Math.sin(Math.PI * d) * 2 * U; if (t.gone) t.o.scale.setScalar(Math.max(0.01, 1 - d)); });
+        if (T.k >= 1 || T.w.load !== T.L) { T.ten.forEach(t => T.L.remove(t.o)); T.small.forEach(o => { o.visible = true; }); T.L.userData.tags.forEach(t => { t.visible = true; }); trades.splice(j, 1); }
+        continue; }   /* dt, not raw: on a slow Chromebook it still plays out, never skips */   /* 0-0.15 they stand in a row, 0.15-0.75 slide together, then they become one */
       const e0 = Math.max(0, Math.min(1, (T.k - 0.15) / 0.6)), e = e0 * e0 * (3 - 2 * e0);
       T.ten.forEach((t, n) => { const d = Math.max(0, Math.min(1, e * 1.25 - n * 0.025)); t.o.position.lerpVectors(t.p0, t.p1, d); t.o.position.y += Math.sin(Math.PI * d) * 2 * U; });
       if (T.k >= 0.8 && T.ten.length) { T.ten.forEach(t => T.L.remove(t.o)); T.ten.length = 0; T.big.visible = true; T.big.scale.setScalar(1.25); T.L.userData.tags.forEach(t => { t.visible = true; }); const v = new THREE.Vector3(); T.big.getWorldPosition(v); sparkle(v.x, v.y + 0.3, v.z); }
@@ -585,7 +599,7 @@ export async function createYard(canvas) {
     findAt(cx, cy) { if (!find) return false; proj.set(find.x, 0.2, find.z); proj.project(camera); const r = canvas.getBoundingClientRect(), x = r.left + (proj.x + 1) / 2 * r.width, y = r.top + (1 - proj.y) / 2 * r.height;
       if (Math.hypot(x - cx, y - cy) > 48) return false; sparkle(find.x, 0.2, find.z); find = null; return true; },
     follow() { cam.pos.x -= 5; cam.pos.z += 1.5; },   /* the camera rides in with the wagon (GREAT-GAMES 3: varied camera) */
-    shot, wagonsIn, setLoad, mission, finish, full() { return !!MISSION && laid.length >= slots.length; }, recross() { if (crosser) { crossK = 0; crosser.position.x = -4.8; return true; } return false; }, missionNow() { return MISSION; }, trade, trading() { return trades.length; }, relabel, liftTo, gateTo, clearWagons, quarterTo, houses() { return quarter.filter(q => q.on).length; },
+    shot, wagonsIn, setLoad, breakUp, mission, finish, full() { return !!MISSION && laid.length >= slots.length; }, recross() { if (crosser) { crossK = 0; crosser.position.x = -4.8; return true; } return false; }, missionNow() { return MISSION; }, trade, trading() { return trades.length; }, relabel, liftTo, gateTo, clearWagons, quarterTo, houses() { return quarter.filter(q => q.on).length; },
     stones() { return laid.length; },
     /* the Gate Raising: piers up, the arch stones next (on), or the everyday gate with its lintel (off); never while stones are laid */
     archMode(on) { archPic.visible = false; MISSION = null; foot.forEach(f => { f.visible = true; }); water.visible = roof.visible = false; crown = null; gateTo(0); ARCHON = !!on; slots = on ? PIER.concat(ARCH) : LINTEL; if (!on) { walk = null; family.position.set(2.6, 0, -11.4); } },

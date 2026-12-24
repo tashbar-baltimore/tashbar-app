@@ -430,7 +430,7 @@ function change(k, d) {
   if (cur && cur.lv === 'D5' && d < 0 && inp.h * 100 + inp.t * 10 + inp.o - VALN[k] < inp.start) return;   /* count up (D5): the pieces he started with stay; he only puts on */
   if (cur && cur.lv === 'K3' && (k !== 'o' || (d < 0 && inp.t * 10 + inp.o <= inp.start))) return;   /* make ten (YARD-K review, MISTAKES 67): his k blocks stay; he only puts blocks on until ten trade into a beam */
   /* trades chain like real pieces: 99 + 1 (ten blocks make a beam, then ten beams make a slab), 100 - 1 (a slab breaks, then a beam) (YARD-2) */
-  let tr = null;
+  let tr = null, dn = null;
   if (d > 0 && inp[k] === 9) {
     const chain = []; let j = k; while (j && inp[j] === 9) { chain.push(j); j = UP[j]; }
     if (!j || (SMALL(cur && cur.lv) && j === 'h') || (j === 'm' && !QUARRY(cur && cur.lv))) return;
@@ -441,9 +441,10 @@ function change(k, d) {
     const chain = []; let j = k; while (j && inp[j] === 0) { chain.push(j); j = UP[j]; }
     if (!j || (j === 'm' && !QUARRY(cur && cur.lv))) return;
     inp[j]--; chain.forEach(x => { inp[x] = 9; });
+    dn = NAME[chain[0]];   /* the world shows it: one splits into ten, he takes one */
     tradeSay(chain.slice().reverse().map(x => 'One ' + NAME[UP[x]] + ' breaks into ten ' + NAME[x] + 's!').join(' '));
   } else inp[k] += d;
-  SFX.block(d > 0); tally(); if (tr && W.trade) { W.trade(0, tr); later(() => SFX.clank(), 1350); }   /* the ten click into one */
+  SFX.block(d > 0); tally(); if (tr && W.trade) { W.trade(0, tr); later(() => SFX.clank(), 1350); } else if (dn && W.breakUp) { W.breakUp(0, dn); SFX.clank(); }   /* the ten click into one */
 }
 function tradeSay(t, say, big) { S.speak(say || t); const c = $('#trade'); if (c && inp && inp.cols && innerWidth < 600) return;   /* phone: the column board shows the trade itself; the bubble would cover its answer row (M3 review) */ if (c) { c.textContent = t; c.classList.toggle('yd-sign', !!big); c.hidden = false; clearTimeout(c._t); c._t = later(() => { c.hidden = true; }, 2200); } }
 function tally() {
