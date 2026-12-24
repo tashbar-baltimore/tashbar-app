@@ -21,7 +21,7 @@
 ## Measured (robot `core58-look-r1/rdlook.js` with a fold meter: the lowest choice, story, Hint or Next on each screen; run with no screenshots, because a full-page shot resizes the window)
 
 - **Before**, the 8 rows at 1366: 27-39 screens past 768 px in each lesson.
-- **After** (b0269a0bb, before the 100 px floor and the warm-up change): t0010 0 of 43, t0027 0 of 28, t0030 0 of 37, t0032 0 of 38, t0034 0 of 32, t0047 0 of 34, t0052 0 of 40, t0026 1 of 37. That one was a Watch me at 824 px, and the 100 px picture floor is for it.
+- **After** (a build just before b0269a0bb, which adds the 100 px floor and the warm-up change): t0010 0 of 43, t0027 0 of 28, t0030 0 of 37, t0032 0 of 38, t0034 0 of 32, t0047 0 of 34, t0052 0 of 40, t0026 1 of 37. That one was a Watch me at 824 px, and the 100 px picture floor is for it.
 - **Full replay of all 77 affected pages at both sizes:** see the next section.
 
 ## I cannot sign off my own repairs

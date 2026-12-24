@@ -244,15 +244,25 @@
     if (!scene || !task) return;
     var wide = innerWidth >= 1000 && innerWidth > innerHeight, left = wrap.querySelector('.rdleft'), page = wrap.querySelector('.rdpage:not(.rdleaf .rdpage)');
     var img = scene.querySelector('.pv-scene-bg');
-    if (!wide || !page) { if (left && page && left.contains(page)) task.insertBefore(page, task.querySelector('.picks,.st-fb') || null); wrap.classList.remove('rdsplit'); if (img) img.style.maxHeight = ''; if (page) page.style.fontSize = ''; return; }
+    var tight = function () { wrap.classList.remove('rdtight'); if (task.getBoundingClientRect().bottom > innerHeight - 8) wrap.classList.add('rdtight'); };   /* the task column a step smaller only when it would not fit */
+    if (!wide || !page) { if (left && page && left.contains(page)) task.insertBefore(page, task.querySelector('.picks,.st-fb') || null); wrap.classList.remove('rdsplit', 'rdtight'); scene.classList.remove('rdsmall'); if (img) { img.style.maxHeight = ''; img.style.height = ''; } if (page) { page.style.fontSize = ''; page.style.maxHeight = ''; page.style.overflowY = ''; } if (wide) tight(); return; }
     if (!left) { left = document.createElement('div'); left.className = 'rdleft'; wrap.insertBefore(left, scene); left.appendChild(scene); }
     if (page.parentNode !== left) left.appendChild(page);
     wrap.classList.add('rdsplit');
     var room = function () { return innerHeight - 10 - left.getBoundingClientRect().top; };
-    page.style.fontSize = ''; if (img) img.style.maxHeight = '';
-    /* the picture shrinks first (never under 100 px), then the story's letters (never under 17 px) */
-    if (img) img.style.maxHeight = Math.max(100, room() - page.offsetHeight - 12) + 'px';
-    for (var f = 21; f >= 17 && left.offsetHeight > room(); f--) { page.style.fontSize = f + 'px'; if (img) img.style.maxHeight = Math.max(100, room() - page.offsetHeight - 12) + 'px'; }
+    /* the picture's height is set here, not left to its file (it may not be loaded yet): its own shape at the column's width,
+       cut down (object-fit: cover) so the story fits under it; never under 100 px. Then the story's letters shrink (never under 17 px);
+       the longest stories (Grade 6-8 plays) then scroll inside their own box. The page, the question and the choices stay still. */
+    var W = scene.clientWidth || left.clientWidth, nat = img && img.naturalWidth ? W * img.naturalHeight / img.naturalWidth : W * 0.62;
+    page.style.fontSize = ''; page.style.maxHeight = ''; page.style.overflowY = '';
+    var extra = img ? Math.max(0, scene.offsetHeight - img.offsetHeight) : 0;   /* the scene box is taller than its picture (the grower) */
+    var picH = function () { return Math.round(Math.max(100, Math.min(nat, room() - page.offsetHeight - 10 - extra))); };
+    for (var f = 21; f >= 17 && page.offsetHeight + 110 > room(); f--) page.style.fontSize = f + 'px';
+    if (img) { img.style.maxHeight = ''; img.style.height = picH() + 'px'; }
+    if (page.offsetHeight > room() - scene.offsetHeight - 10) { page.style.maxHeight = Math.max(160, room() - scene.offsetHeight - 10) + 'px'; page.style.overflowY = 'auto'; }
+    scene.classList.toggle('rdsmall', !!img && img.offsetHeight < 170);   /* a small picture shows only the newest note */
+    tight();
+    if (img && !img.complete && !img._rrfit) { img._rrfit = 1; img.addEventListener('load', function () { fit(); }); }
   };
   var RR_CSS = '.rdpage{background:#fffaf0;border:2px solid #e8d9b5;border-radius:16px;padding:14px 16px;font-size:22px;line-height:1.75;margin:8px 0}' +
     '.rds,.rdw{font:inherit;color:#2b2b2b;background:none;border:0;border-radius:8px;padding:2px 3px;margin:0 -2px;text-align:left;display:inline;line-height:inherit}' +
@@ -265,6 +275,8 @@
     '.rdbook{display:grid;gap:10px;margin:6px 0 10px}.rdleaf{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center}.rdleaf img{width:120px;border-radius:10px}.rdleaf .rdpage{font-size:17px;margin:0}' +
     '.rdgap{display:block;height:.6em}.rdline{display:block;margin:2px 0}.rdline.rdh{font-size:1.12em;font-weight:900;color:#1f4f86}.rdline.rdcap{font-size:.85em;font-style:italic;color:#5b5b5b}b.rdb,.rdw.rdb{font-weight:900}' +
     /* RR-FIT: the split (story under the picture) and choices of one steady size, so the task column fits 1366x768 */
+    '.rdsmall .rdnote.old{display:none}.rdsmall .rdboard{gap:3px}.rdsmall .rdnote{font-size:14px;padding:4px 8px 4px 24px}.rdsmall .rdnote::before{top:6px}' +
+    '.pv-scwrap.rdtight .pv-task .pk{font-size:17px;padding:6px 12px;min-height:44px}.pv-scwrap.rdtight .pv-task .rdq{font-size:19px;padding:6px 10px}.pv-scwrap.rdtight .pv-task .picks{gap:6px;margin-top:6px}.pv-scwrap.rdtight .st-cmd h1{font-size:24px}' +
     '.pv-scwrap.rdsplit{align-items:start}.rdleft{display:flex;flex-direction:column;gap:8px;min-width:0}.rdsplit .pv-scene{position:relative;top:0}' +
     '.rdsplit .pv-scene-bg{object-fit:cover;width:100%}.rdsplit .rdleft>.rdpage{margin:0;font-size:21px;line-height:1.55;padding:10px 14px}' +
     '@media (min-width:1000px) and (orientation:landscape){.pv-sc .pv-task .rdq{font-size:21px;padding:8px 12px}.pv-sc .pv-task .picks{gap:8px;margin-top:8px}.pv-sc .pv-task .pk{font-size:19px;line-height:1.25;padding:8px 14px;min-height:48px;border-width:3px}' +
