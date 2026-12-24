@@ -1,0 +1,32 @@
+{
+  "id": "REV-ADV-CANYON rev3 (Canyon Wings, v2/app/games/canyon/, owner fixes 3e0564f65 on claude/v2-all 9a16241cc)",
+  "reviewer": "independent (built none of Canyon Wings, did not do rev1 or rev2): session_01T4M7XogVSThs6dthWizYv6, lock claude/claim-rev-adv-canyon",
+  "date": "2026-12-24",
+  "kind": "game",
+  "how": "Fresh v2 build (V2_OUT, 5,535 files). Cold play as a made-up boy, no sound, headless Chromium with software WebGL (no GPU, so frame rates say nothing about a Chromebook): (1) 1366x768 keys in REAL time (no speed-up) for 701 s: Cadet, the start screen, Watch me, Together, 2 misses on purpose (Got it, How to do it), 2 turbos, 2 stunts at NOW (barrel roll under the Red Arch, knife edge), legs 1-3 reached; 0 page errors, 0 missing files. (2) 1920x1080 keys, Ace, leg 1: 0 errors. (3) 390x844 touch, Stunt Master, legs 1-3, 2 misses, 2 stunts: 0 errors. (4) node v2/tests/canyon.js: 7 ok, 0 fails. (5) Read every miss line (WHY) and every How to do it formula in bank.js by hand against the math, and measured the bank over 2,000 flights per mission.",
+  "wrong_answers": 0,
+  "round1_on_3e0564f65": {
+    "scores": { "fun": 3, "movement": 3, "art": 3, "skill_driven": 3, "progression": 2, "teaching": 3, "plain_words": 3, "phone": 3 },
+    "verdict": "NOT PASS (one score of 2)",
+    "must": [
+      "Cadet repeats itself: in 98% of Cadet flights a sum comes back as a NEW paid question (2.76 repeats a flight, worst 6 times; my real-time flight asked 8 + 9 three times plus its retry). Causes: 'dbl' had only 5 sums (4+5 .. 8+9) for 4 slots a flight, and 'ten' also makes 6+7, 7+8, 8+9; deal() never checked. Stunt Master 48% of flights (worst 4x), Ace 23%."
+    ],
+    "should": [
+      "Spoken line for sharing said '56 shared by 8' (not how ÷ is read)."
+    ]
+  },
+  "fix_by_reviewer": "Owner seat ADV-CANYON quiet since 09:08 UTC (two-hour rule; as REV-M3 did). bank.js: deal() never gives the same sum twice in one flight (8 + 9 and 9 + 8 are the same sum; only a missed one comes back, as before); 'dbl' 3+4 .. 8+9 in both orders (still stops at 8 + 9, the rev2 rule); 'ten' leaves near doubles (6 + 7) to the doubles kind; '56 divided by 8'. v2/tests/canyon.js bank check now fails a flight with a sum twice: proved to FAIL on the old bank (12 failures, K, A and S), passes on the fix: 7 ok, 0 fails. Measured after: 0% of 2,000 flights repeat in each mission.",
+  "round2_after_fix": {
+    "scores": { "fun": 3, "movement": 3, "art": 3, "skill_driven": 3, "progression": 3, "teaching": 3, "plain_words": 3, "phone": 3 },
+    "verdict": "PASS: no score under 3, no wrong answer"
+  },
+  "open_not_blocking": [
+    "1366: on a miss the green answer ring sits at the right edge, half behind the Stunt and Turbo buttons (the card shows '8 + 9 = 17, Not 16.', so he still sees the answer). At 390 the green ring is off screen at that moment.",
+    "Make-10 kind: the 'count' slip says 'That is 1 too few. Count again.' A make-10 line ('8 + 2 is 10, then 7 more') would teach more; How to do it does show it.",
+    "The stunt smoke is big flat white hexagons that cover the left of the screen for a moment; arches and pillars are blocky (rev1 note).",
+    "Leg change: the leg name shows in three places at once (top left, the fading banner, the 'done!' card).",
+    "Pacing: 5.4 decisions a minute at cruise (owner's robot); Space speeds it, but the canyon between rings is long for 'high-density practice'.",
+    "Frame rate on a real Chromebook not measured (no GPU here); the game uses frame time, and nothing failed at 3-10 software frames a second.",
+    "HANDOFF.md is copied into the built site (games/canyon/HANDOFF.md); harmless, but not needed there."
+  ]
+}

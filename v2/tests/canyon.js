@@ -48,6 +48,8 @@ module.exports = async function (browser) {
   let n = 0; const pos = {};   /* where the answer sits among the three rings, per kind */
   for (let r = 0; r < 400; r++) for (const M of B.missions) { const d = B.deal(M.id);
     if (d.legs.length !== 3 || d.legs.some((l) => l.length !== 6)) bad.push(M.id + ': a leg has the wrong number of questions');
+    { const ks = d.legs.flat().map((it) => /[+\u00d7]/.test(it.q) ? it.q.split(/ [+\u00d7] /).map(Number).sort((x, y) => x - y).join(it.q.includes('+') ? '+' : 'x') : it.q);   /* rev3: no sum twice a flight */
+      if (new Set(ks).size !== ks.length) bad.push(M.id + ': the same sum twice in one flight (' + ks.filter((k, i) => ks.indexOf(k) !== i).join(', ') + ')'); }
     for (const it of d.legs.flat()) { n++;
       if (ev(it.q) !== it.ans) bad.push(it.q + ' is not ' + it.ans);
       const right = it.chutes.filter((v) => B.judge(it, v).ok);
@@ -62,7 +64,7 @@ module.exports = async function (browser) {
   /* rev2: a boy must not find the answer by its size (always the middle, always the largest) */
   for (const [k, c] of Object.entries(pos)) { const t = c[0] + c[1] + c[2]; if (c.some((x) => x / t > 0.45)) bad.push(k + ': the answer is smallest/middle/largest ' + c.map((x) => Math.round(100 * x / t) + '%').join('/')); }
   [...new Set(bad)].slice(0, 12).forEach((b) => out.fails.push('Canyon Wings bank: ' + b));
-  if (!bad.length) out.oks.push('Canyon Wings bank: ' + n + ' questions, one right ring each, every miss line 10 words or fewer, every How to do it true, the answer smallest, middle or largest evenly');
+  if (!bad.length) out.oks.push('Canyon Wings bank: ' + n + ' questions, one right ring each, every miss line 10 words or fewer, every How to do it true, the answer smallest, middle or largest evenly, no sum twice in a flight');
   if (!browser) return out;
 
   /* ---------- 2. the page ---------- */
