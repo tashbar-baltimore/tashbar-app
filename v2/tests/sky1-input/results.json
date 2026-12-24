@@ -925,5 +925,138 @@
    "boostLog": [],
    "thrLog": []
   }
+ },
+ "proof2_coldplay_fixes": {
+  "review": "independent subagent cold play of d8e3acfce (did not build it): feel 3, math 4, fairness 5, words 3, visibility 2; MUSTs: no rows picture past 5 rows; eagles over answers; phone shows one answer",
+  "fixed": [
+   "rows picture for every fact to 10x10 (small crystals past 5 rows, a gap after 5)",
+   "eagles climb above the answers while a storm choice is open",
+   "near a choice the camera rises, steps back and centres (phone fully), so all 3 answers are on screen",
+   "first frame step could be negative: plane started 10 million high (blank sky); now clamped",
+   "his pick shows at once on the card (You chose X.)",
+   "wrong line: You chose X. a rows of b is P. (no extra sentence)",
+   "wrong canyon: lighter fog, right canyon sparkles",
+   "wind columns: bright, 9 puffs, rise in real time while he thinks (look only)",
+   "phone: card below the readouts, part banner low",
+   "big tank needs 2 stars, not just finishing"
+  ],
+  "r1_keys_L1_1366_WRONG3_9_10_boost_thr": {
+   "mode": "keys",
+   "W": "1366",
+   "H": "768",
+   "secs": 393,
+   "end": {
+    "stars": 2,
+    "firstTry": 21,
+    "askedFirst": 24,
+    "right": 23,
+    "misses": 4,
+    "place": 1,
+    "ok": true,
+    "news": [
+     "Big boost tank: 4 boosts.",
+     "Storm Racer: 1st at the summit.",
+     "Storm wings: a right wind lifts you farther."
+    ],
+    "t": 389
+   },
+   "answers": 27,
+   "splash": 0,
+   "wrong": 4,
+   "twice": 1,
+   "fpsMed": 26,
+   "errs": [],
+   "thrLog": [
+    {
+     "q": 3,
+     "fast": true,
+     "key": "KeyE",
+     "before": {
+      "thr": 1,
+      "v": 30.8
+     },
+     "after": {
+      "thr": 1.35,
+      "v": 43.5,
+      "ts": 1
+     }
+    },
+    {
+     "q": 6,
+     "fast": false,
+     "key": "KeyQ",
+     "before": {
+      "thr": 1.35,
+      "v": 28.6
+     },
+     "after": {
+      "thr": 0.5,
+      "v": 11.4,
+      "ts": 1
+     }
+    }
+   ]
+  },
+  "r4_touch_L4_390_WRONG5_boost_thr": {
+   "mode": "touch",
+   "W": "390",
+   "H": "844",
+   "secs": 369,
+   "end": {
+    "stars": 3,
+    "firstTry": 26,
+    "askedFirst": 27,
+    "right": 27,
+    "misses": 1,
+    "place": 1,
+    "ok": true,
+    "news": [
+     "Big boost tank: 4 boosts.",
+     "Gold boost trail.",
+     "Storm Racer: 1st at the summit.",
+     "Storm wings: a right wind lifts you farther.",
+     "Pass Pilot: every canyon right the first time.",
+     "Quick rudder: sharper turns."
+    ],
+    "t": 368.1
+   },
+   "answers": 28,
+   "splash": 0,
+   "wrong": 1,
+   "twice": 0,
+   "fpsMed": 49,
+   "errs": [],
+   "thrLog": [
+    {
+     "q": 3,
+     "fast": true,
+     "key": "button",
+     "before": {
+      "thr": 1,
+      "v": 32.2
+     },
+     "after": {
+      "thr": 1.35,
+      "v": 54,
+      "ts": 0.44
+     }
+    },
+    {
+     "q": 6,
+     "fast": false,
+     "key": "button",
+     "before": {
+      "thr": 1.35,
+      "v": 36.8
+     },
+     "after": {
+      "thr": 0.5,
+      "v": 18.3,
+      "ts": 0
+     }
+    }
+   ]
+  },
+  "pause_idle_1366": "part1+part3: pause exact (s,t unchanged), idle ts 0 at dist 9, 0 answers, eagles unchanged, no errors"
  }
 }

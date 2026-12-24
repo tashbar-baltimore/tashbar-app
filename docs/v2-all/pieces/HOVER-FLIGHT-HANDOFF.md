@@ -14,7 +14,14 @@
   28/28, 373 s; Boost after every answer and the next choice opened each time; Faster 1 -> 1.35 (v 30 -> 54), Slower 0.5; slow thinker L3 (slow mode,
   8 s at every choice, 2 misses) finished in 774 s, 3 stars, 1st place. No page errors.
 - Art: three orders written, not sent (`docs/art-orders/G-HOVER-SKY.md`: cliff face, storm granite, start hangar). COORD or the HoS sends them.
-- Not done: independent cold play; a person; a real Chromebook; sound heard by a person.
+- Independent cold play (a fresh subagent that did not build it, on d8e3acfce): feel 3, math 4, fairness 5, words 3, visibility 2. Its 3 MUSTs and
+  most SHOULDs fixed in the next commit: rows picture for every fact to 10 x 10; eagles climb above the answers while a choice is open; near a choice
+  the camera rises and centres so all 3 answers show (phone fully); the blank-sky start (a negative first time step) fixed; "You chose X." shows at
+  once; one plain wrong line; lighter fog and the right canyon sparkles; wind columns bright and rising while he thinks; phone card below the readouts;
+  big tank needs 2 stars. Regression: keys L1 1366 with 3 misses 393 s, touch L4 390 369 s, Boost and Faster/Slower, pause and idle exact, no errors.
+- Still open from the cold play (SHOULD/NICE): boat labels can float away from their boats at a distance; the summit camera passes a wall; the village
+  is one far box; the race is easy (1st even with misses); a wrong check answer is not explained; mostly low flying in valleys.
+- Not done: a re-check of the fixes by a reviewer who did not build it; a person; a real Chromebook; sound heard by a person.
 
 ## SKY COMMAND proof 1 (2026-12-24, lab/sky1): the racing / flying flagship (MONDAY top row 1, GAMES-2-REBUILD.md 30284e87 adventure #1)
 - Asked (Meir via COORD): a full immersive flight, not another ring reskin: one continuous 5-minute mission in 3 stages that truly differ, terrain, route goals
