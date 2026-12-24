@@ -9,6 +9,8 @@ const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.spl
   if(!fs.existsSync(f) || fs.statSync(f).isDirectory()){ r.writeHead(404); return r.end(); } r.writeHead(200, {'content-type':types[path.extname(f)] || 'text/plain'}); fs.createReadStream(f).pipe(r); });
 let gaps = 0, errs = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'GAP  ') + m); if(!c) gaps++; };
 const info = m => console.log('info ' + m);
+// distinct written items exactly as records.js counts them (A 11:42 UTC: key by records.itemKey + day; arcade:/read:/again: of one sign = one item)
+const RK = require(path.join(PUB, 'royal', 'learning', 'records.js')), KEY = e => RK.itemKey(e.itemId, e) + '@' + RK.dayOf(e.at), ALONE = /independent|retained/, STX = x => x && typeof x === 'object' ? x.a + ' ' + x.b : String(x || '');
 
 async function open(b, phone){ const ctx = await b.newContext({viewport:phone ? {width:390, height:844} : {width:1366, height:768}, hasTouch:phone});
   const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => { p.errs.push(e.message); errs++; }); p.off = 0;
@@ -88,9 +90,9 @@ let URL;
     ok(oral.some(e => e.result === 'notyet' && !e.aidUsed) && oral.some(e => /^repair:/.test(e.itemId) && e.aidUsed) && oral.some(e => /^again:/.test(e.itemId)), 'the miss: Not yet, then a repair with help, then a fresh read of it');
     ok(!(await p.evaluate(() => window.RoyalJourney.reader().refused || 0)), 'records.js refused no event');
     // the same written item under different step prefixes (read:, again:, gate:, probe:) must count once toward "3 different items"
-    const per = {}; oral.filter(e => e.result === 'right' && !e.aidUsed).forEach(e => { const s = per[e.skillId] = per[e.skillId] || {ids:new Set(), shows:new Set()}; s.ids.add(e.itemId); s.shows.add(e.itemId.replace(/^[a-z]+:/, '')); });
+    const per = {}; oral.filter(e => e.result === 'right' && !e.aidUsed).forEach(e => { const s = per[e.skillId] = per[e.skillId] || {ids:new Set(), shows:new Set()}; s.ids.add(e.itemId); s.shows.add(KEY(e)); });
     const st = await p.evaluate(() => { const r = window.RoyalJourney.reader(), a = window.RoyalJourney.resolve(r.events), o = {}; Object.keys(a).forEach(k => o[k] = {a:a[k].status, b:r.rec && r.rec.skills[k] ? r.rec.skills[k].status : '-'}); return o; });
-    const infl = Object.entries(per).filter(([k, s]) => s.ids.size >= 3 && s.shows.size < 3).map(([k, s]) => `${k}: ${[...s.ids].join(', ')} = ${s.shows.size} item(s), shown as "${st[k] && st[k].a}"`);
+    const infl = Object.entries(per).filter(([k, s]) => s.shows.size < 3 && ALONE.test(STX(st[k]))).map(([k, s]) => `${k}: ${[...s.ids].join(', ')} = ${s.shows.size} item(s), shown as "${st[k] && st[k].a}"`);
     ok(!infl.length, '"3 different items" counts different written items, not the same one under read:/again:/gate:' + (infl.length ? ' (' + infl.join('; ') + ')' : ''));
     info('statuses after chapter (journey resolve | records.js): ' + JSON.stringify(st));
     // skill map in the grown-up panel
@@ -103,9 +105,9 @@ let URL;
   // 3b. remedial at 390 touch, every read right: does one written item ever count as several?
   { const {ctx, p} = await open(b, true); await hook(p); await begin(p, true, 'Yanky', 'remedial12'); await press(p, true, '.rj-go'); await play(p, true, '390 remedial12');
     const ev = await p.evaluate(() => window.RoyalJourney.reader().events), per = {};
-    ev.filter(e => e.mode === 'read' && e.verifiedBy === 'adult' && e.result === 'right' && !e.aidUsed).forEach(e => { const s = per[e.skillId] = per[e.skillId] || {ids:new Set(), shows:new Set()}; s.ids.add(e.itemId); s.shows.add(e.itemId.replace(/^[a-z]+:/, '')); });
+    ev.filter(e => e.mode === 'read' && e.verifiedBy === 'adult' && e.result === 'right' && !e.aidUsed).forEach(e => { const s = per[e.skillId] = per[e.skillId] || {ids:new Set(), shows:new Set()}; s.ids.add(e.itemId); s.shows.add(KEY(e)); });
     const st = await p.evaluate(() => { const r = window.RoyalJourney.reader(), a = window.RoyalJourney.resolve(r.events), o = {}; Object.keys(a).forEach(k => o[k] = a[k].status + ' | ' + (r.rec && r.rec.skills[k] ? r.rec.skills[k].status : '-')); return o; });
-    const infl = Object.entries(per).filter(([k, s]) => s.ids.size >= 3 && s.shows.size < 3).map(([k, s]) => `${k}: ${[...s.ids].join(', ')} = ${s.shows.size} written item(s), now "${st[k]}"`);
+    const infl = Object.entries(per).filter(([k, s]) => s.shows.size < 3 && ALONE.test(STX(st[k]))).map(([k, s]) => `${k}: ${[...s.ids].join(', ')} = ${s.shows.size} written item(s), now "${st[k]}"`);
     ok(!infl.length, '390 remedial12: "3 different items" means 3 different written items' + (infl.length ? ' (' + infl.join('; ') + ')' : ''));
     const badId = await p.evaluate(() => { const C = window.KriahCourse; return [...new Set(window.RoyalJourney.reader().events.map(e => e.skillId))].filter(id => !(C.teachOf(id) >= 0)); });
     ok(!badId.length, '390 remedial12: every event names a real ladder skill' + (badId.length ? ' (not on the ladder: ' + badId.join(', ') + ')' : ''));

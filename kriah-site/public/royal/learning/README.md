@@ -151,3 +151,15 @@ Built only the gaps (skillmap.js, records.js and review.js already had status, h
 - `tests/precision.test.js`: made-up novice 4, remedial 12, older reader, returning reader; ALL PASS. learning.test and academic.test unchanged, ALL PASS.
 These are B modules; A decides if and where the grown-up panel shows `RoyalPrecision.html`. Nothing here is loaded by index.html yet.
 - 2026-12-24 Dot's source review a1b37efe (B's part, COORD 034e5918): reading rate = unique presses (`attemptId`) over active time only (gaps over 60 s left out, no first-interval bias; under 5 reads not applicable); records.js counts an `attemptId` + skill once (a resend after a reload is ignored; one event per skill stays); listener: no evidence, empty "heard", missing or invalid confidence, or uncertain -> route 'adult'. New made-up tests: one press on בָּד (several skills) = one read; the same press after a reload = no duplicate; an overnight pause in a run; fewer than 5 reads; Dot's listener cases. precision.test 50 ok.
+
+## Round 8: one read per press, A's active intervals (Dot bbca72b8, A d566b57f3)
+- `precision.js`: totals and weeks count **physical reads** (one per `attemptId` press); the per-skill sums stay as `observations`.
+  The reading rate uses only A's explicit `activeMs` (hidden page, grown-up panel and help never count), 5+ timed unaided reads or
+  "not applicable"; the old wall-time gaps are gone. One rate in the app: B's (A removed its own in d566b57f3).
+- `tests/precision.test.js` 55 ok: multi-skill single press (בָּד, 5 skills = 1 read), reload duplicate (nothing changes), a run with a
+  Not yet, a help read, a retry, an untimed press, an overnight time and bad times, a skipped sign, 4 timed reads = no rate.
+- `tests/run-precision.js` (new): A's real road run end to end through B's view, 1366 keys + 390 touch: hidden page 1.5 s and
+  grown-up panel 1.5 s are not reading time, reload mid-run sends nothing again, one press = one read, help has no time.
+  Run: `ROOT=<checkout>/kriah-site/public node kriah-site/public/royal/learning/tests/run-precision.js`
+- `tests/journey-check.js`: "3 different items" keyed as records.js counts them (`itemKey` + day), as A asked (11:42 UTC);
+  a GAP only when a skill shows as read alone with fewer than 3.

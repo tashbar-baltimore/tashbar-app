@@ -69,24 +69,46 @@ const day = d => RE.dayOf(at(d));
   const V = PR.view(R, {lesson: 3, today: day(10)}), d = V.skills.find(p => p.id === 'L:ד');
   ok(d.helped === 1 && d.firstTries === 5 && d.firstRight === 4, 'returning: Daled first tries 4 of 5 (the echo is not a first try; the help read is separate)', d);
   ok(V.weeks.length === 2 && V.weeks[0].aloneAtEnd === 2, 'returning: week 1 ends with 2 skills read alone (replayed through records.js)', V.weeks);
-  const runL = [0, 1, 2, 3, 4, 5].map(m => ev(K, 'L:א', 'arcade:א#' + m, {run: 'run-1', at: new Date(Date.parse(at(11)) + m * 20000).toISOString()}));
+  /* Dot a1b37efe + bbca72b8, A d566b57f3: one oral verdict = one physical read; the rate uses only A's explicit activeMs */
+  const T0 = Date.parse(at(11)), tick = n => new Date(T0 + n * 30000).toISOString();
+  const runL = [0, 1, 2, 3, 4, 5].map(m => ev(K, 'L:א', 'arcade:א#' + m, {run: 'run-1', attemptId: 'a' + m, activeMs: 20000, at: tick(m)}));
   runL.forEach(e => RE.add(R, e)); const rt = PR.view(R, {lesson: 3, today: day(11)}).rate;
-  ok(rt.length === 1 && rt[0].reads === 6 && rt[0].perMin === 3, 'returning: reading rate only inside a continuous run, over active time (5 gaps of 20 s after the first read = 3 a minute; no first-interval bias)', rt);
-  /* Dot a1b37efe: one grown-up press on a word = one read, however many skills it carries; the same press after a reload = no duplicate */
-  const T0 = Date.parse(at(12)), wd = 'בָּד', wsk = [...C.skillsOf(wd, 'read')], press = (n, o) => wsk.map(id => ev(K, id, 'arcade:' + wd + '#' + n, Object.assign({run: 'run-2', attemptId: 'att-' + n, itemSkills: wsk, at: new Date(T0 + n * 15000).toISOString()}, o)));
+  ok(rt.length === 1 && rt[0].reads === 6 && rt[0].perMin === 3 && rt[0].activeSec === 120, 'rate from explicit active intervals: 6 reads x 20 s = 120 s = 3 a minute (wall time between presses is not used)', rt);
+  /* multi-skill single press: one word with L + N + B skills, one Right = one read in totals, weeks and rate */
+  const T2 = Date.parse(at(12)), wd = 'בָּד', wsk = [...C.skillsOf(wd, 'read')];
+  const press = (n, o) => wsk.map(id => ev(K, id, 'arcade:' + wd + '#' + n, Object.assign({run: 'run-2', attemptId: 'att-' + n, itemSkills: wsk, activeMs: 15000, at: new Date(T2 + n * 16000).toISOString()}, o)));
+  const before = PR.view(R, {lesson: 30, today: day(12)});
   [0, 1, 2, 3, 4, 5].forEach(n => press(n).forEach(e => RE.add(R, e)));
-  const dup = press(5).map(e => RE.add(R, e));                                                         // the last press sent again after a reload
-  const r2 = PR.view(R, {lesson: 30, today: day(12)}).rate.find(x => x.run === 'run-2');
-  ok(wsk.length >= 3 && r2 && r2.reads === 6 && r2.perMin === 4, `one press on ${wd} (${wsk.length} skills) = one read: 6 presses = 6 reads, 4 a minute (not ${wsk.length * 6} reads)`, r2);
-  ok(dup.every(x => x.ok && /counted once/.test(x.why)) && R.log.filter(e => e.attemptId === 'att-5').length === wsk.length, 'the same attempt after a reload is not counted again (per skill records stay separate: one event per skill)', dup);
-  ok(wsk.every(id => Object.keys(R.skills[id].oral.right).length >= 1), 'each skill of the word keeps its own record');
-  /* an overnight pause inside one run: only active time counts */
-  const T1 = Date.parse(at(13)); [0, 1, 2].forEach(n => RE.add(R, ev(K, 'L:א', 'arcade:א#n' + n, {run: 'run-3', attemptId: 'n' + n, at: new Date(T1 + n * 10000).toISOString()})));
-  [0, 1, 2].forEach(n => RE.add(R, ev(K, 'L:א', 'arcade:א#m' + n, {run: 'run-3', attemptId: 'm' + n, at: new Date(T1 + 8 * 3600000 + n * 10000).toISOString()})));
-  const r3 = PR.view(R, {lesson: 3, today: day(14)}).rate.find(x => x.run === 'run-3');
-  ok(r3 && r3.perMin === 6 && r3.activeSec === 40, 'a run paused overnight: 6 reads, 40 s of reading (the 8-hour pause left out) = 6 a minute, not 0.01', r3);
-  [0, 1, 2].forEach(n => RE.add(R, ev(K, 'L:א', 'arcade:א#s' + n, {run: 'run-4', attemptId: 's' + n, at: new Date(T1 + 20 * 3600000 + n * 10000).toISOString()})));
-  ok(!PR.view(R, {lesson: 3, today: day(14)}).rate.some(x => x.run === 'run-4'), 'a run with fewer than 5 reads in active time: no rate ("not applicable")'); }
+  const V2 = PR.view(R, {lesson: 30, today: day(12)}), r2 = V2.rate.find(x => x.run === 'run-2'), wk = w => w[w.length - 1];
+  ok(wsk.length >= 3 && r2 && r2.reads === 6 && r2.perMin === 4, `one press on ${wd} (${wsk.length} skills: ${wsk.join(' ')}) = one read: 6 presses = 6 reads, 4 a minute (not ${wsk.length * 6})`, r2);
+  ok(V2.totals.attempted - before.totals.attempted === 6 && V2.observations.attempted - before.observations.attempted === 6 * wsk.length, `totals: +6 physical reads; skill observations +${6 * wsk.length} kept apart`, [V2.totals, V2.observations]);
+  ok(wk(V2.weeks).reads - wk(before.weeks).reads === 6, 'week by week: +6 reads for 6 presses', [wk(before.weeks), wk(V2.weeks)]);
+  /* reload duplicate: the last press sent again: nothing changes anywhere */
+  const dup = press(5).map(e => RE.add(R, e)), V3 = PR.view(R, {lesson: 30, today: day(12)});
+  ok(dup.every(x => x.ok && /counted once/.test(x.why)) && R.log.filter(e => e.attemptId === 'att-5').length === wsk.length, 'reload: the same attempt sent again is ignored (one event per skill stays)', dup);
+  ok(JSON.stringify([V3.totals, V3.rate, V3.weeks]) === JSON.stringify([V2.totals, V2.rate, V2.weeks]), 'reload: totals, weeks and rate unchanged');
+  ok(wsk.every(id => Object.keys(R.skills[id].oral.right).length >= 1), 'each skill of the word keeps its own record (observations, per-skill rows)');
+  /* paused / hidden / skipped / not yet / helped inside one run */
+  const T3 = Date.parse(at(13)), t3 = n => new Date(T3 + n * 60000).toISOString(), r3ev = [];
+  const add3 = (n, o) => { const e = ev(K, 'L:א', (o.item || 'arcade:') + 'א#r' + n, Object.assign({run: 'run-3', attemptId: 'r' + n, at: t3(n)}, o.ev)); delete e.item; r3ev.push(RE.add(R, e)); };
+  [0, 1, 2, 3].forEach(n => add3(n, {ev: {activeMs: 10000}}));                            // 4 timed right reads, 10 s each
+  add3(4, {ev: {activeMs: 10000, result: 'notyet'}});                                    // inaccurate: a read, timed, not right
+  add3(5, {item: 'repair:', ev: {aidUsed: true, activeMs: 9000}});                       // helped: never a read alone, never timed
+  add3(6, {item: 'again:', ev: {activeMs: 10000}});                                      // the fresh retry: a timed read alone
+  add3(7, {ev: {}});                                                                     // over 60 s or hidden all the time: A sends no activeMs
+  add3(8, {ev: {activeMs: 8 * 3600000}});                                                // an overnight pause that slipped through: not timed
+  add3(9, {ev: {activeMs: 'x'}}); add3(10, {ev: {activeMs: 0}});                          // bad times: not timed
+  const sk = RE.add(R, ev(K, 'L:א', 'arcade:א#r11', {run: 'run-3', attemptId: 'r11', result: 'skipped', activeMs: 10000, at: t3(11)}));   // a skipped sign
+  const r3 = PR.view(R, {lesson: 3, today: day(13)}).rate.find(x => x.run === 'run-3');
+  ok(!sk.ok, 'skipped: records.js refuses a result that is not Right or Not yet; it is no read and no time', sk);
+  ok(r3 && r3.reads === 6 && r3.right === 5 && r3.untimed === 4 && r3.activeSec === 60 && r3.perMin === 6 && r3.rightPerMin === 5,
+    'run with a Not yet, a help read, a retry, an untimed press, a pause and bad times: 6 timed reads alone (5 right) in 60 s = 6 a minute; help and untimed left out', r3);
+  /* fewer than 5 valid reads: no rate, even with many untimed presses */
+  [0, 1, 2, 3].forEach(n => RE.add(R, ev(K, 'L:א', 'arcade:א#s' + n, {run: 'run-4', attemptId: 's' + n, activeMs: 5000, at: new Date(T3 + 3600000 + n * 6000).toISOString()})));
+  [4, 5, 6].forEach(n => RE.add(R, ev(K, 'L:א', 'arcade:א#s' + n, {run: 'run-4', attemptId: 's' + n, at: new Date(T3 + 3600000 + n * 6000).toISOString()})));
+  ok(!PR.view(R, {lesson: 3, today: day(13)}).rate.some(x => x.run === 'run-4'), '4 timed reads (+3 untimed): no rate ("not applicable")');
+  const H = PR.html(R, {lesson: 3, today: day(13)});
+  ok(/one read = one grown-up press/.test(H) && /help and a hidden page left out/.test(H), 'the grown-up view says what a read is and what the rate leaves out'); }
 
 /* 3b. the exact nekudah and the exact rule: a Not yet on a word is pinned on its newest sign, and chazara asks that sign the next day */
 { const K = 'synth-prec-older', L = [];
