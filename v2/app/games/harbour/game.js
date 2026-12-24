@@ -338,6 +338,7 @@
     if (!R || R.done >= RUN || (K && K.still && K.still()) || P.noChannel) return null;
     var ch = channelFor(it);
     if (!(window.HBRUN && window.HBRUN.ready) || R.noRun) return ch ? { ch: ch } : null;
+    if (DOCKS.indexOf(R.done) >= 0) return { run: true, ch: null, dock: dockFor(DOCKS.indexOf(R.done) + 1), steam: first };   /* stage 3: the harbour */
     /* G-HARBOUR 12-23 14:40 (playtest: about 4 answers a minute, 11-22 s of river per lock): once steady, three gates one after another,
        about 4 s apart: the first is the number he just made, the next two are new numbers of the same level (the same skill) */
     if (ch && R.lastLv) { var chs = [ch]; for (var t = 0; t < 30 && chs.length < 3; t++) { var o2 = B.item(R.lastLv, 9000 + Math.floor(Math.random() * 90000));
@@ -346,13 +347,28 @@
       ch.k = it.k; ch = chs; }
     return { run: true, ch: ch, steam: first };
   }
+  /* ---------- STAGE 3, THE HARBOUR (G-HARBOUR 12-24, GAMES-2-REBUILD "a purposeful job ... visible consequences"): after locks 4, 8 and 11
+     the river ends at a town quay whose edge is a number line from 0 to 1. The order names a berth (a number of his own level); he moves the
+     boat along the quay mark by mark and ties up there. A wrong berth shows where he tied up and lights the right one; he goes again. ---------- */
+  var DOCKS = [4, 8, 11], CARGO = ['flour', 'apples', 'wood', 'bricks', 'oranges', 'potatoes', 'rope', 'paint'];
+  function dockFor(n) {
+    var k = 0, lv = R.lastLv || R.lv;
+    for (var i = 0; i < 60 && !k; i++) { var x = B.item(lv, 5000 + Math.floor(Math.random() * 90000)); if (x && x.kind !== 'pick' && x.g && !x.g.pct && x.k > 0 && x.k < 1000 && x.k % 10 === 0) k = x.k; }
+    if (!k) { k = 10 * (1 + Math.floor(Math.random() * 99)); if (k % 100 === 0) k += 30; }
+    var t = B.fmt(k), cg = pick(CARGO), big = Math.floor(k / 100), sm = (k % 100) / 10;
+    var bigT = big + ' big mark' + (big === 1 ? '' : 's'), smT = sm + ' small mark' + (sm === 1 ? '' : 's'), how = t + ' is ' + (big && sm ? bigT + ' and ' + smT : big ? bigT : smT) + ' from 0.';
+    return { k: k, t: t, n: n, of: DOCKS.length, fmt: B.fmt, cargo: cg, ask: 'Bring the ' + cg + ' to the quay. Tie up at ' + t + '.',
+      yes: 'Delivered! The ' + cg + (/s$/.test(cg) ? ' are' : ' is') + ' on the quay at ' + t + '.', why: function (v) { return 'You tied up at ' + B.fmt(v) + '. ' + how + ' It is lit green.'; } };
+  }
   function runStretch(str, ln) {
     hush(); busy = true; $('#lock').classList.add('hb-away'); $('#card').classList.add('hb-away'); $('#ctl').classList.add('hb-dim');
     if (str.steam) { shout('Full steam! First try.'); snd('game-sfx-horn', 0.3); }
     var ch0 = Array.isArray(str.ch) ? str.ch[0] : str.ch;
     if (ch0) S.speak(sayMath(ch0.ask.replace('Steer to it!', 'Steer through it.')));
-    var kind = R.lv + ':' + (str.ch ? 'g' : 'p'), gh = P.ghost || (P.ghost = {}), best = gh[kind] || 0;
-    R.chanRun = window.HBRUN.run($('#play'), str.ch, { chapter: R.L.ch, steam: str.steam, pressure: R.chan.speed, best: best,
+    if (str.dock) { S.speak(str.dock.ask); shout('Delivery ' + str.dock.n + ' of ' + str.dock.of + ': ' + str.dock.cargo + '!'); }
+    var kind = R.lv + ':' + (str.dock ? 'd' : str.ch ? 'g' : 'p'), gh = P.ghost || (P.ghost = {}), best = str.dock ? 0 : gh[kind] || 0;
+    R.chanRun = window.HBRUN.run($('#play'), str.ch, { chapter: R.L.ch, steam: str.steam, pressure: R.chan.speed, best: best, dock: str.dock || null,
+      onDock: function (ok, v) { snd(ok ? 'game-sfx-gate' : 'sfx-bump-1', 0.55); if (ok) setTimeout(function () { snd('sfx-bell-2', 0.4); }, 300); S.speak(sayMath(ok ? str.dock.yes : str.dock.why(v))); },
       onHit: function (b) { snd(b.ok ? 'sfx-bell-2' : 'sfx-bump-1', 0.5); },
       onAsk: function (c) { S.speak(sayMath(c.ask.replace('Steer to it!', 'Steer through it.'))); },
       onRock: function () { snd('sfx-bump-1', 0.45); }, onShort: function () { snd('sfx-bell-2', 0.3); },
@@ -360,11 +376,12 @@
         R.chanRun = null; $('#lock').classList.remove('hb-away'); $('#card').classList.remove('hb-away'); $('#ctl').classList.remove('hb-dim');
         if (res.skipped) { R.noRun = true; if (ch0) return runChannel(ch0, ln); return next(ln); }
         var v = R.river; v.n++; v.t += res.time; v.hits += res.hits; if (res.shortcut) v.cuts++; if (res.beat) v.beat++;
-        if (!best || res.time < best) { gh[kind] = res.time; save(); }
+        if (!str.dock && (!best || res.time < best)) { gh[kind] = res.time; save(); }
         (res.gates || []).forEach(function (g) { var c = R.chan; c.n++; if (g.caught) c.right++; c.log.push({ ok: !!g.caught, t: g.buoy && g.buoy.t });
           if (c.n % 3 === 0) { var last = c.log.slice(-3).filter(function (x) { return x.ok; }).length; c.speed = Math.max(0, Math.min(2, c.speed + (last === 3 ? 1 : last <= 1 ? -1 : 0))); } });
         if (res.gates && res.gates.length > 1) { var gr = res.gates.filter(function (g) { return g.caught; }).length; if (gr === res.gates.length) shout('All ' + gr + ' gates true!'); }
-        if (res.beat) shout('You beat your best time!');
+        if (res.beat && !str.dock) shout('You beat your best time!');
+        if (res.dock) { (R.docks || (R.docks = [])).push(res.dock); if (res.dock.first) shout('Delivered on the first try!'); }
         next(ln); } });
   }
   function runChannel(ch, ln) {
