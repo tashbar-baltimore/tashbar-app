@@ -715,7 +715,7 @@
   "alt": "A plain golden-brown bagel.",
   "picAfter": true,
   "unseen": true,
-  "text": "Why do bagels have holes?\n\nAsk a baker, and he will give you a few answers. A ring bakes evenly, because the heat reaches the middle from both sides. Long ago, bakers carried their bagels on long sticks to sell them in the street. And a ring cooks faster in the pot of boiling water.\n\nSo the next time you bite into a bagel, look at the hole. It is there for a reason.",
+  "text": "Why do bagels have holes?\n\nAsk a baker, and he will give you a few answers. A ring bakes evenly, because the heat reaches the middle from both sides. Long ago, bakers carried their bagels on long sticks to sell them in the street. And a ring cooks faster in the pot of boiling water.\n\nSo the next time you eat a bagel, look at the hole. It is there for a reason.",
   "asks": [
    {
     "q": "What job does the first line do?",
@@ -759,7 +759,7 @@
     ],
     "answer": "It sends you back to the start.",
     "proof": [
-     "So the next time you bite into a bagel, look at the hole.",
+     "So the next time you eat a bagel, look at the hole.",
      "It is there for a reason."
     ],
     "slot": "end",
