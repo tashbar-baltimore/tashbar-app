@@ -4508,8 +4508,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "9ed8fa0f3",
-   "date": "2026-12-23"
+   "commit": "21fbb25fb",
+   "date": "2026-12-24"
   },
   "grammar/g3-20": {
    "both": true,
@@ -6620,7 +6620,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "402f4274c",
+   "commit": "21fbb25fb",
    "date": "2026-12-24"
   },
   "reading/r7-4": {
