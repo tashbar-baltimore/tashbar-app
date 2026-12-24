@@ -38,8 +38,11 @@ Scores: fun 3, movement 3, art 3, skill-driven 2, progression 3, teaching 3, pla
 - Words: "Stay away from the walls.", "Steer round the rock pillars.", "Fly higher!", end "All 3 stars!", no "0 stunts", the 'take' slip line "Take 5 from 13, not 3 from 5.", no "Add only the ones".
 - Phone: the radio line sits above the buttons, not on the rings; smaller ring numbers. Laptop with no touch screen: no stick, small buttons with their keys. The plane keeps off the walls. Doubles and one more stop at 8 + 9.
 
+## Review rev3 (independent seat session_01T4M7XogVSThs6dthWizYv6, 2026-12-24) and what was fixed
+Record: `docs/v2-gallery/reviews/rev-adv-canyon-3.json`. Real-time play at 1366 (701 s), 1920 and 390 touch: 0 page errors; 0 wrong answers. On 3e0564f65 progression scored 2: Cadet asked the same sum again as a new question in 98% of flights (worst 6 times). Fixed by the reviewer (this seat quiet, two-hour rule): no sum twice a flight (8 + 9 = 9 + 8), doubles 3+4 .. 8+9 both orders, 'ten' leaves near doubles to the doubles kind, '56 divided by 8'; the test now fails a repeat (proved on the old bank). After: all scores 3, PASS.
+
 ## Next (exact)
-1. A third fresh review (rev3) by a seat that did not build it: must give no score under 3 and no wrong answer. Then REV-ADV-CANYON is done.
+1. rev3 PASSED (above). REV-ADV-CANYON is done.
 2. Order the art that is missing (not blocking): a recorded small-plane engine loop (the wind recording stands in, pitched by speed); a plane-from-behind painting is not needed (the plane is a 3D model).
 3. Then its own pull request to main (v2/ + art/ only) and the `RULES KEPT FOR 2.0` line only when every rule is kept (BUILDER-PROMPT.md "Going live").
 
