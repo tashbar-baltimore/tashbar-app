@@ -60,7 +60,7 @@ html, body.dr { margin: 0; height: 100%; overflow: hidden; background: #cfe2ea; 
   #top { flex-direction: column; align-items: stretch; } #race { justify-content: flex-end; } #race span { font-size: 18px; padding: 4px 10px; }
   #card { top: 118px; padding: 6px 14px 8px; min-width: 0; } #card b { font-size: 36px; } #card.story b { font-size: 24px; } #card .dr-story { font-size: 21px; } #card small { font-size: 17px; }
   #lanes { bottom: 18px; gap: 8px; } #lanes span { min-width: 76px; margin: 0; font-size: 32px; padding: 2px 8px; } #lanes span.fact { font-size: 22px; }
-  #banner { font-size: 26px; } #toast { font-size: 21px; } .dr-panel { padding: 16px 18px; font-size: 18px; } .dr-panel h1 { font-size: 32px; }
+  #banner { font-size: 22px; white-space: normal; width: 88vw; top: 36%; } #toast { font-size: 21px; } .dr-panel { padding: 16px 18px; font-size: 18px; } .dr-panel h1 { font-size: 32px; }
 }
 #card.why small.dr-way { color: #17834f; }
 
