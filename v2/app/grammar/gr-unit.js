@@ -204,7 +204,7 @@
     /* MON-GR 2026-12-22: the words are the task, so on a wide screen the task gets the wider column (the sort bins and Check stay on the
        1366 x 768 screen) and 'tap every' cards are a little smaller; a phone keeps the stage's sizes (the note in the scene stays readable) */
     if (SC && !own.grows) document.head.insertAdjacentHTML('beforeend', '<style>@media (min-width:1000px) and (orientation:landscape){.pv-sc .pv-scwrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}.fagrid{gap:8px;margin:8px auto}.facard{font-size:22px;padding:10px 14px}</style>');
-    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, lean: !!C.short, shufPicks: C.shufPicks !== false, /* MONDAY 2026-12-22: every grammar lesson shuffles its choices (MISTAKES 3c in 40 lessons); a unit sets shufPicks: false to keep an order */ skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Sentence wall', slots: 40 }, photos: C.photos || [], guide: C.guide, screens: S,
+    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, lean: !!C.short, sortSide: !!C.sortSide, shufPicks: C.shufPicks !== false, /* MONDAY 2026-12-22: every grammar lesson shuffles its choices (MISTAKES 3c in 40 lessons); a unit sets shufPicks: false to keep an order */ skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Sentence wall', slots: 40 }, photos: C.photos || [], guide: C.guide, screens: S,
       /* the scene (above: every lesson, GR-FIX; GR-BUILD made it first, opt-in, on g5-15); C.look = { why } where a scene does not fit */
       scene: SC || undefined, look: C.look }); });
   };

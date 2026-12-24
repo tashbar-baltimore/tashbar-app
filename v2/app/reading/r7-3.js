@@ -43,7 +43,7 @@ var PS = function (pl) { return '<p class="spsent">' + pl.map(line).join('<br>')
 var P2 = [['DOVI', 'at the door, with a wave', 'Good morning, Zeidy.'], ['ZEIDY', 'sitting down slowly', 'Waiting for you all day! Come sit by me.'], ['DOVI', 'smiling', 'May I have a turn?']];
 var P3 = [['ARI', 'out of breath', 'Running late! The bus is here!'], ['YOSSI', 'looking under the bed', 'Where is my other shoe?']];
 GRU({
-  id: 'rd-r7-3', code: 'RDG.L07.03', game: { game: 'word-tower', skill: 'RDG.L07.03' }, shufPicks: true, short: true,
+  id: 'rd-r7-3', code: 'RDG.L07.03', game: { game: 'word-tower', skill: 'RDG.L07.03' }, shufPicks: true, short: true, sortSide: true,   /* FIX-SORT-FOLD: the piles go under the picture when the play would push Check below the fold */
   grower: { label: 'Play page', slots: 24 },
   scene: { pic: PIC, alt: ALT, clear: /^(teach\d|practice|check)/,
     /* CORE29-FIX-R73 2026-12-24 (LOOK-R73: nothing in the scene grew): a play page on the picture fills with "The New Shelf", one more line

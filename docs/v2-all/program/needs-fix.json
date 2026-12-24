@@ -128,7 +128,7 @@
    "owner": "open: MONDAY row FIX-ONSC-PHONE (shared) or any builder per lesson; then a fresh look by a session that did not fix it"
   },
   "grammar/g2-30": {
-   "date": "2026-12-24T02:40Z",
+   "date": "2026-12-24T01:50Z",
    "by": "CORE29-LOOK-G independent look (COORD session_01JPKZXHCAZ6Jw2Y2MzeX8iG; no COORD commit on g2-30; every answered screen at 1366 and 390 with misses, robot real taps, Done both sizes, no errors): NOT PASSED, feel 3",
    "defects": [
     "the skill is words that tell WHERE, but he never places anything: every act is a word pick, sort or build beside one fixed picture; let him put Hop/the tooth in, on, under, by, behind on the scene and say the sentence",
@@ -137,6 +137,71 @@
     "at 390 the Build it screen puts Check below the fold"
    ],
    "status": ""
+  },
+  "reading/t0010": {
+   "date": "2026-12-24T02:40Z",
+   "by": "CORE58-LOOK-R1 independent look (session_0185JPkz9NQxTgRGsGV4c2vT; built and fixed none of it; robot to Done at 1366 all right and 390 with misses, 12 plays FAILS 0, every screen looked at, at 3d04bc69a = v2-all ad0dac184; emulated Chromium, not a child or real hardware): NOT PASSED, feel 2",
+   "defects": [
+    "at 1366x768 27 of 49 screens run past 768 px (long passage plus 3-4 long choices), so he scrolls to reach the choices (same as t0026 t0030 t0047, LOOK-RDX5)",
+    "no scene he acts on and nothing grows except the bead bar: the picture changes to a different stock photo or the generic golden-book picture from screen to screen (COORD 08:02 point 1; a worksheet with a picture beside it)",
+    "the Review Room engine (rd-room.js, quiet since 2026-12-22 20:04) keeps the old shape: long reading blocks, tap the line; the teaching itself is sound (Watch me models the skill, Together coaches it, the check uses new stories with no hints)",
+    "Watch me 2 (prove it) uses a story about a rustle in the bushes, not a moral, under the golden-book picture; Try it 6 picture (a street of doors) does not show the story (a ball, a cracked flower pot)",
+    "words: \"Every good story hides a lesson\" is a figure of speech (plain-words rule)"
+   ],
+   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)"
+  },
+  "reading/t0027": {
+   "date": "2026-12-24T02:40Z",
+   "by": "CORE58-LOOK-R1 independent look (session_0185JPkz9NQxTgRGsGV4c2vT; built and fixed none of it; robot to Done at 1366 all right and 390 with misses, 12 plays FAILS 0, every screen looked at, at 3d04bc69a = v2-all ad0dac184; emulated Chromium, not a child or real hardware): NOT PASSED, feel 2",
+   "defects": [
+    "at 1366x768 34 of 39 screens run past 768 px (long passage plus 3-4 long choices), so he scrolls to reach the choices (same as t0026 t0030 t0047, LOOK-RDX5)",
+    "no scene he acts on and nothing grows except the bead bar: the picture changes to a different stock photo or the generic golden-book picture from screen to screen (COORD 08:02 point 1; a worksheet with a picture beside it)",
+    "the Review Room engine (rd-room.js, quiet since 2026-12-22 20:04) keeps the old shape: long reading blocks, tap the line; the teaching itself is sound (Watch me models the skill, Together coaches it, the check uses new stories with no hints)",
+    "Grade 6 passages of 120-160 words in one block on Together screens (1587 px at 1366)"
+   ],
+   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)"
+  },
+  "reading/t0032": {
+   "date": "2026-12-24T02:40Z",
+   "by": "CORE58-LOOK-R1 independent look (session_0185JPkz9NQxTgRGsGV4c2vT; built and fixed none of it; robot to Done at 1366 all right and 390 with misses, 12 plays FAILS 0, every screen looked at, at 3d04bc69a = v2-all ad0dac184; emulated Chromium, not a child or real hardware): NOT PASSED, feel 2",
+   "defects": [
+    "at 1366x768 39 of 44 screens run past 768 px (long passage plus 3-4 long choices), so he scrolls to reach the choices (same as t0026 t0030 t0047, LOOK-RDX5)",
+    "no scene he acts on and nothing grows except the bead bar: the picture changes to a different stock photo or the generic golden-book picture from screen to screen (COORD 08:02 point 1; a worksheet with a picture beside it)",
+    "the Review Room engine (rd-room.js, quiet since 2026-12-22 20:04) keeps the old shape: long reading blocks, tap the line; the teaching itself is sound (Watch me models the skill, Together coaches it, the check uses new stories with no hints)"
+   ],
+   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)"
+  },
+  "reading/t0034": {
+   "date": "2026-12-24T02:40Z",
+   "by": "CORE58-LOOK-R1 independent look (session_0185JPkz9NQxTgRGsGV4c2vT; built and fixed none of it; robot to Done at 1366 all right and 390 with misses, 12 plays FAILS 0, every screen looked at, at 3d04bc69a = v2-all ad0dac184; emulated Chromium, not a child or real hardware): NOT PASSED, feel 2",
+   "defects": [
+    "at 1366x768 37 of 43 screens run past 768 px (long passage plus 3-4 long choices), so he scrolls to reach the choices (same as t0026 t0030 t0047, LOOK-RDX5)",
+    "no scene he acts on and nothing grows except the bead bar: the picture changes to a different stock photo or the generic golden-book picture from screen to screen (COORD 08:02 point 1; a worksheet with a picture beside it)",
+    "the Review Room engine (rd-room.js, quiet since 2026-12-22 20:04) keeps the old shape: long reading blocks, tap the line; the teaching itself is sound (Watch me models the skill, Together coaches it, the check uses new stories with no hints)"
+   ],
+   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)"
+  },
+  "reading/t0052": {
+   "date": "2026-12-24T02:40Z",
+   "by": "CORE58-LOOK-R1 independent look (session_0185JPkz9NQxTgRGsGV4c2vT; built and fixed none of it; robot to Done at 1366 all right and 390 with misses, 12 plays FAILS 0, every screen looked at, at 3d04bc69a = v2-all ad0dac184; emulated Chromium, not a child or real hardware): NOT PASSED, feel 2",
+   "defects": [
+    "at 1366x768 34 of 42 screens run past 768 px (long passage plus 3-4 long choices), so he scrolls to reach the choices (same as t0026 t0030 t0047, LOOK-RDX5)",
+    "no scene he acts on and nothing grows except the bead bar: the picture changes to a different stock photo or the generic golden-book picture from screen to screen (COORD 08:02 point 1; a worksheet with a picture beside it)",
+    "the Review Room engine (rd-room.js, quiet since 2026-12-22 20:04) keeps the old shape: long reading blocks, tap the line; the teaching itself is sound (Watch me models the skill, Together coaches it, the check uses new stories with no hints)"
+   ],
+   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)"
+  },
+  "reading/r4-7": {
+   "date": "2026-12-24T02:40Z",
+   "by": "CORE58-LOOK-R1 independent look (session_0185JPkz9NQxTgRGsGV4c2vT; built and fixed none of it; robot to Done at 1366 all right and 390 with misses, 12 plays FAILS 0, every screen looked at, at 3d04bc69a = v2-all ad0dac184; emulated Chromium, not a child or real hardware): NOT PASSED, feel 3",
+   "owner": "rd-unit / gr-unit reading owner",
+   "defects": [
+    "the biography card loses its line breaks in the tap-the-answer view: practice \"What is he known for?\" reads \"Rabbi Yisrael Meir KaganCalled: the Chofetz ChaimBorn: 1838, in ZhetelDied: ...\" (r4-7.js CARD uses <br>; the tap view drops them)",
+    "off-skill items: 1 of 6 Try it and 2 of 6 check questions are \"Which one needs a capital?\" (store/Radin/town; Princeton/music/prize), a capitals skill the I can line (born, died and known for) does not name",
+    "no scene he acts on: the same photo on every screen and nothing grows except the bead bar (COORD 08:02 point 1)",
+    "note, not scored: the check story is Albert Einstein (Ulm, Nobel Prize); the creator may want to confirm that choice"
+   ],
+   "note": "fold fine at 1366 except the check card screens (up to 930 px); teaching gate passes: Watch me models born/died/known for, Together coaches, check is a new card with no hints"
   }
  }
 }

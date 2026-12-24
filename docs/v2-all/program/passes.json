@@ -1862,6 +1862,17 @@
 "stale": []
 }
 },
+"g2-math/pv1": {
+"files": [
+"v2/app/g2-math/pv1.html",
+"v2/app/g2-math/pv1.js"
+],
+"play": {
+"at": "21929203e",
+"both": true,
+"stale": []
+}
+},
 "g2-words/ws1": {
 "files": [
 "v2/app/g2-words/ws1.html",
@@ -7595,8 +7606,15 @@
 "v2/app/g8-math/fn9.html",
 "v2/app/g8-math/fn9.js"
 ],
+"look": {
+"at": "21929203e",
+"ok": true,
+"reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+"stale": [],
+"why": ""
+},
 "play": {
-"at": "048f38a0d",
+"at": "21929203e",
 "both": true,
 "stale": []
 },
@@ -9102,7 +9120,7 @@
 "why": ""
 },
 "play": {
-"at": "9ed8fa0f3",
+"at": "21fbb25fb",
 "both": true,
 "stale": []
 },
@@ -15190,12 +15208,10 @@
 "v2/app/g2-math/pv1.js"
 ],
 "look": {
-"at": "5a08d81f8",
+"at": "21929203e",
 "ok": true,
-"reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
-"stale": [
-"v2/app/g2-math/pv1.js"
-],
+"reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
+"stale": [],
 "why": ""
 },
 "play": {
@@ -15843,12 +15859,12 @@
 ],
 "look": {
 "at": "32f64b2a8",
-"ok": true,
+"ok": false,
 "reviewer": "session_01DTZeSAPqb1TExNZCfAHQRR",
 "stale": [
 "v2/app/reading/r4-7.js"
 ],
-"why": ""
+"why": "NEEDS FIX: an independent replay found defects on 2026-12-24 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
 "at": "711bd255d",
@@ -16241,12 +16257,12 @@
 "v2/app/reading/r7-3.js"
 ],
 "play": {
-"at": "6c0b8ad24",
+"at": "21fbb25fb",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "62533133b",
+"at": "2c0fee68e",
 "ok": true,
 "stale": []
 }
@@ -16603,12 +16619,12 @@
 ],
 "look": {
 "at": "23bf36575",
-"ok": true,
+"ok": false,
 "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS",
 "stale": [
 "v2/app/reading/t0010.js"
 ],
-"why": ""
+"why": "NEEDS FIX: an independent replay found defects on 2026-12-24 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
 "at": "9ed8fa0f3",
@@ -16998,12 +17014,12 @@
 ],
 "look": {
 "at": "530f44bfc",
-"ok": true,
+"ok": false,
 "reviewer": "session_01BjE2DdCNdE5tUAN1p9Ny6u",
 "stale": [
 "v2/app/reading/t0027.js"
 ],
-"why": ""
+"why": "NEEDS FIX: an independent replay found defects on 2026-12-24 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
 "at": "9ed8fa0f3",
@@ -17117,12 +17133,12 @@
 ],
 "look": {
 "at": "f86e29cb1",
-"ok": true,
+"ok": false,
 "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
 "stale": [
 "v2/app/reading/t0032.js"
 ],
-"why": ""
+"why": "NEEDS FIX: an independent replay found defects on 2026-12-24 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
 "at": "9ed8fa0f3",
@@ -17165,12 +17181,12 @@
 ],
 "look": {
 "at": "530f44bfc",
-"ok": true,
+"ok": false,
 "reviewer": "session_01BjE2DdCNdE5tUAN1p9Ny6u",
 "stale": [
 "v2/app/reading/t0034.js"
 ],
-"why": ""
+"why": "NEEDS FIX: an independent replay found defects on 2026-12-24 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
 "at": "9ed8fa0f3",
@@ -17583,12 +17599,12 @@
 ],
 "look": {
 "at": "f86e29cb1",
-"ok": true,
+"ok": false,
 "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
 "stale": [
 "v2/app/reading/t0052.js"
 ],
-"why": ""
+"why": "NEEDS FIX: an independent replay found defects on 2026-12-24 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
 "at": "9ed8fa0f3",
