@@ -67,7 +67,7 @@
   #endX p { margin: 4px 0; }
   @media (hover: none) and (pointer: coarse) { #lanes button i, .opt i, #pads button small { display: none; } }
   @media (max-width: 600px) {
-    #card { top: 70px; padding: 4px 14px 6px; min-width: 0; } #card b { font-size: 36px; } #card small { font-size: 16px; } .gx i { width: 12px; height: 12px; }
+    #card { top: 70px; padding: 4px 14px 6px; min-width: 0; } #card b { font-size: 30px; white-space: nowrap; } #card small { font-size: 16px; } .gx i { width: 12px; height: 12px; }
     #hud { top: 8px; left: 8px; } #prog span { width: 30px; } #part, #boostN, #place { font-size: 14px; }
     #lanes { left: 100px; right: 100px; transform: none; justify-content: center; gap: 6px; } #lanes button { flex: 1 1 0; min-width: 0; font-size: 28px; padding: 4px 2px; }
     #pads button { width: 86px; height: 64px; font-size: 16px; } #dropB { right: 12px; bottom: 74px !important; }
@@ -137,6 +137,8 @@ const SUMMIT = 5100, LAND_S = LEN - 150;
 const ENC = []; [[220, 1580, 140, 0], [1880, 3260, 150, 1], [3580, 4980, 150, 2]].forEach(([a, b, d, st]) => { let k = 0; for (let s = a; s <= b; s += d, k++) ENC.push({ s, st, k }); });
 const RIDGES = ENC.filter((e) => e.st === 2).map((e, i) => ({ s: e.s + 60, h: 2.6 + i * 0.45, w: 26 }));
 const OFFS = [[-12, 0, 12], [-12, 0, 12], [-10, 0, 10]];
+/* NEVER ON HIS LINE (as in Hover): a canyon or wind choice uses 3 of 4 openings, never the one he is flying in (fog closes that one), so a still boy answers nothing */
+const SLOTS = [[-13.5, -4.5, 4.5, 13.5], null, [-12, -4, 4, 12]];
 const stageAt = (s) => (s < 1700 ? 0 : s < 3400 ? 1 : s < SUMMIT ? 2 : 3);
 const LK = flightLook({ alias: { storm: 'pass', dusk: 'village' }, ridges: RIDGES, sea: -7.5, hi: 9, half: 120, gateS: SUMMIT, noEagle: 1,
   stackOffs: [-24, -30, -21, -34, -27, -38],
@@ -235,8 +237,9 @@ function openChoice() {
   ei++; const e = ENC[ei]; if (!e) { cur = null; return; }
   const worked = e.k === 0, f = nextFact(), it = B.item(LV.id, f.fi), items = rowFor(f.fi);
   cur = { e, st: e.st, fi: f.fi, it, items, re: f.re, worked, pick: -1, steered: 0, done: 0, shownAt: performance.now(), hold: 0, held: 0 };
+  if (SLOTS[e.st]) { const sl = SLOTS[e.st]; let nx = 0; sl.forEach((o, k) => { if (Math.abs(o - P.off) < Math.abs(sl[nx] - P.off)) nx = k; }); cur.shut = sl[nx]; cur.sp = sl.filter((o, k) => k !== nx); } else cur.sp = OFFS[e.st];
   if (!worked) { asked.push(f.fi); }
-  const sp = OFFS[e.st];
+  const sp = cur.sp;
   /* the labels: one per choice, pinned in the world above its canyon, boat or wind column */
   cur.labels = items.map((x, j) => { const el = document.createElement('div'); el.className = 'opt c' + j; el.innerHTML = '<i>' + (j + 1) + '</i>' + x.v; const at = pt(e.s, sp[j], 6); return LB.pin(el, at, { row: ei, minPx: narrow() ? 40 : 52 }); });
   buildChoice(cur);
@@ -245,24 +248,26 @@ function openChoice() {
   if (worked) { const j = items.findIndex((x) => x.right), P0 = it.a * it.b; setCard('<b>' + it.a + ' × ' + it.b + ' = ' + P0 + '</b><small>' + WATCH[e.st] + ' ' + ROWS(it.a) + ' of ' + it.b + ' is ' + P0 + '.</small>' + whyPic(it.a, it.b), 'good');
     cur.labels[j].el.classList.add('show'); say(it.a + ' times ' + it.b + ' is ' + P0 + '. Watch me.'); setTimeout(() => { if (cur && cur.worked && cur.pick < 0) pick(j, 'watch'); }, 1600); }
   else { setCard('<b>' + (cur.re ? 'Again: ' : '') + q + '</b><small>' + ASK[e.st] + '</small>'); say((cur.re ? 'Again. ' : '') + it.a + ' times ' + it.b); }
-  window.__cur = { i: ei, st: e.st, s: e.s, a: it.a, b: it.b, items: items.map((x) => x.v), right: items.findIndex((x) => x.right), worked, re: cur.re };
+  window.__cur = { i: ei, st: e.st, s: e.s, a: it.a, b: it.b, items: items.map((x) => x.v), right: items.findIndex((x) => x.right), worked, re: cur.re, sp: cur.sp, shut: cur.shut };
 }
 function buildChoice(c) {
-  const e = c.e, sp = OFFS[e.st];
+  const e = c.e, sp = c.sp;
   if (e.st === 0 && M.rock) {   /* two rock towers split the pass into three canyons; a cloud waits in each, hidden until the canyon closes */
-    [-6, 6, -18, 18].forEach((o) => { const r = M.rock.clone(), b = new THREE.Box3().setFromObject(M.rock), sz = b.getSize(new THREE.Vector3()), k = Math.abs(o) > 10 ? 1 : 1;
-      r.scale.set(5.2 / sz.x * k, 24 / sz.y, 6 / sz.z); const g = LK.floor(e.s, o), p = pt(e.s, o, g - 1); r.position.copy(p); r.position.y -= b.min.y * r.scale.y; r.rotation.y = headAt(e.s) + o; scene.add(r); objs.push(r); });
-    c.clouds = sp.map((o) => { if (!M.cloud) return null; const m = M.cloud.clone(), b = new THREE.Box3().setFromObject(M.cloud), sz = b.getSize(new THREE.Vector3()); m.userData.k = 9 / sz.x; m.scale.setScalar(0.001); m.position.copy(pt(e.s + 2, o, 2)); m.visible = false; scene.add(m); objs.push(m); return m; }); }
+    [-9, 0, 9, -18, 18].forEach((o) => { const r = M.rock.clone(), b = new THREE.Box3().setFromObject(M.rock), sz = b.getSize(new THREE.Vector3()), k = Math.abs(o) > 10 ? 1 : 1;
+      r.scale.set(4.2 / sz.x * k, 24 / sz.y, 6 / sz.z); const g = LK.floor(e.s, o), p = pt(e.s, o, g - 1); r.position.copy(p); r.position.y -= b.min.y * r.scale.y; r.rotation.y = headAt(e.s) + o; scene.add(r); objs.push(r); });
+    c.clouds = sp.concat([c.shut]).map((o, k) => { if (!M.cloud) return null; const m = M.cloud.clone(), b = new THREE.Box3().setFromObject(M.cloud), sz = b.getSize(new THREE.Vector3()); m.userData.k = 9 / sz.x; m.scale.setScalar(k === 3 ? m.userData.k : 0.001); m.position.copy(pt(e.s + 2, o, 2)); m.visible = k === 3; scene.add(m); objs.push(m); return m; }); }
   if (e.st === 1) {   /* three boats sail ahead of him, side by side */
     c.boats = sp.map((o, j) => { const src = M.boat[j % Math.max(1, M.boat.length)]; if (!src) return { s: e.s, off: o, m: null }; const m = src.clone(), b = new THREE.Box3().setFromObject(src), sz = b.getSize(new THREE.Vector3()), k = 7 / sz.z;
       m.scale.setScalar(k); m.userData.y0 = -b.min.y * k; scene.add(m); objs.push(m); return { s: e.s + 10, off: o, m, bob: rnd() * 6 }; }); }
-  if (e.st === 2) c.cols = sp.map((o) => { if (!M.cloud) return null; const m = M.cloud.clone(), b = new THREE.Box3().setFromObject(M.cloud), sz = b.getSize(new THREE.Vector3()); m.scale.setScalar(7 / sz.x); m.position.copy(pt(e.s, o, 13)); scene.add(m); objs.push(m); return m; });
+  if (e.st === 2) c.cols = sp.map((o) => { if (!M.cloud) return null; const b = new THREE.Box3().setFromObject(M.cloud), sz = b.getSize(new THREE.Vector3()), g0 = LK.floor(e.s, o), puffs = [];
+    for (let k = 0; k < 6; k++) { const m = M.cloud.clone(); m.userData.k = (2.2 + k * 0.35) / sz.x; m.scale.setScalar(m.userData.k); scene.add(m); objs.push(m); puffs.push({ m, h: k / 6, a: k * 1.1 }); }
+    return { o, g0, puffs }; });
 }
 function clearChoice() { objs.splice(0).forEach((m) => { if (m.userData.keep) return; scene.remove(m); }); if (cur && cur.labels) cur.labels.forEach((l) => LB.drop(l)); }
 
 /* he picks: a tile or a number key sets the course (the plane flies there); steering into a choice also picks it */
 function pick(j, how) { if (!cur || cur.done || P.done || busy()) return; if (cur.worked && how !== 'watch') return; if (cur.st === 1 && cur.dropped) return;
-  cur.pick = j; cur.how = how; cur.auto = OFFS[cur.st][j]; [...$('lanes').children].forEach((b, k) => b.classList.toggle('on', k === j)); cur.labels.forEach((l, k) => l.el.classList.toggle('dim', k !== j && !cur.worked)); }
+  cur.pick = j; cur.how = how; cur.auto = cur.sp[j]; [...$('lanes').children].forEach((b, k) => b.classList.toggle('on', k === j)); cur.labels.forEach((l, k) => l.el.classList.toggle('dim', k !== j && !cur.worked)); }
 function drop(how) { if (!cur || cur.st !== 1 || cur.done || cur.dropped || P.done || busy() || cur.worked && how !== 'auto') return; spawnCrate(); cur.dropped = 1; if (cur.pick < 0) cur.pick = -2; }
 const crates = []; function spawnCrate() { if (!M.crate) return; const m = M.crate.clone(), b = new THREE.Box3().setFromObject(M.crate), k = 2.2 / (b.getSize(new THREE.Vector3()).x || 1); m.scale.setScalar(k);
   scene.add(m); objs.push(m); const c = { m, s: P.s, off: P.off, y: P.y - 1.2, vs: P.v * 0.9, vo: P.vo * 0.5, vy: 0, t: 0, chute: null }; m.traverse((o) => { if (o.name === 'chute' || o.name === 'cords') (c.chute = c.chute || []).push(o); }); crates.push(c); snd('whoosh', 0.7); }
@@ -270,7 +275,7 @@ const crates = []; function spawnCrate() { if (!M.crate) return; const m = M.cra
 /* the result of a choice */
 function judge(j, how) {
   const c = cur; if (!c || c.done) return; c.done = 1; const x = c.items[j], ok = x ? B.judge(LV.id, c.fi, x.v).ok : false, it = c.it, P0 = it.a * it.b, st = c.st;
-  c.labels.forEach((l, k) => { l.el.classList.remove('dim', 'show'); l.el.classList.add(k === j ? (ok ? 'good' : 'bad') : c.items[k].right && !ok ? 'good' : 'dim'); });
+  c.lastJ = j; c.ok = ok; c.labels.forEach((l, k) => { l.el.classList.remove('dim', 'show'); l.el.classList.add(k === j ? (ok ? 'good' : 'bad') : c.items[k].right && !ok ? 'good' : 'dim'); });
   $('lanes').className = 'hide';
   if (c.worked) { setCard('<b>' + it.a + ' × ' + it.b + ' = ' + P0 + '</b><small>Your turn!</small>', 'good'); effect(st, true, j); fbUntil = P.t + 1.2; return; }
   if (!c.re) { askedFirst++; stageN[st]++; }
@@ -285,9 +290,9 @@ function judge(j, how) {
   window.__lvl = { level: LVL.n, lv: LV.id, right, firstTry, askedFirst, misses };
 }
 /* what the world does */
-function effect(st, ok, j) { const c = cur, sp = OFFS[st];
+function effect(st, ok, j) { const c = cur, sp = c.sp;
   if (st === 0) { if (ok) { snd('gate', 0.8); F.sparks(pt(c.e.s, sp[j], 3), 40); } else { snd('fog', 0.9); $('fog').style.opacity = 0.92; setTimeout(() => { $('fog').style.opacity = 0; }, 650); if (!calm()) shake = 0.5; }
-    (c.clouds || []).forEach((m, k) => { if (m && (k !== j || !ok)) { m.visible = true; m.userData.grow = 1; } }); }
+    (c.clouds || []).forEach((m, k) => { if (m && k < 3 && (k !== j || !ok)) { m.visible = true; m.userData.grow = 1; } }); }
   if (st === 2) { if (ok) { P.lift = 3.2; P.surge = Math.max(P.surge, 2.2); snd('rise', 0.9); EG.forEach((g) => { g.to -= 28; }); toast(passed() ? 'You passed an eagle!' : 'Up and away!'); }
     else { P.sink = 2.2; EG.forEach((g) => { g.to += 14; }); toast('An eagle went by. Use the right wind next time.'); } }
 }
@@ -321,8 +326,9 @@ function frame(now) {
   if (st === 3 && partShown !== 3) { partShown = 3; finishRace(); }
   /* THINKING TIME: near a choice he has not picked, time slows, then stops. He can still steer. Nothing is chosen for him. */
   let ts = 1, dist = 1e9;
-  if (cur && !cur.done) { dist = choiceS(cur) - P.s; const open = cur.pick < 0 && !(cur.st === 1 && cur.dropped);
-    if (open) { ts = clamp((dist - 9) / 30, 0, 1); if (ts < 0.9) { cur.held += dt; if (!cur.hold) { cur.hold = 1; setCard(card.innerHTML.replace(/<small>.*?<\/small>/, '<small>' + (touch ? 'Take your time. Tap a number.' : 'Take your time. Press 1, 2 or 3, or steer.') + '</small>'), card.className); } } } }
+  if (cur && !cur.done) { dist = choiceS(cur) - P.s; const tgt = cur.auto == null ? null : cur.st === 1 && cur.boats && cur.boats[cur.pick] ? cur.boats[cur.pick].off : cur.auto, lining = tgt != null && Math.abs(P.off - tgt) > 1.8;
+    const open = (cur.pick < 0 || lining) && !(cur.st === 1 && cur.dropped);
+    if (open) { ts = clamp((dist - 9) / 30, 0, 1); if (ts < 0.9 && cur.pick < 0) { cur.held += dt; if (!cur.hold) { cur.hold = 1; setCard(card.innerHTML.replace(/<small>.*?<\/small>/, '<small>' + (touch ? 'Take your time. Tap a number.' : 'Take your time. Press 1, 2 or 3, or steer.') + '</small>'), card.className); } } } }
   P.ts = lerp(P.ts, ts, ease(6, dt)); const wdt = dt * P.ts;
   /* speed */
   const cruise = (slow ? 12 : 20) * (P.surge > 0 ? 1.7 : 1) * (P.sink > 0 ? 0.65 : 1); P.v = lerp(P.v, P.landed ? 0 : cruise, ease(2, dt)); if (P.s > LAND_S) P.v = lerp(P.v, Math.max(0, (LEN + 60 - P.s) * 0.35), ease(2, dt));
@@ -334,9 +340,9 @@ function frame(now) {
   if (u !== 0 && cur && !cur.done && cur.how !== 'watch') cur.auto = null;   /* his own steering wins over a tile's course */
   if (u === 0 && cur && cur.auto != null && !P.landed) { const tgt = cur.st === 1 && cur.boats ? cur.boats[cur.pick] ? cur.boats[cur.pick].off : cur.auto : cur.auto; u = clamp((tgt - P.off) * 0.22 - P.vo * 0.32, -1, 1); }
   if (P.s > SUMMIT + 40) u = clamp(-P.off * 0.15 - P.vo * 0.3, -1, 1);
-  const wide = st === 1 ? 16 : 14; P.bank = lerp(P.bank, u * 0.62, ease(5, dt)); P.vo += (P.bank * 30 - P.vo * 1.6) * dt; P.off = clamp(P.off + P.vo * dt, -wide, wide); if (Math.abs(P.off) >= wide) P.vo *= 0.5;
+  const wide = st === 1 ? 16 : 15; P.bank = lerp(P.bank, u * 0.62, ease(5, dt)); P.vo += (P.bank * 30 - P.vo * 1.6) * dt; P.off = clamp(P.off + P.vo * dt, -wide, wide); if (Math.abs(P.off) >= wide) P.vo *= 0.5;
   /* steering into a canyon or wind column picks it (if he steered for this question): never by standing still */
-  if (cur && !cur.done && cur.pick < 0 && cur.st !== 1 && cur.steered && dist < 16) { const sp = OFFS[cur.st], j = sp.findIndex((o) => Math.abs(o - P.off) < 3.2); if (j >= 0) pick(j, 'steer'); }
+  if (cur && !cur.done && cur.pick < 0 && cur.st !== 1 && cur.steered && dist < 16) { const sp = cur.sp, j = sp.findIndex((o) => Math.abs(o - P.off) < 3.2); if (j >= 0) pick(j, 'steer'); }
   /* altitude: the stage's flying height, his climb or dive, the wind; never below the land (a near miss is safe) */
   P.climb = clamp(P.climb + cl * dt * 5, -4, 9); if (!cl) P.climb = lerp(P.climb, 0, ease(0.25, dt));
   const base = [1.5, -1.8, 2.5, 0][Math.min(st, 3)], fl = Math.max(LK.floor(P.s, P.off), LK.floor(P.s + 10, P.off), LK.floor(P.s + 22, P.off) - 1);
@@ -350,20 +356,21 @@ function frame(now) {
   if (cur && cur.boats) cur.boats.forEach((b, j) => { b.s += 4.5 * wdt; b.bob += wdt; const p = pt(b.s, b.off, -7.5); if (b.m) { b.m.position.set(p.x, p.y + b.m.userData.y0 - 0.35 + Math.sin(b.bob * 1.6) * 0.12, p.z); b.m.rotation.y = Math.PI - headAt(b.s); b.m.rotation.z = Math.sin(b.bob) * 0.04; }
     const L = cur.labels[j]; if (L) L.at.copy(p).setY(p.y + 6.5); if (!cur.done && cur.pick === j && !cur.dropped && cur.how !== 'key-drop') { const lead = 10 + (b.s - P.s) * 0; const ds = b.s - P.s; if (ds < lead + 1.5 && ds > lead - 6 && Math.abs(P.off - b.off) < 2.2) drop('auto'); } });
   crates.forEach((c) => { if (c.done) return; c.t += wdt; c.vs = lerp(c.vs, 4.5, ease(1.2, wdt)); c.vy = Math.max(-5.5, c.vy - 14 * wdt); c.s += c.vs * wdt;
-    if (cur && cur.boats) { let nb = null, bd = 99; cur.boats.forEach((b) => { const d = Math.abs(b.off - c.off); if (d < bd) { bd = d; nb = b; } }); if (nb && bd < 4.5) c.off = lerp(c.off, nb.off, ease(2, wdt)); }
+    if (cur && cur.boats) { let nb = null, bd = 99; cur.boats.forEach((b) => { const d = Math.abs(b.off - c.off); if (d < bd) { bd = d; nb = b; } }); if (nb && bd < 5) { c.off = lerp(c.off, nb.off, ease(2.5, wdt)); if (Math.abs(nb.s - c.s) < 12) c.s = lerp(c.s, nb.s, ease(1.5, wdt)); } }
     c.y += c.vy * wdt; const p = pt(c.s, c.off, c.y); c.m.position.copy(p); c.m.rotation.y = Math.PI - headAt(c.s); c.m.rotation.z = Math.sin(c.t * 3) * 0.08;
-    if (c.y <= -7.5 + 1.8) { c.done = 1; const bs = cur && cur.boats || []; const j = bs.findIndex((b) => Math.abs(b.off - c.off) < 3.6 && Math.abs(b.s - c.s) < 6);
+    if (c.y <= -7.5 + 1.8) { c.done = 1; const bs = cur && cur.boats || []; const j = bs.findIndex((b) => Math.abs(b.off - c.off) < 3.8 && Math.abs(b.s - c.s) < 7.5);
       if (j >= 0 && cur && !cur.done) { const b = bs[j]; if (c.chute) c.chute.forEach((o) => { o.visible = false; }); c.board = b; c.ds = c.s - b.s; c.doff = 0; snd('horn', 0.7); F.sparks(pt(b.s, b.off, -5), 26); judge(j, cur.how === 'tile' || cur.how === 'key' ? cur.how : 'drop'); }
-      else { F.splash(pt(c.s, c.off, -7.5), 30); snd('water', 0.8); c.m.visible = false; if (cur && !cur.done) { cur.dropped = 0; cur.pick = -1; cur.auto = null; toast('Splash! Drop it on a boat.'); log.push({ splash: 1 }); } } } });
+      else { F.splash(pt(c.s, c.off, -7.5), 30); snd('water', 0.8); c.m.visible = false; if (cur && !cur.done) { cur.dropped = 0; cur.pick = -1; cur.auto = null; cur.boats.forEach((b) => { b.s = Math.max(b.s, P.s + 50); }); toast('Splash! The boats come round. Drop again.'); log.push({ splash: 1 }); } } } });
   crates.forEach((c) => { if (c.board) { const p = pt(c.board.s + c.ds, c.board.off, -7.5 + 2.1); c.m.position.copy(p); } });
   /* part 1 clouds close the canyons; part 3 wind columns rise */
   if (cur && cur.clouds) cur.clouds.forEach((m) => { if (m && m.userData.grow) { const k = m.userData.k, s0 = m.scale.x; m.scale.setScalar(lerp(s0, k, ease(5, dt))); } });
-  if (cur && cur.st === 2 && !cur.done && Q.q > 0) OFFS[2].forEach((o, j) => { if (rnd() < 0.5) F.spray(pt(cur.e.s + (rnd() - 0.5) * 3, o + (rnd() - 0.5) * 2, LK.floor(cur.e.s, o) + 1), 0, 1, 0xdff3ff); });
+  if (cur && cur.cols) cur.cols.forEach((col, j) => { if (!col) return; const up = cur.done && j === cur.lastJ ? (cur.ok ? 3 : -1.5) : 1;
+    col.puffs.forEach((u) => { u.h = (u.h + wdt * 0.12 * up + 1) % 1; u.a += wdt * 1.6; const r = 1.2 + u.h * 1.6, y = col.g0 + 1 + u.h * 22; u.m.position.copy(pt(cur.e.s + Math.sin(u.a) * r, col.o + Math.cos(u.a) * r, y)); u.m.rotation.y = u.a; const k = u.m.userData.k * (0.6 + Math.sin(u.h * Math.PI) * 0.7); u.m.scale.setScalar(k); }); });
   /* the result of a canyon / wind choice: where he is when he gets there */
-  if (cur && !cur.done && cur.st !== 1 && cur.pick >= 0 && dist <= 0) { const sp = OFFS[cur.st]; let j = 0, bd = 1e9; sp.forEach((o, k) => { if (Math.abs(o - P.off) < bd) { bd = Math.abs(o - P.off); j = k; } }); judge(j, cur.how); }
-  if (cur && cur.st === 1 && !cur.done && cur.boats && cur.boats.every((b) => b.s < P.s - 25) && !crates.some((c) => !c.done)) { cur.pick = -1; cur.auto = null; cur.dropped = 0; cur.boats.forEach((b) => { b.s = P.s + 60; }); toast('The boats came round again. Drop the crates.'); }
+  if (cur && !cur.done && cur.st !== 1 && cur.pick >= 0 && dist <= 0) { const sp = cur.sp; let j = 0, bd = 1e9; sp.forEach((o, k) => { if (Math.abs(o - P.off) < bd) { bd = Math.abs(o - P.off); j = k; } }); judge(j, cur.how); }
+  if (cur && cur.st === 1 && !cur.done && cur.boats && cur.boats.every((b) => b.s < P.s + 6) && !cur.dropped && !crates.some((c) => !c.done)) { cur.pick = -1; cur.auto = null; cur.dropped = 0; cur.boats.forEach((b) => { b.s = P.s + 55; }); toast('The boats come round again.'); }
   /* the eagles */
-  if (st >= 2 || P.s > 3300) { EG.forEach((g, i) => { g.d = lerp(g.d, g.to, ease(1.4, wdt)); g.ph += dt * 7; const s = P.s + g.d; if (!g.m && M.eagle) { g.m = M.eagle.clone(); const b = new THREE.Box3().setFromObject(M.eagle); g.m.scale.setScalar(4 / (b.getSize(new THREE.Vector3()).x || 1)); scene.add(g.m); g.m.traverse((o) => { if (o.name === 'wingL') g.wl = o; if (o.name === 'wingR') g.wr = o; }); }
+  if (st >= 2 || P.s > 3300) { EG.forEach((g, i) => { g.d = lerp(g.d, g.to, ease(1.4, wdt)); g.ph += dt * 7; const s = P.s + g.d; if (!g.m && M.eagle) { g.m = M.eagle.clone(); const b = new THREE.Box3().setFromObject(M.eagle); g.m.scale.setScalar(6.5 / (b.getSize(new THREE.Vector3()).x || 1)); scene.add(g.m); g.m.traverse((o) => { if (o.name === 'wingL') g.wl = o; if (o.name === 'wingR') g.wr = o; }); }
       if (g.m) { const off = g.off + Math.sin(P.t * 0.5 + i) * 2, p = pt(s, off, Math.max(LK.floor(s, off) + 3, P.y + g.y - 2 + Math.sin(P.t + i) * 0.8)); g.m.position.copy(p); g.m.rotation.y = Math.PI - headAt(s); g.m.visible = P.s < SUMMIT + 30 || g.d > 0;
         if (g.wl) g.wl.rotation.z = Math.sin(g.ph) * 0.5; if (g.wr) g.wr.rotation.z = -Math.sin(g.ph) * 0.5; } });
     placeNow = 1 + EG.filter((g) => g.d > 0).length; $('place').textContent = 'Place: ' + placeNow + ' of 4'; }
@@ -384,13 +391,13 @@ function render(dt, wdt) {
   if (M.plane) { M.plane.position.copy(p); const yaw = Math.atan2(P.vo, Math.max(4, P.v)); M.plane.rotation.set(-clamp(Math.atan2(P.vy, Math.max(6, P.v)), -0.5, 0.5), Math.PI - h - yaw, -P.bank * 0.9 + (calm() ? 0 : Math.sin(P.t * 1.7) * 0.02));
     if (P.landed) M.plane.rotation.x = 0; if (M.prop) M.prop.rotation.z += dt * (P.landed ? 8 : 40); }
   /* the chase camera: behind and above, it swings with the turn, widens with speed, steps back on a phone */
-  const port = innerHeight > innerWidth, back = port ? 13 : 9.5, upH = port ? 4.6 : 3.2;
+  const port = innerHeight > innerWidth, back = port ? 12.5 : 9, upH = port ? 3.6 : 2.3;
   fwd.set(Math.sin(h), 0, -Math.cos(h)); const side = new THREE.Vector3(Math.cos(h), 0, Math.sin(h));
   const want = tmp.copy(p).addScaledVector(fwd, -back).addScaledVector(side, -P.vo * 0.12).add(new THREE.Vector3(0, upH + Math.max(0, -P.vy) * 0.05, 0));
   if (P.landed || P.s > LEN - 20) want.copy(p).addScaledVector(side, 10).addScaledVector(fwd, 6).add(new THREE.Vector3(0, 3, 0));
   if (!camInit) { camPos.copy(want); camInit = true; } camPos.lerp(want, ease(P.landed ? 1.2 : 4.5, dt)); camera.position.copy(camPos);
   if (shake > 0) { shake -= dt; camera.position.x += (rnd() - 0.5) * shake; camera.position.y += (rnd() - 0.5) * shake * 0.6; }
-  camLook.copy(p).addScaledVector(fwd, P.landed ? 0 : 14).add(new THREE.Vector3(0, 0.8, 0)); camera.lookAt(camLook); if (!calm()) camera.rotateZ(-P.bank * 0.18);
+  camLook.copy(p).addScaledVector(fwd, P.landed ? 0 : 34).add(new THREE.Vector3(0, P.landed ? 0.8 : 2.2, 0)); camera.lookAt(camLook); if (!calm()) camera.rotateZ(-P.bank * 0.18);
   const fov = (port ? 74 : 60) + (P.surge > 0 ? 9 : 0) + Math.min(6, P.v / 6); camera.fov = lerp(camera.fov, fov, ease(3, dt)); camera.updateProjectionMatrix();
   sun.position.copy(p).add(new THREE.Vector3(-60, 120, 40)); sun.target.position.copy(p);
   LB.update(); renderer.render(scene, camera);
@@ -452,6 +459,7 @@ $('start').style.display = 'flex'; levelPath($('stPath')); $('stT').textContent 
 $('stK').textContent = (touch ? 'Tap the number with the answer. ' : 'Press 1, 2 or 3 for the answer, or steer with the arrows. ') + 'Boost: ' + (touch ? 'the Boost button.' : 'B.') + ' Pause: ' + (touch ? '⏸.' : 'P.');
 const go = () => { if (started) return; $('start').style.display = 'none'; started = true; last = performance.now(); audio.start(); canvas.focus(); window.__started = performance.now(); };
 $('stGo').onclick = go; addEventListener('keydown', (e) => { if ($('start').style.display === 'flex' && ['Enter', 'NumpadEnter', 'Space'].includes(e.code)) { e.preventDefault(); e.stopPropagation(); go(); } }, true);
+const PART = clamp(+Qs.get('part') || 1, 1, 3); if (PART > 1) { P.s = STAGES[PART - 1].s0 + 20; ei = ENC.findIndex((e) => e.st === PART - 1) - 1; }   /* ?part=2|3: a test (or a reviewer) starts at a later part */
 ready.then(() => { hud(); if (Qs.get('start') === '0') go(); });
 window.__sky = { ENC, STAGES, LEN, SUMMIT, log, P, EG, lk: LK, q: Q, meter, state: () => ({ s: +P.s.toFixed(1), st: stageAt(P.s), ts: +P.ts.toFixed(2), v: +P.v.toFixed(1), y: +P.y.toFixed(2), off: +P.off.toFixed(2), place: placeNow, boosts: P.boosts, ei, done: P.done, fps: meter.fps, q: Q.q, cur: cur ? { i: ei, st: cur.st, pick: cur.pick, done: cur.done, worked: cur.worked, dist: +(choiceS(cur) - P.s).toFixed(1) } : null }) };
 requestAnimationFrame(frame);
