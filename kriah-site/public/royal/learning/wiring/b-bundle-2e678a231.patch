@@ -1,0 +1,22 @@
+diff --git a/kriah-site/public/royal/tests/bundle.js b/kriah-site/public/royal/tests/bundle.js
+index e280d3f0a..4f271292f 100644
+--- a/kriah-site/public/royal/tests/bundle.js
++++ b/kriah-site/public/royal/tests/bundle.js
+@@ -25,7 +25,7 @@ const snap = `/* Royal Journey private preview: a snapshot of the 1.0 engine's a
+ w.KriahCourse = {SEQ:${JSON.stringify(C.SEQ.map(x => ({i:x.i, id:x.id, t:x.t, u:x.u, teaches:x.teaches})))}, LANDS:${JSON.stringify(C.LANDS.map(l => ({id:l.id, name:l.name, pic:l.pic})))}, NEK:${JSON.stringify(C.NEK)}, NAME:${JSON.stringify(C.NAME)}, TWINS:${JSON.stringify(C.TWINS)}, sid:x => 'L:' + x,
+   lesson:i => { if(!L[i]) throw new Error('lesson ' + i + ' is not in this preview'); return JSON.parse(JSON.stringify(L[i])); },
+   skillsOf:(s, k, a) => new Set(K[s + '|' + k + '|' + (a || '')] || K[s + '|read|' + (a || '')] || K[s + '|name|'] || []), teachOf:id => id in T ? T[id] : -1, skillName:id => N[id] || id};
+-w.KKRooms = ${JSON.stringify(ROOMS)}; w.KriahPegs = ${JSON.stringify(pegs)}; w.KKJourney = {GATES:${JSON.stringify(J.GATES.map(g => ({word:g.word, seal:g.seal, say:g.say, mean:g.mean})))}}; })(window);
++w.KKRooms = ${JSON.stringify(ROOMS)}; w.KriahPegs = ${JSON.stringify(pegs)}; w.KKJourney = {GATES:${JSON.stringify(J.GATES.map(g => ({word:g.word, seal:g.seal, say:g.say, mean:g.mean})))}}; w.KriahSystem = {placeSections:(S => () => JSON.parse(S))(${JSON.stringify(JSON.stringify(require(path.join(PUB, 'system.js')).placeSections()))})}; })(window);
+ `;
+ let html = fs.readFileSync(path.join(ROYAL, 'index.html'), 'utf8')
+   .replace(/<script src="\.\.\/course-items\.js"><\/script>\n/, '').replace(/<script src="\.\.\/(pegs|journey)\.js"><\/script>(<!--[^>]*-->)?\n/g, '').replace('src="../course.js"', 'src="engine/snapshot.js"')
+@@ -43,7 +43,7 @@ fs.writeFileSync(path.join(OUT, 'engine', 'snapshot.js'), snap);
+ // pictures: every name the files mention, plus each land's closed/open gate and first scene
+ const text = own.map(f => fs.readFileSync(path.join(ROYAL, f), 'utf8')).join('\n');
+ const names2 = new Set((text.match(/\b(kk|game)-[a-z0-9-]+/g) || []).filter(x => !/-$/.test(x)));
+-PICL.forEach(i => { const L = lessons[i], land = C.LANDS[L.u]; [land.pic + '-closed', land.pic + '-open', land.pic.replace(/^kk-/, 'kk-land-') + '-1', ...['wait-1', 'wait-2', 'light-off', 'light-on'].map(n => 'kk-room-' + land.id + '-' + n)].forEach(n => names2.add(n));
++PICL.forEach(i => { const L = lessons[i], land = C.LANDS[L.u]; [land.pic + '-closed', land.pic + '-open', land.pic.replace(/^kk-/, 'kk-land-') + '-1', land.pic.replace(/^kk-/, 'kk-land-') + '-2', ...['wait-1', 'wait-2', 'light-off', 'light-on'].map(n => 'kk-room-' + land.id + '-' + n)].forEach(n => names2.add(n));
+   (L.meet || []).forEach(m => { const pg = m.kind === 'nek' ? P.neks[m.t] : P.letters[m.glyph]; if(pg && pg.pic) names2.add(pg.pic); }); });
+ ['kk-gen-forward', 'kk-gen-cheer'].forEach(n => names2.add(n)); const names = names2;
+ let n = 0, bytes = 0; const missing = []; for(const x of names){ const f = path.join(PICS, x + '.webp'); if(fs.existsSync(f)){ fs.copyFileSync(f, path.join(OUT, 'art', x + '.webp')); n++; bytes += fs.statSync(f).size; } else missing.push(x); }

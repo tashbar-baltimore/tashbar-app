@@ -133,5 +133,14 @@ let URL;
     ok(!(s2.t === 'read' && s2.k === at.k), `${W}: a Right pressed just before closing is not asked again (before ${at.t} ${at.k}, events +${n1 - n0}; after reopen ${s2.t} ${s2.k})`);
     await ctx.close(); }
 
+  // 5. every lesson's lamp sign (lane B, 2026-12-24: the look-alike line once took vowel lessons' pair names, "kometz pasach", as two letters):
+  //    shown in Hebrew only, and every skill it records is a real skill of the course
+  { const {ctx, p} = await open(b, false); await hook(p); await begin(p, false, 'Lamps', 'novice4');
+    const bad = await p.evaluate(() => { const C = window.KriahCourse, out = []; for(let i = 0; i < C.SEQ.length; i++){ window.RoyalJourney.startAt(i);
+      const g = (window.RoyalJourney.reader().ch.steps.find(s => s.t === 'gate') || {}).it; if(!g) continue;
+      const fake = (g.skills || []).filter(id => C.teachOf(id) < 0 && !/^TW:/.test(id));
+      if(/[A-Za-z]/.test(g.show) || fake.length) out.push(i + ':' + g.show + (fake.length ? ' [' + fake.join(',') + ']' : '')); } return out; });
+    ok(!bad.length, `every lamp sign (103 lessons) is Hebrew only and records only real skills${bad.length ? ' (failed: ' + bad.join(' | ') + ')' : ''}`); await ctx.close(); }
+
   await b.close(); srv.close();
   console.log(gaps || errs ? `${gaps} GAP, ${errs} page errors` : 'all ok'); process.exit(gaps || errs ? 1 : 0); })().catch(e => { console.error(e); process.exit(2); });

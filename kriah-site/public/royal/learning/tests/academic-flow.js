@@ -65,7 +65,7 @@ async function run(b, profile, phone){ const W = phone ? 390 : 1366, T = s => `$
   ok(!loops, Td(`the chapter ends (${seen.length} steps), never loops`));
   const ev = (await p.evaluate(() => window.RoyalJourney.reader().events)).slice(ev0), ch = await p.evaluate(() => window.RoyalJourney.reader().ch);
   for(const [show, n] of Object.entries(misses)){   // the miss is on the sign he read; the repair teaches THAT sign; then a fresh read alone
-    const sk = await p.evaluate(x => [...window.KriahCourse.skillsOf(x, /[\u05B0-\u05BB\u05C7]/.test(x) ? 'read' : 'name')], show);
+    const sk = await p.evaluate(x => [...new Set(x.split(/\s+/).filter(Boolean).flatMap(y => [...window.KriahCourse.skillsOf(y, /[\u05B0-\u05BB\u05C7]/.test(y) ? 'read' : 'name')]))], show);   // sign by sign: a look-alike pair is two signs (the bundle's snapshot answers one sign at a time)
     const iMiss = ev.findIndex(e => e.mode === 'read' && !e.aidUsed && e.result === 'notyet' && sk.includes(e.skillId) && /^(read|again|row|gate):/.test(e.itemId));
     const iRep = ev.findIndex((e, j) => j > iMiss && e.itemId === 'repair:' + show);
     const fresh = ev.filter((e, j) => j > iRep && iRep >= 0 && e.mode === 'read' && !e.aidUsed && /^(again|gate):/.test(e.itemId) && sk.includes(e.skillId));   // a missed lamp is retried at the lamp
