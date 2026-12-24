@@ -348,7 +348,8 @@ function panel(it) {
   const op = it.op, p = $('#panel');
   p.classList.remove('yd-pmiss'); inp = { op, v: '', m: 0, h: 0, t: 0, o: 0, picks: [] };
   if (it.pick) { p.innerHTML = '<div class="yd-tapw">Which wagon has the order? Count its pieces.</div><div class="yd-tiles">' + it.pick.map((x, j) => '<button class="yd-tile yd-wpick" data-i="' + j + '">Wagon ' + (j + 1) + '</button>').join('') + '</div>';
-    p.querySelectorAll('.yd-wpick').forEach(b => b.onclick = () => { if (armed) send(String(it.pick[+b.dataset.i]), b); }); return; }   /* part 2 */
+    p.querySelectorAll('.yd-wpick').forEach(b => { b.disabled = true; b.onclick = () => { if (armed && W.settled()) send(String(it.pick[+b.dataset.i]), b); }; });
+    const t0 = performance.now(), wake = () => { if (cur !== it) return; if (W.settled() || performance.now() - t0 > 4000) p.querySelectorAll('.yd-wpick').forEach(b => { b.disabled = false; }); else later(wake, 120); }; later(wake, 120); return; }   /* REV-FLAG-BUILD fix review: the wagons roll in first; he answers only when the loads stand still to count */   /* part 2 */
   if (it.fix != null) { const g = dig(it.fix); inp.h = g[0]; inp.t = g[1]; inp.o = g[2]; }   /* part 3: the crew's wrong load is on his wagon */
   if (op === 'jump' || op === 'hop') { const g = dig(it.d[0]); inp.m = Math.floor(Number(it.d[0]) / 1000); inp.h = g[0]; inp.t = g[1]; inp.o = g[2]; inp.start = Number(it.d[0]); }
   if (op === 'part') { const g = dig(it.d[0]); g[it.d[1]] = 0; inp.h = g[0]; inp.t = g[1]; inp.o = g[2]; inp.start = inp.known = g[0] * 100 + g[1] * 10 + g[2]; }
@@ -831,7 +832,7 @@ function endCard(r, html, say, win) {
 $('#world').addEventListener('pointerdown', e => {
   if (W && W.findAt(e.clientX, e.clientY)) { const tools = ['hammer', 'saw', 'chisel', 'mallet', 'rope']; P.finds = (P.finds || 0) + 1; SFX.jingle('game-sfx-crystal'); tradeSay('You found the lost ' + tools[(P.finds - 1) % tools.length] + '!'); save(); return; }
   if (!armed || !cur) return; const i = W.wagonAt(e.clientX, e.clientY); if (i < 0) return;
-  if (cur.pick) send(String(cur.pick[i]), null);
+  if (cur.pick) { if (W.settled()) send(String(cur.pick[i]), null); }
   else if (cur.op === 'has') send(String(cur.d[2 + i]), null);
   else if (cur.op === 'cmp') cmpTap(i);
   else if (cur.op === 'order') orderTap(i);
@@ -841,7 +842,7 @@ addEventListener('keydown', e => {
   if (/^[0-9]$/.test(e.key) && $('.yd-pad')) { key(e.key); e.preventDefault(); }
   else if (e.key === 'Backspace' && $('.yd-pad')) { key('⌫'); e.preventDefault(); }
   else if (/^[1-4]$/.test(e.key) && (cur.pick || cur.op === 'has' || cur.op === 'order' || cur.op === 'cmp') && +e.key <= W.count()) { const i = +e.key - 1;
-    if (cur.pick) send(String(cur.pick[i]), null); else if (cur.op === 'has') send(String(cur.d[2 + i]), null); else if (cur.op === 'order') orderTap(i); else cmpTap(i); }
+    if (cur.pick) { if (W.settled()) send(String(cur.pick[i]), null); } else if (cur.op === 'has') send(String(cur.d[2 + i]), null); else if (cur.op === 'order') orderTap(i); else cmpTap(i); }
   else if (e.key === 'Enter') { const s = $('#send'); if (s && !s.disabled) sendNow(); }
   else if ($('.yd-peg') && /^(ArrowLeft|ArrowRight|ArrowUp|ArrowDown|\+|-|=)$/.test(e.key)) {   /* keyboard and number pad (Meir 00:44): left and right pick the pieces, up and + put one on, down and - take one off */
     const pegs = [...document.querySelectorAll('.yd-peg')]; if (!pegs.length) return; let at = pegs.findIndex(g => g.classList.contains('yd-kon')); if (at < 0) at = pegs.length - 1;

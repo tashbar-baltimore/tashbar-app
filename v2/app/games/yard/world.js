@@ -637,6 +637,7 @@ export async function createYard(canvas) {
     screenOf(i) { const w = wagons[i]; if (!w) return null; w.g.getWorldPosition(proj); proj.y += 1.6; proj.project(camera); const r = canvas.getBoundingClientRect(); return { x: r.left + (proj.x + 1) / 2 * r.width, y: r.top + (1 - proj.y) / 2 * r.height }; },
     wagonAt(cx, cy) { let best = -1, bd = 1e9; wagons.forEach((w, i) => { const s = this.screenOf(i); const d = Math.abs(s.x - cx) + (cy == null ? 0 : Math.abs(s.y - cy)); if (d < bd) { bd = d; best = i; } }); return best; },
     count() { return wagons.length; },
+    settled() { return cam.pos.distanceTo(cam.tp) < 0.35 && wagons.every(w => Math.abs(w.tx - w.x) < 0.08 && (w.tz == null || Math.abs(w.tz - w.z) < 0.08)); },   /* the wagons have rolled in and stopped (part 2: he counts only still loads) */
     busy() { return !!lift; },
     stats() { return { pr, stones: laid.length, wagons: wagons.map(w => w.n) }; },
     /* RULES 15: what his miss shows (the test reads it): ghosts where pieces are missing, extras that fell off */
