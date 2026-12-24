@@ -1,12 +1,13 @@
 /* Kriyah Kingdom 2.0, The Royal Journey: ROYAL FLIGHT (Lane C; docs/kriah/KRIYAH-2-ROYAL-JOURNEY.md sections 4 and 7; docs/kriah/ROYAL-BOARD.md).
-   He flies toward the Letter Fortress. Round shields come out of the sky, each with a live Hebrew letter. The goal stays at the top:
-   "Fly through Beis". He steers his gold ring onto the shield and flies through it. Right: gold sparks, a faster glide, the next sign.
+   He flies toward his chapter's land. Big open scrolls (Dot's kk-scroll-open, the same scroll A reads on) unroll in the air, each
+   with one large live Hebrew letter. The goal stays at the top:
+   "Fly through Beis". He steers his gold ring onto the scroll and flies through it (a tap sends the ring flying there). Right: gold sparks, a faster glide, the next sign.
    Not yet: the flight stops, a calm card shows the letter he chose beside the one he was asked for (memory pictures, what is different),
    then a fresh sign with the same letter in a new place. The last sign opens the fortress gate: he flies in.
    RECOGNITION ONLY: every attempt is mode 'recognize', verifiedBy 'none'. It never counts as reading aloud (board: shared contract).
    The module never saves: it sends each attempt to opts.onAttempt; A saves and resumes (opts.startAt).
    Read-only use of the 1.0 engine: KriahCourse (course.js), KriahPegs (pegs.js), KriahSound (kksound.js). Nothing here edits them.
-   Pictures: Dot's library art only (kk-land-fortress-1/-2, kk-fortress-closed/-open, kk-icon-shield, the abp- memory pictures).
+   Pictures: Dot's library art only (each land's kk-land-<id>-1/-2 and gate, kk-scroll-open, the abp- memory pictures). Nothing is written on the land.
    The Hebrew is live text. Only sparks are drawn in code.
 
    API
@@ -71,6 +72,8 @@ function itemsFor(i, n, seed){
 const choicesOf = it => (Array.isArray(it.choices) && it.choices.length ? it.choices.slice() : String(it.show || '').split(/\s+/)).filter(t => HEB.test(t));
 /* places for the shields: a 3 x 2 grid; the right one never stands where it stood last time */
 const SPOTS = [[-1, -.45], [0, -.45], [1, -.45], [-1, .5], [0, .5], [1, .5]];
+const SPOTS_COL = [[0, -1], [0, 0], [0, 1]];   // a phone held upright: the scrolls stand one above the other, each nearly the screen's width
+const SCROLL = 'kk-scroll-open', AS = 1100 / 700;   // A's learning scroll (royal.css .rj-scroll): its writing area is inset 16% 22% 18%
 /* each land's own scene (kk-land-<id>-1/-2, Dot's library art) and the blank medallions painted on it: centre x, centre y, radius,
    in the joined picture's pixels (half 2 scaled to half 1's height). Found by colour and shape in the pictures and checked by eye. */
 const LANDART = {
@@ -91,15 +94,16 @@ function landFor(lesson, given){ const K = C(), L = (K && K.LANDS) || [];
   if (!l && K && K.SEQ) { const q = K.SEQ[lesson || 0]; l = q && L[q.u]; }
   return l && LANDART[l.id] ? {id: l.id, name: l.name || FORT.name, pic: l.pic || FORT.pic} : FORT; }
 /* the pictures a chapter's flight needs (A preloads them with the chapter) */
-const artFor = (lesson, given) => { const l = landFor(lesson, given); return ['kk-land-' + l.id + '-1', 'kk-land-' + l.id + '-2', l.pic + '-closed', l.pic + '-open', 'kk-icon-shield']; };
+const artFor = (lesson, given) => { const l = landFor(lesson, given); return ['kk-land-' + l.id + '-1', 'kk-land-' + l.id + '-2', l.pic + '-closed', l.pic + '-open', SCROLL]; };
 const placeName = l => String(l.name || '').replace(/^The /, '');
 
-function layout(nc, avoid, R){
+function layout(nc, avoid, R, list){
+  const SP = list || SPOTS; nc = Math.min(nc, SP.length); const av = [].concat(avoid == null ? [] : avoid), bad = i => av.includes(i) && av.length < SP.length;
   for (let tries = 0; tries < 40; tries++) {
-    const idx = SPOTS.map((_, i) => i).sort(() => R() - .5).slice(0, nc);
-    const xs = idx.map(i => SPOTS[i][0]); if (nc > 1 && new Set(xs).size < nc && tries < 30) continue;   // apart side to side when it can
-    if (avoid != null && idx[0] === avoid) continue; return idx; }
-  return SPOTS.map((_, i) => i).slice(0, nc); }
+    const idx = SP.map((_, i) => i).sort(() => R() - .5).slice(0, nc);
+    const xs = idx.map(i => SP[i][0]); if (SP === SPOTS_COL) { if (bad(idx[0]) && tries < 30) continue; return idx; } if (nc > 1 && new Set(xs).size < nc && tries < 30) continue;   // apart side to side when it can
+    if (bad(idx[0])) continue; return idx; }
+  return SP.map((_, i) => i).slice(0, nc); }
 
 /* ---------- the flight ---------- */
 function play(host, opts){
@@ -136,6 +140,7 @@ function play(host, opts){
   /* a resumed flight keeps his place on the challenge ladder: the first-try signs in a row at the end of what he flew */
   (opts.history || []).filter(e => e && e.version === VERSION).forEach(e => { st.streak = e.result === 'right' && !e.aidUsed ? st.streak + 1 : 0; });
   const voice = {on: opts.voice !== false};
+  let els = [], press = null;   // the scrolls of one sign; a finger that went down on one
   host.classList.add('rf'); if (calm) host.classList.add('rf-calm');
   host.innerHTML =
     '<canvas class="rf-sky" aria-hidden="true"></canvas><div class="rf-gate" aria-hidden="true"><img alt="" class="rf-g0"><img alt="" class="rf-g1"></div>' +
@@ -147,7 +152,7 @@ function play(host, opts){
   const IMG = {}; const img = n => IMG[n] || (IMG[n] = Object.assign(new Image(), {src: art + n + '.webp'}));
   const LAND = landFor(opts.lesson, opts.land), PLACE = placeName(LAND), PLAQ = LANDART[LAND.id], LA_ = 'kk-land-' + LAND.id + '-1', LB_ = 'kk-land-' + LAND.id + '-2';
   $('.rf-dest').textContent = PLACE; host.dataset.land = LAND.id;
-  [LA_, LB_, 'kk-icon-shield'].forEach(img);
+  [LA_, LB_, SCROLL].forEach(img);
   /* a picture that fails (offline copy without it) never stops the flight: after a short wait it flies over a plain sky */
   const artDead = () => [LA_, LB_].some(n => IMG[n].dead) || performance.now() - T_ART > 2500; const T_ART = performance.now();
   [LA_, LB_].forEach(n => { IMG[n].onerror = () => { IMG[n].dead = true; }; });
@@ -157,20 +162,28 @@ function play(host, opts){
   const size = () => { const r = host.getBoundingClientRect(); W = r.width; H = r.height; DPR = Math.min(1.5, root.devicePixelRatio || 1); cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0); phone = W < 600; geom(); };
   /* where the signs may stand: between the goal and the help line, whatever the window (short, wide, phone turned sideways) */
   const F0 = () => phone ? .75 : .7;
-  const helpText = () => phone ? 'Tap the sign, or slide your finger to move the gold ring.' : 'Move the gold ring onto the sign: arrows or W A S D. Space flies through. Or tap the sign.';
-  const G = {cy: 0, sx: 1, sy: 1, base: 168, shear: 0, floor: 96};
+  const helpText = () => phone ? 'Tap the scroll, or slide your finger to move the gold ring.' : 'Move the gold ring onto the scroll: arrows or W A S D. Space flies through. Or tap the scroll.';
+  /* sizes: base = a scroll's height when it is close; a scroll is AS times as wide as it is high */
+  const G = {cy: 0, sx: 1, sy: 1, base: 168, shear: 0, floor: 96, col: false};
+  const spotList = () => G.col ? SPOTS_COL : SPOTS;
   function geom(){ if (!W || !H) return; host.classList.toggle('rf-short', H < 430);
     const goal = host.querySelector('.rf-goal'), hp = host.querySelector('.rf-help'); if (!goal || !hp) return;
     if (hp.textContent && !hp.classList.contains('gone') && hp.textContent !== helpText()) hp.textContent = helpText();   // phone words on a phone, after a resize too
     const top = goal.offsetTop + goal.offsetHeight + 8, bottom = H - (hp.classList.contains('gone') || !hp.textContent ? 8 : H - hp.offsetTop + 8);
-    const band = Math.max(60, bottom - top), want = phone ? 118 : 168;
-    let sz = Math.min(want, band / 2.1), sx = Math.min(W * (phone ? .3 : .25), 330), shear = 0;
-    if (sz >= (phone ? 64 : 76)) sx = Math.min(sx, W / 2 - sz / 2 - 6);
+    const band = Math.max(60, bottom - top), want = phone ? 150 : 200;
+    const col = W < 600 && H > W * 1.25 && band > 300;
+    if (col !== G.col) { G.col = col; if (st.spots && els.length) { st.spots = layout(els.length, null, R, spotList()); const ri = els.findIndex(d => d.dataset.letter === (cur() || {}).answer); if (ri > 0) [st.spots[0], st.spots[ri]] = [st.spots[ri], st.spots[0]]; st.swap = null; } }
+    if (col) {   /* upright phone: three rows, each scroll nearly the screen's width */
+      const gap = 26, sz = Math.max(70, Math.min((band - 2 * gap) / 3, (W - 20) / AS, 210));
+      G.sy = sz + gap; G.cy = top + band / 2; G.sx = W * .3; G.base = sz; G.shear = 0; G.floor = sz * .6; ringSize(); return; }
+    let sz = Math.min(want, band / 2.1), sx = Math.min(W * (phone ? .3 : .27), 370), shear = 0;
+    if (sz >= (phone ? 64 : 76)) { sx = Math.min(sx, W / 2 - sz * AS / 2 - 6); sz = Math.min(sz, (sx - 14) / AS); }
     else {   // too short for two rows: the six places stand in one staggered row (each row half a place apart)
-      shear = .53; sx = Math.min(W * .3, 330, (W / 2 - 40) / 1.26); sz = Math.max(60, Math.min(want, band * .92, .5 * sx - 6)); sx = Math.min(sx, (W / 2 - sz / 2 - 4) / 1.26); }
+      shear = .53; sx = Math.min(W * .3, 330, (W / 2 - 40) / 1.26); sz = Math.max(48, Math.min(want, band * .92, (.5 * sx - 6) / AS * 1.6)); sx = Math.min(sx, (W / 2 - sz * AS / 2 - 4) / 1.26); }
     const sy = Math.max(1, Math.min((band - sz) / .95, H * (phone ? .17 : .2))), block = .95 * sy + sz;
     G.cy = top + Math.max(0, (band - block) / 2) + sz / 2 + .45 * sy; G.sx = sx; G.sy = sy; G.base = sz; G.shear = shear;
-    const F = F0(); G.floor = Math.max(60, Math.min(phone ? 84 : 96, sz, (shear ? .5 * sx * F : Math.min(F * sy * .95, F * sx)) - 4)); }
+    const F = F0(); G.floor = Math.max(48, Math.min(sz * .62, (shear ? .5 * sx * F / AS * 1.6 : Math.min(F * sy * .95, (F * sx - 8) / AS)) - 4)); ringSize(); }
+  function ringSize(){ const r = host.querySelector('.rf-ring'); if (r) { G.ring = Math.round(Math.max(64, Math.min(G.base * .78, 160))); r.style.width = r.style.height = G.ring + 'px'; } }
   size(); root.addEventListener('resize', size);
   const RO = root.ResizeObserver ? new ResizeObserver(() => size()) : null; if (RO) RO.observe(host);
   /* VOICE RULE (1.0 say.js, HoS 2026-12-17): a machine never says a letter's name or any Hebrew. Until the recorded voice
@@ -188,27 +201,28 @@ function play(host, opts){
   function placeSigns(){
     if (st.phase === 'fly' || st.phase === 'cross') els.forEach((d, k) => { const c = spotXY(k), base = G.base;
       let sc = c.sc, op = 1; if (st.phase === 'cross' && k === st.crossK) { const t = Math.min(1, st.crossT / (calm ? .35 : .6)); sc *= st.crossOk ? (calm ? 1 : 1 + t * 1.6) : 1; op = st.crossOk ? 1 - t : 1; }
-      const sz = Math.max(G.floor, base * sc); /* far away a shield is never smaller than its letter needs */ d.style.width = d.style.height = sz + 'px'; d.style.transform = 'translate(' + (c.x - sz / 2) + 'px,' + (c.y - sz / 2) + 'px) rotate(' + (c.tilt || 0).toFixed(2) + 'deg)'; d.style.opacity = op;
-      d.querySelector('b').style.fontSize = Math.min(sz * .6, Math.max(phone ? 30 : 36, sz * .5)) + 'px'; d.style.zIndex = String(10 + Math.round(sc * 10)); }); }
+      const sz = Math.max(G.floor, base * sc); /* far away a scroll is never smaller than its letter needs */
+      const un = calm ? 1 : Math.min(1, ((st.tm || 0) - (st.dealT || 0)) / .45), ue = 1 - Math.pow(1 - un, 3), w = sz * AS * (.22 + .78 * ue);   // it unrolls as it comes out
+      d.style.width = w + 'px'; d.style.height = sz + 'px'; d.style.transform = 'translate(' + (c.x - w / 2) + 'px,' + (c.y - sz / 2) + 'px) rotate(' + (c.tilt || 0).toFixed(2) + 'deg)'; d.style.opacity = op;
+      const b = d.querySelector('b'); b.style.fontSize = Math.max(30, sz * .56) + 'px'; b.style.opacity = un < 1 ? Math.max(0, (un - .5) * 2).toFixed(2) : ''; d.style.zIndex = String(10 + Math.round(sc * 10)); }); }
   /* the shields of one sign */
-  let els = [], press = null;
   function deal(){
     const it = cur(); if (!it) return finish();
     const ch = choicesOf(it);
     /* the challenge grows with him: 2 first-try signs in a row add one more sign to choose from (a taught look-alike first);
        4 in a row and the right sign changes places while he flies (he must follow the letter, not the place). A miss goes back to the start. */
     st.level = st.retry ? 0 : st.streak >= 4 ? 2 : st.streak >= 2 ? 1 : 0;
-    if (st.level >= 1 && ch.length < 3) { const tw = (K && K.TWINS || []).filter(t => t[0] === it.answer || t[1] === it.answer).map(t => t[0] === it.answer ? t[1] : t[0]);
+    if (st.level >= 1 && ch.length < 3 && !(G.col && ch.length >= SPOTS_COL.length)) { const tw = (K && K.TWINS || []).filter(t => t[0] === it.answer || t[1] === it.answer).map(t => t[0] === it.answer ? t[1] : t[0]);
       const pool = [...new Set(tw.concat(...items.map(choicesOf)))].filter(x => x !== it.answer && !ch.includes(x) && isL(x) && taught(x));
       if (pool.length) { ch.push(pool[0]); if (!st.saidThree) { st.saidThree = true; setTimeout(() => cheer('Now there are three signs!'), 50); } } }
-    const sp = layout(ch.length, st.retry ? st.lastSpot : st.lastSpot, R);
+    const sp = layout(ch.length, st.lastSpots || st.lastSpot, R, spotList());   // never where the right one started or ended last time
     const ri = ch.indexOf(it.answer); [sp[0], sp[ri]] = [sp[ri], sp[0]];   // sp[ri] is the right one's place: layout() keeps index 0 off the last place
-    st.spots = sp; st.lastSpot = sp[ri]; st.p = 0; st.commit = false; st.hold = 0; st.crossK = -1; st.pick = -1; st.qt = Date.now(); st.phase = 'fly';
+    st.spots = sp; st.lastSpot = sp[ri]; st.lastSpots = [sp[ri]]; st.dealT = st.tm || 0; st.p = 0; st.commit = false; st.hold = 0; st.crossK = -1; st.pick = -1; st.qt = Date.now(); st.phase = 'fly';
     st.swap = st.level >= 2 && !calm && ch.length > 1 ? {at: .3 + R() * .12, a: ri, b: (ri + 1 + Math.floor(R() * (ch.length - 1))) % ch.length, e: -1} : null;
     signs.innerHTML = ''; els = ch.map((x, k) => { const d = document.createElement('button'); d.type = 'button'; d.className = 'rf-sign'; d.dataset.k = k; d.dataset.letter = x;
-      d.setAttribute('aria-label', 'sign ' + (k + 1)); d.innerHTML = '<img alt="" src="' + art + 'kk-icon-shield.webp"><b lang="he" dir="rtl">' + x + '</b>';
+      d.setAttribute('aria-label', 'sign ' + (k + 1)); d.innerHTML = '<img alt="" src="' + art + SCROLL + '.webp"><b lang="he" dir="rtl">' + x + '</b>'; d.querySelector('img').onerror = function(){ d.classList.add('rf-plain'); this.remove(); };   // no scroll picture (a copy without it): a plain parchment card, never a bare letter
       /* mouse: a press flies there. touch/pen: only a tap counts (lifted without moving); a finger that moves steers the ring; a cancelled touch does nothing */
-      const fly = () => { st.taps++; const c = spotXY(k); st.tx = c.gx; st.ty = c.gy; st.commit = true; st.pick = k; };   // a tap chooses THIS shield (its own index), never the one the moving ring happens to be over
+      const fly = () => { st.taps++; const c = spotXY(k); st.tx = c.gx; st.ty = c.gy; st.commit = true; st.pick = k; };   // the ring flies there; it goes through when it arrives   // a tap chooses THIS shield (its own index), never the one the moving ring happens to be over
       d.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (st.phase !== 'fly' || paused()) return;
         if (e.pointerType !== 'touch' && e.pointerType !== 'pen') return fly();
         press = {k, id: e.pointerId, x: e.clientX, y: e.clientY, moved: false}; try { d.setPointerCapture(e.pointerId); } catch(_) {} });
@@ -226,13 +240,13 @@ function play(host, opts){
   const vp = () => ({x: W / 2, y: G.cy});
   const spread = () => ({x: G.sx, y: G.sy});
   /* a shield's place on the grid; during a swap two shields glide past each other */
-  function gridOf(k){ const a = SPOTS[st.spots[k]]; if (!st.swap || st.swap.e < 0 || st.swap.e >= 1 || (k !== st.swap.a && k !== st.swap.b)) return a;
-    const b = SPOTS[st.spots[k === st.swap.a ? st.swap.b : st.swap.a]], e = 1 - st.swap.e, q = e * e * (3 - 2 * e);   // st.spots is already swapped: glide from the old place
-    const lift = (k === st.swap.a ? -1 : 1) * .22 * Math.sin(Math.PI * st.swap.e);
-    return [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q + lift]; }
-  function spotXY(k){ const s = gridOf(k), e = Math.pow(st.p, 1.35), sc = .18 + .82 * e, v = vp(), sp = spread();
+  function gridOf(k){ const SP = spotList(), a = SP[st.spots[k]]; if (!st.swap || st.swap.e < 0 || st.swap.e >= 1 || (k !== st.swap.a && k !== st.swap.b)) return a;
+    const b = SP[st.spots[k === st.swap.a ? st.swap.b : st.swap.a]], e = 1 - st.swap.e, q = e * e * (3 - 2 * e);   // st.spots is already swapped: glide from the old place
+    const lift = (k === st.swap.a ? -1 : 1) * (G.col ? 0 : .22) * Math.sin(Math.PI * st.swap.e), side = G.col ? (k === st.swap.a ? -1 : 1) * .55 * Math.sin(Math.PI * st.swap.e) : 0;   // upright phone: they pass side by side
+    return [a[0] + (b[0] - a[0]) * q + side, a[1] + (b[1] - a[1]) * q + lift]; }
+  function spotXY(k){ const s = gridOf(k), e = Math.pow(st.p, 1.35), sc = .45 + .55 * e, v = vp(), sp = spread();
     const f = F0() + (1 - F0()) * e, w = calm ? 0 : e, t = st.tm || 0;   // natural motion: each sign rides the air more as it comes near (steady far away, where signs stand closest; none with reduced motion)
-    const dx = w * Math.sin(t * 1.3 + k * 2.1) * .035 * sp.x, dy = w * Math.cos(t * 1.1 + k * 1.7) * .05 * sp.y;
+    const dx = w * Math.sin(t * 1.3 + k * 2.1) * .035 * sp.x, dy = w * Math.cos(t * 1.1 + k * 1.7) * (G.col ? .015 : .05) * sp.y;
     return {gx: s[0], gy: s[1], x: v.x + (s[0] + G.shear * s[1]) * sp.x * f + dx * f, y: v.y + s[1] * sp.y * f + dy * f, sc, tilt: w * Math.sin(t * .9 + k) * 3}; }
   const persp = () => F0() + (1 - F0()) * Math.pow(st.phase === 'fly' || st.phase === 'cross' ? st.p : 1, 1.35);   // the ring sits in the same depth as the signs
   const ringXY = () => { const v = vp(), sp = spread(), f = persp(); return {x: v.x + (st.rx + G.shear * st.ry) * sp.x * f, y: v.y + st.ry * sp.y * f}; };
@@ -250,7 +264,7 @@ function play(host, opts){
     if (down && (e.key === ' ' || e.key === 'Enter') && st.phase === 'fly') { st.pick = -1; st.commit = true; st.taps++; e.preventDefault(); } };
   const kd = onKey(true), ku = onKey(false); root.addEventListener('keydown', kd); root.addEventListener('keyup', ku);
   let drag = false;
-  const toGrid = e => { const r = host.getBoundingClientRect(), v = vp(), sp = spread(), f = persp(); st.ty = Math.max(-.9, Math.min(.9, (e.clientY - r.top - v.y) / (sp.y * f))); st.tx = Math.max(-1.3, Math.min(1.3, (e.clientX - r.left - v.x) / (sp.x * f) - G.shear * st.ty)); };
+  const toGrid = e => { const r = host.getBoundingClientRect(), v = vp(), sp = spread(), f = persp(); st.ty = Math.max(-1.15, Math.min(1.15, (e.clientY - r.top - v.y) / (sp.y * f))); st.tx = Math.max(-1.3, Math.min(1.3, (e.clientX - r.left - v.x) / (sp.x * f) - G.shear * st.ty)); };
   cv.addEventListener('pointerdown', e => { if (st.phase !== 'fly' || paused()) return; drag = true; st.taps++; st.commit = false; st.pick = -1; toGrid(e); });
   cv.addEventListener('pointermove', e => { if (drag && st.phase === 'fly') toGrid(e); });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => cv.addEventListener(ev, () => { drag = false; }));
@@ -290,30 +304,17 @@ function play(host, opts){
       const pool = st.retry ? CHEER.fixed : st.streak === 5 ? CHEER.five : st.streak === 3 ? CHEER.three : twin ? CHEER.twin : (Date.now() - st.qt) < 3500 ? CHEER.fast : CHEER.plain;
       st.usedCheer = st.usedCheer || []; let ln = pool.filter(l => l !== st.cheered && !st.usedCheer.includes(l)); if (!ln.length) ln = pool.filter(l => l !== st.cheered); st.cheered = ln[Math.floor(R() * ln.length)] || pool[0]; st.usedCheer.push(st.cheered);
       const ce = $('.rf-cheer'); ce.textContent = st.cheered; ce.classList.remove('in'); void ce.offsetWidth; ce.classList.add('in');
-      const c = spotXY(k); burst(c.x, c.y, calm ? 14 : 60); SND('jewel'); mount(r.chose, c.x, c.y); }
+      const c = spotXY(k); burst(c.x, c.y, calm ? 14 : 60); SND('jewel'); if (!calm) st.boost = 1; }
     else { st.streak = 0; st.speed = 1; SND('tap'); } }
 
-  /* the destination: the four round plaques painted on Dot's fortress wall (kk-land-fortress-1/-2, centres and radii in the joined
-     picture's pixels). Every sign he passes flies onto the next plaque and stays there, so the wall fills as he goes. */
-  let mounted = null;
-  function mount(x, fx, fy){ if (!mounted) mounted = []; mounted.push({x, t: 0, fx, fy}); }
-  function plaques(dt, ox, oy, s){
-    if (!mounted) mounted = items.slice(0, st.gate).map(it => ({x: it.answer, t: 9}));   // a resumed flight: the signs he already passed are up
-    const last = {}; mounted.forEach((m, i) => { last[i % PLAQ.length] = m; });
-    Object.keys(last).forEach(j => { const m = last[j], P = PLAQ[j], tx = ox + P[0] * s, ty = oy + P[1] * s, R = P[2] * s; m.t += dt;
-      const a = Math.min(1, m.t / (calm ? .25 : .7)), e = 1 - Math.pow(1 - a, 3), x = m.fx == null ? tx : m.fx + (tx - m.fx) * e, y = m.fy == null ? ty : m.fy + (ty - m.fy) * e;
-      const dur = calm ? .25 : .7, fade = Math.max(0, 1 - (m.t - dur) / .8);   /* it glows as it lands, then settles into the wall (Dot 14:10 UTC: earned plaques must not compete with the signs he picks from) */
-      if (a >= 1 && fade > 0) { const gl = cx.createRadialGradient(tx, ty, R * .2, tx, ty, R * .95); gl.addColorStop(0, 'rgba(255,236,170,' + (.55 * fade).toFixed(3) + ')'); gl.addColorStop(1, 'rgba(255,210,90,0)'); cx.fillStyle = gl; cx.beginPath(); cx.arc(tx, ty, R * .95, 0, 6.283); cx.fill(); }
-      const fs = (40 + (R * .9 - 40) * e), q = a >= 1 ? 1 - fade : 0;   /* 0 while it flies and glows, 1 once it has settled */ cx.font = '700 ' + fs + 'px "Noto Serif Hebrew", "Times New Roman", serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
-      cx.save(); cx.globalAlpha = a < 1 ? 1 : 1 - .45 * q;   /* settled: carved into the stone, dim, no bright edge */
-      cx.lineWidth = Math.max(2, fs * .05); cx.strokeStyle = a < 1 ? 'rgba(255,246,214,.9)' : 'rgba(60,40,12,' + (.25 + .5 * (1 - q)).toFixed(3) + ')'; cx.strokeText(m.x, x, y + fs * .04); cx.fillStyle = a < 1 ? '#a66a10' : '#8a6a3a'; cx.fillText(m.x, x, y + fs * .04); cx.restore(); }); }   /* gold: a prize on the wall, not a target */
-
+  /* the land stays as Dot painted it: nothing is written on its plaques (Meir, candidate 3: no faded letters competing with the scrolls).
+     A right sign pushes the camera forward through the air instead (st.boost). */
   /* sparks: the only thing drawn in code */
   const sparks = []; function burst(x, y, n){ for (let i = 0; i < n; i++) { const a = R() * 6.283, v = 60 + R() * 260; sparks.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, t: 0, life: .6 + R() * .6}); } }
   /* the speed meter (Chromebook check): frames, slow frames, the worst frame */
   const M = {frames: 0, slow: 0, worst: 0, t0: performance.now()};
 
-  function finish(){ st.phase = 'end'; st.endT = 0; signs.innerHTML = ''; $('.rf-goal').classList.add('done'); $('.rf-name').textContent = PLACE + ': open!'; pips(); host.classList.add('rf-arrive'); SND('open');
+  function finish(){ st.phase = 'end'; st.endT = 0; signs.innerHTML = ''; $('.rf-goal').classList.add('done'); $('.rf-gu').textContent = ''; $('.rf-name').textContent = PLACE + ': open!'; /* the gate opens: no grown-up cue left over */ pips(); host.classList.add('rf-arrive'); SND('open');
     setTimeout(() => { if (st.phase !== 'end') return; host.classList.add('rf-opened'); SND('door'); burst(W / 2, H * .45, calm ? 20 : 120); }, calm ? 600 : 1300);
     setTimeout(() => { if (st.phase !== 'end') return;
       const rows = targets.map(x => { const b = st.byLetter[x] || {right: 0, firstTry: 0, notyet: 0}; return '<li><b lang="he" dir="rtl">' + x + '</b> ' + (sayOf(x) || '') + ': ' + b.firstTry + ' first try' + (b.right > b.firstTry ? ', ' + (b.right - b.firstTry) + ' after help' : '') + '</li>'; }).join('');
@@ -332,17 +333,17 @@ function play(host, opts){
     st.tm = (st.tm || 0) + dt;
     if (st.phase === 'fly') {
       const prog = (st.gate + st.p) / Math.max(1, st.of);
-      if (st.swap && st.swap.e < 0 && st.p >= st.swap.at) { const A = st.swap.a, B = st.swap.b; [st.spots[A], st.spots[B]] = [st.spots[B], st.spots[A]]; st.lastSpot = st.spots[A]; st.swap.e = 0; cheer('Watch the signs!'); }
+      if (st.swap && st.swap.e < 0 && st.p >= st.swap.at) { const A = st.swap.a, B = st.swap.b; [st.spots[A], st.spots[B]] = [st.spots[B], st.spots[A]]; st.lastSpot = st.spots[A]; st.lastSpots = [st.spots[B], st.spots[A]]; st.swap.e = 0; cheer('Watch the signs!'); }
       if (st.swap && st.swap.e >= 0 && st.swap.e < 1) st.swap.e = Math.min(1, st.swap.e + dt / .55);
       st.p = Math.min(1, st.p + dt * st.speed * (st.commit ? 2.2 : 1) / (calm ? 4.2 : 3.4) * (st.p < 1 ? 1 : 0));
       let ax = keys.r - keys.l, ay = keys.d - keys.u;
       if (!ax && !ay && st.tx != null) { const dx = st.tx - st.rx, dy = st.ty - st.ry; ax = Math.abs(dx) < .02 ? 0 : Math.max(-1, Math.min(1, dx * 4)); ay = Math.abs(dy) < .02 ? 0 : Math.max(-1, Math.min(1, dy * 4)); }
-      st.vx += (ax * 2.4 - st.vx) * Math.min(1, dt * 9); st.vy += (ay * 1.8 - st.vy) * Math.min(1, dt * 9);
-      st.rx = Math.max(-1.3, Math.min(1.3, st.rx + st.vx * dt)); st.ry = Math.max(-.9, Math.min(.9, st.ry + st.vy * dt));
+      const vm = st.pick >= 0 ? 3.4 : 2.4; st.vx += (ax * vm - st.vx) * Math.min(1, dt * 9); st.vy += (ay * vm * .8 - st.vy) * Math.min(1, dt * 9);
+      st.rx = Math.max(-1.3, Math.min(1.3, st.rx + st.vx * dt)); st.ry = Math.max(-1.15, Math.min(1.15, st.ry + st.vy * dt));
       const o = over(); els.forEach((d, k) => d.classList.toggle('near', k === o));
       if (o >= 0 && st.tx == null && !drag && !(keys.l || keys.r || keys.u || keys.d)) { const g = gridOf(o); st.tx = g[0]; st.ty = g[1]; }   // let go near a sign: the ring settles on it (he brought it there)
       /* he flies through when the signs have come close and his ring sits on one (a short hold), or at once when he chose (tap, Space, Enter, ↑) */
-      if (st.pick >= 0) { if (st.p > .55) cross(st.pick); }   /* a tapped shield: crossed as soon as the signs are close, whatever the ring is over */
+      if (st.pick >= 0) { const g = gridOf(st.pick); st.tx = g[0]; st.ty = g[1]; if (st.p > .55 && (calm || Math.hypot(g[0] - st.rx, (g[1] - st.ry) * 1.4) < .2)) cross(st.pick); }   /* a tapped scroll: the ring flies to it (following it if it moves) and goes through it when it gets there */
       else { if (o >= 0 && st.p >= 1) { st.hold += dt; if (st.hold > .35) cross(o); } else st.hold = 0;
         if (o >= 0 && st.commit && st.p > .55 && st.phase === 'fly') cross(o); }
       void prog; }
@@ -356,17 +357,21 @@ function play(host, opts){
     const prog = st.phase === 'end' ? 1 : Math.min(1, (st.gate + (st.phase === 'fly' ? st.p * .9 : 1)) / Math.max(1, st.of));
     if (a.naturalWidth && b.naturalWidth) {
       const ph = a.naturalHeight, bw = b.naturalWidth * ph / b.naturalHeight, pw = a.naturalWidth + bw;   // half 2 drawn at half 1's height (6 lands have halves of different sizes)
-      const zoom = (calm ? 1.05 : 1) * (1 + .4 * prog), base = Math.max(W / pw, H / ph) * 1.02, s = base * zoom;
+      st.boost = Math.max(0, (st.boost || 0) - dt * 1.4); const bz = st.boost > 0 ? Math.sin(Math.PI * Math.min(1, 1 - st.boost)) : 0;   // a right sign: the camera rushes forward and settles
+      const zoom = (calm ? 1.05 : 1) * (1 + .4 * prog) * (1 + .16 * bz), base = Math.max(W / pw, H / ph) * 1.02, s = base * zoom;
       /* the camera glides toward the medallion his next sign will land on, and takes in the whole wall at the end */
       const nx = st.phase === 'end' ? PLAQ.reduce((t, q) => t + q[0], 0) / PLAQ.length : PLAQ[st.gate % PLAQ.length][0], ny = PLAQ.reduce((t, q) => t + q[1], 0) / PLAQ.length;
       if (st.camX == null) { st.camX = nx; st.camY = ny; } const kc = calm ? 1 : Math.min(1, dt * 1.6); st.camX += (nx - st.camX) * kc; st.camY += (ny - st.camY) * kc;
-      let ox = W / 2 - st.camX * s, oy = H * .42 - st.camY * s; ox = Math.min(0, Math.max(W - pw * s, ox)); oy = Math.min(0, Math.max(H - ph * s, oy));
-      cx.drawImage(a, ox, oy, a.naturalWidth * s, ph * s); cx.drawImage(b, ox + a.naturalWidth * s - 1, oy, bw * s, ph * s); plaques(dt, ox, oy, s); }
+      const t = st.tm || 0, dx = calm ? 0 : Math.sin(t * .55) * 14 * s, dy = calm ? 0 : Math.cos(t * .42) * 8 * s;   // he is flying: the land drifts under him
+      let ox = W / 2 - (st.camX + dx / s) * s, oy = H * .42 - (st.camY + dy / s) * s; ox = Math.min(0, Math.max(W - pw * s, ox)); oy = Math.min(0, Math.max(H - ph * s, oy));
+      cx.drawImage(a, ox, oy, a.naturalWidth * s, ph * s); cx.drawImage(b, ox + a.naturalWidth * s - 1, oy, bw * s, ph * s);
+      /* a soft shade at the edges, so the scrolls are the brightest thing on the screen */
+      if (st.phase !== 'end') { const vg = cx.createRadialGradient(W / 2, H * .5, Math.min(W, H) * .3, W / 2, H * .5, Math.hypot(W, H) * .62); vg.addColorStop(0, 'rgba(12,18,40,0)'); vg.addColorStop(1, 'rgba(12,18,40,.38)'); cx.fillStyle = vg; cx.fillRect(0, 0, W, H); } }
     else { const g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#7fb2e6'); g.addColorStop(1, '#d7ecff'); cx.fillStyle = g; cx.fillRect(0, 0, W, H); }   // the land's picture could not load: plain sky
     /* the shields */
     placeSigns();
     /* his gold ring */
-    const r = ringXY(); ring.style.transform = 'translate(' + (r.x - 40) + 'px,' + (r.y - 40) + 'px)'; ring.style.display = st.phase === 'fly' || st.phase === 'cross' ? '' : 'none';
+    const r = ringXY(); const rh = (G.ring || 80) / 2; ring.style.transform = 'translate(' + (r.x - rh) + 'px,' + (r.y - rh) + 'px)'; ring.style.display = st.phase === 'fly' || st.phase === 'cross' ? '' : 'none';
     /* sparks */
     for (let i = sparks.length - 1; i >= 0; i--) { const s = sparks[i]; s.t += dt; if (s.t > s.life) { sparks.splice(i, 1); continue; } s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 260 * dt;
       cx.globalAlpha = 1 - s.t / s.life; cx.fillStyle = i % 3 ? '#ffd34d' : '#fff6c8'; cx.fillRect(s.x - 2, s.y - 2, 4, 4); }

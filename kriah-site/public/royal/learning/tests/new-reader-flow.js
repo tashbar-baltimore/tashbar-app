@@ -90,7 +90,7 @@ async function run(b, phone){ const W = phone ? 390 : 1366, T = s => `${W} ${pho
   const R = await p.evaluate(() => { const r = window.RoyalJourney.reader(); return {ev:r.events, done:r.done, ch:r.ch}; }), ev = R.ev;
   const miss = ev.findIndex(e => e.result === 'notyet' && e.mode === 'read' && /^read:/.test(e.itemId)), shown = miss >= 0 ? ev[miss].itemId.slice(5) : null;
   ok(miss >= 0 && ev.slice(miss).some(e => e.itemId === 'repair:' + shown && e.aidUsed) && ev.slice(miss).some(e => e.itemId === 'again:' + shown && e.result === 'right' && !e.aidUsed), T(`deliberate miss on ${shown}: Not yet -> repair with help -> fresh read alone, right`));
-  ok(rewarded && /gate is open/i.test(endT) && Object.keys(R.done).length === 1, T(`reward: the gate opened on his read; end card "${endT.slice(0, 60)}"; lesson marked done`));
+  ok(rewarded && /gate is open|lamp is lit/i.test(endT) && Object.keys(R.done).length === 1, T(`reward: the gate opened on his read; end card "${endT.slice(0, 60)}"; lesson marked done`));
   // flight never gives oral credit
   const fly = ev.filter(e => /^fly:/.test(e.itemId)), oral = await p.evaluate(() => { const RR = window.RoyalRecords, evs = window.RoyalJourney.reader().events, a = RR.empty(evs[0].syntheticReaderKey), b = RR.empty(evs[0].syntheticReaderKey);
     evs.forEach(e => RR.add(a, e)); evs.filter(e => !/^fly:/.test(e.itemId)).forEach(e => RR.add(b, e)); const o = R => JSON.stringify(Object.keys(R.skills).sort().map(k => [k, R.skills[k].oral, R.skills[k].status]));

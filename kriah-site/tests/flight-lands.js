@@ -67,4 +67,30 @@ srv.listen(0, async () => { const b = await chromium.launch();
   { const p = await start(b, {landOf:'siddur'}, {width:390, height:844}); await ready(p); await p.waitForTimeout(600);
     const r = await p.evaluate(() => [...document.querySelectorAll('.rf-sign b')].map(x => parseFloat(x.style.fontSize))); ok(r.length >= 2 && Math.min(...r) >= 30, `390 siddur: signs ${Math.min(...r)} px+`); await p.close(); }
 
+  /* 6. Meir (candidate 3): big real targets, a clean land, purposeful motion. Every land at 1366 and 390, a new and an older learner:
+     the scrolls (Dot's kk-scroll-open, A's reading scroll) are large, on screen, apart, below the goal, the letter inside its scroll;
+     a first-try right, a miss with the repair card and a right retry (aidUsed), and the gate opens with no grown-up cue left on it. */
+  { const src = await (async () => { const p = await start(b, {lesson:0}); const t = await p.evaluate(() => RoyalFlight.play.toString()); await p.close(); return t; })();
+    ok(!/fillText|strokeText/.test(src), 'clean land: the flight writes no letters on the land picture (the scrolls are the only letters)');
+    const look = p => p.evaluate(() => { const g = document.querySelector('.rf-goal').getBoundingClientRect(), W = innerWidth, H = innerHeight;
+      const s = [...document.querySelectorAll('.rf-sign')].map(d => { const r = d.getBoundingClientRect(), q = d.querySelector('b').getBoundingClientRect(), im = d.querySelector('img');
+        return {l:r.left, t:r.top, r:r.right, b:r.bottom, w:r.width, h:r.height, fs:parseFloat(d.querySelector('b').style.fontSize), inside:q.left >= r.left - 1 && q.right <= r.right + 1 && q.top >= r.top - 1 && q.bottom <= r.bottom + 1, scroll:/kk-scroll-open/.test(im.src) && im.complete && im.naturalWidth > 0}; });
+      const apart = s.every((a, i) => s.every((c, j) => j <= i || a.r <= c.l + 2 || c.r <= a.l + 2 || a.b <= c.t + 2 || c.b <= a.t + 2));
+      return {s, apart, onscreen:s.every(x => x.l >= -1 && x.r <= W + 1 && x.t >= g.bottom - 2 && x.b <= H + 1), W, H}; });
+    for(const vp of [{width:1366, height:768}, {width:390, height:844}]) for(const land of LANDS){
+      const K0 = land === 'fortress' ? 'new' : 'older', p = await start(b, {landOf:land, gates:2}, vp), tag = `${vp.width} ${land} (${K0} learner)`;
+      await ready(p); await p.waitForFunction(() => __c.state.p >= .97, null, {timeout:9000}).catch(() => {}); const close = await look(p);
+      const minH = vp.width < 600 ? 110 : 150, minF = vp.width < 600 ? 60 : 80;
+      ok(close.s.length >= 2 && close.s.every(x => x.scroll && x.inside && x.h >= minH && x.fs >= minF) && close.apart && close.onscreen,
+        `${tag}: ${close.s.length} scrolls close up ${Math.round(Math.min(...close.s.map(x => x.w)))}x${Math.round(Math.min(...close.s.map(x => x.h)))} px+, letters ${Math.round(Math.min(...close.s.map(x => x.fs)))} px+, apart, on screen, below the goal${close.s.every(x => x.scroll && x.inside) && close.apart && close.onscreen ? "" : " " + JSON.stringify({sc:close.s.map(x => x.scroll), in:close.s.map(x => x.inside), apart:close.apart, on:close.onscreen, box:close.s.map(x => [x.l, x.t, x.r, x.b].map(Math.round)), H:close.H, W:close.W})}`);
+      await answer(p, true); let ev = await p.evaluate(() => __ev[__ev.length - 1]);
+      const first = ev.result === 'right' && !ev.aidUsed && ev.mode === 'recognize' && ev.verifiedBy === 'none';
+      await answer(p, false); const miss = await p.evaluate(() => __ev[__ev.length - 1].result);
+      await answer(p, true); ev = await p.evaluate(() => __ev[__ev.length - 1]);
+      await p.waitForSelector('.rf-arrive', {timeout:6000}).catch(() => {}); await p.waitForTimeout(400);
+      const end = await p.evaluate(() => { const gu = document.querySelector('.rf-gu'); return {arrive:!!document.querySelector('.rf-arrive'), gu:gu.textContent, guShown:gu.getClientRects().length > 0, name:document.querySelector('.rf-name').textContent}; });
+      ok(first && miss === 'notyet' && ev.result === 'right' && ev.aidUsed === true && end.arrive && !end.gu && !end.guShown && /open/.test(end.name) && !p.errs.length,
+        `${tag}: first try right; a miss shows the repair and the retry counts with help; the gate opens ("${end.name}") with no grown-up cue${p.errs.length ? ' ERR ' + p.errs[0] : ''}`);
+      await p.close(); } }
+
   await b.close(); srv.close(); console.log(fails ? fails + ' FAIL' : 'all ok'); process.exit(fails ? 1 : 0); });
