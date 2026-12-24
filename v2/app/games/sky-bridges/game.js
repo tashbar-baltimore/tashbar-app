@@ -228,7 +228,25 @@ function start(id) {
   if (FROM === true) { FROM = 'on'; lines.unshift('You learned it in the lesson. Now build with it!'); }   /* the bridge from the lesson, once */
   $('#card').innerHTML = '<div class="sk-intro">' + bubble(lines) + '</div>'; requestAnimationFrame(crysPlace);   /* M4: the chip sits under the intro card on a phone */
   S.speak(lines.join(' ')); W.talk(); W.shot('wide'); MUSIC.play('game-music-play');
-  const run = R; setTimeout(() => { if (R === run) next(); }, 3000);
+  const run = R; setTimeout(function first() { if (R !== run) return; if (PZ) { PZ.later = first; return; } if (needModel(id)) model(id, () => { if (R === run) next(); }); else next(); }, 3000);
+}
+/* G-SKY 4 (A Lazar review, P1: "teach missing-part subtraction plainly first"; GAMES-2-REBUILD: "a novice can learn the skill: model,
+   coached attempt, independently new problem"): the first time he opens a road he has never played, and did not come from the lesson
+   that teaches it, Reb Ezra shows how first: the level's steps and one worked example, said aloud, then "Let me try". Never again on
+   that road; How to do it stays on every card. */
+function needModel(id) { return FROM !== 'on' && !passed(id) && !(P.modeled && P.modeled[id]) && !!(H.howTo && B.item(id, 0)); }
+function model(id, then) {
+  P.modeled = P.modeled || {}; P.modeled[id] = 1; save();
+  const L = B.level(id), k = Math.floor((L.count || 1) / 2), it = B.item(id, k) || B.item(id, 0), w = $('#why');
+  const h = H.howTo(it) || {}, steps = h.steps || [], ans = (B.judge(it.lv, it.i, '\u0000') || {}).right, q = H.show(it);
+  if (!w || !steps.length || ans == null) return then();
+  const ask = q.html.replace('{in}', '?').replace(/<[^>]+>/g, ''), done = H.fact ? H.fact(it, ans) : '', more = (h.example || '').replace(/^Example:\s*/, '');
+  w.hidden = false;   /* a worked example on one fact of this road: the fact, the road's own steps for it, the answer; then a second example */
+  w.innerHTML = '<h3>Watch me first: ' + esc(ask) + '</h3><ol>' + steps.map(t => '<li>' + esc(t) + '</li>').join('') + '</ol>' + (done ? '<p class="sk-ex">So ' + esc(done) + '.</p>' : '') +
+    (more ? '<p>Another one: ' + esc(more) + '</p>' : '') + go('Let me try', 'gotit');
+  $('#card').innerHTML = '<div class="sk-intro">' + bubble(['Reb Ezra shows you how.']) + '</div>'; W.talk();
+  S.speak(sayMath('Watch me. ' + q.say + '. ' + steps.join(' ') + (done ? ' So ' + done + '.' : '')));
+  $('#gotit').onclick = () => { w.hidden = true; then(); };
 }
 function hud() { const h = $('#hud'); if (!h) return; const nb = P.boost || 0, m = R && R.mis, mp = m ? Math.min(m.n, m.of(R)) : 0;
   h.innerHTML = S.hud() + '<div class="sk-tools"><button class="sk-pz" id="pz" aria-label="Pause, take a break">❚❚ ' + (TOUCH ? 'Break' : 'Break (P)') + '</button>' +
@@ -379,6 +397,7 @@ function send() {
   const run = R;
   it.quick = v.ok && !it.again && !it.helped && !it.noPay && !it.paused && secs <= ZOOM;   /* GAMES 2.0: a quick first try charges his Sky Boost (right()); it never speeds him by itself, and a paused card earns no charge */
   W.zoom(false);
+  if (W.holdRight) W.holdRight(!v.ok);   /* G-SKY 4 (A Lazar): a first miss does not draw the right length yet */
   W.build(Number(inp), Number(v.right), res => { if (R !== run) return; if (v.ok) right(it); else miss(it, res); }, false, () => { if (R === run && !v.ok) missNow(it); });
 }
 /* MEASURE (MONDAY section 2, as Cedar Peak): his time per answer (from the card to his answer), quiet gaps over 20 s, and replays.
@@ -448,6 +467,16 @@ function miss(it, res) {
   const what = cnt ? cnt + (short ? 'short! ' : 'too long! ') : (short ? 'Too short! ' : 'Too long! ');
   const line = /^Which is/.test(String(it.t || '')) && it.w ? it.w : (it.by ? it.by + '\u2019s beam: ' + (cnt ? what : what.toLowerCase()) : what) + H.fact(it, a) + '.';   /* at most 10 words (GKIT's miss rule) */
   const steps = H.steps(it), whyl = it.op === 'ex' && it.w ? it.w : (steps[0] || '');   /* F1 (M2 review rev2): the level's own why line shows under the card, by the fallen beam */
+  /* G-SKY 4 (A Lazar review, P1, relayed by Meir: "no answer shown at once after a miss"): the first miss shows only which way it
+     was off and the level's own step, and he tries again; only a second miss shows the whole fact and "Type n" (the old way). */
+  const twoWay = /^Which is/.test(String(it.t || '')) || isNaN(Number(a));   /* a two-way pick gets no coin-flip second try */
+  if (!twoWay) {
+    it.fixStage = 1; it.fixLine = line;
+    const hint = (it.by ? it.by + '\u2019s beam is ' : '') + (it.by ? (short ? 'too short!' : 'too long!') : (short ? 'Too short!' : 'Too long!')) + ' Try again.';
+    fixMode(it, hint, whyl); $('#card small').textContent = 'Try again';
+    S.speak(sayMath(hint) + ' ' + sayMath(whyl)); return;
+  }
+  it.fixStage = 2; if (W.holdRight) W.holdRight(false);
   fixMode(it, line, whyl);
   S.speak(sayMath(line) + ' ' + sayMath(whyl) + ' Now you. Type ' + a + '.');
 }
@@ -463,6 +492,9 @@ function fixMode(it, line, whyl) {
 }
 function sendFix() {
   const it = R.fix, run = R;
+  if (inp !== String(it.right) && it.fixStage === 1) {   /* G-SKY 4: the second miss: now the whole fact, then he types it */
+    it.fixStage = 2; if (W.holdRight) W.holdRight(false); inp = ''; const sl = $('#slot'); if (sl) sl.textContent = '?'; $('#send').disabled = true; GKIT.sound('game-sfx-soft-miss', 0.4);
+    $('#card small').textContent = 'Build it right'; banner(it.fixLine, true); S.speak(sayMath(it.fixLine) + ' Now you. Type ' + it.right + '.'); return; }
   if (inp !== String(it.right)) { inp = ''; const sl = $('#slot'); if (sl) sl.textContent = '?'; $('#send').disabled = true; S.speak('Type ' + it.right + '.'); banner('Type ' + it.right + '.'); return; }
   armed = false; R.fix = null; document.querySelectorAll('#panel button').forEach(b => b.disabled = true); const bn = $('#banner'); if (bn) bn.hidden = true;
   R.built++; P.bridges++; W.fix(it.right, () => { if (R === run) { W.cheer(); if (R.teach) teachAgain(R.teach, afterLand); else afterLand(); } });
@@ -554,7 +586,9 @@ function dashEvent(ev) {
   else if (ev === 'bump') { R.dash.b++; banner(pickLine(BUMP)); }
   if (ev === 'catch' || ev === 'clear' || ev === 'clear2') missionCheck();
   if (ev === 'stone' && !P.stoneSeen) { P.stoneSeen = 1; save(); banner(TOUCH ? 'A stone is rolling at you! Tap the sky to jump!' : 'A stone is rolling at you! Press Space to jump!'); }
+  else if (ev === 'stone') banner(pickLine(WARN));   /* A Lazar review: "a warning before each jump" */
 }
+const WARN = ['Stone coming! Jump!', 'Watch out, a stone! Jump!', 'Here it comes! Jump!', 'A stone! Get ready to jump!'];
 const NOJUMP = 'button, a, input, select, textarea, .sk-card, #panel, .sk-end, .sk-title, .sk-map, .gk-payoff, .sk-pause, .sk-tools';
 let holdT = 0;
 addEventListener('pointerdown', e => { if (!W || PZ || !W.crossing() || (e.target.closest && e.target.closest(NOJUMP))) return; W.jump(); clearTimeout(holdT); holdT = setTimeout(() => W.sprint(1), 400); });   /* review sky-dash-rev1: a slow tap is a jump, only a real hold sprints */

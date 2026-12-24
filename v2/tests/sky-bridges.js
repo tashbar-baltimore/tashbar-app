@@ -57,6 +57,8 @@ module.exports = async function (browser) {
     const tag = w + 'x' + h + ' ' + lv;
     try {
       await pg.goto('http://v2.test/games/sky-bridges/index.html?lv=' + lv); await pg.waitForFunction(() => window.__sky, null, { timeout: 90000 });
+      /* G-SKY 4: a road he never played opens with Reb Ezra's 'Watch me first' (steps + a worked example); a boy reads it and taps Let me try */
+      await pg.evaluate(() => { window.__modeled = 0; setInterval(() => { const w = document.querySelector('#why'), h = w && !w.hidden && w.querySelector('h3'); if (h && /Watch me first/.test(h.textContent)) { window.__modeled++; if (!w.querySelector('li')) window.__modelEmpty = 1; document.querySelector('#gotit').click(); } }, 250); });
       if (facts >= 30) await pg.evaluate(() => { (function f() { const W = window.__sky.W, d = W.dashStats(), bx = W.stats().boyX;   /* G-SKY 2: a boy who jumps when a crystal or a stone is just ahead */
         if (W.crossing() && d.live.some(o => !o.done && o.vis && o.x - bx > (o.kind === 'rock' ? 0.5 : 0.1) && o.x - bx < (o.kind === 'rock' ? 1.5 : 0.9))) W.jump(); requestAnimationFrame(f); })(); });
       let taught = false; const moves = {}, stg = []; let missed = 0, sent = 0, sawWhy = false, fitsSeen = false, keyOnPage = false, market = false; const seen = {}, drawn = {}; let twice = false;   /* a fact may come again only once every fact of its level has come */
@@ -101,7 +103,16 @@ module.exports = async function (browser) {
           const fell = await pg.evaluate(() => { const w = window.__sky.state().world; return w.drops + w.tips; }), whyUp = await pg.evaluate(() => !document.querySelector('#why').hidden), line = await pg.evaluate(() => { const b = document.querySelector('#banner'); return b && !b.hidden ? b.textContent : ''; });
           if (right > 0 && fell <= fell0) out.fails.push('Sky ' + tag + ': a miss (' + v + ' for ' + right + ') did not fall or tip in the world');
           if (whyUp) out.fails.push('Sky ' + tag + ': a miss still opens the WHY card over the world');
-          if (!/=/.test(line) || line.split(/\s+/).length > 16) out.fails.push('Sky ' + tag + ': after a miss, want one short line with the fact, got "' + line + '"');
+          /* G-SKY 4 (A Lazar review: no answer shown at once after a miss): the first miss says which way it was off and gives a second try; the answer must not show */
+          const ansShown = await pg.evaluate(a => { const b = document.querySelector('#banner'), sl = document.querySelector('#slot'); return [b && !b.hidden ? b.textContent : '', sl ? sl.textContent : ''].some(t => new RegExp('(^|[^0-9])' + a + '([^0-9]|$)').test(t)); }, String(right));
+          const isTwoWay = await pg.evaluate(() => { const f = window.__sky.state().R.fix; return !!f && f.fixStage === 2; });
+          if (!isTwoWay) {
+            if (!/try again/i.test(line) || ansShown) out.fails.push('Sky ' + tag + ': after a first miss, want "Try again" and no answer shown, got "' + line + '"' + (ansShown ? ' (answer ' + right + ' on screen)' : ''));
+            const wrong2 = String(right === 0 ? 1 : right + 1);   /* a second miss: now the whole fact */
+            await pg.evaluate(v => window.__sky.answer(v), wrong2); await pg.waitForTimeout(300);
+          }
+          const line2 = await pg.evaluate(() => { const b = document.querySelector('#banner'); return b && !b.hidden ? b.textContent : ''; });
+          if (!/=/.test(line2) || line2.split(/\s+/).length > 16) out.fails.push('Sky ' + tag + ': after a second miss, want one short line with the fact, got "' + line2 + '"');
           sawWhy = true;
           const flip = await pg.evaluate(() => new Promise(res => { const seen = []; const t0 = performance.now(); (function f() { const c = document.querySelector('#card small'), b = document.querySelector('#banner');   /* SKY-R15 review: the fix screen stays still while he builds */
             if (!c || !/build it right/i.test(c.textContent) || !b || b.hidden) seen.push(c ? c.textContent : '-'); if (performance.now() - t0 < 1500) requestAnimationFrame(f); else res(seen[0] || ''); })(); }));
@@ -143,6 +154,9 @@ module.exports = async function (browser) {
       }
       if (errs.length) out.fails.push('Sky ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
       else out.oks.push('Sky ' + tag + ': built ' + sent + ' beams (' + missed + ' missed on purpose' + (taught ? ', the same mistake twice brought the teaching back' : '') + '), no errors');
+      const md = await pg.evaluate(() => [window.__modeled || 0, window.__modelEmpty || 0]);
+      if (md[1]) out.fails.push('Sky ' + tag + ': the Watch me first card had no steps');
+      else out.oks.push('Sky ' + tag + ': Watch me first shown ' + md[0] + ' time(s)');
     } catch (e) { out.fails.push('Sky ' + tag + ': ' + String(e).slice(0, 200)); }
     await ctx.close();
   }
@@ -168,6 +182,7 @@ module.exports = async function (browser) {
       if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
       return r.abort(); });
     try {
+      await pg.addInitScript(() => { setInterval(() => { const w = document.querySelector('#why'), h = w && !w.hidden && w.querySelector('h3'); if (h && /Watch me first/.test(h.textContent)) document.querySelector('#gotit').click(); }, 250); });   /* SKY-LAZAR: a boy taps Let me try on a new road's Watch me first */
       await pg.goto('http://v2.test/games/sky-bridges/index.html?lv=A2'); await pg.waitForFunction(() => window.__sky && window.__sky.state().armed, null, { timeout: 90000 });
       const st = () => pg.evaluate(() => { const s = window.__sky.state(); return { seq: s.seq, cur: s.cur, armed: s.armed, boost: s.P.boost || 0, zoom: s.W ? null : null, paused: window.__sky.W.isPaused(), crossing: window.__sky.W.crossing(), zooming: window.__sky.W.zooming(), mis: !!document.querySelector('.sk-mis'), pz: !!document.querySelector('.sk-pause'), boostBtn: !!document.querySelector('#boost'), pzBtn: !!document.querySelector('#pz') }; });
       const ans = async () => { const s = await st(); await pg.evaluate(v => window.__sky.answer(v), B.judge(s.cur.lv, s.cur.i, '').right); return s; };
@@ -211,7 +226,7 @@ module.exports = async function (browser) {
       }
       if (errs.length) out.fails.push('Sky G6: page errors in ' + secs + ' s of random tapping (CPU 4x): ' + errs.slice(0, 3).join(' | '));
       else {   /* still alive after the tapping: a fresh road answers a right fact */
-        await pg.evaluate(() => window.__sky.start('A2')); await pg.waitForFunction(() => window.__sky.state().armed, null, { timeout: 120000 });
+        await pg.evaluate(() => { setInterval(() => { const w = document.querySelector('#why'), h = w && !w.hidden && w.querySelector('h3'); if (h && /Watch me first/.test(h.textContent)) document.querySelector('#gotit').click(); }, 250); window.__sky.start('A2'); }); await pg.waitForFunction(() => window.__sky.state().armed, null, { timeout: 120000 });
         const q = await pg.evaluate(() => { const s = window.__sky.state(); return { seq: s.seq, lv: s.cur.lv, i: s.cur.i }; });
         await pg.evaluate(v => window.__sky.answer(v), B.judge(q.lv, q.i, '').right);
         const ok = await pg.waitForFunction(q => window.__sky.state().seq !== q, q.seq, { timeout: 120000 }).then(() => true, () => false);

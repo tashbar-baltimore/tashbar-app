@@ -238,6 +238,7 @@ export async function createSky(canvas) {
     const w = (kind === 'spire' ? 4.2 + r() * 1.6 : 5.2 + r() * 2.6) * (camera.aspect < 0.8 ? 0.72 : 1);   /* a phone gets shorter gaps, so the builder and his beam fill the screen (review 2) */
     const whole = op === '+?' ? b : op === '-' ? a : op === '÷' ? a : null, stub = op === '+?' ? a : op === '-' ? b : 0;
     dash.plan = null;   /* review sky-dash-rev1: a plan never carries to a crossing it was not made for */
+    holdR = false; heldR = null;
     gap = { w, it, whole, stub, u: whole ? w / whole : 0, x0: edge, kind, beam: null, stubG: null };
     if (far) road.remove(far);
     far = kind === 'spire' ? spire(Math.floor(r() * 1e6)) : island(kind === 'market' ? 13 : 8 + r() * 3, 4.4, Math.floor(r() * 1e6));
@@ -309,7 +310,9 @@ export async function createSky(canvas) {
     const gs = new THREE.Sprite(glowMat.clone()); gs.material.color.set(0xff3a2a); gs.scale.set(n * u + 1.4, 1.8, 1); gs.position.set(x0 + n * u / 2, 0.1, 0.9); hollow.add(gs); hollow.userData.t = 0; }
   /* the right length, after a miss (HoS 2026-12-16, rule 15): the whole right beam as a glowing gold outline in the card's colours,
      so he sees what was missing or extra (gold outline = look here; red stays for wrong: MISTAKES 59) */
+  let holdR = false, heldR = null;   /* G-SKY 4: on a first miss the right length waits for his second try (A Lazar review: no answer at once) */
   function showRight(x0, n, u, colour) {
+    if (holdR) { heldR = [x0, n, u, colour]; return; }
     while (hollow.children.length) hollow.remove(hollow.children[0]);
     /* SKY-R15 review: plank by plank, strong enough to count against a bright sky (after a long miss there is no dark net behind it) */
     for (let j = 0; j < Math.min(n, 120); j++) { const m = new THREE.MeshStandardMaterial({ color: colour(j), transparent: true, opacity: 0.6, depthWrite: false, emissive: colour(j), emissiveIntensity: 0.45 });
@@ -551,7 +554,8 @@ export async function createSky(canvas) {
         else if (!walk || boyX > o.x + 0.8) { o.miss = true; o.k = 0; onDashF && onDashF('pass'); }
         continue; }
       /* the stone: it starts rolling at him once he is on his way; a jump clears it, else it bumps him and flies off into the cloud */
-      if (!o.go && walk && boyX > o.x - (calm() ? 5 : 6.5)) { o.go = true; o.vx = calm() ? -1.6 : -(2.6 + 0.35 * dash.heat); if (!o.two) { SND.creak(); onDashF && onDashF(dash.items.some(q => q.two) ? 'stone2' : 'stone'); } }
+      if (!o.go && walk && boyX > o.x - (calm() ? 6 : 8)) {   /* G-SKY 4: it starts rolling (and the warning shows) a little earlier: time to get ready */
+         o.go = true; o.vx = calm() ? -1.6 : -(2.6 + 0.35 * dash.heat); if (!o.two) { SND.creak(); onDashF && onDashF(dash.items.some(q => q.two) ? 'stone2' : 'stone'); } }
       if (o.go && !o.done) { o.x += o.vx * raw; o.g.position.x = o.x; o.g.position.y = deckY(o.x) + 0.33 + Math.abs(Math.sin(t * 9)) * 0.06; o.g.rotation.z -= o.vx * raw / 0.33;
         const lift = boy.position.y - deckY(boyX);
         if (Math.abs(boyX - o.x) < 0.5) { if (lift > 0.38) { o.done = 'clear'; dash.cleared++; o.vy = 1; SND.boing(); if (!o.two) { dash.heat = Math.min(3, dash.heat + 1); onDashF && onDashF(dash.items.some(q => q.two) ? 'clear2' : 'clear'); } }
@@ -706,6 +710,7 @@ export async function createSky(canvas) {
   requestAnimationFrame(loop);
   const proj = new THREE.Vector3();
   return {
+    holdRight(v) { holdR = !!v; if (!v && heldR) { const a = heldR; heldR = null; showRight(...a); } else if (!v) heldR = null; },
     shot, newGap, build, fix, cross, look: (v, r, cb) => build(v, r, cb, true),
     reset() { dash.plan = null; dash.items.forEach(o => { o.g.visible = false; }); dash.items = []; dash.jy = dash.jv = 0; dash.sprint = 0; stumble = 0; creakNext = false; leapT = 0; perch.on = false; perch.k = 0; zoom = false; combo = 0; trick = null; walk = null; job = null; fallJob = null; drop = null; tip = null; nightOn = false; calmNight = false; comet = null; netOn = false; startRoad();   /* a new road: the old road's walk or beam never lands on it (G6) */ stormOn = false; stormD = 9; dusk = 0; gust = 0; rainbow.material.opacity = 0; walkers.forEach(w => scene.remove(w.o)); walkers.length = 0; crystal.visible = false; while (hollow.children.length) hollow.remove(hollow.children[0]); },
     gap() { return gap && { w: gap.w, kind: gap.kind, whole: gap.whole, stub: gap.stub }; },
