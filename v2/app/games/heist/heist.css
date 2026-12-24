@@ -1,0 +1,98 @@
+/* v2/app/games/heist/heist.css: THE GREAT HEIST MYSTERY. The world fills the screen; the case card, the gold act button and the labels
+   sit over it, big and clear (Andika, the stage font). Nothing covers the thing he must read: the card is at the top, the act at the bottom. */
+html,body.st,body{margin:0;height:100%;overflow:hidden;background:#141a26;font-family:Andika,system-ui,sans-serif;color:#fff}
+#stagebox{position:fixed;inset:0;overflow:hidden;touch-action:none}
+#world{width:100%;height:100%;display:block}
+#ui{position:fixed;inset:0;pointer-events:none;z-index:5}
+#ui button,#ui .hx-case,#ui .hx-reader,#ui .hx-titlecard,#ui .hx-endcard,#ui .gk-miss,#ui .hx-how,#ui .hx-hud,#ui .hx-pad{pointer-events:auto}
+.hx-loading{position:absolute;inset:0;display:grid;place-items:center;font-size:40px;font-weight:800;color:#ffe7b0;text-shadow:0 3px 12px #000}
+
+/* labels in the world (gfx-kit labels): a ? over each thing, its line when he stands by it; door names always */
+.hx-label{font-family:Andika,system-ui,sans-serif;white-space:nowrap;user-select:none;cursor:pointer}
+.hx-spot{display:flex;align-items:center;gap:8px;background:rgba(20,26,40,.78);border:2px solid #ffd27a;color:#fff;border-radius:16px;padding:6px 12px;font-size:22px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.hx-spot .hx-q{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#ffd27a;color:#3a2400;font-weight:900}
+.hx-spot .hx-line{display:none;max-width:360px;white-space:normal;font-size:22px;line-height:1.25}
+.hx-spot.hx-open .hx-line{display:inline}
+.hx-spot.hx-open{background:rgba(255,248,230,.97);color:#2a1d0c;z-index:3}
+.hx-spot.hx-read:not(.hx-open){border-color:#9fd8ff}
+.hx-spot.hx-ok{border-color:#3ddc84;background:#eafff1;color:#103d22}
+.hx-spot.hx-no{border-color:#ff8a5c}
+.hx-done{opacity:.35}
+.hx-door{background:rgba(255,246,226,.95);color:#2a1d0c;border:3px solid #9fd8ff;border-radius:14px;padding:6px 14px;font-size:24px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.hx-door b{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:6px;border-radius:8px;background:#2a3d5a;color:#fff;font-size:20px}
+.hx-think{white-space:normal;max-width:240px;text-align:center}
+.hx-door.hx-ok{border-color:#3ddc84;background:#eafff1}
+.hx-door.hx-no{border-color:#ff8a5c;animation:hxshake .35s}
+.hx-who{font-weight:800}
+@keyframes hxshake{0%,100%{translate:0}25%{translate:-6px}75%{translate:6px}}
+
+/* the top bar and the case card */
+.hx-hud{position:absolute;top:8px;left:8px;right:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hx-where{background:rgba(16,22,36,.82);border-radius:14px;padding:6px 14px;display:flex;flex-direction:column;line-height:1.1}
+.hx-where b{font-size:20px;color:#ffd27a}.hx-where span{font-size:15px;color:#cfe0ff}
+.hx-dots{display:flex;gap:6px;background:rgba(16,22,36,.7);padding:8px 10px;border-radius:12px}
+.hx-dots i{width:14px;height:14px;border-radius:50%;background:#44506a}.hx-dots i.on{background:#ffd27a}.hx-dots i.now{background:#9fd8ff;box-shadow:0 0 0 3px rgba(159,216,255,.35)}.hx-dots i.big{border-radius:3px;transform:rotate(45deg)}
+.hx-sthud{margin-left:auto}.hx-sthud .st-hud{background:rgba(16,22,36,.7);border-radius:12px;margin:0;padding:4px 8px;color:#fff}
+.hx-pause{font:inherit;font-size:18px;font-weight:800;border:0;border-radius:12px;padding:10px 14px;background:#e9eef7;color:#1d2a40;cursor:pointer}
+.hx-cardbox{position:absolute;top:70px;left:8px;width:min(500px,calc(100% - 16px))}
+.hx-case{background:rgba(255,250,238,.96);color:#2a1d0c;border-radius:18px;padding:12px 18px;box-shadow:0 8px 26px rgba(0,0,0,.45)}
+.hx-case.hx-big{border:3px solid #ffb000}
+.hx-tag{margin:0;font-size:15px;font-weight:800;color:#9a5b00;text-transform:uppercase;letter-spacing:.06em}
+.hx-t{margin:2px 0 4px;font-size:20px;line-height:1.3}
+.hx-qq{margin:0;font-size:22px;font-weight:800;color:#13315c}
+.hx-do{margin:6px 0 0;font-size:17px;color:#5a4a30}.hx-do:empty{display:none}
+.hx-notes{margin:6px 0 0;padding-left:26px;font-size:18px;line-height:1.3}.hx-notes li.got{color:#13315c}.hx-notes i{color:#9a8a70}
+.hx-note{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(16,22,36,.88);color:#fff3cf;border-radius:14px;padding:8px 16px;font-size:20px;max-width:min(560px,92%);text-align:center}
+.hx-actbar{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center}
+.hx-act{font-size:26px;min-width:280px}.hx-act kbd{font:inherit;font-size:14px;background:rgba(0,0,0,.12);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.hx-pad{position:absolute;left:12px;bottom:14px;display:none;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,58px);gap:6px}
+.hx-pad button{font-size:24px;border:0;border-radius:14px;background:rgba(233,238,247,.85);color:#1d2a40}
+.hx-pad button[data-d="0,1"]{grid-column:2}.hx-pad button[data-d="-1,0"]{grid-column:1;grid-row:2}.hx-pad button[data-d="1,0"]{grid-column:3;grid-row:2}.hx-pad button[data-d="0,-1"]{grid-column:2;grid-row:2}
+@media (pointer:coarse){.hx-pad{display:grid}}
+
+/* stage 3: the reading card */
+.hx-reader{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(760px,calc(100% - 16px));background:rgba(255,250,238,.98);color:#2a1d0c;border-radius:20px;padding:14px 18px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.hx-reader .hx-who{margin:0;font-size:16px;color:#9a5b00;text-transform:uppercase;letter-spacing:.05em}
+.hx-rq{margin:2px 0 10px;font-size:24px;font-weight:800;color:#13315c}
+.hx-sents,.hx-opts{display:grid;gap:8px}
+.hx-sent,.hx-opt{font:inherit;text-align:left;font-size:22px;line-height:1.25;border:3px solid #d9c9a8;background:#fff;color:#2a1d0c;border-radius:14px;padding:10px 14px;cursor:pointer}
+.hx-sent b,.hx-opt b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#2a3d5a;color:#fff;font-size:18px;margin-right:8px}
+.hx-sent.hx-right,.hx-opt.hx-right{border-color:#3ddc84;background:#eafff1}.hx-sent.hx-wrong,.hx-opt.hx-wrong{border-color:#ff8a5c;background:#fff1ea}
+.hx-look{border-color:#ffb000;background:#fff8e0}.hx-hint{border-color:#ffb000;animation:hxpulse 1s infinite}
+@keyframes hxpulse{50%{box-shadow:0 0 0 6px rgba(255,176,0,.35)}}
+.hx-proved{margin:0 0 10px;font-size:20px;background:#eafff1;border-left:5px solid #3ddc84;padding:6px 12px;border-radius:8px}
+.hx-how{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fffaf0;color:#2a1d0c;border-radius:16px;padding:12px 22px;font-size:21px;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+
+/* title, end, pause */
+.hx-title,.hx-end,.hx-paused{position:absolute;inset:0;display:grid;place-items:center;pointer-events:auto}
+.hx-title{background:linear-gradient(90deg,rgba(8,12,22,.72),rgba(8,12,22,.15) 60%,transparent);place-items:center start;padding-left:5vw}
+.hx-end,.hx-paused{background:rgba(8,12,22,.45)}
+.hx-titlecard{max-width:520px;padding:10px}
+.hx-kicker{margin:0;color:#ffd27a;font-size:18px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.hx-title h1{margin:4px 0 8px;font-size:54px;line-height:1.02;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+.hx-story{font-size:22px;line-height:1.35;margin:0 0 16px}
+.hx-stages{display:grid;gap:8px;margin-top:18px}
+.hx-st{font:inherit;display:grid;grid-template-columns:1fr auto;text-align:left;background:rgba(255,250,238,.92);color:#2a1d0c;border:0;border-radius:14px;padding:8px 14px;cursor:pointer}
+.hx-st b{font-size:20px}.hx-st span{grid-column:1;font-size:16px;color:#5a4a30}.hx-st i{grid-row:1/3;grid-column:2;align-self:center;color:#c98a00;font-style:normal;font-size:22px}
+.hx-st.hx-locked{opacity:.5;cursor:default}
+.hx-gearrow{color:#ffd27a;font-size:17px}.hx-keys{color:#cfe0ff;font-size:16px;margin-top:14px}
+.hx-endcard{background:rgba(255,250,238,.97);color:#2a1d0c;border-radius:22px;padding:18px 26px;max-width:min(520px,92vw);text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.hx-endcard h2{margin:0 0 6px;font-size:34px;color:#13315c}.hx-endcard .hx-story{font-size:21px}
+.hx-stat{font-size:18px;margin:4px 0}
+.hx-gear{display:flex;flex-direction:column;gap:2px;background:#fff3cf;border:2px solid #ffb000;border-radius:14px;padding:8px 12px;margin:8px 0;font-size:18px}
+.hx-endgo{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.hx-plain{font:inherit;font-size:19px;font-weight:700;border:2px solid #b9a98a;background:#fff;color:#2a1d0c;border-radius:14px;padding:10px 18px;cursor:pointer}
+.hx-calm{display:block;margin:10px 0;font-size:18px}
+.gk-miss{z-index:20}
+
+@media (max-width:700px){
+  .hx-title{padding:0 4vw;place-items:end center;background:linear-gradient(0deg,rgba(8,12,22,.85),rgba(8,12,22,.2) 70%,transparent)}
+  .hx-title h1{font-size:38px}.hx-story{font-size:19px}
+  .hx-cardbox{top:62px}.hx-case{padding:8px 12px}.hx-t{font-size:18px}.hx-qq{font-size:20px}.hx-do{font-size:15px}.hx-notes{font-size:15px}
+  .hx-where b{font-size:16px}.hx-where span{display:none}.hx-dots{padding:6px}.hx-dots i{width:10px;height:10px}
+  .hx-pause{font-size:15px;padding:8px 10px}
+  .hx-spot{font-size:17px;padding:4px 8px}.hx-spot .hx-line{font-size:17px;max-width:230px}.hx-door{font-size:17px;padding:4px 8px}
+  .hx-act{font-size:21px;min-width:0}.hx-act kbd{display:none}.hx-actbar{bottom:14px;left:auto;right:12px}
+  .hx-sent,.hx-opt{font-size:18px;padding:8px 10px}.hx-rq{font-size:20px}
+  .hx-note{bottom:150px;font-size:17px}
+}
