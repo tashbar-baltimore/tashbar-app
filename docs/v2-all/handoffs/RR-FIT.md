@@ -45,3 +45,22 @@ I built this fix and I looked at 6 of these lessons before it. Another reviewer 
 - the 8 needs-fix rows first: t0010 t0026 t0027 t0030 t0032 t0034 t0047 t0052, then r4-7.
 
 Their rows stay in needs-fix.json until that reviewer clears them.
+
+## REVIEW REQUEST for COORD (a fresh reviewer under the existing board; I do not clear anything myself)
+
+- **Candidate:** branch `claude/gifted-franklin-3i71t7` at **e1b2dbd7e**. The fix commits are b0269a0bb, 852251c69 and e1b2dbd7e. They touch only `v2/app/reading/rd-room.js`, `v2/app/reading/rd-unit.js` and `v2/app/reading/r4-7.js`, plus handoff and evidence files.
+- **The reviewer may not be** session_0185JPkz9NQxTgRGsGV4c2vT (built the fix, looked at 6 of these) or the builders of these lessons.
+- **Affected pages, 77:**
+  - **Review Room, rd-room.js, 51:** t0001 t0003 t0004 t0005 t0006 t0007 t0008 t0009 t0010 t0011 t0012 t0013 t0014 t0015 t0016 t0017 t0018 t0019 t0020 t0021 t0022 t0023 t0024 t0025 t0026 t0027 t0028 t0029 t0030 t0031 t0032 t0033 t0034 t0035 t0036 t0037 t0038 t0039 t0040 t0041 t0042 t0043 t0044 t0045 t0046 t0047 t0048 t0049 t0050 t0051 t0052 
+  - **rd-unit.js, 26:** r1-1 r1-2 r1-3 r3-1 r3-2 r3-3 r3-4 r3-5 r3-6 r3-7 r3-8 r3-9 r4-1 r4-2 r4-3 r4-4 r4-5 r4-6 r4-7 r4-8 r6-1 r6-2 r6-3 r6-4 r6-5 r6-6 
+- **Order:**
+  1. The 8 needs-fix Review Room rows: t0010 t0026 t0027 t0030 t0032 t0034 t0047 t0052.
+  2. r4-7.
+  3. The other 43 Review Room pages.
+  4. The other 25 rd-unit pages (the line-break change only).
+- **Per page:** robot to Done at 1366x768 and 390x844, then look at every screen at screen size. Full-page shots resize the window and re-fit the layout, so they do not show the 768 view. Then the teaching gate and `look.js add` on a pass, or a needs-fix row on a fail. Clear a needs-fix row only on a pass.
+- **What to judge:**
+  - the choices, Hint and Next sit above 768 at 1366;
+  - the story under the picture is readable, and the longest plays scroll inside their box;
+  - the proof notes on the picture are fitting and never show in the check;
+  - phones are unchanged except for the notes.
