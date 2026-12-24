@@ -78,19 +78,19 @@ export function flightLook(o = {}) {
       for (let r = 0; r < rows - 1; r++) for (let j = 0; j < COLS; j++) { const a = r * (COLS + 1) + j, b = a + COLS + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
       const mp = tex(G0[z.th] || '/pics/game-tex-meadow.webp'); if ((o.groundTurn || {})[z.th]) { mp.center.set(0.5, 0.5); mp.rotation = Math.PI / 2; }   /* a layered cliff texture: its layers run along the wall, not up it */
-      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: mp, roughness: 0.95, side: THREE.DoubleSide })); scene.add(m); });
+      const m = new THREE.Mesh(g, o.cheap ? new THREE.MeshLambertMaterial({ map: mp, side: THREE.DoubleSide }) : new THREE.MeshStandardMaterial({ map: mp, roughness: 0.95, side: THREE.DoubleSide })); scene.add(m); });   /* o.cheap (Sky Command): a weak GPU lights the same painted ground per vertex */
     /* 1b. the roads (proof 7): Dot's track texture with its kerbs (the forest road), cobbles (the village road), laid on the land with its banking */
     zones.forEach((z) => { const R0 = RD[z.th]; if (!R0) return; const a0 = Math.max(0, z.s0), a1 = Math.min(LEN - 2, z.s1 === 1e9 ? LEN : z.s1 + 6);
       const strip = (o0, o1, url, rep, lift) => { const pos = [], uv = [], idx = []; let rows = 0;
         for (let s = a0; s <= a1; s += 2, rows++) [o0, o1].forEach((off, j) => { const q = px(s, off, land(s, off) + lift); pos.push(q.x, q.y, q.z); uv.push(j * rep[0], s / rep[1]); });
         for (let r = 0; r < rows - 1; r++) { const a = r * 2; idx.push(a, a + 2, a + 1, a + 2, a + 3, a + 1); }
         const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
-        const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tex(url), roughness: 0.9, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 })); scene.add(m); };
+        const m = new THREE.Mesh(g, new (o.cheap ? THREE.MeshLambertMaterial : THREE.MeshStandardMaterial)(Object.assign({ map: tex(url), side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 }, o.cheap ? {} : { roughness: 0.9 }))); scene.add(m); };
       strip(-8, 8, R0.road, [1, 16], 0.05); if (R0.kerb) { strip(-8.9, -8, R0.kerb, [1, 4], 0.07); strip(8, 8.9, R0.kerb, [1, 4], 0.07); } });
     /* 2. the sea: a wide plane under the coast, its painted water sliding slowly (the tide), with a little shine */
     const cz = zones.find((z) => base(z.th) === 'coast');
     if (cz) { const len = Math.min(cz.s1, C.len) - cz.s0 + 200, c = C.at(cz.s0 + len / 2 - 100), t = tex(o.water || '/pics/game-tex-water.webp', [40, len / 12]);
-      const sea = new THREE.Mesh(new THREE.PlaneGeometry(1800, len).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: t, roughness: 0.25, metalness: 0.15, color: 0xcfe6ff }));
+      const sea = new THREE.Mesh(new THREE.PlaneGeometry(1800, len).rotateX(-Math.PI / 2), (o.cheap ? new THREE.MeshPhongMaterial({ map: t, shininess: 60, specular: 0x334455, color: 0xcfe6ff }) : new THREE.MeshStandardMaterial({ map: t, roughness: 0.25, metalness: 0.15, color: 0xcfe6ff })));
       sea.position.set(c.x, c.y + SEA, -(cz.s0 + len / 2 - 100)); scene.add(sea); L.sea = { mesh: sea, t, s0: cz.s0 - 100, s1: cz.s0 + len - 100 }; }
     /* 3. the sky: Dot's panorama for each stretch, cross-fading (o.skies: theme -> url) */
     const geo = new THREE.CylinderGeometry(700, 700, 700, 48, 1, true); L.skies = {};

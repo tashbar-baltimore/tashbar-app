@@ -100,6 +100,7 @@ const Qs = new URLSearchParams(location.search), B = window.CARTBANK, S = window
 if (Qs.get('calm') === '1') document.documentElement.classList.add('gk-still');
 const touch = matchMedia('(hover: none) and (pointer: coarse)').matches, narrow = () => innerWidth < 600;
 const rnd = Math.random;
+const weak = (() => { try { const g = document.createElement('canvas').getContext('webgl'), d = g && g.getExtension('WEBGL_debug_renderer_info'), r = d ? String(g.getParameter(d.UNMASKED_RENDERER_WEBGL)) : ''; window.__gpu = r; return /swiftshader|llvmpipe|software|mali-4|mali-t|powervr|intel\(r\) hd graphics [2-5]/i.test(r); } catch (e) { return false; } })();
 
 /* ---------- LEVELS: one per Grade 3 times lesson (the same bank and lessons as Hover Run) ---------- */
 const LEVELS = [
@@ -140,7 +141,8 @@ const OFFS = [[-12, 0, 12], [-15, -5, 5], [-10, 0, 10]];   /* the boats keep cle
 /* NEVER ON HIS LINE (as in Hover): a canyon or wind choice uses 3 of 4 openings, never the one he is flying in (fog closes that one), so a still boy answers nothing */
 const SLOTS = [[-13.5, -4.5, 4.5, 13.5], null, [-12, -4, 4, 12]];
 const stageAt = (s) => (s < 1700 ? 0 : s < 3400 ? 1 : s < SUMMIT ? 2 : 3);
-const LK = flightLook({ alias: { storm: 'pass', dusk: 'village' }, ridges: RIDGES, sea: -7.5, hi: 9, half: 120, gateS: SUMMIT, noEagle: 1,
+const CHEAP = Qs.get('cheap') != null ? Qs.get('cheap') === '1' : weak;
+const LK = flightLook({ cheap: CHEAP, alias: { storm: 'pass', dusk: 'village' }, ridges: RIDGES, sea: -7.5, hi: 9, half: 120, gateS: SUMMIT, noEagle: 1,
   stackOffs: [-24, -30, -21, -34, -27, -38],
   treeSheets: { tree: { url: '/pics/game-sky-pines.webp', frames: 3, fill: 0.89, foot: 0.06 }, snow: { url: '/pics/mx-pines.webp', frames: 4, fill: 0.93, foot: 0.04 } },
   roads: { dusk: { road: '/pics/game-tex-cobble.webp' } },
@@ -151,11 +153,14 @@ const LOOK = [{ fog: 0xdbe6ee, near: 70, far: 330, sun: 0xfff4e0, si: 2.2, hemi:
   { fog: 0x8d97a6, near: 45, far: 250, sun: 0xc9d4e6, si: 1.3, hemi: 0.75 }, { fog: 0xb9a7c4, near: 60, far: 300, sun: 0xffc28a, si: 1.6, hemi: 0.8 }];
 
 /* ---------- three.js ---------- */
-const canvas = $('world'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+/* SPEED (proof 2): no multisample on a weak or software GPU (it costs the most there); the world draws at a lower resolution only when the frame rate needs it */
+const AA = Qs.get('aa') != null ? Qs.get('aa') === '1' : !weak;
+const canvas = $('world'), renderer = new THREE.WebGLRenderer({ canvas, antialias: AA, powerPreference: 'high-performance' });
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = Qs.get('tm') === '0' ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 const scene = new THREE.Scene(); scene.fog = new THREE.Fog(LOOK[0].fog, LOOK[0].near, LOOK[0].far); scene.background = new THREE.Color(0x6a9ad8);
 const camera = new THREE.PerspectiveCamera(60, 1, 0.3, 1500);
-const Q = GFX.quality(renderer, { key: 'sky1' }), meter = GFX.meter(), F = GFX.fx(scene, camera, Q), LB = GFX.labels(camera, $('labels'), { ref: 22, gap: 10 });
+const Q = GFX.quality(renderer, { key: 'sky1' }); const RS = +(Qs.get('rs') || 0); if (RS) Q.onChange(() => { renderer.setPixelRatio(RS); resize(); });
+const meter = GFX.meter(), F = GFX.fx(scene, camera, Q), LB = GFX.labels(camera, $('labels'), { ref: 22, gap: 10 });
 const hemi = new THREE.HemisphereLight(0xdfeeff, 0x6b5a45, 1.0), sun = new THREE.DirectionalLight(0xfff4e0, 2.2); sun.position.set(-60, 120, 40); scene.add(hemi, sun, sun.target);
 const TL = new THREE.TextureLoader(), tex = (u, r) => { const t = TL.load(u); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; if (r) t.repeat.set(r[0], r[1]); return t; };
 const loader = new GLTFLoader(), load = (u) => new Promise((ok) => loader.load(u, (g) => ok(g.scene), undefined, () => ok(null)));
@@ -174,6 +179,7 @@ const ready = Promise.all([load('/models/game-plane-2.glb'), load('/models/game-
   const fit = (m, w, axis = 'x') => { const b = new THREE.Box3().setFromObject(m), sz = b.getSize(new THREE.Vector3()); return w / (sz[axis] || 1); };
   if (pl) { const k = fit(pl, 3.4); pl.scale.setScalar(k); const g = new THREE.Group(); g.add(pl); const b = new THREE.Box3().setFromObject(pl), c = b.getCenter(new THREE.Vector3()); pl.position.sub(c);
     g.rotation.order = 'YXZ'; scene.add(g); M.plane = g; pl.traverse((o) => { if (o.name === 'prop') M.prop = o; }); }
+  if (CHEAP) [rock, cloud, b2, b3, crate, eagle].forEach((m) => m && m.traverse((o) => { if (o.isMesh && o.material && o.material.isMeshStandardMaterial) { const q = o.material; o.material = new THREE.MeshLambertMaterial({ map: q.map, color: q.color, emissive: q.emissive, emissiveMap: q.emissiveMap, transparent: q.transparent, opacity: q.opacity, side: q.side }); } }));
   M.rock = rock; M.cloud = cloud; M.boat = [b2, b3].filter(Boolean); M.crate = crate; M.eagle = eagle; window.__models = Object.keys(M).filter((k) => M[k] && (!Array.isArray(M[k]) || M[k].length)); });
 
 /* ---------- input: steer (arrows / A D / number pad 4 6), climb (Up / W / pad 8, Down / S / pad 5), pick (1 2 3, pad 1 2 3, tiles) ---------- */
@@ -315,9 +321,11 @@ $('pause').onclick = () => setPause(true); $('goon').onclick = () => { setPause(
 addEventListener('keydown', (e) => { const ov = ['paused', 'twice'].find((id) => $(id).style.display === 'flex'); if (!ov) return; if (['Enter', 'NumpadEnter', 'Space', 'KeyP', 'Escape'].includes(e.code)) { e.preventDefault(); e.stopPropagation(); (ov === 'paused' ? $('goon') : $('twGo')).click(); } }, true);
 
 /* ---------- THE FRAME ---------- */
-let last = performance.now(), started = false; const fwd = new THREE.Vector3(), tmp = new THREE.Vector3(), camPos = new THREE.Vector3(), camLook = new THREE.Vector3(); let camInit = false, landT = 0; const FC = new THREE.Color(), SC = new THREE.Color();
+let last = performance.now(), started = false, rsT = 0; const fwd = new THREE.Vector3(), tmp = new THREE.Vector3(), camPos = new THREE.Vector3(), camLook = new THREE.Vector3(); let camInit = false, landT = 0; const FC = new THREE.Color(), SC = new THREE.Color();
 function frame(now) {
   requestAnimationFrame(frame); let dt = Math.min(0.05, (now - last) / 1000); last = now; meter.tick(now); Q.tick(dt);
+  /* one more step for a weak GPU: at the lowest quality and still under 29 fps, the world (never the answers: they are page text) draws at 0.6 */
+  if (started && !RS && weak && Q.q === 0 && (rsT += dt) > 3) { rsT = 0; if (meter.fps < 29 && renderer.getPixelRatio() > 0.61) { renderer.setPixelRatio(0.6); resize(); window.__rs = 0.6; } }
   if (paused || !started) { if (!started) render(dt, 0); return; }
   P.t += dt; const st = stageAt(P.s);
   /* the next choice opens when the last one is behind him */
