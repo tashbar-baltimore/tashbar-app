@@ -76,9 +76,9 @@ const SEGS = [];
     const plan = [];
     for (let k = 0; k < st.n; k++) plan.push('j');
     if (st.manifests) { plan.splice(2, 0, 'm', 'bridge'); plan.splice(5, 0, 'm'); }
-    let flip = 1;
+    let flip = 1, jk = 0;
     plan.forEach((p, k) => {
-      if (p === 'j') { EV.push({ kind: 'j', s: s + 36, st: si, n: k }); seg(36, st.theme, 0, 0); seg(78, st.theme, 0, 0);   /* the junction stretch is straight */
+      if (p === 'j') { EV.push({ kind: 'j', s: s + 36, st: si, n: jk++ }); seg(36, st.theme, 0, 0); seg(78, st.theme, 0, 0);   /* the junction stretch is straight */
         const bend = (si === 0 ? 0.006 : 0.012) * flip; flip = -flip;
         if (st.hazards && k % 2 === 1) { EV.push({ kind: 'hz', s: s + 34, st: si }); }
         seg(26, st.theme, bend, st.hazards ? 0.07 : si === 2 ? 0.03 : 0); seg(26, st.theme, -bend * 0.6, st.hazards ? -0.05 : 0); }
@@ -153,7 +153,7 @@ function cutout(url, h, aspect) { const m = new THREE.Mesh(new THREE.PlaneGeomet
 
 function buildWorld() {
   scene.background = new THREE.Color(THEME.yard.sky); scene.fog = new THREE.Fog(THEME.yard.fog, 70, 420);
-  scene.add(new THREE.HemisphereLight(0xf4f8ff, 0x7a6a55, 1.25));
+  WORLD.hemi = new THREE.HemisphereLight(0xf4f8ff, 0x7a6a55, 1.25); scene.add(WORLD.hemi);
   const sun = new THREE.DirectionalLight(0xfff0d8, 2.1); sun.position.set(40, 70, 30); scene.add(sun, sun.target); WORLD.sun = sun;
   if (Q) Q.shadowLight(sun, 22);
   const pano = new THREE.Mesh(new THREE.CylinderGeometry(700, 700, 800, 40, 1, true), new THREE.MeshBasicMaterial({ map: tex(THEME.yard.pano, [3, 1]), side: THREE.BackSide, fog: false }));
@@ -200,7 +200,9 @@ function buildWorld() {
   /* the tunnel portals (the mountain's junctions): a rock wall across all branches, one stone arch per branch */
   JUNCS.filter((j) => j.st === 2 && (j.n === 2 || j.n === 3)).forEach((j) => { const s = j.s + 50, wall = new THREE.Group();
     const a = at(s), cen = P3(s, 0, 0); wall.position.copy(cen); wall.rotation.y = -a.h;
-    const rock = new THREE.Mesh(new THREE.BoxGeometry(40, 16, 6), new THREE.MeshStandardMaterial({ map: tex('/pics/game-tex-cliffrock.webp', [4, 2]), roughness: 1 })); rock.position.set(0, 8, -3); wall.add(rock);
+    const rg = new THREE.PlaneGeometry(120, 40, 24, 8), rp = rg.attributes.position;   /* a cliff face, rough and leaning back, with the portals cut into its foot */
+    for (let i = 0; i < rp.count; i++) { const x = rp.getX(i), y = rp.getY(i) + 20; const edge = Math.abs(x) > 12 || y > 9; rp.setXYZ(i, x, y - (Math.abs(x) / 60) ** 2 * 18, edge ? -(y * 0.35) - Math.sin(x * 0.7 + y) * 1.4 : -0.3); }
+    rg.computeVertexNormals(); const rock = new THREE.Mesh(rg, new THREE.MeshStandardMaterial({ map: tex('/pics/game-tex-cliffrock.webp', [6, 2]), roughness: 1, side: THREE.DoubleSide })); rock.position.set(0, 0, -0.4); wall.add(rock);
     j.offs.forEach((o) => { const arch = new THREE.Mesh(new THREE.TorusGeometry(2.3, 0.45, 8, 16, Math.PI), MAT.stone); arch.position.set(o, 3.2, 0.1); wall.add(arch);
       const hole = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 5.4), MAT.dark); hole.position.set(o, 2.6, 0.05); wall.add(hole); });
     scene.add(wall); j.tunnel = wall; });
@@ -486,6 +488,9 @@ function draw(dt) {
   [TRAIN.tender].concat(TRAIN.cars).forEach((c) => c.userData.wheels.forEach((w) => { w.rotation.x += (R.v * dt) / 0.42; }));
   if (F && R.v > 0.3 && Math.random() < dt * (2 + R.v * 0.5)) { const p = TRAIN.eng.localToWorld(TRAIN.eng.userData.stack.clone()); F.dust ? F.dust(p, 3, 0xf4f1ea) : null; }
   if (R.boost > 0 && F) F.sparks(TRAIN.eng.localToWorld(new THREE.Vector3(0, 0.6, -1)), 2);
+  /* inside a tunnel the world goes dark for a moment; the earned headlamp keeps it brighter */
+  const inT = JUNCS.some((j) => j.tunnel && R.s > j.s + 49 && R.s < j.s + 76), dim = inT ? (R.earn.lamp ? 0.45 : 0.2) : 1;
+  WORLD.dim = lerp(WORLD.dim == null ? 1 : WORLD.dim, dim, Math.min(1, dt * 4)); if (WORLD.hemi) { WORLD.hemi.intensity = 1.25 * WORLD.dim; WORLD.sun.intensity = 2.1 * WORLD.dim; }
   CRATES.forEach((c) => { c.t += dt; c.o.position.y = Math.max(c.y0, c.o.position.y - dt * 6); });
   for (const e of EV) if (e.kind === 'm' && e.lamp == null && LBL) { e.lamp = 1; e.pin = LBL.pin(signPlate('Bridge-keeper', 'manifest check', '#6b4a1a'), P3(e.s - 4, -3.4, 3.2), { minPx: 26 }); }
   const g = $('#gauge'); if (g) { g.style.setProperty('--v', clamp(R.v / 22, 0, 1).toFixed(3)); const lb = g.querySelector('b'), j = nextJ();
