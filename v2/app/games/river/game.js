@@ -196,6 +196,9 @@ function next() {
   else return finish();
   if (!again && !more && R.k === RUN - rapidsN() + 1 && !R.rapids) rapidsStart();
   else if (R.rapids && !R.rapids.done && !R.creaked && !P.calm) { R.creaked = 1; say(PIC.keeper, pick(FUN.creak)); }   /* before this rope rises (river-fun-rev1 MUST 1-3: short, seen, not in Calm) */   /* the old rope creaks in the fast water: the right channel is the safe way through */
+  if (!again && !more && !it.review && it.lv === R.lv && !(P.lvT && P.lvT[R.lv]) && (!R.teach || (R.teach === 1 && R.asked === 0)) && it.kind !== 'spot') {   /* teach on a find-the-place rope */
+    const L = B.level(it.lv), sp = L.items.map((_, j) => j).filter(j => L.items[j].kind === 'spot');
+    if (sp.length) it = B.item(it.lv, sp[Math.floor(Math.random() * sp.length)]); }
   it.again = again; it.more = more; cur = it; armed = false; S.item(); if (again) S.paid = true;
   /* G-WATER pass 4 (TEACH, PRACTICE, DEEPEN; GAMES-2-REBUILD "explicit teaching before the independent check"): the first time he
      plays a level, rope 1 is "Watch me" (the rope with its right place and the steps, before he steers) and rope 2 is "Together"
@@ -204,9 +207,9 @@ function next() {
   if (fresh && !R.teach) { R.teach = 1; it.watch = true; }
   else if (fresh && R.teach === 1 && R.asked === 0) { R.teach = 2; it.together = true; it.helped = true; S.paid = true; }   /* a rope that comes back does not pay twice */
   const p = HP.prompt(it), lvl = B.level(it.lv), tog = it.together ? togetherSteps(it) : null;
-  card('<div class="rv-q"><div class="rv-qt"><small>' + esc(it.watch ? 'Watch me' : it.together ? 'Together' : again ? 'Again: ' + p.tag : it.twin ? 'Twin rope: the same place' : more ? 'One more like it' : it.review ? 'Review: ' + lvl.name : p.tag) + '</small><h2>' + p.html + '</h2></div>' +
+  card('<div class="rv-q"><div class="rv-qt"><small>' + esc(it.watch ? 'Watch me' : it.together ? 'Together' : again ? 'Again: ' + p.tag : it.twin ? 'Twin rope: the same place' : more ? 'One more like it' : it.review ? 'Review: ' + lvl.name : p.tag) + '</small><h2>' + p.html + '</h2>' +
     (it.from ? '<p class="rv-from"><i class="rv-fromdot"></i>Start at the light on ' + HP.nums(esc(it.from.label)) + '.</p>' : '') +
-    (tog ? '<ol class="rv-tog">' + tog.map(x => '<li>' + HP.nums(x) + '</li>').join('') + '</ol>' : '') +
+    (tog ? '<ol class="rv-tog">' + tog.map(x => '<li>' + HP.nums(x) + '</li>').join('') + '</ol>' : '') + '</div>' +
     '<button class="rv-hear" id="hear" aria-label="Hear it again">🔊</button><button class="rv-how" id="how">How to do it</button></div>');
   $('#hear').onclick = () => SP(tog ? p.say + ' ' + tog.join(' ') : p.say);
   $('#how').onclick = () => howTo(it);
@@ -259,6 +262,8 @@ function ropeSteps(it, pv) {
   const n1 = Math.round(1 / L.tick), frac = /\//.test(pv.right + it.t), out = ['Each mark on this rope is ' + (frac && n1 > 1 && Math.abs(n1 * L.tick - 1) < 1e-9 ? '1/' + n1 : fmtN(L.tick)) + '.'];
   const gp = groupsOf(it);
   if (gp) out.push('1/' + gp.b + ' is ' + gp.g + ' marks.' + (gp.a > 1 ? ' So ' + gp.a + '/' + gp.b + ' is ' + gp.a + ' × ' + gp.g + ' = ' + gp.a * gp.g + ' marks.' : ''));
+  else if (it.from) { const k = Math.round((r.v - it.from.v) / L.tick);   /* G-WATER pass 4: adding is a jump from the first number */
+    out.push('Start at the light on ' + it.from.label + '.'); if (k) out.push('Count ' + Math.abs(k) + (Math.abs(k) === 1 ? ' mark' : ' marks') + (k > 0 ? ' on.' : ' back.')); }
   else if (L.lo <= 0 && L.hi >= 0) { const k = (r.v - 0) / L.tick; if (Math.abs(k - Math.round(k)) < 1e-6 && Math.abs(k) >= 1 && Math.abs(k) <= 40) out.push('Count ' + Math.abs(Math.round(k)) + (Math.abs(Math.round(k)) === 1 ? ' mark' : ' marks') + (k < 0 ? ' to the left of 0.' : ' from 0.')); }
   out.push('This one: ' + pv.rule); return out;
 }
@@ -460,13 +465,14 @@ function backToLesson() { K.hush(); window.parent.postMessage('half-done', locat
    through the rope. The channel he is in when he crosses the line before the rope is his answer: no tap and then autopilot. */
 const held = { l: 0, r: 0, up: 0, dn: 0, pl: 0, pr: 0 };
 function feed() { if (!W) return; W.input((held.r || held.pr ? 1 : 0) - (held.l || held.pl ? 1 : 0), held.up, held.dn); }
+const NUMPAD = { Numpad4: 'l', Numpad6: 'r', Numpad8: 'up', Numpad2: 'dn' };   /* G-WATER pass 4: the number pad steers too (4 and 6), 5 rows */
 const KMAP = { ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r', ArrowUp: 'up', w: 'up', W: 'up', ArrowDown: 'dn', s: 'dn', S: 'dn' };
 addEventListener('keydown', e => {
   if (!R || !W || (e.target.closest && e.target.closest('input,textarea'))) return;   /* rev1 MUST: a clicked button never takes the steering away */
-  const k = KMAP[e.key]; if (k) { e.preventDefault(); held[k] = 1; feed(); return; }
-  if ((e.key === ' ' || e.key === 'Enter') && !(e.target.closest && e.target.closest('button'))) { e.preventDefault(); W.row(); }
+  const k = NUMPAD[e.code] || KMAP[e.key]; if (k) { e.preventDefault(); held[k] = 1; feed(); return; }
+  if ((e.key === ' ' || e.key === 'Enter' || e.code === 'Numpad5') && !(e.target.closest && e.target.closest('button'))) { e.preventDefault(); W.row(); }
 });
-addEventListener('keyup', e => { const k = KMAP[e.key]; if (k) { held[k] = 0; feed(); } });
+addEventListener('keyup', e => { const k = NUMPAD[e.code] || KMAP[e.key]; if (k) { held[k] = 0; feed(); } });
 addEventListener('blur', () => { Object.keys(held).forEach(k => { held[k] = 0; }); feed(); });
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (b && e.detail > 0) b.blur(); });   /* a mouse click lets go of the button, so Space rows again */
 const touches = new Map();

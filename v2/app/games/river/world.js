@@ -339,7 +339,7 @@ export async function createWorld(canvas) {
       const ball = new THREE.Mesh(new THREE.SphereGeometry(0.42, 18, 12), new THREE.MeshStandardMaterial({ color: 0xffc23a, emissive: 0xc77a00, emissiveIntensity: 0.9, roughness: 0.4 }));
       ball.position.set(0, 0, 0); buoy.add(ball);
       const fb = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ map: boardTex(it.from.label, 300, 210, false, '#e0a400'), transparent: true }));
-      fb.scale.setScalar(BS() * 0.75); fb.position.set(0, 1.25 * BS(), 0); buoy.add(fb);
+      fb.scale.setScalar(BS() * 1.05); fb.position.set(0, 1.5 * BS(), 0); buoy.add(fb);
       buoy.position.set(bx, 0.55, 1.4); g.add(buoy); }
     G = { s, it, group: g, ppl, cheer: 0, rope, corks, boards, lanes, lanG, chosen: -1, done: false, near: false, mist: it.kind === 'pick' ? 1 : 0, tags: [], line, ring, buoy };
     setMist(G.mist);
