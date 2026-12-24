@@ -50,7 +50,9 @@ Ask for the half.js owner (same as above): `g0-math/parts5 -> /k-numbers/shake-l
 ## Fixed in the live K game halves (same lesson links, nothing else changed)
 - `more7.html` (g0-math/more10, Which Is More?): the same six pairs every game, and the bigger number went right, left, right, left, so the pattern could win. Now a fresh deal: 1-10, two close pairs, the bigger side mixed, never 3 the same side running, never strictly alternating (300 deals checked: 0 bad).
 - `shake8.html` / `shake9.html` (g0-math/parts5, g0-math/parts): the same six spills every game. Now dealt fresh (each part 5 or less; five at least twice in shake8). Play test FAILS 0 for all three.
-- Still fixed lists, next: `story12.html` (g0-math/which) and `chart14.html` (g0-math/miss).
+- `story12.html` (g0-math/which, Story Builder): the signs went + - + - + -, so the sign was a pattern. Now three + and three - stories dealt fresh (never 3 alike running, never strictly alternating), numbers in the ranges the table was built for.
+- `chart14.html` (g0-math/miss with ?to=20, and the Hundred Chart): the same rows and gaps every game. Now new gaps each game (the first number of a row always shows; the column round's gaps start at 34 because the voice says 4, 14, 24). Play test FAILS 0 for both; ?to=20 played to the end at 1366.
+- Every K Numbers game half now deals fresh each game.
 
 ## Asks for other seats
 - **half.js owner (games/half.js):** when this passes its fresh review, map `g0-math/order10 -> /k-numbers/path-levels.html?lv=1`, `g0-math/which -> ?lv=3`, `g0-math/next -> ?lv=4`, and use `?lv=2` for the one more / one less lesson's game half. Until then nothing a boy sees changes (the page is only reachable by its link).

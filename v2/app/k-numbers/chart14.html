@@ -86,6 +86,16 @@ const PLAN = [[21, 10, [23, 26, 29]], [41, 10, [44, 45, 48]], [61, 10, [62, 67, 
    so every round is the lesson's own skill: look at the number before the gap and count on. Later rounds have more gaps. */
 const TO20 = /[?&]to=20\b/.test(location.search);
 if (TO20) PLAN.splice(0, PLAN.length, [11, 10, [13, 16, 19]], [1, 10, [3, 6, 9]], [11, 10, [12, 15, 17]], [1, 10, [2, 5, 7, 10]], [11, 10, [14, 18, 20]], [11, 10, [12, 13, 17, 19]]);
+/* a fresh deal each game (G-KNUM: the same rows and the same gaps every game could be learned by heart): the same kind of rounds as above
+   (to 100: five rows going up and the column of four in the 4th round; to 20: rows 1-10 and 11-20, more gaps later), with new gaps each time.
+   The first number of a row always shows (he counts on from it); gaps are never all side by side. */
+function gapsOf(a, col, k) { for (let t = 0; t < 200; t++) { const g = FR.shuffle(col ? [3, 4, 5, 6, 7, 8, 9] : [1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, k)   /* the column's voice says 4, 14, 24: its gaps start at 34 */.sort((x, y) => x - y); if (g[k - 1] - g[0] === k - 1) continue; return g.map(j => col ? a + j * 10 : a + j); } return [a + 2, a + 5, a + 8].slice(0, k); }
+function deal() {
+  if (TO20) { let st; do { st = [0, 1, 2, 3, 4, 5].map(() => Math.random() < 0.5 ? 1 : 11); } while (st.filter(x => x === 1).length < 2 || st.filter(x => x === 11).length < 2);
+    return st.map((a, i) => [a, 10, gapsOf(a, false, i < 3 ? 3 : 4)]); }
+  const rows = FR.shuffle([1, 11, 21, 31, 41, 51, 61, 71, 81, 91]).slice(0, 5).sort((x, y) => x - y);
+  const p = rows.map(a => [a, 10, gapsOf(a, false, 3)]); p.splice(3, 0, [4, 10, gapsOf(4, true, 3), true]); return p;
+}
 function play(F, i) {
   return new Promise(async res => {
     const [a, c, gaps, col] = PLAN[i]; const nums = Array.from({ length: c }, (_, j) => col ? a + j * 10 : a + j);
@@ -98,6 +108,7 @@ function play(F, i) {
 }
 FR.game({
   id: TO20 ? 'u14-chart20' : 'u14-chart', title: TO20 ? 'Number Chart to 20' : 'Hundred Chart', rounds: 6,
+  reset() { PLAN.splice(0, PLAN.length, ...deal()); },
   hero: '<div class="hero6"><img src="art/mendy-happy.png" alt=""></div>',
   init() { K = mount($('world'), { kids: [], band });   /* no boys here: the board would cover their heads */ },
   demo: async F => {
