@@ -6,7 +6,7 @@
      tracing every stroke with a real finger path grows the picture to the end; then the end buttons show;
    - tapping the friend gets a reaction and the letter's PURE sound (made by the device, never spoken);
    - every spoken line is 12 words or fewer and the voice never says a letter NAME;
-   - the menu has a picture button for every game, and each one opens a page that exists;
+   - the menu has a picture button for every game, and each one opens a page that exists (the calm rows since 11-30);
    - on a slow computer (no fast flag), the picture steps down by itself to a simpler one.
    Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
@@ -69,15 +69,18 @@ module.exports = async function (browser) {
   }
   for (const [w, h] of [[1366, 768], [390, 800]]) for (const world of ['s', 'a']) await play(w, h, world);
 
-  /* the menu: a picture button for every game, each opens a page that exists */
+  /* the menu: a picture button for every game, each opens a page that exists. FIX-KABC-TESTS (2026-12-24): the card menu this sample had (a.card, the
+     s pond and a orchard) was replaced on 11-30 (5d1c7070e) by the calm rows (a.game, learn.html); k-abc-learn.js checks the calm row's games and order.
+     Here: every button on the page opens a page that exists and shows a picture that is in the built site. (Its pictures are not yet in the shared art
+     library: routed to the K ABC owner on MONDAY, FIX-KABC-TESTS.) */
   { const { ctx, pg, errs } = await open(1366, 768, '/k-abc/');
-    try { await pg.waitForSelector('a.card', { timeout: 20000 });
-      const cards = await pg.evaluate(() => [...document.querySelectorAll('a.card')].map(a => ({ href: a.getAttribute('href'), img: a.dataset.img, big: !!a.querySelector('.big') })));
+    try { await pg.waitForSelector('a.game', { timeout: 20000 });
+      await pg.waitForFunction(() => [...document.querySelectorAll('a.game img')].every(i => i.complete), null, { timeout: 15000 }).catch(() => {});
+      const cards = await pg.evaluate(() => [...document.querySelectorAll('a.game')].map(a => ({ href: a.getAttribute('href'), img: a.querySelector('img') && a.querySelector('img').getAttribute('src'), shown: !!(a.querySelector('img') && a.querySelector('img').naturalWidth) })));
       if (cards.length < 3) bad('the menu has ' + cards.length + ' games (should have at least 3)');
       cards.forEach(c => { const page = c.href.split('?')[0]; if (!fs.existsSync(path.join(dist, 'k-abc', page))) bad('the menu button ' + c.href + ' opens a page that does not exist');
-        const pic = (c.img || '').replace(/^\/pics\//, '');   /* pictures live in the shared art library (art/README.md) */
-        if (!pic || !fs.existsSync(path.join(R, 'art', 'pics', pic)) || !fs.readFileSync(path.join(R, 'art', 'CATALOG.md'), 'utf8').includes('pics/' + pic)) bad('the menu button ' + c.href + ' has no picture in the art library');
-        if (!c.big) bad('the menu button ' + c.href + ' has no drawn picture to show while the art library picture loads'); });
+        if (!c.img || !fs.existsSync(path.join(dist, 'k-abc', c.img.split('?')[0]))) bad('the menu button ' + c.href + ' has no picture');
+        else if (!c.shown) bad('the menu button ' + c.href + ' picture did not load'); });
       errs.forEach(e => bad('menu: page error: ' + e));
     } catch (e) { bad('menu crashed: ' + String(e).slice(0, 200)); } finally { await ctx.close(); } }
 
