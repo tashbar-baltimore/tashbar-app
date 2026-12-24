@@ -82,11 +82,12 @@ module.exports = async function (browser) {
       for (let k = 0; k < 80; k++) {
         if (await pg.$('.gk-pay')) { await pg.waitForTimeout(600); await pg.click('.gk-payok'); await pg.waitForTimeout(600); }
         if (await pg.$('.hb-end')) { ended = true; break; }
+        if (await pg.$('.hb-demo')) { await pg.click('#dskip'); await pg.waitForTimeout(300); continue; }
         if (await pg.$('.hb-help')) { taught++; await pg.click('#gotit'); await pg.waitForTimeout(300); }
         if (await pg.$('.hb-run')) { await river(pg, rv, opt); continue; }
-        const s = await pg.evaluate(() => { const s = window.__harbour.state(); return s.cur && !s.busy ? { ans: s.cur.it.ans, slip: s.cur.it.slip, k: s.cur.it.k, step: s.cur.it.g && s.cur.it.g.step, missed: s.cur.missed, done: s.R.done } : null; });
+        const s = await pg.evaluate(() => { const s = window.__harbour.state(); return s.cur && !s.busy && !s.cur.demo ? { ans: s.cur.it.ans, slip: s.cur.it.slip, k: s.cur.it.k, step: s.cur.it.g && s.cur.it.g.step, missed: s.cur.missed, done: s.R.done } : null; });
         if (!s) { await pg.waitForTimeout(300); continue; }
-        if (k === 0) { small = await pg.evaluate(() => Math.min(...[...document.querySelectorAll('.hb-ctl button,.hb-pad button')].map(b => Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height))));
+        if (small == null) { small = await pg.evaluate(() => Math.min(...[...document.querySelectorAll('.hb-ctl button,.hb-pad button')].map(b => Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height))));
           wide = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1); }
         if (!opt.clean && s.done < 8 && !s.missed && taught === 0) {   /* miss first tries until the same mistake on the same kind of question comes back (it does 3 locks later) */
           const wrong = s.slip != null ? s.slip : fmt(s.k + (s.step || 10)); await pg.evaluate(v => window.__harbour.answer(v), String(wrong)); await pg.waitForTimeout(800);
@@ -107,6 +108,77 @@ module.exports = async function (browser) {
       if (!errs.length && taught === 1 && ended && !(small < 48) && !wide && /^You/.test(why.trim())) out.oks.push('Harbour ' + tag + ': a whole stretch, the miss said why, taught again once, end card reached');
     } catch (e) { out.fails.push('Harbour ' + tag + ': ' + String(e).slice(0, 200)); }
     await ctx.close(); }
+  /* FIRST USE (Meir 00:39): the keeper's worked move plays before his first lock; typed digits move the water; number keys pick;
+     the boat never passes a gate he did not steer for; Pause freezes the river. */
+  /* after an answer: steer any river stretch that opens (the boat waits for a steer), until the next lock is ready */
+  async function settle(pg) {
+    for (let t = 0; t < 120; t++) {
+      if (await pg.$('.hb-run')) { await pg.evaluate(() => { window.HBRUN.setTimeScale(4); window.HBRUN.api.drive({ lane: Math.max(0, window.HBRUN.api.state().right) }); }); await pg.waitForTimeout(400); continue; }
+      if (await pg.evaluate(() => { const s = window.__harbour.state(); return !!(s.cur && !s.busy && !document.querySelector('.hb-run')); })) return;
+      await pg.waitForTimeout(500); }
+    throw new Error('the next lock never came'); }
+  async function firstUse(w, h) {
+    const tag = 'first use ' + w + 'x' + h, ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], bad = [];
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
+      return r.abort(); });
+    try {
+      await pg.goto('http://v2.test/games/harbour/index.html?lv=T1'); await pg.waitForSelector('.hb-demo', { timeout: 90000 });
+      await pg.waitForTimeout(1600); const d = await pg.evaluate(() => ({ v: window.__harbour.state().cur.val, why: document.querySelector('#why').textContent }));
+      if (!(d.v > 0) || !/tenth/.test(d.why)) bad.push('the worked move did not raise the water counting tenths (' + d.v + ', "' + d.why + '")');
+      await pg.screenshot({ path: path.join(os.tmpdir(), 'hb-demo-' + w + '.png') });
+      await pg.keyboard.press('Enter'); await pg.waitForFunction(() => { const s = window.__harbour.state(); return s.cur && !s.cur.demo && !s.busy; }, null, { timeout: 8000 });
+      await pg.evaluate(() => { window.__harbour.state().R.chan.on = true; });   /* buoy gates from the first stretch */
+      let it = await pg.evaluate(() => { const c = window.__harbour.state().cur; return { kind: c.it.kind, ans: c.it.ans, k: c.it.k }; });
+      for (let n = 0; it.kind !== 'fill' && n < 6; n++) { await pg.evaluate(v => window.__harbour.answer(v), it.ans); await pg.waitForTimeout(800);
+        await settle(pg);
+        await pg.evaluate(() => { window.__harbour.state().R.chan.on = true; });
+        it = await pg.evaluate(() => { const c = window.__harbour.state().cur; return { kind: c.it.kind, ans: c.it.ans, k: c.it.k }; }); }
+      const mis = await pg.evaluate(() => (document.querySelector('.hb-mis') || {}).textContent || '');
+      if (!/then open the gate/.test(mis)) bad.push('no one-line mission ("' + mis + '")');
+      if (it.kind === 'fill') { for (const c of it.ans) await pg.keyboard.press(c);
+        const v = await pg.evaluate(() => ({ v: window.__harbour.state().cur.val, r: document.querySelector('#wv').textContent }));
+        if (v.v !== it.k || v.r !== it.ans) bad.push('typing ' + it.ans + ' left the water at ' + v.v + ' (readout "' + v.r + '")');
+        await pg.screenshot({ path: path.join(os.tmpdir(), 'hb-typed-' + w + '.png') });
+        await pg.keyboard.press('Enter'); await pg.waitForTimeout(500);
+        const ok = await pg.evaluate(() => window.__harbour.state().R.right || window.__harbour.state().R.done); if (!ok) bad.push('Enter after typing did not open the gate'); }
+      else bad.push('no fill item in T1\'s first 7');
+      /* the river: let go of the wheel; the boat must hold before the buoys, credit nothing */
+      await pg.waitForSelector('.hb-run', { timeout: 30000 }).catch(() => {});
+      if (await pg.$('.hb-run')) { await pg.evaluate(() => { window.HBRUN.api.drive(null); window.HBRUN.setTimeScale(3); });
+        const g0 = await pg.evaluate(() => window.HBRUN.api.state()), gates = g0.gates;
+        if (g0.right >= 0) { await pg.waitForTimeout(5000); const g1 = await pg.evaluate(() => window.HBRUN.api.state());
+          if (g1.gi !== 0 || g1.v > 0.01) bad.push('with nobody steering the boat went on (gi ' + g1.gi + ', v ' + g1.v + ')');
+          await pg.screenshot({ path: path.join(os.tmpdir(), 'hb-hold-' + w + '.png') });
+          await pg.keyboard.press('p'); const p1 = await pg.evaluate(() => ({ p: window.__harbour.state().paused, s: window.HBRUN.api.state().s })); await pg.evaluate(() => window.HBRUN.api.drive({ lane: window.HBRUN.api.state().right })); await pg.waitForTimeout(1500);
+          const p2 = await pg.evaluate(() => window.HBRUN.api.state().s); if (!p1.p || Math.abs(p2 - p1.s) > 0.01) bad.push('Pause did not freeze the river (' + p1.p + ', ' + p1.s + ' -> ' + p2 + ')');
+          await pg.keyboard.press('p'); await pg.waitForFunction(() => window.HBRUN.api.state().gi > 0, null, { timeout: 30000 }).catch(() => bad.push('after Keep going and steering, the gate was never crossed')); }
+        else bad.push('no buoy gate on the first stretch (gates ' + gates + ')'); }
+      else bad.push('no river after the first lock');
+    } catch (e) { bad.push(String(e).slice(0, 200)); }
+    if (errs.length) bad.push('page errors: ' + errs[0]);
+    if (bad.length) out.fails.push('Harbour ' + tag + ': ' + bad.join('; ')); else out.oks.push('Harbour ' + tag + ': the keeper raised the water counting tenths, the mission line showed, typed digits moved the water and Enter opened the gate, the boat held before the buoys with nobody steering, P froze the river');
+    await ctx.close(); }
+  async function pickKeys() {
+    const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), bad = [];
+    await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
+      return r.abort(); });
+    try { await pg.goto('http://v2.test/games/harbour/index.html?lv=N2&nodemo=1'); await pg.waitForFunction(() => { const s = window.__harbour && window.__harbour.state(); return s && s.cur && !s.busy; }, null, { timeout: 90000 });
+      let it = await pg.evaluate(() => { const c = window.__harbour.state().cur; return { kind: c.it.kind, k: c.it.k, ans: c.it.ans }; });
+      for (let n = 0; it.kind !== 'pick' && n < 8; n++) { await pg.evaluate(v => window.__harbour.answer(v), it.ans); await pg.waitForTimeout(800);
+        await settle(pg);
+        it = await pg.evaluate(() => { const c = window.__harbour.state().cur; return { kind: c.it.kind, k: c.it.k, ans: c.it.ans }; }); }
+      if (it.kind !== 'pick') bad.push('no pick item in N2\'s first 9');
+      else { const d0 = await pg.evaluate(() => window.__harbour.state().R.done); await pg.keyboard.press(String(it.k / 1000)); await pg.waitForTimeout(300); const r = await pg.evaluate(d0 => { const s = window.__harbour.state(); return s.busy || s.R.done > d0; }, d0); if (!r) bad.push('pressing ' + it.k / 1000 + ' did not choose the answer'); }
+    } catch (e) { bad.push(String(e).slice(0, 200)); }
+    if (bad.length) out.fails.push('Harbour pick keys: ' + bad.join('; ')); else out.oks.push('Harbour pick keys: pressing the number chose the answer');
+    await ctx.close(); }
+  await firstUse(1366, 768); await firstUse(390, 844); await pickKeys();
+  if (process.env.HB_FIRST) return out;
   await play(1366, 768, 'T2'); await play(390, 844, 'K1'); await play(1366, 768, 'T2', { clean: true, wrongAt: 1 });
   return out;
 };

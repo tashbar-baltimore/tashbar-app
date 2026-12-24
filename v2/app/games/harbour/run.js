@@ -130,7 +130,7 @@ export async function run(host, ch, o) {
   const tEl = d.querySelector('#rtime'), why = d.querySelector('.hb-run-why');
   /* input: keys held, pointer held on a side or on a button */
   let side = 0; const held = { L: 0, R: 0, U: 0, D: 0 }, KEYS = { ArrowLeft: 'L', a: 'L', A: 'L', ArrowRight: 'R', d: 'R', D: 'R', ArrowUp: 'U', w: 'U', W: 'U', ArrowDown: 'D', s: 'D', S: 'D' };
-  const kd = (e) => { const k = KEYS[e.key]; if (k) { held[k] = 1; e.preventDefault(); } }, ku = (e) => { const k = KEYS[e.key]; if (k) { held[k] = 0; e.preventDefault(); } };
+  const kd = (e) => { if (run.paused) return; const k = KEYS[e.key]; if (k) { held[k] = 1; e.preventDefault(); } }, ku = (e) => { const k = KEYS[e.key]; if (k) { held[k] = 0; e.preventDefault(); } };
   const blur = () => { held.L = held.R = held.U = held.D = 0; side = 0; };   /* a lost keyup (he switched windows) never leaves the boat steering */
   document.addEventListener('keydown', kd); document.addEventListener('keyup', ku); window.addEventListener('blur', blur); document.addEventListener('visibilitychange', blur);
   d.querySelectorAll('.hb-run-b').forEach((b) => { const k = b.dataset.k; b.onpointerdown = (e) => { e.preventDefault(); e.stopPropagation(); held[k] = 1; try { b.setPointerCapture(e.pointerId); } catch (x) {} };
@@ -150,10 +150,12 @@ export async function run(host, ch, o) {
     let result = { caught: null, buoy: null, gates: [] };
     function frame(now) {
       if (done) return; if (!d.isConnected) return finish(true);
+      if (run.paused) { last = now; requestAnimationFrame(frame); return; }   /* Pause: nothing moves, the clock stands */
       const ts = +run.timeScale, dt = Math.min(0.05, Math.max(0, (now - last) / 1000)) * (ts > 0 && ts < 10 ? ts : 1); last = now; fpsT += dt; fpsN++;
       if (fpsT > 2) { if (fpsN / fpsT < 28 && renderer.getPixelRatio() > 0.7) { renderer.setPixelRatio(renderer.getPixelRatio() * 0.8); resize(); } fpsT = 0; fpsN = 0; }
       /* input to steering: a robot (tests) steers like a boy, toward its target */
       let steer = held.R - held.L || side, thr = held.U - held.D;
+      if (steer || thr > 0 || robot) st.acted = true;   /* his own choice for the next gate: he steered, or pressed ahead */
       if (robot) { const tx = robot.x != null ? robot.x : robot.lane != null ? (robot.lane - 1) * SPAN : st.x; steer = Math.abs(tx - st.x) > 0.3 ? Math.sign(tx - st.x) : 0; thr = robot.thr || 0; }
       st.vx += (steer * 8 - st.vx) * Math.min(1, dt * 7);                     /* responsive: full sideways speed in about a tenth of a second */
       st.cut = st.s > S1 && st.s < S2 && sg * st.x > 4.8;
@@ -161,7 +163,10 @@ export async function run(host, ch, o) {
       st.x = clamp(st.x + (st.vx + push) * dt, -RW + 1.3, RW - 1.3);
       if (Math.abs(st.x) >= RW - 1.31 && st.s - st.hitAt > 1.2) { st.hitAt = st.s; st.v *= 0.8; splash(st.x + Math.sign(st.x) * 0.8, st.s, 10); }   /* the wall scrapes */
       const target = base * (thr > 0 ? 1.35 : thr < 0 ? 0.5 : 1) * (st.cut ? 1.3 : 1) * (st.boost > 0 ? 1.6 : 1);
-      st.v += (target - st.v) * Math.min(1, dt * (st.boost > 0 ? 3 : 1.4)); st.boost -= dt; st.s += st.v * dt; st.t += dt; st.kick = Math.max(0, st.kick - dt * 2);
+      st.v += (target - st.v) * Math.min(1, dt * (st.boost > 0 ? 3 : 1.4)); st.boost -= dt; st.s += st.v * dt; st.t += dt;
+      /* G-HARBOUR 12-24 (no idle credit, MONDAY 05:01): the boat never drifts through a gate on its own. If he has not steered since the
+         last gate, it holds just before the buoys (the clock stops) until he steers into the gap he chose, or presses up to go on. */
+      if (!st.acted && st.gi < chs.length && st.s >= G[st.gi] - 12) { st.s = G[st.gi] - 12; st.v = 0; st.t -= dt; st.holdSaid = (st.holdSaid || 0) - dt; if (!(st.holdSaid > 0)) { st.holdSaid = 1.5; say('Steer into the gap you choose (\u2190 \u2192), or press \u2191 to go.', true); } } st.kick = Math.max(0, st.kick - dt * 2);
       if (st.cut && !st.cutSaid) { st.cutSaid = true; say('The shortcut! Calm water, more speed.', true); if (o.onShort) o.onShort(); }
       /* rocks */
       for (const k of rk) if (!k.hit && Math.abs(k.s - st.s) < 1.5 && Math.abs(k.x - st.x) < (k.wall ? 1.1 : 1.6)) { k.hit = 1; st.hits++; st.v *= 0.35; st.kick = 1; splash(st.x, st.s + 1, 24, 0xffffff, 6); if (o.onRock) o.onRock(); say(st.hits === 1 ? 'Bump! Steer around the rocks.' : 'Bump!', false); }
@@ -171,7 +176,7 @@ export async function run(host, ch, o) {
         const right = c.buoys.findIndex((x) => x.ok); w.spans.filter((sp) => sp.userData.g === gi).forEach((sp, i) => { sp.material.map.dispose(); sp.material.map = board(c.buoys[i].t, i === right ? '#2e9e4f' : i === lane ? '#7a7a7a' : '#d9472b'); sp.material.needsUpdate = true; });
         d.querySelectorAll('.hb-run-buoys span').forEach((x, i) => x.classList.add(i === right ? 'true' : 'lure'));
         if (b.ok) { st.boost = multi && st.gi < chs.length ? 1.2 : 2.2; splash(st.x, st.s, 40, 0xffd34d, 7); say(b.w, true); } else { st.v *= 0.3; st.kick = 1; splash(st.x, st.s, 26, 0xffffff, 5); say(b.w, false); }
-        if (o.onHit) o.onHit(b, gi);
+        if (o.onHit) o.onHit(b, gi); st.acted = !!(held.L || held.R || side); st.holdSaid = 0;
         /* the next gate's question comes up as soon as he has seen this one's answer */
         if (st.gi < chs.length) { const nx = st.gi; setTimeout(() => { if (done) return; const a = d.querySelector('#rask'); if (a) a.innerHTML = askH(chs[nx], nx); if (o.onAsk) o.onAsk(chs[nx], nx); }, 600); } }
       /* the boat, the ghost, the camera */
@@ -198,11 +203,11 @@ export async function run(host, ch, o) {
       if (gone) { resolve(out); return; }
       setTimeout(() => { d.remove(); if (o.onDone) o.onDone(out); resolve(out); }, 450);
     }
-    api.drive = (t) => { robot = t; }; api.state = () => ({ s: st.s, x: st.x, v: st.v, L, gate: G[Math.min(st.gi, G.length - 1)] || GATE, gates: G.length, gi: st.gi, hits: st.hits, last: result.gates[result.gates.length - 1] || null, boost: +st.boost.toFixed(2), cut: st.cut, t: st.t, base, rocks: rk.map((k) => ({ s: k.s, x: k.x, wall: !!k.wall })), sg, S1, S2, right: st.gi < chs.length ? chs[st.gi].buoys.findIndex((b) => b.ok) : -1, gated: st.gi > 0, cam: camera.position.toArray().map((v) => +v.toFixed(1)), spans: w.spans.map((sp) => [sp.visible, +sp.material.opacity.toFixed(2)].concat(sp.position.toArray().map((v) => +v.toFixed(1)))) });
+    api.drive = (t) => { robot = t; }; api.state = () => ({ acted: !!st.acted, s: st.s, x: st.x, v: st.v, L, gate: G[Math.min(st.gi, G.length - 1)] || GATE, gates: G.length, gi: st.gi, hits: st.hits, last: result.gates[result.gates.length - 1] || null, boost: +st.boost.toFixed(2), cut: st.cut, t: st.t, base, rocks: rk.map((k) => ({ s: k.s, x: k.x, wall: !!k.wall })), sg, S1, S2, right: st.gi < chs.length ? chs[st.gi].buoys.findIndex((b) => b.ok) : -1, gated: st.gi > 0, cam: camera.position.toArray().map((v) => +v.toFixed(1)), spans: w.spans.map((sp) => [sp.visible, +sp.material.opacity.toFixed(2)].concat(sp.position.toArray().map((v) => +v.toFixed(1)))) });
     api.finish = () => finish(false); api.el = d;
     requestAnimationFrame((t) => { last = t; frame(t); });
   });
 }
 const api = {};
 run.timeScale = 1;
-window.HBRUN = { run: (host, ch, o) => { run(host, ch, o); return api; }, api, setTimeScale: (k) => { run.timeScale = k; }, ready: true };
+window.HBRUN = { run: (host, ch, o) => { run(host, ch, o); return api; }, api, setTimeScale: (k) => { run.timeScale = k; }, setPaused: (on) => { run.paused = !!on; }, ready: true };

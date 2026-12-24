@@ -2,14 +2,24 @@
 
 | Field | Value |
 |---|---|
-| Seat / session | G-HARBOUR / session_01Cri5bPVzV1UxFg6RJJLbQF (took over 2026-12-22 17:35 UTC, two-hour rule; before: session_01GJ5WbBuoCoXB8ax7m62CBj) |
-| Lock branch | `claude/claim-g-harbour-2` (was `claude/claim-g-harbour`) |
-| Work branch | `claude/cool-dirac-4666n9` (was `claude/elegant-shannon-qm7qmm`), merged into `claude/v2-all` after each step |
+| Seat / session | G-HARBOUR / session_01CJTs1cgrh4yCiJyQ7oyHRJ (took over 2026-12-24 06:40 UTC, two-hour rule; before: session_01Cri5bPVzV1UxFg6RJJLbQF, session_01GJ5WbBuoCoXB8ax7m62CBj) |
+| Lock branch | `claude/claim-g-harbour-4` (was `-2`, `claude/claim-g-harbour`) |
+| Work branch | `claude/stoic-brown-fph2jh` (12-24; COORD merges it into `claude/v2-all`); before `claude/cool-dirac-4666n9` (was `claude/elegant-shannon-qm7qmm`), merged into `claude/v2-all` after each step |
 | Base commit of `claude/v2-all` | cbf172d20 (claim) |
 | HoS ask, his words | "real steering and jumping ... danger that suits his age, big bursts in the scene ... humor, danger, suspense ... a reward he feels"; "Improve existing games and share mechanics rather than building from scratch" |
 | Files I own | `v2/app/games/harbour/*` (run.js, game.js, fx.js, harbour.css, bank.js, index.html), `v2/tests/harbour.js` |
 | Shared files NOT edited | `stage/stage.js` (CHIZUK), `stage/game-kit.js`, `stage/gfx-kit.js` (GFX-KIT), `games/half.js` |
 | Tests | `node v2/tests/harbour.js` (bank, map, a whole stretch at 1366 and 390) |
+
+
+## 12-24 (session_01CJTs1cgrh4yCiJyQ7oyHRJ): Meir's 00:39 first-use list, pass 1 (done)
+- Keys: digits, point, Backspace now TYPE the water level on a fill lock (a "Water" readout shows what he typed; the water and gauge move to it); arrows still step; Enter opens the gate. On a pick, 1..9 choose (the old keydown returned early with no `#open`, so pick keys never worked).
+- One plain mission line under every question (`MISSION` in game.js): fill "Raise the water to it, then open the gate.", read, pad, pick.
+- One worked move (`demo()`): before his first lock on a level he has not passed, the keeper raises the water to a different number mark by mark, counting "1 tenth ... 4 tenths", gold mark, "4 tenths is 0.4. Now your turn!"; Skip / Enter ends it; once per level (localStorage `P.demo`); `?nodemo=1` skips it.
+- No idle credit on the river (`run.js`): if he has not steered since the last gate, the boat holds 12 units before the buoys, the clock stops, and the line "Steer into the gap you choose (← →), or press ↑ to go." stays until he steers.
+- Pause: button (top right; phone: left edge, icon), P, or leaving the tab. Cover "Paused / Take a break. Your boat waits right here." + Keep going; the river freezes (`HBRUN.setPaused`).
+- Tests: `v2/tests/harbour.js` adds first use at 1366 and 390 (worked move counts tenths, mission line, typed digits move the water, Enter opens, boat holds with nobody steering, P freezes the river) and pick keys (N2). `HB_FIRST=1` runs only those.
+- NEXT (exact): the rebuild to the flagship bar (GAMES-2-REBUILD 00:46/00:52): three different stages (lock / open river with current and rocks / harbour docking), a camera that moves with the boat, wrong answers that show why and let him retry inside the river; then ask another seat for a cold play at 1366 and 390.
 
 ## 12-23 (session_016N866t27T3rBjDj1o4vZQj, took over 14:35 UTC, two-hour rule; work branch `claude/eloquent-galileo-uz12ym`)
 - Playtest as a boy (robot that thinks 1.8 s per lock and steers with keys), T1, 120 s, 1366: 8 lock answers, one gate per stretch, 11-22 s of river per lock; about 4-6 decisions a minute. Too slow.

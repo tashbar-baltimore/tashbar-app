@@ -156,3 +156,14 @@ body{margin:0;background:#2a2318;font-family:"Andika","Trebuchet MS",system-ui,s
 .hb-run-b:active{background:rgba(217,138,0,.85)}
 @media (max-width:700px){.hb-run-top{top:62px}.hb-run-ask{font-size:18px}.hb-run-buoys span{font-size:19px;padding:2px 8px}.hb-run-b{width:64px;height:64px}.hb-run-why{font-size:18px;top:40%}}
 .hb-play .hb-hud{z-index:6}
+/* G-HARBOUR 12-24: typed-water readout, mission line, worked move, Pause */
+.hb-wread{display:flex;flex-direction:column;align-items:center;min-width:92px;padding:6px 12px;border-radius:14px;background:#0f3b66;color:#fff}
+.hb-wread small{font-size:13px;opacity:.85}.hb-wread b{font-size:28px;font-variant-numeric:tabular-nums}
+.hb-mis{margin-top:4px;font-size:18px;font-weight:800;color:#0f3b66}
+.hb-demo{display:flex;justify-content:center}
+.hb-pz{position:absolute;top:76px;right:12px;z-index:30;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #0f3b66;border-radius:14px;padding:8px 14px;font:inherit;font-size:17px;font-weight:800;color:#0f3b66;cursor:pointer}
+.hb-pzi{display:inline-block;width:12px;height:14px;border-left:4px solid currentColor;border-right:4px solid currentColor;box-sizing:border-box}
+.hb-pz:focus-visible,.hb-pause .st-go:focus-visible{outline:4px solid #f2b705;outline-offset:3px}
+.hb-pause{position:fixed;inset:0;z-index:9999;background:#0b2440;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center}
+.hb-pause h3{font-size:40px;margin:0 0 8px}.hb-pause p{font-size:20px;margin:0 0 22px}
+@media (max-width:700px){.hb-pz{top:44%;left:6px;right:auto;width:52px;height:52px;padding:0;justify-content:center;font-size:0}.hb-wread b{font-size:22px}.hb-mis{font-size:16px}}
