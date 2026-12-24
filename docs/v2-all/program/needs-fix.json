@@ -132,7 +132,8 @@
     "Watch me 2 (prove it) uses a story about a rustle in the bushes, not a moral, under the golden-book picture; Try it 6 picture (a street of doors) does not show the story (a ball, a cracked flower pot)",
     "words: \"Every good story hides a lesson\" is a figure of speech (plain-words rule)"
    ],
-   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)"
+   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)",
+   "rrfit_look": "REV-RRFIT-A (session_01RanvkmNQFv2F4bBDimMPvS, fresh look of RR-FIT ef7531ab3, screen-size shots, every screen, emulated): fit at 1366 PASSES (0 screens past 768); NOT PASSED as a look: D1 notes from earlier passages pinned on the new passage's picture, D2 golden-book placeholder still on Watch me prove it and several passages, D3 long-passage scroll box has no 'more' cue, D4 picture shrinks to a ~100 px strip on long passages. Details: docs/v2-all/pieces/REV-RRFIT-A.md. Owner: CORE29-FIX-RR8."
   },
   "reading/t0027": {
    "date": "2026-12-24T02:40Z",
@@ -143,7 +144,8 @@
     "the Review Room engine (rd-room.js, quiet since 2026-12-22 20:04) keeps the old shape: long reading blocks, tap the line; the teaching itself is sound (Watch me models the skill, Together coaches it, the check uses new stories with no hints)",
     "Grade 6 passages of 120-160 words in one block on Together screens (1587 px at 1366)"
    ],
-   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)"
+   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)",
+   "rrfit_look": "REV-RRFIT-A (session_01RanvkmNQFv2F4bBDimMPvS, fresh look of RR-FIT ef7531ab3, screen-size shots, every screen, emulated): fit at 1366 PASSES (0 screens past 768); NOT PASSED as a look: D1 notes from earlier passages pinned on the new passage's picture, D2 golden-book placeholder still on Watch me prove it and several passages, D3 long-passage scroll box has no 'more' cue, D4 picture shrinks to a ~100 px strip on long passages. Details: docs/v2-all/pieces/REV-RRFIT-A.md. Owner: CORE29-FIX-RR8."
   },
   "reading/t0032": {
    "date": "2026-12-24T02:40Z",
@@ -153,7 +155,8 @@
     "no scene he acts on and nothing grows except the bead bar: the picture changes to a different stock photo or the generic golden-book picture from screen to screen (COORD 08:02 point 1; a worksheet with a picture beside it)",
     "the Review Room engine (rd-room.js, quiet since 2026-12-22 20:04) keeps the old shape: long reading blocks, tap the line; the teaching itself is sound (Watch me models the skill, Together coaches it, the check uses new stories with no hints)"
    ],
-   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)"
+   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)",
+   "rrfit_look": "REV-RRFIT-A (session_01RanvkmNQFv2F4bBDimMPvS, fresh look of RR-FIT ef7531ab3, screen-size shots, every screen, emulated): fit at 1366 PASSES (0 screens past 768); NOT PASSED as a look: D1 notes from earlier passages pinned on the new passage's picture, D2 golden-book placeholder still on Watch me prove it and several passages, D3 long-passage scroll box has no 'more' cue, D4 picture shrinks to a ~100 px strip on long passages. Details: docs/v2-all/pieces/REV-RRFIT-A.md. Owner: CORE29-FIX-RR8."
   },
   "reading/t0034": {
    "date": "2026-12-24T02:40Z",
@@ -163,7 +166,8 @@
     "no scene he acts on and nothing grows except the bead bar: the picture changes to a different stock photo or the generic golden-book picture from screen to screen (COORD 08:02 point 1; a worksheet with a picture beside it)",
     "the Review Room engine (rd-room.js, quiet since 2026-12-22 20:04) keeps the old shape: long reading blocks, tap the line; the teaching itself is sound (Watch me models the skill, Together coaches it, the check uses new stories with no hints)"
    ],
-   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)"
+   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)",
+   "rrfit_look": "REV-RRFIT-A (session_01RanvkmNQFv2F4bBDimMPvS, fresh look of RR-FIT ef7531ab3, screen-size shots, every screen, emulated): fit at 1366 PASSES (0 screens past 768); NOT PASSED as a look: D1 notes from earlier passages pinned on the new passage's picture, D2 golden-book placeholder still on Watch me prove it and several passages, D3 long-passage scroll box has no 'more' cue, D4 picture shrinks to a ~100 px strip on long passages. Details: docs/v2-all/pieces/REV-RRFIT-A.md. Owner: CORE29-FIX-RR8."
   },
   "reading/t0052": {
    "date": "2026-12-24T02:40Z",
@@ -173,7 +177,8 @@
     "no scene he acts on and nothing grows except the bead bar: the picture changes to a different stock photo or the generic golden-book picture from screen to screen (COORD 08:02 point 1; a worksheet with a picture beside it)",
     "the Review Room engine (rd-room.js, quiet since 2026-12-22 20:04) keeps the old shape: long reading blocks, tap the line; the teaching itself is sound (Watch me models the skill, Together coaches it, the check uses new stories with no hints)"
    ],
-   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)"
+   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)",
+   "rrfit_look": "REV-RRFIT-A (session_01RanvkmNQFv2F4bBDimMPvS, fresh look of RR-FIT ef7531ab3, screen-size shots, every screen, emulated): fit at 1366 PASSES (0 screens past 768); NOT PASSED as a look: D1 notes from earlier passages pinned on the new passage's picture, D2 golden-book placeholder still on Watch me prove it and several passages, D3 long-passage scroll box has no 'more' cue, D4 picture shrinks to a ~100 px strip on long passages. Details: docs/v2-all/pieces/REV-RRFIT-A.md. Owner: CORE29-FIX-RR8."
   },
   "reading/r4-7": {
    "date": "2026-12-24T02:40Z",
