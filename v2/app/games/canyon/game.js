@@ -127,7 +127,8 @@ function next() {
   R.tq = R.gt;
   card('<p class="cw-ask"><span class="cw-num">' + esc(it.q) + '</span></p><p class="cw-q">' + (it.model ? 'Watch me work it out.' : 'Fly through the ring with the answer.') + '</p>' + sayBtn(it.say));
   placeRings(it);
-  if (it.model) { R.state = 'model'; R.modelK = 0; const st = B.watch(it); coach('<b>Watch me.</b> ' + esc(st[0])); say('Watch me. ' + st.join(' ')); R.aim = it.chutes.indexOf(it.ans); }
+  if (it.model) { R.state = 'model'; R.modelK = 0; const st = B.watch(it); const show = (i) => { if (R.state !== 'model' || R.items[R.k] !== it) return; R.modelK = i; coach('<b>Watch me. ' + (i + 1) + ' of ' + st.length + ':</b> ' + esc(st[i])); if (i + 1 < st.length) later(2.6, () => show(i + 1)); };
+    show(0); say('Watch me. ' + st.join(' ')); R.aim = it.chutes.indexOf(it.ans); }
   else { R.state = 'fly'; coach(it.coach ? '<b>Together:</b> ' + esc(B.howTo(it).slice(0, -1).join(' ')) : ''); say(it.say); }
 }
 
@@ -160,7 +161,7 @@ function ringPass() {
   if (it.model) { clearRings(); coach('That is how. <b>Now you fly!</b>'); say('That is how. Now you fly.'); fx.sparks(new THREE.Vector3(X(), pl.y, pl.z), 26, 0xffd66a); R.k++; later(1.2, next); return; }
   if (hit < 0 || !R.steered) {   /* missed every ring, or never steered (an idle boy): not an answer; it comes back */
     coach(hit < 0 ? 'Missed the rings. It comes back. Steer into one!' : 'Steer into a ring to answer. It comes back.');
-    R.retry.push(it); R.items.splice(R.k, 1); clearRings(); later(1.4, () => { coach(''); next(); }); return; }
+    it.tries = Math.max(it.tries || 0, 1); R.retry.push(it); R.items.splice(R.k, 1); clearRings();   /* a skipped ring comes back, not as a first try */ later(1.4, () => { coach(''); next(); }); return; }
   const v = rs.list[hit].v, j = B.judge(it, v), el = rs.list[hit].lab.el;
   snd('ring', 0.5); fx.sparks(rs.list[hit].m.position, 30, j.ok ? 0xffd66a : 0x9ec9ff);
   if (j.ok) { right(el); clearRings(); R.k++; later(0.6, next); return; }
@@ -225,7 +226,8 @@ function wrong(el, j, it) {
   R.misses++; R.slips[j.slip] = (R.slips[j.slip] || 0) + 1; it.tries = (it.tries || 0) + 1;
   R.log.push({ leg: R.leg, kind: it.kind, ok: false, slip: j.slip, ms: Math.round((R.gt - R.tq) * 1000) });
   S.wrong(el || $('#card')); pl.wob = 1; W.lamp(false);
-  K.miss({ line: j.why, host: $('.cw-run') || document.body, howTo: (h) => howTo(it, h), onGo: () => { if (R && R.state === 'miss') { R.state = 'fly'; later(0.3, next); } } });
+  const h = K.miss({ line: j.why, host: $('.cw-run') || document.body, howTo: (hh) => howTo(it, hh), onGo: () => { if (R && R.state === 'miss') { R.state = 'fly'; later(0.3, next); } } });
+  if (R.slips[j.slip] === 2 && h) howTo(it, h);   /* the same mistake twice: the steps open by themselves before he goes on */
   hud();
 }
 function howTo(it, h) {
@@ -253,11 +255,11 @@ function finish() {
   try { if (stars > bestOf(R.M.id)) localStorage.setItem('cw-best-' + R.M.id, String(stars)); } catch (e) {}
   const mins = R.gt / 60, dpm = R.log.length / Math.max(0.5, mins);
   window.__cwEnd = { stars, first: R.first, total: R.total, stunts: R.stunts, decisionsPerMin: +dpm.toFixed(1), log: R.log.slice(), slips: Object.assign({}, R.slips) };
-  K.payoff({ bg: PIC.end, alt: 'The red canyon at sunset', line: 'Through the canyon! ' + R.stunts + ' stunt' + (R.stunts === 1 ? '' : 's') + '. Great flying!', stars, go: 'Next', onDone: () => endCard(stars) });
+  K.payoff({ bg: PIC.end, alt: 'The red canyon at sunset', line: 'You flew the whole canyon!' + (R.stunts ? ' ' + R.stunts + ' stunt' + (R.stunts === 1 ? '' : 's') + '.' : ''), stars, go: 'Next', onDone: () => endCard(stars) });
 }
 function endCard(stars) {
   const lesson = P.from === 'lesson';
-  ui.innerHTML = '<div class="cw-end"><div class="cw-tcard"><h1>' + (stars === 3 ? 'Ace of the canyon!' : 'Flight done') + '</h1>' + S.finish(stars) +
+  ui.innerHTML = '<div class="cw-end"><div class="cw-tcard"><h1>' + (stars === 3 ? 'All 3 stars!' : 'Flight done') + '</h1>' + S.finish(stars) +
     '<p class="cw-tline">' + R.first + ' of ' + R.total + ' right the first time · ' + R.stunts + ' of 3 stunts · ' + stuntsAll() + ' stunts in all</p>' +
     (lesson ? '<button class="st-go" id="back">Back to the lesson</button><button class="cw-plain" id="again">Fly again</button>' : '<button class="st-go" id="again">Fly again</button><button class="cw-plain" id="home">Choose a mission</button>') + '</div></div>';
   $('#again').onclick = () => begin();
@@ -292,6 +294,9 @@ addEventListener('keydown', (e) => {
 addEventListener('keyup', (e) => { const c = CODE[e.code]; if (c) keys[c] = false; });
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 function wirePad() {
+  /* no touch screen: no stick; the buttons stay small and show their keys */
+  if (!(navigator.maxTouchPoints > 0) && !('ontouchstart' in window)) { $('#pad').classList.add('cw-mouse');
+    [['#bs', 'X'], ['#bt', 'T'], ['#bb', 'Shift'], ['#bg', 'Space']].forEach(([q, k]) => { const b = $(q); if (b) b.insertAdjacentHTML('beforeend', '<small>' + k + '</small>'); }); }
   const st = $('#stick'), kn = $('#knob'); let id = null;
   const set = (e) => { const r = st.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; const dx = clamp((e.clientX - cx) / (r.width / 2), -1, 1), dy = clamp((e.clientY - cy) / (r.height / 2), -1, 1);
     touch.sx = Math.abs(dx) > 0.15 ? dx : 0; touch.sy = Math.abs(dy) > 0.2 ? -dy : 0; kn.style.transform = 'translate(' + dx * 34 + 'px,' + dy * 34 + 'px)'; if ((touch.sx || touch.sy) && R) { R.steered = true; R.aim = null; } };
@@ -340,7 +345,7 @@ function fly(dt) {
   if (!(pl.stunt && pl.stunt.kind === 'loop')) pl.z -= pl.speed * dt;
   if (sp && sp.armed && !sp.done && !sp.fired && !pl.stunt && pl.z < sp.z + LEAD[LEGS[R.leg].stunt] - 0.01 && pl.z > sp.z) stuntFire();
   /* the canyon: the walls push back softly, the floor and the rims hold him in */
-  const lim = FLOOR - 4; if (Math.abs(pl.u) > lim) { pl.u = Math.sign(pl.u) * lim; if (Math.abs(pl.vu) > 6) bump('wall'); pl.vu *= -0.3; }
+  const lim = FLOOR - 6.5; if (Math.abs(pl.u) > lim) { pl.u = Math.sign(pl.u) * lim; if (Math.abs(pl.vu) > 6) bump('wall'); pl.vu *= -0.3; }
   const fy = ground(X(), pl.z) + 3; if (pl.y < fy) { pl.y = fy; if (pl.vy < -5) bump('ground'); pl.vy = 0; }
   pl.y = Math.min(pl.y, floorY + (pl.stunt ? 60 : 40));
   /* the pillars (Hoodoo Run, the Needle): a bump only wobbles and slows */
@@ -355,7 +360,7 @@ function fly(dt) {
 }
 function bump(kind) {
   if (pl.wob > 0.4) return; pl.wob = 1; camShake = 0.5; snd('bump', 0.5); pl.speed *= 0.7;
-  radioLine(kind === 'pillar' ? 'Bonk! Steer round the pillars.' : kind === 'wall' ? 'Easy! Stay off the walls.' : 'Pull up!');
+  radioLine(kind === 'pillar' ? 'Steer round the rock pillars.' : kind === 'wall' ? 'Stay away from the walls.' : 'Fly higher!');
 }
 
 /* ---------------- the camera: behind the plane, along the canyon ---------------- */

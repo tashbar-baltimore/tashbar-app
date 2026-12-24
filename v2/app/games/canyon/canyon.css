@@ -83,3 +83,11 @@ body.st,body{background:#9fc0b8;overflow:hidden;height:100vh;margin:0;font-famil
 @keyframes cwnow{from{transform:scale(1)}to{transform:scale(1.12)}}
 .cw-coach{position:absolute;left:50%;transform:translateX(-50%);bottom:150px;margin:0}
 .cw-banner{top:58%!important}
+
+/* rev2: a laptop with no touch screen: no stick; small buttons with their keys */
+.cw-mouse .cw-stick{display:none}
+.cw-mouse .cw-b{width:72px!important;height:50px!important;font-size:15px!important;line-height:1.05;opacity:.9}
+.cw-mouse .cw-b small{display:block;font-size:11px;font-weight:700;opacity:.85}
+.cw-radio{top:auto!important;bottom:150px}
+@media (max-width:600px){.cw-radio{bottom:250px;font-size:17px}.cw-ringnum{font-size:30px!important}}
+.cw-mouse{justify-content:flex-end!important}

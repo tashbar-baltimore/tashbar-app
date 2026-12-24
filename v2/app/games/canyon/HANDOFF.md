@@ -30,8 +30,16 @@ Scores: fun 3, movement 3, art 3, skill-driven 2, progression 3, teaching 2, pla
 - Stunts are timed: wait for NOW, then X / Stunt; too soon costs nothing; power comes only from right first tries (not the Together question).
 - Card, coach and banner moved so the rings are not covered at 1366 and 390. Loop camera follows the loop.
 
+## Review rev2 (second fresh subagent, 2026-12-24) and what was fixed
+Scores: fun 3, movement 3, art 3, skill-driven 2, progression 3, teaching 3, plain words 3, phone 2. No wrong math in 216,000 questions. Fixed since:
+- The answer could be found by its size (always the middle number in most kinds). Now each kind has real slips on both sides and the answer is smallest, middle or largest about a third of the time each; the test fails any kind over 45%.
+- Watch me shows each step on screen in turn (1 of 3, 2 of 3, 3 of 3).
+- A skipped question comes back as practice, not a first try. The same mistake twice opens How to do it by itself.
+- Words: "Stay away from the walls.", "Steer round the rock pillars.", "Fly higher!", end "All 3 stars!", no "0 stunts", the 'take' slip line "Take 5 from 13, not 3 from 5.", no "Add only the ones".
+- Phone: the radio line sits above the buttons, not on the rings; smaller ring numbers. Laptop with no touch screen: no stick, small buttons with their keys. The plane keeps off the walls. Doubles and one more stop at 8 + 9.
+
 ## Next (exact)
-1. A second fresh review (rev2) by a seat that did not build it: must give no score under 3 and no wrong answer. Then REV-ADV-CANYON is done.
+1. A third fresh review (rev3) by a seat that did not build it: must give no score under 3 and no wrong answer. Then REV-ADV-CANYON is done.
 2. Order the art that is missing (not blocking): a recorded small-plane engine loop (the wind recording stands in, pitched by speed); a plane-from-behind painting is not needed (the plane is a 3D model).
 3. Then its own pull request to main (v2/ + art/ only) and the `RULES KEPT FOR 2.0` line only when every rule is kept (BUILDER-PROMPT.md "Going live").
 
