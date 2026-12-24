@@ -289,7 +289,7 @@
       if (rx > -g.w * 0.4 && rx < g.w * 1.4) draw.push({ l: rivalLane, f: function () { var y = laneY(g, rivalLane), h = g.hS * laneS(rivalLane) * 0.92;
         shadow(rx, y, h * 1.1); pic(IMG.rival, rx, y + Math.sin(t * 14) * 1.5, h, { rot: rivalWob > 0 ? Math.sin(t * 30) * 0.12 : 0 }); } });
       /* THE CORNER: three sign boards, one on each way; the one he is steering to has a blue edge, the right one glows after a wrong pick */
-      if (cs && cs.shown && window.MKCORNER) { var bx2 = g.px + (cs.x - me) * g.ppm, gapY = (LY[1] - LY[0]) * g.h, bh = Math.min(gapY * 0.94, g.hS * 0.62), wide = /^coins/.test(C.kind), bw = Math.min(bh * (wide ? 3.8 : 2.4), g.w * (g.h > g.w * 1.1 ? (wide ? 0.56 : 0.4) : (wide ? 0.3 : 0.24)));
+      if (cs && cs.shown && window.MKCORNER) { var bx2 = g.px + (cs.x - me) * g.ppm, gapY = (LY[1] - LY[0]) * g.h, bh = Math.min(gapY * 0.94, g.hS * 0.62), wide = /^(coins|pgraph|bgraph|cups|where|inch|cm)$|^coinsq$/.test(C.kind), bw = Math.min(bh * (wide ? 3.8 : 2.4), g.w * (g.h > g.w * 1.1 ? (wide ? 0.56 : 0.4) : (wide ? 0.3 : 0.24)));
         if (bx2 > -bw && bx2 < g.w + bw) { cs.boards = [0, 1, 2].map(function (i) { return laneY(g, i) - bh * 0.62; });
           [0, 1, 2].forEach(function (i) { draw.push({ l: i - 0.02, f: function () { var y = cs.boards[i], st = { mine: !cs.passed && Math.round(S.x) === i, glow: cs.glow > 0 && i === C.right, dim: cs.passed && i !== C.right && cs.ok };
             cx.save(); cx.fillStyle = '#5a3a14'; cx.fillRect(bx2 - 3 * g.k, y, 6 * g.k, laneY(g, i) - y); cx.restore();   /* the post */

@@ -84,16 +84,16 @@ HoS ask, his words: "Design genuinely good games from the ground up using what's
 | Shop (level id) | Skill | Grade | The corner (the new move) |
 |---|---|---|---|
 | k-long | MATH.MEAS.L01.01 | K | 3 ribbons, ends lined up: the LONGEST / SHORTEST (compare by looking) |
-| k-where | MATH.GEO.L01.02 | K | none yet (plain street): next |
+| k-where | MATH.GEO.L01.02 | K | 3 signs, a pear and the apples: "the pear BETWEEN the apples" (above, below, beside, between) |
 | c-clock, k1-final | MATH.MEAS.L02.02 | 1 | 3 clocks, hour and half hour; distractors: the hour before/after, the other half |
 | c-coins | MATH.MEAS.L02.03 | 1 | 3 purses of pennies, nickels, dimes (at most 6 coins); ±1, ±5, ±10¢ |
 | c-meas | MATH.MEAS.L02.01 | 1 | 3 ribbons on their cubes: "a ribbon 6 cubes long" |
 | c-shapes, m2-shapes | MATH.GEO.L02.01 / MKT.GEO.L03 | 1-2 | 3 shape signs: "the sign with 5 sides" |
-| c-graph, m2-graph | MATH.STAT.L02.01 / MKT.STAT.L03 | 1-2 | none yet: next |
+| c-graph / m2-graph | MATH.STAT.L02.01 / MKT.STAT.L03 | 1 / 2 | a picture-graph row of fruit ("the row that shows 4") / a bar on a 0-10 scale ("the bar that shows 5") |
 | m2-clock, m2-final | MKT.TIME.L03 | 2 | 3 clocks to 5 minutes; distractors: the hour after/before, the other half hour |
 | m2-coins, m2-change | MKT.MONEY.L03 / MKT.CHANGE.L03 | 2 | 3 purses with quarters (at most 5 coins); ±5, ±10, ±25¢ |
 | m2-inch, m2-cm | MKT.LEN.L03 / MKT.CM.L03 | 2 | 3 ribbons on a ruler (inches / centimeters): "a ribbon 7 inches long" |
-| m2-cap | MKT.CAP.L03 | 2 | none yet: next |
+| m2-cap | MKT.CAP.L03 | 2 | cups, pint bottles, quart pitchers (the lesson's pictures): "the way that has 4 cups" |
 Grade 2 streets are also faster (`lvl2`). The corner is play, not a check: only the errands at the shops are judged for mastery.
 
 ## Before / after (same skill, MATH.MEAS.L02.03 coins)
@@ -106,6 +106,6 @@ Grade 2 streets are also faster (`lvl2`). The corner is play, not a check: only 
 - Looked at as a boy (scale 1, emulated Chromium, NOT a Chromebook, no sound heard): the corner at 1366 and 390 for ribbons, clocks and coins; the break screen; the wrong-way line. Fixed from the look: Pause covered the sound button on a phone (moved under the strip); Shmuli stood in front of the signs (stops 3.4 steps before); the yellow tip was unreadable on the sky (inside the box now); coins too small (5-6 coins, wider coin signs).
 
 ## Next
-1. Corners for k-where, the graphs and m2-cap (same data shape in corner.js).
+1. DONE 2026-12-24: corners for k-where, the graphs and m2-cap; every one of the 17 shops now has its corner (`MK_ONLY=g2` 17 x 300 corners, 10 plays FAILS 0).
 2. A fresh review by another seat (5+ minutes, both sizes, keys and touch, idle, wrong on purpose, pause mid-question); a person look; Chromebook FPS.
 3. Missions (e.g. "3 apples this stretch", "no bumps"), and a second earned tool after 3 race wins.

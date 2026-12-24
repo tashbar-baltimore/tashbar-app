@@ -19,6 +19,7 @@
   var rnd = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
   var shuf = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
   var PIC = { ribbon: '/pics/mkt-ribbon.webp', cube: '/pics/mkt-cube.webp', clock: '/pics/kabc-pic-clock-nohands.webp',
+    apple: '/pics/kabc-pic-apple.webp', pear: '/pics/kabc-pic-pear.webp', cup: '/pics/kabc-pic-milk.webp', pint: '/pics/px-milk.webp', quart: '/pics/px-pitcher.webp',
     p: '/pics/g2m-coin-penny.webp', n: '/pics/g2m-coin-nickel.webp', d: '/pics/g2m-coin-dime.webp', q: '/pics/g2m-coin-quarter.webp' };
   var IMG = {}; Object.keys(PIC).forEach(function (k) { var i = new Image(); i.src = PIC[k]; IMG[k] = i; });
   var CV = { p: 1, n: 5, d: 10, q: 25 };
@@ -27,8 +28,10 @@
   var lastRight = -1;
   /* which corner each shop has (by level id); shops with none keep the plain street */
   var BY = { 'k-long': 'longest', 'c-meas': 'cubes', 'm2-inch': 'inch', 'm2-cm': 'cm', 'c-clock': 'clock', 'm2-clock': 'clock5', 'k1-final': 'clock', 'm2-final': 'clock5',
-    'c-coins': 'coins', 'm2-coins': 'coinsq', 'm2-change': 'coinsq', 'c-shapes': 'shapes', 'm2-shapes': 'shapes' };
-  var LEVEL = { longest: 'K', cubes: '1', clock: '1', coins: '1', shapes: '1', inch: '2', cm: '2', clock5: '2', coinsq: '2' };
+    'c-coins': 'coins', 'm2-coins': 'coinsq', 'm2-change': 'coinsq', 'c-shapes': 'shapes', 'm2-shapes': 'shapes',
+    'k-where': 'where', 'c-graph': 'pgraph', 'm2-graph': 'bgraph', 'm2-cap': 'cups' };
+  var LEVEL = { longest: 'K', where: 'K', cubes: '1', clock: '1', coins: '1', shapes: '1', pgraph: '1', inch: '2', cm: '2', clock5: '2', coinsq: '2', bgraph: '2', cups: '2' };
+  var JV = { cup: 1, pint: 2, quart: 4 };
   /* place the right answer in a way different from last time; the others in the other two */
   function lanes(right, wrong) { var r; do { r = rnd(0, 2); } while (r === lastRight); lastRight = r;
     var o = [null, null, null]; o[r] = right; var w = shuf(wrong), j = 0; for (var i = 0; i < 3; i++) if (!o[i]) o[i] = w[j++]; return { opts: o, right: r }; }
@@ -81,6 +84,27 @@
       c.why = function (i) { return 'That sign has ' + c.opts[i].sides + ' sides. Zeidy needs ' + s + ' sides.'; };
       c.yes = s + ' sides: a ' + SHAPE[s] + '! Zeidy\'s way!';
     }
+    else if (kind === 'where') {   /* K: where is it? the pear above / below / beside / between the apples (the lesson's own words) */
+      var W = ['above', 'below', 'beside', 'between'], wd = W[rnd(0, 3)], r5 = lanes(wd, shuf(W.filter(function (x) { return x !== wd; })).slice(0, 2));
+      c.opts = r5.opts.map(function (x) { return { where: x }; }); c.right = r5.right;
+      c.ask = 'Bubby wants the pear ' + wd.toUpperCase() + (wd === 'between' ? ' the apples' : ' the apple') + '. Steer to it!';
+      c.why = function (i) { var x = c.opts[i].where; return 'There the pear is ' + x + (x === 'between' ? ' the apples' : ' the apple') + '. Bubby wants it ' + wd + '.'; };
+      c.yes = 'The pear is ' + wd + (wd === 'between' ? ' the apples!' : ' the apple!');
+    } else if (kind === 'pgraph' || kind === 'bgraph') {   /* a picture graph row of fruit (Grade 1) or a bar on a scale (Grade 2): which one shows N? */
+      var FR = ['apple', 'pear'], fr = FR[rnd(0, 1)], N = three(2, kind === 'pgraph' ? 7 : 9, 1), want = N[rnd(0, 2)], r6 = lanes(want, N.filter(function (x) { return x !== want; }));
+      c.opts = r6.opts.map(function (v) { return { n: v, fruit: fr, bar: kind === 'bgraph' }; }); c.right = r6.right;
+      c.ask = 'Zeidy sold ' + want + ' ' + fr + 's. Steer to the ' + (kind === 'pgraph' ? 'row' : 'bar') + ' that shows ' + want + '!';
+      c.why = function (i) { return 'That ' + (kind === 'pgraph' ? 'row' : 'bar') + ' shows ' + c.opts[i].n + '. Zeidy sold ' + want + '.'; };
+      c.yes = want + ' ' + fr + 's! You read the graph!';
+    } else if (kind === 'cups') {   /* Grade 2: cups, pints, quarts. Which way has N cups of milk? */
+      var SETS = { 2: [['pint'], ['cup', 'cup']], 3: [['pint', 'cup'], ['cup', 'cup', 'cup']], 4: [['quart'], ['pint', 'pint'], ['pint', 'cup', 'cup']], 5: [['quart', 'cup'], ['pint', 'pint', 'cup']], 6: [['quart', 'pint'], ['pint', 'pint', 'pint']] };
+      var cn = rnd(2, 6), mk = function (v) { var o = SETS[v]; return { jugs: o[rnd(0, o.length - 1)], v: v }; };
+      var others = shuf([2, 3, 4, 5, 6].filter(function (x) { return x !== cn && Math.abs(x - cn) <= 2; })).slice(0, 2);
+      var r7 = lanes(mk(cn), others.map(mk)); c.opts = r7.opts; c.right = r7.right;
+      c.ask = 'Zeidy needs ' + cn + ' cups of milk. Steer to the way that has ' + cn + ' cups!';
+      c.why = function (i) { return 'That way has ' + c.opts[i].v + ' cups. Zeidy needs ' + cn + '. (1 pint = 2 cups, 1 quart = 4 cups.)'; };
+      c.yes = cn + ' cups! Just enough milk!';
+    }
     return c;
   }
   /* ---------- drawing one sign board (x, y = the middle of the board; w, h = its size) ---------- */
@@ -116,6 +140,23 @@
       var R = (h - 2 * pad) / 2, sd = o.sides, rot = sd === 4 ? Math.PI / 4 : -Math.PI / 2;
       cx.beginPath(); for (var v = 0; v < sd; v++) { var a = rot + v * 2 * Math.PI / sd, px = x + Math.cos(a) * R * (sd === 4 ? 1.15 : 1), py = y + Math.sin(a) * R * (sd === 4 ? 1.15 : 1); if (v) cx.lineTo(px, py); else cx.moveTo(px, py); }
       cx.closePath(); cx.fillStyle = '#c98a3e'; cx.fill(); cx.lineWidth = 3; cx.strokeStyle = '#5a3a14'; cx.stroke();
+    }
+    else if (c.kind === 'where') {   /* the apple in the middle; the pear where this sign says */
+      var u2 = (h - pad) * (o.where === 'above' || o.where === 'below' ? 0.5 : 0.7), ax = x - u2 / 2, ay = y - u2 / 2, pear = function (px, py) { img(cx, 'pear', px, py, u2, u2); }, apple = function (px, py) { img(cx, 'apple', px, py, u2, u2); };
+      if (o.where === 'above') { apple(ax, ay + u2 / 2); pear(ax, ay - u2 / 2); }
+      else if (o.where === 'below') { apple(ax, ay - u2 / 2); pear(ax, ay + u2 / 2); }
+      else if (o.where === 'beside') { apple(ax - u2 * 0.6, ay); pear(ax + u2 * 0.6, ay); }
+      else { apple(ax - u2 * 1.15, ay); pear(ax, ay); apple(ax + u2 * 1.15, ay); }
+    } else if (c.kind === 'pgraph') {   /* a picture-graph row: N fruit, one per box, from the left */
+      var cell = Math.min((w - 2 * pad) / 7, h - 2 * pad), gx = x0 + pad;
+      cx.strokeStyle = 'rgba(122,74,30,.45)'; cx.lineWidth = 1; for (var q2 = 0; q2 < 7; q2++) { cx.strokeRect(gx + q2 * cell, y - cell / 2, cell, cell); if (q2 < o.n) img(cx, o.fruit, gx + q2 * cell + 2, y - cell / 2 + 2, cell - 4, cell - 4); }
+    } else if (c.kind === 'bgraph') {   /* a bar on a 0-10 scale with its numbers (read across the top of the bar) */
+      var sx2 = x0 + pad, sw = w - 2 * pad, top = y0 + pad * 0.6, bh2 = h * 0.3, unit2 = sw / 10;
+      cx.fillStyle = '#e8743b'; cx.fillRect(sx2, top + 2, unit2 * o.n, bh2); cx.strokeStyle = '#5a3a14'; cx.lineWidth = 1.5; cx.strokeRect(sx2, top + 2, unit2 * o.n, bh2);
+      cx.font = '800 ' + Math.max(12, Math.round(Math.min(h * 0.26, unit2 * 0.55))) + 'px system-ui, sans-serif'; cx.textAlign = 'center'; cx.fillStyle = '#3a2208';
+      for (var t3 = 0; t3 <= 10; t3++) { var tx3 = sx2 + t3 * unit2; cx.strokeStyle = 'rgba(90,58,20,.35)'; cx.beginPath(); cx.moveTo(tx3, top); cx.lineTo(tx3, top + bh2 + 6); cx.stroke(); if (t3 % (unit2 < 14 ? 2 : 1) === 0) cx.fillText(String(t3), tx3, top + bh2 + h * 0.3); }
+    } else if (c.kind === 'cups') {
+      var js = o.jugs, jh = h - 2 * pad, jx = x - (js.length * jh * 0.8) / 2; js.forEach(function (j, q) { var s3 = jh * (j === 'quart' ? 1 : j === 'pint' ? 0.85 : 0.68); img(cx, j, jx + q * jh * 0.8, y + jh / 2 - s3, s3 * 0.8, s3); });
     }
     cx.restore();
   }

@@ -268,13 +268,14 @@ module.exports = async function (browser) {
     Object.keys(C.BY).forEach(id => { const pos = [0, 0, 0]; let last = -1;
       for (let i = 0; i < 300; i++) { const c = C.make(id); if (!c || c.opts.length !== 3) { cb.push(id + ': no 3 signs'); break; }
         const keys = c.opts.map(o => JSON.stringify(o)); if (new Set(keys).size !== 3) { cb.push(id + ': two signs alike ' + keys.join(' ')); break; }
-        const val = o => o.len != null ? o.len : o.sides != null ? o.sides : o.v != null ? o.v : o.h * 60 + o.m; if (new Set(c.opts.map(val)).size !== 3) { cb.push(id + ': two signs mean the same'); break; }
+        const val = o => o.len != null ? o.len : o.sides != null ? o.sides : o.v != null ? o.v : o.where != null ? o.where : o.n != null ? o.n : o.h * 60 + o.m; if (new Set(c.opts.map(val)).size !== 3) { cb.push(id + ': two signs mean the same'); break; }
         if (c.opts.some(o => o.coins && o.coins.reduce((t, x) => t + { p: 1, n: 5, d: 10, q: 25 }[x], 0) !== o.v)) { cb.push(id + ': a purse does not add up'); break; }
         if (!(typeof c.why(0) === 'string' && c.ask && c.yes)) { cb.push(id + ': no words'); break; }
         if (c.right === last) { cb.push(id + ': the right sign in the same way twice'); break; } last = c.right; pos[c.right]++; }
       if (pos.some(n => n < 50)) cb.push(id + ': right sign not spread over the 3 ways ' + pos.join('/')); });
     if (cb.length) out.fails.push('Market Street corners: ' + cb.slice(0, 4).join('; ')); else out.oks.push('Market Street corners: ' + Object.keys(C.BY).length + ' shops x 300: 3 different signs, one right, spread over the ways, never twice in the same way'); }
   await g2(1366, 768, 'k-long', false); await g2(390, 844, 'c-clock', true); await g2(1366, 768, 'm2-coins', true); await g2(390, 844, 'k-long', true); await g2(1366, 768, 'c-clock', false); await g2(390, 844, 'm2-coins', false);
+  await g2(1366, 768, 'k-where', true); await g2(390, 844, 'm2-cap', false); await g2(1366, 768, 'm2-graph', false); await g2(390, 844, 'c-graph', true);
   if (process.env.MK_ONLY === 'g2') return out;   /* a quick run of section 4 alone */
   await drive(1366, 768, false); await drive(390, 844, false); await drive(1366, 768, true);
   for (const l of B.levels) await play(1366, 768, true, 2, l);
