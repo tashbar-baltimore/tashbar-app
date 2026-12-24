@@ -110,8 +110,8 @@ async function chapter(p, how, who, plan, seenKinds){ plan = plan || {}; let mis
       if(plan.ran){ await p.waitForTimeout(300); const g = await J(p, () => { const w = document.querySelector('.rj-walker.atdoor i'), b = w && w.getBoundingClientRect(), cd = document.querySelector('.rj-card').getBoundingClientRect(), gd = document.querySelector('.rj-guide:not([hidden]) img'), gb = gd && gd.getBoundingClientRect();
           const over = (x, y) => x && y && x.left < y.right && y.left < x.right && x.top < y.bottom && y.top < x.bottom; return {open:/-open\.webp/.test((document.querySelector('.rj-bg img.on') || {}).src || ''), cx:b ? (b.left + b.width / 2) / innerWidth : 0, seen:!!b && b.height > 60 && b.bottom <= innerHeight && !over(b, cd) && !over(b, gb)}; });
         ok(g.open && g.seen && g.cx > .3 && g.cx < .75, `${who} L${st.lesson} run: the end card comes at once over the land's open gate, Shmuli at its door (${Math.round(g.cx * 100)}% across), not hidden by the card or the General`); }
-      if(plan.ran && plan.ran.missed){ const a = await J(p, m => { const ev = window.RoyalJourney.reader().events; return {again:ev.filter(e => e.itemId === 'again:' + m && e.run && e.mode === 'read' && !e.aidUsed).length, fix:ev.filter(e => e.run && /^repair:/.test(e.itemId)).length > 0 && ev.filter(e => e.run && /^repair:/.test(e.itemId)).every(e => e.aidUsed), line:(document.querySelector('.rj-line') || {}).textContent || ''}; }, plan.ran.missed);
-        ok(a.again >= 1 && a.fix && /On the road: \d+ of \d+ alone/.test(a.line), `${who} L${st.lesson}: the missed sign came back fresh and was read alone (${a.again}); reading it together is marked as help; the grown-up sees "${(a.line.match(/On the road[^.]*/) || [''])[0]}"`); }
+      if(plan.ran && plan.ran.missed){ const a = await J(p, m => { const ev = window.RoyalJourney.reader().events; return {again:ev.filter(e => e.itemId === 'again:' + m && e.run && e.mode === 'read' && !e.aidUsed).length, noTime:ev.filter(e => e.run && /^repair:/.test(e.itemId)).every(e => e.activeMs === undefined), noTime:ev.filter(e => e.run && /^repair:/.test(e.itemId)).every(e => e.activeMs === undefined), fix:ev.filter(e => e.run && /^repair:/.test(e.itemId)).length > 0 && ev.filter(e => e.run && /^repair:/.test(e.itemId)).every(e => e.aidUsed), line:(document.querySelector('.rj-line') || {}).textContent || ''}; }, plan.ran.missed);
+        ok(a.again >= 1 && a.fix && a.noTime && !/a minute/.test(a.line) && /On the road: \d+ of \d+ alone/.test(a.line), `${who} L${st.lesson}: the missed sign came back fresh and was read alone (${a.again}); reading it together is marked as help; the grown-up sees "${(a.line.match(/On the road[^.]*/) || [''])[0]}"`); }
       return Object.assign(e, {lesson:st.lesson, shape:st.shape, shapes, ran:!!plan.ran}); }
     if(t === 'open'){ await press(p, how, '.rj-go'); continue; }
     if(t === 'run'){ const rs = st.run || {};
@@ -142,12 +142,19 @@ async function runChecks(p, how, who, st){ const S = () => J(p, () => { const r 
   ok(a.n === b.n && a.ev === b.ev && a.k === b.k, `${who} L${st.lesson} run: his keys (Space, Enter, arrows) and a tap on the scroll move nothing and count nothing`);
   const t0 = Date.now(); if(how === 'keys') await p.keyboard.press('r'); else await (how === 'touch' ? p.tap('.rj-ok') : p.click('.rj-ok'));
   await p.waitForFunction(n => { const r = window.RoyalJourney.reader(), x = r.ch.steps[r.ch.k]; return x.t !== 'run' || (x.n > n && document.querySelector('.rj-strip.on')); }, a.n, {timeout:3000});
-  const dt = Date.now() - t0, c = await S();
+  const dt = Date.now() - t0; let c = await S();
   const at = await J(p, n0 => { const ev = window.RoyalJourney.reader().events.slice(n0), ids = [...new Set(ev.map(e => e.attemptId))], it = ev[0] || {};
       return {n:ev.length, ids:ids.length, id:ids[0] || '', skills:(it.itemSkills || [it.skillId]).length, arcade:ev.every(e => /^arcade:/.test(e.itemId) && e.run && e.mode === 'read' && e.verifiedBy === 'adult' && !e.aidUsed)}; }, a.ev);
   ok(at.n >= 1 && at.ids === 1 && at.id && at.n === at.skills && at.arcade, `${who} L${st.lesson} run: one Right = one spoken attempt: ${at.n} skill event(s), all with the same attemptId ${at.id}, itemId arcade:, a run id; one step (lane B contract)`);
   ok(c.n === a.n + 1 && c.x !== a.x && dt < 600, `${who} L${st.lesson} run: Right: one step at once (${dt} ms to the next sign, walker ${a.x} -> ${c.x}), "${a.word}" -> "${c.word}"`);
   if(!c.show || c.n >= (st.run || {}).goal) return {missed:null};
+  // the clock: the grown-up panel open for ~1.6 s in the middle of a sign gives no reading time
+  const w0 = Date.now(); await p.waitForTimeout(400); await press(p, how === 'keys' ? 'mouse' : how, '.rj-grown'); await p.waitForSelector('.rj-pin'); await p.waitForTimeout(1600); await press(p, how === 'keys' ? 'mouse' : how, '.rj-panel [data-close]'); await p.waitForTimeout(300);
+  const e0 = (await S()).ev; await score(p, how, true); const wall = Date.now() - w0, c2 = await S();
+  const tm = await J(p, n0 => window.RoyalJourney.reader().events.slice(n0).map(e => e.activeMs), e0);
+  ok(c2.n === c.n + 1 && tm.length && tm.every(x => x === tm[0]) && tm[0] > 300 && tm[0] < wall - 1300, `${who} L${st.lesson} run: the time the grown-up panel was open is not reading time (activeMs ${tm[0]} of ${wall} ms on the screen)`);
+  if(!c2.show || c2.n >= (st.run || {}).goal) return {missed:null};
+  c = c2;
   await score(p, how, false); await p.waitForTimeout(250); const d = await S(), line = await p.textContent('.rj-line'), fix = !!(await p.$('.rj-runfix'));
   ok(d.n === c.n && d.fix && fix && d.x === c.x && /Read it together/.test(line), `${who} L${st.lesson} run: Not yet: he stops (no step), "${d.show}" stays, glowing, and the grown-up reads it with him`);
   if(SHOTS) await p.screenshot({path:path.join(SHOTS, `${who}-L${st.lesson}-run-notyet.png`)});

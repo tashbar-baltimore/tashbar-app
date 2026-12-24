@@ -27,7 +27,7 @@ function newReader(name){ const key = 'synth-' + Math.random().toString(36).slic
 function attempt(it, o){ const r = R(); if(!r) return;
   const ids = it.skills || (C ? [...C.skillsOf(it.show, it.kind, it.answer)] : []), attemptId = 'att-' + r.key.replace(/^synth-/, '') + '-' + (r.att = (r.att || 0) + 1), at = now();
   (ids.length ? ids : ['?']).forEach(skillId => keep(r, {syntheticReaderKey:r.key, skillId, itemId:o.itemId || it.show, mode:o.mode, itemSkills:ids.length > 1 ? ids : undefined,   // lane B: a Not yet on a word is pinned on its newest sign
-    aidUsed:!!o.aid, verifiedBy:o.by || 'adult', result:o.ok ? 'right' : 'notyet', version:VERSION, at, attemptId, run:o.run || undefined}));
+    aidUsed:!!o.aid, verifiedBy:o.by || 'adult', result:o.ok ? 'right' : 'notyet', version:VERSION, at, attemptId, run:o.run || undefined, activeMs:o.ms || undefined}));
   save(); return attemptId; }
 /* every event goes to the reader's list; lane B's records (royal/learning/records.js) check it against the contract and keep a refusal list */
 function keep(r, ev){ const RR = window.RoyalRecords; if(RR && r.rec && r.rec.version !== RR.VERSION){ r.rec = RR.empty(r.key); r.events.forEach(e => RR.add(r.rec, e)); }   // lane B rj-records-2: rebuilt by the new rule
@@ -542,22 +542,27 @@ function runShow(s, c){ const it = s.q[s.k], host = $('.rj-runon', scene); if(!h
   if(!it || s.n >= s.goal) return runEnd(s, c);
   if(s.it !== it){ s.it = it; save(); }   // like every scored step, the run names the sign being read now (lane B's checks read it)
   const first = !s.n && !s.tries && !s.fix, t = 'Read each sign out loud. Each one takes you one step to the gate.';   // the first sign is already there: no extra screen; the one line is said once
-  host.innerHTML = (first ? `<p class="rj-runcap">${t}</p>` : '') + scrollV(heb(it.show), s.fix ? 'rj-runfix' : '', fitCq(it.show)); s.ts = Date.now(); if(first && !s.said){ s.said = 1; save(); speak(t); }
-  if(s.fix){ score(`Not yet. Read it together: <b>${esc(it.say)}</b>. Then press Right.`, ok => { runTime(s);
-      attempt(it, {mode:'read', ok, aid:true, itemId:'repair:' + it.show, run:s.rid});
+  host.innerHTML = (first ? `<p class="rj-runcap">${t}</p>` : '') + scrollV(heb(it.show), s.fix ? 'rj-runfix' : '', fitCq(it.show)); s.ts = s.fix || $('.rj-panel') ? null : Date.now(); s.tsAcc = 0; if(first && !s.said){ s.said = 1; save(); speak(t); }
+  /* every press: the run's state changes first, then attempt() saves it together with the press's events (one save: a reload sees both or neither) */
+  if(s.fix){ score(`Not yet. Read it together: <b>${esc(it.say)}</b>. Then press Right.`, ok => { s.ts = null;   // reading it together is help: its time is not reading time
       const m = s.miss[it.show] || 0, again = Object.assign({}, it, {again:1});
       if(m < 2) s.q.splice(Math.min(s.q.length, s.k + 3), 0, again); else if(s.spare.length) s.q.push(s.spare.shift());   // fresh, two signs later; a second miss: aside for next time, a new sign in its place
-      s.fix = 0; s.k++; save(); runShow(s, c); }); return; }
-  score(`He reads it alone. He should say: <b>${esc(it.say)}</b>`, ok => { runTime(s); s.tries++;
-    attempt(it, {mode:'read', ok, itemId:(it.again ? 'again:' : 'arcade:') + it.show, run:s.rid});
-    if(ok){ s.right++; s.n++; s.k++; save(); runWalk(s); return runShow(s, c); }
-    s.miss[it.show] = (s.miss[it.show] || 0) + 1; s.fix = 1; save(); runShow(s, c); }); }
-/* the time he spends reading, for the grown-up's rate only, as lane B counts it: a gap over 60 s is a pause and is left out */
-function runTime(s){ const d = Math.max(0, Date.now() - (s.ts || Date.now())); if(d <= 60000) s.act += d; }
+      s.fix = 0; s.k++; attempt(it, {mode:'read', ok, aid:true, itemId:'repair:' + it.show, run:s.rid}); runShow(s, c); }); return; }
+  score(`He reads it alone. He should say: <b>${esc(it.say)}</b>`, ok => { const ms = runTime(s); s.tries++;
+    if(ok){ s.right++; s.n++; s.k++; } else { s.miss[it.show] = (s.miss[it.show] || 0) + 1; s.fix = 1; }
+    attempt(it, {mode:'read', ok, itemId:(it.again ? 'again:' : 'arcade:') + it.show, run:s.rid, ms});
+    if(ok) runWalk(s); runShow(s, c); }); }
+/* active reading time of one unaided sign: from the moment it shows to the grown-up's press, only while the page is in front and no
+   grown-up panel is open (both stop the clock); a gap over 60 s is a pause and gives no time. Saved on the press's events as activeMs:
+   lane B's precision view derives any rate from it; A shows none of its own */
+function runTime(s){ const d = s.ts ? Math.max(0, Date.now() - s.ts) + (s.tsAcc || 0) : (s.tsAcc || 0); s.ts = null; s.tsAcc = 0; if(d > 60000 || !d) return undefined; s.act += d; return d; }
+const runPause = on => { const c = R() && R().ch, s = c && c.steps[c.k]; if(!s || s.t !== 'run' || !s.q || s.fix || !scene.classList.contains('run')) return;
+  if(on){ if(s.ts){ s.tsAcc = (s.tsAcc || 0) + Date.now() - s.ts; s.ts = null; } } else if(!s.ts) s.ts = Date.now(); };
+document.addEventListener('visibilitychange', () => runPause(document.hidden));
 function runWalk(s){ runPlace(s); top(true);
   const w = $('.rj-walker', scene); if(w && !RM()){ w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); } }
 function runEnd(s, c){ s.done = 1; const reached = s.n >= s.goal;   // no pause screen: the end card comes at once, over the open gate (end())
-  c.run = {right:s.right, tries:s.tries, goal:s.goal, reached, perMin:s.act > 0 && s.right >= 5 ? Math.round(s.tries / (s.act / 60000)) : 0, aside:Object.entries(s.miss).filter(([, m]) => m >= 2).map(([k]) => k)}; save(); step(); }
+  c.run = {right:s.right, tries:s.tries, goal:s.goal, reached, activeMs:s.act, aside:Object.entries(s.miss).filter(([, m]) => m >= 2).map(([k]) => k)}; save(); step(); }
 const doorPos = gp => DOOR[gp] && DOOR[gp][0] !== .5 ? (DOOR[gp][0] * 100) + '% 50%' : '';
 
 /* the approved learning scroll (kk-scroll-open) on the room's podium: what he reads sits in its blank area, as large as fits */
@@ -570,7 +575,7 @@ function end(s, c){ const r0 = R(), lp0 = lampsOf(c.lesson); if(c.passed) r0.don
   const full = c.passed && lp0.list.every(x => r0.done[x.id]) && lp0.list[lp0.list.length - 1].i === c.lesson, nland = full && C.SEQ[c.lesson + 1] && C.LANDS[C.SEQ[c.lesson + 1].u];
   const r = R(), L = L0(), nx = c.passed ? lessonOf(Math.min(C.SEQ.length - 1, c.lesson + 1)) : L, mins = Math.max(1, Math.round((Date.now() - c.t0) / 60000));
   const lis = c.shape === 'listen';
-  const rn = c.run ? ` On the road: <b>${c.run.right}</b> of <b>${c.run.tries}</b> alone${c.run.perMin ? `, about ${c.run.perMin} a minute` : ''}${c.run.aside.length ? `; for next time: <span dir="rtl" lang="he">${esc(c.run.aside.join(' '))}</span>` : ''}.` : '';
+  const rn = c.run ? ` On the road: <b>${c.run.right}</b> of <b>${c.run.tries}</b> alone${c.run.aside.length ? `; for next time: <span dir="rtl" lang="he">${esc(c.run.aside.join(' '))}</span>` : ''}.` : '';
   save(); score(lis ? `Grown-up: he heard <b>${c.heard || 0}</b> of <b>${c.ears || 0}</b> right (taps: they do not count as reading). The skill map is in For grown-ups.` : `Grown-up: he read <b>${c.right + (c.passed ? 1 : 0)}</b> of <b>${c.reads + (c.misses.gate || 0) + (c.passed ? 1 : 0)}</b> alone today.${rn} The skill map is in For grown-ups.`);
   const atGate = c.run && c.run.reached; if(atGate) bg(land().pic + '-open', '', doorPos(land().pic)); else room(c.lesson, 'today'); top(true); const gl = atGate ? `You read ${c.right + 1 + c.run.right} signs by yourself today, and you walked to the gate!` : ''; if(atGate){ guide(null); speak(gl); } else guide(c.passed ? 'cheer' : 'forward', c.passed ? (lis ? 'You heard every word. One more step on the road.' : atGate ? `You read ${c.right + 1 + c.run.right} signs by yourself today, and you walked to the gate!` : `You read ${c.right + 1 + (c.run ? c.run.right : 0)} signs by yourself today. One more step on the road.`) : 'Good work today. Next time we try the last sign again.');
   view(`<div class="rj-card rj-done"><h2>${c.passed ? (full ? 'Every lamp here is lit!' : 'Your lamp is lit!') : 'Good work today'}</h2>${c.passed && full && nland ? `<p>The road to <b>${esc(nland.name)}</b> is open.</p>` : ''}
@@ -582,7 +587,7 @@ function end(s, c){ const r0 = R(), lp0 = lampsOf(c.lesson); if(c.passed) r0.don
   $('.rj-go').onclick = () => { r.ch = newChapter(c.passed ? Math.min(C.SEQ.length - 1, c.lesson + 1) : c.lesson); save(); home(); }; }
 
 /* ---------------- for grown-ups: one calm panel (reader, today's reading, skill map) ---------------- */
-function grownUps(){ const r = R(); closePanel(); const p = document.createElement('div'); p.className = 'rj-panel'; p.setAttribute('role', 'dialog');
+function grownUps(){ const r = R(); closePanel(); runPause(true); const p = document.createElement('div'); p.className = 'rj-panel'; p.setAttribute('role', 'dialog');
   const st = r ? resolve(r.events) : {}, one = es => [...new Map(es.map(e => [e.at + '|' + e.itemId, e])).values()];   // one attempt can name several skills: count it once
   const reads = r ? one(r.events.filter(e => e.mode === 'read' && e.verifiedBy === 'adult')) : [], rec = r ? one(r.events.filter(e => e.mode === 'recognize')) : [];
   const rows = Object.entries(st).filter(([id]) => id !== '?').map(([id, s]) => `<tr><td>${esc(id === 'E:open-closed' ? 'Hears if a word ends open or closed' : (C.skillName && C.skillName(id)) || id)}</td><td>${s.read.right}/${s.read.right + s.read.notyet}</td><td>${s.recog.right}/${s.recog.right + s.recog.notyet}</td><td>${esc(STATUS[s.status])}</td></tr>`).join('');
@@ -612,7 +617,7 @@ function grownUps(){ const r = R(); closePanel(); const p = document.createEleme
   hold.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); hold0(e); } }); hold.addEventListener('keyup', e => { if(e.key === 'Enter' || e.key === ' ') hold1(); });
   hold.addEventListener('contextmenu', e => e.preventDefault());
   $('[data-close]', p).onclick = closePanel; $('[data-close]', p).focus(); }
-function closePanel(){ const p = $('.rj-panel:not(.rj-micpause)'); if(p) p.remove(); }
+function closePanel(){ const p = $('.rj-panel:not(.rj-micpause)'); if(p){ p.remove(); runPause(false); } }
 
 /* test hooks (made-up readers only) */
 window.RoyalJourney = {VERSION, sayable, state:() => DB, reader:R, resolve, step:() => { const c = R() && R().ch; const x = c && c.steps[c.k] || {}; return c ? {k:c.k, t:x.t, run:x.t === 'run' ? {n:x.n, goal:x.goal, k:x.k, fix:!!x.fix, show:x.q && x.q[x.k] ? x.q[x.k].show : null, again:!!(x.q && x.q[x.k] && x.q[x.k].again)} : undefined, again:!!x.again, review:x.review || null, mile:c.mile, lesson:c.lesson, shape:c.shape} : null; }, startAt:i => { const r = R(); if(!r) return; r.ch = newChapter(i); save(); chapter(); },   // test hook: the grown-up's chosen start (made-up readers only)
