@@ -121,6 +121,18 @@ body.flat #home .mstep{position:fixed;left:50%;bottom:24px;top:auto;transform:tr
 .page{position:fixed;inset:0;z-index:40;overflow-y:auto;background:#FBF6EC}
 body.quick .page{animation:qfade .3s ease-out}@keyframes qfade{from{opacity:0}}   /* staff: one short fade into Headquarters */
 .page .home{position:absolute;z-index:2;left:18px;top:16px}
+.page.desk{overflow-y:auto;background:#EADBC0 center/cover no-repeat;display:flex;align-items:center;justify-content:center;padding:70px 16px 24px}
+.desk .dk{width:min(860px,100%);background:rgba(255,250,236,.94);border-radius:22px;padding:18px 20px 20px;box-shadow:0 14px 40px rgba(40,25,5,.35),inset 0 0 0 2px rgba(201,160,74,.7)}
+.desk h1{margin:0 0 14px;text-align:center;font:700 30px/1.1 var(--serif);color:#3A2406}
+.dktiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.dktile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 10px 12px;border-radius:18px;border:2px solid #C9A04A;background:#FFFDF6;cursor:pointer;font:inherit;color:#3A2406;text-align:center}
+.dktile:hover,.dktile:focus-visible{outline:3px solid #E7B53A;outline-offset:2px;transform:translateY(-2px)}
+.dktile img{width:min(110px,26vw);height:auto;aspect-ratio:1;object-fit:contain}
+.dktile b{font:700 20px/1.1 var(--serif)}.dktile span{font-size:16px;font-weight:700}
+.dktile em{font-style:normal;font-weight:800;padding:6px 16px;border-radius:999px;background:linear-gradient(#F6D774,#E2AE2F);color:#3A2406}
+.dktile.done{opacity:.72}.dktile.done em{background:#DDEFD8;color:#245a1d}
+.dklines p{margin:12px 4px 0;font-size:15px;color:#5a4426}.dknone{text-align:center;font-weight:700;font-size:18px}
+@media (max-width:640px){ .page.desk{align-items:flex-start;padding-top:64px} .dktiles{grid-template-columns:1fr 1fr;gap:10px} .dktile b{font-size:17px} .dktile span{font-size:14px} }
 .adult #home .tag[data-door="@today"]{display:none!important}
 body:not(.flat) #home .halls .tag.wingtag{position:fixed;left:0;top:0;opacity:1!important;z-index:5;transform-origin:0 0}
 /* the doorway (HoS 2026-12-15): warm light from inside the door, and a carved marble step plaque with incised gold letters */
@@ -1557,13 +1569,44 @@ function openToday(p, rooms) {
  g.focusFirst();
 }
 
+/* ---------- MY LEARNING IS HIS DESK (HoS 2026-12-23 10:15 ET: "My Learning must go straight to the single DESK with subject icons; clicking
+   one opens the assigned lesson, not another gate/room"). One tile per subject he has work in: its icon, the lesson's name, and Start / Try again /
+   Done. A tap opens that lesson in the lesson player; its game comes inside the lesson. When he finishes, the tile shows Done and the server's next
+   lesson takes its place. Subjects with nothing ready say so in one plain line. No other rooms, rows or gates on this page. ---------- */
+const DESK_ICON = {MATH:'/pics/ycb-ic-math.webp', READ:'/pics/ycb-ic-reading.webp', LANG:'/pics/ycb-ic-writing.webp', SCI:'/pics/ycb-ic-science.webp', KODESH:'/pics/ycb-ic-chumash.webp'};
+const deskTry = {};   /* lessons he finished without passing: the tile says Try again */
+function openDesk(p) {
+ p.classList.add('desk'); p.style.backgroundImage = `url(${TODAY_ROOM.head})`;
+ p.innerHTML = `<button type="button" class="quiet home">Home</button><div class="dk"><h1>My Learning</h1><div class="dktiles" role="list"></div><div class="dklines"></div></div>`;
+ document.body.appendChild(p); if (road) road.stop();
+ p.querySelector('.home').addEventListener('click', () => { closePage(); if (road) (road.back || road.arrive)(); });
+ p.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySelector('.lplay') && !document.querySelector('.tool')) { e.preventDefault(); p.querySelector('.home').click(); } });
+ const tiles = p.querySelector('.dktiles'), lines = p.querySelector('.dklines');
+ const draw = () => { const d = boy && boy.day, by = {}, order = [];
+  [...((d && d.core) || []), ...((d && d.addons) || []).filter(x => x.kind !== 'game' && !GAME_PIECES[x.id])].forEach(x => { const k = x.subj || 'OTHER'; if (!by[k]) { by[k] = []; order.push(k); } by[k].push(x); });
+  tiles.innerHTML = order.map(k => { const list = by[k], x = list.find(y => !y.done) || list[list.length - 1], all = list.every(y => y.done), again = !all && deskTry[x.id];
+   return `<button type="button" class="dktile${all ? ' done' : ''}" role="listitem" data-dk="${esc(x.id)}" aria-label="${esc(x.subjName || k)}: ${esc(x.name)}${all ? ', done' : ''}">
+    <img src="${DESK_ICON[k] || '/pics/ycw-ic-lessons.webp'}" alt=""><b>${esc(x.subjName || k)}</b><span>${esc(x.name)}</span><em>${all ? '&#10003; Done' : again ? 'Try again' : 'Start'}</em></button>`; }).join('')
+   || '<p class="dknone">No lesson yet. Your teacher will give you one.</p>';
+  lines.innerHTML = ((d && d.lines) || []).map(l => `<p><b>${esc(l.subject)}:</b> ${esc(l.note)}</p>`).join(''); };
+ const mark = (id, passed) => { if (!boy || !boy.day) return; if (passed === false) { deskTry[id] = 1; draw(); return; } delete deskTry[id];
+  boy.day = TODAY.markDone(boy.day, id); self.RoyalSound?.play(boy.day.complete ? 'royal-garden-glow' : 'royal-done-mark'); draw(); showDoor(); setToday(); };
+ tiles.addEventListener('click', e => { const b = e.target.closest('[data-dk]'); if (!b) return; const id = b.dataset.dk;
+  const L = LESSONS.find(l => l.id === id || 'V2.' + l.id === id);
+  if (L) { const onDone = e => { const d = e.data || {}; if (d.tl2 === 'done') { window.removeEventListener('message', onDone); mark(id, d.passed); } }; window.addEventListener('message', onDone); playLesson(L); return; }
+  if (DEMO) { b.querySelector('em').textContent = 'Preview: opens here'; setTimeout(() => mark(id, true), 1400); return; }
+  b.querySelector('em').textContent = 'Coming to 2.0'; });
+ GARDEN = {el: p, update: draw};   /* his day comes back from the server (a finished lesson moves him on): the desk redraws */
+ draw(); (tiles.querySelector('.dktile:not(.done)') || p.querySelector('.home')).focus({preventScroll:true});
+}
+
 /* ---------- running through a door ---------- */
 const flash = v => { const f = $('#flash'); f.style.opacity = String(Math.max(0, Math.min(1, v))); f.style.display = v > .01 ? 'block' : 'none'; };
 function go(id) {
  if (busy || !boy) return;
  if (boy.cls && id !== '@today') return;   /* class lock (HoS 2026-12-14: "locked out of everything else") */
  const open = () => { busy = false; openPage(id); setTimeout(() => flash(0), 380); };
- if (!road || matchMedia('(prefers-reduced-motion: reduce)').matches) { open(); return; }
+ if (!road || matchMedia('(prefers-reduced-motion: reduce)').matches || (id === '@today' && !boy.cls && !k1 && boy.kind !== 'staff' && boy.kind !== 'parent')) { open(); return; }   /* My Learning opens his desk at once, no run through the door (HoS 2026-12-23: quick loading) */
  busy = true; setTimeout(() => { if (busy) open(); }, 7000); road.runTo(id, open);
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
@@ -1586,6 +1629,7 @@ function openPage(id) {
  /* a boy sees only the subjects assigned to him (HoS 2026-12-13); until the server sends his list (boy.subjects), all of them */
  const mine = !h && boy && Array.isArray(boy.subjects) && boy.subjects.length ? {...TODAY_ROOM, rooms: TODAY_ROOM.rooms.filter(r => boy.subjects.includes(r[0]))} : TODAY_ROOM;
  const hh = h && h.id === 'bank' && boy && boy.crew ? {...h, rooms: [h.rooms[0], CREW_ROOM, ...h.rooms.slice(1)]} : h;
+ if (!h && boy && !boy.cls && !k1 && boy.kind !== 'staff' && boy.kind !== 'parent') { openDesk(p); return; }   /* My Learning is his one desk (HoS 2026-12-23 10:15 ET) */
  openRoom(boy && boy.cls ? classRoom(boy.cls) : (hh || mine), p);
  if (!h && boy && !boy.cls && boy.day && boy.day.has) openToday(p, mine.rooms);   /* Lane 3: My Learning opens on today's garden */   /* every door opens its room: the old list pages are deleted (HoS 2026-12-14: "we don't want to build on top of other stuff") */
 }
