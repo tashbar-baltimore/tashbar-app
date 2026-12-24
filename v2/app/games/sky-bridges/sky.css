@@ -112,3 +112,24 @@ body.st{background:#cfe8fb;overflow:hidden;height:100vh}
 /* ZOOM AND TRICKS (HoS 2026-12-18): the trick's name pops over him */
 .sk-trick { position: fixed; z-index: 60; pointer-events: none; transform: translate(-50%, 0); font: 800 clamp(28px, 5.5vw, 48px) Andika, system-ui, sans-serif; color: #fff; text-shadow: 0 3px 0 #8a5a10, 0 0 18px rgba(242, 180, 51, .7); white-space: nowrap; animation: sk-trick 1.05s ease-out forwards; }
 @keyframes sk-trick { 0% { opacity: 0; transform: translate(-50%, 20px) scale(.6); } 25% { opacity: 1; transform: translate(-50%, 0) scale(1.1); } 70% { opacity: 1; transform: translate(-50%, -18px) scale(1); } 100% { opacity: 0; transform: translate(-50%, -40px) scale(.95); } }
+/* GAMES 2.0 (G-SKY 2026-12-24): Break, crystals, the banked Sky Boost and the road mission in one column on the right; a phone puts them in a row under the card */
+.sk-side{position:absolute;right:14px;top:64px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;z-index:3}
+.sk-side .sk-crys{position:static}
+.sk-pz,.sk-boost{font:800 17px Andika,system-ui,sans-serif;border-radius:14px;padding:6px 12px;cursor:pointer;min-height:44px}
+.sk-pz{color:#fff;background:rgba(10,30,50,.72);border:2px solid rgba(255,255,255,.85)}
+.sk-boost{color:#5a3a00;background:#fff3c4;border:2px solid #e0a72a;box-shadow:0 3px 0 #c58a12;display:flex;align-items:center;gap:6px}
+.sk-boost b{font-size:20px}.sk-boost i{font-style:normal;letter-spacing:1px;color:#e08a00;font-size:14px}
+.sk-boost:disabled{opacity:.55;cursor:default;box-shadow:none}
+.sk-boost.armed{background:#ffd75a;outline:3px solid #fff}
+.sk-boost.up{animation:sk-bup .6s ease-out}@keyframes sk-bup{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+.sk-mis{background:rgba(255,255,255,.92);color:#1c2a3a;border-radius:12px;padding:4px 10px;font:700 15px Andika,system-ui,sans-serif;max-width:230px;text-align:right}
+.sk-mis b{color:#1f5aa0}.sk-mis.done{background:#d8f5d0}.sk-mis.done b{color:#2a7a1a}
+.sk-pz:focus-visible,.sk-boost:focus-visible,.sk-pause button:focus-visible{outline:4px solid #4ab3ff;outline-offset:3px}
+.sk-pause{position:fixed;inset:0;z-index:2147483200;background:rgba(5,15,30,.94);display:grid;place-items:center}
+.sk-pause>div{background:#fffdf6;color:#1c2a3a;border-radius:20px;padding:22px 30px;text-align:center;max-width:min(460px,90vw)}
+.sk-pause h3{margin:0 0 6px;font-size:28px}.sk-pause p{font-size:21px;margin:0 0 12px}
+@media (max-width:700px){
+  .sk-side{position:fixed;left:8px;right:8px;top:154px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px}
+  .sk-pz,.sk-boost{font-size:15px;padding:4px 9px}
+  .sk-mis{font-size:13px;max-width:none;text-align:left}
+}
