@@ -90,5 +90,16 @@ const ev = (skillId, itemId, o) => Object.assign({syntheticReaderKey: K, skillId
   ok(/Goal: he reads Alef, Beis alone/.test(g.text) && /not the goal/.test(g.text) && /0 of 2 read alone/.test(g.text) && !g.done, 'level goal: names the skills, 3 different reads, the gate is not the goal, 0 of 2 after the gate alone', g.text);
   ok(g.skills.every(s => /1 of 3 different reads/.test(s.spoken)), 'each skill shows its own count (1 of 3 after the gate)', g.skills.map(s => s.spoken)); }
 
+{ // 4d (candidate 3): A's rows are read one lit sign at a time, itemId 'row:<row>#n'. The item read is that sign, so one row (or many rows the same day)
+  // never gives a sign 2-3 "different reads"; a new reader is not "reads it alone" after one sitting.
+  const R = RE.empty('synth-row'), at = '2027-01-04T10:00:00Z', e = (skillId, itemId, x) => Object.assign({syntheticReaderKey: 'synth-row', skillId, itemId, mode: 'read', aidUsed: false, verifiedBy: 'adult', result: 'right', version: 't', at}, x || {});
+  ok(RE.itemKey('row:א  בּ  א#2', {skillId: 'L:א'}) === 'א' && RE.itemKey('again:בָּא#0', {skillId: 'L:בּ'}) === 'בָּ' && RE.itemKey('row:א  בּ  א#1', {skillId: 'L:א'}) === 'א  בּ  א#1', 'a row part is keyed by its own sign (and only when the sign carries the skill)');
+  ['row:א  בּ  א#0', 'row:א  בּ  א#2', 'again:א  בּ  א#0', 'row:בּ  א  ל#1', 'read:א'].forEach(id => RE.add(R, e('L:א', id)));
+  ok(RE.summary(R, 'L:א').oralItems === 1 && RE.summary(R, 'L:א').status === 'guided', 'Alef lit in three rows and read alone, all one day: ONE read, not mastery', RE.summary(R, 'L:א'));
+  RE.add(R, e('L:א', 'row:א  בּ  א#0', {at: '2027-01-05T10:00:00Z'})); RE.add(R, e('L:א', 'read:אָ', {at: '2027-01-05T10:00:00Z'}));
+  ok(RE.summary(R, 'L:א').oralItems === 3 && RE.summary(R, 'L:א').status === 'independent', 'the next day: the same sign again (a new day) and a new item: 3 different reads, reads it alone');
+  RE.add(R, e('L:בּ', 'row:א  בּ  א#1', {result: 'notyet', at: '2027-01-05T10:01:00Z'}));
+  ok(RE.summary(R, 'L:בּ').repair && RE.summary(R, 'L:א').status === 'independent', 'a Not yet on one lit sign marks only that sign (Beis), never the row\'s other signs'); }
+
 console.log(fails ? fails + ' FAIL' : 'ALL PASS'); process.exitCode = fails ? 1 : 0;
 })();

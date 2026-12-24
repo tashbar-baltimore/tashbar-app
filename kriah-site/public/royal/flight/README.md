@@ -57,6 +57,16 @@ Runs A's own `play-royal.js` (4 made-up readers, 1366 keys/mouse, 390 touch) and
 - **Missing pictures never stop it:** if a land picture fails, after 2.5 s it flies over a plain sky; a gate picture that fails is removed.
 - Events are unchanged: `recognize` / `verifiedBy:'none'`; reading aloud stays the grown-up's, scored apart.
 
+## Scroll targets, clean land (after Meir's candidate 3 look, 4e55cdd1f)
+- The targets are Dot's `kk-scroll-open`, the same open scroll A reads on (`royal.css .rj-scroll`, letter in its blank area, inset 16% 22% 18%). Close up a scroll is about 310 x 200 px at 1366 x 768 and 300-330 px wide on an upright phone (three rows, one above the other), letters 105 px and up; the Shin/Sin dot reads.
+- Each scroll unrolls as it comes out of the air (none with reduced motion). A tap sends his gold ring flying to that scroll; it goes through when it gets there (it follows the scroll if the scrolls change places). A right sign pushes the camera forward; the land drifts under him; a soft shade at the edges keeps the scrolls the brightest thing.
+- The land stays as Dot painted it: nothing is written on its plaques (the old faded letters on the wall are gone).
+- The gate opens with no grown-up line left on it.
+- The next sign never starts where the right one started or ended last time (after a swap too).
+- If the scroll picture is missing, a plain parchment-coloured card holds the letter.
+- `kk-scroll-open` must be in the build's art (it is in A's bundle list and on candidate 3).
+- Check: `node kriah-site/tests/flight-lands.js <art/pics with kk-scroll-open>` section 6: every land at 1366 and 390, a new and an older learner, first try, a miss and its retry, the gate opening.
+
 ## Honest gaps
 - **Voice:** voice rule (1.0 say.js, HoS 2026-12-17), as in COORD's c003c68f0: the browser voice says only plain English lines, never a letter name or Hebrew (filtered in code, checked by the test). The goal says "Grown-up: say the name." The real recorded voice is on HOLD.
 - **Chromebook:** no real Chromebook run yet. The weakest test Chromebook must open the private test page and read `__rf.ctl.meter()`.

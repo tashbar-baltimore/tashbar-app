@@ -9,13 +9,13 @@
      learning:    attempted, no right read yet (or only recognition)
      guided:      read right only with help, or unaided right on fewer than MASTERY distinct items
      independent: MASTERY (3) different reads, right, unaided, grown-up verified, since his last unaided Not yet. A different read is
-                  a different written item, or the same item on a different day (rj-records-2; a single letter has no other item
+                  a different written item, or the same item on a different day (rj-records-2, -3: a sign lit in a row is that sign; a single letter has no other item
                   until nekudos). The same item asked again on the same day is never a new read.
      retained:    independent, then read right unaided on a later spaced day (1, 3, 7, 14 days), grown-up verified
    A Not yet after independent drops him to learning and schedules repair for the next day (no penalty shown to the child). */
 (function(root){
 'use strict';
-const VERSION = 'rj-records-2', MASTERY = 3, SPACING = [1, 3, 7, 14];
+const VERSION = 'rj-records-3', MASTERY = 3, SPACING = [1, 3, 7, 14];
 const MODES = ['read', 'recognize', 'replay'], VERIFIERS = ['adult', 'none'], RESULTS = ['right', 'notyet'];
 const KEYS = ['syntheticReaderKey', 'skillId', 'itemId', 'mode', 'aidUsed', 'verifiedBy', 'result', 'version', 'at'];
 const dayOf = at => Math.floor(Date.parse(at) / 864e5);
@@ -26,7 +26,15 @@ const dayOf = at => Math.floor(Date.parse(at) / 864e5);
 const CO = () => root.KriahCourse || (typeof require === 'function' ? (() => { try{ return require('../../course.js'); }catch(e){ return null; } })() : null);
 function focusOf(ev){ const L = ev.itemSkills; if(!Array.isArray(L) || L.length < 2 || !L.includes(ev.skillId)) return true; const C = CO(); if(!C) return true;
   const t = id => C.teachOf(id), top = Math.max(...L.map(t)); return t(ev.skillId) >= top; }
-const itemKey = id => String(id).replace(/^[a-z]+:/, '').replace(/\|[a-z]+$/, '');
+/* rj-records-3 (candidate 3): a row is read one lit sign at a time ('row:א  בּ  א#2' is its third sign). The item read is THAT sign, so it is
+   keyed by the sign itself ('א'), the same key as 'read:א': a sign read alone or lit in any row is one item, and the same sign on the same day
+   counts once. Without this, the two Alefs of one row were two "different reads" and a boy could reach "reads it alone" in one sitting.
+   The sign is taken from the row as A's partsOf does (spaces, or a made-up word's beats) and must carry the event's skill; else the id is kept. */
+const BEATS = /[\u05D0-\u05EA][\u0591-\u05C7]*/g;
+const itemKey = (id, ev) => { const t = String(id).replace(/^[a-z]+:/, '').replace(/\|[a-z]+$/, ''), m = /#(\d+)$/.exec(t); if(!m) return t;
+  const row = t.slice(0, m.index).trim(), parts = /\s/.test(row) ? row.split(/\s+/) : (row.match(BEATS) || []), x = parts[+m[1]]; if(!x) return t;
+  const C = CO(); if(ev && ev.skillId && C && C.skillsOf){ try{ if(![...C.skillsOf(x, /[\u05B0-\u05BB\u05C7]/.test(x) ? 'read' : 'name')].includes(ev.skillId)) return t; }catch(e){ return t; } }
+  return x; };
 
 function check(ev){
   if(!ev || typeof ev !== 'object') return 'not an event';
@@ -59,7 +67,7 @@ function add(R, ev){
   if(!right){ O.notyet++; if(ev.confusedWith) s.confusions[ev.confusedWith] = (s.confusions[ev.confusedWith] || 0) + 1;
     if(!ev.aidUsed){ O.since = {}; if(s.status === 'independent' || s.status === 'retained'){ s.status = 'learning'; s.step = -1; } s.due = day + 1; s.repair = true; }
     O.last = {day, right: false, aid: ev.aidUsed}; settle(s, day); return {ok: true, why: 'Not yet: repair next'}; }
-  const key = itemKey(ev.itemId);
+  const key = itemKey(ev.itemId, ev);
   if(ev.aidUsed){ O.aided[key] = (O.aided[key] || 0) + 1; O.last = {day, right: true, aid: true}; settle(s, day); return {ok: true, why: 'right with help: guided, not mastery'}; }
   O.right[key] = (O.right[key] || 0) + 1; O.since[key + '@' + day] = 1; O.last = {day, right: true, aid: false};
   const wasRepair = s.repair; s.repair = false;
