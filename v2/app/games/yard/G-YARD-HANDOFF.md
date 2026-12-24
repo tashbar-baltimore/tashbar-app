@@ -88,3 +88,10 @@ HoS (Dec 23 2:33 PM): "turbo or any speed reward is banked and fired by him, nev
 - Checks: YARD_ONLY=play yard.js and yard-haul.js 0 fails; looked at K3 1366/390 and B1 1366.
 - Next: the three missions (wall by counting, bridge/tower by tens and ones, bigger build by trading); the gate walk-in still swaps his laid loads for a painted arch (fix); no haul in the flagship mission; K vs older; unlocks.
 - Gate walk-in (06:30): the arch he built stays (his loads in each stone); the painted arch shows only when no load of his is in the wall. YARD_ONLY=race yard.js ok at 1366 and 390; looked at the walk-in.
+
+## Built (5): three missions, three real structures (Meir 00:44)
+- `missionOf(id)` (game.js): Level K (chapter c00) builds a **stone wall** (5 courses of 4, laid like bricks); tens and ones (chapter c0, B, E) build a **tower** (2 wide, 9 courses, 2 top stones, then its tiled roof drops on); adding, taking away and trading (C, J, D, W, R and the Quarry) build an **arch bridge** over water (2 tall ends, 9 arch stones, 7 road stones). 20 stones each, one per right load, each holding HIS load (setLoadInWall).
+- World (world.js): `W.mission(kind)`, `W.finish()` (roof drop on the tower; gold top on the wall; gold road on the bridge; sparkles), `W.full()`, `W.missionNow()`. Textures only from the library (dressed-stone, goldstone, rooftile, water). The Gate Raising and the menu gate are unchanged (`archMode` and `mission(null)` reset it).
+- Words: start "Today: build a tower by the mule stable."; bar "Tower stones"; the 20th stone: "The tower is finished! Up goes the roof." (wall / bridge lines alike); end card "A tower by ... is built." A pass with fewer than 20 right: the crew sets the rest, the finished build shows for 4 s (Skip) before the card.
+- Checks: YARD_ONLY=play and race yard.js, yard-haul.js: 0 fails. Played A2 and D1 and K1 at 1366, B1 at 390 to the end; looked at half and finished builds.
+- Next: no haul in the flagship mission (Meir: "no pointless donkey lane signs"); K vs older; unlock a machine or a route per finished build; ask COORD for a look link; REV-FLAG-BUILD cold play.

@@ -35,6 +35,10 @@ const SITES = { A1: 'the tool shed', A2: 'the mule stable', A3: 'the water troug
   N1: 'the two-row wall', Z1: 'the riddle stone', G1: 'the meeting hall', U1: 'the cube store', U2: 'the map wall', U3: 'the measuring post', U4: 'the screw bins' };
 /* a level added later without a site still gets one (never 'undefined') */
 const siteOf = id => SITES[id] || 'the new site';
+/* THREE MISSIONS (Meir 00:44): Level K counts and brings blocks for a wall; tens and ones (A, B, E) build a tower; adding, taking away and trading build a bridge */
+const missionOf = id => { const L = id && B.level(id); if (!L) return 'wall'; return L.ch === 'c00' ? 'wall' : (L.ch === 'c0' || /^[BE]\d/.test(id)) ? 'tower' : 'bridge'; };
+const MISSION = { wall: { a: 'a wall around', stones: 'Wall stones', done: 'The wall is finished!' }, tower: { a: 'a tower by', stones: 'Tower stones', done: 'The tower is finished! Up goes the roof.' }, bridge: { a: 'a bridge to', stones: 'Bridge stones', done: 'The bridge is finished! Wagons can cross.' } };
+const jobOf = id => MISSION[missionOf(id)].a + ' ' + siteOf(id);
 const GEAR = [   /* things he keeps: a rung mastered upgrades his yard, and they change the game */
   { id: 'awning', rung: 'MATH.PV.L03.02', name: 'A striped awning', what: 'Shade over your dispatch table.' },
   { id: 'lanterns', rung: 'MATH.PV.L03.03', name: 'Yard lanterns', what: 'Lanterns light the gate and the yard.' },
@@ -125,7 +129,7 @@ function bubble(lines) { return '<div class="yd-say"><img class="yd-guide" src="
 
 /* ---------- 1. the opening ---------- */
 function title() {
-  W.shot('title'); W.clearWagons(); W.gateTo(Math.min(18, P.loads)); W.upgrades(gear());
+  W.shot('title'); W.clearWagons(); if (W.mission) W.mission(null); W.gateTo(Math.min(18, P.loads)); W.upgrades(gear());
   const first = !P.seen;
   const lines = first ? ['I am Reb Avraham, the master builder.'] : ['Welcome back to your yard!', 'The sites are waiting for their loads.'];   /* the story itself is shown (story()), not read here */
   ui.innerHTML = '<div class="yd-title"><img class="yd-titlepic" src="/pics/game-e5-title.webp" alt="A stone yard at golden hour: a timber crane lifts a slab over wagons of stone"><h1>The Builders’ Yard</h1><p class="yd-sub">Build every load just right.</p>' + bubble(lines) +
@@ -157,7 +161,7 @@ function pic(h, t, o) { return H.loadSvg(h * 100 + t * 10 + o).replace(/<text[^>
 function label(t, x, y) { const w = t.split(' '); let a = t, b = ''; if (t.length > 14) { const m = Math.ceil(w.length / 2); a = w.slice(0, m).join(' '); b = w.slice(m).join(' '); }
   return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="15" font-weight="800" fill="#4a3318">' + esc(a) + (b ? '<tspan x="' + x + '" dy="17">' + esc(b) + '</tspan>' : '') + '</text>'; }
 function plan() {
-  W.shot('wide'); W.clearWagons(); W.gateTo(Math.min(18, P.loads)); W.upgrades(gear()); S.speak('');
+  W.shot('wide'); W.clearWagons(); if (W.mission) W.mission(null); W.gateTo(Math.min(18, P.loads)); W.upgrades(gear()); S.speak('');
   const nx = nextLevel(), race = bossDue(), BS = race && BOSS[race];
   const LD = ladder(), rows = Math.ceil(LD.length / 5), PH = 180 + (rows - 1) * 190;
   const pts = LD.map((l, i) => ({ x: 90 + (i % 5) * 160, y: 110 + Math.floor(i / 5) * 190 }));
@@ -215,13 +219,13 @@ function start(id, race) {
   race = race ? bossOf(race) : false; const BS = race && BOSS[race];
   if (W) { if (race && FK[race]) W.finaleStep(FK[race], 0); else W.finaleClear(); }
   R = { lv: id, race: race, practice: !!(id && passed(id)), glintAt: race ? -1 : 6 + Math.floor(Math.random() * 7), q: pickRun(id, race), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], answers2: [] };
-  S.mount({ grower: { label: race ? BS.name.replace(/^The /, '') : 'Gate stones', slots: race ? BS.n : RUN }, key: 'yard', lesson: false });
+  S.mount({ grower: { label: race ? BS.name.replace(/^The /, '') : MISSION[missionOf(id)].stones, slots: race ? BS.n : RUN }, key: 'yard', lesson: false });
   if (window.TLS) { const run = R; TLS.gameStart('yard').then(h => { if (!h) return; run.srv = h; S.rates.preview = false; if (R === run) hud(); }); }   /* a boy signed in: this run is a server round */
-  W.archMode(race === 'c1'); if (race === 'c1') W.gateTo(18); R.base = W.stones();   /* the Gate Raising: the piers stand; each right load sets an arch stone, the 9th the keystone */
+  W.archMode(race === 'c1'); if (race === 'c1') W.gateTo(18); else W.mission(missionOf(id)); R.base = W.stones();   /* the Gate Raising: the piers stand; each right load sets an arch stone, the 9th the keystone */
   W.quarterTo(0); W.upgrades(gear()); W.shot('wagon'); W.clearWagons();
   ui.innerHTML = '<div class="yd-run"><div id="hud"></div><div class="yd-card" id="card"></div><div class="yd-panel" id="panel"></div><div class="yd-trade" id="trade" hidden></div><div class="yd-why" id="why" hidden></div></div>';
   hud();
-  const L = id && B.level(id), lines = race ? BS.open.slice() : ['Today’s orders are for ' + siteOf(id) + '.', L.name.split(': ')[1] ? 'The job: ' + L.name.split(': ')[1] + '.' : ''];
+  const L = id && B.level(id), lines = race ? BS.open.slice() : ['Today: build ' + jobOf(id) + '.', L.name.split(': ')[1] ? 'The job: ' + L.name.split(': ')[1] + '.' : ''];
   if (FROM === true) { FROM = 'on'; lines.unshift('You learned it in the lesson. Now build with it!'); }   /* the bridge from the lesson, once */
   $('#card').innerHTML = '<div class="yd-intro">' + bubble(lines.filter(Boolean)) + '</div>';
   S.speak(lines.join(' ')); W.talk();
@@ -616,12 +620,12 @@ function right(it, el) {
   const boom = R.streak === 3 || R.streak === 6 || R.streak === 10 || (R.streak > 10 && R.streak % 5 === 0); quietPop = boom;   /* REV-G-YARD: a milestone is the fireworks plus one line (the praise); no streak name, no trick name on top */
   const nm = STREAK[R.streak]; if (nm && !boom) later(() => trickPop(nm, true), 700);
   /* GREAT-GAMES 5 (GDIR): an ordinary stone does not stop him: the crane takes the load and the next wagon rolls in while it swings; the camera goes to the gate only for the big stones (gold, a new house, halfway, the Gate Raising) */
-  const gold = it.rush && performance.now() - it.t0 < RUSH_MS, nS = W.stones() + 1, big = R.race || gold || nS % 4 === 0 || nS === 10;
-  const lay = () => { W.lay(gold, R.race === 'c1' && R.right >= RACE_PASS); SFX.stone(big); if (R.race === 'c1') W.dusk(0.35 + 0.65 * Math.min(1, R.right / RACE_PASS)); W.kick(big ? 0.45 : 0.25); };
+  const gold = it.rush && performance.now() - it.t0 < RUSH_MS, nS = W.stones() + 1, last = !R.race && W.missionNow && W.missionNow() && nS === 20, big = R.race || gold || last || nS % 4 === 0 || nS === 10;
+  const lay = () => { W.lay(gold, R.race === 'c1' && R.right >= RACE_PASS); if (last && W.finish()) { W.cheer(); if (W.party) W.party(); SFX.stone(true); }   /* the project is finished: roof, gold top or road; cheer and fireworks */ SFX.stone(big); if (R.race === 'c1') W.dusk(0.35 + 0.65 * Math.min(1, R.right / RACE_PASS)); W.kick(big ? 0.45 : 0.25); };
   if (!big) { later(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden';
       W.liftTo(lane, () => { if (R !== run) return; lay(); W.quarterTo(Math.floor(W.stones() / 4)); }, () => later(() => { if (R === run) next(); }, fast ? 40 : 120)); }, (fast ? 120 : 250) + fill); save(); return; }
   later(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden'; W.shot('gate'); W.liftTo(lane, () => { if (R !== run) return; lay();
-      let hold = R.race ? 1500 : 650; /* YARD-GDIR-5: hold on each new arch stone for a beat */ if (!R.race) { const n = W.stones(); W.quarterTo(Math.floor(n / 4)); if (gold || n % 4 === 0 || n === 10) hold = 2400; if (gold) S.speak('Just in time! A gold stone!'); else if (n === 10) S.speak('Halfway! Look, the new houses are going up.'); else if (n % 4 === 0) S.speak('A new house is up!'); } later(() => { if (R !== run) return; W.shot('wagon'); later(() => { if (R === run) next(); }, 1100); }, hold); }); }, 500 + fill);
+      let hold = R.race ? 1500 : 650; /* YARD-GDIR-5: hold on each new arch stone for a beat */ if (!R.race) { const n = W.stones(); W.quarterTo(Math.floor(n / 4)); if (gold || n % 4 === 0 || n === 10) hold = 2400; if (last) { hold = 3600; S.speak(MISSION[W.missionNow()].done); } else if (gold) S.speak('Just in time! A gold stone!'); else if (n === 10) S.speak('Halfway! Look, the new houses are going up.'); else if (n % 4 === 0) S.speak('A new house is up!'); } later(() => { if (R !== run) return; W.shot('wagon'); later(() => { if (R === run) next(); }, 1100); }, hold); }); }, 500 + fill);
   save();
 }
 /* ZOOM AND TRICKS (HoS 2026-12-18): a right first try within FAST_MS of the order coming up (and without How to do it) zooms the crane and earns a trick;
@@ -744,7 +748,7 @@ function finish() {
     win = pass; if (pass) SFX.jingle('game-jingle-summit');
     html = '<h2>' + (pass ? 'Site built!' : 'Good work!') + '</h2>' + S.finish(stars) +
       '<p class="yd-res">' + ok + ' of ' + n + ' loads right the first time' + (rec ? '' : r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' + (rec ? '<p class="yd-rec">New record! ' + r.best + ' in a row!</p>' : (old.rec || 0) >= 5 && r.best < old.rec ? '<p class="yd-res2">Your record: ' + old.rec + ' in a row.</p>' : '') +
-      '<p class="yd-res2">' + (pass ? esc(siteOf(r.lv).replace(/^./, c => c.toUpperCase())) + ' is built.' : 'Get ' + PASS + ' of ' + n + ' to build ' + esc(siteOf(r.lv)) + '. Try again!') + '</p>' +
+      '<p class="yd-res2">' + (pass ? esc(jobOf(r.lv).replace(/^./, c => c.toUpperCase())) + ' is built.' : 'Get ' + PASS + ' of ' + n + ' to build ' + esc(jobOf(r.lv)) + '. Try again!') + '</p>' +
       got.map(g => '<div class="yd-newgear"><small>New for your yard</small><b>' + esc(g.name) + '</b><span>' + esc(g.what) + '</span></div>').join('');
     say = (rec ? 'New record! ' + r.best + ' in a row! ' : '') + (pass ? 'Site built! ' + got.map(g => 'New for your yard: ' + g.name + '.').join(' ') : 'Good work! Get ' + PASS + ' right to build it. Try again!');
   }
@@ -757,6 +761,9 @@ function finish() {
     ui.innerHTML = '<div class="yd-walk"><button class="yd-plain" id="skip">Skip</button></div>'; $('#skip').onclick = show;
     W.clearWagons(); W.shot('gate'); W.payoff(FK[r.race]); W.cheer(); if (W.party) W.party();
     S.speak(r.race === 'c00' ? 'The little cart is full! Off it goes.' : r.race === 'c0' ? 'The mule is ready! Off to work.' : 'The cornerstone is set!'); later(show, 5200); return; }
+  if (!r.race && win && W.missionNow && W.missionNow()) { let shown = false; const show = () => { if (shown) return; shown = true; endCard(r, html, say, win); };   /* the project stands finished before the card: the crew sets any stone still missing */
+    const was = W.full(); ui.innerHTML = '<div class="yd-walk"><button class="yd-plain" id="skip">Skip</button></div>'; $('#skip').onclick = show;
+    W.clearWagons(); W.shot('gate'); if (!was) { W.gateTo(20); W.finish(); S.speak(MISSION[W.missionNow()].done); } W.cheer(); later(show, was ? 2600 : 4200); return; }
   endCard(r, html, say, win);
 }
 function endCard(r, html, say, win) {

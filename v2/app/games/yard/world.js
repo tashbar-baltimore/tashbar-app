@@ -120,7 +120,7 @@ export async function createYard(canvas) {
   const gateG = new THREE.Group(); gateG.position.set(0, 0, -9); scene.add(gateG);
   const stoneM = mat('dressed-stone', 1, 1), stoneTop = new THREE.MeshStandardMaterial({ map: tex('goldstone', 1), color: 0xffe9a8, roughness: 0.6, metalness: 0.15, emissive: 0x332200 });
   /* GAME-E5-4: the footing is a row of the same dressed stones the gate is built of (was one long sandstone slab) */
-  for (let i = 0; i < 6; i++) { const f = box(1.48, 0.4, 2.6, stoneM); f.position.set(-3.75 + i * 1.5, 0.2, 0); gateG.add(f); }
+  const foot = []; for (let i = 0; i < 6; i++) { const f = box(1.48, 0.4, 2.6, stoneM); f.position.set(-3.75 + i * 1.5, 0.2, 0); gateG.add(f); foot.push(f); }
   const COURSES = 9, SW = 1.5, SH = 0.62;
   let slots = [];   /* 20 stones: 9 courses x 2 piers, then the 2 lintel halves; in the Gate Raising the piers stand and 9 arch stones go up (archMode) */
   for (let c = 0; c < COURSES; c++) for (const side of [-1, 1]) slots.push({ x: side * 2.6 + (c % 2 ? 0.05 : -0.05) * side, y: 0.4 + SH / 2 + c * SH, w: SW, h: SH, d: 1.6 });
@@ -131,6 +131,28 @@ export async function createYard(canvas) {
   { const top = 0.4 + COURSES * SH, R = 2.6, N = 9, order = [0, 8, 1, 7, 2, 6, 3, 5, 4];
     order.forEach(k => { const a = Math.PI - (k + 0.5) * Math.PI / N, key = k === 4;
       ARCH.push({ x: Math.cos(a) * R, y: top + Math.sin(a) * R, w: key ? 1.05 : 0.88, h: key ? 0.95 : 0.72, d: 1.6, r: a - Math.PI / 2 }); }); }
+  /* THREE MISSIONS (Meir 00:44: "three different missions ... a recognizable structure that grows"): each level builds one real thing from his loads, at the site under the crane.
+     wall: count and bring blocks (Level K): a stone wall, 5 courses of 4, laid like bricks, then a gold top.
+     tower: tens and ones (A, B, E): a tower 2 stones wide, 9 courses and 2 top stones, then its tiled roof goes on.
+     bridge: add, take away, trade (the rest): two low ends, a 9-stone arch over the water, then the road on top. 20 stones each, like the gate. */
+  const WALLS = [], TOWER = [], BRIDGE = [];
+  for (let c = 0; c < 5; c++) for (let j = 0; j < 4; j++) WALLS.push({ x: -2.4 + j * 1.6 + (c % 2 ? 0.8 : 0) - (c % 2 && j === 3 ? 6.4 : 0), y: 0.4 + 0.36 + c * 0.72, w: 1.55, h: 0.7, d: 1.4 });
+  for (let c = 0; c < 9; c++) for (const side of [-1, 1]) TOWER.push({ x: side * 0.78 + (c % 2 ? 0.08 : -0.08), y: 0.4 + SH / 2 + c * SH, w: 1.5, h: SH, d: 1.6 });
+  TOWER.push({ x: -0.78, y: 0.4 + 9 * SH + 0.3, w: 1.6, h: 0.6, d: 1.8 }, { x: 0.78, y: 0.4 + 9 * SH + 0.3, w: 1.6, h: 0.6, d: 1.8 });
+  { for (let c = 0; c < 2; c++) for (const side of [-1, 1]) BRIDGE.push({ x: side * 3.3, y: 0.1 + 0.8 + c * 1.6, w: 1.5, h: 1.58, d: 1.8 });   /* two tall ends; the road rests on them */
+    const cy = 0.75, R = 2.55, N = 9; [0, 8, 1, 7, 2, 6, 3, 5, 4].forEach(k => { const a = Math.PI - (k + 0.5) * Math.PI / N; BRIDGE.push({ x: Math.cos(a) * R, y: cy + Math.sin(a) * R * 0.85, w: 0.95, h: 0.7, d: 1.8, r: a - Math.PI / 2 }); });
+    const dy = 3.3 + 0.2; [-3, 3, -2, 2, -1, 1, 0].forEach(k => BRIDGE.push({ x: k * 1.12, y: dy, w: 1.1, h: 0.4, d: 2 })); }
+  const roofM = mat('rooftile', 2, 1), water = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 4.4), new THREE.MeshStandardMaterial({ map: tex('water', 2, 2), color: 0xa8c8c8, roughness: 0.3, metalness: 0.05 }));
+  water.rotation.x = -Math.PI / 2; water.position.set(0, 0.06, 0); water.visible = false; gateG.add(water);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(2.4, 2.2, 4), roofM); roof.rotation.y = Math.PI / 4; roof.position.set(0, 0.4 + 9 * SH + 0.6 + 1.1, 0); roof.visible = false; roof.castShadow = true; gateG.add(roof);
+  let MISSION = null, crown = null, crownK = 0;
+  function mission(kind) { MISSION = kind || null; slots = kind === 'tower' ? TOWER : kind === 'bridge' ? BRIDGE : kind === 'wall' ? WALLS : LINTEL; gateTo(0);
+    foot.forEach(f => { f.visible = kind !== 'bridge'; }); water.visible = kind === 'bridge'; roof.visible = false; crown = null; }
+  function finish() {   /* the last stone is in: the roof drops on the tower; a gold top on the wall; the road on the bridge shines */
+    if (!MISSION || laid.length < slots.length) return false; crownK = 0;
+    if (MISSION === 'tower') { roof.visible = true; roof.scale.setScalar(0.01); crown = roof; }
+    else laid.slice(MISSION === 'wall' ? -4 : -7).forEach(l => l.m.traverse(o => { if (o.isMesh && o.material === stoneM) o.material = capM; }));
+    const v = new THREE.Vector3(); gateG.getWorldPosition(v); sparkle(v.x, 6, v.z + 1); sparkle(v.x - 2, 4, v.z + 1); sparkle(v.x + 2, 4, v.z + 1); return true; }
   const laid = []; let ARCHON = false;
   /* M3: the finished gate, painted (GAME-E5-4 line 5): when the keystone goes in, the painted gate stands where his stones were, and the family walks through it */
   const archPic = paint('game-e5-gate-arch', 9.6, 1536 / 1024); archPic.position.set(0, 0.3, 0.9); archPic.visible = false; gateG.add(archPic);
@@ -498,6 +520,7 @@ export async function createYard(canvas) {
     } else { crn.drop += (3 - crn.drop) * Math.min(1, dt * 1.5); poseCrane(); }
     /* stones settle into place */
     crateStep(raw);   /* real time, so a slow Chromebook still sees the crate fill on time */
+    if (crown && crownK < 1) { crownK = Math.min(1, crownK + dt / 0.9); const e = 1 - Math.pow(1 - crownK, 3); crown.scale.setScalar(Math.max(0.01, e)); crown.position.y = 0.4 + 9 * SH + 1.7 + (1 - e) * 3; }
     for (let j = trades.length - 1; j >= 0; j--) { const T = trades[j]; T.k = Math.min(1, T.k + dt / 1.8);   /* dt, not raw: on a slow Chromebook it still plays out, never skips */   /* 0-0.15 they stand in a row, 0.15-0.75 slide together, then they become one */
       const e0 = Math.max(0, Math.min(1, (T.k - 0.15) / 0.6)), e = e0 * e0 * (3 - 2 * e0);
       T.ten.forEach((t, n) => { const d = Math.max(0, Math.min(1, e * 1.25 - n * 0.025)); t.o.position.lerpVectors(t.p0, t.p1, d); t.o.position.y += Math.sin(Math.PI * d) * 2 * U; });
@@ -560,11 +583,11 @@ export async function createYard(canvas) {
     findAt(cx, cy) { if (!find) return false; proj.set(find.x, 0.2, find.z); proj.project(camera); const r = canvas.getBoundingClientRect(), x = r.left + (proj.x + 1) / 2 * r.width, y = r.top + (1 - proj.y) / 2 * r.height;
       if (Math.hypot(x - cx, y - cy) > 48) return false; sparkle(find.x, 0.2, find.z); find = null; return true; },
     follow() { cam.pos.x -= 5; cam.pos.z += 1.5; },   /* the camera rides in with the wagon (GREAT-GAMES 3: varied camera) */
-    shot, wagonsIn, setLoad, trade, trading() { return trades.length; }, relabel, liftTo, gateTo, clearWagons, quarterTo, houses() { return quarter.filter(q => q.on).length; },
+    shot, wagonsIn, setLoad, mission, finish, full() { return !!MISSION && laid.length >= slots.length; }, missionNow() { return MISSION; }, trade, trading() { return trades.length; }, relabel, liftTo, gateTo, clearWagons, quarterTo, houses() { return quarter.filter(q => q.on).length; },
     stones() { return laid.length; },
     /* the Gate Raising: piers up, the arch stones next (on), or the everyday gate with its lintel (off); never while stones are laid */
-    archMode(on) { archPic.visible = false; gateTo(0); ARCHON = !!on; slots = on ? PIER.concat(ARCH) : LINTEL; if (!on) { walk = null; family.position.set(2.6, 0, -11.4); } },
-    keyIn() { return slots === LINTEL ? false : laid.length >= slots.length; },
+    archMode(on) { archPic.visible = false; MISSION = null; foot.forEach(f => { f.visible = true; }); water.visible = roof.visible = false; crown = null; gateTo(0); ARCHON = !!on; slots = on ? PIER.concat(ARCH) : LINTEL; if (!on) { walk = null; family.position.set(2.6, 0, -11.4); } },
+    keyIn() { return ARCHON && laid.length >= slots.length; },
     /* M3 review 4 (suspense): during a finale the prize comes closer with each right order: the little cart rolls in from the right, the mule from the left,
        the cornerstone comes down on its rope over the gate's corner; payoff() then finishes it */
     finaleStep(kind, k) { k = Math.max(0, Math.min(1, k)); if (!fin || fin.kind !== kind) { this.finaleClear(); fin = { kind, o: finMake(kind) }; scene.add(fin.o); if (kind === 'stone') { fin.o.position.set(0, 12, -8.2); } else { fin.o.position.set(14, 0, -6); } }
@@ -575,7 +598,7 @@ export async function createYard(canvas) {
       pay = { o, t: 0, dur: 6, x0: o.position.x, x1: -8 }; },   /* both cross to the left */   /* the cart's shaft leads it left; the mule faces right */
     walkIn() { if (!laid.some(l => l.load)) { archPic.visible = true; laid.forEach(l => { l.m.visible = false; }); }   /* Meir 00:44: the gate he built stays; the painted arch only when no load of his is in it */ family.position.set(1.2, 0, -12.6); walk = { t: 0, leg: 1.5, path: [[1.2, -12.6], [0, -10.6], [0, -7.4], [0.9, -5.6]] }; },
     zoom(on) { zoomK = on ? 1.9 : 1; if (!on) combo = 0; }, trick() { startTrick(); }, onTrick(f) { onTrick = f; }, zooming() { return zoomK > 1; },
-    lay(gold, key) { const i = laid.length; if (i >= slots.length) return; if (slots !== LINTEL && i === slots.length - 1) { if (!key) return; gold = true; }   /* the keystone only on the winning load, always gold */ const m = carried ? setLoadInWall(i, gold) : setStone(i, gold); if (nextBounce && laid.length) { laid[laid.length - 1].b = 1; nextBounce = 0; } const s = slots[i]; sparkle(s.x, s.y + 0.4, -9 + 1); return m; },
+    lay(gold, key) { const i = laid.length; if (i >= slots.length) return; if (ARCHON && i === slots.length - 1) { if (!key) return; gold = true; }   /* the keystone only on the winning load, always gold */ const m = carried ? setLoadInWall(i, gold) : setStone(i, gold); if (nextBounce && laid.length) { laid[laid.length - 1].b = 1; nextBounce = 0; } const s = slots[i]; sparkle(s.x, s.y + 0.4, -9 + 1); return m; },
     unlay() { const l = laid.pop(); if (!l) return; const m = l.m, y0 = m.position.y, r0 = m.rotation.z, t0 = performance.now();   /* RULES 20: a miss takes his last stone away: it slips off and drops, about half a second, no bounce */
       (function f(t) { const k = Math.min(1, (t - t0) / 450); m.position.y = y0 - 1.6 * k * k; m.rotation.z = r0 + 0.35 * k; if (k < 1) requestAnimationFrame(f); else gateG.remove(m); })(t0); },
     cheer() { cheer = 1.4; cheerK++; },
