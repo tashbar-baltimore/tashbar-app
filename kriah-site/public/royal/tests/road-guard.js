@@ -87,7 +87,7 @@ async function play(b, phone){ const how = phone ? 'touch' : 'keys', who = phone
   e0 = s.ev; await score(p, how, true); await p.waitForTimeout(80); const z = await S(p);
   await p.reload(); await p.waitForSelector('.rj-go'); await press(p, how, '.rj-go'); await p.waitForTimeout(2500); const y = await S(p);
   const cr = await J(p, () => { const r = window.RoyalJourney.reader(); return r.ch.run || (r.ch.steps.find(x => x.t === 'run') || {}) && r.ch.run; });
-  ok(z.n === z.goal && z.ends === 0 && y.ends === 1 && y.ev === z.ev && cr && cr.reached && cr.right >= z.goal, `${who}: the final Right, then a reload before the gate opened: ONE end card at the open gate, no event sent again (${z.ev} -> ${y.ev}), reached ${cr && cr.right} of goal ${z.goal}`);
+  ok(z.ends === 1 && z.t === 'end' && y.ends === 1 && y.ev === z.ev && cr && cr.reached && cr.right >= s.goal, `${who}: the final Right brings the end card at once (80 ms: ${z.ends} card), and a reload right then: still ONE end card at the open gate, no event sent again (${z.ev} -> ${y.ev}), reached ${cr && cr.right} of goal ${s.goal}`);
   if(SHOTS) await p.screenshot({path:path.join(SHOTS, `guard-${phone ? 'phone' : 'cb'}-end.png`)});
   const ch0 = y.cid; await press(p, how, '.rj-go'); await p.waitForTimeout(3000); const x2 = await S(p);
   ok(x2.cid !== ch0 && x2.ends === 0 && !(await J(p, () => !!window.RoyalJourney.run)), `${who}: Next: ONE new chapter, no stale goal callback (no second end card, the old run gone)`);
@@ -98,7 +98,7 @@ async function play(b, phone){ const how = phone ? 'touch' : 'keys', who = phone
   // a later day: the same lesson's road starts fresh, its own run id, nothing carried over
   const q = await prep(await ctx.newPage(), ctx, NEXTDAY); await p.close(); await q.addInitScript(HID); await q.goto(url); await q.waitForSelector('.rj-go'); await toRoad(q, how, true); const w = await S(q);
   e0 = w.ev; await score(q, how, true); await q.waitForTimeout(500); const w2 = await S(q); E = await evs(q, e0);
-  ok(w.rid !== z.rid && w.st && w.st.presses === 0 && w2.n === 1 && w2.st.presses === 1 && E.every(e => e.run === w.rid), `${who}: the next day, the road again: a new run (${w.rid}), nothing carried over, one Right = one step`);
+  ok(w.rid && s.rid && w.rid !== s.rid && w.st && w.st.presses === 0 && w2.n === 1 && w2.st.presses === 1 && E.every(e => e.run === w.rid), `${who}: the next day, the road again: a new run (${w.rid}), nothing carried over, one Right = one step`);
   ok(!q.errs.length && !p.errs.length, `${who}: no page errors ${[...p.errs, ...q.errs].join(' | ')}`); await ctx.close(); }
 (async () => { await new Promise(r => srv.listen(0, r)); url = `http://localhost:${srv.address().port}/royal/`;
   const b = await chromium.launch({args:['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--autoplay-policy=no-user-gesture-required']});

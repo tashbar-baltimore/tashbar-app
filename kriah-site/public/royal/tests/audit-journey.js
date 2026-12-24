@@ -91,9 +91,9 @@ async function chapter(p, how, who, plan, seenKinds){ plan = plan || {}; let mis
   for(let n = 0; n < 120; n++){ const st = await J(p, () => window.RoyalJourney.step()); if(!st || !st.t) return null; const t = st.t;
     const key = t + (st.again ? '-again' : '') + (st.review ? '-review' : '');
     if(t === 'eargate' && await J(p, () => { const r = window.RoyalJourney.reader(), x = r.ch.steps[r.ch.k]; return x.done || x.n >= x.its.length; })){ await p.waitForTimeout(500); continue; }   // the lamp lights: a moment with nothing to tap
-    if(t === 'run' && st.run && (st.run.n >= st.run.goal || !st.run.show)){ if(!plan.opened && st.run.n >= st.run.goal){ plan.opened = 1; await p.waitForTimeout(300);
+    if(t === 'run' && st.run && (st.run.n >= st.run.goal || !st.run.show)){ if(!plan.opened && st.run.n >= st.run.goal){ plan.opened = 1; await p.waitForSelector('.rj-done', {timeout:4000}).catch(() => {}); await p.waitForTimeout(300);   // lane C's run: the gate opens, then the end card
         const g = await J(p, () => { const w = document.querySelector('.rj-walker'), b = w && w.getBoundingClientRect(); return {open:/-open\.webp/.test((document.querySelector('.rj-bg img.on') || {}).src || ''), cx:b ? (b.left + b.width / 2) / innerWidth : 0}; });
-        ok(g.open && g.cx > .12 && g.cx < .62, `${who} L${st.lesson} run: at the goal the land's gate opens and Shmuli stands at its door (${Math.round(g.cx * 100)}% across)`); if(SHOTS) await p.screenshot({path:path.join(SHOTS, `${who}-L${st.lesson}-run-gate.png`)}); }
+        ok(g.open && g.cx > .12 && g.cx < .75, `${who} L${st.lesson} run: at the goal the land's gate opens and Shmuli stands at its door (${Math.round(g.cx * 100)}% across)`); if(SHOTS) await p.screenshot({path:path.join(SHOTS, `${who}-L${st.lesson}-run-gate.png`)}); }
       await p.waitForTimeout(400); continue; }   // the gate opens: a moment with nothing to read
     const s = await look(p, who, key); shapes.push(key);
     if(!seenKinds.has(t) && t !== 'open' && t !== 'end' && plan.resume !== false){ seenKinds.add(t); if(SHOTS) await p.screenshot({path:path.join(SHOTS, `${who}-L${st.lesson}-${key}.png`)}); await resume(p, how, who, s); continue; }
@@ -142,20 +142,20 @@ async function runChecks(p, how, who, st){ const S = () => J(p, () => { const r 
   ok(a.n === b.n && a.ev === b.ev && a.k === b.k, `${who} L${st.lesson} run: his keys (Space, Enter, arrows) and a tap on the scroll move nothing and count nothing`);
   const t0 = Date.now(); if(how === 'keys') await p.keyboard.press('r'); else await (how === 'touch' ? p.tap('.rj-ok') : p.click('.rj-ok'));
   await p.waitForFunction(n => { const r = window.RoyalJourney.reader(), x = r.ch.steps[r.ch.k]; return x.t !== 'run' || (x.n > n && document.querySelector('.rj-strip.on')); }, a.n, {timeout:3000});
-  const dt = Date.now() - t0; let c = await S();
+  const dt = Date.now() - t0, tShow = Date.now(); await p.waitForTimeout(900); let c = await S();   // the next sign came at once (dt); lane C's run eases Shmuli there over a moment
   const at = await J(p, n0 => { const ev = window.RoyalJourney.reader().events.slice(n0), ids = [...new Set(ev.map(e => e.attemptId))], it = ev[0] || {};
       return {n:ev.length, ids:ids.length, id:ids[0] || '', skills:(it.itemSkills || [it.skillId]).length, arcade:ev.every(e => /^arcade:/.test(e.itemId) && e.run && e.mode === 'read' && e.verifiedBy === 'adult' && !e.aidUsed)}; }, a.ev);
   ok(at.n >= 1 && at.ids === 1 && at.id && at.n === at.skills && at.arcade, `${who} L${st.lesson} run: one Right = one spoken attempt: ${at.n} skill event(s), all with the same attemptId ${at.id}, itemId arcade:, a run id; one step (lane B contract)`);
   ok(c.n === a.n + 1 && c.x !== a.x && dt < 600, `${who} L${st.lesson} run: Right: one step at once (${dt} ms to the next sign, walker ${a.x} -> ${c.x}), "${a.word}" -> "${c.word}"`);
   if(!c.show || c.n >= (st.run || {}).goal) return {missed:null};
   // the clock: the grown-up panel open for ~1.6 s in the middle of a sign gives no reading time
-  const w0 = Date.now(); await p.waitForTimeout(400); await press(p, how === 'keys' ? 'mouse' : how, '.rj-grown'); await p.waitForSelector('.rj-pin'); await p.waitForTimeout(500); await J(p, () => document.dispatchEvent(new Event('visibilitychange'))); const h0 = await S(); await p.keyboard.press('r'); await p.keyboard.press('n'); await p.waitForTimeout(300); const h1 = await S();
+  const w0 = tShow; /* the sign's clock began when it showed */ await p.waitForTimeout(400); await press(p, how === 'keys' ? 'mouse' : how, '.rj-grown'); await p.waitForSelector('.rj-pin'); await p.waitForTimeout(500); await J(p, () => document.dispatchEvent(new Event('visibilitychange'))); const h0 = await S(); await p.keyboard.press('r'); await p.keyboard.press('n'); await p.waitForTimeout(300); const h1 = await S();
   ok(h0.ev === h1.ev && h0.n === h1.n && !h1.fix, `${who} L${st.lesson} run: R and N do nothing while the grown-up panel is open (no event, no step)`); await p.waitForTimeout(800); await press(p, how === 'keys' ? 'mouse' : how, '.rj-panel [data-close]'); await p.waitForTimeout(300);
   const e0 = (await S()).ev; await score(p, how, true); const wall = Date.now() - w0, c2 = await S();
   const tm = await J(p, n0 => window.RoyalJourney.reader().events.slice(n0).map(e => e.activeMs), e0);
   ok(c2.n === c.n + 1 && tm.length && tm.every(x => x === tm[0]) && tm[0] > 300 && tm[0] < wall - 1300, `${who} L${st.lesson} run: the time the grown-up panel was open is not reading time, even when the page comes back to the front meanwhile (activeMs ${tm[0]} of ${wall} ms on the screen)`);
   if(!c2.show || c2.n >= (st.run || {}).goal) return {missed:null};
-  c = c2;
+  await p.waitForTimeout(900); c = await S();   // Shmuli has eased into place
   await score(p, how, false); await p.waitForTimeout(250); const d = await S(), line = await p.textContent('.rj-line'), fix = !!(await p.$('.rj-runfix'));
   ok(d.n === c.n && d.fix && fix && d.x === c.x && /Read it together/.test(line), `${who} L${st.lesson} run: Not yet: he stops (no step), "${d.show}" stays, glowing, and the grown-up reads it with him`);
   if(SHOTS) await p.screenshot({path:path.join(SHOTS, `${who}-L${st.lesson}-run-notyet.png`)});

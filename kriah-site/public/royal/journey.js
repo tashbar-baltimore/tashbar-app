@@ -551,8 +551,7 @@ function run(s, c){ if(s.done || !c.passed) return step(); const r = R();
   runShow(s, c); }
 addEventListener('resize', () => { const c = R() && R().ch, s = c && c.steps[c.k]; if(s && s.t === 'run' && scene.classList.contains('run')) runPlace(s); });
 function runShow(s, c){ const it = s.q[s.k], host = $('.rj-runon', scene); if(!host) return;
-  const rr = window.RoyalJourney && window.RoyalJourney.run;
-  if(!it || s.n >= s.goal){ if(rr && rr.alive){ host.innerHTML = ''; score(''); if(!rr.stats().done) rr.finish(); return; } return runEnd(s, c); }   // lane C: his own reads reach the gate ('goal'), or the signs ran out ('end', kindly, nothing counted as his own): its onGoal brings the end card
+  if(!it || s.n >= s.goal) return runEnd(s, c);   // the gate: the end card at once, in the same press (one state, no window for a reload, no late callback); it shows the gate open with Shmuli in its doorway. Lane C's onGoal stays guarded (s.done) and its run is destroyed with the view
   if(s.it !== it){ s.it = it; save(); }   // like every scored step, the run names the sign being read now (lane B's checks read it)
   const first = !s.n && !s.tries && !s.fix, t = 'Read each sign out loud. Each one takes you one step to the gate.';   // the first sign is already there: no extra screen; the one line is said once
   host.innerHTML = (first ? `<p class="rj-runcap">${t}</p>` : '') + scrollV(heb(it.show), s.fix ? 'rj-runfix' : '', fitCq(it.show)); s.ts = s.fix || held() ? null : Date.now(); s.tsAcc = 0;   // hidden or a panel open: the clock starts only when he can see the sign (runPause)
@@ -613,7 +612,7 @@ function grownUps(){ const r = R(); closePanel(); runPause(); const p = document
   p.innerHTML = `<div class="rj-pin"><h2>For grown-ups</h2>
     ${r ? `<p><b>${esc(r.name)}</b>${r.place && r.place.start != null ? ` · started at ${esc(lessonOf(r.place.start).t)}${r.place.provisional ? ' (first guess)' : ''}` : ''}${r.mic ? ' · ' + (r.mic === 'ok' ? 'microphone works (nothing recorded)' : 'grown-up listens, no microphone') : ''}</p>
     ${r.place && r.place.why ? `<p class="rj-why">${esc(r.place.why)}</p>` : ''}
-    <p>${PREC() ? '' : `Read aloud, scored by you: <b>${reads.filter(e => e.result === 'right').length}</b> right of <b>${reads.length}</b>. `}Tapped or flown (not reading): <b>${rec.filter(e => e.result === 'right').length}</b> of <b>${rec.length}</b>.${r.refused ? ` Not kept (broke the record rules): <b>${r.refused}</b>.` : ''}</p>
+    <p>Read aloud, scored by you: <b>${reads.filter(e => e.result === 'right').length}</b> right of <b>${reads.length}</b>${PREC() ? ', reads with help included (reading alone: below)' : ''}. Tapped or flown (not reading): <b>${rec.filter(e => e.result === 'right').length}</b> of <b>${rec.length}</b>.${r.refused ? ` Not kept (broke the record rules): <b>${r.refused}</b>.` : ''}</p>
     ${PREC() && r.rec ? (() => { try{ return PREC().html(r.rec); }catch(e){ return ''; } })() : ''}
     ${window.RoyalSkillMap && window.RoyalSkillMap.goal && r.rec && r.ch ? window.RoyalSkillMap.goal(r.rec, r.ch.lesson, window.RoyalRecords.dayOf(now())).html : ''}
     ${window.RoyalSkillMap && r.rec ? window.RoyalSkillMap.html(r.rec, Object.keys(r.rec.skills), window.RoyalRecords.dayOf(now())) : ''}
