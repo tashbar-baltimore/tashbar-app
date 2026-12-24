@@ -219,3 +219,32 @@ pause) stops it (a watcher on the page's panels). Tested: with the grown-up pane
 (activeMs ~850 of ~2700 ms). Full suite on `de1bd64f7` the same as d566b57f3 (bundle fp 8d1d8643b895ca17, page version 1798120319-049d):
 A 170 + 170, play-children all + bundle, audit plan 2/ari 92/shmuel 54/eli 45/avi 76/avi bundle 76; B 66, 47, 34, 28, 101, journey-check
 25 + 1 GAP (B fixed it on its own branch 38801a738: itemKey + day); D 52; C 192/32/63, flight-look 1 FAIL known, offline-regress pick card.
+
+## Pass 6: candidate 7 integration (A owns; Royal board 7f23f2c9, dfadb576; owner 10:00 ET)
+Tested tree **0b6cfd93e** (lane branch `claude/kriyah-2-royal-journey`): A de1bd64f7 + B 38801a738 (`royal/learning`, exact) + C bb42916fd
+(`royal/flight`, `royal/run`, C's tests, exact) + C's A-ROAD patch, then A's integration (36495ec9c, 0b6cfd93e). Bundle fp 65d4cbe157ffea74
+(86 files). Private owner-only artifact: https://claude.ai/artifact/4yCVrAAgF8aEAN9X91ssWE (version 1798134564-1c80). Candidate 6
+(81e0ca5e3) and its artifact are untouched. No release, no voice service, no recording; emulation only (Chromium, made-up readers).
+
+What changed for the grown-up and the boy:
+- **One press guard.** `held()` (page hidden, or any panel open, including D's microphone pause) and `scoreOK()` are the one way in for the
+  Right / Not yet buttons, taps and the R / N keys. A held key's repeats are ignored (one verdict). Two quick deliberate presses still count.
+- **The clock.** A sign shown while the page is hidden starts its reading time only once it can be seen; the panel and a hidden page stop it.
+- **One read, one move.** A word with several skills is one attemptId, one read in B's totals, one step of Shmuli (C's run counts presses).
+  Help (reading it together) never moves him and is never counted as reading alone.
+- **The gate.** The final press brings the end card at once, in the same press: the gate open, Shmuli in its doorway. One state is saved, so
+  a reload right then shows the same one end card, and Next gives one new chapter (C's onGoal is guarded and its run destroyed with the view).
+  Integration choice: C's 0.9 s door moment before the card is not used, because B's exact flow tests (and stable6) expect the end at once;
+  A's end card shows the open gate itself.
+- **For grown-ups.** B's precision view ("Exactly where he is": reads by press, help apart, rate only from activeMs) is in the panel; the
+  read-aloud headline stays (B's flow test reads it), marked "reads with help included".
+
+Full exact suite on 0b6cfd93e (t26, every line exit 0): play-royal source 198 and bundle 198; C flight-look 204, run-check 50,
+check-flight-combined 220, flight-offline-regress 28, play-royal-flight 34, flight-lands 67; play-children noam 8, eli 5, moshe 11, dovi 3,
+bundle noam 8, moshe 11; B learning 66, academic 47, journey-check 26, new-reader-flow 34, returning-flow 28, academic-flow 101,
+precision.test 55, run-precision 20; A road-guard 31 (source) and 31 (bundle); D privacy 52; A audit plan 2, ari 99, shmuel 58, eli 48,
+avi 82, avi on the bundle 82. The earlier C failures (fly-through overlap, offline first card) and B's journey-check GAP are gone.
+
+New A test `tests/road-guard.js` (1366 keys, letters lesson 15; 390 touch, words lesson 34): quick presses, held R, held N, help, panel
+open with its button focused plus clicks forced on Right / Not yet, hidden page, hidden-start clock, multi-skill words, final press then
+reload, Next with no stale callback, precision totals, a later day's fresh road.
