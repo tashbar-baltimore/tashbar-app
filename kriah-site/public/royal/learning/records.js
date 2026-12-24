@@ -56,6 +56,7 @@ function sk(R, id){ return R.skills[id] = R.skills[id] || {oral: {right: {}, aid
 function add(R, ev){
   const why = check(ev); if(why){ R.refused.push({why, ev}); return {ok: false, why}; }
   if(R.reader && ev.syntheticReaderKey !== R.reader){ R.refused.push({why: 'another reader', ev}); return {ok: false, why: 'another reader'}; }
+  if(ev.attemptId && R.log.some(e => e.attemptId === ev.attemptId && e.skillId === ev.skillId)) return {ok: true, why: 'the same spoken attempt again (a reload or a double send): counted once'};   // CONTRACT.md attemptId (Dot a1b37efe)
   R.reader = ev.syntheticReaderKey; R.log.push(ev);
   if(ev.mode === 'replay') return {ok: true, why: 'replay: kept in his log, no skill change'};
   const s = sk(R, ev.skillId), day = dayOf(ev.at), right = ev.result === 'right'; if(!s.firstAt) s.firstAt = ev.at;

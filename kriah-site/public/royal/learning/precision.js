@@ -52,10 +52,16 @@ function view(R, opts){ opts = opts || {}; const C = CO(), log = (R && R.log) ||
   for(let w = 0; d0 + w * 7 <= today; w++){ const a = d0 + w * 7, b = Math.min(today, a + 6), ev = log.filter(e => { const d = RE().dayOf(e.at); return d >= a && d <= b && heard(e) && !e.aidUsed; });
     const Rw = replay(log, b), alone = Object.keys(Rw.skills).filter(id => ['independent', 'retained'].includes(Rw.skills[id].status)).length;
     weeks.push({week: w + 1, from: a, to: b, reads: ev.length, right: ev.filter(e => e.result === 'right').length, aloneAtEnd: alone}); }
-  /* reading rate: only inside a continuous run (event.run, CONTRACT.md) with 5+ unaided reads; otherwise not applicable */
-  const runs = {}; log.filter(e => heard(e) && !e.aidUsed && e.run).forEach(e => (runs[e.run] = runs[e.run] || []).push(e));
-  const rate = Object.keys(runs).map(k => { const r = runs[k], t = r.map(e => Date.parse(e.at)), min = (Math.max(...t) - Math.min(...t)) / 60000;
-    return r.length >= 5 && min > 0 ? {run: k, reads: r.length, right: r.filter(e => e.result === 'right').length, perMin: Math.round(r.length / min * 10) / 10} : null; }).filter(Boolean);
+  /* reading rate (Dot a1b37efe, COORD 034e5918): one spoken read = one grown-up press, keyed by its attempt id (CONTRACT.md: A's
+     attemptId; one press on a word gives one event per skill, all with the same id), unaided only, inside a continuous run; time is
+     the ACTIVE time only: the gaps between reads, a gap over PAUSE (a pause, a reload, overnight) dropped; no first-interval bias
+     (the rate is reads-after-the-first over the time between them). Fewer than 5 reads in active time: not applicable. */
+  const PAUSE = 60000, runs = {};
+  log.filter(e => heard(e) && !e.aidUsed && e.run).forEach(e => { const r = runs[e.run] = runs[e.run] || {}, id = e.attemptId || (e.at + '|' + String(e.itemId).replace(PREFIX, ''));
+    if(!r[id]) r[id] = {t: Date.parse(e.at), right: e.result === 'right'}; });
+  const rate = Object.keys(runs).map(k => { const a = Object.values(runs[k]).sort((x, y) => x.t - y.t); let n = 0, ms = 0;
+    for(let j = 1; j < a.length; j++){ const g = a[j].t - a[j - 1].t; if(g > 0 && g <= PAUSE){ n++; ms += g; } }
+    return n >= 4 && ms > 0 ? {run: k, reads: a.length, right: a.filter(x => x.right).length, activeSec: Math.round(ms / 1000), perMin: Math.round(n / (ms / 60000) * 10) / 10} : null; }).filter(Boolean);
   /* taught by now (before this lesson), never heard read aloud: no evidence, not "can't" */
   const heardIds = new Set(skills.map(p => p.id)); const noEvidence = [];
   C.SEQ.slice(0, Math.max(0, lesson)).forEach(q => (q.teaches || []).forEach(id => { if(!/^TW:/.test(id) && !heardIds.has(id) && !noEvidence.includes(id)) noEvidence.push(id); }));
@@ -69,7 +75,7 @@ function html(R, opts){ const V = view(R, opts), C = CO(), name = id => esc(C.sk
 ${V.trouble.length ? '<h3>What keeps tripping him</h3><ul>' + V.trouble.map(g => `<li><b>${esc(g.type)}</b>: ` + g.skills.map(p => `<span dir="auto">${name(p.id)}</span> (Not yet ${p.notyet} of ${p.attempted}${Object.keys(p.mixed).length ? '; mixes it with ' + Object.keys(p.mixed).map(name).join(', ') : ''}). Taught in lesson ${p.lesson + 1}, ${esc(p.lessonTitle)}.${p.next ? ` Next: he reads <b dir="rtl" lang="he" style="font-size:1.6em;line-height:1">${esc(p.next.show)}</b> (you should hear: ${esc(p.next.say)}).` : ''}`).join(' ') + '</li>').join('') + '</ul>'
   : '<p>Nothing keeps tripping him yet (no skill with 2 or more Not yets that he does not yet read alone).</p>'}
 <h3>Week by week</h3><table class="rjprec-w"><thead><tr><th>Week</th><th>Read alone to a grown-up</th><th>Right</th><th>Skills he reads alone by the end</th></tr></thead><tbody>${V.weeks.map(w => `<tr><td>${w.week}</td><td>${w.reads}</td><td>${w.right}</td><td>${w.aloneAtEnd}</td></tr>`).join('')}</tbody></table>
-<p>Reading rate: ${V.rate.length ? V.rate.map(r => `${r.perMin} reads a minute in one run (${r.right} of ${r.reads} right)`).join('; ') + '. Speed is never a grade.' : 'not applicable yet (only for a continuous reading run).'}</p>
+<p>Reading rate: ${V.rate.length ? V.rate.map(r => `${r.perMin} reads a minute while reading (${r.right} of ${r.reads} right, ${r.activeSec} s of reading; pauses left out)`).join('; ') + '. Speed is never a grade.' : 'not applicable yet (only for a continuous reading run).'}</p>
 <p>No evidence yet (taught, never heard him read): ${V.noEvidence.length ? V.noEvidence.slice(0, 12).map(id => '<span dir="auto">' + name(id) + '</span>').join(', ') + (V.noEvidence.length > 12 ? ', and ' + (V.noEvidence.length - 12) + ' more' : '') + '. This is unknown, not "cannot".' : 'none.'}</p></section>`; }
 const API = {view, html, typeOf, TYPES};
 if(typeof module !== 'undefined' && module.exports) module.exports = API; else root.RoyalPrecision = API;

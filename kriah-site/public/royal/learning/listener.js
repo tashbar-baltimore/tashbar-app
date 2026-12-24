@@ -4,7 +4,8 @@
    the grown-up for research, and NEVER writes his records, never awards mastery and never replaces the grown-up's Right / Not yet.
    verdict: {verdict: 'correct' | 'notyet' | 'uncertain', confidence 0..1, error (only with evidence), evidence: {level: 'phoneme' |
    'consonant' | 'none', heard}, provenance: 'human' | 'shadow', havara, by}. Rules (normalize):
-     - anything else, or confidence below the profile's floor, is 'uncertain'; uncertain is routed to the grown-up, never guessed
+     - anything else, a missing or invalid confidence, confidence below the profile's floor, or no sound-level (phoneme) evidence of
+       what he said, is 'uncertain' with route 'adult': the grown-up decides, never guessed
      - a 'correct' whose evidence is only the consonants (a transcript or bare skeleton) cannot pass a nekudah, blend, rule, phrase
        or pasuk skill, nor a dagesh or final-form letter: same consonants, wrong vowel (vah for וָ) looks identical -> 'uncertain'
      - a specific error is kept only when the evidence names it (heard), never invented
@@ -27,14 +28,16 @@ function normalize(v, target){ v = v || {}; target = target || {}; const P = PRO
   if(!VERDICTS.includes(v.verdict)) return Object.assign(out, {verdict: 'uncertain', why: 'not a verdict'});
   if(v.provenance === 'human'){ if(v.by !== 'adult') return Object.assign(out, {verdict: 'uncertain', why: 'a human verdict must be the grown-up'});
     out.route = 'records'; if(v.error && v.evidence && v.evidence.heard) out.error = v.error; return Object.assign(out, {why: 'the grown-up heard it'}); }
-  /* shadow from here: research only */
-  out.route = 'research';
-  if(out.verdict === 'uncertain') return Object.assign(out, {why: 'the listener is not sure: the grown-up decides'});
-  if(out.confidence == null || out.confidence < P.floor) return Object.assign(out, {verdict: 'uncertain', why: 'confidence below ' + P.floor + ': the grown-up decides'});
-  const lvl = (v.evidence || {}).level;
-  if(out.verdict === 'correct' && lvl !== 'phoneme' && skills.some(NEEDS_SOUND)) return Object.assign(out, {verdict: 'uncertain', why: 'only the consonants matched: that cannot show the nekudah, dagesh or final form'});
-  if(out.verdict === 'notyet' && v.contrast && sameIn(v.havara, v.contrast[0], v.contrast[1])) return Object.assign(out, {verdict: 'uncertain', why: 'this havara reads ' + v.contrast.join(' and ') + ' the same'});
-  if(out.verdict === 'notyet' && v.error && lvl === 'phoneme' && (v.evidence || {}).heard) out.error = v.error;
+  /* shadow from here: research only; anything not clearly supported goes back to the grown-up (Dot a1b37efe) */
+  out.route = 'research'; const adult = why => Object.assign(out, {verdict: 'uncertain', route: 'adult', why});
+  if(out.verdict === 'uncertain') return adult('the listener is not sure: the grown-up decides');
+  if(!(typeof v.confidence === 'number' && isFinite(v.confidence) && v.confidence >= 0 && v.confidence <= 1)) return adult('no valid confidence (0 to 1): the grown-up decides');
+  if(out.confidence < P.floor) return adult('confidence below ' + P.floor + ': the grown-up decides');
+  const lvl = (v.evidence || {}).level, heardIt = !!String((v.evidence || {}).heard || '').trim();
+  if(out.verdict === 'correct' && lvl === 'consonant' && skills.some(NEEDS_SOUND)) return adult('only the consonants matched: that cannot show the nekudah, dagesh or final form');
+  if(lvl !== 'phoneme' || !heardIt) return adult('no sound-level evidence of what he said: the grown-up decides');
+  if(out.verdict === 'notyet' && v.contrast && sameIn(v.havara, v.contrast[0], v.contrast[1])) return adult('this havara reads ' + v.contrast.join(' and ') + ' the same');
+  if(out.verdict === 'notyet' && v.error) out.error = v.error;   // phoneme evidence is already required above
   return Object.assign(out, {why: 'shadow verdict, for comparison only'}); }
 /* a records.js event, only for the grown-up's own verdict; a shadow or uncertain verdict never becomes one */
 function toEvent(v, base){ const n = normalize(v, base); if(n.route !== 'records' || n.verdict === 'uncertain') return null;

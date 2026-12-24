@@ -71,7 +71,22 @@ const day = d => RE.dayOf(at(d));
   ok(V.weeks.length === 2 && V.weeks[0].aloneAtEnd === 2, 'returning: week 1 ends with 2 skills read alone (replayed through records.js)', V.weeks);
   const runL = [0, 1, 2, 3, 4, 5].map(m => ev(K, 'L:א', 'arcade:א#' + m, {run: 'run-1', at: new Date(Date.parse(at(11)) + m * 20000).toISOString()}));
   runL.forEach(e => RE.add(R, e)); const rt = PR.view(R, {lesson: 3, today: day(11)}).rate;
-  ok(rt.length === 1 && rt[0].reads === 6 && rt[0].perMin === 3.6, 'returning: reading rate only inside a continuous run (6 reads in 100 s = 3.6 a minute)', rt); }
+  ok(rt.length === 1 && rt[0].reads === 6 && rt[0].perMin === 3, 'returning: reading rate only inside a continuous run, over active time (5 gaps of 20 s after the first read = 3 a minute; no first-interval bias)', rt);
+  /* Dot a1b37efe: one grown-up press on a word = one read, however many skills it carries; the same press after a reload = no duplicate */
+  const T0 = Date.parse(at(12)), wd = 'בָּד', wsk = [...C.skillsOf(wd, 'read')], press = (n, o) => wsk.map(id => ev(K, id, 'arcade:' + wd + '#' + n, Object.assign({run: 'run-2', attemptId: 'att-' + n, itemSkills: wsk, at: new Date(T0 + n * 15000).toISOString()}, o)));
+  [0, 1, 2, 3, 4, 5].forEach(n => press(n).forEach(e => RE.add(R, e)));
+  const dup = press(5).map(e => RE.add(R, e));                                                         // the last press sent again after a reload
+  const r2 = PR.view(R, {lesson: 30, today: day(12)}).rate.find(x => x.run === 'run-2');
+  ok(wsk.length >= 3 && r2 && r2.reads === 6 && r2.perMin === 4, `one press on ${wd} (${wsk.length} skills) = one read: 6 presses = 6 reads, 4 a minute (not ${wsk.length * 6} reads)`, r2);
+  ok(dup.every(x => x.ok && /counted once/.test(x.why)) && R.log.filter(e => e.attemptId === 'att-5').length === wsk.length, 'the same attempt after a reload is not counted again (per skill records stay separate: one event per skill)', dup);
+  ok(wsk.every(id => Object.keys(R.skills[id].oral.right).length >= 1), 'each skill of the word keeps its own record');
+  /* an overnight pause inside one run: only active time counts */
+  const T1 = Date.parse(at(13)); [0, 1, 2].forEach(n => RE.add(R, ev(K, 'L:א', 'arcade:א#n' + n, {run: 'run-3', attemptId: 'n' + n, at: new Date(T1 + n * 10000).toISOString()})));
+  [0, 1, 2].forEach(n => RE.add(R, ev(K, 'L:א', 'arcade:א#m' + n, {run: 'run-3', attemptId: 'm' + n, at: new Date(T1 + 8 * 3600000 + n * 10000).toISOString()})));
+  const r3 = PR.view(R, {lesson: 3, today: day(14)}).rate.find(x => x.run === 'run-3');
+  ok(r3 && r3.perMin === 6 && r3.activeSec === 40, 'a run paused overnight: 6 reads, 40 s of reading (the 8-hour pause left out) = 6 a minute, not 0.01', r3);
+  [0, 1, 2].forEach(n => RE.add(R, ev(K, 'L:א', 'arcade:א#s' + n, {run: 'run-4', attemptId: 's' + n, at: new Date(T1 + 20 * 3600000 + n * 10000).toISOString()})));
+  ok(!PR.view(R, {lesson: 3, today: day(14)}).rate.some(x => x.run === 'run-4'), 'a run with fewer than 5 reads in active time: no rate ("not applicable")'); }
 
 /* 3b. the exact nekudah and the exact rule: a Not yet on a word is pinned on its newest sign, and chazara asks that sign the next day */
 { const K = 'synth-prec-older', L = [];
@@ -106,7 +121,12 @@ const day = d => RE.dayOf(at(d));
   ok(sum(P, 'falseAccept') === 0 && sum(P, 'agree') >= 5, 'a phoneme-level mock agrees with the graders on 5+ of 7, 0 false accepts', P);
   ok(P.find(b => b.contrast === 'kubutz/shuruk').falseReject === 0, 'kubutz/shuruk: never a Not yet for a contrast this havara reads the same');
   ok(P.find(b => b.contrast === 'silence').uncertain === 1, 'silence: uncertain, the grown-up decides');
-  ok(LI.normalize({verdict: 'correct', confidence: 0.99, provenance: 'shadow', havara: 'ashkenazi', evidence: {level: 'phoneme'}}, {skills: ['L:א']}).route === 'research', 'a shadow verdict is research only');
+  ok(LI.normalize({verdict: 'correct', confidence: 0.99, provenance: 'shadow', havara: 'ashkenazi', evidence: {level: 'phoneme', heard: 'alef'}}, {skills: ['L:א']}).route === 'research', 'a shadow verdict is research only');
+  const U = (v, s) => LI.normalize(Object.assign({provenance: 'shadow', havara: 'ashkenazi'}, v), {skills: s || ['L:א']});
+  ok(['correct', 'notyet'].every(vd => { const n = U({verdict: vd, confidence: 0.99}); return n.verdict === 'uncertain' && n.route === 'adult'; }), 'Dot: a confident shadow verdict with no evidence, even for a plain letter, is uncertain and goes to the grown-up');
+  ok([NaN, 1.5, -0.1, '0.9', undefined, Infinity].every(c => U({verdict: 'correct', confidence: c, evidence: {level: 'phoneme', heard: 'alef'}}).route === 'adult'), 'Dot: a missing or invalid confidence (NaN, over 1, below 0, text, none, Infinity) goes to the grown-up');
+  ok(U({verdict: 'uncertain', confidence: 0.3}).route === 'adult', 'Dot: uncertain is routed to the grown-up (not to research)');
+  ok(U({verdict: 'correct', confidence: 0.95, evidence: {level: 'phoneme', heard: ''}}).route === 'adult', 'Dot: "phoneme" evidence with nothing heard is no evidence');
   ok(LI.toEvent({verdict: 'correct', confidence: 0.99, provenance: 'shadow', havara: 'ashkenazi', evidence: {level: 'phoneme'}}, {skills: ['L:א'], event: {}}) === null, 'a shadow verdict never becomes a records event');
   const e = LI.toEvent({verdict: 'notyet', provenance: 'human', by: 'adult', havara: 'ashkenazi'}, {skills: ['L:א'], event: ev('synth-prec-l', 'L:א', 'read:א', {})});
   ok(e && e.verifiedBy === 'adult' && e.result === 'notyet' && RE.add(RE.empty('synth-prec-l'), e).ok, "the grown-up's own verdict is the only one that becomes an event");
