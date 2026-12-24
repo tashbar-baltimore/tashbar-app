@@ -66,5 +66,5 @@
     return chart([{ n: +a }], m === 'zero' || m === 'place' ? String(a).indexOf('0') : m === 'swap' ? 1 : -1);
   }
   function spoken(s) { return String(s || '').replace(/<[^>]+>/g, '').replace(/\s*<\s*/g, ' is less than ').replace(/\s*>\s*/g, ' is greater than ').replace(/\s*=\s*/g, ' equals ').replace(/\+/g, ' plus ').replace(/\u2212/g, ' minus ').replace(/\?/g, '?').replace(/\s+/g, ' ').trim(); }
-  window.PEAKHELP = { esc: esc, prompt: prompt, howTo: howTo, missSay: missSay, remember: remember, why: why, spoken: spoken, family: family, HOW: HOW };
+  window.PEAKHELP = { chart: chart, esc: esc, prompt: prompt, howTo: howTo, missSay: missSay, remember: remember, why: why, spoken: spoken, family: family, HOW: HOW };
 })();

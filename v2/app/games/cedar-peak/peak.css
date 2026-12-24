@@ -54,3 +54,16 @@
 .cp-pzcard h2{margin:0 0 6px;font-size:34px}.cp-pzcard p{margin:0 0 14px;font-size:21px}.cp-pzcard small{display:block;margin-top:12px;font-size:16px}
 .cp-pzgo{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}.cp-pzgo .st-go{margin:0}.cp-pzgo .sl-how{min-height:56px;font-size:18px}
 @media (max-width:600px){.cp-pause{left:12px;bottom:18px;min-width:70px;font-size:17px;min-height:58px}#pddn{left:90px}#pdup{left:172px}.cp-pedal{min-width:76px;font-size:17px}.cp-turbo{right:12px;bottom:18px;min-width:116px;font-size:21px}}   /* on a phone Turbo takes Go!'s place: Go! is up only while he reads, Turbo only when he does not */
+
+/* G-SKI Games 2.0: Coach shows you first (Watch me, then Together) */
+.cp-tlines{margin:6px 0 2px;padding-left:22px;text-align:left;font-size:19px;line-height:1.3;color:#1f2a44}.cp-tlines li{margin:2px 0}
+.cp-teach .cp-chart td{min-width:38px;height:38px;font-size:26px}
+@media (max-width:600px){.cp-tlines{font-size:16px;padding-left:18px}.cp-teach .cp-chart td{min-width:30px;height:30px;font-size:21px}.cp-teach .cp-chart th{font-size:12px}}
+.cp-teach{flex-wrap:wrap}.cp-teach #showme{margin:6px auto 0}
+@media (max-width:600px){.cp-teach .sl-qt{flex:1 1 100%}.cp-teach #showme{width:100%;min-height:52px}.cp-teach .cp-chart td.cp-lab{font-size:14px}}
+/* G-SKI Games 2.0: the snowball he earned (final stretch only) */
+.cp-snow{right:28px;bottom:178px;min-width:150px;min-height:56px;font-size:21px;background:#eaf6ff;color:#14427a;box-shadow:0 5px 0 rgba(0,0,0,.22),0 0 0 3px #9fd3ff inset}
+.cp-snow:disabled{opacity:.55;cursor:default}
+.cp-ball{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#d6e9fb);box-shadow:0 1px 3px rgba(0,0,0,.35);transition:left .45s cubic-bezier(.3,.6,.4,1),transform .45s;z-index:3}
+.cp-ball.go{transform:translateY(-14px) scale(1.2)}
+@media (max-width:600px){.cp-snow{right:auto;left:12px;bottom:154px;min-width:120px;font-size:18px}}

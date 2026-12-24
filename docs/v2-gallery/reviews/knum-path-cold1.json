@@ -1,0 +1,26 @@
+{
+  "piece": "K Numbers: The Apple Path (/k-numbers/path-levels.html?lv=1..5), G-KNUM",
+  "reviewed_sha": "b68e006da",
+  "reviewer": "session_01JPKZXDSYPw7HZBdZUg2t7c (REV-KNUM-PATH; built and fixed none of K Numbers)",
+  "how": "Cold play as a K beginner, no instructions, emulated Chromium (not a person, not a Chromebook, sound captured as text). lv1 at 1366 (mouse + Tab/Enter), lv3 at 390 touch; one wrong answer on purpose, 15 s idle, the full game to the end card, then 5+ minutes of wall time.",
+  "measured": {
+    "lv1_1366": "7 turns (6 right, 1 wrong) in 218 s; 7 math decisions = 1.9 a minute; about 25 s a turn, of which he acts about 2 s (spin animation, counting speech, Avi's whole turn every time); end card at 219 s",
+    "lv3_390": "7 picks (6 right, 1 wrong) in 164 s = 2.6 a minute; end card at 164 s",
+    "idle_15s": "nothing judged, nothing paid (good); no spoken re-prompt within 15 s",
+    "wrong": "Too far! Let's look. Count each hop. Mendy counts it out, goes back, Now you show me. (good teaching)",
+    "keyboard": "title: first Tab is Hear it again, Play is the 4th Tab; Enter works on a focused button; no keys of its own (no digits for stones, no Space to spin, no P)",
+    "pause": "none (no button, no key, nothing when the tab is hidden)",
+    "page_errors": 0
+  },
+  "scores_1_to_5": { "beginner_usability": 4, "math_learning": 4, "five_minute_engagement": 2, "motion_and_world": 2, "replay_value": 3, "pace_decisions_per_minute": 2, "controls_pause_keys": 2, "words": 4 },
+  "verdict": "FAIL against the Dec 24 bar (GAMES-2-REBUILD 1878812f/30284e87: a moving world, continuous action, pause, 5-minute engagement). PASS as calm, correct K math practice: the Watch me demo with the hand, one-line spoken asks, the teaching after a miss and the fresh deals are good and should be kept.",
+  "findings_for_G_KNUM": [
+    "MUST pause: add Pause (button, P, tab hidden) that stops speech, Avi and the hop, and resumes the same turn (GAMES-2-REBUILD universal features).",
+    "MUST pace: about 1.9 decisions a minute in lv1; he watches about 23 of every 25 s. Let Avi move while Mendy's count plays (or say Avi's turn once, then just move), shorten the spin, let him tap the stone as soon as the dots show.",
+    "MUST world (Meir 00:52): a flat green field with cut-outs on stones; nothing moves but the hop, and the 5 levels look the same. Give the path a real place that changes as he goes (orchard, the stream for the puddles, Bubby's house at the flag) from approved library art; order what is missing.",
+    "SHOULD words: the end line 'Yellow plays again. Green goes on.' names colours, not actions, and the end card has no words. Say 'Play again, or go on.' and show it.",
+    "SHOULD keys: Play first in Tab order on the title; Space spins; digits 0-9 tap that stone; 1-3 pick that hop card.",
+    "SHOULD idle: after about 10 s with no tap, say the ask again (the repeat line exists) and point the hand.",
+    "NOTE: Esti's 'no flying bits' for K stands (HOS QUESTION in the row), so motion should come from the world and Mendy, not bursts."
+  ]
+}
