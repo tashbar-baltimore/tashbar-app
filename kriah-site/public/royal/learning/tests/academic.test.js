@@ -101,5 +101,17 @@ const ev = (skillId, itemId, o) => Object.assign({syntheticReaderKey: K, skillId
   RE.add(R, e('L:בּ', 'row:א  בּ  א#1', {result: 'notyet', at: '2027-01-05T10:01:00Z'}));
   ok(RE.summary(R, 'L:בּ').repair && RE.summary(R, 'L:א').status === 'independent', 'a Not yet on one lit sign marks only that sign (Beis), never the row\'s other signs'); }
 
+{ // 4e (candidate 4): a right read minutes after the reteach (the same day) is counted but does NOT clear the repair: the next day's chazara still
+  // retries it. Only a right read on a later day clears it. A twin pair missed at the lamp pins the Not yet on the newer twin.
+  const R = RE.empty('synth-echo'), e = (skillId, itemId, at, x) => Object.assign({syntheticReaderKey: 'synth-echo', skillId, itemId, mode: 'read', aidUsed: false, verifiedBy: 'adult', result: 'right', version: 't', at}, x || {});
+  const d1 = '2027-02-01T10:00:00Z', d1b = '2027-02-01T10:03:00Z', d2 = '2027-02-02T10:00:00Z';
+  RE.add(R, e('L:ו', 'gate:ו ן', d1, {result: 'notyet', itemSkills: ['L:ו', 'L:ן']})); RE.add(R, e('L:ן', 'gate:ו ן', d1, {result: 'notyet', itemSkills: ['L:ו', 'L:ן']}));
+  ok(RE.summary(R, 'L:ן').repair && !RE.summary(R, 'L:ו').repair && RE.summary(R, 'L:ו').notyet === 0, 'a twin pair missed at the lamp: Not yet on the newer twin (final Nun) only');
+  RE.add(R, e('L:ן', 'gate:ן ו', d1b, {itemSkills: ['L:ן', 'L:ו']}));
+  ok(RE.summary(R, 'L:ן').repair && RE.summary(R, 'L:ן').oralItems === 1, 'right 3 minutes later, after the reteach: counted (1 read), the repair stays for tomorrow');
+  ok(RV.plan(R, RE.dayOf(d2), 20)[0].why === 'repair' && RV.plan(R, RE.dayOf(d2), 20)[0].skill === 'L:ן', 'the next day chazara opens with final Nun');
+  RE.add(R, e('L:ן', 'review:ן', d2));
+  ok(!RE.summary(R, 'L:ן').repair && RE.summary(R, 'L:ן').oralItems === 2, 'right alone on the next day: the repair is cleared (2 different reads)'); }
+
 console.log(fails ? fails + ' FAIL' : 'ALL PASS'); process.exitCode = fails ? 1 : 0;
 })();

@@ -36,12 +36,12 @@ async function run(b, profile, phone){ const W = phone ? 390 : 1366, T = s => `$
   const pl = await p.evaluate(() => window.RoyalJourney.reader().place); await tap('.rj-go'); await p.waitForSelector('.rj-scene'); const secs = (Date.now() - t0) / 1000;
   info(T(`placed at lesson ${pl.start} after ${reads} reads + ${tapsPlace} taps; ${taps} presses and ${secs.toFixed(1)} s (robot) from START to the first chapter screen; "${String(pl.why).slice(0, 90)}"`));
   ok(reads + tapsPlace <= 16 && taps <= 24, T(`quick start: ${reads + tapsPlace} placement answers (cap 16), ${taps} presses before the chapter`));
-  let slip = ['novice4', 'novice11'].includes(profile) ? 1 : 0;   // a new reader's one deliberate slip on his first sign read alone (day 1)
+  let slip = ['novice4', 'novice11'].includes(profile) ? 1 : 0, gateSlip = profile === 'twin10' ? 1 : 0;   // twin10: one deliberate Not yet at the look-alike lamp (day 1)   // a new reader's one deliberate slip on his first sign read alone (day 1)
   const playDay = async dn => { const Td = s => T(`day ${dn}: ${s}`);
   // one day's chapter: he learns this lesson's signs; his gaps stay. Day 2 is the real next lesson, with its chazara first.
   const lesson = await p.evaluate(() => { const r = window.RoyalJourney.reader(); return r.ch ? r.ch.lesson : r.place.start; }), ev0 = await p.evaluate(() => window.RoyalJourney.reader().events.length), learner = await p.evaluate(([id, L]) => { const P = window.RoyalProfiles[id]; window.__knows = it => { const C = window.KriahCourse, ids = Array.isArray(it.skills) && it.skills.length ? it.skills.slice() : [...C.skillsOf(it.show, it.kind, it.answer)];
       return ids.length > 0 && ids.every(x => !(P.gaps || []).includes(x) && C.teachOf(x) >= 0 && C.teachOf(x) <= Math.max(L, P.upTo - 1)); }; return true; }, [profile, lesson]);
-  const notTaught = [], seen = [], misses = {}, order = []; let loops = 0;   // novice4: one deliberate miss on his first sign read alone (a new reader's first slip)
+  const notTaught = [], seen = [], misses = {}, order = []; let loops = 0, gate0 = null;   // novice4: one deliberate miss on his first sign read alone (a new reader's first slip)
   const NIK = /[\u05B0-\u05BB\u05C7]/, base = id => String(id).replace(/^[a-z]+:/, '').replace(/#\d+$/, '');   // A's row ids end '#n' (the lit sign's place)
   for(let n = 0; n < 120; n++){ const s = await step(p); if(!s || !s.t) break; const cur = await p.evaluate(() => { const c = window.RoyalJourney.reader().ch; const x = c.steps[c.k]; return {t:x.t, it:x.it || null, review:x.review || null, n:x.n || 0}; });
     seen.push(cur.t + (cur.review ? '(' + cur.review + ')' : '')); if(seen.length > 60) loops++;
@@ -56,7 +56,9 @@ async function run(b, profile, phone){ const W = phone ? 390 : 1366, T = s => `$
     const asked = lit ? {show:lit, kind:NIK.test(lit) ? 'read' : 'name', answer:lit} : cur.it;
     const aided = ['teach', 'together', 'repair'].includes(s.t); let right = aided ? true : await p.evaluate(it => window.__knows(it), asked);
     if(!aided && right && slip && ['row', 'read'].includes(s.t) && !cur.it.again){ slip = 0; right = false; info(Td(`deliberate miss: Not yet on ${asked.show} (${s.t})`)); }
-    if(!right){ const k = asked.show; misses[k] = (misses[k] || 0) + 1; }
+    if(!aided && right && gateSlip && s.t === 'gate'){ gateSlip = 0; right = false; info(Td(`deliberate miss at the lamp: Not yet on ${asked.show}`)); }
+    if(s.t === 'gate' && !gate0) gate0 = asked.show;   // the lamp's tries are one miss count (A counts 'gate'), whatever order the retry shows
+    if(!right){ const k = s.t === 'gate' ? gate0 : asked.show; misses[k] = (misses[k] || 0) + 1; }
     if(!aided) order.push({t:s.t, show:asked.show, right});
     await sc(right); await p.waitForTimeout(s.t === 'gate' ? 1900 : 700); }
   ok(!notTaught.length, Td(`decodable: every sign shown in lesson ${lesson} uses only what is taught by then` + (notTaught.length ? ' (' + [...new Set(notTaught)].slice(0, 4).join('; ') + ')' : '')));
@@ -66,7 +68,7 @@ async function run(b, profile, phone){ const W = phone ? 390 : 1366, T = s => `$
     const sk = await p.evaluate(x => [...window.KriahCourse.skillsOf(x, /[\u05B0-\u05BB\u05C7]/.test(x) ? 'read' : 'name')], show);
     const iMiss = ev.findIndex(e => e.mode === 'read' && !e.aidUsed && e.result === 'notyet' && sk.includes(e.skillId) && /^(read|again|row|gate):/.test(e.itemId));
     const iRep = ev.findIndex((e, j) => j > iMiss && e.itemId === 'repair:' + show);
-    const fresh = ev.filter((e, j) => j > iRep && iRep >= 0 && e.mode === 'read' && !e.aidUsed && /^again:/.test(e.itemId) && sk.includes(e.skillId));
+    const fresh = ev.filter((e, j) => j > iRep && iRep >= 0 && e.mode === 'read' && !e.aidUsed && /^(again|gate):/.test(e.itemId) && sk.includes(e.skillId));   // a missed lamp is retried at the lamp
     const recRep = await p.evaluate(ids => ids.map(id => { const s = window.RoyalJourney.reader().rec.skills[id]; return id + ' ' + (s ? s.status + (s.repair ? ', repair next day' : '') : 'none'); }).join('; '), sk);
     info(Td(`missed ${show} ${n} time(s): Not yet saved ${iMiss >= 0 ? 'yes (' + ev[iMiss].itemId + ')' : 'NO'}; repair ${iRep >= 0 ? ev[iRep].itemId : 'none'}; fresh read alone after it: ${fresh.map(e => e.itemId + '=' + e.result).join(' ') || 'none'}; records: ${recRep}`));
     ok(iMiss >= 0 && iRep > iMiss && n <= 2 && (n >= 2 || fresh.length > 0), Td(`miss -> reteach of the sign itself (repair:${show}) -> ${n >= 2 ? 'second miss: "come back next time", no loop' : 'a fresh read alone (' + (fresh.map(e => e.result).join('/') || 'none') + ')'}`));
@@ -82,6 +84,16 @@ async function run(b, profile, phone){ const W = phone ? 390 : 1366, T = s => `$
   const pairs = await p.evaluate(L => ((window.KriahCourse.SEQ[L] || {}).teaches || []).filter(x => /^TW:/.test(x)).map(x => x.slice(3).split('|').map(g => 'L:' + g)), lesson);
   info(Td(`lamp sign: ${[...new Set(gates.map(e => e.itemId))].join(', ') || 'none'} (${gates.map(e => e.result).join('/') || '-'}); lesson ${lesson} done: ${await p.evaluate(L => { const r = window.RoyalJourney.reader(); return !!(r.done || {})[window.KriahCourse.SEQ[L].id]; }, lesson)}`));
   if(pairs.length) ok(pairs.some(pr => pr.every(id => gsk.includes(id))), Td(`look-alike lesson: the lamp sign makes him tell a pair apart (${pairs.map(x => x.join('/')).join(', ')}); lamp read: ${gsk.join(', ') || 'none'}`));
+  if(profile === 'twin10' && dn === 1){ const g = ev.filter(e => /^gate:/.test(e.itemId)), first = g[0] && g[0].itemId, tries = [...new Set(g.map(e => e.itemId))];
+    const pair = [...new Set(g.filter(e => e.itemId === first).map(e => e.skillId))], newer = await p.evaluate(ids => ids.slice().sort((a, b) => window.KriahCourse.teachOf(b) - window.KriahCourse.teachOf(a))[0], pair);
+    const rec = await p.evaluate(ids => { const r = window.RoyalJourney.reader(); return Object.fromEntries(ids.map(id => { const s = r.rec.skills[id]; return [id, s ? {status:s.status, repair:!!s.repair, notyet:s.oral.notyet, context:s.oral.context || 0} : null]; })); }, pair);
+    info(Td(`lamp tries: ${g.map(e => e.itemId + ' ' + e.skillId + '=' + e.result).join(', ')}; records: ${JSON.stringify(rec)}`));
+    ok(pair.length === 2 && rec[newer] && rec[newer].notyet >= 1 && pair.filter(id => id !== newer).every(id => rec[id] && rec[id].notyet === 0 && rec[id].context >= 1), Td(`twin miss at the lamp: the Not yet is pinned on the newer twin (${newer}); the other only as context`));
+    ok(rec[newer] && rec[newer].repair, Td(`same-day right after the reteach does not clear ${newer}'s repair: it comes back the next day`));
+    ok(tries.length >= 2 && tries[1] !== first, Td(`the lamp retry after the reteach is a fresh read, not an echo of the pair just said in the same order (${tries.join(' then ')})`)); }
+  const tapOnly = await p.evaluate(() => { const r = window.RoyalJourney.reader(), by = {}; r.events.forEach(e => { (by[e.skillId] = by[e.skillId] || new Set()).add(e.mode); });
+    return Object.keys(by).filter(id => [...by[id]].every(m => m === 'recognize') && r.rec.skills[id] && !/^(learning|unknown)$/.test(r.rec.skills[id].status)).map(id => id + ' ' + r.rec.skills[id].status); });
+  ok(!tapOnly.length, Td(`no silent mastery from taps: a skill he only tapped stays learning (${tapOnly.join(', ') || 'none promoted'})`));
   return lesson; };
   await playDay(1); const done1 = await p.evaluate(L => !!(window.RoyalJourney.reader().done || {})[window.KriahCourse.SEQ[L].id], pl.start);
   // next day: chazara starts with what he missed (a skill that ended on Not yet)
@@ -104,5 +116,5 @@ async function run(b, profile, phone){ const W = phone ? 390 : 1366, T = s => `$
 
 (async () => { await new Promise(r => srv.listen(0, r)); const b = await chromium.launch({args:['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']});
   info(`${process.env.LABEL || '(unlabelled)'}; Chromium ${b.version()} EMULATION; synthetic mic stand-in; no Chromebook, no child, nothing recorded`);
-  for(const [id, phone] of [['novice4', false], ['novice11', true], ['remedial12', true], ['sheva13', false]].filter(x => !process.env.ONLY || process.env.ONLY.split(',').includes(x[0]))) await run(b, id, phone).catch(e => ok(false, `${phone ? 390 : 1366} ${id}: run stopped: ${String(e.message).split('\n')[0]}`));
+  for(const [id, phone] of [['novice4', false], ['novice11', true], ['twin10', false], ['remedial12', true], ['sheva13', false]].filter(x => !process.env.ONLY || process.env.ONLY.split(',').includes(x[0]))) await run(b, id, phone).catch(e => ok(false, `${phone ? 390 : 1366} ${id}: run stopped: ${String(e.message).split('\n')[0]}`));
   await b.close(); srv.close(); const {gaps, errs} = H.stats(); console.log(gaps || errs ? `${gaps} GAP, ${errs} page errors` : 'all ok'); process.exit(gaps || errs ? 1 : 0); })();
