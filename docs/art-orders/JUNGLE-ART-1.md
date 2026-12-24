@@ -16,3 +16,6 @@
 **Until they come:** the game runs on the library stand-ins named above; nothing waits on this order.
 
 **SENT 2026-12-24** to khaver.meir@gmail.com (Gmail message 1a2a6b5a6c948462), with the four reference pictures attached.
+
+
+**Art desk receipt — Dec 24, 02:32 ET:** authenticated original order and four references verified in the recipient's thread. All five paintings are OPEN; exact filenames are absent in the Art Inbox. Original image capacity is unavailable until Dec 26 at 8:03 PM ET; keep existing approved library art and continue gameplay and playtesting. The requested rotor loop is separately OPEN: no Sound generation plugin is currently available; use the existing authorized wind loop stand-in and do not synthesize or substitute a new audio provider. This is receipt only, not delivery or placement. No repeat order needed.

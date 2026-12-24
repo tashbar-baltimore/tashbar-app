@@ -79,6 +79,12 @@
   }
   function f(r, x) { return r.t === 'add' ? x + r.a : r.a * x; }
   function nm(r) { return r.t === 'add' ? 'up = across + ' + r.a : 'up = ' + r.a + ' \u00d7 across'; }
+  /* the mirror move in his numbers, never 'flip up' (REV-G-JUNGLE-2 MUST 2): 'Over the river: across stays 3, up 2 becomes −2.' */
+  function flipLine(it) {
+    var f = it.from;
+    return it.over === 'river' ? 'Over the river: across stays ' + neg(f[0]) + ', up ' + neg(f[1]) + ' becomes ' + neg(-f[1]) + '.'
+      : 'Over the ridge: up stays ' + neg(f[1]) + ', across ' + neg(f[0]) + ' becomes ' + neg(-f[0]) + '.';
+  }
   function spoken(n) { return n < 0 ? 'minus ' + (-n) : String(n); }
 
   /* ---------- judging: ans is 'x,y' (a crossing or a radio reply) ---------- */
@@ -90,8 +96,8 @@
     if (it.rule && it.rule.t === 'times' && x === a && y === a + it.rule.a) { v.slip = 'addtimes'; v.why = 'Times ' + it.rule.a + ', not add. ' + it.rule.a + ' \u00d7 ' + a + ' = ' + b + '.'; return v; }
     if (it.kind === 'mirror') {
       var wx = -a, wy = -b;   /* flipped over the other line: both signs change from the target (reviewer REV 12-24 MUST 1) */
-      if (x === wx && y === wy) { v.slip = 'axis'; v.why = it.over === 'river' ? 'Across the river: keep across, flip up.' : 'Across the ridge: flip across, keep up.'; return v; }
-      if (x === it.from[0] && y === it.from[1]) { v.slip = 'start'; v.why = 'That is the start. Flip it across the ' + it.over + '.'; return v; }
+      if (x === wx && y === wy) { v.slip = 'axis'; v.why = flipLine(it); return v; }
+      if (x === it.from[0] && y === it.from[1]) { v.slip = 'start'; v.why = 'That is the start. Fly over the ' + it.over + '.'; return v; }
     }
     if ((x === -a && x !== a && y === b) || (y === -b && y !== b && x === a) || (x === -a && y === -b)) {
       v.slip = 'sign';
@@ -107,7 +113,8 @@
   /* a run: the level's plan, no point twice; a check: fresh points not in the run */
   function run(id, seed, plan) {
     var L = level(id), R = rng(seed || (Date.now() & 0xffffff)), seen = {}, out = [];
-    (plan || L.plan).forEach(function (k) { var it, n = 0; do { it = make(k, R, L); n++; } while (seen[key(it.x, it.y)] && n < 50); seen[key(it.x, it.y)] = 1; it.lv = id; out.push(it); });
+    var mi = 0;   /* mirror points take turns: river, ridge, river (both are shown before the check) */
+    (plan || L.plan).forEach(function (k) { var it, n = 0; do { it = make(k, R, L); n++; } while ((seen[key(it.x, it.y)] || (k === 'mirror' && it.over !== (mi % 2 ? 'ridge' : 'river'))) && n < 80); if (k === 'mirror') mi++; seen[key(it.x, it.y)] = 1; it.lv = id; out.push(it); });
     return out;
   }
   function check(id, seed, avoid) {
@@ -122,8 +129,8 @@
     if (it.kind === 'walk') return ['Start at ' + P(it.from[0], it.from[1]) + '.', it.dx + ' across makes ' + a + '. ' + it.dy + ' up makes ' + b + '.', 'So fly to ' + P(a, b) + '.'];
     if (it.rule && it.hidden) return ['The camps: ' + it.shown.map(function (p) { return P(p[0], p[1]); }).join(', ') + '.', 'The rule is ' + nm(it.rule) + '.', it.rule.t === 'add' ? a + ' + ' + it.rule.a + ' = ' + b + '. Drop at ' + P(a, b) + '.' : it.rule.a + ' \u00d7 ' + a + ' = ' + b + '. Drop at ' + P(a, b) + '.'];
     if (it.rule) return ['Across is ' + a + '.', it.rule.t === 'add' ? a + ' + ' + it.rule.a + ' = ' + b + '. So up is ' + b + '.' : it.rule.a + ' \u00d7 ' + a + ' = ' + b + '. So up is ' + b + '.', 'Drop at ' + P(a, b) + '.'];
-    if (it.kind === 'mirror') return ['Start at ' + P(it.from[0], it.from[1]) + '.', it.over === 'river' ? 'Across the river: across stays, up flips.' : 'Across the ridge: up stays, across flips.', 'So fly to ' + P(a, b) + '.'];
+    if (it.kind === 'mirror') return ['Start at ' + P(it.from[0], it.from[1]) + '.', flipLine(it), 'So fly to ' + P(a, b) + '.'];
     return ['Across ' + neg(a) + (a < 0 ? ': left of 0.' : '.'), 'Then up ' + neg(b) + (b < 0 ? ': down, below 0.' : '.'), 'That is ' + P(a, b) + '.'];
   }
-  window.JUNGLEBANK = { levels: LEVELS, level: level, make: make, judge: judge, run: run, check: check, steps: steps, P: P, key: key, rng: rng, nm: nm };
+  window.JUNGLEBANK = { levels: LEVELS, level: level, make: make, judge: judge, run: run, check: check, steps: steps, flipLine: flipLine, P: P, key: key, rng: rng, nm: nm };
 })();

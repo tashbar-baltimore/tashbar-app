@@ -1,0 +1,110 @@
+{
+ "game": "Jungle Rescue (v2/app/games/jungle), build at 08cbef3d8",
+ "reviewer": "fresh agent, REV-G-JUNGLE-2",
+ "date": "2026-12-24",
+ "how": "Built with v2/build.js, served locally, played in Playwright chromium (SwiftShader, so no frame-rate judgement) at 1366x768 with real keys (arrows, Space, 1-3): Stage 1 start to end (model, coached point, a deliberate up-first swap, flares with a wrong reply, a walk, the check, the end card), Stage 2 start to end (times-done-as-add slip, find-the-rule, far camps, check 4 of 4, gold paint), Stage 3 run (lost minus across, lost minus up, flare wrong sign, wrong mirror line, the start as the answer). Phone 390x844 with touch (title hint, coached line, a real touch drag flies, button rectangles apart). Bank: 800 seeds x 3 stages, run + check = 33,600 points; every crossing on the grid judged.",
+ "scores": {
+  "1 every answer right": 5,
+  "2 skill is the action": 4,
+  "3 wrong answer shows why": 4,
+  "4 movement / feel": 4,
+  "5 art / scene": 4,
+  "6 progression across stages": 3,
+  "7 plain words": 1,
+  "8 not a tapping game / not repetitive": 4,
+  "9 controls and layout": 4
+ },
+ "scores_note": "Plain words is 1 only because of the two mirror miss lines (MUST 2); every other line seen reads 4. With MUST 2 fixed it would be 4.",
+ "wrong_answers": [],
+ "bank_check": "33,600 points (run + check, 800 seeds, L1-L3): every point has exactly one right crossing; targets match their rule, walk and mirror; Stage 2 shown camps fit their rule and 'find' tables fit exactly one rule (add 0-10 or times 1-5); flare replies are 3 different points including the right one; no point repeats inside a run + check; every miss line is true and 10 words or fewer. Slips met: far, across, up, swap 33,600, sign 27,200, addtimes 2,686, nostart 2,351, axis 3,200 (river and ridge), start 3,200.",
+ "rev1_must_status": [
+  {
+   "must": "1 wrong mirror line never named for 'across the ridge'",
+   "status": "fixed",
+   "evidence": "bank: every mirror item judges (-x, -y) of the target as 'axis' with the river or ridge line (3,200 of 3,200); in play, the wrong line over the river gave 'Across the river: keep across, flip up.' (l3-slip-axis.png); wording see new MUST 2"
+  },
+  {
+   "must": "2 flares off screen, radio reply a guess",
+   "status": "fixed",
+   "evidence": "the replies are disabled until he is over the flare (red dot on the map); over it, the across and up numbers under him are lit; wrong reply named: 'That is (2, 8). Across 8 first, then up 2.' and 'Across is 9. That point is across 8.' (b-flare.png, b-flare-wrong.png). Small gap: pressing 1-3 before arriving does nothing at all (SHOULD)"
+  },
+  {
+   "must": "3 coached line said 'You are there!' while the winch refused",
+   "status": "fixed",
+   "evidence": "flown with keys to (7.00, 5.93): line 'You are there! Press Space for the winch.', Space lifted the family (right, no refusal); at 6.93 across it said 'Across 7 ✓ Now fly up to 6 on the blue numbers.'"
+  },
+  {
+   "must": "4 phone: Pause on the bar, no touch hint, keys on title",
+   "status": "fixed",
+   "evidence": "touch 390x844: title 'Drag anywhere to fly · the gold button lowers the winch'; coached line starts 'Drag to fly.'; Pause at (12,696)-(109,736), Turbo (174,760), Winch (266,750), map (262,564): none overlap; a real touch drag flew the helicopter"
+  },
+  {
+   "must": "5 Stage 3 radio card hid the axis numbers",
+   "status": "fixed",
+   "evidence": "edge rulers show the across numbers on a band and the up numbers on the left edge, the ones under him lit (l3-slip-sign.png, l3-slip-axis.png). New side effect: rulers and the real boards both on screen at once, not lined up (SHOULD)"
+  }
+ ],
+ "must": [
+  {
+   "where": "Stage 3 Storm Night, kind 'mirror' (bank.js plan L3 points 5, 7, 10 and check point 2; game.js model() and story())",
+   "why": "Mirror points are a new action that is never taught in the game: the model is always a plain four-quadrant point (item 0 is rescue4), no mirror point is coached, the stage card says nothing about mirrors, and 'the river' / 'the ridge' are named only by two signs at the far ends of the axes (seen only when he flies to the edge, m-riverleft.png), never near the question. The lesson the stage follows (g6-math/quad7: 'graph an inequality ... name points in all four quadrants') does not teach mirror points either. So the first mirror point (5 of 10) arrives cold and one of the 4 check points that gate the stage is a skill nobody taught. Fix: a short model or coached step the first time a mirror point comes (glow the river or ridge line, show the start, show the flip), the card/radio says which line is the river (the across line) and the ridge (the up line), or take mirror out of the check until it is taught."
+  },
+  {
+   "where": "bank.js judge(), axis slip lines: 'Across the river: keep across, flip up.' and 'Across the ridge: flip across, keep up.'",
+   "why": "Plain-words rule: 'flip up' reads as 'flip upward'; 'flip' never says what happens to the number. Write it with his numbers, e.g. 'Over the river, across stays −4. Up 3 turns to −3.' (10 words or fewer)."
+  },
+  {
+   "where": "game.js wrong() / the whole run",
+   "why": "Binding rule (CLAUDE.md, TEACH-PRACTICE-DEEPEN): the same mistake twice sends him back to the teaching. The game re-teaches only when the SAME point is missed twice; the same slip on two different points (e.g. up-first swap on point 2 and point 6, or a lost minus twice) is not counted and sends him nowhere. Track v.slip across points and on the second same slip show the model/steps for that slip."
+  }
+ ],
+ "should": [
+  "Stage 2: 'rule' and 'find' always ask for the very next camp, so he can just continue the up column (+1, +2, +3 each time) without using the rule; only 'far' (3 of 10) needs the rule. Make some 'find' points far camps too.",
+  "Rulers and the real number boards show at the same time (b-flare.png bottom, l3-slip-axis.png left edge) and do not line up: the big up boards sit between rows in perspective next to the small ruler numbers. Show the ruler only when the boards are off screen, as HANDOFF says.",
+  "Flares: pressing 1, 2 or 3 before he is over the flare does nothing and says nothing; say 'Fly over the red flare first.' as Space does.",
+  "Flare in 3D: it rises far above the top-down camera, so he steers by the small map dot only; a marker on the water at the flare's spot (ring or smoke column) would keep it a place in the valley.",
+  "End card after a failed check (2 of 4) says 'A hard one, and you did it!' (shared stage S.finish): not true when the stage did not open; ask the stage owner for a line for 'not yet'.",
+  "Stage 3 story card: add one line naming the river and the ridge (also helps MUST 1).",
+  "Ask 'Drop at across 4.' could be 'Drop the crate at across 4.' as the spoken line already says."
+ ],
+ "screenshots_looked_at": [
+  "a-title.png (1366 title)",
+  "a-intro.png (Stage 1 card)",
+  "a-model1.png (Watch me)",
+  "a-coach0.png (coached start)",
+  "a-coach-there.png",
+  "a-swap.png (second miss: steps + glow)",
+  "b-flare.png (over the flare, replies open)",
+  "b-flare-wrong.png",
+  "b-end.png (end card, check 2 of 4)",
+  "l2-slip-addtimes.png",
+  "l2-find-play.png",
+  "l3-slip-sign.png",
+  "l3-mirror-play.png",
+  "l3-slip-axis.png",
+  "m-origin.png (base at 0,0)",
+  "m-riverleft.png (river sign)",
+  "p-all.png (390x844: title, model, coached, Stage 3)",
+  "z-stars.png (title stars zoom: empty stars on a fresh profile)"
+ ],
+ "screenshots_folder": "/tmp/claude-0/s/925121627674/scratchpad/rev2/ (not stored in the project)",
+ "fixes_after": {
+  "by": "the builder session (not the reviewer)",
+  "must": [
+   "MUST 1 fixed: the first mirror point over the river and the first over the ridge in each run is shown first ('New: the mirror point': fly to the start, the line in his numbers, fly across to the point, winch), then his own point is coached; run mirrors take turns river, ridge, river so both are shown before the check; the Stage 3 card names the river (the line at up 0) and the ridge (the line at across 0).",
+   "MUST 2 fixed: the mirror lines use his numbers: 'Over the river: across stays 3, up 2 becomes −2.' (steps and the wrong-mirror miss); the start miss says 'That is the start. Fly over the river.'",
+   "MUST 3 fixed: the same named mistake on two different points sends him back to watch ('Watch me again': a fresh point of that kind done step by step), then his own point is coached."
+  ],
+  "should": [
+   "Number keys 1-3 before the flare say 'Fly over the red flare first.'",
+   "Stage 3 card names the river and the ridge."
+  ],
+  "still_open": [
+   "Stage 2 'find' points ask for the next camp (only 'far' needs the rule)",
+   "rulers and number boards both on screen",
+   "a marker on the water under the flare",
+   "shared S.finish line after a failed check (ask the stage owner)"
+  ],
+  "checks": "node v2/tests/jungle.js: 7 ok, 0 fails (new: teach again)"
+ }
+}
