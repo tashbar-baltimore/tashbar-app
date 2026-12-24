@@ -22,10 +22,10 @@ var CH = [
   'Now Shmuli and Eli are not afraid at all. They laugh with Zeidy. “Can we give it a name?” asks Eli.'
 ];
 /* RD-NEWCHECK2: the check is on a NEW story, "Who Bit the Card?" (library picture g2-clue-c2p2, unused elsewhere): the story never
-   says who bit it; the clues (bite marks, bits by Hop's box, he does not look up) show it. Then 2 questions back on The New Goat. */
+   says who bit it; the clues (teeth marks, bits by Hop's box, he does not look up) show it. Then 2 questions back on The New Goat. */
 var NS = { title: 'Who Bit the Card?', pic: '/pics/g2-clue-c2p2.webp',
   alt: 'Shmuli and Eli frown at a torn, chewed card with only a few gray squiggles left, and Shmuli scratches his head',
-  text: 'Shmuli and Eli find a card on the rug. It is torn, and it has bite marks. Only a few gray lines are left. Shmuli scratches his head. Little bits of card are by Hop\'s box. Hop sits in his box. He does not look up. \u201cHop!\u201d says Eli. Then Shmuli laughs. \u201cNext time, we put cards up high,\u201d he says.' };
+  text: 'Shmuli and Eli find a card on the rug. It is torn, and it has teeth marks. Only a few gray lines are left. Shmuli scratches his head. Little bits of card are by Hop\'s box. Hop sits in his box. He does not look up. \u201cHop!\u201d says Eli. Then Shmuli laughs. \u201cNext time, we put cards up high,\u201d he says.' };
 RDU({
   checkStory: NS,
   pages: CH, pics: ['/pics/g1-barn-p2.webp','/pics/g1-barn-p3.webp','/pics/g1-barn-p4.webp','/pics/g1-barn-p5.webp','/pics/g1-barn-p6.webp','/pics/g1-barn-p7.webp','/pics/g1-barn-p8.webp'],
@@ -108,13 +108,13 @@ RDU({
   ],
   check: [
     P('Who bit the card?', NS.text, ['Hop', 'Eli', 'Shmuli'], 0, 'The clue: <b>Little bits of card are by Hop\'s box.</b>'),
-    P('Which clue shows a pet bit it?', NS.text, ['It has bite marks.', 'It is on the rug.', 'Eli finds it.'], 0, 'The clue: <b>it has bite marks</b>.'),
+    P('Which clue shows a pet bit it?', NS.text, ['It has teeth marks.', 'It is on the rug.', 'Eli finds it.'], 0, 'The clue: <b>it has teeth marks</b>.'),
     P('Shmuli scratches his head. So he ...', NS.text, ['is not sure what went on', 'is sleepy', 'is glad'], 0, 'You scratch your head when you are not sure: <b>Shmuli scratches his head.</b>'),
     P('Why does Hop not look up?', NS.text, ['He knows he did a bad thing.', 'He wants to play.', 'He is cold.'], 0, 'He hides his eyes: <b>He does not look up.</b>'),
     P('Does Eli know who did it?', NS.text, ['Yes, he does.', 'No, he does not.', 'The story says Hop told him.'], 0, 'He calls the one who did it: <b>\u201cHop!\u201d says Eli.</b>'),
     P('Is Shmuli mad at the end?', NS.text, ['No, he is not.', 'Yes, he is very mad.', 'Yes, he yells at Hop.'], 0, 'He is not mad: <b>Then Shmuli laughs.</b>'),
-    W(RT, 'Hop bit the card. \u201cNext time, we put cards up high,\u201d says Shmuli. Why up high?', ['Dovid', 'So Hop can not get them.'], ['Chaim', 'So they can see them.'], 0, 'Up high, Hop can not bite them: <b>we put cards up high</b>.', { c: ['Avi', 'So the cards stay dry.'] }),
-    T('Hop bites the card on the rug.', ['Hop', 'card', 'rug'], 'Tap every noun.', 'Nouns: <b>Hop, card, rug</b>.'),
+    W(RT, 'Hop bit the card. \u201cNext time, we put cards up high,\u201d says Shmuli. Why up high?', ['Dovid', 'So Hop can not get them.'], ['Chaim', 'So they can see them.'], 0, 'Up high, Hop can not chew them: <b>we put cards up high</b>.', { c: ['Avi', 'So the cards stay dry.'] }),
+    T('Hop chews the card on the rug.', ['Hop', 'card', 'rug'], 'Tap every noun.', 'Nouns: <b>Hop, card, rug</b>.'),
     T('Eli hides his face. He shakes.', ['hides', 'shakes'], 'Tap the 2 clues that Eli is afraid.', 'Clues: he <b>hides</b> and he <b>shakes</b>.'),
     P('What time of day is it?', 'The sky is black. Zeidy lifts a lamp to see.', ['night', 'noon', 'lunch time'], 0, 'A black sky and a lamp: <b>night</b>.'),
     P('Back to The New Goat. What makes the sound?', CH[3], ['a goat', 'Zeidy', 'the wind'], 0, 'Maa, maa: <b>a goat</b>.'),

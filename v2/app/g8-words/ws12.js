@@ -44,7 +44,7 @@ hook: { label: 'The ending rules', title: 'Four rules for adding an ending.', pi
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">This is the ___ of the story.</p>', opts: ['begining', 'beginning'], right: 1, n: 'nn',
  why: 'Be-GIN: the end is loud and short, so double the n. <b>beginning</b>.', pay: 'beginning!' },
 teach: [
- { label: 'drop e', title: 'Watch me spell <em>hoping</em>.', parts: ['hop', 'ing'], notes: ['Hope + ing.', 'Ing starts with a vowel: <b>drop the e</b>.'], end: 'hope + ing: hoping.' },
+ { label: 'drop e', title: 'Watch me spell <em>hoping</em>.', we: { w: 'writing', hint: 'Drop the e, like hoping.' }, parts: ['hop', 'ing'], notes: ['Hope + ing.', 'Ing starts with a vowel: <b>drop the e</b>.'], end: 'hope + ing: hoping.' },
  { label: 'keep e', title: 'Now <em>hopeful</em>.', parts: ['hope', 'ful'], notes: ['Hope + ful.', 'Ful starts with a consonant: <b>keep the e</b>.', 'Notice + able: keep the e, so the c says s.'], end: 'hope + ful: hopeful.', we: { w: 'statement', hint: 'Ment starts with a consonant. Keep the e.' } },
  { label: 'double', title: 'Now <em>preferred</em>.', parts: ['pre', 'ferr', 'ed'], notes: ['Pre-FER: the end is loud.', 'One vowel, one consonant: <b>double</b> the r.'], end: 'prefer + r + ed: preferred.', we: { w: 'regretted', hint: 'Re-GRET: the end is loud. Double the t.' } },
  { label: 'y to i', title: 'Now <em>happiness</em>.', parts: ['hap', 'pi', 'ness'], notes: ['Happy + ness.', 'A consonant before y: <b>change y to i</b>.'], end: 'happy + ness: happiness.' }

@@ -40,8 +40,8 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
  why: 'de + flect: flect means bend. <b>deflect</b>.', pay: 'deflect!' },
 teach: [
  { label: 'spir', title: 'Watch me spell <em>inspire</em>.', parts: ['in', 'spire'], notes: ['Prefix: <b>in</b>.', 'Root: <b>spir</b>, breathe. Add the e: spire.'], end: 'in + spire: inspire.' },
- { label: 'flex', title: 'Now <em>flexible</em>.', parts: ['flex', 'ible'], notes: ['Root: <b>flex</b>, bend.', 'Then <b>ible</b>: able to.'], end: 'flex + ible: flexible. Able to bend.' },
- { label: 'fract', title: 'Now <em>fracture</em>.', parts: ['fract', 'ure'], notes: ['Root: <b>fract</b>, break.', 'Then <b>ure</b>.'], end: 'fract + ure: fracture. A break.' }
+ { label: 'flex', title: 'Now <em>flexible</em>.', we: { w: 'inflexible', hint: 'flex: bend.' }, parts: ['flex', 'ible'], notes: ['Root: <b>flex</b>, bend.', 'Then <b>ible</b>: able to.'], end: 'flex + ible: flexible. Able to bend.' },
+ { label: 'fract', title: 'Now <em>fracture</em>.', we: { w: 'fraction', hint: 'fract: break.' }, parts: ['fract', 'ure'], notes: ['Root: <b>fract</b>, break.', 'Then <b>ure</b>.'], end: 'fract + ure: fracture. A break.' }
 ],
 who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">We found a ___ of the broken plate.</p>',
  opts: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'fragmint' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'fragment' } ], right: 1, c: 'fragmant',

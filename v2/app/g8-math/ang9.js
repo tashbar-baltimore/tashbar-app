@@ -36,8 +36,8 @@
     var a = p < 4 ? p : q, b = p < 4 ? q : p; if (a % 4 >= 2 && b % 4 <= 1) return (a % 4 === 2) === (b % 4 === 1) ? 'alt' : 'same'; return 'other'; };
   var NAME = { v: 'Vertical angles are equal.', c: 'Corresponding angles are equal.', alt: 'Alternate inside angles are equal.', same: 'Same-side inside angles add to 180°.', line: 'Angles on a straight line add to 180°.' };
   /* a triangle; ext: the outside angle at C */
-  var tri = function (a, b, c, ext) { var h = '<polygon points="30,170 250,170 150,40" fill="#fbe9c6" stroke="#5a3a1a" stroke-width="3"/>' + (ext ? '<line x1="150" y1="40" x2="110" y2="-12" stroke="#5a3a1a" stroke-width="3" stroke-dasharray="6 4"/>' : '') +
-      t(62, 160, a, a === '?' ? '#e0452b' : 0) + t(218, 160, b, b === '?' ? '#e0452b' : 0) + (ext ? t(106, 52, c, c === '?' ? '#e0452b' : 0) : t(150, 76, c, c === '?' ? '#e0452b' : 0)) + t(22, 190, 'A') + t(258, 190, 'B') + t(166, 40, 'C');
+  var tri = function (a, b, c, ext, inC) {   /* inC (LOOK-M8): with ext, also the inside angle at C, so both sit on the straight line together */ var h = '<polygon points="30,170 250,170 150,40" fill="#fbe9c6" stroke="#5a3a1a" stroke-width="3"/>' + (ext ? '<line x1="150" y1="40" x2="110" y2="-12" stroke="#5a3a1a" stroke-width="3" stroke-dasharray="6 4"/>' : '') +
+      t(62, 160, a, a === '?' ? '#e0452b' : 0) + t(218, 160, b, b === '?' ? '#e0452b' : 0) + (ext ? t(106, 52, c, c === '?' ? '#e0452b' : 0) + (inC ? t(150, 76, inC, '#2f6fc0') : '') : t(150, 76, c, c === '?' ? '#e0452b' : 0)) + t(22, 190, 'A') + t(258, 190, 'B') + t(166, 40, 'C');
     return '<div style="text-align:center"><svg width="280" height="200" viewBox="0 -20 280 220" style="max-width:76vw;height:auto" role="img" aria-label="a triangle: angle A ' + a + ', angle B ' + b + (ext ? ', the outside angle at C ' : ', angle C ') + c + '">' + h + '</svg><div style="font-size:14px;opacity:.75">Not to scale.</div></div>'; };
   var deg = function (v) { return v + '°'; };
   /* ---- the roof frame on the yard (scene mode): two beams (parallel) and a rafter across them, all made of the board picture,
@@ -176,9 +176,9 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Sharp angles are all equal. Wide ones too.', false]; PV.ask(sc, I.all(), 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: inside angles', run: function (sc) {
     demo(sc, 'Between the <em>beams</em>.', [
-      { A: 60, marks: { 2: '60°' }, gold: 2, line: 'Between the beams: inside angles.' },
-      { A: 60, marks: { 2: '60°', 5: '60°' }, gold: 2, line: 'Inside, on the other side of the rafter: alternate inside. Equal.' },
-      { A: 60, marks: { 2: '60°', 4: '120°' }, gold: 2, line: 'Inside, on the same side: same-side inside.' },
+      { A: 60, marks: { 2: '60°' }, gold: 2, line: 'Between the beams: interior (inside) angles.' },
+      { A: 60, marks: { 2: '60°', 5: '60°' }, gold: 2, line: 'Inside, on the other side of the rafter: alternate interior (inside). Equal.' },
+      { A: 60, marks: { 2: '60°', 4: '120°' }, gold: 2, line: 'Inside, on the same side: same-side interior (inside).' },
       { A: 60, marks: { 2: '60°', 4: '120°' }, gold: 2, line: 'They are not equal. They add to 180: 60 + 120.' }]);
   } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Between the beams, on the same side.', true]; PV.ask(sc, nameAct({ A: 55, p: 3, k: 'same' }), 'learn', PV.go); } });
@@ -187,11 +187,13 @@
       opts: [{ name: 'Dovid', say: '70°. Parallel lines make equal angles.', pic: PIC.dovid }, { name: 'Tzvi', say: '110°. Same-side inside: 180 − 70.', pic: PIC.tzvi }, { name: 'Avrumi', say: '20°. 90 − 70.', pic: PIC.avrumi }], right: 1,
       why: 'Between the beams, on the same side: they add to 180. 180 − 70 = <b>110°</b>.', pay: 'Tzvi is right!' }, 'learn', PV.go);
   } });
+  S.push({ id: 'we7', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look where they sit: the same place, across the rafter inside, or across the crossing.', true]; PV.ask(sc, I.why(), 'learn', PV.go); } });   /* LOOK-M48B: the check asks why two angles are equal; now he does one with help first */
   S.push({ id: 'teach4', sec: 'learn', label: 'Watch me: triangles', run: function (sc) {
-    G4.worked(sc, 'A triangle is <em>180°</em>.', [tri('50°', '70°', '?'), Bs('180 − 50 − 70 = 60'), tri('50°', '70°', '?', true), Bs('50 + 70 = 120')],
-      ['Two angles are 50° and 70°.', 'All three add to 180: C is 60°.', 'Now the outside angle at C.', 'It equals the two far angles: 120°.'], 'Outside angle: add the two far angles.');
+    G4.worked(sc, 'A triangle is <em>180°</em>.', [tri('50°', '70°', '?'), tri('50°', '70°', '60°') + Bs('180 − 50 − 70 = 60'), tri('50°', '70°', '?', true, '60°'), tri('50°', '70°', '120°', true, '60°') + Bs('180 − 60 = 120 = 50 + 70')],
+      ['Two angles are 50° and 70°.', 'All three add to 180: C is 60°.', 'Stretch the side past C. The outside angle (exterior angle) sits next to the 60°.', 'They make a straight line: 180 − 60 = 120°. That is 50 + 70: the two far angles!'], 'Exterior angle: add the two far angles.');   /* LOOK-M8: the inside 60° and outside 120° drawn together on the line */
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['All three add to 180.', true]; PV.ask(sc, I.tri(), 'learn', PV.go); } });
+  S.push({ id: 'we6', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The outside angle: add the two far angles.', true]; PV.ask(sc, I.ext(), 'learn', PV.go); } });   /* LOOK-M48B: the check asks the outside angle; before, it was only shown */
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'Equal, or add to <em>180°</em>? Say why.', pic: PIC.done, alt: PIC.doneAlt, title: 'The roof is on', home: 'Find two parallel lines and a slanted line at home. Name two equal angles.' }, bx);

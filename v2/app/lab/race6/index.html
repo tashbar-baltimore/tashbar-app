@@ -157,13 +157,13 @@ $('say').onclick = (e) => { e.preventDefault(); if (!VOICE.on) { VOICE.on = true
 if (!VOICE.on) $('say').classList.add('off');
 const themes = {
   forest: { pano: '/pics/game-race-pano-forest.webp', fog: 0xc9dbe6, sky: 0x5d8fce },
-  coast: { pano: '/pics/game-race-pano-meadow.webp', fog: 0xd8e8f2, sky: 0x6fa3e0 },
+  coast: { pano: '/pics/game-race-pano-coast.webp', fog: 0xd8e8f2, sky: 0x6fa3e0 },
   pass: { pano: '/pics/game-race-pano-peak.webp', fog: 0xdbe6ee, sky: 0x6a9ad8 },
   village: { pano: '/pics/game-race-pano-meadow.webp', fog: 0xe3e6d6, sky: 0x6fa3e0 } };
 const LK = flightLook({ ridges: RIDGES, sea: -7.5,
-  ground: { forest: '/pics/game-tex-meadow.webp', coast: '/pics/game-tex-cliffrock.webp', pass: '/pics/game-tex-granite.webp', village: '/pics/game-tex-meadow.webp' },
-  water: '/pics/game-tex-water.webp', farCoast: ['/pics/game-harbour-backdrop-1.webp', '/pics/game-harbour-backdrop-2.webp'],
-  skies: { forest: '/pics/game-race-pano-forest.webp', coast: '/pics/game-race-pano-meadow.webp', pass: '/pics/game-race-pano-peak.webp', village: '/pics/game-race-pano-meadow.webp' },
+  ground: { forest: '/pics/game-tex-meadow.webp', coast: '/pics/game-tex-seacliff.webp', pass: '/pics/game-tex-granite.webp', village: '/pics/game-tex-meadow.webp' },
+  water: '/pics/game-tex-water.webp', stackPic: '/pics/game-sea-stack.webp', groundTurn: { coast: true }, /* farCoast (game-harbour-backdrop-1/2) stays a fallback: Dot's coast sky paints its own far headlands */
+  skies: { forest: '/pics/game-race-pano-forest.webp', coast: '/pics/game-race-pano-coast.webp', pass: '/pics/game-race-pano-peak.webp', village: '/pics/game-race-pano-meadow.webp' },
   onEagle: () => toast(EAGLE[(eagles++) % EAGLE.length]) });
 const NEAR = ['Close one!', 'Whoosh! Nice save.', 'Treetop shave!', 'That was close!', 'Good pull-up!'], EAGLE = ['An eagle! It wants to race you.', 'The eagle is back!', 'Eagle on your left!'];
 let eagles = 0, nears = 0, ridgeSaid = {}, ridgeOver = {};

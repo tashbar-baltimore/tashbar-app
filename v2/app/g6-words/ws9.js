@@ -25,7 +25,7 @@ groups: [
  { blank: '^semi', bin: 'semi', tap: 'semi (half)', tapSay: 'Tap the words with semi. Semi means half.', words: ['semicircle', 'semifinal', 'semicolon', 'semisweet'] }
 ],
 SENT: {
- antifreeze: 'Abba put ___ in the car for the winter.', antiseptic: 'The nurse put ___ on my cut.', antidote: 'The doctor gave an ___ for the snake bite.', antibody: 'Your body makes an ___ to fight a germ.',
+ antifreeze: 'Abba put ___ in the car for the winter.', antiseptic: 'The nurse put ___ on my cut.', antidote: 'The doctor gave an ___ for the snake poison.', antibody: 'Your body makes an ___ to fight a germ.',
  interstate: 'We drove on the ___ from Baltimore to New York.', international: 'The airport has ___ flights to Eretz Yisroel.', interview: 'The reporter will ___ the mayor.', intersection: 'Stop at the ___ and look both ways.', interact: 'The new boys ___ well with the class.',
  supermarket: 'We buy our food at the kosher ___.', supervisor: 'The ___ checks the workers’ jobs.', superior: 'This glue is ___ to the old kind.', supersonic: 'A ___ jet flies faster than sound.',
  semicircle: 'We sat in a ___ around Rebbi.', semifinal: 'Our team won the ___ game.', semicolon: 'A ___ can join two sentences.', semisweet: 'We baked with ___ chocolate chips.'
@@ -54,7 +54,7 @@ par: { who: 'Ari', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on 
  text: 'On Sunday we drove on the interstat to Bubby. We stopped at a big supermarkit. I bought simisweet chips for baking. Then a man came to enterview Abba for the paper. We crossed the intersecshun to get back to the car. Abba got antifreez for the trip home.',
  fix: [['interstat', 'interstate'], ['supermarkit', 'supermarket'], ['simisweet', 'semisweet'], ['enterview', 'interview'], ['intersecshun', 'intersection'], ['antifreez', 'antifreeze']] },
 oops: { say: 'Yoni spelled antidote as antydote. Why is it wrong?', pic: '/pics/ws6-cast-yoni.webp', alt: 'Yoni',
- wrote: 'The doctor gave an <b>antydote</b> for the snake bite.', opts: ['The prefix is anti: it ends in i.', 'The prefix is anty, with a y.', 'The prefix is inter: interdote.'], right: 0, n: 'i',
+ wrote: 'The doctor gave an <b>antydote</b> for the snake poison.', opts: ['The prefix is anti: it ends in i.', 'The prefix is anty, with a y.', 'The prefix is inter: interdote.'], right: 0, n: 'i',
  why: 'anti + dote: <b>antidote</b>.', pay: 'Keep the prefix whole!', w: 'antidote' },
 done: { say: 'I can spell anti, inter, super and semi!', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box', home: 'Find a semicircle and a supermarket bag at home. Spell both.' }
 });

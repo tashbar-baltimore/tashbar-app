@@ -1637,7 +1637,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "fcec9b3f30"
+  "src": "04275cb1a0"
  },
  "g2-words/ws16": {
   "exceptions": [],
@@ -1657,7 +1657,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "cd029e7f2a"
+  "src": "197f16ff66"
  },
  "g2-words/ws17": {
   "exceptions": [],
@@ -1717,7 +1717,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "6ad61af5d0"
+  "src": "84917edc64"
  },
  "g2-words/ws2": {
   "exceptions": [],
@@ -2097,7 +2097,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "79bbd111e4"
+  "src": "e38a3ef3ba"
  },
  "g3-math/col3": {
   "exceptions": [],
@@ -3083,7 +3083,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "b6910d5011"
+  "src": "f908365a4a"
  },
  "g3-words/ws5": {
   "exceptions": [],
@@ -3183,7 +3183,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "bb4bd0b222"
+  "src": "f80cb8dbea"
  },
  "g4-math/add5": {
   "exceptions": [],
@@ -3205,7 +3205,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "a13ff3091e"
+  "src": "2308a40341"
  },
  "g4-math/adec5": {
   "exceptions": [],
@@ -3927,7 +3927,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "6ef8b12aaf"
+  "src": "7c6569dac7"
  },
  "g4-words/ws19": {
   "exceptions": [],
@@ -3947,7 +3947,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "d934ed188e"
+  "src": "5f07bec610"
  },
  "g4-words/ws2": {
   "exceptions": [],
@@ -3987,7 +3987,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "44e69cb819"
+  "src": "a6e14629f8"
  },
  "g4-words/ws21": {
   "exceptions": [],
@@ -4595,7 +4595,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "0091a0d73d"
+  "src": "c29437df79"
  },
  "g5-words/ws10": {
   "exceptions": [],
@@ -4655,7 +4655,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "ff120d68ec"
+  "src": "f037d03941"
  },
  "g5-words/ws13": {
   "exceptions": [],
@@ -4735,7 +4735,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "7f63bdfbda"
+  "src": "f0c3855898"
  },
  "g5-words/ws17": {
   "exceptions": [],
@@ -4815,7 +4815,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "f4cc000ebb"
+  "src": "8ba7dec728"
  },
  "g5-words/ws20": {
   "exceptions": [],
@@ -5015,7 +5015,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "3e95fded92"
+  "src": "bb59cba23a"
  },
  "g5-words/ws4": {
   "exceptions": [],
@@ -5035,7 +5035,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "444afd1ea8"
+  "src": "e57813a478"
  },
  "g5-words/ws5": {
   "exceptions": [],
@@ -5055,7 +5055,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "a66c608c73"
+  "src": "d485e62f3d"
  },
  "g5-words/ws6": {
   "exceptions": [],
@@ -5075,7 +5075,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "97847d47c2"
+  "src": "90b821b86d"
  },
  "g5-words/ws7": {
   "exceptions": [],
@@ -5291,7 +5291,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "41ef0b54a1"
+  "src": "dc432c9132"
  },
  "g6-math/int7a": {
   "exceptions": [],
@@ -5593,7 +5593,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "3b927c88df"
+  "src": "01f5eb83c3"
  },
  "g6-words/ws16": {
   "exceptions": [],
@@ -5773,7 +5773,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "5b171672d8"
+  "src": "c5b365e792"
  },
  "g7-math/circ8": {
   "exceptions": [],
@@ -5983,7 +5983,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "d7d033422e"
+  "src": "9e8539b5a6"
  },
  "g7-math/simp8": {
   "exceptions": [],
@@ -6039,7 +6039,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "0d15623e8d"
+  "src": "316e35c5e6"
  },
  "g7-words/ws10": {
   "exceptions": [],
@@ -6059,7 +6059,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "b96d3ee1eb"
+  "src": "2d7ec1571e"
  },
  "g7-words/ws11": {
   "exceptions": [],
@@ -6139,7 +6139,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "0048115d07"
+  "src": "67b29d9952"
  },
  "g7-words/ws2": {
   "exceptions": [],
@@ -6317,7 +6317,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "e2d7a5af3d"
+  "src": "55d8d05361"
  },
  "g8-math/data9": {
   "exceptions": [],
@@ -6353,7 +6353,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "41ea253629"
+  "src": "07c4d51ff4"
  },
  "g8-math/exp9": {
   "exceptions": [],
@@ -6371,7 +6371,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "6a402420ec"
+  "src": "a08791d876"
  },
  "g8-math/fn9": {
   "exceptions": [],
@@ -6389,7 +6389,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "08b2a95374"
+  "src": "45094f689f"
  },
  "g8-math/line9": {
   "exceptions": [],
@@ -6407,7 +6407,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "1197c90220"
+  "src": "b4d87501c0"
  },
  "g8-math/nonlin9": {
   "exceptions": [],
@@ -6425,7 +6425,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "0ac0425526"
+  "src": "eaf2847394"
  },
  "g8-math/pyth9": {
   "exceptions": [],
@@ -6443,7 +6443,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "3727cf46de"
+  "src": "dc01c4309e"
  },
  "g8-math/real9": {
   "exceptions": [],
@@ -6461,7 +6461,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "6a907cb871"
+  "src": "ecee36b6e1"
  },
  "g8-math/rep9": {
   "exceptions": [],
@@ -6479,7 +6479,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "242e534ef1"
+  "src": "9825a15cb1"
  },
  "g8-math/root9": {
   "exceptions": [],
@@ -6497,7 +6497,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "b7b2c4ac35"
+  "src": "9ed7c29d5f"
  },
  "g8-math/slope9": {
   "exceptions": [],
@@ -6515,7 +6515,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "12da4f0fb7"
+  "src": "8693e7ee37"
  },
  "g8-math/solve9": {
   "exceptions": [],
@@ -6533,7 +6533,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "65d1c7b981"
+  "src": "0ef95b9fe3"
  },
  "g8-math/sys9": {
   "exceptions": [],
@@ -6569,7 +6569,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "bbfeb8a327"
+  "src": "1a44e20066"
  },
  "g8-math/tran9": {
   "exceptions": [],
@@ -6587,7 +6587,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "927eb1d8c8"
+  "src": "583004310c"
  },
  "g8-math/vol9": {
   "exceptions": [],
@@ -6685,7 +6685,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "f7e9bcbd15"
+  "src": "344b07aaed"
  },
  "g8-words/ws2": {
   "exceptions": [],
@@ -7343,7 +7343,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "73a2212f20"
+  "src": "42849aaddf"
  },
  "grammar/g2-31": {
   "exceptions": [],
@@ -7583,7 +7583,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "8e463739c8"
+  "src": "075549afe8"
  },
  "grammar/g3-12": {
   "exceptions": [],
@@ -7683,7 +7683,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "74440d05be"
+  "src": "df1d681d1f"
  },
  "grammar/g3-17": {
   "exceptions": [],
@@ -7783,7 +7783,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "4b29b36fb8"
+  "src": "b972de33c1"
  },
  "grammar/g3-21": {
   "exceptions": [],
@@ -7863,7 +7863,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "89cece14df"
+  "src": "18535442c7"
  },
  "grammar/g3-25": {
   "exceptions": [],
@@ -7983,7 +7983,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "9637aca69e"
+  "src": "3c2372b8f1"
  },
  "grammar/g3-30": {
   "exceptions": [],
@@ -8383,7 +8383,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "be7004914d"
+  "src": "eff9860c3f"
  },
  "grammar/g3-49": {
   "exceptions": [],
@@ -8583,7 +8583,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "71910beb15"
+  "src": "e4374e242c"
  },
  "grammar/g3-58": {
   "exceptions": [],
@@ -8603,7 +8603,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "6f533d1bd2"
+  "src": "115f91183f"
  },
  "grammar/g3-59": {
   "exceptions": [],
@@ -8723,7 +8723,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "29d433239a"
+  "src": "b7bcffcd00"
  },
  "grammar/g3-64": {
   "exceptions": [],
@@ -8943,7 +8943,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "c4826dc8b7"
+  "src": "7cda7666ef"
  },
  "grammar/g3-9": {
   "exceptions": [],
@@ -9803,7 +9803,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "1ff42e86d6"
+  "src": "e2e5b4ab9c"
  },
  "grammar/g5-11": {
   "exceptions": [],
@@ -9883,7 +9883,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "52d8e32e17"
+  "src": "ec2f8e00c4"
  },
  "grammar/g5-15": {
   "exceptions": [],
@@ -11103,7 +11103,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "1c20c5ce6b"
+  "src": "c952acb81e"
  },
  "grammar/g5-9": {
   "exceptions": [],
@@ -12909,7 +12909,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "09f7458afe"
+  "src": "7195f02121"
  },
  "pv2": {
   "exceptions": [],
@@ -13173,7 +13173,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "bfdbcf9966"
+  "src": "19c196e6c6"
  },
  "reading/r3-3": {
   "exceptions": [],
@@ -13191,7 +13191,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "0e63ceacf2"
+  "src": "0de8a10b1e"
  },
  "reading/r3-4": {
   "exceptions": [],
@@ -13227,7 +13227,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "ceda079e7d"
+  "src": "df79191e7b"
  },
  "reading/r3-6": {
   "exceptions": [],
@@ -13425,7 +13425,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "c66ac947d8"
+  "src": "86e2ec20e6"
  },
  "reading/r4-8": {
   "exceptions": [],
@@ -13463,7 +13463,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "63dd5c16b8"
+  "src": "1ae5eee70c"
  },
  "reading/r5-2": {
   "exceptions": [],
@@ -13619,7 +13619,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "05c98e894b"
+  "src": "9367bfadeb"
  },
  "reading/r6-3": {
   "exceptions": [],
@@ -13711,7 +13711,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "491a8811f2"
+  "src": "d9debe1631"
  },
  "reading/r7-2": {
   "exceptions": [],
@@ -13731,7 +13731,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "90d488586e"
+  "src": "b164b73939"
  },
  "reading/r7-3": {
   "exceptions": [],
@@ -13751,7 +13751,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "0aac9f72d2"
+  "src": "874a3108f7"
  },
  "reading/r7-4": {
   "exceptions": [],
@@ -13806,12 +13806,10 @@
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
-   "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "f879e0393c"
+  "src": "0b9f4673a2"
  },
  "reading/r8-2": {
   "exceptions": [],
@@ -13851,7 +13849,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "412d243641"
+  "src": "2ceea113e7"
  },
  "reading/r8-4": {
   "exceptions": [],
@@ -14053,7 +14051,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "af7739d352"
+  "src": "45fdf62334"
  },
  "reading/t0011": {
   "exceptions": [],
@@ -14341,7 +14339,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "b73b4aa4f5"
+  "src": "1c1522d715"
  },
  "reading/t0027": {
   "exceptions": [],
@@ -14359,7 +14357,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "4234ef6383"
+  "src": "ebd4c04a13"
  },
  "reading/t0028": {
   "exceptions": [],
@@ -14413,7 +14411,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "49070e9032"
+  "src": "e3b62414f9"
  },
  "reading/t0031": {
   "exceptions": [],
@@ -14449,7 +14447,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "13d123537d"
+  "src": "72c794f3ec"
  },
  "reading/t0033": {
   "exceptions": [],
@@ -14485,7 +14483,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "c26d59063e"
+  "src": "1c514b495d"
  },
  "reading/t0035": {
   "exceptions": [],
@@ -14719,7 +14717,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "532a22d78c"
+  "src": "c3c83d86ed"
  },
  "reading/t0048": {
   "exceptions": [],
@@ -14809,7 +14807,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "19fcacaaa2"
+  "src": "d15e854d26"
  },
  "share0": {
   "exceptions": [],

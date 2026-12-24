@@ -24,7 +24,9 @@
   var tell = function (t) { return '<div class="tstory">' + t + '</div>'; };
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   /* n between k² and (k+1)², never a square itself */
-  var nsq = function (lo, hi) { var k = R(lo, hi), n = R(k * k + 1, (k + 1) * (k + 1) - 1); return { n: n, k: k, near: n - k * k < (k + 1) * (k + 1) - n ? k : k + 1 }; };
+  /* LOOK-M8 (2026-12-23): never draw a number he was just shown worked (20, 30, 50), so practice and the check stay fresh */
+  var TAUGHT = { 20: 1, 30: 1, 50: 1 };
+  var nsq = function (lo, hi) { var k, n; do { k = R(lo, hi); n = R(k * k + 1, (k + 1) * (k + 1) - 1); } while (TAUGHT[n]); return { n: n, k: k, near: n - k * k < (k + 1) * (k + 1) - n ? k : k + 1 }; };
   var pr = function (a) { return a + ' and ' + (a + 1); };
   var bagK = {}, kb = function (n, id) { var b = bagK[id] = bagK[id] || []; if (!b.length) { for (var i = 0; i < n; i++) b.push(i); b.sort(function () { return Math.random() - .5; }); } return b.pop(); };
 
@@ -171,7 +173,7 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Left over, or still empty: which is less?', true]; PV.ask(sc, I.near(), 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: to a tenth', run: function (sc) {
     G4.worked(sc, 'Get closer: try a <em>tenth</em>.', [Bs('√20: between 4 and 5'), Bs('4.5 × 4.5 = 20.25'), Bs('4.4 × 4.4 = 19.36'), Bs('√20 ≈ 4.5')],
-      ['16 < 20 < 25.', '4.5 makes 20.25. Just 0.25 over.', '4.4 makes 19.36. 0.64 under: further.', 'So √20 is about 4.5.'], 'Times the tenth by itself to check.');
+      ['16 < 20 < 25.', '4.5 makes 20.25. Just 0.25 over.', '4.4 makes 19.36. 0.64 under: further.', 'So √20 is about 4.5.'], 'Multiply the tenth by itself to check.');
   } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Over or under? Move a tenth.', true]; PV.ask(sc, I.tenth(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });

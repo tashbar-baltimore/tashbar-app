@@ -51,7 +51,7 @@ RDU({
     lines: ['<b>A great tzaddik whose family had a little store.</b>', 'Who was he?', 'Today: read a biography card.'] },
   hookb: P('Where was he born?', CH[0], ['in Zhetel', 'in Radin', 'in a big city'], 0, 'He was born <b>in a town called Zhetel</b>.', { pay: 'Zhetel!' }),
   warm: [
-    P('What happens first?', 'Last, Eli ate the cake. First, he made a bracha. Then he took a bite.', ['He made a bracha.', 'He ate the cake.', 'He took one small bite.'], 0, 'The step word <b>First</b>: he made a bracha.'),
+    P('What happens first?', 'Last, Eli ate the cake. First, he made a bracha. Then he took a taste.', ['He made a bracha.', 'He ate the cake.', 'He took one small taste.'], 0, 'The step word <b>First</b>: he made a bracha.'),
     P('What is the message?', 'Dov tried and tried. At last he could swim.', ['Do not give up.', 'Swimming is wet.', 'Dov likes the pool in summer.'], 0, 'He kept trying: <b>do not give up</b>.')
   ],
   teach: [

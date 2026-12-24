@@ -63,6 +63,8 @@
   D.deal = function (range, last) {
     var n, lo, hi, near = [], tries = 0;
     if (range <= 10) { lo = 1; hi = 10; } else if (range <= 20) { lo = 11; hi = 20; } else if (range <= 99) { lo = 12; hi = 99; } else { lo = 102; hi = 999; }
+    var want = ri(0, 2), redeal = 0;   /* its rank among the three signs is chosen first; a load that cannot give that rank (20 is always the biggest) is dealt again */
+    for (;;) { tries = 0;
     do { n = ri(lo, hi); tries++; } while ((n === last || (range > 20 && range <= 99 && n % 10 === 0)) && tries < 40);   /* never the same load twice; 2-digit loads have ones (so 34/43 is a real choice) */
     var inR = function (x) { return x >= (range <= 10 ? 1 : range <= 20 ? 1 : 10) && x <= (range <= 10 ? 10 : range <= 20 ? 20 : range <= 99 ? 99 : 999) && x !== n; };
     if (range <= 10) { near = shuffle([n - 1, n + 1]).concat(shuffle([n - 2, n + 2])); }
@@ -72,8 +74,9 @@
     /* the right number is not always the middle one in size (a guess at the middle number must not pass): pick its rank first, then a pair of near misses that gives it */
     if (range <= 10) near = near.concat([n - 3, n + 3]);
     var pool = []; near.forEach(function (x) { if (inR(x) && pool.indexOf(x) < 0) pool.push(x); });
-    var want = ri(0, 2), pairs = [];
+    var pairs = [];
     for (var i = 0; i < pool.length; i++) for (var j = i + 1; j < pool.length; j++) { var p3 = [n, pool[i], pool[j]], rank = p3.filter(function (x) { return x < n; }).length; pairs.push({ p: p3, rank: rank, pri: i + j }); }
+    if (++redeal > 30 || pairs.some(function (pp) { return pp.rank === want; })) break; }
     pairs = shuffle(pairs).sort(function (a, b) { return (a.rank === want ? 0 : 100) + a.pri - ((b.rank === want ? 0 : 100) + b.pri); });
     var picks = pairs.length ? pairs[0].p : [n];
     while (picks.length < 3) { var x = ri(lo, hi); if (picks.indexOf(x) < 0) picks.push(x); }
@@ -108,7 +111,8 @@
     var last = '', lastLane = -1;
     while (x < L - 8) {
       var kind = Math.random() < (wander ? 0.6 : 0.42) ? 'goat' : 'rock'; if (kind === last && Math.random() < 0.5) kind = kind === 'goat' ? 'rock' : 'goat'; last = kind;
-      var lane; do { lane = (Math.random() * 3) | 0; } while (lane === lastLane && Math.random() < 0.7); lastLane = lane;
+      var lane; if (!calm && (n === 0 || (lastLane !== 1 && Math.random() < 0.5))) lane = 1;   /* the middle lane he starts in: a boy who never steers meets about half of them (review: more at stake) */
+      else do { lane = (Math.random() * 3) | 0; } while (lane === lastLane && Math.random() < 0.7); lastLane = lane;
       if (!calm || n % 2 === 0) {
         if (kind === 'goat') T.push({ kind: 'goat', x: x, lane: lane, ly: lane, w: 1.4, tall: true, dir: wander && n % 2 ? (lane === 2 ? -1 : 1) : 0, walk: 0.45 });
         else T.push({ kind: 'rock', x: x + (hill ? 6 : 0), lane: lane, ly: lane, w: 1.0, roll: hill ? 2.5 + Math.min(3, k * 0.4) : 0, r: (Math.random() * 3) | 0 });
@@ -209,7 +213,8 @@
     function texFill(name, g) { if (!pat[name] && IMG[name].complete && IMG[name].naturalWidth) pat[name] = cx.createPattern(IMG[name], 'repeat'); return pat[name]; }
     function bgDraw(g, scroll) {
       var bg = IMG.bg; if (!bg.complete || !bg.naturalWidth) { cx.fillStyle = '#d8c39a'; cx.fillRect(0, 0, g.w, g.h); }
-      else { var k = Math.max(g.w / bg.naturalWidth, (g.h * LY[0]) / (bg.naturalHeight * 0.78)), w = bg.naturalWidth * k, h = bg.naturalHeight * k, y = g.h * LY[0] - h * 0.86;
+      else { var k = Math.max(g.w * (g.portrait ? 1 : 1.55) / bg.naturalWidth, (g.h * LY[0]) / (bg.naturalHeight * 0.78)),   /* wide screens: a haul scrolls about half a screen, so the painting is 1.55 screens wide and its mirror join stays off the screen (review: mirror seam) */
+           w = bg.naturalWidth * k, h = bg.naturalHeight * k, y = g.h * LY[0] - h * 0.86;
         var off = ((scroll % (2 * w)) + 2 * w) % (2 * w), i0 = Math.floor(-off / w) - 1;
         for (var i = i0; i * w - off < g.w; i++) { var x = i * w - off;   /* every other copy mirrored: the quarry runs on without a seam */
           if (((i % 2) + 2) % 2) { cx.save(); cx.translate(x + w, y); cx.scale(-1, 1); cx.drawImage(bg, 0, 0, w, h); cx.restore(); } else cx.drawImage(bg, x, y, w, h); }
@@ -239,7 +244,7 @@
     }
 
     function bump(th, g, sx, sy) { if (th.hit) return; th.hit = true; stats.bumps++; D.stats.bumps++; note('bump-' + th.kind);
-      slow = 0.9; shake = calm ? 0 : 0.35; snd('sfx-bump-1', 0.4);
+      slow = calm ? 0.9 : 1.4; shake = calm ? 0 : 0.35; snd('sfx-bump-1', 0.4);
       var L2 = th.kind === 'goat' ? ['Baa! Sorry, goat!', 'Oof! A stubborn goat!', 'The goat says: not my road!'] : ['Bonk! A bumpy stone!', 'Clunk! The wagon wobbles!'];
       say(L2[(Math.random() * L2.length) | 0], sx, sy - g.hS * 1.15);
       if (th.kind === 'goat') { th.off = 1; snd('sfx-animal-goats', 0.35); } else { th.off = 1; th.vy = -6; } }
@@ -335,7 +340,9 @@
       if (got === fork.n) { fork.right = true; phase = 'done'; D.stats.forkRight++; if (fork.tries === 1) D.stats.forkFirst++; note('fork-right'); snd('sfx-bell-1', 0.45); snd('sfx-pop-2', 0.4);
         var g = geo(); spark(g.px + g.ppm * 1.2, laneY(g, l) - g.hS, 22); var site = (o.sites && o.sites[l]) || 'the site';
         say(fork.tries === 1 ? 'Delivered! Just right!' : 'Delivered!', g.px + g.ppm, laneY(g, l) - g.hS * 1.35, true);
-        tell('<b>' + fork.n + ' for ' + site + '!</b>' + (fork.tries === 1 ? ' Next haul, the mule trots!' : ''), 0); speak(fork.n + '. Delivered to ' + site + '!');
+        var bm = stats.bumps === 0 ? ' No bumps: a smooth haul! &#11088;' : ' ' + stats.bumps + (stats.bumps === 1 ? ' bump. Steer round it next time!' : ' bumps. Steer round them next time!');
+        if (stats.bumps === 0) { D.stats.smooth = (D.stats.smooth || 0) + 1; note('smooth'); }
+        tell('<b>' + fork.n + ' for ' + site + '!</b>' + (fork.tries === 1 ? ' Next haul, the mule trots!' : '') + bm, 0); speak(fork.n + '. Delivered to ' + site + '!' + (stats.bumps === 0 ? ' No bumps! A smooth haul!' : ' Steer round the goats next time!'));
         card.querySelector('.yh-num') && (card.querySelector('.yh-num').textContent = fork.n, card.querySelector('.yh-num').hidden = false);
         setTimeout(arrive, 1500 / SPEED); return; }
       D.stats.forkWrong++; note('fork-wrong'); fork.gone.push(l); snd('sfx-wrong-1', 0.35); shake = calm ? 0 : 0.25;

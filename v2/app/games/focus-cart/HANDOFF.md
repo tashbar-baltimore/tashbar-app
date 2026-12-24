@@ -1,3 +1,29 @@
+# HANDOFF: The Downhill Run, YEAR-LONG LEVELS, seat G-CART (session_01RanvkmNQFv2F4bBDimMPvS), 2026-12-24
+
+Took over 03:15 UTC (no focus-cart commit since 12-23 02:43; two-hour rule). Ask (Meir 12-23 6:40-6:41 PM, GAMES-2-REBUILD.md last
+section): every level gets ONE real change that uses the skill, academic and adventure both; not a reskin, not only new questions.
+
+## The level map (half.js -> level -> loop -> the change -> transfer -> next)
+| half.js lesson | skill | level | the change he meets (forms.js LEVELS, levelAsk) | wrong gates are | starts on |
+|---|---|---|---|---|---|
+| g3-math/times1 | MATH.OPS.L04.04 | T1 times 0, 1, 2, 5, 10 (new learner) | **skip**: "Count by 5: 5, 10, 15, ... What comes next?" | one or two steps short or too far | Pine Pass (course 1) |
+| g3-math/times2 | MATH.OPS.L04.05 | T2 times 3, 4, 6 (growing) | **dbl**: "3 × 7 = 21. 6 × 7 = ?" (double the fact he knows; 3 = 2 groups and one more) | forgot to double, one group too many or short | Eagle Ridge (2) |
+| g3-math/times3 | MATH.OPS.L04.06 | T3 times 7, 8, 9 (growing) | **near**: "10 × 8 = 80. 9 × 8 = ?", "4 × 8 = 32. 8 × 8 = ?", "5 × 8 = 40. 7 × 8 = ?" (the lesson's way) | took away 1 not one 8, added 4 not doubled, one group off | Canyon Drop (3) |
+| g3-math/times4 | MATH.OPS.L04.01 | T4 every fact (fluent, older) | **more**: "6 × 7 = 42. 7 × 7 = ?" (one more group) | added 1, added the other number, no group or two groups added | Summit Sprint (5) |
+
+- Loop unchanged (steer, speed, jump; fly through the answer's portal; right = boost, wrong = skid and the way). The level gate comes
+  from the first race (weight 3 of 10 at warm-up, 4 after) beside fact, story, miss and make; each wrong gate's line names the slip.
+- Transfer: the plain fact comes back 3 gates later (as before), so the way he used turns into the fact he knows.
+- Next: 9 right opens the next course (as before); the start card names the level's mission in one line.
+- Tests: `node v2/tests/focus-run.js` now also asks every level's own gate over every fact: one right gate, the judge agrees, no lane
+  or size tell (20-47%), and the level gate is in the first race: 3 ok.
+
+## Waiting on
+- A person plays the 3 representative levels (T1, T2/T3, T4) before it counts (Meir); a fresh review by another seat; HOS LOOK.
+- Not done here: section 2 adventure for each level (a new obstacle or rival move per level). The courses already change per level.
+
+---
+
 # HANDOFF: The Downhill Run, GAME LOOP FIRST, seat G-CART (session_015qUdtmpGrUMuMvnC96qe7r), 2026-12-23
 
 Took over 02:00 UTC (quiet since 12-22 17:09, two-hour rule); lock `claude/claim-g-cart-2`, work branch `claude/vigilant-newton-uzx0a5` (merged into v2-all).

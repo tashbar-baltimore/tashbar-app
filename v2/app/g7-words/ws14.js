@@ -41,7 +41,7 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
 teach: [
  { label: 'mono', title: 'Watch me spell <em>monorail</em>.', parts: ['mono', 'rail'], notes: ['Root: <b>mono</b>, one.', 'Then <b>rail</b>.'], end: 'mono + rail: a train on one rail.' },
  { label: 'poly, multi', title: 'Now <em>polygon</em>.', parts: ['poly', 'gon'], notes: ['Root: <b>poly</b>, many.', 'Then <b>gon</b>, angles.', '<b>Multi</b> means many too: multiply.'], end: 'poly + gon: many angles.' },
- { label: 'kilo, milli', title: 'Now <em>kilometer</em>.', parts: ['kilo', 'meter'], notes: ['Root: <b>kilo</b>, a thousand.', 'Then <b>meter</b>.', '<b>Milli</b> means a thousandth: millimeter.'], end: 'kilo + meter: a thousand meters.' }
+ { label: 'kilo, milli', title: 'Now <em>kilometer</em>.', we: { w: 'kilogram', hint: 'kilo: a thousand.' }, parts: ['kilo', 'meter'], notes: ['Root: <b>kilo</b>, a thousand.', 'Then <b>meter</b>.', '<b>Milli</b> means a thousandth: millimeter.'], end: 'kilo + meter: a thousand meters.' }
 ],
 who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">The ant was one ___ long.</p>',
  opts: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'milimeter' }, { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'millimeter' } ], right: 1, c: 'millemeter',

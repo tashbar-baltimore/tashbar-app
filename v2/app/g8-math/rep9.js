@@ -191,7 +191,7 @@
   S.push({ id: 'we5', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Times 10 until the repeats line up. Take away. Then simplify.', true]; PV.ask(sc, I.mixed(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
-  G4.done(S, { say: 'One digit repeats: over 9. Two digits repeat: <em>over 99</em>.', pic: PIC.done, alt: PIC.doneAlt, title: 'Your boards', home: 'Divide 1 by 7 by hand. When does it repeat?' }, bx);
+  G4.done(S, { say: 'One digit repeats: over 9. Two digits repeat: <em>over 99</em>.', pic: PIC.done, alt: PIC.doneAlt, title: 'The boards are cut', home: 'Divide 1 by 7 by hand. When does it repeat?' }, bx);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
     /* every piece he gets right goes on the lumber pile */
     grows: { pieces: [BOARD], size: 12, n: 24, at: (function () { var a = []; for (var i = 0; i < 24; i++) a.push([62 + (i % 3) * 12.5, 95 - Math.floor(i / 3) * 3.2]); return a; })() } },

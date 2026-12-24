@@ -38,7 +38,7 @@ hook: { label: 'The parade', title: 'Two teams, two sounds.', pic: '/pics/ws4-sc
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">I ___ learning with my chavrusa.</p>', opts: ['enjoi', 'enjoy'], right: 1, n: 'enjoy',
  why: 'At the end of a word, /oi/ is <b>oy</b>: <b>enjoy</b>.', pay: 'It is oy at the end!' },
 teach: [
- { label: 'oi, oy', title: 'Watch me spell <em>destroy</em>.', parts: ['d', 'e', 's', 't', 'r', 'oy'], notes: ['/d/. Write <b>d</b>.', 'A quick e. Write <b>e</b>.', '/s/. Write <b>s</b>.', '/t/. Write <b>t</b>.', '/r/. Write <b>r</b>.', '/oi/ at the end. Write <b>oy</b>.'], end: 'At the end: oy. Destroy.' },
+ { label: 'oi, oy', title: 'Watch me spell <em>destroy</em>.', we: { w: 'enjoy', hint: 'oy at the end, like destroy.' }, parts: ['d', 'e', 's', 't', 'r', 'oy'], notes: ['/d/. Write <b>d</b>.', 'A quick e. Write <b>e</b>.', '/s/. Write <b>s</b>.', '/t/. Write <b>t</b>.', '/r/. Write <b>r</b>.', '/oi/ at the end. Write <b>oy</b>.'], end: 'At the end: oy. Destroy.' },
  { label: 'ou', title: 'Now <em>pound</em>.', parts: ['p', 'ou', 'n', 'd'], notes: ['/p/. Write <b>p</b>.', '/ou/ in the middle, before nd. Write <b>ou</b>.', '/n/. Write <b>n</b>.', '/d/. Write <b>d</b>.'], end: 'The ou is often in the middle: pound.' },
  { label: 'ow', title: 'Now <em>frown</em>.', parts: ['f', 'r', 'ow', 'n'], notes: ['/f/. Write <b>f</b>.', '/r/. Write <b>r</b>.', '/ou/ before just n. Here it is <b>ow</b>. Like town and growl.', '/n/. Write <b>n</b>.'], end: 'Before just n or l, often ow: frown.' }
 ],

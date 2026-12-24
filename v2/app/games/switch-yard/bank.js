@@ -1162,7 +1162,7 @@ var SW_NEW = {
     ["_ opened the oven.", "I", "I did it: I opened.", "Me"],
     ["The flat cake made _ sad.", "me", "After made: me.", "I"],
     ["Abba looked at _.", "me", "After looked at: me.", "I"],
-    ["Zeidy and _ ate a bite.", "I", "Cover Zeidy and: I ate.", "me"],
+    ["Zeidy and _ ate a snack.", "I", "Cover Zeidy and: I ate.", "me"],
     ["Abba called _.", "me", "After called: me.", "I"],
     ["_ was sad.", "I", "I am the one: I was sad.", "Me"],
     ["Eli helped Abba and _.", "me", "Cover Abba and: helped me.", "I"],

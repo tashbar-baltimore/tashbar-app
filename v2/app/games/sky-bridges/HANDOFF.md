@@ -280,3 +280,11 @@ MONDAY "GAME LOOP FIRST" (Meir 11:58 ET: "a real normal racing game, not a quiz 
 - Test: a boy who jumps plays a whole A2 road: 18 crossings run, 38 of 45 crystals caught, 4 stones jumped, 3 bumps; every other play is a boy who never jumps (still reaches every fact). sky-bridges.js 0 fails; game-mistakes clean. Looked at 1366 and 390 (SwiftShader, simulated, not a Chromebook).
 - Fresh review `docs/v2-gallery/reviews/sky-dash-rev1.json`: none below 3 (suspense 3, feel 3), no must-fix; its nice-to-haves fixed.
 - **Next:** raise suspense and feel to 4 (a shortcut a zoom run opens); a person plays it with real keys and a finger; Chromebook FPS. Ideas after: a shortcut route (a higher island path) a zoom run opens.
+
+## G-SKY 3: FEEL AND SUSPENSE (session_01GJ5WbC7PiR5LP4hi6bmBb2, took over 2026-12-23 15:45 UTC: seat quiet since 12-22 18:12, two-hour rule; work branch `claude/affectionate-cannon-lo80nc`)
+For the two 3s in `docs/v2-gallery/reviews/sky-dash-rev1.json`:
+- **Suspense, the hot wind (world.js `dash.heat` 0-3):** each stone he clears heats the wind: the next stone rolls faster (2.6 m/s + 0.35 per heat), stones come more often (every second crossing from heat 2), and at full heat (every other stone at heat 2) two stones roll at him together (one big jump clears both: "Double trouble! Jump!" / "Over both!", varied lines). A bump cools it by one. Calm: one slow stone, no pairs. Only between facts; no clock while he thinks; nothing lost. `dashStats()` now has `heat` and `pairs`; the test prints them.
+- **Feel, phone (390):** the gap is framed tighter (`gap.w * 0.85 + 2.2`, cross shot 8 m) and the deck sits lower in the open band (`BAND` 0.56), so the boy and crystals are bigger and no longer under the banner.
+- **Trick words never over the stone or crystals:** a computer shows them above his crystal arc and below the banner; a phone in the open sky under the bridge.
+- Checks (Claude, SwiftShader in emulated Chromium, not a Chromebook): `v2/tests/sky-bridges.js` FAILS 0 (A2 road: 12 stones jumped, 4 bumps, 46 of 48 crystals); game-mistakes clean; my jump bot at 1366 (A2, 14 facts: a double stone, 0 errors) and 390 (heat 3, a double stone, 0 errors); every screen looked at.
+- **Next:** a fresh review (not me) to re-score suspense and feel; a person with real keys and a finger; Chromebook FPS.

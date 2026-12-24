@@ -1,0 +1,142 @@
+{
+ "note": "Defects found by an independent replay (a person or a reviewer that did not build it). A person look of the lesson made BEFORE the finding's date does not count (look.js problems), so the lesson is not DONE on that version. Automated checks (rules, play) are not changed. Remove the row only when the fix is in AND a new independent look (dated after the finding) is recorded.",
+ "lessons": {
+  "reading/r7-2": {
+   "date": "2026-12-23T23:10Z",
+   "by": "LOOK-RDX5 independent look (session_01RanvkmNQFv2F4bBDimMPvS; built and fixed none of it; every 1366x768 screen, robot 1366 + 390 FAILS 0 at 1ad63c032): NOT PASSED, feel 2 (after FIX-R72)",
+   "defects": [
+    "at 1366x768 the sorts stack 4-6 cards in one column, so the bins and Check fall below the fold: Try it pages 1003-1213 px, the check's Ari sort 1597 px (the same gr-unit sort layout as r7-3, row FIX-R73)",
+    "the pinned notes on the picture are long paragraphs cut off at the bottom of the note"
+   ],
+   "fixed_before": "FIX-R72 14:07 fixed Dot's 4 points (those hold)",
+   "owner": "a fresh look by another session (not session_01RanvkmNQFv2F4bBDimMPvS)",
+   "fixed": "CORE58-FIX-R73 (session_01RanvkmNQFv2F4bBDimMPvS) at 6c0b8ad24: the page links the existing rd-compact.css; robot 1366 + 390 FAILS 0; measured on full-page shots: every Check button ends by 756 px at 1366 (fold). The cut-off pinned notes were not changed. Waits on a fresh look by a session that is not session_01RanvkmNQFv2F4bBDimMPvS."
+  },
+  "reading/r7-3": {
+   "date": "2026-12-23T22:35Z",
+   "by": "LOOK-R73 independent look (session_01RanvkmNQFv2F4bBDimMPvS; built and fixed nothing in r7-3; every screen at 1366x768 and 390x844, robot play FAILS 0 at 385185e2a): NOT PASSED, feel 2",
+   "defects": [
+    "at 1366x768 the sort bins and Check are below the fold on the play-script sorts (Together 'Said aloud, or what he does?', Try it 2 and 3, check): full page 1093-1388 px tall; he must scroll to answer",
+    "one picture on every screen, and its pinned note is another lesson's ('A small boy fell in the push.'); nothing in the scene grows as he answers",
+    "play lines with no end mark: 'Good morning, Zeidy', 'Waiting for you all day! Come sit by me', 'May I have a turn' (r7-3.js line 42 P2, and the sort at line 79)"
+   ],
+   "owner": "the stage owner for the sort layout (pv.js it.kind 'sort'), then a fresh look by another session (not session_01RanvkmNQFv2F4bBDimMPvS)",
+   "fixed": "CORE58-FIX-R73 (session_01RanvkmNQFv2F4bBDimMPvS) at 6c0b8ad24, in part: end marks on the play lines (P2, P3); the warm-up note leaves when the teaching starts (scene.clear); rd-compact.css linked (short sorts now fit). STILL OPEN: the 4 sorts on the whole 7-line play (Together 'Said aloud, or what he does?' and Try it 3-4, check 5) put Check at 776-860 px at 1366: the play must stay on screen (fresh review F2), so the room has to come from the sort itself (cards beside the piles, or the piles on the picture with the pinned notes hidden while it asks): a pv.js sort-layout change for its owner | CORE29-FIX-R73 at 402f4274c (session_01RanvkmNQFv2F4bBDimMPvS): the scene now grows with r7-3's own play: a play page on the picture adds one line of 'The New Shelf' (the NAME and what he does, in brackets) with each right answer outside the check, last three shown, hidden in the check; robot 1366 + 390 FAILS 0, S1 0, audit OK. STILL OPEN for the stage owner (pv.js sort layout): the 4 whole-play sorts put Check at 776-860 px at 1366."
+  },
+  "reading/r5-1": {
+   "date": "2026-12-23T23:10Z",
+   "by": "LOOK-RDX5 independent look (session_01RanvkmNQFv2F4bBDimMPvS; built and fixed none of it; every 1366x768 screen, robot 1366 + 390 FAILS 0 at 1ad63c032): NOT PASSED, feel 3",
+   "defects": [
+    "at 1366x768 the check's 'A new mashal. Match each part.' puts its bins and Check at 875-1125 px; the Try sorts put Check on the fold line (gr-unit sort layout, row FIX-R73)",
+    "the pinned notes on the mashal picture are cut off ('So the blind guard...')"
+   ],
+   "owner": "a fresh look by another session (not session_01RanvkmNQFv2F4bBDimMPvS)",
+   "fixed": "CORE58-FIX-R73 (session_01RanvkmNQFv2F4bBDimMPvS) at 6c0b8ad24: the page links the existing rd-compact.css; robot 1366 + 390 FAILS 0; measured on full-page shots: every Check button ends by 756 px at 1366 (fold). The cut-off pinned notes were not changed. Waits on a fresh look by a session that is not session_01RanvkmNQFv2F4bBDimMPvS."
+  },
+  "reading/t0026": {
+   "date": "2026-12-23T23:10Z",
+   "by": "LOOK-RDX5 independent look (session_01RanvkmNQFv2F4bBDimMPvS; built and fixed none of it; every 1366x768 screen, robot 1366 + 390 FAILS 0 at 1ad63c032): NOT PASSED, feel 2",
+   "defects": [
+    "most screens are a long passage plus 3-4 long choices: 33-38 of 42-46 screens at 1366 run past 768 px, so he scrolls to see the choices",
+    "no scene he acts on and nothing grows: the picture changes to a different stock photo or the generic golden-book picture on most screens (a worksheet with a picture beside it, COORD's 08:02 point 1)",
+    "t0026: three practice hints give the answer ('Find where he is.' for the answer 'Where he is'; hint-answer.js)"
+   ],
+   "note": "my own looks of 06:13 (LOOK-RD25, 23bf36575) scored this 4: too high, by the same misses COORD found in r4-1 r4-4 r4-5",
+   "owner": "RD-CORE (Review Room engine port, MONDAY 'Reading, the engine port') or a free builder under the 2-hour rule: compact the reading column (like rd-compact.css), one story scene that fills with his proof, then a fresh look"
+  },
+  "reading/t0030": {
+   "date": "2026-12-23T23:10Z",
+   "by": "LOOK-RDX5 independent look (session_01RanvkmNQFv2F4bBDimMPvS; built and fixed none of it; every 1366x768 screen, robot 1366 + 390 FAILS 0 at 1ad63c032): NOT PASSED, feel 2",
+   "defects": [
+    "most screens are a long passage plus 3-4 long choices: 33-38 of 42-46 screens at 1366 run past 768 px, so he scrolls to see the choices",
+    "no scene he acts on and nothing grows: the picture changes to a different stock photo or the generic golden-book picture on most screens (a worksheet with a picture beside it, COORD's 08:02 point 1)",
+    "the Review Room engine port keeps the old shape: long reading blocks, tap the line"
+   ],
+   "note": "my own looks of 06:13 (LOOK-RD25, 23bf36575) scored this 4: too high, by the same misses COORD found in r4-1 r4-4 r4-5",
+   "owner": "RD-CORE (Review Room engine port, MONDAY 'Reading, the engine port') or a free builder under the 2-hour rule: compact the reading column (like rd-compact.css), one story scene that fills with his proof, then a fresh look"
+  },
+  "reading/t0047": {
+   "date": "2026-12-23T23:10Z",
+   "by": "LOOK-RDX5 independent look (session_01RanvkmNQFv2F4bBDimMPvS; built and fixed none of it; every 1366x768 screen, robot 1366 + 390 FAILS 0 at 1ad63c032): NOT PASSED, feel 2",
+   "defects": [
+    "most screens are a long passage plus 3-4 long choices: 33-38 of 42-46 screens at 1366 run past 768 px, so he scrolls to see the choices",
+    "no scene he acts on and nothing grows: the picture changes to a different stock photo or the generic golden-book picture on most screens (a worksheet with a picture beside it, COORD's 08:02 point 1)",
+    "the Review Room engine port keeps the old shape: long reading blocks, tap the line"
+   ],
+   "note": "my own looks of 06:13 (LOOK-RD25, 23bf36575) scored this 4: too high, by the same misses COORD found in r4-1 r4-4 r4-5",
+   "owner": "RD-CORE (Review Room engine port, MONDAY 'Reading, the engine port') or a free builder under the 2-hour rule: compact the reading column (like rd-compact.css), one story scene that fills with his proof, then a fresh look"
+  },
+  "g5-words/ws4": {
+   "date": "2026-12-23T23:15Z",
+   "by": "LOOK-WS4B independent look (session_01RanvkmNQFv2F4bBDimMPvS; fixed nothing in ws4; every screen 1366 + key 390 screens, robot FAILS 0 at 1ad63c032): NOT RECORDED, feel 3",
+   "defects": [
+    "the answer-spot fix holds (his letters readable on the sign at 390), but the scene barely grows: only the upper-right sign ever shows his word and it clears on the next card; the other three signs stay blank all lesson, so the growth is only the beads in the top bar"
+   ],
+   "note": "ws-unit engine scene; session_01DTZeS6 scored the other 5 pinned cards feel 4 at 22:00 on the same engine: COORD to decide which reading of the bar holds; I did not change their records",
+   "owner": "Word Study engine owner (g2-words/ws-unit.js) or a free builder: let each spelled word stay on a sign (fill the four signs), then a fresh look",
+   "fixed": "2026-12-24 ~02:15 UTC by CORE29-FIX-WS4 (session_01RanvkmNQFv2F4bBDimMPvS, the finder: may fix, may not look) at 2ecb7d657: ws4.js only (no engine change), scene.draw keeps each word he spells right outside the check on its sound's trail sign (/ar/, /air/, /or/), last three per sign, so all three blank signs fill as he goes; robot 1366 + 390 FAILS 0, S1 0, audit OK; waits on a fresh look (CORE29-LOOK-AFTER)"
+  },
+  "g8-math/solve9": {
+   "date": "2026-12-23T23:45Z",
+   "by": "CORE58-LOOK-M independent look (session_01RanvkmNQFv2F4bBDimMPvS; built and fixed none of it; every 1366 screen, robot 1366 + 390 FAILS 0 at 889f5865c): NOT RECORDED, words 3",
+   "defects": [
+    "the challah story still says '1 more challos' when e = 1 (solve9.js line 58: e = R(1, 9), line 59 always writes 'challos'); LOOK-M8C found it at 15:18 and it is not fixed: write 'challah' when the number is 1 (and the same for Eli's f)"
+   ],
+   "note": "everything else holds: the box-and-rolls counter is a real model he works (take a box from both, take a roll from both, more rows, fewer rows, each box alone)",
+   "owner": "a free builder (two-line fix), then a fresh look by another session"
+  },
+  "g8-math/est9": {
+   "date": "2026-12-23T23:45Z",
+   "by": "CORE58-LOOK-M independent look (session_01RanvkmNQFv2F4bBDimMPvS; built and fixed none of it; every 1366 screen, robot 1366 + 390 FAILS 0 at 889f5865c): NOT RECORDED, feel 3",
+   "defects": [
+    "the scene is still a bare grey floor: the act is good (he lays the biggest square floor from his tiles, then the next square up, and puts the root on a tenth line) but the picture he acts on is a plain grey square, not real art (COORD's 'bare floor', still open)"
+   ],
+   "owner": "art order for the hall floor (CORE58-LOOK-M row), then a fresh look"
+  },
+  "g8-math/sys9": {
+   "date": "2026-12-23T23:45Z",
+   "by": "CORE58-LOOK-M independent look (session_01RanvkmNQFv2F4bBDimMPvS; built and fixed none of it; every 1366 screen, robot 1366 + 390 FAILS 0 at 889f5865c): NOT RECORDED, feel 3",
+   "defects": [
+    "a stock bike photo with a grid laid over it on most screens (rev-m8-1 'plot grids over photos'); his act is right (put the bike where the lines cross; set equal, swap in, add the lines) but the picture does not belong to the act; art M8-SYS9 still on order"
+   ],
+   "owner": "art M8-SYS9, then a fresh look"
+  },
+  "g5-math/ord6": {
+   "date": "2026-12-23T23:45Z",
+   "by": "CORE58-LOOK-M independent look (session_01RanvkmNQFv2F4bBDimMPvS; built and fixed none of it; every 1366 screen, robot 1366 + 390 FAILS 0 at 889f5865c): NOT RECORDED, feel 3, teach 3",
+   "defects": [
+    "85 screens: after the try it runs a big moment (five Sukkos shopping lists), 'What went wrong here?' and a mixed review of long multiplication and division (308 x 27, 1,428 / 34, 7,000,000 / 10^6): TEACH-PRACTICE-DEEPEN 1b says no big moment, mixed review or busy screens when a game follows (ord6 has a game half)",
+    "23 of 85 screens at 1366 run past 768 px"
+   ],
+   "note": "the core is good: on a real market photo he taps the sign to do first, then writes what that part makes, on the bill of lulav, esrog and hadassim",
+   "owner": "G5 math builder (G5-ORD6) or a free builder: cut to today, warm-up, watch me + together for each way, the short try, the check (model frev.js), then a fresh look"
+  },
+  "g6-words/ws9": {
+   "date": "2026-12-24T02:10Z",
+   "by": "CORE58-LOOK-W fresh look (session_01DTZeS6fHAK3NWaT6FKnWgp, built and fixed none), emulated Chromium at 1366 and 390",
+   "defects": [
+    "at 390 the answer boxes on the picture (scene.at x 66, y 84, w 16) are too narrow: 'supervisor' shows as about 10px boxes and he cannot read his own spelling (1366 is fine). Same fault as g5-words/ws4 (fixed by widening its spot). Shared fix proposed in MONDAY row FIX-ONSC-PHONE; a lesson-level fix is to widen scene.at to about 48-60% where the picture allows"
+   ],
+   "owner": "open: MONDAY row FIX-ONSC-PHONE (shared) or any builder per lesson; then a fresh look by a session that did not fix it"
+  },
+  "g6-words/ws15": {
+   "date": "2026-12-24T02:10Z",
+   "by": "CORE58-LOOK-W fresh look (session_01DTZeS6fHAK3NWaT6FKnWgp, built and fixed none), emulated Chromium at 1366 and 390",
+   "defects": [
+    "at 390 the answer boxes on the picture (scene.at x 48, y 85, w 36) are too narrow: 'noticeable' shows as about 10px boxes and he cannot read his own spelling (1366 is fine). Same fault as g5-words/ws4 (fixed by widening its spot). Shared fix proposed in MONDAY row FIX-ONSC-PHONE; a lesson-level fix is to widen scene.at to about 48-60% where the picture allows"
+   ],
+   "owner": "open: MONDAY row FIX-ONSC-PHONE (shared) or any builder per lesson; then a fresh look by a session that did not fix it"
+  },
+  "grammar/g2-30": {
+   "date": "2026-12-24T02:40Z",
+   "by": "CORE29-LOOK-G independent look (COORD session_01JPKZXHCAZ6Jw2Y2MzeX8iG; no COORD commit on g2-30; every answered screen at 1366 and 390 with misses, robot real taps, Done both sizes, no errors): NOT PASSED, feel 3",
+   "defects": [
+    "the skill is words that tell WHERE, but he never places anything: every act is a word pick, sort or build beside one fixed picture; let him put Hop/the tooth in, on, under, by, behind on the scene and say the sentence",
+    "the practice blanks carry the meaning in brackets ('Eli looks __ the cup. (He looks inside it.)'), so a pick is matching 'inside' to 'in', not using the word",
+    "the pinned notes pile up over the right half of the picture (at 390 they cover about 40% of it)",
+    "at 390 the Build it screen puts Check below the fold"
+   ],
+   "status": ""
+  }
+ }
+}

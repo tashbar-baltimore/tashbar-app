@@ -608,7 +608,7 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
      "choices": [
       "Cause and effect: the cactus has no leaves, so its stem makes food",
       "Compare: spines and leaves",
-      "Problem and solution: animals bite the cactus, and spines protect it"
+      "Problem and solution: animals eat the cactus, and spines protect it"
      ],
      "answer": "Compare: spines and leaves",
      "proof": [

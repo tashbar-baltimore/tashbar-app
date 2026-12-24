@@ -188,7 +188,7 @@
     demo(sc, 'Compare the rows: a <em>link</em>?', [
       { b: { v: TV, on: { '00': 'blue', '0t': 'gold' } }, line: 'Grade 7: 60% chose the zoo.' },
       { b: { v: TV, on: { '10': 'blue', '1t': 'gold' } }, line: 'Grade 8: only 30%.' },
-      { b: { v: TV }, line: 'Very different: grade and choice go together. That is a link.' },
+      { b: { v: TV }, line: 'Very different: grade and choice go together. That is a link. Its math name is an association.' }   /* LOOK-M8: the 8.SP.4 word */,
       { b: { v: TV }, line: 'If the percents were about the same, no link.' }]);
   } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the zoo percent in each row.', true]; PV.ask(sc, I.assoc(), 'learn', PV.go); } });

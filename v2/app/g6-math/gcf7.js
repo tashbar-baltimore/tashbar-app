@@ -157,6 +157,10 @@
     G4.worked(sc, 'The <em>GCF</em>: the biggest shared factor.', steps(['12: 1, 2, 3, 4, 6, 12', '18: 1, 2, 3, 6, 9, 18', 'Both: 1, 2, 3, 6', 'GCF = 6']),
       ['List the factors of 12.', 'List the factors of 18.', 'Find the ones in both.', 'The biggest is 6.'], 'Equal groups, nothing left: the GCF.');
   } });
+  S.push({ id: 'teach5', sec: 'learn', label: 'Learn: the GCF from primes', run: function (sc) {
+    G4.worked(sc, 'Big numbers? The GCF from the <em>primes</em>.', steps(['12 = 2 × 2 × 3<br>18 = 2 × 3 × 3', '12 = <b style="color:#1f7a3a">2</b> × 2 × <b style="color:#1f7a3a">3</b><br>18 = <b style="color:#1f7a3a">2</b> × <b style="color:#1f7a3a">3</b> × 3', 'GCF = 2 × 3 = 6']),
+      ['Use the factor trees: 12 and 18 as primes.', 'Find the primes both have: a 2 and a 3.', 'Multiply them: 2 × 3 = 6. The same GCF!'], 'Multiply the primes both have: the GCF.');
+  } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Learn: the LCM', run: function (sc) {
     G4.worked(sc, 'The <em>LCM</em>: the first shared multiple.', steps(['6: 6, 12, 18, 24', '8: 8, 16, 24', 'LCM = 24']),
       ['Count by 6s.', 'Count by 8s.', '24 is the first in both.'], 'Packs that come out even: the LCM.');
@@ -180,7 +184,7 @@
     function () { return { kind: 'pad', n: 5, max: 2, say: 'Split the 10.', show: tree(2) + B('10 = 2 × <span style="color:#e0452b">?</span>'), short: '10 = 2 × ?', why: '2 × <b>5</b> = 10. Every end is prime now.' }; },
     function () { return { kind: 'pick', say: 'Which is 60 as primes only?', show: tree(3), opts: ['2 × 2 × 3 × 5', '6 × 10', '2 × 3 × 5'], right: 0, n: '2 × 2 × 3 × 5', short: '60 as primes',
       why: 'Read every end of the tree: <b>2 × 2 × 3 × 5</b>. (2 × 3 × 5 is only 30.)' }; },
-    function () { return { kind: 'pad', n: 12, max: 2, say: '60 donuts, 48 latkes. Most equal bags?', show: '<div class="tstory">60 = 2 × 2 × 3 × 5<br>48 = 2 × 2 × 2 × 2 × 3</div>', short: 'GCF 60, 48',
+    function () { return { kind: 'pad', n: 12, max: 2, say: '60 donuts, 48 latkes. Most equal bags? Multiply the primes both have.', show: '<div class="tstory">60 = 2 × 2 × 3 × 5<br>48 = 2 × 2 × 2 × 2 × 3</div>', short: 'GCF 60, 48',
       why: 'Both have 2 × 2 × 3 = <b>12</b>. 12 bags: 5 donuts and 4 latkes in each.' }; }
   ], bi = 0;
   S.push({ id: 'big', sec: 'build', label: 'The factor tree', run: function bigRun(sc) {

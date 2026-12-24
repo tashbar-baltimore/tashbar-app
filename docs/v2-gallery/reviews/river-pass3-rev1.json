@@ -1,0 +1,47 @@
+{
+ "reviewer": "session_01JPKZXDSYPw7HZBdZUg2t7c (did not build the River game; built lessons efr5/mix5/afr5 that hand off to it)",
+ "reviewed": "9de81ffc2 (G-WATER pass 3 step 1, balanced 'spot' slips), cherry-picked onto claude/v2-all",
+ "played": "real time, scripted child input: W3 1366 keyboard (twice), W7 1366 keyboard, W4 390 touch; right, wrong (2 per run incl. the same slip twice), 10 s idle, Pause, How to do it, Back to the lesson",
+ "math_checked": [
+  "W3 'end' slip 1 - 0.t: counted from the 1 end (t=5 is dropped as a duplicate of the answer)",
+  "W3 hundredths 'end' slip lo+100-x*10: counted back from the next tenth, right",
+  "W7 2/b \u00f7 w = 2/D with slips 1/D (forgot the top), 2w/b (times), 2/b (the start value), 3/D (count)"
+ ],
+ "right_place_on_spot_ropes_20_deals (right lowest/middle/highest %)": [
+  "W0 n=14 low/mid/high=36/36/29",
+  "W1 n=25 low/mid/high=32/36/32",
+  "W2 n=23 low/mid/high=9/35/57",
+  "W3 n=33 low/mid/high=30/33/36",
+  "W4 n=76 low/mid/high=26/39/34",
+  "W5 n=40 low/mid/high=18/33/50",
+  "W6 n=19 low/mid/high=26/32/42",
+  "W7 n=14 low/mid/high=43/29/29",
+  "W8 n=18 low/mid/high=39/33/28",
+  "W9 n=27 low/mid/high=11/44/44",
+  "W10 n=19 low/mid/high=16/58/26",
+  "W11 n=19 low/mid/high=37/32/32",
+  "W12 n=14 low/mid/high=14/57/29",
+  "W13 n=22 low/mid/high=32/32/36",
+  "W14 n=14 low/mid/high=43/57/0",
+  "W15 n=23 low/mid/high=39/35/26",
+  "W16 n=5 low/mid/high=60/40/0"
+ ],
+ "verdict": "step 1 PASSES: no level over 60%; 0 wrong keys in the new items",
+ "should_fix": [
+  "W10 58%, W12 57%, W14 57% right in the middle; W14 never highest; W2 9% lowest: more real slips on those levels would bring them nearer a third each",
+  "a phone 'Review: tenths' label over a money rope (W0 review)"
+ ],
+ "found_and_fixed_here": [
+  "keyboard: Tab left the miss bar and How to do it for the HUD mute and Pause buttons (fixed: focus stays in the open box, How to do it takes the focus)",
+  "no Pause (GAMES-2-REBUILD universal features): Pause button, P, leaving the tab; boat, barge, clock and steering stop (clock 22.05 -> 22.10 over 2.5 s: one frame); a cover hides the rope; Escape / Keep going goes on from the same rope; an open How to do it stays paused until Got it"
+ ],
+ "checks": {
+  "game-mistakes.js": "FAILS 0",
+  "river-monkey.js": "FAILS 0 (1366 + 390, CPU x4, 90 s each)",
+  "page errors in plays": 0
+ },
+ "owed": [
+  "a second session re-checks the focus + Pause fixes",
+  "a real Chromebook FPS reading"
+ ]
+}

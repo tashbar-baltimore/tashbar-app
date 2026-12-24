@@ -43,3 +43,15 @@ HoS ask (his words): "a real normal racing game, not a quiz with effects" ... "f
 - Next: the fresh review `docs/v2-gallery/reviews/yard-haul-rev1.json` and its fixes; a Chromebook FPS reading; a person look on the board link (`/games/yard/index.html?lv=K1`, before = same link with `&haul=0`).
 - **Fresh review 1** (`docs/v2-gallery/reviews/yard-haul-rev1.json`, a reviewer that did not build it): 0 wrong answers (13 forks counted by hand); scores 3,3,3,4,4,2,3,4,4. MUST (3-digit loads too small to count) fixed: slabs fan as bold strips, beams and blocks keep full size (956 at 390: beams about 10 px). SHOULDs done: no haul in The Quarry; a first-try delivery makes the mule trot next haul; streak pill cleared; brighter lanes; phone card full width. Left: more at stake for a boy who never steers, the quarry painting's mirror seam, loads to 20 a little often the biggest number.
 - `YARD_ONLY=play`: all pass now. The B1 30-order run had stalled with or without the haul: a second miss of the same kind opens the teaching card, and the test tapped only the first Got it (fixed in `v2/tests/yard.js`).
+
+## 2026-12-23 15:50 UTC: taken over by session_01T4M7XoQFsLuFqVXaYwoq4j (quiet since 12-22 19:46); work branch `claude/laughing-gates-hau9k0`
+The three SHOULDs that haul review 1 left open, all in `haul.js` only:
+- **Loads to 20 were the biggest sign too often** (measured 27/32/41% smallest/middle/biggest over 20000 deals: 19 and 20 cannot be the middle or the smallest). The rank is now chosen first and a load that cannot give it is dealt again: 33/34/33% (10: 33/33/33, 99: 33/33/34, 999: 34/33/33). Near misses unchanged.
+- **More at stake for a boy who never steers:** the first goat or stone of a haul is always in the middle lane he starts in, and about half the rest come there too; a bump now slows the mule for 1.4 s (was 0.9). At delivery the card and the voice say "No bumps: a smooth haul!" (a star) or "2 bumps. Steer round them next time!" (`YDHAUL.stats.smooth` counts smooth hauls). A no-input robot gets 1-2 bumps a haul now (was 1) and hears it.
+- **Quarry painting mirror seam:** at 1366 the painting was one screen wide while a haul scrolls about half a screen, so the mirrored join crossed the screen. On wide screens it is now 1.55 screens wide; the join stays off the screen for a whole haul (looked at the end of three hauls). Phones were already wide enough.
+### Checks
+- `v2/tests/yard-haul.js` FAILS 0 (8 ok); `YARD_ONLY=play v2/tests/yard.js` FAILS 0; own no-steer play 3 hauls at 1366 and 3 at 390, page errors 0; looked at the delivery screens at both sizes.
+### Next (exact)
+1. A fresh review (not me) of these three changes.
+2. Still waits on a person: Chromebook FPS, a person look on `/games/yard/index.html?lv=K1`.
+- **Fresh review 2** (`docs/v2-gallery/reviews/yard-haul-rev2.json`, not me): Pass, no MUST; 0 bad deals in 200k per range. SHOULDs done: the bump line from 1 bump; Calm keeps random lanes and the gentle 0.9 s slow. Open: the 1.9x upscaled painting on wide screens (a person's Chromebook FPS and look decide; a wider quarry painting is the fix).
