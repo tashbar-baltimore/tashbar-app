@@ -48,7 +48,15 @@ async function check() {
   await FR.say('Now the lemons.'); await K.bumpAll(cs.filter(c => !c.userData.red), i => FR.say(FR.Word(i + 1) + ',', { noRepeat: true }));
   await FR.say(FR.Word(R.r) + ' oranges, ' + FR.word(y) + ' lemons. Fix the hands.'); open();
 }
-const PLAN = [[7, 4], [8, 5], [6, 3], [9, 5], [10, 5], [8, 4]];
+let PLAN = [[7, 4], [8, 5], [6, 3], [9, 5], [10, 5], [8, 4]];
+/* a fresh deal each game (G-KNUM: the old game spilled these same six every time): wholes 6 to 10, each part 5 or less, no spill twice, a part never the same three times running */
+function deal() {
+  const all = []; for (let n = 6; n <= 10; n++) for (let r = Math.max(1, n - 5); r <= Math.min(5, n - 1); r++) all.push([n, r]);
+  for (let t = 0; t < 4000; t++) { const p = FR.shuffle(all).slice(0, 6), y = p.map(([n, r]) => n - r);
+    if (y.some((v, i) => i > 1 && v === y[i - 1] && v === y[i - 2]) || p.some(([n, r], i) => i > 1 && r === p[i - 1][1] && r === p[i - 2][1])) continue;
+    if (new Set(p.map(([n]) => n)).size < 3) continue; return p; }
+  return PLAN;
+}
 function play(F, i) {
   return new Promise(async res => {
     const [n, r] = PLAN[i]; R = { n, r, misses: 0, stage: 'shake' }; done = res; GAME.phase = 'busy'; F.lock(true);
@@ -59,6 +67,7 @@ function play(F, i) {
 }
 FR.game({
   id: 'u9-shake', title: 'Shake and Spill to Ten', rounds: 6,
+  reset() { PLAN = deal(); },
   hero: '<div class="hero6"><img src="art/dovid-happy.png" alt=""></div>',
   init() {
     K = mount($('world'), { kids: ['mendy', 'dovid'], band }); K.showCup(true); K.cupSpot();

@@ -31,7 +31,10 @@
     id: 'u3-give', title: 'Give me!', rounds: 5,
     hero: '<svg viewBox="0 0 100 100"><use href="#u3Roll"/></svg><svg viewBox="0 0 100 100"><use href="#u3Roll"/></svg>',
     init: function () { U.addArt(); },
-    reset: function (F, again, slow) { easy = slow ? 3 : 0; misses = 0; },   /* he did not pass last time: start on the easier path */
+    reset: function (F, again, slow) { easy = slow ? 3 : 0; misses = 0;
+      /* a fresh order each game, the same numbers (G-KNUM: 2, 3, 4, 5, 6 every time meant 'one more than last time' without counting the ask):
+         the same five numbers 2-6 in a new order, two small ones (2-4) first, never all going up by one */
+      do { PLAN = F.shuffle([2, 3, 4, 5, 6]); } while (PLAN[0] > 4 || PLAN[1] > 4 || PLAN.every(function (x, k) { return !k || x === PLAN[k - 1] + 1; })); },   /* he did not pass last time: start on the easier path */
     demo: async function (F) {
       U.clear(); var pl = document.createElement('div'); pl.className = 'plate3'; $('scene').appendChild(pl);
       var rolls = [[12, 64], [24, 64], [36, 64], [48, 64], [60, 64], [72, 64], [84, 64]].map(function (p, i) { return U.put('roll', p, 10.5, i, 'pile'); });

@@ -159,4 +159,4 @@ console.log('LEDGER.md: ' + tot(2) + ' rungs, ' + tot(3) + ' built, ' + tot(4) +
 /* LEDGER_JSON=<file> (COORD 2026-12-24, the release candidate, tools/v2-candidate.js): the same rows as data, one per required rung:
    {subject, grade, mon, id, code, skill, game: {game, name, skill} | null}. Nothing else changes. */
 if (process.env.LEDGER_JSON) fs.writeFileSync(process.env.LEDGER_JSON, JSON.stringify(rows.flatMap(([sn, g, rs]) => rs.filter(r => r.req).map(r => {
-  const h = HALF[r.id] || HALF[r.id.replace(/^g2-math\//, '')]; return { subject: sn, grade: g, mon: r.mon, id: r.id, code: r.code, skill: r.skill, game: h ? { game: h.game, name: h.name, skill: h.skill } : null }; })), null, 1) + '\n');
+  const h = HALF[r.id] || HALF[r.id.replace(/^g2-math\//, '')]; return { subject: sn, grade: g, mon: r.mon, why: r.mon === 'DONE' ? '' : r.why, id: r.id, code: r.code, skill: r.skill, game: h ? { game: h.game, name: h.name, skill: h.skill } : null }; })), null, 1) + '\n');

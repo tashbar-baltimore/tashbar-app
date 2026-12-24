@@ -5,9 +5,9 @@
    bigger one overshoots the landing and skids into the rough. Pines, rocks and far peaks from the shared painted models; the painted
    hills strip all round the horizon; each level its own light; the last level is the red canyon at sunset.
    The world never judges: the game tells it what happened (commit(land, fast)).
-   The rider is a painted cut-out from art/ (a stand-in until the trail-bike picture of order MOTO1 arrives).
+   The rider is Dot's painted trail-bike cut-out from order MOTO1: riding (moto-rider-side), in the air (moto-rider-air), nose-down in the sand on a short landing (moto-rider-sand).
    Pictures and models named here (so v2/build.js copies them): /pics/game-tex-meadow.webp /pics/game-tex-gravel.webp /pics/game-tex-sand.webp
-   /pics/game-tex-planks.webp /pics/game-tex-bark.webp /pics/game-tex-canyon.webp /pics/game-river-pano-day.webp /pics/bake-bike.webp
+   /pics/game-tex-planks.webp /pics/game-tex-bark.webp /pics/game-tex-canyon.webp /pics/game-river-pano-day.webp /pics/moto-rider-side.webp /pics/moto-rider-air.webp /pics/moto-rider-sand.webp
    /models/game-pine-2.glb /models/game-rock-2.glb /models/game-peak-2.glb
    /models/game-house-2.glb /models/game-shul-2.glb /models/game-crate-chute-2.glb */
 if (document.fonts && document.fonts.load) document.fonts.load('900 40px Andika');
@@ -113,7 +113,7 @@ export async function createWorld(canvas) {
   const jumps = [];
   for (let s = 0; s < 3; s++) {
     const g = new THREE.Group(), up = strip(-3.5, 0, 0.25, 1.6, plankMat), land = strip(GAP, GAP + 7, 0.3, 1.8, plankMat), pit = strip(0.5, GAP - 0.5, 0.4, 1.9, sandMat);
-    [up, land, pit].forEach(m => { m.geometry.rotateX(0); scene.add(m); });
+    [up, land, pit].forEach(m => { m.geometry.rotateX(0); m.visible = false; scene.add(m); });   /* hidden until placed: an unshaped strip is a square at the start */
     const gate = new THREE.Group();
     const post = (z) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 3.8, 10), barkMat); p.position.set(0, 1.9, z); gate.add(p); };
     post(-2.6); post(2.6);
@@ -122,13 +122,13 @@ export async function createWorld(canvas) {
     /* Coin Creek: water in the gap (R4 only) */
     const water = new THREE.Mesh(new THREE.PlaneGeometry(GAP - 0.6, 4.2), waterMat); water.rotation.x = -Math.PI / 2; water.visible = false; scene.add(water);
     /* a family's house beside every landing: a right jump drops their Shabbos box at the door and the windows light up */
-    const house = makeHouse(); scene.add(house.g);
+    const house = makeHouse(); house.g.visible = false; scene.add(house.g);   /* hidden until its jump is placed (it sat on the bike at the start) */
     jumps.push({ up, land, pit, gate, water, house, j: -1 });
   }
-  function placeJump(j) { const s = jumps.find(x => x.j === j) || jumps.reduce((a, b) => (a.j < b.j ? a : b)); if (s.j === j) return; s.j = j; const X = JX(j);
+  function placeJump(j) { const s = jumps.find(x => x.j === j) || jumps.reduce((a, b) => (a.j < b.j ? a : b)); if (s.j === j) return; s.j = j; const X = JX(j); [s.up, s.land, s.pit].forEach(m => { m.visible = true; });
     shape(s.up, X); shape(s.land, X); shape(s.pit, X); s.pit.position.y = 0; s.gate.position.set(X + GATEU, H(X + GATEU), 0);
     s.water.visible = !!M.creek || !!st.canyon; s.water.position.set(X + GAP / 2, rise(X + GAP / 2) - 0.75, 0);
-    const hx = X + GAP + 11; s.house.g.position.set(hx, groundY(hx, -6.2) - 0.1, -6.2); s.house.g.rotation.y = 0.12; s.house.lit = s.house.want = 0; glow(s.house, 0); }
+    const hx = X + GAP + 11; s.house.g.position.set(hx, groundY(hx, -6.2) - 0.1, -6.2); s.house.g.rotation.y = 0.12; s.house.g.visible = true; s.house.lit = s.house.want = 0; glow(s.house, 0); }
   function glow(h, k) { h.mats.forEach(m => { if (m.emissive) { m.emissive.setHex(0xffb24a); m.emissiveIntensity = k * 0.32; } }); }
   const jumpAt = j => jumps.find(x => x.j === j);
 
@@ -172,8 +172,8 @@ export async function createWorld(canvas) {
   const wall = new THREE.Mesh(wallG, wallMat); wall.position.set(0, 14, -30); scene.add(wall);
 
   /* ---------- the rider (a painted cut-out from art/), his shadow, dust and sand ---------- */
-  const bikeT = texL.load('/pics/bake-bike.webp'); bikeT.colorSpace = THREE.SRGBColorSpace;
-  const BH = 2.4, BW = BH * 800 / 600;
+  const riderT = {}; ['side', 'air', 'sand'].forEach(k => { const t = texL.load('/pics/moto-rider-' + k + '.webp'); t.colorSpace = THREE.SRGBColorSpace; riderT[k] = t; });
+  const bikeT = riderT.side, BH = 2.6, BW = BH * 1000 / 750;   /* MOTO1 art: 1000x750 cut-outs, one per pose */
   const bike = new THREE.Mesh(new THREE.PlaneGeometry(BW, BH), new THREE.MeshBasicMaterial({ map: bikeT, transparent: true, alphaTest: 0.1, side: THREE.DoubleSide }));
   bike.geometry.translate(0, BH / 2 - 0.06, 0); bike.renderOrder = 5; bike.position.z = 0.4; scene.add(bike);
   const shadow = new THREE.Mesh(new THREE.CircleGeometry(1, 24), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.25, depthWrite: false }));
@@ -219,14 +219,14 @@ export async function createWorld(canvas) {
 
   /* ---------- state ---------- */
   let M = MOODS.R1, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const st = { x: 0, y: 0, vy: 0, air: false, speed: 7, base: 7, ride: false, paused: false, mode: 'idle', j: -1, target: 0, fly: null, land: null, tilt: 0, crash: 0, hopY: 0, hopV: 0, flag: null, canyon: false, t: 0, creep: 0, gas: false, near: false };
-  const cb = { near: null, landed: null, flag: null, delivered: null, rock: null };
+  const st = { x: 0, y: 0, vy: 0, air: false, speed: 7, base: 7, ride: false, paused: false, mode: 'idle', j: -1, target: 0, fly: null, land: null, tilt: 0, crash: 0, hopY: 0, hopV: 0, flag: null, canyon: false, t: 0, creep: 0, gas: false, near: false, turbo: 0 };
+  const cb = { near: null, landed: null, flag: null, delivered: null, rock: null, fork: null };
   function setMood(id) { M = MOODS[id] || MOODS.R1; skyU.top.value.set(M.top); skyU.hor.value.set(M.hor); skyU.glow.value.set(M.sun); scene.fog.color.set(M.fog);
     sun.color.set(M.sun); sun.intensity = M.sunI; hemi.intensity = M.hemi; groundMat.color.set(M.grass); wallMat.opacity = M.wall; wall.visible = M.wall > 0; pano.visible = M.wall < 1; jumps.forEach(j => { j.water.visible = !!M.creek; }); placeDeco(st.x); }
 
   /* ---------- the camera: from the side, a little above; wide enough to see the gate, the ramp and the gap ---------- */
   let narrow = false;
-  function resize() { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); F.viewHeight(h); camera.aspect = w / h; narrow = w / h < 0.9; camera.fov = narrow ? 58 : 44; camera.updateProjectionMatrix(); }
+  function resize() { st.pr = false; const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); F.viewHeight(h); camera.aspect = w / h; narrow = w / h < 0.9; camera.fov = narrow ? 58 : 44; camera.updateProjectionMatrix(); }
   addEventListener('resize', resize);
   const cam = { x: 0, y: 3, look: new THREE.Vector3() };
   function camGoal() { const X = st.j >= 0 ? JX(st.j) : st.x + 12;
@@ -236,7 +236,9 @@ export async function createWorld(canvas) {
   /* ---------- the loop ---------- */
   let last = performance.now();
   function frame(now) {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now; st.t += dt; MET.tick(now);
+    const dt0 = (now - last) / 1000; last = now;
+    if (st.paused) { if (st.pr) { requestAnimationFrame(frame); return; } st.pr = true; } else st.pr = false;   /* paused: one last frame, then nothing draws (a still picture, a rested Chromebook) */
+    const dt = Math.min(0.05, dt0); st.t += dt; MET.tick(now);
     if (st.stop > 0) st.stop -= dt; else if (!st.paused) step(dt);
     if (st.kick > 0) st.kick = Math.max(0, st.kick - dt * 1.4);
     /* bike on screen */
@@ -245,6 +247,7 @@ export async function createWorld(canvas) {
     const slope = Math.atan2(H(st.x + 0.6) - H(st.x - 0.6), 1.2);
     const want = st.air ? (st.fly ? st.fly.pitch : 0) : st.crash > 0 ? Math.sin(st.t * 18) * 0.25 * st.crash : slope;
     st.tilt += (want - st.tilt) * Math.min(1, dt * 8); bike.rotation.z = st.tilt;
+    const pose = riderT[st.air ? 'air' : st.sand ? 'sand' : 'side']; if (bike.material.map !== pose) bike.material.map = pose;   /* the picture fits the moment: riding, flying, stuck in the sand */
     if (!st.air && st.ride && !st.paused && st.speed > 0.5 && Math.random() < 0.5) puff(st.x - 1.1, gy + 0.1, 1, 0.6, 0.8, M.wall ? 0xd89a70 : 0xd9c49a);
     shadow.position.set(st.x, Math.max(gy, H(st.x)) + 0.06, 0.4); const above = Math.max(0, y - gy); shadow.scale.set(1.4 / (1 + above * 0.25), 0.5 / (1 + above * 0.25), 1); shadow.material.opacity = 0.25 / (1 + above * 0.4);
     /* camera */
@@ -257,7 +260,7 @@ export async function createWorld(canvas) {
     sun.position.set(camera.position.x + 30, 50, 40); sun.target.position.set(camera.position.x, 0, 0);
     if (wall.visible) { wall.position.x = cam.x; wall.position.y = 14 + rise(cam.x); }
     townFrame(dt);
-    F.tick(dt); boxFrame(dt); Q.tick(dt); crossFrame(dt);
+    if (!st.paused) { F.tick(dt); boxFrame(dt); crossFrame(dt); } Q.tick(dt);   /* Pause stops everything that moves: the box in flight, the animal, the sparks */
     placeChunks(st.x);
     if (Math.floor(st.t * 4) !== Math.floor((st.t - dt) * 4)) placeDeco(st.x);
     renderer.render(scene, camera);
@@ -270,10 +273,12 @@ export async function createWorld(canvas) {
     if (st.hopV || st.hopY > 0) { st.hopV -= 22 * dt; st.hopY += st.hopV * dt; if (st.hopY <= 0) { st.hopY = 0; st.hopV = 0; } }
     if (st.flag && !st.flag.done && st.x > st.flag.x - 0.6) { st.flag.done = true; const hit = st.hopY > 0.6; if (cb.flag) cb.flag(hit, st.flag.good, st.flag.label); }
     if (st.flag && st.x > st.flag.x + 12) { st.flag = null; flagPost.visible = false; }
+    if (st.fork && !st.fork.done && st.x > st.fork.x - 0.4) { st.fork.done = true; if (st.fork.pick == null && cb.fork) cb.fork(null); }   /* rode past without a pick: no shortcut, nothing lost */
+    if (st.fork && st.x > st.fork.x + 12) { st.fork = null; flagPost.visible = false; }
     if (st.mode === 'ride') {   /* GAME LOOP FIRST (MONDAY 2026-12-22): HE rides to the gate (hold to ride, let go and the bike rolls to a stop) */
       const wx = X + WAITU; pedal(dt);
       const left = wx - st.x; if (left < 6) st.speed = Math.min(st.speed, Math.max(1.2, left * 1.3));
-      if (!st.near && left < NEAR) { st.near = true; if (cb.near) cb.near(); }   /* the boards come up while he rides: a fluent boy never stops */
+      if (!st.near && left < NEAR) { st.near = true; st.turbo = 0; if (cb.near) cb.near(); }   /* turbo ends as the boards come up: never into his thinking time */   /* the boards come up while he rides: a fluent boy never stops */
       st.x += st.speed * dt; brake(); rockFrame();
       if (st.x >= wx - 0.05) { st.x = Math.max(st.x, wx); st.mode = 'wait'; st.speed = 0; if (!st.near) { st.near = true; if (cb.near) cb.near(); } }
       return;
@@ -298,13 +303,20 @@ export async function createWorld(canvas) {
   xs.mesh.geometry.translate(0, 0.5, 0); xs.mesh.visible = false; xs.mesh.renderOrder = 4; scene.add(xs.mesh);
   /* his throttle: held, the bike speeds up to the trail's speed (a little more); let go, it rolls to a stop. Nothing rides for him. */
   const NEAR = 16;
-  function pedal(dt, k) { const top = st.gas ? st.base * (k || 1) * 1.15 : 0; st.speed += (top - st.speed) * Math.min(1, dt * (st.gas ? 2.2 : 1.4)); if (st.speed < 0.05 && !st.gas) st.speed = 0; }
+  /* TURBO (GAMES-2-REBUILD universal features): he earns it with 5 right in a row, banks it, and fires it himself (T or the Turbo button).
+     For about 2.5 s the bike rides nearly twice as fast with a fire trail and smashes through a rock; it never rides past the waiting line,
+     so the boards and his thinking time are never cut short. */
+  function turboFrame(dt) { if (st.turbo <= 0) return; st.turbo = Math.max(0, st.turbo - dt);
+    if (!still && Math.random() < 0.8) puff(st.x - 1.3, H(st.x) + 0.5 + st.hopY, 2, 0.5, 0.6, Math.random() < 0.5 ? 0xff7a1a : 0xffc23a); }
+  function pedal(dt, k) { if (st.turbo > 0) { turboFrame(dt); st.speed += (st.base * 1.9 - st.speed) * Math.min(1, dt * 5); return; }
+    const top = st.gas ? st.base * (k || 1) * 1.15 : 0; st.speed += (top - st.speed) * Math.min(1, dt * (st.gas ? 2.2 : 1.4)); if (st.speed < 0.05 && !st.gas) st.speed = 0; }
   /* THE ROCKS (GAME LOOP FIRST): one on the flat after each landing; hop it (Space, Up, tap) or bump it: a harmless tumble, a slower bike */
   const rockG = []; for (let i = 0; i < 2; i++) { const g = fit(rockS ? rockS.clone(true) : new THREE.Mesh(new THREE.DodecahedronGeometry(0.5), new THREE.MeshStandardMaterial({ color: 0x8a8070 })), 1.25); g.visible = false; scene.add(g); rockG.push({ g, x: 0, on: false, hit: false }); }
   let rockI = 0;
   function rockAt(x) { const r = rockG[rockI++ % rockG.length]; r.x = x; r.on = true; r.hit = false; r.g.position.set(x, H(x) - 0.1, 0.4); r.g.rotation.y = x; r.g.visible = true; }
   function rockFrame() { for (const r of rockG) { if (!r.on || r.hit) continue;
       if (st.x > r.x + 0.6) { r.hit = true; if (cb.rock) cb.rock(true); continue; }   /* cleared it */
+      if (st.x > r.x - 0.7 && st.hopY < 0.45 && st.turbo > 0) { r.hit = true; r.g.visible = false; puff(r.x, H(r.x) + 0.4, 22, 2.4, 3, 0x9a8a70); if (cb.rock) cb.rock(true, true); continue; }   /* turbo smashes through */
       if (st.x > r.x - 0.7 && st.hopY < 0.45) { r.hit = true; st.speed = Math.min(st.speed, 0.8); puff(r.x, H(r.x) + 0.3, 16, 1.8, 2.2, 0xd9c49a); if (!still) st.crash = 0.7; if (cb.rock) cb.rock(false); } }
     for (const r of rockG) if (r.on && st.x > r.x + 30) { r.on = false; r.g.visible = false; } }
   function brake() { if (!xs.on || xs.z < -2.2) return; const lim = xs.x - 3.4; if (st.x > lim) { if (st.speed > 1.5) { puff(lim, H(lim), 10, 1.5, 1.2, 0xd9c49a); if (!still) st.crash = 0.35; } st.x = lim; st.speed = 0; } }
@@ -320,9 +332,9 @@ export async function createWorld(canvas) {
     puff(X, H(X), 10, 2, 2);
   }
   function touch(f) {
-    st.air = false; st.fly = null; st.x = f.x1;
+    st.air = false; st.fly = null; st.x = f.x1; st.sand = false;
     if (f.land === 'ok') { puff(st.x, H(st.x), 26, 4, 3); st.mode = 'roll'; st.speed = st.base; if (!still) { st.stop = 0.09; st.kick = 0.35; } }   /* review 1 (feel): a hit-stop and a camera kick on a clean landing */
-    else if (f.land === 'short') { if (M.creek || st.canyon) { st.x = Math.min(st.x, JX(st.j) + GAP * 0.5); puff(st.x, rise(st.x) - 0.6, 40, 5, 5, 0x9fd4f0); } else puff(st.x, H(st.x), 34, 4, 4, 0xead6a6); st.mode = 'stuck'; st.speed = 0; st.crash = 1; }
+    else if (f.land === 'short') { if (M.creek || st.canyon) { st.x = Math.min(st.x, JX(st.j) + GAP * 0.5); puff(st.x, rise(st.x) - 0.6, 40, 5, 5, 0x9fd4f0); } else { puff(st.x, H(st.x), 34, 4, 4, 0xead6a6); st.sand = true; } st.mode = 'stuck'; st.speed = 0; st.crash = 1; }
     else { puff(st.x, H(st.x), 30, 5, 3, 0x9a8a60); st.mode = 'stuck'; st.speed = 0; st.crash = 1; }
     if (cb.landed) cb.landed(f.land === 'ok', f.land);
   }
@@ -334,7 +346,7 @@ export async function createWorld(canvas) {
   return {
     setMood, resize,
     /* a new run: the bike at the start, jump 0 ahead */
-    begin() { rockG.forEach(r => { r.on = false; r.g.visible = false; }); st.gas = false; tw.p = tw.show = 0; dv.t = -1; flyBox.visible = false; st.x = 0; st.j = -1; st.mode = 'idle'; st.air = false; st.speed = 0; st.crash = 0; st.flag = null; flagPost.visible = false; jumps.forEach(s => { s.j = -1; }); chunks.forEach(c => { c.k = -999; }); placeChunks(0); placeDeco(0); cam.x = 8; },
+    begin() { st.sand = false; st.turbo = 0; rockG.forEach(r => { r.on = false; r.g.visible = false; }); st.gas = false; tw.p = tw.show = 0; dv.t = -1; flyBox.visible = false; st.x = 0; st.j = -1; st.mode = 'idle'; st.air = false; st.speed = 0; st.crash = 0; st.flag = null; st.fork = null; flagPost.visible = false; jumps.forEach(s => { s.j = -1; }); chunks.forEach(c => { c.k = -999; }); placeChunks(0); placeDeco(0); cam.x = 8; },
     /* the next jump: lay it out and ride to its gate; onNear when the bike waits there */
     approach() { st.j = st.j < 0 ? 0 : Math.max(st.j + 1, Math.ceil((st.x - START + 26) / SEG)); placeJump(st.j); placeJump(st.j + 1); st.mode = 'ride'; st.ride = true; st.near = false;
       const wx = JX(st.j) + WAITU, rx = Math.max(st.x + 6, wx - 14) + rocksR() * 4; if (st.rocks !== false && st.j > 0 && rx < wx - 7) rockAt(rx);   /* on the flat before the gate: he may be reading the boards as he hops (two jobs at once) */   /* none before the first jump: he learns to ride first */
@@ -346,10 +358,13 @@ export async function createWorld(canvas) {
     /* his board: off the lip with that answer's speed */
     commit(land) { st.land = land; st.mode = 'go'; st.creep = 0; },
     /* after a miss: the bike is pulled out and set back on the trail past the jump */
-    free() { if (st.mode !== 'stuck') return; const X = JX(st.j); st.x = Math.max(st.x, X + GAP + 4); st.crash = 0; st.mode = 'roll'; st.speed = 2; puff(st.x, H(st.x), 8, 2, 2); },
+    free() { if (st.mode !== 'stuck') return; st.sand = false; const X = JX(st.j); st.x = Math.max(st.x, X + GAP + 4); st.crash = 0; st.mode = 'roll'; st.speed = 2; puff(st.x, H(st.x), 8, 2, 2); },
     ride(on) { st.ride = !!on; if (!on && st.mode === 'roll') st.speed = 0; },
     speed(s) { st.base = s; }, creep(s) { st.creep = s; },
     pause(p) { st.paused = !!p; }, isPaused: () => st.paused,
+    /* he fires his banked turbo: only on the trail between jumps (riding or rolling on), never in the air, at the line or stuck */
+    turbo(sec) { if (st.paused || st.turbo > 0 || !(st.mode === 'roll' || (st.mode === 'ride' && !st.near))) return false; st.turbo = sec || 2.5; puff(st.x - 1, H(st.x) + 0.4, 18, 1.6, 1.2, 0xff9a2a); return true; },
+    turboOn: () => st.turbo > 0,
     /* the big jumps at the end of every level (review 2, ingredient 2): fast water in every gap from here on, a higher arc, a slow look at the top */
     canyon(on) { st.canyon = !!on; jumps.forEach(s => { if (s.j > st.j) s.water.visible = !!M.creek || st.canyon; }); },
     /* the surprise (one a level, review 2): an animal steps onto the trail ahead; the bike brakes and waits; it walks off into the field.
@@ -363,6 +378,13 @@ export async function createWorld(canvas) {
     bikeScreen() { return screenOf(st.x, (st.air ? st.y : H(st.x)) + 1.2, 0.4); },
     /* the flag: on the flat after this jump; onFlag(hit, good, label) as he passes it */
     flag(label, good) { const x = st.x + 14; if (st.j >= 0 && x > JX(st.j + 1) + WAITU - 6) return false; st.flag = { x, label, good, done: false }; flagPost.position.set(x, H(x) + 2.1, 0.2); flagPost.visible = true; return true; },
+    /* THE FORK (year-long levels): a signpost on the flat after this jump, two signs; the game asks which; onFork(null) if he rides past */
+    fork() { const x = Math.min(st.x + 14, st.j >= 0 ? JX(st.j + 1) + WAITU - 5 : 1e9); if (st.flag || st.fork || x < st.x + 7) return false;   /* room to read the signs before the post, and before the next gate */ st.fork = { x, done: false, pick: null }; flagPost.position.set(x, H(x) + 2.1, 0.2); flagPost.visible = true; return true; },
+    forkScreen() { return st.fork && !st.fork.done ? screenOf(st.fork.x, H(st.fork.x) + 4.2, 0.2) : null; },
+    forkPick(ok) { if (!st.fork || st.fork.done || st.fork.pick != null) return false; st.fork.pick = ok;
+      if (ok) { st.turbo = 0; st.turbo = 2.2; puff(st.x - 1, H(st.x) + 0.4, 18, 1.6, 1.2, 0xff9a2a); return true; }   /* the shortcut: a free burst */
+      st.speed = Math.min(st.speed, 1.5); puff(st.x + 1, H(st.x) + 0.3, 12, 1.6, 1.4, 0xd9c49a); return true; },   /* the long way round: a slow, bumpy stretch, never a fall */
+    onFork(f) { cb.fork = f; },
     flagScreen() { return st.flag && !st.flag.done ? screenOf(st.flag.x, H(st.flag.x) + 4.0, 0.2) : null; },
     hop() { if (st.air || st.hopY > 0 || st.mode === 'stuck') return false; st.hopV = 8.5; puff(st.x - 0.6, H(st.x), 6, 1, 1.5); return true; },
     mode: () => st.mode, x: () => st.x,
@@ -376,6 +398,6 @@ export async function createWorld(canvas) {
     deliver() { setTimeout(deliver, 250); },
     onDelivered(f) { cb.delivered = f; },
     onNear(f) { cb.near = f; }, onLanded(f) { cb.landed = f; }, onFlag(f) { cb.flag = f; },
-    clear() { st.mode = 'idle'; st.ride = false; st.flag = null; flagPost.visible = false; xs.on = false; xs.mesh.visible = false; xs.done = null; }
+    clear() { st.turbo = 0; st.fork = null; st.mode = 'idle'; st.ride = false; st.flag = null; flagPost.visible = false; xs.on = false; xs.mesh.visible = false; xs.done = null; }
   };
 }

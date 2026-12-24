@@ -119,17 +119,23 @@ export function mount(host, opt) {
     /* counters: n in the cup (hidden), spill them out; red = how many show red */
     clearCounters() { counters.forEach(c => scene.remove(c)); counters = []; },
     async shake() { NK.sound.pop(); await tween(600, (e, t) => { cup.rotation.z = Math.sin(t * Math.PI * 6) * 0.25 * (1 - t); cup.position.y = Math.abs(Math.sin(t * Math.PI * 6)) * 0.15; }); cup.rotation.z = 0; cup.position.y = 0; },
-    async spill(n, red) {
-      api.clearCounters(); platter.visible = false; slices.forEach(o => scene.remove(o)); slices = []; look('cup'); const from = cup.position.clone().setY(1.4); NK.sound.cloth && NK.sound.cloth();
+    /* part (optional, Shake and Spill levels): 'red' spills only the red part (the rest stay in the cup), 'rest' then spills the yellow part beside them */
+    async spill(n, red, part) {
+      if (part !== 'rest') { api.clearCounters(); platter.visible = false; slices.forEach(o => scene.remove(o)); slices = []; look('cup'); }
+      const from = cup.position.clone().setY(1.4); NK.sound.cloth && NK.sound.cloth();
       /* reds together on the left, yellows together on the right (the red hand is on the left too), each in tidy rows with gaps */
       const xs = [], flags = [], cols = narrow ? 2 : 3, gap = 0.98, z0 = narrow ? 0.0 : -0.1;
       [red, n - red].forEach((m, g) => { for (let j = 0; j < m; j++) { const row = Math.floor(j / cols), inRow = Math.min(cols, m - row * cols), col = j % cols;
         const cx = (g ? 1 : -1) * (narrow ? 1.15 : 1.75); xs.push(new THREE.Vector3(cx + (col - (inRow - 1) / 2) * gap, 0.08, z0 + row * gap)); flags.push(!g); } });
-      for (let j = 0; j < n; j++) { const c = counter(); c.position.copy(from); scene.add(c); counters.push(c); c.userData.red = flags[j]; }
-      await Promise.all(counters.map((c, j) => new Promise(r => setTimeout(r, j * T(90))).then(() => tween(520, e => { c.position.lerpVectors(from, xs[j], e); c.position.y += Math.sin(Math.PI * e) * 1.2; c.rotation.x = e * Math.PI * (c.userData.red ? 4 : 5); }))));
+      const fly = [];
+      for (let j = 0; j < n; j++) { if ((part === 'red' && !flags[j]) || (part === 'rest' && flags[j])) continue; const c = counter(); c.position.copy(from); scene.add(c); counters.push(c); c.userData.red = flags[j]; fly.push([c, xs[j]]); }
+      await Promise.all(fly.map(([c, to], j) => new Promise(r => setTimeout(r, j * T(90))).then(() => tween(520, e => { c.position.lerpVectors(from, to, e); c.position.y += Math.sin(Math.PI * e) * 1.2; c.rotation.x = e * Math.PI * (c.userData.red ? 4 : 5); }))));
       counters.forEach(c => { c.rotation.x = c.userData.red ? 0 : Math.PI; });
     },
     counters: () => counters,
+    /* (Shake and Spill levels) n counters drop into the cup one at a time, so he sees and counts what is in it; each(i) runs as one goes in */
+    async fill(n, each) { api.clearCounters(); look('cup'); const top = cup.position.clone().setY(3.4), bot = cup.position.clone().setY(1.0);
+      for (let j = 0; j < n; j++) { const c = counter(); c.position.copy(top); scene.add(c); await tween(360, e => { c.position.lerpVectors(top, bot, e); c.rotation.x = e * Math.PI * 2; }); scene.remove(c); NK.sound.pop(); if (each) await each(j); } },
     /* kugel: n slices on the platter; hide k of them (from the right) under the towel */
     setKugel(n) { slices.forEach(s => scene.remove(s)); slices = []; platter.visible = n > 0; if (n) look('kugel'); for (let j = 0; j < n; j++) { const s = slice(); s.position.set(sliceX(j, n), 0.3, 0); scene.add(s); slices.push(s); } towel.visible = false; spot('towel', towel, { cls: 'towel', r: 0.8, y: 0.2, min: 80 }); },
     async hide(k) { const n = slices.length; if (!k) { towel.visible = false; return; } const x0 = sliceX(n - k, n), x1 = sliceX(n - 1, n); towel.scale.set((x1 - x0) + 1.2, 1, 1); const tx = (x0 + x1) / 2;

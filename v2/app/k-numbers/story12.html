@@ -72,7 +72,22 @@ async function drop(tile, slot) {
     if (+v === k) { fill('sc', U5.num(k)); await FR.yes(slot, FR.Word(R.a) + (R.op === '+' ? ' plus ' : ' minus ') + FR.word(R.b) + ' is ' + FR.word(k) + '!'); const d = done; done = null; d(R.misses === 0); return; }
     FR.oops(slot); R.misses++; await FR.say("Let's look. Count the table with me."); await countUp(); await FR.say('Drag that number.'); open(); }
 }
-const PLAN = [{ op: '+', a: 6, b: 3 }, { op: '-', a: 9, b: 4 }, { op: '+', a: 5, b: 5 }, { op: '-', a: 8, b: 3 }, { op: '+', a: 7, b: 2 }, { op: '-', a: 10, b: 6 }];
+let PLAN = [{ op: '+', a: 6, b: 3 }, { op: '-', a: 9, b: 4 }, { op: '+', a: 5, b: 5 }, { op: '-', a: 8, b: 3 }, { op: '+', a: 7, b: 2 }, { op: '-', a: 10, b: 6 }];
+/* a fresh deal each game (G-KNUM: the old six went + - + - + -, so the sign was a pattern): three + and three - stories, never 3 of a kind running,
+   never strictly alternating; numbers in the ranges the table was built for (+: 4-7 cups and 2-5 more, at most 10; -: 7-10 candies, 2-6 eaten); no answer three times */
+function deal() {
+  for (let t = 0; t < 4000; t++) {
+    const ops = FR.shuffle(['+', '+', '+', '-', '-', '-']);
+    if (ops.some((o, i) => i > 1 && o === ops[i - 1] && o === ops[i - 2]) || ops.every((o, i) => !i || o !== ops[i - 1])) continue;
+    const p = ops.map(op => { if (op === '+') { const a = 4 + Math.floor(Math.random() * 4), b = 2 + Math.floor(Math.random() * Math.min(4, 10 - a - 1)); return { op, a, b }; }
+      const a = 7 + Math.floor(Math.random() * 4), b = 2 + Math.floor(Math.random() * 5); return { op, a, b }; });
+    if (p.some(x => x.op === '+' && x.a + x.b > 10)) continue;
+    const ans = p.map(x => x.op === '+' ? x.a + x.b : x.a - x.b); if (ans.some(v => ans.filter(w => w === v).length > 2)) continue;
+    if (new Set(p.map(x => x.op + x.a + ',' + x.b)).size < 6) continue;
+    return p;
+  }
+  return PLAN;
+}
 function play(F, i) {
   return new Promise(async res => {
     R = Object.assign({ step: 'act', did: 0, misses: 0 }, PLAN[i]); done = res; GAME.phase = 'busy'; F.lock(true); ['sa', 'ss', 'sb', 'sc'].forEach(id => fill(id, '')); $('tiles').hidden = true; requestAnimationFrame(() => K.fit()); fill('sa', U5.num(R.a));
@@ -82,6 +97,7 @@ function play(F, i) {
 }
 FR.game({
   id: 'u12-story', title: 'Story Builder', rounds: 6,
+  reset() { PLAN = deal(); },
   hero: '<div class="hero6"><img src="art/shmuli-happy.png" alt=""><img src="art/mendy-happy.png" alt=""></div>',
   init() { K = mount($('world'), { band }); K.onTap = id => tap(id); FR.dragTap({ sources: '.tile', targets: '.slot', drop }); },
   demo: async F => {

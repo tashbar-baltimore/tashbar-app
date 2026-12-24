@@ -1578,7 +1578,7 @@ function openToday(p, rooms) {
    one opens the assigned lesson, not another gate/room"). One tile per subject he has work in: its icon, the lesson's name, and Start / Try again /
    Done. A tap opens that lesson in the lesson player; its game comes inside the lesson. When he finishes, the tile shows Done and the server's next
    lesson takes its place. Subjects with nothing ready say so in one plain line. No other rooms, rows or gates on this page. ---------- */
-const DESK_ICON = {MATH:'/pics/ycb-ic-math.webp', READ:'/pics/ycb-ic-reading.webp', LANG:'/pics/ycb-ic-writing.webp', SCI:'/pics/ycb-ic-science.webp', KODESH:'/pics/ycb-ic-chumash.webp'};
+const DESK_ICON = {MATH:'/pics/ycb-ic-math.webp', READ:'/pics/ycb-ic-reading.webp', WORDS:'/pics/ycb-ic-worksheet.webp', GRAMMAR:'/pics/ycb-ic-writing.webp', LANG:'/pics/ycb-ic-writing.webp', SCI:'/pics/ycb-ic-science.webp', KODESH:'/pics/ycb-ic-chumash.webp'};
 const deskTry = {};   /* lessons he finished without passing: the tile says Try again */
 function openDesk(p) {
  p.classList.add('desk'); p.style.backgroundImage = `url(${TODAY_ROOM.head})`;

@@ -59,7 +59,7 @@ module.exports = async function (browser) {
       await pg.goto('http://v2.test/games/sky-bridges/index.html?lv=' + lv); await pg.waitForFunction(() => window.__sky, null, { timeout: 90000 });
       if (facts >= 30) await pg.evaluate(() => { (function f() { const W = window.__sky.W, d = W.dashStats(), bx = W.stats().boyX;   /* G-SKY 2: a boy who jumps when a crystal or a stone is just ahead */
         if (W.crossing() && d.live.some(o => !o.done && o.vis && o.x - bx > (o.kind === 'rock' ? 0.5 : 0.1) && o.x - bx < (o.kind === 'rock' ? 1.5 : 0.9))) W.jump(); requestAnimationFrame(f); })(); });
-      let taught = false; const moves = {}; let missed = 0, sent = 0, sawWhy = false, fitsSeen = false, keyOnPage = false, market = false; const seen = {}, drawn = {}; let twice = false;   /* a fact may come again only once every fact of its level has come */
+      let taught = false; const moves = {}, stg = []; let missed = 0, sent = 0, sawWhy = false, fitsSeen = false, keyOnPage = false, market = false; const seen = {}, drawn = {}; let twice = false;   /* a fact may come again only once every fact of its level has come */
       for (let k = 0; k < facts; k++) {
         await pg.waitForFunction(() => { const s = window.__sky.state(); return !s.R || s.armed; }, null, { timeout: 90000 });
         if (k === 0) {   /* M4 (GREAT-GAMES 2): on his first road of a skill the storm never creeps by the clock */
@@ -70,11 +70,11 @@ module.exports = async function (browser) {
           await pg.evaluate(() => { window.__sky.state().R.practice = false; });
           if (p1 !== null && p1 < p0 - 0.01) out.fails.push('Sky ' + tag + ': the storm crept in by the clock on a passed road (G-SKY: no time pressure while he is thinking)');
         }
-        const s = await pg.evaluate(() => { const s = window.__sky.state(); return { R: !!s.R, move: s.R && s.R.move, rush: s.R && s.R.rush, creaks: s.R && s.R.creaks, perched: s.R && s.R.perched, cur: s.cur, again: /Again/.test((document.querySelector('.sk-qt small') || {}).textContent || ''), gap: s.world.gap }; });
+        const s = await pg.evaluate(() => { const s = window.__sky.state(); return { R: !!s.R, move: s.R && s.R.move, rush: s.R && s.R.rush, creaks: s.R && s.R.creaks, perched: s.R && s.R.perched, stage: s.R && s.R.stage, again2: s.cur && s.cur.again, cur: s.cur, again: /Again/.test((document.querySelector('.sk-qt small') || {}).textContent || ''), gap: s.world.gap }; });
         if (!s.R) break;
         if (k === 0 && s.cur.lv !== lv.split(',').find(x => B.level(x))) out.fails.push('Sky ' + tag + ': opened at ' + s.cur.lv + ', not the first level it was sent to');   /* PROMPT-V4 section 4 */
         if (s.gap && s.gap.kind === 'market') market = true;
-        moves[s.move] = 1; if (s.rush) moves.rush = 1; if (s.creaks) moves.creak = 1; if (s.perched) moves.perch = 1;
+        moves[s.move] = 1; (stg[s.stage || 0] = stg[s.stage || 0] || {})[s.move] = 1; if (s.rush) moves.rush = 1; if (s.creaks) moves.creak = 1; if (s.perched) moves.perch = 1;
         if (s.move === 'who' || s.move === 'pick') { const kb = await pg.evaluate(() => [...document.querySelectorAll('#panel [data-v]')].map(b => Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height)));
           if (!kb.length) out.fails.push('Sky ' + tag + ': a ' + s.move + ' turn shows no choices'); else if (kb.some(x => x < 64)) out.fails.push('Sky ' + tag + ': a ' + s.move + ' choice is smaller than 64 px'); }
         if (s.move === 'check') { const kb = await pg.evaluate(() => [...document.querySelectorAll('#panel [data-c]')].map(b => Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height)));
@@ -127,6 +127,10 @@ module.exports = async function (browser) {
         { const lg = await pg.evaluate(() => (window.__sky.state().P.log || []).slice(-1)[0]);   /* G-SKY MEASURE: pace, idle gaps, replays kept on the device */
           if (!lg || !(lg.paceMed > 0) || lg.n < 20) out.fails.push('Sky ' + tag + ': no pace log for the run (MONDAY section 2: measure his answer pace) ' + JSON.stringify(lg)); }
         ['who', 'pick'].forEach(m => { if (!moves[m]) out.fails.push('Sky ' + tag + ': the road had no ' + m + ' turn'); });
+        /* GAMES 2.0 (Meir 2026-12-24 00:46 ET): three stages with their own action: 1 types only, 2 judges friends' beams, 3 is reached */
+        if (facts >= 20) { const k1 = Object.keys(stg[0] || {}), k2 = Object.keys(stg[1] || {});
+          if (k1.some(m => m !== 'type' && m !== 'check') || !k2.some(m => m === 'who' || m === 'pick' || m === 'check') || !stg[2]) out.fails.push('Sky ' + tag + ': the 3 stages did not play out (stage 1 ' + k1 + ', stage 2 ' + k2 + ', stage 3 ' + Object.keys(stg[2] || {}) + ')');
+          else out.oks.push('Sky ' + tag + ': 3 stages: 1 ' + k1 + ' / 2 ' + k2 + ' / 3 ' + Object.keys(stg[2]) + ''); }
         if (facts >= 20 && !moves.creak) out.fails.push('Sky ' + tag + ': no creaking bridge on a whole road (G-SKY: danger with a safe way out)');
         if (facts >= 20 && !moves.perch) out.fails.push('Sky ' + tag + ': the eagle never sat on Reb Ezra\'s hat (G-SKY: humour)');
         if (moves.rush) out.fails.push('Sky ' + tag + ': a fuse ran (G-SKY, Meir 2026-12-22: no timer while he is thinking, on any road)');
@@ -154,6 +158,40 @@ module.exports = async function (browser) {
   await play(390, 844, 'PL', 4, [1]);   /* Level 4 (chapter c7): a list of nine heights on a phone */
   await play(1366, 768, 'CI', 4, [2]);   /* Level 7 (chapter c9): 3.14 numbers with a dot on the card */   /* Level 8 (chapter c11): roots and pi on a phone */
   await play(390, 844, 'PU', 4, [2]);   /* M6: Level 6 percent cards with $ on a phone */
+  /* GAMES 2.0 (G-SKY 2026-12-24): Pause / Take a break and the banked Sky Boost. A quick first try charges the boost but never speeds him
+     by itself; he fires it (B) on a crossing; P pauses: the world stops, keys do nothing, the same card waits; a card that was paused earns no charge;
+     every road shows one mission. */
+  { const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], bad = [];
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; localStorage.clear(); });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
+      return r.abort(); });
+    try {
+      await pg.goto('http://v2.test/games/sky-bridges/index.html?lv=A2'); await pg.waitForFunction(() => window.__sky && window.__sky.state().armed, null, { timeout: 90000 });
+      const st = () => pg.evaluate(() => { const s = window.__sky.state(); return { seq: s.seq, cur: s.cur, armed: s.armed, boost: s.P.boost || 0, zoom: s.W ? null : null, paused: window.__sky.W.isPaused(), crossing: window.__sky.W.crossing(), zooming: window.__sky.W.zooming(), mis: !!document.querySelector('.sk-mis'), pz: !!document.querySelector('.sk-pause'), boostBtn: !!document.querySelector('#boost'), pzBtn: !!document.querySelector('#pz') }; });
+      const ans = async () => { const s = await st(); await pg.evaluate(v => window.__sky.answer(v), B.judge(s.cur.lv, s.cur.i, '').right); return s; };
+      let s0 = await st();
+      if (!s0.mis || !s0.boostBtn || !s0.pzBtn) bad.push('the run has no mission chip, boost button or Break button');
+      /* a quick right: one charge, and no automatic zoom */
+      await ans(); await pg.waitForFunction(() => window.__sky.W.crossing(), null, { timeout: 30000 });
+      let s1 = await st(); if (s1.boost !== 1) bad.push('a quick first try charged ' + s1.boost + ' boosts, want 1'); if (s1.zooming) bad.push('the boost fired by itself');
+      /* he fires it on the crossing */
+      await pg.keyboard.press('b'); s1 = await st(); if (!s1.zooming || s1.boost !== 0) bad.push('B on a crossing did not fire the boost (zoom ' + s1.zooming + ', left ' + s1.boost + ')');
+      await pg.waitForFunction(q => window.__sky.state().seq !== q && window.__sky.state().armed, s0.seq, { timeout: 30000 });
+      /* pause mid-question: world stops, digits do nothing, the same card is there after Keep going; that card earns no charge */
+      s0 = await st(); await pg.keyboard.press('p'); let s2 = await st();
+      if (!s2.paused || !s2.pz) bad.push('P did not pause (world ' + s2.paused + ', screen ' + s2.pz + ')');
+      await pg.keyboard.press('7'); const slot = await pg.evaluate(() => (document.querySelector('#slot') || {}).textContent);
+      if (slot !== '?') bad.push('a digit typed while paused reached the card (' + slot + ')');
+      await pg.waitForTimeout(1500); await pg.click('#pzgo'); s2 = await st();
+      if (s2.paused || s2.pz || s2.seq !== s0.seq || !s2.armed) bad.push('Keep going did not bring back the same card (seq ' + s0.seq + ' -> ' + s2.seq + ')');
+      const b0 = s2.boost; await ans(); await pg.waitForTimeout(800); s2 = await st();
+      if (s2.boost !== b0) bad.push('a paused card charged a boost (' + b0 + ' -> ' + s2.boost + ')');
+      if (errs.length) bad.push('page errors: ' + errs.slice(0, 2).join(' | '));
+    } catch (e) { bad.push(String(e).slice(0, 200)); }
+    await ctx.close();
+    if (bad.length) out.fails.push('Sky 2.0 pause/boost: ' + bad.join('; ')); else out.oks.push('Sky 2.0 pause/boost: quick right charges 1 (no automatic zoom), B fires it on the crossing, P pauses (world still, keys off, same card back), a paused card earns no charge, mission chip shown'); }
   /* G6: random tapping on a 4x slower computer (G6=1: the full 5 minutes; otherwise 40 seconds) */
   { const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
