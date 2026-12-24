@@ -110,7 +110,7 @@ function unitTest(UNIT, GAMES, o = {}) { const NOWRONG = o.noWrong || [], NAME =
      page shows only the calm letter rows, and the unit games open from the Kindergarten reading lessons (games/half.js, ?from=lesson) and from
      each other (the Next button follows the unit's ORDER). So when the page has no row for this unit, the test checks the doors the games have now:
      every game is in the unit's ORDER in this order (the way Next takes him; the menu pictures belonged to menu buttons, so they are not needed without a row), every lesson door for this unit opens one
-     of its games, and the unit has at least one lesson door. Games with no lesson door are named in the result (reached only by Next). */
+     of its games, and the unit has at least one lesson door. A game with no lesson door fails (FIX-KABC-TESTS rev 2, 10:00 ET: a game no student can reach is never counted). */
   if (!o.noMenu) { const { ctx, pg, errs } = await open(browser, dist, 1366, 768, '/k-abc/');   /* Units 5-7 are played from their lessons (games/half.js), not the menu */
     let rowShown = false;
     try { await pg.waitForSelector('a.game', { timeout: 20000 });
@@ -129,7 +129,8 @@ function unitTest(UNIT, GAMES, o = {}) { const NOWRONG = o.noWrong || [], NAME =
       doors.forEach(g => { if (ORDER.indexOf(g) < 0) bad('a lesson door opens Unit ' + UNIT + ' game ' + g + ', which the unit does not have'); });
       if (!doors.length) bad('Unit ' + UNIT + ' has no row on the K ABC page and no lesson door (a student cannot reach it)');
       const noDoor = GAMES.filter(g => doors.indexOf(g) < 0);
-      out.doors = 'lesson doors: ' + (GAMES.filter(g => doors.indexOf(g) >= 0).join(', ') || 'none of these') + (noDoor.length ? '; reached only by Next: ' + noDoor.join(', ') : ''); } }
+      if (noDoor.length) bad('Unit ' + UNIT + ' games with no way in (no lesson door; inside a lesson Next goes back to the lesson), not counted: ' + noDoor.join(', ') + ' (k-abc-paths.js lists every unit)');
+      out.doors = 'lesson doors: ' + GAMES.join(', '); } }
   fs.rmSync(dist, { recursive: true, force: true });
   if (!out.fails.length) out.oks.push('2.0 K ABC ' + NAME + ': ' + (pn > 1 ? MINE.length + ' of the ' + GAMES.length + ' games (part ' + pk + ' of ' + pn + '; the other part plays the rest)' : 'all ' + GAMES.length + ' games') + ' play to the end at Chromebook and phone size with a real mouse; wrong moves get a gentle fix; perfect play earns 3 stars; short spoken lines; big buttons; ' + (o.noMenu ? 'opened from lessons' : out.doors ? 'no menu row (the calm way): in the unit order, ' + out.doors : 'menu in order'));
   return out;
