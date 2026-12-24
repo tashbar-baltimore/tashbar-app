@@ -163,3 +163,9 @@ These are B modules; A decides if and where the grown-up panel shows `RoyalPreci
   Run: `ROOT=<checkout>/kriah-site/public node kriah-site/public/royal/learning/tests/run-precision.js`
 - `tests/journey-check.js`: "3 different items" keyed as records.js counts them (`itemKey` + day), as A asked (11:42 UTC);
   a GAP only when a skill shows as read alone with fewer than 3.
+
+## Round 8b: B's tests follow candidate 7 (A 36495ec9c), test-only
+- On A's integration, lane C's run walks Shmuli to the gate after the last road press and only then brings the end card. B's flows used to wait for a Right/Not yet that no longer comes. `score()` in `rj-helpers.js`, `new-reader-flow.js` and `journey-check.js` now waits through that walk, and still fails if the end card never comes (10 s).
+- The grown-up report on candidate 7 is B's precision view, not the old "Read aloud, scored by you" line. `new-reader-flow` checks the shown numbers (read alone right of reads, with help) against his own events, counted one per press (attemptId). It does not use B's code.
+- journey-check skips the strip-position check during the walk, when there is no strip.
+- Still passes on the older candidate (A d566b57f3 with B): new-reader, returning and journey-check all ok. App code unchanged. Needs another reviewer (B's own repair).

@@ -29,7 +29,11 @@ async function open(b, phone){ const ctx = await b.newContext({viewport:phone ? 
   p.fonts = 0; p.on('request', q => { if(/fonts\.(googleapis|gstatic)/.test(q.url())) p.fonts++; else if(!/^(http:\/\/localhost|data:|blob:)/.test(q.url())) p.off.push(q.url().slice(0, 60)); }); await p.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
   return {ctx, p}; }
 const press = async (p, phone, sel) => { if(phone) await p.tap(sel); else { await p.waitForTimeout(120); await p.focus(sel); await p.keyboard.press('Enter'); } };
-const score = async (p, phone, right) => { await p.waitForSelector('.rj-strip.on', {timeout:15000}); if(phone) await p.tap(right ? '.rj-ok' : '.rj-no'); else await p.keyboard.press(right ? 'r' : 'n'); };
+const score = async (p, phone, right) => {   // candidate 7 (A 36495ec9c): after the last road press lane C's run walks Shmuli to the gate before the end card; no Right/Not yet is shown then. Wait it out, and fail if the end card never comes
+  const h = await p.waitForFunction(() => { const s = window.RoyalJourney.step() || {}, on = document.querySelector('.rj-strip.on'); if(on) return 'score'; if(s.t === 'run' && s.run && s.run.n >= s.run.goal) return 'walk'; if(s.t === 'end') return 'end'; return false; }, null, {timeout:15000}).then(x => x.jsonValue());
+  if(h === 'walk'){ await p.waitForFunction(() => (window.RoyalJourney.step() || {}).t !== 'run', null, {timeout:10000}); return; }
+  if(h === 'end') return;
+  if(phone) await p.tap(right ? '.rj-ok' : '.rj-no'); else await p.keyboard.press(right ? 'r' : 'n'); };
 const step = p => p.evaluate(() => window.RoyalJourney.step());
 const nev = p => p.evaluate(() => (window.RoyalJourney.reader() || {events:[]}).events.length);
 const text = (p, sel) => p.textContent(sel).then(t => t.replace(/\s+/g, ' ').trim()).catch(() => '');

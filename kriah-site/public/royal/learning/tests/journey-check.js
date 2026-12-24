@@ -16,7 +16,11 @@ async function open(b, phone){ const ctx = await b.newContext({viewport:phone ? 
   const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => { p.errs.push(e.message); errs++; }); p.off = 0;
   p.offU = []; p.on('request', q => { if(/fonts\.googleapis/.test(q.url())) p.fonts = 1; else if(!/^(http:\/\/localhost|data:|blob:)/.test(q.url())){ p.off++; p.offU.push(q.url().slice(0, 80)); } }); await p.route(/fonts\.(googleapis|gstatic)/, r => r.abort()); return {ctx, p}; }
 const press = async (p, phone, sel) => { if(phone) await p.tap(sel); else { await p.waitForTimeout(120); await p.focus(sel); await p.keyboard.press('Enter'); } };   // after the page's own 30 ms focus on its gold button
-const score = async (p, phone, right) => { await p.waitForSelector('.rj-strip.on', {timeout:8000}); if(phone) await p.tap(right ? '.rj-ok' : '.rj-no'); else await p.keyboard.press(right ? 'r' : 'n'); };
+const score = async (p, phone, right) => {   // candidate 7 (A 36495ec9c): after the last road press lane C's run walks Shmuli to the gate before the end card; no Right/Not yet is shown then. Wait it out, and fail if the end card never comes
+  const h = await p.waitForFunction(() => { const s = window.RoyalJourney.step() || {}, on = document.querySelector('.rj-strip.on'); if(on) return 'score'; if(s.t === 'run' && s.run && s.run.n >= s.run.goal) return 'walk'; if(s.t === 'end') return 'end'; return false; }, null, {timeout:15000}).then(x => x.jsonValue());
+  if(h === 'walk'){ await p.waitForFunction(() => (window.RoyalJourney.step() || {}).t !== 'run', null, {timeout:10000}); return; }
+  if(h === 'end') return;
+  if(phone) await p.tap(right ? '.rj-ok' : '.rj-no'); else await p.keyboard.press(right ? 'r' : 'n'); };
 const step = p => p.evaluate(() => window.RoyalJourney.step());
 // the fixed strip: on top at both buttons, never over the Hebrew, never moves
 const stripLook = p => p.evaluate(() => { const s = document.querySelector('.rj-strip').getBoundingClientRect(), top = el => { const r = el.getBoundingClientRect(), h = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !!h && (h === el || el.contains(h)); };
@@ -49,6 +53,7 @@ async function play(p, phone, tag, o){ o = o || {}; const pos = new Set(); let m
     if(s.t === 'open'){ await p.waitForSelector('.rj-go'); await press(p, phone, '.rj-go'); await p.waitForTimeout(250); continue; }
     if(s.t === 'pick'){ const right = await p.evaluate(() => { const c = window.RoyalJourney.reader().ch, s = c.steps[c.k], its = s.its.filter(Boolean); return its[(s.n || 0) % its.length].answer; });
       await press(p, phone, `.rj-sign[data-o="${right}"]`); await p.waitForTimeout(900); continue; }
+    if(s.t === 'run' && s.run && s.run.n >= s.run.goal){ await score(p, phone, true); continue; }   // candidate 7: lane C walks him to the gate; nothing to score, no strip
     const L = await stripLook(p); pos.add(L.pos); if(!L.top || !L.clear) bad.push(`${s.t}@${s.k}`);
     const miss = o.miss && s.t === 'read' && !missed; if(miss) missed = true;
     await score(p, phone, !miss); await p.waitForTimeout(s.t === 'gate' ? 1900 : 700); }
