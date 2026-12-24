@@ -175,7 +175,7 @@ export async function createWorld(canvas) {
   const boat = fit(boatS, 4.2) || new THREE.Group(); scene.add(boat);
   boat.rotation.y = Math.PI;   /* the model's bow is toward +z: turn it to face down the river (-z) */
   const boatRoot = new THREE.Group(); boatRoot.add(boat); scene.add(boatRoot);
-  const cargoSt = {}, deckC = [];
+  const cargoSt = {}, deckC = [], deckP = []; deckP.n = 0;
   /* review 1 (ingredient 1): the goal rides with him: the new Sefer Torah stands on the deck at the stern, where he can see it the whole way (/pics/kkriyah-torah.webp) */
   { const bb = new THREE.Box3().setFromObject(boat), t = texL.load('/pics/kkriyah-torah.webp'); t.colorSpace = THREE.SRGBColorSpace;
     const torah = cargoSt.torah = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true })); torah.scale.set(1.5, 1.5, 1);
@@ -300,6 +300,10 @@ export async function createWorld(canvas) {
   const PPL = ['/pics/game-harbour-keeper.webp', '/pics/game-harbour-docker.webp', '/pics/game-harbour-boy-rope.webp', '/pics/game-harbour-men-group.webp'].map(u => { const t = texL.load(u); t.colorSpace = THREE.SRGBColorSpace; return t; });
   function person(k, side) { const t = PPL[k % PPL.length], sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true })), h = k === 3 ? 3.4 : 3.1, asp = t.image && t.image.width ? t.image.width / t.image.height : 0.45;
     sp.scale.set(h * asp, h, 1); sp.position.set(side * (RW + 2.6 + (k === 3 ? 1.6 : 0)), bankH(side * (RW + 2.6), 0) + h / 2 - 0.1, -0.6); sp.userData = { h, y0: sp.position.y }; return sp; }
+  { const bb = new THREE.Box3().setFromObject(boat);
+    /* G-WATER gorge rescue: up to 3 men he pulled from the spray stand on the deck (the same river people cut-outs) */
+    for (let i = 0; i < 3; i++) { const sp = person(i === 1 ? 1 : 2, 1); sp.scale.multiplyScalar(0.42); sp.position.set(i === 0 ? -0.95 : i === 1 ? 0.95 : 0, bb.min.y + (bb.max.y - bb.min.y) * 0.42 + 0.5 + sp.scale.y / 2, bb.max.z - (i === 2 ? 2.6 : 1.35)); sp.visible = false; boatRoot.add(sp); deckP.push(sp); }
+  }
   let G = null;   /* the gate (rope) coming: { s, item, group, lanes: [{ x, v, key, label }], chosen, done, mist } */
   function xOf(v, line) { return -RA + (v - line.lo) / (line.hi - line.lo) * RA * 2; }
   function spawnGate(it, who) {
@@ -352,14 +356,27 @@ export async function createWorld(canvas) {
       const fb = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ map: boardTex(it.from.label, 300, 210, false, '#e0a400'), transparent: true }));
       fb.scale.setScalar(BS() * 1.05); fb.position.set(0, 1.5 * BS(), 0); buoy.add(fb);
       buoy.position.set(bx, 0.55, 1.4); g.add(buoy); }
-    G = { s, it, group: g, ppl, cheer: 0, rope, corks, boards, lanes, lanG, chosen: -1, done: false, near: false, mist: it.kind === 'pick' ? 1 : 0, tags: [], line, ring, buoy };
+    const res = it.rescue && it.kind === 'spot' ? rescueAdd(g) : null;
+    G = { s, it, group: g, ppl, res, cheer: 0, rope, corks, boards, lanes, lanG, chosen: -1, done: false, near: false, mist: it.kind === 'pick' ? 1 : 0, tags: [], line, ring, buoy };
     setMist(G.mist);
     return lanes.length;
+  }
+  /* G-WATER gorge rescue: a man is stuck on a log raft in the spray just past the rope, at the rope's right place. The spray hides him
+     until the boat commits, so he can only be found by the number line; a right channel pulls him aboard, a wrong one shows where he was */
+  const sprayT = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 64; const x = c.getContext('2d'), gr = x.createLinearGradient(0, 0, 0, 64);
+    gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.35, 'rgba(240,246,250,0.95)'); gr.addColorStop(0.8, 'rgba(235,243,248,0.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 256, 64);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  function rescueAdd(g) {
+    const man = person(2, 1); man.position.set(0, 1.75, -5.5); man.visible = false; man.userData.y0 = 1.75;
+    const raft = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.32, 1.4), logMat); raft.position.set(0, 0.05, -5.5); raft.visible = false;
+    const spray = new THREE.Mesh(new THREE.PlaneGeometry(RW * 2 + 4, 5.5), new THREE.MeshBasicMaterial({ map: sprayT, transparent: true, depthWrite: false, opacity: 1 })); spray.position.set(0, 2.1, -3.2); spray.renderOrder = 3;
+    g.add(man); g.add(raft); g.add(spray); return { man, raft, spray, fade: 0, fly: 0, x: 0 };
   }
   function ringReach(i) { let r = 1.6; G.lanG.forEach((o, j) => { if (j !== i) r = Math.min(r, Math.abs(o.position.x - G.lanG[i].position.x) / 2 + 0.05); }); return Math.max(0.5, r); }   /* the ring shows only when he is really in a channel */
   function nearLane() { if (!G || G.done) return -1; let b = -1, bd = 1e9; G.lanG.forEach((o, i) => { const dd = Math.abs(o.position.x - st.x); if (dd < bd) { bd = dd; b = i; } }); return b; }
   function setMist(k) { if (!G) return; const o = 1 - k * 0.85; G.rope.material.opacity = o; G.corks.forEach(c => { c.material.opacity = o; }); G.boards.forEach(b => { b.material.opacity = o; }); }
-  function killGate() { if (!G) return; scene.remove(G.group); G.group.traverse(o => { if (o.geometry && o.geometry !== tickGeo && o.geometry !== ringGeo) o.geometry.dispose(); if (o.material && o.material.map && o.material.map.isCanvasTexture) o.material.map.dispose(); if (o.material && o.material.userData.deep) o.material.dispose(); }); G = null; }
+  function aboard() { deckP.n = Math.min(3, deckP.n + 1); deckP.forEach((d, i) => { d.visible = i < deckP.n; }); }
+  function killGate() { if (!G) return; if (G.res && G.res.fly > 0 && G.res.fly < 1) aboard(); scene.remove(G.group); G.group.traverse(o => { if (o.geometry && o.geometry !== tickGeo && o.geometry !== ringGeo) o.geometry.dispose(); if (o.material && o.material.map && o.material.map.isCanvasTexture) o.material.map.dispose(); if (o.material && o.material.userData.deep) o.material.dispose(); }); G = null; }
   /* after he steers: every channel slides to its true place on the rope and shows its number (the rope teaches) */
   function reveal(rightLane) {
     if (!G) return; const line = G.line;
@@ -411,7 +428,7 @@ export async function createWorld(canvas) {
       { const atRope = G && !G.done && G.s - Tr < 36, want = atRope || dock.on ? 0 : Math.sin(Tr * 0.012) * 0.0007 * (1 + st.rapids * 0.6); bendU.value += (want - bendU.value) * Math.min(1, dt * (want === 0 ? 1.6 : 0.5)); }
       const target = st.ride ? st.want * (1 + st.rapids * 0.35) * hold * (st.slow > 0 ? 0.35 : 1) * (st.zoom > 0 ? 1.6 : 1) * (st.hard ? 1.3 : 1) * (st.brake ? 0.4 : 1) : 0;
       st.speed += (target - st.speed) * Math.min(1, dt * (st.slow > 0 ? 6 : 1.6));
-      st.slow -= dt; st.zoom -= dt;
+      st.slow -= dt; st.zoom -= dt; if (st.zoom > 0 && G && !G.done && G.near && G.chosen < 0) st.zoom = 0;   /* a boost never eats reading time */
       Tr += st.speed * dt;
       /* HE STEERS: holding a side slides the boat; the current pushes it off line (more in white water, none in Calm water, little
          while he waits at a rope so it never pulls him out of a channel while he thinks); the bank bumps and slows him */
@@ -445,6 +462,11 @@ export async function createWorld(canvas) {
       if (G) { G.group.position.z = -(G.s - Tr);
         if (G.reveal != null && G.reveal < 1) { G.reveal = Math.min(1, G.reveal + dt * 1.4); setMist((G.mist || 0) * (1 - G.reveal));
           G.lanes.forEach((l, i) => { G.lanG[i].position.x += (l.to - G.lanG[i].position.x) * Math.min(1, dt * 4); G.tags[i].material.opacity = Math.min(1, G.reveal * 1.6); }); }
+        if (G.res) { const r = G.res; if (r.fade > 0 && r.fade < 1) { r.fade = Math.min(1, r.fade + dt * 1.6); r.spray.material.opacity = 1 - r.fade; }
+          r.man.position.y = r.man.userData.y0 + (r.ok ? 0 : Math.abs(Math.sin(st.clock * 6)) * 0.15);   /* if he was missed, he waves */
+          if (r.ok && G.s - Tr < 3 && !r.fly) { r.fly = 1e-3; }   /* the boat reaches him: he steps aboard */
+          if (r.fly > 0 && r.fly < 1) { r.fly = Math.min(1, r.fly + dt * 3); r.man.position.x += (st.x - r.man.position.x) * Math.min(1, dt * 8); r.man.position.y = r.man.userData.y0 + Math.sin(r.fly * Math.PI) * 1.6;
+            if (r.fly >= 1) { r.man.visible = false; aboard(); foam(st.x, -0.5, 14, 1, 1); } } }
         if (G.s - Tr < (G.ok ? -5 : -14)) killGate(); }
       /* river rocks he steers around */
       for (const L of snags) { if (!L.live) continue; const d = L.s - Tr; L.m.position.set(L.x, -0.35 + Math.sin(st.clock * 1.5 + L.s) * 0.03, -d);
@@ -499,6 +521,7 @@ export async function createWorld(canvas) {
       if (ok && fast) st.zoom = 1.4;
       if (!ok) { G.sandX = G.lanes[lane].x; sandMat.opacity = 0.75; G.right = rightLane; G.slump = 1.4; }   /* the bank group slumps for a moment */
       else { G.cheer = 2.2; const lx = G.lanes[lane].x; setTimeout(() => { foam(lx - 0.75, -11, 26, 0.5, 3.2); foam(lx + 0.75, -11, 26, 0.5, 3.2); }, 250); setTimeout(() => { foam(st.x, -1, 40, 2.4, 2.2); st.kick = 0.35; }, 600); }
+      if (G.res) { const r = G.res, x = G.lanes[rightLane].x; r.x = x; r.man.position.x = x; r.raft.position.x = x; r.man.visible = r.raft.visible = true; r.fade = 1e-3; r.ok = ok; }
       reveal(rightLane); },
     gateDist: () => (G ? G.s - Tr : null),
     clear() { killGate(); sandMat.opacity = 0; fast.live = false; fast.m.visible = false; snags.forEach(l => { l.live = false; l.m.visible = false; }); },
@@ -566,10 +589,13 @@ export async function createWorld(canvas) {
       skyU.top.value.setHex(M.top); skyU.hor.value.setHex(M.hor); if (on) { skyU.top.value.lerp(new THREE.Color(0x4a5563), 0.6); skyU.hor.value.lerp(new THREE.Color(0x8a9096), 0.7); skyU.glow.value.lerp(new THREE.Color(0x9aa2aa), 0.8); } else skyU.glow.value.setHex(M.sun); sun.intensity = M.sunI * (on ? 0.5 : 1); },
     /* rescued crates ride on the deck: up to 4 show, stacked by the Torah */
     deck(n) { deckC.forEach((c, i) => { c.visible = i < n; }); },
-    /* a banked boost he fires: a surge of speed, only on open water (never into a waiting rope or wave) */
-    boost() { if ((G && !G.done && G.s - Tr < 45) || waveS() != null || st.paused) return false; st.zoom = 2.2; st.kick = 0.4; foam(st.x, -1, 60, 2.6, 2.8); return true; },
-    rapids(on, boss) { st.rapidsTo = on ? 1 : 0;
-      const was = gorge.on; gorge.on = !!(on && boss); if (gorge.on && !was) { gorge.k = gorge.kTo = 0; wall.forEach(p => { p.s = Tr + 70 + p.off; }); }
+    crew(n) { deckP.n = n; deckP.forEach((d, i) => { d.visible = i < n; }); },
+    rescueState: () => (G && G.res ? { shown: G.res.man.visible, x: G.res.x, spray: G.res.spray.material.opacity, aboard: deckP.n } : { aboard: deckP.n }),
+    /* a banked boost he fires: a surge of speed up to the next rope (never once he is reading a rope, never at a crate wave) */
+    boost() { if ((G && !G.done && G.near && G.chosen < 0) || waveS() != null || st.paused) return false; st.zoom = 2.2; st.kick = 0.4; foam(st.x, -1, 60, 2.6, 2.8); return true; },
+    rapids(on, boss, rock) { st.rapidsTo = on ? 1 : 0;
+      const was = gorge.on; gorge.on = !!(on && (boss || rock != null));
+      if (gorge.on && rock != null) walls.parts.forEach(p => { p.im.material.color.setHex(rock); });   /* G-WATER gorge: each chapter's gorge its own rock (grey, red, black, pale, slate) */ if (gorge.on && !was) { gorge.k = gorge.kTo = 0; wall.forEach(p => { p.s = Tr + 70 + p.off; }); }
       sun.intensity = M.sunI * (gorge.on ? 0.55 : 1); hemi.intensity = M.hemi * (gorge.on ? 0.7 : 1); const c = new THREE.Color(M.fog); if (on) c.lerp(new THREE.Color(0x8c9aa6), 0.45); scene.fog.color.copy(c); skyU.hor.value.setHex(M.hor); if (on) skyU.hor.value.lerp(new THREE.Color(0x9aa8b4), 0.4); },
     stats: () => ({ lowEnd, rMs: st.rMs, jMs: st.jMs, res: ar.k, calls: renderer.info.render.calls, tris: renderer.info.render.triangles, frames: st.frames, speed: st.speed, Tr, x: st.x, vx: st.vx, drift: st.drift, go: st.go, near: G && !G.done && G.near ? G.s - Tr : null, lined: nearLane(), lanes: G ? G.lanes.map(l => ({ key: l.key, x: l.x })) : [], chosen: G ? G.chosen : -1, fast: fast.live ? { x: fast.x, d: fast.s - Tr } : null, rocks: snags.filter(l => l.live).map(l => ({ x: l.x, d: l.s - Tr })), rival: rv.on ? { d: rv.s - Tr, x: rv.x, lead: rv.lead } : null, boat: !!boatS, models: [boatS, pineS, rockS, peakS, lanS].map(Boolean) })
   };
