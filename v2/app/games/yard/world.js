@@ -521,15 +521,17 @@ export async function createYard(canvas) {
     if (lift) {
       const L = lift, w = L.w, wp = new THREE.Vector3(); w.g.getWorldPosition(wp);
       const sp = hoistSpeed * zoomK, TR = L.trick;
-      const to = { a: Math.atan2(-(wp.z - crane.position.z), wp.x - crane.position.x), arm: Math.hypot(wp.x - crane.position.x, wp.z - crane.position.z) };
+      if (L.aim == null && w.load) { bb.setFromObject(w.load); bb.getCenter(bc); L.aim = { x: bc.x, z: bc.z }; L.dropT = Math.max(2.6, Math.min(7.6, slew.position.y - 0.2 - (bb.max.y + 0.75))); }   /* REV-FLAG-BUILD MUST 1: the hook comes down over HIS load and stops just above it (it was always 7.6 down, so the load was pulled through the wagon bed) */
+      const ax = L.aim ? L.aim.x : wp.x, az = L.aim ? L.aim.z : wp.z, dT = L.dropT || 7.6;
+      const to = { a: Math.atan2(-(az - crane.position.z), ax - crane.position.x), arm: Math.hypot(ax - crane.position.x, az - crane.position.z) };
       const gate = { a: Math.atan2(-(gateG.position.z - crane.position.z), gateG.position.x - crane.position.x), arm: Math.hypot(gateG.position.x - crane.position.x, gateG.position.z - crane.position.z) };
       L.k += raw * sp;   /* real time: the next order never waits on a slow machine (MISTAKES 29) */
       const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
-      if (L.stage === 0) { const e = ease(L.k / 0.8); crn.slewA += (to.a - crn.slewA) * e; crn.arm += (to.arm - crn.arm) * e; crn.drop = 3 + e * 4.6; if (L.k > 0.9) { L.stage = 1; L.k = 0; const ld = w.load; w.g.userData.cargo.remove(ld); w.load = null; sling.add(ld); grip(ld); L.ld = ld; dust(wp.x, 0.9, wp.z, 10); } }
-      else if (L.stage === 1) { const e = ease(L.k / 0.7); crn.drop = 7.6 - e * 5.4; if (L.k > 0.75) { L.stage = 2; L.k = 0; L.a0 = crn.slewA; L.r0 = crn.arm; if (L.onLifted) { const f = L.onLifted; L.onLifted = null; f(); } } }
+      if (L.stage === 0) { const e = ease(L.k / 0.8); crn.slewA += (to.a - crn.slewA) * e; crn.arm += (to.arm - crn.arm) * e; crn.drop = 3 + e * (dT - 3); if (L.k > 0.9) { L.stage = 1; L.k = 0; const ld = w.load; w.load = null; poseCrane(); slew.updateMatrixWorld(true); sling.attach(ld); L.q0 = ld.quaternion.clone(); ropes(true, ld); L.ld = ld; L.d0 = crn.drop; dust(wp.x, 0.9, wp.z, 10); } }   /* gripped where it sits: the same pieces, no jump, no sinking */
+      else if (L.stage === 1) { const e = ease(L.k / 0.7); crn.drop = L.d0 - e * (L.d0 - 2.2); if (L.k > 0.75) { L.stage = 2; L.k = 0; L.a0 = crn.slewA; L.r0 = crn.arm; if (L.onLifted) { const f = L.onLifted; L.onLifted = null; f(); } } }
       else if (L.stage === 2) { const e = ease(L.k / 0.9); crn.slewA = L.a0 + (gate.a - L.a0) * e + (TR && TR.swing ? Math.PI * 2 * e : 0); crn.arm = L.r0 + (gate.arm - L.r0) * e;
-        if (TR && L.ld) { if (TR.spin) L.ld.rotation.y = TR.spin * Math.PI * 2 * e; if (TR.flip) L.ld.rotation.x = Math.PI * 2 * e; }   /* the trick, on the way to the gate */
-        if (L.k > 0.95) { L.stage = 3; L.k = 0; if (L.ld) L.ld.rotation.set(0, 0, 0); } }
+        if (TR && L.ld && L.q0) { L.ld.quaternion.copy(L.q0); if (TR.spin) L.ld.rotateY(TR.spin * Math.PI * 2 * e); if (TR.flip) L.ld.rotateX(Math.PI * 2 * e); }   /* the trick, on the way to the gate */
+        if (L.k > 0.95) { L.stage = 3; L.k = 0; if (L.ld && L.q0) L.ld.quaternion.copy(L.q0); } }
       else if (L.stage === 3) { const e = ease(L.k / 0.5); crn.drop = 2.2 + e * 1.2; if (L.k > 0.55) { carried = L.ld; ropes(false); const done = L.onDone; lift = null; if (done) done(); if (carried === L.ld) { sling.remove(carried); carried = null; } } }   /* lay() sets this same load into the wall; nothing else takes it away */
       wheel.rotation.z += dt * 3 * sp;
       poseCrane();
