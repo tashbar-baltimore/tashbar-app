@@ -1,0 +1,146 @@
+[
+ {
+  "id": "U01",
+  "what": "empty transcript",
+  "target": "בָּ",
+  "transcript": "",
+  "expect": "UNCERTAIN"
+ },
+ {
+  "id": "U02",
+  "what": "only spaces",
+  "target": "בָּ",
+  "transcript": "   ",
+  "expect": "UNCERTAIN"
+ },
+ {
+  "id": "U03",
+  "what": "[silence] marker",
+  "target": "בָּ",
+  "transcript": "[silence]",
+  "expect": "UNCERTAIN"
+ },
+ {
+  "id": "U04",
+  "what": "Latin letters (ba)",
+  "target": "בָּ",
+  "transcript": "ba",
+  "expect": "UNCERTAIN"
+ },
+ {
+  "id": "U05",
+  "what": "digits",
+  "target": "בָּ",
+  "transcript": "123",
+  "expect": "UNCERTAIN"
+ },
+ {
+  "id": "U06",
+  "what": "an emoji",
+  "target": "בָּ",
+  "transcript": "😀",
+  "expect": "UNCERTAIN"
+ },
+ {
+  "id": "U07",
+  "what": "confidence not a number",
+  "target": "בָּ",
+  "transcript": "בָּ",
+  "confidence": "NaN",
+  "expect": "UNCERTAIN"
+ },
+ {
+  "id": "U08",
+  "what": "confidence above 1",
+  "target": "בָּ",
+  "transcript": "בָּ",
+  "confidence": 1.5,
+  "expect": "UNCERTAIN"
+ },
+ {
+  "id": "U09",
+  "what": "confidence below 0",
+  "target": "בָּ",
+  "transcript": "בָּ",
+  "confidence": -0.1,
+  "expect": "UNCERTAIN"
+ },
+ {
+  "id": "U10",
+  "what": "confidence 0.2 (the engine is unsure)",
+  "target": "בָּ",
+  "transcript": "בָּ",
+  "confidence": 0.2,
+  "expect": "UNCERTAIN"
+ },
+ {
+  "id": "U11",
+  "what": "over 80 characters",
+  "target": "בָּ",
+  "transcript": "בָּ בָּ בָּ בָּ בָּ בָּ בָּ בָּ בָּ בָּ בָּ בָּ בָּ בָּ בָּ בָּ בָּ בָּ בָּ בָּ בָּ בָּ בָּ בָּ בָּ בָּ בָּ בָּ בָּ בָּ ",
+  "expect": "UNCERTAIN"
+ },
+ {
+  "id": "U12",
+  "what": "Yiddish double-vav sign",
+  "target": "וַ",
+  "transcript": "װַ",
+  "expect": "UNCERTAIN"
+ },
+ {
+  "id": "U13",
+  "what": "right-to-left mark inside",
+  "target": "בָּ",
+  "transcript": "ב‏ָּ",
+  "expect": "UNCERTAIN"
+ },
+ {
+  "id": "U14",
+  "what": "unpointed letter for a pointed target (what general ASR gives)",
+  "target": "בָּ",
+  "transcript": "ב",
+  "expect": "notRight"
+ },
+ {
+  "id": "U15",
+  "what": "unpointed word (melech) for the pointed word",
+  "target": "מֶלֶךְ",
+  "transcript": "מלך",
+  "expect": "notRight"
+ },
+ {
+  "id": "U16",
+  "what": "shin with no dot for target shin",
+  "target": "שַׁ",
+  "transcript": "שַ",
+  "expect": "notRight"
+ },
+ {
+  "id": "U17",
+  "what": "said twice with a change (self-correction, ba then bo)",
+  "target": "בָּ",
+  "transcript": "בַּ בָּ",
+  "expect": "notRight"
+ },
+ {
+  "id": "U18",
+  "what": "same marks in another order (kamatz before dagesh)",
+  "target": "בָּ",
+  "transcript": "בָּ",
+  "expect": "RIGHT"
+ },
+ {
+  "id": "U19",
+  "what": "a cantillation mark added",
+  "target": "בָּ",
+  "transcript": "בָּ֑",
+  "expect": "RIGHT"
+ },
+ {
+  "id": "U20",
+  "what": "target itself unpointed",
+  "target": "בא",
+  "transcript": "בא",
+  "expect": "notRight"
+ }
+]

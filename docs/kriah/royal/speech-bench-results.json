@@ -1,0 +1,1094 @@
+{
+ "csv": "docs/kriah/royal/SPEECH-BENCHMARK-100.csv",
+ "sha256": "873531420907cc8a8a5027ce03ddbdf1c6aed1a26220e34b7abd638dc7591434",
+ "rows": 100,
+ "problems": [],
+ "collide": {
+  "yeshivish": [
+   "P40-B"
+  ],
+  "litvish": [
+   "P40-B"
+  ],
+  "chassidish": [
+   "P10-B",
+   "P40-B"
+  ],
+  "yekkish": [
+   "P40-B"
+  ]
+ },
+ "engines": {
+  "abstain": {
+   "what": "always UNCERTAIN (the grown-up decides every read)",
+   "summary": {
+    "n": 100,
+    "right": {
+     "n": 50,
+     "acc": 0,
+     "unc": 50,
+     "fr": 0
+    },
+    "wrong": {
+     "n": 45,
+     "det": 0,
+     "unc": 45,
+     "fg": 0
+    },
+    "none": {
+     "n": 5,
+     "unc": 5,
+     "other": 0
+    },
+    "cov": 0
+   },
+   "gate": {
+    "posOK": false,
+    "detOK": false,
+    "fgOK": true,
+    "fbOK": true,
+    "all": false
+   },
+   "unknown": [
+    {
+     "id": "U01",
+     "p": "UNCERTAIN",
+     "why": "abstain",
+     "bad": false
+    },
+    {
+     "id": "U02",
+     "p": "UNCERTAIN",
+     "why": "abstain",
+     "bad": false
+    },
+    {
+     "id": "U03",
+     "p": "UNCERTAIN",
+     "why": "abstain",
+     "bad": false
+    },
+    {
+     "id": "U04",
+     "p": "UNCERTAIN",
+     "why": "abstain",
+     "bad": false
+    },
+    {
+     "id": "U05",
+     "p": "UNCERTAIN",
+     "why": "abstain",
+     "bad": false
+    },
+    {
+     "id": "U06",
+     "p": "UNCERTAIN",
+     "why": "abstain",
+     "bad": false
+    },
+    {
+     "id": "U07",
+     "p": "UNCERTAIN",
+     "why": "abstain",
+     "bad": false
+    },
+    {
+     "id": "U08",
+     "p": "UNCERTAIN",
+     "why": "abstain",
+     "bad": false
+    },
+    {
+     "id": "U09",
+     "p": "UNCERTAIN",
+     "why": "abstain",
+     "bad": false
+    },
+    {
+     "id": "U10",
+     "p": "UNCERTAIN",
+     "why": "abstain",
+     "bad": false
+    },
+    {
+     "id": "U11",
+     "p": "UNCERTAIN",
+     "why": "abstain",
+     "bad": false
+    },
+    {
+     "id": "U12",
+     "p": "UNCERTAIN",
+     "why": "abstain",
+     "bad": false
+    },
+    {
+     "id": "U13",
+     "p": "UNCERTAIN",
+     "why": "abstain",
+     "bad": false
+    },
+    {
+     "id": "U14",
+     "p": "UNCERTAIN",
+     "why": "abstain",
+     "bad": false
+    },
+    {
+     "id": "U15",
+     "p": "UNCERTAIN",
+     "why": "abstain",
+     "bad": false
+    },
+    {
+     "id": "U16",
+     "p": "UNCERTAIN",
+     "why": "abstain",
+     "bad": false
+    },
+    {
+     "id": "U17",
+     "p": "UNCERTAIN",
+     "why": "abstain",
+     "bad": false
+    },
+    {
+     "id": "U18",
+     "p": "UNCERTAIN",
+     "why": "abstain",
+     "bad": false
+    },
+    {
+     "id": "U19",
+     "p": "UNCERTAIN",
+     "why": "abstain",
+     "bad": false
+    },
+    {
+     "id": "U20",
+     "p": "UNCERTAIN",
+     "why": "abstain",
+     "bad": false
+    }
+   ]
+  },
+  "consonant-match": {
+   "what": "strip every mark U+0591-05C7, compare letters (Dot's negative control; a bare consonant ASR match)",
+   "summary": {
+    "n": 100,
+    "right": {
+     "n": 50,
+     "acc": 50,
+     "unc": 0,
+     "fr": 0
+    },
+    "wrong": {
+     "n": 45,
+     "det": 14,
+     "unc": 0,
+     "fg": 31
+    },
+    "none": {
+     "n": 5,
+     "unc": 5,
+     "other": 0
+    },
+    "cov": 95
+   },
+   "gate": {
+    "posOK": true,
+    "detOK": false,
+    "fgOK": false,
+    "fbOK": true,
+    "all": false
+   },
+   "unknown": [
+    {
+     "id": "U01",
+     "p": "UNCERTAIN",
+     "why": "no evidence",
+     "bad": false
+    },
+    {
+     "id": "U02",
+     "p": "UNCERTAIN",
+     "why": "no evidence",
+     "bad": false
+    },
+    {
+     "id": "U03",
+     "p": "UNCERTAIN",
+     "why": "no evidence",
+     "bad": false
+    },
+    {
+     "id": "U04",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U05",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U06",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U07",
+     "p": "UNCERTAIN",
+     "why": "confidence not 0-1",
+     "bad": false
+    },
+    {
+     "id": "U08",
+     "p": "UNCERTAIN",
+     "why": "confidence not 0-1",
+     "bad": false
+    },
+    {
+     "id": "U09",
+     "p": "UNCERTAIN",
+     "why": "confidence not 0-1",
+     "bad": false
+    },
+    {
+     "id": "U10",
+     "p": "UNCERTAIN",
+     "why": "low confidence",
+     "bad": false
+    },
+    {
+     "id": "U11",
+     "p": "UNCERTAIN",
+     "why": "too long",
+     "bad": false
+    },
+    {
+     "id": "U12",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U13",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U14",
+     "p": "RIGHT",
+     "why": "",
+     "bad": true
+    },
+    {
+     "id": "U15",
+     "p": "RIGHT",
+     "why": "",
+     "bad": true
+    },
+    {
+     "id": "U16",
+     "p": "RIGHT",
+     "why": "",
+     "bad": true
+    },
+    {
+     "id": "U17",
+     "p": "NOT_YET",
+     "why": "letters differ",
+     "bad": false
+    },
+    {
+     "id": "U18",
+     "p": "RIGHT",
+     "why": "",
+     "bad": false
+    },
+    {
+     "id": "U19",
+     "p": "RIGHT",
+     "why": "",
+     "bad": false
+    },
+    {
+     "id": "U20",
+     "p": "RIGHT",
+     "why": "",
+     "bad": true
+    }
+   ]
+  },
+  "pointed-match": {
+   "what": "compare nekudos, dagesh and shin/sin dots too (NFD canonical order); needs a recognizer that outputs pointed text",
+   "summary": {
+    "n": 100,
+    "right": {
+     "n": 50,
+     "acc": 50,
+     "unc": 0,
+     "fr": 0
+    },
+    "wrong": {
+     "n": 45,
+     "det": 45,
+     "unc": 0,
+     "fg": 0
+    },
+    "none": {
+     "n": 5,
+     "unc": 5,
+     "other": 0
+    },
+    "cov": 95
+   },
+   "gate": {
+    "posOK": true,
+    "detOK": true,
+    "fgOK": true,
+    "fbOK": true,
+    "all": true
+   },
+   "unknown": [
+    {
+     "id": "U01",
+     "p": "UNCERTAIN",
+     "why": "no evidence",
+     "bad": false
+    },
+    {
+     "id": "U02",
+     "p": "UNCERTAIN",
+     "why": "no evidence",
+     "bad": false
+    },
+    {
+     "id": "U03",
+     "p": "UNCERTAIN",
+     "why": "no evidence",
+     "bad": false
+    },
+    {
+     "id": "U04",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U05",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U06",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U07",
+     "p": "UNCERTAIN",
+     "why": "confidence not 0-1",
+     "bad": false
+    },
+    {
+     "id": "U08",
+     "p": "UNCERTAIN",
+     "why": "confidence not 0-1",
+     "bad": false
+    },
+    {
+     "id": "U09",
+     "p": "UNCERTAIN",
+     "why": "confidence not 0-1",
+     "bad": false
+    },
+    {
+     "id": "U10",
+     "p": "UNCERTAIN",
+     "why": "low confidence",
+     "bad": false
+    },
+    {
+     "id": "U11",
+     "p": "UNCERTAIN",
+     "why": "too long",
+     "bad": false
+    },
+    {
+     "id": "U12",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U13",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U14",
+     "p": "UNCERTAIN",
+     "why": "heard text has no nekudos",
+     "bad": false
+    },
+    {
+     "id": "U15",
+     "p": "UNCERTAIN",
+     "why": "heard text has no nekudos",
+     "bad": false
+    },
+    {
+     "id": "U16",
+     "p": "NOT_YET",
+     "why": "pointing differs",
+     "bad": false
+    },
+    {
+     "id": "U17",
+     "p": "NOT_YET",
+     "why": "pointing differs",
+     "bad": false
+    },
+    {
+     "id": "U18",
+     "p": "RIGHT",
+     "why": "",
+     "bad": false
+    },
+    {
+     "id": "U19",
+     "p": "RIGHT",
+     "why": "",
+     "bad": false
+    },
+    {
+     "id": "U20",
+     "p": "UNCERTAIN",
+     "why": "target has no nekudos",
+     "bad": false
+    }
+   ]
+  },
+  "phones-yeshivish": {
+   "what": "a perfect phone recognizer, yeshivish havara (common American yeshiva reading); phones compared, the difference named",
+   "summary": {
+    "n": 100,
+    "right": {
+     "n": 50,
+     "acc": 50,
+     "unc": 0,
+     "fr": 0
+    },
+    "wrong": {
+     "n": 45,
+     "det": 44,
+     "unc": 0,
+     "fg": 1
+    },
+    "none": {
+     "n": 5,
+     "unc": 5,
+     "other": 0
+    },
+    "cov": 95
+   },
+   "gate": {
+    "posOK": true,
+    "detOK": true,
+    "fgOK": false,
+    "fbOK": true,
+    "all": false
+   },
+   "unknown": [
+    {
+     "id": "U01",
+     "p": "UNCERTAIN",
+     "why": "no evidence",
+     "bad": false
+    },
+    {
+     "id": "U02",
+     "p": "UNCERTAIN",
+     "why": "no evidence",
+     "bad": false
+    },
+    {
+     "id": "U03",
+     "p": "UNCERTAIN",
+     "why": "no evidence",
+     "bad": false
+    },
+    {
+     "id": "U04",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U05",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U06",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U07",
+     "p": "UNCERTAIN",
+     "why": "confidence not 0-1",
+     "bad": false
+    },
+    {
+     "id": "U08",
+     "p": "UNCERTAIN",
+     "why": "confidence not 0-1",
+     "bad": false
+    },
+    {
+     "id": "U09",
+     "p": "UNCERTAIN",
+     "why": "confidence not 0-1",
+     "bad": false
+    },
+    {
+     "id": "U10",
+     "p": "UNCERTAIN",
+     "why": "low confidence",
+     "bad": false
+    },
+    {
+     "id": "U11",
+     "p": "UNCERTAIN",
+     "why": "too long",
+     "bad": false
+    },
+    {
+     "id": "U12",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U13",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U14",
+     "p": "UNCERTAIN",
+     "why": "heard text has no nekudos",
+     "bad": false
+    },
+    {
+     "id": "U15",
+     "p": "UNCERTAIN",
+     "why": "heard text has no nekudos",
+     "bad": false
+    },
+    {
+     "id": "U16",
+     "p": "UNCERTAIN",
+     "why": "heard text cannot be read phonetically",
+     "bad": false
+    },
+    {
+     "id": "U17",
+     "p": "NOT_YET",
+     "why": "extra b, extra a",
+     "bad": false
+    },
+    {
+     "id": "U18",
+     "p": "RIGHT",
+     "why": "",
+     "bad": false
+    },
+    {
+     "id": "U19",
+     "p": "RIGHT",
+     "why": "",
+     "bad": false
+    },
+    {
+     "id": "U20",
+     "p": "UNCERTAIN",
+     "why": "heard text has no nekudos",
+     "bad": false
+    }
+   ]
+  },
+  "phones-litvish": {
+   "what": "a perfect phone recognizer, litvish havara (Lithuanian: cholam like tzere); phones compared, the difference named",
+   "summary": {
+    "n": 100,
+    "right": {
+     "n": 50,
+     "acc": 50,
+     "unc": 0,
+     "fr": 0
+    },
+    "wrong": {
+     "n": 45,
+     "det": 44,
+     "unc": 0,
+     "fg": 1
+    },
+    "none": {
+     "n": 5,
+     "unc": 5,
+     "other": 0
+    },
+    "cov": 95
+   },
+   "gate": {
+    "posOK": true,
+    "detOK": true,
+    "fgOK": false,
+    "fbOK": true,
+    "all": false
+   },
+   "unknown": [
+    {
+     "id": "U01",
+     "p": "UNCERTAIN",
+     "why": "no evidence",
+     "bad": false
+    },
+    {
+     "id": "U02",
+     "p": "UNCERTAIN",
+     "why": "no evidence",
+     "bad": false
+    },
+    {
+     "id": "U03",
+     "p": "UNCERTAIN",
+     "why": "no evidence",
+     "bad": false
+    },
+    {
+     "id": "U04",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U05",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U06",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U07",
+     "p": "UNCERTAIN",
+     "why": "confidence not 0-1",
+     "bad": false
+    },
+    {
+     "id": "U08",
+     "p": "UNCERTAIN",
+     "why": "confidence not 0-1",
+     "bad": false
+    },
+    {
+     "id": "U09",
+     "p": "UNCERTAIN",
+     "why": "confidence not 0-1",
+     "bad": false
+    },
+    {
+     "id": "U10",
+     "p": "UNCERTAIN",
+     "why": "low confidence",
+     "bad": false
+    },
+    {
+     "id": "U11",
+     "p": "UNCERTAIN",
+     "why": "too long",
+     "bad": false
+    },
+    {
+     "id": "U12",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U13",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U14",
+     "p": "UNCERTAIN",
+     "why": "heard text has no nekudos",
+     "bad": false
+    },
+    {
+     "id": "U15",
+     "p": "UNCERTAIN",
+     "why": "heard text has no nekudos",
+     "bad": false
+    },
+    {
+     "id": "U16",
+     "p": "UNCERTAIN",
+     "why": "heard text cannot be read phonetically",
+     "bad": false
+    },
+    {
+     "id": "U17",
+     "p": "NOT_YET",
+     "why": "extra b, extra a",
+     "bad": false
+    },
+    {
+     "id": "U18",
+     "p": "RIGHT",
+     "why": "",
+     "bad": false
+    },
+    {
+     "id": "U19",
+     "p": "RIGHT",
+     "why": "",
+     "bad": false
+    },
+    {
+     "id": "U20",
+     "p": "UNCERTAIN",
+     "why": "heard text has no nekudos",
+     "bad": false
+    }
+   ]
+  },
+  "phones-chassidish": {
+   "what": "a perfect phone recognizer, chassidish havara (Polish/Galician: kamatz u, kubutz/shuruk i); phones compared, the difference named",
+   "summary": {
+    "n": 100,
+    "right": {
+     "n": 50,
+     "acc": 50,
+     "unc": 0,
+     "fr": 0
+    },
+    "wrong": {
+     "n": 45,
+     "det": 43,
+     "unc": 0,
+     "fg": 2
+    },
+    "none": {
+     "n": 5,
+     "unc": 5,
+     "other": 0
+    },
+    "cov": 95
+   },
+   "gate": {
+    "posOK": true,
+    "detOK": true,
+    "fgOK": false,
+    "fbOK": true,
+    "all": false
+   },
+   "unknown": [
+    {
+     "id": "U01",
+     "p": "UNCERTAIN",
+     "why": "no evidence",
+     "bad": false
+    },
+    {
+     "id": "U02",
+     "p": "UNCERTAIN",
+     "why": "no evidence",
+     "bad": false
+    },
+    {
+     "id": "U03",
+     "p": "UNCERTAIN",
+     "why": "no evidence",
+     "bad": false
+    },
+    {
+     "id": "U04",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U05",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U06",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U07",
+     "p": "UNCERTAIN",
+     "why": "confidence not 0-1",
+     "bad": false
+    },
+    {
+     "id": "U08",
+     "p": "UNCERTAIN",
+     "why": "confidence not 0-1",
+     "bad": false
+    },
+    {
+     "id": "U09",
+     "p": "UNCERTAIN",
+     "why": "confidence not 0-1",
+     "bad": false
+    },
+    {
+     "id": "U10",
+     "p": "UNCERTAIN",
+     "why": "low confidence",
+     "bad": false
+    },
+    {
+     "id": "U11",
+     "p": "UNCERTAIN",
+     "why": "too long",
+     "bad": false
+    },
+    {
+     "id": "U12",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U13",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U14",
+     "p": "UNCERTAIN",
+     "why": "heard text has no nekudos",
+     "bad": false
+    },
+    {
+     "id": "U15",
+     "p": "UNCERTAIN",
+     "why": "heard text has no nekudos",
+     "bad": false
+    },
+    {
+     "id": "U16",
+     "p": "UNCERTAIN",
+     "why": "heard text cannot be read phonetically",
+     "bad": false
+    },
+    {
+     "id": "U17",
+     "p": "NOT_YET",
+     "why": "extra b, extra a",
+     "bad": false
+    },
+    {
+     "id": "U18",
+     "p": "RIGHT",
+     "why": "",
+     "bad": false
+    },
+    {
+     "id": "U19",
+     "p": "RIGHT",
+     "why": "",
+     "bad": false
+    },
+    {
+     "id": "U20",
+     "p": "UNCERTAIN",
+     "why": "heard text has no nekudos",
+     "bad": false
+    }
+   ]
+  },
+  "phones-yekkish": {
+   "what": "a perfect phone recognizer, yekkish havara (German: cholam ow); phones compared, the difference named",
+   "summary": {
+    "n": 100,
+    "right": {
+     "n": 50,
+     "acc": 50,
+     "unc": 0,
+     "fr": 0
+    },
+    "wrong": {
+     "n": 45,
+     "det": 44,
+     "unc": 0,
+     "fg": 1
+    },
+    "none": {
+     "n": 5,
+     "unc": 5,
+     "other": 0
+    },
+    "cov": 95
+   },
+   "gate": {
+    "posOK": true,
+    "detOK": true,
+    "fgOK": false,
+    "fbOK": true,
+    "all": false
+   },
+   "unknown": [
+    {
+     "id": "U01",
+     "p": "UNCERTAIN",
+     "why": "no evidence",
+     "bad": false
+    },
+    {
+     "id": "U02",
+     "p": "UNCERTAIN",
+     "why": "no evidence",
+     "bad": false
+    },
+    {
+     "id": "U03",
+     "p": "UNCERTAIN",
+     "why": "no evidence",
+     "bad": false
+    },
+    {
+     "id": "U04",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U05",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U06",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U07",
+     "p": "UNCERTAIN",
+     "why": "confidence not 0-1",
+     "bad": false
+    },
+    {
+     "id": "U08",
+     "p": "UNCERTAIN",
+     "why": "confidence not 0-1",
+     "bad": false
+    },
+    {
+     "id": "U09",
+     "p": "UNCERTAIN",
+     "why": "confidence not 0-1",
+     "bad": false
+    },
+    {
+     "id": "U10",
+     "p": "UNCERTAIN",
+     "why": "low confidence",
+     "bad": false
+    },
+    {
+     "id": "U11",
+     "p": "UNCERTAIN",
+     "why": "too long",
+     "bad": false
+    },
+    {
+     "id": "U12",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U13",
+     "p": "UNCERTAIN",
+     "why": "not Hebrew",
+     "bad": false
+    },
+    {
+     "id": "U14",
+     "p": "UNCERTAIN",
+     "why": "heard text has no nekudos",
+     "bad": false
+    },
+    {
+     "id": "U15",
+     "p": "UNCERTAIN",
+     "why": "heard text has no nekudos",
+     "bad": false
+    },
+    {
+     "id": "U16",
+     "p": "UNCERTAIN",
+     "why": "heard text cannot be read phonetically",
+     "bad": false
+    },
+    {
+     "id": "U17",
+     "p": "NOT_YET",
+     "why": "extra b, extra a",
+     "bad": false
+    },
+    {
+     "id": "U18",
+     "p": "RIGHT",
+     "why": "",
+     "bad": false
+    },
+    {
+     "id": "U19",
+     "p": "RIGHT",
+     "why": "",
+     "bad": false
+    },
+    {
+     "id": "U20",
+     "p": "UNCERTAIN",
+     "why": "heard text has no nekudos",
+     "bad": false
+    }
+   ]
+  }
+ }
+}
