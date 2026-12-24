@@ -5405,18 +5405,14 @@
 "why": ""
 },
 "play": {
-"at": "889f5865c",
+"at": "d5296ef4b",
 "both": true,
-"stale": [
-"v2/app/g5-math/ord6.js"
-]
+"stale": []
 },
 "rules": {
-"at": "8a04b84ab",
+"at": "7a0b06cbf",
 "ok": true,
-"stale": [
-"v2/app/g5-math/ord6.js"
-]
+"stale": []
 }
 },
 "g5-math/pv6a": {
@@ -7800,18 +7796,14 @@
 "why": ""
 },
 "play": {
-"at": "889f5865c",
+"at": "d5296ef4b",
 "both": true,
-"stale": [
-"v2/app/g8-math/solve9.js"
-]
+"stale": []
 },
 "rules": {
-"at": "8a04b84ab",
+"at": "7a0b06cbf",
 "ok": true,
-"stale": [
-"v2/app/g8-math/solve9.js"
-]
+"stale": []
 }
 },
 "g8-math/sys9": {
@@ -8743,20 +8735,14 @@
 "why": "NEEDS FIX: an independent replay found defects on 2026-12-24 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
-"at": "9ed8fa0f3",
+"at": "d5296ef4b",
 "both": true,
-"stale": [
-"v2/app/grammar/g2-30.html",
-"v2/app/grammar/g2-30.js"
-]
+"stale": []
 },
 "rules": {
-"at": "43a5e78e1",
+"at": "7a0b06cbf",
 "ok": true,
-"stale": [
-"v2/app/grammar/g2-30.html",
-"v2/app/grammar/g2-30.js"
-]
+"stale": []
 }
 },
 "grammar/g2-31": {

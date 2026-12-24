@@ -451,7 +451,7 @@ function passed(ok) {
     lastMiss = { it, rem };   /* GDIR 1: the sounds and the rule wait behind How to do it; the card is one line and the two gates */
     SP(HP.missSay(it, it.right, it.mistake));
     const run = R; let gone = false; const on = () => { if (gone || R !== run) return; gone = true; twice ? teachAgain(it, next) : next(); };
-    $('#skion').onclick = on; const auto = setTimeout(on, 4500);   /* the picture needs a moment longer than a word did */   /* J4 review 3 SMALL 20: a miss is short; Ski on is there sooner */
+    $('#skion').onclick = on; let auto = setTimeout(function a() { if (PZ) { auto = setTimeout(a, 400); return; } on(); }, 4500);   /* G-SKI 12-24: the miss card's clock waits while he is paused */   /* the picture needs a moment longer than a word did */   /* J4 review 3 SMALL 20: a miss is short; Ski on is there sooner */
     $('#mhow').onclick = () => { clearTimeout(auto); howTo(it, on); };   /* on the card itself, so a phone can reach it (the question's button is under the card); he reads at his pace, Got it skis on */
     tag();
   }
