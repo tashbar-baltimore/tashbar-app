@@ -100,7 +100,7 @@ const spans = (i) => (STAGES[stageOf(i)].k === 2 ? [-2.6, 2.6] : SPANS);
 
 function pickGate(i, item, k, el) {
   const c = G.cur[i]; G.target = null; R.ctx.held.l = R.ctx.held.r = 0;
-  if (!G.acted) { G.idle++; G.back.push({ lv: c.lv, i: c.i, at: i + 2 }); banner('<b>Steer or tap to choose.</b> That one comes back.'); hideCard(i, 1500); return {}; }
+  if (!G.acted) { G.idle++; G.idleRun = (G.idleRun || 0) + 1; G.back.push({ lv: c.lv, i: c.i, at: i + 2 }); banner('<b>Steer or tap to choose.</b> That one comes back.'); hideCard(i, 1500); return {}; }
   const j = B.judge(c.lv, c.i, item.v), ok = j.ok;
   R.G.list[i].q.items.forEach((x) => { x.right = String(x.v) === j.right; });   /* now that the judge has ruled, the right gate may light */
   G.log.push({ gate: i, lv: c.lv, item: c.i, chose: item.v, ok, re: c.re });
@@ -134,7 +134,7 @@ function onTheme(th) {
   if (si === 2) { G.storm = null; K.music.play('game-music-play'); K.sound('game-sfx-gate', 0.5); }
 }
 /* the storm: it keeps a steady pace behind him; braking lets it close in, a right answer or a sprint pulls him away; it never passes him */
-function idleTick() { if (G && G.started && !G.done && R && !R.paused && performance.now() - G.lastIn > 8000 && !G.idleSaid) { G.idleSaid = true; banner('<b>Your camel is waiting for you.</b> Steer or tap to ride!', 3000); } if (G && performance.now() - G.lastIn < 1000) G.idleSaid = false; }
+function idleTick() { if (G && G.started && !G.done && R && !R.paused && idleNow() && performance.now() - G.lastIn > 6000 && !G.idleSaid) { G.idleSaid = true; banner('<b>Your camel is waiting for you.</b> Steer or tap to ride!', 3000); } if (G && !idleNow()) G.idleSaid = false; }
 function stormTick(dt) {
   if (G.storm == null || !R || R.paused || R.P.done) return;
   const gal = R.ctx.held.up ? 0.6 : R.ctx.held.dn ? 1.4 : 1; G.storm = Math.max(10, Math.min(95, G.storm - 2.4 * gal * dt));   /* it rolls in steadily; galloping slows it, reining in lets it come */
@@ -153,7 +153,7 @@ function fireSprint() { if (!R || !R.fireTurbo()) { if (R && R.P.bank && R.P.tur
 function onTurbo() { LOOK.cheer = 0.8; }
 
 /* tap or 1-2-3: steer to that gate's lane (he can take over with the arrows any time) */
-function aim(k) { const g = R && R.G.cur; if (!g || g.done || !g.q || k >= g.q.items.length) return; G.target = g.sp[k]; G.acted = true; [].forEach.call($('lanes').children, (el, j) => el.classList.toggle('aim', j === k)); }
+function aim(k) { touched(); const g = R && R.G.cur; if (!g || g.done || !g.q || k >= g.q.items.length) return; G.target = g.sp[k]; G.acted = true; [].forEach.call($('lanes').children, (el, j) => el.classList.toggle('aim', j === k)); }
 function steerTick() {
   if (!R) return; const h = R.ctx.held;
   if (G.target != null) { const d = G.target - R.P.off; h.r = d > 0.35 ? 1 : 0; h.l = d < -0.35 ? 1 : 0; }
@@ -213,7 +213,7 @@ function begin() {
     gatePic: { url: '/pics/dash-gate.webp', w: 3.9, h: 3.9 }, plaqueY: 4.3, minPx: 56,
     noTags: true, rivals: [{ name: 'Mendel', rider: 'mendel', pic: '/pics/dash-ride-mendel-1.webp', pace: 0.97 }, { name: 'Tzvi', rider: 'tzvi', pic: '/pics/dash-ride-tzvi-1.webp', pace: 0.93 }, { name: 'Yehuda', rider: 'yehuda', pic: '/pics/dash-ride-yehuda-1.webp', pace: 1.0 }],
     cruise: 15, fast: 22, accel: has('saddle') ? 2.3 : 1.6, rivalBase: 15,
-    cruiseNow: () => (performance.now() - G.lastIn > 8000 ? 8 : G.miss >= 2 && G.run === 0 ? 12.5 : 15),   /* no idle gain: left alone 8 s, the camel slows to a walk */
+    cruiseNow: () => (idleNow() ? 8 : G.miss >= 2 && G.run === 0 ? 12.5 : 15),   /* no idle gain: never touched, or a gate let pass unanswered, the camel walks until he steers or taps */
     turbo: { bank: true, cap: has('skin') ? 3 : 2, sec: 1.8, add: 11, safe: 60 }, noAutoBoost: true, onTurbo,
     ask, onCard, pick: pickGate, onResult, onPlace, onTheme, onBump() { say(pick(['Oof! Bumpy!', 'Jump the rocks with Space!', 'That rock came out of nowhere!'])); K.sound('game-sfx-stone-1', 0.4); }, onFinish: finish });
   R.pause(true); window.__rally.R = R; window.__rally.G = G; window.__rally.LOOK = LOOK;
@@ -225,7 +225,8 @@ function begin() {
 }
 
 /* input: keys, pads, tiles */
-const touched = () => { if (G) { if (performance.now() - G.lastIn > 8000 && G.started) say('Off we go!'); G.lastIn = performance.now(); } };
+const idleNow = () => !!G && (!G.anyIn || G.idleRun > 0);
+const touched = () => { if (G) { if (idleNow() && G.started) say('Off we go!'); G.lastIn = performance.now(); G.anyIn = true; G.idleRun = 0; } };
 addEventListener('pointerdown', touched, true);
 addEventListener('keydown', (e) => {
   touched(); if (!R || G.done) return; const k = e.code;
