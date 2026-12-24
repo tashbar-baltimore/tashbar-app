@@ -172,3 +172,5 @@ body{margin:0;background:#2a2318;font-family:"Andika","Trebuchet MS",system-ui,s
 .hb-run.dock .hb-run-hud{display:none}.hb-run.dock .hb-run-b[data-k="U"],.hb-run.dock .hb-run-b[data-k="D"]{visibility:hidden}
 .hb-run-dmsg{margin-top:6px;font-size:19px;font-weight:800;color:#1d4f86}.hb-run-dmsg.ok{color:#1f7a30}.hb-run-dmsg.no{color:#8a3a10}
 @media (max-width:700px){.hb-run-dmsg{font-size:16px}}
+/* cold play D3: on a phone the fill controls sit on one row, so the boat and the gauge's 0 stay above them */
+@media (max-width:700px){.hb-fill{flex-wrap:nowrap;gap:8px}.hb-wread{min-width:62px;padding:4px 8px}.hb-fill .hb-open{width:auto;margin-top:0;min-width:0;flex:1 1 auto;padding:12px 10px;font-size:19px}.hb-hint{font-size:13px}}
