@@ -20,7 +20,7 @@ const BOT = async function (opts) {   /* runs in the page: the robot pilot press
   let lastQ = null, armed = null, early = null, tLeg = -1, minGap = 999;
   for (let g = 0; g < 6000; g++) {
     if (document.querySelector('.gk-pay')) { out.payoff = true; break; }
-    const got = document.querySelector('.gk-miss .gk-gotit'); if (got) { const a = C.state(); C.step(3); const b = C.state(); if (a.state === 'miss' && b.state === 'miss' && !b.rings && b.speed < 10) out.waited = (out.waited || 0) + 1; out.gotit = (out.gotit || 0) + 1; got.click(); }
+    const got = document.querySelector('#howok') || document.querySelector('.gk-miss .gk-gotit'); if (got) { const a = C.state(); C.step(3); const b = C.state(); if (a.state === 'miss' && b.state === 'miss' && !b.rings && b.speed < 10) out.waited = (out.waited || 0) + 1; out.gotit = (out.gotit || 0) + 1; got.click(); }
     const s = C.state(); if (!s || s.state === 'done') { if (g % 10 === 0) await new Promise((r) => setTimeout(r, 50)); C.step(0.2); continue; }
     if (s.cur && s.cur !== lastQ && !s.cur.model) { lastQ = s.cur; out.asked++; }
     if (s.rings && s.state === 'fly') {
@@ -45,7 +45,7 @@ module.exports = async function (browser) {
   const win = {}; new Function('window', fs.readFileSync(path.join(D, 'bank.js'), 'utf8'))(win); const B = win.CANYONBANK;
   const ev = (t) => Function('return (' + t.replace(/\u2212/g, '-').replace(/\u00d7/g, '*').replace(/\u00f7/g, '/') + ')')();
   const words = (t) => t.trim().split(/\s+/).length;
-  let n = 0;
+  let n = 0; const pos = {};   /* where the answer sits among the three rings, per kind */
   for (let r = 0; r < 400; r++) for (const M of B.missions) { const d = B.deal(M.id);
     if (d.legs.length !== 3 || d.legs.some((l) => l.length !== 6)) bad.push(M.id + ': a leg has the wrong number of questions');
     for (const it of d.legs.flat()) { n++;
@@ -55,11 +55,14 @@ module.exports = async function (browser) {
       it.chutes.forEach((v) => { const j = B.judge(it, v); if (!j.ok && (!j.why || words(j.why) > 10)) bad.push('miss line "' + j.why + '"'); });
       if (it.kind === 'ten' && it.chutes.indexOf(10 + it.b) >= 0 && B.judge(it, 10 + it.b).slip !== 'kept') bad.push('kept-it not named: ' + it.q);
       if (/fact/.test(it.kind) && it.chutes.indexOf(it.a + it.b) >= 0 && B.judge(it, it.a + it.b).slip !== 'add') bad.push('times-that-adds not named: ' + it.q);
+      const o = it.chutes.slice().sort((x, y) => x - y).indexOf(it.ans); (pos[it.kind] = pos[it.kind] || [0, 0, 0])[o]++;
       const how = B.howTo(it); if (!how.length) bad.push('no How to do it: ' + it.q);
       how.forEach((s) => { const re = /(\d+(?:\s*[-+\u2212\u00d7\u00f7]\s*\d+)+)\s*=\s*(\d+)/g; let x; while ((x = re.exec(s))) if (ev(x[1]) !== +x[2]) bad.push('How to do it is wrong: ' + s); });
     } }
+  /* rev2: a boy must not find the answer by its size (always the middle, always the largest) */
+  for (const [k, c] of Object.entries(pos)) { const t = c[0] + c[1] + c[2]; if (c.some((x) => x / t > 0.45)) bad.push(k + ': the answer is smallest/middle/largest ' + c.map((x) => Math.round(100 * x / t) + '%').join('/')); }
   [...new Set(bad)].slice(0, 12).forEach((b) => out.fails.push('Canyon Wings bank: ' + b));
-  if (!bad.length) out.oks.push('Canyon Wings bank: ' + n + ' questions, one right ring each, every miss line 10 words or fewer, every How to do it true');
+  if (!bad.length) out.oks.push('Canyon Wings bank: ' + n + ' questions, one right ring each, every miss line 10 words or fewer, every How to do it true, the answer smallest, middle or largest evenly');
   if (!browser) return out;
 
   /* ---------- 2. the page ---------- */

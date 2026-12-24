@@ -27,47 +27,54 @@
     let a, b, ans, w;
     switch (kind) {
       case 'ten': a = rnd(6, 9, r); b = rnd(11 - a, 9, r); if (a + b < 11) b = 11 - a; ans = a + b;   /* 8 + 5: crosses 10 */
-        w = [[10 + b, 'kept'], [ans + (r() < 0.5 ? 1 : -1), 'count']];
+        w = [[10 + b, 'kept'], [ans - 10, 'ten'], [ans + 1, 'count'], [ans - 1, 'count'], [ans + 2, 'off']];
         return { kind, a, b, ans, q: a + ' + ' + b, say: a + ' plus ' + b, wrong: w };
       case 'take': a = rnd(11, 17, r); b = rnd(a - 9, 9, r); if (b <= a - 10) b = a - 9; ans = a - b;   /* 14 - 6: crosses 10 */
-        w = [[10 + (b - (a - 10)), 'flip'], [ans + (r() < 0.5 ? 1 : -1), 'count']];
+        w = [[10 + (b - (a - 10)), 'flip'], [ans - 1, 'count'], [ans + 1, 'count'], [ans - 2, 'off']];
         return { kind, a, b, ans, q: a + ' ' + MINUS + ' ' + b, say: a + ' take away ' + b, wrong: w };
-      case 'dbl': a = rnd(4, 9, r); b = a + 1; ans = a + b;   /* 6 + 7: double 6, one more */
-        w = [[a + a, 'dbl'], [b + b, 'dbl2']];
+      case 'dbl': a = rnd(4, 8, r); b = a + 1; ans = a + b;   /* 6 + 7: double 6, one more */
+        w = [[a + a, 'dbl'], [b + b, 'dbl2'], [ans + 2, 'off'], [ans - 2, 'off']];
         return { kind, a, b, ans, q: a + ' + ' + b, say: a + ' plus ' + b, wrong: w };
       case 'next': { const t = rnd(2, 8, r) * 10; const o = rnd(3, 9, r); a = t + o; b = rnd(11 - o, 9, r); if (o + b < 11) b = 11 - o; ans = a + b;   /* 47 + 8 */
-        w = [[ans - 10, 'ten'], [ans + 10, 'ten2']];
+        w = [[ans - 10, 'ten'], [ans + 10, 'ten'], [ans + 1, 'count'], [ans - 1, 'count']];
         return { kind, a, b, ans, q: a + ' + ' + b, say: a + ' plus ' + b, wrong: w }; }
       case 'tens': { const add = r() < 0.5, t = rnd(2, 5, r) * 10;   /* stays under 100 */
         a = (add ? rnd(1, 9 - t / 10, r) : rnd(t / 10 + 1, 9, r)) * 10 + rnd(1, 9, r);
-        if (add) { b = t; ans = a + b; w = [[a + t / 10, 'ones'], [a + 10, 'tens']]; return { kind, a, b, ans, q: a + ' + ' + b, say: a + ' plus ' + b, wrong: w }; }
-        b = t; ans = a - b; w = [[a - t / 10, 'ones'], [a - 10, 'tens']]; return { kind, a, b, ans, q: a + ' ' + MINUS + ' ' + b, say: a + ' take away ' + b, wrong: w }; }
+        if (add) { b = t; ans = a + b; w = [[a + t / 10, 'ones'], [a + 10, 'tens'], [ans + 10, 'ten'], [ans + 1, 'count']]; return { kind, a, b, ans, q: a + ' + ' + b, say: a + ' plus ' + b, wrong: w }; }
+        b = t; ans = a - b; w = [[a - t / 10, 'ones'], [a - 10, 'tens'], [ans - 10, 'ten'], [ans - 1, 'count']]; return { kind, a, b, ans, q: a + ' ' + MINUS + ' ' + b, say: a + ' take away ' + b, wrong: w }; }
       case 'near': a = rnd(2, 6, r) * 10 + rnd(1, 9, r); b = rnd(1, 4, r) * 10 + 9; if (a + b > 99) a -= 20; ans = a + b;   /* 45 + 29 */
-        w = [[ans + 1, 'fix'], [ans - 10, 'ten']];
+        w = [[ans + 1, 'fix'], [ans - 10, 'ten'], [ans + 10, 'ten'], [ans - 1, 'count']];
         return { kind, a, b, ans, q: a + ' + ' + b, say: a + ' plus ' + b, wrong: w };
       case 'fact5': a = pick([2, 3, 4, 5, 10], r); b = rnd(3, 9, r); if (r() < 0.5) [a, b] = [b, a]; ans = a * b;
-        w = [[a + b, 'add'], [ans + (r() < 0.5 ? Math.min(a, b) : -Math.min(a, b)), 'fact']];
+        w = [[a + b, 'add'], [ans + Math.min(a, b), 'fact'], [ans - Math.min(a, b), 'fact'], [ans + Math.max(a, b), 'fact']];
         return { kind, a, b, ans, q: a + ' ' + TIMES + ' ' + b, say: a + ' times ' + b, wrong: w };
       case 'fact9': a = rnd(6, 9, r); b = rnd(4, 9, r); if (r() < 0.5) [a, b] = [b, a]; ans = a * b;
-        w = [[ans + (r() < 0.5 ? Math.max(a, b) : -Math.max(a, b)), 'fact'], [ans + (r() < 0.5 ? 2 : -2), 'near']];
+        w = [[ans + Math.max(a, b), 'fact'], [ans - Math.max(a, b), 'fact'], [ans + Math.min(a, b), 'fact'], [ans - Math.min(a, b), 'fact'], [ans + 2, 'off'], [ans - 2, 'off']];
         return { kind, a, b, ans, q: a + ' ' + TIMES + ' ' + b, say: a + ' times ' + b, wrong: w };
       case 'xten': a = rnd(3, 9, r); b = rnd(2, 9, r) * 10; ans = a * b;   /* 7 x 40 */
-        w = [[a * b / 10, 'zero'], [a * b * 10, 'zero2']];
+        w = [[a * b / 10, 'zero'], [a * b * 10, 'zero2'], [ans + b, 'fact'], [ans - b, 'fact']];
         return { kind, a, b, ans, q: a + ' ' + TIMES + ' ' + b, say: a + ' times ' + b, wrong: w };
       case 'share': b = rnd(3, 9, r); ans = rnd(3, 9, r); a = ans * b;   /* 56 / 8 */
-        w = [[ans - 1, 'share'], [ans + 1, 'share']];   /* the quotient next to it: check by times */
+        w = [[ans - 1, 'share'], [ans + 1, 'share'], [ans + 2, 'share'], [ans - 2, 'share']];   /* the quotient next to it: check by times */
         return { kind, a, b, ans, q: a + ' ' + SHARE + ' ' + b, say: a + ' shared by ' + b, wrong: w };
       case 'split': { const t = rnd(1, 4, r) * 10, o = rnd(2, 8, r); a = t + o; b = rnd(3, 6, r); ans = a * b;   /* 23 x 4 */
-        w = [[t * b + o, 'part'], [t * b + o * b + 10, 'ten']];
+        w = [[t * b + o, 'part'], [ans + 10, 'ten'], [ans - 10, 'ten'], [ans + b, 'fact'], [ans - b, 'fact']];
         return { kind, a, b, ans, q: a + ' ' + TIMES + ' ' + b, say: a + ' times ' + b, wrong: w }; }
     }
     throw new Error('kind ' + kind);
   }
-  /* gates: three different positive answers, the right one anywhere */
+  /* gates: three different positive answers. Where the answer sits (smallest, middle, largest) is picked evenly,
+     so a boy cannot find it by its size; the wrong rings are real slips, the first-named slip first */
   function gates(it, r) {
-    const seen = new Set([it.ans]); const w = [];
-    for (const [v, s] of it.wrong) if (v > 0 && !seen.has(v)) { seen.add(v); w.push([v, s]); }
-    let k = 1; while (w.length < 2) { const v = it.ans + k * (k % 2 ? 1 : -1) * 2; k++; if (v > 0 && !seen.has(v)) { seen.add(v); w.push([v, 'count']); } }
+    const seen = new Set([it.ans]), up = [], down = [];
+    for (const [v, s] of it.wrong) if (v > 0 && v % 1 === 0 && !seen.has(v)) { seen.add(v); (v > it.ans ? up : down).push([v, s]); }
+    const want = Math.floor(r() * 3);   /* 0: answer smallest, 1: middle, 2: largest */
+    const tries = [want, (want + 1) % 3, (want + 2) % 3]; let w = null;
+    for (const p of tries) {
+      const nd = p, nu = 2 - p;   /* wrong rings below and above */
+      if (down.length >= nd && up.length >= nu) { w = down.slice(0, nd).concat(up.slice(0, nu)); break; }
+    }
+    if (!w) { w = down.concat(up).slice(0, 2); let k = 1; while (w.length < 2) { const v = it.ans + k; k++; if (!seen.has(v)) { seen.add(v); w.push([v, 'off']); } } }
     const list = shuffle([[it.ans, null], w[0], w[1]], r);
     it.chutes = list.map((x) => x[0]); it.slipOf = {}; list.forEach(([v, s]) => { if (s) it.slipOf[v] = s; });
     return it;
@@ -87,11 +94,10 @@
     kept: (it) => it.a + ' + ' + (10 - it.a) + ' is 10. Then add ' + (it.b - (10 - it.a)) + ', not ' + it.b + '.',
     count: (it, v) => 'That is 1 too ' + (v > it.ans ? 'many' : 'few') + '. Count again.',
     off: (it, v) => 'That is ' + D(it, v) + ' too ' + (v > it.ans ? 'many' : 'few') + '. Do each step again.',
-    flip: (it) => 'You did ' + it.b + ' ' + MINUS + ' ' + (it.a % 10) + '. Go down to 10 first.',
+    flip: (it) => 'Take ' + it.b + ' from ' + it.a + ', not ' + (it.a % 10) + ' from ' + it.b + '.',
     dbl: (it) => it.a + ' + ' + it.a + ' = ' + (2 * it.a) + '. Then 1 more.',
     dbl2: (it) => it.b + ' + ' + it.b + ' = ' + (2 * it.b) + '. Take 1 off.',
     ten: (it, v) => 'That is 10 too ' + (v > it.ans ? 'many' : 'few') + '. Check the tens.',
-    ten2: (it) => 'That is 10 too many. Add only the ones.',
     ones: (it) => (it.q.includes('+') ? 'Add the tens to the tens,' : 'Take the tens from the tens,') + ' not the ones.',
     tens: (it) => 'That moved 1 ten. Move ' + it.b / 10 + ' tens.',
     fix: (it) => 'You added ' + (it.b + 1) + '. Now take 1 away.',
