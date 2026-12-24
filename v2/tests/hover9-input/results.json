@@ -1,0 +1,489 @@
+{
+ "page": "v2/app/lab/race9/",
+ "how": "Playwright Chromium with SwiftShader (software graphics) in a cloud container; real key, number-pad and touch (CDP) events; sound counted, not listened to. NOT a Chromebook, NOT a person.",
+ "runs": {
+  "level1 keys 1366": {
+   "lvl": {
+    "n": 1,
+    "cargo": 228,
+    "bonusRight": 0,
+    "hintsTaken": 0,
+    "missRight": 0,
+    "winds": 0,
+    "blocked": 0,
+    "open": 2
+   },
+   "place": 1,
+   "right": 12,
+   "wrong": 0,
+   "nones": 1,
+   "skips": 0,
+   "turbosFired": 11,
+   "perMin": 9.7,
+   "answerWindowS": {
+    "min": 3.7,
+    "median": 3.9
+   },
+   "paused": null,
+   "fps": 14,
+   "errs": [],
+   "ended": "12 of 12 answers right. 11 turbos. Time 78.5 s. 11 close calls. Mission done: Get 5 right in a row. You brought 228 crystals to the village! NEW LEVEL OPEN: Sea Cliff Run!"
+  },
+  "level2 keys 1366 (no help)": {
+   "lvl": {
+    "n": 2,
+    "cargo": 0,
+    "bonusRight": 11,
+    "hintsTaken": 0,
+    "missRight": 0,
+    "winds": 5,
+    "blocked": 0,
+    "open": 3
+   },
+   "place": 1,
+   "right": 13,
+   "wrong": 0,
+   "nones": 0,
+   "skips": 0,
+   "turbosFired": 12,
+   "perMin": 10.8,
+   "answerWindowS": {
+    "min": 3.8,
+    "median": 3.9
+   },
+   "paused": null,
+   "fps": 14,
+   "errs": [],
+   "ended": "13 of 13 answers right. 12 turbos. Time 79.5 s. 6 close calls. Mission: Save 2 turbos, then fire a DOUBLE turbo. Try again next race. 11 right with no help. NEW LEVEL OPEN: Storm Canyon!"
+  },
+  "level2 keys 1366 (takes every help crystal)": {
+   "lvl": {
+    "n": 2,
+    "cargo": 0,
+    "bonusRight": 0,
+    "hintsTaken": 12,
+    "missRight": 0,
+    "winds": 4,
+    "blocked": 0,
+    "open": 3
+   },
+   "place": 1,
+   "right": 13,
+   "wrong": 0,
+   "nones": 0,
+   "skips": 0,
+   "turbosFired": 12,
+   "perMin": 10.8,
+   "answerWindowS": {
+    "min": 3.6,
+    "median": 3.9
+   },
+   "paused": null,
+   "fps": 13,
+   "errs": [],
+   "ended": "13 of 13 answers right. 12 turbos. Time 79.5 s. 7 close calls. Mission: Save 2 turbos, then fire a DOUBLE turbo. Try again next race. 0 right with no help. NEW LEVEL OPEN: Storm Canyon!"
+  },
+  "level3 keys 1366": {
+   "lvl": {
+    "n": 3,
+    "cargo": 0,
+    "bonusRight": 0,
+    "hintsTaken": 0,
+    "missRight": 6,
+    "winds": 2,
+    "blocked": 2,
+    "open": 1
+   },
+   "place": 1,
+   "right": 12,
+   "wrong": 0,
+   "nones": 0,
+   "skips": 0,
+   "turbosFired": 11,
+   "perMin": 10.7,
+   "answerWindowS": {
+    "min": 3.8,
+    "median": 3.9
+   },
+   "paused": null,
+   "fps": 13,
+   "errs": [],
+   "ended": "12 of 12 answers right. 11 turbos. Time 70.1 s. 2 close calls. Mission done: Finish 1st or 2nd. 6 missing numbers found."
+  },
+  "level1 touch 390 (tutorial on)": {
+   "lvl": {
+    "n": 1,
+    "cargo": 235,
+    "bonusRight": 0,
+    "hintsTaken": 0,
+    "missRight": 0,
+    "winds": 0,
+    "blocked": 0,
+    "open": 2
+   },
+   "place": 1,
+   "right": 11,
+   "wrong": 0,
+   "nones": 1,
+   "skips": 0,
+   "turbosFired": 10,
+   "perMin": 8.6,
+   "answerWindowS": {
+    "min": 4,
+    "median": 4.8
+   },
+   "paused": null,
+   "fps": 39,
+   "errs": [],
+   "ended": "11 of 11 answers right. 10 turbos. Time 89.6 s. 3 close calls. Mission done: Get 5 right in a row. You brought 235 crystals to the village! NEW LEVEL OPEN: Sea Cliff Run!"
+  },
+  "level3 touch 390": {
+   "lvl": {
+    "n": 3,
+    "cargo": 0,
+    "bonusRight": 0,
+    "hintsTaken": 0,
+    "missRight": 5,
+    "winds": 3,
+    "blocked": 2,
+    "open": 1
+   },
+   "place": 2,
+   "right": 11,
+   "wrong": 0,
+   "nones": 0,
+   "skips": 0,
+   "turbosFired": 10,
+   "perMin": 9.2,
+   "answerWindowS": {
+    "min": 4.1,
+    "median": 4.9
+   },
+   "paused": null,
+   "fps": 37,
+   "errs": [],
+   "ended": "11 of 11 answers right. 10 turbos. Time 82.3 s. 2 close calls. Mission done: Finish 1st or 2nd. 5 missing numbers found."
+  },
+  "level3 numpad 1366": {
+   "lvl": {
+    "n": 3,
+    "cargo": 0,
+    "bonusRight": 0,
+    "hintsTaken": 0,
+    "missRight": 5,
+    "winds": 2,
+    "blocked": 2,
+    "open": 1
+   },
+   "place": 1,
+   "right": 11,
+   "wrong": 0,
+   "nones": 0,
+   "skips": 0,
+   "turbosFired": 10,
+   "perMin": 10.6,
+   "answerWindowS": {
+    "min": 3.6,
+    "median": 3.9
+   },
+   "paused": null,
+   "fps": 12,
+   "errs": [],
+   "ended": "11 of 11 answers right. 10 turbos. Time 72.6 s. 3 close calls. Mission done: Finish 1st or 2nd. 5 missing numbers found."
+  },
+  "level2 keys 390": {
+   "lvl": {
+    "n": 2,
+    "cargo": 0,
+    "bonusRight": 10,
+    "hintsTaken": 0,
+    "missRight": 0,
+    "winds": 5,
+    "blocked": 0,
+    "open": 3
+   },
+   "place": 1,
+   "right": 13,
+   "wrong": 0,
+   "nones": 0,
+   "skips": 0,
+   "turbosFired": 12,
+   "perMin": 10.8,
+   "answerWindowS": {
+    "min": 3.8,
+    "median": 3.9
+   },
+   "paused": null,
+   "fps": 31,
+   "errs": [],
+   "ended": "13 of 13 answers right. 12 turbos. Time 79.1 s. Mission: Save 2 turbos, then fire a DOUBLE turbo. Try again next race. 10 right with no help: 10 bonus turbos. NEW LEVEL OPEN: Storm Canyon!"
+  },
+  "level1 idle 1366": {
+   "lvl": {
+    "n": 1,
+    "cargo": 0,
+    "bonusRight": 0,
+    "hintsTaken": 0,
+    "missRight": 0,
+    "winds": 0,
+    "blocked": 0,
+    "open": 1
+   },
+   "place": 4,
+   "right": 0,
+   "wrong": 0,
+   "nones": 14,
+   "skips": 0,
+   "turbosFired": 0,
+   "perMin": 0,
+   "answerWindowS": {
+    "min": null
+   },
+   "paused": null,
+   "fps": 14,
+   "errs": [],
+   "ended": "0 of 0 answers right. Time 121.1 s. Mission: Get 5 right in a row. Try again next race. You brought 0 crystals to the village! Get 3 of every 4 right the first time to open Sea Cliff Run."
+  },
+  "level3 idle 390": {
+   "lvl": {
+    "n": 3,
+    "cargo": 0,
+    "bonusRight": 0,
+    "hintsTaken": 0,
+    "missRight": 0,
+    "winds": 7,
+    "blocked": 0,
+    "open": 1
+   },
+   "place": 4,
+   "right": 0,
+   "wrong": 0,
+   "nones": 13,
+   "skips": 0,
+   "turbosFired": 0,
+   "perMin": 0,
+   "answerWindowS": {
+    "min": null
+   },
+   "paused": null,
+   "fps": 37,
+   "errs": [],
+   "ended": "0 of 0 answers right. Time 111.1 s. Mission: Finish 1st or 2nd. Try again next race. 0 missing numbers found."
+  },
+  "level1 two wrong 1366": {
+   "lvl": {
+    "n": 1,
+    "cargo": 372,
+    "bonusRight": 0,
+    "hintsTaken": 0,
+    "missRight": 0,
+    "winds": 0,
+    "blocked": 0,
+    "open": 2
+   },
+   "place": 2,
+   "right": 11,
+   "wrong": 2,
+   "nones": 0,
+   "skips": 0,
+   "turbosFired": 9,
+   "perMin": 8,
+   "answerWindowS": {
+    "min": 4.9,
+    "median": 5
+   },
+   "paused": null,
+   "fps": 13,
+   "errs": [],
+   "ended": "11 of 13 answers right (1 on the second try). 9 turbos. Time 102.2 s. 8 close calls. Mission done: Get 5 right in a row. You brought 372 crystals to the village! NEW LEVEL OPEN: Sea Cliff Run!"
+  },
+  "level3 two wrong 390": {
+   "lvl": {
+    "n": 3,
+    "cargo": 0,
+    "bonusRight": 0,
+    "hintsTaken": 0,
+    "missRight": 5,
+    "winds": 5,
+    "blocked": 1,
+    "open": 1
+   },
+   "place": 4,
+   "right": 10,
+   "wrong": 2,
+   "nones": 0,
+   "skips": 0,
+   "turbosFired": 8,
+   "perMin": 7.9,
+   "answerWindowS": {
+    "min": 5,
+    "median": 5
+   },
+   "paused": null,
+   "fps": 31,
+   "errs": [],
+   "ended": "10 of 12 answers right (1 on the second try). 8 turbos. Time 94.5 s. 3 close calls. Mission: Finish 1st or 2nd. Try again next race. 5 missing numbers found."
+  },
+  "level3 pause 4 s + skip 1366": {
+   "lvl": {
+    "n": 3,
+    "cargo": 0,
+    "bonusRight": 0,
+    "hintsTaken": 0,
+    "missRight": 4,
+    "winds": 3,
+    "blocked": 2,
+    "open": 1
+   },
+   "place": 2,
+   "right": 10,
+   "wrong": 0,
+   "nones": 1,
+   "skips": 1,
+   "turbosFired": 8,
+   "perMin": 7.5,
+   "answerWindowS": {
+    "min": 3.8,
+    "median": 4
+   },
+   "paused": {
+    "sBefore": 531.66,
+    "sAfter4s": 531.66,
+    "clockBefore": 19.4,
+    "clockAfter4s": 19.4,
+    "sameCard": true,
+    "overlay": "on",
+    "movedAfterGoOn": 28.8
+   },
+   "fps": 12,
+   "errs": [],
+   "ended": "10 of 10 answers right (1 on the second try). 8 turbos. Time 77.6 s. 5 close calls. Mission done: Finish 1st or 2nd. 4 missing numbers found."
+  },
+  "level1 touch 390 (after phone fixes)": {
+   "lvl": {
+    "n": 1,
+    "cargo": 171,
+    "bonusRight": 0,
+    "hintsTaken": 0,
+    "missRight": 0,
+    "winds": 0,
+    "blocked": 0,
+    "open": 2
+   },
+   "place": 1,
+   "right": 13,
+   "wrong": 0,
+   "nones": 0,
+   "skips": 0,
+   "turbosFired": 12,
+   "perMin": 9.5,
+   "answerWindowS": {
+    "min": 4,
+    "median": 4.8
+   },
+   "paused": null,
+   "fps": 35,
+   "errs": [],
+   "ended": "13 of 13 answers right. 12 turbos. Time 87.9 s. 2 close calls. Mission done: Get 5 right in a row. You brought 171 crystals to the village! NEW LEVEL OPEN: Sea Cliff Run!"
+  },
+  "sustained 1366 (5.3 min, 4 races, levels open in order)": {
+   "secs": 318,
+   "errs": [],
+   "races": [
+    {
+     "log": {
+      "right": 12,
+      "asked": [
+       24,
+       43,
+       23,
+       38,
+       20,
+       42,
+       7,
+       16,
+       67,
+       39,
+       76,
+       64
+      ],
+      "place": 1,
+      "time": 79.4
+     },
+     "lvlOpen": 2,
+     "end": "You earned the Falcon! 12 of 12 answers right. 11 turbos. Time 79.4 s. 10 close calls. Mission done: Get 5 right in a row. You brought 174 crystals to the village! NEW LEVEL OPEN: Sea Cliff Run!"
+    },
+    {
+     "log": {
+      "right": 13,
+      "asked": [
+       2,
+       9,
+       10,
+       5,
+       28,
+       23,
+       25,
+       14,
+       0,
+       16,
+       19,
+       27,
+       29
+      ],
+      "place": 1,
+      "time": 79.5
+     },
+     "lvlOpen": 3,
+     "end": "You earned the Rescue Helicopter! 13 of 13 answers right. 12 turbos. Time 79.5 s. 5 close calls. Mission: Save 2 turbos, then fire a DOUBLE turbo. Try again next race. 13 right with no help: 13 bonus turbos. NEW LEVEL OPEN: Storm Canyon!"
+    },
+    {
+     "log": {
+      "right": 12,
+      "asked": [
+       16,
+       1,
+       43,
+       39,
+       2,
+       0,
+       44,
+       10,
+       33,
+       34,
+       22,
+       35
+      ],
+      "place": 1,
+      "time": 70.5
+     },
+     "lvlOpen": 3,
+     "end": "You earned the Skybolt! 12 of 12 answers right. 11 turbos. Time 70.5 s. 3 close calls. Mission done: Finish 1st or 2nd. 6 missing numbers found."
+    },
+    {
+     "log": {
+      "right": 12,
+      "asked": [
+       25,
+       42,
+       14,
+       13,
+       36,
+       19,
+       20,
+       10,
+       37,
+       3,
+       27,
+       40
+      ],
+      "place": 1,
+      "time": 70
+     },
+     "lvlOpen": 3,
+     "end": "You finished 1st! 12 of 12 answers right. 11 turbos. Time 70.0 s. 5 close calls. Mission done: Get every gate right the first time. 6 missing numbers found."
+    }
+   ]
+  }
+ }
+}

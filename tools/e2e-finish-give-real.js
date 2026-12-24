@@ -40,20 +40,21 @@ const { chromium } = require('playwright');
   const txt = async (p, sel) => p.evaluate(s => { const t = [...document.querySelectorAll(s)].find(x => x.offsetParent); return t ? t.innerText.replace(/\s+/g, ' ') : ''; }, sel);
   // 1. teacher gives Zeidy's Slips (pv2) to Yanky through the screen
   const t = await page(); await code(t, '4321');
-  ok(await tap(t, '^\\s*Give Work'), 'teacher opens Give Work'); ok(await tap(t, '^2.0 lessons$'), 'teacher opens 2.0 lessons');
-  await t.waitForTimeout(1500); ok(await tap(t, 'Yanky'), 'teacher picks the made-up boy Yanky');
-  const lessonBtns = await t.evaluate(() => [...document.querySelectorAll('[data-v2l]')].map(x => x.innerText));
-  ok(lessonBtns.length === 51, `the 2.0 lessons offered = the server's approved list (${lessonBtns.length})`);
-  ok(await tap(t, "Slips"), "teacher picks Zeidy's Slips (pv2)"); ok(await tap(t, '^Give work$'), 'teacher taps Give work');
-  await t.waitForTimeout(1200); const g1 = await txt(t, '.tbody'); ok(/Given: 1 lesson/.test(g1) && /Yanky[^]*Slips[^]*Given/.test(g1), 'Give Work says "Given: 1 lesson." and lists Yanky / Zeidy\'s Slips / Given');
+  /* the 2.0 part of Give Work (the board's screen, LIVE-GIVE): who, which lesson (search), when, Give; the Given list below */
+  const sel = async (css, re) => { const r = await t.evaluate(([css, re]) => { const x = [...document.querySelectorAll(css)].find(x => x.offsetParent && (!re || new RegExp(re).test(x.innerText))); if (x && !x.disabled) { x.click(); return true; } return false; }, [css, re || '']); await t.waitForTimeout(500); return r; };
+  const rowOf = async re => { await sel('[data-again2]'); await t.waitForTimeout(1200); return t.evaluate(re => [...document.querySelectorAll('.trow')].map(x => x.innerText.replace(/\s+/g, ' ')).find(x => new RegExp(re).test(x)) || '', re); };
+  ok(await tap(t, '^\\s*Give Work'), 'teacher opens Give Work'); await t.waitForSelector('#g2q', { timeout: 15000 }).catch(() => {});
+  const NL = (await run('v2bGiveSetup', T.token)).result.lessons.length; ok(NL === 51, `the 2.0 lessons offered = the server's approved list (${NL}; no test account named)`);
+  ok(await sel('[data-boy2]', 'Yanky'), 'teacher picks the made-up boy Yanky');
+  await t.fill('#g2q', 'Slips'); await t.waitForTimeout(500); ok(await sel('[data-it2]', 'Slips'), "teacher finds and picks Zeidy's Slips (pv2)"); ok(await sel('[data-give2]'), 'teacher taps Give');
+  await t.waitForTimeout(1200); const g1 = (await t.evaluate(() => (document.querySelector('.tgo .tmsg') || {}).innerText || '')) + ' | ' + await rowOf('Slips'); ok(/Given: 1 lesson/.test(g1) && /Yanky[^|]*Slips[^]*Given/.test(g1), 'Give Work says "' + g1.slice(0, 140) + '"');
   // 2. the boy signs in: his Math tile is the given lesson
   const k = await page(); await code(k, '3907'); await k.screenshot({path: process.env.S + '/e2e-boy-' + W + '.png'}); out.push('boy sees: ' + (await k.evaluate(() => document.body.innerText.replace(/\s+/g,' '))).slice(0,300));
   await tap(k, '^\\s*Start\\s*$'); await k.waitForSelector('.dktile', {timeout:15000}).catch(() => {}); const desk = await k.evaluate(() => [...document.querySelectorAll('.dktile')].map(x => x.innerText.replace(/\s+/g, ' ')));
   ok(desk.some(x => /Slips/.test(x)), 'the boy\'s desk shows the given lesson Zeidy\'s Slips: ' + JSON.stringify(desk).slice(0, 160));
   ok(await tap(k, 'Slips'), 'he opens it'); await k.waitForTimeout(2500);
   const fr = await (await k.waitForSelector('.lplay iframe')).contentFrame(); ok(/g2-math\/pv2/.test(fr.url()), 'the lesson page opens: ' + fr.url().replace(/^.*localhost:8899/, ''));
-  await t.waitForTimeout(500); await tap(t, '^Back$'); await tap(t, '^2.0 lessons$'); await t.waitForTimeout(1500);
-  ok(/Slips[^]*Opened/.test(await txt(t, '.tbody')), 'staff list: Opened (his page told the server)');
+  ok(/Started/.test(await rowOf('Slips')), 'staff list: Started (his page told the server he opened it)');
   // 3. he passes the check and LEAVES before the game: not done
   // 3. he ANSWERS the lesson and its check himself (real taps in the lesson frame)
   const RB = fs.readFileSync(process.env.ROBOT, 'utf8').split('\n'), a0 = RB.findIndex(l => l.includes("let last = '', same = 0")), a1 = RB.findIndex((l, i) => i > a0 && l.startsWith('    const end = await pg.evaluate'));
@@ -66,8 +67,7 @@ const { chromium } = require('playwright');
   const chk = await fr.evaluate(() => ({ id: (window.__pv || {}).id, h: (document.querySelector('h1,h2') || {}).innerText || '' })).catch(() => ({}));
   ok(!rbad.length && /^check/.test(chk.id || '') && /got \d+ of \d+/.test(chk.h), 'he answered the whole lesson and its check with taps: "' + chk.h + '"' + (rbad.length ? ' ' + rbad.join(' | ').slice(0, 200) : ''));
   ok(!!gfr, 'passing the check opens the game over the lesson by itself');
-  await tap(t, '^Back$'); await tap(t, '^2.0 lessons$'); await t.waitForTimeout(1500);
-  const s1 = await txt(t, '.tbody'); ok(/Slips[^]*Opened/.test(s1) && !/Slips[^]*Done/.test(s1), 'staff list while he is in the game: Opened, not Done');
+  const s1 = await rowOf('Slips'); ok(/Started/.test(s1) && !/Done/.test(s1), 'staff list while he is in the game: Started, not Done: "' + s1.slice(0, 100) + '"');
   // 4. he plays the real game to its end card
   const g = gfr; ok(/nomoney=1/.test(g.url()), 'the game runs with no money: ' + g.url().replace(/^.*\/games/, '/games'));
   const win = {}; win.window = win; ['bank.js', 'help.js'].forEach(f => new Function('window', fs.readFileSync(path.join(ROOT, 'v2', 'app', 'games', 'cedar-peak', f), 'utf8'))(win)); const BK = win.PEAKBANK;
@@ -98,8 +98,7 @@ const { chromium } = require('playwright');
   const k2 = await page(); await code(k2, '3907'); await tap(k2, '^\\s*Start\\s*$'); await k2.waitForSelector('.dktile', {timeout:15000}).catch(() => {}); const desk2 = await k2.evaluate(() => [...document.querySelectorAll('.dktile')].map(x => x.innerText.replace(/\s+/g, ' ')));
   ok(!desk2.some(x => /Slips/.test(x) && !/Done/.test(x)), 'reopened: the given lesson is no longer waiting: ' + JSON.stringify(desk2).slice(0, 160));
   // 6. staff log
-  await tap(t, '^Back$'); await tap(t, '^2.0 lessons$'); await t.waitForTimeout(1500);
-  ok(/Slips[^]*Done/.test(await txt(t, '.tbody')), 'staff list: ✓ Done');
+  const s2 = await rowOf('Slips'); ok(/Done/.test(s2), 'staff list: Done: "' + s2.slice(0, 100) + '"');
   const st = (await run('v2bGiven', T.token, {})).result.list.find(x => /pv2/.test(x.lesson)); ok(st && st.state === 'done', 'server: the given row is done (' + (st && st.state) + ')');
   // 7. honest refusals on the same server
   const KT = (await run('msSignInCode', '3907', 'v2')).result, no = x => !!(x.error || !x.result || x.result.ok === false);

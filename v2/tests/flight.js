@@ -1,0 +1,165 @@
+/* 2.0 TEST: The Valley Flight (v2/app/games/flight/), the Grade 4 geometry game half (g4-math/grid5, g4-math/shp5), played as a made-up boy.
+   Seat G-FLIGHT (2026-12-22, MONDAY section 2); there was no test for this game before.
+   1. The bank: every item of every level, through the bank's own item() and judge(): a pick item (gate, field) has exactly one right
+      key and the right one is among the keys; a crossing item (drop, corner, walk) is right at exactly one of the 121 crossings, and
+      that point is inside the valley (0-10); every miss line is 10 words at most (the game kit's limit); the up-first swap on a drop is
+      named ('swap'); every level's lesson page exists.
+   2. The page (built v2/): the lesson's run (?lv=G1,G2,G3&from=lesson) at 1366x768: the same slip twice opens the teaching with "Back to
+      the lesson"; then every turn right to the payoff (the level's own painting) and the end card, whose gold "Back to the lesson"
+      posts half-done; one pay (preview) per first-try right. The storm boss G4: the storm meter is on the screen and fills more on a
+      miss than on a right. Zeidy's radio note shows a line from the game's list and takes no tap. The art of order GAME-FLIGHT-1 is
+      on the title card. At 390x844: a field turn with a miss (the question and the Got it button both on the screen). No page errors,
+      nothing wider than the screen.
+   GAME LOOP FIRST (G-FLIGHT 12-23): he flies the plane himself: a held arrow and a held finger fly it, the gate he flies through is
+      his answer, Space over a crossing drops there.
+   Run alone: node v2/tests/flight.js. Returns { fails, oks }. */
+const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
+const R = path.join(__dirname, '..', '..'), D = path.join(R, 'v2', 'app', 'games', 'flight');
+const LESSON = { c1: 'g4-math/grid5', c2: 'g4-math/shp5' };
+module.exports = async function (browser) {
+  const out = { fails: [], oks: [] }, bad = [];
+  /* ---------- 1. the bank ---------- */
+  const win = {}; new Function('window', fs.readFileSync(path.join(D, 'bank.js'), 'utf8'))(win); const B = win.FLIGHTBANK;
+  let n = 0;
+  Object.values(LESSON).forEach(l => { if (!fs.existsSync(path.join(R, 'v2', 'app', l + '.html'))) bad.push('no lesson page ' + l); });
+  B.levels.forEach((L, k) => {
+    if (L.n !== k) bad.push(L.id + ' out of order');
+    L.items.forEach((_, i) => { n++;
+      const it = B.item(L.id, i), t = L.id + '#' + i + ' ' + it.kind;
+      if (it.keys) {
+        const right = it.keys.filter(x => B.judge(L.id, i, x).ok);
+        if (right.length !== 1) bad.push(t + ': ' + right.length + ' right keys');
+        it.keys.forEach(x => { const v = B.judge(L.id, i, x); if (!v.ok && (!v.why || v.why.split(/\s+/).length > 10)) bad.push(t + ': miss line "' + v.why + '"'); });
+      } else {
+        let right = [];
+        for (let x = 0; x <= 10; x++) for (let y = 0; y <= 10; y++) if (B.judge(L.id, i, x + ',' + y).ok) right.push(x + ',' + y);
+        if (right.length !== 1) bad.push(t + ': ' + right.length + ' right crossings');
+        const v = B.judge(L.id, i, right[0] === '0,0' ? '1,1' : '0,0'); if (!v.why || v.why.split(/\s+/).length > 10) bad.push(t + ': miss line "' + v.why + '"');
+        if (it.kind === 'drop') { const [x, y] = right[0].split(','); if (x !== y && B.judge(L.id, i, y + ',' + x).slip !== 'swap') bad.push(t + ': the up-first swap is not named'); }
+      }
+    });
+  });
+  if (bad.length) out.fails.push('Valley Flight bank: ' + bad.length + ' problems: ' + [...new Set(bad)].slice(0, 5).join('; '));
+  else out.oks.push('Valley Flight bank: ' + B.levels.length + ' levels, ' + n + ' items: one right answer each (121 crossings tried on every drop), miss lines 10 words or fewer, the up-first swap named');
+  if (!browser) return out;
+
+  /* ---------- 2. the page ---------- */
+  const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2fl-'));
+  try { cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' }); }
+  catch (e) { out.fails.push('Valley Flight: build failed: ' + String(e.stderr || e).slice(0, 200)); return out; }
+  const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2', '.glb': 'model/gltf-binary' };
+  const page = async (w, h, url) => {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), errs = [];
+    await ctx.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.fulfill({ status: 404, body: '' }); }
+      return r.abort(); });
+    await ctx.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; window.GKIT_SPEED = 20; window.__half = 0; window.parent.postMessage = m => { if (m === 'half-done') window.__half++; }; });
+    const pg = await ctx.newPage(); pg.on('pageerror', e => errs.push(e.message));
+    await pg.goto('http://v2.test/' + url); await pg.waitForFunction(() => window.__flight, null, { timeout: 30000 });
+    await pg.addScriptTag({ content: `window.__right = function () { const F = window.__flight, c = F.state().cur; if (!c) return null; const B = F.B;
+      if (c.keys) { for (let i = 0; i < c.keys.length; i++) if (B.judge(c.lv, c.i, c.keys[i]).ok) return { key: c.keys[i], w: c.kind === 'land' ? { field: i } : { gate: i } }; }
+      for (let x = 0; x <= 10; x++) for (let y = 0; y <= 10; y++) if (B.judge(c.lv, c.i, x + ',' + y).ok) return { key: x + ',' + y, w: { at: [x, y] } }; return null; };
+      window.__wrong = function () { const F = window.__flight, c = F.state().cur, r = window.__right(); if (c.keys) { let j = c.keys.findIndex(k => k !== r.key && F.B.judge(c.lv, c.i, k).slip === 'swap'); if (j < 0) j = c.keys.findIndex(k => k !== r.key); return { key: c.keys[j], w: c.kind === 'land' ? { field: j } : { gate: j } }; }
+        const p = r.key.split(','), sw = p[1] + ',' + p[0], k = sw !== r.key ? sw : (p[0] === '0' ? '1' : '0') + ',' + p[1]; return { key: k, w: { at: k.split(',').map(Number) } }; };` });
+    return { ctx, pg, errs };
+  };
+  const dbg = (...a) => { if (process.env.FL_DEBUG) console.error('[fl]', ...a); };
+  const armed = (pg) => pg.waitForFunction(() => { const s = window.__flight.state(); return s.armed && s.cur && s.cur.ok == null; }, null, { timeout: 40000 });
+  const answer = (pg, right) => pg.evaluate((right) => { const a = right ? window.__right() : window.__wrong(); window.__flight.choose(a.key, a.w); return a.key; }, right);
+  const wide = (pg) => pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
+  try {
+    /* 2a. the lesson's run at 1366: a slip twice, then every turn right */
+    { const { ctx, pg, errs } = await page(1366, 768, 'games/flight/index.html?lv=G1,G2,G3&from=lesson'); const f = [];
+      await armed(pg); const lv = await pg.evaluate(() => window.__flight.state().R.lv); if (lv !== 'G1') f.push('the lesson run opens ' + lv + ', not G1');
+      await answer(pg, false); await pg.waitForSelector('.gk-miss .gk-gotit', { timeout: 20000 }); await pg.click('.gk-gotit');
+      await armed(pg); await pg.waitForTimeout(100);
+      /* the same item comes back 2 turns later; answer the turns between right, then miss it the same way */
+      let taught = false;
+      for (let k = 0; k < 40 && !taught; k++) { await armed(pg); const again = await pg.evaluate(() => window.__flight.state().R.again.length);
+        const s = await pg.evaluate(() => { const c = window.__flight.state().cur; return { kind: c.kind }; });
+        dbg('turn', k, s.kind, again); await answer(pg, k === 0 || k === 1 ? false : true);
+        if (k <= 1) { await pg.waitForSelector('.gk-miss .st-go', { timeout: 20000 }); const go = await pg.textContent('.gk-miss .st-go');
+          if (/Show me how/.test(go)) { await pg.click('.gk-miss .st-go'); await pg.waitForSelector('#why:not([hidden])'); taught = true;
+            if (!(await pg.$('#tolesson'))) f.push('the teaching after the same slip twice has no "Back to the lesson"');
+            await pg.click('#gotit'); }
+          else await pg.click('.gk-gotit'); } }
+      if (!taught) f.push('the same slip twice did not open the teaching');
+      let steps = 0;
+      dbg('taught', taught);
+      while (steps++ < 60) { dbg('step', steps);   /* wait for the next turn or the end of the level */
+        await pg.waitForFunction(() => { const s = window.__flight.state(); return !s.R || (s.armed && s.cur && s.cur.ok == null); }, null, { timeout: 40000 });
+        if (await pg.evaluate(() => !window.__flight.state().R)) break; await answer(pg, true); }
+      await pg.waitForSelector('.gk-payoff .st-go, .gk-pay .st-go, .fl-endcard', { timeout: 30000 }).catch(() => f.push('no payoff after the level'));
+      const pay = await pg.evaluate(() => { const i = document.querySelector('.gk-bg'); return i ? i.getAttribute('src') : ''; });
+      if (!/game-flight-/.test(pay)) f.push('the payoff is not a GAME-FLIGHT-1 painting (' + pay + ')');
+      const pgo = await pg.$('.gk-payoff .st-go, .gk-pay .st-go, [class*=gk-pay] .st-go'); if (pgo) await pgo.click();
+      await pg.waitForSelector('.fl-endcard #go', { timeout: 20000 }); await pg.click('.fl-endcard #go'); await pg.waitForTimeout(200);
+      if ((await pg.evaluate(() => window.__half)) !== 1) f.push('"Back to the lesson" did not post half-done');
+      if (await wide(pg)) f.push('wider than the screen at 1366');
+      if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
+      f.length ? out.fails.push('Valley Flight 1366 lesson run: ' + f.join('; ')) : out.oks.push('Valley Flight 1366 lesson run: the same slip twice opens the teaching with Back to the lesson; every turn right to the payoff painting; Back to the lesson posts half-done');
+      await ctx.close(); }
+    /* 2b. the storm boss: the meter; Zeidy's radio; the title art */
+    { const { ctx, pg, errs } = await page(1366, 768, 'games/flight/index.html'); const f = [];
+      await pg.waitForSelector('.fl-title .fl-tpic'); const t = await pg.getAttribute('.fl-tpic', 'src'); if (!/game-flight-title/.test(t)) f.push('the title card has no title painting');
+      await pg.evaluate(() => window.__flight.start('G4')); await armed(pg);
+      if (!(await pg.$('#storm b'))) f.push('the storm level has no storm meter');
+      const w0 = await pg.evaluate(() => window.__flight.state().R.storm);
+      await answer(pg, true); await pg.evaluate(() => window.__flight.radio());   /* the radio comes on about half the right turns; here on this one */
+      await pg.waitForSelector('.fl-radio', { timeout: 8000 }).catch(() => f.push('no radio note'));
+      const inList = await pg.evaluate(() => { const p = document.querySelector('.fl-radio p'), R = window.__flight.RADIO; return !!p && R.storm.some(l => p.textContent.endsWith(l)); });
+      if (!inList) f.push('the storm level radio line is not one of the storm lines');
+      const line = await pg.evaluate(() => { const p = document.querySelector('.fl-radio p'); return p ? p.textContent : ''; });
+      if (line && line.replace(/^Zeidy on the radio/, '').split(/\s+/).length > 10) f.push('radio line over 10 words: ' + line);
+      if (line && await pg.evaluate(() => getComputedStyle(document.querySelector('.fl-radio')).pointerEvents !== 'none')) f.push('the radio note takes taps');
+      await pg.waitForFunction(() => !document.querySelector('.fl-radio') || 1, null);
+      await armed(pg); const w1 = await pg.evaluate(() => window.__flight.state().R.storm);
+      await answer(pg, false); await pg.waitForSelector('.gk-miss .gk-gotit', { timeout: 20000 }); const w2 = await pg.evaluate(() => window.__flight.state().R.storm);
+      if (!(w1 > w0) || !(w2 - w1 > w1 - w0)) f.push('the storm does not come closer more on a miss (' + [w0, w1, w2].map(x => x.toFixed(2)).join(', ') + ')');
+      const bw = await pg.evaluate(() => parseFloat(document.querySelector('#storm b').style.width)); if (!(bw >= 40)) f.push('the storm meter shows ' + bw + '%');
+      if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
+      f.length ? out.fails.push('Valley Flight storm boss: ' + f.join('; ')) : out.oks.push('Valley Flight storm boss: title painting; storm meter on screen, fills more on a miss; Zeidy\'s radio line (no tap, 10 words or fewer)');
+      await ctx.close(); }
+    /* 2d. GAME LOOP FIRST (G-FLIGHT 12-23): he flies the plane. A held arrow turns it; a held finger flies it toward the finger;
+       the gate he flies through is judged; over the right crossing Space drops there (right); over a field Space lands there. */
+    { const { ctx, pg, errs } = await page(1366, 768, 'games/flight/index.html?lv=G1'); const f = [];
+      const st = () => pg.evaluate(() => window.__flight.W.pilotState());
+      await armed(pg); await pg.evaluate(() => window.__flight.W.putPlane(-6, 4, 0)); const p0 = await st(); if (!p0) f.push('the plane is not his to fly');
+      await pg.keyboard.down('ArrowRight'); await pg.waitForTimeout(1500); await pg.keyboard.up('ArrowRight'); const p1 = await st();
+      if (!(Math.abs(Math.atan2(Math.sin(p1.h - Math.PI / 2), Math.cos(p1.h - Math.PI / 2))) < 0.6)) f.push('a held right arrow does not turn the plane right (h ' + p1.h.toFixed(2) + ')');
+      if (Math.hypot(p1.x - p0.x, p1.z - p0.z) < 1) f.push('the plane does not move');
+      for (let k = 0; k < 8; k++) { await armed(pg); const c = await pg.evaluate(() => window.__flight.state().cur);
+        if (c.keys) { const g = await pg.evaluate(() => window.__flight.W.gatesAt()), i = k % 3, want = await pg.evaluate(([i]) => { const F = window.__flight, c = F.state().cur; return F.B.judge(c.lv, c.i, c.keys[i]).ok; }, [i]);
+          await pg.evaluate(([x, z]) => window.__flight.W.putPlane(x, z, Math.PI), [g[i].x, g[i].z - 3]);
+          await pg.waitForFunction(() => window.__flight.state().cur.ok != null, null, { timeout: 8000 }).catch(() => f.push('flying through a gate was not his answer'));
+          const ok = await pg.evaluate(() => window.__flight.state().cur.ok); if (ok !== want) f.push('the gate he flew through was judged ' + ok + ', the judge says ' + want);
+          c.gate = true; }
+        else { const at = c.d.at; await pg.evaluate(([x, y]) => window.__flight.W.putPlane((x - 5) * 4, -(y - 5) * 4, 0), at); await pg.waitForTimeout(60);
+          const btn = await pg.evaluate(() => !document.querySelector('#dropbar').hidden && document.querySelector('#dropgo').textContent);
+          if (btn !== 'Drop') f.push('over a crossing the Drop button does not show (' + btn + ')');
+          await pg.evaluate(() => window.dispatchEvent(new KeyboardEvent('keydown', { key: ' ' })));
+          await pg.waitForFunction(() => window.__flight.state().cur.ok != null, null, { timeout: 8000 }).catch(() => f.push('Space over the crossing did not drop'));
+          if (await pg.evaluate(() => window.__flight.state().cur.ok) !== true) f.push('a drop over the right crossing was not right'); c.drop = true; }
+        const miss = await pg.waitForSelector('.gk-miss .gk-gotit, .gk-miss .st-go', { timeout: 3000 }).catch(() => null);
+        if (miss) { await miss.click(); const why = await pg.waitForSelector('#why:not([hidden]) #gotit', { timeout: 1500 }).catch(() => null); if (why) await why.click(); }
+        if (k >= 3 && c.drop) break; }
+      await armed(pg); await pg.evaluate(() => window.__flight.W.putPlane(6, 4, 0)); const box = await pg.evaluate(() => { const r = document.querySelector('#world').getBoundingClientRect(); return { x: r.left + 60, y: r.top + r.height * 0.75 }; });
+      await pg.mouse.move(box.x, box.y); await pg.mouse.down(); await pg.waitForTimeout(1200); const p2 = await st(); await pg.mouse.up();
+      if (!(Math.sin(p2.h) < -0.3)) f.push('a held finger on the left does not fly the plane left (h ' + p2.h.toFixed(2) + ')');
+      if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
+      f.length ? out.fails.push('Valley Flight pilot: ' + f.join('; ')) : out.oks.push('Valley Flight pilot: a held arrow and a held finger fly the plane; the gate he flies through is judged; Space over the right crossing drops there (right)');
+      await ctx.close(); }
+    /* 2c. phone: a field turn with a miss */
+    { const { ctx, pg, errs } = await page(390, 844, 'games/flight/index.html?lv=F1&from=lesson'); const f = [];
+      await armed(pg); await answer(pg, false); await pg.waitForSelector('.gk-miss .gk-gotit', { timeout: 20000 });
+      const v = await pg.evaluate(() => { const h = document.querySelector('.fl-qt h2').getBoundingClientRect(), g = document.querySelector('.gk-miss .gk-gotit').getBoundingClientRect(); return { q: h.top >= 0 && h.bottom <= innerHeight, g: g.top >= 0 && g.bottom <= innerHeight }; });
+      if (!v.q) f.push('the question is off the screen'); if (!v.g) f.push('Got it is off the screen');
+      if (await wide(pg)) f.push('wider than the screen at 390');
+      if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
+      f.length ? out.fails.push('Valley Flight 390: ' + f.join('; ')) : out.oks.push('Valley Flight 390: a field miss shows the question and Got it on the screen, nothing wider than the screen');
+      await ctx.close(); }
+  } catch (e) { out.fails.push('Valley Flight page: ' + String(e.message || e).slice(0, 300)); }
+  fs.rmSync(dist, { recursive: true, force: true });
+  return out;
+};
+if (require.main === module) (async () => { const { chromium } = require('playwright'); const b = await chromium.launch(); const r = await module.exports(b); await b.close(); r.oks.forEach(x => console.log('ok   ' + x)); r.fails.forEach(x => console.log('FAIL ' + x)); process.exit(r.fails.length ? 1 : 0); })();

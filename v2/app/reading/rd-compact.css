@@ -1,0 +1,14 @@
+/* v2/app/reading/rd-compact.css (POOL-CHK-RD-FIX 2026-12-23): a reading lesson on the grammar engine (gr-unit.js) fits a Chromebook
+   screen (1366x768). COORD's look of r7-1 r8-1 r8-3: the choices, the piles or Hint sat below the fold. The story text he reads
+   is a compact left-aligned page; choice, sort and Who's right cards are smaller; every button stays 44 px or more to tap.
+   Loaded only by the reading pages that link it (rd-unit.js pages have the same rules inside rd-unit.js). */
+.pv-task .spsent{font-size:19px;line-height:1.45;text-align:left;background:#fffaf0;border:2px solid #e8d9b5;border-radius:14px;padding:8px 12px;margin:6px 0}
+.pv-task .spsent b{font-weight:800}
+.pv-task .picks{gap:8px;margin-top:8px}.pv-task .pk{font-size:20px;padding:9px 16px;border-width:3px}
+.pv-task .socards{gap:8px;margin:6px 0 8px}.pv-task .socard{font-size:19px;padding:8px 14px;min-height:44px}
+.pv-task .sobins{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.pv-task .sobin{min-height:64px;padding:6px;border-width:3px}.pv-task .sobin>b{font-size:17px}
+.pv-task .cards.who.long{gap:8px;margin-top:8px!important}.pv-task .cards.who.long .card{grid-template-columns:48px 1fr;padding:5px 10px}
+.pv-task .cards.who.long .card img{width:48px;max-width:48px}.pv-task .cards.who.long .card b{font-size:19px;line-height:1.2}.pv-task .cards.who.long .card small{font-size:14px}
+.pv-task .gsent{font-size:26px;line-height:1.5}
+.pv-task .fagrid{gap:6px}.pv-task .facard{font-size:19px;padding:8px 12px}
+@media (max-width:700px){.pv-task .spsent{font-size:17px}}

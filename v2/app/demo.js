@@ -21,14 +21,18 @@ export function makeDemo(app) {
   const GAMES = {yard:"The Builders' Yard", 'cedar-peak':'The Cedar Peak Cup', 'sky-bridges':'The Sky Bridges', snowline:'Snowline', 'case-files':'The Case Files', bakery:'The Bakery', market:'Market Street'};
   const SUBJ = {math:'MATH', 'word study and spelling':'WORDS', grammar:'GRAMMAR', 'reading comprehension':'READING'};
   const classes = [{id:'c1', name:'5th grade Math', teacher:'Preview Rebbe'}, {id:'c2', name:'5th grade Reading', teacher:'Preview Rebbe'}];
-  const used = ['7777', '5555', '2222', '1111', '6666', '3333', '4444'], boys = [], log = [];
+  const used = ['7777', '5555', '2222', '1111', '6666', '3333', '4444'], boys = [], log = [], gave = [], opened = new Set();   /* gave: Give Work's 2.0 lessons; opened: boy|lesson he opened */
   const who = () => { const a = app.adult; return a ? {kind:a.kind, name:a.name, id: a.kind === 'parent' ? 'PP1' : 'PS1'} : null; };
   const mine = (w, b) => w && (w.kind === 'staff' || b.parent === w.id);
   const card = async (b, withLog) => { const L = await lad();
    return {id:b.id, name:b.first + ' ' + b.li + '.', grade:b.grade, gradeName:gw(b.grade), classes:b.classes, by:b.by, levels:L.map(S => ({key:S.key, subject:S.name, k:b.levels[S.key], words:words(S, b.levels[S.key])})),
-    log: withLog ? log.filter(x => x.id === b.id).slice().reverse() : undefined}; };
+    log: withLog ? log.filter(x => x.id === b.id).slice().reverse() : undefined, ...(await work(b, withLog))}; };
+  /* his work (src/V2Boys.js v2bWork_): made-up here; the preview boy has his first lesson open, the rest from what he finished in this preview */
+  const work = async (b, full) => { const A = await appr(), t = id => (A.find(x => x.id === id) || {}).title || id;
+   const done = (b.done || []).map(id => ({id, title:t(id), last:Date.now()})), working = (b.open || []).filter(o => !(b.done || []).includes(o.id)).map(o => ({...o, title:t(o.id)}));
+   return {working: working[0] ? working[0].title : '', workingCount: working.length, doneCount: done.length, ...(full ? {work:{working, done, games:[]}} : {})}; };
   const seed = (async () => { const L = await lad(), at = g => k => (L.find(S => S.key === k).rungs.find(r => r.g === g) || {}).k;
-   boys.push({id:'V2B0001', first:'Preview', li:'N', grade:2, code:'8888', parent:'', classes:[], by:'Preview Rebbe', done:[],
+   boys.push({id:'V2B0001', first:'Preview', li:'N', grade:2, code:'8888', parent:'', classes:[], by:'Preview Rebbe', done:[], open:[{id:'g2-math-pv1', opened:Date.now() - 20 * 60000, last:Date.now() - 5 * 60000, answers:9}],
     levels:{MATH:'/g2-math/pv1.html', WORDS:at(2)('WORDS'), GRAMMAR:at(2)('GRAMMAR'), READING:at(2)('READING')}});
    L.forEach(S => log.push({id:'V2B0001', at:Date.now() - 864e5, subject:S.key, from:'', to:words(S, boys[0].levels[S.key]), why:'sign-up', by:'Preview Rebbe', byKind:'staff'})); })();
   const easy = c => /^(\d)\1{3}$/.test(c) || '0123456789'.includes(c) || '9876543210'.includes(c) || c === '7300';
@@ -52,6 +56,8 @@ export function makeDemo(app) {
      if (used.includes(code) || boys.some(b => b.code === code)) throw new Error('That code is already used. Pick a different 4-digit code.');
      const b = {id:'V2B' + String(boys.length + 1).padStart(4, '0'), first:first[0].toUpperCase() + first.slice(1), li, grade:Number(f.grade), code, parent: w.kind === 'parent' ? w.id : '', classes:[], by:w.name + (w.kind === 'parent' ? ' (parent)' : ''), done:[], levels:{...lv}};
      boys.push(b); L.forEach(S => log.push({id:b.id, at:Date.now(), subject:S.key, from:'', to:words(S, lv[S.key]), why:'sign-up', by:w.name, byKind:w.kind})); return {ok:true, id:b.id, name:b.first + ' ' + li + '.'}; },
+    v2Comeback: () => ({ok:true, due:[{page:'g2-math/pv1', title:"Zeidy's Kiddush", skill:'g2-math-pv1', game:'yard', rung:'MATH.PV.L03.02', window:14, passed:'2026-12-07', days:14}]}),   /* made-up: a skill that comes back (src/V2Loop.js) */
+    v2MoneySons: async () => { const w = who(); if (!w || w.kind !== 'parent') throw new Error('Only a parent sees his sons\' money.'); await seed; return {ok:true, sons: boys.filter(b => mine(w, b)).map((b, i) => ({id:b.id, balance:3052 + i * 1500, week:2052, lessons:2}))}; },   /* made-up 2.0 money (src/V2Money.js) */
     v2bList: async () => { const w = who(); await seed; return {kind:w && w.kind, boys: await Promise.all(boys.filter(b => mine(w, b)).map(b => card(b, false)))}; },
     v2bBoy: async (t, id) => { const w = who(), b = boys.find(x => x.id === id); if (!b || !mine(w, b)) throw new Error('That boy is not on your list.'); return card(b, true); },
     v2bSetLevel: async (t, id, key, k) => { const w = who(); if (!w || w.kind !== 'staff') throw new Error('Only a teacher can do that.'); if (!k) throw new Error('Pick his new level.');
@@ -60,11 +66,31 @@ export function makeDemo(app) {
     v2bClasses: async () => ({classes}),
     v2bAddToClass: async (t, id, cid) => { const b = boys.find(x => x.id === id), c = classes.find(x => x.id === cid); if (!c) throw new Error('Pick one of your classes.');
      if (!b.classes.some(x => x.id === cid)) b.classes.push({...c, by:(who() || {}).name}); return {ok:true, boy: await card(b, true)}; },
-    v2bMyDay: async kid => { const b = boys.find(x => x.id === (kid && kid.sid)), L = await lad(); if (!b) throw new Error('Please sign in with your code.');
-     return {name:b.first + ' ' + b.li + '.', first:b.first, grade:b.grade, subjects: await Promise.all(L.map(async S => { const n = await next(b, S), o = {key:S.key, subject:S.name, level:words(S, b.levels[S.key])};
-      if (n.l) { o.lesson = {id:n.l.id, title:n.l.title, page:n.l.page}; if (n.l.game) o.game = {id:n.l.game, name:GAMES[n.l.game] || n.l.game, rung:n.l.rung}; } else { o.note = n.note; if (n.off) o.off = true; } return o; }))}; },
+    v2bMyDay: async kid => { const b = boys.find(x => x.id === (kid && kid.sid)), L = await lad(), A = await appr(); if (!b) throw new Error('Please sign in with your code.');
+     return {name:b.first + ' ' + b.li + '.', first:b.first, grade:b.grade, subjects: await Promise.all(L.map(async S => { let n = await next(b, S); const o = {key:S.key, subject:S.name, level:words(S, b.levels[S.key])};
+      const g = gave.filter(x => x.boy === b.id && x.on && !x.done).sort((p, q) => p.due < q.due ? -1 : 1).map(x => [x, A.find(l => l.id === x.lesson)]).find(([, l]) => l && SUBJ[String(l.subject).toLowerCase()] === S.key);
+      if (g) n = {l:g[1], given:{by:g[0].by, due:g[0].due}};   /* Give Work: a given lesson comes first on its subject (src/V2Give.js) */
+      if (n.l) { o.lesson = {id:n.l.id, title:n.l.title, page:n.l.page}; if (n.given) o.given = n.given; if (n.l.game) o.game = {id:n.l.game, name:GAMES[n.l.game] || n.l.game, rung:n.l.rung}; } else { o.note = n.note; if (n.off) o.off = true; } return o; }))}; },
+    /* GIVE WORK GIVES 2.0 LESSONS (HoS 2026-12-20 decision 5; server src/V2Give.js; board line LIVE-GIVE). Same rules: staff only, approved lessons, 2.0 boys, not twice. */
+    v2bGiveSetup: async () => { const w = who(); if (!w || w.kind !== 'staff') throw new Error('Only a teacher can do that.'); await seed; const L = await lad(), A = await appr();
+     const cls = classes.map(c => ({id:c.id, name:c.name, sids: boys.filter(b => b.classes.some(x => x.id === c.id)).map(b => b.id)})).filter(c => c.sids.length);
+     return {by:w.name, boys: boys.map(b => ({id:b.id, name:b.first + ' ' + b.li + '.', grade:b.grade, gradeName:gw(b.grade)})).sort((a, b) => a.name.localeCompare(b.name)), classes:cls,
+      lessons: A.map(l => { const S = L.find(x => x.key === SUBJ[String(l.subject).toLowerCase()]); return {id:l.id, title:l.title, subject:S ? S.key : '', subjectName:S ? S.name : String(l.subject), level:S ? words(S, '/' + l.page) : ''}; })}; },
+    v2bGive: async (t, f) => { const w = who(); if (!w || w.kind !== 'staff') throw new Error('Only a teacher can do that.'); f = f || {}; const A = await appr();
+     if (!(f.boys || []).length) throw new Error('Pick at least one student.'); if (!(f.lessons || []).length) throw new Error('Pick at least one lesson.'); if (!/^\d{4}-\d{2}-\d{2}$/.test(f.due || '')) throw new Error('Pick the day it is due.');
+     let n = 0, already = 0, fin = 0;
+     f.boys.forEach(bid => { const b = boys.find(x => x.id === bid); if (!b) throw new Error('That student is not signed up for 2.0.'); f.lessons.forEach(lid => { if (!A.some(l => l.id === lid)) throw new Error('That lesson is not ready in 2.0 yet.');
+      if (gave.some(x => x.boy === bid && x.lesson === lid && x.on && !x.done)) already++; else if (b.done.includes(lid)) fin++; else { gave.push({id:'G' + (gave.length + 1), boy:bid, lesson:lid, due:f.due, by:w.name, at:Date.now(), on:true, done:0}); n++; } }); });
+     let msg = n === 0 ? 'Nothing new to give.' : n === 1 ? 'Given: 1 lesson.' : 'Given: ' + n + ' lessons.'; if (already) msg += ' ' + already + (already === 1 ? ' was' : ' were') + ' already given.'; if (fin) msg += ' ' + fin + (fin === 1 ? ' was' : ' were') + ' already finished.';
+     return {ok:true, given:n, already, done:fin, msg}; },
+    v2bGiven: async (t, f) => { const w = who(); if (!w || w.kind !== 'staff') throw new Error('Only a teacher can do that.'); const A = await appr(), only = f && f.boy;
+     return {list: gave.filter(x => x.on && (!only || x.boy === only)).map(x => { const b = boys.find(y => y.id === x.boy), l = A.find(y => y.id === x.lesson) || {};
+      return {id:x.id, boy:x.boy, name:b.first + ' ' + b.li + '.', lesson:x.lesson, title:l.title || x.lesson, due:x.due, by:x.by, at:x.at, state: x.done ? 'done' : opened.has(x.boy + '|' + x.lesson) ? 'started' : 'given', doneAt:x.done}; }).sort((a, b) => b.at - a.at)}; },
+    v2bDemoOpened: async (kid, id) => { if (kid && kid.sid) opened.add(kid.sid + '|' + id); return {ok:true}; },
+    v2bUngive: async (t, ids) => { let n = 0; gave.forEach(x => { if ([].concat(ids).includes(x.id) && x.on && !x.done) { x.on = false; n++; } }); return {ok:true, taken:n, msg: n === 1 ? 'Taken back.' : n ? n + ' taken back.' : 'Nothing to take back.'}; },
     v2bFinished: async (kid, id) => { const b = boys.find(x => x.id === (kid && kid.sid)), L = await lad(), A = await appr(), l = A.find(x => x.id === id); if (!b || !l) throw new Error('That lesson is not in 2.0.');
-     const S = L.find(x => x.key === SUBJ[String(l.subject).toLowerCase()]), n = await next(b, S); if (!n.l || n.l.id !== id) return {ok:true, moved:false};
+     const S = L.find(x => x.key === SUBJ[String(l.subject).toLowerCase()]), n = await next(b, S), mine = gave.filter(x => x.boy === b.id && x.lesson === id && x.on && !x.done); mine.forEach(x => { x.done = Date.now(); });
+     if (!n.l || n.l.id !== id) { if (mine.length) { if (!b.done.includes(id)) b.done.push(id); log.push({id:b.id, at:Date.now(), subject:S.key, from:words(S, b.levels[S.key]), to:words(S, b.levels[S.key]), why:'finished ' + l.title + ' (given)', by:b.first + ' ' + b.li + '.', byKind:'kid2'}); } return {ok:true, moved:false, given:mine.length > 0}; }
      const from = b.levels[S.key], to = (S.rungs[n.j + 1] || S.rungs[n.j]).k; b.done.push(id); b.levels[S.key] = to;
      log.push({id:b.id, at:Date.now(), subject:S.key, from:words(S, from), to:words(S, to), why:'finished ' + l.title, by:b.first + ' ' + b.li + '.', byKind:'kid2'}); return {ok:true, moved:true, level:words(S, to)}; }}};
  })();
@@ -108,6 +134,7 @@ export function makeDemo(app) {
    sgFamily: () => ({week:Date.now() - new Date().getDay() * 864e5, head:false, boys:boys.map((b, i) => ({id:b.id, name:b.name, week: i % 3 === 2 ? [] : cat.slice(i % 3, i % 3 + 1 + (i % 2)).map(c => c[0]), streak:[4, 2, 0, 6, 1, 3, 5, 2][i], parents:['Mr. and Mrs. Stern', 'Mr. and Mrs. Levi', 'Mr. and Mrs. Rosen', '', 'Mr. and Mrs. Katz', '', 'Mr. and Mrs. Gold', ''][i], email: i % 2 ? '' : 'family' + i + '@example.org'}))}),
    rcCard: (t, sid, from, to) => ({sid, name:boys.find(b => b.id === sid).name, grade:'Grade 5', from, to, subjects:[{name:'Math', level:5, mastered:14, pct:86, mark:'Very good'}, {name:'Reading', level:5, mastered:9, pct:78, mark:'Good'}, {name:'Writing', level:4, mastered:3, pct:null, mark:''}],
     attendance:{present:62, late:3, absent:2, attendPct:97}, patterns:{activeDays:58, schoolDays:67, minutesPerDay:24, firstTryPct:74, trend:6}, notes:[{text:'Great focus on fractions this week!', by:'Rabbi Katz'}], basis:{rule:'Each subject’s score is the average of his weekly scores, so a few strong or weak days cannot change it much.'}}),
+   v2Now: () => ({at:Date.now(), list:[{sid:'V2B9001', name:'Yossi T.', kind:'stuck', skill:'g2-math-pv2', title:"Zeidy's Slips", n:1, v2:true}, {sid:'V2B9002', name:'Avi R.', kind:'checkin', skill:'MATH.PV.L03.02', title:"Zeidy's Kiddush", n:2, v2:true}]}),   /* made-up 2.0 send-backs (src/V2Loop.js) */
    sgNow: () => ({at:Date.now(), list:[{sid:'P1', name:'Moshe L.', kind:'stuck', skill:'MATH.L05.03', n:5}, {sid:'P3', name:'Ari B.', kind:'idle', skill:'MATH.L05.04', n:14}, {sid:'P6', name:'Chaim G.', kind:'checkin', skill:'READ.L05.02', n:4}]})
   };
  })();
@@ -189,6 +216,11 @@ export function makeDemo(app) {
   const wk = [3120, 4480, 2250, 5110, 0, 0];
   const shouts = [{id:'n1', by:'Rabbi Katz', kind:'reply', text:'I got your note. Yes, bring your Chumash on Thursday and we will learn it together.', at:Date.now() - 864e5}, {id:'n2', by:'Mr. Levine', kind:'star', text:'Great work on fractions today. You did not give up!', at:Date.now() - 2 * 864e5}];
   return {
+   v2Money: () => { const now = Date.now(), r = (h, c, why, kind) => ({at:now - h * 36e5, cents:c, why, kind}), rows = [r(1, 1000, 'Place Value 1 · passed the lesson', 'lesson'), r(1, 500, 'Place Value 1 · passed with no mistakes', 'lesson'), r(1.2, 100, 'Place Value 1 · 10 right in a row', 'lesson'),
+     ...Array.from({length:9}, (_, i) => r(1.3 + i * .02, 50, 'Place Value 1 · right on the first try', 'lesson')), r(0.5, 2, "The Builders' Yard · right answer", 'game'), r(26, 1000, 'Place Value 2 · passed the lesson', 'lesson')];   /* a made-up 2.0 jar (src/V2Money.js shape) */
+    const today = rows.filter(x => now - x.at < 12 * 36e5).reduce((a, x) => a + x.cents, 0), bal = rows.reduce((a, x) => a + x.cents, 0), d = new Date().getDay();
+    return {ok:true, balance:bal, today, gamesToday:{cents:2, cap:300}, pay:{lesson:{right:50, streak:100, passed:1000, clean:500}, game:{right:2, streak:20, best:50, cap:300}},
+     week:{days:[0, 1, 2, 3, 4, 5].map(i => ({day:'', cents: i === d ? today : i === d - 1 ? bal - today : 0})), earned:bal}, rows}; },
    stInfo: () => ({balance:cents / 100, items, owned, orders, canteen:{cash:12.5, rate:200, weekMax:500, weekUsed:100}, friends:[{id:'P1', name:'Moshe L.'}, {id:'P2', name:'Yosef R.'}], given:{mine:2500},
     week:{days:wk.map((c, i) => ({d:'', cents:c})), earned:wk.reduce((a, b) => a + b, 0), interest:620, spent:30000}}),
    stBuy: (id, opt) => { const x = items.find(i => i.id === id), c = x.kind === 'gift' ? opt.amount * 100 : x.cents; if (c > cents) throw new Error('You need ' + app.d$(c - cents) + ' more.'); if (owned.includes(id)) throw new Error('You already have it!');

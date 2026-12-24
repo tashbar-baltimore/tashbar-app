@@ -264,6 +264,7 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 .tmsg{font-weight:700;color:#7A4A08;min-height:1.2em}
 .tnone{color:var(--soft);font-style:italic}
 .tpill{display:inline-block;padding:7px 13px;border-radius:999px;background:#fff;font:700 14px/1.1 var(--sans);box-shadow:inset 0 0 0 1.5px rgba(201,160,74,.5)}
+.tpill[data-state=started]{background:#fff3d1}.tpill[data-state=done]{background:#e3f3e1;box-shadow:inset 0 0 0 1.5px rgba(60,140,70,.45)}
 .coin{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 6px;border-radius:999px;font:800 16px/1 var(--sans);color:#1F4D2A;background:linear-gradient(180deg,#F4FFF4,#DDF5DF);box-shadow:inset 0 0 0 1.5px rgba(60,150,80,.5)}
 .coin i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font:900 13px/1 var(--sans);font-style:normal;color:#fff;background:radial-gradient(circle at 35% 30%,#7EDB8E,#2E9A48)}
 /* the canteen: the food court behind the counter, food on gold plates, a paper receipt */
@@ -458,18 +459,18 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 const DEMO = new URLSearchParams(location.search).has('demo');
 import('./royal/sound.js').then(m => m.default.button(document.querySelector('#home .me'))).catch(() => {});   /* Lane 5: the palace's sounds and the speaker button beside Sign out (docs/world-home/SOUND.md) */
 const API = '__V2_API_URL__';
-/* Money (HoS 2026-12-20, later the same day, replacing "Let's not make any money yet": "We will be using money big time in 2.0 ... It will be a very central part of the experience."). Every money place stays (the My Money door and its rooms; never remove one). The server sets every amount, and the 2.0 money server (src/V2Money.js, seat MONEY, docs/v2-all/MONEY.md) is not live yet, so until it is the jar and balance stay hidden and nothing is paid. When it goes live, its 2.0 pull request turns this switch off. */
+/* Money (main #1533): the 2.0 money server (src/V2Money.js) is not live yet, so the jar and balance stay hidden and nothing is paid. When it goes live, its 2.0 pull request turns this switch off. */
 const NO_MONEY = true;
 const HALLS = [
  {id:'map', name:'The Arena', css:'#1E40AF', pic:'world-r-room-arena', ic:'/pics/ycw-ic-arena.webp', head:'/pics/world-r-room-arena.webp',
   /* HoS 2026-12-13: all learning goes through the middle door (each lesson's practice is its game; Chumash Lab and Torah Tracks join the
      Kodesh curriculum); "the arena is fine by itself", so this door is The Arena */
   /* HoS 2026-12-16: "You can add it to the 2.0 arena now": Quiz Showdown, the class quiz show on any topic (games/quiz-show/) */
-  rooms:[['The Arena','/pics/ycw-ic-arena.webp'],['Duels','/pics/ycb-ic-duels.webp'],['Trophies','/pics/ycw-ic-trophy.webp']]},
+  rooms:[['Quiz Showdown','/pics/ycw-ic-games.webp',null,null,'quizshow','The class quiz show · tap to open'],['The Arena','/pics/ycw-ic-arena.webp'],['Duels','/pics/ycb-ic-duels.webp'],['Trophies','/pics/ycw-ic-trophy.webp']]},
  {id:'library', name:'My Library', css:'#9F1239', pic:'world-r-room-library', ic:'/pics/ycw-ic-library.webp', head:'/pics/world-r-room-library.webp',
   rooms:[['Read for fun','/pics/ycw-ic-library.webp'],['For me','/pics/ycw-ic-detective.webp'],['Homework','/pics/ycw-ic-work.webp']]},
  {id:'bank', name:'My Money', css:'#047857', pic:'world-r-room-money', ic:'/pics/ycw-ic-bank.webp', head:'/pics/world-r-room-money.webp',
-  rooms:[['The Canteen','/pics/ycb-ic-canteen.webp'],['The Bank','/pics/ycw-ic-bank.webp'],['The Store','/pics/ycb-ic-store.webp'],['Locked prizes','/pics/ycb-ic-lock.webp']]},   /* the Canteen first: a boy's most used place (HoS 2026-12-16) */
+  rooms:[['The Canteen','/pics/ycb-ic-canteen.webp',null,null,'canteenKid'],['The Bank','/pics/ycw-ic-bank.webp',null,null,'bank'],['The Store','/pics/ycb-ic-store.webp',null,null,'store'],['Locked prizes','/pics/ycb-ic-lock.webp',null,null,'prizes']]},   /* the Canteen first: a boy's most used place (HoS 2026-12-16) */
  {id:'profile', name:'My Room', css:'#6D28D9', pic:'world-r-room-me', ic:'/pics/ycw-ic-profile.webp', head:'/pics/world-r-room-me.webp',
   rooms:[['Talk to my Rebbe','/pics/ycw-ic-talk.webp',null,null,'talk'],['Music','/pics/ycw-ic-music.webp'],['Olam Haba','/pics/ycw-ic-calm.webp'],['My trophies','/pics/ycw-ic-trophy.webp'],['My Passport','/pics/ycw-ic-passport.webp']]}];
 /* the courses inside Electives (HoS 2026-12-13). A fourth item true = this course still borrows a near icon; its own is in picture order 6 */
@@ -486,7 +487,7 @@ const MATH_ROOMS = [['Grade 2 Math','/pics/ycb-ic-math.webp',[['Place Value','/p
 const TODAY_ROOM = {id:'@today', name:'My Learning', head:'/pics/world-r-room-today.webp',
  /* HoS 2026-12-13: "for now, let's put all the potential icons in it so we can see what options we have ... take in and take out" */
  rooms:[['Kodesh','/pics/ycb-ic-chumash.webp'],['Chumash Lab','/pics/ycw-ic-lab.webp'],['Torah Tracks','/pics/ycw-ic-tracks.webp'],['English','/pics/ycb-ic-writing.webp'],['Reading','/pics/ycb-ic-reading.webp'],
-  ['Math','/pics/ycb-ic-math.webp'],['Science','/pics/ycb-ic-science.webp'],['Electives','/pics/ycb-ic-electives.webp',ELECTIVES],['Vocational','/pics/ycb-ic-trades.webp',TRADES],['Lessons','/pics/ycw-ic-lessons.webp'],
+  ['Math','/pics/ycb-ic-math.webp',MATH_ROOMS],['Science','/pics/ycb-ic-science.webp'],['Electives','/pics/ycb-ic-electives.webp',ELECTIVES],['Vocational','/pics/ycb-ic-trades.webp',TRADES],['Lessons','/pics/ycw-ic-lessons.webp'],
   ['Games','/pics/ycw-ic-games.webp'],['Skills','/pics/ycw-ic-skills.webp'],['This Week','/pics/ycw-ic-week.webp'],['Worksheets','/pics/ycb-ic-worksheet.webp'],['My Path','/pics/ycw-ic-trail.webp'],['Building','/pics/ycw-ic-blocks.webp']]};
 const $ = s => document.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let boy = null, road = null, busy = false, code = '', T3 = null, ring3 = null;
@@ -502,7 +503,8 @@ async function signIn(c) {
  const r = await call('msSignInCode', c, 'v2');   /* 'v2': the server also knows the boys signed up for 2.0 (src/V2Boys.js, role kid2) */
  if (!r || !r.ok) return null;
  if (r.role === 'staff' || r.role === 'parent') return {kind:r.role, name:r.name || '', token:r.token};
- if (r.role === 'kid2') return {kind:'kid2', token:r.token, sid:r.sid, name:r.name, money:null, today:null, cls:null, grade:null};   /* a 2.0 boy: no money (HoS 2026-12-20); his grade and work come from v2bMyDay */
+ if (r.role === 'kid2') { let money = null; try { const m = await call('v2Money', r.token); if (m && typeof m.balance === 'number') money = m.balance / 100; } catch (e) {}   /* his 2.0 jar (src/V2Money.js; HoS 2026-12-20: money is central in 2.0) */
+  return {kind:'kid2', token:r.token, sid:r.sid, name:r.name, money, today:null, cls:null, grade:null}; }   /* his grade and work come from v2bMyDay */
  if (r.role !== 'kid') return null;
  let money = null; if (!NO_MONEY) try { const L = await call('msLoad', r.token); const st = L && L.states && L.states[r.sid]; if (st && typeof st.balance === 'number') money = st.balance; } catch (e) {}
  let cls = null; try { const m = await call('tmMine', r.token); if (m && m.until > Date.now() && (m.skills || m.skill)) cls = m; } catch (e) {}   /* his teacher's class locks him to its lessons */
@@ -534,6 +536,7 @@ const SUBJ_IC = {MATH:'/pics/ycb-ic-math.webp', READ:'/pics/ycb-ic-reading.webp'
 const subjIc = id => `<img src="${SUBJ_IC[String(id).split('.')[0]] || '/pics/ycw-ic-lessons.webp'}" alt="">`;
 const initials = n => String(n || '').split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
 const minsLeft = until => Math.max(0, Math.round((until - Date.now()) / 60000));
+const NEED2 = x => x.kind === 'stuck' ? 'still stuck after learning it again' : 'sent back to learn it again' + (x.n > 1 ? ` (${x.n} times)` : '');   /* 2.0 boys (src/V2Loop.js) */
 const NEED = {stuck: n => `stuck: ${n} wrong in a row`, checkin: n => `missed the check ${n} times`, guess: () => 'guessing too fast', idle: n => `not working for ${n} minutes`};
 
 /* Today: Start class (his class is locked to these lessons), what is running, who needs me now */
@@ -542,12 +545,12 @@ TOOLS.today = async () => {
  body.innerHTML = '<p class="tnone">Loading...</p>';
  let C, cat, mine, run, now;
  try { [C, cat, mine, run] = await Promise.all([api('crClasses'), api('crCatalog'), api('crLessons'), api('crRunning')]); } catch (e) { body.innerHTML = '<p class="tmsg">The school server did not answer. Try again in a minute.</p>'; return; }
- const names = {}; (cat || []).forEach(x => { names[x[0]] = x[1]; }); (mine || []).forEach(l => { names['TCH.' + l.id] = l.title; });
+ const names = Object.create(null); (cat || []).forEach(x => { names[x[0]] = x[1]; }); (mine || []).forEach(l => { names['TCH.' + l.id] = l.title; });
  const lessons = [...(mine || []).map(l => ({id:'TCH.' + l.id, name:l.title, own:true})), ...(cat || []).map(x => ({id:x[0], name:x[1]}))];
  const pick = {cls:null, skills:[], min:30};
  { const cs = C.classes || []; let last = null; try { last = JSON.parse(localStorage.getItem('tl2-gcls') || 'null'); } catch (e) {} pick.cls = cs.length === 1 ? cs[0].id : cs.some(c => c.id === last) ? last : null; }   /* his class is already picked */
  const myBoys = new Set((C.classes || []).flatMap(c => c.sids || []));
- const needHtml = () => now ? (now.length ? now.map(x => `<div class="trow${x.kind === 'stuck' || x.kind === 'checkin' ? ' alert' : ''}"><span class="tmed" style="margin:0">${esc(initials(x.name))}</span><b>${esc(x.name)}</b><span class="tag2${x.kind === 'stuck' || x.kind === 'checkin' ? '' : ' calm'}">${{stuck:'Stuck', checkin:'Check', guess:'Guessing', idle:'Waiting'}[x.kind] || ''}</span><small>${esc((NEED[x.kind] || (() => ''))(x.n))}${names[x.skill] ? ' · ' + esc(names[x.skill].split(':')[0]) : ''}</small></div>`).join('') : '<p class="tnone">Nobody needs you right now.</p>') : '<p class="tnone">Checking...</p>';
+ const needHtml = () => now ? (now.length ? now.map(x => `<div class="trow${x.kind === 'stuck' || x.kind === 'checkin' ? ' alert' : ''}"><span class="tmed" style="margin:0">${esc(initials(x.name))}</span><b>${esc(x.name)}</b><span class="tag2${x.kind === 'stuck' || x.kind === 'checkin' ? '' : ' calm'}">${{stuck:'Stuck', checkin:'Check', guess:'Guessing', idle:'Waiting'}[x.kind] || ''}</span><small>${esc(x.v2 ? NEED2(x) : (NEED[x.kind] || (() => ''))(x.n))}${names[x.skill] ? ' · ' + esc(names[x.skill].split(':')[0]) : x.title ? ' · ' + esc(x.title) : ''}</small></div>`).join('') : '<p class="tnone">Nobody needs you right now.</p>') : '<p class="tnone">Checking...</p>';
  function render() {
   const live = (run || []).filter(r => r.until > Date.now());
   const found = lessons.filter(l => !pick.skills.includes(l.id) && l.name.toLowerCase().includes((t.querySelector('#tq')?.value || '').toLowerCase())).slice(0, 40);
@@ -563,7 +566,8 @@ TOOLS.today = async () => {
    <h3>Needs me now</h3><div class="tneed">${needHtml()}</div>`;
   const q = t.querySelector('#tq'); q.addEventListener('input', () => { const pos = q.selectionStart; render(); const q2 = t.querySelector('#tq'); q2.focus(); q2.setSelectionRange(pos, pos); });
  }
- async function loadNeed() { try { const r = await api('sgNow'); now = (r && r.list || []).filter(x => !myBoys.size || myBoys.has(x.sid)); } catch (e) { now = []; } const n = t.querySelector('.tneed'); if (n) n.innerHTML = needHtml(); }
+ async function loadNeed() { const [r, r2] = await Promise.all([api('sgNow').catch(() => null), api('v2Now').catch(() => null)]);   /* 1.0 boys in his classes, and 2.0 boys sent back or stuck today (src/V2Loop.js) */
+  now = [...(r2 && r2.list || []), ...(r && r.list || []).filter(x => !myBoys.size || myBoys.has(x.sid))]; const n = t.querySelector('.tneed'); if (n) n.innerHTML = needHtml(); }
  body.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset, msg = () => t.querySelector('.tmsg');
   if (d.cls) { pick.cls = d.cls; try { localStorage.setItem('tl2-gcls', JSON.stringify(d.cls)); } catch (e) {} } else if (d.min) pick.min = +d.min;
@@ -583,34 +587,45 @@ TOOLS.today = async () => {
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const shortName = n => String(n || '').split(':')[0];
 TOOLS.give = async (r, pre) => {   /* pre: {cls, only} from a boy's card: that class, only that boy */
- const t = toolCard('Give Work', 'Give lessons to a class or to some boys. Make your own lessons and worksheets here too.'), body = t.querySelector('.tbody');
+ const t = toolCard('Give Work', 'Give a 2.0 lesson to your students. See who started it and who is done.'), body = t.querySelector('.tbody');
  body.innerHTML = '<p class="tnone">Loading...</p>';
- let C, cat, mine, sheets;
- const load = async () => { [C, cat, mine, sheets] = await Promise.all([api('crClasses'), api('crCatalog'), api('crLessons'), api('ycSheets')]); sheets = (sheets || []).filter(s => s.mine); };
+ let C, cat, mine, sheets, G2 = null, given2 = [];   /* G2: the 2.0 students and approved 2.0 lessons (src/V2Give.js, HoS 2026-12-20 decision 5); given2: what was given, and where it stands */
+ const load = async () => { [C, cat, mine, sheets, G2, given2] = await Promise.all([api('crClasses'), api('crCatalog'), api('crLessons'), api('ycSheets'), api('v2bGiveSetup').catch(() => null), api('v2bGiven').then(r => r.list || []).catch(() => [])]); sheets = (sheets || []).filter(s => s.mine); };
  try { await load(); } catch (e) { body.innerHTML = '<p class="tmsg">The school server did not answer. Try again in a minute.</p>'; return; }
  const boyName = {}; (C.boys || []).forEach(b => { boyName[b.id] = b.name; });
  const pick = {cls:null, out:new Set(), items:[], due:ymd(new Date()), need:{}};
+ const p2 = {who:new Set(), items:[], due:ymd(new Date()), msg:'', q:''}, STATE2 = {given:'Given', started:'Started', done:'Done', gone:'No longer in 2.0'};
+ if (pre && pre.v2boy) p2.who.add(pre.v2boy);   /* from a student's card in Students' Levels: that student is picked */
+ /* GIVE A 2.0 LESSON: who (2.0 students, a class picks all its students), what (approved 2.0 lessons only), when, one gold Give; then the list of what was given */
+ function give2View() {
+  if (!G2) return '<h3>Give a 2.0 lesson</h3><p class="tmsg">The school server did not answer. Try again in a minute.</p>';
+  const q = p2.q.toLowerCase(), today = new Date(), tom = new Date(Date.now() + 864e5), fri = new Date(); fri.setDate(fri.getDate() + ((5 - fri.getDay() + 7) % 7 || 7));
+  const dueW = d => { const x = new Date(d + 'T12:00:00'); return isNaN(x) ? d : x.toLocaleDateString([], {weekday:'short', month:'short', day:'numeric'}); };
+  const lvl = l => String(l.level || l.subjectName).replace(new RegExp('\\s*\u00b7\\s*' + l.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'), '');   /* "Grade 2 Math: Place Value 1", without the title again */
+  const chip = (label, d) => `<button type="button" data-due2="${d}" aria-pressed="${p2.due === d}">${label}</button>`, nameOf2 = id => (G2.lessons.find(l => l.id === id) || {title:id}).title;
+  const found = G2.lessons.filter(l => !p2.items.includes(l.id) && (l.title + ' ' + l.subjectName + ' ' + l.level).toLowerCase().includes(q)).slice(0, 40);
+  const rows = given2.filter(x => x.state !== 'gone');
+  return `<h3>1. Who?</h3>${G2.boys.length ? `${G2.classes.length ? `<div class="tchips" style="margin-bottom:6px">${G2.classes.map(c => `<button type="button" data-cls2="${esc(c.id)}" aria-pressed="${c.sids.every(x => p2.who.has(x))}">${esc(c.name)}</button>`).join('')}</div>` : ''}
+    <div class="tchips">${G2.boys.map(b => `<button type="button" data-boy2="${esc(b.id)}" aria-pressed="${p2.who.has(b.id)}"><span class="tmed">${esc(initials(b.name))}</span>${esc(b.name)} <small>${esc(b.gradeName)}</small></button>`).join('')}</div>`
+    : `<p class="tnone">No students are signed up for 2.0 yet.</p><div class="tchips"><button type="button" data-go2="signup">Sign up a new student</button></div>`}
+   <h3>2. Which lesson?</h3>
+   ${p2.items.length ? `<div class="tchips" style="margin-bottom:10px">${p2.items.map(id => `<button type="button" aria-pressed="true" data-un2="${esc(id)}">${esc(nameOf2(id))} &times;</button>`).join('')}</div>` : ''}
+   ${G2.lessons.length ? `<input type="search" id="g2q" placeholder="Find a 2.0 lesson" aria-label="Find a 2.0 lesson" value="${esc(p2.q)}">
+   <div class="tpick tchips">${found.map(l => `<button type="button" data-it2="${esc(l.id)}">${esc(l.title)} <small>${esc(lvl(l))}</small></button>`).join('') || '<span class="tnone">Nothing by that name.</span>'}</div>`
+    : '<p class="tnone">No 2.0 lesson is approved yet.</p>'}
+   <h3>3. When is it due?</h3><div class="tchips">${chip('Today', ymd(today))}${chip('Tomorrow', ymd(tom))}${chip('Friday', ymd(fri))}<input type="date" id="g2date" aria-label="Another day" value="${p2.due}" min="${ymd(today)}" style="width:auto"></div>
+   <div class="tgo"><button type="button" class="gold" data-give2 ${p2.who.size && p2.items.length ? '' : 'disabled'}>Give</button><span class="tmsg" aria-live="polite">${esc(p2.msg)}</span></div>
+   <h3>Given <button type="button" class="quiet" data-again2 style="float:right">Check again</button></h3>
+   ${rows.length ? rows.map(x => `<div class="trow"><b>${esc(x.name)}</b><span>${esc(x.title)}</span><small>Due ${esc(dueW(x.due))} &middot; from ${esc(x.by)}</small><span class="tpill" data-state="${esc(x.state)}">${STATE2[x.state] || esc(x.state)}</span>${x.state === 'done' ? '' : `<button type="button" class="quiet" data-ungive2="${esc(x.id)}">Take back</button>`}</div>`).join('')
+    : '<p class="tnone">Nothing given yet.</p>'}`;
+ }
  /* Lane 3 (HoS 2026-12-18): each piece is "Core: he has to do it" (a golden halo in his My Learning) or "Add-on: he can do it"; core by default for writing, math and reading. Sent as `need` (docs/world-home/patch-1.0-core-addon.md). */
- const needOf = id => pick.need[id] || (/^(READ|LANG|WRIT|MATH)\./.test(id) ? 'core' : 'addon'); let done = null, view = 'give', edit = null;
+ const needOf = id => pick.need[id] || (/^(READ|LANG|WRIT|MATH)\./.test(id) ? 'core' : 'addon'); let done = null, view = 'give', edit = null, openOld = !!(pre && pre.cls);
  const LS = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
  { const cs = C.classes || [], last = LS('tl2-gcls'); if (cs.length === 1) pick.cls = cs[0].id; else if (cs.some(c => c.id === last)) pick.cls = last; }   /* his class is already picked: one class, or the one he used last */
  if (pre && pre.cls) { const c0 = (C.classes || []).find(c => c.id === pre.cls); if (c0) { pick.cls = c0.id; if (pre.only) c0.sids.forEach(x => { if (x !== pre.only) pick.out.add(x); }); } }
  const all = () => [...(mine || []).map(l => ({id:'TCH.' + l.id, name:l.title, mark:'&#9733; '})), ...(sheets || []).map(s => ({id:s.skill, name:s.title, mark:''})), ...(cat || []).map(x => ({id:x[0], name:x[1], mark:''}))];
  const nameOf = id => (all().find(x => x.id === id) || {name:id}).name;
- /* 2.0 lessons for the 2.0 test boys (server V2Give.js: v2bGiveSetup, v2bGive, v2bGiven, v2bUngive); the server checks staff and approved lessons */
- let S2 = null, G2 = null, m2 = ''; const p2 = {boys:new Set(), lessons:[], due:ymd(new Date())};
- const load2 = async () => { [S2, G2] = await Promise.all([api('v2bGiveSetup'), api('v2bGiven', {})]); };
- const STATE2 = {given:'Given', started:'Opened', done:'&#10003; Done', gone:'Not in 2.0 now'};
- function give2View() {
-  if (!S2) return '<p class="tnone">Loading...</p>';
-  const today = new Date(), tom = new Date(Date.now() + 864e5), d2 = (label, d) => `<button type="button" data-v2due="${d}" aria-pressed="${p2.due === d}">${label}</button>`;
-  const list = (G2 && G2.list) || [];
-  return `<h3>1. Who?</h3><div class="tchips">${S2.boys.map(b => `<button type="button" data-v2b="${esc(b.id)}" aria-pressed="${p2.boys.has(b.id)}"><span class="tmed">${esc(initials(b.name))}</span>${esc(b.name)}</button>`).join('') || '<span class="tnone">No boys are signed up for 2.0 yet.</span>'}</div>
-   <h3>2. What?</h3><div class="tchips">${S2.lessons.map(L => `<button type="button" data-v2l="${esc(L.id)}" aria-pressed="${p2.lessons.includes(L.id)}">${esc(L.subjectName)}: ${esc(L.title)}</button>`).join('') || '<span class="tnone">No 2.0 lessons are ready yet.</span>'}</div>
-   <h3>3. When is it due?</h3><div class="tchips">${d2('Today', ymd(today))}${d2('Tomorrow', ymd(tom))}</div>
-   <div class="tgo"><button type="button" class="gold" data-give2 ${p2.boys.size && p2.lessons.length ? '' : 'disabled'}>Give work</button><button type="button" class="quiet" data-v2back>Back</button><span class="tmsg" aria-live="polite">${esc(m2)}</span></div>
-   <h3>Given</h3>${list.map(g => `<div class="trow"><b>${esc(g.name)}</b><span>${esc(g.title)}</span><small>${STATE2[g.state] || esc(g.state)}${g.due ? ' &middot; due ' + esc(String(g.due).replace(/^d:/, '')) : ''}</small>${g.state === 'done' ? '' : `<button type="button" class="quiet" data-ungive="${esc(g.id)}">Take back</button>`}</div>`).join('') || '<p class="tnone">Nothing given yet.</p>'}`;
- }
  const dayChip = (label, d) => `<button type="button" data-due="${d}" aria-pressed="${pick.due === d}">${label}</button>`;
  function giveView() {
   const cls = (C.classes || []).find(c => c.id === pick.cls), q = (t.querySelector('#gq')?.value || '').toLowerCase();
@@ -618,7 +633,7 @@ TOOLS.give = async (r, pre) => {   /* pre: {cls, only} from a boy's card: that c
   const found = all().filter(l => !pick.items.includes(l.id) && !recent.includes(l.id) && l.name.toLowerCase().includes(q)).slice(0, 40);
   const today = new Date(), tom = new Date(Date.now() + 864e5), fri = new Date(); fri.setDate(fri.getDate() + ((5 - fri.getDay() + 7) % 7 || 7));
   const who = cls ? cls.sids.filter(s => !pick.out.has(s)) : [];
-  return `<div class="tchips" style="margin-bottom:6px"><button type="button" data-v2go>2.0 lessons</button></div><h3>1. Who?</h3><div class="tchips">${(C.classes || []).map(c => `<button type="button" data-cls="${esc(c.id)}" aria-pressed="${pick.cls === c.id}">${esc(c.name)}</button>`).join('') || '<span class="tnone">You have no classes yet. Office will set them up.</span>'}</div>
+  return `${give2View()}<details class="tolder" style="margin-top:22px"><summary><b>Lessons and worksheets from before 2.0</b></summary><h3>1. Who?</h3><div class="tchips">${(C.classes || []).map(c => `<button type="button" data-cls="${esc(c.id)}" aria-pressed="${pick.cls === c.id}">${esc(c.name)}</button>`).join('') || '<span class="tnone">You have no classes yet. Office will set them up.</span>'}</div>
    ${cls ? `<p class="tlead" style="margin:10px 0 6px">Tap a boy to leave him out.</p><div class="tchips">${cls.sids.map(s => `<button type="button" data-boy="${esc(s)}" aria-pressed="${!pick.out.has(s)}"><span class="tmed">${esc(initials(boyName[s]))}</span>${esc(boyName[s] || 'Boy')}</button>`).join('')}</div>` : ''}
    <h3>2. What?</h3>
    ${pick.items.length ? `<div class="tchips" style="margin-bottom:10px">${pick.items.map(id => `<button type="button" aria-pressed="true" data-un="${esc(id)}">${subjIc(id)}${esc(shortName(nameOf(id)))} &times;</button>`).join('')}</div>` : ''}
@@ -627,11 +642,11 @@ TOOLS.give = async (r, pre) => {   /* pre: {cls, only} from a boy's card: that c
    <div class="tpick tchips">${found.map(l => `<button type="button" data-it="${esc(l.id)}">${subjIc(l.id)}${l.mark === '&#9733; ' ? l.mark : ''}${esc(shortName(l.name))}</button>`).join('') || '<span class="tnone">Nothing by that name.</span>'}</div>
    ${pick.items.length ? `<p class="tlead" style="margin:12px 0 4px">Does he have to do it?</p>${pick.items.map(id => `<div class="tchips" style="margin:4px 0"><span class="tnone" style="min-width:150px">${esc(shortName(nameOf(id)))}</span><button type="button" data-needid="${esc(id)}" data-need="core" aria-pressed="${needOf(id) === 'core'}">Core: he has to do it</button><button type="button" data-needid="${esc(id)}" data-need="addon" aria-pressed="${needOf(id) === 'addon'}">Add-on: he can do it</button></div>`).join('')}` : ''}
    <h3>3. When is it due?</h3><div class="tchips">${dayChip('Today', ymd(today))}${dayChip('Tomorrow', ymd(tom))}${dayChip('Friday', ymd(fri))}<input type="date" id="gdate" aria-label="Another day" value="${pick.due}" min="${ymd(today)}" style="border:0;border-radius:999px;padding:8px 14px;font:700 15px var(--sans);box-shadow:inset 0 0 0 1.5px rgba(201,160,74,.7)"></div>
-   <div class="tgo"><button type="button" class="gold" data-give ${who.length && pick.items.length ? '' : 'disabled'}>Give work</button><span class="tmsg" aria-live="polite">${done ? esc(done.msg) : ''}</span>${done && done.undo ? '<button type="button" class="quiet" data-undo>Take it back</button>' : ''}</div>
+   <div class="tgo"><button type="button" data-give ${who.length && pick.items.length ? '' : 'disabled'}>Give work</button><span class="tmsg" aria-live="polite">${done ? esc(done.msg) : ''}</span>${done && done.undo ? '<button type="button" class="quiet" data-undo>Take it back</button>' : ''}</div>
    <h3>My own lessons and worksheets</h3>
    ${[...(mine || []).map(l => `<div class="trow">${subjIc('TCH.x')}<b>&#9733; ${esc(l.title)}</b><small>${(l.qs || []).length === 1 ? '1 question' : (l.qs || []).length + ' questions'}</small><button type="button" class="quiet" data-edl="${esc(l.id)}">Change</button><button type="button" class="quiet" data-dell="${esc(l.id)}">Remove</button></div>`),
      ...(sheets || []).map(s => `<div class="trow">${subjIc('SHEET.x')}<b>${esc(s.title)}</b><small>${s.kind === 'text' ? (s.lines || []).length + ' questions' : s.pages + (s.pages === 1 ? ' page' : ' pages')}</small><button type="button" class="quiet" data-dels="${esc(s.id)}">Remove</button></div>`)].join('') || '<p class="tnone">Nothing yet.</p>'}
-   <div class="tchips" style="margin-top:6px"><button type="button" data-new="lesson">+ Write a lesson</button><button type="button" data-new="sheet">+ Add a worksheet</button></div>`;
+   <div class="tchips" style="margin-top:6px"><button type="button" data-new="lesson">+ Write a lesson</button><button type="button" data-new="sheet">+ Add a worksheet</button></div></details>`;
  }
  function lessonView() {
   const L = edit; while (L.qs.length < 1) L.qs.push({q:'', right:'', wrong:['', '', ''], how:''});
@@ -655,10 +670,13 @@ TOOLS.give = async (r, pre) => {   /* pre: {cls, only} from a boy's card: that c
    <div class="tgo"><button type="button" class="gold" data-saves>Save my worksheet</button><button type="button" class="quiet" data-back>Back</button><span class="tmsg" aria-live="polite"></span></div>`;
  }
  function render() {
-  body.innerHTML = view === 'give2' ? give2View() : view === 'give' ? giveView() : view === 'lesson' ? lessonView() : sheetView();
-  t.querySelector('h2').textContent = view === 'give2' ? 'Give 2.0 lessons' : view === 'give' ? 'Give Work' : view === 'lesson' ? (edit.id ? 'Change my lesson' : 'Write a lesson') : 'Add a worksheet';
+  body.innerHTML = view === 'give' ? giveView() : view === 'lesson' ? lessonView() : sheetView();
+  t.querySelector('h2').textContent = view === 'give' ? 'Give Work' : view === 'lesson' ? (edit.id ? 'Change my lesson' : 'Write a lesson') : 'Add a worksheet';
   const q = t.querySelector('#gq'); if (q) q.addEventListener('input', () => { const pos = q.selectionStart; render(); const q2 = t.querySelector('#gq'); q2.focus(); q2.setSelectionRange(pos, pos); });
   const d = t.querySelector('#gdate'); if (d) d.addEventListener('change', () => { if (d.value) { pick.due = d.value; render(); } });
+  const q2 = t.querySelector('#g2q'); if (q2) q2.addEventListener('input', () => { const pos = q2.selectionStart; p2.q = q2.value; render(); const q3 = t.querySelector('#g2q'); q3.focus(); q3.setSelectionRange(pos, pos); });
+  const d2 = t.querySelector('#g2date'); if (d2) d2.addEventListener('change', () => { if (d2.value) { p2.due = d2.value; render(); } });
+  const old = t.querySelector('details.tolder'); if (old) { if (openOld) old.open = true; old.addEventListener('toggle', () => { openOld = old.open; }); }
   const f = t.querySelector('#sfiles'); if (f) f.addEventListener('change', () => { edit.files = [...f.files].slice(0, 20); render(); });
  }
  body.addEventListener('input', e => { const el = e.target; if (!edit) return;
@@ -668,13 +686,16 @@ TOOLS.give = async (r, pre) => {   /* pre: {cls, only} from a boy's card: that c
  body.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset, msg = txt => { const m = t.querySelector('.tmsg'); if (m) m.textContent = txt; };
   try {
-   if ('v2go' in d) { view = 'give2'; m2 = ''; render(); try { if (!S2) await load2(); else G2 = await api('v2bGiven', {}); } catch (er) { m2 = 'The school server did not answer. Try again in a minute.'; S2 = S2 || {boys:[], lessons:[]}; } }   /* the Given list is fresh each time it opens: Opened and Done show up */
-   else if ('v2back' in d) view = 'give';
-   else if (d.v2b) { p2.boys.has(d.v2b) ? p2.boys.delete(d.v2b) : p2.boys.add(d.v2b); m2 = ''; }
-   else if (d.v2l) { p2.lessons = p2.lessons.includes(d.v2l) ? p2.lessons.filter(x => x !== d.v2l) : [...p2.lessons, d.v2l]; m2 = ''; }
-   else if (d.v2due) p2.due = d.v2due;
-   else if ('give2' in d) { b.disabled = true; msg('Giving...'); const r = await api('v2bGive', {boys:[...p2.boys], lessons:p2.lessons, due:p2.due}); m2 = r.msg; p2.lessons = []; G2 = await api('v2bGiven', {}); }
-   else if (d.ungive) { const r = await api('v2bUngive', [d.ungive]); m2 = r.msg; G2 = await api('v2bGiven', {}); }
+   if (d.boy2) { p2.who.has(d.boy2) ? p2.who.delete(d.boy2) : p2.who.add(d.boy2); p2.msg = ''; }
+   else if (d.cls2) { const c = G2.classes.find(x => x.id === d.cls2), all = c.sids.every(x => p2.who.has(x)); c.sids.forEach(x => all ? p2.who.delete(x) : p2.who.add(x)); p2.msg = ''; }
+   else if (d.it2) { if (p2.items.length < 12 && !p2.items.includes(d.it2)) p2.items.push(d.it2); p2.msg = ''; }
+   else if (d.un2) p2.items = p2.items.filter(x => x !== d.un2);
+   else if (d.due2) p2.due = d.due2;
+   else if (d.go2) { TOOLS[d.go2](); return; }
+   else if ('give2' in d) { b.disabled = true; msg('Giving...'); const r = await api('v2bGive', {boys:[...p2.who], lessons:p2.items.slice(), due:p2.due});
+    p2.msg = r.msg; p2.items = []; given2 = (await api('v2bGiven')).list || []; }
+   else if ('again2' in d) { given2 = (await api('v2bGiven')).list || []; }
+   else if (d.ungive2) { const r = await api('v2bUngive', [d.ungive2]); p2.msg = r.msg; given2 = (await api('v2bGiven')).list || []; }
    else if (d.cls) { pick.cls = d.cls; pick.out.clear(); done = null; if (!pre) LS('tl2-gcls', d.cls); }
    else if (d.boy) { pick.out.has(d.boy) ? pick.out.delete(d.boy) : pick.out.add(d.boy); }
    else if (d.it) { if (pick.items.length < 12) pick.items.push(d.it); done = null; }
@@ -706,7 +727,7 @@ TOOLS.give = async (r, pre) => {   /* pre: {cls, only} from a boy's card: that c
      await api('ycSheetReady', r.id, edit.files.length); }
     sheets = ((await api('ycSheets')) || []).filter(s => s.mine); view = 'give'; edit = null; done = {msg:'Your worksheet is saved. It is on the list.'}; }
    else return;
-  } catch (er) { render(); msg(er.message || 'That did not work. Try again.'); return; }
+  } catch (er) { if (Object.keys(d).some(k => /2$/.test(k))) { p2.msg = er.message || 'That did not work. Try again.'; render(); return; } render(); msg(er.message || 'That did not work. Try again.'); return; }
   render();
  });
  render();
@@ -1240,11 +1261,13 @@ TOOLS.signup = async () => {
  body.innerHTML = '<p class="tnone">Loading...</p>';
  let L; try { L = await ladders(); } catch (e) { body.innerHTML = '<p class="tmsg">The school server did not answer. Try again in a minute.</p>'; return; }
  const st = {f:{first:'', li:'', grade:null, code:''}, lv:{}, done:null, sons:null};
- const loadSons = async () => { if (!adult || adult.kind !== 'parent') return; try { st.sons = (await api('v2bList')).boys; } catch (e) { st.sons = []; } render(); };
+ const loadSons = async () => { if (!adult || adult.kind !== 'parent') return; try { st.sons = (await api('v2bList')).boys; } catch (e) { st.sons = []; }
+  try { const m = (await api('v2MoneySons')).sons || []; st.sons.forEach(b => { b.money = m.find(x => x.id === b.id) || null; }); } catch (e) {}   /* his 2.0 money (a parent only; never on staff screens) */
+  render(); };
  function render() {
   const f = st.f;
-  if (st.done) { body.innerHTML = `<div class="sudone"><h3>${esc(st.done.name)} is signed up.</h3><p>He signs in on the Royal Road with the code you gave him. His lessons show in My Learning, at his level, as they are ready.</p>
-   ${adult && adult.kind === 'staff' ? `<p class="tnone">Add him to a class: <button type="button" class="quiet" data-lvopen="${esc(st.done.id)}">Open Boys' Levels</button></p>` : '<p class="tnone">His teacher adds him to a class later.</p>'}<div class="tgo"><button type="button" class="gold" data-again>Sign up another boy</button></div></div>${sonsHtml()}`; return; }
+  if (st.done) { body.innerHTML = `<div class="sudone"><h3>${esc(st.done.name)} is signed up.</h3><p>He signs in on the Royal Road with the code you gave him. His Morning Door shows his own work.</p>
+   ${adult && adult.kind === 'staff' ? `<p class="tnone">Add him to a class: <button type="button" class="quiet" data-lvopen="${esc(st.done.id)}">Boys' Levels</button></p>` : ''}<div class="tgo"><button type="button" class="gold" data-again>Sign up another boy</button></div></div>${sonsHtml()}`; return; }
   body.innerHTML = `<h3>1. His name</h3><div class="suname"><label>First name<input class="tin" id="suf" maxlength="24" autocomplete="off" value="${esc(f.first)}"></label>
     <label>First letter of his last name<input class="tin" id="sul" maxlength="1" autocomplete="off" value="${esc(f.li)}"></label></div>
    <h3>2. His grade</h3><div class="tchips">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(g => `<button type="button" data-grade="${g}" aria-pressed="${f.grade === g}">${g === 0 ? 'Kindergarten' : 'Grade ' + g}</button>`).join('')}</div>
@@ -1253,6 +1276,7 @@ TOOLS.signup = async () => {
    <div class="tgo"><button type="button" class="gold" data-go-sign>Sign him up</button><span class="tmsg" aria-live="polite"></span></div>${sonsHtml()}`;
  }
  const sonsHtml = () => st.sons && st.sons.length ? `<h3>Your sons</h3>${st.sons.map(b => `<div class="trow"><span class="tmed">${esc(initials(b.name))}</span><b>${esc(b.name)}</b><small>${esc(b.gradeName)}</small></div>
+   ${b.money ? `<p class="tnone">Earned: <b>${usd(b.money.balance / 100)}</b> &middot; this week ${usd(b.money.week / 100)} &middot; ${b.money.lessons} ${b.money.lessons === 1 ? 'lesson' : 'lessons'} passed</p>` : ''}
    <ul class="sulist">${b.levels.map(x => `<li>${esc(x.words)}</li>`).join('')}</ul>`).join('')}` : '';
  body.addEventListener('input', e => { const id = e.target.id; if (id === 'suf') st.f.first = e.target.value; else if (id === 'sul') st.f.li = e.target.value; else if (id === 'suc') st.f.code = e.target.value.replace(/\D/g, '').slice(0, 4); });
  body.addEventListener('keydown', e => e.stopPropagation());
@@ -1272,22 +1296,28 @@ TOOLS.signup = async () => {
 };
 /* Boys' Levels (teachers): every boy signed up for 2.0, his level on each ladder; change a level (the server records who), add him to one of your classes */
 TOOLS.levels = async (r, open) => {
- const t = toolCard("Boys' Levels", 'Every boy signed up here: his level in each subject, and his classes.'), body = t.querySelector('.tbody'); t.querySelector('.tcard').classList.add('wide');
+ const t = toolCard("Boys' Levels", 'Every boy signed up here: what he is working on, what he finished, his level in each subject, and his classes.'), body = t.querySelector('.tbody'); t.querySelector('.tcard').classList.add('wide');
  body.innerHTML = '<p class="tnone">Loading...</p>';
  let L, list, cls; try { [L, list, cls] = await Promise.all([ladders(), api('v2bList'), api('v2bClasses')]); } catch (e) { body.innerHTML = '<p class="tmsg">The school server did not answer. Try again in a minute.</p>'; return; }
  const st = {boy:null, edit:null, pick:null, msg:''};
  if (open) try { st.boy = await api('v2bBoy', open); } catch (e) {}
  const when = ms => new Date(ms).toLocaleDateString([], {month:'short', day:'numeric'});
+ /* his work (LIVE-PROGRESS): what he opened and has not finished, what he finished, the games he played; read from what the lessons report */
+ const workView = w => !w ? '' : `<h3>Working on</h3>${w.working.map(x => `<div class="trow"><b>${esc(x.title)}</b><small>opened ${when(x.opened || x.last)}${x.answers ? ' \u00b7 ' + x.answers + ' answers so far' : ''}</small></div>`).join('') || '<p class="tnone">Nothing open right now.</p>'}
+   <h3>Done</h3>${w.done.map(x => `<div class="trow"><b>${esc(x.title)}</b>${x.last ? `<small>${when(x.last)}</small>` : ''}</div>`).join('') || '<p class="tnone">No lesson finished yet.</p>'}
+   ${w.games.length ? `<h3>Games</h3><div class="tchips">${w.games.map(g => `<span class="tpill">${esc(g.name)}</span>`).join('')}</div>` : ''}`;
  function render() {
-  if (!st.boy) { body.innerHTML = list.boys.length ? list.boys.map(b => `<button type="button" class="trow lvrow" data-boy="${esc(b.id)}"><span class="tmed">${esc(initials(b.name))}</span><b>${esc(b.name)}</b><small>${esc(b.gradeName)}${b.classes.length ? ' \u00b7 ' + esc(b.classes.map(c => c.name).join(', ')) : ' \u00b7 no class yet'}</small></button>`).join('')
+  if (!st.boy) { body.innerHTML = list.boys.length ? list.boys.map(b => `<button type="button" class="trow lvrow" data-boy="${esc(b.id)}"><span class="tmed">${esc(initials(b.name))}</span><b>${esc(b.name)}</b><small>${esc(b.gradeName)}${b.classes.length ? ' \u00b7 ' + esc(b.classes.map(c => c.name).join(', ')) : ' \u00b7 no class yet'}${b.working ? ' \u00b7 working on ' + esc(b.working) : ''}${b.doneCount ? ' \u00b7 ' + b.doneCount + ' done' : ''}</small></button>`).join('')
    : '<p class="tnone">No boys are signed up yet. Sign one up with "Sign up a new boy".</p>'; return; }
   const b = st.boy, S = k => L.subjects.find(x => x.key === k);
   body.innerHTML = `<button type="button" class="quiet" data-list>&#8249; All boys</button><h3 style="margin-top:12px">${esc(b.name)} <small class="tnone">${esc(b.gradeName)}${b.by ? ' \u00b7 signed up by ' + esc(b.by) : ''}</small></h3>
+   ${workView(b.work)}
    <h3>Levels</h3>${b.levels.map(x => st.edit === x.key ? `<div class="lvedit">${levelPick(S(x.key), st.pick, 'data-lv')}<div class="tgo"><button type="button" class="gold" data-save ${st.pick && st.pick.k ? '' : 'disabled'}>Save his ${esc(x.subject)} level</button><button type="button" class="quiet" data-cancel>Cancel</button></div></div>`
     : `<div class="trow"><b>${esc(x.words)}</b><button type="button" class="quiet" data-edit="${esc(x.key)}" style="margin-left:auto">Change</button></div>`).join('')}
    <h3>Classes</h3><div class="tchips">${b.classes.map(c => `<span class="tpill">${esc(c.name)}</span>`).join('') || '<span class="tnone">Not in a class yet.</span>'}</div>
    ${cls.classes.filter(c => !b.classes.some(x => x.id === c.id)).length ? `<div class="lvcls"><select class="tin" id="lvc" aria-label="Add him to a class"><option value="">Add him to one of your classes</option>${cls.classes.filter(c => !b.classes.some(x => x.id === c.id)).map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select><button type="button" class="quiet" data-addcls>Add</button></div>` : ''}
    <p class="tmsg" aria-live="polite">${esc(st.msg)}</p>
+   <h3>Work</h3><div class="tchips"><button type="button" data-give2="${esc(b.id)}">Give a lesson</button></div>
    <h3>Changes</h3>${(b.log || []).map(x => `<div class="trow"><small>${when(x.at)}</small><b>${esc(x.to)}</b><small>${esc(x.why === 'sign-up' ? 'at sign-up' : x.why === 'teacher change' ? 'changed' : x.why)} \u00b7 ${esc(x.by)}</small></div>`).join('')}`;
  }
  body.addEventListener('keydown', e => e.stopPropagation());
@@ -1296,6 +1326,7 @@ TOOLS.levels = async (r, open) => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset; st.msg = '';
   try {
    if (d.boy) { st.boy = await api('v2bBoy', d.boy); st.edit = null; }
+   else if (d.give2) { TOOLS.give(null, {v2boy: d.give2}); return; }   /* Give Work, with this student picked (src/V2Give.js) */
    else if ('list' in d) { st.boy = null; list = await api('v2bList'); }
    else if (d.edit) { st.edit = d.edit; const k = st.boy.levels.find(x => x.key === d.edit).k, r = L.subjects.find(x => x.key === d.edit).rungs.find(x => x.k === k); st.pick = k === 'none' ? {g:'none', k:'none'} : r ? {g:r.grade, k:r.k} : {g:null, k:''}; }
    else if (d.lvG != null) st.pick = d.lvG === 'none' ? {g:'none', k:'none'} : {g:+d.lvG, k:''};
@@ -1311,7 +1342,7 @@ TOOLS.levels = async (r, open) => {
 /* ---------- staff and parents: their own wing (HoS 2026-12-14: "headquarters to the right, and clubhouse to the left") ---------- */
 const WINGS = {
  staff: {id:'@hq', name:'Headquarters', head:'/pics/world-r-room-hq.webp',
-  rooms:[['Today','/pics/ycw-ic-week.webp',null,null,'today'],['My Classes','/pics/ycw-ic-profile.webp',null,null,'classes'],['Give Work','/pics/ycw-ic-lessons.webp',null,null,'give'],['Check Work','/pics/ycw-ic-work.webp',null,null,'check'],['Sign up a new boy','/pics/ycw-ic-passport.webp',null,null,'signup'],['Boys\' Levels','/pics/ycw-ic-trail.webp',null,null,'levels'],['Families','/pics/ycw-ic-talk.webp',null,null,'families'],['Office','/pics/ycw-ic-skills.webp']]},
+  rooms:[['Today','/pics/ycw-ic-week.webp',null,null,'today'],['My Classes','/pics/ycw-ic-profile.webp',null,null,'classes'],['Give Work','/pics/ycw-ic-lessons.webp',null,null,'give'],['Check Work','/pics/ycw-ic-work.webp',null,null,'check'],['Sign up a new boy','/pics/ycw-ic-passport.webp',null,null,'signup'],['Boys\' Levels','/pics/ycw-ic-trail.webp',null,null,'levels'],['Families','/pics/ycw-ic-talk.webp',null,null,'families'],['Office','/pics/ycw-ic-skills.webp',null,null,'office']]},
  parent: {id:'@club', name:'Parent Clubhouse', head:'/pics/world-r-room-clubhouse.webp',
   rooms:[['My Sons','/pics/ycw-ic-profile.webp',null,null,'sons'],['Sign up a new boy','/pics/ycw-ic-passport.webp',null,null,'signup'],['Messages','/pics/ycw-ic-talk.webp',null,null,'pmsgs'],['At Home','/pics/ycw-ic-lessons.webp',null,null,'athome']]}};
 let adult = null;
@@ -1350,7 +1381,7 @@ const DAYN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 async function kidRoom(title, lead, draw, onClick, o = {}) {
  const t = toolCard(title, lead, o), body = t.querySelector('.tbody'); t.querySelector('.tcard').classList.add('wide');
  const st = {I:null}; body.innerHTML = '<p class="tnone">Opening...</p>';
- const load = async () => { st.I = await kidApi(o.load || 'stInfo'); setMoney(st.I && st.I.balance); };
+ const load = async () => { st.I = await kidApi(o.load || 'stInfo'); setMoney(st.I && (o.cents ? st.I.balance / 100 : st.I.balance)); };   /* o.cents: the 2.0 jar counts in cents */
  try { await load(); } catch (e) { body.innerHTML = '<p class="tmsg">The school did not answer. Try again in a minute.</p>'; return; }
  const render = () => { body.innerHTML = draw(st.I, st); };
  body.addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return; const msg = x => { const m = t.querySelector('.tmsg'); if (m) m.textContent = x; };
@@ -1359,7 +1390,14 @@ async function kidRoom(title, lead, draw, onClick, o = {}) {
  render();
 }
 const perDay = I => { const d = (I.week && I.week.days || []).filter(x => x.cents > 0); return d.length ? (I.week.earned / d.length) : 0; };
-TOOLS.bank = () => kidRoom('The Bank', 'Your money: what you earned, what you spent, what you gave.', (I) => { const W = I.week || {days:[], earned:0, interest:0, spent:0}, mx = Math.max(100, ...W.days.map(x => x.cents));
+/* a 2.0 student's bank (src/V2Money.js v2Money): his own 2.0 jar, what each day earned, and every earning */
+const v2Bank = I => { const W = I.week || {days:[], earned:0}, mx = Math.max(100, ...W.days.map(x => x.cents)), P = (I.pay || {}).lesson || {}, G = I.gamesToday || {cents:0, cap:0};
+ return `<div class="bvault"><small>In your account</small><b>${d$(I.balance)}</b><span>Pass a lesson: ${d$(P.passed || 0)}. Each first-try right answer in a lesson: ${d$(P.right || 0)}. Games pay a little.</span></div>
+  <h3>This week</h3><div class="bweek">${W.days.map((x, i) => `<div><i style="height:${Math.round(100 * x.cents / mx)}%"></i><b>${x.cents ? d$(x.cents) : ''}</b><span>${DAYN[i]}</span></div>`).join('')}</div>
+  <div class="pstats" style="margin-top:12px"><div><b>${d$(W.earned)}</b><span>earned this week</span></div><div><b>${d$(I.today || 0)}</b><span>earned today</span></div><div><b>${d$(G.cents)}</b><span>from games today (at most ${d$(G.cap)})</span></div></div>
+  <h3>What you earned</h3>${(I.rows || []).length ? `<div class="bbook">${I.rows.slice(0, 12).map(r => `<div class="trow"><span class="bemo" aria-hidden="true">${r.kind === 'game' ? '&#127918;' : '&#128216;'}</span><b>${esc(r.why)}</b><small>${new Date(r.at).toLocaleDateString([], {month:'short', day:'numeric'})}</small><span class="bamt">+${d$(r.cents)}</span></div>`).join('')}</div>` : '<p class="tnone">Nothing yet. Pass a lesson to earn your first money.</p>'}`;
+};
+TOOLS.bank = () => boy && boy.kind === 'kid2' ? kidRoom('The Bank', 'Your money: what you earned.', v2Bank, async () => false, {pic:'/pics/world-r-room-money.webp', load:'v2Money', cents:true}) : kidRoom('The Bank', 'Your money: what you earned, what you spent, what you gave.', (I) => { const W = I.week || {days:[], earned:0, interest:0, spent:0}, mx = Math.max(100, ...W.days.map(x => x.cents));
  return `<div class="bvault"><small>In your account</small><b>${d$(Math.round(I.balance * 100))}</b><span>Every right answer earns money. 10 in a row earns a bonus.</span></div>
   <h3>This week</h3><div class="bweek">${W.days.map((x, i) => `<div><i style="height:${Math.round(100 * x.cents / mx)}%"></i><b>${x.cents ? d$(x.cents) : ''}</b><span>${DAYN[i]}</span></div>`).join('')}</div>
   <div class="pstats" style="margin-top:12px"><div><b>${d$(W.earned)}</b><span>earned this week</span></div><div><b>${d$(W.interest)}</b><span>interest the bank paid you</span></div><div><b>${d$(W.spent)}</b><span>spent this week</span></div><div><b>${d$((I.given || {}).mine || 0)}</b><span>you gave to tzedakah</span></div></div>
@@ -1489,14 +1527,14 @@ function hello() { const h = new Date().getHours(); return h < 12 ? 'Good mornin
 let k1 = null, k1Wait = null;
 async function enterK1(b) {
  boy = b; document.body.classList.remove('locked'); $('#signin-ui').hidden = true; $('#home').hidden = true;
- const K = await import('./royal/k1.js'), packs = await K.k1Packs(b.grade, './', '/pics/'); if (boy !== b) return;
+ const K = await import('./royal/k1.js'), KQ = new URLSearchParams(location.search).has('kingdom'), packs = await K.k1Packs(b.grade, './', '/pics/', {kingdom: KQ}); if (boy !== b) return;   /* ?kingdom: Kriyah Kingdom on his path (a look link, INTO-2.0 step 5) */
  if (!b.k1 && !DEMO) { try { TODAY = TODAY || await import('./royal/today.js'); TODAY.setLessons(await loadLessons()); b.k1 = K.k1FromDay(await TODAY.loadDay(call, b.token), packs); } catch (e) { b.k1 = null; } if (boy !== b) return; }   /* Lane 3's day feeds his path */
- const stones = () => K.k1Stones((b.k1 && b.k1.assigned) || [], packs, [...((b.k1 && b.k1.done) || []), ...K.k1Passed(packs)]);
+ const stones = () => K.k1Stones([...(KQ && packs['Kriyah Kingdom'] ? [{pack:'Kriyah Kingdom', id:'kingdom'}] : []), ...((b.k1 && b.k1.assigned) || [])], packs, [...((b.k1 && b.k1.done) || []), ...K.k1Passed(packs)]);
  const show = () => { k1Wait = null; if (boy !== b) return; if (road) road.stop();
   const s0 = stones();
   k1 = K.createK1(document.body, {pics:'/pics/', stones: s0, hasWork: s0.some(s => s.state === 'next'),
    onDoor: id => { if (id === 'path') k1.path(); else if (id === 'jar') openPage('bank'); },
-   onStone: s => K.k1Game(s, {onClose: () => { const n = stones(); k1.update({stones: n, hasWork: n.some(x => x.state === 'next')}); }}),
+   onStone: s => K.k1Game(s, {call, token: DEMO ? null : b.token, onClose: () => { const n = stones(); k1.update({stones: n, hasWork: n.some(x => x.state === 'next')}); }}),
    onBack: () => k1.front(),
    onSignOut: () => { k1.destroy(); k1 = null; if (road) road.start(); $('#out').click(); }});
   k1.walkIn(); };
@@ -1530,10 +1568,19 @@ async function loadToday(b) {
 /* A BOY SIGNED UP FOR 2.0 (HoS 2026-12-20: "his own personal work that he's doing every day ... this level math, this level English"). The server
    (v2bMyDay, src/V2Boys.js) gives, on each subject, the next approved lesson at his level and then its game; a subject with nothing approved at his
    level says so plainly and never falls back to something else. The lesson is core (the Morning Door glows for it); its game is lit beside it. */
-const GAME_PIECES = {};
+const GAME_PIECES = {}, V2GAME_NAMES = {yard:"The Builders' Yard", 'sky-bridges':'The Sky Bridges', snowline:'Snowline', 'case-files':'The Case Files', bakery:'The Bakery', market:'Market Street', 'word-tower':'The Word Tower', 'switch-yard':'The Switch Yard', 'cedar-peak':'The Cedar Peak Cup', river:'The River Run', 'focus-cart':'The Downhill Run', 'cable-car':'The Last Cable Car', trail:'The Trail Riders', case:'The Case Files', flight:'The Valley Flight'};   /* names the server's V2B_GAMES gives on his day */
 async function kid2Day(b) {
- const d = await kapi('v2bMyDay'); if (boy !== b) return null;
+ const [d, cb] = await Promise.all([kapi('v2bMyDay'), kapi('v2Comeback').catch(() => null)]); if (boy !== b) return null;
  b.grade = d.grade; b.mine = []; const core = [], addons = [], lines = [];
+ /* TEST SCOPE (COORD 2026-12-24, the Chromebook release candidate): only a made-up test account the school server names (V2B_TEST_BOYS, src/V2Boys.js)
+    gets d.test; then the candidate's ready lessons (lessons/CANDIDATE.json, ledger DONE, not yet approved) open for him too. Every other boy: LESSONS.json only. */
+ if (d.test && !LESSONS.some(l => l.test)) { try { const r = await fetch('lessons/CANDIDATE.json', {cache:'no-cache'}), j = await r.json();
+  (Array.isArray(j.lessons) ? j.lessons : []).forEach(l => { if (l && l.status === 'ready' && l.id && l.page && !/^(\/|[a-z]+:)|\.\./i.test(l.page) && !LESSONS.some(x => x.id === l.id)) LESSONS.push({...l, approvedBy: 'TEST ONLY', test: true}); });
+  if (TODAY) TODAY.setLessons(LESSONS); } catch (e) {} if (boy !== b) return null; }
+ /* a skill he passed 2 or 4 weeks ago comes back first (TEACH-PRACTICE-DEEPEN F5, src/V2Loop.js): its game at its level */
+ ((cb && cb.due) || []).forEach(x => { if (!x.game) return; const id = 'CB.' + x.page + '.' + x.window, name = (V2GAME_NAMES[x.game] || x.game);
+  GAME_PIECES[id] = {title:name, subject:'', page:'games/' + x.game + '/index.html?skill=' + encodeURIComponent(x.rung || '') + '&back=' + x.window + '&page=' + encodeURIComponent(x.page)};
+  addons.push({id, name:'Play again: ' + name, subj:'GAME', kind:'game'}); });
  (d.subjects || []).forEach(x => {
   if (x.lesson && LESSONS.some(l => l.id === x.lesson.id)) { b.mine.push(x.lesson.id); core.push({id:'V2.' + x.lesson.id, name:x.lesson.title});
    if (x.game) { const id = 'G2.' + x.lesson.id; GAME_PIECES[id] = {title:x.game.name, subject:x.subject, page:'games/' + x.game.id + '/index.html?skill=' + encodeURIComponent(x.game.rung || '') + '&from=lesson'};
@@ -1552,7 +1599,8 @@ function openToday(p, rooms) {
   open: piece => {
    const G = GAME_PIECES[piece.id]; if (G) { playLesson({id:piece.id, title:G.title, subject:G.subject, page:G.page, game2:true}, () => done(piece.id)); return; }   /* its game: done only when he plays it to its end */
    const L = LESSONS.find(l => l.id === piece.id || 'V2.' + l.id === piece.id);
-   if (L) { playLesson(L, () => done(piece.id)); return; }   /* done only when the lesson is complete and saved */
+   if (L) { if (DEMO && boy && boy.kind === 'kid2') kapi('v2bDemoOpened', L.id).catch(() => {});   /* the preview's made-up school marks it Started for Give Work (the real server sees v2LessonStart) */
+    playLesson(L, () => done(piece.id)); return; }   /* done only when the lesson is complete and saved */
    if (DEMO) { g.note('Preview: ' + piece.name + ' opens here.'); setTimeout(() => done(piece.id), 1400); return; }   /* the preview has no real lessons: it shows the gold mark */
    g.note(piece.name + ' is coming to 2.0');
   }});
@@ -1610,6 +1658,14 @@ document.addEventListener('keydown', e => { if ($('#home').hidden || document.qu
  if (e.key === 'ArrowUp' && road.mode === 'ready') { e.preventDefault(); const t = document.activeElement && document.activeElement.closest('[data-door]'); go(t ? t.dataset.door : '@today'); } });
 
 /* ---------- the pages behind the doors ---------- */
+/* a 2.0 student (live): spending comes with the new money system (HoS 2026-12-20: the store, the canteen, the staff sign-out sheets;
+   docs/v2-all/MONEY.md step 4). Until then these rooms say so plainly and send him to The Bank, where his money is saved. */
+const V2SOON = {store:['The Store', '/pics/ycb-ic-store.webp'], prizes:['Locked prizes', '/pics/ycb-ic-lock.webp'], canteenKid:['The Canteen', '/pics/ycb-ic-canteen.webp']};
+Object.keys(V2SOON).forEach(k => { const f = TOOLS[k]; TOOLS[k] = (...a) => {
+  if (!(boy && boy.kind === 'kid2' && !DEMO)) return f(...a);
+  const t = toolCard(V2SOON[k][0], 'Spending opens soon.', {pic:'/pics/world-r-room-money.webp'});
+  t.querySelector('.tbody').innerHTML = '<p class="tnone">Soon you can spend your money here. Your money is saved in The Bank.</p><div class="tgo" style="justify-content:center"><button type="button" class="gold" data-bank>Open The Bank</button></div>';
+  t.querySelector('[data-bank]').addEventListener('click', () => TOOLS.bank()); }; });
 function openPage(id) {
  closePage(); const h = HALLS.find(x => x.id === id), p = document.createElement('section'); p.className = 'page'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', h ? h.name : "Today's lesson");
  /* a boy sees only the subjects assigned to him (HoS 2026-12-13); until the server sends his list (boy.subjects), all of them */

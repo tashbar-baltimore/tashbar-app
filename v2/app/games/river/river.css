@@ -1,0 +1,95 @@
+/* v2/app/games/river/river.css: The River Run's layout over its 3D river. Money, streak, sound, the gold button, stars and sparks
+   come from the lesson stage (v2/app/stage/stage.css), never restyled here. */
+body.st,body{background:#cfe2ea;overflow:hidden;height:100vh;margin:0;font-family:Andika,system-ui,sans-serif}
+#world{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none;cursor:pointer}
+#ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column}
+#ui button,#ui label,#ui .rv-card,#ui .rv-why,#ui .rv-title,#ui .rv-mapcard,#ui .rv-endcard{pointer-events:auto}
+.rv-loading{margin:auto;font-size:54px;font-weight:900;color:#fff;text-shadow:0 4px 18px rgba(20,40,80,.5)}
+/* numbers: a fraction stacked, as in the lessons */
+.rv-x{white-space:nowrap}
+.rv-n{display:inline-flex;align-items:center;gap:.12em;vertical-align:middle}
+.rv-f{display:inline-flex;flex-direction:column;align-items:center;font-size:.72em;line-height:1.02}
+.rv-f>span:first-child{border-bottom:.09em solid currentColor;padding:0 .12em}
+/* title */
+.rv-title{margin:auto;max-width:720px;width:calc(100% - 24px);text-align:center;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border-radius:28px;padding:18px 22px 24px;box-shadow:0 18px 50px rgba(20,40,80,.35)}
+.rv-tpic{width:100%;max-height:38vh;object-fit:cover;border-radius:18px;display:block}
+.rv-title h1{margin:12px 0 0;font-size:64px;line-height:1;font-weight:900;color:#1b4f6a;text-shadow:0 3px 0 #fff,0 6px 0 #b8d8e3}
+.rv-sub{margin:8px 0 14px;font-size:22px;font-weight:700;color:#35506a}
+/* the river map */
+.rv-mapbg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+.rv-map{position:relative;z-index:1;margin:auto;width:min(720px,calc(100% - 20px));max-height:calc(100vh - 20px);overflow:auto}
+.rv-mapcard{background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-radius:24px;padding:14px 18px 18px;box-shadow:0 12px 40px rgba(20,40,80,.3)}
+.rv-mapcard h2{margin:2px 0 10px;font-size:30px;color:#1b3f5a}
+.rv-levels{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rv-lv{width:100%;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;text-align:left;font:inherit;border:0;border-radius:16px;padding:10px 16px;background:#eef5f8;cursor:pointer;color:#1b2b4b}
+.rv-lv b{font-size:22px}.rv-lv span{font-size:16px;color:#46607a}.rv-lv .rv-stars{grid-row:1/3;grid-column:2;align-self:center}
+.here .rv-lv{box-shadow:0 0 0 4px #f3c23c inset}.done .rv-lv{background:#e6f4e8}.shut .rv-lv{opacity:.5;cursor:default}
+.rv-stars b{font-size:24px;color:#c9d2dc}.rv-stars b.on{color:#f0b400}
+.rv-mapgo{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0 6px}
+.rv-calm{font-size:16px;color:#35506a;display:flex;gap:6px;align-items:center}.rv-calm input{width:20px;height:20px}
+.rv-gear{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.rv-gear li{display:flex;flex-direction:column;background:#f2f4f8;border-radius:12px;padding:6px 12px;opacity:.6}.rv-gear li.on{opacity:1;background:linear-gradient(#fff6d8,#ffe8a3)}
+.rv-gear b{font-size:17px}.rv-gear span{font-size:15px;color:#4a5570}
+/* the run */
+.rv-run{display:flex;flex-direction:column;height:100%}
+.rv-run .st-hud{width:100%}
+#hud{display:flex;flex-direction:column;align-items:center}
+.rv-tag{align-self:center;margin-top:4px;background:rgba(255,255,255,.8);border-radius:999px;padding:3px 14px;font-size:16px;font-weight:800;color:#1b3f5a}
+.rv-card{align-self:center;margin-top:6px;width:min(780px,calc(100% - 16px))}
+.rv-q{display:flex;align-items:center;gap:10px;background:rgba(255,253,246,.95);border-radius:22px;padding:10px 14px;box-shadow:0 6px 18px rgba(20,40,80,.25)}
+.rv-qt{flex:1;min-width:0}.rv-qt small{font-size:15px;font-weight:800;color:#3c6a86;text-transform:uppercase;letter-spacing:.04em}
+.rv-qt h2{margin:2px 0 0;font-size:36px;line-height:1.15;color:#1b2b4b}
+.rv-hear{font-size:26px;border:0;background:#eef5f8;border-radius:14px;width:52px;height:52px;cursor:pointer}
+.rv-how,.rv-plain{font:inherit;font-size:17px;font-weight:800;border:0;border-radius:14px;padding:10px 14px;background:#e8eef6;color:#2a4466;cursor:pointer}
+.rv-intro{display:flex;gap:12px;align-items:flex-end;background:rgba(255,253,246,.95);border-radius:22px;padding:8px 16px;box-shadow:0 6px 18px rgba(20,40,80,.25)}
+.rv-intro img{width:84px}.rv-intro p{font-size:24px;font-weight:700;margin:0 0 10px;color:#1f2a44}
+.rv-hint{align-self:center;margin-top:auto;margin-bottom:22px;background:rgba(20,40,60,.78);color:#fff;border-radius:999px;padding:8px 18px;font-size:19px;font-weight:700}
+.rv-why{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 20px));max-height:calc(100vh - 30px);overflow:auto;background:#fffdf6;border-radius:24px;padding:16px 22px;box-shadow:0 18px 50px rgba(20,40,80,.4);font-size:21px;color:#1f2a44;pointer-events:auto}
+.rv-why h3{margin:0 0 6px;font-size:26px}.rv-why ol{margin:0 0 12px;padding-left:24px;line-height:1.45}
+.rv-whygo{display:flex;gap:10px;justify-content:flex-end;align-items:center}
+/* the end */
+.rv-end{margin:auto;width:min(560px,calc(100% - 20px))}
+.rv-endcard{background:rgba(255,255,255,.95);border-radius:26px;padding:18px 22px;text-align:center;box-shadow:0 18px 50px rgba(20,40,80,.35)}
+.rv-endcard h2{margin:0 0 4px;font-size:36px;color:#1b3f5a}.rv-res{font-size:20px;margin:4px 0}.rv-res2{font-size:18px;color:#46607a;margin:4px 0 10px}
+.rv-newgear{display:flex;flex-direction:column;background:linear-gradient(#fff6d8,#ffe8a3);border-radius:16px;padding:8px 14px;margin:6px 0 10px}
+.rv-newgear small{font-weight:800;color:#8a6400;text-transform:uppercase}.rv-newgear b{font-size:22px}
+.rv-endbtns{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+@media (max-width:700px){.rv-title h1{font-size:44px}.rv-qt h2{font-size:32px}.rv-q{padding:8px 10px}.rv-how{font-size:15px;padding:8px 10px}.rv-hear{width:44px;height:44px;font-size:22px}.rv-intro p{font-size:20px}.rv-intro img{width:64px}}
+.gk-still .rv-tag{transition:none}
+.rv-trick{position:fixed;transform:translate(-50%,0);font-size:30px;font-weight:900;color:#fff;text-shadow:0 3px 0 #1b4f6a,0 0 14px rgba(0,60,90,.6);pointer-events:none;animation:rv-trick 1.2s ease-out forwards;z-index:30}
+@keyframes rv-trick{0%{opacity:0;margin-top:20px;transform:translate(-50%,0) scale(.7)}20%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;margin-top:-50px;transform:translate(-50%,0) scale(1)}}
+.gk-still .rv-trick{animation:none;opacity:1}
+.rv-chal{font-size:17px;font-weight:700;color:#46607a;margin:4px 0}.rv-chal.done{color:#2e7d32}
+.rv-home{margin-left:6px;vertical-align:middle;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));transition:height .4s}
+.rv-path{display:flex;align-items:flex-start;gap:0;margin:0 0 12px;padding:8px 6px 4px;background:linear-gradient(#dff0f6,#c6e3ee);border-radius:18px}
+.rv-stop{display:flex;flex-direction:column;align-items:center;gap:4px;width:74px;flex:none;text-align:center}
+.rv-stop i{width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid #7aa7bb;box-sizing:border-box}
+.rv-stop.done i{background:#2e9b47;border-color:#1f6e33}.rv-stop.here i{background:#f3c23c;border-color:#a67400;box-shadow:0 0 0 5px rgba(243,194,60,.35)}
+.rv-stop small{font-size:13px;line-height:1.1;color:#2a4a5e;font-weight:700}
+.rv-water{flex:1;height:8px;margin-top:9px;border-radius:4px;background:repeating-linear-gradient(90deg,#4f8fa0 0 14px,#7fb8c8 14px 22px);animation:rv-flow 1.2s linear infinite;background-size:22px 8px}
+@keyframes rv-flow{to{background-position:22px 0}}.gk-still .rv-water{animation:none}
+.rv-port{height:62px;margin-top:-18px;flex:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.rv-cargo{margin:-4px 0 10px;font-size:17px;color:#35506a}
+@media (max-width:700px){.rv-stop{width:54px}.rv-stop small{font-size:11px}.rv-port{height:46px}}
+.rv-rest{font-size:20px;font-weight:700;color:#24506a;text-align:center;margin:6px 0 10px}
+.rv-ropepic{display:block;width:100%;height:auto;margin:2px 0 8px;background:#e8f4f8;border-radius:14px}
+/* HUMOR (MONDAY 2026-12-22): a short line from the river's people, in a bubble at the river's edge (never over the rope or the card) */
+.rv-say{position:fixed;left:18px;top:36%;z-index:29;display:flex;align-items:center;gap:8px;max-width:min(340px,40vw);padding:8px 14px 8px 8px;background:#fff;border:3px solid #2f7da8;border-radius:18px;box-shadow:0 6px 18px rgba(10,40,70,.25);pointer-events:none;animation:rv-say .35s ease-out}
+.rv-say img{width:50px;height:56px;object-fit:contain;flex:none}
+.rv-say p{margin:0;font:800 20px/1.2 Andika,"Trebuchet MS",system-ui,sans-serif;color:#13324a}
+.rv-say.out{opacity:0;transition:opacity .35s}
+@keyframes rv-say{0%{opacity:0;transform:translateY(10px) scale(.9)}100%{opacity:1;transform:none}}
+@media (max-width:600px){.rv-say{top:15%;bottom:auto;left:8px;max-width:72vw}.rv-say p{font-size:17px}.rv-say img{width:38px;height:44px}}
+@media (prefers-reduced-motion:reduce){.rv-say{animation:none}}
+/* G-WATER 12-22: he pilots the boat; Row rows on through the rope (bottom middle, clear of the channels' numbers) */
+.rv-row{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:6;min-width:170px;font-size:24px;pointer-events:auto}
+.rv-row[hidden]{display:none}
+.rv-run:has(.rv-row:not([hidden])) .rv-hint{margin-bottom:92px}
+/* G-WATER pass 3 review: Pause */
+.rv-pz{position:fixed;left:10px;top:10px;z-index:7;font:800 17px Andika,system-ui,sans-serif;color:#fff;background:rgba(10,30,50,.72);border:2px solid rgba(255,255,255,.8);border-radius:12px;padding:6px 12px;cursor:pointer}
+.rv-pzi{display:inline-block;width:12px;height:14px;margin-right:7px;vertical-align:-1px;border-left:4px solid currentColor;border-right:4px solid currentColor;box-sizing:border-box}
+.rv-pause{position:fixed;inset:0;z-index:2147483200;background:rgba(5,15,30,.96);display:grid;place-items:center}
+.rv-pause>div{background:#fffdf6;color:#1c2a3a;border-radius:20px;padding:22px 30px;text-align:center;max-width:min(460px,90vw)}
+.rv-pause h3{margin:0 0 6px;font-size:28px}.rv-pause p{font-size:21px;margin:0 0 6px}
+.rv-pause button:focus-visible,.rv-why button:focus-visible,.gk-miss button:focus-visible{outline:4px solid #4ab3ff;outline-offset:3px}
+@media (max-width:760px){.rv-pz{top:auto;bottom:86px;left:8px;font-size:15px;padding:4px 9px}}

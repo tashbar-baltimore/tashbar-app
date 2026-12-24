@@ -1,0 +1,89 @@
+/* v2/app/games/flight/flight.css: The Valley Flight's layout over its 3D farm. Money, streak, sound, the gold button, stars and sparks
+   come from the lesson stage (v2/app/stage/stage.css), never restyled here. */
+body.st,body{background:#cfe2ea;overflow:hidden;height:100vh;margin:0;font-family:Andika,system-ui,sans-serif}
+#world{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none;cursor:pointer}
+#ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column}
+#ui button,#ui label,#ui .fl-card,#ui .fl-why,#ui .fl-title,#ui .fl-mapcard,#ui .fl-endcard{pointer-events:auto}
+.fl-loading{margin:auto;font-size:54px;font-weight:900;color:#fff;text-shadow:0 4px 18px rgba(20,40,80,.5)}
+/* numbers: a fraction stacked, as in the lessons */
+.fl-x{white-space:nowrap}
+.fl-n{display:inline-flex;align-items:center;gap:.12em;vertical-align:middle}
+.fl-f{display:inline-flex;flex-direction:column;align-items:center;font-size:.72em;line-height:1.02}
+.fl-f>span:first-child{border-bottom:.09em solid currentColor;padding:0 .12em}
+/* title */
+.fl-title{margin:auto;max-width:720px;width:calc(100% - 24px);text-align:center;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border-radius:28px;padding:18px 22px 24px;box-shadow:0 18px 50px rgba(20,40,80,.35)}
+.fl-tpic{width:100%;max-height:38vh;object-fit:cover;border-radius:18px;display:block}
+.fl-title h1{margin:12px 0 0;font-size:64px;line-height:1;font-weight:900;color:#1b4f6a;text-shadow:0 3px 0 #fff,0 6px 0 #b8d8e3}
+.fl-sub{margin:8px 0 14px;font-size:22px;font-weight:700;color:#35506a}
+/* the river map */
+.fl-map{margin:auto;width:min(720px,calc(100% - 20px));max-height:calc(100vh - 20px);overflow:auto}
+.fl-mapcard{background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-radius:24px;padding:14px 18px 18px;box-shadow:0 12px 40px rgba(20,40,80,.3)}
+.fl-mapcard h2{margin:2px 0 10px;font-size:30px;color:#1b3f5a}
+.fl-levels{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fl-lv{width:100%;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;text-align:left;font:inherit;border:0;border-radius:16px;padding:10px 16px;background:#eef5f8;cursor:pointer;color:#1b2b4b}
+.fl-lv b{font-size:22px}.fl-lv span{font-size:16px;color:#46607a}.fl-lv .fl-stars{grid-row:1/3;grid-column:2;align-self:center}
+.here .fl-lv{box-shadow:0 0 0 4px #f3c23c inset}.done .fl-lv{background:#e6f4e8}.shut .fl-lv{opacity:.5;cursor:default}
+.fl-stars b{font-size:24px;color:#c9d2dc}.fl-stars b.on{color:#f0b400}
+.fl-mapgo{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0 6px}
+.fl-calm{font-size:16px;color:#35506a;display:flex;gap:6px;align-items:center}.fl-calm input{width:20px;height:20px}
+.fl-gear{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.fl-gear li{display:flex;flex-direction:column;background:#f2f4f8;border-radius:12px;padding:6px 12px;opacity:.6}.fl-gear li.on{opacity:1;background:linear-gradient(#fff6d8,#ffe8a3)}
+.fl-gear b{font-size:17px}.fl-gear span{font-size:15px;color:#4a5570}
+/* the run */
+.fl-run{display:flex;flex-direction:column;height:100%}
+.fl-run .st-hud{width:100%}
+#hud{display:flex;flex-direction:column;align-items:center}
+.fl-tag{align-self:center;margin-top:4px;background:rgba(255,255,255,.8);border-radius:999px;padding:3px 14px;font-size:16px;font-weight:800;color:#1b3f5a}
+.fl-card{align-self:center;margin-top:6px;width:min(780px,calc(100% - 16px))}
+.fl-q{display:flex;align-items:center;gap:10px;background:rgba(255,253,246,.95);border-radius:22px;padding:10px 14px;box-shadow:0 6px 18px rgba(20,40,80,.25)}
+.fl-qt{flex:1;min-width:0}.fl-qt small{font-size:15px;font-weight:800;color:#3c6a86;text-transform:uppercase;letter-spacing:.04em}
+.fl-qt h2{margin:2px 0 0;font-size:36px;line-height:1.15;color:#1b2b4b}
+.fl-hear{font-size:26px;border:0;background:#eef5f8;border-radius:14px;width:52px;height:52px;cursor:pointer}
+.fl-how,.fl-plain{font:inherit;font-size:17px;font-weight:800;border:0;border-radius:14px;padding:10px 14px;background:#e8eef6;color:#2a4466;cursor:pointer}
+.fl-intro{display:flex;gap:12px;align-items:flex-end;background:rgba(255,253,246,.95);border-radius:22px;padding:8px 16px;box-shadow:0 6px 18px rgba(20,40,80,.25)}
+.fl-intro img{width:84px}.fl-intro p{font-size:24px;font-weight:700;margin:0 0 10px;color:#1f2a44}
+.fl-hint{align-self:center;margin-top:auto;margin-bottom:22px;background:rgba(20,40,60,.78);color:#fff;border-radius:999px;padding:8px 18px;font-size:19px;font-weight:700}
+.fl-why{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 20px));max-height:calc(100vh - 30px);overflow:auto;background:#fffdf6;border-radius:24px;padding:16px 22px;box-shadow:0 18px 50px rgba(20,40,80,.4);font-size:21px;color:#1f2a44;pointer-events:auto}
+.fl-why h3{margin:0 0 6px;font-size:26px}.fl-why ol{margin:0 0 12px;padding-left:24px;line-height:1.45}
+.fl-whygo{display:flex;gap:10px;justify-content:flex-end;align-items:center}
+/* the end */
+.fl-end{margin:auto;width:min(560px,calc(100% - 20px))}
+.fl-endcard{background:rgba(255,255,255,.95);border-radius:26px;padding:18px 22px;text-align:center;box-shadow:0 18px 50px rgba(20,40,80,.35)}
+.fl-endcard h2{margin:0 0 4px;font-size:36px;color:#1b3f5a}.fl-res{font-size:20px;margin:4px 0}.fl-res2{font-size:18px;color:#46607a;margin:4px 0 10px}
+.fl-newgear{display:flex;flex-direction:column;background:linear-gradient(#fff6d8,#ffe8a3);border-radius:16px;padding:8px 14px;margin:6px 0 10px}
+.fl-newgear small{font-weight:800;color:#8a6400;text-transform:uppercase}.fl-newgear b{font-size:22px}
+.fl-endbtns{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+@media (max-width:700px){.fl-title h1{font-size:44px}.fl-qt h2{font-size:32px}.fl-q{padding:8px 10px}.fl-how{font-size:15px;padding:8px 10px}.fl-hear{width:44px;height:44px;font-size:22px}.fl-intro p{font-size:20px}.fl-intro img{width:64px}}
+.gk-still .fl-tag{transition:none}
+.fl-trick{position:fixed;transform:translate(-50%,0);font-size:30px;font-weight:900;color:#fff;text-shadow:0 3px 0 #1b4f6a,0 0 14px rgba(0,60,90,.6);pointer-events:none;animation:fl-trick 1.2s ease-out forwards;z-index:30}
+@keyframes fl-trick{0%{opacity:0;margin-top:20px;transform:translate(-50%,0) scale(.7)}20%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;margin-top:-50px;transform:translate(-50%,0) scale(1)}}
+.gk-still .fl-trick{animation:none;opacity:1}
+.fl-chal{font-size:17px;font-weight:700;color:#46607a;margin:4px 0}.fl-chal.done{color:#2e7d32}
+/* The Valley Flight's own parts */
+.fl-pt{white-space:nowrap}
+.fl-title{margin:auto;max-width:640px;width:calc(100% - 24px);text-align:center;background:rgba(255,255,255,.86);backdrop-filter:blur(6px);border-radius:28px;padding:22px 22px 26px;box-shadow:0 18px 50px rgba(20,40,80,.35)}
+.fl-title h1{margin:0;font-size:60px;line-height:1;font-weight:900;color:#a3281c;text-shadow:0 3px 0 #fff,0 6px 0 #f1c9a8}
+.fl-drop{position:fixed;right:22px;bottom:22px;pointer-events:auto;z-index:25}
+.fl-drop .st-go{font-size:28px;padding:14px 44px}
+.fl-hint{margin-bottom:96px}
+.fl-intro p{margin:6px 0}
+@media (max-width:700px){.fl-title h1{font-size:42px}.fl-qt h2{font-size:26px}}
+/* REV-G-FLIGHT must (12-22): the hint sat on the across numbers (phone and 1366); it goes right under the question card instead, and wraps on a phone */
+.fl-hint{margin:8px auto 0;max-width:calc(100% - 24px);text-align:center}
+@media (max-width:700px){.fl-hint{margin:8px auto 0;max-width:calc(100% - 24px);text-align:center;border-radius:16px;font-size:16px;padding:6px 12px}}
+/* G-FLIGHT 12-22: Zeidy on the radio, the storm meter, the boss card with its painting */
+.fl-radio{position:fixed;left:14px;bottom:18px;display:flex;align-items:flex-end;gap:8px;max-width:min(360px,calc(100% - 28px));pointer-events:none;z-index:25;animation:fl-radio 2s ease-out forwards}
+.fl-radio img{width:64px;height:84px;object-fit:cover;object-position:top;border-radius:14px;background:#fff6dc;box-shadow:0 4px 12px rgba(20,40,80,.3)}
+.fl-radio p{margin:0 0 4px;background:rgba(255,253,246,.96);border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:19px;font-weight:700;color:#1f2a44;box-shadow:0 4px 12px rgba(20,40,80,.25)}
+.fl-radio small{display:block;font-size:13px;font-weight:800;color:#a3281c;text-transform:uppercase;letter-spacing:.04em}
+@keyframes fl-radio{0%{opacity:0;transform:translateY(16px)}10%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0}}
+.gk-still .fl-radio{animation:none}
+.fl-storm{align-self:center;margin-top:4px;display:flex;align-items:center;gap:8px;background:rgba(40,50,64,.82);color:#fff;border-radius:999px;padding:3px 12px;font-size:15px;font-weight:800}
+.fl-storm i{display:block;width:150px;height:10px;border-radius:6px;background:rgba(255,255,255,.25);overflow:hidden}
+.fl-storm b{display:block;height:100%;width:0;background:linear-gradient(90deg,#9fb0c4,#4b5b70);transition:width .6s}
+.fl-storm.dark b{background:linear-gradient(90deg,#5a6aa0,#141c38)}
+.fl-intro.fl-boss{background-size:cover;background-position:center;min-height:120px}
+.fl-intro.fl-boss p{background:rgba(255,253,246,.94);border-radius:14px;padding:6px 12px}
+@media (max-width:700px){.fl-radio img{width:48px;height:62px}.fl-radio p{font-size:17px}.fl-storm i{width:90px}}
+.fl-tail{color:#d9fff0;text-shadow:0 3px 0 #0f6a4a,0 0 14px rgba(0,90,60,.6);font-size:26px}
+.fl-time{font-size:20px;margin:4px 0;color:#1d4a63}.fl-time b{color:#b26a00}

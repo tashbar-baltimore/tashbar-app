@@ -259,6 +259,8 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .socards{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:10px 0 14px}
 .socard b,.socard{font-size:30px;font-weight:900}
 .sobins{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.soside{grid-column:1;grid-row:2;align-self:start}.soside .sobins{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.pv-scwrap:has(> .soside) > .pv-task{grid-column:2;grid-row:1 / span 2}.pv-scwrap:has(> .soside) > .pv-scene{position:relative;top:0;grid-column:1;grid-row:1}
 .sobin{min-height:120px;border:4px dashed #2c6aad;border-radius:18px;background:#eef5ff;padding:10px;cursor:pointer;text-align:center}
 .sobin>b{display:block;font-size:26px;color:#2c6aad;margin-bottom:6px}
 .sochip{margin:4px;padding:6px 14px;border:0;border-radius:10px;background:#fff;box-shadow:0 3px 0 #9bb5d6;font-size:24px;font-weight:800;cursor:pointer;font-family:inherit}
@@ -525,6 +527,7 @@ ol.demo{font-size:22px;line-height:1.45;margin:6px 0 0 1.2em;padding:0}ol.demo l
 /* spell on the scene (2026-12-20): the boxes are up on the picture, so the clue picture and tiles below stay small enough that Check is on the screen */
 .pv-onsc .spbox.chunk{max-width:none;flex:0 0 auto;aspect-ratio:auto;min-width:clamp(40px,6vw,80px);height:clamp(36px,6vw,70px);padding:0 6px;font-size:clamp(16px,2.4vw,32px)}
 .pv-onsc .spboxes:has(.chunk){width:auto;min-width:100%}
+.pv-onsc[data-wide] .spboxes{gap:2px}   /* FIX-ONSC-PHONE: a long word on a phone (13 letters at 390) keeps each box over 22 px */
 @media (max-width:600px){.sptile.chunk{width:auto;min-width:54px;padding:0 10px;font-size:26px}.pv-sponsc .sptile.chunk{width:auto;min-width:44px;padding:0 9px;font-size:22px}.spbox.chunk{padding:0 8px}}
 .pv-sponsc img{max-height:clamp(70px,14vh,120px);width:auto}
 .pv-sponsc .sptiles{margin:8px 0}

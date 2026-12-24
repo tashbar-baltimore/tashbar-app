@@ -26,10 +26,10 @@ function v2gRows_() {
       active: v2bOn_(r[8]), done: done, opened: opened };
   }).filter(function (g) { return g.id && g.bid && g.lid; });
 }
-function v2gLesson_(id) { return v2bApproved_().filter(function (a) { return a.id === String(id || ''); })[0] || null; }
+function v2gLesson_(id, b) { return v2bApproved_(b).filter(function (a) { return a.id === String(id || ''); })[0] || null; }   /* b: the boy (a test account also gets the candidate, src/V2Boys.js) */
 /* the open (given, active, not done) lessons of one student, earliest due first */
-function v2gOpenFor_(bid) {
-  return v2gRows_().filter(function (g) { return g.bid === bid && g.active && !g.done && v2gLesson_(g.lid); })
+function v2gOpenFor_(bid, b) {
+  return v2gRows_().filter(function (g) { return g.bid === bid && g.active && !g.done && v2gLesson_(g.lid, b); })
     .sort(function (a, b) { return (a.due || '9999') < (b.due || '9999') ? -1 : (a.due || '9999') > (b.due || '9999') ? 1 : a.at - b.at; });
 }
 /* where a given lesson stands: done (finished), started (the lesson page opened a sitting on the server), or given */
@@ -47,7 +47,9 @@ function v2bGiveSetup(token) {
   return { by: w.name,
     boys: boys.map(function (b) { return { id: b.id, name: v2bName_(b), grade: b.grade, gradeName: v2bGradeWord_(b.grade) }; }).sort(function (a, b) { return a.name.localeCompare(b.name); }),
     classes: Object.keys(cls).map(function (k) { return cls[k]; }).sort(function (a, b) { return a.name.localeCompare(b.name); }),
-    lessons: v2bApproved_().map(function (L) { return { id: L.id, title: String(L.title || L.id), subject: L.subject, subjectName: subj[L.subject] || L.subject, level: v2bLevelWords_(L.subject, L.rung) }; }) };
+    lessons: v2bApproved_().map(function (L) { return { id: L.id, title: String(L.title || L.id), subject: L.subject, subjectName: subj[L.subject] || L.subject, level: v2bLevelWords_(L.subject, L.rung) }; })
+      /* the release candidate's lessons, only while a test account exists, marked plainly; they can be given only to the test accounts (v2bGive) */
+      .concat(v2bTestIds_().length ? v2bCandidate_().map(function (L) { return { id: L.id, title: 'Test only: ' + String(L.title || L.id), subject: L.subject, subjectName: subj[L.subject] || L.subject, level: v2bLevelWords_(L.subject, L.rung), test: true }; }) : []) };
 }
 function v2bGive(token, f) {
   var w = v2bStaff_(token); f = f && typeof f === 'object' ? f : {};
@@ -58,10 +60,12 @@ function v2bGive(token, f) {
   if (bids.length > V2G.MAX_BOYS) throw new Error('Up to ' + V2G.MAX_BOYS + ' students at a time.');
   if (lids.length > V2G.MAX_LESSONS) throw new Error('Up to ' + V2G.MAX_LESSONS + ' lessons at a time.');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(due)) throw new Error('Pick the day it is due.');
-  var Ls = lids.map(function (id) { var L = v2gLesson_(id); if (!L) throw new Error('That lesson is not ready in 2.0 yet.'); return L; });
+  var Ls = lids.map(function (id) { var L = v2bAnyLesson_(id); if (!L) throw new Error('That lesson is not ready in 2.0 yet.'); return L; });
   return sgLock_(function () {
     var all = {}; v2bBoys_().forEach(function (b) { all[b.id] = b; });
     bids.forEach(function (id) { if (!all[id]) throw new Error('That student is not signed up for 2.0.'); });
+    /* a candidate lesson (not approved) goes only to a test account: checked for every boy before anything is written */
+    bids.forEach(function (id) { Ls.forEach(function (L) { if (!v2gLesson_(L.id, all[id])) throw new Error(L.title + ' is only for the test accounts.'); }); });
     var open = {}; v2gRows_().forEach(function (g) { if (g.active && !g.done) open[g.bid + '|' + g.lid] = 1; });
     var sh = v2gTab_(), now = gcNow_(), n = 0, already = 0, done = 0;
     bids.forEach(function (bid) {
@@ -84,7 +88,7 @@ function v2bGiven(token, f) {
   var only = f.boy ? String(f.boy) : '', boys = {}; v2bBoys_().forEach(function (b) { boys[b.id] = b; });
   var since = gcNow_() - 14 * 86400000;
   var list = v2gRows_().filter(function (g) { return g.active && boys[g.bid] && (!only || g.bid === only) && (!g.done || g.done >= since); }).map(function (g) {
-    var L = v2gLesson_(g.lid), b = boys[g.bid];
+    var b = boys[g.bid], L = v2gLesson_(g.lid, b);
     return { id: g.id, boy: g.bid, name: v2bName_(b), lesson: g.lid, title: L ? String(L.title || g.lid) : g.lid, due: g.due, by: g.by.name, at: g.at,
       state: L ? v2gState_(g, b, L) : 'gone', doneAt: g.done || 0 };
   }).sort(function (a, b) { return b.at - a.at || a.name.localeCompare(b.name); });

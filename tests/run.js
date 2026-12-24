@@ -362,6 +362,11 @@ async function staffTests(browser) {
   /* 2.0 SIGN-UP (HoS 2026-12-20): one new boy at a time, every field given, codes unique and hashed, a parent's own son only, level changes recorded, his day */
   try { const v = await require('./lib/v2signup.js')(); v.fails.forEach(fail); v.oks.forEach(m => ok('2.0 sign-up: ' + m)); }
   catch (e) { fail('2.0 sign-up test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  /* 2.0 GIVE WORK on the school server (src/V2Give.js) and the release candidate's TEST SCOPE (src/V2Boys.js V2B_TEST_BOYS): made-up people only */
+  try { const v = await require('./lib/v2giveserver.js')(); v.fails.forEach(fail); v.oks.forEach(m => ok('2.0 Give Work (server): ' + m)); }
+  catch (e) { fail('2.0 Give Work (server) test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  try { const v = await require('./lib/v2scope.js')(); v.fails.forEach(fail); v.oks.forEach(m => ok('2.0 test scope: ' + m)); }
+  catch (e) { fail('2.0 test scope test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const c = await require('./lib/canteen.js')(); c.fails.forEach(fail); if (!c.fails.length) ok('canteen on the Firebase engine: sell, same sale charged once, crew cashier, two kiosks at once, last sale, undo'); report.timings.canteenSaleMs = c.ms.sale; }
   catch (e) { fail('canteen test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const w = await require('./lib/writtenwork.js')(); w.fails.forEach(fail); if (!w.fails.length) ok('written work in the staff portal: a teacher sees what he handed in and approves it; a boy cannot'); }

@@ -589,7 +589,7 @@ setInterval(() => { if (W && W.free) goBtn(); }, 150);
 
 /* ---------- start ---------- */
 (async function () {
-  W = await createWorld($('#world'), { ski: true, free: true, qkey: 'snowline' });   /* free: he steers through the gate he chooses */
+  W = await createWorld($('#world'), { ski: true, free: true, randStart: true, qkey: 'snowline' });   /* free: he steers through the gate he chooses */
   W.onCross((l, clipped) => { if (!armed) return; choose(l); if (clipped && cur && cur.ok != null) { R.clips = (R.clips || 0) + 1; trickPop('Close one!'); SFX.whump(); } });   /* G-SNOW: the bends, bumps and GFX kit of the shared slope */
   W.onPass(ok => passed(ok)); W.onBump(bumped); W.onJump(jumped); W.onMogul(mogul); W.onWide(wide);
   W.onTrick(trickPop);

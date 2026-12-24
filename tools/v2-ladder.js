@@ -59,13 +59,26 @@ function build() {
     if (!rung) { console.log('note: ' + l.id + ' (' + l.page + ') is on no 2.0 ladder; left out'); continue; }
     lessons.push({ id: l.id, title: decode(l.title), subject: key, page: l.page, rung: rung.k, game: l.game || '', gameRung: l.rung || '', approvedBy: l.approvedBy, approvedAt: l.approvedAt || '' });
   }
-  return { subjects, lessons };
+  /* the release candidate (tools/v2-candidate.js, COORD 2026-12-24): its ready rows (ledger DONE, not approved) as V2_CANDIDATE, given only to the
+     made-up test accounts the school server names (V2B_TEST_BOYS, src/V2Boys.js). No CANDIDATE.json = none. */
+  const CF = path.join(ROOT, 'v2/app/lessons/CANDIDATE.json'), candidate = [];
+  const CJ = fs.existsSync(CF) ? JSON.parse(fs.readFileSync(CF, 'utf8')) : { lessons: [] };
+  for (const l of CJ.lessons || []) {
+    if (!l || l.status !== 'ready' || lessons.some(x => x.id === l.id)) continue;
+    const key = (SUBJ.find(s => s[1].toLowerCase() === String(l.subject).toLowerCase() || s[0] === String(l.subject).toUpperCase() || s[2] === l.subject) || [])[0];
+    const sub = subjects.find(s => s.key === key), rung = sub && sub.rungs.find(r => r.p === '/' + l.page);
+    if (!rung) { console.log('note: candidate ' + l.id + ' (' + l.page + ') is on no 2.0 ladder; left out'); continue; }
+    candidate.push({ id: l.id, title: decode(l.title), subject: key, page: l.page, rung: rung.k, game: l.game || '', gameRung: l.rung || '', approvedBy: 'TEST ONLY', approvedAt: '' });
+  }
+  return { subjects, lessons, candidate, src: CJ.src || '' };
 }
 function text(d) {
   return '/* src/V2Ladder.js: MADE BY tools/v2-ladder.js FROM THE 2.0 PROGRAM AND v2/app/lessons/LESSONS.json. Never edit by hand: change the sources, run the tool.\n' +
     '   The ladders a new 2.0 boy is placed on (one rung = one skill, in teaching order) and the approved lessons (src/V2Boys.js). */\n' +
     'var V2_LADDER = ' + JSON.stringify(d.subjects.map(s => ({ key: s.key, name: s.name, rungs: s.rungs }))) + ';\n' +
-    'var V2_APPROVED = ' + JSON.stringify(d.lessons, null, 1) + ';\n';
+    'var V2_APPROVED = ' + JSON.stringify(d.lessons, null, 1) + ';\n' +
+    '/* the release candidate (CANDIDATE.json' + (d.src ? ', board ' + d.src.slice(0, 9) : '') + '): only for the test accounts in V2B_TEST_BOYS */\n' +
+    'var V2_CANDIDATE = ' + JSON.stringify(d.candidate) + ';\n';
 }
 if (require.main === module) {
   const t = text(build());

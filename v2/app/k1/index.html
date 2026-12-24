@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The K-1 ladders (review)</title>
+<style>body{font:16px/1.4 system-ui,sans-serif;margin:24px;color:#2b2350;background:#fffaf0}h1{margin:0 0 4px}p.s{margin:0 0 18px;color:#6b6390}
+h2{margin:22px 0 8px}table{border-collapse:collapse;width:100%;max-width:980px}td,th{border-bottom:1px solid #eadfc4;padding:6px 8px;text-align:left}
+td.id{font-weight:700;white-space:nowrap}.no{color:#a0968a}a{color:#2453a6}</style></head><body>
+<h1>The K-1 ladders</h1><p class="s">Every rung = a lesson (first half) + its game level (second half), in skill order. Plan and status: docs/v2-all/K1-MOVE.md. Kriyah: Kriyah Kingdom's stones.</p>
+<div id="out"></div>
+<script src="/games/half.js"></script><script src="ladder.js"></script>
+<script>
+var L = self.K1_LADDER, H = (self.HALF && self.HALF.map) || {}, o = '';
+[['0', 'Kindergarten'], ['1', 'Grade 1']].forEach(function (g) {
+  Object.keys(L[g[0]]).forEach(function (subj) {
+    var rungs = L[g[0]][subj];
+    o += '<h2>' + g[1] + ' · ' + subj + '</h2>';
+    if (!Array.isArray(rungs)) { o += '<p>Kriyah Kingdom (its own ladder, Prompt E).</p>'; return; }
+    o += '<table><tr><th>Rung</th><th>Skill</th><th>Lesson</th><th>Game half</th></tr>' + rungs.map(function (x) {
+      var k = x.lesson ? x.lesson.replace(/^\//, '').replace(/\.html$/, '') : '', h = H[k], game = x.game || (h && h.name) || '';
+      return '<tr><td class="id">' + x.id + '</td><td>' + x.name + '</td><td>' + (x.lesson ? '<a href="' + x.lesson + '">' + k + '</a>' : '<span class="no">to build</span>') +
+        '</td><td>' + (game || '<span class="no">none yet</span>') + '</td></tr>'; }).join('') + '</table>';
+  });
+});
+document.getElementById('out').innerHTML = o;
+</script></body></html>

@@ -163,10 +163,24 @@ function v2bAddToClass(token, id, classId) {
 }
 
 /* the approved lessons (src/V2Ladder.js, made from LESSONS.json). The test kit's made-up databases (SELFTEST_...) may set their own made-up list. */
-function v2bApproved_() {
-  if (/^SELFTEST_/.test(String(TL.sheet))) { var t = PropertiesService.getScriptProperties().getProperty('V2B_TEST_APPROVED'); if (t) return JSON.parse(t); }
-  return V2_APPROVED;
+function v2bApproved_(b) {
+  var base = V2_APPROVED;
+  if (/^SELFTEST_/.test(String(TL.sheet))) { var t = PropertiesService.getScriptProperties().getProperty('V2B_TEST_APPROVED'); if (t) base = JSON.parse(t); }
+  return b && v2bIsTest_(b) ? base.concat(v2bCandidate_()) : base;
 }
+/* TEST SCOPE (COORD 2026-12-24, the 2.0 Chromebook release candidate; Meir 00:14 ET): the made-up test accounts on the three test Chromebooks,
+   named by id in the server setting V2B_TEST_BOYS (sys/props; comma-separated, e.g. V2B0007,V2B0008; empty = nobody), also get the
+   candidate's ready lessons (V2_CANDIDATE: ledger DONE, not yet approved). Every other boy gets the approved list only, exactly as before.
+   A real boy is never named there (no real student records in the test). */
+function v2bTestIds_() { var v = ''; try { v = String(PropertiesService.getScriptProperties().getProperty('V2B_TEST_BOYS') || ''); } catch (e) {} return v.split(/[\s,]+/).filter(function (x) { return x; }); }
+function v2bIsTest_(b) { return !!b && v2bTestIds_().indexOf(String(b.id)) >= 0; }
+function v2bCandidate_() {
+  if (/^SELFTEST_/.test(String(TL.sheet))) { var t = PropertiesService.getScriptProperties().getProperty('V2B_TEST_CANDIDATE'); if (t) return JSON.parse(t); }
+  return typeof V2_CANDIDATE === 'undefined' ? [] : V2_CANDIDATE;
+}
+/* any lesson the school knows, approved or candidate (staff lists; who may get it is checked where it is given) */
+function v2bAnyLesson_(id) { id = String(id || ''); return V2_APPROVED.concat(v2bCandidate_()).filter(function (x) { return x.id === id; })[0] ||
+  (/^SELFTEST_/.test(String(TL.sheet)) ? v2bApproved_().filter(function (x) { return x.id === id; })[0] : null) || null; }
 /* ---------- his day: the next approved lesson at his level on each subject, then its game ---------- */
 var V2B_GAMES = { yard: "The Builders' Yard", 'cedar-peak': 'The Cedar Peak Cup', 'sky-bridges': 'The Sky Bridges', snowline: 'Snowline', 'case-files': 'The Case Files', bakery: 'The Bakery', market: 'Market Street',
   'word-tower': 'The Word Tower', 'switch-yard': 'The Switch Yard', 'midbar-dash': 'Midbar Dash' };
@@ -181,18 +195,18 @@ function v2bNext_(b, S) {
   (b.done || []).forEach(function (d) { done[d] = 1; });
   if (k === V2B.NONE) return { none: true, why: 'Not part of your work yet.' };
   if (i < 0) return { why: 'Your teacher will set your level.' };
-  var g = S.rungs[i].g, AP = v2bApproved_();
+  var g = S.rungs[i].g, AP = v2bApproved_(b);
   for (var j = i; j < S.rungs.length && S.rungs[j].g === g; j++) {
     for (var a = 0; a < AP.length; a++) { var L = AP[a]; if (L.subject === S.key && L.rung === S.rungs[j].k && !done[L.id]) return { lesson: L, rung: j }; }
   }
   return { why: 'No lesson is ready at your level yet.' };
 }
 function v2bMyDay(token) {
-  var b = v2bKid_(token), given = typeof v2gOpenFor_ === 'function' ? v2gOpenFor_(b.id) : [];   /* Give Work (src/V2Give.js): a given lesson comes first on its subject */
-  return { name: v2bName_(b), first: b.first, grade: b.grade, subjects: V2_LADDER.map(function (S) {
+  var b = v2bKid_(token), given = typeof v2gOpenFor_ === 'function' ? v2gOpenFor_(b.id, b) : [];   /* Give Work (src/V2Give.js): a given lesson comes first on its subject */
+  return { name: v2bName_(b), first: b.first, grade: b.grade, test: v2bIsTest_(b) || undefined, subjects: V2_LADDER.map(function (S) {
     var n = v2bNext_(b, S), o = { key: S.key, subject: S.name, level: v2bLevelWords_(S.key, b.levels[S.key] || '') };
-    var g = given.filter(function (x) { var L = v2gLesson_(x.lid); return L && L.subject === S.key; })[0];
-    if (g) n = { lesson: v2gLesson_(g.lid), given: { by: g.by.name, due: g.due } };
+    var g = given.filter(function (x) { var L = v2gLesson_(x.lid, b); return L && L.subject === S.key; })[0];
+    if (g) n = { lesson: v2gLesson_(g.lid, b), given: { by: g.by.name, due: g.due } };
     if (n.lesson) { var L = n.lesson; o.lesson = { id: L.id, title: L.title, page: L.page }; if (n.given) o.given = n.given; if (L.game) o.game = { id: L.game, name: V2B_GAMES[L.game] || L.game, rung: L.gameRung }; }
     else { o.note = n.why; if (n.none) o.off = true; }
     return o;
@@ -203,15 +217,14 @@ function v2bMyDay(token) {
 function v2bOpened(token, lessonId) {
   var s = msSession_(token); if (s.role !== 'kid2') throw new Error('Please sign in with your code.');
   lessonId = String(lessonId || '');
-  var L = v2bApproved_().filter(function (x) { return x.id === lessonId; })[0]; if (!L) throw new Error('That lesson is not in 2.0.');
-  var b = v2bKid_(token);
+  var b = v2bKid_(token), L = v2bApproved_(b).filter(function (x) { return x.id === lessonId; })[0]; if (!L) throw new Error('That lesson is not in 2.0.');
   return sgLock_(function () { return { opened: typeof v2gOpened_ === 'function' ? v2gOpened_(b.id, L.id) : 0 }; });
 }
 function v2bFinished(token, lessonId) {
   var s = msSession_(token); if (s.role !== 'kid2') throw new Error('Please sign in with your code.');
   lessonId = String(lessonId || '');
-  var L = v2bApproved_().filter(function (x) { return x.id === lessonId; })[0]; if (!L) throw new Error('That lesson is not in 2.0.');
-  return sgLock_(function () { return v2bMoveUp_(v2bKid_(token), L); });
+  var b = v2bKid_(token), L = v2bApproved_(b).filter(function (x) { return x.id === lessonId; })[0]; if (!L) throw new Error('That lesson is not in 2.0.');
+  return sgLock_(function () { return v2bMoveUp_(b, L); });
 }
 /* he finished lesson L: a lesson given in Give Work is now done (src/V2Give.js), and when L is his next lesson on its subject he moves up.
    Calling it again for the same lesson changes nothing. Call inside sgLock_. */

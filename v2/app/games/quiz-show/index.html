@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz Showdown</title>
+<link rel="stylesheet" href="qs.css">
+</head>
+<body data-theme="forest">
+<div id="app"><div id="nojs" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:#120a2e;color:#fff;font:20px/1.5 Arial,sans-serif;text-align:center">
+  <div style="max-width:620px"><div style="font-size:46px;font-weight:900;color:#ffcc4d;margin-bottom:12px">QUIZ SHOWDOWN</div>
+  <p><b>The game is loading.</b> If this stays on the screen, this is only a preview of the file.</p>
+  <p>Save the file first (Download), then open it with <b>Chrome</b> on a computer or Chromebook. On a phone, open it in Chrome or Safari, not in the email app.</p></div></div></div>
+<div id="ov" role="dialog" aria-live="polite"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="topbar">
+  <button id="tbMusic" title="Music on or off" aria-label="Music on or off">🎵</button>
+  <button id="tbSound" title="Sound on or off" aria-label="Sound on or off">🔊</button>
+  <button id="tbRead" title="Read out loud on or off" aria-label="Read out loud on or off">🗣️</button>
+  <button id="tbFull" title="Full screen" aria-label="Full screen">⛶</button>
+  <button id="tbHome" title="Main menu" aria-label="Main menu">🏠</button>
+</div>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+<script id="qs-credits" src="credits.js"></script>
+<script id="qs-board-beaver" src="boards/sign-of-the-beaver.js"></script>
+<script id="qs-bank" src="boards/lesson-bank.js"></script>
+<script id="qs-main" src="qs.js"></script>
+<script id="qs-maker" src="maker.js"></script>
+</body>
+</html>

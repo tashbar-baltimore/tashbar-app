@@ -382,7 +382,11 @@
   /* keep the boxes drawn on the scene inside the picture: on a phone, part boxes can grow wider than their spot and run off an edge */
   PV.keepIn = function (host) {
     var el = host && host.querySelector('.pv-onsc'); if (!el) return;
-    var fit = function () { el.style.marginLeft = '0px'; var pr = host.getBoundingClientRect(), bx = el.querySelectorAll('.spbox'), a = (bx[0] || el).getBoundingClientRect(), b = (bx[bx.length - 1] || el).getBoundingClientRect(), r = { left: a.left, right: b.right, width: b.right - a.left }, d = 0;
+    var fit = function () { el.style.marginLeft = '0px';
+      /* FIX-ONSC-PHONE (2026-12-24): a letter box narrower than 22 px cannot be read (a long word on a phone): the strip widens to 92% of
+         the picture, centred, so each letter gets room. Where the boxes already fit (every lesson at 1366) nothing changes. */
+      var b0 = el.querySelector('.spbox:not(.chunk)'); if (b0 && !el.dataset.wide && host.getBoundingClientRect().width > 150 && b0.getBoundingClientRect().width > 0 && b0.getBoundingClientRect().width < 22) { el.dataset.wide = String(Math.round(b0.getBoundingClientRect().width)); el.style.left = '50%'; el.style.width = '92%'; }
+      var pr = host.getBoundingClientRect(), bx = el.querySelectorAll('.spbox'), a = (bx[0] || el).getBoundingClientRect(), b = (bx[bx.length - 1] || el).getBoundingClientRect(), r = { left: a.left, right: b.right, width: b.right - a.left }, d = 0;
       if (r.width > pr.width - 8) d = (pr.left + pr.width / 2) - (r.left + r.width / 2);
       else if (r.left < pr.left + 4) d = pr.left + 4 - r.left; else if (r.right > pr.right - 4) d = pr.right - 4 - r.right;
       if (d) el.style.marginLeft = (d * 2) + 'px'; };   /* translate(-50%) halves a margin-left shift, so move by 2d */
@@ -1315,13 +1319,19 @@
       var place = it.cards.map(function () { return -1; }), selS = -1;
       /* ON THE SCENE (Word Study 2026-12-20, check S1): it.places = [{x, y, w, h}] in %, one per pile: the piles are places in the
          scene (three shelves, three carts, three doors), and the cards go onto them there. */
-      var soSc = null;
+      var soSc = null, soSide = false;
       var drawSo = function () {
         var binsH = it.bins.map(function (b, j) { var pl = soSc ? it.places[j] : null; return '<div class="sobin' + (pl ? ' pv-onbin' : '') + '" data-sb="' + j + '" role="button" tabindex="0"' + (pl ? ' style="left:' + pl.x + '%;top:' + pl.y + '%;width:' + (pl.w || 28) + '%;min-height:' + (pl.h || 20) + '%' + (pl.top ? ';transform:translate(-50%,0)' : '') + '"' : '')   /* pl.top: y is the top edge, it grows down (stacked shelves) */ + '><b>' + b + '</b><span>' + it.cards.map(function (c, i) { return place[i] === j ? '<button class="sochip" data-sr="' + i + '">' + c[0] + '</button>' : ''; }).join('') + '</span></div>'; }).join('');
         if (soSc) soSc.innerHTML = binsH;
         $('#sow').innerHTML = '<div class="socards">' + it.cards.map(function (c, i) { return place[i] < 0 ? '<button class="card socard' + (selS === i ? ' pick' : '') + '" data-so="' + i + '">' + c[0] + '</button>' : ''; }).join('') + '</div>' +
           (soSc ? '' : '<div class="sobins">' + binsH + '</div>') +
           '<div style="text-align:right"><button class="trade" id="sok" style="font-size:22px;padding:12px 26px">Check</button></div>';
+        /* FIX-SORT-FOLD (2026-12-24), only for a lesson that asks (PV.run sortSide: true): on a wide screen, when the piles would push Check below the fold (a long play or passage above
+           them, reading/r7-3), the piles go in the picture's column, under the picture, so he never scrolls to answer. Only then. */
+        if (!soSc && PV.L && PV.L.sortSide && $('#pvsc') && innerWidth >= 1100) { var sb = $('#sow .sobins'), ck = $('#sok');
+          if (soSide || (ck && ck.getBoundingClientRect().bottom > innerHeight - 8)) { soSide = true; var hold = $('#soside');
+            if (!hold) { hold = document.createElement('div'); hold.id = 'soside'; hold.className = 'soside'; $('#pvsc').insertAdjacentElement('afterend', hold); }
+            hold.innerHTML = ''; if (sb) hold.appendChild(sb); } }
         $$('[data-so]').forEach(function (b) { b.onclick = function () { selS = +b.dataset.so; STAGE.tone([[600, .04, .06, 'sine']]); drawSo(); }; });
         $$('[data-sr]').forEach(function (b) { b.onclick = function (e) { if (selS >= 0) return; e.stopPropagation(); place[+b.dataset.sr] = -1; drawSo(); };   /* with a card picked, a tap anywhere on the pile places it */ });
         $$('[data-sb]').forEach(function (b) { b.onclick = function () { if (selS < 0) { PV.info('Tap a card first.'); return; } place[selS] = +b.dataset.sb; selS = -1; STAGE.tone([[700, .05, .08, 'triangle']]); drawSo(); }; });
