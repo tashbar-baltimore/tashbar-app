@@ -37,7 +37,9 @@ const tree = ref => { const m = new Map(); git('ls-tree', '-r', '--full-tree', r
 const TREES = { HEAD: tree('HEAD'), [BASE]: tree(BASE) }, blob = (ref, f) => TREES[ref].get(f) || '';
 const cat = sha => cp.execFileSync('git', ['cat-file', 'blob', sha], { cwd: ROOT, maxBuffer: 1 << 30 });
 /* where both sides changed the same lines, the candidate's side is kept ONLY for these files, each with its reason; any other conflict stops the build */
-const OURS = {};   /* none: the first sync's one clash (v2/app/index.html: the board's lesson player vs the honest finish) was merged by hand, see CANDIDATE.md */
+const OURS = {};
+/* where both only ADDED lines in the same place and both are needed, keep both (each with its reason) */
+const UNION = { 'v2/app/games/cedar-peak/peak.css': 'the candidate\'s end-card Cup (1430fb8d1) and G-SKI\'s CEDAR-PEAK-2 controls (fa88dcc5f) are both new rules at the end of the file' };   /* none: the first sync's one clash (v2/app/index.html: the board's lesson player vs the honest finish) was merged by hand, see CANDIDATE.md */
 const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'v2cand-'));
 let wrote = 0, same = 0, merged = 0; const changed = [], conflicts = [];
 for (const { sha, f } of list) {
@@ -45,11 +47,11 @@ for (const { sha, f } of list) {
   const here = path.join(ROOT, f), ours = blob('HEAD', f), base = blob(BASE, f);
   if (ours && base && ours !== base && ours !== sha) {
     const o = path.join(tmp, 'o'), b = path.join(tmp, 'b'), t = path.join(tmp, 't'); fs.writeFileSync(o, cat(ours)); fs.writeFileSync(b, cat(base)); fs.writeFileSync(t, cat(sha));
-    let res, n = 0; try { res = cp.execFileSync('git', ['merge-file', '-p'].concat(OURS[f] ? ['--ours'] : []).concat(['-L', 'candidate', '-L', 'main', '-L', 'board', o, b, t]), { maxBuffer: 1 << 30 }); }
+    let res, n = 0; try { res = cp.execFileSync('git', ['merge-file', '-p'].concat(OURS[f] ? ['--ours'] : UNION[f] ? ['--union'] : []).concat(['-L', 'candidate', '-L', 'main', '-L', 'board', o, b, t]), { maxBuffer: 1 << 30 }); }
     catch (e) { if (e.status > 0 && e.stdout) { res = e.stdout; n = e.status; } else throw e; }
     if (n) { conflicts.push(f + ' (' + n + ')'); continue; }
     if (fs.existsSync(here) && fs.readFileSync(here).equals(res)) { same++; continue; }
-    fs.writeFileSync(here, res); merged++; changed.push(f); if (OURS[f]) console.log('merged ' + f + ': where both changed the same lines, the candidate\'s side is kept: ' + OURS[f]); continue;
+    fs.writeFileSync(here, res); merged++; changed.push(f); if (UNION[f]) console.log('merged ' + f + ': both kept: ' + UNION[f]); if (OURS[f]) console.log('merged ' + f + ': where both changed the same lines, the candidate\'s side is kept: ' + OURS[f]); continue;
   }
   if (fs.existsSync(here) && git('hash-object', here).trim() === sha) { same++; continue; }
   fs.mkdirSync(path.dirname(here), { recursive: true }); fs.writeFileSync(here, cat(sha)); wrote++; changed.push(f);
@@ -94,6 +96,18 @@ const count = s => out.filter(x => x.status === s).length;
 const doc = { note: 'Made by tools/v2-candidate.js. The 2.0 Chromebook release candidate: approved = live for every 2.0 boy (LESSONS.json); ready = ledger DONE, open only to the made-up test accounts the school server names (V2B_TEST_BOYS); gated = not yet DONE, open to nobody. Never edit by hand.',
   src: SRC, built: new Date().toISOString(), counts: { all: out.length, approved: count('approved'), ready: count('ready'), gated: count('gated') }, lessons: out };
 fs.writeFileSync(path.join(ROOT, 'v2/app/lessons/CANDIDATE.json'), JSON.stringify(doc, null, 1) + '\n');
-console.log('candidate from ' + SRC.slice(0, 9) + ' (base main ' + BASE.slice(0, 9) + '): wrote ' + wrote + ' files, merged ' + merged + ', ' + same + ' already the same; art catalog: board rows + ' + extra.length + ' main-only rows; CANDIDATE.json ' + JSON.stringify(doc.counts) +
+/* docs/v2-candidate/ROWS.md: all required ledger rows, one line each, reconciled with CANDIDATE.json (a lesson on two rungs is one candidate row) */
+{ const st = new Map(out.map(x => [x.id, x.status])), C = { approved: 0, ready: 0, gated: 0 }, md = [];
+  const T = {}; rows.forEach(r => { const id = r.id.replace(/\//g, '-'), k = r.subject + ' | ' + r.grade, t = T[k] || (T[k] = { approved: 0, ready: 0, gated: 0, rows: 0 }); t.rows++; t[st.get(id)]++; C[st.get(id)]++; });
+  md.push('# The 776 required rungs, reconciled (made by tools/v2-candidate.js from board ' + SRC.slice(0, 9) + '; never edit by hand)', '',
+    'Ledger rows: **' + rows.length + '** (required rungs). Candidate lessons: **' + out.length + '** (' + twice.length + ' lessons sit on two rungs: ' + twice.join(', ') + '). By rung: approved ' + C.approved + ', ready ' + C.ready + ', gated ' + C.gated + ' = ' + (C.approved + C.ready + C.gated) + '.', '',
+    '| Subject | Grade | Rungs | Approved (live) | Ready (test accounts) | Gated |', '|---|---|---|---|---|---|');
+  Object.keys(T).forEach(k => { const t = T[k]; md.push('| ' + k + ' | ' + t.rows + ' | ' + t.approved + ' | ' + t.ready + ' | ' + t.gated + ' |'); });
+  md.push('', '## Every rung not yet DONE in the ledger (what is missing)', '', '| Lesson | Status here | Ledger | Missing |', '|---|---|---|---|');
+  rows.filter(r => r.mon !== 'DONE').forEach(r => md.push('| ' + r.id + ' | ' + st.get(r.id.replace(/\//g, '-')) + ' | ' + r.mon + ' | ' + String(r.why || '').replace(/\|/g, '/') + ' |'));
+  md.push('', '## All rungs', '', '| Subject | Grade | Rung | Lesson | Status | Game |', '|---|---|---|---|---|---|');
+  rows.forEach(r => md.push('| ' + r.subject + ' | ' + r.grade + ' | ' + r.code + ' | ' + r.id + ' | ' + st.get(r.id.replace(/\//g, '-')) + ' | ' + (r.game ? r.game.name : '') + ' |'));
+  fs.mkdirSync(path.join(ROOT, 'docs/v2-candidate'), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'docs/v2-candidate/ROWS.md'), md.join('\n') + '\n'); }
+console.log('candidate from ' + SRC.slice(0, 9) + ' (base ' + BASE.slice(0, 9) + '): wrote ' + wrote + ' files, merged ' + merged + ', ' + same + ' already the same; art catalog: board rows + ' + extra.length + ' main-only rows; CANDIDATE.json ' + JSON.stringify(doc.counts) +
   (twice.length ? '; on two rungs (one row each): ' + twice.join(', ') : '') + (missing.length ? '; MISSING PAGES: ' + missing.join(', ') : ''));
 if (process.env.CHANGED) fs.writeFileSync(process.env.CHANGED, changed.join('\n') + '\n');

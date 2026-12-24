@@ -47,7 +47,9 @@ const { chromium } = require('playwright');
   const code = async (p, c) => { for (const k of c) { await p.keyboard.press(k); await p.waitForTimeout(150); } await p.waitForFunction(() => document.body.classList.contains('atdoors') || document.querySelector('.tool,.tcard,.dktile'), null, {timeout:25000}).catch(() => {}); await p.waitForTimeout(1500); };
   const tap = async (p, re) => { const r = await p.evaluate(re => { const x = [...document.querySelectorAll('button,[role=button]')].find(x => new RegExp(re).test(x.innerText) && x.offsetParent); if (x) { x.click(); return true; } return false; }, re); await p.waitForTimeout(400); return r; };
   const txt = async (p, sel) => p.evaluate(s => { const t = [...document.querySelectorAll(s)].find(x => x.offsetParent); return t ? t.innerText.replace(/\s+/g, ' ') : ''; }, sel);
-  const desk = async p => { await tap(p, '^\\s*Start\\s*$'); await p.waitForSelector('.dktile, .dknone', {timeout:15000}).catch(() => {}); await p.waitForTimeout(500);
+  const desk = async p => { const t0 = Date.now(); await tap(p, '^\\s*Start\\s*$'); let open = await p.waitForSelector('.dktile, .dknone', {timeout:15000}).then(() => true, () => false);
+    if (!open) { const ok2 = await tap(p, '^\\s*Start\\s*$'); open = await p.waitForSelector('.dktile, .dknone', {timeout:15000}).then(() => true, () => false); out.push('NOTE the first Start tap did not open his desk in 15 s; a second tap ' + (ok2 ? 'was made and the desk ' + (open ? 'opened' : 'still did not open') : 'found no Start button') + ' (' + Math.round((Date.now() - t0) / 1000) + ' s)'); }
+    await p.waitForTimeout(500);
     return p.evaluate(() => ({ tiles: [...document.querySelectorAll('.dktile')].map(x => x.innerText.replace(/\s+/g, ' ')), lines: [...document.querySelectorAll('.dklines p')].map(x => x.innerText) })); };
   const sub2 = CAND.find(x => x.id === LID); ok(!!sub2 && !JSON.parse(ev('JSON.stringify(V2_APPROVED.map(function (x) { return x.id; }))')).includes(LID), 'the lists: ' + NAP + ' approved, ' + CAND.length + ' candidate; ' + LID + ' is a candidate lesson ("' + (sub2 || {}).title + '")');
   // 1. Dovi (not a test account)
@@ -74,7 +76,7 @@ const { chromium } = require('playwright');
   await sel('[data-boy2]', 'Dovi'); await sel('[data-boy2]', 'Yanky'); await sel('[data-give2]'); await t.waitForTimeout(1200);
   const g1 = await msg2(); ok(/Given: 1 lesson/.test(g1), 'given to Yanky: "' + g1 + '"');
   // 4. Yanky opens it and answers it with real taps; the game opens
-  await k.reload(); await k.waitForTimeout(1500); await code(k, '3907'); const kd2 = await desk(k);
+  await k.reload(); await k.waitForTimeout(2500); const still = await k.evaluate(() => /Sign out/.test(document.body.innerText)); out.push('note: after the reload he is ' + (still ? 'still signed in (no code typed)' : 'asked for his code again')); if (!still) await code(k, '3907'); const kd2 = await desk(k); await k.screenshot({ path: process.env.S + '/rc-yanky-again-' + W + '.png' }); if (!kd2.tiles.length) out.push('note: after the reload he sees: ' + (await k.evaluate(() => document.body.innerText.replace(/\s+/g, ' '))).slice(0, 300));
   ok(await tap(k, sub2.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), 'Yanky taps his Math tile: ' + JSON.stringify(kd2.tiles).slice(0, 120)); await k.waitForTimeout(2500);
   const fr = await (await k.waitForSelector('.lplay iframe')).contentFrame(); ok(/g2-math\/sub2/.test(fr.url()), 'the candidate lesson opens: ' + fr.url().replace(/^.*localhost:8899/, ''));
   await t.waitForTimeout(800); await sel('[data-again2]'); await t.waitForTimeout(1200);
