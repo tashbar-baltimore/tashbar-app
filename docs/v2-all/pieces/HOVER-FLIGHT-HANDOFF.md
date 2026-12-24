@@ -1,5 +1,11 @@
 # G-HOVER-FLIGHT: the Hover Run: race6 free flight, race7 road + sky, race8 (current)
 
+## PROOF 11 (2026-12-24, lab/race11): the race10 hosted-play fixes
+- Asked (Dot relay 11 PM ET, COORD 03:55 UTC): (1) a wrong 10 × 0 read "10 rows of 0. That is 1 too many": show empty rows and name what he chose; (2) the near ring filled the screen while far labels were tiny: answers readable at every distance, the rider never covers an answer.
+- Done: race11 = race10 + (1) the wrong line is "You chose X. a rows of b is P." with a small rows picture (empty dashed rows for times 0, crystals for up to 5 rows of 10); (2) `race-loop.js` opt-in `portals.minPx` (a far answer grows to 40 px, 30 on a phone, capped at the gap to the next lane so answers never overlap) and `portals.nearRing` [2, 7, 0.25] (the ring he is about to fly through thins to see-through). Labels stay on top of the rider (labelsOnTop). race10 and every other page unchanged.
+- Checked: `v2/tests/hover11-input/results.json` (1366 keys L1 and L4 with wrong answers, 390 touch L1 12/12 and check 4/4, no page errors). Emulated only.
+- Next: the REV-G-HOVER reviewer's findings on race10 (still running) go into race11/race12; a person play; a real Chromebook.
+
 ## PROOF 10: level 4 (every fact), the short check, the level path (2026-12-24, session_015qUdtmpGrUMuMvnC96qe7r)
 `/lab/race10/` (race9 kept as reviewed; no race-loop change). Everything from race9 kept (child-fired turbo, Space gas, B brake, Pause exact, road and sky routes, big rings and question).
 - **Level 4 Mountain Rescue** (T4 `MATH.OPS.L04.01`, g3-math/times4, every fact to 10 × 10, mixed): all four lands (forest road, sea, red canyon, storm pass, evening village); every other gate a missing factor; every 3rd gate a **rescue call** (orange rings, "Rescue call!" on the card): a 7, 8 or 9 fact, or a fact he missed earlier. Right the first time: "Rescue! The climber is safe." Missed: "This call comes back." Fastest rivals (1.04-1.24). Missions: 4 rescues, 4 missing numbers, all first try, top 2.
