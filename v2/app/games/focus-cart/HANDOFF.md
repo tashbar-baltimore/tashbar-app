@@ -47,7 +47,8 @@ Its findings, fixed in the same pass:
 - T4: Sam was hard to see. The mission bar now reads "Sam the Champ: N m ahead" / "You lead Sam by N m!" every second.
 - Phone: the mission bar touched the answers (raised to 166 px), and "Turbo saved!" ran off the screen (it now wraps).
 - Test: the wrong-gate step now keeps its lane through curves and always presses a key (the idle rule rightly refuses an untouched gate).
-Still open from it: feedback lines such as "That is 11 steps. Too many." and "One 4 short" are hard for Grade 3 (next: rewrite the slip lines in forms.js levelAsk plainly); T1, T3 and T4 still feel close to each other; the idle line was not seen by the reviewer.
+- Words: "That is 11 steps. Too many." and "One 4 short" rewritten plainly ("You counted 8 times. Stop at 7: 35." / "Double 12 is 12 + 12 = 24.").
+Still open from it: T1, T3 and T4 still feel close to each other; the idle line was not seen by the reviewer.
 
 ## Waiting on
 - A person plays the 3 representative levels (T1, T2/T3, T4) before it counts (Meir); a fresh review by another seat; HOS LOOK.
