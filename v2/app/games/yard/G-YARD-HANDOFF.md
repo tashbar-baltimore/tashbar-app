@@ -87,3 +87,4 @@ HoS (Dec 23 2:33 PM): "turbo or any speed reward is banked and fired by him, nev
 - Phone: Pause now sits just under the order card (it covered "make 10." on a two-line question).
 - Checks: YARD_ONLY=play yard.js and yard-haul.js 0 fails; looked at K3 1366/390 and B1 1366.
 - Next: the three missions (wall by counting, bridge/tower by tens and ones, bigger build by trading); the gate walk-in still swaps his laid loads for a painted arch (fix); no haul in the flagship mission; K vs older; unlocks.
+- Gate walk-in (06:30): the arch he built stays (his loads in each stone); the painted arch shows only when no load of his is in the wall. YARD_ONLY=race yard.js ok at 1366 and 390; looked at the walk-in.
