@@ -233,3 +233,23 @@ button{font:inherit;cursor:pointer}
 .rj-flight .rf-help::after{content:'Arrows move the ring. Space flies.';font-size:20px;font-weight:700}
 @media (max-width:600px){.rj-flight .rf-pips{gap:6px}.rj-flight .rf-pips i{width:15px;height:15px}.rj-flight .rf-help::after{content:'Tap the scroll.';font-size:17px}}
 .rj-flight.rf-short .rf-pips i{width:14px;height:14px}
+/* For grown-ups: the controls that change readers or recording open only after a press-and-hold (a child's tap opens nothing) */
+.rj-hold{position:relative;overflow:hidden;width:100%;margin:10px 0 4px;padding:12px 14px;border-radius:12px;border:2px dashed #b39a6a;background:#fbf5e6;color:#5a4626;font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.rj-hold i{position:absolute;inset:0;background:rgba(224,169,28,.38);transform:scaleX(0);transform-origin:left;transition:transform .15s}
+.rj-hold.on i{transform:scaleX(1);transition:transform 1.5s linear}
+.rj-hold span{position:relative}
+.rj-locked{border-top:1px solid #e6d9bb;margin-top:8px;padding-top:6px}
+/* listening lesson: the open and the closed gate (Dot's kk-gate pictures) as the two things he taps */
+.rj-ears{gap:22px}.rj-ear{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 10px 8px}
+.rj-ear img{width:min(30vw,190px);height:auto;border-radius:12px;display:block}
+.rj-ear b{font-size:22px;color:#3b2a10}
+.rj-chip .rj-icon{font-size:22px;line-height:1}
+.rj-sign.rj-ear{aspect-ratio:auto;width:auto;min-width:0}
+/* a word or a short line as a goal chip: as wide as its words, one line, never a fixed letter-sized box */
+.rj-chip.word{height:auto;min-height:42px;width:auto;padding:3px 10px;white-space:nowrap}
+.rj-chip.word .rj-heb{font-size:20px}
+.rj-mastered .rj-chip.word{height:auto;min-height:56px;padding:4px 14px}.rj-mastered .rj-chip.word .rj-heb{font-size:30px}
+.rj-mastered.big .rj-chip.word{min-height:72px}.rj-mastered.big .rj-chip.word .rj-heb{font-size:38px}
+.rj-chips,.rj-mastered{flex-wrap:wrap}
+@media (max-width:600px){.rj-chip.word{min-height:34px}.rj-chip.word .rj-heb{font-size:17px}.rj-mastered .rj-chip.word .rj-heb{font-size:24px}.rj-mastered.big .rj-chip.word .rj-heb{font-size:28px}}
+.rj-scroll.onstand .rj-on .rj-heb{text-align:center;white-space:normal;overflow-wrap:normal}
