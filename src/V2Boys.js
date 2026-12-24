@@ -204,7 +204,7 @@ function v2bApproved_() {
 var V2B_GAMES = { yard: "The Builders' Yard", 'sky-bridges': 'The Sky Bridges', snowline: 'Snowline', 'case-files': 'The Case Files', bakery: 'The Bakery', market: 'Market Street',
   'word-tower': 'The Word Tower', 'switch-yard': 'The Switch Yard', 'midbar-dash': 'Midbar Dash',
   'cedar-peak': 'The Cedar Peak Cup', trail: 'The Trail Riders', 'cable-car': 'The Last Cable Car', 'focus-cart': 'The Downhill Run', river: 'The River Run', flight: 'The Valley Flight',
-  harbour: 'The Harbour Pilot', case: 'The Case Files', 'quiz-show': 'Quiz Showdown', 'k-numbers': 'K Numbers' };   /* staff see the game's name, never its folder (LIVE-STAFF) */
+  harbour: 'The Harbour Pilot', case: 'The Case Files', 'quiz-show': 'Quiz Showdown', 'k-numbers': 'K Numbers', 'k-shapes': 'K Shapes' };   /* staff see the game's name, never its folder (LIVE-STAFF) */
 function v2bKid_(token) {
   var s = msSession_(token); if (s.role !== 'kid2') throw new Error('Please sign in with your code.');
   var b = v2bBoys_().filter(function (x) { return x.id === String(s.sid); })[0]; if (!b) throw new Error('Please sign in again.');
