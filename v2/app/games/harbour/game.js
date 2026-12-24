@@ -358,7 +358,7 @@
     var t = B.fmt(k), cg = pick(CARGO), big = Math.floor(k / 100), sm = (k % 100) / 10;
     var pl = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }, how = sm ? t + ' is ' + pl(sm, 'small mark') + ' after ' + (big ? B.fmt(big * 100) : '0') + '.'   /* hundredths: the tenths are written over the bollards */
       : big === 5 ? '0.5 is the middle bollard.' : big > 5 ? t + ' is ' + pl(big - 5, 'bollard') + ' after 0.5.' : t + ' is ' + pl(big, 'bollard') + ' after 0.';   /* tenths: only 0, 0.5 and 1 are written */
-    return { k: k, t: t, n: n, of: DOCKS.length, fmt: B.fmt, cargo: cg, ask: 'Bring the ' + cg + ' to the quay. Tie up at ' + t + '.',
+    return { k: k, t: t, n: n, of: DOCKS.length, town: P.deliv || 0, fmt: B.fmt, cargo: cg, ask: 'Bring the ' + cg + ' to the quay. Tie up at ' + t + '.',
       yes: 'Delivered! The ' + cg + (/s$/.test(cg) ? ' are' : ' is') + ' on the quay at ' + t + '.', why: function (v) { return 'You tied up at ' + B.fmt(v) + '. ' + how + ' It is lit green.'; } };
   }
   function runStretch(str, ln) {
@@ -382,7 +382,8 @@
           if (c.n % 3 === 0) { var last = c.log.slice(-3).filter(function (x) { return x.ok; }).length; c.speed = Math.max(0, Math.min(2, c.speed + (last === 3 ? 1 : last <= 1 ? -1 : 0))); } });
         if (res.gates && res.gates.length > 1) { var gr = res.gates.filter(function (g) { return g.caught; }).length; if (gr === res.gates.length) shout('All ' + gr + ' gates true!'); }
         if (res.beat && !str.dock) shout('You beat your best time!');
-        if (res.dock) { (R.docks || (R.docks = [])).push(res.dock); if (res.dock.first) shout('Delivered on the first try!'); }
+        if (res.dock) { (R.docks || (R.docks = [])).push(res.dock); P.deliv = (P.deliv || 0) + 1; save();
+          if (P.deliv % 3 === 0 && P.deliv <= 9) shout('The town grows! A new house on the quay.'); else if (res.dock.first) shout('Delivered on the first try!'); }
         next(ln); } });
   }
   function runChannel(ch, ln) {
@@ -432,7 +433,7 @@
     var chDone = pass && B.levels.filter(function (l) { return l.ch === L.ch; }).every(function (l) { return passed(l.id); });
     hush(); if (K) K.music.play(pass ? 'game-music-play' : 'game-music-play');
     var html = '<h2>' + (pass ? 'The boat is at the top!' : 'Good piloting!') + '</h2>' + S.finish(stars).replace(' on the Locks right first time', ' of ' + RUN + ' locks right the first time') +
-      (r.docks && r.docks.length ? '<p class="hb-rec">Deliveries: <b>' + r.docks.length + ' of ' + DOCKS.length + '</b> \u00b7 Tied up right the first time: <b>' + r.docks.filter(function (x) { return x.first; }).length + '</b></p>' : '') +
+      (r.docks && r.docks.length ? '<p class="hb-rec">Deliveries: <b>' + r.docks.length + ' of ' + DOCKS.length + '</b> \u00b7 Tied up right the first time: <b>' + r.docks.filter(function (x) { return x.first; }).length + '</b> \u00b7 Cargo delivered in all: <b>' + (P.deliv || 0) + '</b></p>' : '') +
       (pass ? '' : '<p class="hb-res2">Get ' + PASS + ' of ' + RUN + ' right the first time to reach the top. Try again!</p>') +
       '<p class="hb-rec">' + (rec ? '<b>New best on this stretch!</b> ' : '') + 'Best run: <b>' + runBest + '</b> in a row \u00b7 Locks climbed in all: <b>' + P.locks + '</b>' + (r.chan.n ? ' \u00b7 Buoys: <b>' + r.chan.right + ' of ' + r.chan.n + '</b>' : '') + '</p>' +
       (r.river.n ? '<p class="hb-rec">River time: <b>' + r.river.t.toFixed(1) + ' s</b> \u00b7 Rocks bumped: <b>' + r.river.hits + '</b>' + (r.river.cuts ? ' \u00b7 Shortcuts: <b>' + r.river.cuts + '</b>' : '') + (r.river.beat ? ' \u00b7 Beat your best: <b>' + r.river.beat + '</b> times' : '') + '</p>' : '');

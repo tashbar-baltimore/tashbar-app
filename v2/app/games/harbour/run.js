@@ -142,7 +142,8 @@ export async function run(host, ch, o) {
     const rm = new THREE.Mesh(new THREE.PlaneGeometry((QX1 - QX0) * 2048 / 2000, 0.95), new THREE.MeshBasicMaterial({ map: ruler(dkStep), fog: false })); rm.position.set(cx(QS) + (QX0 + QX1) / 2 + (QX1 - QX0) * 0 , 1.05, -QS + 0.02); scene.add(rm); w.dockM.push(rm);
     for (let i = 0; i <= 10; i++) qPut(w.bollards, i, qx(i * 100), QS + 0.9, 1.6, i % 5 ? 0.7 : 1); w.bollards.done();
     (dkStep < 100 ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => [i * 100, i === 10 ? '1' : i ? '0.' + i : '0']) : [[0, '0'], [500, '0.5'], [1000, '1']]).forEach(([k, t]) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: board(t, '#1d4f86'), fog: false })); const sm = dkStep < 100; sp.scale.set(sm ? 1.3 : 2.4, sm ? 0.65 : 1.2, 1); sp.position.set(qx(k), sm ? 2.7 : 3.6, -(QS + 0.9)); scene.add(sp); w.dockM.push(sp); });
-    [[-7, 0.2], [7.5, -0.3], [-15, 0.5], [15, -0.6]].forEach(([x, ry], i) => qPut(w.houses, i, cx(QS) + x, QS + 12 + (i > 1 ? 4 : 0), 1.6, 1, ry)); w.houses.done();
+    const nh = 1 + Math.min(3, Math.floor((dk.town || 0) / 3));   /* the town grows: a new house on the quay for every 3 deliveries he has made (all runs) */
+    [[-7, 0.2], [7.5, -0.3], [-15, 0.5], [15, -0.6]].forEach(([x, ry], i) => { if (i < nh) qPut(w.houses, i, cx(QS) + x, QS + 12 + (i > 1 ? 4 : 0), 1.6, 1, ry); }); w.houses.done();
     w.shul.visible = true; w.shul.position.set(cx(QS) + 0.5, 1.6, -(QS + 17)); w.shul.rotation.y = 0;
     const fl = (t, edge) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: board(t, edge), fog: false })); sp.scale.set(dkStep < 100 ? 1.7 : 2.2, dkStep < 100 ? 0.85 : 1.1, 1); sp.visible = false; scene.add(sp); w.dockM.push(sp); return sp; };
     flagOk = fl(dk.t, '#2e9e4f'); flagYou = fl(dk.t, '#7a7a7a');
