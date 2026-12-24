@@ -1,5 +1,14 @@
 # G-HOVER-FLIGHT: the Hover Run: race6 free flight, race7 road + sky, race8 (current)
 
+## SKY COMMAND proof 3 (2026-12-24, lab/sky1): landing decision, clean sea boulders, softer wind
+- Asked (11:00 ET): a meaningful landing decision, clean boulder collision, polished wind, independent proof; no new art or audio.
+- Built: THE LANDING: three gateways (the summit gateway model, already approved) on the dusk valley floor before the village road; he lands
+  through the gate with the answer (keys, tiles, steering). A miss: fog closes that gate, he is lifted over, the rows picture shows, and the same
+  fact (with a new wrong number and the answer moved) comes back at a second gate row that opens only after a miss. No eagles after the summit.
+  Sea boulders keep their near edge outside his lane. Wind columns: 14 smaller puffs, soft at both ends, fading near the camera. `?part=4` = landing.
+- Measured (results.json proof3_*): landing miss then right (keys 1366), landing right (touch 390), full L3 keys 1366 and L4 touch 390 with misses,
+  pause and idle exact, no page errors. Open: the wind still reads loosely as columns; no person, Chromebook or sound check.
+
 ## SKY COMMAND proof 2 (2026-12-24, lab/sky1): speed, routes, equipment, hawks, throttle, Boost tested
 - Asked: optimize the 15-20 fps desktop render without flattening it; canyon walls and answers visible; real-looking eagles; distinct routes and
   skill-linked difficulty and earned equipment per level; test real Boost (next choice right after), Faster/Slower, touch and number pad, and a slow
