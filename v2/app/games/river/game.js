@@ -182,7 +182,7 @@ function home() { const g = document.querySelector('#hud .st-grow'); if (!g || !
   const im = document.createElement('img'); im.className = 'rv-home'; im.src = '/pics/game-harbour-shul-front.webp'; im.alt = 'The harbour shul, ' + Math.round(f * 100) + '% of the way';
   im.style.height = Math.round((innerWidth < 600 ? 30 : 26) + 22 * f) + 'px'; im.style.filter = 'brightness(' + (0.75 + 0.4 * f).toFixed(2) + ')'; g.appendChild(im); }
 function tag() { const t = $('#tag'); if (t && R) t.textContent = (R.stg ? 'Stage ' + R.stg + ' of 3 · ' + STAGES[R.stg - 1].name + ' · ' : '') + 'Rope ' + Math.min(RUN, R.asked + 1) + ' of ' + RUN + (R.streak >= 3 ? ' · ' + R.streak + ' in a row' : '') + (R.crates ? ' · crates: ' + R.crates : '') + raceTag(); }
-function raceTag() { const r = W && W.race && W.race(); return !r || !R ? '' : r.lead > 0 ? ' · You are ahead!' : ' · Reb Mendel is ahead'; }
+function raceTag() { const r = W && W.race && W.race(); return !r || !R || R.stg === 2 ? '' : r.lead > 0 ? ' · You are ahead!' : ' · Reb Mendel is ahead'; }
 function card(html) { const c = $('#card'); if (c) { c.innerHTML = html; c.style.visibility = ''; } }
 
 /* ---------- G-WATER rapids mission (Meir 00:46 ET: one 5-minute mission in 3 stages that truly differ) ----------

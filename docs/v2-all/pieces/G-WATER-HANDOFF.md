@@ -309,3 +309,15 @@ different bottoms, add decimals); fog already covers W11-W16; then Chromebook FP
 is a lit float + a plank board, same as the rope's own).
 
 **Open:** W2 the right place is highest on 57% (pre-existing, under the 60% line); W16 has only 5 spot ropes.
+
+## RIVER RAPIDS MISSION (Meir 00:46 ET flagship bar; 2026-12-24 06:15 UTC on, session_01JPKZXDSYPw7HZBdZUg2t7c; PRIVATE branch `claude/festive-wright-71rmhk-rapids`, NOT merged)
+Pass 4 (07b6f9c77, in v2-all) stays as it is for its independent review. This branch builds on it.
+One run is now one mission in 3 stages that truly differ (the answer bank is untouched; every answer still goes through `B.judge`):
+| Stage | When | What he does | What is new |
+|---|---|---|---|
+| 1 The Rope Bridges | ropes 1-4 | steer to the place on each rope (Watch me / Together the first time) | stage line in the HUD |
+| 2 Flood Rescue | after the flood surge (moved from rope 6 to rope 4) | three crates float in the channels at once, each with a number; he steers into the crate that is the answer; the others sink | `W.crateWave` (pool 4), `W.onWave`; a moving target, no rope; the first wave ever has a gold crate (Watch me, does not count); if he catches none, nothing is judged and the wave comes again; the river darkens (mood); Reb Mendel leaves to fish out his logs (no barge over the crates) |
+| 3 The Gorge | the last 4 (boss 6) ropes | fast water, rocks, the race again ("I got my logs back! Race you to the harbour!") to the dock | banner "Stage 3" |
+A stage star only for 3 of 4 right on the first try (skill, never time); the end card lists the 3 stages with ⭐ or ☆.
+**Checked (emulated, slow headless: game time runs about 1/3 of wall time):** W4 at 1366 keys through stage 1 → flood → stage 2 (7 waves: right catches, one wrong catch with the miss box, catches register) → stage 3 banner and the stage 2 star; 0 page errors. **Not yet:** a full run to the end card in one script (too slow headless), 390 touch on the crate stage, a person, a Chromebook.
+**Next step (exact):** play stage 2 at 390 touch; drive one full run to the end card (raise the script timeout to 900 s); then ask an independent cold play (not this session) at 1366 + 390.
