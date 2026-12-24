@@ -43,7 +43,7 @@ var V2M = {
   GAME_MIN_GAP_MS: 650, GAME_MAX_ANS: 80, GAME_MAX_N: 1000,
   /* the 2.0 games that pay (v2/app/games/<id>/); a game id not here is refused */
   GAMES: ['yard', 'sky-bridges', 'snowline', 'case', 'case-files', 'bakery', 'market', 'word-tower', 'switch-yard', 'midbar-dash', 'cedar-peak',
-    'cable-car', 'flight', 'focus-cart', 'harbour', 'quiz-show', 'river', 'trail', 'canyon']
+    'cable-car', 'flight', 'focus-cart', 'harbour', 'quiz-show', 'river', 'trail', 'canyon', 'k-numbers']
 };
 
 function v2mTab_(name) {
@@ -173,7 +173,7 @@ function v2mDone_(bid, what, st, paid, cents, why) {
 
 /* ---------- games ---------- */
 var V2M_NAMES = { case: 'The Case Files', 'cedar-peak': 'The Cedar Peak Cup', 'cable-car': 'The Last Cable Car', flight: 'The Valley Flight', 'focus-cart': 'The Downhill Run',
-  harbour: 'The Harbour Pilot', 'quiz-show': 'The Quiz Show', river: 'The River Run', trail: 'The Trail Riders', canyon: 'Canyon Wings' };
+  harbour: 'The Harbour Pilot', 'quiz-show': 'The Quiz Show', river: 'The River Run', trail: 'The Trail Riders', canyon: 'Canyon Wings', 'k-numbers': 'K Numbers' };
 function v2mGameName_(game) { return (typeof V2B_GAMES === 'object' && V2B_GAMES[game]) || V2M_NAMES[game] || game; }
 function v2mGame_(game) { game = String(game || ''); if (V2M.GAMES.indexOf(game) < 0) throw new Error('Unknown game.'); return game; }
 function v2GameStart(token, sid, game) {
