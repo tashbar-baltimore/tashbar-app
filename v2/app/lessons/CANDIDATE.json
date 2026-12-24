@@ -1,7 +1,7 @@
 {
  "note": "Made by tools/v2-candidate.js. The 2.0 Chromebook release candidate: approved = live for every 2.0 boy (LESSONS.json); ready = ledger DONE, open only to the made-up test accounts the school server names (V2B_TEST_BOYS); gated = not yet DONE, open to nobody. Never edit by hand.",
- "src": "2c8ee7279b807370eea88f0aafef6494ede56c5c",
- "built": "2026-12-24T20:36:55.062Z",
+ "src": "f748ab89c674f82c5b8d431b3cc57694217af939",
+ "built": "2026-12-24T21:05:46.208Z",
  "counts": {
   "all": 772,
   "approved": 51,
