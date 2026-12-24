@@ -423,7 +423,7 @@
       R.done++; road(); hud();
       if (ST) { ST.right({ first: !cur.missed, done: R.done, milestone: !cur.missed && STREAK[S.streak] ? S.streak : 0 }); ST.pile(R.done, RUN); }
       try { localStorage.setItem('mk-parcels', String((+localStorage.getItem('mk-parcels') || 0) + 1)); } catch (x) {}
-      if (K && !cur.missed && S.streak > 1) K.sound('sfx-combo-' + Math.min(5, S.streak - 1), 0.4);   /* the streak climbs in sound */
+      if (K && !cur.missed && S.streak > 1) K.sound(S.streak > 4 ? 'sfx-combo-6' : 'sfx-combo-1', 0.3 + 0.05 * Math.min(4, S.streak));   /* the library has combo 1 and 6 only (review: 2-5 were missing) */   /* the streak climbs in sound */
       var lamp = document.querySelector('.mk-lamp[data-i="' + (R.done - 1) + '"]'); if (lamp) { lamp.classList.add('flare'); }
       var wk = $('#walker'); if (wk) { wk.classList.remove('go', 'hop'); void wk.offsetWidth; wk.classList.add('go'); }   /* M5-REV1: Shmuli pulls the wagon down the street itself */
       var fr = $('#front'); if (fr) { fr.classList.remove('yes'); void fr.offsetWidth; fr.classList.add('yes'); }   /* the shop in the street answers (3G's note for a 5) */

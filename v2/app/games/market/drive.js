@@ -243,12 +243,13 @@
         else if (cs.wait && !waitHere) { cs.wait = false; D.corner.waiting = false; }
         else if (cs.wait && cs.chose && cDist <= STOP + 0.1) { me = Math.min(me, cs.x - STOP); spd = 0; cEase = 0; }
       }
+      if (cs && cs.look > 0) { cs.look = Math.max(0, cs.look - dt); cEase = 0; spd = 0; D.corner.still = cs.look > 0; }   /* after a wrong way the wagon stands still a moment, so the glowing sign stays in view while the banner says why */
       var target = v0 * boost * pedalK * (tb > 0 ? 1.6 : 1) * (slow > 0 ? 0.45 : 1) * (burst > 0 ? 1.15 : 1) * cEase, endEase = me > L - 6 ? Math.max(0.35, (L - me) / 6) : 1;
       spd += (target * endEase - spd) * (1 - Math.exp(-4 * dt)); if (cEase === 0) spd = 0; me += spd * dt;
       if (cs && cs.shown && !cs.passed && me >= cs.x) { cs.passed = true; var ln = Math.round(S.x); cs.lane = ln; cs.ok = ln === C.right; D.corner.passed = true; D.corner.ok = cs.ok; D.corner.waiting = false; D.corner.lane = ln;
         var bx = g.px, by = laneY(g, C.right);
         if (cs.ok) { D.stats.cornerRight++; note('corner-right'); L = Math.max(me + 9, L - 12); cs.banner = C.yes; cs.bannerT = 2.2; say('Shortcut!', bx + g.ppm * 3, g.h * 0.5, true); spark(bx, by - g.hS * 0.5, 22); snd('sfx-bell-1', 0.5); snd('sfx-whoosh', 0.4); }
-        else { D.stats.cornerWrong++; note('corner-wrong'); L += 8; cs.banner = C.why(ln); cs.bannerT = 3.6; cs.glow = 3.6; say('The long way round!', bx + g.ppm * 3, g.h * 0.5); snd('sfx-boing-1', 0.3);
+        else { D.stats.cornerWrong++; note('corner-wrong'); L += 8; cs.banner = C.why(ln); cs.bannerT = 3.6; cs.glow = 3.6; cs.look = 2.8; say('The long way round!', bx + g.ppm * 3, g.h * 0.5); snd('sfx-boing-1', 0.3);
           if (window.STAGE && STAGE.speak) STAGE.speak(C.why(ln)); } }
       if (cs && cs.passed && bellOk && bBtn.hidden && cs.bannerT < 0.5) tools();
       if (cs && cs.passed) { cs.bannerT = Math.max(0, cs.bannerT - dt); cs.glow = Math.max(0, cs.glow - dt); }
@@ -256,7 +257,7 @@
       /* Dovi: steady, a little help when far behind and a little brake when far ahead, so the race stays close and exciting;
          he is still beaten by a clean run and first-try errands (the test plays both) */
       var gap = rival - (o.at + me / L), rv = rvBase * (gap < -1.5 ? 1.2 : gap > 1.5 ? 0.8 : gap < 0 && gap > -0.6 ? 1.15 : 1) * (rivalWob > 0 ? 0.5 : 1) * (rivalGo > 0 ? 2.2 : 1);
-      if (cs && cs.shown && !cs.passed) rv *= Math.min(1, cEase);   /* no clock while he thinks at the corner: Dovi waits too */
+      if (cs && ((cs.shown && !cs.passed) || cs.look > 0)) rv *= Math.min(1, cEase);   /* no clock while he thinks at the corner: Dovi waits too */
       rival += rv * dt; rivalGo = Math.max(0, rivalGo - dt); rivalWob = Math.max(0, rivalWob - dt);
       var mine = o.at + me / L, ahead = rival > mine; if (wasAhead !== null && ahead !== wasAhead && Math.abs(rival - mine) < 0.3) {
         if (!ahead) { D.stats.passed++; passedHere++; note('pass'); say('You passed Dovi!', g.px + g.ppm * 2, g.h * 0.55, true); snd('sfx-bell-1', 0.4); spark(g.px + g.ppm * 2, g.h * 0.6, 14); }

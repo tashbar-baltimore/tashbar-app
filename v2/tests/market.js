@@ -257,6 +257,7 @@ module.exports = async function (browser) {
       await pg.waitForFunction(() => window.MKDRIVE.corner && window.MKDRIVE.corner.passed, null, { timeout: 10000 }); await pg.waitForTimeout(400);
       if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, 'g2-' + lvId + '-' + w + '-after.png') });
       d = await D();
+      if (wrongWay && !d.c.still) bad('after a wrong way the wagon should stand still while the glowing sign and the reason are on screen');
       if (d.c.ok !== !wrongWay || d.c.lane !== want) bad('the corner judged the way wrong (picked ' + want + ', right ' + d.c.right + ', ok ' + d.c.ok + ')');
       else out.oks.push('Market Street ' + tag + ': Pause freezes street and card; first try banks a turbo, T fires it; hold right runs faster; the corner (' + d.c.kind + ') waits for him (idle 2.5 s: no move), ' + (wrongWay ? 'the wrong sign takes the long way round' : 'the right sign takes the shortcut'));
     } catch (e) { if (String(e).indexOf('stop') < 0) bad(String(e).slice(0, 220)); }

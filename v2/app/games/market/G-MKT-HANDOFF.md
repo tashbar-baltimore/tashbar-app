@@ -111,3 +111,12 @@ Grade 2 streets are also faster (`lvl2`). The corner is play, not a check: only 
 3. DONE 2026-12-24: MISSIONS, one small street goal a stretch from the second stretch on (3 apples / no bumps / pass Dovi when he is ahead), a chip at the top left, "Mission done!" with a payoff; 5 missions in all earn SPRING WHEELS (he hops even the goat; said once). The end card adds "Corners the right way: a of b · Missions: n" to the race line (never instead of the stars).
 4. Fixed from the phone look 06:40-07:00 UTC: Dovi was drawn over the top sign (covered the coins): the signs now draw last, over everything; the Bell button covered the bottom sign (it steps aside while the signs are up); a gap at the right of the street painting on a tall phone filled with the dusk tint (pre-existing tiling bug in drive.js bgDraw, fixed).
 5. Full `node v2/tests/market.js` at 844853c-era code (corners on 13 shops, autopilot steering through corners): **FAILS 0, 50 ok** (every shop to the payoff at 1366 with 2 misses, first 3 errands at 390, THE RUN 1366/390/Calm). A re-run at the newest commit is in the next handoff line.
+
+### Fresh review REV-G-MARKET-G2 rev1 (subagent, not the builder): `docs/v2-gallery/reviews/market-g2-rev1.json`
+No wrong answers (3000 corners x 17 kinds, ~20,400 errands checked). Scores 3-4, none below 3.
+MUSTs fixed (next commit): (1) a wrong way on a wide screen: the signs scrolled away before the reason was read; now the wagon stands
+still 2.8 s (Dovi waits too) with the right sign glowing and the reason in the banner (test checks `MKDRIVE.corner.still`);
+(2) `sfx-combo-2..5` do not exist in the library: the streak now plays combo-1, and combo-6 from 5 in a row.
+Also: Pause on a phone is 44 px tall. SHOULDs still open: a stray key can pick a lane; missions can be done without skill; 6 of 8 stretches
+have no skill; end card words "(preview)" / "8 on the Errands" come from the shared stage; sound button 28 px (game kit); no Play again in lesson
+mode; B bell key silent until a race is won; bottom sign under Turbo/Hop by ~16 px on desktop.
