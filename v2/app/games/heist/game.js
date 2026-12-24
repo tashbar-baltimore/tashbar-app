@@ -57,6 +57,8 @@ function cardHTML() {
   const it = R.it, st = R.n;
   let h = '<div class="hx-case' + (it.big ? ' hx-big' : '') + '"><p class="hx-tag">' + (it.big ? 'The big case' : it.model ? 'Watch Reb Ezra' : 'Case ' + (R.a + (R.items[0].model ? 0 : 1))) + '</p>';
   if (st !== 3) h += '<p class="hx-t">' + esc(it.t) + '</p>';
+  if (st === 2 && R.step === 'reason') { const d = it.doors.find((x) => x.ok); if (d) h += '<p class="hx-qq">You think: <b>' + esc(d.x) + '</b></p>'; }
+  if (st === 4 && R.got.length) h += '<ol class="hx-notes">' + R.got.map((k) => '<li class="got">' + esc(it.spots[k].line) + '</li>').join('') + '</ol>';
   h += '<p class="hx-qq">' + esc(R.step === 'reason' ? 'Why do you think so? Go to the clue that shows it.' : st === 3 ? 'Walk to ' + it.name + '.' : it.q) + '</p>';
   if (st === 2) h += '<ol class="hx-notes">' + it.spots.map((s, i) => '<li class="' + (R.read[i] ? 'got' : '') + '">' + (R.read[i] ? esc(s.line) : '<i>Clue ' + (i + 1) + ': not read yet</i>') + '</li>').join('') + '</ol>';
   return h + '<p class="hx-do" id="do">' + esc(doLine()) + '</p></div>';
@@ -80,7 +82,7 @@ function startStage(n) {
   K.hush(); const S0 = B.stages[n - 1], items = B.deal(n);
   R = { n, S: S0, items, a: 0, it: null, step: '', tries: 0, asked: 0, first: 0, log: [], t0: performance.now(), read: [], busy: false, misses: 0, waves: 0, done: false };
   W.calm = K.still() || P.calm; W.lampBoost = has('lamp') ? 1.7 : 1; W.reach = has('glass') ? 3.6 : 2.6; W.build(n, items);
-  S.mount({ grower: { label: 'Clues', slots: items.length * 2 }, key: 'heist' });
+  S.mount({ grower: { label: 'Clues', slots: n === 4 ? (items.length - 1) * 3 + 1 : items.length * 2 - 1 }, key: 'heist' });
   K.music.play(MUSIC[n]); K.music.level(0);
   ui.innerHTML = '<div class="hx-run"><div id="hudbox"></div><div id="card" class="hx-cardbox"></div><div class="hx-note" id="note" hidden></div>' +
     '<div class="hx-actbar"><button class="st-go hx-act" id="act" type="button" hidden></button></div><div id="read"></div><div class="hx-pad" id="pad" aria-hidden="true"></div></div>';
@@ -175,12 +177,12 @@ function act() {
   const it = R.it, a = R.a;
   if (near.type === 'spot' && ((R.n === 1 && R.step === 'spot') || (R.n === 2 && R.step === 'reason'))) {
     const v = B.judge(it, 'spot', near.i); answer(v, () => W.mark(a, near.i, v.ok), () => W.unmark(a, near.i), R.n === 1 ? 'the clue' : 'the proof');
-    if (v.ok && R.n === 1) { const d = it.doors.findIndex((x) => x.ok); setTimeout(() => W.trail(a, near ? near.i : it.spots.findIndex((s) => s.ok), d), 300); R.step = 'door'; redraw(); onNear(); }
+    if (v.ok && R.n === 1) { R.step = 'door'; note('Now read the doors. Where does the clue point?', 2600); redraw(); onNear(); }
     if (v.ok && R.n === 2) solved();
   } else if (near.type === 'spot' && R.n === 4 && R.step === 'spot' && !R.got.includes(near.i)) {
     const v = B.judge(it, 'spot', near.i), i = near.i; answer(v, () => W.mark(a, i, v.ok), () => W.unmark(a, i), 'a clue');
     if (v.ok) { R.got.push(i); actBtn('');
-      if (R.got.length === 2) { const d = it.doors.findIndex((x) => x.ok); setTimeout(() => R.got.forEach((k) => W.trail(a, k, d)), 300); R.step = 'door'; note('Two clues. Now: which door fits both?', 2800); }
+      if (R.got.length === 2) { R.step = 'door'; note('Two clues. Now: which door fits both?', 2800); }
       else note('One clue. It fits two places. Find one more.', 2800);
       redraw(); }
   } else if (near.type === 'door' && (R.step === 'door')) {
@@ -257,7 +259,7 @@ function endStage() {
   const mins = (performance.now() - R.t0) / 60000, dpm = R.log.length / Math.max(0.1, mins);
   P.best[n] = Math.max(P.best[n] || 0, R.first); save();
   const finale = n === 3;
-  if (finale) { W.lightTower(true); W.setMood('dawn'); K.sound(SOUND.horn, 0.8); W.fx.fireworks(new W.THREE.Vector3(W.towerX(), 14, 0), 5); }
+  if (finale) { W.lightTower(true); W.setMood('dawn'); W.shot({ x: W.towerX() - 6, y: 7, z: -24 }, { x: W.towerX(), y: 10, z: 0 }); K.sound(SOUND.horn, 0.8); W.fx.fireworks(new W.THREE.Vector3(W.towerX(), 14, 0), 5); }
   else W.fx.fireworks(new W.THREE.Vector3(W.P.x, 3, W.P.z + 6), 3, undefined, 0.8);
   K.music.play(finale ? 'mus-win-epic' : MUSIC[n]);
   const next = n < B.stages.length && (pass || passed(n)) ? n + 1 : 0;
@@ -344,7 +346,7 @@ function title() {
     '<p class="hx-story">The great lamp of the lighthouse is gone. The ship comes home tonight. Read the clues. Find the lamp.</p>' +
     '<button class="st-go hx-start" id="start" type="button">' + (P.solved ? 'Go on: ' + esc(B.stages[nextN - 1].name) : 'Start the case') + '</button>' +
     '<div class="hx-stages">' + st + '</div>' + (P.gear.length ? '<p class="hx-gearrow">' + P.gear.map((g) => esc((GEAR.find((x) => x.id === g) || {}).name || '')).join(' · ') + '</p>' : '') +
-    '<p class="hx-keys">Walk: arrows or tap the ground · Act: Space · Break: P</p></div></div>';
+    '<p class="hx-keys">' + (matchMedia('(pointer: coarse)').matches ? 'Walk: tap the ground · Then tap the gold button' : 'Walk: arrows or tap the ground · Act: Space · Break: P') + '</p></div></div>';
   $('#start').onclick = () => { clearInterval(title.iv); W.input(0, 0); startStage(nextN); };
   ui.querySelectorAll('.hx-st').forEach((b) => { b.onclick = () => { clearInterval(title.iv); W.input(0, 0); startStage(+b.dataset.n); }; });
 }
@@ -353,6 +355,7 @@ function title() {
 (async function () {
   W = await createHarbour($('#world'), $('#stagebox'));
   W.onFrame = frame;
+setInterval(() => { const el = $('#pad'); if (el) el.style.visibility = (W && W.paused) || (R && (R.open || R.done)) || $('.gk-miss') ? 'hidden' : ''; }, 150);
   W.onWave = () => { if (!R || R.open) return; R.waves++; K.sound(SOUND.wave, 0.6); if (W.calm) { note('Splash! Just spray this time.', 1600); return; } W.P.push = 1.1; W.shake(0.4); note(['Brr! Wet socks! Wait, then go.', 'Whoosh! Wait for the wave to pass.', 'Splash! Watch the spray, then dash.'][R.waves % 3], 2200); };
   $('#stagebox').addEventListener('pointerdown', tapWorld);
   window.__heist = { B, W: () => W, state: () => ({ R, near, P, paused: W.paused, step: R && R.step, a: R && R.a, it: R && R.it, open: R && !!R.open, busy: R && R.busy }), act, pick, start: startStage, title, pause, resume, goTo };

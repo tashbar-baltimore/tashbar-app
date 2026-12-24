@@ -309,9 +309,15 @@ export async function createHarbour(canvas, box) {
     /* the light dots of a trail glow softly */
     fx.tick(dt);
   }
-  function keepIn() {   /* an open line near the edge of a phone screen slides in so every word shows */
-    const w = box.clientWidth; for (const it of labels.list) { if (!it.el.classList.contains('hx-open') || it.el.style.visibility === 'hidden' || it.sx == null) continue;
-      const half = (it.pw || 0) / 2, sx = clamp(it.sx, half + 6, w - half - 6); if (sx !== it.sx) it.el.style.transform = `translate(-50%,-50%) translate(${sx.toFixed(1)}px,${it.sy.toFixed(1)}px) scale(${it.k.toFixed(3)})`; } }
+  function keepIn() {   /* an open line near the edge slides in so every word shows; a door, arch or open line never hides under the case card */
+    const w = box.clientWidth, cd = document.getElementById('card'), bx = box.getBoundingClientRect();
+    const cr = cd && cd.firstElementChild ? cd.getBoundingClientRect() : null;
+    for (const it of labels.list) { if (it.el.style.visibility === 'hidden' || it.sx == null) continue;
+      const open = it.el.classList.contains('hx-open'), door = it.el.classList.contains('hx-door'); if (!open && !door) continue;
+      const half = (it.pw || 0) / 2, hh = (it.el.offsetHeight || 0) * it.k / 2; let sx = open ? clamp(it.sx, half + 6, w - half - 6) : it.sx, sy = it.sy;
+      if (cr) { const l = cr.left - bx.left, r = cr.right - bx.left, t = cr.top - bx.top, b = cr.bottom - bx.top;
+        if (sx + half > l && sx - half < r && sy + hh > t && sy - hh < b) { sy = b + hh + 8; sx = Math.max(sx, half + 6); } }
+      if (sx !== it.sx || sy !== it.sy) it.el.style.transform = `translate(-50%,-50%) translate(${sx.toFixed(1)}px,${sy.toFixed(1)}px) scale(${it.k.toFixed(3)})`; } }
   function frame(now) {
     requestAnimationFrame(frame);
     M.tick(now); const dt = last ? Math.min(0.05, Math.max(0, (now - last) / 1000)) : 1 / 60; last = now; Q.tick(dt);   /* the meter skips slow frames as gaps; the world still moves on them (a slow Chromebook still walks) */

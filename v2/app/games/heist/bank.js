@@ -32,12 +32,12 @@
       clue: { k: 'planks', line: 'A red thread is caught on a saw handle.' },
       no: [{ k: 'post', line: 'The post is cold and covered in salt.', why: 'A salty post does not show where the glove is.' },
            { k: 'boat', line: 'This boat has a bright blue sail.', why: 'A blue sail does not show where the glove is.' }],
-      doors: ['Tool shed', 'Fish stall', 'Glass shop'], doorWhy: 'Saws are tools. Tools live in the tool shed.', found: 'The glove sits on the tool shed bench, next to the saw.' },
+      doors: ['Tool shed', 'Fish stall', 'Glass shop'], doorWhy: 'Saws are tools. Tools live in the tool shed.', found: 'The glove sits on the tool shed bench.' },
     { id: 'parcel', t: 'A parcel came on the morning boat. Now it is not on the dock.', q: 'Where is the parcel now?',
       clue: { k: 'crate', line: 'Cart tracks go to a stone house with cold air inside.' },
       no: [{ k: 'lantern', line: 'This lantern is very old and rusty.', why: 'An old lantern does not show where the parcel went.' },
            { k: 'stone', line: 'Two gulls fight over a fish head.', why: 'The gulls do not show where the parcel went.' }],
-      doors: ['Ice house', 'Glass shop', 'Bakery'], doorWhy: 'Cold air inside means the ice house.', found: 'The parcel sits in the ice house. Wrong cart, wrong place!' },
+      doors: ['Ice house', 'Glass shop', 'Bakery'], doorWhy: 'Cold air inside means the ice house.', found: 'The parcel was in the ice house all along!' },
     { id: 'glasses', t: 'Reb Shimon\'s glasses are missing. He had them at the fish stall.', q: 'Where are his glasses?',
       clue: { k: 'boat', line: 'A gull with something shiny flies to the rope shop roof.' },
       no: [{ k: 'crate', line: 'This crate of fish smells very strong.', why: 'A smelly crate does not show where the glasses are.' },
@@ -69,7 +69,7 @@
   var S2 = [
     { id: 'umbrella', model: true, t: 'A big wet umbrella leans on the fish stall.', q: 'Whose umbrella is it?',
       thoughts: [{ x: 'Berel\'s' }, { x: 'Yossi\'s', why: 'Yossi got wet. Who stayed dry in the rain?' }, { x: 'Moishy\'s', why: 'The clues say nothing about Moishy and rain.' }],
-      clues: [{ k: 'crate', line: 'Berel walked home in the rain, but he is dry.' },
+      clues: [{ k: 'crate', line: 'Berel just came here in the rain. He is dry.' },
               { k: 'boat', line: 'Yossi\'s coat is soaking wet.', why: 'True. But it shows Yossi had none.' },
               { k: 'lantern', line: 'Moishy buys two fish for Shabbos.', why: 'True. But fish do not show whose umbrella.' }],
       teach: 'Dry in the rain? He had the umbrella!' },
@@ -94,16 +94,16 @@
               { k: 'stone', line: 'The ice house is made of stone.', why: 'True. But stone does not change the ice.' },
               { k: 'boat', line: 'Yossi has new black boots.', why: 'True. But boots do not change the ice.' }] },
     { id: 'baker', t: 'The baker\'s cart came back empty, and he is humming.', q: 'How did the baker do today?',
-      thoughts: [{ x: 'He sold all his bread' }, { x: 'He lost his bread', why: 'Would he hum if he lost it? Check the coins.' }, { x: 'He did not bake', why: 'The cart went out full. Check the coins.' }],
+      thoughts: [{ x: 'He sold all his bread' }, { x: 'He lost his bread', why: 'Would he hum if he lost it? Check the coins.' }, { x: 'He did not bake', why: 'Then where did the coins come from?' }],
       clues: [{ k: 'crate', line: 'He counts a big pile of coins.' },
               { k: 'gate', line: 'The cart has two wooden wheels.', why: 'True. But wheels do not show how he did.' },
               { k: 'lantern', line: 'It is a cold, windy morning.', why: 'True. But the weather does not show how he did.' }] }
   ];
-  var BIG2 = { id: 'lamp2', big: true, t: 'Someone is inside the locked glass shop with the great lamp.', q: 'Who is inside?',
+  var BIG2 = { id: 'lamp2', big: true, t: 'The great lamp is in the glass shop. Someone brought it.', q: 'Who brought the lamp here?',
     thoughts: [{ x: 'Berel' }, { x: 'Yossi', why: 'Who wears big boots? Read the clues again.' }, { x: 'Reb Shimon', why: 'Who wears big boots? Read the clues again.' }],
     clues: [{ k: 'stone', line: 'Big wet boot prints go in. Only Berel wears big boots.' },
-            { k: 'gate', line: 'The glass shop sells cups and jars.', why: 'True. But cups do not show who is inside.' },
-            { k: 'boat', line: 'Yossi likes to fish at night.', why: 'True. But fishing does not show who is inside.' }],
+            { k: 'gate', line: 'The glass shop sells cups and jars.', why: 'True. But cups do not show who brought it.' },
+            { k: 'boat', line: 'Yossi likes to fish at night.', why: 'True. But fishing does not show who brought it.' }],
     found: 'It is Berel! But why does he have the lamp?' };
 
   /* ---------- Stage 3: prove it with a sentence, then what it does not say. who: a library cut-out; s: numbered sentences ---------- */
@@ -115,11 +115,11 @@
       inf: { q: 'What can we tell, but he does not say?', o: ['Berel wanted to help', 'Berel wanted the lamp for himself', 'Reb Shimon broke the lamp'],
         why: ['', 'He told about a glass maker. That is helping.', 'The crack was there. Nobody says he broke it.'] } },
     { id: 'moishy', who: 'rope', name: 'Moishy, who was coiling rope',
-      s: ['I saw Berel at seven.', 'He carried something big in a blanket.', 'It glowed a little when it bumped.', 'He walked toward the glass shop.'],
+      s: ['I saw Berel at seven.', 'He carried something big in a blanket.', 'A big brass lamp top stuck out.', 'He walked toward the glass shop.'],
       q: 'Which sentence proves it was the lamp?', right: 2,
-      sWhy: ['True. But seeing Berel does not show the lamp.', 'Big things are not always lamps. What glowed?', '', 'True. But walking does not show it was the lamp.'],
+      sWhy: ['True. But seeing Berel does not show the lamp.', 'Big things are not always lamps. What stuck out?', '', 'True. But walking does not show it was the lamp.'],
       inf: { q: 'Why did he wrap it in a blanket?', o: ['To keep the glass safe', 'To keep it warm', 'To hide a cake'],
-        why: ['', 'Lamps do not get cold. Glass can break.', 'There is no cake. It glowed!'] } },
+        why: ['', 'Lamps do not get cold. Glass can break.', 'There is no cake. It was the lamp!'] } },
     { id: 'door', who: 'note', name: 'A note on the glass shop door',
       s: ['Closed tonight for a big job.', 'Back at sunrise.', 'Please knock softly.', 'Mendel the glass maker'],
       q: 'Which sentence shows Mendel is working tonight?', right: 0,
@@ -137,7 +137,7 @@
       q: 'Which sentence proves Berel was helping?', right: 1,
       sWhy: ['That shows the crack, not Berel.', '', 'That shows the glass. Who took the lamp there?', 'That shows the lamp. Find Berel\'s line.'],
       inf: { q: 'What can we tell, but the log does not say?', o: ['Berel did not steal the lamp', 'Berel cut the glass himself', 'The lamp is lost'],
-        why: ['', 'Mendel is the glass maker. Who cut it?', 'It is almost ready. Not lost!'] } }
+        why: ['', 'The log does not say Berel cut it.', 'It is almost ready. Not lost!'] } }
   ];
   var BIG3 = { id: 'berel', big: true, who: 'docker', name: 'Berel, the dock man',
     s: ['I am sorry I did not tell anyone.', 'I wanted to surprise Reb Shimon.', 'Mendel put in brand new glass.', 'We carried it back up together.'],
