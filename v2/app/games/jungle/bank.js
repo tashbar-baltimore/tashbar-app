@@ -22,7 +22,7 @@
       plan: ['rescue', 'rescue', 'rescue', 'flare', 'rescue', 'walk', 'rescue', 'flare', 'walk', 'rescue'], check: ['rescue', 'flare', 'walk', 'rescue'] },
     { id: 'L2', n: 1, name: 'Supply Run', lesson: 'g5-math/cgrid6', skill: 'MATH.GEO.L06.01', min: 0, max: 10, mood: 'gold',
       teach: 'Use the rule to find up. Then drop.', can: 'I can find the next point from a rule.',
-      plan: ['rule', 'rule', 'rule', 'rescue', 'rule', 'rule', 'far', 'rule', 'far', 'rule'], check: ['rule', 'far', 'rule', 'rescue'] },
+      plan: ['rule', 'rule', 'find', 'rescue', 'rule', 'find', 'far', 'rule', 'far', 'find'], check: ['rule', 'far', 'find', 'rescue'] },
     { id: 'L3', n: 2, name: 'Storm Night', lesson: 'g6-math/quad7', skill: 'MATH.NUM.L07.05', min: -5, max: 5, mood: 'storm',
       teach: 'Minus across is left. Minus up is down.', can: 'I can find points in all four parts of the grid.',
       plan: ['rescue4', 'rescue4', 'flare4', 'rescue4', 'mirror', 'rescue4', 'mirror', 'flare4', 'rescue4', 'mirror'], check: ['rescue4', 'mirror', 'flare4', 'rescue4'] }
@@ -34,8 +34,8 @@
     var a, b, it;
     if (kind === 'rescue' || kind === 'flare') {
       do { a = ri(R, 1, 9); b = ri(R, 1, 9); } while (a === b);
-      it = { kind: kind, x: a, y: b, ask: kind === 'rescue' ? 'Lift the family at ' + P(a, b) + '.' : 'A flare! Radio its point.',
-        say: kind === 'rescue' ? 'Lift the family at ' + a + ' ' + b + '.' : 'A flare went up. Which point is it?' };
+      it = { kind: kind, x: a, y: b, ask: kind === 'rescue' ? 'Lift the family at ' + P(a, b) + '.' : 'A flare! Fly over it. Then radio its point.',
+        say: kind === 'rescue' ? 'Lift the family at ' + a + ' ' + b + '.' : 'A flare went up. Fly over it, then radio its point.' };
       if (kind === 'flare') { var off = R() < 0.5 ? [a + (a < 9 ? 1 : -1), b] : [a, b + (b < 9 ? 1 : -1)];
         it.keys = shuffle(R, [key(a, b), key(b, a), key(off[0], off[1])]); }
       return it;
@@ -47,24 +47,24 @@
         ask: 'The family left ' + P(sx, sy) + '. They walked ' + dx + ' across, then ' + dy + ' up. Lift them there.',
         say: 'They walked ' + dx + ' across, then ' + dy + ' up.' };
     }
-    if (kind === 'rule' || kind === 'far') {
+    if (kind === 'rule' || kind === 'far' || kind === 'find') {
       var r, x0, xs, x, tries = 0;
       do { tries++;
         r = R() < 0.5 ? { t: 'add', a: ri(R, 1, 5) } : { t: 'times', a: ri(R, 2, 3) };
         var top = r.t === 'add' ? 10 - r.a : Math.floor(10 / r.a);
-        x0 = ri(R, 0, Math.max(0, top - (kind === 'far' ? 4 : 2)));
-        xs = [x0, x0 + 1];
-        x = kind === 'far' ? x0 + ri(R, 3, Math.min(4, top - x0)) : x0 + 2;
+        x0 = ri(R, 0, Math.max(0, top - (kind === 'far' ? 4 : kind === 'find' ? 3 : 2)));
+        xs = kind === 'find' ? [x0, x0 + 1, x0 + 2] : [x0, x0 + 1];
+        x = kind === 'far' ? x0 + ri(R, 3, Math.min(4, top - x0)) : kind === 'find' ? x0 + 3 : x0 + 2;
         a = x; b = f(r, x);
-      } while ((a === b || b > 10 || x > top || x - x0 < 2 || (r.t === 'times' && f({ t: 'add', a: r.a }, x) === b)) && tries < 200);
+      } while ((a === b || b > 10 || x > top || x - x0 < 2 || x0 + xs.length > top + 1 || (r.t === 'times' && f({ t: 'add', a: r.a }, x) === b) || (kind === 'find' && r.t === 'times' && x0 === 0)) && tries < 200);
       return { kind: kind, x: a, y: b, rule: r, shown: xs.map(function (q) { return [q, f(r, q)]; }),
-        ask: 'Camps follow the rule: ' + nm(r) + '. Drop at across ' + a + '.',
-        say: 'The rule is ' + nm(r) + '. Drop the crate at across ' + a + '.' };
+        ask: kind === 'find' ? 'Find the camps\u2019 rule. Then drop at across ' + a + '.' : 'Camps follow the rule: ' + nm(r) + '. Drop at across ' + a + '.',
+        say: kind === 'find' ? 'Look at the camps. Find their rule. Drop at across ' + a + '.' : 'The rule is ' + nm(r) + '. Drop the crate at across ' + a + '.', hidden: kind === 'find' };
     }
     if (kind === 'rescue4' || kind === 'flare4') {
       do { a = ri(R, -5, 5); b = ri(R, -5, 5); } while (!a || !b || (a > 0 && b > 0) || Math.abs(a) === Math.abs(b));
-      it = { kind: kind, x: a, y: b, ask: kind === 'rescue4' ? 'Hikers need help at ' + P(a, b) + '.' : 'A flare in the storm! Radio its point.',
-        say: kind === 'rescue4' ? 'Hikers at ' + spoken(a) + ', ' + spoken(b) + '.' : 'A flare went up. Which point is it?' };
+      it = { kind: kind, x: a, y: b, ask: kind === 'rescue4' ? 'Hikers need help at ' + P(a, b) + '.' : 'A flare in the storm! Fly over it. Then radio its point.',
+        say: kind === 'rescue4' ? 'Hikers at ' + spoken(a) + ', ' + spoken(b) + '.' : 'A flare went up. Fly over it, then radio its point.' };
       if (kind === 'flare4') it.keys = shuffle(R, [key(a, b), key(-a, b), key(a, -b)]);
       return it;
     }
@@ -89,7 +89,7 @@
     if (x === b && y === a) { v.slip = 'swap'; v.why = 'That is ' + P(x, y) + '. Across ' + neg(a) + ' first, then up ' + neg(b) + '.'; return v; }
     if (it.rule && it.rule.t === 'times' && x === a && y === a + it.rule.a) { v.slip = 'addtimes'; v.why = 'Times ' + it.rule.a + ', not add. ' + it.rule.a + ' \u00d7 ' + a + ' = ' + b + '.'; return v; }
     if (it.kind === 'mirror') {
-      var wx = it.over === 'river' ? -a : a, wy = it.over === 'river' ? -b : b;
+      var wx = -a, wy = -b;   /* flipped over the other line: both signs change from the target (reviewer REV 12-24 MUST 1) */
       if (x === wx && y === wy) { v.slip = 'axis'; v.why = it.over === 'river' ? 'Across the river: keep across, flip up.' : 'Across the ridge: flip across, keep up.'; return v; }
       if (x === it.from[0] && y === it.from[1]) { v.slip = 'start'; v.why = 'That is the start. Flip it across the ' + it.over + '.'; return v; }
     }
@@ -98,8 +98,9 @@
       v.why = x !== a ? (a < 0 ? neg(a) + ' across is left of 0.' : neg(a) + ' across is right of 0.') : (b < 0 ? neg(b) + ' up means down, below 0.' : neg(b) + ' up is above 0.');
       return v; }
     if (it.kind === 'walk' && x === it.dx && y === it.dy) { v.slip = 'nostart'; v.why = 'Start at ' + P(it.from[0], it.from[1]) + ', then walk.'; return v; }
-    if (x !== a && y === b) { v.slip = 'across'; v.why = 'Across is ' + neg(a) + '. You went across ' + neg(x) + '.'; return v; }
-    if (x === a && y !== b) { v.slip = 'up'; v.why = 'Up is ' + neg(b) + '. You went up ' + neg(y) + '.'; return v; }
+    var you = it.keys ? 'That point is' : 'You went';
+    if (x !== a && y === b) { v.slip = 'across'; v.why = 'Across is ' + neg(a) + '. ' + you + ' across ' + neg(x) + '.'; return v; }
+    if (x === a && y !== b) { v.slip = 'up'; v.why = 'Up is ' + neg(b) + '. ' + you + ' up ' + neg(y) + '.'; return v; }
     v.why = 'Across ' + neg(a) + ' first, then up ' + neg(b) + '.'; return v;
   }
 
@@ -119,6 +120,7 @@
   function steps(it) {
     var a = it.x, b = it.y;
     if (it.kind === 'walk') return ['Start at ' + P(it.from[0], it.from[1]) + '.', it.dx + ' across makes ' + a + '. ' + it.dy + ' up makes ' + b + '.', 'So fly to ' + P(a, b) + '.'];
+    if (it.rule && it.hidden) return ['The camps: ' + it.shown.map(function (p) { return P(p[0], p[1]); }).join(', ') + '.', 'The rule is ' + nm(it.rule) + '.', it.rule.t === 'add' ? a + ' + ' + it.rule.a + ' = ' + b + '. Drop at ' + P(a, b) + '.' : it.rule.a + ' \u00d7 ' + a + ' = ' + b + '. Drop at ' + P(a, b) + '.'];
     if (it.rule) return ['Across is ' + a + '.', it.rule.t === 'add' ? a + ' + ' + it.rule.a + ' = ' + b + '. So up is ' + b + '.' : it.rule.a + ' \u00d7 ' + a + ' = ' + b + '. So up is ' + b + '.', 'Drop at ' + P(a, b) + '.'];
     if (it.kind === 'mirror') return ['Start at ' + P(it.from[0], it.from[1]) + '.', it.over === 'river' ? 'Across the river: across stays, up flips.' : 'Across the ridge: up stays, across flips.', 'So fly to ' + P(a, b) + '.'];
     return ['Across ' + neg(a) + (a < 0 ? ': left of 0.' : '.'), 'Then up ' + neg(b) + (b < 0 ? ': down, below 0.' : '.'), 'That is ' + P(a, b) + '.'];
