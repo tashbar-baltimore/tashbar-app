@@ -21,19 +21,21 @@ const arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.arg
 const git = (...a) => cp.execFileSync('git', a, { cwd: ROOT, maxBuffer: 1 << 30 }).toString();
 const SRC = git('rev-parse', arg('--src') || 'origin/claude/v2-all').trim(), ROWS = arg('--rows');
 if (!ROWS || !fs.existsSync(ROWS)) { console.error('--rows <file>: run LEDGER_JSON=<file> node docs/v2-all/program/ledger.js on the board at ' + SRC.slice(0, 9)); process.exit(2); }
+/* what the sync brings from the board: the 2.0 app, the shared art, and the board's checker programs and the two documents its tests read (game-mistakes, mistakes, tworight, outage, the rebuild rules) */
+const SYNC = ['v2', 'art', 'docs/v2-all/program', 'docs/v2-all/OUTAGE.md', 'docs/v2-all/GAMES-2-REBUILD.md'];
 const KEEP = new Set(['v2/app/lessons/LESSONS.json', 'art/CATALOG.md', 'art/README.md']);
 /* main's own documents (the 2.0 workshop rules and prompts) are kept as main has them: the candidate carries the app, not the board's notes */
 const keep = f => KEEP.has(f) || (/\.md$/i.test(f) && !/^v2\/app\//.test(f) && fs.existsSync(path.join(ROOT, f)));
 
 /* 1. the add-only sync */
-const list = git('ls-tree', '-r', '--full-tree', SRC, '--', 'v2', 'art').split('\n').filter(Boolean).map(l => { const m = /^\d+ blob ([0-9a-f]+)\t(.+)$/.exec(l); return m && { sha: m[1], f: m[2] }; }).filter(Boolean);
+const list = git('ls-tree', '-r', '--full-tree', SRC, '--', ...SYNC).split('\n').filter(Boolean).map(l => { const m = /^\d+ blob ([0-9a-f]+)\t(.+)$/.exec(l); return m && { sha: m[1], f: m[2] }; }).filter(Boolean);
 /* A file this branch changed itself (Give Work, the honest finish, Cedar Peak: its committed copy differs from main's) is MERGED, never
    overwritten: base = main's copy, ours = this branch's committed copy, theirs = the board's. A conflict stops the build (nothing is guessed). */
 /* base: the board commit this candidate was last synced from (CANDIDATE.json src, as committed here), so a later sync brings only the board's new
    changes and keeps every change made here since; the first sync uses main */
 const lastSrc = (() => { try { return JSON.parse(git('show', 'HEAD:v2/app/lessons/CANDIDATE.json')).src || ''; } catch (e) { return ''; } })();
 const BASE = git('rev-parse', arg('--base') || lastSrc || 'origin/main').trim();
-const tree = ref => { const m = new Map(); git('ls-tree', '-r', '--full-tree', ref, '--', 'v2', 'art').split('\n').forEach(l => { const x = /^\d+ blob ([0-9a-f]+)\t(.+)$/.exec(l); if (x) m.set(x[2], x[1]); }); return m; };
+const tree = ref => { const m = new Map(); git('ls-tree', '-r', '--full-tree', ref, '--', ...SYNC).split('\n').forEach(l => { const x = /^\d+ blob ([0-9a-f]+)\t(.+)$/.exec(l); if (x) m.set(x[2], x[1]); }); return m; };
 const TREES = { HEAD: tree('HEAD'), [BASE]: tree(BASE) }, blob = (ref, f) => TREES[ref].get(f) || '';
 const cat = sha => cp.execFileSync('git', ['cat-file', 'blob', sha], { cwd: ROOT, maxBuffer: 1 << 30 });
 /* where both sides changed the same lines, the candidate's side is kept ONLY for these files, each with its reason; any other conflict stops the build */

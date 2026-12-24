@@ -1,0 +1,200 @@
+{
+ "note": "Defects found by an independent replay (a person or a reviewer that did not build it). A person look of the lesson made BEFORE the finding's date does not count (look.js problems), so the lesson is not DONE on that version. Automated checks (rules, play) are not changed. Remove the row only when the fix is in AND a new independent look (dated after the finding) is recorded.",
+ "lessons": {
+  "reading/r7-2": {
+   "date": "2026-12-23T23:10Z",
+   "by": "LOOK-RDX5 independent look (session_01RanvkmNQFv2F4bBDimMPvS; built and fixed none of it; every 1366x768 screen, robot 1366 + 390 FAILS 0 at 1ad63c032): NOT PASSED, feel 2 (after FIX-R72)",
+   "defects": [
+    "at 1366x768 the sorts stack 4-6 cards in one column, so the bins and Check fall below the fold: Try it pages 1003-1213 px, the check's Ari sort 1597 px (the same gr-unit sort layout as r7-3, row FIX-R73)",
+    "the pinned notes on the picture are long paragraphs cut off at the bottom of the note"
+   ],
+   "fixed_before": "FIX-R72 14:07 fixed Dot's 4 points (those hold)",
+   "owner": "a fresh look by another session (not session_01RanvkmNQFv2F4bBDimMPvS)",
+   "fixed": "CORE58-FIX-R73 (session_01RanvkmNQFv2F4bBDimMPvS) at 6c0b8ad24: the page links the existing rd-compact.css; robot 1366 + 390 FAILS 0; measured on full-page shots: every Check button ends by 756 px at 1366 (fold). The cut-off pinned notes were not changed. Waits on a fresh look by a session that is not session_01RanvkmNQFv2F4bBDimMPvS."
+  },
+  "reading/r7-3": {
+   "date": "2026-12-23T22:35Z",
+   "by": "LOOK-R73 independent look (session_01RanvkmNQFv2F4bBDimMPvS; built and fixed nothing in r7-3; every screen at 1366x768 and 390x844, robot play FAILS 0 at 385185e2a): NOT PASSED, feel 2",
+   "defects": [
+    "at 1366x768 the sort bins and Check are below the fold on the play-script sorts (Together 'Said aloud, or what he does?', Try it 2 and 3, check): full page 1093-1388 px tall; he must scroll to answer",
+    "one picture on every screen, and its pinned note is another lesson's ('A small boy fell in the push.'); nothing in the scene grows as he answers",
+    "play lines with no end mark: 'Good morning, Zeidy', 'Waiting for you all day! Come sit by me', 'May I have a turn' (r7-3.js line 42 P2, and the sort at line 79)"
+   ],
+   "owner": "the stage owner for the sort layout (pv.js it.kind 'sort'), then a fresh look by another session (not session_01RanvkmNQFv2F4bBDimMPvS)",
+   "fixed": "CORE58-FIX-R73 (session_01RanvkmNQFv2F4bBDimMPvS) at 6c0b8ad24, in part: end marks on the play lines (P2, P3); the warm-up note leaves when the teaching starts (scene.clear); rd-compact.css linked (short sorts now fit). STILL OPEN: the 4 sorts on the whole 7-line play (Together 'Said aloud, or what he does?' and Try it 3-4, check 5) put Check at 776-860 px at 1366: the play must stay on screen (fresh review F2), so the room has to come from the sort itself (cards beside the piles, or the piles on the picture with the pinned notes hidden while it asks): a pv.js sort-layout change for its owner | CORE29-FIX-R73 at 402f4274c (session_01RanvkmNQFv2F4bBDimMPvS): the scene now grows with r7-3's own play: a play page on the picture adds one line of 'The New Shelf' (the NAME and what he does, in brackets) with each right answer outside the check, last three shown, hidden in the check; robot 1366 + 390 FAILS 0, S1 0, audit OK. STILL OPEN for the stage owner (pv.js sort layout): the 4 whole-play sorts put Check at 776-860 px at 1366."
+  },
+  "reading/r5-1": {
+   "date": "2026-12-23T23:10Z",
+   "by": "LOOK-RDX5 independent look (session_01RanvkmNQFv2F4bBDimMPvS; built and fixed none of it; every 1366x768 screen, robot 1366 + 390 FAILS 0 at 1ad63c032): NOT PASSED, feel 3",
+   "defects": [
+    "at 1366x768 the check's 'A new mashal. Match each part.' puts its bins and Check at 875-1125 px; the Try sorts put Check on the fold line (gr-unit sort layout, row FIX-R73)",
+    "the pinned notes on the mashal picture are cut off ('So the blind guard...')"
+   ],
+   "owner": "a fresh look by another session (not session_01RanvkmNQFv2F4bBDimMPvS)",
+   "fixed": "CORE58-FIX-R73 (session_01RanvkmNQFv2F4bBDimMPvS) at 6c0b8ad24: the page links the existing rd-compact.css; robot 1366 + 390 FAILS 0; measured on full-page shots: every Check button ends by 756 px at 1366 (fold). The cut-off pinned notes were not changed. Waits on a fresh look by a session that is not session_01RanvkmNQFv2F4bBDimMPvS."
+  },
+  "reading/t0026": {
+   "date": "2026-12-23T23:10Z",
+   "by": "LOOK-RDX5 independent look (session_01RanvkmNQFv2F4bBDimMPvS; built and fixed none of it; every 1366x768 screen, robot 1366 + 390 FAILS 0 at 1ad63c032): NOT PASSED, feel 2",
+   "defects": [
+    "most screens are a long passage plus 3-4 long choices: 33-38 of 42-46 screens at 1366 run past 768 px, so he scrolls to see the choices",
+    "no scene he acts on and nothing grows: the picture changes to a different stock photo or the generic golden-book picture on most screens (a worksheet with a picture beside it, COORD's 08:02 point 1)",
+    "t0026: three practice hints give the answer ('Find where he is.' for the answer 'Where he is'; hint-answer.js)"
+   ],
+   "note": "my own looks of 06:13 (LOOK-RD25, 23bf36575) scored this 4: too high, by the same misses COORD found in r4-1 r4-4 r4-5",
+   "owner": "RD-CORE (Review Room engine port, MONDAY 'Reading, the engine port') or a free builder under the 2-hour rule: compact the reading column (like rd-compact.css), one story scene that fills with his proof, then a fresh look",
+   "relook": "2026-12-24 05:45 UTC CORE29-LOOK-AFTER look of the RR-FIT candidate ed7a58b0a by session_01DTZeS6fHAK3NWaT6FKnWgp (built, found, fixed none): NOT PASSED, feel 3 (words 4, teach 4, thinks 4, teaching gate pass). FIXED on the candidate: question, choices, hint and Next inside 768 at 1366 on every question screen; t0026 hints no longer give the answer (hint-answer 0); proof notes pinned on the picture with a count. STILL OPEN: (1) the picture still changes on most screens, so there is no one scene he works in; (2) the generic golden-book picture fills about 5 of 22 sampled screens per lesson; (3) at 390 the choices come only after the whole passage. Robot 6 plays FAILS 0, mistakes 0."
+  },
+  "reading/t0030": {
+   "date": "2026-12-23T23:10Z",
+   "by": "LOOK-RDX5 independent look (session_01RanvkmNQFv2F4bBDimMPvS; built and fixed none of it; every 1366x768 screen, robot 1366 + 390 FAILS 0 at 1ad63c032): NOT PASSED, feel 2",
+   "defects": [
+    "most screens are a long passage plus 3-4 long choices: 33-38 of 42-46 screens at 1366 run past 768 px, so he scrolls to see the choices",
+    "no scene he acts on and nothing grows: the picture changes to a different stock photo or the generic golden-book picture on most screens (a worksheet with a picture beside it, COORD's 08:02 point 1)",
+    "the Review Room engine port keeps the old shape: long reading blocks, tap the line"
+   ],
+   "note": "my own looks of 06:13 (LOOK-RD25, 23bf36575) scored this 4: too high, by the same misses COORD found in r4-1 r4-4 r4-5",
+   "owner": "RD-CORE (Review Room engine port, MONDAY 'Reading, the engine port') or a free builder under the 2-hour rule: compact the reading column (like rd-compact.css), one story scene that fills with his proof, then a fresh look",
+   "relook": "2026-12-24 05:45 UTC CORE29-LOOK-AFTER look of the RR-FIT candidate ed7a58b0a by session_01DTZeS6fHAK3NWaT6FKnWgp (built, found, fixed none): NOT PASSED, feel 3 (words 4, teach 4, thinks 4, teaching gate pass). FIXED on the candidate: question, choices, hint and Next inside 768 at 1366 on every question screen; t0026 hints no longer give the answer (hint-answer 0); proof notes pinned on the picture with a count. STILL OPEN: (1) the picture still changes on most screens, so there is no one scene he works in; (2) the generic golden-book picture fills about 5 of 22 sampled screens per lesson; (3) at 390 the choices come only after the whole passage. Robot 6 plays FAILS 0, mistakes 0."
+  },
+  "reading/t0047": {
+   "date": "2026-12-23T23:10Z",
+   "by": "LOOK-RDX5 independent look (session_01RanvkmNQFv2F4bBDimMPvS; built and fixed none of it; every 1366x768 screen, robot 1366 + 390 FAILS 0 at 1ad63c032): NOT PASSED, feel 2",
+   "defects": [
+    "most screens are a long passage plus 3-4 long choices: 33-38 of 42-46 screens at 1366 run past 768 px, so he scrolls to see the choices",
+    "no scene he acts on and nothing grows: the picture changes to a different stock photo or the generic golden-book picture on most screens (a worksheet with a picture beside it, COORD's 08:02 point 1)",
+    "the Review Room engine port keeps the old shape: long reading blocks, tap the line"
+   ],
+   "note": "my own looks of 06:13 (LOOK-RD25, 23bf36575) scored this 4: too high, by the same misses COORD found in r4-1 r4-4 r4-5",
+   "owner": "RD-CORE (Review Room engine port, MONDAY 'Reading, the engine port') or a free builder under the 2-hour rule: compact the reading column (like rd-compact.css), one story scene that fills with his proof, then a fresh look",
+   "relook": "2026-12-24 05:45 UTC CORE29-LOOK-AFTER look of the RR-FIT candidate ed7a58b0a by session_01DTZeS6fHAK3NWaT6FKnWgp (built, found, fixed none): NOT PASSED, feel 3 (words 4, teach 4, thinks 4, teaching gate pass). FIXED on the candidate: question, choices, hint and Next inside 768 at 1366 on every question screen; t0026 hints no longer give the answer (hint-answer 0); proof notes pinned on the picture with a count. STILL OPEN: (1) the picture still changes on most screens, so there is no one scene he works in; (2) the generic golden-book picture fills about 5 of 22 sampled screens per lesson; (3) at 390 the choices come only after the whole passage. Robot 6 plays FAILS 0, mistakes 0."
+  },
+  "g5-words/ws4": {
+   "date": "2026-12-23T23:15Z",
+   "by": "LOOK-WS4B independent look (session_01RanvkmNQFv2F4bBDimMPvS; fixed nothing in ws4; every screen 1366 + key 390 screens, robot FAILS 0 at 1ad63c032): NOT RECORDED, feel 3",
+   "defects": [
+    "the answer-spot fix holds (his letters readable on the sign at 390), but the scene barely grows: only the upper-right sign ever shows his word and it clears on the next card; the other three signs stay blank all lesson, so the growth is only the beads in the top bar"
+   ],
+   "note": "ws-unit engine scene; session_01DTZeS6 scored the other 5 pinned cards feel 4 at 22:00 on the same engine: COORD to decide which reading of the bar holds; I did not change their records",
+   "owner": "Word Study engine owner (g2-words/ws-unit.js) or a free builder: let each spelled word stay on a sign (fill the four signs), then a fresh look",
+   "fixed": "2026-12-24 ~02:15 UTC by CORE29-FIX-WS4 (session_01RanvkmNQFv2F4bBDimMPvS, the finder: may fix, may not look) at 2ecb7d657: ws4.js only (no engine change), scene.draw keeps each word he spells right outside the check on its sound's trail sign (/ar/, /air/, /or/), last three per sign, so all three blank signs fill as he goes; robot 1366 + 390 FAILS 0, S1 0, audit OK; waits on a fresh look (CORE29-LOOK-AFTER)"
+  },
+  "g8-math/est9": {
+   "date": "2026-12-23T23:45Z",
+   "by": "CORE58-LOOK-M independent look (session_01RanvkmNQFv2F4bBDimMPvS; built and fixed none of it; every 1366 screen, robot 1366 + 390 FAILS 0 at 889f5865c): NOT RECORDED, feel 3",
+   "defects": [
+    "the scene is still a bare grey floor: the act is good (he lays the biggest square floor from his tiles, then the next square up, and puts the root on a tenth line) but the picture he acts on is a plain grey square, not real art (COORD's 'bare floor', still open)"
+   ],
+   "owner": "art order for the hall floor (CORE58-LOOK-M row), then a fresh look"
+  },
+  "g8-math/sys9": {
+   "date": "2026-12-23T23:45Z",
+   "by": "CORE58-LOOK-M independent look (session_01RanvkmNQFv2F4bBDimMPvS; built and fixed none of it; every 1366 screen, robot 1366 + 390 FAILS 0 at 889f5865c): NOT RECORDED, feel 3",
+   "defects": [
+    "a stock bike photo with a grid laid over it on most screens (rev-m8-1 'plot grids over photos'); his act is right (put the bike where the lines cross; set equal, swap in, add the lines) but the picture does not belong to the act; art M8-SYS9 still on order"
+   ],
+   "owner": "art M8-SYS9, then a fresh look"
+  },
+  "g6-words/ws9": {
+   "date": "2026-12-24T02:10Z",
+   "by": "CORE58-LOOK-W fresh look (session_01DTZeS6fHAK3NWaT6FKnWgp, built and fixed none), emulated Chromium at 1366 and 390",
+   "defects": [
+    "at 390 the answer boxes on the picture (scene.at x 66, y 84, w 16) are too narrow: 'supervisor' shows as about 10px boxes and he cannot read his own spelling (1366 is fine). Same fault as g5-words/ws4 (fixed by widening its spot). Shared fix proposed in MONDAY row FIX-ONSC-PHONE; a lesson-level fix is to widen scene.at to about 48-60% where the picture allows"
+   ],
+   "owner": "open: MONDAY row FIX-ONSC-PHONE (shared) or any builder per lesson; then a fresh look by a session that did not fix it"
+  },
+  "g6-words/ws15": {
+   "date": "2026-12-24T02:10Z",
+   "by": "CORE58-LOOK-W fresh look (session_01DTZeS6fHAK3NWaT6FKnWgp, built and fixed none), emulated Chromium at 1366 and 390",
+   "defects": [
+    "at 390 the answer boxes on the picture (scene.at x 48, y 85, w 36) are too narrow: 'noticeable' shows as about 10px boxes and he cannot read his own spelling (1366 is fine). Same fault as g5-words/ws4 (fixed by widening its spot). Shared fix proposed in MONDAY row FIX-ONSC-PHONE; a lesson-level fix is to widen scene.at to about 48-60% where the picture allows"
+   ],
+   "owner": "open: MONDAY row FIX-ONSC-PHONE (shared) or any builder per lesson; then a fresh look by a session that did not fix it"
+  },
+  "grammar/g2-30": {
+   "date": "2026-12-24T01:50Z",
+   "by": "CORE29-LOOK-G independent look (COORD session_01JPKZXHCAZ6Jw2Y2MzeX8iG; no COORD commit on g2-30; every answered screen at 1366 and 390 with misses, robot real taps, Done both sizes, no errors): NOT PASSED, feel 3",
+   "defects": [
+    "the skill is words that tell WHERE, but he never places anything: every act is a word pick, sort or build beside one fixed picture; let him put Hop/the tooth in, on, under, by, behind on the scene and say the sentence",
+    "the practice blanks carry the meaning in brackets ('Eli looks __ the cup. (He looks inside it.)'), so a pick is matching 'inside' to 'in', not using the word",
+    "the pinned notes pile up over the right half of the picture (at 390 they cover about 40% of it)",
+    "at 390 the Build it screen puts Check below the fold"
+   ],
+   "status": "",
+   "fixed": "CORE29-FIX-G230 (session_01RanvkmNQFv2F4bBDimMPvS) at 4a55064b3: (1) a place-it act: 'Put the tooth in the cup / on the chair / under the chair / by the cup / in the bowl.' He taps that place on the story picture (g1-tooth-p5; plain boxes, no words); the tooth (ws-w-tooth, library art) stays there and the sentence shows under the picture; in Together (with a hint), Level 1 (2), Level 2 (1) and the check (2). (2) every practice and check blank lost its bracket meaning: the sentence itself or the picture decides the word ('Eli looks ___ the cup to see the bottom.', 'Look at the picture. Hop hides ___ the chair.'). (3) no pinned note over the picture (the tooth and one caption line are what grow, cleared on each new screen). (4) at 390 the picture is 80% wide and the Build it prompts are short: Check ends about 710 px on the 390x844 screen. Also Undo, Backspace and Enter on every build. Robot 1366 + 390 (with misses) reach Done, FAILS 0; mistakes.js finds nothing in g2-30. Waits on a look by a seat that neither found nor fixed it (not COORD, not session_01RanvkmNQFv2F4bBDimMPvS).",
+   "look2": "LOOK 2026-12-24 by session_015qUdtmpGrUMuMvnC96qe7r (neither found nor fixed g2-30; Claude in an emulated browser, NOT a person, NOT a Chromebook; v2-all 616ac13cc): robot 1366 + 390 with misses reach Done, FAILS 0, no page errors; place-it act probed by hand (1366 real keyboard: Tab 3 then Enter puts the tooth under the chair; 390 real touch taps with hasTouch). PASSES feel 4, words 5 at 1366: the word alone decides the place, the tooth stays and the sentence shows under the picture, Check on screen at 390 (Build it, Check ends inside 844). TWO FIXES for the owner (session_01RanvkmNQFv2F4bBDimMPvS): (1) MUST at 390: the place boxes are 17-28 px (by the cup 17 px, cup/bowl/on the chair 23 px, under the chair 28 px), too small for a 7-year-old finger (aim 44 px; at 1366 they are 40-50 px); make the hit area bigger without moving the places (e.g. a min-width in px with the same center, or a bigger invisible button around the dashed box). (2) a wrong place-it tap in practice says Not yet / Look here and the why line, but the picture shows nothing: put the tooth (or a glow) on the right place so he sees why (TEACH-PRACTICE-DEEPEN: a wrong answer shows why). Nice: the teach screens say The tooth is in the jam over the search picture where no tooth or jam shows; the in/on/under teach could put the tooth on the picture too.",
+   "look2_fixed": "LOOK2 FIXES at b7858399b (session_01RanvkmNQFv2F4bBDimMPvS): (1) every place box is at least 44 px (min-width, centers unchanged; the two chair places moved 2% apart so they do not overlap; phone picture 90% wide): measured 44,44,44,44 px at 390 and 44-50 px at 1366; (2) a wrong place-it tap outside the check rings the right place green and shows the tooth there, with 'Not yet', the why line and Try again (probed at 1366 and 390 with a forced miss; screens viewed). Robot 1366 + 390 with misses reach Done, FAILS 0. Waits on a quick re-look of the 390 place-it screens by a seat that did not fix it.",
+   "look3": "2026-12-24 06:40 UTC fresh look at b7858399b by session_01DTZeS6fHAK3NWaT6FKnWgp (found, fixed and built none of g2-30), every screen at 1366 (46) and 390 (55), emulated Chromium, not a person: NOT PASSED, words 3 (feel 4, teach 4, thinks 4, teaching gate pass). PASSED: place boxes about 44 px at 390 with the same centers; a wrong place-it tap shows the tooth on the right place; explicit order (review, I do with in/on/under/by/behind named, together, Who is right, 3 practice levels, 6-item check, done); check screens show no line under the picture; robot 1366 + 390 with misses Done FAILS 0; mistakes 0; hint-answer 0. ONE DEFECT: in the practice ladder the line under the picture is the LAST item answer, shown while he answers the next one (390 shots 035 \"Abba looks ___ the table\" under \"Hop hides under the chair.\"; 037 \"Hop is ___ the jar\" under \"Abba ... looks under the table.\"; 039, 041; 1366 037, 039). Cause: scene.over in g2-30.js clears LINE only when window.__pv.id changes, and the ladder items share one screen id; the file comment promises \"nothing from before shows an answer\". Fix (owner session_01RanvkmNQFv2F4bBDimMPvS): clear LINE (keep PUTS if you want the teeth to grow) when window.__ai changes, e.g. var AI = null; ... if (it !== AI) { AI = it; LINE = \"\"; } before the grew step. Then a quick re-look of the practice screens by a seat that did not fix it (this one may do it)."
+  },
+  "reading/t0010": {
+   "date": "2026-12-24T02:40Z",
+   "by": "CORE58-LOOK-R1 independent look (session_0185JPkz9NQxTgRGsGV4c2vT; built and fixed none of it; robot to Done at 1366 all right and 390 with misses, 12 plays FAILS 0, every screen looked at, at 3d04bc69a = v2-all ad0dac184; emulated Chromium, not a child or real hardware): NOT PASSED, feel 2",
+   "defects": [
+    "at 1366x768 27 of 49 screens run past 768 px (long passage plus 3-4 long choices), so he scrolls to reach the choices (same as t0026 t0030 t0047, LOOK-RDX5)",
+    "no scene he acts on and nothing grows except the bead bar: the picture changes to a different stock photo or the generic golden-book picture from screen to screen (COORD 08:02 point 1; a worksheet with a picture beside it)",
+    "the Review Room engine (rd-room.js, quiet since 2026-12-22 20:04) keeps the old shape: long reading blocks, tap the line; the teaching itself is sound (Watch me models the skill, Together coaches it, the check uses new stories with no hints)",
+    "Watch me 2 (prove it) uses a story about a rustle in the bushes, not a moral, under the golden-book picture; Try it 6 picture (a street of doors) does not show the story (a ball, a cracked flower pot)",
+    "words: \"Every good story hides a lesson\" is a figure of speech (plain-words rule)"
+   ],
+   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)",
+   "rrfit_look": "REV-RRFIT-A (session_01RanvkmNQFv2F4bBDimMPvS, fresh look of RR-FIT ef7531ab3, screen-size shots, every screen, emulated): fit at 1366 PASSES (0 screens past 768); NOT PASSED as a look: D1 notes from earlier passages pinned on the new passage's picture, D2 golden-book placeholder still on Watch me prove it and several passages, D3 long-passage scroll box has no 'more' cue, D4 picture shrinks to a ~100 px strip on long passages. Details: docs/v2-all/pieces/REV-RRFIT-A.md. Owner: CORE29-FIX-RR8."
+  },
+  "reading/t0027": {
+   "date": "2026-12-24T02:40Z",
+   "by": "CORE58-LOOK-R1 independent look (session_0185JPkz9NQxTgRGsGV4c2vT; built and fixed none of it; robot to Done at 1366 all right and 390 with misses, 12 plays FAILS 0, every screen looked at, at 3d04bc69a = v2-all ad0dac184; emulated Chromium, not a child or real hardware): NOT PASSED, feel 2",
+   "defects": [
+    "at 1366x768 34 of 39 screens run past 768 px (long passage plus 3-4 long choices), so he scrolls to reach the choices (same as t0026 t0030 t0047, LOOK-RDX5)",
+    "no scene he acts on and nothing grows except the bead bar: the picture changes to a different stock photo or the generic golden-book picture from screen to screen (COORD 08:02 point 1; a worksheet with a picture beside it)",
+    "the Review Room engine (rd-room.js, quiet since 2026-12-22 20:04) keeps the old shape: long reading blocks, tap the line; the teaching itself is sound (Watch me models the skill, Together coaches it, the check uses new stories with no hints)",
+    "Grade 6 passages of 120-160 words in one block on Together screens (1587 px at 1366)"
+   ],
+   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)",
+   "rrfit_look": "REV-RRFIT-A (session_01RanvkmNQFv2F4bBDimMPvS, fresh look of RR-FIT ef7531ab3, screen-size shots, every screen, emulated): fit at 1366 PASSES (0 screens past 768); NOT PASSED as a look: D1 notes from earlier passages pinned on the new passage's picture, D2 golden-book placeholder still on Watch me prove it and several passages, D3 long-passage scroll box has no 'more' cue, D4 picture shrinks to a ~100 px strip on long passages. Details: docs/v2-all/pieces/REV-RRFIT-A.md. Owner: CORE29-FIX-RR8."
+  },
+  "reading/t0032": {
+   "date": "2026-12-24T02:40Z",
+   "by": "CORE58-LOOK-R1 independent look (session_0185JPkz9NQxTgRGsGV4c2vT; built and fixed none of it; robot to Done at 1366 all right and 390 with misses, 12 plays FAILS 0, every screen looked at, at 3d04bc69a = v2-all ad0dac184; emulated Chromium, not a child or real hardware): NOT PASSED, feel 2",
+   "defects": [
+    "at 1366x768 39 of 44 screens run past 768 px (long passage plus 3-4 long choices), so he scrolls to reach the choices (same as t0026 t0030 t0047, LOOK-RDX5)",
+    "no scene he acts on and nothing grows except the bead bar: the picture changes to a different stock photo or the generic golden-book picture from screen to screen (COORD 08:02 point 1; a worksheet with a picture beside it)",
+    "the Review Room engine (rd-room.js, quiet since 2026-12-22 20:04) keeps the old shape: long reading blocks, tap the line; the teaching itself is sound (Watch me models the skill, Together coaches it, the check uses new stories with no hints)"
+   ],
+   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)",
+   "rrfit_look": "REV-RRFIT-A (session_01RanvkmNQFv2F4bBDimMPvS, fresh look of RR-FIT ef7531ab3, screen-size shots, every screen, emulated): fit at 1366 PASSES (0 screens past 768); NOT PASSED as a look: D1 notes from earlier passages pinned on the new passage's picture, D2 golden-book placeholder still on Watch me prove it and several passages, D3 long-passage scroll box has no 'more' cue, D4 picture shrinks to a ~100 px strip on long passages. Details: docs/v2-all/pieces/REV-RRFIT-A.md. Owner: CORE29-FIX-RR8."
+  },
+  "reading/t0034": {
+   "date": "2026-12-24T02:40Z",
+   "by": "CORE58-LOOK-R1 independent look (session_0185JPkz9NQxTgRGsGV4c2vT; built and fixed none of it; robot to Done at 1366 all right and 390 with misses, 12 plays FAILS 0, every screen looked at, at 3d04bc69a = v2-all ad0dac184; emulated Chromium, not a child or real hardware): NOT PASSED, feel 2",
+   "defects": [
+    "at 1366x768 37 of 43 screens run past 768 px (long passage plus 3-4 long choices), so he scrolls to reach the choices (same as t0026 t0030 t0047, LOOK-RDX5)",
+    "no scene he acts on and nothing grows except the bead bar: the picture changes to a different stock photo or the generic golden-book picture from screen to screen (COORD 08:02 point 1; a worksheet with a picture beside it)",
+    "the Review Room engine (rd-room.js, quiet since 2026-12-22 20:04) keeps the old shape: long reading blocks, tap the line; the teaching itself is sound (Watch me models the skill, Together coaches it, the check uses new stories with no hints)"
+   ],
+   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)",
+   "rrfit_look": "REV-RRFIT-A (session_01RanvkmNQFv2F4bBDimMPvS, fresh look of RR-FIT ef7531ab3, screen-size shots, every screen, emulated): fit at 1366 PASSES (0 screens past 768); NOT PASSED as a look: D1 notes from earlier passages pinned on the new passage's picture, D2 golden-book placeholder still on Watch me prove it and several passages, D3 long-passage scroll box has no 'more' cue, D4 picture shrinks to a ~100 px strip on long passages. Details: docs/v2-all/pieces/REV-RRFIT-A.md. Owner: CORE29-FIX-RR8."
+  },
+  "reading/t0052": {
+   "date": "2026-12-24T02:40Z",
+   "by": "CORE58-LOOK-R1 independent look (session_0185JPkz9NQxTgRGsGV4c2vT; built and fixed none of it; robot to Done at 1366 all right and 390 with misses, 12 plays FAILS 0, every screen looked at, at 3d04bc69a = v2-all ad0dac184; emulated Chromium, not a child or real hardware): NOT PASSED, feel 2",
+   "defects": [
+    "at 1366x768 34 of 42 screens run past 768 px (long passage plus 3-4 long choices), so he scrolls to reach the choices (same as t0026 t0030 t0047, LOOK-RDX5)",
+    "no scene he acts on and nothing grows except the bead bar: the picture changes to a different stock photo or the generic golden-book picture from screen to screen (COORD 08:02 point 1; a worksheet with a picture beside it)",
+    "the Review Room engine (rd-room.js, quiet since 2026-12-22 20:04) keeps the old shape: long reading blocks, tap the line; the teaching itself is sound (Watch me models the skill, Together coaches it, the check uses new stories with no hints)"
+   ],
+   "owner": "Review Room / reading engine owner (no FIX row yet; COORD to assign)",
+   "rrfit_look": "REV-RRFIT-A (session_01RanvkmNQFv2F4bBDimMPvS, fresh look of RR-FIT ef7531ab3, screen-size shots, every screen, emulated): fit at 1366 PASSES (0 screens past 768); NOT PASSED as a look: D1 notes from earlier passages pinned on the new passage's picture, D2 golden-book placeholder still on Watch me prove it and several passages, D3 long-passage scroll box has no 'more' cue, D4 picture shrinks to a ~100 px strip on long passages. Details: docs/v2-all/pieces/REV-RRFIT-A.md. Owner: CORE29-FIX-RR8."
+  },
+  "reading/r4-7": {
+   "date": "2026-12-24T02:40Z",
+   "by": "CORE58-LOOK-R1 independent look (session_0185JPkz9NQxTgRGsGV4c2vT; built and fixed none of it; robot to Done at 1366 all right and 390 with misses, 12 plays FAILS 0, every screen looked at, at 3d04bc69a = v2-all ad0dac184; emulated Chromium, not a child or real hardware): NOT PASSED, feel 3",
+   "owner": "rd-unit / gr-unit reading owner",
+   "defects": [
+    "the biography card loses its line breaks in the tap-the-answer view: practice \"What is he known for?\" reads \"Rabbi Yisrael Meir KaganCalled: the Chofetz ChaimBorn: 1838, in ZhetelDied: ...\" (r4-7.js CARD uses <br>; the tap view drops them)",
+    "off-skill items: 1 of 6 Try it and 2 of 6 check questions are \"Which one needs a capital?\" (store/Radin/town; Princeton/music/prize), a capitals skill the I can line (born, died and known for) does not name",
+    "no scene he acts on: the same photo on every screen and nothing grows except the bead bar (COORD 08:02 point 1)",
+    "note, not scored: the check story is Albert Einstein (Ulm, Nobel Prize); the creator may want to confirm that choice"
+   ],
+   "note": "fold fine at 1366 except the check card screens (up to 930 px); teaching gate passes: Watch me models born/died/known for, Together coaches, check is a new card with no hints"
+  }
+ }
+}
