@@ -1,0 +1,23 @@
+{
+  "id": "REV-FLAG-RAIL-2: fresh cold recheck of The Runaway Express (v2/app/games/switch-yard/express/) at 67c712b5b (claude/elegant-thompson-163v11, G-SWITCH-6's fix of REV-FLAG-RAIL's 3 MUSTs on 15b9f56d4)",
+  "reviewer": "independent (built none of the Switch Yard or the Express, did not do REV-FLAG-RAIL rev1): session_01T4M7XogVSThs6dthWizYv6, lock claude/claim-rev-flag-rail-2",
+  "date": "2026-12-24",
+  "kind": "game",
+  "how": "Fresh v2 build of 67c712b5b (V2_OUT, 5,461 files). Owner's test node v2/tests/switch-yard-express.js: 2 ok, 0 FAIL. Then my own driver (real keyboard at 1366x768; real taps on the switch buttons at 390x844 touch, ?lv=AV2), REAL time (no __rxSpeed), headless Chromium with software WebGL (no GPU): each whole run to the end card. 1366: 16 junctions, 2 manifests, 3 stages, 3 goats, 7:24, 0 page errors. 390: 16 junctions, 2 manifests, 7:05, 0 page errors. Read cross(), backUp(), pickRow(), arrive(), later()/laterStep() and comeback() myself.",
+  "wrong_answers": 0,
+  "musts_rechecked": {
+    "1_second_wrong_praised": "PASS. 390, AV2 car 2 (3 tracks): How (wrong) -> why card, stop at the buffer, back up onto Where (wrong) -> judged wrong again: second why card, both closed 'not this one', only When 'back up to here'; fix 0, first 0, coupled 0, $0.00, 0 in a row; then When -> counted with help. Code: a back-up crosses through cross() like any branch; j.bad keeps every wrong branch closed.",
+    "2_key4_on_manifest": "PASS. Both manifests at 1366 and at 390: Digit4 then Numpad4 before any pick -> no page error, tries 0 -> 0; then the wrong line counted first try. Code: pickRow/backUp check the range and closed rows before a try counts.",
+    "3_pause_after_right_crossing": "PASS. Pause pressed the frame the payoff was queued (LATER 1): 2 s paused, train position unchanged (863.3 -> 863.3), cars 4 -> 4; after Go on, cars 5 (390). At 1366 the car also coupled after Go on (5 cars at the end, one per right yard junction)."
+  },
+  "scores": { "fun": 3, "movement": 3, "art": 3, "skill_driven": 4, "progression": 3, "teaching": 4, "plain_words": 3, "phone": 3 },
+  "verdict": "PASS: the 3 MUSTs are fixed; no score under 3; no wrong answer. Next (board): the shared private preview.",
+  "should": [
+    "A missed car comes back at the VERY NEXT junction (comeback() takes the first unshown junction of the stage): 390 car 3 of 6 'THIS CAR IS BACK' was the car he missed seconds before, with the answer just shown. Skip at least one junction (or two) so the second chance is real practice.",
+    "Density: 2.7 (1366) and 3.1 (390) decisions a minute holding Go, 7 minutes for 17 decisions; long rolls between junctions.",
+    "End card at 1366: the camera sits inside the station wall (big brick wall right, the cab roof as a green triangle bottom left).",
+    "Signs at the junctions and the 'Bridge-keeper' boards are tiny at 1366 (the switch buttons carry the words, so nothing is lost).",
+    "Stage 3 (bridge and tunnel) ground is a flat grey plain with a white dome; stages 1-2 look much better (painted backdrops)."
+  ],
+  "not_measured": "Frame rate on a real Chromebook (here 13 fps at 1366 and 24 at 390 in software; the run kept going and nothing failed)."
+}
