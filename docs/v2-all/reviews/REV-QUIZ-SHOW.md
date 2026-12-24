@@ -1,6 +1,6 @@
 # REV-QUIZ-SHOW: independent cold play of Quiz Showdown (the Arena's class quiz show)
 
-**Reviewer:** session_01CJTs1dqhHAdFw7VBeF1pj8, lock `claude/claim-rev-quiz-show`, 2026-12-25. Built none of Quiz Showdown.
+**Reviewer:** session_01CJTs1dqhHAdFw7VBeF1pj8, lock `claude/claim-rev-quiz-show`, 2026-12-24 23:30 UTC. Built none of Quiz Showdown.
 **Version:** `claude/v2-all`, last Quiz Showdown change 9ed8fa0f3 (game code unchanged since 2026-12-23 21:41 UTC).
 **How:** `node v2/build.js`, served the build, played as a teacher running a class show with real clicks only (made-up teams, emulated, no sound): Play a game -> Sign of the Beaver Showdown -> NEW GAME -> setup -> START THE SHOW -> every square (13: every third answer WRONG, the rest RIGHT), the hidden bonus square (bet), FINAL TRAIL (bets, judge each team), the winner card. Also opened "Make one from lessons".
 
