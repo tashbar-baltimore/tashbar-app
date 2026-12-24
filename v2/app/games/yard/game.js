@@ -46,9 +46,9 @@ const MISSION = { wall: { a: 'a wall around', stones: 'Wall stones', done: 'The 
 const jobOf = id => MISSION[missionOf(id)].a + ' ' + siteOf(id);
 const GEAR = [   /* things he keeps: a rung mastered upgrades his yard, and they change the game */
   { id: 'awning', rung: 'MATH.PV.L03.02', name: 'A striped awning', what: 'Shade over your dispatch table.' },
-  { id: 'lanterns', rung: 'MATH.PV.L03.03', name: 'Yard lanterns', what: 'Lanterns light the gate and the yard.' },
-  { id: 'fast', rung: 'MATH.PV.L03.01', name: 'A second treadwheel', what: 'Your crane lifts faster.' },
-  { id: 'gold', rung: 'MATH.PV.L03.04', name: 'Golden capstones', what: 'The gate’s top stones shine gold.' }
+  { id: 'lanterns', rung: 'MATH.PV.L03.03', build: 'bridge', name: 'Yard lanterns', what: 'Lanterns light the gate and the yard.' },
+  { id: 'fast', rung: 'MATH.PV.L03.01', build: 'tower', name: 'A second treadwheel', what: 'Your crane lifts faster.' },
+  { id: 'gold', rung: 'MATH.PV.L03.04', build: 'bridge2', name: 'Golden capstones', what: 'The gate’s top stones shine gold.' }
 ];
 
 let P = load();
@@ -63,7 +63,7 @@ async function launchRungs() {
 function load() { try { const p = JSON.parse(localStorage.getItem(KEY) || 'null'); if (p && p.lv) return p; } catch (e) {} return { lv: {}, miss: {}, race: false, loads: 0, seen: false }; }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
 const passed = id => !!(P.lv[id] && P.lv[id].pass);
-function has(g) { const x = GEAR.find(x => x.id === g); return !!(x && (B.masters[x.rung] || []).every(passed)); }
+function has(g) { const x = GEAR.find(x => x.id === g); return !!(x && ((x.build && P.built && P.built[x.build]) || (B.masters[x.rung] || []).every(passed))); }   /* a machine comes with a mastered rung or his first finished build of its kind (Meir 00:44: unlock machinery) */
 function gear() { const u = {}; GEAR.forEach(g => u[g.id] = has(g.id)); return u; }
 /* The Little Yard (chapter c0, Level 1) is on his ladder only once he came for it (a Level 1 lesson's game half) or played it */
 function ladder() { const small = P.small || B.levels.some(l => l.ch === 'c0' && P.lv[l.id]), tiny = P.tiny || B.levels.some(l => l.ch === 'c00' && P.lv[l.id]);   /* The Tiny Yard (c00, Level K) the same way (YARD-K) */
@@ -752,12 +752,13 @@ function finish() {
     P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, stars), rec: Math.max(old.rec || 0, r.best) };
     if (rec && W.party) later(() => W.party(), 900);
     if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
+    if (pass && !r.race) { const b = P.built = P.built || {}, m = missionOf(r.lv); b[m] = (b[m] || 0) + 1; }   /* his finished builds, all year */
     const got = GEAR.filter(g => has(g.id) && before.indexOf(g.id) < 0);
     win = pass; if (pass) SFX.jingle('game-jingle-summit');
     html = '<h2>' + (pass ? 'Site built!' : 'Good work!') + '</h2>' + S.finish(stars) +
       '<p class="yd-res">' + ok + ' of ' + n + ' loads right the first time' + (rec ? '' : r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' + (rec ? '<p class="yd-rec">New record! ' + r.best + ' in a row!</p>' : (old.rec || 0) >= 5 && r.best < old.rec ? '<p class="yd-res2">Your record: ' + old.rec + ' in a row.</p>' : '') +
       '<p class="yd-res2">' + (pass ? esc(jobOf(r.lv).replace(/^./, c => c.toUpperCase())) + ' is built.' : 'Get ' + PASS + ' of ' + n + ' to build ' + esc(jobOf(r.lv)) + '. Try again!') + '</p>' +
-      (pass && !r.race ? (() => { const m = missionOf(r.lv), b = P.built = P.built || {}; b[m] = (b[m] || 0) + 1; const say = (k, one, many) => b[k] ? b[k] + ' ' + (b[k] === 1 ? one : many) : ''; return '<p class="yd-res2 yd-built">Your builds: ' + [say('wall', 'wall', 'walls'), say('tower', 'tower', 'towers'), say('bridge', 'bridge', 'bridges'), say('bridge2', 'big bridge', 'big bridges')].filter(Boolean).join(' · ') + '</p>'; })() : '') +
+      (pass && !r.race ? (() => { const b = P.built || {}; const say = (k, one, many) => b[k] ? b[k] + ' ' + (b[k] === 1 ? one : many) : ''; return '<p class="yd-res2 yd-built">Your builds: ' + [say('wall', 'wall', 'walls'), say('tower', 'tower', 'towers'), say('bridge', 'bridge', 'bridges'), say('bridge2', 'big bridge', 'big bridges')].filter(Boolean).join(' · ') + '</p>'; })() : '') +
       got.map(g => '<div class="yd-newgear"><small>New for your yard</small><b>' + esc(g.name) + '</b><span>' + esc(g.what) + '</span></div>').join('');
     say = (rec ? 'New record! ' + r.best + ' in a row! ' : '') + (pass ? 'Site built! ' + got.map(g => 'New for your yard: ' + g.name + '.').join(' ') : 'Good work! Get ' + PASS + ' right to build it. Try again!');
   }

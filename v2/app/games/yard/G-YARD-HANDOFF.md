@@ -103,3 +103,7 @@ HoS (Dec 23 2:33 PM): "turbo or any speed reward is banked and fired by him, nev
 - Keyboard and number pad on the piece panel (07:25): ← → pick blocks / beams / slabs (blue ring), ↑ or + puts one on, ↓ or − takes one off, Enter sends. Tested: built 16 by keys, sent, scored right.
 - His builds across the year (07:30): each passed level counts its build (`P.built`); the end card shows "Your builds: 3 walls · 1 tower · 2 bridges".
 - The larger structure (07:45, Meir "use trade/regroup for a larger structure"): the Quarry levels (chapter c2, Grades 3-5) build a **big bridge**: three piers, two arches of 5, a road of 4 long stones, water twice as wide; the mule crosses it ("The big bridge is finished! Here comes the mule."). Missions now: wall (K) → tower (tens and ones) → bridge (+, −, trading to 1,000) → big bridge (the Quarry).
+
+## 08:01 UTC: G-YARD taken over (board + lock `claude/claim-g-yard-3`), owner quiet since 12-23 16:07 per COORD 05:49. REV-FLAG-BUILD pointed at `f4a9824a3`.
+- Machines unlock by build (08:10): his first finished tower brings the second treadwheel (crane lifts faster), his first bridge the yard lanterns, his first big bridge the golden capstones (or their rungs, as before); "New for your yard" on the card. Checked on A2.
+- Next: person look link (ask COORD on the row), REV-FLAG-BUILD cold play, Chromebook FPS; then year-long per-level changes inside each build kind.
