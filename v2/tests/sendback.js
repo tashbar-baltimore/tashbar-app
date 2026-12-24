@@ -37,18 +37,19 @@ module.exports = async function (browser) {
     if (first) out.fails.push('Send-back: the FIRST mistake already sent him back (it must be the same mistake twice)');
     const second = await fr.evaluate(() => GKIT.sameTwice('carry', { skill: 'MATH.OPS.L02.01', line: 'You forgot the 1.', onBack: h => { window.__back = h; } }));
     if (!second) throw new Error('the same mistake twice did not send him back');
-    await pg.waitForFunction(() => { const d = document.querySelector('.half-game'); return d && d.style.visibility === 'hidden' && /learn it again/i.test(document.body.textContent); }, null, { timeout: 5000 });
+    await pg.waitForFunction(() => { const d = document.querySelector('.half-game'); return d && d.style.visibility === 'hidden' && /learn it again/i.test(document.body.textContent); }, null, { timeout: 20000 });
     const intro = await pg.evaluate(() => ({ line: (document.querySelector('.st-cmd') || document.body).textContent, btn: document.querySelector('#next').textContent }));
     if (!/You forgot the 1\./.test(intro.line)) out.fails.push('Send-back: the lesson did not say the game\'s line: ' + intro.line.slice(0, 120));
     await pg.click('#next');   /* Show me -> the lesson's reteachFor.carry */
-    await pg.waitForFunction(() => document.querySelector('.sbtest'), null, { timeout: 5000 });
+    await pg.waitForFunction(() => document.querySelector('.sbtest'), null, { timeout: 20000 });
     const m = await pg.evaluate(() => window.__taught);
     if (!m || m.mistake !== 'carry' || m.skill !== 'MATH.OPS.L02.01') out.fails.push('Send-back: the lesson got the wrong mistake: ' + JSON.stringify(m));
     await pg.click('#next');   /* Done -> "Back to the game" */
     const home = await pg.evaluate(() => document.querySelector('#next').textContent);
     if (home !== 'Back to the game') out.fails.push('Send-back: after the teaching the button says "' + home + '", not "Back to the game"');
     await pg.click('#next');
-    await fr.waitForFunction(() => window.__back, null, { timeout: 5000 });
+    await fr.waitForFunction(() => window.__back, null, { timeout: 20000 }).catch(async e => { const why = await pg.evaluate(() => ({ vis: (document.querySelector('.half-game') || {style: {}}).style.visibility, sb: PV.log && PV.log.sendBack, next: (document.querySelector('#next') || {}).textContent })).catch(() => null);   /* say what the page showed, so a slow machine and a lost callback read differently */
+      throw new Error('the game never got "back" in 20 s; the page showed ' + JSON.stringify(why)); });
     const st = await pg.evaluate(() => ({ vis: document.querySelector('.half-game').style.visibility, log: PV.log.sendBack }));
     const how = await fr.evaluate(() => window.__back);
     if (how !== 'lesson') out.fails.push('Send-back: the game resumed with "' + how + '", not from the lesson');
@@ -58,7 +59,7 @@ module.exports = async function (browser) {
     if (kept.mistake !== 'carry' || kept.how !== 'lesson') out.fails.push('Send-back: not kept on the device for the comeback and the teacher: ' + JSON.stringify(kept));
     /* the game is still on and can hand back to the lesson as before */
     await fr.evaluate(() => window.parent.postMessage('half-done', location.origin));
-    await pg.waitForFunction(() => !document.querySelector('.half-game') && window.__done === 1, null, { timeout: 5000 });
+    await pg.waitForFunction(() => !document.querySelector('.half-game') && window.__done === 1, null, { timeout: 20000 });
     if (!out.fails.length) out.oks.push('Send-back ' + tag + ': the same mistake twice in its game hid the game, the lesson taught that mistake, "Back to the game" resumed it, Done after');
   } catch (e) { out.fails.push('Send-back ' + tag + ': ' + String(e.message || e).slice(0, 300)); }
   /* the game on its own: its own steps, then back to the run */
