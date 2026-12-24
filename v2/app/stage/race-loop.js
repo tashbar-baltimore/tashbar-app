@@ -259,9 +259,15 @@ export function race(o) {
     /* the snow (or dust) he throws up when he turns hard or brakes */
     stepT -= dt; if (stepT <= 0 && !P.air && (Math.abs(u) > 0.5 || held.dn) && F.spray) { stepT = 0.08; F.spray(pt(C, P.s, P.off), -Math.sign(u || 1), 5); }
   }
+  const _lp = new THREE.Vector3();
   function draw(dt) {
     if (PO) G.list.forEach((g) => { if (!g.wl || g.done) return; const near = o.portals.labelInRing ? clamp((g.s - P.s - 3) / 5, 0, 1) : clamp((g.s - P.s - 14) / 14, 0, 1);   /* in its ring, the answer stays until the last 3 to 8 m */   /* the panel fades in the last metres (the HUD has the answers), so it never sweeps over the HUD */
-      g.wl.forEach((w, j) => { w.lab.material.opacity = near; w.lab.visible = near > 0.02; if (!calm()) w.glow.material.opacity = (w.glow.userData.fire ? 0.16 : 0.12) + (w.glow.userData.fire ? 0.16 : 0.08) * (0.5 + 0.5 * Math.sin(P.t * (w.glow.userData.fire ? 9 : 4) + j)); }); });
+      const nr = o.portals.nearRing ? clamp((g.s - P.s - o.portals.nearRing[0]) / o.portals.nearRing[1], o.portals.nearRing[2] || 0.25, 1) : 1;   /* o.portals.nearRing [m, over, floor] (proof 11): a ring he is about to fly through thins out, so it never fills the screen */
+      g.wl.forEach((w, j) => { if (o.portals.nearRing) { w.ring.material.transparent = true; w.ring.material.opacity = nr; w.glow.visible = nr > 0.5; }
+        if (o.portals.minPx) { const base = o.portals.labelScale || 0.78, d = Math.max(0.5, camera.position.distanceTo(w.lab.getWorldPosition(_lp))), px = PO.lh * base * box.clientHeight / (2 * d * Math.tan(camera.fov * Math.PI / 360)), mp = typeof o.portals.minPx === 'function' ? o.portals.minPx() : o.portals.minPx;
+          const gap = g.sp.length > 1 ? Math.min(...g.sp.slice(1).map((x, q) => Math.abs(x - g.sp[q]))) : 99, cap = Math.max(base, Math.min(base * (o.portals.maxGrow || 4), 0.92 * gap / PO.lw));
+          w.lab.scale.setScalar(px < mp ? Math.min(base * mp / px, cap) : base); }   /* never wider than the gap to the next lane, so answers never overlap */   /* o.portals.minPx (proof 11): a far answer grows until it is at least this tall on the screen, so he can read it at every distance */
+        w.lab.material.opacity = near; w.lab.visible = near > 0.02; if (!calm()) w.glow.material.opacity = (w.glow.userData.fire ? 0.16 : 0.12) + (w.glow.userData.fire ? 0.16 : 0.08) * (0.5 + 0.5 * Math.sin(P.t * (w.glow.userData.fire ? 9 : 4) + j)); }); });
     const a = C.at(P.s), p = pt(C, P.s, P.off, P.y); me.position.copy(p);
     if (o.racer.roll) me.material.rotation = lerp(me.material.rotation, -P.lean * o.racer.roll, ease(10, dt));   /* a craft with one picture banks by tilting it */
     const tilt = o.racer.poseBySteer ? api.steerU() : P.lean;   /* o.racer.poseBySteer: the bank picture only while he steers (Meir 11:32 PM), never from a bend alone */
