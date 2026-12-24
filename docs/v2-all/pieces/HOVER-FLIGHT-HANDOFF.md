@@ -1,5 +1,11 @@
 # G-HOVER-FLIGHT: the Hover Run: race6 free flight, race7 road + sky, race8 (current)
 
+## PROOF 12 (2026-12-24, lab/race12): REV-G-HOVER fixes
+- Asked: hover-race10-rev1.json MUSTs 1-3 (comebacks not a second first-try error; the check covers the level's own facts; no 0-of-0 race) and fixes 4-9; keep race11's changes; independent reviewer required.
+- Done: race12 = race11 + all of them (header comment lists each). Also found and fixed: Go on after a check kept the ?lv= link, so Level 2 asked Level 1 facts; a question the race ended on counted against a slow thinker's stars.
+- Measured: `v2/tests/hover12-input/results.json` (whole path keys 1366 and touch 390 to Times Master, misses, pause, number pad, slow thinker, failed check, skip practice, ignored steering lesson, idle). Driver `v2/tests/hover12-input/play12.js`. Emulated only.
+- Next: independent re-review of race12 (not me, not REV-G-HOVER's own fixes rule: any seat that did not build Hover); then a person play and a Chromebook.
+
 ## PROOF 11 (2026-12-24, lab/race11): the race10 hosted-play fixes
 - Asked (Dot relay 11 PM ET, COORD 03:55 UTC): (1) a wrong 10 × 0 read "10 rows of 0. That is 1 too many": show empty rows and name what he chose; (2) the near ring filled the screen while far labels were tiny: answers readable at every distance, the rider never covers an answer.
 - Done: race11 = race10 + (1) the wrong line is "You chose X. a rows of b is P." with a small rows picture (empty dashed rows for times 0, crystals for up to 5 rows of 10); (2) `race-loop.js` opt-in `portals.minPx` (a far answer grows to 40 px, 30 on a phone, capped at the gap to the next lane so answers never overlap) and `portals.nearRing` [2, 7, 0.25] (the ring he is about to fly through thins to see-through). Labels stay on top of the rider (labelsOnTop). race10 and every other page unchanged.
