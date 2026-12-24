@@ -63,7 +63,7 @@ export async function makeWorld(o) {
   const skyDay = new THREE.Mesh(skyGeo, skyMat(SKY.day.pano)), skyStorm = new THREE.Mesh(skyGeo, skyMat(SKY.storm.pano));
   skyDay.position.y = skyStorm.position.y = 230; skyStorm.material.opacity = 0; skyDay.renderOrder = -2; skyStorm.renderOrder = -1;
   scene.add(skyDay, skyStorm);
-  scene.background = new THREE.Color(SKY.day.sky); scene.fog = new THREE.Fog(SKY.day.fog, 140, 760);
+  scene.background = new THREE.Color(SKY.day.sky); scene.fog = new THREE.Fog(SKY.day.fog, 120, 560);
 
   /* ---------- light ---------- */
   const hemi = new THREE.HemisphereLight(0xdcecff, 0x4a5a2a, 1.05); scene.add(hemi);
@@ -71,7 +71,7 @@ export async function makeWorld(o) {
   Q.shadowLight(sun, 26);
 
   /* ---------- the land: one mesh, meadow paint on the flat, cliff rock on the steep (picked in the shader by the slope) ---------- */
-  const W = 420, D = 1180, nx = 105, nz = 295, z0 = 60;
+  const W = 420, D = 1180, nx = 84, nz = 236, z0 = 60;
   const lg = new THREE.PlaneGeometry(W, D, nx, nz); lg.rotateX(-Math.PI / 2); lg.translate(0, 0, z0 - D / 2);
   const P = lg.attributes.position, colr = new Float32Array(P.count * 3);
   for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i), h = ground(x, z); P.setY(i, h);
@@ -136,9 +136,13 @@ export async function makeWorld(o) {
     for (const c in by) { const list = by[c], P2 = GFX.propsFromModel(scene, model, list.length, Q); list.forEach((v, i) => P2.place(i, ...v));
       chunks.push({ c: +c, z1: z0 - c * CHUNK, z2: z0 - (+c + 1) * CHUNK, P: P2, n: list.length }); } }
   const flatRiver = (x, z) => Math.abs(x - riverX(z)) < 9;
-  scatter(M['game-jungle-tree-2'], 760, (x, z, h) => !flatRiver(x, z) && !inGrid(x, z) && !(Math.abs(x) < 80 && z > -150 && z < 45 && h < 1) && !(z < ZONES.fall && Math.abs(x) < 75 && z > -990 && h < 41) && Math.abs(x - riverX(z)) > (z < ZONES.gorge0 && z > ZONES.fall ? 31 : 20) && !(Math.abs(z - ZONES.fall) < 45 && Math.abs(x - riverX(z)) < 48), [1.5, 2.6]);
-  scatter(M['game-palm-2'], 200, (x, z, h) => { const d = Math.abs(x - riverX(z)); return d > 8 && d < 22 && !inGrid(x, z) && Math.abs(z - ZONES.fall) > 45 && !(z < ZONES.gorge0 && z > ZONES.fall && d < 27); }, [2.2, 3.2]);
-  scatter(M['game-fern-2'], 260, (x, z, h) => !inGrid(x, z) && !flatRiver(x, z) && h < 3 && z > -160, [1.4, 2.4]);
+  scatter(M['game-jungle-tree-2'], 560, (x, z, h) => !flatRiver(x, z) && !inGrid(x, z) && !(Math.abs(x) < 80 && z > -150 && z < 45 && h < 1) && !(z < ZONES.fall && Math.abs(x) < 75 && z > -990 && h < 41) && Math.abs(x - riverX(z)) > (z < ZONES.gorge0 && z > ZONES.fall ? 31 : 20) && !(Math.abs(z - ZONES.fall) < 45 && Math.abs(x - riverX(z)) < 48), [1.5, 2.6]);
+  scatter(M['game-palm-2'], 140, (x, z, h) => { const d = Math.abs(x - riverX(z)); return d > 8 && d < 22 && !inGrid(x, z) && Math.abs(z - ZONES.fall) > 45 && !(z < ZONES.gorge0 && z > ZONES.fall && d < 27); }, [2.2, 3.2]);
+  scatter(M['game-fern-2'], 170, (x, z, h) => !inGrid(x, z) && !flatRiver(x, z) && h < 3 && z > -160, [1.4, 2.4]);
+  /* the gorge floor: ferns and short palms along both walls, clear of the ring lane (rings are within 10 m of the river) */
+  const gorgeEdge = (x, z) => { const d = Math.abs(x - riverX(z)); return z < ZONES.gorge0 - 10 && z > ZONES.fall + 50 && d > 15 && d < 25; };
+  scatter(M['game-fern-2'], 150, gorgeEdge, [1.6, 2.8]);
+  scatter(M['game-palm-2'], 50, (x, z) => gorgeEdge(x, z) && Math.abs(x - riverX(z)) > 19, [1.6, 2.2]);
   scatter(M['game-rock-2'], 120, (x, z, h) => { const d = Math.abs(x - riverX(z)); return d > 7 && d < 30; }, [1.5, 4]);
 
   /* ---------- the survey grids: painted lines on the ground, lantern posts with their numbers on the two axes ---------- */
@@ -221,11 +225,11 @@ export async function makeWorld(o) {
   let t = 0;
   api.tick = (dt, focus, wind) => {
     t += dt;
-    for (const k of chunks) { const vis = k.z2 < focus.z + 70 && k.z1 > focus.z - 480; k.P.parts.forEach((p) => { p.mesh.visible = vis; }); }
+    for (const k of chunks) { const vis = k.z2 < focus.z + 70 && k.z1 > focus.z - 420; k.P.parts.forEach((p) => { p.mesh.visible = vis; }); }
     waterT.offset.y -= dt * 0.25; fallT.offset.y += dt * 1.4;
     skyStorm.material.opacity = storm; skyDay.material.opacity = 1;
     scene.fog.color.copy(cDay).lerp(cStorm, storm); scene.background.copy(bDay).lerp(bStorm, storm);
-    scene.fog.near = lerp(140, 70, storm); scene.fog.far = lerp(760, 420, storm);
+    scene.fog.near = lerp(120, 60, storm); scene.fog.far = lerp(560, 380, storm);
     flash = Math.max(0, flash - dt * 2.8);
     hemi.intensity = lerp(1.05, 0.42, storm) + flash * 2.4; sun.intensity = lerp(2.1, 0.35, storm) + flash * 1.6; hemi.color.setHex(storm > 0.5 ? 0xb8c6dc : 0xdcecff);
     sun.position.set(focus.x + 60, focus.y + 120, focus.z + 40); sun.target.position.copy(focus);

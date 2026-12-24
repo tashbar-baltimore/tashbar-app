@@ -417,6 +417,7 @@ function frame(now) {
   const H = R && R.hoist; heli.line.visible = heli.basket.visible = !!H;
   if (H) { const y0 = heli.y - 1.6, y1 = y0 - H.len; heli.line.geometry.attributes.position.setXYZ(0, heli.x, y0, heli.z); heli.line.geometry.attributes.position.setXYZ(1, heli.x, y1, heli.z); heli.line.geometry.attributes.position.needsUpdate = true; heli.basket.position.set(heli.x, y1 - 0.6, heli.z); }
   camDown = lerp(camDown, R && STAGES[R.stage].key !== 'supply' && R.state !== 'climb' ? 1 : 0, 0.04);
+  if (Math.hypot(W.camera.position.x - heli.x, W.camera.position.z - heli.z) > 80) { cam.snap(); camMap.snap(); }   /* after a long pause or a skip the camera jumps to the helicopter */
   const tt = { x: heli.x, y: heli.y, z: heli.z, ground: heli.y - 4, lean: clamp(heli.vx / 12, -1, 1), speed: clamp(Math.abs(heli.vz) / 30, 0, 1), streak: 0 };
   camMap.update(dt || 0, tt); camA.copy(W.camera.position); camQ.copy(W.camera.quaternion);
   if (R) { const gk = STAGES[R.stage].key === 'storm' ? 'storm' : 'find'; if (W.grids[gk] && W.grids[gk].on) W.grids[gk].follow(heli.x, heli.z); }
