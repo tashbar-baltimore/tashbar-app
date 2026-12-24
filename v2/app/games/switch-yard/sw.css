@@ -139,3 +139,4 @@ body.sw-idle .sw-ped{opacity:.45}
 .sw-lv.off{opacity:1;background:#fbe3dc;border-style:dashed;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#c8442f}
 .sw-wait .st-go:disabled{opacity:.5;cursor:default}
 .sw-res.sw-own,.sw-res.sw-help{margin:4px 0}
+@media (max-width:560px){.sw-end .st-stars{font-size:52px;letter-spacing:6px}.sw-end .sw-res{font-size:17px;margin:3px 0}.sw-end .sw-res.sw-own,.sw-end .sw-res.sw-help{font-size:19px}.sw-end .sw-res2{font-size:16px;margin:0 0 4px}.sw-end .st-go{margin-top:6px}.sw-end .sw-plain{min-height:52px;font-size:18px}.sw-end.sw-panel{padding:14px 16px 16px}}   /* SWITCH-YARD-REV: every end button fits a phone without scrolling */
