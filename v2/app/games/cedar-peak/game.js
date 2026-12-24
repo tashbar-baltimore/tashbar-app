@@ -639,7 +639,7 @@ const SNOW_MAX = 2, SNOW_RACE = 2, SNOW_BACK = 0.35, SNOWSAY = ['Brrr! Snow down
 function snowEarn() { if (!R || R.race) return; if ((R.snow || 0) >= SNOW_MAX) return; R.snow = (R.snow || 0) + 1; R.packed = (R.packed || 0) + 1; trickPop('Snowball packed!');
   if (R.packed === 1) TELL('Snowball packed! Save it for the final stretch.'); ctlBtns(); }
 function snowCan() { const st = R && R.stretch; return !!(st && !st.done && R.snow > 0 && (st.thrown || 0) < SNOW_RACE && !PZ && !READING() && !W.isPaused() && $('#why') && $('#why').hidden && !(st.cool > performance.now())); }
-function snowThrow() { if (!snowCan()) return false; const st = R.stretch; R.snow--; st.thrown = (st.thrown || 0) + 1; st.cool = performance.now() + 2500; st.need += SNOW_BACK; R.thrown = (R.thrown || 0) + 1; input();
+function snowThrow() { if (!snowCan()) return false; const st = R.stretch; R.snow--; st.thrown = (st.thrown || 0) + 1; st.cool = performance.now() + 3200; st.need += SNOW_BACK; R.thrown = (R.thrown || 0) + 1; input();
   const tr = $('.sl-rtrack'), me = $('.sl-rme'), sl = $('.sl-rsled');
   if (tr && me && sl && !CALMQ()) { const b = document.createElement('span'); b.className = 'cp-ball'; b.style.left = me.style.left; tr.appendChild(b);
     requestAnimationFrame(() => { b.style.left = sl.style.left; b.classList.add('go'); }); setTimeout(() => b.remove(), 700); }

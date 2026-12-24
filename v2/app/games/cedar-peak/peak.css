@@ -62,8 +62,8 @@
 .cp-teach{flex-wrap:wrap}.cp-teach #showme{margin:6px auto 0}
 @media (max-width:600px){.cp-teach .sl-qt{flex:1 1 100%}.cp-teach #showme{width:100%;min-height:52px}.cp-teach .cp-chart td.cp-lab{font-size:14px}}
 /* G-SKI Games 2.0: the snowball he earned (final stretch only) */
-.cp-snow{right:28px;bottom:104px;min-width:150px;min-height:56px;font-size:21px;background:#eaf6ff;color:#14427a;box-shadow:0 5px 0 rgba(0,0,0,.22),0 0 0 3px #9fd3ff inset}
+.cp-snow{right:28px;bottom:178px;min-width:150px;min-height:56px;font-size:21px;background:#eaf6ff;color:#14427a;box-shadow:0 5px 0 rgba(0,0,0,.22),0 0 0 3px #9fd3ff inset}
 .cp-snow:disabled{opacity:.55;cursor:default}
 .cp-ball{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#d6e9fb);box-shadow:0 1px 3px rgba(0,0,0,.35);transition:left .45s cubic-bezier(.3,.6,.4,1),transform .45s;z-index:3}
 .cp-ball.go{transform:translateY(-14px) scale(1.2)}
-@media (max-width:600px){.cp-snow{right:12px;bottom:90px;min-width:120px;font-size:18px}}
+@media (max-width:600px){.cp-snow{right:auto;left:12px;bottom:154px;min-width:120px;font-size:18px}}
