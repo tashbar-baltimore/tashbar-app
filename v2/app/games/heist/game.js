@@ -23,15 +23,17 @@ const SOUND = { right: 'game-sfx-sparkle', door: 'sfx-door-slide', key: 'sfx-key
 /* /sounds/game-sfx-sparkle.mp3 /sounds/sfx-door-slide.mp3 /sounds/sfx-key.mp3 /sounds/sfx-splash-1.mp3 /sounds/sfx-tap-1.mp3 /sounds/game-sfx-horn.mp3
    /sounds/sfx-unlock-1.mp3 /sounds/sfx-scan.mp3 /sounds/sfx-rain-thunder.mp3 /sounds/game-sfx-water.mp3 /sounds/game-music-city.mp3 /sounds/game-music-boss.mp3
    /sounds/mus-win-epic.mp3 /sounds/game-sfx-wind.mp3 /sounds/royal-step-gravel-1.mp3 /sounds/royal-step-gravel-2.mp3 /sounds/sfx-rain.mp3 */
-const MUSIC = { 1: 'game-music-city', 2: 'game-music-play', 3: 'game-music-boss' };
+const MUSIC = { 1: 'game-music-city', 2: 'game-music-play', 3: 'game-music-boss', 4: 'game-music-city' };
 const GEAR = [
   { id: 'glass', st: 1, name: 'The brass magnifier', what: 'You can read clues from farther away.' },
   { id: 'lamp', st: 2, name: 'The storm lantern', what: 'Your light reaches much farther.' },
-  { id: 'badge', st: 3, name: 'The Harbour Detective badge', what: 'Every case in Gull Point is open to you.' }
+  { id: 'badge', st: 3, name: 'The Harbour Detective badge', what: 'Every case in Gull Point is open to you.' },
+  { id: 'whistle', st: 4, name: 'The night watch whistle', what: 'You keep watch over the harbour.' }
 ];
 const QUIP = {   /* Reb Ezra, after a case is solved: warm, short, never about a miss */
   1: ['A real detective reads everything.', 'The gulls are watching you work.', 'Good eyes! I almost missed that one.', 'My grandfather solved cases on this dock.', 'Write it in your notebook. Well, my notebook.'],
   2: ['Thinking AND proving. That is a detective.', 'Even in fog, you see clearly.', 'The fish smell is strong. Your thinking is stronger.', 'One clue, one reason. Perfect.'],
+  4: ['Two clues. One answer. Well done.', 'The night watch sees everything.', 'Both clues fit. That is sure.', 'Quiet night. Good work.'],
   3: ['Hold your hat! Here comes the spray!', 'The ship is close. I can hear it.', 'Proof, not guessing. Well done.', 'One more stop. The lamp is waiting.']
 };
 
@@ -63,6 +65,7 @@ function doLine() {
   const st = R.n;
   if (R.busy) return '';
   if (st === 1) return R.step === 'spot' ? 'Walk to each thing and read it. Mark the clue.' : 'Follow the clue. Go in the right door.';
+  if (st === 4) return R.step === 'spot' ? 'Find the two clues. Mark both. (' + R.got.length + ' of 2)' : 'Which door fits both clues? Go in.';
   if (st === 2) return R.step === 'read' ? 'Read all three clues. Your lantern shows them.' : R.step === 'door' ? 'Walk through the arch of what you think.' : 'Go to the clue that proves it.';
   return 'Mind the waves! Wait for one to pass, then go.';
 }
@@ -85,8 +88,8 @@ function startStage(n) {
   startCase(0);
 }
 function startCase(a) {
-  R.a = a; R.it = R.items[a]; R.tries = 0; R.read = [false, false, false]; R.busy = false; R.reason = false; R.miss2 = false;
-  R.step = R.n === 1 ? 'spot' : R.n === 2 ? 'read' : 'walk';
+  R.a = a; R.it = R.items[a]; R.tries = 0; R.read = [false, false, false]; R.busy = false; R.reason = false; R.miss2 = false; R.got = [];
+  R.step = R.n === 1 || R.n === 4 ? 'spot' : R.n === 2 ? 'read' : 'walk';
   W.focus(a); W.limit(a * 28 + (R.n === 3 ? 6 : 12));
   redraw();
   const it = R.it;
@@ -109,6 +112,15 @@ function model() {
         W.readSpot(a, i, false); }
       W.shot(null); const k = it.spots.findIndex((s) => s.ok), d = it.doors.findIndex((x) => x.ok); W.trail(a, k, d);
       R.step = 'door'; R.busy = false; say('Your turn. Follow the clue to the door.'); redraw();
+    } else if (R.n === 4) {   /* both clues, then the one door that fits both */
+      say(R.S.line); await wait(2600);
+      for (let i = 0; i < 3; i++) { if (!R || R.a !== a) return; const p = W.spotPos(a, i); W.shot({ x: p.x + 1, y: 5.5, z: p.z - 8 }, { x: p.x, y: 1.2, z: p.z });
+        W.readSpot(a, i, true); S.speak(it.spots[i].line); await wait(2300);
+        if (it.spots[i].ok) { W.mark(a, i, true); R.got.push(i); redraw(); say(R.got.length === 1 ? 'A clue! But it fits two places.' : 'A second clue! Now only one fits both.'); K.sound(SOUND.clue, 0.5); await wait(2600); }
+        else { say('Does that help? No.'); await wait(1900); }
+        W.readSpot(a, i, false); }
+      W.shot(null); const d = it.doors.findIndex((x) => x.ok); R.got.forEach((k) => W.trail(a, k, d));
+      R.step = 'door'; R.busy = false; say(it.src.teach || 'Your turn. Which door fits both?'); redraw();
     } else if (R.n === 2) {
       say(R.S.line); await wait(2400);
       for (let i = 0; i < 3; i++) { if (!R || R.a !== a) return; const p = W.spotPos(a, i); W.shot({ x: p.x + 1, y: 5, z: p.z - 7 }, { x: p.x, y: 1.2, z: p.z });
@@ -144,13 +156,14 @@ function onNear() {
   if (near.type === 'spot') {
     W.readSpot(R.a, near.i, true); const s = it.spots[near.i];
     if (R.n === 2 && !R.read[near.i]) { R.read[near.i] = true; S.speak(s.line); K.sound(SOUND.page, 0.4); redraw(); if (R.read.every(Boolean) && R.step === 'read') { R.step = 'door'; note('All three read. Now: what do you think?', 2800); redraw(); } }
-    else if (R.n === 1) S.speak(s.line);
+    else if (R.n === 1 || R.n === 4) S.speak(s.line);
     if (R.n === 1 && R.step === 'spot') actBtn('This is the clue');
+    else if (R.n === 4 && R.step === 'spot') actBtn(R.got.includes(near.i) ? '' : 'Mark this clue');
     else if (R.n === 2 && R.step === 'reason') actBtn('This proves it');
     else actBtn('');
   } else if (near.type === 'door') {
     const d = it.doors[near.i];
-    if (R.n === 1 && R.step === 'door') actBtn('Go in: ' + d.x);
+    if ((R.n === 1 || R.n === 4) && R.step === 'door') actBtn('Go in: ' + d.x);
     else if (R.n === 2 && R.step === 'door') actBtn('I think: ' + d.x);
     else actBtn('');
   } else if (near.type === 'witness' && R.n === 3) { actBtn(''); openRead(); }
@@ -164,9 +177,15 @@ function act() {
     const v = B.judge(it, 'spot', near.i); answer(v, () => W.mark(a, near.i, v.ok), () => W.unmark(a, near.i), R.n === 1 ? 'the clue' : 'the proof');
     if (v.ok && R.n === 1) { const d = it.doors.findIndex((x) => x.ok); setTimeout(() => W.trail(a, near ? near.i : it.spots.findIndex((s) => s.ok), d), 300); R.step = 'door'; redraw(); onNear(); }
     if (v.ok && R.n === 2) solved();
+  } else if (near.type === 'spot' && R.n === 4 && R.step === 'spot' && !R.got.includes(near.i)) {
+    const v = B.judge(it, 'spot', near.i), i = near.i; answer(v, () => W.mark(a, i, v.ok), () => W.unmark(a, i), 'a clue');
+    if (v.ok) { R.got.push(i); actBtn('');
+      if (R.got.length === 2) { const d = it.doors.findIndex((x) => x.ok); setTimeout(() => R.got.forEach((k) => W.trail(a, k, d)), 300); R.step = 'door'; note('Two clues. Now: which door fits both?', 2800); }
+      else note('One clue. It fits two places. Find one more.', 2800);
+      redraw(); }
   } else if (near.type === 'door' && (R.step === 'door')) {
     const v = B.judge(it, 'door', near.i), i = near.i; answer(v, () => W.door(a, i, v.ok), () => W.undoor(a, i), R.n === 1 ? 'the place' : 'what happened');
-    if (v.ok && R.n === 1) { K.sound(SOUND.door, 0.6); solved(); }
+    if (v.ok && (R.n === 1 || R.n === 4)) { K.sound(SOUND.door, 0.6); solved(); }
     if (v.ok && R.n === 2) { R.step = 'reason'; note('Good thinking! Now: why? Go to the clue that shows it.', 3200); S.speak('Now prove it. Which clue shows it?'); redraw(); onNear(); }
   }
 }
@@ -180,12 +199,13 @@ function answer(v, show, undo, what) {
 }
 function howTo(h) { const steps = { 1: ['Read the mystery: what is missing?', 'Walk to each thing. Read its line.', 'A clue helps find it. The others do not.', 'Follow the clue to the door.'],
   2: ['Read all three clues.', 'Think: what do the clues show?', 'Walk through that arch.', 'Then go to the one clue that proves it.'],
+  4: ['Walk to each thing. Read its line.', 'Mark the two that help.', 'One clue fits two doors.', 'Go in the door that fits both.'],
   3: ['Read the question first.', 'Read every sentence.', 'Tap the one that shows it.', 'Then: what can we tell from it?'] }[R.n];
   const box = document.createElement('div'); box.className = 'hx-how'; box.innerHTML = '<ol>' + steps.map((s) => '<li>' + esc(s) + '</li>').join('') + '</ol>'; ui.appendChild(box); setTimeout(() => box.remove(), 6000); }
 function hint() {   /* two misses on one step: the place to look glows (he still walks there and chooses) */
   if (R.tries < 2) return; const it = R.it;
   if (R.n === 3) { const b = document.querySelector('.hx-sent[data-ok="1"], .hx-opt[data-ok="1"]'); if (b) b.classList.add('hx-hint'); return; }
-  if (R.step === 'door') { const d = it.doors.findIndex((x) => x.ok); W.door(R.a, d, true); W.undoor(R.a, d); note('Look again at the clue. Where does it point?', 3000); }
+  if (R.step === 'door') { const d = it.doors.findIndex((x) => x.ok); W.door(R.a, d, true); W.undoor(R.a, d); note(R.n === 4 ? 'Which door fits BOTH clues?' : 'Look again at the clue. Where does it point?', 3000); }
   else { note('Read each line again. Which one helps?', 3000); }
 }
 function solved() {
@@ -240,11 +260,11 @@ function endStage() {
   if (finale) { W.lightTower(true); W.setMood('dawn'); K.sound(SOUND.horn, 0.8); W.fx.fireworks(new W.THREE.Vector3(W.towerX(), 14, 0), 5); }
   else W.fx.fireworks(new W.THREE.Vector3(W.P.x, 3, W.P.z + 6), 3, undefined, 0.8);
   K.music.play(finale ? 'mus-win-epic' : MUSIC[n]);
-  const next = n < 3 && (pass || passed(n)) ? n + 1 : 0;
+  const next = n < B.stages.length && (pass || passed(n)) ? n + 1 : 0;
   const gold = FROM ? '<button class="st-go" id="back" type="button">Back to the lesson</button>' : next ? '<button class="st-go" id="next" type="button">On to ' + esc(B.stages[next - 1].name) + '</button>' : '';
   setTimeout(() => {
     ui.insertAdjacentHTML('beforeend', '<div class="hx-end' + (finale ? ' hx-finale' : '') + '"><div class="hx-endcard"><h2>' + (finale ? 'Case closed!' : esc(R.S.name) + ': solved!') + '</h2>' +
-      '<p class="hx-story">' + esc(finale ? 'The great lamp shines again. The ship sails home safe.' : n === 1 ? 'The lamp went to the glass shop. But who took it?' : 'Berel has the lamp. But why? Prove it on the pier.') + '</p>' +
+      '<p class="hx-story">' + esc(finale ? 'The great lamp shines again. The ship sails home safe.' : n === 4 ? 'The night watch keeps the harbour safe. Well done!' : n === 1 ? 'The lamp went to the glass shop. But who took it?' : 'Berel has the lamp. But why? Prove it on the pier.') + '</p>' +
       S.finish(stars) + '<p class="hx-stat">' + R.first + ' of ' + R.asked + ' right the first time' + (R.misses ? '' : ' · not one miss!') + '</p>' +
       (got ? '<div class="hx-gear"><b>New: ' + esc(got.name) + '</b><span>' + esc(got.what) + '</span></div>' : '') +
       (!pass ? '<p class="hx-stat">Get 2 stars to open the next part.</p>' : '') +
@@ -291,7 +311,7 @@ addEventListener('keyup', (e) => { if (DIR[e.code]) { keys[e.code] = false; walk
 addEventListener('blur', () => { keys = {}; walkKeys(); });
 function goTo(i) {   /* a number walks him to that door (or, while he looks for clues, that thing); he still presses to choose */
   if (!R || R.busy || R.open || i > 2) return;
-  const doors = (R.n === 1 && R.step === 'door') || (R.n === 2 && R.step === 'door');
+  const doors = R.n !== 3 && R.step === 'door';
   const p = doors ? W.doorPos(R.a, i) : R.n !== 3 ? W.spotPos(R.a, i) : null; if (p) W.walkTo(p.x, p.z - (doors ? 0 : 1.2));
 }
 function pad() {   /* touch: a hold-to-walk pad for those who want it (tapping the ground also walks) */
@@ -319,7 +339,7 @@ function title() {
   K.music.play('game-music-city');
   const st = B.stages.map((s) => '<button type="button" class="hx-st' + (openStage(s.n) ? '' : ' hx-locked') + '" data-n="' + s.n + '"' + (openStage(s.n) ? '' : ' disabled') + '><b>' + s.n + '. ' + esc(s.name) + '</b><span>' + esc(s.short) + '</span>' +
     (P.st[s.n] ? '<i>' + '★'.repeat(P.st[s.n].stars || 0) + '</i>' : '') + '</button>').join('');
-  const nextN = [1, 2, 3].find((n) => openStage(n) && !passed(n)) || 1;
+  const nextN = B.stages.map((x) => x.n).find((n) => openStage(n) && !passed(n)) || 1;
   ui.innerHTML = '<div class="hx-title"><div class="hx-titlecard"><p class="hx-kicker">Gull Point Harbour</p><h1>The Great Heist Mystery</h1>' +
     '<p class="hx-story">The great lamp of the lighthouse is gone. The ship comes home tonight. Read the clues. Find the lamp.</p>' +
     '<button class="st-go hx-start" id="start" type="button">' + (P.solved ? 'Go on: ' + esc(B.stages[nextN - 1].name) : 'Start the case') + '</button>' +
@@ -337,5 +357,5 @@ function title() {
   $('#stagebox').addEventListener('pointerdown', tapWorld);
   window.__heist = { B, W: () => W, state: () => ({ R, near, P, paused: W.paused, step: R && R.step, a: R && R.a, it: R && R.it, open: R && !!R.open, busy: R && R.busy }), act, pick, start: startStage, title, pause, resume, goTo };
   const st = +(Q.get('st') || 0);
-  if (st >= 1 && st <= 3) startStage(st); else title();
+  if (st >= 1 && st <= B.stages.length) startStage(st); else title();
 })();

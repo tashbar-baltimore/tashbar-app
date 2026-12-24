@@ -25,7 +25,7 @@
 | Level | Skill (half.js today → word-tower) | The one real change |
 |---|---|---|
 | Docks 1 | RDG.L03.09 find the clue | three things, one clue, the door |
-| Docks 2 | RDG.L03.03 read the clues | two clues that only together point to the door (put clues together) |
+| Docks 2 = stage 4 "The Night Watch" (BUILT 2026-12-24) | RDG.L03.03 put clues together (r3-3) | mark two clues (each fits two doors), then the one door that fits both; opens after the Pier |
 | Market 1 | RDG.L03.04 what I think + why | fog, lantern; the arch, then the proof |
 | Market 2 | RDG.L04.02 why he did it | a witness's motive: the arch is the reason |
 | Pier 1 | RDG.L04.01 / L04.04 prove it; not said | storm, waves, witnesses |
@@ -38,11 +38,11 @@ Proposal for COORD (not done, shared file): point `reading/r3-9`, `r3-3`, `r3-4`
 - Looked at 1366 (title, stage 1 model, a wrong door miss, the found note, stage 2 model and proof, stage 3 reading card and pier walk).
 
 ## Next step
-1. Phone look (390x844) of all three stages; fix what is cut off.
-2. A fresh cold play (REV-ADV-HEIST): a seat that did not build it plays 5+ minutes at 1366 and 390, keys and touch, wrong/idle/pause, and judges fun and clarity.
-3. Art order (not sent yet): painted cut-outs for Reb Ezra and the young detective (walk poses), the glass shop, Mendel; the 3D boy and guide models are blocky stand-ins.
-4. Real recorded sounds for waves and footsteps if the library gets them (now: splash, door, key, sparkle, horn from the library).
-5. Chromebook FPS.
+1. Read the cold review (docs/v2-all/reviews/heist-rev1.md) and fix every MUST-FIX; re-run `node v2/tests/heist.js`.
+2. Phone look (390x844) of all four stages after the fixes.
+3. Bring `v2/app/games/heist/` + `v2/tests/heist.js` into claude/v2-all (new files only); ask COORD for the private look.
+4. Next year-long level: Market 2 (RDG.L04.02, a witness's motive) as stage 5, same engine.
+5. Art order docs/art-orders/GAME-HEIST-1.md is written, NOT sent (art capacity). Chromebook FPS not measured.
 
 ## Open problems
-- The boy and Reb Ezra are the library's simple 3D models (made in code earlier, catalogued); they walk and swing their arms but look blocky next to Dot's painted art.
+- The boy and Reb Ezra are Dot's painted Sky Bridges sheets (library); the walk is a 2-frame flip, not a full cycle. A lantern-carrying sheet is in the art order.

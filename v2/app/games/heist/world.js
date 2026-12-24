@@ -118,7 +118,7 @@ export async function createHarbour(canvas, box) {
       const HX = [-11.2, -5.6, 0, 5.6, 11.2];
       HX.forEach((o, k) => {
         const hx = X + o, house = copy((a % 3 === 1 && k === 2) ? 'game-shul-2' : 'game-house-2', k === 2 && a % 3 === 1 ? 1.0 : 1.15); house.position.set(hx, 0, 13.6 + (k % 2) * 0.5); house.rotation.y = Math.PI; root.add(house);
-        if (stageN === 1 && k % 2 === 0) { const d = it.doors[k / 2], dz = 10.9; A.doors.push({ x: hx, z: dz, at: new THREE.Vector3(hx, 3.2, dz), label: pin('<b>' + (k / 2 + 1) + '</b> ' + d.x, new THREE.Vector3(hx, 3.4, dz), 'hx-door', true), ring: ring(hx, dz - 0.6, 0x9fd8ff) }); }
+        if ((stageN === 1 || stageN === 4) && k % 2 === 0) { const d = it.doors[k / 2], dz = 10.9; A.doors.push({ x: hx, z: dz, at: new THREE.Vector3(hx, 3.2, dz), label: pin('<b>' + (k / 2 + 1) + '</b> ' + d.x, new THREE.Vector3(hx, 3.4, dz), 'hx-door', true), ring: ring(hx, dz - 0.6, 0x9fd8ff) }); }
         if (k % 2 === 1) { const c = crateM.clone(true); c.scale.setScalar(0.22); c.position.set(hx + 0.4, 0, 11.4); c.rotation.y = a + k; root.add(c); solid.push({ x: hx + 0.4, z: 11.4, r: 0.7 }); }
       });
       /* the quay edge: bollards, a moored boat, lanterns */
@@ -129,7 +129,7 @@ export async function createHarbour(canvas, box) {
           const d = it.doors[h + 1]; A.doors.push({ x: gx, z: 7.4, arch: true, at: new THREE.Vector3(gx, 4.1, 7.4), label: pin('<b>' + (h + 2) + '</b> I think: ' + d.x, new THREE.Vector3(gx, 4.4, 7.4), 'hx-door hx-think', true), ring: ring(gx, 7.4, 0x9fd8ff) }); }
       }
       /* the three things to read, spread along the quay */
-      const SX = [-8.5, 0, 8.5], SZ = stageN === 1 ? [3.4, 0.4, 4.2] : [1.6, -0.6, 2.4];
+      const SX = [-8.5, 0, 8.5], SZ = stageN !== 2 ? [3.4, 0.4, 4.2] : [1.6, -0.6, 2.4];
       it.spots.forEach((s, j) => { const T = spotThing(s.k, X + SX[j], SZ[j]); const r = ring(T.x, T.z);
         A.spots.push(Object.assign(T, { ring: r, read: false, label: pin('<span class="hx-q">' + (j + 1) + '</span><span class="hx-line">' + s.line + '</span>', T.at, 'hx-spot', true), letter: String.fromCharCode(65 + j) })); });
       /* lanterns along the quay edge: dark ahead, they light when the case before is solved */
@@ -219,7 +219,7 @@ export async function createHarbour(canvas, box) {
     THREE, camera, scene, renderer, Q, M, labels, fx, P, side: 3.2, areas: () => areas, kind: () => kind, paused: false, frozen: false, calm: GFX.calm(), lampBoost: 1, thinking: false, sparkle: 3.2,
     setMood, onFrame: null, onWave: null,
     build(stageN, items) { clearStage(); waves = []; tower = null; rain = null; if (stageN === 3) buildPier(items); else buildQuay(items, stageN);
-      P.x = -8; P.z = stageN === 3 ? 0 : 1.5; P.face = 0; P.target = null; G.x = -10; G.z = stageN === 3 ? -0.8 : 4; cam.shot = null; setMood(stageN === 1 ? 'dusk' : stageN === 2 ? 'fog' : 'storm'); place(); aim(0, true); },
+      P.x = -8; P.z = stageN === 3 ? 0 : 1.5; P.face = 0; P.target = null; G.x = -10; G.z = stageN === 3 ? -0.8 : 4; cam.shot = null; setMood(stageN === 1 ? 'dusk' : stageN === 2 || stageN === 4 ? 'fog' : 'storm'); place(); aim(0, true); },
     input(x, z) { IN.x = x; IN.z = z; if (x || z) P.target = null; },
     arrived() { return !P.target; },
     put(x, z) { P.x = x; P.z = z; P.target = null; G.x = x - 2; G.z = z + 1; place(); },   /* the tests stand him somewhere (like flight's putPlane) */

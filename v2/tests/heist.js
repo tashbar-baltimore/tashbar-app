@@ -19,15 +19,15 @@ module.exports = async function (browser) {
   const win = {}; new Function('window', fs.readFileSync(path.join(D, 'bank.js'), 'utf8'))(win); const B = win.HEISTBANK;
   let n = 0;
   B.stages.forEach((S) => { if (!fs.existsSync(path.join(R, 'v2', 'app', S.lesson + '.html'))) bad.push('no lesson page ' + S.lesson); });
-  [1, 2, 3].forEach((st) => {
+  [1, 2, 3, 4].forEach((st) => {
     const all = B.all['S' + st];
     all.forEach((c) => { n++;
       const it = B.deal(st, { all: true }).find((x) => x.id === c.id) || null; if (!it) { bad.push('case ' + c.id + ' never dealt'); return; }
       const t = 'S' + st + ' ' + c.id;
       if (st !== 3 && words(it.t) > 30) bad.push(t + ': case text has ' + words(it.t) + ' words');
-      if (st === 1 || st === 2) {
+      if (st !== 3) {
         const rs = it.spots.map((_, i) => B.judge(it, 'spot', i)), rd = it.doors.map((_, i) => B.judge(it, 'door', i));
-        if (rs.filter((v) => v.ok).length !== 1) bad.push(t + ': ' + rs.filter((v) => v.ok).length + ' right clues');
+        if (rs.filter((v) => v.ok).length !== (st === 4 ? 2 : 1)) bad.push(t + ': ' + rs.filter((v) => v.ok).length + ' right clues');
         if (rd.filter((v) => v.ok).length !== 1) bad.push(t + ': ' + rd.filter((v) => v.ok).length + ' right doors');
         rs.concat(rd).forEach((v) => { if (!v.ok && (!v.why || words(v.why) > 10)) bad.push(t + ': miss line "' + v.why + '"'); });
         it.spots.forEach((s) => { if (words(s.line) > 12) bad.push(t + ': thing line has ' + words(s.line) + ' words: ' + s.line); });
@@ -43,7 +43,7 @@ module.exports = async function (browser) {
     if (st === 1) { const pos = new Set(); for (let k = 0; k < 40; k++) B.deal(1).forEach((it) => pos.add(it.doors.findIndex((x) => x.ok))); if (pos.size < 3) bad.push('S1 the right door is always in ' + pos.size + ' place(s)'); }
   });
   if (bad.length) out.fails.push('Heist bank: ' + bad.length + ' problems: ' + [...new Set(bad)].slice(0, 6).join('; '));
-  else out.oks.push('Heist bank: 3 stages, ' + n + ' cases: one right choice at every step, miss lines 10 words or fewer, things and sentences 12 words or fewer, the right door moves');
+  else out.oks.push('Heist bank: 4 stages (stage 4 needs two clues), ' + n + ' cases: one right choice at every step, miss lines 10 words or fewer, things and sentences 12 words or fewer, the right door moves');
   if (!browser) return out;
 
   /* ---------- 2. the page ---------- */
@@ -114,6 +114,22 @@ module.exports = async function (browser) {
       await pg.waitForSelector('.hx-end', { timeout: 30000 }).catch(() => f.push('no end card after stage 2'));
       if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
       f.length ? out.fails.push('Heist stage 2 (1366): ' + f.join('; ')) : out.oks.push('Heist stage 2 (1366): ' + cases + ' cases: read all three clues, walk through the thought, then the proving clue; a wrong thought and a wrong proof each shown');
+      await ctx.close(); }
+    /* 2d. stage 4 at 1366: two clues, then the door that fits both; one clue alone does not open the doors */
+    { const { ctx, pg, errs } = await page(1366, 768, 'games/heist/index.html?st=4'); const f = []; let cases = 0, wrong = false;
+      for (let k = 0; k < 60; k++) { await idle(pg); const s = await S(pg); if (s.done) break;
+        if (s.step === 'spot') { const rs = await pg.evaluate(() => { const H = window.__heist.state(); return H.it.spots.map((x, i) => x.ok && !H.R.got.includes(i) ? i : -1).filter((i) => i >= 0); });
+          const r = rs[0]; if (r == null) { f.push('spot step with no clue left'); break; }
+          if (!wrong) { wrong = true; const w = await pg.evaluate(() => window.__heist.state().it.spots.findIndex((x) => !x.ok)); await at(pg, 'spot', w); await nearIs(pg, 'spot', w); await pg.keyboard.press('Space'); await gotit(pg); await idle(pg); }
+          await at(pg, 'spot', r); await nearIs(pg, 'spot', r); await pg.keyboard.press('Space'); await pg.waitForTimeout(200);
+          const st2 = await S(pg); if (rs.length === 2 && st2.step !== 'spot') f.push('one clue opened the doors'); }
+        else if (s.step === 'door') { const r = await rightIx(pg, 'doors');
+          await at(pg, 'door', r); await nearIs(pg, 'door', r); await pg.keyboard.press('Space'); cases++;
+          await pg.waitForFunction((a) => { const s = window.__heist.state(); return s.R.done || s.a !== a; }, s.a, { timeout: 30000 }); }
+      }
+      await pg.waitForSelector('.hx-end', { timeout: 30000 }).catch(() => f.push('no end card after stage 4'));
+      if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
+      f.length ? out.fails.push('Heist stage 4 (1366): ' + f.join('; ')) : out.oks.push('Heist stage 4 (1366): ' + cases + ' cases: two clues marked before any door, a wrong clue shown, the door that fits both');
       await ctx.close(); }
     /* 2c. stage 3 at 390x844 from the lesson */
     { const { ctx, pg, errs } = await page(390, 844, 'games/heist/index.html?st=3&from=lesson'); const f = []; let stops = 0;

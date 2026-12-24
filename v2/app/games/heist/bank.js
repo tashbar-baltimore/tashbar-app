@@ -147,13 +147,47 @@
       why: ['', 'He wanted a surprise for a friend.', 'New glass means it is fixed.'] },
     found: 'The great lamp shines! The ship comes home.' };
 
+  /* ---------- Stage 4: put two clues together (RDG.L03.03, reading/r3-3: "two clues make you more sure"). Two clues each fit two doors;
+     only one door fits both. pair: the two clues (both must be marked); no: one true line that does not help; doors: right first, each
+     wrong door fits only one clue (its why says which one it misses) ---------- */
+  var S4 = [
+    { id: 'fishbox', model: true, t: 'A box of fresh fish was left on the dock. Where does it belong?', q: 'Which door is the fish for?',
+      pair: [{ k: 'crate', line: 'The tag on the box says: keep cold!' }, { k: 'boat', line: 'The tag also says: the place by the water.' }],
+      no: { k: 'post', line: 'A gull circles over the box.', why: 'The gull does not tell where it belongs.' },
+      doors: ['Ice house', 'Bakery', 'Cold cellar'], doorWhy: ['', 'By the water, yes. But a bakery is hot.', 'Cold, yes. But the cellar is up the hill.'],
+      teach: 'Cold AND by the water. Only one place is both.' },
+    { id: 'paint', t: 'A parcel came for someone. The name tag fell off.', q: 'Who gets the parcel?',
+      pair: [{ k: 'crate', line: 'The parcel smells of fresh paint.' }, { k: 'planks', line: 'Inside is a little picture of a boat.' }],
+      no: { k: 'lantern', line: 'The parcel is tied with string.', why: 'String does not show who gets it.' },
+      doors: ['Boat painter', 'Sail loft', 'Bakery'], doorWhy: ['', 'Boats, yes. But sails are not painted.', 'A bakery has no paint and no boats.'] },
+    { id: 'whistle', t: 'Someone dropped a silver whistle on the dock.', q: 'Whose whistle is it?',
+      pair: [{ k: 'post', line: 'The whistle has a tiny anchor on it.' }, { k: 'stone', line: 'It is on a long string, like a necklace.' }],
+      no: { k: 'boat', line: 'The water is very calm today.', why: 'Calm water does not show whose whistle.' },
+      doors: ['Harbour pilot', 'Baker', 'Night watchman'], doorWhy: ['', 'An anchor is for boats, not bread.', 'He has a whistle, but no anchor on it.'] },
+    { id: 'boots', t: 'Big boots stand by the net shed. Nobody knows whose.', q: 'Whose boots are they?',
+      pair: [{ k: 'crate', line: 'The boots smell of fish.' }, { k: 'planks', line: 'They are wet up to the top.' }],
+      no: { k: 'gate', line: 'The boots are black.', why: 'Lots of boots are black. It does not help.' },
+      doors: ['Fisherman', 'Fish stall man', 'Baker'], doorWhy: ['', 'Fish, yes. But he stays dry at his stall.', 'No fish and no water at a bakery.'] },
+    { id: 'bread', t: 'A warm loaf was left on the bench. Who baked it?', q: 'Who baked the loaf?',
+      pair: [{ k: 'lantern', line: 'It is still warm. It was baked this morning.' }, { k: 'stone', line: 'It has seeds on top, a round shape.' }],
+      no: { k: 'post', line: 'A cat looks at the loaf.', why: 'The cat does not show who baked it.' },
+      doors: ['Round bread bakery', 'Long bread bakery', 'Yesterday\'s bread shop'], doorWhy: ['', 'Warm, yes. But this loaf is round.', 'Round, maybe. But it is warm today.'] }
+  ];
+  var BIG4 = { id: 'bell', big: true, t: 'The harbour bell rang at midnight. Who rang it?', q: 'Who rang the bell?',
+    pair: [{ k: 'post', line: 'There is flour on the bell rope.' }, { k: 'stone', line: 'The one who rang it wore big boots.' }],
+    no: { k: 'boat', line: 'The bell is very old.', why: 'Old does not show who rang it.' },
+    doors: ['Berel (big boots, helps the baker)', 'The baker (small shoes)', 'Yossi (big boots, no flour)'],
+    doorWhy: ['', 'Flour, yes. But the baker wears small shoes.', 'Big boots, yes. But no flour on Yossi.'], found: 'Berel rang it to wake the town. The ship was early!' };
+
   var STAGES = [
     { n: 1, id: 'docks', name: 'The Docks', short: 'Find the clue', skill: 'RDG.L03.09', lesson: 'reading/r3-9', mood: 'dusk', cases: S1, big: BIG1, take: 4,
       line: 'A clue is a small fact that helps solve the mystery.', teach: 'Read each thing. Does it help find it? That is the clue.' },
     { n: 2, id: 'market', name: 'The Fish Market', short: 'What I think, and why', skill: 'RDG.L03.04', lesson: 'reading/r3-4', mood: 'fog', cases: S2, big: BIG2, take: 3,
       line: 'Read the clues. Think. Then show the clue that proves it.', teach: 'Pick what you think. Then find the clue that shows it.' },
     { n: 3, id: 'pier', name: 'The Lighthouse Pier', short: 'Prove it with a sentence', skill: 'RDG.L04.01', skill2: 'RDG.L04.04', lesson: 'reading/r4-1', mood: 'storm', cases: S3, big: BIG3, take: 3,
-      line: 'Prove it! Find the one sentence that shows it.', teach: 'Read every sentence. Which one shows it? Tap that one.' }
+      line: 'Prove it! Find the one sentence that shows it.', teach: 'Read every sentence. Which one shows it? Tap that one.' },
+    { n: 4, id: 'watch', name: 'The Night Watch', short: 'Two clues together', skill: 'RDG.L03.03', lesson: 'reading/r3-3', mood: 'fog', cases: S4, big: BIG4, take: 4,
+      line: 'One clue fits two places. Two clues fit only one.', teach: 'Mark both clues. Then find the place that fits both.' }
   ];
 
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -169,6 +203,9 @@
       if (n === 2) { it.t = c.t; it.q = c.q; it.teach = c.teach || '';
         it.spots = shuffle(c.clues.map(function (x, i) { return { k: x.k, line: x.line, ok: i === 0, why: x.why || '' }; }));
         it.doors = shuffle(c.thoughts.map(function (d, i) { return { x: d.x, ok: i === 0, why: d.why || '' }; })); }
+      if (n === 4) { it.t = c.t; it.q = c.q; it.teach = c.teach || '';
+        it.spots = shuffle(c.pair.map(function (x) { return { k: x.k, line: x.line, ok: true }; }).concat([{ k: c.no.k, line: c.no.line, why: c.no.why }]));
+        it.doors = shuffle(c.doors.map(function (d, i) { return { x: d, ok: i === 0, why: c.doorWhy[i] || '' }; })); }
       if (n === 3) { it.who = c.who; it.name = c.name; it.s = c.s.slice(); it.q = c.q; it.right = c.right; it.sWhy = c.sWhy.slice(); it.t = c.name;
         var o = shuffle(c.inf.o.map(function (x, i) { return { x: x, ok: i === 0, why: c.inf.why[i] }; })); it.inf = { q: c.inf.q, o: o }; }
       return it;
@@ -183,5 +220,5 @@
     if (step === 'inf') { var o = it.inf.o[k]; return o ? { ok: !!o.ok, why: o.ok ? '' : o.why } : { ok: false, why: '' }; }
     return { ok: false, why: '' };
   }
-  window.HEISTBANK = { stages: STAGES, deal: deal, judge: judge, all: { S1: S1.concat([BIG1]), S2: S2.concat([BIG2]), S3: S3.concat([BIG3]) } };
+  window.HEISTBANK = { stages: STAGES, deal: deal, judge: judge, all: { S1: S1.concat([BIG1]), S2: S2.concat([BIG2]), S3: S3.concat([BIG3]), S4: S4.concat([BIG4]) } };
 })();
