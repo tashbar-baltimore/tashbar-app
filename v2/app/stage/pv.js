@@ -382,7 +382,11 @@
   /* keep the boxes drawn on the scene inside the picture: on a phone, part boxes can grow wider than their spot and run off an edge */
   PV.keepIn = function (host) {
     var el = host && host.querySelector('.pv-onsc'); if (!el) return;
-    var fit = function () { el.style.marginLeft = '0px'; var pr = host.getBoundingClientRect(), bx = el.querySelectorAll('.spbox'), a = (bx[0] || el).getBoundingClientRect(), b = (bx[bx.length - 1] || el).getBoundingClientRect(), r = { left: a.left, right: b.right, width: b.right - a.left }, d = 0;
+    var fit = function () { el.style.marginLeft = '0px';
+      /* FIX-ONSC-PHONE (2026-12-24): a letter box narrower than 22 px cannot be read (a long word on a phone): the strip widens to 92% of
+         the picture, centred, so each letter gets room. Where the boxes already fit (every lesson at 1366) nothing changes. */
+      var b0 = el.querySelector('.spbox:not(.chunk)'); if (b0 && !el.dataset.wide && host.getBoundingClientRect().width > 150 && b0.getBoundingClientRect().width > 0 && b0.getBoundingClientRect().width < 22) { el.dataset.wide = String(Math.round(b0.getBoundingClientRect().width)); el.style.left = '50%'; el.style.width = '92%'; }
+      var pr = host.getBoundingClientRect(), bx = el.querySelectorAll('.spbox'), a = (bx[0] || el).getBoundingClientRect(), b = (bx[bx.length - 1] || el).getBoundingClientRect(), r = { left: a.left, right: b.right, width: b.right - a.left }, d = 0;
       if (r.width > pr.width - 8) d = (pr.left + pr.width / 2) - (r.left + r.width / 2);
       else if (r.left < pr.left + 4) d = pr.left + 4 - r.left; else if (r.right > pr.right - 4) d = pr.right - 4 - r.right;
       if (d) el.style.marginLeft = (d * 2) + 'px'; };   /* translate(-50%) halves a margin-left shift, so move by 2d */

@@ -176,6 +176,7 @@
        another picture; with C.scene.grows its pieces grow instead (GR-BUILD's notes along the top); C.scene = false turns the scene off. */
     var NOTE = [], esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
     var lineOf = function (it) { if (!it) return '';
+      if (it.note) return esc(it.note);   /* CORE29-FIX-R47 (2026-12-24): an item may name its own line for the note (r4-7: the fact he found goes on the biography card) */
       if (it.kind === 'wbuild') return esc(it.n);
       if (it.kind === 'spell' && it.sent) return esc(it.sent).replace('___', '<b>' + esc(it.n) + '</b>');
       if (it.kind === 'findall' && it.inline && it.cards) { var cap = /capital/i.test(it.say);   /* "Tap the words that need a capital": the note gets them with their capitals */

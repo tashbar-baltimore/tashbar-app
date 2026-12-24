@@ -527,6 +527,7 @@ ol.demo{font-size:22px;line-height:1.45;margin:6px 0 0 1.2em;padding:0}ol.demo l
 /* spell on the scene (2026-12-20): the boxes are up on the picture, so the clue picture and tiles below stay small enough that Check is on the screen */
 .pv-onsc .spbox.chunk{max-width:none;flex:0 0 auto;aspect-ratio:auto;min-width:clamp(40px,6vw,80px);height:clamp(36px,6vw,70px);padding:0 6px;font-size:clamp(16px,2.4vw,32px)}
 .pv-onsc .spboxes:has(.chunk){width:auto;min-width:100%}
+.pv-onsc[data-wide] .spboxes{gap:2px}   /* FIX-ONSC-PHONE: a long word on a phone (13 letters at 390) keeps each box over 22 px */
 @media (max-width:600px){.sptile.chunk{width:auto;min-width:54px;padding:0 10px;font-size:26px}.pv-sponsc .sptile.chunk{width:auto;min-width:44px;padding:0 9px;font-size:22px}.spbox.chunk{padding:0 8px}}
 .pv-sponsc img{max-height:clamp(70px,14vh,120px);width:auto}
 .pv-sponsc .sptiles{margin:8px 0}
