@@ -103,11 +103,11 @@ const box = $('#world'), canvas = document.createElement('canvas'); box.appendCh
 let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); } catch (e) { renderer = null; }
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(56, 1, 0.1, 1400);
 const THEME = {
-  yard: { ground: '/pics/game-tex-gravel.webp', pano: '/pics/game-race-pano-meadow.webp', fog: 0xe8dcc2, sky: 0x9cc3e6, rep: 10 },
-  country: { ground: '/pics/game-tex-meadow.webp', pano: '/pics/game-race-pano-meadow.webp', fog: 0xdbe9f2, sky: 0x86b7e8, rep: 14 },
-  bridge: { ground: '/pics/game-tex-cliffrock.webp', pano: '/pics/game-race-pano-peak.webp', fog: 0xd7e2ee, sky: 0x7aa9dc, rep: 12 },
-  mountain: { ground: '/pics/game-tex-granite.webp', pano: '/pics/game-race-pano-peak.webp', fog: 0xd7e2ee, sky: 0x7aa9dc, rep: 12 },
-  city: { ground: '/pics/game-tex-cobble.webp', pano: '/pics/game-race-pano-forest.webp', fog: 0xf0dcc0, sky: 0xf2c48a, rep: 12 }
+  yard: { ground: '/pics/game-tex-gravel.webp', pano: '/pics/game-race-pano-meadow.webp', fog: 0xe8dcc2, sky: 0x9cc3e6, rep: 40 },
+  country: { ground: '/pics/game-tex-meadow.webp', pano: '/pics/game-race-pano-meadow.webp', fog: 0xdbe9f2, sky: 0x86b7e8, rep: 26 },
+  bridge: { ground: '/pics/game-tex-cliffrock.webp', pano: '/pics/game-race-pano-peak.webp', fog: 0xd7e2ee, sky: 0x7aa9dc, rep: 24 },
+  mountain: { ground: '/pics/game-tex-granite.webp', pano: '/pics/game-race-pano-peak.webp', fog: 0xd7e2ee, sky: 0x7aa9dc, rep: 24 },
+  city: { ground: '/pics/game-tex-cobble.webp', pano: '/pics/game-race-pano-forest.webp', fog: 0xf0dcc0, sky: 0xf2c48a, rep: 40 }
 };
 let Q = null, F = null, LBL = null; const M = GFX.meter();
 const TL = new THREE.TextureLoader(), texC = {};
@@ -162,7 +162,7 @@ function buildWorld() {
   while (i < C.n - 1) { let k = i; while (k < C.n - 1 && T[k + 1] === T[i]) k++; const th = THEME[T[i]] || THEME.yard, sA = i * 2, sB = Math.min(C.len - 1, (k + 1) * 2);
     const cols = [-160, -60, -22, -6, 6, 22, 60, 160], lift = [14, 4, 0.6, -0.15, -0.15, 0.6, 4, 14];
     ribbon(sA, sB, cols, 4, null, (j, s) => { const g = gorge(s); return lift[j] * (T[i] === 'mountain' || T[i] === 'bridge' ? 1.8 : 1) - (j >= 2 && j <= 5 ? 34 * g : j === 1 || j === 6 ? 18 * g : 0); },
-      new THREE.MeshStandardMaterial({ map: tex(th.ground, [1, 1]), roughness: 0.97 }), th.rep, 16);
+      new THREE.MeshStandardMaterial({ map: tex(th.ground, [1, 1]), roughness: 0.97 }), th.rep, 320 / th.rep);
     i = k + 1; }
   if (BR) { const w = ribbon(BR.s + 10, BR.s + BR.len - 10, [-40, 40], 6, null, () => -30, MAT.water, 4, 20); w.material = MAT.water;
     const pier = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 1, 1.4), MAT.stone, 40); let n = 0;
@@ -192,6 +192,9 @@ function buildWorld() {
       [-0.7, 0.7].forEach((x) => { const l = new THREE.Mesh(new THREE.BoxGeometry(0.2, 1.2, 0.2), MAT.post); l.position.set(x, 0.6, 0); b.add(l); }); b.visible = false; b.lookAt(P3(j.s + 30, o, 0)); scene.add(b); return b; });
   });
   track(last, C.len - 1);
+  /* the yard: two sidings beside the line with wagons parked on them, so stage 1 is a real rail yard */
+  const yEnd = EV.find((e) => e.kind === 'stage' && e.st === 1).s;
+  [-8.5, 8.5].forEach((o, k) => { track(10, yEnd - 20, () => o); for (let s = 30 + k * 17; s < yEnd - 40; s += 34 + ((s * 7) % 23)) { const c = makeCar(s % 3 ? 'box' : 'flat', (s / 34) | 0); const p = P3(s, o, 0), q = P3(s + 1, o, 0); c.position.copy(p); c.lookAt(q); scene.add(c); } });
   SLEEPERS.count = sleeperN; SLEEPERS.instanceMatrix.needsUpdate = true;
   /* the tunnel portals (the mountain's junctions): a rock wall across all branches, one stone arch per branch */
   JUNCS.filter((j) => j.st === 2 && (j.n === 2 || j.n === 3)).forEach((j) => { const s = j.s + 50, wall = new THREE.Group();
@@ -206,7 +209,7 @@ function buildWorld() {
     const side = (Math.random() < 0.5 ? -1 : 1), d = 12 + Math.random() * 40;
     if (th === 'yard') { if (s % 36 < 9) list.lantern.push([s, side * 3.4]); if (Math.random() < 0.35) list.house.push([s, side * (16 + Math.random() * 20)]); }
     else if (th === 'country') { if (Math.random() < 0.7) list.pine.push([s, side * d]); if (Math.random() < 0.18) list.house.push([s, -side * (18 + Math.random() * 30)]); }
-    else if (th === 'mountain') { if (Math.random() < 0.5) list.pine.push([s, side * d]); if (Math.random() < 0.35) list.rock.push([s, -side * (9 + Math.random() * 20)]); }
+    else if (th === 'mountain') { list.pine.push([s, side * d]); if (Math.random() < 0.6) list.pine.push([s + 4, -side * (10 + Math.random() * 30)]); if (Math.random() < 0.6) list.rock.push([s, -side * (8 + Math.random() * 24)]); }
     else if (th === 'city') { if (Math.random() < 0.6) list.house.push([s, side * (11 + Math.random() * 14)]); }
   }
   const H = { pine: 7, house: 7, peak: 120, rock: 2.5, lantern: 3.2, cloud: 9 };
@@ -224,7 +227,7 @@ const WORLD = {};
 const PAINT = [{ boiler: 0x1f5a3c, trim: 0xc9a24a, name: 'Forest green' }, { boiler: 0x6e1f24, trim: 0xd8b25a, name: 'Royal maroon' }, { boiler: 0x1f3e7a, trim: 0xe6c66a, name: 'Midnight blue' }];
 function makeEngine(paint) {
   const g = new THREE.Group(), boiler = new THREE.MeshStandardMaterial({ color: paint.boiler, roughness: 0.35, metalness: 0.35 }), brass = new THREE.MeshStandardMaterial({ color: paint.trim, roughness: 0.25, metalness: 0.9 });
-  const black = new THREE.MeshStandardMaterial({ color: 0x1b1b1d, roughness: 0.5, metalness: 0.5 }), redW = new THREE.MeshStandardMaterial({ color: 0xa52a1f, roughness: 0.45, metalness: 0.3 }), woodM = new THREE.MeshStandardMaterial({ color: 0x8a5a2b, roughness: 0.7 });
+  const black = new THREE.MeshStandardMaterial({ color: 0x1b1b1d, roughness: 0.5, metalness: 0.5 }), redW = new THREE.MeshStandardMaterial({ color: 0xa52a1f, roughness: 0.45, metalness: 0.3 }), woodM = new THREE.MeshStandardMaterial({ map: tex('/pics/game-tex-planks.webp'), color: 0xd8a070, roughness: 0.7 });
   const add = (geo, mat, x, y, z, rx, ry, rz) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); if (rx) m.rotation.x = rx; if (ry) m.rotation.y = ry; if (rz) m.rotation.z = rz; m.castShadow = true; g.add(m); return m; };
   add(new THREE.BoxGeometry(1.9, 0.35, 6.2), black, 0, 0.95, 0.2);                                   /* the frame */
   add(new THREE.CylinderGeometry(0.78, 0.78, 3.6, 24), boiler, 0, 1.85, 1.0, Math.PI / 2);          /* the boiler */
@@ -235,7 +238,11 @@ function makeEngine(paint) {
   add(new THREE.CylinderGeometry(0.34, 0.24, 0.25, 14), black, 0, 3.55, 2.9);
   add(new THREE.SphereGeometry(0.34, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), brass, 0, 2.55, 1.4);   /* the dome */
   const cab = add(new THREE.BoxGeometry(1.95, 1.7, 1.6), woodM, 0, 2.1, -1.55);                     /* the wooden cab */
-  add(new THREE.BoxGeometry(2.25, 0.12, 2.0), black, 0, 3.02, -1.55);
+  const rg = new THREE.CylinderGeometry(1.6, 1.6, 2.0, 20, 1, false, Math.PI - 0.72, 1.44); rg.rotateX(Math.PI / 2);   /* the curved cab roof, in the engine's paint */
+  const roofM = boiler.clone(); roofM.side = THREE.DoubleSide; add(rg, roofM, 0, 1.75, -1.55);
+  [-0.99, 0.99].forEach((x) => add(new THREE.BoxGeometry(0.05, 0.08, 1.62), brass, x, 2.95, -1.55));
+  add(new THREE.BoxGeometry(2.05, 0.35, 0.18), redW, 0, 1.05, 3.45);   /* the red buffer beam */
+  [-0.7, 0.7].forEach((x) => add(new THREE.CylinderGeometry(0.13, 0.13, 0.3, 10), black, x, 1.05, 3.65, Math.PI / 2));
   [-0.99, 0.99].forEach((x) => add(new THREE.BoxGeometry(0.02, 0.6, 0.7), new THREE.MeshStandardMaterial({ color: 0x9fd0ff, roughness: 0.1, metalness: 0.3 }), x, 2.45, -1.4));
   const lamp = add(new THREE.CylinderGeometry(0.2, 0.24, 0.3, 12), brass, 0, 2.75, 3.25, Math.PI / 2);
   const lens = add(new THREE.CircleGeometry(0.17, 14), new THREE.MeshBasicMaterial({ color: 0xfff6c8 }), 0, 2.75, 3.41); g.userData.lens = lens;
@@ -257,8 +264,9 @@ const WHEEL_G = new THREE.CylinderGeometry(0.42, 0.42, 0.16, 16), WHEEL_M = new 
 function wheelsOn(g, zs) { const out = []; [-0.85, 0.85].forEach((x) => zs.forEach((z) => { const w = new THREE.Mesh(WHEEL_G, WHEEL_M); w.position.set(x, 0.42, z); w.rotation.z = Math.PI / 2; g.add(w); out.push(w); })); return out; }
 const CAR_COL = [0xa4492f, 0x2f6a8f, 0x7a8a2f, 0x8a5a9a, 0xb07a2a];
 function makeCar(kind, n) { const g = new THREE.Group(), col = CAR_COL[n % CAR_COL.length];
-  const body = new THREE.Mesh(new THREE.BoxGeometry(1.9, kind === 'flat' ? 0.4 : 1.6, 3.2), new THREE.MeshStandardMaterial({ color: col, roughness: 0.75 })); body.position.y = kind === 'flat' ? 1.0 : 1.75; body.castShadow = true; g.add(body);
-  if (kind !== 'flat') { const roof = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.14, 3.35), MAT.white); roof.position.y = 2.62; g.add(roof); }
+  const body = new THREE.Mesh(new THREE.BoxGeometry(1.9, kind === 'flat' ? 0.4 : 1.6, 3.2), new THREE.MeshStandardMaterial({ map: tex('/pics/game-tex-planks.webp'), color: col, roughness: 0.75 })); body.position.y = kind === 'flat' ? 1.0 : 1.75; body.castShadow = true; g.add(body);
+  if (kind !== 'flat') { const roof = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 3.35, 18, 1, false, Math.PI - 0.44, 0.88), new THREE.MeshStandardMaterial({ color: 0x5b5f66, roughness: 0.6, metalness: 0.3, side: THREE.DoubleSide })); roof.geometry.rotateX(Math.PI / 2); roof.position.y = 0.38; g.add(roof);
+    const door = new THREE.Mesh(new THREE.BoxGeometry(1.94, 1.1, 1.0), new THREE.MeshStandardMaterial({ color: 0x3a2a1c, roughness: 0.8 })); door.position.y = 1.7; g.add(door); }
   else { const crate = cutout('/pics/game-e5-crate-front.webp', 0.9, 1.6); crate.position.set(0, 1.2, 0); g.add(crate); }
   const fr = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.25, 3.3), new THREE.MeshStandardMaterial({ color: 0x1b1b1d })); fr.position.y = 0.8; g.add(fr);
   g.userData.wheels = wheelsOn(g, [1.0, -1.0]); return g; }
@@ -405,7 +413,7 @@ function showManifest(m) {
 let armedM = null;
 function pickRow(k) {
   const m = armedM; if (!m || m.ok || R.paused) return; const r = m.rows[k], btn = document.querySelector('.rx-mrow[data-m="' + k + '"]'); m.tries++;
-  if (r.bad) { m.ok = true; armedM = null; if (m.tries === 1) { R.mf++; R.first++; S.right(btn, { what: 'the wrong line' }); } else S.right(btn); R.mfN++; R.asked++;
+  if (r.bad) { m.ok = true; armedM = null; if (m.tries === 1) { R.mf++; R.first++; R.asked++; S.right(btn, { what: 'the wrong line' }); } else { R.fix++; S.right(btn); } R.mfN++;
     btn.classList.add('fixed'); btn.innerHTML = lit(esc(r.txt.replace(/→ .*$/, '→ ' + (B.item(r.c.lv, r.c.i).pair ? r.right : B.label(r.right))).replace(/\*[^*]+\*/, '*' + r.right + '*'))) + ' <span class="rx-tick">fixed</span>';
     $('#card').insertAdjacentHTML('beforeend', '<div class="rx-why ok"><b>Fixed!</b> ' + esc(r.why) + ' The signal is green.</div>');
     R.decisions.push({ ok: true, first: m.tries === 1, ms: performance.now() - m.t0 });
@@ -523,7 +531,7 @@ function finish() {
     '<p class="rx-res">On your own: <b>' + R.first + ' of ' + n + '</b> right the first time' + (R.fix ? ' · with help: ' + R.fix + ' fixed after a miss' : '') + '</p>' +
     '<p class="rx-res2">Cars coupled: ' + R.coupled + ' · freight delivered: ' + R.delivered + ' · manifests fixed: ' + R.mfN + (R.hz.smooth + R.hz.hit ? ' · goats: ' + R.hz.smooth + ' smooth stops' + (R.hz.hit ? ', ' + R.hz.hit + ' bump' : '') : '') + '</p>' +
     '<p class="rx-res2">Run time ' + Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0') + ' · ' + dpm.toFixed(1) + ' decisions a minute' + (unlocked() > 0 ? ' · new engine paint unlocked!' : '') + '</p>';
-  $('#ui').innerHTML = '<div class="rx-panel rx-end">' + html + '<div class="rx-btns">' + (FROM ? '<button class="st-go" id="go">Back to the lesson</button><button class="rx-plain" id="again">Drive again</button>' : '<button class="st-go" id="go">Drive again</button>') + '</div></div>';
+  $('#ui').innerHTML = '<div class="rx-panel rx-endcard">' + html + '<div class="rx-btns">' + (FROM ? '<button class="st-go" id="go">Back to the lesson</button><button class="rx-plain" id="again">Drive again</button>' : '<button class="st-go" id="go">Drive again</button>') + '</div></div>';
   window.__rx.result = { first: R.first, asked: n, fix: R.fix, stars, secs, dpm, coupled: R.coupled, delivered: R.delivered, mf: R.mfN, fps: M.report() };
   $('#go').onclick = FROM ? () => window.parent.postMessage('half-done', location.origin) : () => location.reload();
   if ($('#again')) $('#again').onclick = () => location.reload();
@@ -554,7 +562,7 @@ $('#tboost').onclick = fireBoost; $('#tpause').onclick = () => pause(!R.paused);
 function slowUi() { const b = $('#tslow'); b.classList.toggle('on', R.slow); b.setAttribute('aria-pressed', R.slow ? 'true' : 'false'); say(R.slow ? 'Slow mode: an easy pace.' : 'Normal speed.', 1200); }
 $('#tslow').onclick = () => { R.slow = !R.slow; slowUi(); };
 
-window.__rx = { R, EV, JUNCS, B, LINES, STAGES, setSwitch, pickRow, backUp, pause, fireBoost, state: () => ({ s: +R.s.toFixed(1), v: +R.v.toFixed(2), stage: R.stage, seq: R.seq, started: R.started, done: R.done, paused: R.paused,
+window.__rx = { R, EV, JUNCS, B, LINES, STAGES, finish, setSwitch, pickRow, backUp, pause, fireBoost, state: () => ({ s: +R.s.toFixed(1), v: +R.v.toFixed(2), stage: R.stage, seq: R.seq, started: R.started, done: R.done, paused: R.paused,
   j: armedJ ? { lv: armedJ.lv, i: armedJ.i, set: armedJ.set, took: armedJ.took, retry: !!armedJ.retry, worked: !!armedJ.worked, levers: armedJ.levers, stop: !!armedJ.stopAt } : null,
   m: armedM ? { rows: armedM.rows.length, bad: armedM.rows.findIndex((r) => r.bad) } : null, first: R.first, asked: R.asked, fix: R.fix, steam: R.steam, earn: R.earn, cars: TRAIN ? TRAIN.cars.length : 0, fps: M.report() }), result: null };
 

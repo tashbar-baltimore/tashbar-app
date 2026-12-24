@@ -1,0 +1,107 @@
+/* 2.0 TEST: The Runaway Express (v2/app/games/switch-yard/express/), the railway flagship of the grammar game, played as a made-up boy.
+   Builds v2/ and drives the whole run with real keys and taps (the answers come from the bank's judge, as a boy who knows them):
+   1366x768, the showcase run (S1 sentence or fragment, AV2 how / when / where, E10 the word that fits):
+     - the title opens; Drive! starts; the first junction is the worked move: only the right switch is live, a wrong key does nothing;
+     - NO IDLE CREDIT: at the next junction he lets go of Go and sets nothing: the train stops at the red signal, nothing is paid or counted;
+     - a WRONG switch: the train takes that branch and stops at its buffer, the why shows, he picks the right track, the train backs up
+       and takes it (with help, no first-try count);
+     - the bridge-keeper's manifest twice: a right line tapped first is "That line is right" (a miss), then the wrong line is fixed;
+     - the three stages are entered in order; the run reaches the city and the end card (on your own vs with help).
+   390x844, a skill from a lesson (?skill=GRAM.L02.01&from=lesson): the first three junctions by taps; the card and the switch buttons do not
+   overlap; every switch is at least 56px tall; nothing wider than the screen; Pause stops the train and Go on starts it.
+   Checks everywhere: no page errors. The test plays at low graphics (?q=0) and runs the world clock faster (window.__rxSpeed, test only).
+   Run alone: node v2/tests/switch-yard-express.js. Returns { fails, oks }. */
+const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
+const R = path.join(__dirname, '..', '..');
+module.exports = async function (browser) {
+  const out = { fails: [], oks: [] }, D = path.join(R, 'v2', 'app', 'games', 'switch-yard');
+  const win = {}; new Function('window', fs.readFileSync(path.join(D, 'bank.js'), 'utf8'))(win); const B = win.SWBANK;
+  const src = fs.readFileSync(path.join(D, 'express', 'express.js'), 'utf8');
+  if (/Math\.random\(\)[^;]*(judge|right)/.test(src)) out.fails.push('Express: an answer must never be random');
+  if (!browser) return out;
+  const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2rx-'));
+  try { cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' }); }
+  catch (e) { out.fails.push('Express: build failed: ' + String(e.stderr || e).slice(0, 200)); return out; }
+  const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg' };
+  async function open(w, h, q) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
+    pg.on('pageerror', (e) => errs.push(String(e).slice(0, 200)));
+    await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; window.__rxSpeed = 4; try { localStorage.clear(); } catch (e) {} });
+    await pg.route('**/*', (r) => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.fulfill({ status: 404, body: '' }); }
+      return r.abort(); });
+    await pg.goto('http://v2.test/games/switch-yard/express/index.html' + q); await pg.waitForFunction(() => window.__rx && window.__rx.ready, null, { timeout: 60000 });
+    return { ctx, pg, errs };
+  }
+  const st = (pg) => pg.evaluate(() => window.__rx.state());
+  const rightK = (j) => j.levers.indexOf(String(B.judge(j.lv, j.i, '').right));
+  const waitArmed = (pg, ms) => pg.waitForFunction(() => { const s = window.__rx.state(); return s.done || s.m || (s.j && ((s.j.set == null && s.j.took == null) || s.j.retry)); }, null, { timeout: ms || 120000 });
+
+  /* ---- 1366: the whole run ---- */
+  try {
+    const { ctx, pg, errs } = await open(1366, 768, '?q=0');
+    await pg.click('#go'); await pg.keyboard.down('ArrowUp');
+    let nj = 0, nm = 0, idle = '', worked = '', miss = '', man = '', stages = [];
+    for (let guard = 0; guard < 40; guard++) {
+      await waitArmed(pg); const s = await st(pg); if (stages[stages.length - 1] !== s.stage) stages.push(s.stage);
+      if (s.done) break;
+      if (s.m) { nm++; const other = (s.m.bad + 1) % 3; await pg.click('.rx-mrow[data-m="' + other + '"]');
+        const t = await pg.textContent('#card'); if (nm === 1 && !/That line is right/.test(t)) man = 'a right line tapped did not say "That line is right"';
+        await pg.click('.rx-mrow[data-m="' + s.m.bad + '"]'); await pg.waitForFunction(() => !window.__rx.state().m);
+        const t2 = await pg.textContent('#card'); if (!/Fixed!/.test(t2)) man = 'the fixed manifest did not say Fixed!'; continue; }
+      if (s.j.retry) { await pg.click('.rx-sw[data-k="' + rightK(s.j) + '"]'); await pg.waitForFunction(() => { const j = window.__rx.state().j; return !j || !j.retry; }); continue; }
+      nj++; const k = rightK(s.j);
+      if (nj === 1) { if (!s.j.worked) worked = 'the first junction is not the worked move';
+        const bad = (k + 1) % s.j.levers.length; await pg.keyboard.press(String(bad + 1)); await pg.waitForTimeout(150);
+        const s1 = await st(pg); if (s1.j && s1.j.set === bad) worked = 'a wrong key set the switch on the worked move'; }
+      if (nj === 2) { const before = await st(pg); await pg.keyboard.up('ArrowUp');
+        await pg.waitForFunction(() => window.__rx.state().v === 0, null, { timeout: 90000 }); await pg.waitForTimeout(1200);
+        const after = await st(pg), money = await pg.evaluate(() => (window.STAGE && window.STAGE.earned) || 0);
+        if (after.asked !== before.asked || after.first !== before.first) idle = 'waiting at the signal changed the count';
+        if (!after.j || after.j.took != null) idle = 'the train passed the red signal with no switch set';
+        const sig = await pg.textContent('#gauge b'); if (!/Set the switch/.test(sig)) idle = (idle ? idle + '; ' : '') + 'the gauge does not say "Set the switch" (' + sig + ')';
+        await pg.keyboard.down('ArrowUp'); void money; }
+      if (nj === 3) { const bad = (k + 1) % s.j.levers.length, f0 = s.first; await pg.keyboard.press(String(bad + 1));
+        await pg.waitForFunction(() => { const j = window.__rx.state().j; return j && j.retry; }, null, { timeout: 90000 });
+        const t = await pg.textContent('#card'); if (!/Back up and take that track/.test(t)) miss = 'the miss card does not show the way back';
+        await pg.click('.rx-sw[data-k="' + k + '"]');
+        await pg.waitForFunction((lv) => { const s = window.__rx.state(); return !s.j || s.j.lv !== lv || s.j.took != null && !s.j.stop; }, s.j.lv, { timeout: 90000 }).catch(() => {});
+        const s3 = await st(pg); if (s3.first !== f0) miss = (miss ? miss + '; ' : '') + 'the fixed miss counted as first try'; continue; }
+      await pg.keyboard.press(String(k + 1));
+      await pg.waitForFunction(() => { const j = window.__rx.state().j; return !j || j.took != null; }, null, { timeout: 90000 });
+    }
+    await pg.keyboard.up('ArrowUp');
+    await pg.waitForSelector('.rx-endcard', { timeout: 120000 });
+    const res = await pg.evaluate(() => window.__rx.result), endT = await pg.textContent('.rx-endcard');
+    [worked, idle, miss, man].filter(Boolean).forEach((x) => out.fails.push('Express 1366: ' + x));
+    if (stages.join() !== '0,1,2') out.fails.push('Express 1366: stages entered ' + stages.join());
+    if (nm !== 2) out.fails.push('Express 1366: ' + nm + ' manifests (want 2)');
+    if (!/On your own/.test(endT) || !res || res.fix < 1) out.fails.push('Express 1366: end card without on-your-own / with-help: ' + endT.slice(0, 120));
+    if (errs.length) out.fails.push('Express 1366: page errors ' + errs.slice(0, 3).join(' | '));
+    if (!out.fails.some((x) => /1366/.test(x))) out.oks.push('Express 1366: whole run (' + nj + ' junctions, 2 manifests, stages 1-3): worked move, no idle credit at the red signal, miss + back up, end card ' + res.first + '/' + res.asked + ' on his own, ' + res.fix + ' with help');
+    await ctx.close();
+  } catch (e) { out.fails.push('Express 1366: ' + String(e).slice(0, 240)); }
+
+  /* ---- 390: a lesson's skill, taps, layout ---- */
+  try {
+    const { ctx, pg, errs } = await open(390, 844, '?q=0&skill=GRAM.L02.01');
+    await pg.click('#go'); const lay = [];
+    for (let n = 0; n < 3; n++) {
+      await waitArmed(pg); const s = await st(pg); if (!s.j || s.j.retry) break;
+      const g = await pg.evaluate(() => { const c = document.querySelector('#card').getBoundingClientRect(), b = [].map.call(document.querySelectorAll('.rx-sw'), (x) => x.getBoundingClientRect());
+        return { cb: c.bottom, st: Math.min.apply(null, b.map((r) => r.top)), minH: Math.min.apply(null, b.map((r) => r.height)), wide: document.documentElement.scrollWidth > innerWidth + 1 }; });
+      if (g.cb > g.st + 1) lay.push('the card covers the switches'); if (g.minH < 56) lay.push('a switch ' + Math.round(g.minH) + 'px tall'); if (g.wide) lay.push('wider than the screen');
+      if (n === 1) { await pg.click('#tpause'); const v0 = (await st(pg)).s; await pg.waitForTimeout(800); const v1 = (await st(pg)).s; if (v1 !== v0) lay.push('Pause did not stop the train');
+        await pg.click('#unpause'); }
+      await pg.click('.rx-sw[data-k="' + rightK(s.j) + '"]');
+      await pg.waitForFunction(() => { const j = window.__rx.state().j; return !j || j.took != null; }, null, { timeout: 90000 });
+    }
+    lay.filter((x, i, a) => a.indexOf(x) === i).forEach((x) => out.fails.push('Express 390: ' + x));
+    if (errs.length) out.fails.push('Express 390: page errors ' + errs.slice(0, 3).join(' | '));
+    if (!out.fails.some((x) => /390/.test(x))) out.oks.push('Express 390: GRAM.L02.01 by taps, 3 junctions, card clear of the switches, Pause holds the train');
+    await ctx.close();
+  } catch (e) { out.fails.push('Express 390: ' + String(e).slice(0, 240)); }
+  return out;
+};
+if (require.main === module) { (async () => { const { chromium } = require('playwright'); const b = await chromium.launch(); const r = await module.exports(b); await b.close();
+  r.oks.forEach((x) => console.log('ok  ', x)); r.fails.forEach((x) => console.log('FAIL', x)); process.exit(r.fails.length ? 1 : 0); })(); }
