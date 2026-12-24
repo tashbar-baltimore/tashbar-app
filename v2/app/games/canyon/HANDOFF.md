@@ -22,11 +22,19 @@
 - Looks: scratch harness (not in the project) builds v2 and screenshots at 1366 and 390.
 - Measured (emulator): about 84k triangles and 38 draw calls (the jungle was 240k); decisions about 5 a minute for a careful robot at cruise (more with Space held).
 
+## Review rev1 (fresh subagent, cold play, 2026-12-24) and what was fixed
+Scores: fun 3, movement 3, art 3, skill-driven 2, progression 3, teaching 2, plain words 2, phone 3. Fixed since:
+- No autopilot: 1/2/3 keys and tap-a-ring removed; the only way to answer is to fly through a ring (idle passes nothing).
+- A miss: wrong rings vanish, the right ring turns green, the card shows the whole sum and "Not N.", the plane slows to 8, and the next question waits for Got it (one gold button; How to do it hides the bar; P does nothing behind it).
+- Miss lines name the real slip with the exact amount (bank.js WHY); times facts count by the easy number; sharing slips are real ones.
+- Stunts are timed: wait for NOW, then X / Stunt; too soon costs nothing; power comes only from right first tries (not the Together question).
+- Card, coach and banner moved so the rings are not covered at 1366 and 390. Loop camera follows the loop.
+
 ## Next (exact)
-1. A fresh cold play by a seat that did not build it (REV-ADV-CANYON on the board): 1366 keys + 390 touch, wrong / idle / pause, 5 minutes, math learning, the stunts. Fix what it finds.
+1. A second fresh review (rev2) by a seat that did not build it: must give no score under 3 and no wrong answer. Then REV-ADV-CANYON is done.
 2. Order the art that is missing (not blocking): a recorded small-plane engine loop (the wind recording stands in, pitched by speed); a plane-from-behind painting is not needed (the plane is a 3D model).
 3. Then its own pull request to main (v2/ + art/ only) and the `RULES KEPT FOR 2.0` line only when every rule is kept (BUILDER-PROMPT.md "Going live").
 
 ## Open problems
-- The Watch-me flight steers itself; the coach shows only the first step while the voice says all of them.
+- Still from rev1: the arch/pillar models are blocky; nothing new after 3 stars (a harder mission opens, but no new place); a picture of the step on a miss.
 - Chromebook FPS not measured on a real Chromebook yet (the emulator gives no frame numbers).

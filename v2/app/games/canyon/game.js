@@ -10,8 +10,8 @@
    that question comes back once at the end of the leg, unpaid. A ring he never steered for is not an answer: it comes back.
    Controls (HoS 2:47 PM ET, the flight rule for every racing game): Space = hold to fly faster, release = cruise; Shift / B = slow down to think
    (hold); arrows / WASD = steer left, right, up, down; T = turbo, X / Enter = stunt (both spend power he banked with first-try answers, when he
-   chooses; a turbo never eats the time for the next ring: it cannot start close to one and cuts out before one); 1 2 3 = steer to a ring;
-   P / Esc = pause. Touch: the stick, Gas, Slow, Turbo, Stunt; or tap a ring's number. Pause stops everything.
+   chooses; a turbo never eats the time for the next ring: it cannot start close to one and cuts out before one); 
+   P / Esc = pause. Touch: the stick, Gas, Slow, Turbo, Stunt. (No tap-to-answer: he steers every answer.) Pause stops everything.
    Money: STAGE.right / STAGE.wrong only; the server sets every amount. */
 import GFX from '../../stage/gfx-kit.js';
 import { makeWorld, canyonX, ground, FLOOR } from './world.js';
@@ -29,9 +29,9 @@ const SND = { air: 'game-sfx-wind', water: 'game-sfx-water', bump: 'sfx-bump-1',
 const LEGS = [
   { name: 'Leg 1 · The Red Narrows', goal: 'Fly through the ring with the answer.', stunt: 'roll', spot: 'The Red Arch', trick: 'barrel roll' },
   { name: 'Leg 2 · Arch Alley', goal: 'The rings are high and low now. Steer up and down too.', stunt: 'knife', spot: 'The Needle', trick: 'knife edge' },
-  { name: 'Leg 3 · The Hoodoo Run', goal: 'Wind! Rock pillars! Hold your line.', stunt: 'loop', spot: 'The Great Arch', trick: 'loop' }
+  { name: 'Leg 3 · The Hoodoo Run', goal: 'Wind pushes you. Steer round the rock pillars.', stunt: 'loop', spot: 'The Great Arch', trick: 'loop' }
 ];
-const GAP = 200;   /* the rings come up this far ahead (about 9 seconds at cruise, 18 slowed down) */
+const GAP = 165;   /* the rings come up this far ahead (about 8 seconds at cruise, 16 slowed down) */
 const SLOT = 13;   /* the rings sit at u = -13, 0, 13 across the canyon */
 
 /* ---------------- the page ---------------- */
@@ -72,7 +72,7 @@ function opening() {
   K.opening({ title: 'Canyon Wings', music: 'game-music-play', scenes: [
     { bg: PIC.open1, line: 'The red canyon. Long, deep and winding.', alt: 'Tall red canyon walls and a path between them' },
     { bg: PIC.open2, line: 'Fly down it in Zeidy\u2019s red plane.', alt: 'A great gate in the red canyon' },
-    { bg: PIC.open3, line: 'Think fast. Fly true. Earn your stunts.', alt: 'Desert dunes in the evening light' }], onDone: begin });
+    { bg: PIC.open3, line: 'Work it out in your head. Fly through the right ring.', alt: 'Desert dunes in the evening light' }], onDone: begin });
 }
 
 /* ---------------- a run ---------------- */
@@ -81,7 +81,7 @@ function begin() {
   R = { M, deal, leg: 0, k: 0, items: deal.legs[0].slice(), cur: null, first: 0, asked: 0, misses: 0, slips: {}, retry: [], state: 'fly', rings: null, steered: false,
     log: [], gt: 0, wait: [], stunts: 0, stuntTry: 0, spot: null, finish: null, wind: 0, lastZ: 0, pillars: [] };
   const total = deal.legs.reduce((n, l) => n + l.filter((it) => !it.model).length, 0); R.total = total;
-  S.mount({ grower: { label: 'Gates', slots: total }, key: 'canyon-' + M.id });
+  S.mount({ grower: { label: 'Rings', slots: total }, key: 'canyon-' + M.id });
   Object.assign(pl, { z: 0, u: 0, y: 14, vu: 0, vy: 0, speed: M.cruise, bank: 0, pitch: 0, roll: 0, turbo: 0, wob: 0, charges: 0, stunt: null });
   camSnap = true; W.setLeg(0);
   ui.innerHTML = `<div class="cw-run">
@@ -128,21 +128,21 @@ function next() {
   card('<p class="cw-ask"><span class="cw-num">' + esc(it.q) + '</span></p><p class="cw-q">' + (it.model ? 'Watch me work it out.' : 'Fly through the ring with the answer.') + '</p>' + sayBtn(it.say));
   placeRings(it);
   if (it.model) { R.state = 'model'; R.modelK = 0; const st = B.watch(it); coach('<b>Watch me.</b> ' + esc(st[0])); say('Watch me. ' + st.join(' ')); R.aim = it.chutes.indexOf(it.ans); }
-  else { R.state = 'fly'; coach(it.coach ? '<b>Together:</b> ' + esc(B.howTo(it)[0]) : ''); say(it.say); }
+  else { R.state = 'fly'; coach(it.coach ? '<b>Together:</b> ' + esc(B.howTo(it).slice(0, -1).join(' ')) : ''); say(it.say); }
 }
 
 /* ---------------- the rings ---------------- */
 function placeRings(it) {
   clearRings();
-  const z = Math.min(pl.z - GAP - (pl.turbo > 0 ? pl.turbo * 36 : 0), R.lastZ - 150);   /* a turbo never eats the time to think */
+  const z = Math.min(pl.z - GAP - (pl.turbo > 0 ? pl.turbo * 36 : 0), R.lastZ - 130);   /* a turbo never eats the time to think */
   const hs = R.leg === 0 ? [13, 13, 13] : R.leg === 1 ? [[7, 20, 13], [20, 8, 14], [12, 20, 7]][R.k % 3] : [[9, 17, 25], [24, 10, 16], [15, 25, 9]][R.k % 3];
   /* never a ring right in front of where he is: every answer is a move he makes (and holding still never answers by luck) */
   const fy0 = ground(canyonX(z), z), ph = pl.y - ground(canyonX(pl.z), pl.z);
   if (hs.some((h, i) => Math.abs((i - 1) * SLOT - pl.u) < 7 && Math.abs(h - ph) < 7)) { const up = ph < 17 ? 1 : -1; for (let i = 0; i < 3; i++) hs[i] = clamp(hs[i] + up * 9, 6, 32); }
   const list = it.chutes.map((v, i) => { const u = (i - 1) * SLOT, x = canyonX(z) + u, y = fy0 + hs[i];
     const m = W.ring(0xffc93a); m.position.set(x, y, z);
-    const el = document.createElement('button'); el.className = 'cw-ringnum'; el.textContent = v; el.dataset.i = i; el.onclick = () => aimAt(i);
-    const lab = W.labels.pin(el, new THREE.Vector3(x, y, z), { minPx: 40, row: 'rings', tap: true });
+    const el = document.createElement('div'); el.className = 'cw-ringnum'; el.textContent = v;   /* not a button: he steers to answer (a tap would fly it for him) */
+    const lab = W.labels.pin(el, new THREE.Vector3(x, y, z), { minPx: 40, row: 'rings' });
     return { v, m, lab, u, y, z }; });
   R.rings = { list, z, passed: false }; R.lastZ = z;
   /* the leg's scenery round the rings: an arch over them in Arch Alley, pillars between them on the Hoodoo Run */
@@ -151,7 +151,7 @@ function placeRings(it) {
   if (R.leg === 2) [-0.5, 0.5].forEach((f, i) => { const u = f * SLOT, pz = z + 45 + i * 25, p = W.clone('game-canyon-pillar-2', 1.05); p.position.set(canyonX(pz) + u, ground(canyonX(pz) + u, pz) - 0.5, pz); R.deco.push(p); R.pillars.push({ u, z: pz, r: 3.2 }); });   /* weave between them on the way to the rings */
 }
 function clearRings() { if (!R || !R.rings) return; R.rings.list.forEach((r) => { W.drop(r.m); W.labels.drop(r.lab); }); R.rings = null; }
-function aimAt(i) { if (!R || !R.rings || R.state === 'model') return; R.aim = i; R.steered = true; }
+
 function ringPass() {
   const rs = R.rings; if (!rs || rs.passed || pl.z > rs.z) return;
   rs.passed = true; const it = R.cur;
@@ -163,9 +163,13 @@ function ringPass() {
     R.retry.push(it); R.items.splice(R.k, 1); clearRings(); later(1.4, () => { coach(''); next(); }); return; }
   const v = rs.list[hit].v, j = B.judge(it, v), el = rs.list[hit].lab.el;
   snd('ring', 0.5); fx.sparks(rs.list[hit].m.position, 30, j.ok ? 0xffd66a : 0x9ec9ff);
-  if (j.ok) right(el);
-  else { wrong(el, j, it); if (!it.back) { it.back = true; R.retry.push(Object.assign({}, it, { tries: 1, coach: true })); } }
-  clearRings(); R.k++; later(j.ok ? 0.6 : 0.3, next);
+  if (j.ok) { right(el); clearRings(); R.k++; later(0.6, next); return; }
+  /* a miss: the right ring turns green and stays, the card shows the whole sum, the plane slows; the next question waits for Got it */
+  const good = rs.list.find((r) => r.v === it.ans); rs.list.forEach((r) => { r.m.material.color.setHex(0x3fe07a); r.m.visible = r === good; r.lab.el.classList.toggle('cw-good', r === good); r.lab.el.style.display = r === good ? '' : 'none'; });
+  const keep = R.rings; R.rings = null; later(4, () => keep.list.forEach((r) => { W.drop(r.m); W.labels.drop(r.lab); }));
+  card('<p class="cw-ask"><span class="cw-num cw-shown">' + esc(it.q) + ' = ' + it.ans + '</span></p><p class="cw-q">Not ' + esc(String(v)) + '.</p>');
+  R.state = 'miss'; wrong(el, j, it); if (!it.back) { it.back = true; R.retry.push(Object.assign({}, it, { tries: 1, coach: true })); }
+  R.k++;
 }
 
 /* ---------------- the stunt spots ---------------- */
@@ -178,15 +182,18 @@ function stuntSpot() {
   R.spot = { z, deco, y: L.stunt === 'roll' ? gy + 8 : L.stunt === 'knife' ? gy + 12 : gy + 10, done: false };
   R.cur = null; R.state = 'fly';
   const can = pl.charges > 0;
-  card('<p class="cw-ask">Stunt ahead: <b>' + L.spot + '</b></p><p class="cw-q">' + (can ? 'Press <b>X</b> or <b>Stunt</b> for a ' + L.trick + '!' : 'No power banked. Right the first time earns it. Fly round.') + '</p>');
-  say(can ? 'Stunt ahead. Press stunt for a ' + L.trick + '.' : 'Stunt ahead. Fly round it.'); hud();
+  card('<p class="cw-ask">Stunt ahead: <b>' + L.spot + '</b></p><p class="cw-q">' + (can ? 'Wait for NOW. Then press <b>X</b> or <b>Stunt</b>.' : 'No power. Fly round it. Right the first time gives power.') + '</p>');
+  say(can ? 'Stunt ahead. Wait for now.' : 'Stunt ahead. Fly round it.'); hud();
 }
 function stunt() {
   if (!R || paused || !R.spot || R.spot.done || R.spot.armed || pl.stunt) return;
-  if (pl.charges <= 0) { coach('No power banked. Right the first time earns it.'); return; }
-  const d = pl.z - R.spot.z; if (d < LEAD[LEGS[R.leg].stunt] - 2) { coach('Too late! Next time press sooner.'); return; }
-  pl.charges--; R.stuntTry++; R.spot.armed = true; coach('<b>Stunt ready!</b> Hold on…'); snd('click', 0.5); hud();
+  if (pl.charges <= 0) { coach('No power. Right the first time gives power.'); return; }
+  const d = pl.z - R.spot.z, lead = LEAD[LEGS[R.leg].stunt];
+  if (d > lead + WIN) { coach('Too soon! Press when it says NOW.'); snd('bump', 0.3); return; }   /* a timed skill: the NOW window */
+  if (d < lead - 2) { coach('Too late! Next time press at NOW.'); return; }
+  pl.charges--; R.stuntTry++; R.spot.armed = true; stuntFire(); hud();
 }
+const WIN = 30;   /* the NOW window: the last 30 m before the stunt starts */
 const LEAD = { roll: 26, knife: 22, loop: 18 };   /* how far before the spot each stunt starts, so it happens right there */
 function stuntFire() {
   const kind = LEGS[R.leg].stunt;
@@ -201,7 +208,7 @@ function spotPass() {
 }
 function turbo() {
   if (!R || paused || pl.turbo > 0 || pl.charges <= 0 || pl.stunt || R.state === 'model') return;
-  if (R.rings && !R.rings.passed && pl.z - R.rings.z < 150) { coach('Turbo after this ring, on the straight.'); return; }
+  if (R.rings && !R.rings.passed && pl.z - R.rings.z < 115) { coach('Turbo after this ring.'); return; }
   if (R.spot && !R.spot.done && pl.z - R.spot.z < 150) { coach('Save it for the stunt!'); return; }
   pl.charges--; pl.turbo = 2.6; snd('boost', 0.55); camShake = 0.3; hud();
 }
@@ -210,7 +217,7 @@ function addStunts(n) { try { localStorage.setItem('cw-stunts', String(stuntsAll
 /* ---------------- right and wrong (the shared stage pays and cheers; a first try banks a stunt) ---------------- */
 function right(el) {
   S.right(el || $('#card'), { what: 'the gate' });
-  if (!R.cur.tries) { R.first++; pl.charges = Math.min(3, pl.charges + 1); }
+  if (!R.cur.tries) { R.first++; if (!R.cur.coach) pl.charges = Math.min(3, pl.charges + 1); }   /* power only from an unaided answer */
   R.log.push({ leg: R.leg, kind: R.cur.kind, ok: true, first: !R.cur.tries, ms: Math.round((R.gt - R.tq) * 1000) });
   coach(''); K.music.level(S.streak || 0); W.lamp((S.streak || 0) >= 3); hud();
 }
@@ -218,13 +225,14 @@ function wrong(el, j, it) {
   R.misses++; R.slips[j.slip] = (R.slips[j.slip] || 0) + 1; it.tries = (it.tries || 0) + 1;
   R.log.push({ leg: R.leg, kind: it.kind, ok: false, slip: j.slip, ms: Math.round((R.gt - R.tq) * 1000) });
   S.wrong(el || $('#card')); pl.wob = 1; W.lamp(false);
-  K.miss({ line: j.why, host: $('.cw-run') || document.body, at: 'top', howTo: (h) => howTo(it, h) });
+  K.miss({ line: j.why, host: $('.cw-run') || document.body, howTo: (h) => howTo(it, h), onGo: () => { if (R && R.state === 'miss') { R.state = 'fly'; later(0.3, next); } } });
   hud();
 }
 function howTo(it, h) {
   const steps = B.howTo(it), d = document.createElement('div'); d.className = 'cw-how';
   d.innerHTML = '<h2>' + esc(it.q) + ' = ' + it.ans + '</h2><ol>' + steps.map((s) => '<li>' + esc(s) + '</li>').join('') + '</ol><button class="st-go" id="howok">Got it</button>';
-  ui.appendChild(d); say(steps.join(' ')); paused = true; d.querySelector('#howok').onclick = () => { d.remove(); paused = false; last = 0; h.close(false); };
+  const bar = document.querySelector('.gk-miss'); if (bar) bar.hidden = true;   /* one gold button on the screen */
+  ui.appendChild(d); say(steps.join(' ')); paused = true; R.howOpen = true; d.querySelector('#howok').onclick = () => { d.remove(); paused = false; R.howOpen = false; last = 0; h.close(false); };
 }
 function radioLine(t) { const r = $('#radio'); if (!r) return; r.hidden = false; r.textContent = t; clearTimeout(r._t); r._t = setTimeout(() => { r.hidden = true; }, 1800); }
 
@@ -239,7 +247,8 @@ function legDone() {
 
 /* ---------------- the end ---------------- */
 function finish() {
-  R.state = 'done'; K.music.play(null);
+  R.state = 'done'; K.music.play(null); pl.z -= 60; pl.y = ground(canyonX(pl.z), pl.z) + 14; camSnap = true;   /* past the gate: the end card stands over the canyon
+  */
   const pct = R.first / R.total, stars = pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : 1;
   try { if (stars > bestOf(R.M.id)) localStorage.setItem('cw-best-' + R.M.id, String(stars)); } catch (e) {}
   const mins = R.gt / 60, dpm = R.log.length / Math.max(0.5, mins);
@@ -274,12 +283,11 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) pause
 const CODE = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', ArrowUp: 'u', KeyW: 'u', ArrowDown: 'd', KeyS: 'd', ShiftLeft: 'slow', ShiftRight: 'slow', KeyB: 'slow', Space: 'gas' };
 addEventListener('keydown', (e) => {
   if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-  if (e.code === 'KeyP' || e.code === 'Escape') { if (R && R.state !== 'done') { pause(!paused); e.preventDefault(); } return; }
+  if (e.code === 'KeyP' || e.code === 'Escape') { if (R && R.state !== 'done' && !R.howOpen) { pause(!paused); e.preventDefault(); } return; }
   if (paused || !R) return;
   const c = CODE[e.code]; if (c) { keys[c] = true; if (c !== 'slow' && c !== 'gas') { R.steered = true; R.aim = null; } e.preventDefault(); }
   if (e.code === 'KeyT') turbo();
   if (e.code === 'KeyX' || (e.code === 'Enter' && !(e.target && e.target.tagName === 'BUTTON'))) { stunt(); e.preventDefault(); }
-  const n = { Digit1: 0, Digit2: 1, Digit3: 2, Numpad1: 0, Numpad2: 1, Numpad3: 2 }[e.code]; if (n != null) aimAt(n);
 });
 addEventListener('keyup', (e) => { const c = CODE[e.code]; if (c) keys[c] = false; });
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
@@ -306,11 +314,13 @@ function fly(dt) {
   if (R.rings && R.aim != null && !R.rings.passed) { const r = R.rings.list[R.aim]; side = clamp((r.u - pl.u) * 0.3, -1, 1); climb = clamp((r.y - pl.y) * 0.25, -1, 1); }
   /* speed: cruise; Space for faster; Slow to think; the turbo only when he chooses it */
   const gas = keys.gas || touch.gas;
-  let want = R.M.cruise; if (gas) want = R.M.cruise + 12; if (slow) want = 10; if (R.state === 'model') want = Math.min(want, 16);
-  if (pl.turbo > 0) { pl.turbo -= dt; want = R.M.cruise + 26; if (R.rings && !R.rings.passed && pl.z - R.rings.z < 120) pl.turbo = 0; if (pl.turbo <= 0) { pl.turbo = 0; hud(); } }   /* cuts out before a ring */
+  let want = R.M.cruise; if (gas) want = R.M.cruise + 12; if (slow) want = 10; if (R.state === 'model') want = Math.min(want, 16); if (R.state === 'miss') want = 8;
+  if (pl.turbo > 0) { pl.turbo -= dt; want = R.M.cruise + 26; if (R.rings && !R.rings.passed && pl.z - R.rings.z < 95) pl.turbo = 0; if (pl.turbo <= 0) { pl.turbo = 0; hud(); } }   /* cuts out before a ring */
   pl.speed = lerp(pl.speed, want, ease(slow ? 2.2 : pl.turbo > 0 ? 2.5 : 1.4, dt));
-  /* the stunt: once armed, the plane lines itself up with the spot and flies it there */
   const sp = R.spot;
+  if (sp && !sp.done && !sp.armed && pl.charges > 0) { const d = pl.z - sp.z, lead = LEAD[LEGS[R.leg].stunt], now = d <= lead + WIN && d >= lead - 2;
+    if (now !== sp.now) { sp.now = now; if (now) coach(''); card(now ? '<p class="cw-ask"><span class="cw-now">NOW!</span> Press <b>X</b> or <b>Stunt</b>.</p>' : '<p class="cw-ask">Stunt ahead: <b>' + LEGS[R.leg].spot + '</b></p><p class="cw-q">Wait for NOW. Then press <b>X</b> or <b>Stunt</b>.</p>'); if (now) say('Now!'); } }
+  /* the stunt: once armed, the plane lines itself up with the spot and flies it there */
   if (sp && sp.armed && !pl.stunt && !sp.done && !sp.fired) { pl.u = lerp(pl.u, 0, ease(3, dt)); pl.y = lerp(pl.y, sp.y, ease(3, dt)); pl.vu = pl.vy = 0; side = climb = 0;
     if (pl.z - sp.z <= LEAD[LEGS[R.leg].stunt]) stuntFire(); }
   if (pl.stunt) { const s = pl.stunt; s.t += dt / s.dur; const k = clamp(s.t, 0, 1);
@@ -351,9 +361,9 @@ function bump(kind) {
 /* ---------------- the camera: behind the plane, along the canyon ---------------- */
 let camSnap = true, camShake = 0; const camPos = new THREE.Vector3(), camAim = new THREE.Vector3(), cw = new THREE.Vector3(), ca = new THREE.Vector3();
 function camera(dt) {
-  const port = W.camera.aspect < 0.9, back = port ? 22 : 15, up = port ? 7.5 : 5;
+  const port = W.camera.aspect < 0.9, lp = pl.stunt && pl.stunt.kind === 'loop', back = (port ? 22 : 15) + (lp ? 18 : 0), up = (port ? 7.5 : 5) + (lp ? 8 : 0);
   const zb = pl.z + back, za = pl.z - 34;
-  cw.set(canyonX(zb) + pl.u * 0.8, pl.y + up, zb); ca.set(canyonX(za) + pl.u * 0.6, pl.y + 1, za);
+  cw.set(canyonX(zb) + pl.u * 0.8, (lp ? pl.stunt.y + 14 : pl.y) + up, zb); ca.set(canyonX(za) + pl.u * 0.6, pl.y + 1, za);
   if (camSnap || P.calm) { camPos.copy(cw); camAim.copy(ca); camSnap = false; } else { camPos.lerp(cw, ease(4, dt)); camAim.lerp(ca, ease(5, dt)); }
   const gmin = Math.max(ground(camPos.x, camPos.z), ground(camPos.x, camPos.z - 5)) + 3; if (camPos.y < gmin) camPos.y = gmin;
   W.camera.position.copy(camPos);
@@ -403,7 +413,7 @@ async function boot() {
     state: () => R && { leg: R.leg, state: R.state, k: R.k, of: R.items.length, cur: R.cur, first: R.first, misses: R.misses, stunts: R.stunts, charges: pl.charges, turbo: pl.turbo, spot: R.spot && { z: R.spot.z, y: R.spot.y },
       rings: R.rings && R.rings.list.map((r) => ({ v: r.v, u: r.u, y: r.y, z: r.z })), paused, steered: R.steered, wind: R.wind, log: R.log.length, z: pl.z, u: pl.u, y: pl.y, speed: pl.speed },
     begin: (m) => { P.mission = m || 'K'; begin(); },
-    aim: aimAt, stunt, turbo, pause,
+    stunt, turbo, pause,
     step: (secs, h) => { const n = Math.round(secs * 30); for (let i = 0; i < n; i++) { if (h) h(i); if (R && !paused && R.state !== 'done') sim(1 / 30); } },
     meter: () => meter.report(), quality: () => W.Q.q
   };

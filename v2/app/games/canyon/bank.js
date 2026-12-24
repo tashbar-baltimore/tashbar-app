@@ -55,7 +55,7 @@
         w = [[a * b / 10, 'zero'], [a * b * 10, 'zero2']];
         return { kind, a, b, ans, q: a + ' ' + TIMES + ' ' + b, say: a + ' times ' + b, wrong: w };
       case 'share': b = rnd(3, 9, r); ans = rnd(3, 9, r); a = ans * b;   /* 56 / 8 */
-        w = [[ans + (r() < 0.5 ? 1 : -1), 'fact'], [a - b, 'take']];
+        w = [[ans - 1, 'share'], [ans + 1, 'share']];   /* the quotient next to it: check by times */
         return { kind, a, b, ans, q: a + ' ' + SHARE + ' ' + b, say: a + ' shared by ' + b, wrong: w };
       case 'split': { const t = rnd(1, 4, r) * 10, o = rnd(2, 8, r); a = t + o; b = rnd(3, 6, r); ans = a * b;   /* 23 x 4 */
         w = [[t * b + o, 'part'], [t * b + o * b + 10, 'ten']];
@@ -81,29 +81,33 @@
   }
 
   /* the miss lines (10 words or fewer) */
+  const D = (it, v) => Math.abs(v - it.ans);
+  const groupsOf = (it, v) => { for (const d of [it.a, it.b]) { const o = d === it.a ? it.b : it.a; if (v % d === 0 && Math.abs(v / d - o) === 1) return [d, v / d]; } return null; };
   const WHY = {
-    kept: (it) => 'Made 10, then kept all ' + it.b + '. Use what is left.',
-    count: () => 'One off. Count the last step again.',
-    flip: (it) => 'Take ' + it.b + ' from ' + it.a + ', not the other way.',
-    dbl: (it) => it.a + ' + ' + it.a + ' is the double. Add 1 more.',
-    dbl2: (it) => it.b + ' + ' + it.b + ' is too big. Take 1 off.',
-    ten: () => 'Check the tens. You lost or added a ten.',
-    ten2: () => 'Too many tens. Add only the ones.',
+    kept: (it) => it.a + ' + ' + (10 - it.a) + ' is 10. Then add ' + (it.b - (10 - it.a)) + ', not ' + it.b + '.',
+    count: (it, v) => 'That is 1 too ' + (v > it.ans ? 'many' : 'few') + '. Count again.',
+    off: (it, v) => 'That is ' + D(it, v) + ' too ' + (v > it.ans ? 'many' : 'few') + '. Do each step again.',
+    flip: (it) => 'You did ' + it.b + ' ' + MINUS + ' ' + (it.a % 10) + '. Go down to 10 first.',
+    dbl: (it) => it.a + ' + ' + it.a + ' = ' + (2 * it.a) + '. Then 1 more.',
+    dbl2: (it) => it.b + ' + ' + it.b + ' = ' + (2 * it.b) + '. Take 1 off.',
+    ten: (it, v) => 'That is 10 too ' + (v > it.ans ? 'many' : 'few') + '. Check the tens.',
+    ten2: (it) => 'That is 10 too many. Add only the ones.',
     ones: (it) => (it.q.includes('+') ? 'Add the tens to the tens,' : 'Take the tens from the tens,') + ' not the ones.',
-    tens: (it) => 'That moved one ten. Move all ' + it.b / 10 + ' tens.',
-    fix: (it) => 'You added ' + (it.b + 1) + '. Now take 1 back.',
+    tens: (it) => 'That moved 1 ten. Move ' + it.b / 10 + ' tens.',
+    fix: (it) => 'You added ' + (it.b + 1) + '. Now take 1 away.',
     add: (it) => 'That is ' + it.a + ' + ' + it.b + '. This is times.',
-    fact: () => 'That is the fact next door. Count the groups.',
-    near: () => 'Close! Check that fact again.',
-    zero: (it) => 'Lost the zero. ' + (it.b / 10) + ' tens, so add a zero.',
-    zero2: () => 'One zero too many. Times tens adds one zero.',
-    take: (it) => 'That is take away. Share means equal groups.',
+    fact: (it, v) => { const g = groupsOf(it, v); return g ? 'That is ' + g[0] + ' ' + TIMES + ' ' + g[1] + '. You need ' + it.a + ' ' + TIMES + ' ' + it.b + '.' : WHY.off(it, v); },
+    near: (it, v) => WHY.off(it, v),
+    share: (it, v) => v + ' ' + TIMES + ' ' + it.b + ' = ' + v * it.b + ', not ' + it.a + '.',
+    zero: (it) => it.a + ' ' + TIMES + ' ' + it.b / 10 + ' = ' + it.a * it.b / 10 + '. Then put one 0.',
+    zero2: (it) => it.a + ' ' + TIMES + ' ' + it.b / 10 + ' = ' + it.a * it.b / 10 + '. Put only one 0.',
     part: (it) => 'Times the ones too: ' + (it.a % 10) + ' ' + TIMES + ' ' + it.b + '.'
   };
   function judge(it, v) {
     v = +v; if (v === it.ans) return { ok: true };
-    const slip = it.slipOf && it.slipOf[v] || 'count';
-    return { ok: false, slip, why: (WHY[slip] || WHY.count)(it) };
+    let slip = it.slipOf && it.slipOf[v] || 'off';
+    if (slip === 'count' && Math.abs(v - it.ans) !== 1) slip = 'off';
+    return { ok: false, slip, why: (WHY[slip] || WHY.off)(it, v) };
   }
   /* How to do it: the head-math way, short steps */
   function howTo(it) {
@@ -116,8 +120,8 @@
       case 'tens': return it.q.includes('+') ? ['Add the tens: ' + Math.floor(a / 10) + ' tens + ' + b / 10 + ' tens = ' + Math.floor(ans / 10) + ' tens.', 'The ones stay ' + a % 10 + '.', 'So ' + ans + '.']
         : ['Take the tens: ' + Math.floor(a / 10) + ' tens ' + MINUS + ' ' + b / 10 + ' tens = ' + Math.floor(ans / 10) + ' tens.', 'The ones stay ' + a % 10 + '.', 'So ' + ans + '.'];
       case 'near': return [b + ' is ' + (b + 1) + ' take away 1.', a + ' + ' + (b + 1) + ' = ' + (ans + 1) + '.', (ans + 1) + ' ' + MINUS + ' 1 = ' + ans + '.'];
-      case 'fact5': { const g = Math.min(a, b) === 10 ? 10 : Math.min(a, b), n = a * b / g; const run = []; for (let i = 1; i <= Math.min(g, 10); i++) run.push(n * i);
-        return [a + ' ' + TIMES + ' ' + b + ' is ' + g + ' groups of ' + n + '.', 'Count by ' + n + ': ' + run.join(', ') + '.', 'So ' + ans + '.']; }
+      case 'fact5': { const n = [10, 5, 2].find((x) => x === a || x === b) || Math.min(a, b), g = a * b / n; const run = []; for (let i = 1; i <= g; i++) run.push(n * i);
+        return [a + ' ' + TIMES + ' ' + b + ': count by ' + n + ', ' + g + ' times.', run.join(', ') + '.', 'So ' + ans + '.']; }
       case 'fact9': { const big = Math.max(a, b), sm = Math.min(a, b);
         if (big === 9) return [sm + ' ' + TIMES + ' 10 = ' + sm * 10 + '.', 'Take one ' + sm + ' away.', sm * 10 + ' ' + MINUS + ' ' + sm + ' = ' + ans + '.'];
         if (sm % 2 === 0) return [big + ' ' + TIMES + ' ' + sm / 2 + ' = ' + big * sm / 2 + '.', 'Double it.', big * sm / 2 + ' + ' + big * sm / 2 + ' = ' + ans + '.'];
