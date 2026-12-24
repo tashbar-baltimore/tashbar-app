@@ -200,7 +200,12 @@ async function kidTests(browser) {
   try { const kf = await require('./lib/k1fast.js')(browser, openPage, K); kf.fails.forEach(fail); kf.oks.forEach(ok); } catch (e) { fail('K-1 first check crashed: ' + String(e).slice(0, 200)); }
   /* 2.0 (v2/README.md): every test a 2.0 piece brings in v2/tests/*.js runs here; each exports async (browser) => { fails, oks } */
   try { const V2T = path.join(__dirname, '..', 'v2', 'tests'); if (fs.existsSync(V2T)) for (const f of fs.readdirSync(V2T).filter(x => x.endsWith('.js')).sort()) {
-      try { const r = await require(path.join(V2T, f))(browser); (r.fails || []).forEach(fail); (r.oks || []).forEach(ok); } catch (e) { fail('2.0 test ' + f + ' crashed: ' + String(e).slice(0, 200)); } } } catch (e) { fail('2.0 tests could not run: ' + String(e).slice(0, 200)); }
+      /* each 2.0 test may build the whole site into a temp folder (about 315 MB with the full core); 26 never remove it, and on GitHub's runner
+         the copies filled the disk (candidate run 51564429903: 'No space left on device'). Remove only the temp folders this test made, after it ends;
+         Playwright's own folders stay. No check is skipped or changed. */
+      const TMP = require('os').tmpdir(), had = new Set(fs.readdirSync(TMP));
+      try { const r = await require(path.join(V2T, f))(browser); (r.fails || []).forEach(fail); (r.oks || []).forEach(ok); } catch (e) { fail('2.0 test ' + f + ' crashed: ' + String(e).slice(0, 200)); }
+      for (const d of fs.readdirSync(TMP)) if (!had.has(d) && !/^playwright/i.test(d)) { try { if (fs.statSync(path.join(TMP, d)).isDirectory()) fs.rmSync(path.join(TMP, d), { recursive: true, force: true }); } catch (e) {} } } } catch (e) { fail('2.0 tests could not run: ' + String(e).slice(0, 200)); }
   await keserTests(browser);
   /* lessons */
   /* the lessons page, plus PAGES-1 more kid pages opened the same way: the sampled lessons and the One Bite bites are shared out over them
