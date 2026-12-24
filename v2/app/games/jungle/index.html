@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Jungle Rescue</title>
+<link rel="stylesheet" href="/lib/fonts/andika.css">
+<link rel="stylesheet" href="../../stage/stage.css"><link rel="stylesheet" href="../../stage/game-kit.css"><link rel="stylesheet" href="jungle.css">
+<!-- JUNGLE RESCUE (seat G-JUNGLE, 2026-12-24): adventure #2 of Meir's 20 (docs/v2-all/GAMES-2-REBUILD.md, Dec24 00:51). A rescue helicopter over a
+     flooded jungle valley; the valley is the coordinate grid; he flies, lowers the winch, drops crates and follows flares. Design and checks: HANDOFF.md here. -->
+</head><body class="jr">
+<canvas id="world" aria-label="The flooded jungle valley, seen from the rescue helicopter"></canvas>
+<div id="hud"></div>
+<div id="radio" class="jr-radio" aria-live="polite" hidden></div>
+<div id="note" class="jr-note" hidden></div>
+<div id="map" class="jr-map" hidden><canvas width="200" height="200" aria-label="The rescue map: the grid and where the helicopter is"></canvas></div>
+<div id="ctl" class="jr-ctl" hidden>
+  <div id="stick" class="jr-stick" aria-hidden="true"><i></i></div>
+  <button id="turbo" class="jr-turbo" aria-label="Turbo">Turbo<span id="pips"></span></button>
+  <button id="act" class="jr-act">Winch</button>
+</div>
+<button id="pause" class="jr-pause" hidden aria-label="Pause">❚❚ Pause</button>
+<div id="ui"><div class="jr-loading">Jungle Rescue</div></div>
+<script src="../../stage/stage.js"></script><script src="../../stage/game-kit.js"></script>
+<script src="bank.js"></script>
+<script type="module" src="game.js"></script>
+</body></html>
