@@ -130,21 +130,26 @@
   /* ---------- the price bar (the lesson's tool): cut, shade, type ---------- */
   function closePanel() { var p = $('#panel'); if (p) { p.hidden = true; p.innerHTML = ''; } if (R) { R.panelOpen = false; R.panelKey = null; R.panelApi = null; } }
   function openBar(it) {
+    [].forEach.call(document.querySelectorAll('.me-banner'), function (x) { x.remove(); });
     R.panelOpen = true; if (R.state !== 'fix' && R.state !== 'model') R.state = 'panel'; actBtn(''); coach('');
     var KS = [1, 2, 4, 5, 10], k = 1, on = {}, typed = '', neg = false, pn = $('#panel'), lvl0 = 1;
     var whole = it.kind === 'price' ? it.W : it.kind === 'sale' ? it.C : it.O;
     var draw = function () {
       var cells = '', i; for (i = 0; i < k; i++) cells += '<button class="me-cell' + (on[i] ? (it.kind === 'sale' ? ' off' : ' on') : '') + '" data-pt="' + i + '" style="width:' + (100 / k) + '%">' + (k > 1 ? (Math.round(1000 / k) / 10) + '%' : '100%') + '</button>';
       var shaded = Object.keys(on).filter(function (x) { return on[x]; }).length * 100 / k;
-      var newBar = it.kind === 'chg' ? '<div class="me-bar2" style="width:' + Math.min(100, it.N / it.O * 100) * 0.62 + '%"><span>this week $' + it.N + '</span></div>' + (it.N > it.O ? '<div class="me-over" style="left:62%;width:' + ((it.N / it.O - 1) * 62) + '%"></div>' : '') : '';
+      /* percent of change: last week's bar is cut into parts; this week's bar sits under it on the same scale, and a rise shows its extra parts, each the size of one part */
+      var base = it.kind === 'chg' ? Math.min(62, 98 / Math.max(1, it.N / it.O)) : 100, up = it.kind === 'chg' && it.N > it.O, extra;
+      extra = up ? Math.round((it.N - it.O) * it.k / it.O) : 0;
+      var overCells = ''; for (i = 0; i < extra; i++) overCells += '<i style="width:' + (100 / extra) + '%"></i>';
+      var newBar = it.kind === 'chg' ? '<div class="me-bar2" style="width:' + Math.min(it.N / it.O, 1) * base + '%"><span>this week $' + it.N + '</span></div>' + (up ? '<div class="me-over" style="left:' + base + '%;width:' + ((it.N / it.O - 1) * base) + '%">' + overCells + '</div>' : '') : '';
       var hs = B.howTo(it), lvl = 1 + (k === it.k ? 1 : 0) + (k === it.k && (it.kind === 'chg' || Math.abs(shaded - Math.abs(it.p)) < 0.01) ? 1 : 0) + (typed && lvl0 >= 3 ? 1 : 0); lvl0 = lvl;
       var help = it.together ? '<div class="me-help"><b>Together</b><ol>' + hs.map(function (h, i) { return '<li class="' + (i < lvl ? 'on' : 'off') + '">' + (i < lvl ? esc(h) : '…') + '</li>'; }).join('') + '</ol></div>' : '';
       pn.innerHTML = '<div class="me-ptitle">' + ({ price: 'Your price', sale: 'The sale price', chg: 'Your book' })[it.kind] + '</div><p class="me-pq">' + esc(it.q) + '</p>' + help +
-        '<div class="me-barbox"><div class="me-barlabel">' + (it.kind === 'chg' ? 'last week $' + it.O + ' = 100%' : '$' + whole + ' = 100%') + '</div><div class="me-bar" style="width:' + (it.kind === 'chg' ? 62 : 100) + '%">' + cells + '</div>' + newBar + '</div>' +
+        '<div class="me-barbox"><div class="me-barlabel">' + (it.kind === 'chg' ? 'last week $' + it.O + ' = 100%' : '$' + whole + ' = 100%') + '</div><div class="me-bar" style="width:' + base + '%">' + cells + '</div>' + newBar + '</div>' +
         '<div class="me-cut"><span>Cut into</span>' + KS.slice(1).map(function (x) { return '<button class="me-k' + (x === k ? ' on' : '') + '" data-cut="' + x + '">' + x + '</button>'; }).join('') + (it.kind !== 'chg' ? '<em>' + (it.kind === 'sale' ? 'Off: ' : 'Shaded: ') + Math.round(shaded * 10) / 10 + '%</em>' : '') + '</div>' +
         '<div class="me-keypad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, it.kind === 'chg' ? '−' : '', 0, '⌫'].map(function (x) { return x === '' ? '<span></span>' : '<button class="me-key" data-k="' + x + '">' + x + '</button>'; }).join('') +
         '<div class="me-typed">' + (it.kind === 'chg' ? (neg ? '−' : '') + (typed || '?') + '%' : '$' + (typed || '?')) + '</div>' +
-        '<button class="st-go me-done" id="done"' + (typed ? '' : ' disabled') + '>' + (it.kind === 'chg' ? 'Write it in the book' : 'Set the price') + '</button></div>';
+        '<button class="st-go me-done" id="done"' + (typed ? '' : ' disabled') + '>' + (it.kind === 'chg' ? 'Write it down' : 'Set the price') + '</button></div>';
       pn.hidden = false;
       pn.querySelectorAll('[data-pt]').forEach(function (b) { b.onclick = function () { on[b.dataset.pt] = !on[b.dataset.pt]; snd('type', 0.2); draw(); }; });
       pn.querySelectorAll('[data-cut]').forEach(function (b) { b.onclick = function () { cut(+b.dataset.cut); }; });
@@ -164,10 +169,10 @@
     R.panelApi = { cut: cut, press: press, done: done, shade: function (n) { for (var i = 0; i < n; i++) on[i] = true; draw(); }, type: function (v) { typed = ''; neg = v < 0; String(Math.abs(v)).split('').forEach(press); } };
     draw();
     if (it.model) { var kk = it.k, parts = Math.abs(it.p) * kk / 100, partD = it.kind === 'chg' ? Math.abs(it.N - it.O) : it.part;
-      later(1.2, function () { cut(kk); coach('<b>Watch me:</b> cut $' + whole + ' into ' + kk + ' parts.'); });
-      later(3.4, function () { if (parts) R.panelApi.shade(parts); coach('<b>Watch me:</b> ' + (it.kind === 'chg' ? 'the change, $' + partD + ', is ' : it.p + '% is ') + parts + (parts === 1 ? ' part' : ' parts') + (it.kind === 'chg' ? ': ' + Math.abs(it.p) + '%.' : ': $' + partD + '.')); });
-      later(5.8, function () { R.panelApi.type(it.ans); coach('<b>Watch me:</b> ' + esc(B.howTo(it).slice(-1)[0])); });
-      later(8.2, function () { done(); }); }
+      later(1.2, function () { if (!R.panelApi) return; cut(kk); coach('<b>Watch me:</b> cut $' + whole + ' into ' + kk + ' parts.'); });
+      later(3.4, function () { if (parts && R.panelApi) R.panelApi.shade(parts); coach('<b>Watch me:</b> ' + (it.kind === 'chg' ? 'the change, $' + partD + ', is ' : it.p + '% is ') + parts + (parts === 1 ? ' part' : ' parts') + (it.kind === 'chg' ? ': ' + Math.abs(it.p) + '%.' : ': $' + partD + '.')); });
+      later(5.8, function () { if (!R.panelApi) return; R.panelApi.type(it.ans); coach('<b>Watch me:</b> ' + esc(B.howTo(it).slice(-1)[0])); });
+      later(8.2, function () { if (R.panelApi) done(); }); }
   }
   /* what the market does with a wrong price: shoppers walk past to the rival, or buy it all and he loses money */
   function consequence(it, v, j) {

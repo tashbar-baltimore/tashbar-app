@@ -32,7 +32,7 @@ const BOT = async function (opts) {
     return Math.hypot(x - s.x, y - s.y);
   };
   let apFor = null, apAt = null;   /* a free spot beside a wagon, stall or book, as a boy would walk up to it from the open side */
-  const approach = (s, o) => { if (apFor === o) return apAt; const rr = (o.r || 16) + 22; let best = null;
+  const approach = (s, o) => { if (apFor === o) return apAt; const rr = (o.r || 16) + 16; let best = null;
     [[0, 1], [0, -1], [1, 0], [-1, 0], [0.7, 0.7], [-0.7, 0.7], [0.7, -0.7], [-0.7, -0.7]].forEach((d) => { const ax = o.x + d[0] * rr, ay = o.y + d[1] * rr;
       const p = W.free(Math.floor(ax / T), Math.floor(ay / T)) && W.path(s.x, s.y, ax, ay); if (p && (!best || p.length < best.n)) best = { x: ax, y: ay, n: p.length }; });
     apFor = o; apAt = best || { x: o.x, y: o.y + rr }; return apAt; };
@@ -152,6 +152,21 @@ module.exports = async function (browser) {
     if (errs.length) out.fails.push('Market Empire 1366: ' + errs.slice(0, 4).join(' | ')); else out.oks.push('Market Empire 1366: no page errors, no missing files');
     await ctx.close();
   } catch (e) { out.fails.push('Market Empire 1366: ' + String(e).slice(0, 300)); }
+  for (const [w, h] of [[1366, 768], [1366, 650]]) try {   /* review 1 MUST: the price bar's gold button stays on a Chromebook screen */
+    const { pg, ctx, errs } = await page(w, h);
+    await pg.click('#go'); await pg.waitForFunction(() => __emp.state());
+    const seen = [];
+    for (const kind of ['price', 'chg']) {
+      await pg.evaluate(BOT, { untilSrc: 's => s.panel && s.state === "panel" && !s.cur.model && s.cur.kind === "' + kind + '"', maxG: 40000 });
+      seen.push(await pg.evaluate(() => { const d = document.querySelector('#done'), b = d && d.getBoundingClientRect(), p = document.querySelector('#panel').getBoundingClientRect();
+        return { kind: __emp.state().cur.kind, ok: !!b && b.top >= 0 && b.bottom <= innerHeight + 1 && p.bottom <= innerHeight + 1, b: b && Math.round(b.bottom), H: innerHeight }; }));
+      await pg.evaluate(() => { const it = __emp.R.cur, api = __emp.panel(); if (api) { api.type(it.ans); api.done(); } __emp.step(3); });
+    }
+    const bad2 = seen.filter((x) => !x.ok);
+    if (bad2.length) out.fails.push('Market Empire ' + w + 'x' + h + ': the gold button is off the screen (' + JSON.stringify(bad2) + ')'); else out.oks.push('Market Empire ' + w + 'x' + h + ': the price bar and its gold button fit the window (' + seen.map((x) => x.kind + ' button bottom ' + x.b + ' of ' + x.H).join(', ') + ')');
+    if (errs.length) out.fails.push('Market Empire ' + w + 'x' + h + ': ' + errs.slice(0, 3).join(' | '));
+    await ctx.close();
+  } catch (e) { out.fails.push('Market Empire ' + w + 'x' + h + ': ' + String(e).slice(0, 300)); }
   try {
     const { pg, ctx, errs } = await page(390, 844, true);
     await pg.tap('#go'); await pg.waitForFunction(() => __emp.state());

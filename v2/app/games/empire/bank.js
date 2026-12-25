@@ -71,8 +71,8 @@
     }
     /* chg */
     if (v === -it.p) return { ok: false, slip: 'sign', why: it.N > it.O ? 'It went up. No minus sign.' : 'It went down. Use the minus sign.' };
-    if (Math.abs(Math.abs(v) - it.byNew) < 1e-9) return { ok: false, slip: 'new', why: 'Cut the START amount, $' + it.O + ', not $' + it.N + '.' };
     if (Math.abs(v) === Math.abs(it.N - it.O)) return { ok: false, slip: 'dollars', why: 'That is dollars. How many percent of $' + it.O + '?' };
+    if (Math.abs(Math.abs(v) - it.byNew) < 1e-9) return { ok: false, slip: 'new', why: 'Cut the START amount, $' + it.O + ', not $' + it.N + '.' };
     return { ok: false, slip: 'cut', why: 'Change $' + Math.abs(it.N - it.O) + ' out of $' + it.O + '. Cut $' + it.O + '.' };
   }
   function pl(n) { return n + (n === 1 ? ' part' : ' parts'); }
