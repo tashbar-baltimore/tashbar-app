@@ -86,7 +86,7 @@ async function run(mode, size) {
         await shot(W + '-9-summary'); if (size === 390) await p.tap('#cBack'); else await p.click('#cBack');
         await until(z => z.scene === 'court' && !z.overlay, 3000, 'back to court'); break;
       }
-      if (s.open) { await tapT(s.x0 + RW1(), 4.5); await until(z => z.room > s.room, 12000, 'next room'); await until(z => z.camStill && !z.demo || z.demo, 3000, 'camera'); continue; }
+      if (s.open) { await tapT(s.x0 + 14.5, 4.5); await until(z => z.room > s.room, 12000, 'next room'); await until(z => z.camStill && !z.demo || z.demo, 3000, 'camera'); continue; }
       if (!s.item || s.busy || !s.camStill) { await p.waitForTimeout(100); continue; }
       /* struggling: in room 1 two misses (the Steward then shows it, and a fresh one comes); in room 3 one miss then the fix */
       const plan = { 1: 2, 3: 1 }[s.room] || 0, wrong = mode === 'struggle' && (missN[s.room] || 0) < plan; if (wrong) missN[s.room] = (missN[s.room] || 0) + 1;
@@ -101,6 +101,7 @@ async function run(mode, size) {
     const L = res.wings[W].log, firsts = L.filter(x => x.first).length, shown = L.filter(x => x.shown).length;
     if (mode === 'fluent') ok(firsts === L.length && L.length === 9, `${W}: fluent ${firsts}/${L.length} first-try (9 decisions)`);
     else { ok(shown >= 1 && L.filter(x => x.shown).every(x => !x.first), `${W}: the item the Steward showed is logged as helped, never mastered`); ok(L.filter(x => x.tries > 1).every(x => !x.first), `${W}: a miss never counts as first try`); }
+    const cr = (await snap()).crests[W]; ok(cr === (mode === 'fluent' ? 3 : 2), `${W}: stars earned ${cr} (3 only with no help)`);
     console.log(`  ${W}: ${res.wings[W].secs}s, summary: ${res.wings[W].summary.slice(0, 140)}`);
   }
   /* pause and idle: nothing moves, nothing counts */

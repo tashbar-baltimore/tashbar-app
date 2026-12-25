@@ -21,7 +21,6 @@ function resize() {
   var r = cv.getBoundingClientRect(); DPR = Math.min(window.devicePixelRatio || 1, 2); W = r.width; H = r.height;
   cv.width = Math.max(1, Math.round(W * DPR)); cv.height = Math.max(1, Math.round(H * DPR));
   SC = Math.min(W / (RW * T), H / (RH * T));
-  if (W / (RW * T) < 0.75 * H / (RH * T)) SC = Math.min(H / (RH * T), W / (11 * T));   /* a tall phone: bigger tiles, the camera follows him across the room */
   VC = W / (T * SC); OX = VC >= RW ? (W - RW * T * SC) / 2 : 0; OY = (H - RH * T * SC) / 2;
 }
 window.addEventListener('resize', resize);
@@ -271,7 +270,7 @@ var GC = {
   miss: function (r, j) { var right = r.item.it.gates.filter(function (g) { return g.key === j.right; })[0], v = GC.val(r, r.anchor);
     r.anim = { k: 'short', t: 0, far: right && v > right.v }; r.busy = true; setTimeout(function () { r.busy = !!r.helpPending; }, 1200);
     var dir = right ? (v > right.v ? 'The anchor is <b>too far</b> along.' : 'The anchor is <b>not far enough</b> along.') : '';
-    return dir + ' Each step on the rail is <b>' + fracLabel(r.item.it.line.tick) + '</b>. ' + esc(j.why || ''); },
+    return dir + ' Each step on the rail is <b>' + fracLabel(r.item.it.line.tick) + '</b>. ' + (j.slip ? esc(j.why || '') : 'Count the steps again.'); },   /* a known slip gets its own line; the full working (which names the answer) waits for the Steward */
   demo: function (r, it) { var j = RIVERBANK.judge(it.lv, it.i, ''), g = it.it.gates.filter(function (x) { return x.key === j.right; })[0], L = it.it.line, n = GC.n(it), x0 = r.x0, st = [];
     var kR = Math.round((g.v - L.lo) / L.tick), k0 = it.it.from ? Math.round((it.it.from.v - L.lo) / L.tick) : 0, dir = kR >= k0 ? 1 : -1;
     st.push({ act: function () { r.anchor = null; } }, { say: '<b>Watch me.</b> Each step on the rail is <b>' + fracLabel(L.tick) + '</b>. I start at ' + (it.it.from ? 'the lamp, ' + it.it.from.label : fracLabel(L.lo)) + '.' }, { walk: [GC.tx(r, k0), RY] }, { wait: 0.5 });
@@ -300,7 +299,7 @@ var GC = {
     for (var p = 1; p < 4; p++) { ctx.beginPath(); ctx.moveTo(hx - len * p / 4, y); ctx.lineTo(hx - len * p / 4, y + 0.8 * S); ctx.stroke(); }
     if (b < 1) { ctx.fillStyle = '#5b4a3c'; ctx.fillRect(hx - 0.15 * S, Q(3.2), 0.3 * S, 2.6 * S * (1 - Math.min(1, b)) + 0.2 * S); }
     if (r.anim && r.anim.k === 'short' && r.anim.far && r.anim.t > 0.4 && r.anim.t < 0.9) { ctx.fillStyle = '#ffffff55'; ctx.beginPath(); ctx.arc(P(x0 + 11.6), Q(4.5), 0.35 * S, 0, 7); ctx.fill(); }
-    if (r.item && !r.open) plaque(P(x0 + 3), Q(0.08), 7 * S, 0.82 * S, GC.ask(r.item).replace(/^Set the anchor at /, ''));
+    if (r.item && !r.open) plaque(P(x0 + 3), Q(0.08), 7 * S, 0.82 * S, GC.ask(r.item).replace(/^Set the anchor at /, '').replace(/\.$/, ''));
   }
 };
 var G = { A: GA, B: GB, C: GC };
@@ -345,7 +344,7 @@ function buildWing(id) {
   enterRoom(map.rooms[0]);
 }
 function setTask(a, s) { $('ask').textContent = a; $('sub').textContent = s; }
-function side() { var h = ''; if (scene === 'wing' && wing.id === 'B' && curRoom() && curRoom().item && !curRoom().open) h += '<button id="bHear">Hear it</button>';
+function side() { var h = ''; if (voiceOK && scene === 'wing' && wing.id === 'B' && curRoom() && curRoom().item && !curRoom().open) h += '<button id="bHear">Hear it</button>';
   if (scene === 'wing' && curRoom() && curRoom().kind === 'rapid' && !curRoom().open) h += '<span class="sub">Chazara ' + (curRoom().rapidDone || 0) + ' of 4</span>';
   h += '<span class="sub" title="First try, no help">Keys ' + stats.keys + '</span>'; $('side').innerHTML = h;
   var bh = $('bHear'); if (bh) bh.onclick = function () { var r = curRoom(); if (!speak(r.item.it.word)) say('This computer cannot say the word. Look at the stone.', '', 2200); }; }
@@ -429,6 +428,7 @@ cv.addEventListener('pointerdown', function (e) { if (overlay || paused || demo)
   var b = cv.getBoundingClientRect(), px = (e.clientX - b.left - OX) / (T * SC) + camX, py = (e.clientY - b.top - OY) / (T * SC), tx = Math.floor(px), ty = Math.floor(py);
   var r = roomAt(tx); if (!r) return;
   if (scene === 'wing' && r.kind === 'crest' && tx === r.x0 + 7 && ty === 4) { walkTo(nextTo(tx, ty), summary); return; }
+  if (scene === 'wing' && tile(tx, ty) === 4 && r.open) { walkTo([[tx + 2, ty]]); return; }   /* an open door: through it, into the next room */
   if (scene === 'wing' && r === curRoom() && r.item && G[wing.id].tap(r, tx, ty, px)) return;
   if (!solid(tx, ty)) walkTo([[tx, ty]]); else { var n = nextTo(tx, ty); if (n.length) walkTo(n); } });
 function showMe() { if (scene !== 'wing' || paused || overlay) return; var r = curRoom(); if (r && r.item && !r.open && !demo) helpDemo(r); }
