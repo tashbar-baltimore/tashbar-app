@@ -316,7 +316,7 @@ is a lit float + a plank board, same as the rope's own).
 - **Why:** Meir 19:43 ET asked for distinct stages, rewarded route choice and visible progression; the fork is the route choice, earned by skill, never by time.
 - **Checks:** build `V2_OUT=<dir> node v2/build.js`; scratch driver river8.js (`JUMP`, `NP`, `Q`, `MISSRES=all`, `FAR`, `SLOW`, `FORK=calm`, `SHUTTRY`); gorge boards: `window.__river.gm(lv, i)` returns the boards for any rope.
 
-## 2026-12-25 05:47 UTC — candidate f4e53c200 (branch claude/festive-wright-71rmhk-river5)
+## 2026-12-25 05:47 UTC — candidate f4e53c200 (06:15: now e3de862e7, old-rope cargo check after each fork; surge flows into the fork) (branch claude/festive-wright-71rmhk-river5)
 - Done: REV-RIVER-FLAG-2 MUST (repeat bar drawn over the digit, world.js drawNum) in 7d6586bcf; cargo check for negative answers (game.js otherForm: −3 → '1 − 4') in f4e53c200. 471/771 items get a cargo check, 0 wrong pairs.
 - Kept exact for review: fc16892f9, 671c558f4, f72e9dd6e, 8e053a7ad (REV-RIVER-FLAG-3). Review seat for this one: REV-RIVER-FLAG-4.
 - Next step: cut fork + flood-surge overhead (about 34 s a mission) and add a second real math choice per ride, without a clock; target 15+ choices a minute fluent (now about 9-11). Then the REV-RIVER-FLAG-2 SHOULDs: 'Whoosh!' banner over the rope bar at 1366; a rock clipping the camera (white wedge).
