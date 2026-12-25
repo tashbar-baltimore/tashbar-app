@@ -52,6 +52,7 @@ with sync_playwright() as pw:
    for j in range(4):
     s=state(); assert s['stage']==mission and s['turn']==j,(s['stage'],s['turn'])
     assert state()['ship']['z']==0
+    assert not page.locator('#hud').is_visible() and page.locator('#hud').text_content()==''
     targets_ok()
     if mission==1 and j==0:
      page.locator('#help').click(); assert state()['paused'];page.locator('#reveal').click();assert state()['helped'] and state()['revealGuide']
@@ -70,7 +71,17 @@ with sync_playwright() as pw:
      assert state()['phase']=='tow' and not state()['pending']
      assert state()['total']==8+j
      page.screenshot(path=f'{out}/{w}-tow.png')
-     map_to(state()['item']['d']['from']);wait('!document.querySelector("#act").disabled');act()
+     base=state()['item']['d']['from'];assert page.locator('#ask').inner_text()==f'Deliver cargo to dock ({base[0]}, {base[1]}).'
+     assert not page.locator('#hud').is_visible()
+     if j==0:
+      bad=[9 if base[0]==10 else base[0]+1,base[1]]
+      for k in (3,4):
+       map_to(bad);wait('!document.querySelector("#act").disabled');act()
+       assert state()['total']==8 and state()['attempts']==k
+       if k==4:
+        assert state()['mode']=='help' and not state()['revealGuide']
+        assert 'From (0, 0)' in page.locator('#dialog').inner_text();page.locator('#guide').click()
+     map_to(base);wait('!document.querySelector("#act").disabled');act()
     assert state()['pending'],state()
     if j==0:page.screenshot(path=f'{out}/{w}-stage{mission+1}.png')
     page.locator('#next').click()
@@ -80,7 +91,7 @@ with sync_playwright() as pw:
   end=state()
   assert end['completed'] and end['total']==12 and end['first']==9,end
   assert end['receipts'][0]['attempts']==2 and not end['receipts'][0]['firstTry']; assert end['receipts'][4]['helped'] and not end['receipts'][4]['firstTry']
-  assert end['receipts'][8]['attempts']==2 and not end['receipts'][8]['firstTry']
+  assert end['receipts'][8]['attempts']==4 and not end['receipts'][8]['firstTry']
   assert all(x['decision']!=None for x in end['receipts'])
   assert len(errors)==0,errors
   assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
