@@ -5,6 +5,7 @@ html,body.ra{margin:0;height:100%;overflow:hidden;background:#2b1a0e}
 #ui{position:fixed;inset:0;pointer-events:none;font-family:"Andika","Trebuchet MS",system-ui,sans-serif}
 #ui [hidden]{display:none!important}
 #ui button,#ui .ra-panel,#ui .ra-card,#ui .st-hud,#ui label{pointer-events:auto}
+#ui .ra-card,#ui .ra-miss,#ui .ra-tell,#ui .ra-panel{z-index:4}   /* above the gate numbers (gfx-label z 3): the why, the teaching and Pause are never covered */
 .ra-loading{position:absolute;inset:0;display:grid;place-items:center;color:#ffe2a8;font-size:48px;font-weight:900;text-shadow:0 3px 12px #000}
 
 /* HUD: the stage's own (jar, streak, sound), then the stage name, the place and Pause */
