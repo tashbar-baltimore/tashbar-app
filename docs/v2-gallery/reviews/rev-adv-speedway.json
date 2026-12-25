@@ -1,0 +1,23 @@
+{
+ "seat": "REV-ADV-SPEEDWAY",
+ "reviewer": "session_01T4M7XogVSThs6dthWizYv6 (built, fixed and reviewed none of Speedway Arena)",
+ "builder": "session_01GJ5WbCc9qXsQuKPZe1z4ev",
+ "commit": "a8bda754a",
+ "branch": "claude/blissful-cerf-5glgf2",
+ "date": "2026-12-25",
+ "verdict": "NOT PASSED (2 MUST)",
+ "how": "Exact a8bda754a in its own worktree. Read bank.js whole (every set, every look-alike, WHY, How to do it, the 32 words). Ran v2/tests/speedway.js. Probe rev-adv-speedway-probe.js (copy into v2/tests/): real-time solo race (times at 1366, spelling at 390) and a two-racer race (add to 20 / spelling) at 1366, screenshots at 3, 7 and 12 s, looked at.",
+ "kits": "speedway.js 11 ok, 0 fails. Probe 4 ok, 0 page errors.",
+ "good": [
+  "Steering is the answer: the lane he flies through is his choice; a gate he never chose is no answer and pays nothing; look-alikes are real mistakes (one off, the flip in take-away, plus for times, the divisor, ie/ei, silent letters, doubles), each named; pace eases after misses; ghost of his best; two racers on one Chromebook, own sets, no money.",
+  "Library hover racers (cast boy and Sam), library gates and four panoramas; the pseudo-3D road reads well at 1366 and 390; the steering pad fits the phone."
+ ],
+ "must": [
+  "MUST-A1 (the worked example shows a wrong answer as picked): in Watch me, step 3 sets P.lane = it.ans (game.js:138) but never repaints the card, so the card keeps lighting the lane the kart started in. Seen in 3 of 4 screens: two racers, red \"So I steer into the gate with 13.\" with 14 lit, blue \"...with surprise.\" with \"suprise\" lit; 390 \"...with surprise.\" with \"surprize\" lit. Fix: paintCard(P) right after P.lane = it.ans.",
+  "MUST-A2 (How to do it, times): \"Think of 4 groups of 7. Use a fact you know: 4 x 6 = 24. Add one more group of 4: 24 + 4 = 28.\" In 4 groups of 7, the group added is a group of 7, not 4: the help mixes two pictures. Fix (bank.js howTo times): \"Think of 7 groups of 4\" (b groups of a), then a x (b-1) is one group fewer, and one more group of a is right."
+ ],
+ "should": [
+  "The roadside pines, rocks and flags are drawn in code on the canvas (game.js:294-297); use library props as the gates and racers do.",
+  "In the two-racer race the gate boards are small at the far distance (spelling words hard to read until close); a closer sign line or larger boards would help the spelling racer."
+ ]
+}
