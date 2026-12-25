@@ -69,7 +69,7 @@ function render(){
     </div>
     <div class="set-row" style="max-width:none;margin-top:1.5vh"><span>Categories</span><div class="chips" id="mkC">${[2,3,4,5,6].map(n => `<button class="chip ${n === ui.nc ? 'on' : ''}" data-n="${n}">${n}</button>`).join('')}</div>
       <span>Questions in each</span><div class="chips" id="mkR">${[3,4,5].map(n => `<button class="chip ${n === ui.nr ? 'on' : ''}" data-n="${n}">${n}</button>`).join('')}</div>
-      <span>Money</span><div class="chips" id="mkV">${[100,200].map(n => `<button class="chip ${n === ui.step ? 'on' : ''}" data-n="${n}">${money(n)}s</button>`).join('')}</div></div>
+      <span>Points</span><div class="chips" id="mkV">${[100,200].map(n => `<button class="chip ${n === ui.step ? 'on' : ''}" data-n="${n}">${money(n)}s</button>`).join('')}</div></div>
     <div class="set-row" style="max-width:none"><span>Look</span><div class="chips" id="mkT">${Q.THEMES.map(t => `<button class="chip ${t.id === M.theme ? 'on' : ''}" data-t="${t.id}">${t.name}</button>`).join('')}</div></div>
     <div class="set-row" style="max-width:none"><span>Music</span><div class="chips" id="mkM">${Object.keys(Q.MUSIC).map(k => `<button class="chip ${k === M.music ? 'on' : ''}" data-m="${k}"><span class="emoji">${Q.MUSIC[k].emoji}</span> ${Q.MUSIC[k].name}</button>`).join('')}</div></div>
     <div class="mk-tools" style="margin-top:1vh"><button class="btn sm" id="mkLessons">📚 Fill the whole game from lessons</button></div>
