@@ -89,7 +89,7 @@ body.st,body{background:#cfe2ea;overflow:hidden;height:100vh;margin:0;font-famil
 .fl-time{font-size:20px;margin:4px 0;color:#1d4a63}.fl-time b{color:#b26a00}
 
 /* PAUSE (as in Sky Bridges) */
-.fl-pz{position:fixed;left:10px;top:66px;z-index:30;font:800 17px Andika,system-ui,sans-serif;color:#fff;background:rgba(10,30,50,.72);border:2px solid rgba(255,255,255,.85);border-radius:14px;padding:6px 12px;min-height:44px;cursor:pointer}
+.fl-pz{position:fixed;left:10px;top:66px;z-index:30;font:800 17px Andika,system-ui,sans-serif;color:#fff;background:rgba(10,30,50,.72);border:2px solid rgba(255,255,255,.85);border-radius:14px;padding:6px 12px;min-height:44px;min-width:44px;cursor:pointer}   /* a 44 px tap target at least, like the button kit's round buttons (docs/BUTTON-SYSTEM.md) */
 .fl-pz:focus-visible,.fl-pause button:focus-visible{outline:4px solid #4ab3ff;outline-offset:3px}
 .fl-pause{position:fixed;inset:0;z-index:2147483200;background:rgba(5,15,30,.94);display:grid;place-items:center}
 .fl-pause>div{background:#fffdf6;color:#1c2a3a;border-radius:20px;padding:22px 30px;text-align:center;max-width:min(460px,90vw)}

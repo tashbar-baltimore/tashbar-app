@@ -416,7 +416,12 @@ export async function createWorld(canvas) {
   function pickAt(x, y) {
     for (const g of G) { const s = screenOf(g.g.position.clone()), e = screenOf(g.g.position.clone().add(new THREE.Vector3(3.6, 0, 0))), r = Math.max(36, Math.abs(e.x - s.x) * 1.15), b = screenOf(g.g.position.clone().add(new THREE.Vector3(0, 5.1, 0)));
       if (Math.hypot(x - s.x, y - s.y) < r ) return { type: 'gate', i: g.key }; }
-    toNdc(x, y); const hit = new THREE.Vector3(); if (!ray.ray.intersectPlane(floorPlane, hit)) return null;
+    toNdc(x, y);
+    /* MUST-F4: a house on a flood turn is drawn standing up, its red roof 1 to 1.5 rows above its crossing on the screen: a tap on the drawn
+       house (roof, walls or the boy on it) is that house's crossing, tested before the ground under the finger */
+    const RV = R4.filter(g => g.parent && g.visible);
+    if (RV.length) { const rh = ray.intersectObjects(RV, true)[0]; let o = rh && rh.object; while (o && !(o.userData && o.userData.p && o.userData.boy)) o = o.parent; if (o) return { type: 'cross', x: o.userData.p[0], y: o.userData.p[1], roof: 1 }; }
+    const hit = new THREE.Vector3(); if (!ray.ray.intersectPlane(floorPlane, hit)) return null;
     for (const f of F) if (inPoly(hit.x, hit.z, f.xy)) return { type: 'field', i: f.key };
     const gxv = hit.x / U + 5, gyv = -hit.z / U + 5, cx = Math.round(gxv), cy = Math.round(gyv);
     if (cx < 0 || cx > N || cy < 0 || cy > N) return null;
@@ -455,6 +460,10 @@ export async function createWorld(canvas) {
       live.push({ obj: g, tick(dt, t) { if (!g.parent) return false; if (armR && !g.userData.saved) armR.rotation.z = -2.4 + Math.sin(t * 7 + i) * 0.5; } });
       return g; }); }
   let R4 = [];
+  /* where his drop went on a miss: an orange ring on that crossing, until the next turn (SHOULD, REV-G-FLIGHT-3-R3) */
+  function missMark(p) { const m = new THREE.Mesh(new THREE.RingGeometry(1.1, 1.6, 32), new THREE.MeshBasicMaterial({ color: 0xff7a1a, transparent: true, opacity: 0.95, depthTest: false }));
+    m.rotation.x = -Math.PI / 2; m.position.set(gx(p[0]), 0.25, gz(p[1])); m.renderOrder = 21; m.userData.miss = p.slice(); turn.add(m);
+    live.push({ obj: m, tick(dt, t) { if (!m.parent) return false; const k = 1 + Math.sin(t * 6) * 0.12; m.scale.set(k, k, k); } }); return m; }
   /* the boat comes in to the raft; the boy on that roof climbs down into it; it sails off to the barn */
   function rescue(p) { const X = gx(p[0]), Z = gz(p[1]), roof = R4.find(g => g.userData.p[0] === p[0] && g.userData.p[1] === p[1]);
     const boat = copy('boat-3', 4.4); boat.position.set(X + 18, 0.1, Z + 6); turn.add(boat);
@@ -553,6 +562,8 @@ export async function createWorld(canvas) {
       return new Promise(res => { flock.res = res; }); },
     birds: sendBirds, climb, flying: () => !!flight || !!flock, flockLive: () => !!flock,
     boardsAt: () => BOARDS.map((B, i) => ({ i, label: B.s.userData.label, up: B.s.center.x === 1 && B.s.center.y === 0.5, across: B.s.center.x === 0.5 && B.s.center.y === 1 && !B.drop, top: B.s.material.depthTest === false && B.s.material.fog === false, at: screenOf(B.s.getWorldPosition(new THREE.Vector3())), px: Math.abs(screenOf(B.s.getWorldPosition(new THREE.Vector3())).y - screenOf(B.s.getWorldPosition(new THREE.Vector3()).addScaledVector(new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion), B.s.scale.y)).y), ground: screenOf(posts.localToWorld(B.p.clone())) })),   /* REV-G-FLIGHT-3: tests check each board against its line */
+    missMark, missMarks: () => turn.children.filter(o => o.userData && o.userData.miss).map(o => o.userData.miss),
+    roofScreen: () => R4.filter(g => g.parent && g.visible).map(g => { g.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(g.children[0]), top = screenOf(new THREE.Vector3((b.min.x + b.max.x) / 2, b.max.y - (b.max.y - b.min.y) * 0.18, (b.min.z + b.max.z) / 2)); return { p: g.userData.p.slice(), roof: top, ground: screenOf(new THREE.Vector3(g.position.x, 0, g.position.z)) }; }),
     pickAt, planeScreen, screenAtPoint(p) { return screenOf(new THREE.Vector3(gx(p[0]), 0, gz(p[1]))); },
     screenOfGate(i) { const g = G[i]; return g ? screenOf(g.g.position.clone()) : null; }, screenOfField(i) { const f = F[i]; return f ? screenOf(new THREE.Vector3(f.cx, 1, f.cz)) : null; }
   };

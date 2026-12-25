@@ -387,7 +387,9 @@ function answered(ok) {
     R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 6, it: B.item(it.lv, j), more: true });
   }
   const run = R, on = () => { if (R === run) setTimeout(() => { if (R === run) next(); }, 700); };
-  K.miss({ line: it.v.why, go: R.sendBack ? 'Show me how' : 'Fly on', onGo: R.sendBack ? () => howTo(it, on) : on, howTo: R.sendBack ? null : (h) => { h.close(true); howTo(it, on); } });
+  const mine = DROPK[it.kind] && /^\d+,\d+$/.test(it.key || '') ? 'You dropped it at (' + it.key.replace(',', ', ') + '). ' : '';   /* he sees where his drop went (SHOULD, REV-G-FLIGHT-3-R3) */
+  if (mine) W.missMark(it.key.split(',').map(Number));
+  K.miss({ line: mine + it.v.why, go: R.sendBack ? 'Show me how' : 'Fly on', onGo: R.sendBack ? () => howTo(it, on) : on, howTo: R.sendBack ? null : (h) => { h.close(true); howTo(it, on); } });
   save(); tag();
 }
 /* between turns, now and then (never while he thinks, off in Calm): one gust of wind a run */
