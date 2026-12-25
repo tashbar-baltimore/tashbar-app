@@ -71,9 +71,10 @@
         if (kind === 'goat') T.push({ kind: 'goat', x: x, lane: lane, w: 1.4, tall: true });
         else if (kind === 'pumpkin') T.push({ kind: 'pumpkin', x: x + 4, lane: lane, w: 1.0, roll: 3 + Math.min(4, k * 0.5) });   /* rolls toward him */
         else { var from = lane === 1 ? (Math.random() < 0.5 ? 0 : 2) : lane; T.push({ kind: 'ducks', x: x, lane: from, ly: from, dir: from === 0 ? 1 : -1, w: 2.0, waddle: 0.55 + k * 0.03 }); }
-        /* apples: a short row in another lane, close by, so picking them up is a real choice */
-        var al = (lane + 1 + ((Math.random() * 2) | 0)) % 3, ax = x - 2 + Math.random() * 3;
-        for (var a = 0; a < 3; a++) T.push({ kind: 'apple', x: ax + a * 1.3, lane: al, w: 0.8, low: true });
+        /* apples (REV-G-MARKET-7 SHOULD 2): at every other thing only, a short row in the thing's OWN lane just before it,
+           so picking them up means staying in that lane a little longer and then steering away in time: a real choice */
+        if (n % 2 === 1) { var al = kind === 'ducks' ? from : lane, ax = x - 9 + Math.random();
+          for (var a = 0; a < 3; a++) T.push({ kind: 'apple', x: ax + a * 1.3, lane: al, w: 0.8, low: true }); }
       }
       n++; x += gap + Math.random() * 4;
     }
@@ -107,11 +108,11 @@
     mount(play); var calm = still(); o.calm = calm;
     var bg = new Image(); bg.src = o.bg;
     var pr = play.getBoundingClientRect(), phone = pr.height > pr.width * 1.1;   /* REV-G-MARKET: a phone street runs a little slower */
-    var C = o.corner || null, L = o.short ? 34 : 60, v0 = (phone ? 0.85 : 1) * (o.lvl2 ? 14 : 11.5) * (1 + 0.035 * o.k) * (o.final ? 1.08 : 1) * (calm ? 0.8 : 1);
-    var boost = o.boost === 2 ? 1.42 : o.boost === 1 ? 1.3 : 1, T0 = 60 / ((o.lvl2 ? 14 : 11.5) * (1 + 0.035 * o.k) * (calm ? 0.8 : 1));   /* seconds a plain clean stretch takes */
+    var C = o.corner || null, L = o.short ? 46 : 84, v0 = (phone ? 0.85 : 1) * (o.lvl2 ? 14 : 11.5) * (1 + 0.035 * o.k) * (o.final ? 1.08 : 1) * (calm ? 0.8 : 1);
+    var boost = o.boost === 2 ? 1.42 : o.boost === 1 ? 1.3 : 1, T0 = 84 / ((o.lvl2 ? 14 : 11.5) * (1 + 0.035 * o.k) * (calm ? 0.8 : 1));   /* seconds a plain clean stretch takes */
     if (C) o.cx = Math.round(L * 0.55);
     var things = deal(o, L), me = 0, spd = v0 * boost, slow = 0, burst = 0, t = 0, SPEED = o.speed || 1, shake = 0;
-    var rival = o.rival, rvBase = 0.86 / T0;   /* Dovi rides a steady bike: about 0.86 of a shop in the time a plain stretch takes */
+    var rival = o.rival, rvBase = (o.mission === 3 ? 0.97 : 0.86) / T0;   /* Dovi rides a steady bike: about 0.86 of a shop in the time a plain stretch takes; on the race home (mission 3) he pedals harder, so holding Go and dodging both matter (REV-G-MARKET-7 SHOULD 1) */
     var S = (GFX && GFX.steer ? GFX.steer : steer0)({ lanes: [0, 1, 2], lane: o.lane == null ? 1 : o.lane, slide: 12, jumpV: o.springs ? 8.6 : 7.2, gravity: 26, onLand: function () { snd('sfx-pop-2', 0.25); } });
     var M = (GFX && GFX.meter ? GFX.meter : meter0)();
     /* GAMES 2.0: the gas and brake he holds, the turbo he banked (first-try errands) and fires himself, the bell he earned (races won) */
