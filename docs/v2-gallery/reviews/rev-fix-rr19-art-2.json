@@ -1,0 +1,24 @@
+{
+ "seat": "REV-FIX-RR19-ART-2",
+ "reviewer": "independent (built, fixed and reviewed none of RR19 before): session_01884AzBShwfLS2xY1WsYWLJ, lock claude/claim-rev-fix-rr19-art-2",
+ "owner": "03 session_0185JPkz9NQxTgRGsGV4c2vT (FIX-RR19-ART r2: lesson fix exact 18c646495; order docs/art-orders/RR19-TWINS.md as revised in 446ad1516, branch claude/gifted-franklin-3i71t7 head b338864f5, the only branch that holds it)",
+ "date": "2026-12-25",
+ "verdict": "NOT PASSED: the lesson fix passes (MUST-1 fixed exactly); 2 MUST in the art order, rows 22 and 36, with a tested 4-line patch. Fix those two prompts before the order is sent.",
+ "how": "Compared 18c646495's changed lines with REV-FIX-RR19-ART's RR19-ART-DOUGH.patch; applied that patch to the parent; reran node docs/v2-all/program/rr2stage.js T-0014 T-0021 at 18c646495 and diffed. Walked every twin in the 7 lesson JSONs (72) and listed the ones with no picture. Parsed all 53 order rows: numbering, name pattern, size, lesson, no clash with art/pics or RR-TWINS.md, picture rules; matched each row to its twin by lesson and question; read every prompt beside its story, question, answer and wrong choices. g2-math-pv with G2ONLY=reading/t0014,reading/t0021.",
+ "passes": [
+  "MUST-1 fixed exactly: 18c646495 changes the same 6 lines as RR19-ART-DOUGH.patch (T-0014.json, t0014.js, t0021.js); core-math-meas0404-today is gone from all three; regenerating T-0014 and T-0021 with rr2stage.js gives byte-identical pages.",
+  "Counts: 72 twins in the 7 lessons, 19 with a picture, 53 without; the order has exactly those 53, one row each, RR19-TWINS-1..53 in order, every name rr-twin-t00NN-<place>.webp for its own lesson, 1100x620, none already in art/pics or in RR-TWINS.md, no repeated name, every prompt carries the picture rules (boys and men only, no text, kosher).",
+  "Robot: g2-math-pv t0014 + t0021 OKS 4, FAILS 0 (same as the owner).",
+  "51 of 53 prompts show the story's place without the answer; the 9 rows revised after Dot QA (18-20, 27, 28, 31, 32, 44, 52) are neutral now; the dough twin (18) shows him alone with dough and no bread, which fits the story and gives nothing away."
+ ],
+ "musts": [
+  "Order row RR19-TWINS-22 (t0021, 'How did the storm change the class's plans?', answer 'It canceled the trip, so they stayed in school.') asks for 'boys play board games at their desks; rain and wind outside the window': that is the answer drawn, and it rules out both wrong choices (a longer trip; the teacher cancels the board games). A boy who does not read can answer from the picture; the order's own rule is no answer shown before he answers. Patch: a school building across the street in the storm, no people, no bus.",
+  "Order row RR19-TWINS-36 (t0040, Coach Levi: 'My voice was sore from yelling') asks for a coach who 'stands calmly at the side with his arms folded': the picture argues with the text, the same fault as MUST-1 (the 'alone' dough picture). Patch: the game on the court, no coach and no crowd (so it also does not point to the fathers or the voice, both wrong choices)."
+ ],
+ "shoulds": [
+  "Rows 33, 34, 35 (poems in t0033) draw only stanza 1, which is what one wrong choice says: 33 'From the hilltop to a view of the lake' (boys on the hilltop looking at the lake), 34 'It sets the scene: the snow, the roads and the empty bakery' (the snowed-in empty bakery), 35 'It tells more about the rain' (boys watching the rain). Not the answer, but they lean toward a wrong one; a plain picture of the place (the lake, the street, the yard) would be safer.",
+  "Rows 43 (a museum ticket window for 'Getting in there is pricier') and 46 (the boy phoning the museum for 'By finding a real Sunday price') lean toward the answer; mild."
+ ],
+ "files": "docs/v2-all/handoffs/rev-fix-rr19-art-2/RR19-TWINS-22-36.patch (applies to b338864f5; 2 prompt lines)",
+ "not_checked": "No pictures exist yet (the order is not sent), so nothing was looked at on screen except through the robot."
+}
