@@ -183,9 +183,11 @@ function next() {
   build(it);
   W.boosts(P.calm ? 1 : 2 + (R.streak >= 3 ? 1 : 0));
   if (MOOD[it.lv] === 'storm' && !P.calm && (B.level(it.lv).ch !== 'c4' || B.level(it.lv).boss)) W.squalls(2 + Math.min(2, R.pressure));   /* the storm: dark clouds drift across his route */   /* tailwind rings: a burst of speed for the boy who flies through one */
-  setTimeout(() => { if (cur === it && R) { armed = true; steered = finger != null || tapAt != null || Object.keys(held).some(k => held[k]); it.t0 = performance.now(); if (!P['taught_' + it.kind]) hint(TAP[it.kind]); else if (!P.flew) hint(FLY); overNow(W.over()); birdsLater(it); } }, 700);
+  setTimeout(() => { if (cur === it && R) { armed = true; steered = finger != null || tapAt != null || Object.keys(held).some(k => held[k]); it.t0 = performance.now(); if (!P['taught_' + it.kind]) hint(TAP[it.kind]); else if (!P.flew) hint(FLY); overNow(W.over()); birdsLater(it); nudge(it); } }, 700);
 }
 const FLY = 'Steer: arrow keys, or hold your finger where to fly.';
+/* REV look 12-25: if he waits 12 s with no answer, the what-to-do line comes back once (nothing is counted, nothing is lost) */
+function nudge(it) { const t0 = it.t0; setTimeout(() => { if (R && cur === it && armed && it.ok == null && it.t0 === t0) hint(TAP[it.kind] || GATE_T); }, 12000); }
 /* the second job (FOCUS-TRAINING): birds cross the farm while he flies to his answer; he steers round them. A bump only slows him. */
 function birdsLater(it) {
   if (P.calm || !R || R.asked < 2) return;
@@ -285,7 +287,7 @@ function stepOn(it, note, ask) {
   if (ask) { const h = document.querySelector('.fl-qt h2'); if (h) h.innerHTML = HP.nums(ask.t); const tg = document.querySelector('.fl-qt small'); if (tg) tg.textContent = HP.prompt(it).tag; SP(ask.say); $('#hear').onclick = () => SP(ask.say); }
   else { const h = document.querySelector('.fl-qt h2'), n = parseInt(note, 10) || 1, t = it.t.replace(/Drop the other \d+\./, 'Drop ' + n + ' more.'); if (h) h.innerHTML = HP.nums(t); SP(t.split('. ').slice(-1)[0]); $('#hear').onclick = () => SP(t); hint('Right! ' + note); }
   it.ok = null; it.t0 = performance.now(); steered = false;
-  setTimeout(() => { if (cur === it && R) { armed = true; steered = finger != null || tapAt != null || Object.keys(held).some(k => held[k]); overNow(W.over()); } }, 500);
+  setTimeout(() => { if (cur === it && R) { armed = true; steered = finger != null || tapAt != null || Object.keys(held).some(k => held[k]); overNow(W.over()); nudge(it); } }, 500);
 }
 const TRICKS = ['Fast and right!', 'Quick and right!', 'Right on the point!', 'A clean drop!', 'Fast thinking!', 'Quick work!'];   /* plain words (no figures of speech) */
 const WHAT = { island: 'the corners', route: 'the open turn', routefar: 'how far', roof: 'the point', roofwalk: 'the point', wall: 'the last corner', boatfar: 'how far', gate: 'the point', what: 'the point', far: 'how far', count: 'the number', roads: 'the roads', drop: 'the point', corner: 'the last corner', walk: 'the point', land: 'the field' };
