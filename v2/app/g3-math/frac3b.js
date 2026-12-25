@@ -33,7 +33,8 @@
      question of it (its items carry ckRound). Set A is fixed (fresh: none of it was shown before). Every later set: no question he was
      asked in an earlier set (same kind and same numbers), no fact twice in a set, none of the facts that ended the set before (that set's
      answers were just shown) as its first question, the facts of the set just done only when nothing else is left, at most 2 halves. */
-  var ckR = -1, ckSet = null, ckAsked = {}, ckPrev = [];
+  var CK_PAIRS = PAIRS.concat([[1, 5, 10], [3, 5, 10], [4, 5, 10]]);   /* the check's own pool: 13 facts, so three sets need no question twice (fifths are in this lesson: 2/5 = 4/10) */
+  var ckR = -1, ckSet = null, ckAsked = {}, ckPrev = [], ckBusy = false;
   var ckKey = function (k, p) { return k + ' ' + p.join('/'); };
   var ckTag = function (x, r) { x.ckRound = r; if (x.then) x.then.ckRound = r; return x; };
   var ckMake = function (r) {
@@ -42,7 +43,7 @@
     try { var ai = window.__ai && /(\d+\/\d+\/\d+)/.exec(window.__ai.short || ''); if (ai) tail.push(ai[1].split('/').map(Number).join()); } catch (e) {}
     kinds.forEach(function (k, i) {
       var best = null, bs = Infinity;
-      PAIRS.forEach(function (p) {
+      CK_PAIRS.forEach(function (p) {
         if (used.indexOf(String(p)) >= 0) return;
         var sc = (ckAsked[ckKey(k, p)] ? 100 : 0) + (ckPrev.map(String).indexOf(String(p)) >= 0 ? 10 : 0) + (i === 0 && tail.indexOf(String(p)) >= 0 ? 1000 : 0) + (p[1] === 2 && halves >= 2 ? 20 : 0) + Math.random();
         if (sc < bs) { bs = sc; best = p; } });
@@ -50,9 +51,10 @@
       out.push(k === 'same' ? I.same(best) : I[k](best)); });
     return out; };
   var checkSet = function () {
-    var ai = window.__ai;
-    if (!ckSet || (ai && ai.ckRound === ckR)) {   /* a new round: the set before was asked */
-      if (ckSet) ckSet.forEach(function (x) { var m = /^(cover|name) (\d+\/\d+\/\d+)/.exec(x.short || ''); if (m) ckAsked[(x.then ? 'same' : m[1]) + ' ' + m[2]] = 1; });
+    /* r3 (REV-FIX-FRAC3B-SETB-2 MUST): a new round starts on the first call after PV.check's draw loop (it calls up to 12 times in one go);
+       the item last asked is no guide, since 'Learn it again' asks reteach questions between two sets */
+    if (!ckBusy) { ckBusy = true; setTimeout(function () { ckBusy = false; }, 0);
+      if (ckSet) ckSet.forEach(function (x) { var m = /^(cover|name) (\d+\/\d+\/\d+)/.exec(x.short || ''); if (m) { ckAsked[(x.then ? 'same' : m[1]) + ' ' + m[2]] = 1; if (m[1] === 'cover') { ckAsked['cover ' + m[2]] = 1; ckAsked['same ' + m[2]] = 1; } } });   /* a same-share question shades the bar too: it counts as that cover, and a cover as that same-share */
       if (ckSet) ckPrev = ckSet.map(function (x) { var m = /(\d+)\/(\d+)\/(\d+)/.exec(x.short || ''); return m ? [+m[1], +m[2], +m[3]] : []; });
       ckR++; ckSet = ckMake(ckR).map(function (x) { return ckTag(x, ckR); }); }
     return ckSet.map(function (x) { return x; }); };
