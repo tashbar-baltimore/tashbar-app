@@ -64,7 +64,7 @@ function load() { try { const p = JSON.parse(localStorage.getItem(KEY) || 'null'
 function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
 const passed = id => !!(P.lv[id] && P.lv[id].pass);
 function has(g) { const x = GEAR.find(x => x.id === g); return !!(x && ((x.build && P.built && P.built[x.build]) || (B.masters[x.rung] || []).every(passed))); }   /* a machine comes with a mastered rung or his first finished build of its kind (Meir 00:44: unlock machinery) */
-function gear() { const u = {}; GEAR.forEach(g => u[g.id] = has(g.id)); return u; }
+function gear() { const u = {}; GEAR.forEach(g => u[g.id] = has(g.id)); const pw = typeof preWins === 'function' ? preWins() : 0; if (pw >= 3) u.fast = true; if (pw >= 6) u.lanterns = true; if (pw >= 10) u.gold = true; return u; }   /* K1-YARD: his own right loads earn them too */
 /* The Little Yard (chapter c0, Level 1) is on his ladder only once he came for it (a Level 1 lesson's game half) or played it */
 function ladder() { const small = P.small || B.levels.some(l => l.ch === 'c0' && P.lv[l.id]), tiny = P.tiny || B.levels.some(l => l.ch === 'c00' && P.lv[l.id]);   /* The Tiny Yard (c00, Level K) the same way (YARD-K) */
   return B.levels.filter(l => ONLY ? ONLY.has(l.skill) : (small || l.ch !== 'c0') && (tiny || l.ch !== 'c00')); }
@@ -271,14 +271,16 @@ function next() {
   $('#why').hidden = true; $('#panel').style.visibility = $('#card').style.visibility = '';
   let it = null, again = false;
   const due = R.again.findIndex(a => a.at <= R.k);
-  if (due >= 0) { const a = R.again.splice(due, 1)[0]; it = a.it; again = a.like ? 'like' : true; }
+  const pz = preNext();
+  if (pz) it = pz;
+  else if (due >= 0) { const a = R.again.splice(due, 1)[0]; it = a.it; again = a.like ? 'like' : true; }
   else if (R.k < R.q.length) { const x = R.q[R.k]; it = B.item(x.lv, x.i); it.review = x.review; it.own = x.own; R.k++; }
   else if (R.again.length) { const a = R.again.shift(); it = a.it; again = a.like ? 'like' : true; }
   else return finish();
   if (R.race && R.race !== 'c1') { W.dusk(Math.min(0.95, 0.15 + 0.8 * (R.k - 1) / BOSS[R.race].n)); if (R.k === BOSS[R.race].n - 2 && !R.last) { R.last = true; S.banner('<b>The sun is going down!</b> Two more loads.'); W.talk(); } }   /* the sun sets with every order: the finale's rising tension (M3 review) */
-  it.again = again; cur = it; seq++; S.item(); if (again) S.paid = true;
-  stageOf(it, again);   /* REV-FLAG-BUILD MUST 3: three stages, three different jobs with the same skill: load it, check the crew's wagons, fix the crew's load */
-  it.rush = !again && R.k > 0 && R.k % 5 === 0 && (R.race || R.practice || it.review);   /* GREAT-GAMES 2: never a timer on a skill he is still learning: only review orders, a level he passed, the Gate Raising */ it.t0 = performance.now();
+  it.again = again; cur = it; seq++; S.item(); if (again || it.demo || it.together) S.paid = true;   /* K1-YARD: Watch me and Together never pay */
+  if (it.demo || it.together) it.pick = it.fix = null; else stageOf(it, again);   /* REV-FLAG-BUILD MUST 3: three stages, three different jobs with the same skill: load it, check the crew's wagons, fix the crew's load */
+  it.rush = !it.demo && !it.together && !again && R.k > 0 && R.k % 5 === 0 && (R.race || R.practice || it.review);   /* GREAT-GAMES 2: never a timer on a skill he is still learning: only review orders, a level he passed, the Gate Raising */ it.t0 = performance.now();
   const sh = H.show(it), op = it.op, d = it.d; if (sh.ear && (S.mute || !('speechSynthesis' in window) || !speechSynthesis.getVoices().length)) {   /* no voice to hear it: show 'Build 624' (YARD-PV-J2) */
   sh.html = sh.quiet; sh.tag = 'Order'; }
   sh.html = commas(sh.html);   /* M3 review 2: 5443 reads 5,443 on every card */
@@ -287,7 +289,7 @@ function next() {
     '<button class="yd-hear" id="hear" aria-label="Hear it again">🔊</button><button class="yd-how" id="how">How to do it</button></div>';
   $('#card').classList.toggle('yd-muted', !!S.mute);
   $('#hear').onclick = () => S.speak(sh.say); $('#how').onclick = () => { it.helped = true; howTo(it); };   /* How to do it turns zoom off for this order */
-  S.speak((it.rush ? 'Rush order! ' : '') + (it.fix != null ? 'The crew loaded ' + it.fix + '. Fix it. ' : '') + sh.say + (it.pick ? ' Which wagon has it?' : '')); W.talk();
+  if (!preOn(it)) S.speak((it.rush ? 'Rush order! ' : '') + (it.fix != null ? 'The crew loaded ' + it.fix + '. Fix it. ' : '') + sh.say + (it.pick ? ' Which wagon has it?' : '')); W.talk();
   if (R.k === 1 && !R.right && !R.nudged) { const run = R, at = R.k; later(() => {   /* a clear first action (Meir 00:44): his very first order, 5 s with no touch: the + buttons glow, nothing said, no answer shown */
     if (R !== run || R.k !== at || R.touched) return; R.nudged = true; document.querySelectorAll('.yd-pm[data-d="1"]').forEach(b => b.classList.add('yd-nudge')); }, 5000); } if (it.rush) SFX.creak();
   /* the wagons for this order */
@@ -311,9 +313,92 @@ function next() {
   if (seq % 3 === 0 && op !== 'order' && op !== 'has' && !it.pick) W.follow();
   if (!R.race && !again && R.k === RUN - 4 && !R.last) { R.last = true; MUSIC.play('game-music-boss'); S.banner('<b>The last loads!</b> The families are coming.'); W.talk(); }   /* GREAT-GAMES 2: a rising stretch at the end of every run, never a timer */
   if (R.k === R.glintAt) W.glint(true); else if (R.k === R.glintAt + 3) W.glint(false);   /* a lost tool glints for three orders */
-  panel(it);
+  R.preLast = null; panel(it);
   armed = true;
+  document.body.classList.toggle('yd-pre', preOn(it)); if (!preOn(it)) document.body.classList.remove('yd-watch'); preHand(null);
+  if (preOn(it)) { preCard(it); if (it.demo) preDemo(it); else if (it.together) preGuide(it); }
 }
+
+/* ---------- K1-YARD: THE PRE-READER YARD (K1-GAME-OVERHAUL.md, Meir 2026-12-25: "a child learning ABC cannot be assumed to read") ----------
+   On the Level K load orders (K1 count, K2 ten and some more, K4/K6/K7 put together and take away, K5 count by tens), and on any load level
+   with ?pre=1 (a first-grade boy working at K level), the yard needs no reading:
+   - the order is a picture: the number and its pieces in ten-frames (blocks; a beam is ten), said aloud; the big ear says it again;
+   - only the stacks he needs stand in the yard (K1: blocks; a beam stack only when the number is 10 or more);
+   - WATCH ME (the first time he meets the level, and again after the same mistake twice): the crane loads a small order by itself, one piece
+     at a time, the voice counting each piece as it lands and a big number rising over the wagon; a hand shows each touch; nothing to press,
+     nothing scored, nothing paid;
+   - TOGETHER: a new order; the hand shows the next touch (the stack, the wagon, Send); a wrong load is not a miss: the voice says what is
+     wrong and he fixes it; not scored, not paid;
+   - then his own new orders, scored as always (judge, server, money unchanged). Every piece that lands is counted aloud with its number over
+     the wagon. A miss says "You have 8. The order is 7. 1 block too many." and he goes on; the same mistake twice brings Watch me back.
+   - EARNED: 3 right on his own (first try) = a faster crane; 6 = yard lanterns; 10 = golden capstones. Never for Watch me, Together, a helped
+     or a repeated order. Muted: the picture, the hand and the counting number still show every step.
+   ?pre=0 turns it off (the older checks). */
+const PREQ = new URLSearchParams(location.search).get('pre');
+function preLv(lv) { return PREQ !== '0' && !CAB_OFF && (/^K[124567]$/.test(lv) || PREQ === '1'); }
+function preOn(it) { return !!(it && !(R && R.race) && preLv(it.lv) && cabFor(it)); }
+function preWins() { const p = P.pre || {}; return Object.keys(p).reduce((a, k) => a + (p[k].wins || 0), 0); }
+function preAns(it) { return Number(B.judge(it.lv, it.i, '__').right); }
+function preCost(it) { const a = preAns(it), c = it.op === 'jump' ? Math.abs(Number(it.d[1])) : a, pcs = Math.floor(c / 10) + c % 10; return Math.abs(pcs - 3) + (it.lv === 'K1' && a > 5 ? 3 : 0); }
+function preNext() {   /* Watch me, then Together, before his first own order of a level (and again after a reteach) */
+  if (!R || R.race || R.k >= R.q.length) return null; const x = R.q[R.k]; if (!x || !preLv(x.lv) || !cabFor(B.item(x.lv, x.i))) return null;
+  P.pre = P.pre || {}; const st = P.pre[x.lv] = P.pre[x.lv] || { seen: 0, wins: 0 };
+  if (R.preStep == null) R.preStep = st.seen ? 'done' : 'demo';
+  if (R.preStep === 'demo') { R.preStep = 'together'; return preItem(x.lv, 'demo', x.i); }
+  if (R.preStep === 'together') { R.preStep = 'done'; st.seen = 1; save(); return preItem(x.lv, 'together', x.i); }
+  return null; }
+function preItem(lv, mode, avoid) { const n = B.level(lv).count, c = [];
+  for (let i = 0; i < n; i++) { if (i === avoid || (mode === 'together' && i === R.preDemoI)) continue; const it = B.item(lv, i); if (cabFor(it)) c.push(it); }
+  if (!c.length) return null; let it;
+  if (mode === 'demo') { c.sort((a, b) => preCost(a) - preCost(b)); it = c[0]; R.preDemoI = it.i; } else { const easy = c.filter(o => preCost(o) <= 3); const pool = easy.length ? easy : c; it = pool[Math.floor(Math.random() * pool.length)]; }
+  it = B.item(lv, it.i); it[mode] = true; return it; }
+function preFrame(n, cls) { let h = ''; const f = Math.max(1, Math.ceil(n / 10)); for (let j = 0; j < f; j++) { h += '<span class="yd-tf">'; for (let k = 0; k < 10; k++) h += '<i class="' + (j * 10 + k < n ? cls : '') + '"></i>'; h += '</span>'; } return h; }
+function prePieces(n, cls, lv) { if (lv === 'K1' || n < 10) return '<span class="yd-pp">' + preFrame(n, cls) + '</span>'; const t = Math.floor(n / 10), o = n % 10; return '<span class="yd-pp">' + ('<b class="yd-pbeam ' + cls + '"></b>').repeat(t) + (o ? preFrame(o, cls) : '') + '</span>'; }
+function preOrder(it) { const a = preAns(it), d = it.d, pl = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  if (it.op === 'jump') { const s0 = Number(d[0]), c = Number(d[1]), m = Math.abs(c);
+    return { html: prePieces(s0, 'on', it.lv) + '<span class="yd-pop">' + (c > 0 ? '+' : '\u2212') + '</span>' + prePieces(m, c > 0 ? 'add' : 'take', it.lv),
+      say: 'You have ' + s0 + '. ' + (c > 0 ? 'Put on ' + m + ' more.' : 'Take away ' + m + '.') }; }
+  if (it.fix != null) return { html: prePieces(Number(it.fix), 'on', it.lv) + '<span class="yd-pop">→</span><span class="yd-pn">' + a + '</span>', say: 'The crew loaded ' + it.fix + '. Make it ' + a + '.' };   /* part 3, Fix it: the crew's load, then his number */
+  return { html: '<span class="yd-pn">' + a + '</span>' + prePieces(a, 'on', it.lv), say: it.lv === 'K1' || a < 10 ? 'Load ' + pl(a, 'block') + '.' : 'Load ' + a + '. A beam is ten.' }; }
+function preQuiet(f) { const t0 = Date.now(), s0 = seq; (function w() { if (seq !== s0) return; if (!S.mute && window.speechSynthesis && speechSynthesis.speaking && Date.now() - t0 < 7000) return later(w, 200); f(); })(); }   /* never cut a line that is playing (the level's opening line) */
+function preSay(t, done) {   /* say a line, then go on when it is said (muted or no voice: a reading time) */
+  const n = String(t).split(/\s+/).length, read = 700 + n * 380, u = S.speak(t); let fired = false; const go = () => { if (fired) return; fired = true; if (done) done(); };
+  if (u) { u.onend = u.onerror = () => later(go, 250); setTimeout(go, read + 2600); } else setTimeout(go, read); }
+function preCard(it) {   /* the order as a picture; the tag is a picture too (an eye: watch; two hands: together) */
+  const o = preOrder(it); it.preSay = o.say; document.body.classList.add('yd-pre'); document.body.classList.toggle('yd-watch', !!it.demo);
+  $('#card').innerHTML = '<div class="yd-q yd-preq"><div class="yd-qt">' + (it.demo ? '<small class="yd-ptag"><i class="yd-peye"></i>Watch me</small>' : it.together ? '<small class="yd-ptag"><i class="yd-phands"></i>Together</small>' : '') +
+    '<h2 class="yd-porder">' + o.html + '</h2></div><button class="yd-hear yd-bighear" id="hear" aria-label="Hear it again">🔊</button></div>';
+  $('#hear').onclick = () => S.speak(o.say); R.preLast = inp ? inp.m * 1000 + inp.h * 100 + inp.t * 10 + inp.o : 0;   /* what is on the wagon now (a jump's start, the crew's load): counting starts from here */
+  if (!it.demo) preQuiet(() => S.speak(o.say)); }
+function preBubble(n, say) { const sp = W.screenOf(0) || { x: innerWidth / 2, y: innerHeight * 0.45 }, b = document.createElement('div'); b.className = 'yd-bub'; b.textContent = n;
+  b.style.left = sp.x + 'px'; b.style.top = Math.max(90, sp.y - 70) + 'px'; document.body.appendChild(b); setTimeout(() => b.remove(), 1300); if (say) S.speak(String(n)); }
+function preCounted(n) { if (!cur || !preOn(cur) || R.preLast == null || n === R.preLast) return; R.preLast = n; preBubble(n, true); }
+function preHand(x, y) { let h = $('#ydhand'); if (x == null) { if (h) h.remove(); return; } if (!h) { h = document.createElement('div'); h.id = 'ydhand'; h.className = 'yd-hand'; h.setAttribute('aria-hidden', 'true'); document.body.appendChild(h); }
+  h.style.left = x + 'px'; h.style.top = y + 'px'; h.classList.remove('tap'); void h.offsetWidth; h.classList.add('tap'); }
+function preAt(tg) { const p = W.cab.screenOf(tg); if (p) preHand(p.x, p.y); }
+function preAtEl(sel) { const e = $(sel); if (!e) return; const r = e.getBoundingClientRect(); preHand(r.left + r.width / 2, r.top + r.height / 2); }
+function preIdle(f) { const run = R, s0 = seq; (function w() { if (R !== run || seq !== s0) return; if (CABS.busy || CABS.q.length || W.cab.moving()) return later(w, 120); later(f, 350); })(); }
+function preDemo(it) {   /* WATCH ME: the crane does it, one piece at a time, counted aloud; then Send is shown; nothing scored */
+  armed = false; const run = R, s0 = seq, live = () => R === run && seq === s0, a = preAns(it), d = it.d;
+  const steps = []; if (it.op === 'jump') { const c = Number(d[1]), m = Math.abs(c); for (let k = 0; k < Math.floor(m / 10); k++) steps.push({ k: 't', up: c > 0 }); for (let k = 0; k < m % 10; k++) steps.push({ k: 'o', up: c > 0 }); }
+  else { for (let k = 0; k < (it.lv === 'K1' ? 0 : Math.floor(a / 10)); k++) steps.push({ k: 't', up: true }); for (let k = 0; k < (it.lv === 'K1' ? a : a % 10); k++) steps.push({ k: 'o', up: true }); }
+  preQuiet(() => preSay('Watch me. ' + it.preSay, () => { let i = 0;
+    (function step() { if (!live()) return; if (i >= steps.length) return fin(); const p = steps[i++];
+      if (p.up) { preAt(KN[p.k]); cabGet(p.k); preIdle(() => { if (!live()) return; preAt('wagon'); cabDrop(); preIdle(step); }); }
+      else { preAt('wagon'); cabLift(p.k); preIdle(() => { if (!live()) return; preAt(KN[p.k]); cabDrop(true); preIdle(step); }); } })();
+    function fin() { preAtEl('#send'); later(() => { if (!live()) return; preHand(null); SFX.block(true); W.cheer && W.cheer(); preSay(a + '. Just right! Now you.', () => { if (live()) next(); }); }, 700); } })); }
+function preGuide(it) {   /* TOGETHER: the hand shows the next touch until the load is right, then Send */
+  const run = R, s0 = seq; (function g() { if (R !== run || seq !== s0 || !cur || !cur.together) return preHand(null);
+    if (armed && !CABS.busy && !W.cab.moving()) { const n = inp.m * 1000 + inp.h * 100 + inp.t * 10 + inp.o, a = preAns(it), h = CABS.held;
+      if (h.n) preAt('wagon'); else if (n === a) preAtEl('#send'); else if (n > a) preAt('wagon'); else { const need = a - n; preAt(KN[need >= 10 && cabKinds(it).indexOf('t') >= 0 ? 't' : 'o']); } }
+    later(g, 900); })(); }
+function preFix(it, val) {   /* TOGETHER, a wrong load: not a miss; say what is wrong, keep his load, he fixes it */
+  const n = Number(val), a = preAns(it), k = Math.abs(n - a), w = it.lv === 'K1' || k < 10 ? (k === 1 ? 'block' : 'blocks') : 'beams';
+  S.speak('You have ' + n + '. The order is ' + a + '. ' + (n > a ? 'Take ' + k + ' off.' : 'Put on ' + k + ' more.')); SFX.block(false); armed = true; cabSync(); }
+function preDone(it) { armed = false; preHand(null); SFX.block(true); W.cheer && W.cheer(); preSay('Just right! Now you do one.', () => { if (cur === it) next(); }); }
+function preRight(it) { if (!preOn(it) || it.again || it.helped || it.demo || it.together) return; P.pre = P.pre || {}; const st = P.pre[it.lv] = P.pre[it.lv] || { seen: 1, wins: 0 }; const before = preWins(); st.wins++; save();
+  const u = [[3, 'fast', 'A faster crane!'], [6, 'lanterns', 'Lanterns for your yard!'], [10, 'gold', 'Golden stones for your gate!']].find(x => before < x[0] && preWins() >= x[0]);
+  if (u) { W.upgrades(gear()); later(() => { S.banner('<b>' + u[2] + '</b>'); SFX.block(true); S.speak('You earned it! ' + u[2]); }, 1500); } }
 
 /* ---------- THE HAUL (haul.js; MONDAY "GAME LOOP FIRST", seat G-YARD 2026-12-22) ----------
    After every third order he drives the mule wagon out of the yard himself: steer, hop, goats and stones, apples, his best haul to pass.
@@ -471,7 +556,8 @@ const CABS = { on: false, held: { k: null, n: 0, from: null }, q: [], hist: [], 
 const KN = { m: 'cube', h: 'slab', t: 'beam', o: 'block' }, NK = { cube: 'm', slab: 'h', beam: 't', block: 'o' };
 function cabFor(it) { if (CAB_OFF || !W || !W.cab || !it || !R || R.race || it.pick || KEYPAD(it.lv) || QUARRY(it.lv) || /^(K3|D5|U\d)$/.test(it.lv)) return false;
   return /^(build|est|near|sum|place|join|jump|part)$/.test(it.op); }
-function cabKinds(it) { return ['h', 't', 'o'].filter(k => !(SMALL(it.lv) && k === 'h')); }
+function cabKinds(it) { if (preOn(it)) { const need = Math.max(Number(it.d[0]) || 0, preAns(it)); return it.lv !== 'K1' && need >= 10 ? ['t', 'o'] : ['o']; }   /* K1-YARD: only the stacks he needs */
+  return ['h', 't', 'o'].filter(k => !(SMALL(it.lv) && k === 'h')); }
 function cabPanel(it, p) {
   CABS.on = true; const ks = cabKinds(it), phone = innerWidth < 700;
   W.cab.on({ kinds: ks.map(k => KN[k]), big: /^K/.test(it.lv) ? 1.5 : 1 }); W.shot('cab');
@@ -481,6 +567,7 @@ function cabPanel(it, p) {
   p.querySelectorAll('.yd-cget').forEach(b => b.onclick = () => { if (!armed) return; cabTouch(); cabGet(b.dataset.k); });
   $('#cact').onclick = () => { if (armed) { cabTouch(); cabAct(); } }; $('#cundo').onclick = () => { if (armed) cabUndo(); };
   tally();
+  if (preOn(it)) CABS.told = true;   /* K1-YARD: Watch me shows it instead of a long line */
   if (!CABS.told) { CABS.told = true; later(() => { if (CABS.on) tradeSay('You run the crane! Grab pieces from a stack. Drop them in your wagon.'); }, 900); }
 }
 function cabTouch() { if (R) R.touched = true; document.querySelectorAll('.yd-nudge').forEach(x => x.classList.remove('yd-nudge')); }
@@ -554,7 +641,7 @@ function tradeSay(t, say, big) { S.speak(say || t); const c = $('#trade'); if (c
 function loadShut() { const n = inp.m * 1000 + inp.h * 100 + inp.t * 10 + inp.o; return inp.start !== undefined ? n === inp.start && inp.op !== 'part' : !n; }
 function tally() {
   ['m', 'h', 't', 'o'].forEach(k => { const n = inp[k], el = $('#tal-' + k); if (el) el.innerHTML = n ? ('<i class="yd-ico yd-' + k + '"></i>').repeat(n) : '<em>none</em>'; });
-  const n = inp.m * 1000 + inp.h * 100 + inp.t * 10 + inp.o; W.setLoad(0, n); if (inp.op === 'hop' || (cur && /^K/.test(cur.lv) && inp.start !== undefined)) W.relabel(0, String(n));   /* Level K (YARD-K review): the sign says what is on the wagon now */   /* J4: his sign shows the load he has now (YARD-1-FIX) */ const s = $('#send'); if (s) s.disabled = loadShut(); if (CABS.on) cabSync();   /* E2: a missing part can be 0 (101 = 100 + ? + 1): he sends the load as it is */
+  const n = inp.m * 1000 + inp.h * 100 + inp.t * 10 + inp.o; W.setLoad(0, n); preCounted(n); if (inp.op === 'hop' || (cur && /^K/.test(cur.lv) && inp.start !== undefined)) W.relabel(0, String(n));   /* Level K (YARD-K review): the sign says what is on the wagon now */   /* J4: his sign shows the load he has now (YARD-1-FIX) */ const s = $('#send'); if (s) s.disabled = loadShut(); if (CABS.on) cabSync();   /* E2: a missing part can be 0 (101 = 100 + ? + 1): he sends the load as it is */
 }
 function pileAt(i) { inp.at = i; document.querySelectorAll('.yd-pile').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); }
 function key(k) {
@@ -696,6 +783,8 @@ function cmpTap(i) {
 function send(val, el) {
   if (!armed || !cur) return; armed = false;
   const it = cur, v = B.judge(it.lv, it.i, val), op = it.op;
+  if (it.demo) return;
+  if (it.together) return v.ok ? preDone(it) : preFix(it, val);   /* K1-YARD Together: never scored */
   if (it.lv === 'R4' && v.ok && !it.checked) return checkDov(it, val, el);   /* est2: his estimate is right; now he says if Dov's answer is close to it */
   it.sent = val; it.right = v.right;
   if (R && R.answers2 !== undefined && R.answers2.length < 40) R.answers2.push({ lv: it.lv, d: it.d, g: String(val), ok: !!v.ok && !it.helped && !it.again, ms: Math.round(performance.now() - (it.t0 || performance.now())), h: it.helped ? 1 : 0 });   /* for the server's re-check */
@@ -720,7 +809,7 @@ function proofLane(it) { const op = it.op, d = it.d;
 function right(it, el) {
   const op = it.op;
   const helped = it.helped && !it.again && !R.race;   /* REV-FLAG-BUILD MUST 2: an order he answered after How to do it is not 'right the first time' (no pass, stars or unlock from it); a fresh order of the same job takes its place, on his own */
-  if (!it.again && !helped) { R.right++; R.answers.push(1); }
+  if (!it.again && !helped) { R.right++; R.answers.push(1); } preRight(it);
   if (helped) { R.answers.push(0); if ((R.swaps || 0) < 8) { R.swaps = (R.swaps || 0) + 1; const n = B.level(it.lv).count, taken = new Set(R.q.map(x => x.lv + ':' + x.i)); let j = it.i; for (let t = 0; t < 40 && (j === it.i || taken.has(it.lv + ':' + j)); t++) j = Math.floor(Math.random() * n); R.q.splice(Math.min(R.q.length, R.k + 2), 0, { lv: it.lv, i: j, own: true }); } }
   if (R.race && FK[R.race]) W.finaleStep(FK[R.race], R.right / BOSS[R.race].pass);   /* the prize comes closer with each right order (M3 review 4, suspense) */
   R.streak++; R.best = Math.max(R.best, R.streak); P.loads++;
@@ -803,7 +892,7 @@ function miss(it, el) {
   loadLine = loadLine && commas(loadLine);
   if (loadLine) {   /* the wagon shows it: one short line, then on (the steps stay behind How to do it) */
     w.classList.add('yd-short'); w.innerHTML = '<div class="yd-missline"><h3>' + (loadLine.indexOf('\n') >= 0 ? loadLine.split('\n').map(l => '<span class="yd-step">' + esc(l) + '</span>').join('') : esc(loadLine)) + '</h3>' + go('Got it', 'gotit') + '</div>';
-    S.speak(loadLine);
+    S.speak((preOn(it) && it.sent ? 'You have ' + it.sent + '. The order is ' + a + '. ' : '') + loadLine);
   } else {
     w.classList.remove('yd-short');
     w.innerHTML = '<div class="yd-whyrow"><div class="yd-whytext"><div class="yd-whypic">' + H.why(it, a) + '</div><h3>' + commas(esc(said) + esc(H.missSay(it, a))) + '</h3></div></div>' + go('Got it', 'gotit');
@@ -813,7 +902,8 @@ function miss(it, el) {
   /* the same KIND of mistake (his miss line with its numbers taken out, e.g. '# beams missing'), every time it comes again (fresh review: not any two misses, not only once) */
   const kind = it.lv + '|' + (it.badPlace || '') + '|' + String(loadLine || H.missSay(it, a)).replace(/\d[\d,]*/g, '#');
   R.mk = R.mk || {}; const twice = (R.mk[kind] = (R.mk[kind] || 0) + 1) >= 2;
-  const run = R; let gone = false; const on = () => { if (gone || R !== run) return; gone = true; if (twice) { afterMiss = () => { afterMiss = null; next(); }; return howTo(it, true); } afterMiss = null; next(); };
+  const run = R; let gone = false; const on = () => { if (gone || R !== run) return; gone = true; if (twice && preOn(it)) { R.preStep = 'demo'; R.mk[kind] = 0; afterMiss = null; return next(); }   /* K1-YARD: the same mistake twice: Watch me again, then Together, then a new order */
+    if (twice) { afterMiss = () => { afterMiss = null; next(); }; return howTo(it, true); } afterMiss = null; next(); };
   $('#gotit').onclick = on; afterMiss = on;   /* How to do it over a miss must still move him on (MISTAKES 20) */
   save();
 }
@@ -953,7 +1043,7 @@ addEventListener('pointerup', e => { if (CDRAG.id !== e.pointerId) return; CDRAG
 (async function () {
   ONLY = await launchRungs();
   W = await createYard($('#world')); W.onFall(() => SFX.fall()); W.onTrick((n, big) => { if (!quietPop) trickPop(n); if (big) W.talk(); });
-  window.__yard = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, op: cur.op, d: cur.d, pick: cur.pick || null, fix: cur.fix == null ? null : cur.fix }, armed, P, stage: S.state() }), send, start, plan, title, sendNow, key, orderTap, cmpTap, inp: () => inp };
+  window.__yard = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, op: cur.op, d: cur.d, demo: !!cur.demo, together: !!cur.together, pick: cur.pick || null, fix: cur.fix == null ? null : cur.fix }, armed, P, stage: S.state() }), send, start, plan, title, sendNow, key, orderTap, cmpTap, inp: () => inp };
   const q = new URLSearchParams(location.search), rung = B.levels.filter(l => l.skill === q.get('skill'));   /* the handoff from a 2.0 lesson (games/half.js) */
   FROM = q.get('from') === 'lesson' && window.parent !== window;
   const own = (q.get('lv') || '').split(',').map(x => B.level(x.trim())).filter(Boolean);   /* a lesson names its own levels (half.js lv: 'A3' or 'A4,A2'): the first not yet passed */

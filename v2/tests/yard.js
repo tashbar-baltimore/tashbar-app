@@ -289,6 +289,75 @@ module.exports = async function (browser) {
     } catch (e) { out.fails.push('Yard ' + tag + ': ' + String(e).slice(0, 200)); }
     await ctx.close();
   }
+  /* 6. THE PRE-READER YARD (K1-YARD, K1-GAME-OVERHAUL.md): K1 with no reading. A stand-in voice logs every line. Watch me: the crane loads by
+        itself, each piece counted aloud, not scored, not paid; Together: a wrong load is fixed, not a miss; then his own order (picture card, ear),
+        counted; the same miss twice brings Watch me back; 1366 by keys, 390 by taps; 390 again with no voice at all (the demo still runs);
+        an unlock at 3 own rights. */
+  async function pre(w, h, opt) {
+    opt = opt || {}; const tag = 'Yard pre-reader ' + w + (opt.mute ? ' no voice' : '') + (opt.unlock ? ' unlock' : ''), touch = w < 700, f0 = out.fails.length;
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: touch }), pg = await ctx.newPage(), errs = [];
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(o => { window.__said = [];
+      if (o.mute) { if (window.speechSynthesis) { window.speechSynthesis.speak = () => {}; window.speechSynthesis.getVoices = () => []; } }   /* a voice that never speaks and never ends: the demo must go on by its own clock */
+      else if (window.speechSynthesis) window.speechSynthesis.speak = u => { window.__said.push(u.text); setTimeout(() => { try { u.onend && u.onend(); } catch (e) {} }, 250); };
+      localStorage.setItem('yard2', JSON.stringify({ lv: {}, miss: {}, chSeen: { c00: 1, c0: 1, c2: 1 }, pre: o.unlock ? { K1: { seen: 1, wins: 2 } } : undefined })); }, opt);
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.fulfill({ status: 404, body: '' }); }
+      return r.abort(); });
+    const wf = (f, a, t) => pg.waitForFunction(f, a, { timeout: t || 30000, polling: 150 }), Y = () => pg.evaluate(() => { const s = window.__yard.state(), i = window.__yard.inp(); return { cur: s.cur, demo: !!(s.cur && s.cur.demo), tog: !!(s.cur && s.cur.together), armed: s.armed, seq: s.seq, right: s.R && s.R.right, n: i.h * 100 + i.t * 10 + i.o, ans: s.cur ? Number(window.__yard.B.judge(s.cur.lv, s.cur.i, '__').right) : null }; });
+    const said = () => pg.evaluate(() => window.__said.slice()), idle = () => wf(() => { const c = window.__yard.W.cab.state(); return !c.held.n && !c.moving; });
+    async function load(k) {   /* k blocks onto his wagon: by taps (the block button, then the big button), or by keys (Space grabs over the stack, down to the wagon, Space drops) */
+      if (touch) { for (let j = 0; j < k; j++) { await pg.tap('.yd-cget[data-k="o"]'); await pg.waitForTimeout(250); } await wf(n => window.__yard.W.cab.state().held.n >= n, k); await pg.tap('#cact'); }
+      else { for (let t = 0; t < 40; t++) { const c = await pg.evaluate(() => window.__yard.W.cab.state()); if (c.over === 'block' && !c.moving) break; await pg.keyboard.down('ArrowUp'); await pg.waitForTimeout(130); await pg.keyboard.up('ArrowUp'); await pg.waitForTimeout(150); }
+        for (let j = 0; j < k; j++) { await pg.keyboard.press(' '); await wf(n => window.__yard.W.cab.state().held.n >= n, j + 1); }
+        for (let t = 0; t < 40; t++) { const c = await pg.evaluate(() => window.__yard.W.cab.state()); if (c.over === 'wagon' && !c.moving) break; await pg.keyboard.down('ArrowDown'); await pg.waitForTimeout(130); await pg.keyboard.up('ArrowDown'); await pg.waitForTimeout(150); }
+        await pg.keyboard.press(' '); }
+      await idle(); await pg.waitForTimeout(400);
+      if (!touch) { for (let t = 0; t < 40; t++) { const c = await pg.evaluate(() => window.__yard.W.cab.state()); if (c.over === 'block' && !c.moving) break; await pg.keyboard.down('ArrowUp'); await pg.waitForTimeout(130); await pg.keyboard.up('ArrowUp'); await pg.waitForTimeout(150); } } }
+    const sendIt = async () => { if (touch) await pg.tap('#send'); else await pg.keyboard.press('Enter'); };
+    let step = 'open';
+    try {
+      await pg.goto('http://v2.test/games/yard/index.html?lv=K1'); await wf(() => window.__yard && window.__yard.state().cur, null, 90000);
+      if (!opt.unlock) {
+        step = 'wait Watch me'; await wf(() => window.__yard.state().cur && window.__yard.state().cur.demo, null, 30000);
+        const d0 = await Y(), kinds = await pg.evaluate(() => window.__yard.W.cab.state().kinds);
+        if (kinds.join() !== 'block') out.fails.push(tag + ': K1 shows the stacks ' + kinds.join(', ') + ', not only blocks');
+        if (!(await pg.$('.yd-porder .yd-tf'))) out.fails.push(tag + ': the Watch me order is not a picture (ten-frame)');
+        step = 'Watch me to Together'; await wf(() => window.__yard.state().cur && window.__yard.state().cur.together, null, 90000);
+        const s1 = await said(), cnt = Array.from({ length: d0.ans }, (_, j) => String(j + 1));
+        if (!opt.mute) { const miss = cnt.filter(c => s1.indexOf(c) < 0); if (miss.length) out.fails.push(tag + ': Watch me did not count aloud ' + miss.join(', ') + ' (said: ' + s1.slice(-8).join(' | ') + ')'); if (!s1.some(x => /Just right! Now you/.test(x))) out.fails.push(tag + ': Watch me never said "Just right! Now you."'); }
+        const t0 = await Y(); if (t0.right !== 0) out.fails.push(tag + ': Watch me was scored');
+        /* Together: one too many first: not a miss, the voice says how to fix it, his load stays */
+        step = 'Together wrong load'; await load(t0.ans + 1); await sendIt(); await pg.waitForTimeout(900);
+        const t1 = await Y(), s2 = await said();
+        if (!t1.tog || t1.right !== 0) out.fails.push(tag + ': a wrong Together load moved on or counted (together ' + t1.tog + ', right ' + t1.right + ')');
+        if (t1.n !== t0.ans + 1) out.fails.push(tag + ': a wrong Together load was cleared (' + t1.n + ')');
+        if (!opt.mute && !s2.some(x => x === 'You have ' + (t0.ans + 1) + '. The order is ' + t0.ans + '. Take 1 off.')) out.fails.push(tag + ': Together did not say how to fix it: ' + s2.slice(-2).join(' | '));
+        step = 'Together right load'; if (touch) await pg.tap('#cundo'); else await pg.click('#cundo'); await idle(); await load(t0.ans); await sendIt();
+        await wf(q => window.__yard.state().seq !== q && !window.__yard.state().cur.together, t1.seq, 30000);
+        const u0 = await Y(); if (u0.right !== 0) out.fails.push(tag + ': Together was scored');
+        if (u0.demo || u0.tog) out.fails.push(tag + ': after Together his own order did not come');
+        if (!(await pg.$('.yd-porder')) || !(await pg.$('#hear'))) out.fails.push(tag + ': his own order is not a picture card with the ear');
+        /* his own order, right: counted */
+        step = 'own order'; await wf(() => window.__yard.state().armed); await load(u0.ans); await sendIt(); await wf(q => window.__yard.state().seq !== q, u0.seq, 30000).catch(() => {});
+        const u1 = await Y(); if (u1.right !== 1) out.fails.push(tag + ': his own right load was not counted (' + u1.right + ')');
+        /* the same mistake twice: Watch me again */
+        if (!opt.mute) { for (let m = 0; m < 2; m++) { step = 'miss ' + (m + 1); await wf(() => window.__yard.state().armed && !window.__yard.state().cur.demo); const a = await Y(); await load(a.ans + 1); await sendIt();
+            await wf(() => document.querySelector('#gotit'), null, 20000); const s3 = await said(); if (!s3.some(x => x.indexOf('You have ' + (a.ans + 1) + '. The order is ' + a.ans + '.') === 0)) out.fails.push(tag + ': a miss did not say his load and the order: ' + s3.slice(-1));
+            if (touch) await pg.tap('#gotit'); else await pg.click('#gotit'); await pg.waitForTimeout(800); }
+          const r = await Y(); if (!r.demo) out.fails.push(tag + ': the same mistake twice did not bring Watch me back (now ' + JSON.stringify(r.cur) + '; said ' + (await said()).slice(-3).join(' | ') + ')'); }
+      } else {
+        await wf(() => window.__yard.state().armed && window.__yard.state().cur && !window.__yard.state().cur.demo); const a = await Y(); if (a.demo || a.tog) out.fails.push(tag + ': Watch me came again after it was seen');
+        await load(a.ans); await sendIt(); await wf(() => document.body.innerText.indexOf('A faster crane!') >= 0, null, 15000).catch(() => out.fails.push(tag + ': 3 own right loads did not earn the faster crane'));
+      }
+      if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) out.fails.push(tag + ': wider than the screen');
+      if (process.env.YARD_SHOT) await pg.screenshot({ path: process.env.YARD_SHOT + '-pre-' + w + (opt.mute ? '-mute' : '') + '.png' });
+      if (errs.length) out.fails.push(tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
+      if (out.fails.length === f0) out.oks.push(tag + (opt.unlock ? ': the 3rd own right load earns the faster crane; Watch me does not come back' : ': Watch me (counted aloud, not scored), Together (a wrong load fixed, not a miss), his own picture order counted' + (opt.mute ? ' (no voice: the demo still ran)' : '; the same miss twice brings Watch me back')));
+    } catch (e) { out.fails.push(tag + ' [' + step + ']: ' + String(e.message || e).slice(0, 160) + ' state ' + JSON.stringify(await Y().catch(() => null)).slice(0, 200)); }
+    await ctx.close();
+  }
+  if (process.env.YARD_ONLY === 'pre') { const o = (process.env.PRE_ONLY || '1366,390,mute,unlock').split(','); if (o.includes('1366')) await pre(1366, 768); if (o.includes('390')) await pre(390, 844); if (o.includes('mute')) await pre(390, 844, { mute: true }); if (o.includes('unlock')) await pre(1366, 768, { unlock: true }); return out; }
   if (process.env.YARD_ONLY === 'cab') { await cab(1366, 768); await cab(390, 844); return out; }
   if (/^taps:/.test(process.env.YARD_ONLY || '')) { for (const lv of process.env.YARD_ONLY.slice(5).split(',')) await taps(lv, 3); return out; }   /* YARD_ONLY=taps:A8,A6: the bank and only those levels, played with the buttons */
   if (/^play:/.test(process.env.YARD_ONLY || '')) { for (const lv of process.env.YARD_ONLY.slice(5).split(',')) await play(390, 844, lv, 2, [0]); return out; }   /* YARD_ONLY=play:Q8,X1: each level played with a miss (the miss line and what the world shows) */
@@ -344,7 +413,7 @@ module.exports = async function (browser) {
   await play(390, 844, 'C2', 4, [1]);
   await play(390, 844, 'J1', 3, [0]);
   await play(1366, 768, 'B4', 2, [0]);
-  await cab(1366, 768); await cab(390, 844);
+  await cab(1366, 768); await cab(390, 844); await pre(1366, 768); await pre(390, 844); await pre(390, 844, { mute: true }); await pre(1366, 768, { unlock: true });
   return out;
 };
 if (require.main === module) (async () => {

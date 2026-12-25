@@ -153,3 +153,27 @@ Base: G-YARD-4 `6d5bd7b43` merged onto board `eb848802c` (focus-cart kept from t
 ## REV-G-YARD-5B SHOULDs fixed (DEC25, session_012aQwm2dTR6Hmws2oujQJwv)
 - **SHOULD-1 (keys over the wagon):** each pile on his wagon is now its own stop (`cabStops()` in world.js: every stack, plus the middle of each place's pile from the load's `span`; the wagon's middle only when it is empty). Letting go of ← → over the wagon settles on the next pile; past the last pile it goes back onto it, never off the wagon. The settle pulls to the nearest stop only. Proof (own play, 1366, keys only): A8 37 + 10, from the blocks one ← tap → beams (−2.05), → → blocks (−0.49), stays there; A9 30 − 10: Space over the beams lifts a beam (load 30 → 20). 0 page errors.
 - **SHOULD-2 (jump miss line):** the trade line ("Trade 10 blocks for a beam: 170.") now shows only when his load is the skipped trade (off by 10, 100, 110 or 90 the trade's way); any other miss keeps its pieces line. Proof (J3): 169 + 1 sent 160 → "Trade 10 blocks for a beam: 170."; 119 + 1 sent 130 → "1 beam too many."; 190 − 1 sent 89 → "1 slab missing."
+
+## K1-YARD: the pre-reader Yard (DEC25, session_012aQwm2dTR6Hmws2oujQJwv, lock `claude/claim-k1-yard`)
+The lane is Meir's K1 mandate, `docs/v2-all/K1-GAME-OVERHAUL.md`: "a child learning ABC cannot be assumed to read". It applies to the Level K load orders (K1 count 1-10, K2 ten and some more, K4/K6/K7 put together and take away, K5 count by tens), and to any load level with `?pre=1` (a G1 boy working at K level). `?pre=0` turns it off. game.js section "K1-YARD", css "K1-YARD".
+- **The order is a picture.** It shows the number and its pieces in ten-frames (blocks; from K2 on, a blue beam is ten), and the voice reads it: "Load 3 blocks.", "You have 4. Put on 2 more.", "The crew loaded 6. Make it 4." A big ear button says it again. Take-away pieces are crossed out, and pieces to put on are dashed. The card has no words to read except the small tag beside its picture (an eye for Watch me, two hands for Together).
+- **Only the stacks he needs.** K1 shows the block stack only. A beam stack appears only when the number is 10 or more (not on K1). On K1, ten blocks trade into a beam in front of him, as the mandate asks ("ten ones combine visibly into one ten").
+- **Watch me.** It comes the first time he meets the level (`P.pre[lv].seen`) and again after the same mistake twice. The crane loads the smallest order by itself, one piece at a time. A hand shows each touch (the stack, then the wagon), the voice counts each piece as it lands, and a big number rises over the wagon. The panel cannot be touched, and nothing is scored or paid (`S.paid`; `send()` returns for a demo). It ends with the hand on Send and "3. Just right! Now you."
+- **Together.** A new order. The hand shows the next touch (the stack, the wagon if the sling is full or the load is too big, or Send when the load is right). A wrong Send is not a miss: "You have 6. The order is 5. Take 1 off.", and his load stays. Nothing is scored or paid. A right Send says "Just right! Now you do one."
+- **His own orders** are scored as always: the judge, the server and the money are unchanged.
+  - Every piece that lands is counted with its number over the wagon, and aloud.
+  - A miss says "You have 8. The order is 7. 1 block too many." The world shows it as before: extra pieces tumble off and missing places glow.
+  - The same mistake twice brings Watch me back, then Together, then a new order. This replaces the text "How to do it" card for pre-readers.
+- **Earned.** Counting all K levels together (`P.pre[*].wins`): 3 rights on his own, first try, earn a faster crane; 6 earn yard lanterns; 10 earn golden capstones. They go through `gear()` / `W.upgrades`, with a banner and a spoken line. Watch me, Together, a helped order or a repeated order never earn.
+- **No voice.** `preSay` goes on by a reading clock, and the picture, the hand and the counting number still show every step.
+- **Not in this slice:**
+  - K3 (make ten), K8 (find the wagon) and K9 (line up) are tap and keypad kinds, not crane loads.
+  - Part 2 "Check the wagons" orders keep their old card, which is spoken.
+  - The money pill and the story opening are unchanged; the receipt lane is separate.
+  - The Pause/Send/Grab buttons keep their words (button kit rule). Watch me shows them being pressed.
+- **Checks:** `YARD_ONLY=pre node v2/tests/yard.js` runs four checks:
+  - 1366 by keys, and 390 by taps: Watch me counted aloud and not scored; Together, a wrong load fixed and not a miss; his own picture order counted; the same miss twice brings Watch me back.
+  - 390 with a voice that never speaks: the demo still runs on its clock.
+  - Unlock: the 3rd own right earns the faster crane.
+  - `PRE_ONLY=1366,390,mute,unlock` picks which to run.
+- **Coordination.** Enterprise's K1-AUDITION (lock `claude/claim-k1-audition-2`) names Yard as its next audit. Read its findings when posted and fold them in. A fresh reviewer, never the builder, reviews this.

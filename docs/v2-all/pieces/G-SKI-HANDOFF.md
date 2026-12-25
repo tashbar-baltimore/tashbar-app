@@ -8,6 +8,13 @@
 
 Session: session_015qUdtnG4eSiSG8t8VjUMvu (took over 2026-12-22 06:05 UTC from session_01Ub8m75wP8Bo44KhBCJA47o, quiet since 12-21 05:03) · lock `claude/claim-g-ski` · work branch `claude/gracious-bohr-g9gp2n` · updated 2026-12-22
 
+## 2026-12-25: G-SKI-7, REV-G-SKI-6 fixes (session_012aQwm2dTR6Hmws2oujQJwv)
+- **MUST-1.** A wrong Twin Ridges row now shows the gate he skied on THAT row next to that row's right gate, for example "795" vs "Same" (`ridgeStep`: `it.chosen = words[lane]`, `it.right = words[want]`), never the final sign twice.
+  - Test: `CP_ONLY=ridge` plants a wrong row at 1366 (keys) and at 390 (taps), and checks the card's `.sl-mine s` and `.sl-good b` against the row's gates.
+- **SHOULD-1.** The ones' reach is 0.95, up from 0.85. The Pick-up check reads the field as it was judged (`window.__pkLast`, set in `pickJudge`). If the test's own steering misses a grab, a short load is judged a miss (as it should be), and the check tries the game's second field once.
+- **SHOULD-2.** Up to 4 ridges a run, from order 3, at least 3 apart (was 2, from order 5, 5 apart).
+- Checks: full `node v2/tests/cedar-peak.js` and `CP_ONLY=gk5` / `CP_ONLY=ridge` (see the board post for the exact counts).
+
 ## 2026-12-25: G-SKI-6, TWIN RIDGES + SKI2-S2 sounds (session_012aQwm2dTR6Hmws2oujQJwv)
 
 **Twin Ridges (P3 Compare), a third move on the slope.** The slope splits round two ridges, one number on each. Rows of three gates come one after the other: the hundreds, then the tens, then the ones. In each row he skis through the number with more in that place ("938" left, "983" right), or through "Same" to go on to the next place. The first place that is not the same decides, and he jumps off the winning ridge's lip (a ramp). The bank's judge marks the answer (`B.judge(lv, i, '>')`). A wrong row stops at once, and the line names the place: "Both have 8 hundreds. Ski Same, then look at the tens.", "3 tens is more than 1 ten. 938 > 913." Level 2 comes after 2 right in a row: the chart no longer lights the place, so he finds it himself. After 3 right he earns the Ridge flag, which makes the next ramp come sooner (12 m, not 18 m). A right ridge banks a turbo. The move comes at most twice a run, from gate 5, at least 5 gates apart, and only with two different 3-digit numbers. Equal pairs stay normal `<, =, >` gates. Code: game.js `ridgeFor/ridgeRow/ridgeCard/ridgeStep`; rows reuse the supply run's `it.part` path; peak.css `.cp-ridge` puts the chart beside the question on a wide screen. Review shortcut: `?lv=P3&from=lesson&gk5=ridge`.
