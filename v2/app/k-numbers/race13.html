@@ -67,7 +67,7 @@ function play(F, i) {
     SP.glow(true); open();
   });
 }
-FR.game({
+FR.game({ coach: true,   /* K1-NUMBER-OVERHAUL: together first, idle ask, helped items not his own (frame.js) */
   id: 'u13-race', title: 'Path Race to 20', rounds: 6,
   hero: '<div class="hero6"><img src="art/mendy-happy.png" alt=""><img src="art/avi-happy.png" alt="" style="height:80%"></div>',
   init() {

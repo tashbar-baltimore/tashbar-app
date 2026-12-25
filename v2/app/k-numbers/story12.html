@@ -95,7 +95,7 @@ function play(F, i) {
     else { K.setCandies(R.a); await F.say(F.Word(R.a) + ' candies on the table.'); K.candySpots(true); open(); await F.say(F.Word(R.b) + ' are eaten. Tap them!', { repeat: 'Tap a candy. It goes in the bowl.' }); }
   });
 }
-FR.game({
+FR.game({ coach: true,   /* K1-NUMBER-OVERHAUL: together first, idle ask, helped items not his own (frame.js) */
   id: 'u12-story', title: 'Story Builder', rounds: 6,
   reset() { PLAN = deal(); },
   hero: '<div class="hero6"><img src="art/shmuli-happy.png" alt=""><img src="art/mendy-happy.png" alt=""></div>',

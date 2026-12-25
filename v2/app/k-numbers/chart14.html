@@ -106,7 +106,7 @@ function play(F, i) {
     open(); await F.say('Tap the number for the shining box.', { repeat: 'Count on to the shining box. Tap that number.' });
   });
 }
-FR.game({
+FR.game({ coach: true,   /* K1-NUMBER-OVERHAUL: together first, idle ask, helped items not his own (frame.js) */
   id: TO20 ? 'u14-chart20' : 'u14-chart', title: TO20 ? 'Number Chart to 20' : 'Hundred Chart', rounds: 6,
   reset() { PLAN.splice(0, PLAN.length, ...deal()); },
   hero: '<div class="hero6"><img src="art/mendy-happy.png" alt=""></div>',

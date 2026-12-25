@@ -27,7 +27,7 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); }, U = U3, easy = 0, misses = 0;
   var PLAN = [2, 3, 4, 5, 6];
-  FR.game({
+  FR.game({ coach: true,   /* K1-NUMBER-OVERHAUL: together first, idle ask, helped items not his own (frame.js) */
     id: 'u3-give', title: 'Give me!', rounds: 5,
     hero: '<svg viewBox="0 0 100 100"><use href="#u3Roll"/></svg><svg viewBox="0 0 100 100"><use href="#u3Roll"/></svg>',
     init: function () { U.addArt(); },

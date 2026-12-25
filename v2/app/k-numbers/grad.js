@@ -135,7 +135,7 @@ async function certificate(F) {
 export function start(c) {
   cfg = c;
   FR.game({
-    id: c.id, title: c.title, rounds: c.plan.length, stars: c.stars, hero: c.hero, practice: c.practice,
+    id: c.id, title: c.title, rounds: c.plan.length, stars: c.stars, hero: c.hero, practice: c.practice, coach: c.coach,
     reset: c.fresh ? () => { c.plan.splice(0, c.plan.length, ...c.fresh()); } : undefined,   /* the mixed page: new rounds each time he plays */
     init() {
       K = mount($('world'), { kids: c.kids || ['mendy', 'avi'], band: () => [innerWidth < 760 ? 80 : 92, $('panel').getBoundingClientRect().top - 8] });

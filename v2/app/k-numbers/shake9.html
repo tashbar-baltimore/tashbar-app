@@ -65,7 +65,7 @@ function play(F, i) {
     open(); await F.say(i === 0 ? 'Tap the basket to shake and spill!' : F.pick(['Shake and spill!', 'Shake it!']), { repeat: 'Tap the basket.' });
   });
 }
-FR.game({
+FR.game({ coach: true,   /* K1-NUMBER-OVERHAUL: together first, idle ask, helped items not his own (frame.js) */
   id: 'u9-shake', title: 'Shake and Spill to Ten', rounds: 6,
   reset() { PLAN = deal(); },
   hero: '<div class="hero6"><img src="art/dovid-happy.png" alt=""></div>',

@@ -53,7 +53,7 @@
       GAME.phase = 'answer'; F.lock(false); K.lock(false); ready(); hooks();
     });
   }
-  FR.game({
+  FR.game({ coach: true,   /* K1-NUMBER-OVERHAUL: together first, idle ask, helped items not his own (frame.js) */
     id: 'u5-beads', title: 'Bead Push', rounds: 6,
     hero: '<div id="herorack"></div>',
     init: function (F) {

@@ -68,7 +68,7 @@
     FR.lock(false); GAME.phase = 'answer'; hooks();
     if (R.left === 0 && done) { if (R.misses >= 2) A.miss(); else if (!R.misses) A.hit(); var d = done; done = null; d(R.misses === 0); }
   }
-  FR.game({
+  FR.game({ coach: true,   /* K1-NUMBER-OVERHAUL: together first, idle ask, helped items not his own (frame.js) */
     id: 'u4-match', title: 'Match the Number', rounds: 5,
     hero: U4.num(3).replace('<svg', '<div class="numcard"><svg') + '</div><div class="qcard dice"><i class="dot" style="left:50%;top:28%"></i><i class="dot" style="left:28%;top:70%"></i><i class="dot" style="left:72%;top:70%"></i></div>',
     init: function (F) { F.dragTap({ sources: '#src .numcard', targets: '#tgt .qcard', drop: drop }); },

@@ -73,7 +73,7 @@ function play(F, i) {
     open(); await F.say('Which number is more? Tap it.', { repeat: F.Word(R.n[0]) + ' or ' + F.word(R.n[1]) + '. Which is more?' });
   });
 }
-FR.game({
+FR.game({ coach: true,   /* K1-NUMBER-OVERHAUL: together first, idle ask, helped items not his own (frame.js) */
   id: 'u7-more', title: 'Which Is More?', rounds: 6,
   reset() { PLAN = deal(); },
   hero: '<div class="hero6"><img src="art/shmuel-happy.png" alt=""></div>',

@@ -36,6 +36,7 @@ svg{ display:block; }
 .dots i{ width:clamp(18px,2.4vw,28px); height:clamp(18px,2.4vw,28px); border-radius:50%; background:radial-gradient(circle at 40% 35%,#fff,#DDEBFA); border:3px solid #fff; box-shadow:0 3px 0 rgba(30,60,120,.18); transition:all .3s; }
 .dots i.now{ background:radial-gradient(circle at 40% 35%,var(--sun-l),var(--sun) 65%); box-shadow:0 3px 0 var(--sun-d),0 0 0 5px rgba(255,201,61,.35); transform:scale(1.25); }
 .dots i.ok{ background:radial-gradient(circle at 40% 35%,var(--green-l),var(--green) 65%); box-shadow:0 3px 0 var(--green-d); }
+.dots i.help{ background:radial-gradient(circle at 40% 35%,#DDF2FF,#8FC9F0 65%); box-shadow:0 3px 0 #5A9CCB; }   /* done together or with the hand: not his own */
 .dots i.fix{ background:radial-gradient(circle at 40% 35%,#D6F5E0,#8FD3A8 65%); box-shadow:0 3px 0 #5FAE7E; }
 
 .card{ position:relative; border-radius:36px; border:6px solid #fff; box-shadow:0 10px 0 rgba(40,70,140,.14), 0 18px 30px rgba(40,70,140,.18); overflow:hidden; }

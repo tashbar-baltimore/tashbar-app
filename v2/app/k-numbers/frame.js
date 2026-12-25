@@ -52,10 +52,11 @@
   }
 
   /* ---------- talking ---------- */
-  F.say = function (t, o) { $('again').classList.add('talk'); return NK.say(t, o).then(function () { $('again').classList.remove('talk'); }); };
+  var talking = 0;   /* lines being spoken now (the coach never talks over the game) */
+  F.say = function (t, o) { talking++; $('again').classList.add('talk'); return NK.say(t, o).then(function () { talking = Math.max(0, talking - 1); if (!talking) $('again').classList.remove('talk'); }); };
   F.lock = function (on) { $('game').classList.toggle('locked', on); };
   F.dots = function () {
-    var h = ''; for (var i = 0; i < S.rounds; i++) h += '<i class="' + (S.results[i] === 'ok' ? 'ok' : S.results[i] === 'fix' ? 'fix' : (i === S.round && S.playing ? 'now' : '')) + '"></i>';
+    var h = ''; for (var i = 0; i < S.rounds; i++) h += '<i class="' + (S.results[i] === 'ok' ? 'ok' : S.results[i] === 'fix' ? 'fix' : S.results[i] === 'help' ? 'help' : (i === S.round && S.playing ? (S.helped && S.helped[i] ? 'now help' : 'now') : '')) + '"></i>';
     $('dots').innerHTML = h;
   };
 
@@ -197,16 +198,64 @@
   };
   F.fingerMoves = function (h, n) { var out = [], c = h.count(); for (var i = 0; i < 5; i++) { var up = !h.finger(i).classList.contains('down'), want = i < n; if (up !== want) out.push(i); } return out; };
 
+  /* ---------- PRE-READER COACH (K1-NUMBER-OVERHAUL, docs/v2-all/K1-GAME-OVERHAUL.md; a page opts in with coach: true) ----------
+     A boy who cannot read yet must never be left with a silent screen, and a helped answer is never his own:
+     - TOGETHER: on a fresh play (and on a replay after fewer than 2 stars), the first item after the demo is done together:
+       the hand shows each next move (from GAME.right()) until he makes it. Not scored, not sent, its dot is blue.
+     - IDLE: in an answer, 8 s with no touch or key: the ask is said again (no cost). 10 s more: the hand shows the first move,
+       and that item becomes a helped one (blue dot, not his own, not sent). It never talks over a line being spoken.
+     - Stars come from his own items only (NK.starsFor(own right, own items)). */
+  var C = F.coach = { last: Date.now(), phase: '', idle: 0, timer: null, pointing: false };
+  function coachOn() { return cfg && cfg.coach && S.playing && GAME.phase === 'answer'; }
+  function firstMove() { try { var m = GAME.right && GAME.right(); return m && m.length ? m[0] : null; } catch (e) { return null; } }
+  F.point = async function (a) {   /* the hand shows a move; it never makes it */
+    if (!a || C.pointing) return; C.pointing = true; C.mine = true;
+    try {
+      var q = function (s) { return typeof s === 'string' ? document.querySelector(s) : null; };
+      if (a.drag && q(a.drag[0]) && q(a.drag[1])) await F.handDrag(q(a.drag[0]), q(a.drag[1]));
+      else if (a.tap && q(a.tap)) { await F.handTo(q(a.tap)); await F.handTap(); await F.handTap(); }
+      else if (a.path || a.trace) { var P = a.path || a.trace; hand.style.left = (P[0][0] - 20) + 'px'; hand.style.top = (P[0][1] - 8) + 'px'; await F.wait(700);
+        for (var i = 1; i < P.length; i += Math.max(1, Math.floor(P.length / 6))) { hand.style.left = (P[i][0] - 20) + 'px'; hand.style.top = (P[i][1] - 8) + 'px'; await F.wait(260); } }
+    } finally { C.pointing = false; }
+  };
+  function touched() { C.last = Date.now(); C.idle = 0; }
+  function tick() {
+    if (GAME.phase !== C.phase) { C.phase = GAME.phase; touched(); if (C.mine && !C.pointing) { C.mine = false; F.handHide(); } }   /* only a hand the coach moved */
+    if (talking || C.pointing) { C.last = Date.now(); return; }   /* quiet is counted from the end of the last spoken line */
+    if (!coachOn()) return;
+    var quiet = Date.now() - C.last;
+    if (S.together) {   /* together: the hand shows the next move as soon as the game is waiting for it */
+      if (quiet > 700 && !C.shown) { C.shown = true; F.point(firstMove()); }
+      return;
+    }
+    if (C.idle === 0 && quiet > 8000) { C.idle = 1; C.last = Date.now(); if (NK.last) F.say(NK.last, { noRepeat: true }); }
+    else if (C.idle >= 1 && quiet > 10000) { C.idle++; C.last = Date.now(); var m = firstMove();
+      if (NK.last) F.say(NK.last, { noRepeat: true }); if (m) { S.helped[S.round] = true; F.dots(); F.point(m); } }
+  }
+  function coachStart() {
+    if (C.timer || !cfg.coach) return;
+    ['pointerdown', 'keydown'].forEach(function (ev) { document.addEventListener(ev, touched, true); });
+    document.addEventListener('pointerup', function () { if (S.together) { C.shown = false; C.last = Date.now(); } }, true);
+    C.timer = setInterval(tick, 250);
+  }
+
   /* ---------- the flow ---------- */
   async function run(first) {
-    S.round = 0; S.results = []; S.first = 0; S.rounds = cfg.rounds; S.playing = true; F.dots();
-    if (cfg.reset) cfg.reset(F, !first, !first && S.stars < 2);
+    var slow = !first && S.stars < 2;
+    S.round = 0; S.results = []; S.first = 0; S.rounds = cfg.rounds; S.playing = true; S.helped = []; S.helpedN = 0; S.together = false; F.dots();
+    if (cfg.reset) cfg.reset(F, !first, slow);
     if (first && cfg.chant) await F.chant(cfg.chant);
-    if (first && cfg.demo) { GAME.phase = 'demo'; F.lock(true); await cfg.demo(F); F.handHide(); await F.say('Now you!'); }
+    if (first && cfg.demo) { GAME.phase = 'demo'; F.lock(true); await cfg.demo(F); F.handHide(); await F.say(cfg.coach ? 'Now you! I will help you this time.' : 'Now you!'); }
+    else if (cfg.coach && slow) await F.say('I will help you this time.');
+    coachStart();
     for (S.round = 0; S.round < cfg.rounds; S.round++) {
+      S.together = !!cfg.coach && S.round === 0 && (first || slow); if (S.together) { S.helped[0] = true; C.shown = false; }
       F.dots(); if (cfg.half && S.round === Math.floor(cfg.rounds / 2)) await cfg.half(F);
-      var right = await cfg.round(F, S.round);
-      S.results[S.round] = right ? 'ok' : 'fix'; if (right) S.first++; F.dots(); NK.answer(right);   /* to the school server (kit.js) */
+      var right = await cfg.round(F, S.round), helped = !!S.helped[S.round];
+      if (S.together) { S.together = false; F.handHide(); await F.say('Now you!'); }
+      S.results[S.round] = helped ? 'help' : right ? 'ok' : 'fix';
+      if (helped) S.helpedN++; else { if (right) S.first++; NK.answer(right); }   /* to the school server (kit.js): his own answers only */
+      F.dots();
     }
     S.playing = false;
     if (cfg.bonus && S.first >= cfg.rounds - 1) { GAME.phase = 'bonus'; var bs = cfg.bonusSay != null ? cfg.bonusSay : 'Bonus! Super quick!'; if (bs) await F.say(bs); await cfg.bonus(F); }
@@ -214,7 +263,7 @@
   }
   async function finish() {
     GAME.phase = 'end'; F.lock(true);
-    var stars = S.stars = cfg.stars ? cfg.stars(S) : NK.starsFor(S.first, cfg.rounds); S.saved = NK.save(cfg.id, stars); NK.runEnd(cfg.id, S.first);
+    var stars = S.stars = cfg.stars ? cfg.stars(S) : NK.starsFor(S.first, Math.max(1, cfg.rounds - (S.helpedN || 0)));   /* his own items only */ S.saved = NK.save(cfg.id, stars); NK.runEnd(cfg.id, S.first);
     var h = ''; for (var i = 0; i < 3; i++) h += '<svg class="' + (i < stars ? '' : 'off') + '" viewBox="0 0 100 100"><use href="#nkStar"/></svg>';
     $('stars').innerHTML = h; $('next').hidden = stars < 2 && !cfg.practice; $('end').hidden = false; NK.sound.win(); burst();
     $('stars').querySelectorAll('svg').forEach(function (s, i) { setTimeout(function () { s.classList.add('on'); }, 150 + i * 250); });
