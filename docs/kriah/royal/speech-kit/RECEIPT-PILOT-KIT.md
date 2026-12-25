@@ -23,7 +23,7 @@ Nobody was contacted. No real voice was recorded. No audio and no data went to t
 ## Evidence, all in this sandbox (Linux), with non-speech input only
 | Check | Result |
 |---|---|
-| Self-tests | pilot 26, run.py 12, score 14, hyps 16, clips 12, kit 47: all ok |
+| Self-tests | pilot 26, run.py 14, score 14, hyps 16, clips 15, kit 47, teaching plan 7, teach-audio 23: all ok (counts as of a11cee38e) |
 | `prepare` | bundle built in 14 s, 330 MB, 2 installers + 60 packages, all hash-checked |
 | Offline resolve for win_amd64 | `pip download --no-index --require-hashes --platform win_amd64` resolved all 60 |
 | `fetch-models` into an empty folder | 68 s, 1.8 GB, all shas match |
