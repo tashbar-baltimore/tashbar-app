@@ -1,0 +1,23 @@
+{
+ "seat": "REV-G-CART-11",
+ "reviewer": "session_01T4M7XogVSThs6dthWizYv6",
+ "builder": "session_01RanvkmNQFv2F4bBDimMPvS",
+ "commit": "87a7420c2",
+ "branch": "claude/clever-ptolemy-mkkphy",
+ "date": "2026-12-25 19:45 UTC",
+ "verdict": "PASSED (0 MUST, 2 SHOULD)",
+ "how": "Exact-commit worktree, v2/build.js, served at localhost:8474. REV-G-CART-10's own probes on 87a7420c2: mixprobe.cjs (mouse on the task, then Enter); c10play.cjs whole T3 races at 1366 keys with MIX=1, 390 touch with WRONG=2,5, and 1366 at 150% zoom with MIX=1. Then c10play-regas.cjs (the same driver, changed only to hold Gas again whenever the race runs, as a boy would): 1366 keys fluent, 390 touch fluent. focus-run.js and focus-cart.js. Screenshots looked at (sled, jump, gate, end at 1366 and 390).",
+ "kits": "v2/app/games/focus-cart (Downhill Run), stage kit",
+ "good": [
+  "MUST-1 fixed: mouse on the sled's Add a row, then Enter = Done (5 rows of 8 = 40, right); mouse on the ditch pad, then Enter = Jump (72, right). No digit typed twice.",
+  "Whole races, 0 page errors: 1366 keys 15/15 first try; 150% keys 15/15; 390 touch with 2 wrong on purpose 13/15, both facts come back and are fixed ('You fixed 7 × 9 and got it right the next time!').",
+  "The builder's reason for the old '4th' is right: the driver let go of gas at the depot. Holding gas again: 1366 keys fluent WON ('You won Canyon Drop!', 132 s); 390 touch fluent 2nd (144 s). Without it 182-185 s, 3rd-4th.",
+  "Phone pads read Brake / Turbo / Gas with no key letters; spoken lines use 'times' ('10 times 5 is 50. 9 times 5 is what?').",
+  "focus-run.js 5 ok, focus-cart.js 7 ok."
+ ],
+ "must": [],
+ "should": [
+  "After a stop (depot, ditch, How to do it) a boy who lifted his finger or pressed ↑ to add rows has no gas until he presses it again, and nothing tells him: the driver's runs show 50 s lost and 3rd-4th place for a perfect player. When the race runs again and no gas is held for about 2 s, show one line: 'Hold Gas to go.' (keys: 'Hold ↑ to go.').",
+  "At 390 the ditch's number pad covers the ditch itself: he types the jump without seeing the gap. Lift the camera or show the ditch with its sign above the pad, as was done at 150%."
+ ]
+}
