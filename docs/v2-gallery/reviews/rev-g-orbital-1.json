@@ -1,0 +1,38 @@
+{
+  "id": "REV-G-ORBITAL-1: fresh cold play of Orbital Expedition (v2/app/lab/orbital-expedition) at exact 3abcc5eb100e7730a8865f207f8c68e1f31dfc23",
+  "reviewer": "independent (built, fixed and reviewed none of Orbital Expedition before): session_01AAtYymA1PAu7mozDtKdmwc, lock claude/claim-rev-g-orbital-1",
+  "date": "2026-12-25",
+  "kind": "game",
+  "how": "Served exact 3abcc5eb1 from a private local route (no hosting). My own Playwright driver, not the author's harness: one whole expedition at 1366x768 (keys) and one at 390x844 (taps on the on-screen buttons and map), 2 planned misses each (a swapped point in mission 1, an off-by-one in mission 3), Help opened once each, pause, 20 s idle, then Play another expedition. The driver read the target from window.__orbital.state(), so it shows the game can be finished, not how long a boy needs. Emulated Chromium only: NOT a Chromebook, no sound heard, not the 5+ minutes of replay the board asked (about 1.8 min + 1.4 min of play plus a replay start).",
+  "verdict": "NOT PASSED (4 MUST)",
+  "evidence": {
+    "finished": "1366: 12 of 12 assignments, end card, 110 s, 9 unaided first tries, 14 decisions, receipts 101110110111. 390: same, 85 s.",
+    "errors": "0 page errors, 0 missing files, 0 outside requests at both sizes; 61 frames a second; nothing wider than the screen; page height = screen height (768, 844).",
+    "idle_pause": "20 s idle: ship moved 0, credit 0. Pause: moved 0.",
+    "misses": "1366 and 390: (6,3) for 'Dock at (3, 6)' -> 'That is up first. Across 3 first. Try again.'; mission 3 off by one -> 'Across first, then up: (8, 6). Try again.' Both were then fixed and scored 0 in the receipts (correct).",
+    "help": "'Start (0, 0). The destination is (1, 6). The gold path will show where to go.' plus a gold path on the map; the try then counts as not unaided (correct).",
+    "replay": "Play another expedition opens a new random plan (new G2/G3 items).",
+    "screens": "scratchpad screenshots 1366-*/390-*: brief, task, 5 panels, pause, help, help path, 2 misses, end."
+  },
+  "good": [
+    "A real new way to practise the grid: he flies to the point, and in mission 1 each new dock starts from the last one, so he has to count from a point that is not (0,0).",
+    "The planned swapped point (6,3) for (3,6) is caught with the right reason.",
+    "Mission 2 (find the fourth corner of a rectangle) and mission 3 (count across and up from a flare, then tow back) each need the skill; nothing is answered by looks alone.",
+    "No race clock, idle and pause give nothing, help removes unaided credit, the money and records are not touched."
+  ],
+  "must": [
+    "MUST 1 (busy step, 'never a tapping game'): every mission 1 dock starts at depth 2 (loadTurn: z = stage===0 ? 2 : 0) and Dock stays grey until depth 0, so he presses Near twice every time; this has no math in it. In missions 2 and 3 depth starts at 0 and Near/Far do nothing useful, but the buttons and 'Depth' text stay on screen. Take depth out, or make it part of a real question.",
+    "MUST 2 (plain words, CLAUDE.md 'every word'): Grade 4 boy sees 'Navigate to the assigned service coordinates', 'Use the grid, not guesswork', 'Depth 0 = service plane. Near - lowers depth; Far + raises it', 'unaided mastery', 'spatial rescue', 'Coordinate navigation, rectangle repair', 'Outstanding streak! 3 unaided.', 'Practice makes progress', 'Mission action complete — excellent work!', 'That is up first.', 'Line up the empty corner with the existing horizontal and vertical edges', and the grown-up lines 'MISSION LAB • PRIVATE PROTOTYPE', 'Private demonstration only: no student records...', 'Prototype: emulated QA needed'. Rewrite each as one short line that says what to do ('Fly to (3, 6). Go across 3, then up 6.').",
+    "MUST 3 (TEACH-PRACTICE-DEEPEN: same mistake twice goes back to the teaching): a wrong answer only changes the yellow status line and says 'Try again.'; nothing counts a repeated mistake and nothing shows the teaching again. Also the miss line in mission 3 gives the answer '(8, 6)' at once.",
+    "MUST 4 (touch size at 390x844): Near - 60x27, Far + 50x27, Pause 54x31, Help 45x31, arrows 39x35 px; well under a finger-sized button. At 1366 the arrows are 45x38. Use the button kit sizes."
+  ],
+  "should": [
+    "Help says the answer ('The destination is (1, 6)') and draws the path. Better: first show how (light the two edges that meet at the empty corner, or count the hops from the flare), and give the point only if he is still stuck.",
+    "The yellow miss line sits far right of the task at 1366 (easy to miss); put it next to the ship or under the task.",
+    "'1 assignments' in the top bar: plural.",
+    "The end card says 'Welcome home, Pilot' with no picture of what he did; show the 3 badges."
+  ],
+  "art_gap": "All art is drawn in code (ship, planet, docks, satellite modules, cargo, base), against the real-art rule; the author's handoff already says so. Exact gaps, no new art made or ordered here: space-ship (top view, 3 sizes), docking port (off / lit), satellite module (spare / attached), cargo crate (loose / towed), home base beacon, flare, space station bay backdrop, planet backdrop for each mission, 3 mission badges. Search art/CATALOG.md first.",
+  "not_checked": "Real Chromebook, sound, a real boy's speed, the offline export file, the author's test-browser.py.",
+  "owner_fixes": "The owner fixes; the reviewer changed nothing in the game."
+}
