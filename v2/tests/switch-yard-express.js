@@ -24,7 +24,7 @@ module.exports = async function (browser) {
   catch (e) { out.fails.push('Express: build failed: ' + String(e.stderr || e).slice(0, 200)); return out; }
   const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg' };
   async function open(w, h, q) {
-    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: w < 700 }), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', (e) => errs.push(String(e).slice(0, 200)));
     await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; window.__rxSpeed = 4; try { localStorage.clear(); } catch (e) {} });
     await pg.route('**/*', (r) => { const u = new URL(r.request().url());
@@ -40,7 +40,7 @@ module.exports = async function (browser) {
   /* ---- 1366: the whole run ---- */
   let dbl = '', key4 = '', held = '';
   try {
-    const { ctx, pg, errs } = await open(1366, 768, '?q=0');
+    const { ctx, pg, errs } = await open(1366, 768, '?q=0&hump=0');
     await pg.click('#go'); await pg.keyboard.down('ArrowUp');
     let nj = 0, nm = 0, idle = '', worked = '', miss = '', man = '', stages = [], goat = '', brake = '';
     for (let guard = 0; guard < 40; guard++) {
@@ -142,7 +142,7 @@ module.exports = async function (browser) {
 
   /* ---- 390: a lesson's skill, taps, layout ---- */
   try {
-    const { ctx, pg, errs } = await open(390, 844, '?q=0&skill=GRAM.L02.01');
+    const { ctx, pg, errs } = await open(390, 844, '?q=0&hump=0&skill=GRAM.L02.01');
     await pg.click('#go'); const lay = [];
     for (let n = 0; n < 3; n++) {
       await waitArmed(pg); const s = await st(pg); if (!s.j || s.j.retry) break;
@@ -159,6 +159,38 @@ module.exports = async function (browser) {
     if (!out.fails.some((x) => /390/.test(x))) out.oks.push('Express 390: GRAM.L02.01 by taps, 3 junctions, card clear of the switches, Pause holds the train');
     await ctx.close();
   } catch (e) { out.fails.push('Express 390: ' + String(e).slice(0, 240)); }
+  /* ---- the Sorting Yard (hump) before the run: 1366 keys, 390 taps ---- */
+  async function hump(w, h) {
+    const tap = w < 700, tag = 'Express sorting yard ' + w;
+    try {
+      const { ctx, pg, errs } = await open(w, h, '?q=0'); await pg.click('#go');
+      await pg.waitForFunction(() => window.__hump, null, { timeout: 30000, polling: 200 });
+      const lv = await pg.evaluate(() => new URLSearchParams(location.search).get('lv') || 'S1'); let backed = 0, kept = 0;
+      for (let k = 0; k < 6; k++) {
+        const s = await pg.evaluate(() => window.__hump.state()); const right = B.judge(lv, s.item, '').right; const ok = s.levers.indexOf(String(right));
+        if (ok < 0) { out.fails.push(tag + ': no lever for the right track'); break; }
+        const pick = k === 1 ? (ok + 1) % s.levers.length : ok;
+        if (tap) await pg.tap('.hx-sws .rx-sw[data-k="' + pick + '"]'); else await pg.keyboard.press(String(pick + 1));
+        await pg.waitForTimeout(150); if (tap) await pg.tap('#hxroll'); else await pg.keyboard.press('Space');
+        if (k === 1) { await pg.waitForSelector('#hxback', { timeout: 30000 }); backed++;
+          if (tap) await pg.tap('#hxback'); else await pg.click('#hxback');
+          await pg.waitForFunction(() => { const t = window.__hump.state(); return !t.rolling && t.set == null; }, null, { timeout: 30000, polling: 200 });
+          if (await pg.isEnabled('.hx-sws .rx-sw[data-k="' + pick + '"]')) out.fails.push(tag + ': the wrong lever stays open after Pull it back');
+          if (tap) await pg.tap('.hx-sws .rx-sw[data-k="' + ok + '"]'); else await pg.keyboard.press(String(ok + 1));
+          await pg.waitForTimeout(150); if (tap) await pg.tap('#hxroll'); else await pg.keyboard.press('Space'); }
+        await pg.waitForFunction((c) => { const t = window.__hump.state(); return t.cur > c || t.done; }, k, { timeout: 40000, polling: 200 });
+        if (k === 0) { const g = await pg.evaluate(() => ({ wide: document.documentElement.scrollWidth > innerWidth + 1, btn: [].map.call(document.querySelectorAll('.hx-sws .rx-sw'), (x) => x.getBoundingClientRect()).every((r) => r.bottom <= innerHeight && r.height >= 48) }));
+          if (g.wide) out.fails.push(tag + ': wider than the screen'); if (!g.btn) out.fails.push(tag + ': a lever is off the screen or too small'); }
+      }
+      const end = await pg.evaluate(() => window.__hump.state()); kept = end.first;
+      if (!end.done) out.fails.push(tag + ': the yard did not finish');
+      await pg.click('#hxgo'); await pg.waitForFunction(() => !document.querySelector('.hx'), null, { timeout: 20000, polling: 200 });
+      if (errs.length) out.fails.push(tag + ': page errors ' + errs.slice(0, 3).join(' | '));
+      if (!out.fails.some((x) => x.indexOf(tag) === 0)) out.oks.push(tag + ': 6 cars by ' + (tap ? 'taps' : 'keys') + ', worked first car, a wrong track pulled back (' + backed + '), ' + kept + ' right the first time, then the run');
+      await ctx.close();
+    } catch (e) { out.fails.push(tag + ': ' + String(e).slice(0, 240)); }
+  }
+  if (process.env.RX_ONLY !== 'run') { await hump(1366, 768); await hump(390, 844); }
   return out;
 };
 if (require.main === module) { (async () => { const { chromium } = require('playwright'); const b = await chromium.launch(); const r = await module.exports(b); await b.close();
