@@ -441,7 +441,7 @@ function taskTick(dt) { if (!R || !G.started || R.P.done) return; const P0 = R.P
   });
 }
 function crates(n, size) { let h = ''; for (let r = 0; r < n; r++) { h += '<div class="tk-row">'; for (let c = 0; c < size; c++) h += '<img src="/pics/g1y-crate.webp" alt="">'; h += '</div>'; } return h || '<p class="tk-empty">The sled is empty.</p>'; }
-function taskOpen(T) { R.pause(true); R.P.v = 0; TK.cur = T; S.item(); const box = $('task'); box.className = T.kind; T.wait = 0;
+function taskOpen(T) { R.pause(true); R.P.v = 0; document.body.classList.add('tk'); TK.cur = T; S.item(); const box = $('task'); box.className = T.kind; T.wait = 0;
   if (T.kind === 'sled') { T.state = 'load'; K.sound('game-sfx-gate', 0.5);
     box.innerHTML = '<p class="tk-q">Load <b>' + T.p + '</b> crates. Each row holds <b>' + T.size + '</b>.</p><div class="tk-sled" id="tkSled" aria-label="The sled">' + crates(0, T.size) + '</div><p class="tk-why" id="tkWhy"></p>' +
       '<div class="tk-btns"><button type="button" id="tkOff">Take a row off<small>−</small></button><button type="button" id="tkAdd">Add a row<small>+</small></button><button type="button" id="tkGo" class="st-go">Done<small>Enter</small></button></div>';
@@ -453,7 +453,7 @@ function taskOpen(T) { R.pause(true); R.P.v = 0; TK.cur = T; S.item(); const box
     const b = $('tkJump'); b.addEventListener('pointerdown', (e) => { e.preventDefault(); jumpDown(T); }); ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => b.addEventListener(ev, () => jumpUp(T)));
     S.speak('Jump the ditch. ' + T.groups + ' times ' + T.size + '. Hold Jump. Let go when it shows ' + T.groups + ' times ' + T.size + '.'); }
 }
-function taskShut(T) { $('task').className = 'hide'; $('task').innerHTML = ''; TK.cur = null; if ($('paused').className !== 'on') R.pause(false); }
+function taskShut(T) { document.body.classList.remove('tk'); $('task').className = 'hide'; $('task').innerHTML = ''; TK.cur = null; if ($('paused').className !== 'on') R.pause(false); }
 function sledAdd(T, d) { if (T.state !== 'load') return; T.n = Math.max(0, Math.min(T.groups + 4, T.n + d)); $('tkSled').innerHTML = crates(T.n, T.size); K.sound(d > 0 ? 'game-sfx-step' : 'game-sfx-click', 0.4); }
 function sledDone(T) { if (T.state !== 'load') return; const why = $('tkWhy');
   if (!T.n) { why.textContent = 'Add a row first.'; return; }

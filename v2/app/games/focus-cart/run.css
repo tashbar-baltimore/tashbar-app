@@ -117,3 +117,4 @@ body.dr-off #pads, body.dr-off #tb, body.dr-off #mission { display: none; }
 #task .tk-btns button.st-go { background: linear-gradient(#ffd54a, #f2a91c); color: #3a2400; }
 #task.jump .tk-btns button.st-go { min-width: 220px; min-height: 72px; font-size: 24px; } #task.held .tk-btns button.st-go { transform: scale(.95); filter: brightness(1.1); }
 @media (max-width: 600px) { #task { bottom: 8px; padding: 8px 10px 10px; } #task .tk-q { font-size: 21px; } #task .tk-q b { font-size: 26px; } #task .tk-btns button { min-width: 96px; font-size: 17px; } }
+body.tk #mission, body.tk #pads, body.tk #tb, body.tk #lanes { visibility: hidden; }   /* while he loads or holds Jump, only the task shows */
