@@ -2113,7 +2113,7 @@
       "lesson": "/g1-math/add1.html",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)",
       "code": "MATH.OPS.L02.01",
-      "game": "The Sky Bridges, level A1 Add 0, 1 and 2"
+      "game": "The Sky Bridges, level A1 Sums with 0, 1 or 2"
      },
      {
       "skill": "Add and take away within 10, mixed",
@@ -2664,7 +2664,7 @@
       "lesson": "g3-math/div3",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)",
       "code": "MATH.OPS.L04.12",
-      "game": "The Sky Bridges, level D1 Divide by 1, 2, 5 and 10",
+      "game": "The Sky Bridges, level D1 Divide facts with 1, 2, 5 or 10",
       "family": "2. Place value and facts",
       "plan": "/g3-math/div3.html",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"

@@ -19,16 +19,16 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     { id: 'A4', ch: 'c1', op: '+', skill: DBL, name: 'Near doubles', items: function () { return both(range(1, 9).map(function (a) { return [a, a + 1]; })); } },
     /* Make 10 is a missing-number fact (7 + ? = 10): with [a, 10 - a] the answer would always be 10 (review 2026-12-02) */
     { id: 'A3', ch: 'c1', op: '+?', skill: TEN, name: 'Make 10', items: function () { return range(0, 10).map(function (a) { return [a, 10]; }); } },
-    { id: 'A1', ch: 'c1', op: '+', skill: TWENTY, name: 'Add 0, 1 and 2', items: function () { var o = []; range(0, 10).forEach(function (a) { range(0, 2).forEach(function (b) { o.push([a, b]); }); }); return both(o); } },
-    { id: 'A5', ch: 'c1', op: '+', skill: TWENTY, name: 'Add 8 and 9', items: function () { var o = []; range(2, 10).forEach(function (a) { o.push([a, 9], [a, 8]); }); return both(o); } },
+    { id: 'A1', ch: 'c1', op: '+', skill: TWENTY, name: 'Sums with 0, 1 or 2', items: function () { var o = []; range(0, 10).forEach(function (a) { range(0, 2).forEach(function (b) { o.push([a, b]); }); }); return both(o); } },
+    { id: 'A5', ch: 'c1', op: '+', skill: TWENTY, name: 'Sums with 8 or 9', items: function () { var o = []; range(2, 10).forEach(function (a) { o.push([a, 9], [a, 8]); }); return both(o); } },
     { id: 'A6', ch: 'c1', op: '+', skill: TWENTY, name: 'All facts to 20', items: function () { var o = []; range(0, 10).forEach(function (a) { range(0, 10).forEach(function (b) { o.push([a, b]); }); }); return o; } },
     { id: 'A7', ch: 'c1', op: '+?', skill: MISS, name: 'Missing piece', items: function () { var o = []; range(5, 18).forEach(function (c) { range(2, 9).forEach(function (a) { var m = c - a; if (m >= 2 && m <= 9 && (c > 10 || m >= 3)) o.push([a, c]); }); }); return o; } },
     { id: 'S1', ch: 'c2', op: '-', skill: TAKE, name: 'Take away within 10', items: function () { var o = []; range(0, 10).forEach(function (a) { range(0, a).forEach(function (b) { o.push([a, b]); }); }); return o; } },
     { id: 'S2', ch: 'c2', op: '-', skill: TAKE, name: 'Take away within 20', items: function () { var o = []; range(11, 20).forEach(function (a) { range(a - 10, 10).forEach(function (b) { o.push([a, b]); }); }); return o; } },
     { id: 'FX', ch: 'c2', op: '±', skill: ADD, name: 'Fact flash', items: function () { var o = []; range(2, 9).forEach(function (a) { range(2, 9).forEach(function (b) { o.push([a, b, '+']); }); }); range(11, 18).forEach(function (c) { range(c - 9, 9).forEach(function (b) { o.push([c, b, '-']); }); }); return o; } },
-    { id: 'M1', ch: 'c3', op: '×', skill: EASY, name: 'Times 0 and 1', items: function () { return times(0, 0).concat(times(1, 0)).filter(function (p, i, arr) { return arr.findIndex(function (q) { return q[0] === p[0] && q[1] === p[1]; }) === i; }); } },
+    { id: 'M1', ch: 'c3', op: '×', skill: EASY, name: 'Times facts with 0 or 1', items: function () { return times(0, 0).concat(times(1, 0)).filter(function (p, i, arr) { return arr.findIndex(function (q) { return q[0] === p[0] && q[1] === p[1]; }) === i; }); } },
     { id: 'M2', ch: 'c3', op: '×', skill: EASY, name: 'Times 2', items: function () { return times(2); } },
-    { id: 'M3', ch: 'c3', op: '×', skill: EASY, name: 'Times 5 and 10', items: function () { return times(5).concat(times(10)).filter(function (p, i, arr) { return arr.findIndex(function (q) { return q[0] === p[0] && q[1] === p[1]; }) === i; }); } },
+    { id: 'M3', ch: 'c3', op: '×', skill: EASY, name: 'Times facts with 5 or 10', items: function () { return times(5).concat(times(10)).filter(function (p, i, arr) { return arr.findIndex(function (q) { return q[0] === p[0] && q[1] === p[1]; }) === i; }); } },
     { id: 'M4', ch: 'c4', op: '×', skill: MID, name: 'Times 3', items: function () { return times(3); } },
     { id: 'M5', ch: 'c4', op: '×', skill: MID, name: 'Times 4', items: function () { return times(4); } },
     { id: 'M6', ch: 'c4', op: '×', skill: MID, name: 'Times 6', items: function () { return times(6); } },
@@ -36,7 +36,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     { id: 'M8', ch: 'c5', op: '×', skill: HARD, name: 'Times 8', items: function () { return times(8); } },
     { id: 'M9', ch: 'c5', op: '×', skill: HARD, name: 'Times 9', items: function () { return times(9); } },
     { id: 'MX', ch: 'c5', op: '×', skill: ALL, name: 'All times tables', items: function () { var o = []; range(2, 10).forEach(function (a) { range(2, 10).forEach(function (b) { o.push([a, b]); }); }); return o; } },
-    { id: 'D1', ch: 'c6', op: '÷', skill: DIV, name: 'Divide by 2, 5 and 10', items: function () { var o = []; [2, 5, 10].forEach(function (b) { range(1, 10).forEach(function (q) { o.push([b * q, b]); }); }); return o; } },
+    { id: 'D1', ch: 'c6', op: '÷', skill: DIV, name: 'Divide facts with 2, 5 or 10', items: function () { var o = []; [2, 5, 10].forEach(function (b) { range(1, 10).forEach(function (q) { o.push([b * q, b]); }); }); return o; } },
     { id: 'D2', ch: 'c6', op: '÷', skill: DIV, name: 'All dividing', items: function () { var o = []; range(2, 10).forEach(function (b) { range(1, 10).forEach(function (q) { o.push([b * q, b]); }); }); return o; } }
   ];
   var OP = {}; L.forEach(function (x) { OP[x.id] = x.op; });
@@ -102,7 +102,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
   /* her order: times 4 before times 3 (same ids, so the rung and the lesson join stay) */
   var m4 = BY.M4.items; BY.M4.items = BY.M5.items; BY.M5.items = m4; BY.M4.name = 'Times 4'; BY.M5.name = 'Times 3';
   /* her Book 7: divide by 1 as well */
-  BY.D1.name = 'Divide by 1, 2, 5 and 10'; BY.D1.skill = 'MATH.OPS.L04.12';   /* the skill codes are the Math map's (program.json) */
+  BY.D1.name = 'Divide facts with 1, 2, 5 or 10'; BY.D1.skill = 'MATH.OPS.L04.12';   /* the skill codes are the Math map's (program.json) */
   BY.D1.items = function () { var o = []; [1, 2, 5, 10].forEach(function (b) { range(1, 10).forEach(function (q) { o.push([b * q, b]); }); }); return o; };
   L.unshift({ id: 'C1', ch: 'c1', op: '±', skill: 'MATH.OPS.L02.03', name: 'Count on and back',
     items: function () { var o = []; range(4, 12).forEach(function (a) { range(1, 3).forEach(function (b) { o.push([a, b, '+']); }); }); range(5, 15).forEach(function (a) { range(1, 3).forEach(function (b) { o.push([a, b, '-']); }); }); return o; } });
