@@ -17,6 +17,7 @@ const { open, build, play } = require('./k-abc-unit1.js');
 const R = path.join(__dirname, '..', '..'), APP = path.join(R, 'v2', 'app');
 /* games taken out on purpose: { 'u1:paths': 'approved by <name>, <date>, <where>' }. Empty: nobody has approved retiring a game. */
 const RETIRED = {};
+const doorId = d => d.lesson + (d.turn ? '#' + d.turn : '');
 function doorsAndOrders() {
   const win = { location: { pathname: '/', search: '' } }; new Function('window', 'location', fs.readFileSync(path.join(APP, 'games', 'half.js'), 'utf8'))(win, win.location);
   const doors = [];
@@ -31,16 +32,19 @@ function doorsAndOrders() {
 module.exports = async function (browser) {
   const out = { fails: [], oks: [] }, bad = m => out.fails.push('2.0 K ABC way in: ' + m);
   const { doors, orders } = doorsAndOrders();
+  /* FIX-KABC-PATHS-SPLIT (run 7: 'did not end in 70 minutes'): tests/v2shard.js shares the doors out over the shards (KPATHONLY, like G2ONLY);
+     every door is still walked at both sizes by exactly one shard; the unit checks and the new-then-returning walk run in the share that holds 'returning'. */
+  const share = process.env.KPATHONLY ? new Set(process.env.KPATHONLY.split(',')) : null, mine = d => !share || share.has(doorId(d)), whole = !share || share.has('returning');
   /* 2. every game a unit keeps has a way in */
   const noWay = [];
   Object.keys(orders).forEach(u => orders[u].forEach(g => { if (!doors.some(d => d.u === u && d.g === g) && !RETIRED['u' + u + ':' + g]) noWay.push('u' + u + ':' + g); }));
-  if (noWay.length) bad(noWay.length + ' unit games have no way in (no lesson door, not approved as retired), so no student can reach them: ' + noWay.join(', '));
-  doors.forEach(d => { if (!orders[d.u] || orders[d.u].indexOf(d.g) < 0) bad(d.lesson + ' opens K ABC unit ' + d.u + ' game ' + d.g + ', which the unit does not have'); });
+  if (whole && noWay.length) bad(noWay.length + ' unit games have no way in (no lesson door, not approved as retired), so no student can reach them: ' + noWay.join(', '));
+  if (whole) doors.forEach(d => { if (!orders[d.u] || orders[d.u].indexOf(d.g) < 0) bad(d.lesson + ' opens K ABC unit ' + d.u + ' game ' + d.g + ', which the unit does not have'); });
   /* 1. every lesson door, both sizes, on the real lesson page */
   const full = new Set(); Object.keys(orders).forEach(u => { const d = doors.find(x => x.u === u && !x.turn), e = doors.find(x => x.u === u && x.turn); if (d) full.add(d); if (e) full.add(e); });
   const dist = build(); let walked = 0;
   try {
-    const only = process.env.KPATH_N ? doors.slice(0, +process.env.KPATH_N) : doors;
+    const only = (process.env.KPATH_N ? doors.slice(0, +process.env.KPATH_N) : doors).filter(mine);
     for (const [w, h] of [[1366, 768], [390, 844]]) for (const d of only) { const t0 = Date.now();
       const page = '/' + d.lesson + '.html';
       if (!fs.existsSync(path.join(dist, d.lesson + '.html'))) { bad(d.lesson + ': the lesson page ' + page + ' is not in the built site'); continue; }
@@ -70,7 +74,7 @@ module.exports = async function (browser) {
     }
     /* 3. new, then returning: one lesson with more games, in one browser, opened again and again by its own button */
     const rl = Object.keys(doors.reduce((a, d) => (d.turn && (a[d.lesson] = 1), a), {}))[0], seq = doors.filter(d => d.lesson === rl).sort((a, b) => a.turn - b.turn);
-    if (rl) for (const [w, h, how] of [[1366, 768, 'key'], [390, 844, 'touch']]) {
+    if (rl && whole) for (const [w, h, how] of [[1366, 768, 'key'], [390, 844, 'touch']]) {
       const { ctx, pg, errs } = await open(browser, dist, w, h, '/' + rl + '.html?nomoney=1', how === 'touch' ? { hasTouch: true, isMobile: true } : undefined);
       try {
         await pg.waitForFunction(() => window.HALF && window.PV && window.PV.L, null, { timeout: 20000 });
@@ -90,7 +94,9 @@ module.exports = async function (browser) {
       } catch (e) { bad(rl + ' returning at ' + w + ': ' + String(e).slice(0, 160)); } finally { await ctx.close(); }
     }
   } finally { fs.rmSync(dist, { recursive: true, force: true }); }
-  if (!out.fails.length) out.oks.push('2.0 K ABC way in: ' + doors.length + ' lesson doors (each lesson\'s own game and its more games for coming back) open the right game over the lesson by the lesson\'s own button at 1366 and 390 (' + walked + ' walks); the first door of each unit (' + full.size + ') played to its end at both sizes, and Next on the end screen brings him back to the lesson; every unit game has a way in');
-  else out.oks.push('2.0 K ABC way in: ' + walked + ' of ' + doors.length * 2 + ' lesson walks done');
+  if (!out.fails.length) out.oks.push('2.0 K ABC way in: ' + (share ? doors.filter(mine).length + ' of ' : '') + doors.length + ' lesson doors (each lesson\'s own game and its more games for coming back) open the right game over the lesson by the lesson\'s own button at 1366 and 390 (' + walked + ' walks); ' + [...full].filter(mine).length + ' of the ' + full.size + ' first doors of a unit played to the end at both sizes, Next on the end screen back to the lesson' + (whole ? '; every unit game has a way in; one lesson opened new, then again and again (coming back), by key at 1366 and touch at 390' : ''));
+  else out.oks.push('2.0 K ABC way in: ' + walked + ' of ' + doors.filter(mine).length * 2 + ' lesson walks done');
   return out;
 };
+/* the shares tests/v2shard.js hands out: every door once, and 'returning' (the unit checks and the new-then-returning walk) */
+module.exports.PARTS = (() => { try { return doorsAndOrders().doors.map(doorId).concat(['returning']); } catch (e) { return []; } })();

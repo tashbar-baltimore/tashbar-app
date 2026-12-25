@@ -13,6 +13,19 @@
   "due": "2026-12-27"
  },
  {
+  "id": "M4-VERIFY-G4-FIX",
+  "sn": "Math",
+  "g": "4",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "g4-math/add5"
+  ],
+  "owner": "G4-FIX",
+  "rev": "COORD",
+  "due": "2026-12-26"
+ },
+ {
   "id": "M8-VERIFY-L68-REST",
   "sn": "Math",
   "g": "8",
@@ -24,19 +37,6 @@
   ],
   "owner": "L68-REST",
   "rev": "L-45-MEAS",
-  "due": "2026-12-27"
- },
- {
-  "id": "WS3-VERIFY-WS3-VER",
-  "sn": "Word Study and Spelling",
-  "g": "3",
-  "m": "VERIFY (look)",
-  "n": 1,
-  "ids": [
-   "g3-words/ws1"
-  ],
-  "owner": "WS3-VER",
-  "rev": "WS4",
   "due": "2026-12-27"
  },
  {
@@ -80,29 +80,15 @@
   "due": "2026-12-27"
  },
  {
-  "id": "RD2-VERIFY-RD-CORE",
-  "sn": "Reading comprehension",
-  "g": "2",
-  "m": "VERIFY (look)",
-  "n": 1,
-  "ids": [
-   "reading/t0030"
-  ],
-  "owner": "RD-CORE",
-  "rev": "RD-FIX",
-  "due": "2026-12-27"
- },
- {
   "id": "RD3-VERIFY-RD-CORE",
   "sn": "Reading comprehension",
   "g": "3",
   "m": "VERIFY (look)",
-  "n": 4,
+  "n": 3,
   "ids": [
    "reading/r3-2",
    "reading/r3-3",
-   "reading/r3-5",
-   "reading/t0010"
+   "reading/r3-5"
   ],
   "owner": "RD-CORE",
   "rev": "RD-FIX",
@@ -113,11 +99,9 @@
   "sn": "Reading comprehension",
   "g": "4",
   "m": "VERIFY (look)",
-  "n": 3,
+  "n": 1,
   "ids": [
-   "reading/r4-7",
-   "reading/t0032",
-   "reading/t0052"
+   "reading/r4-7"
   ],
   "owner": "RD-CORE",
   "rev": "RD-FIX",
@@ -141,12 +125,10 @@
   "sn": "Reading comprehension",
   "g": "5",
   "m": "VERIFY (look)",
-  "n": 4,
+  "n": 2,
   "ids": [
-   "reading/t0026",
    "reading/t0033",
-   "reading/t0040",
-   "reading/t0047"
+   "reading/t0040"
   ],
   "owner": "RD-CORE",
   "rev": "RD-FIX",
@@ -157,12 +139,9 @@
   "sn": "Reading comprehension",
   "g": "6",
   "m": "VERIFY (look)",
-  "n": 4,
+  "n": 1,
   "ids": [
-   "reading/t0027",
-   "reading/t0034",
-   "reading/t0041",
-   "reading/t0048"
+   "reading/t0041"
   ],
   "owner": "RD-CORE",
   "rev": "RD-FIX",
@@ -201,10 +180,8 @@
   "sn": "Reading comprehension",
   "g": "8",
   "m": "VERIFY (look)",
-  "n": 3,
+  "n": 1,
   "ids": [
-   "reading/t0022",
-   "reading/t0043",
    "reading/t0050"
   ],
   "owner": "RD-CORE",
