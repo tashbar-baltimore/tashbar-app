@@ -400,6 +400,7 @@ export async function createYard(canvas) {
     const tall = camera.aspect < 0.8;
     /* YARD-GDIR-5 (REV3: "at 1366 the growing arch is out of the picture while he plays"): in the Gate Raising a wide screen frames the
        whole arch under the order card while he loads (camera lower and further back), and the gate shot shows piers, arch and keystone */
+    if (kind === 'cab' && CAB.big > 1) { if (tall) { cam.tp.set(0, 10.4, 7.6); cam.tl.set(0, 0, -1.6); } else { cam.tp.set(0.3, 8.0, 6.6); cam.tl.set(0.3, 0.3, -1.4); } return; }   /* Level K: closer, so he counts each block */
     if (kind === 'cab') { if (tall) { cam.tp.set(0, 12.6, 8.6); cam.tl.set(0, 0, -1.7); } else { cam.tp.set(0.3, 10.2, 8.4); cam.tl.set(0.3, 0.2, -1.6); } return; }   /* THE CRANE CAB (G-YARD-5): the stacks behind, his wagon in front, the hook between */
     if (ARCHON && !tall && (kind === 'wagon' || kind === 'wide')) { if (kind === 'wide' || wagons.length > 1) { cam.tp.set(0, 3, 17); cam.tl.set(0, 3.6, -4); } else { cam.tp.set(0.3, 3, 16); cam.tl.set(0.3, 3.6, -4); } return; }
     if (ARCHON && tall && kind === 'wagon' && wagons.length === 1) { cam.tp.set(0.3, 4, 17); cam.tl.set(0.3, 3.2, -4); return; }   /* YARD-GDIR-5-FIX note: on a phone the arch stays below the order card while he loads */
@@ -660,16 +661,16 @@ export async function createYard(canvas) {
     for (let left = raw; left > 1e-4; left -= 0.02) { const h = Math.min(0.02, left); S.vx += (-S.x * 9 - S.vx * 2.6 - ax * 0.012 * calm) * h; S.vz += (-S.z * 9 - S.vz * 2.6 - az * 0.012 * calm) * h; S.x += S.vx * h; S.z += S.vz * h; }
     S.x = Math.max(-0.5, Math.min(0.5, S.x)); S.z = Math.max(-0.5, Math.min(0.5, S.z));
     /* the hook goes down to what is under it, and up again */
-    const floor = cabFloor() + 0.62 + (CAB.held.n ? (CAB.held.k === 'slab' ? CAB.held.n * U : CAB.held.k === 'cube' ? CAB.held.n * 10 * U : Math.ceil(CAB.held.n / 5) * U) * CAB.big * 1.25 : 0), want = CAB.hyT ? floor : Math.max(CUP, floor + 0.3);
+    const floor = cabFloor() + 0.62 + (CAB.held.n ? (CAB.held.k === 'slab' ? CAB.held.n * U : CAB.held.k === 'cube' ? CAB.held.n * 10 * U : Math.ceil(CAB.held.n / 5) * U) * CAB.big * 1.25 : 0), want = CAB.hyT ? floor : Math.max(CUP * 0.75, floor + 0.85);   /* up: just above what is under it, so where it hangs reads at a glance */
     const hs = 14 * sp; CAB.hy += Math.max(-hs * raw, Math.min(hs * raw, want - CAB.hy));
     if (CAB.hk && Math.abs(CAB.hy - want) < 0.04) { const f = CAB.hk; CAB.hk = null; f(); }
     bridgeG.position.z = CAB.z; trolley.position.x = CAB.x;
     const len = CTOP - CAB.hy; cHook.position.set(CAB.x + S.x * len * 0.35, CAB.hy, CAB.z + S.z * len * 0.35); cHook.rotation.set(S.z * 0.6, 0, -S.x * 0.6);
     cRope.position.set(CAB.x, CTOP - 0.2, CAB.z); const rv = new THREE.Vector3(cHook.position.x - CAB.x, cHook.position.y + 0.12 - (CTOP - 0.2), cHook.position.z - CAB.z);
     cRope.scale.y = rv.length(); cRope.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), rv.clone().normalize());
-    if (CAB.ring) { CAB.ring.position.set(CAB.x, 0.03, CAB.z); CAB.ring.material.opacity = 0.35 + 0.25 * Math.sin(t * 6); }
+    if (CAB.ring) { CAB.ring.position.set(CAB.x, cabFloor() + 0.03, CAB.z); CAB.ring.visible = !CAB.hyT; CAB.ring.material.opacity = 0.35 + 0.25 * Math.sin(t * 6); }
   }
-  CAB.ring = new THREE.Mesh(new THREE.RingGeometry(0.45, 0.6, 32), new THREE.MeshBasicMaterial({ color: 0xffe14a, transparent: true, opacity: 0.5, depthWrite: false })); CAB.ring.rotation.x = -Math.PI / 2; rig.add(CAB.ring);   /* where the hook will come down */
+  CAB.ring = new THREE.Mesh(new THREE.RingGeometry(0.45, 0.6, 32), new THREE.MeshBasicMaterial({ color: 0xffe14a, transparent: true, opacity: 0.5, depthWrite: false, depthTest: false })); CAB.ring.renderOrder = 8; CAB.ring.rotation.x = -Math.PI / 2; rig.add(CAB.ring);   /* where the hook will come down */
   const cabApi = {
     on(o) { o = o || {}; const kinds = (o.kinds || ['slab', 'beam', 'block']).slice(), key = kinds.join() + '/' + (o.big || 1);
       if (CAB.key !== key) { CAB.big = o.big || 1; CAB.kinds = kinds; Object.values(CAB.stk).forEach(s => rig.remove(s.g)); CAB.stk = {};

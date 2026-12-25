@@ -103,7 +103,7 @@ module.exports = async function (browser) {
       return r.abort(); });
     let trades = 0, ok = 0;
     try {
-      await pg.goto('http://v2.test/games/yard/index.html?lv=' + lv);
+      await pg.goto('http://v2.test/games/yard/index.html?cab=0&lv=' + lv);   /* the + / - panel (G-YARD-5: the crane cab is tested in cab() below) */
       for (let k = 0; k < n; k++) {
         await pg.waitForFunction(() => window.__yard && window.__yard.state().armed, null, { timeout: 90000 });
         const it = await pg.evaluate(() => window.__yard.state().cur), seq0 = await pg.evaluate(() => window.__yard.state().seq);
@@ -179,7 +179,7 @@ module.exports = async function (browser) {
       if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
       return r.abort(); });
     try {
-      await pg.goto('http://v2.test/games/yard/index.html?lv=A1'); await pg.waitForFunction(() => window.__yard && window.__yard.state().armed, null, { timeout: 90000 });
+      await pg.goto('http://v2.test/games/yard/index.html?cab=0&lv=A1'); await pg.waitForFunction(() => window.__yard && window.__yard.state().armed, null, { timeout: 90000 });
       await pg.evaluate(() => { const i = window.__yard.inp(); i.h = 0; i.t = 9; i.o = 9; });
       await pg.click('.yd-pm[data-k="o"][data-d="1"]'); const up = await pg.evaluate(() => { const i = window.__yard.inp(); return [i.h, i.t, i.o].join(''); });
       await pg.click('.yd-pm[data-k="o"][data-d="-1"]'); const dn = await pg.evaluate(() => { const i = window.__yard.inp(); return [i.h, i.t, i.o].join(''); });
@@ -196,7 +196,7 @@ module.exports = async function (browser) {
       if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
       return r.abort(); });
     try {
-      await pg.goto('http://v2.test/games/yard/index.html?lv=K3'); await pg.waitForFunction(() => window.__yard && window.__yard.state().armed, null, { timeout: 90000 });
+      await pg.goto('http://v2.test/games/yard/index.html?cab=0&lv=K3'); await pg.waitForFunction(() => window.__yard && window.__yard.state().armed, null, { timeout: 90000 });
       const it = await pg.evaluate(() => window.__yard.state().cur), k = Number(it.d[0]);
       const beams = await pg.$$('.yd-pm[data-k="t"]');
       for (let c = 0; c < k + 1; c++) { const b = await pg.$('.yd-pm[data-k="o"][data-d="-1"]'); if (b) await b.click(); }
@@ -234,6 +234,55 @@ module.exports = async function (browser) {
     } catch (e) { out.fails.push('Yard ' + tag + ': ' + String(e).slice(0, 200)); }
     await ctx.close();
   }
+  /* 5. THE CRANE CAB (G-YARD-5): on a load order he runs the gantry crane. 1366 by keys only: drive to each stack, hold Space to grab,
+        drive to the wagon, Space drops, Enter sends: the order is right. 390 by taps: tap the wagon lifts a piece off (his load goes down),
+        Send waits while the sling holds pieces, Undo puts it back; tap a stack grabs, the button drops it in; ?cab=0 is the + / - panel. */
+  async function cab(w, h) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: w < 700 }), pg = await ctx.newPage(), errs = [], tag = 'crane cab ' + w + 'x' + h, f0 = out.fails.length;
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; localStorage.setItem('yard2', JSON.stringify({ lv: {}, miss: {}, chSeen: { c00: 1, c0: 1, c2: 1 } })); });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
+      return r.abort(); });
+    const C = () => pg.evaluate(() => window.__yard.W.cab.state()), I = () => pg.evaluate(() => { const i = window.__yard.inp(); return i.h * 100 + i.t * 10 + i.o; }), wf = (f, a, t) => pg.waitForFunction(f, a, { timeout: t || 15000, polling: 150 });
+    try {
+      if (w >= 700) {
+        await pg.goto('http://v2.test/games/yard/index.html?lv=B1'); await wf(() => window.__yard && window.__yard.state().armed && window.__yard.W.cab.state().on, null, 90000);
+        const it = await pg.evaluate(() => window.__yard.state().cur), want = Number(B.judge(it.lv, it.i, '__').right), g = [Math.floor(want / 100) % 10, Math.floor(want / 10) % 10, want % 10], X = { slab: -2.4, beam: 0, block: 2.4 };
+        for (const [p, kind] of [[0, 'slab'], [1, 'beam'], [2, 'block']]) { if (!g[p]) continue;
+          for (let t = 0; t < 80; t++) { const c = await C(); if (c.over === kind && !c.moving) break; const kx = X[kind] > c.x + 0.3 ? 'ArrowRight' : X[kind] < c.x - 0.3 ? 'ArrowLeft' : null, kz = c.z > -2.9 ? 'ArrowUp' : null;
+            if (kx) await pg.keyboard.down(kx); if (kz) await pg.keyboard.down(kz); await pg.waitForTimeout(110); if (kx) await pg.keyboard.up(kx); if (kz) await pg.keyboard.up(kz); await pg.waitForTimeout(160); }
+          for (let j = 0; j < g[p]; j++) { await pg.keyboard.press(' '); await wf(n => window.__yard.W.cab.state().held.n >= n, j + 1); }
+          if (!(await pg.evaluate(() => document.getElementById('send').disabled))) out.fails.push('Yard ' + tag + ': Send is open while pieces hang in the sling');
+          for (let t = 0; t < 80; t++) { const c = await C(); if (c.over === 'wagon' && !c.moving) break; await pg.keyboard.down('ArrowDown'); await pg.waitForTimeout(130); await pg.keyboard.up('ArrowDown'); await pg.waitForTimeout(120); }
+          await pg.keyboard.press(' '); await wf(() => window.__yard.W.cab.state().held.n === 0 && !window.__yard.W.cab.state().moving); await pg.waitForTimeout(1300); }
+        const got = await I(); if (got !== want) out.fails.push('Yard ' + tag + ': by keys the crane loaded ' + got + ', the order is ' + want);
+        const seq0 = await pg.evaluate(() => window.__yard.state().seq), r0 = await pg.evaluate(() => window.__yard.state().R.right); await pg.keyboard.press('Enter');
+        await wf(q => window.__yard.state().seq !== q, seq0, 30000); if (await pg.evaluate(() => window.__yard.state().R.right) !== r0 + 1) out.fails.push('Yard ' + tag + ': the crane-built load was not judged right');
+        if (process.env.YARD_SHOT) await pg.screenshot({ path: process.env.YARD_SHOT + '-' + w + '-cab.png' });
+      } else {
+        await pg.goto('http://v2.test/games/yard/index.html?lv=D1'); await wf(() => window.__yard && window.__yard.state().armed && window.__yard.W.cab.state().on, null, 90000); await pg.waitForTimeout(1500);
+        const n0 = await I(), wp = await pg.evaluate(() => window.__yard.W.cab.screenOf('wagon')); await pg.touchscreen.tap(wp.x, wp.y + 10);
+        await wf(() => window.__yard.W.cab.state().held.n === 1 && window.__yard.W.cab.state().held.k); const n1 = await I();
+        if (!(n1 < n0)) out.fails.push('Yard ' + tag + ': a tap on the wagon did not lift a piece off (' + n0 + ' then ' + n1 + ')');
+        if (!(await pg.evaluate(() => document.getElementById('send').disabled))) out.fails.push('Yard ' + tag + ': Send is open while a lifted piece hangs in the sling');
+        if (await pg.textContent('#cact') !== 'Put back') out.fails.push('Yard ' + tag + ': with a lifted piece the button does not say Put back');
+        await pg.tap('#cundo'); await pg.waitForTimeout(400); if (await I() !== n0) out.fails.push('Yard ' + tag + ': Undo did not put the lifted piece back');
+        await pg.tap('.yd-cget[data-k="o"]'); await wf(() => window.__yard.W.cab.state().held.k === 'block');
+        await pg.tap('#cact'); await wf(() => window.__yard.W.cab.state().held.n === 0 && !window.__yard.W.cab.state().moving); await pg.waitForTimeout(600);
+        if (await I() !== n0 + 1) out.fails.push('Yard ' + tag + ': a tapped block did not land in the wagon (' + n0 + ' then ' + await I() + ')');
+        if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) out.fails.push('Yard ' + tag + ': wider than the screen');
+        const cov = await pg.evaluate(() => { const r = document.querySelector('.yd-panel').getBoundingClientRect(); return [...document.querySelectorAll('.yd-cget,#cact,#cundo,#send')].filter(b => { const q = b.getBoundingClientRect(); return q.right > innerWidth + 1 || q.bottom > innerHeight + 1 || q.left < -1; }).length; });
+        if (cov) out.fails.push('Yard ' + tag + ': ' + cov + ' crane buttons off the screen');
+        await pg.goto('http://v2.test/games/yard/index.html?cab=0&lv=D1'); await wf(() => window.__yard && window.__yard.state().armed, null, 90000);
+        if (!(await pg.$('.yd-pm')) || await pg.evaluate(() => window.__yard.W.cab.state().on)) out.fails.push('Yard ' + tag + ': ?cab=0 does not give the + / - panel');
+      }
+      if (errs.length) out.fails.push('Yard ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
+      else if (out.fails.length === f0) out.oks.push('Yard ' + tag + (w >= 700 ? ': by keys only he drove, grabbed, dropped and sent a right load' : ': tap lifts a piece off, Send waits, Undo puts it back, a tapped block lands, ?cab=0 panel'));
+    } catch (e) { out.fails.push('Yard ' + tag + ': ' + String(e).slice(0, 200)); }
+    await ctx.close();
+  }
+  if (process.env.YARD_ONLY === 'cab') { await cab(1366, 768); await cab(390, 844); return out; }
   if (/^taps:/.test(process.env.YARD_ONLY || '')) { for (const lv of process.env.YARD_ONLY.slice(5).split(',')) await taps(lv, 3); return out; }   /* YARD_ONLY=taps:A8,A6: the bank and only those levels, played with the buttons */
   if (/^play:/.test(process.env.YARD_ONLY || '')) { for (const lv of process.env.YARD_ONLY.slice(5).split(',')) await play(390, 844, lv, 2, [0]); return out; }   /* YARD_ONLY=play:Q8,X1: each level played with a miss (the miss line and what the world shows) */
   if (process.env.YARD_ONLY === 'play') { await play(1366, 768, 'B1', 30, [2, 9]); await play(390, 844, 'C2', 4, [1]); await play(390, 844, 'J1', 3, [0]); await play(1366, 768, 'B4', 2, [0]); return out; }   /* only the rounds with misses (RULES 20) */
@@ -288,6 +337,7 @@ module.exports = async function (browser) {
   await play(390, 844, 'C2', 4, [1]);
   await play(390, 844, 'J1', 3, [0]);
   await play(1366, 768, 'B4', 2, [0]);
+  await cab(1366, 768); await cab(390, 844);
   return out;
 };
 if (require.main === module) (async () => {
