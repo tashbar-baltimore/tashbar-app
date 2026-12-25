@@ -87,7 +87,20 @@ module.exports = async function (browser) {
       if (!touch) { const n0 = (await said(pg)).length; await pg.waitForTimeout(13500); const s5 = await st(pg), l5 = (await said(pg)).slice(n0);
         if (s5.answers !== o1.answers || s5.seq !== o1.seq) F('Sky pre ' + tag + ': idle moved the road or counted');
         else if (!l5.some(x => /Type the number/.test(x.t))) F('Sky pre ' + tag + ': idle 13 s: the fact and how to answer are not said again'); else OK('Sky pre ' + tag + ': idle 13 s: nothing counted; said again: "' + l5.find(x => /Type the number/.test(x.t)).t + '"'); }
-      let own = 0; for (let g = 0; g < 2; g++) { const s = await until(pg, x => x.cur && !x.cur.pre && x.armed && !x.fix, 60000, 'own bridge ' + g); if (s.move !== 'type') break; await enter(pg, s.right, touch); await until(pg, x => x.answers > s.answers, 30000, 'own ' + g + ' counted'); own++; }
+      /* REV-K1-SKY SHOULD-1: the road's mission said once, after Together, to its end */
+      const mis = await pg.evaluate(() => { const R = __sky.state().R; return R && R.mis ? R.mis.id : ''; });
+      if (mis) { const ml = (await said(pg)).find(x => /^Your mission: /.test(x.t)); if (!ml || ml.cut) F('Sky pre ' + tag + ': the mission (' + mis + ') is not said, or cut: ' + JSON.stringify(ml)); else OK('Sky pre ' + tag + ': the mission said to its end: "' + ml.t + '"'); }
+      /* REV-K1-SKY MUST-1: a jump line during the walk is said to its end, action first, and the next fact waits for it */
+      let own = 0; for (let g = 0; g < 2; g++) { const s = await until(pg, x => x.cur && !x.cur.pre && x.armed && !x.fix, 60000, 'own bridge ' + g); if (s.move !== 'type') break; await enter(pg, s.right, touch);
+        if (g === 0) await pg.evaluate(() => __sky.banner('A stone is rolling at you! Press Space to jump!'));
+        await until(pg, x => x.answers > s.answers, 30000, 'own ' + g + ' counted'); own++; }
+      await until(pg, x => x.cur && !x.cur.pre && x.armed, 60000, 'the bridge after the jump line'); await pg.waitForTimeout(touch ? 2600 : 1200);
+      { const all = await said(pg), ji = all.findIndex(x => /A stone is coming!$/.test(x.t)), jl = all[ji], act = touch ? 'Tap the sky to jump!' : 'Press Space to jump!', after = all.slice(ji + 1).find(x => !/jump/i.test(x.t));
+        if (!jl) F('Sky pre ' + tag + ': the stone line is not said');
+        else if (jl.cut) F('Sky pre ' + tag + ': the stone line was cut: "' + jl.t + '"');
+        else if (jl.t.indexOf(act) !== 0) F('Sky pre ' + tag + ': the stone line does not start with what to do: "' + jl.t + '"');
+        else if (!after || after.s < jl.e) F('Sky pre ' + tag + ': the next fact did not wait for the stone line (' + JSON.stringify(after) + ')');
+        else OK('Sky pre ' + tag + ': the stone line said whole, action first: "' + jl.t + '"; the next fact after it: "' + after.t.slice(0, 60) + '"'); }
       OK('Sky pre ' + tag + ': ' + own + ' own bridges built by ' + (touch ? 'taps' : 'keys') + ', each counted');
       /* two misses in a row */
       const a0 = (await st(pg)).answers;
@@ -98,7 +111,8 @@ module.exports = async function (browser) {
       if (!w2 || !t2) F('Sky pre ' + tag + ': two misses in a row did not bring Watch me then Together');
       else if (t2.answers !== a0 + 2) F('Sky pre ' + tag + ': after two misses ' + (t2.answers - a0) + ' answers counted (want 2)');
       else OK('Sky pre ' + tag + ': two misses in a row: "Let me show you", Watch me, then Together; the 2 misses counted, the shown bridges not');
-      const all = await said(pg), cuts = all.filter(x => x.cut && /^(Watch me|Let me show you|Now you, with my help|Yes!|Too (short|long))|The beam fits!$/.test(x.t));
+      const all = await said(pg), cuts = all.filter(x => x.cut && /^(Watch me|Let me show you|Now you, with my help|Yes!|Too (short|long))|The beam fits!$|jump/i.test(x.t));
+      const sym = all.filter(x => /Now you\. Type \d+\.$/.test(x.t) && /[+=−×]/.test(x.t)); if (sym.length) F('Sky pre ' + tag + ': a miss line says symbols: ' + sym[0].t); else OK('Sky pre ' + tag + ': miss lines say the fact in words (' + (all.find(x => /Now you\. Type \d+\.$/.test(x.t)) || { t: 'none' }).t.slice(0, 70) + ')');
       if (cuts.length) F('Sky pre ' + tag + ': a teaching line was cut: ' + cuts.map(x => x.t).join(' | ').slice(0, 200)); else OK('Sky pre ' + tag + ': ' + all.length + ' lines said, no Watch me / Together line cut');
       if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) F('Sky pre ' + tag + ': wider than the screen');
       await pg.screenshot({ path: path.join(os.tmpdir(), 'skypre-' + w + '.png') }).catch(() => {});

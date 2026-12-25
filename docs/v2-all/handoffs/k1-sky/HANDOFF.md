@@ -22,3 +22,9 @@
 
 **Limits:** no ear, no Chromebook; Watch me "seen" is per device (like all Sky progress); the mission chip and Break/Boost keep their words (button kit); the "Stage 2" banner itself is not said (the turn's how-line is).
 **Next:** a fresh reviewer (REV-K1-SKY), not this session.
+
+## Fix for REV-K1-SKY (NOT PASSED on e9c0246f6: MUST-1, SHOULD-1, SHOULD-2), same session, 2026-12-25
+- **MUST-1 (jump lines cut):** on the pre road every line he must act on is said action first and is never cut: "Press Space to jump! A stone is coming!" (phone: "Tap the sky to jump! ..."), "... Jump for the crystals!", "... Jump for the island!", "... Two stones! Jump high!", a stone that hits him (first two a road): "A stone got you! Next time, press space to jump!". The stone and crystal lines come on the first stone/crystals of every pre road (not once a device). Every fact and how-to line on the pre road (type, pick, who, check) now waits for the line he is hearing (`preSay` = `S.whenQuiet`, max 9 s), and the 12 s nudge never speaks over a line. Older roads (`pre=0`, Grade 2+) unchanged (`preSay` is `S.speak` there).
+- **SHOULD-1:** the mission said once after Together (or after the opening line on later roads), with the hand on its chip: "Your mission: jump over 5 stones. Press Space to jump!".
+- **SHOULD-2:** the miss line on the pre road says the fact in words ("2 planks short! 10 plus 9 is 19. ...").
+- **Test:** `sky-bridges-pre.js` adds: the mission said to its end; a stone line fired during the walk is said whole, starts with the action words, and the next fact starts after it ends; no jump line cut; no miss line with symbols. A test hook `__sky.banner(text)` (test only, like `__sky.answer`).
