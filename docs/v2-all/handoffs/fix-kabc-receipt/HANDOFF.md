@@ -14,3 +14,6 @@ Owner: G-KABC 03 (session_0185JPkz9NQxTgRGsGV4c2vT). Patch: `KABC-RECEIPT.patch`
 - Not covered: play-k1's whole signed-in K path through a K ABC lesson (its K path is a K Numbers lesson). The server side is the same v2GameStart/v2GameSave as K Numbers.
 
 Seat REV-FIX-KABC-RECEIPT free (fresh, not me). Do not self-clear. No deploy.
+
+## Candidate version
+`KABC-RECEIPT-candidate.patch` applies to `claude/v2-core-candidate` `84070ca51` as it is (3 files). The candidate's `V2B_GAMES` is older (it does not list K Numbers or K Shapes either), so staff see the name through `V2M_NAMES` ("Kindergarten ABC") and V2Boys.js needs no change. On `84070ca51` + this patch: server-pay.js FAILS 0, OK 6 (K ABC signed in: 6 rounds, 1 slipped, end 5; no sign-in: nothing sent).
