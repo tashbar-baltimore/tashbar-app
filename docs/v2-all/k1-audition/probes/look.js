@@ -1,0 +1,5 @@
+const { chromium } = require('playwright'); const F = 'file:///tmp/claude-0/s/324797888978/scratchpad/sprout-zip/Tashbar_Sprout_and_Sort.html';
+(async () => { const [W, H, tag] = process.argv.slice(2); const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: +W, height: +H }, hasTouch: +W < 500, isMobile: +W < 500 }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(String(e)));
+  await p.goto(F); await p.waitForTimeout(800); await p.screenshot({ path: tag + '-0.png' });
+  const d = await p.evaluate(() => ({ words: document.body.innerText.split(/\s+/).filter(Boolean).length, text: document.body.innerText.slice(0, 1500), btns: [...document.querySelectorAll('button')].filter((x) => x.offsetParent).map((x) => x.innerText.replace(/\s+/g, ' ').slice(0, 40) + ' [' + Math.round(x.getBoundingClientRect().width) + 'x' + Math.round(x.getBoundingClientRect().height) + ']'), sw: document.documentElement.scrollWidth }));
+  console.log(JSON.stringify(d, null, 1), errs); await b.close(); })();
