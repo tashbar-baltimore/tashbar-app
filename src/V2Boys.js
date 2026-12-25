@@ -242,3 +242,11 @@ function v2bMoveUp_(b, L) {
   v2bTab_(V2B.LOG).appendRow([new Date(), b.id, S.key, from, to, 'finished ' + L.title, 'kid2', b.id, v2bName_(b)]);
   return { ok: true, moved: true, level: v2bLevelWords_(S.key, to), given: gave > 0 };
 }
+/* LIVE-STAFF 2026-12-21: the server recorded his pass (src/V2Money.js v2LessonSave: a real check, a sitting long enough), so he moves up
+   here too. The lesson engine never sends the Royal Road a {tl2:'done'} (it goes straight on to the game half), so without this a boy who
+   passed was given the same lesson again the next day. Call inside sgLock_. */
+function v2bPassedPage_(bid, page) {
+  var pg = String(page || '').replace(/^\/+|\.html$/g, ''), b = v2bBoys_().filter(function (x) { return x.id === String(bid); })[0];
+  var L = v2bApproved_(b).filter(function (x) { return String(x.page || '').replace(/^\/+|\.html$/g, '') === pg; })[0];
+  return b && L ? v2bMoveUp_(b, L) : { ok: true, moved: false };
+}

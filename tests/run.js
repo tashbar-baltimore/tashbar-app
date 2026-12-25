@@ -385,6 +385,10 @@ async function staffTests(browser) {
   try { const kr = await require('./lib/keserserver.js')(); kr.fails.forEach(fail); if (!kr.fails.length) ok('Keser girls\' records (server/keser.js, made-up girls): ' + kr.oks.length + ' rules hold: own database, own codes, a girl sees only herself, codes shown once, never logged'); }
   catch (e) { fail('Keser records test crashed: ' + String(e && e.stack || e).slice(0, 300)); }   /* Keser Girls 3.0 piece 1 */
   /* 2.0 SIGN-UP (HoS 2026-12-20): one new boy at a time, every field given, codes unique and hashed, a parent's own son only, level changes recorded, his day */
+  try { const v = require('./lib/v2money.js')(); v.fails.forEach(fail); v.oks.forEach(m => ok('2.0 money: ' + m)); }
+  catch (e) { fail('2.0 money test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  try { const v = await require('./lib/v2slice57.js')(); v.fails.forEach(fail); v.oks.concat(v.gaps.map(g => 'NOTE gap: ' + g)).forEach(m => ok('2.0 G5-7 slice: ' + m)); }
+  catch (e) { fail('2.0 G5-7 slice test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const v = await require('./lib/v2signup.js')(); v.fails.forEach(fail); v.oks.forEach(m => ok('2.0 sign-up: ' + m)); }
   catch (e) { fail('2.0 sign-up test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   /* 2.0 GIVE WORK on the school server (src/V2Give.js) and the release candidate's TEST SCOPE (src/V2Boys.js V2B_TEST_BOYS): made-up people only */
