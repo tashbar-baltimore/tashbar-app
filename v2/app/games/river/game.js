@@ -211,21 +211,56 @@ function forkDue() { if (!R || P.calm || !W.fork || !R.stg || R.forking) return 
 function fork(to) { const run = R, was = to - 1, sc = R.st[was] || [0, 0], open = !!(sc[1] && sc[0] >= Math.min(3, sc[1])), c = $('#card');
   R['fk' + to] = 1; R.forking = 1; cur = null; armed = false; if (c) c.style.visibility = 'hidden';
   const f = R.fork = R.fork || []; const rec = { to, open, side: null, hits: 0 }; f.push(rec);
-  S.banner('<b>A fork in the river!</b> ' + (open ? 'Fast water is open. You got the star.' : 'Fast water is shut. Get the star to open it.'), true);
-  SP(open ? 'A fork! Steer left for fast water, or right for calm water.' : 'A fork! Fast water is shut. Steer right.');
-  hint(open ? '⬅ Fast water: rocks, and a boost.   Calm water: safe ➡' : 'Steer right, to calm water ➡');
+  S.banner('<b>A fork!</b> ' + (open ? 'Your star opened the rocky way.' : 'The rocky way is shut.'), true);   /* short: it fits a 390 screen */
+  SP(open ? 'A fork! Hold left for the rocky way: rocks and a boost. Hold right for the calm way.' : 'A fork! The rocky way is shut. Get the star next time. Hold right.');
+  hint(open ? '⬅ Rocky way    Calm way ➡' : 'Hold right: the calm way ➡'); boostBtn();
   const b0 = R.bumps;
   W.fork(open, k => { if (R !== run) return;
-    if (k === 'shut') { hint('The logs block fast water. Steer right ➡'); K.sound(SOUND.miss, 0.2); }
-    else if (k === 'fast') { rec.side = 'fast'; K.sound('sfx-whoosh-2', 0.6); S.banner('<b>Fast water!</b> Steer past the rocks.', true);
-      setTimeout(() => { if (R === run) W.snag(); }, 900); setTimeout(() => { if (R === run) W.snag(); }, 2600); }
-    else if (k === 'calm') { rec.side = 'calm'; hint('Calm water. Safe and slow.'); if (to === 3 && W.rival) W.rivalBack(-8); }
+    if (k === 'shut') { hint('Logs block the rocky way. Hold right ➡'); K.sound(SOUND.miss, 0.2); }
+    else if (k === 'fast') { R.decs = (R.decs || 0) + 1; rec.side = 'fast'; K.sound('sfx-whoosh-2', 0.6); S.banner('<b>The rocky way!</b> Steer past the rocks.', true);
+      setTimeout(() => { if (R === run) W.snag(); }, 300); setTimeout(() => { if (R === run) W.snag(); }, 1500); }
+    else if (k === 'calm') { R.decs = (R.decs || 0) + 1; rec.side = 'calm'; hint('The calm way. Safe and slow.'); if (to === 3 && W.rival) W.rivalBack(-8); }
     else if (k === 'past') { const t0 = Date.now(); (function wait() { if (R !== run) return; if (rec.side === 'fast' && W.stats().rocks.length && Date.now() - t0 < 9000) return setTimeout(wait, 150); done(); })(); } });
-  function done() { rec.hits = R.bumps - b0; R.forking = 0;
+  function done() { rec.hits = R.bumps - b0; R.forking = 0; boostBtn();
       if (rec.side === 'fast' && !rec.hits && R.bank < 3) { R.bank++; boostBtn(); if (to === 3 && W.rival) W.rivalBack(16); S.banner('<b>🚀 You got past the rocks!</b> A boost for you' + (to === 3 ? ', and you pulled ahead.' : '.'), true); K.sound('game-sfx-sparkle', 0.5); }
       else if (rec.side === 'fast' && !rec.hits) { if (to === 3 && W.rival) W.rivalBack(16); S.banner('<b>You got past the rocks!</b>' + (to === 3 ? ' You pulled ahead.' : ''), true); }   /* three boosts is the most he can hold */
       else if (rec.side === 'fast') S.banner('<b>Bump!</b> No boost this time.', true);
       const c2 = $('#card'); if (c2) c2.style.visibility = ''; setTimeout(() => { if (R === run) whenClear(next); }, 700); } }
+/* G-WATER-9 THE CARGO CHECK (Meir 19:43 ET + 12-25: several real choices a ride, much faster practice). After a right rope two crates float
+   in: the same number as his answer written another way, and the same kind of number made from one of the rope's wrong answers
+   (0.7: '7/10' and '6/10'; 3/4: '0.75' and '0.5'; 2 1/4: '9/4' and '7/4'). The boat eases up and waits until he rows (no clock); the
+   first one ever is Watch me (the gold crate, the reason said). Nothing pays: money stays with the ropes and the server. Exact: every
+   pair is checked by value before it is shown. */
+function numOf(k) { let s = String(k).replace(/\u2212/g, '-').trim(), m, pc = 1; if (/%$/.test(s)) { s = s.slice(0, -1); pc = 100; }
+  if ((m = /^(-?)(\d+) (\d+)\/(\d+)$/.exec(s))) return (m[1] ? -1 : 1) * (+m[2] + +m[3] / +m[4]) / pc;
+  if ((m = /^(-?\d+)\/(\d+)$/.exec(s))) return +m[1] / +m[2] / pc;
+  if (/^-?\d+(\.\d+)?$/.test(s)) return +s / pc; return NaN; }
+function otherForm(k) { let s = String(k).replace(/\u2212/g, '-').trim(), m; const neg = s[0] === '-' ? '-' : ''; if (neg) s = s.slice(1);
+  const dec = v => { for (let p = 1; p <= 2; p++) { const n = Math.round(v * 10 ** p); if (Math.abs(n / 10 ** p - v) < 1e-9) return (neg ? '\u2212' : '') + String(+(n / 10 ** p).toFixed(p)); } return null; };
+  if ((m = /^(\d+)%$/.exec(s))) return dec(+m[1] / 100);
+  if ((m = /^(\d+)\.(\d{1,2})$/.exec(s))) { const w = +m[1], n = +m[2], d = 10 ** m[2].length; if (!n) return null; return neg + (w ? w + ' ' : '') + n + '/' + d; }
+  if ((m = /^(\d+) (\d+)\/(\d+)$/.exec(s))) return neg + (+m[1] * +m[3] + +m[2]) + '/' + m[3];
+  if ((m = /^(\d+)\/(\d+)$/.exec(s))) { const n = +m[1], d = +m[2]; if (!n) return null; if (n >= d && n % d) return neg + Math.floor(n / d) + ' ' + (n % d) + '/' + d;
+    if ([2, 4, 5, 10, 20, 25, 50, 100].indexOf(d) >= 0) return dec(n / d); return d * 2 <= 24 ? neg + n * 2 + '/' + d * 2 : null; }
+  return null; }
+function denOf(x) { const m = /\/(\d+)$/.exec(x); return m ? m[1] : 'd' + ((/\.(\d+)/.exec(x) || ['', ''])[1].length); }   /* the two crates look alike: same bottom number, or as many decimal places */
+function shapeOf(x) { return /\//.test(x) ? (/ /.test(x) ? 'm' : 'f') : 'd'; }
+function echoPair(it) { if (!it || !it.v || !it.v.right) return null; const right = it.v.right, good = otherForm(right), rv = numOf(right);
+  if (!good || !isFinite(rv) || Math.abs(numOf(good) - rv) > 1e-9) return null;
+  const bad = shuffle((it.keys || []).filter(k => k !== right)).map(k => ({ k, f: otherForm(k) })).find(o => o.f && o.f !== good && shapeOf(o.f) === shapeOf(good) && denOf(o.f) === denOf(good) && isFinite(numOf(o.f)) && Math.abs(numOf(o.f) - rv) > 1e-9 && Math.abs(numOf(o.f) - numOf(o.k)) < 1e-9);
+  return bad ? { right, good, bad: bad.f, badOf: bad.k } : null; }
+function echo(it) { const p = echoPair(it); if (!p || !R) return whenClear(next); const first = !P.echoT;
+  R.echo = { it, p, first }; cur.echo = true;
+  card('<div class="rv-q"><div class="rv-qt"><small>' + (first ? 'Watch me' : 'Cargo check') + '</small><h2>Catch the crate that is ' + HP.nums(esc(p.right)) + '.</h2></div></div>');
+  SP('Catch the crate that is ' + p.right + '.');
+  if (!W.crateWave(shuffle([{ key: p.good, label: p.good, glow: first }, { key: p.bad, label: p.bad }]), 22)) { R.echo = null; return whenClear(next); }
+  if (first) hint('Watch me: ' + p.right + ' = ' + p.good + '. The gold crate. Steer to it, then row.'); }
+function echoCaught(key) { const e = R.echo, run = R; R.echo = null; const p = e.p;
+  if (key == null) hint('It floated by. The next rope is coming.');
+  else { R.decs = (R.decs || 0) + 1; if (!e.first) { R.echoN = (R.echoN || 0) + 1; } else { P.echoT = 1; save(); }
+    if (key === p.good) { if (!e.first) R.echoR = (R.echoR || 0) + 1; K.sound('game-sfx-sparkle', 0.5); R.saved = (R.saved || 0) + 1; if (W.deck) W.deck(Math.min(4, R.saved)); S.banner('<b>Cargo in!</b> ' + HP.nums(p.right + ' = ' + p.good), true); }
+    else { K.sound(SOUND.miss, 0.35); R.echoX = (R.echoX || 0) + 1; hint(p.bad + ' is ' + p.badOf + ', not ' + p.right + '. ' + p.right + ' = ' + p.good + '.'); } }
+  tag(); R.quick = 1; setTimeout(() => { if (R === run) next(); }, key == null ? 900 : 150); }   /* straight on: the next rope rises right away (close, already in reading range) */
 function stageStar(s) { const sc = R.st[s] || [0, 0]; if (sc[1] && sc[0] >= Math.min(3, sc[1])) { R.stars.push(s); P.stageStars = (P.stageStars || 0) + 1; save();
     setTimeout(() => { if (R) S.banner('<b>⭐ Stage ' + s + ' star!</b> ' + sc[0] + ' of ' + sc[1] + ' right on the first try.', true); }, 1200); } }
 function spawnWave(it) {
@@ -239,11 +274,13 @@ function spawnWave(it) {
 /* the banked boost: earned by first-try catches, fired with B or the button before a rope comes close (never into a rope he is reading: it only cuts the ride up to it) */
 function boostBtn() { const r = $('.rv-run') || document.querySelector('.rv-run'); if (!r || !R) return; let b = document.getElementById('boost');
   if (!b) { b = document.createElement('button'); b.id = 'boost'; b.type = 'button'; b.className = 'rv-boost'; b.onclick = fireBoost; r.appendChild(b); }
-  b.hidden = !R.bank; b.textContent = '🚀 Boost ×' + R.bank; b.setAttribute('aria-label', 'Boost. You have ' + R.bank + '. Key B.'); }
+  b.hidden = !R.bank || !!R.forking; b.textContent = '🚀 Boost ×' + R.bank; b.setAttribute('aria-label', 'Boost. You have ' + R.bank + '. Key B.'); }
 function fireBoost() { if (!R || !R.bank || W.isPaused()) return; if (!W.boost()) { hint('Boost before the rope comes close.'); return; }
   R.bank--; R.fired++; K.sound('sfx-whoosh-2', 0.6); hint('Boost!'); boostBtn(); }
 addEventListener('keydown', e => { if ((e.key === 'b' || e.key === 'B') && R && !(e.target.closest && e.target.closest('input,textarea'))) { e.preventDefault(); fireBoost(); } });
 function caught(key) {
+  if (R && R.echo) return echoCaught(key);
+  if (key != null && R && R.wave) R.decs = (R.decs || 0) + 1;
   const it = R && R.wave; if (!it || it !== cur || it.ok != null) return; R.wave = null;
   if (key == null) { hint('They floated away! Catch one crate. Here they come again.'); SP('They floated away. Catch one crate.'); const run = R; setTimeout(() => { if (R === run && cur === it) spawnWave(it); }, 1500); return; }   /* he let them all go: nothing judged, no pay */
   const v = B.judge(it.lv, it.i, key); armed = false; P.taught = 1; it.ok = v.ok; it.v = v; it.chosen = key;
@@ -299,7 +336,7 @@ function next() {
   if (it.fog && !it.shade && !R.fogTold) { R.fogTold = 1; setTimeout(() => { if (R) S.banner('<b>Sea fog!</b> Only the end boards show. Count the marks.', true); }, 900); }
   W.speed(speedNow()); if (W.rivalSpeed) W.rivalSpeed(speedNow() * RIVAL);
   if (wave) { R.wave = it; setTimeout(() => { if (cur === it && R) spawnWave(it); }, 700); }
-  else setTimeout(() => { if (cur === it && R) W.spawnGate(it, it.rescue ? null : R.asked === 0 && !again && !more ? 0 : 1 + (R.k % 3)); }, R.stg === 3 ? 200 : 350);   /* Reb Shimon waits at the first rope; the river's people at the others */
+  else setTimeout(() => { if (cur === it && R) { const q = R.quick; R.quick = 0; W.spawnGate(it, it.rescue ? null : R.asked === 0 && !again && !more ? 0 : 1 + (R.k % 3), q); } }, R.quick ? 60 : R.stg === 3 ? 200 : 350);   /* Reb Shimon waits at the first rope; the river's people at the others */
 }
 /* the rapids: the last ropes of every run. Win them with at most one miss: the harbour hears the boat's horn */
 /* G-WATER gorge progression (rotation 07:00): each chapter's gorge is its own place, and its rope shows fewer numbers as the year goes on,
@@ -438,6 +475,7 @@ function twin(it) {
 function passedRope(ok) {
   const it = cur; if (!it || !R) return;
   const counts = !it.again && !it.more && !it.helped;
+  if (!it.watch) R.decs = (R.decs || 0) + 1;   /* G-WATER-9 pace: a choice he made (never an idle let-go, never a Watch me) */
   if (counts) { R.asked++; R.answers.push(ok ? 1 : 0); const sc = R.st[R.stg] = R.st[R.stg] || [0, 0]; sc[1]++; if (ok) sc[0]++; }
   if (it.helped && !it.again && !it.more && !it.subbed) { it.subbed = true;   /* a comparable fresh rope takes its place, and that one counts */
     const L = B.level(it.lv), inRun = new Set(R.q.filter(x => x.lv === it.lv).map(x => x.i)), same = L.items.map((_, i) => i).filter(i => i !== it.i && !inRun.has(i) && B.item(it.lv, i).kind === it.kind);
@@ -454,13 +492,14 @@ function passedRope(ok) {
     if (R.streak === 5 && has('bell')) { K.sound(SOUND.bell, 0.5); S.banner('<b>Ding!</b> 5 in a row', true); }
     if (counts) { pressure(); rapidsStep(true); }
     if (counts && R.asked === 5 && !R.twin) twin(it);
-    else if (R.stg !== 2 && !P.calm && !(R.rapids && !R.rapids.done) && R.asked >= 2 && R.asked < RUN && !(counts && R.asked === SURGE_AT && !R.surged) && Math.random() < 0.6) crate(it);   /* the surge brings its own crate (rev1 MUST 4) */
+    else if (!it.watch && R.asked < RUN && !(counts && R.asked === SURGE_AT && !R.surged) && echoPair(it)) R.echoAt = it;   /* G-WATER-9 the cargo check: a quick second choice after every right rope (it replaces the old one-crate job) */   /* the surge brings its own crate (rev1 MUST 4) */
     if (!P.calm && W.fastWater && R.asked < RUN && !(R.crate && R.crate.it === it && Math.random() < 0.5)) setTimeout(() => { if (R && W.fastWater() && !P.fastTold) { P.fastTold = 1; hint('Your right answer opened fast water. Steer into it!'); } }, 200);   /* G-WATER pass 2: a right answer drives the boat: fast water opens to one side */
-    if (!R.crate || R.crate.it !== it) { if (R.stg !== 2 && !P.calm && !(R.rapids && !R.rapids.done) && R.asked < RUN && Math.random() < 0.75) setTimeout(() => { const n = R && W.rocks ? W.rocks(rockKind()) : R && W.snag() ? 1 : 0; if (n) { R.rocks += n; if (!P.rockTold) { P.rockTold = 1; hint(n > 1 ? 'Rocks! Find the way between them.' : 'A rock! Steer around it.'); } } }, 300); }   /* between ropes: rocks to steer around (no score); the formation changes as the run goes on */
+    if ((!R.crate || R.crate.it !== it) && R.echoAt !== it) { if (R.stg !== 2 && !P.calm && !(R.rapids && !R.rapids.done) && R.asked < RUN && Math.random() < 0.75) setTimeout(() => { const n = R && W.rocks ? W.rocks(rockKind()) : R && W.snag() ? 1 : 0; if (n) { R.rocks += n; if (!P.rockTold) { P.rockTold = 1; hint(n > 1 ? 'Rocks! Find the way between them.' : 'A rock! Steer around it.'); } } }, 300); }   /* between ropes: rocks to steer around (no score); the formation changes as the run goes on */
     const run = R; save(); tag();
     if (counts && R.asked === SURGE_AT && !P.calm && !R.surged && !R.rapids) return surge(() => { if (R === run) whenClear(next); });   /* danger between ropes: never while a rope waits */
     if (counts && (R.asked === 2 || R.asked === 4 || R.asked === 8) && !R.rapids) setTimeout(() => { if (R === run) bankLine(); }, 700);
     if (counts && R.asked >= 3 && R.asked <= 9 && !R.gulled && !P.calm && W.gull && Math.random() < 0.45) setTimeout(() => { if (R === run && W.gull()) R.gulled = 1; }, 1200);   /* the gull steals Reb Mendel's lunch, once a run */
+    if (R.echoAt === it) { R.echoAt = null; setTimeout(() => { if (R === run) echo(it); }, 450); return; }
     setTimeout(() => { if (R === run) whenClear(next); }, 380);   /* after the rocks (300 ms) are on the water, so the rope rises behind them */   /* rapids mission: less dead time between ropes */
     return;
   }
@@ -519,7 +558,7 @@ function surge(then) {   /* the sudden rapids: about 5 seconds of white water be
   R.surged = 1; R.surges = (R.surges || 0) + 1; const run = R, it = cur;
   K.sound('sfx-splash-2', 0.7); W.rapids(true, false); S.banner('<b>' + pick(FUN.surge) + '</b>', true);
   setTimeout(() => { if (R === run) { const f = pick(FUN.splash); say(f[0], f[1]); } }, 2600);   /* a laugh in the white water (rev2 SHOULD 3) */
-  setTimeout(() => { if (R !== run) return; if (!R.rapids) W.rapids(false); K.sound('sfx-splash-1', 0.5); say(PIC.keeper, pick(FUN.surgeOut)); then(); }, 5200); }
+  setTimeout(() => { if (R !== run) return; if (!R.rapids) W.rapids(false); K.sound('sfx-splash-1', 0.5); if (!forkDue()) say(PIC.keeper, pick(FUN.surgeOut)); then(); }, 5200); }   /* REV-RIVER-FLAG-1 SHOULD: no rapids line on top of the fork */
 function whenClear(fn) { const t0 = Date.now(); (function wait() { if (!R) return; if (((W.crateAhead ? W.crateAhead() : W.logAhead()) && Date.now() - t0 < 9000) || (document.querySelector('.st-banner') && Date.now() - t0 < 700)) return setTimeout(wait, 150); fn(); })(); }   /* G-WATER-9 flow: rocks never hold the next rope back (it rises behind them); a banner holds it at most 0.7 s */
 /* THE SECOND JOB (FOCUS-TRAINING 2.1, review 1: it must be an academic answer): after a right rope, a crate floats down with a number.
    He catches it only if it equals the answer he just steered to (6/8 for 3/4, 0.70 for 0.7, 9/4 for 2 1/4), and steers around a
@@ -612,7 +651,7 @@ $('#world').addEventListener('pointerdown', e => {
 });
 ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => $('#world').addEventListener(t, e => { if (touches.delete(e.pointerId)) touchFeed(); }));
 /* the Row button: up while a rope waits for him (or is coming and he has not rowed on) */
-setInterval(() => { const r = $('#row'); if (!r || !W) return; const sh = !!(R && armed && cur && cur.ok == null && !W.isPaused() && !W.stats().go); if (r.hidden === sh) r.hidden = !sh; }, 150);
+setInterval(() => { const r = $('#row'); if (!r || !W) return; const sh = !!(R && ((armed && cur && cur.ok == null) || R.echo) && !W.isPaused() && !W.stats().go);   /* the cargo check rows with the same button */ if (r.hidden === sh) r.hidden = !sh; }, 150);
 
 /* ---------- start ---------- */
 (async function () {
@@ -633,7 +672,7 @@ setInterval(() => { const r = $('#row'); if (!r || !W) return; const sh = !!(R &
   W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; cur.t0 = performance.now(); if (cur.watch && !cur.helped) setTimeout(() => { if (cur && cur.watch && !cur.helped && cur.ok == null && R) howTo(cur); }, 300);   /* Watch me: the rope is in view behind the box */ if (!P.taught) hint(matchMedia('(pointer: coarse)').matches ? 'Hold the left or right side of the water to steer. Then tap Row.' : cur.kind === 'pick' ? 'Steer to the right number. Then row!' : 'Steer to the right place on the rope. Then row!');
     const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { SP(it.say); hint(it.kind === 'pick' ? 'Steer to the right number. Then row.' : 'Steer to the right place. Then row.'); } setTimeout(nudge, 12000); };
     setTimeout(nudge, 12000); });
-  window.__river = { pause: (on) => pause(on), W, B, gm: (lv, i) => { const it = B.item(lv, i), was = R.lv; R.lv = lv; gorgeMarks(it); R.lv = was; return { t: it.t, kind: it.kind, show: gorgeOf(lv).show, tick: it.line && it.line.tick, lo: it.line && it.line.lo, hi: it.line && it.line.hi, marks: it.line ? it.line.marks.map(m => [m.v, m.label]) : [] }; }, state: () => ({ R, cur: cur && { lv: cur.lv, i: cur.i, keys: W.keys(), kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };
+  window.__river = { pause: (on) => pause(on), W, B, ep: (lv, i) => { const it = B.item(lv, i); it.v = B.judge(lv, i, ''); const p = echoPair(it); return p && Object.assign({ rv: numOf(p.right), gv: numOf(p.good), bv: numOf(p.bad), bov: numOf(p.badOf) }, p); }, gm: (lv, i) => { const it = B.item(lv, i), was = R.lv; R.lv = lv; gorgeMarks(it); R.lv = was; return { t: it.t, kind: it.kind, show: gorgeOf(lv).show, tick: it.line && it.line.tick, lo: it.line && it.line.lo, hi: it.line && it.line.hi, marks: it.line ? it.line.marks.map(m => [m.v, m.label]) : [] }; }, state: () => ({ R, cur: cur && { lv: cur.lv, i: cur.i, keys: W.keys(), kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };
   document.body.classList.add('rv-ready');
   const q = new URLSearchParams(location.search), want = B.level(q.get('lv') || '') || B.levels.find(l => l.skill === q.get('skill'));
   if (want) { P.seen = true; save(); start(want.id); } else title();

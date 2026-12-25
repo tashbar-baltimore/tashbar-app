@@ -162,16 +162,22 @@ export async function createWorld(canvas) {
     for (let k = 0; k < 4; k++) { const lg = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 6.6, 10), pm); lg.rotation.z = Math.PI / 2 + (k - 1.5) * 0.12; lg.position.set(-5.6, 0.1 + (k % 2) * 0.35, 4.5 - k * 0.7); fk.jam.add(lg); }
     fk.g.add(fk.jam); fk.g.visible = false; scene.add(fk.g); }
   function forkSigns() { fk.signs.forEach(m => { fk.g.remove(m); if (m.material.map) m.material.map.dispose(); }); fk.signs = [];
-    [['Fast water', -5.4, fk.open ? '#2e9b47' : '#c8452f'], ['Calm water', 5.4, null]].forEach(([t, x, e]) => { const b = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.2), new THREE.MeshBasicMaterial({ map: boardTex(t, 420, 150, false, e), transparent: true, depthTest: false, fog: false }));
+    [['Rocky way', -5.4, fk.open ? '#2e9b47' : '#c8452f'], ['Calm way', 5.4, null]].forEach(([t, x, e]) => { const b = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.2), new THREE.MeshBasicMaterial({ map: boardTex(t, 420, 150, false, e), transparent: true, depthTest: false, fog: false }));
       b.renderOrder = 5; b.position.set(x * 0.85, 4.2, 9); b.scale.setScalar(1.7 * BS()); fk.g.add(b); fk.signs.push(b); }); }
-  function placeFork() { if (!fk.on) return; const d = fk.s - Tr; fk.g.position.z = -d;
-    if (!fk.side && st.auto <= 0 && d < 34) { const want = st.x < -2.4 ? -1 : st.x > 2.4 ? 1 : 0;   /* he chooses: the boat starts in the middle, and the island is in plain view */
+  function placeFork(dt) { if (!fk.on) return; const d = fk.s - Tr; fk.g.position.z = -d;
+    /* REV-RIVER-FLAG-1 MUST: only his own fresh steering chooses: the current does not move the boat here (drift 0 above), a key already held when
+       the fork came does not count (he lets go first), and he must hold a side about 0.4 s while the island is in view */
+    if (!fk.side && st.inX === 0) fk.fresh = true;
+    if (fk.fresh && st.inX && st.auto <= 0) fk.pushed = st.inX;   /* the side he last steered toward himself */
+    const wantX = st.x < -2.4 ? -1 : st.x > 2.4 ? 1 : 0;
+    if (!fk.side && d < 40 && wantX && fk.pushed === wantX) { const want = wantX;
       if (want === -1 && !fk.open) { if (!fk.told) { fk.told = true; if (fk.cb) fk.cb('shut'); } }
-      else if (want) { fk.side = want; if (want < 0) { st.zoom = 1.6; st.kick = 0.3; foam(st.x, -1, 40, 2.4, 2.4); } if (fk.cb) fk.cb(want < 0 ? 'fast' : 'calm'); }
+      else if (want) { fk.side = want; st.xTo = want * 5; st.auto = 1.2; if (want < 0) { st.zoom = 1.6; st.kick = 0.3; foam(st.x, -1, 40, 2.4, 2.4); } if (fk.cb) fk.cb(want < 0 ? 'fast' : 'calm'); }
       }
-    if (!fk.side && d < 16) { Tr = fk.s - 16; st.speed = 0; }   /* he waits at the island until he picks a side */
-    else if (fk.side) { const lim = fk.side < 0 ? [-RW + 1.6, -2.6] : [2.6, RW - 1.6]; if (d < 12 && d > -10) st.x = Math.max(lim[0], Math.min(lim[1], st.x)); }   /* the island keeps him in his channel */
-    if (fk.side && d < -14) { fk.on = false; fk.g.visible = false; if (fk.cb) fk.cb('past'); } }
+    if (!fk.side && d < 16) { Tr = fk.s - 16; st.speed = 0; }
+    { const k = 1.7 * BS() * (1 + Math.max(0, Math.min(1.4, (d - 16) / 30))); fk.signs.forEach(b => b.scale.setScalar(k)); }   /* REV-RIVER-FLAG-1 SHOULD: the signs read from far off too */   /* he waits at the island until he picks a side */
+    if (fk.side) { const lim = fk.side < 0 ? [-RW + 1.6, -2.6] : [2.6, RW - 1.6]; if (d < 12 && d > -10) st.x = Math.max(lim[0], Math.min(lim[1], st.x)); }   /* the island keeps him in his channel */
+    if (fk.side && d < -6) { fk.on = false; fk.g.visible = false; if (fk.cb) fk.cb('past'); } }
   function placeDock() { if (!dock.on) return; const d = dock.s - Tr; dock.g.position.z = -d;
     if (d < 7 && st.ride) { st.ride = false; st.speed = 0; foam(st.x + 1.5, -1, 30, 2, 1.6); const f = dock.done; dock.done = null; if (f) setTimeout(f, 1100); } }
   function placeGoal() { goalSt.now += (goalSt.p - goalSt.now) * 0.03; const k = goalSt.now, d = 330 - 190 * k, h = 26 + 40 * k;
@@ -330,9 +336,9 @@ export async function createWorld(canvas) {
   let G = null;   /* the gate (rope) coming: { s, item, group, lanes: [{ x, v, key, label }], chosen, done, mist } */
   function xOf(v, line) { return -RA + (v - line.lo) / (line.hi - line.lo) * RA * 2; }
   function flowS() { let m = -1e9; snags.forEach(l => { if (l.live && !l.hit) m = Math.max(m, l.s); }); if (fast.live) m = Math.max(m, fast.s); return m; }
-  function spawnGate(it, who) {
+  function spawnGate(it, who, quick) {
     if (G) killGate(); st.go = false;   /* a new rope: he rows on through it only once it is up */
-    const g = new THREE.Group(), line = it.line, s = Math.max(Tr + 40, flowS() + 16);   /* G-WATER-9 flow: the rope rises behind any rocks still ahead, so he steers through them and on to it, no waiting */   /* rotation 07:00: the next rope rises closer (was 52 m): less riding to it, the same reading time at it */
+    const g = new THREE.Group(), line = it.line, s = Math.max(Tr + (quick ? 31 : 40), flowS() + 16);   /* G-WATER-9 flow: the rope rises behind any rocks still ahead, so he steers through them and on to it, no waiting */   /* rotation 07:00: the next rope rises closer (was 52 m): less riding to it, the same reading time at it */
     /* the rope itself, slack between two posts on the banks */
     const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(-RW - 2, 1.3, 0), new THREE.Vector3(-RA - 0.6, 0.45, 0), new THREE.Vector3(0, 0.4, 0), new THREE.Vector3(RA + 0.6, 0.45, 0), new THREE.Vector3(RW + 2, 1.3, 0)]);
     const rope = new THREE.Mesh(new THREE.TubeGeometry(curve, 96, 0.22, 8, false), ropeMat.clone()); g.add(rope);
@@ -463,7 +469,7 @@ export async function createWorld(canvas) {
       if (st.auto > 0 || (G && G.stuck && !G.freed) || dock.on) { st.auto -= dt; st.vx = 0; st.drift = 0; st.x += (st.xTo - st.x) * Math.min(1, dt * 3.2); }
       else {
         const sp = Math.min(1, st.speed / 6), atRope = G && !G.done && G.s - Tr < 30 ? 0.3 : 1;
-        st.drift = st.calm ? 0 : ((Math.sin(Tr * 0.031) * 0.8 + Math.sin(Tr * 0.013 + 1.3) * 0.5) * (1 + st.rapids * 1.6 + (st.flood ? 1.1 : 0)) - st.x * 0.12) * sp * atRope;   /* rev1: the current pushes, but never pins him to a bank */
+        st.drift = st.calm || (fk.on && !fk.side) ? 0 : ((Math.sin(Tr * 0.031) * 0.8 + Math.sin(Tr * 0.013 + 1.3) * 0.5) * (1 + st.rapids * 1.6 + (st.flood ? 1.1 : 0)) - st.x * 0.12) * sp * atRope;   /* rev1: the current pushes, but never pins him to a bank */
         const fine = G && !G.done && G.near && G.chosen < 0 ? 0.5 : 1;   /* rev1: finer steering at a rope, where channels can sit close */
         st.vx += (st.inX * LAT * fine - st.vx) * Math.min(1, dt * 7);
         st.x += (st.vx + st.drift) * dt;
@@ -512,7 +518,7 @@ export async function createWorld(canvas) {
         if (!L.hit && d < -1.2 && !L.told) { L.told = true; onBump(false, L.good, L.label); }
         if (d < -12) { L.live = false; L.m.visible = false; } }
       placeRival(dt); placeFast(dt);
-      placeChunks(false); placeProps(); placeDock(); placeFork();
+      placeChunks(false); placeProps(); placeDock(); placeFork(dt);
       /* water flows toward him and swells */
       T.water.offset.y = -Tr / 340 * 30 * 1;
       const wp = water.geometry.attributes.position; for (let i = 0; i < wp.count; i++) { const x = wBase[i * 3], y = wBase[i * 3 + 1]; wp.setZ(i, (Math.sin(x * 0.6 + st.clock * 1.6 + y * 0.2) * 0.07 + Math.sin(y * 0.35 - st.clock * 2.2) * 0.06) * (1 + st.rapids * 3.5)); }
@@ -576,7 +582,7 @@ export async function createWorld(canvas) {
     /* G-WATER rapids mission, stage 2 (Flood rescue): three crates float in the three channels at once, each with a number;
        the one he steers into is his answer (onWave(key)); if he lets all three go by, onWave(null) and nothing is judged */
     crateWave(list, dist) { st.go = false; const free = logs.filter(l => !l.live); if (free.length < list.length) return false; const w = { done: false };
-      list.forEach((c, i) => { const L = free[i]; L.live = true; L.hit = false; L.told = true; L.gone = false; L.wave = w; L.key = c.key; L.label = c.label; L.good = false; L.s = Tr + (dist || 60); L.x = [-4.6, 0, 4.6][i];
+      list.forEach((c, i) => { const L = free[i]; L.live = true; L.hit = false; L.told = true; L.gone = false; L.wave = w; L.key = c.key; L.label = c.label; L.good = false; L.s = Tr + (dist || 60); L.x = (list.length === 2 ? [-3.4, 3.4] : [-4.6, 0, 4.6])[i];
         if (L.bd.material.map) L.bd.material.map.dispose(); L.bd.material.map = boardTex(c.label, 300, 210, false, c.glow ? '#e0a400' : null); L.bd.material.needsUpdate = true; L.bd.scale.setScalar(1.5 * BS()); L.bd.position.y = 1.4 + 0.7 * BS(); L.m.visible = true; });
       return true; },
     waveLanes: () => logs.filter(l => l.live && l.wave && !l.wave.done).map(l => ({ key: l.key, x: l.x, d: l.s - Tr })),
@@ -612,7 +618,7 @@ export async function createWorld(canvas) {
     /* review 5: each rope passed in the gorge, its walls close in a little more */
     gorgeStep() { gorge.kTo = Math.min(1, gorge.kTo + 0.2); },
     cargo(k) { if (cargoSt.torah) cargoSt.torah.visible = k === 'torah'; if (cargoSt.wood) cargoSt.wood.visible = k === 'wood'; if (cargoSt.oil) cargoSt.oil.visible = k === 'oil'; if (cargoSt.books) cargoSt.books.visible = k === 'books'; },
-    fork(open, cb) { fk.open = !!open; fk.cb = cb; fk.side = 0; fk.told = false; fk.on = true; fk.s = Tr + 70; fk.jam.visible = !fk.open; forkSigns(); fk.g.visible = true; st.ride = true; st.xTo = 0; st.auto = 1.4; },
+    fork(open, cb) { fk.open = !!open; fk.cb = cb; fk.side = 0; fk.told = false; fk.fresh = false; fk.pushed = 0; fk.on = true; fk.s = Tr + 52; fk.jam.visible = !fk.open; forkSigns(); fk.g.visible = true; st.ride = true; st.xTo = 0; st.auto = 1.4; },
     forkState: () => (fk.on ? { d: fk.s - Tr, side: fk.side, open: fk.open } : null),
     tagBoxes() { if (!G || G.done) return []; const w = canvas.clientWidth || innerWidth, v = new THREE.Vector3(); return G.tags.filter(t => t.visible && t.material.opacity > 0.3).map(t => { t.getWorldPosition(v); const hw = 0.95 * t.scale.x, a = v.clone(), b = v.clone(); a.x -= hw; b.x += hw; a.project(camera); b.project(camera); return [Math.round((a.x + 1) / 2 * w), Math.round((b.x + 1) / 2 * w)]; }); },
     rivalBack(d) { if (rv.on) rv.s -= d; },
