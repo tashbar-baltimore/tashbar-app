@@ -1,0 +1,461 @@
+diff --git a/docs/v2-all/k1-audition/SKY-BRIDGES.md b/docs/v2-all/k1-audition/SKY-BRIDGES.md
+new file mode 100644
+index 0000000..07554fc
+--- /dev/null
++++ b/docs/v2-all/k1-audition/SKY-BRIDGES.md
+@@ -0,0 +1,17 @@
++# K1-SKY cold look: Sky Bridges as a Grade 1 boy who reads at K level (before the K1-SKY layer)
++
++session_01GJ5WbBinfdatYX1gBAU2uy, 2026-12-25, on v2-all `951f32a` + SKY-LABEL.patch (`d903d0e65`, bank.js only). Opened as a g1-math lesson opens it: `/games/sky-bridges/?skill=MATH.OPS.L02.01&lv=A5,A6&from=lesson` (add1; the 8 G1 rungs that open Sky Bridges: add1, addsub, dbl, cback, miss, ten, frev). 1366x768, a stand-in voice that logs every line (start, end, cut) and every banner the screen shows; 12 bridges answered right (`probes/sky1.js`). I built none of Sky Bridges.
++
++| Bar | Before |
++|---|---|
++| Speech before a tap | The opening speaks at 0.1 s, before any tap (a Chromebook may not play it at all). |
++| Opening | 18 words ("The Meadow Valley boys cannot get to cheder. Today's road: Sums with 8 or 9. Crystals over every gap!"), **cut at 3.1 s** by the first fact. |
++| How to answer | **Never said.** Only the fact is said ("2 plus 8"). Type the number, then Build: text and a gold button only. |
++| New kinds of turn | Bridge 7 on: "Pick the beam that fits!", "Who's right? Tap the friend with the right beam.", "Stage 2: Check it! Find the right beam. Stones roll now!" are **text banners only**. The choices are said ("Pick the beam: 9, 13, 11." / "ari says 11 ... Who is right?") but never what to do. |
++| Jumping | "Crystals on your bridge! Press Space to jump for them." and "A stone is rolling at you! Press Space to jump!": **text only**. |
++| A demo that works muted / together | **Missing.** |
++| A miss | Good: the beam falls, "2 planks short! 8 + 4 = 12. Now you. Type 12." and he builds it right (spoken). |
++| Idle | No clock on a first road (good); nothing repeats the fact while he waits. |
++
++Kept: the move IS the math (the number he types is the beam), the miss teaching, the world.
++Added by K1-SKY (game.js section "K1-SKY", sky.css): see `v2/app/games/sky-bridges/HANDOFF.md`, K1-SKY.
+diff --git a/docs/v2-all/k1-audition/probes/sky1.js b/docs/v2-all/k1-audition/probes/sky1.js
+new file mode 100644
+index 0000000..e7ef846
+--- /dev/null
++++ b/docs/v2-all/k1-audition/probes/sky1.js
+@@ -0,0 +1,35 @@
++/* K1-SKY cold look: Sky Bridges as a G1 boy who reads at K level (add1: ?skill=MATH.OPS.L02.01&lv=A5,A6&from=lesson).
++   A stand-in voice logs every line (start, end, cut); every banner and card text is logged with the time it appears. He answers right
++   with the keypad / the choice buttons, reading nothing (the probe reads the fact from the page state, as a boy who hears it).
++   node docs/v2-all/k1-audition/probes/sky1.js [width height] */
++const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
++const R = path.join(__dirname, '..', '..', '..', '..'), W0 = +process.argv[2] || 1366, H0 = +process.argv[3] || 768, Q = process.env.SKYQ || 'skill=MATH.OPS.L02.01&lv=A5,A6&from=lesson';
++(async () => {
++  const { chromium } = require('playwright'); const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
++  const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'sky1-')); cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' });
++  const ctx = await b.newContext(Object.assign({ viewport: { width: W0, height: H0 } }, W0 < 600 ? { hasTouch: true, isMobile: true } : {})), pg = await ctx.newPage(), errs = [];
++  pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
++  await pg.addInitScript(() => { window.__said = []; window.__seen = []; const t0 = performance.now(), T = () => Math.round(performance.now() - t0);
++    const sy = { speaking: false, pending: false, q: [], cur: null, getVoices() { return [{ lang: 'en-US', name: 'Stand-in Male' }]; },
++      speak(u) { this.q.push(u); this._n(); }, _n() { if (this.cur || !this.q.length) return; const u = this.cur = this.q.shift(); this.speaking = true; const r = { t: String(u.text), s: T(), e: null, cut: false }; u._r = r; window.__said.push(r);
++        u._tm = setTimeout(() => { r.e = T(); this.cur = null; this.speaking = false; if (u.onend) u.onend({}); this._n(); }, 300 + r.t.split(/\s+/).length * 330); },
++      cancel() { this.q = []; const u = this.cur; if (!u) return; clearTimeout(u._tm); u._r.cut = true; u._r.e = T(); this.cur = null; this.speaking = false; if (u.onerror) u.onerror({}); } };
++    Object.defineProperty(window, 'speechSynthesis', { value: sy, configurable: true }); window.SpeechSynthesisUtterance = function (t) { this.text = t; };
++    try { Object.defineProperty(navigator, 'userActivation', { value: { hasBeenActive: false } }); } catch (e) {}
++    const last = {}; setInterval(() => { ['#banner', '#card h2', '.sk-intro', '#why'].forEach(s => { const el = document.querySelector(s), tx = el && !el.hidden ? el.textContent.replace(/\s+/g, ' ').trim() : ''; if (tx && tx !== last[s]) window.__seen.push({ s, t: T(), x: tx.slice(0, 140) }); last[s] = tx; }); }, 200); });
++  await pg.route('**/*', r => { const u = new URL(r.request().url()); if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({ body: fs.readFileSync(f), contentType: { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp' }[path.extname(f)] || 'application/octet-stream' }); return r.fulfill({ status: 404, body: '' }); } return r.abort(); });
++  await pg.goto('http://v2.test/games/sky-bridges/index.html?' + Q);
++  await pg.waitForFunction(() => window.__sky && window.__sky.state().R, null, { timeout: 60000 });
++  const moves = [];
++  for (let g = 0; g < 12; g++) {
++    await pg.waitForFunction(() => window.__sky.state().armed, null, { timeout: 90000 }).catch(() => {});
++    const s = await pg.evaluate(() => { const s = window.__sky.state(); return { cur: s.cur, move: s.R.move, right: s.cur && window.SKYBANK.judge(s.cur.lv, s.cur.i, '').right }; });
++    moves.push(s.move); if (g === 3) await pg.screenshot({ path: path.join(os.tmpdir(), 'sky1-' + W0 + '.png') });
++    await pg.waitForTimeout(2500);
++    await pg.evaluate(v => window.__sky.answer(v), s.right);
++    await pg.waitForTimeout(1500);
++  }
++  const said = await pg.evaluate(() => window.__said), seen = await pg.evaluate(() => window.__seen);
++  console.log(JSON.stringify({ moves, errs, said: said.map(x => (x.cut ? 'CUT ' : '') + x.s + '-' + x.e + ' ' + x.t), banners: seen.filter(x => x.s === '#banner' || x.s === '.sk-intro').map(x => x.t + ' ' + x.x) }, null, 1));
++  await b.close();
++})();
+diff --git a/v2/app/games/sky-bridges/game.js b/v2/app/games/sky-bridges/game.js
+index 08506c1..ed2a588 100644
+--- a/v2/app/games/sky-bridges/game.js
++++ b/v2/app/games/sky-bridges/game.js
+@@ -226,6 +226,7 @@ function start(id) {
+   hud();
+   const L = B.level(id), cs = CHSTORY[L.ch], lines = [cs ? cs[0] : 'Build ' + RUN + ' bridges to reach the market!', 'Today’s road: ' + L.name + '.'].concat(PL.night ? ['A night road under the stars.'] : []).concat(TWIST[twistOf(id)] ? [TWIST[twistOf(id)][1]] : []);
+   if (FROM === true) { FROM = 'on'; lines.unshift('You learned it in the lesson. Now build with it!'); }   /* the bridge from the lesson, once */
++  if (PRE) return preStart(lines);   /* K1-SKY: the pre-reader opening (his tap first, one line never cut, Watch me) */
+   $('#card').innerHTML = '<div class="sk-intro">' + bubble(lines) + '</div>'; requestAnimationFrame(crysPlace);   /* M4: the chip sits under the intro card on a phone */
+   S.speak(lines.join(' ')); W.talk(); W.shot('wide'); MUSIC.play('game-music-play');
+   const run = R; setTimeout(() => { if (R === run) next(); }, 3000);
+@@ -240,7 +241,7 @@ function hud() { const h = $('#hud'); if (!h) return; const nb = P.boost || 0, m
+ function crysPlace() { const c = $('.sk-tools'), q = $('#card'), bn = $('#banner'); if (!c || !q || innerWidth > 700) { if (bn) bn.style.marginTop = ''; return; }
+   c.style.top = Math.round(Math.max(154, q.getBoundingClientRect().bottom + 8)) + 'px'; if (bn) bn.style.marginTop = Math.round(c.getBoundingClientRect().height + 16) + 'px'; }   /* GAMES 2.0: a phone puts Break, crystals, Boost and the mission in a row under the card, and the banner under that row */
+ const left = () => R.q.length - R.k + R.again.length;   /* bridges still to build after the one on screen */
+-function banner(text, stay) { const b = $('#banner'); if (!b || (R && R.fix && !stay && b.dataset.stay)) return; b.dataset.stay = stay ? '1' : ''; b.textContent = text; b.hidden = false; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); clearTimeout(banner.t); if (!stay) banner.t = setTimeout(() => { b.hidden = true; }, 2600); }
++function banner(text, stay) { if (PRE && /jump/i.test(text)) preTell(text); const b = $('#banner'); if (!b || (R && R.fix && !stay && b.dataset.stay)) return; b.dataset.stay = stay ? '1' : ''; b.textContent = text; b.hidden = false; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); clearTimeout(banner.t); if (!stay) banner.t = setTimeout(() => { b.hidden = true; }, 2600); }
+ 
+ /* the chapter's last level is its boss road (GREAT-GAMES 2: a big final level that feels different): THE STORM GATE, its last bridges at night
+    in lightning and wind. No timer comes with it: the fuse stays only on roads he has passed. */
+@@ -291,8 +292,8 @@ function next() {
+   /* the card counts the road's bridges (20), not the turns: a fact asked again is 'Again', not a new bridge (review 2); a phone shows the level name only */
+   $('#card').innerHTML = '<div class="sk-q"><div class="sk-qt"><small>' + esc(tag) + (again ? '' : '<span class="sk-bn"> · Stage ' + ((R.stage || 0) + 1) + ' of 3 · Bridge ' + Math.min(R.k, R.q.length) + ' of ' + R.q.length + '</span>') + '</small><h2' + (String(it.t || '').length > 14 ? ' class="sk-long"' : '') + '>' + sh.html.replace('{in}', '<span class="sk-slot" id="slot">?</span>') + '</h2></div>' +
+     '<button class="sk-hear" id="hear" aria-label="Hear it again">🔊</button><button class="sk-how" id="how">How to do it</button></div>'; requestAnimationFrame(crysPlace);
+-  $('#hear').onclick = () => S.speak(sh.say); $('#how').onclick = () => howTo(it);
+-  S.speak(sh.say); W.talk();
++  $('#hear').onclick = () => S.speak(preAsk(sh.say, true)); $('#how').onclick = () => howTo(it);
++  S.speak(preAsk(sh.say)); W.talk(); if (PRE) preNudge(it, sh.say);
+   if (R.move === 'who' || R.move === 'pick') choices(it); else if (R.move === 'check') check(it); else panel();
+   inp = ''; armed = true; askedAt = performance.now(); W.wait(true);
+   fuse(R.rush ? RUSH : 0);
+@@ -315,7 +316,7 @@ function choices(it) {
+   p.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { if (!armed) return; inp = b.dataset.v; const sl = $('#slot'); if (sl) sl.textContent = inp;
+     if (R.move === 'who') { const im = b.querySelector('img'); if (im) im.src = im.src.replace('-think', '-happy'); } b.classList.add('on'); send(); });
+   const said = R.move === 'who' ? o.map((v, j) => FRIENDS[(f0 + j) % 4] + ' says ' + v + '.').join(' ') + ' Who is right?' : 'Pick the beam: ' + o.join(', ') + '.';
+-  setTimeout(() => { if (armed && cur === it) S.speak(said); }, 1400);
++  setTimeout(() => { if (armed && cur === it) S.speak(PRE ? preChoiceSay(it, said) : said); }, 1400);
+ }
+ /* "Check the beam": a friend built a length (the right one or a near miss, from the bank); It fits sends his length to THE JUDGE,
+    Fix it opens the keypad and he types the length himself. The page never knows which it is. */
+@@ -337,7 +338,7 @@ function check(it) {
+       if (res === 'land') judgedWrong(it);
+       const say = res === 'short' ? 'Too short! Type the right length.' : res === 'long' ? 'Too long! Type the right length.' : 'It did fit! Next time tap It fits. Type its length.';
+       panel(); armed = true; banner(say); S.speak(say); }); };
+-  setTimeout(() => { if (armed && cur === it) S.speak(nm + ' built ' + v + '. Does it fit?'); }, 1400);
++  setTimeout(() => { if (armed && cur === it) S.speak(nm + ' built ' + v + '. Does it fit?' + (PRE ? ' ' + PREHOW.check : '')); }, 1400);
+ }
+ /* the storm creeps closer while he thinks, on roads he has passed only (GREAT-GAMES 2: never a timer on a boy still learning the skill) */
+ function judgedWrong(it) {
+@@ -361,15 +362,17 @@ function panel() {
+   p.querySelectorAll('.sk-key').forEach(b => b.onclick = () => key(b.dataset.k));
+   $('#send').onclick = () => send();
+ }
+-function key(k) {
++function key(k, demo) {
++  if (cur && cur.pre === 'watch' && !demo) return;   /* K1-SKY: Watch me is shown, not played */
+   if (!armed || (R && !R.fix && (R.move === 'who' || R.move === 'pick'))) return;
+   if (k === '⌫') inp = inp.slice(0, -1); else if (inp.length < 3) inp = (inp === '0' ? '' : inp) + k;
+   const sl = $('#slot'); if (sl) sl.textContent = inp || '?'; SFX.tick(0.2);
+   const s = $('#send'); if (s) s.disabled = !inp;
+ }
+ /* he built it: THE JUDGE decides; the world shows what his number makes */
+-function send() {
++function send(demo) {
+   if (!armed || !cur || !inp) return;
++  if (cur.pre === 'watch' && !demo) return;
+   if (R && R.fix) return sendFix();
+   armed = false; W.wait(false); const burned = !!($('#fuse') && $('#fuse').classList.contains('out')); fuse(0);
+   const it = cur, v = B.judge(it.lv, it.i, inp), secs = (performance.now() - askedAt) / 1000; it.beatFuse = R.rush && !burned && secs <= RUSH;
+@@ -394,6 +397,8 @@ const UNPERCH = ['Your beam landed and the eagle flapped away! Reb Ezra fixes hi
+ const GALE = ['Crack! Lightning behind you, but your beam held!', 'Boom! The storm missed you again!', 'Flash! Right beam, and you are still ahead of the storm!'];
+ const lastSaid = {}; function pickLine(list) { let i; do i = Math.floor(Math.random() * list.length); while (list.length > 1 && i === lastSaid[list[0]]); lastSaid[list[0]] = i; return list[i]; }
+ function right(it) {
++  if (it.pre) return preRight(it);   /* K1-SKY: Watch me and Together are never counted, paid or sent */
++  if (R) R.missRow = 0;
+   paceOf(it);
+   if (it.noPay) S.paid = true;   /* a right It fits: the beam lands and the friend cheers, but a coin flip earns nothing and counts nothing */
+   else if (!it.again) { R.right++; R.answers.push(1); R.streak++; R.best = Math.max(R.best, R.streak); R.sgRight[R.stage || 0]++; }
+@@ -428,6 +433,8 @@ function afterLand() {
+ }
+ /* the moment the beam gives way (or teeters): the miss counts, the fact comes back later; no words yet: he watches it happen (rule 15) */
+ function missNow(it) {
++  if (it.pre) return;   /* K1-SKY: a Together miss is never counted */
++  if (R && !it.missed && !it.again) R.missRow = (R.missRow || 0) + 1;
+   paceOf(it);
+   if (it.missed) return; it.missed = true;
+   if (!it.again) { R.answers.push(0); P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; }
+@@ -440,6 +447,7 @@ function missNow(it) {
+ }
+ /* after the fall and the climb back (or the teeter): one short line, then he builds it right (HoS 2026-12-16: "not a whole written text") */
+ function miss(it, res) {
++  if (it.pre) return preMiss(it);
+   missNow(it);
+   const sl = B.slip ? B.slip(it.lv, it.i) : null, dd = Number(it.sent) - Number(it.right), how = sl != null && String(sl) === String(it.sent) ? 'slip' : (dd < 0 ? 'short' : 'long') + Math.abs(dd);   /* rev4: off by exactly the same amount */
+   const mk = it.lv + ':' + H.kind(it) + ':' + how; R.mist[mk] = (R.mist[mk] || 0) + 1; if (R.mist[mk] === 2) { R.teach = it; it.how = how; }   /* rev3: the SAME mistake twice (the lesson's slip again, or off the same way), not just the same kind of card */   /* F1: the same mistake twice: after he builds it right, the teaching comes back */
+@@ -465,7 +473,10 @@ function sendFix() {
+   const it = R.fix, run = R;
+   if (inp !== String(it.right)) { inp = ''; const sl = $('#slot'); if (sl) sl.textContent = '?'; $('#send').disabled = true; S.speak('Type ' + it.right + '.'); banner('Type ' + it.right + '.'); return; }
+   armed = false; R.fix = null; document.querySelectorAll('#panel button').forEach(b => b.disabled = true); const bn = $('#banner'); if (bn) bn.hidden = true;
+-  R.built++; P.bridges++; W.fix(it.right, () => { if (R === run) { W.cheer(); if (R.teach) teachAgain(R.teach, afterLand); else afterLand(); } });
++  if (it.pre) { preHand(null); W.fix(it.right, () => { if (R === run) { W.cheer(); preRight(it, true); } }); return; }   /* K1-SKY: a Together gap built right after a miss: not counted */
++  R.built++; P.bridges++; W.fix(it.right, () => { if (R === run) { W.cheer();
++    if (PRE && (R.missRow || 0) >= 2 && left() > 2) { R.missRow = 0; R.teach = null; R.reteach = (R.reteach || 0) + 1; W.cross(() => { if (R === run) preTeach(it.lv, () => next(), true); }, true); return; }   /* K1-SKY: two misses in a row: Watch me, Together, then on */
++    if (R.teach) teachAgain(R.teach, afterLand); else afterLand(); } });
+ }
+ /* F1 "It teaches" (HoS 2026-12-20): the same kind of mistake twice in a road sends him back to the teaching: the lesson's steps and
+    an example, and from a lesson the way back to it. The road waits (no storm, no clock) until he is ready. */
+@@ -616,9 +627,106 @@ addEventListener('keydown', e => {
+ }, true);
+ document.addEventListener('visibilitychange', () => { if (document.hidden && R && !PZ) pause(true); });
+ 
++/* ---------- K1-SKY: THE PRE-READER ROAD (K1-GAME-OVERHAUL.md lane 4; cold look docs/v2-all/k1-audition/SKY-BRIDGES.md) ----------
++   Meir 2026-12-25: "a child learning ABC cannot be assumed to read any instructions. First grade may be functioning at kindergarten level."
++   On the K and Grade 1 rungs (?skill=MATH.*.L01/L02, the g1-math lessons that open Sky Bridges) or with ?pre=1 (?pre=0 turns it off):
++   - the road waits for his first tap (a browser says nothing before one), then ONE short line, said to its end before the first fact;
++   - WATCH ME (his first road on this device, and after two misses in a row): Reb Ezra says the fact, a hand presses the digits and Build,
++     the beam lands, "2 plus 8 is 10. The beam fits!". His keys and taps do nothing while it shows. Not scored, not paid, not sent;
++   - TOGETHER: a new fact, the hand on the empty answer, how to answer said aloud; the number is his. A wrong beam costs nothing: it falls, the
++     right number shows and he builds it (the hand on its digits). Not scored, not paid, not sent;
++   - then his own bridges, scored and sent exactly as for every boy;
++   - how to answer is said with every new kind of turn (type and Build; tap the beam; tap the friend; It fits or Fix it) and again with
++     the fact every 12 s while he waits; the jump lines (crystals, stones) are said too. The math is never said for him. */
++let PRE = false;
++function preMath(t) { return sayMath(t).replace(/ \+ /g, ' plus ').replace(/ = /g, ' is ').replace(/\s+/g, ' ').trim(); }   /* said as words: 7 plus 9 is 16 */
++const dot = (t) => /[.?!]$/.test(String(t).trim()) ? String(t).trim() : String(t).trim() + '.';
++const PREHOW = { type: TOUCH ? 'Tap the number. Then tap Build.' : 'Type the number. Then press Enter, or tap Build.', pick: 'Tap the beam that fits.', who: 'Tap the friend who is right.', check: 'Tap It fits, or Fix it.' };
++function preAsk(say, again) {   /* the fact, and how to answer the first time this kind of turn comes on this road (and on the ear button) */
++  if (!PRE || !R) return say; const mv = R.fix ? 'type' : R.move || 'type'; if (mv !== 'type') return say;   /* pick / who / check say how with their own line */
++  R.howSaid = R.howSaid || {}; if (!again && R.howSaid[mv]) return say; R.howSaid[mv] = 1; return dot(say) + ' ' + PREHOW[mv];
++}
++function preChoiceSay(it, said) { R.howSaid = R.howSaid || {}; const first = !R.howSaid[R.move]; R.howSaid[R.move] = 1; if (first) preHand($('#panel'), 2600); return said + ' ' + PREHOW[R.move]; }
++function preNudge(it, say) {   /* he waits: the fact and how to answer again, every 12 s, until he types or taps */
++  const s0 = seq, run = R, tick = () => { if (R !== run || seq !== s0 || !armed || cur !== it || PZ) return; if (!inp && !R.fix) S.speak(dot(say) + ' ' + PREHOW[R.move || 'type']); setTimeout(tick, 12000); };
++  setTimeout(tick, 12000);
++}
++function preTell(t) {   /* a banner that asks him to DO something, said without cutting the fact (queued) */
++  t = String(t || '').replace(/Press Space/g, TOUCH ? 'Tap the sky' : 'Press Space'); if (S.mute || !window.speechSynthesis) return;
++  try { const vs = speechSynthesis.getVoices(); if (!vs.length) return; const u = new SpeechSynthesisUtterance(t), v = vs.find(v => /en-US/.test(v.lang) && /Google|Natural|Male/.test(v.name)) || vs.find(v => /^en/.test(v.lang)); u.rate = 0.92; if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) {}
++}
++let handOn = null, handRaf = 0, handT = 0;
++function preHand(el, ms) {   /* a hand over a button (or the keypad); null takes it away; ms: away by itself after that */
++  handOn = el; clearTimeout(handT); let h = $('#skhand');
++  if (!el) { if (h) h.remove(); if (handRaf) cancelAnimationFrame(handRaf); handRaf = 0; return; }
++  if (!h) { h = document.createElement('div'); h.id = 'skhand'; h.className = 'sk-hand tap'; h.setAttribute('aria-hidden', 'true'); document.body.appendChild(h); }
++  const tick = () => { const hh = $('#skhand'); if (!hh || !handOn) { handRaf = 0; return; }
++    if (handOn.isConnected) { const r = handOn.getBoundingClientRect(); hh.style.left = Math.round(r.left + r.width / 2) + 'px'; hh.style.top = Math.round(r.top + r.height * 0.55) + 'px'; hh.hidden = false; } else hh.hidden = true;
++    handRaf = requestAnimationFrame(tick); };
++  if (!handRaf) handRaf = requestAnimationFrame(tick);
++  if (ms) handT = setTimeout(() => { if (handOn === el) preHand(null); }, ms);
++}
++function preStart(lines) {   /* the opening: his tap first, then one line said to its end */
++  const run = R, first = !(P.pre && P.pre.seen), L = B.level(R.lv);
++  const go1 = () => { if (R !== run) return; preHand(null); const line = (CHSTORY[L.ch] ? CHSTORY[L.ch][0] + ' ' : '') + 'Build each bridge the right length.';
++    $('#card').innerHTML = '<div class="sk-intro">' + bubble([line]) + '</div>'; requestAnimationFrame(crysPlace); W.talk(); W.shot('wide'); MUSIC.play('game-music-play');
++    S.speakThen(line, () => { if (R !== run) return; first ? preTeach(R.lv, () => next()) : next(); }, { min: 1200 }); };
++  const act = navigator.userActivation;
++  if (S.preTapped || (act && act.hasBeenActive)) return go1();
++  $('#card').innerHTML = '<div class="sk-intro sk-pretap">' + go('🔊 Start', 'prego') + '</div>';
++  const b = $('#prego'); preHand(b); try { b.focus(); } catch (e) {} b.onclick = () => { S.preTapped = 1; go1(); };
++}
++function preItem(lv, not) {   /* a new fact of this level, not one this road still asks */
++  const L = B.level(lv), n = L.count, inRun = new Set(R.q.filter(x => x.lv === lv).map(x => x.i).concat(R.again.map(a => a.it.lv === lv ? a.it.i : -1)));
++  let c = []; for (let j = 0; j < n; j++) if (!inRun.has(j) && j !== not && !(R.preUsed || []).includes(j)) c.push(j);
++  if (!c.length) for (let j = 0; j < n; j++) if (j !== not) c.push(j);
++  const j = c.length ? c[Math.floor(Math.random() * c.length)] : 0; (R.preUsed = R.preUsed || []).push(j); return B.item(lv, j);
++}
++function preTeach(lv, then, again) {   /* Watch me, then Together, then his own */
++  const w = preItem(lv);
++  preBridge(w, 'watch', () => { P.pre = P.pre || {}; P.pre.seen = 1; P.pre.watch = (P.pre.watch || 0) + 1; save();
++    preBridge(preItem(lv, w.i), 'together', then); }, again);
++}
++function preBridge(it, mode, done, again) {   /* one shown or shared bridge: a real gap on the road, never counted */
++  if (!R || !it) { if (done) done(); return; }
++  $('#why').hidden = true; it.pre = mode; it.preDone = done; cur = it; seq++; inp = ''; R.move = 'type';
++  W.crystalNext(false); W.newGap(it, 'island'); W.storm(false); W.shot('gap');
++  const sh = H.show(it), run = R, s0 = seq;
++  $('#card').innerHTML = '<div class="sk-q"><span class="sk-premode">' + (mode === 'watch' ? '👀 Watch me' : '🤝 Together') + '</span><div class="sk-qt"><h2>' + sh.html.replace('{in}', '<span class="sk-slot" id="slot">?</span>') + '</h2></div>' +
++    '<button class="sk-hear" id="hear" aria-label="Hear it again">🔊</button></div>'; requestAnimationFrame(crysPlace);
++  panel(); armed = true; askedAt = performance.now(); W.wait(true);
++  const lead = mode === 'watch' ? (again ? 'Let me show you. ' : 'Watch me. ') : 'Now you, with my help. ';
++  $('#hear').onclick = () => S.speak(dot(sh.say) + (mode === 'watch' ? '' : ' ' + PREHOW.type));
++  if (mode === 'watch') {
++    S.speakThen(lead + dot(sh.say), () => { if (R !== run || seq !== s0) return;   /* the hand presses each digit, then Build */
++      const ds = String(B.judge(it.lv, it.i, '').right).split(''); let k = 0;
++      const step = () => { if (R !== run || seq !== s0) return;
++        if (k < ds.length) { const b = document.querySelector('#panel .sk-key[data-k="' + ds[k] + '"]'); preHand(b); setTimeout(() => { if (R !== run || seq !== s0) return; key(ds[k], true); k++; setTimeout(step, 450); }, 650); return; }
++        const sb = $('#send'); preHand(sb); setTimeout(() => { if (R !== run || seq !== s0) return; preHand(null); send(true); }, 750); };
++      step(); }, { min: 900 });
++  } else {
++    S.speakThen(lead + dot(sh.say) + ' ' + PREHOW.type, () => {}, {}); preHand($('#slot'), 3500);   /* on the empty answer, never on a digit (a digit would read as a hint) */
++    preNudge(it, sh.say);
++  }
++}
++function preRight(it, fixed) {   /* the beam landed: say what happened, walk over, go on; nothing counted */
++  const run = R, a = B.judge(it.lv, it.i, '').right, fact = H.fact ? preMath(H.fact(it, a)) : a;
++  W.cheer(); SFX.sparkle && SFX.sparkle();
++  const line = it.pre === 'watch' ? fact + '. The beam fits!' : fixed ? 'Yes! ' + a + '. Now you do it.' : 'Yes! ' + fact + '. Now you do it.';
++  S.whenQuiet(() => { if (R !== run) return; S.speakThen(line, () => { if (R !== run) return; W.cross(() => { if (R === run && it.preDone) it.preDone(); }, true); }, { min: 1000 }); }, 0, 8000);   /* never over the line he is hearing */
++}
++function preMiss(it) {   /* Together, a wrong beam: it falls; the right number shows and he builds it (the hand on its digits); nothing counted */
++  const a = String(B.judge(it.lv, it.i, '').right), short = Number(it.sent) < Number(a);
++  R.fix = it; it.right = a; inp = ''; const sl = $('#slot'); if (sl) { sl.textContent = '?'; sl.classList.add('sk-fixing'); }
++  panel(); armed = true; banner((short ? 'Too short! ' : 'Too long! ') + 'Type ' + a + '.', true);
++  S.speak((short ? 'Too short! ' : 'Too long! ') + preMath(H.fact ? H.fact(it, a) : a) + '. Type ' + a + '.');
++  preHand(document.querySelector('#panel .sk-key[data-k="' + a[0] + '"]'), 4000);
++}
++
+ /* ---------- keys ---------- */
+ addEventListener('keydown', e => {
+   if (!armed) return;
++  if (cur && cur.pre === 'watch') { if (/^[0-9]$|^Enter$|^Backspace$/.test(e.key)) e.preventDefault(); return; }
+   if (/^[0-9]$/.test(e.key)) { key(e.key); e.preventDefault(); }
+   else if (e.key === 'Backspace') { key('⌫'); e.preventDefault(); }
+   else if (e.key === 'Enter') { const s = $('#send'); if (s && !s.disabled) send(); }
+@@ -629,12 +737,13 @@ addEventListener('keydown', e => {
+   W.sounds({ tick: f => SFX.tick(f), thunk: SFX.thunk, fall: SFX.fall, thunder: SFX.thunder, chime: SFX.chime, step: SFX.step, creak: SFX.creak, boing: SFX.boing }); W.onTrick(trickPop); W.onDash(dashEvent);
+   W.band = BAND();
+   stormTimer = setInterval(stormTick, 400);
+-  window.__sky = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, op: cur.op, a: cur.a, b: cur.b }, armed, P, stage: S.state(), world: W.stats() }), send, start, map, title, key, pause, fireBoost, answer: v => { if (!armed) return false;
++  window.__sky = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, op: cur.op, a: cur.a, b: cur.b, pre: cur.pre || '' }, armed, P, stage: S.state(), world: W.stats(), pre: PRE }), send, start, map, title, key, pause, fireBoost, answer: v => { if (!armed || (cur && cur.pre === 'watch')) return false;
+     const bs = [...document.querySelectorAll('#panel [data-v]')];
+     if (bs.length) { const b = bs.find(x => x.dataset.v === String(v)) || bs.find(x => !B.judge(cur.lv, cur.i, x.dataset.v).ok); b.click(); return true; }
+     inp = ''; String(v).split('').forEach(key); send(); return true; } };
+   const q = new URLSearchParams(location.search), rung = B.levels.filter(l => l.skill === q.get('skill') || (l.also || []).indexOf(q.get('skill')) >= 0);   /* the handoff from a 2.0 lesson (games/half.js) */
+   FROM = q.get('from') === 'lesson' && window.parent !== window;
++  PRE = q.get('pre') === '1' || (q.get('pre') !== '0' && /\.L0[12]\./.test(q.get('skill') || ''));   /* K1-SKY: K and Grade 1 rungs (MATH.*.L01/L02), or ?pre=1 */
+   /* ?lv= one level or a list (C1,A2,A4): two map rows can share a skill code (MATH.OPS.L03.03), so a lesson may name its levels (PROMPT-V4 section 4) */
+   const named = (q.get('lv') || '').split(',').map(x => B.level(x.trim())).filter(Boolean), pick = named.length ? named : rung;
+   const want = pick.find(l => !passed(l.id)) || pick[0];   /* the first of his levels he has not built yet */
+diff --git a/v2/app/games/sky-bridges/sky.css b/v2/app/games/sky-bridges/sky.css
+index a2969eb..6eafe20 100644
+--- a/v2/app/games/sky-bridges/sky.css
++++ b/v2/app/games/sky-bridges/sky.css
+@@ -133,3 +133,11 @@ body.st{background:#cfe8fb;overflow:hidden;height:100vh}
+   .sk-pz,.sk-boost{font-size:15px;padding:4px 9px}
+   .sk-mis{font-size:13px;max-width:none;text-align:left}
+ }
++/* K1-SKY: the pre-reader road (game.js "K1-SKY"): the hand that shows, the Watch me / Together tag, the big Start */
++.sk-hand{position:fixed;z-index:60;width:56px;height:56px;margin:-6px 0 0 -14px;pointer-events:none;transition:left .45s ease,top .45s ease;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 2.5c.8 0 1.5.7 1.5 1.5v6.2l.6-.1c.8 0 1.5.6 1.6 1.3l.5-.1c.8 0 1.4.5 1.6 1.2l.4-.1c.9 0 1.6.7 1.6 1.6v3.5c0 2.8-2.3 5-5 5h-1.7c-1.7 0-3.2-.9-4.1-2.3L3.4 15c-.4-.7-.2-1.6.5-2 .6-.4 1.4-.3 1.9.2L7.5 15V4c0-.8.7-1.5 1.5-1.5z' fill='%23fde3c2' stroke='%235a3d0a' stroke-width='1.3'/%3E%3C/svg%3E");filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
++.sk-hand.tap{animation:sktap .9s ease-in-out infinite}
++@keyframes sktap{0%,100%{transform:translateY(0)}50%{transform:translateY(8px) scale(.94)}}
++.sk-premode{flex:none;align-self:center;background:#1f6f43;color:#fff;font-weight:900;font-size:20px;border-radius:999px;padding:8px 14px;margin-right:8px}
++.sk-pretap{display:flex;justify-content:center}.sk-pretap .st-go{font-size:34px;min-height:80px;padding:0 34px}
++@media (max-width:600px){.sk-premode{font-size:15px;padding:6px 10px}}
++@media (prefers-reduced-motion:reduce){.sk-hand.tap{animation:none}}
+diff --git a/v2/tests/play-k1.js b/v2/tests/play-k1.js
+index 406aa8b..c163a72 100644
+--- a/v2/tests/play-k1.js
++++ b/v2/tests/play-k1.js
+@@ -195,7 +195,7 @@ async function playSky(fr, pg) {
+   for (let k = 0; k < 400; k++) {
+     const s = await fr.evaluate(() => { const s = window.__sky.state(); return { R: !!s.R, armed: s.armed }; });
+     if (!s.R) break;
+-    if (!s.armed) { await fr.waitForTimeout(250); continue; }
++    if (!s.armed) { const go = await fr.$('#prego'); if (go) await go.click().catch(() => {}); await fr.waitForTimeout(250); continue; }   /* K1-SKY: a G1 road waits for his tap on Start */
+     await fr.evaluate(() => { const s = window.__sky.state(), B = window.__sky.B; for (let v = 0; v <= 400; v++) if (B.judge(s.cur.lv, s.cur.i, String(v)).ok) return window.__sky.answer(v); return false; });
+     await fr.waitForFunction(q => { const s = window.__sky.state(); return !s.R || !s.armed || s.seq !== q; }, await fr.evaluate(() => window.__sky.state().seq), { timeout: 30000 }).catch(() => {});
+   }
+diff --git a/v2/tests/sky-bridges-pre.js b/v2/tests/sky-bridges-pre.js
+new file mode 100644
+index 0000000..4fd9048
+--- /dev/null
++++ b/v2/tests/sky-bridges-pre.js
+@@ -0,0 +1,132 @@
++/* 2.0 TEST: Sky Bridges' pre-reader road (K1-SKY, docs/v2-all/K1-GAME-OVERHAUL.md lane 4; game.js section "K1-SKY").
++   A first-grade boy who may read at K level opens Sky Bridges from his g1-math lesson (?skill=MATH.OPS.L02.01&lv=A5,A6&from=lesson).
++   A stand-in voice records every line (start, end, cut). Played with real keys at 1366x768 and real taps at 390x844:
++   1. nothing said before his first tap; a big Start with a hand; then ONE line, said to its end;
++   2. Watch me: the hand presses the digits and Build by itself, the beam lands, "<fact>. The beam fits!"; his keys do nothing; nothing counted;
++   3. Together: a wrong number costs nothing; "Too short/long ... Type N."; he builds N; "Yes! N. Now you do it."; nothing counted;
++   4. his own bridges: how to answer is said with the first fact; each right beam counts;
++   5. idle 13 s: no answer; the fact and how to answer said again;
++   6. two misses in a row: Watch me again, then Together, then on (the 2 misses counted, the shown bridges not);
++   7. muted: Watch me runs to its end; ?pre=0 (and a Grade 2 rung) is the older road, unchanged.
++   Run alone: node v2/tests/sky-bridges-pre.js (SKYPRE_ONLY=1366,390,mute picks parts). Returns { fails, oks }. */
++const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
++const R = path.join(__dirname, '..', '..');
++const VOICE = () => {   /* a stand-in voice: logs each line it is given, with when it started and ended, and whether it was cut */
++  window.__said = [];
++  const sy = { speaking: false, pending: false, q: [], cur: null, getVoices() { return [{ lang: 'en-US', name: 'Stand-in Male' }]; },
++    speak(u) { this.q.push(u); this.pending = true; this._next(); },
++    _next() { if (this.cur || !this.q.length) { this.pending = this.q.length > 0; return; } const u = this.cur = this.q.shift(); this.pending = this.q.length > 0; this.speaking = true;
++      const rec = { t: String(u.text), s: Math.round(performance.now()), e: null, cut: false }; u._rec = rec; window.__said.push(rec);
++      u._tm = setTimeout(() => { rec.e = Math.round(performance.now()); this.cur = null; this.speaking = false; if (u.onend) u.onend({}); this._next(); }, 300 + rec.t.split(/\s+/).length * 220); },
++    cancel() { this.q = []; this.pending = false; const u = this.cur; if (!u) return; clearTimeout(u._tm); u._rec.cut = true; u._rec.e = Math.round(performance.now()); this.cur = null; this.speaking = false; if (u.onerror) u.onerror({}); } };
++  Object.defineProperty(window, 'speechSynthesis', { value: sy, configurable: true });
++  window.SpeechSynthesisUtterance = function (t) { this.text = t; };
++  /* a lesson's game frame he has not touched yet (headless Chromium reports one as touched) */
++  try { Object.defineProperty(navigator, 'userActivation', { value: { hasBeenActive: false, isActive: false }, configurable: true }); } catch (e) {}
++};
++module.exports = async function (browser) {
++  const out = { fails: [], oks: [] }; const F = (m) => out.fails.push(m), OK = (m) => out.oks.push(m);
++  if (!browser) return out;
++  const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2skypre-'));
++  try { cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' }); }
++  catch (e) { F('Sky pre: build failed: ' + String(e.stderr || e).slice(0, 200)); return out; }
++  const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg' };
++  const Q = 'skill=MATH.OPS.L02.01&lv=A5,A6&from=lesson';
++  async function open(w, h, q, touch) {
++    const ctx = await browser.newContext(Object.assign({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }, touch ? { hasTouch: true, isMobile: true } : {})), pg = await ctx.newPage(), errs = [];
++    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
++    await pg.addInitScript(VOICE);
++    await pg.route('**/*', r => { const u = new URL(r.request().url());
++      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.fulfill({ status: 404, body: '' }); }
++      return r.abort(); });
++    await pg.goto('http://v2.test/games/sky-bridges/index.html?' + q);
++    await pg.waitForFunction(() => window.__sky && window.__sky.state().R, null, { timeout: 60000 });
++    return { ctx, pg, errs };
++  }
++  const st = (pg) => pg.evaluate(() => { const s = window.__sky.state(), R = s.R || {}; return { pre: s.pre, cur: s.cur, armed: s.armed, fix: !!R.fix, move: R.move, answers: (R.answers || []).length, reteach: R.reteach || 0, seq: s.seq, slot: (document.querySelector('#slot') || {}).textContent || '', right: s.cur ? window.SKYBANK.judge(s.cur.lv, s.cur.i, '').right : '', seen: !!(s.P.pre && s.P.pre.seen) }; });
++  const until = async (pg, fn, ms, what) => { const t0 = Date.now(); for (;;) { const s = await st(pg); if (fn(s)) return s; if (Date.now() - t0 > ms) throw new Error('waited ' + ms + ' ms for ' + what + ': ' + JSON.stringify(s).slice(0, 300)); await pg.waitForTimeout(150); } };
++  const said = (pg) => pg.evaluate(() => window.__said.slice());
++  async function enter(pg, v, touch) {   /* real input: the digits, then Build */
++    for (const d of String(v)) { if (touch) { const b = await pg.$('#panel .sk-key[data-k="' + d + '"]'); const bb = await b.boundingBox(); await pg.touchscreen.tap(bb.x + bb.width / 2, bb.y + bb.height / 2); } else await pg.keyboard.press(d); await pg.waitForTimeout(120); }
++    if (touch) { const b = await pg.$('#send'); const bb = await b.boundingBox(); await pg.touchscreen.tap(bb.x + bb.width / 2, bb.y + bb.height / 2); } else await pg.keyboard.press('Enter');
++  }
++  const wrongOf = (r) => String(Number(r) + (Number(r) > 3 ? -2 : 2));
++  async function run(w, h, touch) {
++    const tag = w + 'x' + h + (touch ? ' touch' : ' keys');
++    const { ctx, pg, errs } = await open(w, h, Q, touch);
++    try {
++      await pg.waitForSelector('#prego', { timeout: 15000 }); await pg.waitForTimeout(1500);
++      const before = await said(pg), hand0 = await pg.evaluate(() => !!document.querySelector('#skhand'));
++      if (before.length) F('Sky pre ' + tag + ': said before his first tap: ' + before.map(x => x.t).join(' | ').slice(0, 160));
++      else if (!hand0) F('Sky pre ' + tag + ': no hand on Start'); else OK('Sky pre ' + tag + ': nothing said before his tap; a big Start with a hand on it');
++      if (touch) { const bb = await (await pg.$('#prego')).boundingBox(); await pg.touchscreen.tap(bb.x + bb.width / 2, bb.y + bb.height / 2); } else await pg.keyboard.press('Enter');
++      const w0 = await until(pg, s => s.cur && s.cur.pre === 'watch' && s.armed, 30000, 'Watch me');
++      const intro = (await said(pg))[0];
++      if (!intro || intro.cut || intro.t.split(/\s+/).length > 22) F('Sky pre ' + tag + ': the opening line was cut, missing or long: ' + JSON.stringify(intro));
++      else OK('Sky pre ' + tag + ': after his tap one line (' + intro.t.split(/\s+/).length + ' words), said to its end: "' + intro.t + '"');
++      if (!touch) { await pg.keyboard.press(String((Number(w0.right) + 1) % 10)); await pg.keyboard.press('Enter'); }   /* his keys do nothing while it shows */
++      else { const b = await pg.$('#panel .sk-key[data-k="0"]'); if (b) { const bb = await b.boundingBox(); await pg.touchscreen.tap(bb.x + bb.width / 2, bb.y + bb.height / 2); } }
++      await pg.waitForTimeout(300); const sl = (await st(pg)).slot;
++      const t1 = await until(pg, s => s.cur && s.cur.pre === 'together' && s.armed, 60000, 'Together after Watch me');
++      const s2 = await said(pg), fits = s2.find(x => /The beam fits!$/.test(x.t));
++      if (sl !== '?' && sl !== String(w0.right).slice(0, sl.length)) F('Sky pre ' + tag + ': his key changed the Watch me number (' + sl + ')');
++      else if (!fits || fits.cut || fits.t.indexOf(String(w0.right)) < 0) F('Sky pre ' + tag + ': Watch me never said its fact: ' + s2.map(x => x.t).join(' | ').slice(-220));
++      else if (t1.answers) F('Sky pre ' + tag + ': Watch me was counted');
++      else OK('Sky pre ' + tag + ': Watch me built ' + w0.right + ' by itself (his key did nothing), "' + fits.t + '", nothing counted');
++      /* Together: wrong first */
++      const wr = wrongOf(t1.right); await enter(pg, wr, touch);
++      const f1 = await until(pg, s => s.fix && s.armed, 60000, 'Together: the right number to build after a miss');
++      const s3 = await said(pg), tl = s3.find(x => /^Too (short|long)! .* is \d+\. Type \d+\.$/.test(x.t));
++      if (f1.answers) F('Sky pre ' + tag + ': a wrong Together beam was counted'); else if (!tl) F('Sky pre ' + tag + ': a wrong Together beam is not explained aloud'); else OK('Sky pre ' + tag + ': a wrong Together beam (' + wr + ') costs nothing: "' + tl.t + '"');
++      await enter(pg, t1.right, touch);
++      const o1 = await until(pg, s => s.cur && !s.cur.pre && s.armed, 60000, 'his own bridge');
++      const s4 = await said(pg), yes = s4.find(x => /^Yes! .*Now you do it\.$/.test(x.t));
++      if (!yes || o1.answers) F('Sky pre ' + tag + ': Together right is not praised, or counted'); else OK('Sky pre ' + tag + ': Together built right: "' + yes.t + '", then his own');
++      await pg.waitForTimeout(600); const ask = (await said(pg)).slice(-2).map(x => x.t).join(' | ');
++      if (!/Then (press Enter|tap Build)/.test(ask)) F('Sky pre ' + tag + ': his first own fact does not say how to answer (' + ask + ')'); else OK('Sky pre ' + tag + ': his first own fact says how to answer: "' + ask + '"');
++      if (!touch) { const n0 = (await said(pg)).length; await pg.waitForTimeout(13500); const s5 = await st(pg), l5 = (await said(pg)).slice(n0);
++        if (s5.answers !== o1.answers || s5.seq !== o1.seq) F('Sky pre ' + tag + ': idle moved the road or counted');
++        else if (!l5.some(x => /Type the number/.test(x.t))) F('Sky pre ' + tag + ': idle 13 s: the fact and how to answer are not said again'); else OK('Sky pre ' + tag + ': idle 13 s: nothing counted; said again: "' + l5.find(x => /Type the number/.test(x.t)).t + '"'); }
++      let own = 0; for (let g = 0; g < 2; g++) { const s = await until(pg, x => x.cur && !x.cur.pre && x.armed && !x.fix, 60000, 'own bridge ' + g); if (s.move !== 'type') break; await enter(pg, s.right, touch); await until(pg, x => x.answers > s.answers, 30000, 'own ' + g + ' counted'); own++; }
++      OK('Sky pre ' + tag + ': ' + own + ' own bridges built by ' + (touch ? 'taps' : 'keys') + ', each counted');
++      /* two misses in a row */
++      const a0 = (await st(pg)).answers;
++      for (let g = 0; g < 2; g++) { const s = await until(pg, x => x.cur && !x.cur.pre && x.armed && !x.fix && x.move === 'type', 60000, 'a bridge to miss'); await enter(pg, wrongOf(s.right), touch);
++        await until(pg, x => x.fix && x.armed, 60000, 'fix after miss ' + (g + 1)); await enter(pg, s.right, touch); }
++      const w2 = await until(pg, x => x.cur && x.cur.pre === 'watch', 60000, 'Watch me after two misses').catch(() => null);
++      const t2 = w2 && await until(pg, x => x.cur && x.cur.pre === 'together', 60000, 'Together after the reteach').catch(() => null);
++      if (!w2 || !t2) F('Sky pre ' + tag + ': two misses in a row did not bring Watch me then Together');
++      else if (t2.answers !== a0 + 2) F('Sky pre ' + tag + ': after two misses ' + (t2.answers - a0) + ' answers counted (want 2)');
++      else OK('Sky pre ' + tag + ': two misses in a row: "Let me show you", Watch me, then Together; the 2 misses counted, the shown bridges not');
++      const all = await said(pg), cuts = all.filter(x => x.cut && /^(Watch me|Let me show you|Now you, with my help|Yes!|Too (short|long))|The beam fits!$/.test(x.t));
++      if (cuts.length) F('Sky pre ' + tag + ': a teaching line was cut: ' + cuts.map(x => x.t).join(' | ').slice(0, 200)); else OK('Sky pre ' + tag + ': ' + all.length + ' lines said, no Watch me / Together line cut');
++      if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) F('Sky pre ' + tag + ': wider than the screen');
++      await pg.screenshot({ path: path.join(os.tmpdir(), 'skypre-' + w + '.png') }).catch(() => {});
++    } catch (e) { F('Sky pre ' + tag + ': ' + String(e.message || e).slice(0, 300)); }
++    if (errs.length) F('Sky pre ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | ')); else OK('Sky pre ' + tag + ': no page errors');
++    await ctx.close();
++  }
++  async function muted() {
++    const { ctx, pg, errs } = await open(1366, 768, Q, false);
++    try { await pg.evaluate(() => { window.STAGE.mute = true; }); await pg.waitForSelector('#prego', { timeout: 15000 }); await pg.click('#prego');
++      await until(pg, x => x.cur && x.cur.pre === 'watch', 30000, 'muted Watch me'); const hand = await pg.waitForFunction(() => { const h = document.querySelector('#skhand'); return !!(h && !h.hidden); }, null, { timeout: 8000 }).then(() => true, () => false);
++      const t = await until(pg, x => x.cur && x.cur.pre === 'together', 60000, 'muted Together');
++      if (!hand) F('Sky pre muted: no hand in Watch me'); else if (t.answers) F('Sky pre muted: Watch me counted'); else OK('Sky pre muted: Watch me shows the hand pressing the keys and builds on the reading clock, then Together');
++    } catch (e) { F('Sky pre muted: ' + String(e.message || e).slice(0, 200)); }
++    if (errs.length) F('Sky pre muted: page errors ' + errs[0]); await ctx.close();
++    for (const q of [Q + '&pre=0', 'skill=MATH.OPS.L03.03&lv=A1&from=lesson']) { const o = await open(1366, 768, q, false);
++      try { const x = await until(o.pg, x => x.cur && x.armed, 60000, 'the first fact'); const tap = await o.pg.evaluate(() => !!document.querySelector('#prego'));
++        if (x.pre || x.cur.pre || tap) F('Sky ' + q + ': the pre-reader layer is on'); else OK('Sky ' + q + ': the older road (no Start tap, no Watch me), as before');
++      } catch (e) { F('Sky ' + q + ': ' + String(e.message || e).slice(0, 200)); }
++      await o.ctx.close(); }
++  }
++  const only = (process.env.SKYPRE_ONLY || '1366,390,mute').split(',');
++  if (only.includes('1366')) await run(1366, 768, false);
++  if (only.includes('390')) await run(390, 844, true);
++  if (only.includes('mute')) await muted();
++  return out;
++};
++if (require.main === module) (async () => {
++  const { chromium } = require('playwright'); const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
++  const r = await module.exports(b); await b.close(); r.oks.forEach(x => console.log('ok   ' + x)); r.fails.forEach(x => console.log('FAIL ' + x)); process.exit(r.fails.length ? 1 : 0);
++})();

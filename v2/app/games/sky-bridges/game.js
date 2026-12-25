@@ -633,7 +633,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && R &
    - the road waits for his first tap (a browser says nothing before one), then ONE short line, said to its end before the first fact;
    - WATCH ME (his first road on this device, and after two misses in a row): Reb Ezra says the fact, a hand presses the digits and Build,
      the beam lands, "2 plus 8 is 10. The beam fits!". His keys and taps do nothing while it shows. Not scored, not paid, not sent;
-   - TOGETHER: a new fact, the hand on the keypad, how to answer said aloud; the number is his. A wrong beam costs nothing: it falls, the
+   - TOGETHER: a new fact, the hand on the empty answer, how to answer said aloud; the number is his. A wrong beam costs nothing: it falls, the
      right number shows and he builds it (the hand on its digits). Not scored, not paid, not sent;
    - then his own bridges, scored and sent exactly as for every boy;
    - how to answer is said with every new kind of turn (type and Build; tap the beam; tap the friend; It fits or Fix it) and again with
@@ -705,7 +705,7 @@ function preBridge(it, mode, done, again) {   /* one shown or shared bridge: a r
         const sb = $('#send'); preHand(sb); setTimeout(() => { if (R !== run || seq !== s0) return; preHand(null); send(true); }, 750); };
       step(); }, { min: 900 });
   } else {
-    S.speakThen(lead + dot(sh.say) + ' ' + PREHOW.type, () => {}, {}); preHand($('#panel .sk-pad'), 3500);
+    S.speakThen(lead + dot(sh.say) + ' ' + PREHOW.type, () => {}, {}); preHand($('#slot'), 3500);   /* on the empty answer, never on a digit (a digit would read as a hint) */
     preNudge(it, sh.say);
   }
 }
