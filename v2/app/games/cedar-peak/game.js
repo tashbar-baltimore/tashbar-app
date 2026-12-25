@@ -345,7 +345,7 @@ function lineCross(v) {
    then look at the tens."). Level 2 (2 right in a row): the chart no longer lights the place; he finds it. 3 right: the Ridge flag. */
 const PLACE = ['hundreds', 'tens', 'ones'];
 const pv = (n, p) => n + ' ' + ['hundred', 'ten', 'one'][p] + (n === 1 ? '' : 's');   /* 1 hundred, 7 hundreds */
-function ridgeFor(it) { const x = it.x || {}; return GK5Q !== '0' && !R.race && R.lv === 'P3' && it.kind === 'cmp' && x.n1 >= 100 && x.n1 < 1000 && x.n2 >= 100 && x.n2 < 1000 && x.n1 !== x.n2 && (R.ridges || 0) < 2 && R.k >= (GK5Q === 'ridge' ? 2 : 5) && !(R.ridgeAt && R.k - R.ridgeAt < 5); }
+function ridgeFor(it) { const x = it.x || {}; return GK5Q !== '0' && !R.race && R.lv === 'P3' && it.kind === 'cmp' && x.n1 >= 100 && x.n1 < 1000 && x.n2 >= 100 && x.n2 < 1000 && x.n1 !== x.n2 && (R.ridges || 0) < 4 && R.k >= (GK5Q === 'ridge' ? 2 : 3) && !(R.ridgeAt && R.k - R.ridgeAt < 3); }   /* REV-G-SKI-6 SHOULD-2: up to 4 ridges a run, from order 3, 3 apart */
 function ridgeRow(it) { const n = it.rr.n; return [String(n[0]), 'Same', String(n[1])]; }
 function ridgeCard(it) { const r = it.rr, p = r.row, lv2 = gk5().ridge.lv >= 2;
   card('<div class="sl-q cp-ridge"><img class="sl-face" src="/pics/ski-coach.webp" alt=""><div class="sl-qt"><small>Twin Ridges: ' + esc(r.n[0] + ' or ' + r.n[1]) + '</small><h2>' + (p > 2 ? 'Ridge won!' : lv2 ? 'Which has more? Or Same?' : 'Which has more ' + PLACE[p] + '? Or Same?') + '</h2>' +
@@ -358,7 +358,8 @@ function ridgeStep(lane, words) {   /* one row: the gate he skis through is his 
   const rsym = String(v.right);
   it.right = rsym; it.chosen = sym; it.mistake = v.mistake;
   if (lane === want) { it.ok = !!v.ok; W.commit(lane, it.ok, lane, false); SFX.carve(); if (it.ok) { r.row = 3; ridgeCard(it); trickPop(big + ' wins!'); } }
-  else { it.ok = false; const say = want === 1 ? 'Both have ' + pv(a, p) + '. Ski Same, then look at the ' + PLACE[p + 1] + '.'
+  else { it.ok = false; it.chosen = w; it.right = words[want];   /* REV-G-SKI-6 MUST-1: the card shows the gate he skied on THIS row and this row's right gate ('795' vs 'Same'), never the final sign twice */
+    const say = want === 1 ? 'Both have ' + pv(a, p) + '. Ski Same, then look at the ' + PLACE[p + 1] + '.'
       : w === 'Same' ? pv(a, p) + ' and ' + pv(b, p) + ' are not the same. ' + big + ' has more: ' + r.n[0] + ' ' + rsym + ' ' + r.n[1] + '.'
       : pv(Math.max(a, b), p) + ' is more than ' + pv(Math.min(a, b), p) + '. ' + r.n[0] + ' ' + rsym + ' ' + r.n[1] + '.';
     it.mistake = it.mistake || 'same'; it.px = { say, html: HP.chart([{ n: r.n[0], lab: 'left' }, { n: r.n[1], lab: 'right' }], p) };

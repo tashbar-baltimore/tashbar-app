@@ -547,7 +547,7 @@ export async function createWorld(canvas, opt) {
   function pkStep(dt) {
     for (let k = PK.list.length - 1; k >= 0; k--) { const o = PK.list[k], z = -(o.s - Tr); o.t += dt; o.m.position.set(o.x + bx(z), H(o.x, o.s) - 0.05, z); o.m.visible = z < 2 && !o.done;
       if (o.m.userData.box) o.m.userData.box.position.y = (o.kind === 'h' ? 1.15 : o.kind === 't' ? 0.7 : 0.55) + Math.sin(o.t * 2.2) * 0.06;
-      if (!o.done && Tr >= o.s - 0.5) { o.done = true; const got = Math.abs(st.x - o.x) < (o.kind === 't' ? 1.25 : o.kind === 'h' ? 1.05 : 0.85) * PK.reach && st.air <= 0; if (got) { puff(o.x, H(o.x, o.s) + 0.6, 0, 10, 0.9, 0); st.sq = Math.max(st.sq || 0, 0.6); if (PK.onGrab) PK.onGrab(o); } }
+      if (!o.done && Tr >= o.s - 0.5) { o.done = true; const got = Math.abs(st.x - o.x) < (o.kind === 't' ? 1.25 : o.kind === 'h' ? 1.05 : 0.95) * PK.reach && st.air <= 0; if (got) { puff(o.x, H(o.x, o.s) + 0.6, 0, 10, 0.9, 0); st.sq = Math.max(st.sq || 0, 0.6); if (PK.onGrab) PK.onGrab(o); } }
       if (o.s < Tr - 8) { scene.remove(o.m); PK.list.splice(k, 1); } }
     if (PK.list.length === 0 && !PK.line) PK.on = false;
     const L = PK.line; if (L) { const z = -(L.s - Tr); L.g.position.set(bx(z), H(0, L.s), z); const aim = PK.fine ? st.tx : st.x; L.mk.position.x = lineX(lineAt(aim)); L.mk.visible = !L.done;   /* the marker shows the mark he is steering to */

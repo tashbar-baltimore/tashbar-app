@@ -156,6 +156,9 @@ module.exports = async function (browser) {
               press(st.x < tx - 0.25 ? 'ArrowRight' : st.x > tx + 0.25 ? 'ArrowLeft' : null); }, 40); });
           await pg.waitForFunction(() => { const c = window.__peak.state().cur; return !c || !c.pk || c.pk.judged; }, null, { timeout: 120000, polling: 200 });
           const e = await pg.evaluate(() => { const s = window.__peak.state(); return { ok: s.cur && s.cur.ok, got: s.cur && s.cur.pk && s.cur.pk.got, dig: s.cur && s.cur.pk && s.cur.pk.dig, right: s.R.right, dropped: !!window.__dropped, P: s.P.gk5 }; });
+          /* REV-G-SKI-6 SHOULD-1: the test's own steering can miss a grab at a low frame rate; a short load on the first field gets one more field (the game's second Pick-up), a wrong judge on a full load never does */
+          const short = e.got && e.dig && ['h', 't', 'o'].some(y => e.got[y] < e.dig[y]) && !['h', 't', 'o'].some(y => e.got[y] > e.dig[y]);
+          if (!e.ok && short && !pg.__retried) { pg.__retried = true; r0 = null; await pg.evaluate(() => { window.__dropped = false; }); out.oks.push(tag + ': (note) the test drive missed a grab (' + JSON.stringify(e.got) + ' for ' + JSON.stringify(e.dig) + '), judged a miss as it should be; trying the next field'); continue; }
           if (!e.dropped) out.fails.push(tag + ': Drop one never ran'); if (!e.ok) out.fails.push(tag + ': an exact load (after Drop one) was not judged right: ' + JSON.stringify(e.got) + ' for ' + JSON.stringify(e.dig));
           else if (e.right !== r0 + 1) out.fails.push(tag + ': the right load did not count (' + r0 + ' then ' + e.right + ')');
           else out.oks.push(tag + ': by keys he loaded exactly ' + JSON.stringify(e.dig) + ' (one extra, then Drop one), judged right and counted'); done = true; break; }
@@ -195,7 +198,7 @@ module.exports = async function (browser) {
       await pg.goto('http://v2.test/games/cedar-peak/index.html?lv=P3&from=lesson&gk5=ridge'); await pg.waitForFunction(() => window.__peak && window.__peak.state().R, null, { timeout: 60000 });
       const S = () => pg.evaluate(() => { const s = window.__peak.state(); return { armed: s.armed, cur: s.cur, right: s.R && s.R.right, seq: s.seq, up: window.__peak.W.gatesUp(), why: !!(document.querySelector('#why') && !document.querySelector('#why').hidden) }; });
       const go = async k => { if (touch) { const sc = await pg.evaluate(k => window.__peak.W.screenOf(k), k); if (sc) await pg.touchscreen.tap(sc.x, sc.y); await pg.waitForTimeout(200); if (await pg.$('#skigo:not([hidden])')) await pg.tap('#skigo').catch(() => {}); } else await pg.keyboard.press(String(k + 1)); };
-      let planted = touch, missSeen = touch, done = false, n = 0, r0 = null; const t0 = Date.now();
+      let planted = false, missSeen = false, done = false, n = 0, r0 = null; const t0 = Date.now();
       while (!done && Date.now() - t0 < 240000) {
         const s = await S(), c = s.cur;
         if (s.why) { const b = await pg.$('#skion'); if (b) await b.click().catch(() => {}); await pg.waitForTimeout(300); continue; }
@@ -203,8 +206,11 @@ module.exports = async function (browser) {
         if (c.rr) { const p = c.rr.row, a = Math.floor(c.rr.n[0] / [100, 10, 1][p]) % 10, b = Math.floor(c.rr.n[1] / [100, 10, 1][p]) % 10, want = a > b ? 0 : a < b ? 2 : 1;
           if (r0 == null) r0 = s.right;
           if (!planted) { planted = true; const bad = want === 1 ? 0 : 1; await go(bad); await pg.waitForFunction(q => window.__peak.state().seq !== q || (document.querySelector('#why') && !document.querySelector('#why').hidden), s.seq, { timeout: 40000, polling: 200 }).catch(() => {});
-            const e = await pg.evaluate(() => { const s = window.__peak.state(); return { px: s.cur && s.cur.px, right: s.R.right, why: document.querySelector('#why') && document.querySelector('#why').innerText.replace(/\s+/g, ' ').slice(0, 200) }; });
-            if (!e.px || !/hundreds|tens|ones/.test(e.px)) out.fails.push(tag + ': a wrong row did not name the place (' + e.px + ')'); else if (e.right !== r0) out.fails.push(tag + ': a wrong ridge counted as right'); else { missSeen = true; out.oks.push(tag + ': a wrong row (' + ['left', 'Same', 'right'][bad] + ') is a miss that names the place: "' + e.px + '"'); }
+            await pg.waitForFunction(() => document.querySelector('#why') && !document.querySelector('#why').hidden && document.querySelector('#why .sl-mine s'), null, { timeout: 30000, polling: 150 }).catch(() => {});
+            const e = await pg.evaluate(() => { const s = window.__peak.state(), q = x => { const n = document.querySelector(x); return n ? n.textContent.trim() : null; }; return { px: s.cur && s.cur.px, right: s.R.right, mine: q('#why .sl-mine s'), good: q('#why .sl-good b') || q('#why .sl-good strong') || (document.querySelector('#why .sl-good') && document.querySelector('#why .sl-good').lastChild.textContent.trim()) }; });
+            const rowGates = [String(c.rr.n[0]), 'Same', String(c.rr.n[1])];   /* REV-G-SKI-6 MUST-1: his row gate vs this row's right gate, never one sign twice */
+            if (e.mine !== rowGates[bad] || e.good !== rowGates[want] || e.mine === e.good) out.fails.push(tag + ': the miss card shows "' + e.mine + '" vs "' + e.good + '"; this row was "' + rowGates[bad] + '" vs "' + rowGates[want] + '"');
+            if (!e.px || !/hundreds|tens|ones/.test(e.px)) out.fails.push(tag + ': a wrong row did not name the place (' + e.px + ')'); else if (e.right !== r0) out.fails.push(tag + ': a wrong ridge counted as right'); else { missSeen = true; out.oks.push(tag + ': a wrong row is a miss that names the place: "' + e.px + '"; the card shows ' + e.mine + ' (his gate) vs ' + e.good + ' (the right gate)'); }
             r0 = null; continue; }
           await go(want);
           if (want === 1) { await pg.waitForFunction(r => { const c = window.__peak.state().cur; return c && c.rr && c.rr.row > r && window.__peak.W.gatesUp(); }, p, { timeout: 40000, polling: 150 }).catch(() => {}); continue; }
