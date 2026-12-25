@@ -39,7 +39,7 @@ WSU({
 "badge": "The cop has a ___ on his vest.",
 "trace": "___ the line with your pen.",
 "place": "Avi won first ___ in the race.",
-"range": "The cows ran on the open ___.",
+"range": "The cows ran on the wide ___.",
 "space": "The stars shine in ___.",
 "ice": "The pond froze into ___.",
 "cage": "The bird sings in its ___.",

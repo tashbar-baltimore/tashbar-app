@@ -63,7 +63,7 @@ WSU({
 "crumb": "A ___ of cake fell on the rug.",
 "scene": "The last ___ of the play was fun.",
 "scent": "The rose has a sweet ___.",
-"gnat": "A ___ is a tiny bug that flies.",
+"gnat": "A ___ is a bug that flies and bites.",
 "sign": "Stop at the red ___.",
 "knife": "Cut the cheese with a ___.",
 "know": "I ___ the way home.",
@@ -71,7 +71,7 @@ WSU({
 "writing": "Dovid is ___ a note."
 },
 "CLUE": {
-"gnat": "a tiny bug that flies",
+"gnat": "a bug that flies and bites",
 "scent": "a smell",
 "scene": "one part of a play",
 "wrist": "the part of your arm that bends by your hand",
