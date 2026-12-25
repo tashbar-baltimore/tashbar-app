@@ -19,7 +19,7 @@ index 533b15015..de9f40458 100644
  <div id="app"></div>
  <script src="../stage/stage.js"></script><script src="../stage/pv.js"></script><script src="frac3e.js"></script>
 diff --git a/v2/app/g3-math/frac3e.js b/v2/app/g3-math/frac3e.js
-index fcf693d42..8182ddaa7 100644
+index fcf693d42..bafcfe732 100644
 --- a/v2/app/g3-math/frac3e.js
 +++ b/v2/app/g3-math/frac3e.js
 @@ -9,7 +9,7 @@
@@ -37,14 +37,14 @@ index fcf693d42..8182ddaa7 100644
        why: d + ' equal parts in all, ' + a + ' shaded: <b>' + a + '/' + d + '</b>.' }; return it; };
 +  /* FIX-FRAC3E-LOOK (LOOK-RR19 feel 3: "the same screen with new numbers"): the 6 tries are 6 different jobs on the cake.
 +     who: three boys name Zeidy's cake; he finds who counted right (the bottom counts all the parts).
-+     serve: guests come; he cuts the cake for all of them, equal, and shades the slices they ate. */
++     serve: he cuts the cake into equal slices, some boys each eat 1 slice, and he shades the slices they ate. */
 +  I.who = function () { var d = PV.pick([4, 5, 6, 8]), a = R(1, d - 1); if (a * 2 === d) a = a - 1;   /* a = d - a would make two names the same */ var w = []; for (var i = 0; i < d; i++) w.push(1);
 +    var right = a + '/' + d, ops = [{ say: right + ': ' + d + ' parts in all' }, { say: (d - a) + '/' + d + ': ' + (d - a) + ' parts not shaded' }, { say: a + '/' + (d - a) + ': ' + a + ' shaded, ' + (d - a) + ' not' }],   /* each says what he counted, like we2; only one counted all the parts for the bottom */
 +      who = [['Chaim', PIC.chaim], ['Eli', PIC.eli], ['Dovid', PIC.dovid]], o = PV.pick([[0, 1, 2], [1, 2, 0], [2, 0, 1]]);
 +    var opts = o.map(function (j, i) { return { name: who[i][0], say: ops[j].say, pic: who[i][1] }; }), r = o.indexOf(0);
 +    return { kind: 'who', say: 'What part of Zeidy\'s cake is shaded? Who\'s right?', show: strip(w, a), opts: opts, right: r, n: right, short: 'who ' + right,
 +      why: 'The bottom counts <b>all</b> the parts: ' + d + '. The top counts the shaded parts: ' + a + '. <b>' + right + '</b>.', pay: who[r][0] + ' counted right!' }; };
-+  I.serve = function (d) { var a = R(2, d - 1), it = I.cut(d, a); it.say = d + ' guests come. Cut the cake into ' + d + ' equal slices. Shade the ' + a + ' slices they ate.'; it.short = 'serve ' + a + '/' + d;
++  I.serve = function (d) { var a = R(2, d - 1), it = I.cut(d, a); it.say = 'Cut the cake into ' + d + ' equal slices. ' + a + ' boys each eat 1 slice. Shade the slices they ate.'; it.short = 'serve ' + a + '/' + d;
 +    it.why = d + ' equal slices: the bottom is ' + d + '. ' + a + ' eaten: the top is ' + a + '. <b>' + a + '/' + d + '</b> of the cake.'; return it; };
    var KEPT = PV.keep(I, function (it) { var k = it.kind; return k === 'fline' || k === 'fcut' ? it.a + '/' + it.d : k === 'fbar' ? it.n + '/' + it.d : k === 'trays' ? it.n + '/' + it.b : k === 'fcmp' ? it.a1 + '/' + it.b1 + it.n + it.a2 + '/' + it.b2 : null; });   /* the grower shows the fractions he made (review l23g3-s1-fresh3) */
    var LEVELS = [   /* F6: a short try of 6; The Bakery does the rest */
@@ -53,7 +53,7 @@ index fcf693d42..8182ddaa7 100644
 -    { name: 'More parts', n: 2, gen: function (k) { return k ? I.cut(PV.pick([5, 6])) : I.cut(8); } }
 +    { name: 'Fix the cut', n: 2, gen: function (k) { return k ? I.copy() : I.fix(); } },
 +    { name: 'Name it', n: 2, gen: function (k) { return k ? I.who() : I.name(); } },
-+    { name: 'Serve the guests', n: 2, gen: function (k) { return k ? I.serve(8) : I.serve(PV.pick([5, 6])); } }
++    { name: 'Serve the boys', n: 2, gen: function (k) { return k ? I.serve(8) : I.serve(PV.pick([5, 6])); } }
    ];
    var checkSet = function () { return [I.cut(4), I.copy(), I.fair(), I.name(), I.fix(), I.cut(3)]; };   /* review 6: two items where he names the fraction himself (copy names the top, name both); FIX-FRAC3E-S1: 4 of 6 on the strip, the fair-or-not choice and naming from a picture stay */
  

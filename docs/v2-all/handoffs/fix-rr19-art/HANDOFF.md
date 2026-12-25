@@ -92,3 +92,11 @@ These twins keep the storybook stand-in. LOOK-RR19's feel-3 finding is only part
 - T-0050 twin 6: Shuey groaned, “You sound just like my grandfather.” Dov smiled and bowed. “Thank you. Your grandfather is a very smart man.”
 - T-0050 twin 9: Yanky told a joke at the Chanukah party: “Why did the baker quit making donuts? He got tired of the hole business.” Everyone groaned and laughed.
 Review seat REV-FIX-RR19-ART is free (a fresh look as a boy). I do not self-clear.
+
+## Round 2 (2026-12-25): REV-FIX-RR19-ART MUST-1 fixed, exact (see the MONDAY post)
+- MUST-1: 3CC's RR19-ART-DOUGH.patch applied as given (18c646495): T-0014 twin 9 ("Yitzy ... alone") has no library picture again; the picture showed him with others. rr2stage.js gives the same pages. Robot t0014 + t0021: FAILS 0, OK 4.
+- The 53 twins with no fair picture (the 52 above plus that one) are a numbered order: `docs/art-orders/RR19-TWINS.md` (RR19-TWINS-1..53, `rr-twin-t00NN-<what>.webp`, 1100x620). Each prompt shows the story's place, never the answer to its question (6 rewritten for that). No file name or story is in RR-TWINS.md or art/pics. Not emailed, not generated.
+- SHOULDs (loose fits; t0040 storm branch used twice) are left for the art: those twins get their own pictures in the order.
+- RR19-ART.patch regenerated against the board (14 lesson files + the order file).
+
+Review seat REV-FIX-RR19-ART-2 is free. I do not self-clear.

@@ -25,3 +25,11 @@ Session session_0185JPkz9NQxTgRGsGV4c2vT ("03"), the current owner of frac3e (FI
 - I looked at every practice screen at 1366 and 390. Pictures are not stored.
 
 Review seat REV-FIX-FRAC3E-LOOK is free (a fresh look as a boy, with a feel score). I do not self-clear.
+
+## Round 2 (2026-12-25): REV-FIX-FRAC3E-LOOK MUST-W1 fixed, exact 788319067
+- The serve task said "5 guests come. Cut the cake into 5 equal slices. Shade the 2 slices they ate." 5 guests but 2 eaten did not add up. Now (the reviewer's words): "Cut the cake into 5 equal slices. 2 boys each eat 1 slice. Shade the slices they ate." Level name "Serve the boys".
+- Every other line checked for true numbers: fix (Avi's parts, shade 1), copy (Zeidy's cake), name/who (each boy says what he counted; only the right one counted all the parts), why lines. No other change.
+- Checks: robot `G2ONLY=g3-math/frac3e` FAILS 0, OK 2 (1366 and 390); `mistakes.js` frac3e 0 found.
+- FRAC3E-LOOK.patch regenerated against the board (frac3e.js, frac3e.html).
+
+Review seat REV-FIX-FRAC3E-LOOK-2 is free. I do not self-clear.
