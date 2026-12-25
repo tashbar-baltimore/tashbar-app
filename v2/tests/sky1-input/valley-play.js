@@ -17,7 +17,7 @@ const wrapA = (d) => { while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI
   let pz = null; if (process.env.PAUSECHK) { const a = await st(); if (touch) await p.tap('#pause'); else await p.keyboard.press('KeyP'); await p.waitForTimeout(3000); const z = await st(); if (touch) await p.tap('#goon'); else await p.click('#goon'); await p.waitForTimeout(800); const y = await st();
     pz = { moved: +Math.hypot(z.x - a.x, z.z - a.z).toFixed(2), counted: z.askedFirst + z.misses - a.askedFirst - a.misses, holdSame: JSON.stringify(a.hold) === JSON.stringify(z.hold), movesAfter: Math.hypot(y.x - z.x, y.z - z.z) > 1 }; }
   if (WAIT) { if (touch) await p.tap('#pause'); else await p.keyboard.press('KeyP'); await p.waitForTimeout(300); await p.click('#slowMode'); await p.click('#goon'); }
-  let taps = 0, pick = 0, goal = null, waits = [], drops = 0, held = { l: 0, r: 0, s: 0 }, shotN = 0, lastShot = 0, landings = 0, wasLand = null, goArounds = 0, lastAp = null, kitSeen = [];
+  let taps = 0, pick = 0, goal = null, waits = [], drops = 0, held = { l: 0, r: 0, s: 0 }, shotN = 0, lastShot = 0, landings = 0, wasLand = null, goArounds = 0, lastAp = null, passCards = [], lastCard = '', BAD = process.env.BADLAND ? 'fast' : process.env.BADLINE ? 'line' : '', kitSeen = [];
   const key = async (k, on) => { const kk = { l: mode === 'numpad' ? 'Numpad4' : 'ArrowLeft', r: mode === 'numpad' ? 'Numpad6' : 'ArrowRight', s: mode === 'numpad' ? 'Numpad2' : 'KeyS' }[k];
     if (touch) { const id = { l: '#leftB', r: '#rightB', s: '#slowB' }[k]; if (on === !!held[k]) return; const bb = await p.locator(id).boundingBox(); if (on) { await p.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await p.mouse.down(); } else await p.mouse.up(); held[k] = on; return; }
     if (on && !held[k]) await p.keyboard.down(kk); if (!on && held[k]) await p.keyboard.up(kk); held[k] = on; };
@@ -25,7 +25,7 @@ const wrapA = (d) => { while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI
   while ((Date.now() - t0) / 1000 < +maxS) {
     await p.waitForTimeout(90); const s = await st(); if (s.done) break;
     if (s.land && !wasLand) landings++; if (!s.land && wasLand === 'glide') goArounds++; wasLand = s.land;
-    if (s.ap && lastAp && s.ap.a < lastAp.a - 50 && !s.land && !s.hold.length) goArounds++; lastAp = s.ap;
+    if (lastAp && !s.land && !s.hold.length && ((s.ap && s.ap.a < lastAp.a - 50) || (!s.ap && lastAp.a > -45))) { goArounds++; passCards.push(lastCard); } lastAp = s.ap; if (s.ap && s.ap.a > -30) lastCard = await p.evaluate(() => document.getElementById('cardB').textContent + ' | ' + document.getElementById('toast').textContent);
     kitSeen = s.kit;
     if (shots && Date.now() - lastShot > 15000 && shotN < 8) { lastShot = Date.now(); await p.screenshot({ path: shots + '-' + (shotN++) + '.png' }); }
     if (s.land) { goal = null; await key('l', 0); await key('r', 0); await key('s', 0); continue; }
@@ -35,9 +35,10 @@ const wrapA = (d) => { while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI
       const P = goal.post, ux = P.dx * goal.e, uz = P.dz * goal.e, ax = s.x - P.cx, az = s.z - P.cz, a = ax * ux + az * uz, bb = -ax * uz + az * ux, hd = Math.atan2(ux, -uz);
       if (touch) { const g = await p.evaluate(() => { const G = window.__valley.P.goal; return G && G.post ? G.post.k : null; }); if (g !== P.k && Date.now() - (goal.tap || 0) > 1500) { goal.tap = Date.now(); await tapEl((k) => { const e = window.__valley.POSTS[k].el; if (!e || e.style.display === 'none') return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }, P.k); } }
       else { let tx, tz; if (goal.leg === 1 && (a > -60 || Math.abs(bb) > 8 || Math.abs(wrapA(s.h - hd)) > 0.4)) { tx = P.cx - ux * 120; tz = P.cz - uz * 120; if (Math.hypot(tx - s.x, tz - s.z) < 22) goal.leg = 2; } else { goal.leg = 2; tx = P.cx - ux * 10; tz = P.cz - uz * 10; }
+        if (BAD === 'line' && !goArounds) { tx += -uz * 24; tz += ux * 24; }   // on purpose: comes in beside the strip
         if (a > -16) { goal.e = -goal.e; goal.leg = 1; }
         const da = wrapA(Math.atan2(tx - s.x, -(tz - s.z)) - s.h); await key('l', da < -0.05); await key('r', da > 0.05); }
-      await key('s', !!(s.ap && s.ap.a > -150 && Math.abs(s.ap.b) < 30));
+      const bad = BAD && !goArounds; await key('s', !bad && !!(s.ap && s.ap.a > -150 && Math.abs(s.ap.b) < 30)); if (BAD === 'fast' && !touch) { if (bad && s.ap) { if (!held.w) { await p.keyboard.down('KeyW'); held.w = 1; } } else if (held.w) { await p.keyboard.up('KeyW'); held.w = 0; } }
       continue; }
     await key('s', 0); if (goal && goal.post) goal = null;
     if (!goal || !s.targets.some((t) => t.v === goal.v)) {
@@ -55,6 +56,6 @@ const wrapA = (d) => { while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI
   if (shots) await p.screenshot({ path: shots + '-end.png' });
   const secs = (Date.now() - t0) / 1000, right = out.log.filter((x) => x.ok).length;
   console.log(JSON.stringify({ mode, W, H, wait: WAIT, secs: Math.round(secs), end: out.end, right, wrong: out.log.filter((x) => !x.ok).length, factsPerMin: +(right / secs * 60).toFixed(1), gameFactsPerMin: out.end ? +(right / out.end.t * 60).toFixed(1) : null, attemptsPerMin: +(out.log.length / secs * 60).toFixed(1),
-    drops, landings, goArounds, retaps: taps, kit: kitSeen, idle, pause: pz, waits: waits.length, waitFair: waits.every((w) => w.countedWhileWaiting === 0 && w.holdSame && w.lostTargets === 0), fps: out.s.fps, errs: errs.slice(0, 6) }));
+    drops, landings, goArounds, passCards, retaps: taps, kit: kitSeen, idle, pause: pz, waits: waits.length, waitFair: waits.every((w) => w.countedWhileWaiting === 0 && w.holdSame && w.lostTargets === 0), fps: out.s.fps, errs: errs.slice(0, 6) }));
   await b.close();
 })();

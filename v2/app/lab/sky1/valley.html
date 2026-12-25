@@ -29,7 +29,7 @@
   .tg.edge { font-size: 22px; border-width: 4px; padding: 0 8px; transform: translate(-50%, -50%); opacity: .95; } .tg.edge i { font-style: normal; display: inline-block; margin-right: 4px; color: #2b6cb0; }
   .tg.post { border-color: #f5a524; background: #fff7e0; font-size: 24px; } .tg.post.edge { font-size: 19px; }
   #card { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 5; background: rgba(255,253,246,.96); color: #1d2433; border-radius: 20px; padding: 6px 22px 8px; text-align: center;
-    box-shadow: 0 6px 18px rgba(0,0,0,.25); max-width: 92vw; } #card b { display: block; font-size: 30px; line-height: 1.15; } #card small { display: block; font-size: 19px; color: #374151; } #card.bad { background: #fff1ec; } #card.good { background: #effbe9; }
+    box-shadow: 0 6px 18px rgba(0,0,0,.25); max-width: 92vw; width: max-content; box-sizing: border-box; } #card b { display: block; font-size: 30px; line-height: 1.15; } #card small { display: block; font-size: 19px; color: #374151; } #card.bad { background: #fff1ec; } #card.good { background: #effbe9; }
   #hold { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 6; }
   #hold div { min-width: 110px; padding: 2px 12px; border-radius: 18px; background: #fffdf6; border: 6px solid #9aa6b6; font: 800 36px Andika, system-ui, sans-serif; color: #1d2433; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,.25); white-space: nowrap; }
   #hold div small { display: block; font-size: 13px; color: #6b7280; font-weight: 700; margin-top: -4px; } #hold div.re { border-color: #f5a524; } #hold div.empty { opacity: .35; }
@@ -60,7 +60,7 @@
     .tg { font-size: 28px; padding: 0 8px; border-width: 4px; } .tg.edge { font-size: 17px; } .tg.post { font-size: 18px; } #card b { font-size: 21px; } #card small { font-size: 15px; } #card { padding: 4px 12px 6px; }
     #hold { bottom: auto; top: 86px; gap: 4px; } #hold div { min-width: 0; font-size: 19px; padding: 1px 5px; border-width: 3px; border-radius: 12px; } #hold div small { font-size: 10px; }
     #pads button { width: 78px; height: 66px; font-size: 16px; } #rightB { left: 96px; } #slowB { left: 96px; } #dropB { width: 96px !important; height: 74px !important; }
-    #hud div { font-size: 13px; } #banner { top: 62%; } #banner b { font-size: 23px; } #banner span { font-size: 15px; } #toast { top: 128px; font-size: 16px; }
+    #hud { top: 64px; flex-direction: row; gap: 4px; } #hudT { display: none; } #hud div { font-size: 13px; } #hold { top: 96px !important; } #banner { top: 62%; } #banner b { font-size: 23px; } #banner span { font-size: 15px; } #toast { top: 140px; font-size: 16px; }
     #glide { top: auto; bottom: 168px; right: 8px; font-size: 14px; width: 124px; padding: 5px 8px; } .ov h2 { font-size: 23px; } .ov p { font-size: 16px; } .kit div { min-width: 0; font-size: 14px; }
   }
 </style>
@@ -331,7 +331,7 @@ function landStep(dt) {
   else if (L.ph === 'roll') { P.v = Math.max(0, P.v - 9 * dt); a += P.v * dt; b = lerp(b, 0, ease(3, dt)); P.h = hd; P.y = gy; P.pitch = lerp(P.pitch, 0, ease(4, dt)); if (P.v < 0.6) { L.ph = 'stop'; L.t = 0; arrived(p); } }
   else if (L.ph === 'stop') { P.v = 0; if (L.t > (P.done ? 99 : 1.4)) { L.ph = 'go'; L.t = 0; snd('up', 0.6); } }
   else if (L.ph === 'go') {   /* take-off: run down the strip, lift, climb back to the valley height */
-    P.v = Math.min(CRUISE(), P.v + 14 * dt); a += P.v * dt; b = lerp(b, 0, ease(3, dt)); P.h = hd; const lift = clamp((P.v - 16) / 10, 0, 1); P.y += lift * 7 * dt; P.y = Math.max(P.y, gy); P.pitch = lerp(P.pitch, lift * 0.14, ease(3, dt));
+    P.v = Math.min(CRUISE(), P.v + 14 * dt); a += P.v * dt; b = lerp(b, 0, ease(3, dt)); P.h = hd; const lift = clamp((P.v - CRUISE() * 0.5) / (CRUISE() * 0.3), 0, 1);   /* lifts at his own cruise speed (Slow flying too) */ P.y += lift * 7 * dt; P.y = Math.max(P.y, gy); P.pitch = lerp(P.pitch, lift * 0.14, ease(3, dt));
     if (P.y > gy + 9) { P.land = null; P.pitch = 0; if (started && HOLD.length) setCard(...ASK()); } }
   P.x = p.cx + ux * a - uz * b; P.z = p.cz + uz * a + ux * b; }
 function arrived(p) {   /* stopped on the strip: load, and maybe the next piece of kit */
@@ -401,7 +401,7 @@ POSTS.forEach((p) => { const el = document.createElement('div'); el.className = 
   el.addEventListener('pointerdown', (e) => { e.stopPropagation(); p.G.leg = 0; p.G.e = 0; P.goal = p.G; }); });   /* tap an airstrip: the plane flies round onto its line */
 function place(el, x, y, z, txt) {
   const v = tmp.set(x, y, z).project(camera), W = innerWidth, Hh = innerHeight; let sx = (v.x + 1) / 2 * W, sy = (1 - v.y) / 2 * Hh; const behind = v.z > 1;
-  const pad = 40, top = W < 600 ? 150 : 110, bot = Hh - (W < 600 ? 160 : 120), on = !behind && sx > pad && sx < W - pad && sy > top && sy < bot;
+  const pad = 40, top = W < 600 ? 168 : 110, bot = Hh - (W < 600 ? 160 : 120), on = !behind && sx > pad && sx < W - pad && sy > top && sy < bot;
   if (on) { el.classList.remove('edge'); for (let n = 0; n < 6 && ons.some((q) => Math.abs(q[0] - sx) < (W < 600 ? 52 : 70) && Math.abs(q[1] - sy) < (W < 600 ? 40 : 50)); n++) sy -= W < 600 ? 42 : 52;   /* two flags never cover each other: the farther one steps up */
     ons.push([sx, sy]); el.style.left = sx + 'px'; el.style.top = sy + 'px'; return true; }
   let dx = sx - W / 2, dy = sy - Hh / 2; if (behind) { dx = -dx; dy = -dy; if (Math.abs(dy) < 1) dy = 1; } const k = Math.min((W / 2 - pad) / Math.max(1, Math.abs(dx)), (Math.min(Hh / 2 - top, bot - Hh / 2)) / Math.max(1, Math.abs(dy)));
