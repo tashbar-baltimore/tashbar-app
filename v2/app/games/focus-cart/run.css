@@ -122,3 +122,14 @@ body.tk #mission, body.tk #pads, body.tk #tb, body.tk #lanes { visibility: hidde
 #task .tk-pad button { min-height: 48px; border-radius: 12px; border: 0; background: #e3d6bd; color: #1f2a44; font: 700 24px Andika, system-ui, sans-serif; cursor: pointer; touch-action: manipulation; }
 body.tk #banner { visibility: hidden; }   /* REV-G-CART-9 SHOULD-1: no "steer" banner over a task he does stopped */
 @media (max-width: 600px), (pointer: coarse) { #task .tk-btns button small { display: none; } }   /* REV-G-CART-9 NIT: no keyboard hints on a phone */
+@media (max-width: 600px), (pointer: coarse) { #pads button small { display: none; } }   /* REV-G-CART-10 SHOULD: no B / T / Space on touch pads */
+/* REV-G-CART-10 SHOULD: on a short screen (150% zoom on a Chromebook: about 911 x 512) the ditch panel sits under the top bar and stays
+   small (keypad on one row), so the ditch itself stays in view below it */
+@media (max-height: 620px) and (min-width: 601px) {
+  #task.jump { top: 62px; bottom: auto; padding: 6px 14px 8px; width: min(760px, 94vw); }
+  #task.jump .tk-q { font-size: 21px; margin: 0 0 2px; } #task.jump .tk-q b { font-size: 26px; }
+  #task.jump .tk-sub { font-size: 16px; margin: 0; } #task.jump .tk-n { margin: 0; } #task.jump .tk-n b { font-size: 40px; }
+  #task.jump .tk-why { margin: 0 0 4px; font-size: 16px; }
+  #task.jump .tk-pad { grid-template-columns: repeat(11, minmax(44px, 56px)); gap: 4px; margin-bottom: 6px; } #task.jump .tk-pad button { min-height: 44px; font-size: 21px; }
+  #task.jump .tk-btns button.st-go { min-height: 52px; font-size: 21px; min-width: 180px; }
+}

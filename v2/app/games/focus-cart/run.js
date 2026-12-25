@@ -116,6 +116,15 @@ const QUIP = {
 const BONK = ['Bonk! The rock is fine. So are you!', 'Bump! Jump next time: J, or tap the road.', 'Oof! Steer round the next one.', 'A rock! Keep going!'];
 const STREAK = ['NITRO! 3 in a row!', 'NITRO again! You are flying!', 'Super NITRO!'];
 let lastQuip = 0, lastLine = '';
+/* REV-G-CART-10 SHOULD: what the game says. × and = are said as words; a correction ("5 times 7 is 35.") is never cut off by the next
+   line (the depot, the next gate): that line waits until the correction is said. o: 'fix' (a correction, protected), 'now' (How to do it) */
+let talkHold = 0, talkWait = null;
+function talk(t, o) { const line = String(t || '').replace(/\s*×\s*/g, ' times ').replace(/\s*=\s*\?/g, ' is what').replace(/\s*=\s*/g, ' is ').replace(/\s+/g, ' ').trim(), t0 = performance.now();
+  clearTimeout(talkWait); talkWait = null;
+  const busy = () => performance.now() < talkHold || !!(window.speechSynthesis && speechSynthesis.speaking && !S.mute);
+  const go = () => { S.speak(line); talkHold = o === 'fix' ? performance.now() + 900 + line.split(' ').length * 420 : 0; };
+  if (o === 'now' || o === 'fix') return go();   /* How to do it and a correction speak at once */
+  (function wait() { if (busy() && performance.now() - t0 < 4500) { talkWait = setTimeout(wait, 150); return; } talkWait = null; go(); })(); }   /* any other line waits for the one being said (latest line wins) */
 function say(t, who) { const el = $('toast'); if (!el || G.fin) return; if (performance.now() < banUntil) { clearTimeout(say.w); say.w = setTimeout(() => say(t, who), banUntil - performance.now() + 120); return; } const line = who ? '<b>' + esc(who) + ':</b> ' + esc(t) : esc(t); if (line === lastLine) return; lastLine = line;
   el.innerHTML = line; el.style.opacity = 1; clearTimeout(say.t); say.t = setTimeout(() => { el.style.opacity = 0; }, 1900); }
 /* part 7: one banner at a time. A banner never covers another (a new one waits its turn) and a rival's line waits until it is gone, so every stage banner is seen whole */
@@ -172,7 +181,7 @@ function howTo(it, stuck) {
   R.pause(true); session.pause(); const w = FM.way(it, LV.id), cover = document.createElement('div'); cover.className = 'dr-cover';
   cover.innerHTML = '<div class="dr-panel" role="dialog" aria-label="How to do it"><h2>How to do it: ' + nb(esc(it.a + ' × ' + it.b)) + '</h2>' + dots(w) +
     '<ol>' + w.steps.map((s) => '<li>' + nb(esc(s)) + '</li>').join('') + '</ol><button class="st-go" type="button">Back to the race</button></div>';
-  ui.appendChild(cover); S.speak(w.steps.join(' '));
+  ui.appendChild(cover); talk(w.steps.join(' '), 'now');
   const go = cover.querySelector('.st-go'); go.focus();
   go.onclick = () => { K.hush && K.hush(); cover.remove(); if (stuck) P.step = 0; R.pause(false); session.go(); try { R.ctx.renderer.domElement.focus(); } catch (e) {} };
 }
@@ -197,7 +206,7 @@ function pickGate(i, item, k, el) {
     G.misses++; G.lastMiss = performance.now(); G.run = 0; G.back.push({ fi: c.fi, at: i + 3 }); S.wrong(el);
     card.className = 'why'; card.innerHTML = cardHTML(q, 'why', item); K.sound('game-sfx-stone-2', 0.45);
     const key = q.it.a + 'x' + q.it.b; G.missed[key] = (G.missed[key] || 0) + 1;
-    S.speak(q.it.a + ' times ' + q.it.b + ' is ' + q.p + '.');
+    talk(q.it.a + ' times ' + q.it.b + ' is ' + q.p + '.', 'fix');
     if (res.stuck || G.missed[key] === 2) setTimeout(() => howTo(q.it, !!res.stuck), 1800);
   }
   { const ls = $('lanes').children, rk = q.items.findIndex((x) => x.right); if (rk >= 0) ls[rk].className = 'l' + rk + ' right'; if (!ok) ls[k].className = 'l' + k + ' miss'; }
@@ -205,7 +214,7 @@ function pickGate(i, item, k, el) {
   setTimeout(() => { if (card.dataset.gate === String(i)) { card.className = 'hide'; $('lanes').className = 'hide'; } }, ok ? 1300 : 3200);
   $('gates').textContent = (i + 1) + ' of ' + N; S.filled = Math.min(N, G.right); S.redraw && S.redraw();
   if (i === N - 4) setTimeout(() => { banner('<b>3 gates to the finish!</b>'); K.music.level(10); }, 900);
-  if (i === N - 1) setTimeout(() => { banner('<b>Final stretch!</b> Hold Space for full speed!'); }, 1400);
+  if (i === N - 1) setTimeout(() => { banner('<b>Final stretch!</b> ' + (matchMedia('(pointer: coarse)').matches || innerWidth < 600 ? 'Hold Gas' : 'Hold Space') + ' for full speed!');   /* REV-G-CART-10 SHOULD: no key names on a touch screen */ }, 1400);
   return { ok, bank: ok && !c.re && G.run > 0 && G.run % 2 === 0 };
 }
 /* FIX-CUP: what a wrong portal costs (after the engine's own skid): speed x k, a 0.9 s skid, one saved turbo. FIX-CUP 2 (REV-G-CART-6 MUST-C2):
@@ -346,7 +355,7 @@ function begin() {
     /* no timer on his thinking: two misses close together and the course cruises slower; he can always brake for more time */
     cruiseNow: () => { const base = G.misses >= 2 && performance.now() - G.lastMiss < 25000 ? 12 : P.knobs().cruise, g = R && R.G.list.find((x) => x.q && !x.done);
       return g && !G.acted && g.s - R.P.s < 95 ? Math.min(base, R.P.ice ? 2 : 9) : base; },   /* part 7: gates are closer, so while he is still choosing the craft eases to 9 for the last 95 m (ice adds 7, so 2 + 7 on ice): about the same thinking time as before; he can always brake for more */
-    ask, onCard(q, i) { const c2 = G.cur[i], show = () => { S.item(); const card = $('card'); card.dataset.gate = String(i); card.className = c2.q.kind === 'story' || c2.q.q ? 'story' : ''; card.innerHTML = cardHTML(c2.q); lanesShow(c2.q); G.open = true; target = null; G.acted = false; S.speak(c2.q.say); };   /* he chooses only once he sees this gate's numbers (cold play 12-25: a tap on the last gate's green answer used to steer the next, unseen gate) */
+    ask, onCard(q, i) { const c2 = G.cur[i], show = () => { S.item(); const card = $('card'); card.dataset.gate = String(i); card.className = c2.q.kind === 'story' || c2.q.q ? 'story' : ''; card.innerHTML = cardHTML(c2.q); lanesShow(c2.q); G.open = true; target = null; G.acted = false; talk(c2.q.say); };   /* he chooses only once he sees this gate's numbers (cold play 12-25: a tap on the last gate's green answer used to steer the next, unseen gate) */
       /* the last gate's answer (and on a miss, its way) stays up long enough to read; the next card waits for it (its portals are far ahead) */
       const wait = G.feedUntil - performance.now(); if (wait > 0) setTimeout(show, wait); else show(); },
     turbo: { bank: true, cap: LP.cap || 2, sec: 1.6, add: 12, safe: 70 }, pushCap: 25, noAutoBoost: true,   /* FIX-CUP: a bend pushes him no harder at turbo speed than at full speed (at 37 m/s the summit bends pushed 11 m/s, more than his 9 m/s steering, so a turbo threw him off the answer he tapped) */ onTurbo, onNone,
@@ -354,7 +363,7 @@ function begin() {
   R.pause(true); window.__run.R = R; addGoat();
   G.feel = feel({ R, THREE, LP, LVS, gates: c.gates, spans: SPANS, crystals: SG - 1, fields: [EDGE[0] - 20, EDGE[1]], stageNow: () => LVS.stage, cap: () => LP.cap, load: R.ctx.load, say, banner, sound: (n, v) => K.sound(n, v), missionShow }); window.__run.feel = G.feel.F;
   setInterval(() => { if (!R) return; $('place').textContent = ord(R.P.place); $('place').className = 'p' + R.P.place; rubber(); }, 300);
-  let tf = performance.now(); (function tick() { const now = performance.now(), dt = (now - tf) / 1000; tf = now; steerTick(dt); taskTick(dt); goatTick(); if (G.feel && !R.paused) G.feel.frame(dt); requestAnimationFrame(tick); })();
+  let tf = performance.now(); (function tick() { const now = performance.now(), ms = now - tf, dt = ms > 1500 ? 0 : Math.min(0.25, ms / 1000); tf = now;   /* REV-G-CART-10 (slow frames): the same step as the race loop, so on a slow Chromebook steering and the depot brake never run ahead of the sled */ steerTick(dt); taskTick(dt); goatTick(); if (G.feel && !R.paused) G.feel.frame(dt); requestAnimationFrame(tick); })();
   countdown(() => { R.pause(false); session.go(); G.started = true; const c0 = COURSES[G.ci]; setTimeout(() => { banner('<b>' + esc(c0.say) + '</b>'); }, 300); });
 }
 
@@ -427,7 +436,7 @@ function taskArm(i) { if (TK.t[i] || !R) return; const kind = TK.at[i], f = task
   if (kind === 'sled') { T.z0 = s - 40; T.z1 = s - 8; } else { T.lip = s - 22; T.gap = 14; }
   taskProps(T); G.asked.push({ i, fi: f.fi, kind, card: kind === 'sled' ? 'Load ' + f.p + ' crates. Each row holds ' + f.size + '.' : 'Jump the ditch: ' + f.groups + ' × ' + f.size + ' = ?' });
   banner('<b>' + (kind === 'sled' ? 'The depot is ahead! Hold Brake. Stop by the crates.' : 'A deep ditch is ahead! You stop at the edge.') + '</b>', 2800);
-  S.speak(kind === 'sled' ? 'The depot is ahead. Hold Brake. Stop by the crates.' : 'A deep ditch is ahead. You stop at the edge.');
+  talk(kind === 'sled' ? 'The depot is ahead. Hold Brake. Stop by the crates.' : 'A deep ditch is ahead. You stop at the edge.');
 }
 function taskTick(dt) { if (!R || !G.started || R.P.done) return; const P0 = R.P, over = $('paused').className === 'on';
   Object.keys(TK.t).forEach((k) => { const T = TK.t[k]; if (T.state === 'done') return;
@@ -436,7 +445,7 @@ function taskTick(dt) { if (!R || !G.started || R.P.done) return; const P0 = R.P
       if (P0.s >= T.z0 - 2 && P0.s <= T.z1 && P0.v < 4.5) taskOpen(T); else if (P0.s > T.z1 + 1) rodePast(T); }
     else if (T.kind === 'jump' && T.state === 'ahead' && !R.paused && P0.s >= T.lip - 3) { P0.v = 0; taskOpen(T); }
     else if (T.state === 'load' || T.state === 'aim') { if (over) return; T.wait += dt;
-      if (T.wait > 16) { T.wait = 0; S.speak(T.state === 'load' ? 'Load ' + T.p + ' crates. Each row holds ' + T.size + '.' : 'Type the answer to ' + T.groups + ' times ' + T.size + '. Then tap Jump.'); } }
+      if (T.wait > 16) { T.wait = 0; talk(T.state === 'load' ? 'Load ' + T.p + ' crates. Each row holds ' + T.size + '.' : 'Type the answer to ' + T.groups + ' times ' + T.size + '. Then tap Jump.'); } }
     else if (T.state === 'air' && !R.paused) { if (P0.air) P0.v = T.v0; else if (P0.s > T.lip) taskLand(T); }
   });
 }
@@ -446,13 +455,13 @@ function taskOpen(T) { R.pause(true); R.P.v = 0; document.body.classList.add('tk
     box.innerHTML = '<p class="tk-q">Load <b>' + T.p + '</b> crates. Each row holds <b>' + T.size + '</b>.</p><div class="tk-sled" id="tkSled" aria-label="The sled">' + crates(0, T.size) + '</div><p class="tk-why" id="tkWhy"></p>' +
       '<div class="tk-btns"><button type="button" id="tkOff">Take a row off<small>−</small></button><button type="button" id="tkAdd">Add a row<small>+</small></button><button type="button" id="tkGo" class="st-go">Done<small>Enter</small></button></div>';
     $('tkAdd').onclick = () => sledAdd(T, 1); $('tkOff').onclick = () => sledAdd(T, -1); $('tkGo').onclick = () => sledDone(T);
-    S.speak('Load ' + T.p + ' crates. Each row holds ' + T.size + '.'); }
+    talk('Load ' + T.p + ' crates. Each row holds ' + T.size + '.'); }
   else { T.state = 'aim'; T.typed = ''; K.sound('game-sfx-wind', 0.4);
     box.innerHTML = '<p class="tk-q">Jump the ditch: <b>' + T.groups + '&nbsp;×&nbsp;' + T.size + ' = ?</b></p><p class="tk-sub">Type the answer. Then tap Jump.</p><p class="tk-n"><b id="tkN">?</b></p><p class="tk-why" id="tkWhy"></p>' +
       '<div class="tk-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((d) => '<button type="button" data-d="' + d + '">' + d + '</button>').join('') + '<button type="button" data-d="x" aria-label="Take back">⌫</button></div>' +
       '<div class="tk-btns"><button type="button" id="tkJump" class="st-go">Jump<small>Enter</small></button></div>';
     box.querySelectorAll('.tk-pad button').forEach((b) => { b.onclick = () => jumpType(T, b.dataset.d); }); $('tkJump').onclick = () => jumpGo(T);
-    S.speak('Jump the ditch. ' + T.groups + ' times ' + T.size + '. Type the answer. Then tap Jump.'); }
+    talk('Jump the ditch. ' + T.groups + ' times ' + T.size + '. Type the answer. Then tap Jump.'); }
 }
 function taskShut(T) { document.body.classList.remove('tk'); $('task').className = 'hide'; $('task').innerHTML = ''; TK.cur = null; if ($('paused').className !== 'on') R.pause(false); }
 function sledAdd(T, d) { if (T.state !== 'load') return; T.n = Math.max(0, Math.min(T.groups + 4, T.n + d)); $('tkSled').innerHTML = crates(T.n, T.size); K.sound(d > 0 ? 'game-sfx-step' : 'game-sfx-click', 0.4); }
@@ -462,7 +471,7 @@ function sledDone(T) { if (T.state !== 'load') return; const why = $('tkWhy');
   if (!T.tries) taskScore(T, ok, got); T.tries++;
   if (ok) { T.state = 'done'; K.sound('game-sfx-crystal', 0.5); setTimeout(() => taskShut(T), 900); $('task').classList.add('ok'); why.textContent = T.groups + ' rows of ' + T.size + ' = ' + T.p + '.'; return; }
   why.innerHTML = 'You loaded ' + T.n + ' rows of ' + T.size + ': ' + T.n + '&nbsp;×&nbsp;' + T.size + ' = ' + got + '. The hut needs ' + T.p + '. ' + (got > T.p ? 'Take a row off.' : 'Add a row.');
-  S.speak('You loaded ' + got + '. The hut needs ' + T.p + '.');
+  talk('You loaded ' + got + '. The hut needs ' + T.p + '.', 'fix');
   if (T.tries >= 2 || T.stuck) why.innerHTML += ' <b>' + T.groups + '&nbsp;×&nbsp;' + T.size + ' = ' + T.p + '. Load ' + T.groups + ' rows.</b>';   /* the way, after a second miss */
 }
 function jumpType(T, d) { if (T.state !== 'aim') return; T.typed = d === 'x' ? T.typed.slice(0, -1) : (T.typed + d).replace(/^0+(?=\d)/, '').slice(0, 3);
@@ -480,7 +489,7 @@ function taskLand(T) { const P0 = R.P, X = R.ctx, it = T.it; T.state = 'done';
   else { P0.v = 14; lose(0.6, 1.3); X.cam && X.cam.shake && X.cam.shake(0.45); K.sound('game-sfx-stone-1', 0.5); card.innerHTML = '<b>' + fact + '</b><small>Too far. You jumped ' + T.c + '. Count by ' + T.size + ': ' + model + '.</small>'; }
   card.dataset.gate = String(T.i); card.className = ok ? 'ok' : 'why'; G.feedUntil = performance.now() + (ok ? 1500 : 3600);
   setTimeout(() => { if (card.dataset.gate === String(T.i)) card.className = 'hide'; }, ok ? 1500 : 3600);
-  if (!ok) { S.speak(it.a + ' times ' + it.b + ' is ' + T.p + '.'); if (T.stuck) setTimeout(() => howTo(it, true), 1800); }
+  if (!ok) { talk(it.a + ' times ' + it.b + ' is ' + T.p + '.', 'fix'); if (T.stuck) setTimeout(() => howTo(it, true), 1800); }
 }
 function rodePast(T) { T.state = 'done'; lose(0.6, 1.3); G.idle = (G.idle || 0) + 1; G.run = 0; G.back.push({ fi: T.fi, at: T.i + 2, idle: true });
   say('You rode past the depot. No crates. This one comes back.'); $('gates').textContent = (T.i + 1) + ' of ' + N; }
@@ -491,10 +500,10 @@ function taskSkip(T) { T.state = 'done'; G.idle = (G.idle || 0) + 1; G.run = 0; 
 function taskKey(e, down) { const T = TK.cur, c = e.code; if (!T) return false; let used = true;
   if (T.kind === 'sled') { if (!down) return false;
     if (/^(NumpadAdd|Equal|KeyL|ArrowUp|ArrowRight)$/.test(c)) sledAdd(T, 1); else if (/^(NumpadSubtract|Minus|Backspace|ArrowDown|ArrowLeft)$/.test(c)) sledAdd(T, -1);
-    else if (/^(Enter|NumpadEnter)$/.test(c)) { if (!(document.activeElement && document.activeElement.tagName === 'BUTTON')) sledDone(T); else used = false; } else used = false; }
+    else if (/^(Enter|NumpadEnter)$/.test(c)) { const a = document.activeElement; if (!(a && a.tagName === 'BUTTON') || a.closest('#task')) sledDone(T); else used = false; } else used = false; }   /* REV-G-CART-10: Enter after a mouse click on Add a row is Done, not one more row */
   else { if (!down) return /^(KeyJ|Space|Enter|NumpadEnter|Backspace|Digit\d|Numpad\d)$/.test(c) && (e.preventDefault(), e.stopImmediatePropagation(), true);
     const m = /^(?:Digit|Numpad)(\d)$/.exec(c); if (m) jumpType(T, m[1]); else if (c === 'Backspace') jumpType(T, 'x');
-    else if (/^(KeyJ|Space|Enter|NumpadEnter)$/.test(c)) { if (c.indexOf('Enter') >= 0 && document.activeElement && document.activeElement.tagName === 'BUTTON' && document.activeElement.id !== 'tkJump') used = false; else if (!e.repeat) jumpGo(T); } else used = false; }
+    else if (/^(KeyJ|Space|Enter|NumpadEnter)$/.test(c)) { if (c.indexOf('Enter') >= 0 && document.activeElement && document.activeElement.tagName === 'BUTTON' && !document.activeElement.closest('#task')) used = false; else if (!e.repeat) jumpGo(T); }   /* REV-G-CART-10 MUST: Enter after a mouse click on a pad digit jumps; it never types that digit again (18 became 188) */ else used = false; }
   if (used) { e.preventDefault(); e.stopImmediatePropagation(); } return used;
 }
 function taskScore(T, ok, chose) { const it = T.it, el = document.querySelector('#task .st-go');

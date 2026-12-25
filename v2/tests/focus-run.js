@@ -180,7 +180,7 @@ module.exports = async function (browser) {
           await pg.keyboard.press('Enter'); await pg.waitForTimeout(200);
           const w = await ev(() => ({ why: document.getElementById('tkWhy').textContent, log: window.__run.G.log.slice(-1)[0], n: window.__run.G.log.length, back: window.__run.G.back.slice(-1)[0], st: window.__run.tasks.t[2].state }));
           if (!w.log || w.log.ok !== false || w.log.kind !== 'sled' || w.log.chose !== T.p + T.size || w.st !== 'load' || !new RegExp('The hut needs ' + T.p + '\\. Take a row off').test(w.why) || !w.back || w.back.at !== 5) bad.push('a wrong load is not a miss with its plain line and the fact back ' + JSON.stringify(w));
-          await pg.click('#tkOff'); await pg.click('#tkGo'); await pg.waitForTimeout(1400);
+          await pg.click('#tkOff'); await pg.keyboard.press('Enter'); await pg.waitForTimeout(1400);   /* REV-G-CART-10 MUST: the mouse on Take a row off, then Enter: Done (never one more click of the focused button) */
           const f = await ev(() => ({ st: window.__run.tasks.t[2].state, n: window.__run.G.log.length, paused: window.__run.R.paused, cur: !!window.__run.tasks.cur, crates: window.__run.LVS.crates, right: window.__run.G.right }));
           if (f.st !== 'done' || f.n !== w.n || f.paused || f.cur || f.crates !== 0 || f.right !== 0) bad.push('the fixed load is not scored again and the race goes on ' + JSON.stringify(f));
         } else {
@@ -198,7 +198,7 @@ module.exports = async function (browser) {
           const rb = await ev(() => ({ st: window.__run.tasks.t[6].state, c: window.__run.tasks.t[6].c, n: window.__run.G.log.length, shown: (document.getElementById('tkN') || {}).textContent, why: (document.getElementById('tkWhy') || {}).textContent || '' }));
           if (rb.st !== 'aim' || rb.c || rb.n !== c0.n || rb.shown !== '?' || !/Type a number first/.test(rb.why)) bad.push('holding Jump without a number jumped or counted ' + JSON.stringify(rb));
           if (rb.st !== 'aim') throw new Error('holding Jump without a number jumped ' + JSON.stringify(rb));
-          for (const ch of String(want)) await pg.keyboard.press('Digit' + ch); await pg.keyboard.press('Enter');
+          for (const ch of String(want)) await pg.click('#task .tk-pad button[data-d="' + ch + '"]'); await pg.keyboard.press('Enter');   /* REV-G-CART-10 MUST: digits by mouse, then Enter jumps (it never types the last digit again: 18 became 188) */
         } else { for (const ch of String(want)) await pg.tap('#task .tk-pad button[data-d="' + ch + '"]'); await pg.tap('#tkJump'); }
         await pg.waitForFunction(() => window.__run.tasks.t[6].state === 'done', null, { timeout: 10000 }); await pg.waitForTimeout(300);
         const L = await ev(() => { const t = window.__run.tasks.t[6]; return { caught: Object.keys(window.FOCUS.report().caught), c: t.c, s: window.__run.R.P.s, v: window.__run.R.P.v, log: window.__run.G.log.slice(-1)[0], cleared: window.__run.LVS.cleared, card: document.getElementById('card').className + ': ' + document.getElementById('card').textContent, back: window.__run.G.back.slice(-1)[0] }; });
