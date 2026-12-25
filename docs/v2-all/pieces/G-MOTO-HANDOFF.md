@@ -8,6 +8,31 @@
 
 Session session_018i8rBvkeQBGb82E91rDnAE took the seat over 2026-12-21 01:55 UTC (claimed 2026-12-20 16:47 by session_01Ub8m74rdbD4AdrvAk2kRrp, no work after). Lock `claude/claim-math-finish-G-MOTO`; working branch `claude/fervent-lovelace-iunwrt`, merged into `claude/v2-all` after each step.
 
+## 2026-12-25 UTC: G-MOTO DEPTH, the High Trail stops (session_01RanvkmNQFv2F4bBDimMPvS; lock `claude/claim-g-moto-4`; work branch `claude/clever-ptolemy-mkkphy`)
+**The ask (Meir via COORD, 12-25):** "go all out now using motion, 3D, polished sound and real gameplay ... verify the actual level/skill before choosing ratio vs measurement. Use genuine route/cargo decisions and natural animation, order exact audio cues for shared sound lane; no static quiz, no deploy."
+
+**Level and skill, checked first.** No lesson routes to Trail today: the Grade 2 lessons (len1, len2, time1, money1, money2) go to `market` (Market Street, being built now) and ratio7 / prop8 / pct7 / pct8 go to `sky-bridges`, both in `v2/app/games/half.js` and in the lesson pages. So the depth is on the High Trail (H1 ratio, H2 unit rate, H3 percent of, H4 percent of change, Grades 6-7), where it does not repeat Market Street's Grade 2 measurement. The routing question stays COORD's (the older HOS QUESTION below asks the same).
+
+**What a boy does now (two new skill actions, both real cargo and route decisions; no list to pick from):**
+1. **LOAD THE TRAILER** (before the first jump, Zaidy's yard). The words give the level's own problem ("For every 4 sacks of sugar, load 5 sacks of flour. The bakery wants 8 sacks of sugar. Load the flour."). He holds **Hold to load** (or Space): the crates drop one by one onto a wooden trailer hitched behind the bike (3D, library models game-plank-2 and the crate from game-crate-chute-2), each with a thump and a dust puff; −1 (or ↓) takes one off; **Hitch up** (or Enter) is his answer. Nothing counts until he hitches up; an empty hitch-up counts nothing.
+2. **FUEL UP** (half way, at a hut, library game-house-2). The bike stops; "The bike rode 24 km on 3 liters. The next hut is 64 km away. Pump the liters." He holds **Hold to pump**; a gauge fills; **Cap the tank**.
+- Each stop is 2 of his 10 (the run is load, 4 jumps, fuel, 4 jumps). H1-H4 each have both; R1-R5 (Grade 2) have none.
+
+**Three mission states that change the ride (catalog 038 resource management, 047 recovery):** right load and fuel: a burst and a clean ride. **Too many** (sacks or liters): the bike is heavy (slower for the next 2 jumps) and, for the trailer, the top crate flies off at the next landing ("Too heavy! A sack fell off."). **Too few sacks:** at the next right jump one family gets none (no box delivered). **Too little fuel:** after the next jump the engine sputters (speed held low, grey smoke, "Out of fuel!"). The answer is never forced right: the miss card says why and the number ("Too many crates. It was 10."), the card shows every step, and the stop comes back 2 later with new numbers (not paid twice). The same slip twice sends him to the lesson (GKIT.sameTwice), like a wrong jump. Named slips: ratio: added / ratio: same as sugar / rate: same families / rate: km for 1 liter / percent: used the percent / change: only the change / change: wrong way, else load or fuel: too many / too few; all kept in P.slips for the teacher.
+- How to do it before he answers shows every step but the last ("Now you work out the last step.") and marks the stop helped (no turbo credit).
+
+**Motion (catalog 015, 026):** the trailer rides on a spring behind the bike: it follows the slope, bounces on landings, the crates jiggle with the bounce, a falling crate tumbles off backward and bounces on the dirt; new crates drop in from above. Sputter smoke while out of fuel.
+
+**Sound (catalog 042, 044):** placeholders from the library play today (step = sack, water = pump, click = take off, lever = hitch / cap, stone-1 = crate falls). The exact cues are ordered for the shared sound lane: `docs/art-orders/SOUND-TRAIL-1.md` (11 cues: moto idle loop, rev, sputter, pump loop, fuel cap, sack drop, sack lift, trailer creak, crate fall, hitch clank, dirt landing; CC0 only, mono, under 30 KB). No audio was generated.
+
+**Catalog features in this pass:** 002 (the right number hitches the real trailer, no cutaway), 005-like (he measures out the load himself), 015, 026, 036 (cargo delivered to families), 038, 042/044 (ordered), 047.
+
+**Files:** `v2/app/games/trail/stops.js` (new: every item listed in full, the judge, the steps), `game.js` (stopRun / stopHow / stopDone / carry; pickRun puts the stops in; speedNow heavy; keys at a stop), `world.js` (trailer, hut, halt, rollOn, sputter), `trail.css` (the stop panel), `index.html` (loads stops.js); test `v2/tests/trail.js`.
+
+**Tests (`node v2/tests/trail.js`):** RESULTS_HERE
+
+**Not done / waits:** the real sounds (SOUND-TRAIL-1, shared sound lane); Chromebook frame rate (Dot; emulated headless numbers mean nothing); a fresh reviewer (REV-G-MOTO-DEPTH). Next step for the seat: once the sounds land, swap the placeholder names (listed in the order) and add the idle/pump loops.
+
 ## 2026-12-24 05:25 UTC: GAMES 2.0 pass, session_01T5wrcioM3B3xQJACpttZ34 (took over, two-hour rule; work branch `claude/optimistic-mendel-5bk2z4`)
 
 | Field | Value |
