@@ -134,7 +134,11 @@ module.exports = async function (browser) {
     { const said = s.cur.say; await pg.evaluate(() => window.__cable.send('1')); await pg.waitForSelector('.gk-miss .gk-how', { timeout: 5000 }); await pg.click('.gk-miss .gk-how');   /* G-CABLE-2: How to do it teaches the job he missed */
       await pg.waitForSelector('.cc-teach', { timeout: 5000 }); const after = (await st(pg)).cur.say, tt = await pg.textContent('.cc-teach');
       if (after !== said || !tt.includes(said.match(/\d+/)[0])) f0.push('How to do it moved on to another job (' + said + ' / ' + after + ')'); await pg.click('.cc-teach .st-go'); }
-    for (let n = 0; n < 3; n++) { s = await ready(pg); const seq = s.seq; await pg.evaluate(() => window.__cable.send(window.__cable.right())); await pg.waitForFunction(q => window.__cable.state().seq !== q, seq, { timeout: 10000 }); }
+    for (let n = 0; n < 3; n++) { s = await ready(pg); const seq = s.seq; await pg.evaluate(() => window.__cable.send(window.__cable.right()));
+      if (s.cur.kind === 'pour') { await pg.waitForSelector('.cc-pour.poured', { timeout: 8000 });   /* G-CABLE-2: the pour matches the math: every big one empty, every small one full */
+        const pr = await pg.evaluate(() => ({ even: !!document.querySelector('.cc-pour.even'), empty: document.querySelectorAll('.cc-big.empty').length, full: document.querySelectorAll('.cc-small.full').length, small: document.querySelectorAll('.cc-small').length }));
+        if (!pr.even || pr.empty !== s.cur.k || pr.full !== s.cur.n || pr.small !== s.cur.n) f0.push('the pour does not match ' + s.cur.k + ' x ' + JSON.stringify(pr)); else out.oks.push('Cable Car 390: the pour job (' + s.cur.say + ') empties ' + pr.empty + ' and fills ' + pr.full); }
+      await pg.waitForFunction(q => window.__cable.state().seq !== q, seq, { timeout: 10000 }); }
     s = await ready(pg); await pg.evaluate(() => window.__cable.send('1')); await pg.waitForSelector('.gk-miss', { timeout: 5000 }); await pg.waitForTimeout(700);
     const box = await pg.evaluate(() => { const h = document.querySelector('.cc-card h1').getBoundingClientRect(), b = document.querySelector('.gk-miss').getBoundingClientRect(), g = document.querySelector('.gk-gotit').getBoundingClientRect();
       return { h1top: h.top, h1bottom: h.bottom, barTop: b.top, barBottom: b.bottom, gotit: g.bottom <= innerHeight && g.top >= 0, wide: document.documentElement.scrollWidth > innerWidth + 1 }; });

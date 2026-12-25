@@ -20,8 +20,12 @@ Taken over (quiet since 12-24 06:34 UTC). GAME-DEPTH-AUDIT row, L2: "load correc
 - **Also:** `.cc-root` overflow clip (a focus could scroll the whole scene 120 px sideways: the zoomed picture and the incoming car stick out).
 - **Proof:** `cable-car.js` 6 ok 0 fails; game-mistakes cable-car clean; half.js 0 fails. Played with real input: 1366 mouse (19 quarts: 4
   gallons + 3 quarts, one extra jug taken out, sent, counted 4..19, right), 390 touch (a short load: counted 4, 5, red, car back), keyboard only.
-- **Next (in order):** 1) a fresh reviewer plays U2 and U4 at 1366 and 390 (feel, words, the load job). 2) An unpack job for U1 (big to small)
-  that is not busy tapping (e.g. the car arrives with gallon jugs; he fills the quart shelf by typing). 3) Rev2's still-open: idle motion,
+- **Step 2 (same day): POUR for U1 (big to small), jobs 2 and 5.** "The car brought 3 gallons of juice. Pour it into quart jars. How many
+  jars?" (or rope cut into 1-foot pieces, milk into pint bottles). As he types, that many empty jars stand on the shelf; Pour: each jug tips
+  and fills the next 4 jars. Right: every jug empty, every jar full. Too few: jugs stay full and glow red ("1 gallon fills 4 quarts, not 1."
+  when he wrote the same number). Too many: empty jars are left, dashed red. "3 gallons fill 12 jars." Judged and taught like a down job.
+  Test: the 390 trip checks the pour matches the math (k jugs empty, n jars full). Looked at 1366 (wrong) and 390 (right).
+- **Next (in order):** 1) a fresh reviewer plays U1, U2 and U4 at 1366 and 390 (feel, words, the load and pour jobs). 2) Rev2's still-open: idle motion,
   Rebbe voice lines. COORD: integrate the branch into claude/v2-all (v2 only; needs its 2.0 look and approval like every v2 change).
 
 ## G-CABLE: Games 2.0 pass (2026-12-24, session_01T5wrcioM3B3xQJACpttZ34)

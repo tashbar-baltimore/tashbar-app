@@ -361,3 +361,23 @@ body.st{background:#1d2a3d;overflow:hidden}
   .cc-card.miss.k-load .cc-dock{display:none}
 }
 @media (prefers-reduced-motion:reduce){.cc-cab{transition:none}.cc-in.new,.cc-unpack b,.cc-unpack em{animation:none}}
+/* G-CABLE-2: pour (big to small): the big ones the car brought, and the shelf of small ones he puts out */
+.cc-pour{flex:1;min-width:0;max-width:360px;gap:8px}
+.cc-came{display:flex;align-items:flex-end;gap:10px;justify-content:center}
+.cc-came .cc-cabcar{width:80px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.cc-bigs{display:flex;gap:4px;flex-wrap:wrap;max-width:250px}
+.cc-big{height:66px;width:52px;object-fit:contain;transition:transform .35s,opacity .35s,filter .35s;transform-origin:50% 90%}
+.u-yd .cc-big{width:96px;height:40px}
+.cc-big.tip{transform:rotate(-38deg)}
+.cc-big.empty{opacity:.35;filter:grayscale(1);transform:none}
+.cc-big.part{transform:none}
+.cc-pour.few .cc-big:not(.empty),.cc-big.part{filter:drop-shadow(0 0 3px #c8442f) drop-shadow(0 0 5px #c8442f)}
+.cc-shelf{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;min-height:52px;width:100%;border-bottom:8px solid #8a5a2b;border-radius:4px;padding:4px 0}
+.cc-small{height:40px;width:26px;object-fit:contain;opacity:.55;filter:grayscale(1);transition:opacity .25s,filter .25s;animation:cc-drop .25s}
+.u-yd .cc-small{width:34px;height:26px}
+.cc-small.full{opacity:1;filter:none}
+.cc-pour.many .cc-small:not(.full){outline:2px dashed #c8442f;outline-offset:1px}
+.cc-shelf b{align-self:center;font-size:18px}
+.cc-pour .cc-step{font-size:18px;color:#2e7d43;text-align:center}
+@media (max-width:700px){.cc-big{height:50px;width:40px}.u-yd .cc-big{width:70px;height:30px}.cc-came .cc-cabcar{width:60px}.cc-small{height:32px;width:20px}.cc-shelf{min-height:40px}}
+@media (prefers-reduced-motion:reduce){.cc-big,.cc-small{transition:none;animation:none}}

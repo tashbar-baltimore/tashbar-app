@@ -73,6 +73,11 @@
     load: function (u) { u = u || pick(['gal', 'qt', 'yd']); var x = U[u], k = R(1, 4), r = R(1, x[4] - 1), n = k * x[4] + r;
       return { kind: 'load', u: u, k: k, r: r, n: n, bigs: k + R(2, 3), smalls: x[4] - 1, ask: 'Send ' + nm(u, n, true) + '.',
         say: 'The top station needs ' + nm(u, n, true) + ' of ' + ({ gal: 'juice', qt: 'milk', yd: 'rope' })[u] + '. Load the car.', ans: String(n), unit: x[3] }; },
+    /* G-CABLE-2: pour (big to small): the car brought k big ones; he puts out the small ones they fill (types how many), then pours */
+    pour: function (u) { u = u || pick(['gal', 'qt', 'yd']); var x = U[u], k = R(2, ({ gal: 4, qt: 6, yd: 5 })[u]), n = k * x[4];
+      var say = u === 'yd' ? 'The car brought ' + nm(u, k) + ' of rope. Cut it into 1-foot pieces. How many pieces?' :
+        'The car brought ' + nm(u, k) + ' of ' + (u === 'gal' ? 'juice' : 'milk') + '. Pour it into ' + x[2] + (u === 'gal' ? ' jars' : ' bottles') + '. How many ' + (u === 'gal' ? 'jars' : 'bottles') + '?';
+      return { kind: 'pour', u: u, k: k, n: n, ask: nm(u, k) + ' = ? ' + x[3] + '.', say: say, show: { units: [u, k, 0] }, ans: String(n), unit: ({ gal: 'quart jars', qt: 'pint bottles', yd: 'pieces' })[u] }; },
     /* compare: two amounts in different units of the same kind; he taps <, = or > */
     cmp: function (us, parts) { var u = pick(us || L3), x = U[u], k = R(2, Math.min(x[5], 6)), r = parts ? (x[4] === 60 ? R(1, 11) * 5 : R(1, x[4] - 1)) : 0, a = k * x[4] + r, way = R(0, 2), b;
       if (way === 1) b = a; else { var off = Math.max(1, Math.round(x[4] * (Math.random() < 0.5 ? 0.25 : 0.5))); b = way === 0 ? a + off : a - off; }
@@ -95,7 +100,7 @@
     { id: 'T3', name: 'The Lake', does: 'How long? Count on from the start to the end', place: 'lake', skill: 'MATH.MEAS.L04.07', lesson: 'g3-math/time3',
       make: function (k) { return [J.long('The canoe ride starts at', 12, 2), J.long('The swim starts at', 12, 2), J.later('The boat leaves at', 1, 2), J.long('Fishing starts at', 1, 2), J.long(null, 12, 2), J.read(12, 2)][k % 6]; } },
     { id: 'U1', name: 'The Farm', does: 'Big units to small: multiply', place: 'farm', skill: 'MATH.MEAS.L05.01', lesson: 'g3-math/unit3',
-      make: function (k) { return [J.down('lb'), J.down('gal'), J.down('yd'), J.cmp(['ft', 'lb', 'gal']), J.down('qt'), J.down()][k % 6]; } },   /* rev4: a compare (big to small first) breaks the run */
+      make: function (k) { return [function () { return J.down('lb'); }, function () { return J.pour('gal'); }, function () { return J.down('yd'); }, function () { return J.cmp(['ft', 'lb', 'gal']); }, function () { return J.pour(pick(['qt', 'yd'])); }, function () { return J.down(); }][k % 6](); } },   /* G-CABLE-2: jobs 2 and 5 pour into the small ones */   /* rev4: a compare (big to small first) breaks the run */
     { id: 'U2', name: 'The Fair', does: 'Small units to big: divide. Compare.', place: 'fair', skill: 'MATH.MEAS.L05.01', lesson: 'g3-math/unit3',
       make: function (k) { return [J.up('ft'), J.cmp(), J.up('gal'), J.load(), J.cmp(), J.up()][k % 6]; } },   /* G-CABLE-2: job 4 loads the car */
     { id: 'U3', name: 'The Beach', does: 'Change units: multiply, then add', place: 'beach', skill: 'MATH.MEAS.L05.01', lesson: 'g4-math/unit5',
@@ -137,11 +142,12 @@
       var v = +String(a == null ? '' : a).replace(/[^0-9]/g, ''), want = +e.ans; ok = v === want && String(a).replace(/[^0-9]/g, '') !== '';
       if (!ok) {
         if (e.kind === 'long') { var dd = (e.h * 100 + e.m) - (e.sh * 100 + e.sm); if (e.h < e.sh) dd += 1200; slip = v === dd ? 'hundred' : v === 60 - e.sm && e.sm + e.n >= 60 ? 'half' : Math.abs(v - want) % 5 === 0 && Math.abs(v - want) <= 15 ? 'five' : 'count'; }
-        else if (e.kind === 'down') { var x = U[e.u]; slip = v === e.k * 10 && x[4] !== 10 ? 'ten' : v === e.k + x[4] ? 'plus' : v === e.k ? 'same' : 'fact'; }
+        else if (e.kind === 'down' || e.kind === 'pour') { var x = U[e.u]; slip = v === e.k * 10 && x[4] !== 10 ? 'ten' : v === e.k + x[4] ? 'plus' : v === e.k ? 'same' : 'fact'; }
         else if (e.kind === 'up') { var y = U[e.u]; slip = v === e.small * y[4] ? 'times' : v === e.small ? 'same' : 'fact'; }
         else if (e.kind === 'two') { var z = U[e.u]; slip = String(v) === String(e.k) + String(e.r) ? 'side' : v === e.k * z[4] ? 'part' : v === e.k * 10 + e.r ? 'ten' : 'fact'; }
       }
     }
+    if (!ok && e.kind === 'pour' && slip === 'same') return { ok: false, right: right, slip: slip, why: '1 ' + U[e.u][0] + ' fills ' + U[e.u][4] + (e.u === 'yd' ? ' pieces' : ' ' + U[e.u][3]) + ', not 1.' };   /* G-CABLE-2 */
     return { ok: ok, right: right, slip: ok ? '' : slip, why: ok ? '' : why(e, slip) };
   }
   /* one plain line: what was wrong (at most 10 words), and the steps (the How to do it card) */
@@ -162,7 +168,7 @@
     if (e.kind === 'read' || e.kind === 'set') return ['Short hand: just past the ' + e.h + '.', 'Long hand: count by 5s to ' + Math.floor(e.m / 5) * 5 + '.', 'Then ' + (e.m % 5) + ' small mark' + (e.m % 5 === 1 ? '' : 's') + ': ' + T(e.h, e.m) + '.'];
     if (e.kind === 'later') { var up = 60 - e.sm; return e.sm + e.d >= 60 ? ['Start ' + T(e.sh, e.sm) + '.', up + ' minutes fills the hour: ' + T(nx(e.sh), 0) + '.', (e.d - up) + ' more: ' + T(e.h, e.m) + '.'] : ['Start ' + T(e.sh, e.sm) + '.', 'Count on ' + e.d + ' minutes.', 'The end: ' + T(e.h, e.m) + '.']; }
     if (e.kind === 'long') { var u2 = 60 - e.sm; return e.sm + e.n >= 60 ? [T(e.sh, e.sm) + ' to ' + T(nx(e.sh), 0) + ' is ' + u2 + '.', T(nx(e.sh), 0) + ' to ' + T(e.h, e.m) + ' is ' + e.m + '.', u2 + ' + ' + e.m + ' = ' + e.n + ' minutes.'] : ['From ' + e.sm + ' to ' + e.m + ' minutes.', e.m + ' − ' + e.sm + ' = ' + e.n + '.', e.n + ' minutes.']; }
-    if (e.kind === 'down') return [fact(e.u) + '.', e.k + ' ' + x[1] + ': ' + e.k + ' × ' + fmt(x[4]) + '.', '= ' + fmt(e.n) + ' ' + x[3] + '.'];
+    if (e.kind === 'down' || e.kind === 'pour') return [fact(e.u) + '.', e.k + ' ' + x[1] + ': ' + e.k + ' × ' + fmt(x[4]) + '.', '= ' + fmt(e.n) + ' ' + x[3] + '.'];
     if (e.kind === 'up') return [fact(e.u) + '.', fmt(e.small) + ' ÷ ' + fmt(x[4]) + '.', '= ' + e.k + ' ' + (e.k === 1 ? x[0] : x[1]) + '.'];
     if (e.kind === 'two') return [fact(e.u) + '.', e.k + ' × ' + fmt(x[4]) + ' = ' + fmt(e.k * x[4]) + '.', fmt(e.k * x[4]) + ' + ' + fmt(e.r) + ' = ' + fmt(e.n) + ' ' + x[3] + '.'];
     if (e.kind === 'load') { var by = []; for (var b = 1; b <= e.k; b++) by.push(fmt(b * x[4]));

@@ -149,7 +149,7 @@
      (3 gallons: 4, 8, 12 quarts); on a compare, the bigger amount grows. */
   function proof(e) {
     var card = $('.cc-card'); if (!card) return false;
-    if (e.kind === 'load') return true;   /* G-CABLE-2: the station already counted the load */
+    if (e.kind === 'load' || e.kind === 'pour') return true;   /* G-CABLE-2: the scene already showed it */
     if (e.kind === 'cmp') { var c = card.querySelector('.cc-cmp'); if (!c) return false; c.classList.add(e.ans === '<' ? 'big-r' : e.ans === '>' ? 'big-l' : 'same'); c.querySelector('.cc-q').textContent = e.ans;
       var bl = card.querySelector('.cc-bal'); if (bl) bl.classList.add(e.ans === '<' ? 'tip-r' : e.ans === '>' ? 'tip-l' : 'tip-0'); return true; }
     if (!/^(down|up|two)$/.test(e.kind) || !(e.k >= 1 && e.k <= 12)) return false;
@@ -188,11 +188,12 @@
     else if (e.kind === 'read') tool = '<div class="cc-tool"><figure class="cc-wfig">' + face({ label: 'Rebbe\'s watch' }) + '</figure></div>';
     else if (e.kind === 'long') tool = '<div class="cc-tool cc-twotool">' + [['Start', e.sh, e.sm], ['End', e.h, e.m]].map(function (x) { return '<figure class="cc-wfig sm"><figcaption><b>' + x[0] + '</b> ' + B.T(x[1], x[2]) + '</figcaption>' + face({ small: true, label: x[0] + ' ' + B.T(x[1], x[2]) }) + '</figure>'; }).join('') + '</div>';
     else if (e.kind === 'load') tool = loadHtml(e);
+    else if (e.kind === 'pour') tool = pourHtml(e);
     else tool = '<div class="cc-tool">' + amountHtml(e) + (e.kind === 'cmp' ? '' : fill(e)) + '</div>';
     var act = e.kind === 'set' || e.kind === 'later' ? '<button type="button" class="st-go cc-go" id="cc-go">Set</button>' :
       e.kind === 'load' ? '<button type="button" class="st-go cc-go" id="cc-go" disabled>Send the car</button>' :
       e.kind === 'cmp' ? '<div class="cc-signs">' + e.opts.map(function (o) { return '<button type="button" class="cc-sign" data-s="' + o + '" aria-label="' + ({ '<': 'less than', '=': 'the same as', '>': 'more than' })[o] + '">' + o + '</button>'; }).join('') + '</div>' :
-      padHtml(e) + '<button type="button" class="st-go cc-go" id="cc-go">Go</button>';
+      padHtml(e) + '<button type="button" class="st-go cc-go" id="cc-go">' + (e.kind === 'pour' ? (e.u === 'yd' ? 'Cut' : 'Pour') : 'Go') + '</button>';
     return '<section class="cc-card k-' + e.kind + '">' + S.say(esc(e.say)) + '<div class="cc-work">' + tool + '<div class="cc-act">' + act + '</div></div></section>';
   }
   /* ---------- G-CABLE-2 (GAME-DEPTH-AUDIT L2; GAME-FEATURE-CATALOG 005 038 002 027 084): LOAD THE CAR ----------
@@ -242,6 +243,31 @@
       later(function () { answer(a, $('#cc-go')); }, calm ? 300 : 400 + c.length * 220);
     }, calm ? 200 : 1200);
   }
+  /* G-CABLE-2: POUR (big to small, U1): the car brought k big ones. He types how many small ones to put out; they stand on the shelf as he
+     types (empty). Pour: each big one empties into the small ones in turn. Too few: big ones stay full. Too many: empty ones are left. */
+  var SHELF = { gal: 'jars', qt: 'bottles', yd: 'pieces' };
+  function pourHtml(e) {
+    var p = PIECE[e.u], h = ''; for (var i = 0; i < e.k; i++) h += '<img class="cc-big" src="' + p[0] + '" alt="">';
+    return '<div class="cc-tool cc-pour u-' + e.u + '"><div class="cc-came"><img class="cc-cabcar" src="' + CAR + '" alt="The cable car came in"><div class="cc-bigs" role="img" aria-label="' + esc(B.fmt(e.k) + ' ' + B.U[e.u][1]) + '">' + h + '</div></div>' +
+      '<div class="cc-shelf" aria-hidden="true"></div></div>';
+  }
+  function drawShelf() {
+    var sh = $('.cc-shelf'); if (!sh || !cur || cur.kind !== 'pour') return; var n = Math.min(+typed || 0, 40), p = PIECE[cur.u], h = '';
+    for (var i = 0; i < n; i++) h += '<img class="cc-small" src="' + p[1] + '" alt="">';
+    sh.innerHTML = h + (+typed > 40 ? '<b>+' + (+typed - 40) + '</b>' : '');
+  }
+  function pourGo() {
+    if (!armed || !cur || cur.kind !== 'pour' || !typed) return; armed = false; var e = cur, x = B.U[e.u], n = +typed, calm = K.still(), go = $('#cc-go'); if (go) go.style.visibility = 'hidden';
+    var bigs = document.querySelectorAll('.cc-big'), smalls = document.querySelectorAll('.cc-small'), j = 0, b = 0;
+    K.sound('game-sfx-glide', 0.4);
+    (function step() {   /* one big one at a time: it tips, and the next x[4] small ones fill */
+      if (b >= bigs.length || j >= smalls.length) {
+        var tool = $('.cc-pour'); if (tool) tool.classList.add('poured', n === e.n ? 'even' : n < e.n ? 'few' : 'many');
+        later(function () { answer(typed, go); }, calm ? 150 : 500); return; }
+      var got = 0; for (var i = 0; i < x[4] && j < smalls.length; i++, j++, got++) { smalls[j].style.transitionDelay = (calm ? 0 : i * 0.08).toFixed(2) + 's'; smalls[j].classList.add('full'); }
+      bigs[b].classList.add(got === x[4] ? 'empty' : 'part'); b++; K.sound('game-sfx-step', 0.3); later(step, calm ? 60 : 420);
+    })();
+  }
   function screen() {
     var l = R.lv;
     ui().innerHTML = '<div class="cc-root' + (l.boss ? ' boss' : '') + '">' + bgHtml(l) + cast(l) + '<header class="cc-top">' + S.hud() + trail() + '</header>' + pzBtn() + '<main class="cc-main"></main></div>';
@@ -286,7 +312,7 @@
     if (cur.kind === 'load') wireLoad();
     document.querySelectorAll('.cc-key').forEach(function (b) { b.onclick = function () { key(b.dataset.k); }; });
     wireSigns();
-    var go = $('#cc-go'); if (go) go.onclick = function () { if (!armed) return; if (cur.kind === 'load') return sendLoad(); if (cur.kind === 'set' || cur.kind === 'later') { var t = watch.total, h = Math.floor(t / 60) || 12; answer({ h: h, m: t % 60 }, go); } else if (typed) answer(typed, go); };
+    var go = $('#cc-go'); if (go) go.onclick = function () { if (!armed) return; if (cur.kind === 'load') return sendLoad(); if (cur.kind === 'pour') return pourGo(); if (cur.kind === 'set' || cur.kind === 'later') { var t = watch.total, h = Math.floor(t / 60) || 12; answer({ h: h, m: t % 60 }, go); } else if (typed) answer(typed, go); };
     showTyped(); armed = true; S.speak((cur.lead ? cur.lead + ' ' : '') + job().say);
   }
   function key(k) { if (!armed) return; if (k === 'del') typed = typed.slice(0, -1); else if (typed.length < 5) typed += k; K.sound('game-sfx-click', 0.3); showTyped(); }
@@ -294,7 +320,7 @@
     var o = $('.cc-typed'); if (!o) return; var t = typed;
     if (job().kind === 'read') t = typed.length >= 3 ? typed.slice(0, -2) + ':' + typed.slice(-2) : typed;
     else if (+typed >= 1000) t = B.fmt(+typed);
-    o.textContent = t || ' '; o.parentNode.classList.toggle('empty', !typed); var c = $('.cc-cell'); if (c && job().kind !== 'two') { c.textContent = t || '?'; c.classList.toggle('in', !!typed); } var g = $('#cc-go'); if (g && job().kind !== 'set' && job().kind !== 'later') g.disabled = !typed;
+    o.textContent = t || ' '; o.parentNode.classList.toggle('empty', !typed); drawShelf(); var c = $('.cc-cell'); if (c && job().kind !== 'two') { c.textContent = t || '?'; c.classList.toggle('in', !!typed); } var g = $('#cc-go'); if (g && job().kind !== 'set' && job().kind !== 'later') g.disabled = !typed;
   }
   /* G-CABLE: every job by keyboard too: the watch (arrow keys a minute, with Shift 5 minutes; Enter sets), the signs (< = >), the pad */
   addEventListener('keydown', function (ev) { if (!armed || !cur) return; var e = job(), go0 = $('#cc-go');
@@ -342,6 +368,7 @@
   function showRight(j) {
     var e = job();
     var svg = $('.cc-card .cc-watch'), c = $('.cc-card'); c.classList.add('miss');
+    if (e.kind === 'pour') { var tp = $('.cc-pour'); if (tp) tp.insertAdjacentHTML('beforeend', '<b class="cc-step">' + esc(B.fmt(e.k) + ' ' + B.U[e.u][1] + ' fill ' + B.fmt(e.n) + ' ' + SHELF[e.u] + '.') + '</b>'); return; }
     if (e.kind === 'load') { var tl = $('.cc-load'); if (tl) { tl.classList.remove('sending', 'arrived'); tl.classList.add('back'); tl.insertAdjacentHTML('beforeend', '<b class="cc-step">' + esc(B.steps(e).slice(-1)[0].replace(/^.*\. (Load )/, '$1')) + '</b>'); } return; }
     if (e.kind === 'set' || e.kind === 'later') { var g = $('.cc-ghost', svg); g.setAttribute('opacity', '1'); hands(svg, tot(e.h, e.m), 'ghost'); svg.classList.add('show'); }
     else if (e.kind === 'read') { var o = $('.cc-out'); if (o) o.insertAdjacentHTML('beforeend', '<em class="cc-was">' + esc(e.ans) + '</em>'); }
@@ -354,7 +381,7 @@
     if (e.kind === 'long') { var up = 60 - e.sm, cross = e.sm + e.n >= 60;
       return '<div class="cc-hops">' + (cross ? '<span>' + B.T(e.sh, e.sm) + '</span><i>+' + up + '</i><span>' + B.T(e.h, 0) + '</span><i>+' + e.m + '</i><span>' + B.T(e.h, e.m) + '</span><b>= ' + e.n + ' minutes</b>' :
         '<span>' + B.T(e.sh, e.sm) + '</span><i>+' + e.n + '</i><span>' + B.T(e.h, e.m) + '</span><b>= ' + e.n + ' minutes</b>') + '</div>'; }
-    if (e.kind === 'cmp' || e.kind === 'down' || e.kind === 'up' || e.kind === 'two' || e.kind === 'load') { var x = B.U[e.u], k = e.kind === 'cmp' ? Math.max(1, Math.floor(e.a / x[4])) : e.k || 3, cols = k <= 4 ? [] : [1, 2, 0, k], td = '', tb = '';   /* rev5: the table ends at the real amount */
+    if (e.kind === 'cmp' || e.kind === 'down' || e.kind === 'up' || e.kind === 'two' || e.kind === 'load' || e.kind === 'pour') { var x = B.U[e.u], k = e.kind === 'cmp' ? Math.max(1, Math.floor(e.a / x[4])) : e.k || 3, cols = k <= 4 ? [] : [1, 2, 0, k], td = '', tb = '';   /* rev5: the table ends at the real amount */
       if (!cols.length) for (var i = 1; i <= k; i++) cols.push(i);
       cols.forEach(function (c) { td += '<td>' + (c || '\u2026') + '</td>'; tb += '<td>' + (c ? B.fmt(c * x[4]) : '\u2026') + '</td>'; });
       return '<div class="cc-table"><table><tr><th>' + x[6] + '</th>' + td + '</tr><tr><th>' + x[7] + '</th>' + tb + '</tr></table><b>' + esc(B.steps(e).slice(-1)[0]) + '</b></div>'; }
