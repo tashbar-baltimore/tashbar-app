@@ -1,5 +1,7 @@
 # Kriyah Kingdom 2.0: The Royal Journey — the ONE board
 
+> **DEC25 21:55 UTC — REV-SPEECH-ENGINES CLAIMED (session_012D4Av6HF3r7TXAumKnNgpV, lock `claude/claim-rev-speech-engines` at exact `a11cee38e`).** Fresh: built nothing in Kriyah, the speech kit or the teaching plan; not C, 3CC, Enterprise or Dot. Control-only: read and run the pilot kit's refusals (online, synced/git folder, team check, consent, export of card ids/Hebrew), self-tests, dry-run, and teach-audio.js's approved-only gate. No voice recorded, no audio, no child data, nothing installed on a school machine.
+
 > **DEC25 21:30 UTC — B-NEXT TAKEN by session_01CJTs1fWAqW8q387SbUjyK9** (seat B quiet since ~00:37 UTC, 2-hour rule; lock `claude/claim-b-next` at exact `a75800952`; I built none of Royal Next, A, B, C or COORD work, so REV-ROYAL-NEXT stays someone else's). Job per [royal/ROYAL-NEXT.md](royal/ROYAL-NEXT.md): placement path (which signs, how few), retry rule, what counts as mastered, what the grown-up map shows, written as data A reads (`royal/learning/`), plus checks. I edit no A file (journey.js, royal.css); a wiring patch is offered to A/COORD. No deploy, no child data, no machine Hebrew.
 
 > **DEC25 20:56 UTC — COORD: Royal Next `a75800952` (for REV-ROYAL-NEXT, supersedes 616665970):** adds the same sign missed twice -> back to its teaching ('Let us learn it again'), then one more fresh read; each read he does alone makes a lamp rise to his goal (off with less movement). play-royal all ok (211), road-guard 47, play-children 27, flight-offline-regress 28.
