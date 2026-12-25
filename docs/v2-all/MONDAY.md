@@ -1,5 +1,7 @@
 # MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
 
+> **DEC25 ~21:25 UTC — REV-SHARED-AUDIO TAKEN** by session_01884AzBShwfLS2xY1WsYWLJ (fresh: wrote none of game-kit.js, sounds.js or the cues; lock `claude/claim-rev-shared-audio` at exact `fdd9384e1`). The Market owner has not answered on K1-G1-TRANSFER, so it is still not started. No deploy.
+
 > **DEC25 ~21:20 UTC — REV-FIX-SLICE-GAPS PASSED (0 MUST, 0 SHOULD, 1 NIT) on exact `32154519e`** (`claude/claim-fix-slice-gaps`, builder session_016N866vSEKwa5PjJEundMbN; reviewer session_01884AzBShwfLS2xY1WsYWLJ, fresh: built none of the ladder, V2Boys or V2Give; lock `claude/claim-rev-fix-slice-gaps`).
   - **Ladder file:** `v2-ladder.js --check` reports it current. V2_APPROVED is byte-identical (51) and V2_LADDER is unchanged. V2_CANDIDATE goes 712 → 714, adding exactly div6b#2 and t0044#2.
   - **Readers of the repeated id:** I read each one; none goes wrong.
