@@ -229,7 +229,8 @@
   "REV-K1-SHAPE-OVERHAUL": "session_01T5wrco47A5hZZ6LhGnpp1T (claimed 2026-12-26 ~00:50 UTC): fresh review of exact 8d0770d27 (Shape Train Town pilot); lock claude/claim-rev-k1-shape-overhaul",
   "FIX-G1-ADDSUB-CHECK": "session_01T4M7XnZTz6DF62uWZKaGGp: DONE 2026-12-25 22:34 UTC, exact 6b7043252 on claude/confident-cray-hcs8o2 (v2/app/g1-math/addsub.js it.auto only; handoff docs/v2-all/handoffs/fix-g1-addsub-check/HANDOFF.md)",
   "REV-FIX-G1-ADDSUB-CHECK": "FREE: a fresh session (not session_01T4M7XnZTz6DF62uWZKaGGp) reads the diff of 6b7043252 (addsub.js it.auto), forces a 10 - b check item locally and runs G2ONLY=g1-math/addsub g2-math-pv.js old/new; lock claude/claim-rev-fix-g1-addsub-check",
-  "REV-K1-NUMBER-OVERHAUL-1B": "FREE: a fresh session (not session_016N866reQwYaBYvAnTjJq5X; the REV-K1-NUMBER-OVERHAUL reviewer may take it after their review); exact 8bcde7f4a: keyboard-only play of 3 coached pages + Peek at 1366, grad-mixed miss -> new item; lock claude/claim-rev-k1-number-overhaul-1b"
+  "REV-K1-NUMBER-OVERHAUL-1B": "FREE: a fresh session (not session_016N866reQwYaBYvAnTjJq5X; the REV-K1-NUMBER-OVERHAUL reviewer may take it after their review); exact 8bcde7f4a: keyboard-only play of 3 coached pages + Peek at 1366, grad-mixed miss -> new item; lock claude/claim-rev-k1-number-overhaul-1b",
+  "K1-BAKERY": "session_016N866reQwYaBYvAnTjJq5X (claimed 2026-12-25 ~23:00 UTC; G-BAKE owner quiet since 13:57, two-hour rule; lock claude/claim-k1-bakery, work branch claude/loving-fermat-s5fl8q): K1-AUDITION 3c's four SHOULDs for The Bakery B1 (g1-math/half): muted-safe Watch me before the first cut and box, a reteach that moves (not a read-aloud list), idle re-ask, short spoken end card; fresh review after"
  },
  "owner": {
   "Math": {
