@@ -1,0 +1,44 @@
+{
+ "game": "cedar-peak",
+ "chapter": "G-SKI-5: Patrol Pick-up (load hundreds, tens and ones) and Trail Markers (10 more / 10 less on a number line), Level 2 and gear",
+ "reviewer": "fresh (did not build it, never touched cedar-peak or snowline): REV-G-SKI-5, session_01JPKZXDSYPw7HZBdZUg2t7c",
+ "date": "2026-12-25",
+ "branch": "claude/sleepy-davinci-3sltz0",
+ "commit": "421dd435493e91c5a2584db380f0925388edb3fa",
+ "verdict": "NOT PASSED",
+ "how": "Own probe docs/v2-all/handoffs/rev-g-ski-5/cp5.js (real key down/up, real touch holds and taps, numpad) on a local build of the exact commit; ?lv=P1|P2&gk5=pick and ?lv=P4&gk5=line. Offline: 66 P1/P2 orders x 20000 random fields: staying in one lane loads the exact order 0.19% (P1) / 0.17% (P2); grabbing everything 0%. 21 browser runs at 1366x768 keys, 390x844 touch and 911x512 numpad (see SHOULD-3): play, idle, over-load / wrong mark with the miss card, pause in the field and on the line, Level 2 for both (preset save). No page errors, no sideways overflow.",
+ "results": {
+  "pick_play": "8 of 9 runs loaded exactly and were counted (right +1, P.gk5.pick.ok +1); 5 needed Drop one, which works by Backspace and by tapping it. 1 touch run ended one hundred short (my controller ran out of field) and was judged wrong.",
+  "pick_idle": "load 0: judged wrong, no credit, asked +1.",
+  "pick_over": "418 for 408: miss card 'No tens in this order. Leave them. You loaded 418. The order 408' with the place chart; the same order comes back 3 gates later.",
+  "pick_pause": "x, load and field stand still while paused.",
+  "line_play": "keys 1366 and touch 390 reached the mark and were counted. 911 numpad: the run was counted, but the game maps no numpad keys (HK is arrows and a/d only), so Numpad4/6 with NumLock on cannot have moved him: that run is not evidence, and it is a second sign of MUST-1.",
+  "line_over": "crossed 801 for 800: wrong, 'That was 801. 10 less than 810 is 800.' with the place chart; the item comes back.",
+  "line_pause": "distance 29.8 -> 29.5 over 3 s paused (stands).",
+  "level2": "Both cards show 'Level 2'; Trail Markers Level 2 labels only the hundreds; Patrol Level 2 asks in expanded form (600 + 20 + 4).",
+  "pace": "Patrol field 18-57 s; Trail Markers 8-16 s."
+ },
+ "must": [
+  {
+   "id": "MUST-1",
+   "what": "Trail Markers: the card says 'Start at the gold flag. Steer to the answer on the line.', but his pink marker starts wherever his skis are (world.js line(): the marker is lineAt(st.tx); nothing puts st.tx on spec.start). The line is not true (plain-words rule: a line that is not exactly true is fixed before it goes live), and a boy who does nothing can be counted right: 390 touch P4#41 '10 less than 666', 0 presses, crossed on 656, right 1 -> 2. lineSpec puts the answer 0-11 marks from the middle of the line, so a still skier lands on it about 1 time in 12.",
+   "fix": "When the line comes, set his skis on the gold flag (st.tx = lineX(spec.start)) so each tap is one mark counted from the flag; a still skier then always crosses on the start number and is wrong. Test: idle on the line is wrong every time; 10 taps from the flag is right."
+  }
+ ],
+ "should": [
+  {
+   "id": "SHOULD-1",
+   "what": "390x844: the 'The racer! Catch him: 2 of 3 right.' banner sits over the Trail Markers card title and the course bar just as the line comes in (skishot L2/02-line-aim)."
+  },
+  {
+   "id": "SHOULD-2",
+   "what": "390x844: 'On the mark: 357!' and 'Big hop!' print on top of each other after a right mark."
+  },
+  {
+   "id": "SHOULD-3",
+   "what": "Numpad: Numpad4/6 (NumLock on) do not steer anywhere in Cedar Peak, so a Chromebook numpad user cannot do Trail Markers by keys. Older than G-SKI-5; easy to add Numpad4/Numpad6 by e.code to HK."
+  }
+ ],
+ "would_continue": "Yes. Patrol Pick-up is a real place-value job: he steers over exactly the hundreds, tens and ones the order needs, Drop one fixes an extra piece, and staying in one lane or grabbing everything never passes. Trail Markers asks for counting 10 on a real number line. Once the marker starts on the flag, the line is the skill itself.",
+ "not_seen": "Chromebook hardware; sound on/off; the gear banners (ok 3 reached in the Level 2 runs, banner not looked at)."
+}
