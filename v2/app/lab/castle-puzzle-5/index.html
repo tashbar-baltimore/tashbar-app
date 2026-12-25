@@ -2,8 +2,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Castle of Keys • Proof 5 • Mission Lab</title>
-<!-- G-CASTLE-PUZZLE private proof 4 (lab only, not linked from the app). Proof 1 stays at ../castle-puzzle/ (c4727ebcf), proof 2 at ../castle-puzzle-2/ (1db56ebea), proof 3 at ../castle-puzzle-3/ (89db7a5c3).
-     The world is drawn in code. The only pictures are approved library art: Zeidy Shlomo (art/pics/dash-act-zeidy-1/2.webp, B23-M68).
+<!-- G-CASTLE-PUZZLE private proof 5 (lab only; proof 4 stays at ../castle-puzzle-4/, 253dd1f73, not linked from the app). Proof 1 stays at ../castle-puzzle/ (c4727ebcf), proof 2 at ../castle-puzzle-2/ (1db56ebea), proof 3 at ../castle-puzzle-3/ (89db7a5c3).
+     The world is drawn in code. The only pictures are approved library art: Zeidy Shlomo (art/pics/dash-act-zeidy-1/2.webp, B23-M68). Sounds: approved library sounds only (art/sounds/game-sfx-*, game-jingle-chapter/summit, game-music-kingdom).
      The banks judge every answer: YARDBANK, SNOWBANK (Word Study Level 2), RIVERBANK. No server, no money, no saving. -->
 <style>
 :root{color-scheme:dark;font-family:system-ui,"Segoe UI",sans-serif;--gold:#f3c95a;--ink:#f4efe3;--muted:#c9bfa8;--panel:#2a2320;--edge:#5b4a3c}
@@ -63,7 +63,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 <body>
 <div class="shell">
   <div class="head"><div><h1>The Castle of Keys</h1><div class="where" id="where">Courtyard</div></div>
-    <div class="btns"><button id="bHelp" title="Show me how (H)">Show me</button><button id="bPause" title="Pause (P)">Pause</button></div></div>
+    <div class="btns"><button id="bSound" title="Sound on or off (M)" aria-pressed="true">Sound on</button><button id="bHelp" title="Show me how (H)">Show me</button><button id="bPause" title="Pause (P)">Pause</button></div></div>
   <div class="task" id="task"><div><div class="ask" id="ask">Walk to a gate.</div><div class="sub" id="sub"></div></div><div class="side" id="side"></div></div>
   <div class="world" id="world"><canvas id="cv" aria-label="The castle. Walk with the arrow keys or tap where to go."></canvas>
     <div class="guide" id="guide" role="status" aria-live="polite"></div>
@@ -73,7 +73,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
     <button id="rDrop" class="gold">Drop anchor</button><button id="rPull">Pull lever</button><button id="rNext" aria-label="One step on">Step ▶</button></div><div class="ticks" id="ticks"></div></div>
   <div class="pad" id="pad">
     <div class="dpad"><button class="u" data-d="0,-1" aria-label="Up">▲</button><button class="l" data-d="-1,0" aria-label="Left">◀</button><button class="r" data-d="1,0" aria-label="Right">▶</button><button class="d" data-d="0,1" aria-label="Down">▼</button></div>
-    <div class="keys">Walk: arrow keys or WASD, or tap where to go · Use: Space · Take back: X · Show me: H · Pause: P</div>
+    <div class="keys">Walk: arrow keys or WASD, or tap where to go · Use: Space · Take back: X · Show me: H · Sound: M · Pause: P</div>
     <div class="acts"><button id="bBack" title="Take one back (X)">Take back</button><button id="bUse" class="gold" title="Use (Space)">Use</button></div>
   </div>
 </div>

@@ -64,7 +64,7 @@ function riverPool(lv) { return function () { var L = RIVERBANK.level(lv); retur
 var EQ = { gear: { name: 'Crank Gear', how: 'Hold the crank. It keeps turning.' }, satchel: { name: 'Satchel', how: 'Carry 2 blocks at once.' },
   boots: { name: 'Swift Boots', how: 'You walk faster.' }, sled: { name: 'Rail Sled', how: 'Ride fast to any step.' } };
 var have = {};
-function earn(id) { if (have[id]) return; have[id] = true; side(); fx.push({ k: 'eq', t: 0 });
+function earn(id) { if (have[id]) return; have[id] = true; sfx('sparkle', 0.45); side(); fx.push({ k: 'eq', t: 0 });
   setTimeout(function () { say('You earned the <b>' + EQ[id].name + '</b>! ' + EQ[id].how, 'good', 3600, 'clap'); }, 900); }
 
 /* ---------------- the map ---------------- */
@@ -134,7 +134,7 @@ var GA = {
   crank: function (r, id, alt) { if (r.busy) return;
     if (id === 'tens') { if (alt) { if (r.beams > 0) r.beams--; } else if (r.beams < 10) r.beams++; else return; }
     else { if (alt) { if (r.stones > 0) r.stones--; } else if (r.stones < 9) r.stones++; else { hold = null; if (now - (r.tenT || -9) > 2) say('10 stones make 1 beam. Turn the 10 crank.', 'miss', 2600, 'point'); r.tenT = now; return; } }   /* at most 9 ones: 10 of them is a ten (MUST A) */
-    r.drop = { k: id, t: 0.3 }; guideCheck(r); },
+    r.drop = { k: id, t: 0.3 }; sfx('click', 0.3); guideCheck(r); },
   onPlate: function (r) { return Math.floor(hero.x) === r.x0 + PLX && Math.floor(hero.y) === 4; },
   use: function (r, o, alt, rep) { if (!alt && !rep && GA.onPlate(r)) { GA.step(r, PLX, 4); return true; }
     if (o && (o.id === 'tens' || o.id === 'ones')) { if (rep && !have.gear) return false; GA.crank(r, o.id, alt); return true; } return false; },
@@ -145,7 +145,7 @@ var GA = {
   holdable: function (r, tx, ty) { return r.objs.some(function (b) { return b.x === tx && b.y === ty && near(b); }) ? r.objs.filter(function (b) { return b.x === tx && b.y === ty; })[0] : null; },
   step: function (r, lx, y) { if (lx === PLX && y === 4 && !r.open && !r.busy && !demo) { if (!r.beams && !r.stones) say('Turn a crank first.', 'miss', 2200); else submit(r, String(r.beams * 10 + r.stones)); } },
   judge: function (it, s) { return YARDBANK.judge(it.lv, it.i, s); },
-  good: function (r) { r.anim = { k: 'rise', t: 0 }; },
+  good: function (r) { r.anim = { k: 'rise', t: 0 }; sfx('gate', 0.4); },
   miss: function (r, j) { r.anim = { k: 'jam', t: 0 }; busyFor(r, 900); var t = r.beams * 10 + r.stones, it = r.item;
     var s = 'You made <b>' + t + '</b>. ';
     if (GA.cross(it)) s += '9 stones and 1 more make 10. <b>10 stones make 1 beam.</b>';
@@ -237,7 +237,7 @@ var GB = {
   edge: function (who) { var lx = who.x - roomAt(who.x).x0; return lx > 6.6 && lx < 8.05 && Math.abs(who.y - 4.5) < 1.3; },
   place: function (r, who) { var t = who.bag[0], n = r.planks.indexOf(null); if (!t || n < 0) return false;
     if (who === hero && r.guide && r.gb) { var R = r.gb.right; if (t.tok !== R[n]) { who.bag.shift(); home(t); say(r.gb.why(n, t.tok), 'miss', 4200, 'point'); r.anim = { k: 'bounce', t: 0 }; return true; } }
-    who.bag.shift(); r.planks[n] = t; t.state = 'plank'; r.drop = { n: n, t: 0.3 }; guideCheck(r);
+    who.bag.shift(); r.planks[n] = t; t.state = 'plank'; r.drop = { n: n, t: 0.3 }; sfx('stone-1', 0.4); guideCheck(r);
     if (r.planks.indexOf(null) < 0 && who === hero) { r.busy = true; setTimeout(function () { r.busy = false; if (!r.open && r.planks.indexOf(null) < 0) submit(r, r.planks.map(function (p) { return p.tok; }).join('')); }, 420); } return true; },
   take: function (r, who, t) { t.state = 'hand'; who.bag.push(t); if (who === hero) r.showWord = false; },
   cap: function () { return have.satchel ? 2 : 1; },
@@ -324,8 +324,8 @@ var GC = {
   begin: function (r) { r.anchor = null; },
   onRail: function (who) { var r = roomAt(who.x), lx = who.x - r.x0; return Math.abs(who.y - RY) < 0.6 && lx > RX0 - 0.45 && lx < RX1 + 0.45; },
   heroK: function (r) { return GC.onRail(hero) ? GC.snap(r, hero.x) : null; },
-  setAnchor: function (r, k) { r.anchor = k; r.drop = { t: 0.3 }; guideCheck(r); railPad(); },
-  pull: function (r) { if (r.open || r.busy) return; if (r.anchor == null) { say('Drop the anchor on the rail first.', 'miss', 2000); return; } r.anim = { k: 'pull', t: 0 }; r.busy = true; setTimeout(function () { r.busy = false; submit(r, GC.key(r, r.anchor)); }, 380); },
+  setAnchor: function (r, k) { r.anchor = k; r.drop = { t: 0.3 }; sfx('click', 0.3); guideCheck(r); railPad(); },
+  pull: function (r) { if (r.open || r.busy) return; if (r.anchor == null) { say('Drop the anchor on the rail first.', 'miss', 2000); return; } r.anim = { k: 'pull', t: 0 }; sfx('lever', 0.5); r.busy = true; setTimeout(function () { r.busy = false; submit(r, GC.key(r, r.anchor)); }, 380); },
   use: function (r, o, alt) { if (r.open || r.busy) return false;
     if (alt) { if (r.anchor != null) { r.anchor = null; railPad(); return true; } return false; }
     if (o && o.id === 'lever') { GC.pull(r); return true; }
@@ -386,6 +386,167 @@ var GC = {
 };
 var G = { A: GA, B: GB, C: GC };
 
+/* ===== proof 5, Wing B new rooms: the Sorting Library (SNOWBANK sort items, WS17/WS18/WS20/WS24) =====
+   He hears the word; the scroll shows it with a gap where the sound is spelled. He carries the scroll to the shelf with the letters
+   that fill the gap. The bank judges the shelf he chose. 3 right fill the wall and the bookcase door slides open. */
+var S_SETS = [['WS17', 'WS18'], ['WS20', 'WS24']];
+function sortPool(lv) { return function () { var L = SNOWBANK.level(lv); return range(L.items.length).filter(function (i) { return L.items[i][0] === 'sort'; }); }; }
+var GS = {
+  pick: function (which, r) { var lv = r.slv, i = pool('S' + lv, sortPool(lv)); return { lv: lv, i: i, it: SNOWBANK.item(lv, i) }; },
+  right: function (it) { return SNOWBANK.judge(it.lv, it.i, '').right; },
+  gap: function (it, R) { var w = it.word, ps = String(R).split('/'); for (var k = 0; k < ps.length; k++) { var at = w.indexOf(ps[k]); if (at >= 0) return { a: w.slice(0, at), p: ps[k], b: w.slice(at + ps[k].length) }; } return null; },
+  face: function (r) { var it = r.item.it, g = GS.gap(it, r.gs); return r.showWord || r.guide || !g ? it.word : (g.a + ' _ ' + g.b).trim(); },
+  refresh: function (r) { (r.tiles || []).forEach(function (t) { t.tok = GS.face(r); }); },
+  ask: function () { return 'Put the scroll on its shelf.'; },
+  sub: function () { return voiceOK ? 'Hear the word. Which letters fill the gap? Take it to that shelf.' : 'Read the word. Take it to the shelf with its letters.'; },
+  plaque: function (r) { return GS.face(r); },
+  layout: function (r) { var x0 = r.x0;
+    if (!r.shelves) { var sp = {}, L = SNOWBANK.level(r.slv); L.items.forEach(function (x, i) { if (x[0] === 'sort') SNOWBANK.item(r.slv, i).gates.forEach(function (g) { sp[g] = 1; }); }); r.shelves = shuffle(Object.keys(sp)); r.placed = []; }
+    var n = r.shelves.length; r.objs = [{ id: 'bell', x: x0 + 1, y: 1, solid: true, label: 'Ring the bell to hear the word' }].concat(r.shelves.map(function (s, k) { return { id: 'shelf', sp: s, x: x0 + 7 - (n - 1) + 2 * k, y: 7, solid: true, label: 'Put it on the ' + s + ' shelf' }; })); },
+  begin: function (r) { var it = r.item.it; hero.bag = []; r.gs = GS.right(r.item); r.showWord = !voiceOK;
+    r.tiles = [{ tok: '', x: r.x0 + 2, y: 3, home: [r.x0 + 2, 3], state: 'floor', scroll: true }]; GS.refresh(r);
+    if (voiceOK) setTimeout(function () { if (r.item && r.item.it === it && !demo) speak(it.word, true); }, 450); },
+  take: function (r, who) { var t = r.tiles[0]; if (t.state !== 'floor') return; t.state = 'hand'; who.bag = [t]; sfx('page', 0.45); if (who === hero && voiceOK) speak(r.item.it.word); },
+  place: function (r, who, o) { var t = who.bag[0]; if (!t) return;
+    if (who === hero && r.guide && o.sp !== r.gs) { r.anim = { k: 'shake', sp: o.sp, t: 0 }; say('Not the <b>' + esc(o.sp) + '</b> shelf. ' + GS.made(r, o.sp) + ' Find <b>' + esc(GS.gap(r.item.it, r.gs).p) + '</b>.', 'miss', 4200, 'point'); return; }
+    who.bag = []; t.state = 'shelf'; t.sp = o.sp; t.x = o.x; t.y = o.y; sfx('page', 0.5); r.drop = { t: 0.3 }; guideCheck(r);
+    if (who === hero) { r.busy = true; setTimeout(function () { r.busy = false; if (!r.open && t.state === 'shelf' && r.tiles[0] === t) submit(r, o.sp); }, 380); } },
+  /* what his shelf would spell: "hurd" for herd on the ur shelf */
+  made: function (r, sp) { var g = GS.gap(r.item.it, r.gs); return g ? '<b>' + esc(g.a + sp.split('/')[0] + g.b) + '</b> is not how <b>' + esc(r.item.it.word) + '</b> is spelled.' : ''; },
+  use: function (r, o, alt) {
+    if (o && o.id === 'bell') { if (!speak(r.item.it.word)) say('This computer has no voice. Read the scroll.', '', 2000); return true; }
+    if (r.busy || r.open) return false; var t = r.tiles[0];
+    if (alt) { if (hero.bag.length) { hero.bag = []; home(t); return true; } return false; }
+    if (hero.bag.length) { if (o && o.id === 'shelf') GS.place(r, hero, o); else say('Take it to a shelf.', '', 1800); return true; }
+    if (t.state === 'floor' && Math.hypot(t.x + 0.5 - hero.x, t.y + 0.5 - hero.y) < 1.3) { GS.take(r, hero); return true; }
+    return false; },
+  tap: function (r, tx, ty) { var lx = tx - r.x0, t = r.tiles[0];
+    if (lx === 1 && ty === 1) { walkTo(nextTo(tx, ty), function () { GS.use(r, r.objs[0]); }); return true; }
+    if (r.busy || r.open) return false;
+    if (t.state === 'floor' && t.x === tx && t.y === ty) { walkTo([[tx, ty]], function () { if (t.state === 'floor' && !r.busy) GS.take(r, hero); }); return true; }
+    var o = r.objs.filter(function (b) { return b.id === 'shelf' && b.x === tx && b.y === ty; })[0];
+    if (o) { if (!hero.bag.length) { say('Pick up the scroll first.', '', 1800); return true; } walkTo([[tx, ty - 1]], function () { if (hero.bag.length && !r.busy && !r.open) GS.place(r, hero, o); }); return true; }
+    return false; },
+  judge: function (it, s) { return SNOWBANK.judge(it.lv, it.i, s); },
+  good: function (r) { var t = r.tiles[0]; r.placed.push({ sp: t.sp, word: r.item.it.word }); t.state = 'gone'; r.anim = { k: 'glow', sp: t.sp, t: 0 }; },
+  miss: function (r, j) { var t = r.tiles[0], sp = t.sp, L = SNOWBANK.level(r.item.lv); r.anim = { k: 'shake', sp: sp, t: 0 };
+    r.busy = true; setTimeout(function () { r.busy = !!r.helpPending; if (t.state === 'shelf' && r.tiles[0] === t) { t.state = 'hand'; hero.bag = [t]; } }, 700);
+    return GS.made(r, sp) + ' <b>' + esc(L.rule) + '</b>'; },
+  guide: function (r) { var it = r.item.it, g = GS.gap(it, r.gs); r.showWord = true; GS.refresh(r);
+    return [{ t: 'Say <b>' + esc(it.word) + '</b> slowly.', auto: 2.2 },
+      { t: 'The sound is spelled <b>' + esc(g.p) + '</b>: ' + esc([g.a, g.p, g.b].filter(Boolean).join('‑')) + '.', auto: 2.8 },
+      { t: 'Pick up the scroll.', ok: function () { return hero.bag.length > 0 || r.tiles[0].state === 'shelf'; } },
+      { t: 'Put it on the <b>' + esc(r.gs) + '</b> shelf.', ok: function () { return false; } }]; },
+  demo: function (r, it) { var R = GS.right(it), g = GS.gap(it.it, R), sh = r.objs.filter(function (o) { return o.sp === R; })[0], t = r.tiles[0], st = [];
+    st.push({ act: function () { hero.bag = []; r.showWord = true; GS.refresh(r); } });
+    st.push({ say: '<b>Watch me.</b> The word is <b>' + esc(it.it.word) + '</b>.' }, { wait: 1.6 });
+    st.push({ walk: [t.home[0] + 0.5, t.home[1] + 0.5] }, { act: function () { home(t); GS.take(r, npc); say('The sound is spelled <b>' + esc(g.p) + '</b>: ' + esc([g.a, g.p, g.b].filter(Boolean).join('‑')) + '.', 'demo', 0, 'point'); } }, { wait: 1.8 });
+    st.push({ walk: [sh.x + 0.5, sh.y - 0.5] }, { act: function () { GS.place(r, npc, sh); r.anim = { k: 'glow', sp: R, t: 0 }; say('So <b>' + esc(it.it.word) + '</b> goes on the <b>' + esc(R) + '</b> shelf.', 'good'); } }, { wait: 2 });
+    return st; },
+  draw: function (r, P, Q, S) { var x0 = r.x0, sh = r.anim && r.anim.k === 'shake' ? r.anim : null, gl = r.anim && r.anim.k === 'glow' ? r.anim : null, last = r.guide && r.guide.i >= 3;
+    r.objs.forEach(function (o) { if (o.id !== 'shelf') return; var dx = sh && sh.sp === o.sp && sh.t < 0.6 ? Math.sin(sh.t * 40) * 0.08 * S : 0, x = P(o.x) + dx, y = Q(o.y), on = r.placed.filter(function (p) { return p.sp === o.sp; }).length;
+      ctx.fillStyle = '#5a3f28'; ctx.fillRect(x - 0.35 * S, y - 0.55 * S, 1.7 * S, 1.5 * S); ctx.fillStyle = '#3b2a1c'; ctx.fillRect(x - 0.25 * S, y - 0.45 * S, 1.5 * S, 0.62 * S);
+      for (var k = 0; k < Math.min(on, 4); k++) { ctx.fillStyle = '#efe2c0'; ctx.fillRect(x - 0.18 * S + k * 0.36 * S, y - 0.4 * S, 0.28 * S, 0.52 * S); ctx.fillStyle = '#c9a45a'; ctx.fillRect(x - 0.18 * S + k * 0.36 * S, y - 0.4 * S, 0.28 * S, 0.07 * S); }
+      ctx.strokeStyle = (gl && gl.sp === o.sp) ? '#fff1b8' : (last && o.sp === r.gs) ? '#f3c95a' : sh && sh.sp === o.sp && sh.t < 0.9 ? '#e7a35a' : '#c9a45a'; ctx.lineWidth = (last && o.sp === r.gs) || (gl && gl.sp === o.sp) ? 4 : 2; ctx.strokeRect(x - 0.35 * S, y - 0.55 * S, 1.7 * S, 1.5 * S);
+      label(o.sp, x + 0.5 * S, y + 0.55 * S, S * 0.42, '#f4efe3', 'center', 1.6 * S); });
+    (r.tiles || []).forEach(function (t) { if (t.state === 'floor') scrollIcon(P(t.x + 0.5), Q(t.y + 0.5), S, t.tok); });
+    var b = r.objs[0], bx = P(b.x + 0.5), by = Q(b.y + 0.5); ctx.fillStyle = '#c99a3c'; ctx.beginPath(); ctx.moveTo(bx - 0.3 * S, by + 0.25 * S); ctx.quadraticCurveTo(bx - 0.28 * S, by - 0.35 * S, bx, by - 0.35 * S); ctx.quadraticCurveTo(bx + 0.28 * S, by - 0.35 * S, bx + 0.3 * S, by + 0.25 * S); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#7a5a1d'; ctx.beginPath(); ctx.arc(bx, by + 0.3 * S, 0.07 * S, 0, 7); ctx.fill();
+    /* the bookcase door: it slides up when the wall is full */
+    var dy = r.open ? -Math.min(1, r.lightT == null ? 1 : r.lightT * 2) * 0.9 * S : 0, dxp = P(x0 + 14), dyp = Q(4) + dy;
+    ctx.fillStyle = '#5a3f28'; ctx.fillRect(dxp, dyp, S, S); for (var s = 0; s < 3; s++) { ctx.fillStyle = ['#7a3b2a', '#2f5a6b', '#6b5a2a'][s]; ctx.fillRect(dxp + 0.12 * S + s * 0.26 * S, dyp + 0.12 * S, 0.2 * S, 0.34 * S); ctx.fillRect(dxp + 0.12 * S + s * 0.26 * S, dyp + 0.56 * S, 0.2 * S, 0.34 * S); }
+    label('LIBRARY · ' + (r.placed ? r.placed.length : 0) + ' of ' + (NEED[r.kind] || 3), P(x0 + 13.6), Q(8.5), S * 0.26, '#c9bfa8', 'right');
+    if (r.open) banner(P(x0 + 4), Q(0.05), S, DEFS.B.color); },
+  plaqueX: 4, plaqueW: 6
+};
+function scrollIcon(x, y, S, txt) { var w = 1.1 * S, h = 0.5 * S; ctx.fillStyle = '#efe2c0'; ctx.fillRect(x - w / 2, y - h / 2, w, h); ctx.fillStyle = '#c9a45a'; ctx.fillRect(x - w / 2 - 0.06 * S, y - h / 2 - 0.05 * S, 0.12 * S, h + 0.1 * S); ctx.fillRect(x + w / 2 - 0.06 * S, y - h / 2 - 0.05 * S, 0.12 * S, h + 0.1 * S);
+  ctx.strokeStyle = '#5b4a3c'; ctx.lineWidth = 1.5; ctx.strokeRect(x - w / 2, y - h / 2, w, h); if (txt) label(txt, x, y + 0.02 * S, h * 0.62, '#2b1d06', 'center', w - 6); }
+
+/* ===== proof 5, Wing C new rooms: the Water Lock (RIVERBANK W1 spot items: equal fractions) =====
+   The lock is cut into the parts of the bank's answer keys (fourths, sixths ...). The wheel lets in one part of water; Take back lets one out.
+   The lever sends his fill, e.g. 2/4 for "1/2"; the bank judges it. Right: the boat rises and becomes the bridge to the door. */
+var LK0 = 8, LK1 = 12;   /* the lock: columns 8-11, all on a phone screen */
+var GL = {
+  pick: function () { var i = pool('W1', riverPool('W1')); return { lv: 'W1', i: i, it: RIVERBANK.item('W1', i) }; },
+  d: function (it) { return +it.it.keys[0].split('/')[1]; },
+  target: function (it) { return it.it.t.replace(/^Steer to /, '').replace(/\.$/, ''); },
+  ask: function (it) { return 'Fill the lock to ' + GL.target(it) + '.'; },
+  sub: function (it) { return 'The lock has ' + GL.d(it) + ' equal parts. Turn the wheel. Then pull the lever.'; },
+  plaque: function (r) { return GL.target(r.item) + ' full'; },
+  layout: function (r) { var x0 = r.x0; for (var x = LK0; x < LK1; x++) for (var y = 1; y < RH - 1; y++) setT(x0 + x, y, 2); r.bridgeRow = 4;
+    r.objs = [{ id: 'wheel', x: x0 + 6, y: 6, solid: true, label: 'Turn the wheel: 1 more part' }, { id: 'lever', x: x0 + 6, y: 2, solid: true, label: 'Pull the lever' }]; },
+  begin: function (r) { r.n = 0; r.d = GL.d(r.item); r.wl = r.wl || 0; },
+  turn: function (r, dn) { if (r.busy || r.open) return; var n = r.n + dn;
+    if (n > r.d) { say('The lock is full. Take one back.', 'miss', 2200); return; } if (n < 0) return;
+    r.n = n; r.drop = { t: 0.3 }; sfx('water', 0.35); guideCheck(r); },
+  pull: function (r) { if (r.busy || r.open) return; if (!r.n) { say('Turn the wheel first.', 'miss', 2000); return; }
+    sfx('lever', 0.5); r.anim = { k: 'pull', t: 0 }; r.busy = true; setTimeout(function () { r.busy = false; submit(r, r.n + '/' + r.d); }, 420); },
+  use: function (r, o, alt) { if (r.open || r.busy) return false;
+    if (alt) { GL.turn(r, -1); return true; }
+    if (o && o.id === 'wheel') { GL.turn(r, 1); return true; } if (o && o.id === 'lever') { GL.pull(r); return true; } return false; },
+  tap: function (r, tx, ty) { var o = r.objs.filter(function (b) { return b.x === tx && b.y === ty; })[0];
+    if (o) { if (near(o)) GL.use(r, o); else walkTo(nextTo(tx, ty), function () { GL.use(r, o); }); return true; }
+    var lx = tx - r.x0; if (lx >= LK0 && lx < LK1 && !r.open) { say('Use the wheel to fill the lock.', '', 1800); return true; } return false; },
+  judge: function (it, s) { return RIVERBANK.judge(it.lv, it.i, s); },
+  good: function (r) { r.anim = { k: 'float', t: 0 }; sfx('gate', 0.4); },
+  /* the helpful miss compares his fill with the target; it does not give the answer */
+  miss: function (r, j) { var rn = j.right.split('/'), mine = r.n / r.d, want = +rn[0] / +rn[1]; r.anim = { k: 'jam', t: 0 }; busyFor(r, 800);
+    return 'You filled <b>' + r.n + '/' + r.d + '</b>. That is ' + (mine > want ? 'more' : 'less') + ' than <b>' + esc(GL.target(r.item)) + '</b>. ' + (mine > want ? 'Let some out.' : 'Let more in.'); },
+  guide: function (r) { var it = r.item, j = RIVERBANK.judge(it.lv, it.i, ''), n = +j.right.split('/')[0];
+    return [{ t: 'The lock has <b>' + r.d + ' equal parts</b>.', auto: 2.2 },
+      { t: esc(j.why), auto: 3.4 },
+      { t: 'Turn the wheel until <b>' + n + ' of ' + r.d + '</b> parts are full.', ok: function () { return r.n === n; }, warn: function () { return r.n > n ? 'Too much. Take one back.' : ''; } },
+      { t: 'Pull the lever.', ok: function () { return false; }, warn: function () { return r.n !== n ? 'Make it ' + n + ' parts again.' : ''; } }]; },
+  demo: function (r, it) { var j = RIVERBANK.judge(it.lv, it.i, ''), n = +j.right.split('/')[0], x0 = r.x0, st = [];
+    st.push({ act: function () { r.n = 0; } }, { say: '<b>Watch me.</b> Fill the lock to <b>' + esc(GL.target(it)) + '</b>. It has <b>' + r.d + ' equal parts</b>.' }, { wait: 2.6 });
+    st.push({ say: esc(j.why) }, { wait: 3 }, { walk: [x0 + 5.5, 6.5] });
+    for (var c = 1; c <= n; c++) (function (c) { st.push({ act: function () { r.n = c; r.drop = { t: 0.3 }; sfx('water', 0.35); say(c + ' of ' + r.d + ' parts.', 'demo', 0, 'point'); } }, { wait: 0.9 }); })(c);
+    st.push({ walk: [x0 + 5.5, 2.5] }, { act: function () { sfx('lever', 0.5); r.anim = { k: 'float', t: 0 }; say('<b>' + n + '/' + r.d + '</b> is the same as <b>' + esc(GL.target(it)) + '</b>. The boat rises!', 'good'); } }, { wait: 2.4 }, { act: function () { r.anim = null; } });
+    return st; },
+  draw: function (r, P, Q, S) { var x0 = r.x0, cx = P(x0 + LK0), cw = (LK1 - LK0) * S, top = Q(1), hh = (RH - 2) * S, bot = top + hh, d = r.d || 1;
+    var fl = r.anim && r.anim.k === 'float', want = r.open ? 1 : r.n / d; r.wl = (r.wl || 0) + (want - (r.wl || 0)) * 0.12;
+    ctx.fillStyle = '#2a221d'; ctx.fillRect(cx, top, cw, hh);
+    var slosh = r.anim && r.anim.k === 'jam' ? Math.sin(r.anim.t * 18) * 0.12 * S * Math.max(0, 1 - r.anim.t) : 0, wy = bot - r.wl * hh;
+    ctx.fillStyle = '#2f6c90'; ctx.fillRect(cx, wy + slosh, cw, bot - wy - slosh); ctx.strokeStyle = '#7fd0e0'; ctx.lineWidth = 2; ctx.beginPath(); for (var k = 0; k <= 16; k++) { var xx = cx + cw * k / 16, yy = wy + slosh + Math.sin(now * 3 + k) * 0.03 * S; if (k) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy); } ctx.stroke();
+    ctx.strokeStyle = '#d8d2c488'; ctx.lineWidth = 1.5; for (var p = 1; p < d; p++) { var ly = bot - hh * p / d; ctx.beginPath(); ctx.moveTo(cx, ly); ctx.lineTo(cx + cw, ly); ctx.stroke(); }
+    ctx.strokeStyle = '#8b7d6a'; ctx.lineWidth = 3; ctx.strokeRect(cx, top, cw, hh);
+    if (r.guide) for (var c = 1; c <= r.n; c++) label(String(c), cx + 0.3 * S, bot - hh * (c - 0.5) / d, Math.min(S * 0.34, hh / d * 0.7), '#fff');
+    /* the boat: on the water; when the lock is right it rises to the door row and is the bridge */
+    var by = r.open ? Q(4) : wy - 0.55 * S; if (fl && !r.open) by = Math.max(Q(4), wy - 0.55 * S - Math.min(1, r.anim.t / 0.8) * (wy - 0.55 * S - Q(4)));
+    by = Math.min(by, bot - 0.75 * S);
+    ctx.fillStyle = '#8c6d4f'; ctx.beginPath(); ctx.moveTo(cx + 0.1 * S, by + 0.15 * S); ctx.lineTo(cx + cw - 0.1 * S, by + 0.15 * S); ctx.lineTo(cx + cw - 0.45 * S, by + 0.85 * S); ctx.lineTo(cx + 0.45 * S, by + 0.85 * S); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#3b2a1c'; ctx.lineWidth = 2; ctx.stroke(); ctx.fillStyle = '#a2835f'; ctx.fillRect(cx + 0.1 * S, by + 0.1 * S, cw - 0.2 * S, 0.12 * S);
+    var wo = r.objs[0], wx = P(wo.x + 0.5), wyy = Q(wo.y + 0.5), ang = r.n * 0.8 + (r.drop ? r.drop.t * 3 : 0);
+    ctx.strokeStyle = '#c9a45a'; ctx.lineWidth = Math.max(3, 0.09 * S); ctx.beginPath(); ctx.arc(wx, wyy, 0.38 * S, 0, 7); ctx.stroke();
+    for (var s = 0; s < 4; s++) { var a = ang + s * Math.PI / 2; ctx.beginPath(); ctx.moveTo(wx, wyy); ctx.lineTo(wx + Math.cos(a) * 0.38 * S, wyy + Math.sin(a) * 0.38 * S); ctx.stroke(); }
+    var lo = r.objs[1], lx = P(lo.x + 0.5), lyy = Q(lo.y + 0.7), pulled = (r.anim && (r.anim.k === 'pull' || r.anim.k === 'float')) || r.open;
+    ctx.fillStyle = '#4b3a2c'; ctx.fillRect(lx - 0.25 * S, lyy, 0.5 * S, 0.18 * S); ctx.strokeStyle = '#c9a45a'; ctx.lineWidth = Math.max(3, 0.08 * S); ctx.beginPath(); ctx.moveTo(lx, lyy); ctx.lineTo(lx + (pulled ? 0.32 : -0.32) * S, lyy - 0.5 * S); ctx.stroke();
+    ctx.fillStyle = '#b5483a'; ctx.beginPath(); ctx.arc(lx + (pulled ? 0.32 : -0.32) * S, lyy - 0.5 * S, 0.1 * S, 0, 7); ctx.fill();
+    label(r.n + ' of ' + d + ' parts', P(x0 + 6.5), Q(4.5), S * 0.3, '#c9bfa8');
+    label('WATER LOCK', P(x0 + 13.6), Q(8.5), S * 0.26, '#c9bfa8', 'right');
+    if (r.open) banner(P(x0 + 4), Q(0.05), S, DEFS.C.color); },
+  plaqueX: 1.5, plaqueW: 5.5
+};
+var NEED = { sort: 3, lock: 2, rapid: 4 };
+var PLANS = { A: PLAN, B: ['demo', 'p', 'p', 'sort', 'sort', 'rapid', 'crest'], C: ['demo', 'p', 'p', 'lock', 'lock', 'rapid', 'crest'] };
+/* every room asks its own machine: the new rooms (and a Chazara Hall that revisits them) use GS or GL */
+function GG(r) { var m = r && (r.mode || r.kind); return m === 'sort' ? GS : m === 'lock' ? GL : G[wing.id]; }
+/* 063: the Chazara Hall revisits the kind of room he missed most in this wing */
+function rapidMode(r) { var k = wing.id === 'B' ? 'sort' : wing.id === 'C' ? 'lock' : null; if (!k) return 'base';
+  var mk = 0, mb = 0, lvs = {}; wing.log.forEach(function (l) { if (l.first) return; if (l.room === k) { mk++; lvs[l.lv] = (lvs[l.lv] || 0) + 1; } else mb++; });
+  if (mk <= mb) return 'base'; if (k === 'sort') r.slv = Object.keys(lvs).sort(function (a, b) { return lvs[b] - lvs[a]; })[0]; return k; }
+
+/* ---------------- sound (approved library sounds only; Sound on/off; music after the first tap, quiet under speech) ---------------- */
+var SND = ART.replace(/pics\/$/, 'sounds/'), soundOn = true, sfxCache = {}, music = null;
+function playFile(f, vol) { if (!soundOn) return; try { var a = sfxCache[f]; if (!a) { a = sfxCache[f] = new Audio(SND + f + '.mp3'); a.preload = 'auto'; } var b = a.cloneNode(); b.volume = vol; var p = b.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+function sfx(n, vol) { playFile('game-sfx-' + n, vol || 0.4); }
+function jingle(n) { playFile('game-jingle-' + n, 0.5); }
+function startMusic() { if (music || !soundOn) return; try { music = new Audio(SND + 'game-music-kingdom.mp3'); music.loop = true; music.volume = 0; var p = music.play(); if (p && p.catch) p.catch(function () {}); } catch (e) { music = null; } }
+function duck() { if (!music) return; var sp = false; try { sp = voiceOK && speechSynthesis.speaking; } catch (e) {} var v = !soundOn ? 0 : sp ? 0.04 : 0.14; music.volume = Math.max(0, Math.min(1, music.volume + (v - music.volume) * 0.15)); }
+function setSound(on) { soundOn = on; var b = $('bSound'); if (b) { b.textContent = on ? 'Sound on' : 'Sound off'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  if (music) { if (on) { var p = music.play(); if (p && p.catch) p.catch(function () {}); } else music.pause(); } else if (on && started) startMusic(); }
+var started = false; ['pointerdown', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { if (!started) { started = true; startMusic(); } }, true); });
+
 /* ---------------- drawing helpers ---------------- */
 function label(t, x, y, size, color, align, maxW) { ctx.font = '700 ' + Math.max(11, size) + 'px system-ui,sans-serif'; ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = color || '#fff'; if (maxW) ctx.fillText(t, x, y, maxW); else ctx.fillText(t, x, y); }
 function plaque(x, y, w, h, t) { ctx.fillStyle = '#2b221d'; ctx.fillRect(x, y, w, h); ctx.strokeStyle = '#c9a45a'; ctx.lineWidth = 2; ctx.strokeRect(x + 2, y + 2, w - 4, h - 4); ctx.font = '800 ' + Math.max(12, h * 0.56) + 'px system-ui,sans-serif'; var s = Math.min(1, (w - 12) / Math.max(1, ctx.measureText(t).width)); label(t, x + w / 2, y + h / 2, Math.max(12, h * 0.56 * s), '#f3c95a'); }
@@ -403,7 +564,7 @@ function person(x, y, S, o) { var bob = Math.sin(o.step * 10) * 0.03 * S;
   ctx.fillStyle = '#111'; if (o.hat) { ctx.beginPath(); ctx.ellipse(x, y - 0.4 * S + bob, 0.24 * S, 0.06 * S, 0, 0, 7); ctx.fill(); ctx.fillRect(x - 0.12 * S, y - 0.55 * S + bob, 0.24 * S, 0.15 * S); }
   else { ctx.beginPath(); ctx.arc(x, y - 0.36 * S + bob, 0.1 * S, Math.PI, 0); ctx.fill(); }
   if (o.lamp) { var lx = x + o.dir * 0.27 * S, ly = y + 0.05 * S + bob; ctx.fillStyle = '#ffd36b33'; ctx.beginPath(); ctx.arc(lx, ly, 0.22 * S, 0, 7); ctx.fill(); ctx.fillStyle = '#ffd36b'; ctx.fillRect(lx - 0.05 * S, ly - 0.06 * S, 0.1 * S, 0.13 * S); }
-  (o.bag || []).forEach(function (t, i) { block(x + (i ? 0.35 * S : 0), y - 0.72 * S + bob - i * 0.25 * S, S * 0.8, t.tok); }); }
+  (o.bag || []).forEach(function (t, i) { if (t.scroll) { scrollIcon(x, y - 0.75 * S + bob, S * 0.8, t.tok); return; } block(x + (i ? 0.35 * S : 0), y - 0.72 * S + bob - i * 0.25 * S, S * 0.8, t.tok); }); }
 function drawTorch(x, y, S, lit, gold) { ctx.fillStyle = '#4b3a2c'; ctx.fillRect(x - 0.05 * S, y, 0.1 * S, 0.3 * S); if (!lit) return; var f = 0.85 + Math.sin(now * 13 + x) * 0.15; ctx.fillStyle = gold ? '#ffe28a55' : '#ff9d4a44'; ctx.beginPath(); ctx.arc(x, y - 0.02 * S, 0.3 * S * f, 0, 7); ctx.fill(); ctx.fillStyle = gold ? '#ffe28a' : '#ff9d4a'; ctx.beginPath(); ctx.ellipse(x, y - 0.04 * S, 0.07 * S, 0.14 * S * f, 0, 0, 7); ctx.fill(); }
 
 /* ---------------- scenes ---------------- */
@@ -423,12 +584,13 @@ function courtText() { var n = ['A', 'B', 'C'].filter(function (i) { return stat
 function buildWing(id) {
   var d = DEFS[id], w = WINGS[id];
   if (!w || w.done) { w = WINGS[id] = { id: id, def: d, log: [], rooms: null, done: false, helps: 0 }; }
-  map = mkMap(PLAN.length); scene = 'wing'; wing = w;
-  map.rooms = PLAN.map(function (k, i) { return (w.rooms && w.rooms[i]) || { i: i, x0: i * RW, kind: k, open: false, started: false }; });
+  map = mkMap(PLANS[id].length); scene = 'wing'; wing = w;
+  map.rooms = PLANS[id].map(function (k, i) { return (w.rooms && w.rooms[i]) || { i: i, x0: i * RW, kind: k, open: false, started: false }; });
   w.rooms = map.rooms;
   map.rooms.forEach(function (r, i) { r.x0 = i * RW; if (i > 0) setT(r.x0, 4, 0);
     if (r.kind === 'crest') { r.objs = [{ id: 'crest', x: r.x0 + 7, y: 4, solid: true, label: 'Open the treasure chest' }]; r.open = true; }
-    else { G[id].layout(r); setT(r.x0 + RW - 1, 4, 4); } });
+    else { if (r.kind === 'sort' && !r.slv) r.slv = pool('SS' + r.i, function () { return S_SETS[r.i === PLANS.B.indexOf('sort') ? 0 : 1].slice(); });
+      if (!(r.kind === 'rapid' && !r.mode)) GG(r).layout(r); setT(r.x0 + RW - 1, 4, 4); } });   /* a Chazara Hall is laid out when he walks in (063) */
   setT(0, 4, 9);
   hero.x = 1.5; hero.y = 4.5; hero.bag = []; camX = 0; $('where').textContent = d.name + ' · ' + d.grade + ' · ' + d.skill;
   enterRoom(map.rooms[0]);
@@ -437,7 +599,7 @@ function setTask(a, s) { var same = $('ask').textContent === a, sameS = $('sub')
 function side() { var h = '', r = curRoom();
   if (scene === 'wing') { var lit = wing.rooms.filter(function (x) { return x.kind !== 'crest' && x.open; }).length; h += '<span class="goal">Rooms lit ' + lit + ' of 6</span>'; }
   if (voiceOK && scene === 'wing' && wing.id === 'B' && r && r.item && !r.open) h += '<button id="bHear">Hear it</button>';
-  if (scene === 'wing' && r && r.kind === 'rapid' && !r.open) h += '<span class="sub">Chazara ' + (r.rapidDone || 0) + ' of 4</span>';
+  if (scene === 'wing' && r && NEED[r.kind] && !r.open) h += '<span class="sub">' + (r.kind === 'rapid' ? 'Chazara' : r.kind === 'sort' ? 'Scrolls' : 'Boats') + ' ' + (r.rapidDone || 0) + ' of ' + NEED[r.kind] + '</span>';
   h += '<span class="sub" title="First try, no help">Keys ' + stats.keys + '</span>';
   Object.keys(EQ).forEach(function (k) { h += '<span class="eq' + (have[k] ? ' on' : '') + '" title="' + esc(EQ[k].how) + '">' + EQ[k].name + '</span>'; });
   $('side').innerHTML = h;
@@ -447,15 +609,17 @@ function enterRoom(r) {
   if (scene !== 'wing' || r.started) { roomText(r); return; }
   r.started = true;
   if (r.kind === 'crest') { roomText(r); return; }
-  var g = G[wing.id];
+  if (r.kind === 'rapid' && !r.mode) { r.mode = rapidMode(r); if (r.mode === 'sort' && !r.slv) r.slv = S_SETS[rnd(2)][rnd(2)]; GG(r).layout(r);
+    if (r.mode !== 'base') say('Chazara: more ' + (r.mode === 'sort' ? 'scrolls' : 'water locks') + '. You can do it.', '', 3000, 'welcome'); }
+  var g = GG(r), firstNew = (r.kind === 'sort' || r.kind === 'lock') && PLANS[wing.id].indexOf(r.kind) === r.i;   /* 032: a new kind of room opens with Zeidy's example */
   r.queue = r.kind === 'rapid' ? RAPID.slice() : r.kind === 'demo' ? [] : [P_ITEMS[(r.i - 1) % 4]];
-  if (r.kind === 'demo') { r.item = g.pick('m', r); r.tries = 0; r.helped = true; g.begin(r); npc.show = true; npc.x = r.x0 + 1.5; npc.y = 2.5; npc.bag = [];
+  if (r.kind === 'demo' || firstNew) { r.item = g.pick('m', r); r.tries = 0; r.helped = true; g.begin(r); npc.show = true; npc.x = r.x0 + 1.5; npc.y = 2.5; npc.bag = [];
     runDemo(g.demo(r, r.item), function () { say('<b>Your turn.</b> A new one.', '', 2200, 'welcome'); nextItem(r); }); roomText(r); return; }
   nextItem(r);
 }
-function nextItem(r, which) { var g = G[wing.id]; which = which || (r.kind === 'demo' ? 'm' : r.queue.shift() || 'm'); r.item = g.pick(which, r); r.which = which; r.tries = 0; r.helped = false; r.anim = null; r.guide = null; r.count = null; guideOff(); g.begin(r); roomText(r); nudged = false; railPad(); }
+function nextItem(r, which) { var g = GG(r); which = which || (r.kind === 'demo' ? 'm' : r.queue.shift() || 'm'); r.item = g.pick(which, r); r.which = which; r.tries = 0; r.helped = false; r.anim = null; r.guide = null; r.count = null; guideOff(); g.begin(r); roomText(r); nudged = false; railPad(); }
 function roomText(r) {
-  if (scene !== 'wing') return; var g = G[wing.id];
+  if (scene !== 'wing') return; var g = GG(r);
   if (r.kind === 'crest') setTask(wing.def.name + ': the treasure room', 'Walk to the chest and press Use.');
   else if (r.open) setTask('The door is open.', 'Go through the door.');
   else if (demo) setTask('Watch Zeidy Shlomo.', 'He shows one. Then you try.');
@@ -466,19 +630,19 @@ function busyFor(r, ms) { r.busy = true; setTimeout(function () { r.busy = !!r.h
 
 /* ---------------- answering: the bank decides ---------------- */
 function submit(r, sent) {
-  if (r.open || demo) return; var g = G[wing.id], j = g.judge(r.item, sent); r.tries++;
+  if (r.open || demo) return; var g = GG(r), j = g.judge(r.item, sent); r.tries++;
   if (j.ok) {
-    var first = r.tries === 1 && !r.helped; wing.log.push({ lv: r.item.lv, i: r.item.i, first: first, helped: r.helped, tries: r.tries, room: r.kind, guided: !!r.guide });
+    var first = r.tries === 1 && !r.helped; wing.log.push({ lv: r.item.lv, i: r.item.i, first: first, helped: r.helped, tries: r.tries, room: r.mode && r.mode !== 'base' ? r.mode : r.kind, guided: !!r.guide });
     if (r.guide) { guideOff(); r.guide = null; g.good(r); say('<b>You did it!</b> Now a new one on your own.', 'good', 2600, 'clap'); r.busy = true; var w = r.which;
       setTimeout(function () { r.busy = false; nextItem(r, w); }, 1500); return; }
-    if (first) { stats.keys++; streak++; if (!have[wing.def.gift]) earn(wing.def.gift); if (streak >= 3) earn('boots'); } else streak = 0;
+    sfx('rise', 0.35); if (first) { sfx('crystal', 0.35); stats.keys++; streak++; if (!have[wing.def.gift]) earn(wing.def.gift); if (streak >= 3) earn('boots'); } else streak = 0;
     g.good(r); r.torch = first ? 'gold' : 'lit'; burst(r);
     var praise = first ? (streak >= 3 ? 'Right! <b>' + streak + ' in a row!</b>' : 'Right! You get a key.') : 'Right. Get it right the first time for a key.';
-    if (r.kind === 'rapid') { r.rapidDone = (r.rapidDone || 0) + 1;
-      if (r.rapidDone < 4) { say(praise + ' Next one!', 'good', 1300); r.busy = true; setTimeout(function () { r.busy = false; nextItem(r); }, 950); side(); return; } }
+    if (NEED[r.kind]) { r.rapidDone = (r.rapidDone || 0) + 1;
+      if (r.rapidDone < NEED[r.kind]) { say(praise + ' Next one!', 'good', 1300); r.busy = true; setTimeout(function () { r.busy = false; nextItem(r); }, 950); side(); return; } }
     say(praise + ' The room lights up!', 'good', 2600); r.busy = true; setTimeout(function () { r.busy = false; r.open = true; r.lightT = 0; roomText(r); }, 850); side(); return;
   }
-  streak = 0; var why = g.miss(r, j);
+  streak = 0; sfx('soft-miss', 0.4); var why = g.miss(r, j);
   if (r.guide) { say('Not yet. ' + why + ' Look at the steps.', 'miss', 0, 'point'); restartGuide(r); return; }
   if (r.tries >= 2) { say('Not yet. ' + why + ' <b>Let’s do it together.</b>', 'miss', 0, 'point'); var it = r.item; r.busy = true; r.helpPending = true;
     setTimeout(function () { r.busy = false; r.helpPending = false; if (r.item === it && !paused) teach(r); else if (r.item === it) r.wantHelp = true; }, 2600); }
@@ -486,16 +650,16 @@ function submit(r, sent) {
 }
 /* Teaching on repeated errors. First time in a wing: guided steps on his item. Again (or "Show me"): Zeidy works a different item
    of the same kind first, then the guided steps on his. The item is logged as helped; a fresh item follows for him alone. */
-function teach(r, showFirst) { if (!r || r.open || demo || !r.item || r.kind === 'crest' || r.guide) return; var g = G[wing.id];
+function teach(r, showFirst) { if (!r || r.open || demo || !r.item || r.kind === 'crest' || r.guide) return; var g = GG(r);
   r.helped = true; wing.helps++; var mine = r.item;
   if (showFirst || wing.helps >= 2) { var twin = g.pick(r.which || 'm', r), tries = 0; while (twin.i === mine.i && twin.lv === mine.lv && tries++ < 5) twin = g.pick(r.which || 'm', r);
     r.item = twin; g.begin(r); npc.show = true; npc.x = hero.x; npc.y = hero.y > 2 ? hero.y - 1 : hero.y + 1; npc.bag = []; path = null;
     say('Watch me do <b>another one</b> like it.', 'demo', 0, 'welcome');
     runDemo(g.demo(r, twin), function () { r.item = mine; g.begin(r); startGuide(r); }); roomText(r); return; }
   g.begin(r); startGuide(r); }
-function startGuide(r) { var g = G[wing.id]; while (hero.bag.length) home(hero.bag.pop()); var steps = g.guide(r); r.guide = { i: 0, t: 0, steps: steps, lastWarn: '' };
+function startGuide(r) { var g = GG(r); while (hero.bag.length) home(hero.bag.pop()); var steps = g.guide(r); r.guide = { i: 0, t: 0, steps: steps, lastWarn: '' };
   say('<b>Let’s do it together.</b> One step at a time.', 'demo', 2600, 'point'); renderGuide(r); roomText(r); }
-function restartGuide(r) { var g = G[wing.id]; setTimeout(function () { if (r.guide) { g.begin(r); startGuide(r); } }, 1300); }
+function restartGuide(r) { var g = GG(r); setTimeout(function () { if (r.guide) { g.begin(r); startGuide(r); } }, 1300); }
 function guideCheck(r) { if (!r || !r.guide) return; var s = r.guide.steps[r.guide.i]; if (!s) return;
   if (s.warn) { var w = s.warn() || ''; if (w && w !== r.guide.lastWarn) say(w, 'miss', 3200, 'point'); r.guide.lastWarn = w; }
   var moved = false; while (r.guide.steps[r.guide.i] && !r.guide.steps[r.guide.i].auto && r.guide.steps[r.guide.i].ok()) { r.guide.i++; moved = true; }
@@ -520,7 +684,7 @@ function skipDemo() { if (!demo) return; while (demo.i < demo.s.length) { var s 
 /* ---------------- the rail pad (Grade 4): big steps for fingers ---------------- */
 var padSig = '';
 function railPad() { var el = $('rail'), r = scene === 'wing' && wing.id === 'C' ? curRoom() : null;
-  if (!r || !r.item || r.open || r.kind === 'crest') { el.className = 'rail'; padSig = ''; return; }
+  if (!r || !r.item || r.open || r.kind === 'crest' || GG(r) !== GC) { el.className = 'rail'; padSig = ''; return; }
   var it = r.item.it, n = GC.n(r.item), h = GC.heroK(r), sig = [r.item.lv, r.item.i, n, h, r.anchor, r.guide ? r.guide.i : -1].join('|');
   el.className = 'rail on'; if (sig === padSig) return; padSig = sig;
   var marks = {}; it.line.marks.forEach(function (m) { marks[GC.kOf(r, m.v)] = m.label; }); var lamp = it.from ? GC.kOf(r, it.from.v) : -1, cnt = {};
@@ -546,13 +710,13 @@ function act(alt, rep) { lastInput = now; nudged = false; if (overlay || paused)
   var r = curRoom(); if (!r) return; var o = nearObj();
   if (scene === 'court') { var hd = Math.hypot(7.5 - hero.x, 8.5 - hero.y); if (hd < 1.6 && !rep) hall(); return; }
   if (o && o.id === 'crest') { if (!rep) summary(); return; }
-  if (r.item && !r.open) G[wing.id].use(r, o, alt, rep); }
+  if (r.item && !r.open) GG(r).use(r, o, alt, rep); }
 function key(e, down) { var k = e.key.toLowerCase(), m = { arrowleft: 'l', a: 'l', arrowright: 'r', d: 'r', arrowup: 'u', w: 'u', arrowdown: 'd', s: 'd' }[k];
   if (m) { keys[m] = down; if (down) { path = null; lastInput = now; } e.preventDefault(); return; }
   if (!down) return;
   if (k === ' ' || k === 'enter' || k === 'e') { if (overlay) { var g = document.querySelector('#card .gold'); if (g && k !== 'e' && !e.repeat) { g.click(); e.preventDefault(); } return; } act(false, e.repeat); e.preventDefault(); }
   else if (k === 'x' || k === 'backspace') { act(true, e.repeat); e.preventDefault(); }
-  else if (k === 'h') showMe(); else if ((k === 'p' || k === 'escape') && !e.repeat) togglePause(); }
+  else if (k === 'h') showMe(); else if (k === 'm' && !e.repeat) setSound(!soundOn); else if ((k === 'p' || k === 'escape') && !e.repeat) togglePause(); }
 window.addEventListener('keydown', function (e) { key(e, true); }); window.addEventListener('keyup', function (e) { key(e, false); });
 window.addEventListener('blur', function () { keys = {}; padDir = null; hold = null; });
 document.querySelectorAll('.dpad button').forEach(function (b) { var d = b.getAttribute('data-d').split(',').map(Number);
@@ -563,7 +727,7 @@ document.querySelectorAll('.dpad button').forEach(function (b) { var d = b.getAt
   b.addEventListener('pointerdown', function (e) { e.preventDefault(); act(alt, false); hold = { alt: alt, t: 0.45 }; });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { b.addEventListener(ev, function () { hold = null; }); });
   b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); act(alt, e.repeat); } }); });
-$('bHelp').addEventListener('click', showMe); $('bPause').addEventListener('click', togglePause);
+$('bHelp').addEventListener('click', showMe); $('bSound').addEventListener('click', function () { setSound(!soundOn); }); $('bPause').addEventListener('click', togglePause);
 cv.addEventListener('pointerdown', function (e) { if (overlay || paused || demo) { if (demo) skipDemo(); return; } lastInput = now; nudged = false;
   var b = cv.getBoundingClientRect(), px = (e.clientX - b.left - OX) / (T * SC) + camX, py = (e.clientY - b.top - OY) / (T * SC), tx = Math.floor(px), ty = Math.floor(py);
   var r = roomAt(tx); if (!r) return;
@@ -575,7 +739,7 @@ cv.addEventListener('pointerdown', function (e) { if (overlay || paused || demo)
   if (scene === 'wing' && r.kind === 'crest' && tx === r.x0 + 7 && ty === 4) { walkTo(nextTo(tx, ty), summary); return; }
   if (scene === 'wing' && tile(tx, ty) === 4 && r.open) { walkTo([[tx + 2, ty]]); return; }
   if (scene === 'wing' && VW < RW && r.open && r === curRoom() && px > camX + VW - 1.2 && Math.abs(py - 4.5) < 1.2) { walkTo([[r.x0 + 13, 4]]); return; }
-  if (scene === 'wing' && r === curRoom() && r.item) { if (wing.id === 'A' && have.gear) { var o = GA.holdable(r, tx, ty); if (o) { GA.crank(r, o.id, false); hold = { alt: false, t: 0.45, obj: o }; return; } } if (G[wing.id].tap(r, tx, ty, px)) return; }
+  if (scene === 'wing' && r === curRoom() && r.item) { if (GG(r) === GA && have.gear) { var o = GA.holdable(r, tx, ty); if (o) { GA.crank(r, o.id, false); hold = { alt: false, t: 0.45, obj: o }; return; } } if (GG(r).tap(r, tx, ty, px)) return; }
   if (!solid(tx, ty)) walkTo([[tx, ty]]); else { var n = nextTo(tx, ty); if (n.length) walkTo(n); } });
 cv.addEventListener('pointerup', function () { hold = null; }); cv.addEventListener('pointercancel', function () { hold = null; });
 function targets(r) { var o = (r.objs || []).map(function (b) { return [b.x, b.y]; });
@@ -592,10 +756,11 @@ function togglePause() { if (scene === 'title' || (overlay && !paused)) return; 
   card('<h2>Paused</h2><p>The castle waits for you.</p><div class="row"><button class="gold" id="cRes">Keep going</button>' + (scene === 'wing' ? '<button id="cOut">Back to the courtyard</button>' : '') + '</div>');
   $('cRes').onclick = togglePause; var o = $('cOut'); if (o) o.onclick = function () { paused = false; closeCard(); if (demo) skipDemo(); hush(); buildCourt(); }; }
 function summary() { if (!wing) return; var L = wing.log, own = L.filter(function (x) { return !x.guided; }), first = own.filter(function (x) { return x.first; }).length, guided = L.filter(function (x) { return x.guided; }).length;
-  var pct = own.length ? first / own.length : 0, st = pct >= 0.8 && !guided ? 3 : pct >= 0.5 ? 2 : 1, d = wing.def; wing.done = true; stats.done[wing.id] = true; stats.crests[wing.id] = Math.max(stats.crests[wing.id] || 0, st);
+  var pct = own.length ? first / own.length : 0, st = pct >= 0.8 && !guided ? 3 : pct >= 0.5 ? 2 : 1, d = wing.def, prev = stats.crests[wing.id] || 0; wing.done = true; jingle('chapter'); stats.done[wing.id] = true; stats.crests[wing.id] = Math.max(stats.crests[wing.id] || 0, st);
   card(zbig('clap') + '<h2>' + esc(d.name) + ' is fixed!</h2><div class="stars">' + '★★★'.slice(0, st) + '<span style="opacity:.25">' + '★★★'.slice(st) + '</span></div>' +
     '<p>' + (have[d.gift] ? 'You have the <b>' + esc(EQ[d.gift].name) + '</b>.' : 'Get one right the first time to win the <b>' + esc(EQ[d.gift].name) + '</b>.') + '</p>' +
     '<p><b>' + first + ' of ' + (own.length + guided) + '</b> right the first time.' + (guided ? ' We did ' + guided + ' together.' : '') + '</p>' +
+    (prev ? '<p>' + (st > prev ? '<b>New best!</b>' : 'Your best today: ' + '★★★'.slice(0, prev)) + '</p>' : '') +
     '<p>' + esc(d.grade) + ' · ' + esc(d.skill) + '</p><div class="row"><button class="gold" id="cBack">See the courtyard</button><button id="cAgain">Play this wing again</button></div>');
   $('cBack').onclick = function () { var id = wing.id; closeCard(); buildCourt(); hero.x = DEFS[id].col + 0.5; hero.y = 1.5; courtFx = { id: id, t: 0 }; say('Look! Your work ' + esc(DEFS[id].does) + '.', 'good', 3200, 'welcome'); };
   $('cAgain').onclick = function () { var id = wing.id; closeCard(); WINGS[id] = null; buildWing(id); }; }
@@ -604,7 +769,7 @@ function hall() { var miss = ['A', 'B', 'C'].filter(function (i) { return !stats
   var all = Object.keys(WINGS).map(function (k) { return WINGS[k]; }).filter(Boolean), firsts = 0, n = 0; all.forEach(function (w) { w.log.forEach(function (l) { if (!l.guided) { n++; if (l.first) firsts++; } }); });
   card(zbig('welcome') + '<h2>The Great Hall</h2><p><b>You fixed the castle!</b></p><p>' + firsts + ' of ' + n + ' right the first time · ' + stats.keys + ' keys · ' +
     Object.keys(EQ).filter(function (k) { return have[k]; }).map(function (k) { return EQ[k].name; }).join(', ') + '</p><div class="row"><button class="gold" id="cEnd">Back to the courtyard</button></div>');
-  $('cEnd').onclick = function () { closeCard(); }; stats.hall = true; }
+  $('cEnd').onclick = function () { closeCard(); }; stats.hall = true; jingle('summit'); }
 function title() { card(zbig('lamp') + '<h2>The Castle of Keys</h2><p>The old castle is dark. Fix its 3 machines.</p><p>Light every room. Then open the Great Hall.</p><div class="row"><button class="gold" id="cGo">Start</button></div>');
   $('cGo').onclick = function () { closeCard(); scene = 'court'; buildCourt(); say('Pick a gate. Walk in.', '', 4000, 'welcome'); }; }
 
@@ -632,14 +797,14 @@ function update(dt) {
   if (scene === 'wing' && r && !r.started) enterRoom(r);
   if (scene === 'wing' || scene === 'court') { var base = scene === 'wing' ? Math.floor(hero.x / RW) * RW : 0, cw = scene === 'wing' ? roomAt(Math.floor(hero.x)) : null, want = VW >= RW || (cw && !cw.open && cw.kind !== 'crest') ? base : Math.max(base, Math.min(base + RW - VW, hero.x - VW / 2));   /* phone: still while he works (all of the machine is in columns 0-11); it follows him to the open door */ camX += (want - camX) * Math.min(1, dt * 7); if (Math.abs(want - camX) < 0.01) camX = want; camStill = camX === want; }
   if (scene === 'wing' && wing.id === 'C' && r) { if (r.guide) guideCheck(r); railPad(); }
-  if (scene === 'wing' && r && r.item && !r.open && !nudged && now - lastInput > 25) { nudged = true; say('Take your time. ' + esc(r.guide ? 'Follow the step that is lit.' : G[wing.id].sub(r.item)), '', 6000); }
+  if (scene === 'wing' && r && r.item && !r.open && !nudged && now - lastInput > 25) { nudged = true; say('Take your time. ' + esc(r.guide ? 'Follow the step that is lit.' : GG(r).sub(r.item)), '', 6000); }
 }
 function move(dx, dy) { var rad = 0.3; if (!hit(hero.x + dx, hero.y, rad)) hero.x += dx; if (!hit(hero.x, hero.y + dy, rad)) hero.y += dy; hero.step += Math.hypot(dx, dy) / 4.6; }
 function onTile(tx, ty) { var k = tile(tx, ty);
   if (scene === 'court' && k === 8) { var id = ['A', 'B', 'C'].filter(function (i) { return DEFS[i].col === tx; })[0]; path = null; keys = {}; hush(); buildWing(id); return; }
   if (scene === 'court' && k === 10) { path = null; hero.y = 7.5; hall(); return; }
   if (scene === 'wing' && k === 9) { var wid = wing.id; path = null; keys = {}; buildCourt(); hero.x = DEFS[wid].col + 0.5; hero.y = 1.5; return; }
-  if (scene === 'wing') { var r = roomAt(tx); if (r && r.item && G[wing.id].step) G[wing.id].step(r, tx - r.x0, ty); } }
+  if (scene === 'wing') { var r = roomAt(tx); if (r && r.item && GG(r).step) GG(r).step(r, tx - r.x0, ty); } }
 
 function draw() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.fillStyle = '#0d0a08'; ctx.fillRect(0, 0, W, H); if (!map) return;
@@ -660,14 +825,14 @@ function draw() {
   if (scene === 'court') drawCourt(P, Q, S);
   if (scene === 'wing') map.rooms.forEach(function (r) { if (r.x0 + RW < x0 || r.x0 > x1) return;
     drawTorch(P(r.x0 + 6.5), Q(0.55), S, !!r.torch || r.kind === 'crest', r.torch === 'gold'); drawTorch(P(r.x0 + 1.5), Q(0.55), S, true, false);
-    if (r.kind === 'crest') drawCrest(r, P, Q, S); else if (r.started && r.item) G[wing.id].draw(r, P, Q, S);
+    if (r.kind === 'crest') drawCrest(r, P, Q, S); else if (r.started && r.item) GG(r).draw(r, P, Q, S);
     if (r.kind === 'rapid' && r.started) label('CHAZARA HALL', P(r.x0 + 1.2), Q(8.5), S * 0.28, '#c9bfa8', 'left'); });
   if (npc.show) person(P(npc.x), Q(npc.y), S, { coat: '#3a3029', beard: true, hat: true, step: npc.step, dir: 1, bag: npc.bag });
   person(P(hero.x), Q(hero.y), S, { coat: '#2f6f7a', lamp: true, step: hero.step, dir: hero.dir, bag: hero.bag, boots: have.boots, satchel: have.satchel });
   if (scene === 'wing') darkness(P, Q, S, x0, x1);
   if (scene === 'wing' && VW < RW) { var cr = curRoom(); if (cr && cr.open && cr.x0 + 14 >= camX + VW - 0.2) {   /* phone: the open door is past the edge: a gold arrow points to it */
     var ex = OX + VW * S - 0.55 * S, ey = Q(4.5), pu = 0.08 * S * Math.sin(now * 6); ctx.fillStyle = '#f3c95a'; ctx.beginPath(); ctx.moveTo(ex + 0.4 * S + pu, ey); ctx.lineTo(ex - 0.15 * S + pu, ey - 0.42 * S); ctx.lineTo(ex - 0.15 * S + pu, ey + 0.42 * S); ctx.closePath(); ctx.fill(); } }
-  if (scene === 'wing') map.rooms.forEach(function (r) { if (r.started && r.item && !r.open && r.kind !== 'crest' && r.x0 + RW >= x0 && r.x0 <= x1) { var g = G[wing.id]; plaque(P(r.x0 + g.plaqueX), Q(0.08), g.plaqueW * S, 0.82 * S, g.plaque(r)); } });
+  if (scene === 'wing') map.rooms.forEach(function (r) { if (r.started && r.item && !r.open && r.kind !== 'crest' && r.x0 + RW >= x0 && r.x0 <= x1) { var g = GG(r); plaque(P(r.x0 + g.plaqueX), Q(0.08), g.plaqueW * S, 0.82 * S, g.plaque(r)); } });
   fx.forEach(function (f) { if (f.k === 'spark') { ctx.fillStyle = 'rgba(255,226,138,' + (1 - f.t) + ')'; ctx.fillRect(P(f.x), Q(f.y), 0.09 * S, 0.09 * S); }
     if (f.k === 'slide') { ctx.strokeStyle = 'rgba(127,208,224,' + (1 - f.t) + ')'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(P(f.x), Q(RY), (0.2 + f.t) * S, 0, 7); ctx.stroke(); }
     if (f.k === 'eq') { ctx.strokeStyle = 'rgba(243,201,90,' + (1 - f.t / 1.6) + ')'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(P(hero.x), Q(hero.y), (0.3 + f.t * 1.4) * S, 0, 7); ctx.stroke(); }
@@ -704,11 +869,12 @@ function drawCrest(r, P, Q, S) { var x = P(r.x0 + 7.5), y = Q(4.5), c = wing.def
   ctx.fillStyle = '#7d5833'; if (open) ctx.fillRect(x - 0.45 * S, y - 0.55 * S, 0.9 * S, 0.2 * S); else ctx.fillRect(x - 0.45 * S, y - 0.35 * S, 0.9 * S, 0.2 * S);
   ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y + 0.08 * S, 0.12 * S, 0, 7); ctx.fill();
   var lit = wing.log.filter(function (l) { return l.first; }).length; for (var i = 0; i < Math.min(12, lit); i++) drawTorch(P(r.x0 + 2 + i), Q(7.6), S * 0.7, true, true); }
-function frame(t) { var dt = Math.min(0.05, (t - last) / 1000 || 0); last = t; now = t / 1000; if (!lastInput) lastInput = now; update(dt); draw(); requestAnimationFrame(frame); }
+var FT = [];   /* 092: the last 600 frame times, for the QA script */
+function frame(t) { if (last) { FT.push(t - last); if (FT.length > 600) FT.shift(); } duck(); var dt = Math.min(0.05, (t - last) / 1000 || 0); last = t; now = t / 1000; if (!lastInput) lastInput = now; update(dt); draw(); requestAnimationFrame(frame); }
 
 /* ---------------- for the private QA scripts only: read the state, never change it ---------------- */
 window.CASTLE = {
-  snap: function () { var r = curRoom(); return { scene: scene, wing: wing && wing.id, room: r ? r.i : null, kind: r && r.kind, open: !!(r && r.open), busy: !!(r && r.busy), demo: !!demo, paused: paused, overlay: overlay,
+  snap: function () { var r = curRoom(); return { scene: scene, wing: wing && wing.id, room: r ? r.i : null, kind: r && r.kind, mode: r && r.mode, open: !!(r && r.open), busy: !!(r && r.busy), demo: !!demo, paused: paused, overlay: overlay,
     hero: { x: hero.x, y: hero.y, bag: hero.bag.map(function (t) { return t.tok; }) }, item: r && r.item ? { lv: r.item.lv, i: r.item.i, d: r.item.d, word: r.item.it && r.item.it.word } : null,
     tries: r && r.tries, helped: !!(r && r.helped), guide: r && r.guide ? { i: r.guide.i, n: r.guide.steps.length } : null, rapidDone: r && r.rapidDone || 0, beams: r && r.beams, stones: r && r.stones, anchor: r && r.anchor,
     heroK: r && wing && wing.id === 'C' && r.item ? GC.heroK(r) : null, planks: r && r.planks ? r.planks.map(function (p) { return p && p.tok; }) : null,
@@ -716,7 +882,11 @@ window.CASTLE = {
     tilePx: T * SC, vw: VW, crests: Object.assign({}, stats.crests), done: Object.assign({}, stats.done), hall: !!stats.hall, x0: r ? r.x0 : 0, camStill: camStill,
     railN: r && r.item && wing && wing.id === 'C' ? GC.n(r.item) : null, line: r && r.item && r.item.it && r.item.it.line ? r.item.it.line : null, gates: r && r.item && r.item.it && r.item.it.gates ? r.item.it.gates : null, from: r && r.item && r.item.it ? r.item.it.from : null }; },
   toClient: function (x, y) { var b = cv.getBoundingClientRect(); return { x: b.left + OX + (x - camX) * T * SC, y: b.top + OY + y * T * SC }; },
-  railX: function (k) { return GC.tx(curRoom(), k); }, toks: toks
+  railX: function (k) { return GC.tx(curRoom(), k); }, toks: toks,
+  perf: function (reset) { if (reset) { FT.length = 0; return null; } var a = FT.slice().sort(function (x, y) { return x - y; }), n = a.length, sum = a.reduce(function (s, v) { return s + v; }, 0); return { n: n, avgMs: n ? sum / n : 0, p95Ms: n ? a[Math.floor(n * 0.95)] : 0, maxMs: n ? a[n - 1] : 0, fps: n ? 1000 * n / sum : 0 }; },
+  lock: function () { var r = curRoom(); return r && GG(r) === GL ? { n: r.n, d: r.d, target: GL.target(r.item), objs: r.objs } : null; },
+  lib: function () { var r = curRoom(); return r && GG(r) === GS ? { slv: r.slv, shelves: r.objs.filter(function (o) { return o.id === 'shelf'; }), scroll: r.tiles && r.tiles[0], face: GS.face(r), gs: r.gs, placed: r.placed.slice(), mode: r.mode } : null; },
+  sound: function () { return { on: soundOn, music: !!music, musicVol: music ? music.volume : 0 }; }
 };
 resize(); title(); requestAnimationFrame(frame);
 })();
