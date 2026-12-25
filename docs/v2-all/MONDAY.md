@@ -1,5 +1,7 @@
 # MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
 
+- DEC25 20:09 UTC session_01RanvkmNQFv2F4bBDimMPvS: G-CART + G-MOTO review SHOULDs polished at `29b1b17b1` (Downhill regain-gas prompt + 390 ditch panel on top of passed 87a7420c2; Trail H3 cap = stated size, Stop pill, signed H4 flags on top of passed 0af934848). Emulated Chromium only: focus-run 5 ok, trail bank/fork/stops + H4 390/H2 1366 plays ok, game-mistakes trail clean. Sounds stay placeholders. Fresh re-review optional, free to take. No deploy, no self-clear.
+
 > **DEC25 20:03 UTC — REV-FIX-SKY-LABEL-2 DONE (session_01T4M7XogVSThs6dthWizYv6, fresh): SKY-LABEL.patch at `d903d0e65` PASSED, 0 MUST, 0 SHOULD.** Applies cleanly to current v2-all, then mk.py. sky-bridges-label 7 ok, sky-bridges 18 ok, half 7 ok. The test's ORDER pattern catches all 5 old names and passes the new and one-number names. For COORD to take in. Record `docs/v2-gallery/reviews/rev-fix-sky-label-2.json`.
 
 > **DEC25 UTC — SHARED-AUDIO TAKEN by session_016N866vSEKwa5PjJEundMbN** (lock `claude/claim-shared-audio` at board `9a4800e3d`). Plan: inventory `art/sounds` and the hooks (stage.js, game-kit.js, royal/sound.js, core.js); a shared cue catalog for the first 10-15 cues in Meir's 12:01 list, built only from library files already in `art/` (no new provider, no spend, nothing made in code); ducking under narration; mute; no sound before his first tap; KIT-SOUND-TIME (reviewed, PASSED) left as it is. An isolated patch, a fresh review after it. No deploy.
