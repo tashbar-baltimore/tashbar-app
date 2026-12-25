@@ -4,7 +4,7 @@
  "builder": "session_01T5wrco47A5hZZ6LhGnpp1T",
  "commit": "41d8249dd5608c9388d516a0845d894b4943ab35",
  "branch": "claude/fix-k-game-pay-2",
- "date": "2026-12-26 00:20 UTC",
+ "date": "2026-12-25 22:24 UTC",
  "verdict": "PASSED (0 MUST, 0 SHOULD, 2 notes)",
  "how": "Exact commit checked out (detached). Read the whole diff 4bf441eb4..41d8249dd (k-numbers/frame.js, kit.js, peek.html, k-shapes/kit.js, play-k1.js, server-pay.js) against src/V2Money.js v2GameSave (time rule: used + ms <= now - R.at + 5000) and stage/server.js gameAuto(game, onLive). Checked every K Numbers page that sends NK.answer (frame.js run, peek.html Play and replay) and every K Shapes entry (Start, replay) calls the new Play hook. Ran server-pay.js: FAILS 0, OKS 4. Ran PK1ONLY=K play-k1.js (money on, real server code): FAILS 0, OKS 14; K Peek at 1366 and 390: the server accepted 11 of 11 saves. My own mutation (k-numbers/kit.js only: clock from page load again, no restart at Play or when the round goes live; round still opens at Play): server-pay fails by name, 'K Numbers: the server refused 1 saves for time' and 'K Peek: the server refused 2 saves for time'. Restored.",
  "good": [
