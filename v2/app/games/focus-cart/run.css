@@ -25,6 +25,7 @@ html, body.dr { margin: 0; height: 100%; overflow: hidden; background: #cfe2ea; 
   color: #1d2433; box-shadow: 0 3px 10px rgba(0,0,0,.25); cursor: pointer; touch-action: none; user-select: none; }
 #lanes span.fact { font-size: 32px; white-space: nowrap; }
 #lanes .l0 { border-color: #2fd3ff; } #lanes .l1 { border-color: #ff4fd8; } #lanes .l2 { border-color: #ffb21f; }
+#lanes span.typed { box-shadow: 0 0 0 5px #fff, 0 0 18px 6px rgba(255,255,255,.85); }
 #lanes span.right { background: #1f9d55; color: #fff; border-color: #fff; } #lanes span.miss { background: #7b7b7b; color: #fff; border-color: #fff; }
 #help { position: fixed; left: 50%; top: 200px; transform: translateX(-50%); background: rgba(31,42,68,.85); color: #fff; border-radius: 14px; padding: 8px 18px; font-size: 20px; z-index: 5; opacity: 0; transition: opacity .5s; pointer-events: none; }
 #toast { position: fixed; left: 50%; top: 44%; transform: translateX(-50%); max-width: 86vw; text-align: center; font-size: 28px; font-weight: 700; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.7);
@@ -55,6 +56,7 @@ html, body.dr { margin: 0; height: 100%; overflow: hidden; background: #cfe2ea; 
 .dr-unlock { color: #5b6478; } .dr-cups { margin: 0 0 6px; font-weight: 700; }
 .dr-dots { display: inline-flex; flex-direction: column; gap: 3px; margin: 4px 0 8px; } .dr-dots div { display: flex; gap: 3px; }
 .dr-dots i { width: 13px; height: 13px; border-radius: 50%; background: #2f7fd8; } .dr-dots i.g { background: #e0a21c; }
+@media (max-height: 820px) { .dr-end { padding: 12px 26px; font-size: 19px; } .dr-end p { margin: 6px 0; } .dr-end h2 { font-size: 24px; margin: 2px 0 4px; } }
 .dr-panel ol { text-align: left; margin: 6px auto 12px; max-width: 360px; font-size: 22px; } .dr-panel li { margin: 4px 0; }
 @media (max-width: 600px) {
   #top { flex-direction: column; align-items: stretch; } #race { justify-content: flex-end; } #race span { font-size: 18px; padding: 4px 10px; }
@@ -91,3 +93,9 @@ body.dr-off #pads, body.dr-off #tb, body.dr-off #mission { display: none; }
 .ftag{position:absolute;left:0;top:0;background:rgba(31,42,68,.88);color:#fff;font:800 15px/1 system-ui,sans-serif;padding:4px 9px;border-radius:10px;white-space:nowrap}
 .ftag.champ{background:#e0a400;color:#2b1d00}
 .fpop{position:absolute;left:0;top:0;font:900 34px/1 system-ui,sans-serif;color:#ffe27a;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+
+/* part 6: the three stages on the start card and the three medals at the end */
+.dr-stages { text-align: left; margin: 6px auto 8px; max-width: 420px; font-size: 19px; } .dr-stages li { margin: 3px 0; }
+.dr-medals { display: flex; flex-direction: column; gap: 4px; margin: 6px auto; max-width: 440px; }
+.dr-medals span { border-radius: 10px; padding: 3px 10px; background: #eef0f5; color: #5a6275; font-size: 17px; } .dr-medals span.on { background: #fff4c7; color: #6b4b00; font-weight: 700; }
+@media (max-width: 600px) { .dr-stages { font-size: 16px; } .dr-medals span { font-size: 15px; } }

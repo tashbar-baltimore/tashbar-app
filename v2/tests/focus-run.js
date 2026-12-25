@@ -71,6 +71,10 @@ module.exports = async function (browser) {
         await pg.waitForFunction((i) => window.__run.G.log.length > i, g1.i, { timeout: 30000 });
         const r1 = await pg.evaluate(() => ({ log: window.__run.G.log.slice(-1)[0], cents: window.STAGE.cents, boost: window.__run.R.P.boost, card: document.getElementById('card').className }));
         if (!r1.log.ok || r1.cents <= c0 || r1.boost > 0.5 || r1.card !== 'ok')   /* G-CART part 2 (Meir 2:46 PM): a right answer no longer surges him forward; turbo is saved and fired by him */ out.fails.push(`Downhill Run ${tag}: a tap on the right answer: ${JSON.stringify(r1)}`);
+        /* cold play 12-25: a tap on the last gate's green answer (still on screen while "Right!" shows) must not choose the next gate, whose numbers he has not seen */
+        await pg.click('#lanes span.right', { force: true }).catch(() => {});
+        const stale = await pg.evaluate(() => ({ acted: window.__run.G.acted, open: window.__run.G.open }));
+        if (stale.acted || stale.open) out.fails.push(`Downhill Run ${tag}: a tap on the old answer chose the next gate ${JSON.stringify(stale)}`);
         await pg.waitForFunction(() => { const g = window.__run.R.G.list.find((x) => x.q && !x.done); return g && g.i === 1; }, null, { timeout: 30000 });
         const g2 = await pg.evaluate(() => { const g = window.__run.R.G.list.find((x) => x.q && !x.done); return { rk: g.q.items.findIndex((x) => x.right), fi: window.__run.G.cur[1].fi }; });
         /* the skid starts at the miss and runs down in about a second, but the log line can come seconds later (COORD 2026-12-24: read 4-8 s after on
@@ -83,7 +87,20 @@ module.exports = async function (browser) {
         await pg.waitForFunction(() => window.__run.G.log.length > 1, null, { timeout: 30000 });
         const r2 = await pg.evaluate(() => ({ log: window.__run.G.log[1], card: document.getElementById('card').className, text: document.getElementById('card').textContent, rightLane: !!document.querySelector('#lanes span.right'), skid: window.__skidMax, back: window.__run.G.back.slice() }));
         if (r2.log.ok || r2.card !== 'why' || !/=/.test(r2.text) || !r2.rightLane || !(r2.skid > 0) || !r2.back.some((b) => b.fi === g2.fi && b.at === 4)) out.fails.push(`Downhill Run ${tag}: a wrong gate: ${JSON.stringify(r2)}`);
+        /* typing the answer (top-row digits) steers to the gate with that number, like a tap; a stray digit first does not stop it */
+        if (W > 900) { await pg.waitForFunction(() => window.__run.G.open && ![...document.querySelectorAll('#lanes span')].some((e) => /×/.test(e.textContent)), null, { timeout: 40000 }).catch(() => {});
+          const tv = await pg.evaluate(() => { const g = window.__run.R.G.list.find((x) => x.q && !x.done), k = g.q.items.findIndex((x) => x.right); return { k, v: document.querySelectorAll('#lanes span')[k].textContent, open: window.__run.G.open }; });
+          if (tv.open && !/×/.test(tv.v)) { await pg.keyboard.press('Digit7'); for (const ch of tv.v) await pg.keyboard.press('Digit' + ch);
+            const ty = await pg.evaluate((k) => ({ acted: window.__run.G.acted, typed: [...document.querySelectorAll('#lanes span')].map((e) => e.classList.contains('typed')) }), tv.k);
+            if (!ty.acted || !ty.typed[tv.k] || ty.typed.filter(Boolean).length !== 1) out.fails.push(`Downhill Run ${tag}: typing ${tv.v} did not choose its gate ${JSON.stringify(ty)}`); } }
         await pg.keyboard.up('ArrowUp');
+        /* ADOPTED 19:43 (part 6): three stages, each its own place, in order (forest or meadow, canyon, snow peak), the canyon the rockiest, a stage line on screen */
+        const sg = await pg.evaluate(() => { const out = []; for (let ci = 0; ci < window.__run.courses.length; ci++) { const c = window.__run.build(ci); let at = 0; const th = [];
+            c.segs.forEach((g) => { if (th[th.length - 1] !== g.theme) th.push(g.theme); at += g.len; });
+            const e0 = c.gates[3] + 40, e1 = c.gates[7] + 40, per = (a, b) => c.rocks.filter((r) => r[0] >= a && r[0] < b).length / ((b - a) / 100);
+            out.push({ th: th.join('>'), r0: per(140, e0), r1: per(e0, e1), r2: per(e1, c.gates[11] + 150) }); }
+          return { out, line: document.getElementById('mission').textContent }; });
+        if (sg.out.some((o) => !/^(forest|meadow)>canyon>peak$/.test(o.th) || !(o.r1 > o.r0 && o.r1 > o.r2)) || !/^Stage [123] of 3: /.test(sg.line)) out.fails.push(`Downhill Run ${tag}: three stages ${JSON.stringify(sg)}`);
         /* G-CART part 2: Space = gas, B = brake, T fires a saved turbo, P pauses exactly where he is */
         await pg.keyboard.down('Space'); const gas = await pg.evaluate(() => window.__run.R.ctx.held.up); await pg.keyboard.up('Space');
         await pg.keyboard.down('KeyB'); const brk = await pg.evaluate(() => window.__run.R.ctx.held.dn); await pg.keyboard.up('KeyB');
@@ -98,7 +115,7 @@ module.exports = async function (browser) {
         const q = await pg.evaluate(() => ({ q: !!window.__run.R.Q, fps: window.__run.R.M ? Math.round(window.__run.R.M.fps) : null }));
         if (!q.q) out.fails.push(`Downhill Run ${tag}: no adaptive quality`);
         if (errs.length) out.fails.push(`Downhill Run ${tag}: page errors ${errs.slice(0, 3).join(' | ')}`);
-        else out.oks.push(`Downhill Run ${tag}: keys steer, a tap flies to its answer, right pays (no surge), Space gas, B brake, T fires a saved turbo, P pauses exactly, wrong skids and shows the way, the fact comes back, answers clear of the top bar`);
+        else out.oks.push(`Downhill Run ${tag}: keys steer, a tap flies to its answer, right pays (no surge), Space gas, B brake, T fires a saved turbo, P pauses exactly, wrong skids and shows the way, the fact comes back, answers clear of the top bar, three stages (forest, canyon, peak), a tap on the old answer chooses nothing${W > 900 ? ', typing a number steers to its gate' : ''}`);
       } catch (e) { out.fails.push(`Downhill Run ${tag}: ${String(e).slice(0, 200)}`); }
       await ctx.close();
     }
