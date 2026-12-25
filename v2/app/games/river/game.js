@@ -713,21 +713,21 @@ function harbourTurn(pl) { const run = R; R.hb = { pl, i: 0, first: 0, run, busy
   const pad = document.createElement('div'); pad.id = 'hbpad'; pad.className = 'rv-lk';
   pad.innerHTML = '<button class="rv-lkb" id="hbl" type="button" aria-label="Move the crate back one mark">◀ Back</button><button class="rv-lkb" id="hbr" type="button" aria-label="Move the crate on one mark">On ▶</button><button class="st-go rv-lko" id="hbgo" type="button">Put it here</button>';
   ($('.rv-run') || document.body).appendChild(pad); const bo = document.getElementById('boost'); if (bo) bo.remove(); $('#hbl').onclick = () => hbStep(-1); $('#hbr').onclick = () => hbStep(1); $('#hbgo').onclick = () => hbGo();
-  hint('Move with ◀ ▶ or ← →. Then tap Put it here.'); SP('The harbour! Put each crate in its place on the wall.'); hbNext(); }
-function hbNext() { const h = R && R.hb; if (!h) return; const cr = h.pl.crates[h.i];
+  hint('Move with ◀ ▶ or ← →. Then tap Put it here.'); SP('The harbour! Put each crate in its place. Put ' + pl.crates[0].label + ' on the wall.'); hbNext(); }
+function hbNext(say) { const h = R && R.hb; if (!h) return; const cr = h.pl.crates[h.i]; if (say) SP('Put ' + cr.label + ' on the wall.');
   const q = $('#hbq'); if (q) q.innerHTML = 'Put ' + HP.nums(cr.label) + ' on the wall.' + (h.missed ? '<span class="rv-hbtip">Each mark is ' + HP.nums(/\./.test(cr.label) ? fmtN(Math.round(1000 / h.pl.L) / 1000) : '1/' + h.pl.L) + '.</span>' : '');
   W.hbHook(cr.label, 0); h.busy = false; }
 function hbStep(dk) { const h = R && R.hb; if (!h || h.busy || W.isPaused()) return; W.hbMove(dk); K.sound('sfx-tick', 0.25); }
 function hbGo() { const h = R && R.hb; if (!h || h.busy || W.isPaused()) return; const st = W.hbState(); if (!st || !st.hook) return; h.busy = true;
   const cr = h.pl.crates[h.i], at = st.k, ok = at === cr.k, i = W.hbDrop(), L = h.pl.L, run = h.run;
   const dec = /\./.test(cr.label), spot = at === 0 ? '0' : at % L === 0 ? String(at / L) : dec ? fmtN(Math.round(at / L * 1000) / 1000) : at + '/' + L, unit = dec ? fmtN(Math.round(1000 / L) / 1000) : '1/' + L;
-  if (ok) { h.first++; P.hb = P.hb || { runs: 0, best: 0 }; P.hb.wall = (P.hb.wall || 0) + 1; save(); K.sound('game-sfx-sparkle', 0.5); S.banner('<b>Right!</b> ' + HP.nums(cr.label) + ' goes there.', true); }
-  else { h.missed = true; K.sound(SOUND.miss, 0.35); S.banner('<b>Not there.</b> That spot is ' + HP.nums(spot) + '.', true); SP('Not there. That spot is ' + spot + '. Each mark is ' + unit + '. ' + cr.label + ' is ' + cr.k + ' marks.');
+  if (ok) { h.first++; P.hb = P.hb || { runs: 0, best: 0 }; P.hb.wall = (P.hb.wall || 0) + 1; save(); K.sound('game-sfx-sparkle', 0.5); S.banner('<b>Right!</b> ' + HP.nums(cr.label) + ' goes there.', true); h.say = 'Right! ' + cr.label + ' goes there.'; }
+  else { h.missed = true; K.sound(SOUND.miss, 0.35); S.banner('<b>Not there.</b> That spot is ' + HP.nums(spot) + '.', true); h.say = 'Not there. That spot is ' + spot + '. Each mark is ' + unit + '. ' + cr.label + ' is ' + cr.k + ' marks.';
     setTimeout(() => { if (R !== run) return; W.hbFix(i, cr.k); }, 900); }
-  setTimeout(() => { if (R !== run) return; h.i++; if (h.i < h.pl.crates.length) return hbNext();
+  S.speakThen(HP.spoken(h.say), () => { if (R !== run) return; h.i++; if (h.i < h.pl.crates.length) return hbNext(true);
     const all = h.pl.crates.length; P.hb = P.hb || { runs: 0, best: 0 }; P.hb.runs++; const isBest = h.first > P.hb.best; P.hb.best = Math.max(P.hb.best, h.first); save();
     const lp = $('#hbpad'); if (lp) lp.remove(); S.banner('<b>The cargo is on the wall!</b> ' + h.first + ' of ' + all + ' right the first time.' + (isBest && P.hb.runs > 1 ? ' A new best!' : ''), true);
-    SP('The cargo is on the wall! ' + h.first + ' of ' + all + ' right the first time.'); setTimeout(() => { if (R !== run) return; R.hb = null; W.hbOff(); finish(); }, 2600); }, ok ? 1100 : 2400); }
+    S.speakThen(HP.spoken('The cargo is on the wall! ' + h.first + ' of ' + all + ' right the first time.'), () => { if (R !== run) return; R.hb = null; W.hbOff(); finish(); }, { min: 2600 }); }, { min: ok ? 1100 : 2400 }); }
 addEventListener('keydown', e => { const h = R && R.hb; if (!h) return; if (e.target.closest && e.target.closest('input,textarea')) return;
   const l = e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A' || e.code === 'Numpad4', r = e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D' || e.code === 'Numpad6';
   const go = (e.key === ' ' || e.key === 'Enter' || e.code === 'Numpad5') && !(e.target.closest && e.target.closest('button'));
