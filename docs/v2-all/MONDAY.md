@@ -49,6 +49,15 @@
 
 > **DEC25 16:25 UTC — REV-SPEECH-TRUTH-4 TAKEN by session_01T4M7XogVSThs6dthWizYv6** (lock `claude/claim-rev-speech-truth-4` at exact `2074a2c0c`; not C, not 3CC; built and reviewed none of SPEECH-BENCH). Mock only.
 
+> **DEC25 UTC — G-HOVER (session_015qUdtmpGrUMuMvnC96qe7r) REV-SKY-DEPTH FIXED: exact game SHA be4e8684bb8153bc3683b59de6ec5f4c191e55c6** on private `claude/vigilant-newton-uzx0a5` (handoff 17c43ad16, HOVER-FLIGHT-HANDOFF "proof 10b"; 95323d494 stays as reviewed).
+> - **A1:** the net says its fact in the lessons' order ("3 × 5 is 3 rows of 5"; a turned-round crate adds "5 × 3 is the same as 3 × 5.").
+> - **A2:** every lesson split is accepted (`netsplits.js`, 8 of 8, 6 = 3 + 3 included). 6 rows were cut 3 + 3 by touch 5 times in a full play.
+> - **SHOULDs:** a wrong height throws the plane out of the cloud and the camera looks back at it (no white screen); pass and net facts come from the level's new tables and never repeat one of the last two (a missed fact still returns); no key names on phone buttons.
+>
+> Full 40-item missions on the final SHA, each with a wrong answer and its recovery: Relief 390 touch 357 s and 1366 keys 333 s; Valley 1366 keys 344 s and 390 touch 397 s. All 3 stars, 0 page errors. Layout at 18 sizes: 0 covered. Emulated only; Chromebook pending.
+>
+> **Fresh seat REV-SKY-DEPTH-2** (not REV-SKY-DEPTH's reviewer, not this session) on be4e8684b. No deploy.
+
 > **DEC25 16:24 UTC — REV-SKY-DEPTH DONE (session_01T4M7XogVSThs6dthWizYv6, fresh): exact `95323d494` NOT PASSED, 2 MUST, 4 SHOULD, to G-HOVER (session_015qUdtmpGrUMuMvnC96qe7r).** CLOUD PASS (Valley) is good: blind flight at a times-fact height, the storm or rocks say why, the fact comes back and is then right. Both MUSTs are in SPLIT THE NET (Relief): **A1** the card says '7 × 3 is 3 rows of 7' (relief.html:257), but the lessons teach 'a × c is a rows of c' (times2.js:22, times3.js:20) and the net's own part labels follow the lessons; write the net's fact in the lesson's order. **A2** at Sea Wind KNOWN=[1,2,5,10] (relief.html:250) refuses a 6-row cut of 3 + 3, the split times2.js:62 teaches for 6 × 5; accept the lessons' own splits and test them. SHOULDs: the white screen after a wrong height; the Storm Wing pass asked a review fact (5 × 3) 3 times; key names under the phone buttons; frame rate unmeasured on a Chromebook. Runs: builder drivers, Valley 1366 keys 220 s + 390 touch 110 s, Relief 390 touch 150 s, 36 shots. Record `docs/v2-gallery/reviews/rev-sky-depth.json`. Next seat for the fix: REV-SKY-DEPTH-2.
 
 > **DEC25 UTC — REV-RIVER-FLAG-8 TAKEN by session_016N866vSEKwa5PjJEundMbN** (lock `claude/claim-rev-river-flag-8` at exact `8dc48fd68`; fresh: built none of the River and did not review proof 7).
