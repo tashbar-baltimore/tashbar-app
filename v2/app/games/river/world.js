@@ -586,7 +586,8 @@ export async function createWorld(canvas) {
     /* G-WATER rapids mission, stage 2 (Flood rescue): three crates float in the three channels at once, each with a number;
        the one he steers into is his answer (onWave(key)); if he lets all three go by, onWave(null) and nothing is judged */
     /* G-WATER-12 two rows on one stretch: items may carry row 0/1; each row is its own wave (its own answer), row 1 floats ROW2 m behind row 0 */
-    crateWave(list, dist) { st.go = false; const free = logs.filter(l => !l.live); if (free.length < list.length) return false; const ws = [{ done: false }, { done: false }], ROW2 = 14;
+    crateWave(list, dist) { st.go = false; logs.forEach(l => { if (l.live && l.wave && l.wave.done && (l.hit || l.gone || l.s - Tr < -1.6)) { l.live = false; l.m.visible = false; l.wave = null; l.gone = false; } });   /* a row that is over gives its crates back at once */
+      const free = logs.filter(l => !l.live); if (free.length < list.length) return false; const ws = [{ done: false }, { done: false }], ROW2 = 14;
       const rowOf = list.map(c => c.row || 0), nIn = r => rowOf.filter(x => x === r).length, at = list.map((c, i) => rowOf.slice(0, i).filter(x => x === rowOf[i]).length);
       list.forEach((c, i) => { const L = free[i], r = rowOf[i], n = nIn(r); L.live = true; L.hit = false; L.told = true; L.gone = false; L.wave = ws[r]; L.key = c.key; L.label = c.label; L.good = false; L.s = Tr + (dist || 60) + r * ROW2; L.x = (n === 2 ? [-3.4, 3.4] : [-4.6, 0, 4.6])[at[i]];
         if (L.bd.material.map) L.bd.material.map.dispose(); L.bd.material.map = boardTex(c.label, 300, 210, false, c.glow ? '#e0a400' : null); L.bd.material.needsUpdate = true; L.bd.scale.setScalar(1.5 * BS()); L.bd.position.y = 1.4 + 0.7 * BS(); L.m.visible = true; });

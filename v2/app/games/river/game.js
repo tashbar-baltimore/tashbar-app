@@ -323,8 +323,8 @@ function stageStar(s) { const sc = R.st[s] || [0, 0]; if (sc[1] && sc[0] >= Math
     setTimeout(() => { if (R) S.banner('<b>⭐ Stage ' + s + ' star!</b> ' + sc[0] + ' of ' + sc[1] + ' right on the first try.', true); }, 1200); } }
 function spawnWave(it) {
   const right = B.judge(it.lv, it.i, '').right, first = !P.waveT, list = shuffle(it.gates.slice()).slice(0, 3).map(g => ({ key: g.key, label: g.label, glow: first && g.key === right }));
+  if (!W.crateWave(list, 38)) { R.wave = null; return W.spawnGate(it, 1); }   /* no crates free: an ordinary rope, and it counts (never marked Watch me) */
   if (first && !it.helped) { it.helped = true; it.waveDemo = true; S.paid = true; }   /* the first wave ever: Watch me, the gold crate; it does not count */
-  if (!W.crateWave(list, 38)) { R.wave = null; return W.spawnGate(it, 1); }
   armed = true; it.t0 = performance.now(); R.wave = it;
   if (first) { const lab = (it.gates.find(g => g.key === right) || {}).label || right; hint('Watch me: the gold crate is ' + lab + '. Steer to it, then row.'); SP('Watch me. The gold crate is the answer. Steer to it, then row.'); }
   else if (!R.waveTold) { R.waveTold = 1; hint('Steer to the crate with the answer. Then row.'); }
