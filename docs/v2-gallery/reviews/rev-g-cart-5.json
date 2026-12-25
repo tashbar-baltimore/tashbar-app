@@ -1,0 +1,25 @@
+{
+  "seat": "REV-G-CART-5",
+  "reviewer": "session_01T4M7XogVSThs6dthWizYv6",
+  "builder": "session_01RanvkmNQFv2F4bBDimMPvS",
+  "commit": "d75ddf1ee",
+  "date": "2026-12-25T06:53:00Z",
+  "verdict": "NOT PASSED (1 MUST)",
+  "how": "Kits focus-run and focus-cart on the exact commit. Then 12 whole races in real Chromium (software GL) with my own driver (rev-g-cart-5-driver.js): holds Space (gas), taps the answer 1.5-3 s after the card shows, J over rocks ahead, T when a turbo is saved and the next gate is over 80 m away, steers back when near the road edge; planned misses or no taps at all. 1366x768 mouse, 390x844 touch.",
+  "kits": "focus-run 3 ok 0 fails; focus-cart 7 ok 0 fails.",
+  "must": [
+    "MUST-C1: the race result does not depend on the math. 1st place, the Summit medal ('you beat Sam the Champ') and 'Your name is on the Cup!' go to a boy who just drives. Matched pair, T2 at 390, same driver: no taps at all (the craft passes whatever lane it is in): 1 of 15 right, 0 first try, 11 misses, 4 How-to stops -> 1st by 115 m, 114.3 s, Summit medal, Cup. Tapping right (11 right): 1st by 54 m, 111.7 s. Again T2 390 no taps: 3 of 15 -> won by 92 m, Cup. T4 1366: 15 of 15 first try (no turbo fired) lost to Sam by 7 m; no taps lost by 15 m; all wrong (2 of 15) lost by 16 m. A wrong answer costs about a 1 s skid; jumps and the ice strips (+7 m/s) decide more than answers. GAMES-2-REBUILD: 'understanding the concept helps to solve the game challenge', 'every chapter unlock feels earned'; TEACH-PRACTICE-DEEPEN: every round needs the skill. Fix so the summit win needs the facts (e.g. the Summit medal and Cup need the stage-3 goal of right gates as well as passing Sam, or a gate not answered right costs real distance/turbo), and test: a no-tap racer and an all-wrong racer can never get 1st, the Summit medal or the Cup at T1-T4 at both sizes, while an all-right racer who drives normally can."
+  ],
+  "passed": [
+    "No page errors in 12 races (both sizes).",
+    "Supply and Canyon medals follow right answers ('4 rockslides cleared' in all-right runs; none for no-tap or all-wrong boys).",
+    "Second miss stops the race for 'How to do it' with the fact's own way; Back to the race resumes.",
+    "Stars are first-try accuracy (3 for 15/15, 1 for no taps); the next course still needs 9 right.",
+    "Stage 3 banner on a dark backing, readable at 1366 over the card and rivals.",
+    "Sam at the summit: one fixed pace (pace 1.47 = 24.4/17 in every sample), starts level (2-3 m)."
+  ],
+  "should": [
+    "No-tap boy's end card says 'A hard one, and you did it!' and 'You fixed 4 x 4 and got it right the next time!' for a lane he drove through by chance.",
+    "The 'Sam is 7 m ahead' corner line stays up behind the end card."
+  ]
+}
