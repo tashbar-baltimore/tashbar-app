@@ -1,0 +1,104 @@
+/* v2/app/games/escape/escape.css: The Escape Lab's rooms. Money, streak, sound, the gold button, stars and sparks come from the lesson stage
+   (v2/app/stage/stage.css), never restyled here. Age-neutral: a brass-and-oak workshop, not a toy. */
+body.st,body{background:#2a2119;overflow:hidden;height:100vh;margin:0;font-family:Andika,system-ui,sans-serif}
+[hidden]{display:none!important}
+#ui{position:fixed;inset:0;display:flex;flex-direction:column}
+.ex-loading{margin:auto;font-size:54px;font-weight:900;color:#f4d58d}
+/* title, end, pause */
+.ex-title,.ex-end{position:absolute;inset:0;display:flex;background:var(--bg) center/cover #2a2119;overflow:auto}
+.ex-title::before,.ex-end::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(20,12,4,.15),rgba(20,12,4,.7))}
+.ex-pausebox{position:absolute;inset:0;display:flex;background:rgba(15,10,5,.6);z-index:8}
+.ex-tcard{position:relative;margin:auto;width:min(760px,calc(100% - 20px));max-height:calc(100vh - 20px);overflow:auto;box-sizing:border-box;background:linear-gradient(#fbf4e4,#f2e5c6);border:3px solid #b48a3c;border-radius:24px;padding:16px 22px 20px;box-shadow:0 18px 50px rgba(0,0,0,.55);text-align:center}
+.ex-tcard h1{margin:4px 0 2px;font-size:50px;line-height:1.05;font-weight:900;color:#6b3d10}
+.ex-tline{font-size:21px;margin:6px 0;color:#3c2a14}
+.ex-rooms{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.ex-rm{font:inherit;text-align:left;background:#fffaf0;border:3px solid #d8c08a;border-radius:16px;padding:10px 14px;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 8px;color:#3c2a14}
+.ex-rm b{font-size:20px}.ex-rm span{grid-column:1;font-size:15px;color:#6a5638}.ex-rm em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-size:24px;color:#c58b12}
+.ex-rm.on{border-color:#9a5b0e;background:#fff1cc;box-shadow:0 0 0 3px rgba(198,139,18,.35)}
+.ex-rm[data-r=all]{grid-column:1/3}
+.ex-key{filter:grayscale(1) opacity(.35)}.ex-key.got{filter:none}
+.ex-log{font-size:17px;color:#6a5638;margin:4px 0 10px}
+.ex-keys{font-size:15px;color:#6a5638;margin:10px 0 0}.ex-keys span{background:#eadbb6;border-radius:6px;padding:1px 7px;font-weight:700}
+.ex-plain{font:inherit;font-size:18px;background:none;border:0;color:#7a4a12;text-decoration:underline;cursor:pointer;margin:8px 10px 0;padding:6px}
+.ex-calm{display:block;margin:10px 0 0;font-size:18px}
+/* the run */
+.ex-run{position:absolute;inset:0;display:flex;flex-direction:column}
+.ex-run #hud{padding:6px 8px 0;position:relative;z-index:3}
+.ex-top{display:flex;align-items:center;gap:8px;padding:4px 10px;position:relative;z-index:3}
+.ex-stage{flex:1;color:#fbecc8;min-width:0}.ex-stage b{display:block;font-size:20px}.ex-stage span{font-size:15px;opacity:.85}
+.ex-inv{display:flex;gap:4px;font-size:26px}.ex-inv i{font-style:normal;filter:grayscale(1) opacity(.35);transition:filter .5s}.ex-inv i.got{filter:drop-shadow(0 0 6px #ffcf5a)}
+.ex-lensb,.ex-pause{font:inherit;font-size:22px;height:46px;min-width:52px;border:0;border-radius:14px;background:rgba(40,26,10,.85);color:#fff;cursor:pointer;padding:0 10px}
+.ex-lensb span{font-size:16px;margin-left:3px}.ex-lensb:disabled{opacity:.4;cursor:default}
+.ex-room{position:relative;flex:1;display:flex;min-height:0}
+.ex-bg{position:absolute;inset:0;background:center/cover no-repeat;filter:brightness(.55) saturate(.9);transition:background-image .6s}
+.ex-mach{position:relative;margin:auto;width:min(860px,calc(100% - 20px));max-height:100%;overflow:auto;padding:6px 0 14px}
+.ex-panel{background:linear-gradient(#5a3b1d,#3c2611);border:4px solid #b48a3c;border-radius:22px;padding:12px 18px 16px;box-shadow:0 14px 40px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,220,150,.25);color:#fbecc8;text-align:center}
+.ex-tag{display:inline-block;margin:0 0 4px;background:#b48a3c;color:#2a1a08;border-radius:999px;padding:2px 14px;font-weight:800;font-size:15px}
+.ex-tag.ex-watch{background:#7fc3e8}.ex-tag.ex-tog{background:#9be29b}
+.ex-ask{font-size:22px;font-weight:700;margin:4px 0 8px}
+.ex-say{font:inherit;background:none;border:0;cursor:pointer;font-size:20px}
+.ex-help{background:rgba(155,226,155,.15);border-radius:12px;padding:6px 10px;font-size:17px;margin:0 0 8px}
+/* the comma vault */
+.ex-plate{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 0;background:linear-gradient(#e8c877,#c79a3d);color:#2a1a08;border-radius:14px;padding:14px 10px;font-size:30px;font-weight:700;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.ex-w{padding:0 2px}
+.ex-sock{font:inherit;width:34px;height:52px;margin:0 1px;border:2px dashed rgba(60,35,10,.45);border-radius:10px;background:rgba(255,255,255,.18);cursor:pointer;color:#2a1a08;padding:0;display:inline-flex;align-items:flex-end;justify-content:center}
+.ex-sock i{font-style:normal;font-size:38px;line-height:1;opacity:0;transform:translateY(-10px);transition:all .18s}
+.ex-sock.on{border-style:solid;border-color:#6b3d10;background:rgba(255,255,255,.35)}.ex-sock.on i{opacity:1;transform:none}
+.ex-sock:focus-visible,.ex-sw:focus-visible{outline:4px solid #7fc3e8;outline-offset:2px}
+.ex-vault{display:flex;align-items:center;justify-content:center;gap:24px;margin:12px 0 4px}
+.ex-wheel{width:78px;height:78px;border-radius:50%;border:8px solid #b48a3c;position:relative;transition:transform 1s cubic-bezier(.3,1.4,.5,1)}
+.ex-wheel i{position:absolute;left:50%;top:50%;width:8px;height:78px;margin:-39px 0 0 -4px;background:#b48a3c;border-radius:4px}
+.ex-wheel i:nth-child(2){transform:rotate(60deg)}.ex-wheel i:nth-child(3){transform:rotate(120deg)}
+.ex-bolts{display:flex;flex-direction:column;gap:8px}.ex-bolts b{display:block;width:70px;height:12px;border-radius:6px;background:#8e8e8e;transition:transform .6s .4s}
+.ex-open .ex-wheel{transform:rotate(300deg)}.ex-open .ex-bolts b{transform:translateX(-50px)}
+.ex-jam .ex-wheel{animation:ex-jam .45s}
+@keyframes ex-jam{20%{transform:rotate(14deg)}45%{transform:rotate(-10deg)}70%{transform:rotate(6deg)}}
+.ex-badspot{border-color:#e4572e!important;border-style:solid!important;background:rgba(228,87,46,.35)!important;animation:ex-glow 1s infinite alternate}
+@keyframes ex-glow{to{box-shadow:0 0 14px 4px rgba(228,87,46,.8)}}
+.ex-btns{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:8px}
+/* the apostrophe doors */
+.ex-door{background:linear-gradient(#6d4521,#4b2e14);border:3px solid #8a5d2c;border-radius:90px 90px 14px 14px;padding:26px 14px 14px;margin:0 auto;max-width:560px}
+.ex-plaque{display:inline-flex;align-items:center;gap:2px;background:linear-gradient(#e8c877,#c79a3d);color:#2a1a08;font-size:32px;font-weight:800;border-radius:12px;padding:10px 18px;flex-wrap:wrap;justify-content:center}
+.ex-hole{display:inline-block;min-width:48px;padding:0 6px;border-radius:10px;background:#2a1a08;color:#f4d58d;text-align:center;transition:all .3s}
+.ex-hole.ok{background:#2f7a35;color:#fff}.ex-hole.bad{background:#a8321c;color:#fff}
+.ex-wrongword{display:block;width:100%;font-size:20px;color:#a8321c;margin-top:4px}
+.ex-hint{font-size:19px;margin:10px 0 0;color:#fbecc8}.ex-hint.ex-lit{background:rgba(127,195,232,.25);border-radius:10px;padding:4px 8px;box-shadow:0 0 0 3px #7fc3e8}
+.ex-hooks{display:flex;justify-content:center;gap:14px;margin-top:12px}
+.ex-keyb{font:inherit;position:relative;min-width:110px;height:84px;border:3px solid #b48a3c;border-radius:16px 16px 40px 40px;background:linear-gradient(#f4d58d,#c79a3d);color:#2a1a08;cursor:pointer;box-shadow:0 6px 0 #6b3d10}
+.ex-keyb b{font-size:38px}.ex-keyb small{position:absolute;left:8px;top:4px;font-size:14px;opacity:.7}
+.ex-keyb:active{transform:translateY(3px);box-shadow:0 3px 0 #6b3d10}
+.ex-open .ex-door{animation:ex-swing .9s ease-out forwards;transform-origin:left center}
+@keyframes ex-swing{to{transform:perspective(700px) rotateY(-28deg);filter:brightness(1.3)}}
+.ex-jam .ex-door,.ex-jam .ex-plate,.ex-jam .ex-code{animation:ex-shake .4s}
+@keyframes ex-shake{25%{transform:translateX(-8px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+/* the title code */
+.ex-code{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;background:#1f1a14;border:3px solid #6b5636;border-radius:14px;padding:16px 10px}
+.ex-sw{font:inherit;font-size:28px;font-weight:700;min-height:56px;padding:4px 14px;border-radius:12px;border:3px solid #6b5636;background:#3a3026;color:#d9c9a8;cursor:pointer;transition:all .15s}
+.ex-sw.on{background:#ffd76a;color:#2a1a08;border-color:#fff2c2;box-shadow:0 0 16px rgba(255,215,106,.7)}
+.ex-open .ex-sw.on{animation:ex-lamp .7s}
+@keyframes ex-lamp{50%{background:#fff}}
+.ex-coach{margin:10px auto 0;max-width:680px;background:#fbf4e4;color:#2a1a08;border-radius:14px;padding:8px 14px;font-size:19px}
+.ex-coach .st-go{margin:6px 0 0 8px}
+/* opening doors between rooms */
+.ex-doors{position:absolute;inset:0;display:flex;pointer-events:none;z-index:2}
+.ex-doors i{flex:1;background:linear-gradient(90deg,#4b2e14,#6d4521);animation:ex-part 1.6s ease-in-out forwards}
+.ex-doors i:last-child{background:linear-gradient(270deg,#4b2e14,#6d4521)}
+@keyframes ex-part{0%{transform:scaleX(0)}40%,60%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.ex-doors i:first-child{transform-origin:left}.ex-doors i:last-child{transform-origin:right}
+.ex-banner{position:absolute;left:50%;top:24%;transform:translate(-50%,-50%);background:rgba(40,26,10,.92);border:2px solid #b48a3c;color:#fff;border-radius:22px;padding:12px 28px;text-align:center;z-index:6;pointer-events:none;animation:ex-in .35s ease-out}
+.ex-banner b{display:block;font-size:32px}.ex-banner span{font-size:19px;color:#f4d58d}
+@keyframes ex-in{from{opacity:0;transform:translate(-50%,-30%)}}
+.ex-how{position:absolute;inset:0;margin:auto;width:min(540px,calc(100% - 24px));height:fit-content;max-height:calc(100% - 40px);overflow:auto;background:#fff;border-radius:22px;padding:14px 20px 18px;box-shadow:0 18px 50px rgba(0,0,0,.5);z-index:7;font-size:20px;text-align:left}
+.ex-how h2{margin:0 0 6px;font-size:24px;color:#6b3d10}.ex-how .st-go{display:block;margin:10px auto 0}
+.ex-run .gk-miss{z-index:5}
+html.gk-still .ex-panel,html.gk-still .ex-wheel,html.gk-still .ex-doors i,html.gk-still .ex-badspot{animation:none!important;transition:none!important}
+@media (max-width:760px){
+  .ex-tcard h1{font-size:36px}.ex-rooms{grid-template-columns:1fr}.ex-rm[data-r=all]{grid-column:auto}
+  .ex-stage b{font-size:16px}.ex-stage span{display:none}
+  .ex-plate{font-size:22px;padding:10px 4px}.ex-sock{width:28px;height:42px}.ex-sock i{font-size:30px}
+  .ex-plaque{font-size:24px}.ex-keyb{min-width:84px;height:72px}.ex-keyb b{font-size:30px}
+  .ex-sw{font-size:22px;min-height:48px;padding:2px 10px}.ex-ask{font-size:19px}
+  .ex-vault{margin:8px 0 0}.ex-wheel{width:56px;height:56px;border-width:6px}.ex-wheel i{height:56px;margin-top:-28px}
+  .ex-banner{top:18%;width:calc(100% - 40px);box-sizing:border-box;padding:8px 14px}.ex-banner b{font-size:22px}.ex-banner span{font-size:16px}
+}
+.ex-panel .ex-plain{color:#f4d58d}
