@@ -42,12 +42,14 @@
     var T = {}, want = { n: null, v: 0.22 }, on = null;
     function el(n) { if (!T[n]) { var a = new Audio('/sounds/' + n + '.mp3'); a.loop = true; a.volume = 0; T[n] = a; } return T[n]; }
     function fade(a, v) { clearInterval(a._f); a._f = setInterval(function () { var d = v - a.volume; if (Math.abs(d) < 0.03) { a.volume = Math.max(0, Math.min(1, v)); clearInterval(a._f); if (!v) a.pause(); } else a.volume = Math.max(0, Math.min(1, a.volume + (d > 0 ? 0.03 : -0.03))); }, 60); }
+    function tv() { return want.v * (K.duck == null ? 1 : K.duck); }   /* SHARED-AUDIO: music sinks while the guide speaks (K.duck, below) */
     function play(n) { want.n = n || null; K.state.music = want.n; if (S.mute) n = null; if (on === n) return; if (on) fade(T[on], 0); on = n || null; if (!n) return;
-      var a = el(n); try { var p = a.play(); if (p && p.then) p.then(function () { fade(a, want.v); }, function () { if (on === n) on = null; }); else fade(a, want.v); } catch (e) { on = null; } }
+      var a = el(n); try { var p = a.play(); if (p && p.then) p.then(function () { fade(a, tv()); }, function () { if (on === n) on = null; }); else fade(a, tv()); } catch (e) { on = null; } }
     function sync() { if (S.mute) { if (on) { fade(T[on], 0); on = null; } } else if (want.n && on !== want.n) play(want.n); }   /* the stage's mute button stops it; sound on starts it again */
     addEventListener('pointerdown', function () { setTimeout(sync, 0); });
     return { play: play, sync: sync, stop: function () { play(null); },
-      level: function (streak) { want.v = 0.2 + Math.min(streak || 0, 10) * 0.018; if (on) fade(T[on], want.v); },   /* fuller as the streak climbs */
+      level: function (streak) { want.v = 0.2 + Math.min(streak || 0, 10) * 0.018; if (on) fade(T[on], tv()); },   /* fuller as the streak climbs */
+      duck: function () { if (on) fade(T[on], tv()); },
       now: function () { return on; } };
   })();
 
@@ -218,4 +220,69 @@
     try { window.parent.postMessage({ half: 'reteach', mistake: o.mistake || '', skill: o.skill || '', line: o.line || '' }, location.origin); } catch (e) { clearTimeout(t); local(); }
     return st;
   };
+
+  /* ---------- SHARED CUES (SHARED-AUDIO, Meir 2026-12-25 12:01): one name for each moment, the same sound in every game. Catalog and rules:
+     docs/audio/CUES.md. Recorded files from art/sounds only (the four new ones are made by tools/game-art/sounds.js, like the rest).
+       GKIT.cue(name, { vol, rate })      a one-shot: coin ring boost impact burst miss recover victory mastery start
+       GKIT.loop(name) -> { set(0..1), stop() }   a seamless loop: engine (set = speed: it plays faster and louder), air (set = how fast)
+       GKIT.music.play(GKIT.CUES.calm.music)      the calm music option
+     Nothing plays before his first tap or key; nothing plays when muted (a loop goes silent and comes back); every cue and the music sink
+     while the guide speaks, so his words stay clear; a hidden tab sleeps. Short cues are decoded once after his first tap (small files), so
+     each one starts on time; jingles load the first time they are used. */
+  var CUES = K.CUES = {
+    coin: { f: ['/sounds/sfx-coin-1.mp3', '/sounds/sfx-coin-2.mp3', '/sounds/sfx-coin-3.mp3'], v: 0.5, j: 0.04 },
+    ring: { f: ['/sounds/game-sfx-crystal.mp3'], v: 0.5, j: 0.03 },
+    boost: { f: ['/sounds/game-sfx-boost.mp3'], v: 0.6 },
+    impact: { f: ['/sounds/sfx-land.mp3', '/sounds/sfx-bump-1.mp3'], v: 0.55, j: 0.06 },
+    burst: { f: ['/sounds/game-sfx-burst.mp3'], v: 0.6 },
+    miss: { f: ['/sounds/game-sfx-soft-miss.mp3'], v: 0.5 },
+    recover: { f: ['/sounds/game-sfx-rise.mp3'], v: 0.45 },
+    start: { f: ['/sounds/game-jingle-start.mp3'], v: 0.5, late: 1 },
+    victory: { f: ['/sounds/game-jingle-chapter.mp3'], v: 0.6, late: 1 },
+    mastery: { f: ['/sounds/game-jingle-summit.mp3'], v: 0.6, late: 1 },
+    engine: { f: ['/sounds/game-loop-engine.mp3'], v: 0.22, loop: [0.8, 1.7] },
+    air: { f: ['/sounds/game-loop-air.mp3'], v: 0.18, loop: [0.85, 1.3] },
+    calm: { music: 'game-music-kingdom' }   /* /sounds/game-music-kingdom.mp3 */
+  };
+  var AU = K.audio = { ctx: null, bus: null, buf: {}, want: {}, loops: [], tapped: false, duck: 1, turn: {} };
+  function auCtx() {
+    if (AU.ctx === null) { try { var X = window.AudioContext || window.webkitAudioContext; AU.ctx = X ? new X() : false; } catch (e) { AU.ctx = false; }
+      if (AU.ctx) { AU.bus = AU.ctx.createGain(); AU.bus.connect(AU.ctx.destination); } }
+    if (AU.ctx && AU.ctx.state === 'suspended' && !document.hidden) { try { var r = AU.ctx.resume(); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
+    return AU.ctx; }
+  function auLoad(f) { var c = AU.ctx; if (!c || AU.want[f]) return; AU.want[f] = 1;
+    try { fetch(f).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
+      .then(function (b) { return new Promise(function (res, rej) { c.decodeAudioData(b, res, rej); }); })
+      .then(function (buf) { AU.buf[f] = buf; auLoops(); }, function () { AU.buf[f] = false; }); } catch (e) { AU.buf[f] = false; } }
+  function auReady() { return AU.ctx && AU.ctx.state === 'running'; }
+  function auTap() { if (!AU.tapped) { AU.tapped = true; if (auCtx()) Object.keys(CUES).forEach(function (k) { var c = CUES[k]; if (c.f && !c.late) c.f.forEach(auLoad); }); } else auCtx(); auLoops(); }
+  ['pointerdown', 'keydown', 'touchend'].forEach(function (t) { addEventListener(t, auTap, true); });   /* the browser lets sound start on his first tap or key */
+  document.addEventListener('visibilitychange', function () { if (!AU.ctx) return; try { if (document.hidden) AU.ctx.suspend(); else if (AU.tapped) AU.ctx.resume(); } catch (e) {} });
+  K.cue = function (name, o) {
+    var c = CUES[name]; o = o || {}; if (!c || !c.f || c.loop || S.mute || !AU.tapped) return false;
+    var i = AU.turn[name] = ((AU.turn[name] || 0) + 1) % c.f.length, f = c.f[i], vol = c.v * (o.vol == null ? 1 : o.vol);
+    var rate = o.rate || (c.j ? 1 + (Math.random() * 2 - 1) * c.j : 1);
+    try { auCtx(); if (auReady() && AU.buf[f]) { var s = AU.ctx.createBufferSource(), g = AU.ctx.createGain(); s.buffer = AU.buf[f]; s.playbackRate.value = rate; g.gain.value = vol; s.connect(g); g.connect(AU.bus); s.start(0); return true; }
+      auLoad(f); var a = new Audio(f); a.volume = Math.max(0, Math.min(1, vol * AU.duck));   /* not decoded yet: the element, as K.sound does */ var p = a.play(); if (p && p.catch) p.catch(function () {}); return true; } catch (e) { return false; } };
+  function auLoops() { AU.loops.forEach(function (h) { h._go(); }); }
+  K.loop = function (name) {
+    var c = CUES[name]; if (!c || !c.loop) return { set: function () {}, stop: function () {} };
+    var f = c.f[0], lvl = 0, src = null, g = null, gone = false;
+    function vol() { return S.mute ? 0 : c.v * (0.6 + 0.4 * lvl); }
+    function rt() { return c.loop[0] + (c.loop[1] - c.loop[0]) * lvl; }
+    var h = { _go: function () { if (gone || src || !AU.tapped || !auReady()) return; if (!AU.buf[f]) return auLoad(f);
+        src = AU.ctx.createBufferSource(); g = AU.ctx.createGain(); src.buffer = AU.buf[f]; src.loop = true; src.playbackRate.value = rt(); g.gain.value = 0;
+        src.connect(g); g.connect(AU.bus); src.start(0); g.gain.setTargetAtTime(vol(), AU.ctx.currentTime, 0.15); },
+      _mix: function () { if (src) { var t = AU.ctx.currentTime; g.gain.setTargetAtTime(vol(), t, 0.08); src.playbackRate.setTargetAtTime(rt(), t, 0.12); } },
+      set: function (l) { lvl = Math.max(0, Math.min(1, Number(l) || 0)); h._mix(); return h; },
+      stop: function () { gone = true; AU.loops = AU.loops.filter(function (x) { return x !== h; });
+        if (src) { var s0 = src, t = AU.ctx.currentTime; g.gain.setTargetAtTime(0, t, 0.08); try { s0.stop(t + 0.5); } catch (e) {} src = null; } },
+      level: function () { return lvl; }, playing: function () { return !!src; } };
+    AU.loops.push(h); h._go(); return h; };
+  /* the guide speaks: every cue, every loop and the music sink to about a third, and come back when he is done; mute silences the loops */
+  var auWas = '';
+  setInterval(function () { var talk = !S.mute && window.speechSynthesis && speechSynthesis.speaking, d = talk ? 0.35 : 1, now = d + '|' + !!S.mute;
+    if (now === auWas) return; auWas = now; AU.duck = K.duck = d;
+    if (AU.bus) AU.bus.gain.setTargetAtTime(d, AU.ctx.currentTime, 0.08);   /* every cue and loop goes through this one bus */
+    AU.loops.forEach(function (h) { h._mix(); }); if (K.music && K.music.duck) K.music.duck(); }, 150);
 })();

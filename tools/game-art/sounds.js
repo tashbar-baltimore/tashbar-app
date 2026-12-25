@@ -249,6 +249,35 @@ const SHOT = {
   /* a brass click (a telescope or a dial settles on a target: The Star Chart) */
   'game-sfx-click': () => { seed = 167; return render(0.5, st => { add(st, clank(NOTE('E5'), 0.015), 0, 0.5, 0); add(st, mallet(NOTE('B6'), { dur: 0.3, decay: 0.08, modes: [[1, 1, 1], [2.7, 0.3, 2]] }), 0.005, 0.12, 0); }, { room: 0.5, wet: 0.12 }); }
 };
+/* ---------- SHARED-AUDIO (Meir 2026-12-25 12:01 list): the cues the library did not have. Loops are seamless (exact cycles + a crossfade, no
+   reverb tail), mono, and pitched by the player (GKIT.loop(name).set(level): acceleration is the same loop played faster). */
+function seamless(P, xf, make) {   /* render P + xf seconds, then fold the extra tail over the start so the end flows into the beginning */
+  const n = Math.round(P * SR), m = Math.round(xf * SR), st = buf(P + xf + 0.01); make(st); const out = [new Float32Array(n), new Float32Array(n)];
+  for (let c = 0; c < 2; c++) for (let i = 0; i < n; i++) { const w = i < m ? i / m : 1; out[c][i] = st[c][i] * w + (i < m ? st[c][n + i] * (1 - w) : 0); }
+  return out; }
+const LOOPS = {
+  /* an engine / propeller hum at idle (the flight, the moto, any vehicle): 55 Hz with its harmonics, cylinder pulses at 13.5 Hz, a breath of air */
+  'game-loop-engine': () => { seed = 211; return seamless(2.0, 0.25, st => { const n = st[0].length, nz = bandpass(noise(n), 420, 0.8);
+    for (let i = 0; i < n; i++) { const t = i / SR, pulse = 0.72 + 0.28 * Math.pow(0.5 + 0.5 * Math.sin(TAU * 13.5 * t), 3);
+      let v = 0; [[1, 1], [2, 0.55], [3, 0.32], [4, 0.2], [6, 0.08]].forEach(([h, g]) => { v += g * Math.sin(TAU * 55 * h * t + h * 0.7); });
+      v = Math.tanh(v * 0.9) * pulse * 0.7 + nz[i] * 0.22 * pulse; st[0][i] += v; st[1][i] += v; }
+    const lp = lowpass(st[0], 1600, 0.7); st[0].set(lp); st[1].set(lp); }); },
+  /* air rushing past (flight, ski, a fast slide): soft wide noise that swells once every 3 s */
+  'game-loop-air': () => { seed = 223; return seamless(3.0, 0.4, st => { const n = st[0].length;
+    const a = bandpass(noise(n), i => 700 + 500 * Math.sin(TAU * (i / SR) / 3), 0.6), b = lowpass(noise(n), 2400, 0.6);
+    for (let i = 0; i < n; i++) { const t = i / SR, sw = 0.75 + 0.25 * Math.sin(TAU * t / 3 + 1.1); st[0][i] += (a[i] * 0.8 + b[i] * 0.25) * sw; st[1][i] += (a[i] * 0.7 + b[i] * 0.3) * sw; } }); }
+};
+Object.assign(SHOT, {
+  /* a boost (a turbo gate, a power-up he earned): a rising rush of air and a tone that climbs into a bright chord */
+  'game-sfx-boost': () => { seed = 229; return render(1.3, st => { const n = Math.ceil(0.8 * SR), y = bandpass(noise(n), i => 500 + 3800 * Math.pow(i / n, 1.6), 1.1); let ph = 0;
+    for (let i = 0; i < n; i++) { const t = i / n, f = 220 * Math.pow(4, t); ph += f / SR; y[i] = y[i] * Math.pow(t, 0.8) * (1 - Math.pow(t, 8)) * 0.8 + 0.25 * Math.sin(TAU * ph) * t * (1 - Math.pow(t, 6)); }
+    add(st, y, 0, 0.8, 0); ['A5', 'C#6', 'E6'].forEach((m, k) => add(st, mallet(NOTE(m), { dur: 0.6, decay: 0.25 }), 0.72 + k * 0.02, 0.14, -0.2 + k * 0.2)); }, { room: 0.6, wet: 0.16 }); },
+  /* a big arcade burst (a combo, a boss beaten): a deep boom, a bright crack, a fast run up of bells */
+  'game-sfx-burst': () => { seed = 233; return render(1.8, st => { add(st, tom(NOTE('A1'), { decay: 0.35 }), 0, 0.9, 0);
+    const n = Math.ceil(0.35 * SR), c = highpass(noise(n), 1500); for (let i = 0; i < n; i++) c[i] *= Math.exp(-i / SR / 0.06); add(st, c, 0, 0.45, 0);
+    ['A4', 'C#5', 'E5', 'A5', 'C#6', 'E6', 'A6'].forEach((m, k) => add(st, mallet(NOTE(m), { dur: 0.9, decay: 0.3 }), 0.06 + k * 0.045, 0.16, -0.6 + k * 0.2));
+    add(st, strings(NOTE('A3'), 0.6, { att: 0.05, rel: 0.8 }), 0.05, 0.18, 0); }, { room: 0.82, wet: 0.3 }); }
+});
 /* a metal clank: a noisy strike and a few inharmonic rings (lever, rails, couplings) */
 function clank(m, decay) { const n = Math.ceil(0.4 * SR), y = new Float32Array(n), nz = bandpass(noise(n), mtof(m) * 3, 1.2); const f = mtof(m), modes = [[1, 1], [2.41, 0.5], [3.93, 0.3], [5.6, 0.15]];
   for (let i = 0; i < n; i++) { const t = i / SR; let s = 0; for (const [r, g] of modes) s += g * Math.sin(TAU * f * r * t); y[i] = (0.6 * s * Math.exp(-t / (decay * 2.5)) + 0.8 * nz[i] * Math.exp(-t / decay)) * Math.min(1, t / 0.001); }
@@ -264,8 +293,8 @@ if (require.main === module) {
   const only = process.argv.slice(2).filter(a => /^game-/.test(a));
   const ffmpeg = (() => { try { cp.execSync('ffmpeg -version', { stdio: 'ignore' }); return true; } catch (e) { return false; } })();
   const lib = path.join(__dirname, '..', '..', 'art', 'sounds');
-  for (const [id, make] of Object.entries(Object.assign({}, MUSIC, SHOT))) { if (only.length && only.indexOf(id) < 0) continue;
-    const music = id in MUSIC; let st = make(); st = normalize(st, music ? 0.6 : 0.85); if (!music) fadeEdges(st, 0, 0.05);
+  for (const [id, make] of Object.entries(Object.assign({}, MUSIC, SHOT, LOOPS))) { if (only.length && only.indexOf(id) < 0) continue;
+    const music = id in MUSIC, isLoop = id in LOOPS; let st = make(); st = normalize(st, music ? 0.6 : isLoop ? 0.7 : 0.85); if (!music && !isLoop) fadeEdges(st, 0, 0.05);   /* a loop keeps its edges: they meet */
     const w = path.join(out, id + '.wav'); wav(w, st);
     if (ffmpeg) {   /* music: stereo, modest bitrate (it loads only when a game opens); one-shots: mono is plenty */
       const ac = music ? '-ac 2' : '-ac 1', q = music ? ['-q:a 2', '-b:a 96k'] : ['-q:a 3', '-b:a 80k'];
@@ -274,4 +303,4 @@ if (require.main === module) {
     console.log(id, (st[0].length / SR).toFixed(1) + 's', ffmpeg ? 'ogg+mp3' : 'wav only (no ffmpeg)'); }
   console.log('wav files in', out);
 }
-module.exports = { MUSIC, SHOT, lib: { SR, TAU, rnd, setSeed: s => { seed = s; }, mtof, NOTE, buf, add, env, lowpass, bandpass, highpass, onepole, noise, mul, strings, pluck, mallet, flute, pad, wind, reverb, normalize, fadeEdges, wav, clank } };   /* lib: the instruments, shared with tools/royal-road/sounds.js */
+module.exports = { MUSIC, SHOT, LOOPS, lib: { SR, TAU, rnd, setSeed: s => { seed = s; }, mtof, NOTE, buf, add, env, lowpass, bandpass, highpass, onepole, noise, mul, strings, pluck, mallet, flute, pad, wind, reverb, normalize, fadeEdges, wav, clank } };   /* lib: the instruments, shared with tools/royal-road/sounds.js */
