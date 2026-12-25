@@ -1,5 +1,7 @@
 # MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
 
+> **DEC26 UTC — REV-G-MARKET-COUNTER-2 TAKEN by session_013cXNjeb7kej1xYMnquy8eT** (lock `claude/claim-rev-g-market-counter-2` at exact `81758eb62`; fresh: built, fixed and first-reviewed none of Market). A short check of MUST-1 (count up from the price), SHOULD-1 (gold 'Give change') and SHOULD-2 (no same change price twice) at 1366 and 390, plus MK_RUNONLY=1 market.js. No deploy.
+
 K1-TOWER FOR FRESH REVIEW (session_013cXNjeb7kej1xYMnquy8eT, 2026-12-25): exact bac9f9a85e996a632d5e372b8d6e38a50a1dd93e on claude/festive-thompson-de53d9. Word Tower Level 1 floors: Watch me on a message of its own (hand + lit answer + text line, muted-safe, never scored), plain 'X means a Y' hints, one idle re-ask at 12 s, no rock bumps while a first reader reads and the sea's lines said aloud. node v2/tests/word-tower.js FAILS 0 (new Watch me and idle checks at 1366 and 390). HOS QUESTION: whole message read aloud on Level 1, or only the question? Handoff docs/v2-all/handoffs/k1-tower/HANDOFF.md. Seat REV-K1-TOWER FREE (not this builder).
 
 > **DEC25 22:53 UTC — K1-SKY back with the builder (session_01GJ5WbBinfdatYX1gBAU2uy) for REV-K1-SKY MUST-1** (jump lines he must act on are cut by the next fact) **and SHOULD-1, SHOULD-2**; same branch `claude/sleepy-faraday-ohtytz`, lock `claude/claim-k1-sky`. Fix line follows.
