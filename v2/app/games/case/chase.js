@@ -126,23 +126,24 @@ export async function createChase(renderer, opts = {}) {
   /* the place at the end of the street (G-CASE-5, catalog 027 moving landmarks + 002 world-linked progress): the chapter's place stands
      where the street ends, far off in the dusk; every right note brings it nearer, and the catch is made at its door. */
   const placeG = new THREE.Group(); scene.add(placeG); const pl$ = { d: 95, td: 95, ch: '' };
-  const darkM = new THREE.MeshStandardMaterial({ color: 0x5b4a3c, roughness: 0.9 });
+  const darkM = new THREE.MeshStandardMaterial({ color: 0x4a3d48, roughness: 0.9, fog: false });   /* the landmark keeps its colour through the dusk haze (like the sky), so he sees where the trail leads */
+  const farM = pic => mats['far:' + pic] = mats['far:' + pic] || new THREE.MeshBasicMaterial({ map: tex(pic), transparent: true, alphaTest: 0.08, color: 0xd8cec4, side: THREE.DoubleSide, fog: false });
   function front(pic, w, z) { const h = w / 1.5, t = tex(pic), g = new THREE.Group();
     const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 5), darkM); b.position.set(0, h / 2, z - 2.6); g.add(b);
-    const f = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: 0xffffff, emissiveIntensity: 0.32, roughness: 0.9 })); f.position.set(0, h / 2, z); g.add(f); placeG.add(g); }
-  function prop(pic, h, a, x, z) { const g = new THREE.Group(), m = new THREE.Mesh(new THREE.PlaneGeometry(h * a, h), cutM(pic)); m.geometry.translate(0, h / 2, 0); g.add(m); g.position.set(x, 0, z); placeG.add(g); }
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: 0xffffff, emissiveIntensity: 0.32, roughness: 0.9, fog: false })); f.position.set(0, h / 2, z); g.add(f); placeG.add(g); }
+  function prop(pic, h, a, x, z) { const g = new THREE.Group(), m = new THREE.Mesh(new THREE.PlaneGeometry(h * a, h), farM(pic)); m.geometry.translate(0, h / 2, 0); g.add(m); g.position.set(x, 0, z); placeG.add(g); }
   const PLACE = {
     c1: () => { [[-2.6, 0], [2.6, 0], [0, -3]].forEach(s => prop('game-e4-stall', 2.6, 1100 / 733, s[0], s[1])); front('game-e4-housefront-3', 9, -8); },
     c2: () => front('game-e4-front-post', 10.5, 0), c3: () => front('game-e4-front-herald', 10.5, 0), c4: () => front('game-e4-front-townhall', 11, 0), c5: () => front('game-e4-front-print', 10.5, 0),
-    c6: () => { if (shulS) { const o = shulS.clone(true); o.scale.setScalar(2.2); o.position.z = -6; placeG.add(o); } else front('game-e4-housefront-1', 9, 0); prop('game-e4-reb-ephraim', 2.05, 733 / 1100, 2.6, 1); },
-    c7: () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(26, 17), new THREE.MeshBasicMaterial({ map: tex('game-e4-bridge'), transparent: true, alphaTest: 0.02 })); m.position.set(0, 6.5, -6); placeG.add(m); }
+    c6: () => { if (shulS) { const o = shulS.clone(true); o.scale.setScalar(2.2); o.position.z = -6; o.traverse(m => { if (m.isMesh && m.material) { m.material = m.material.clone(); m.material.fog = false; } }); placeG.add(o); } else front('game-e4-housefront-1', 9, 0); prop('game-e4-reb-ephraim', 2.05, 733 / 1100, 2.6, 1); },
+    c7: () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(26, 17), new THREE.MeshBasicMaterial({ map: tex('game-e4-bridge'), transparent: true, alphaTest: 0.02, fog: false })); m.position.set(0, 6.5, -6); placeG.add(m); }
   };
   let witness = null;
   function setPlace(ch) { if (witness) { placeG.remove(witness); witness = null; } if (pl$.ch === ch) return; pl$.ch = ch; while (placeG.children.length) placeG.remove(placeG.children[0]); (PLACE[ch] || PLACE.c1)(); }
   /* the witness (W.visit, the second case note) steps out of the place they are running to and waits at its door, facing them: the clue
      trail now leads somewhere they can see (G-CASE-5; before, the chase dropped the witness). /pics/game-e4-clerk.webp */
   function visitAt(name, aspect, h) { if (witness) { placeG.remove(witness); witness = null; }
-    const pic = name.charAt(0) === '/' ? name.slice(6, -5) : 'game-e4-' + name, hh = h || 2.0, g = new THREE.Group(), m = new THREE.Mesh(new THREE.PlaneGeometry(hh * (aspect || 733 / 1100), hh), cutM(pic));
+    const pic = name.charAt(0) === '/' ? name.slice(6, -5) : 'game-e4-' + name, hh = h || 2.0, g = new THREE.Group(), m = new THREE.Mesh(new THREE.PlaneGeometry(hh * (aspect || 733 / 1100), hh), farM(pic));
     m.geometry.translate(0, hh / 2, 0); g.add(m); g.userData.fig = m; g.position.set(-3.4, 0, 1.6); placeG.add(g); witness = g; witness.userData.t = 0; }
   /* the case-note scrap (G-CASE-5, catalog 051 skill-earned visible progress): every case note he earns lands in the street ahead and
      the boys snatch it up as they run over it; only a right answer drops one (W.note), never a dodge or a gate he did not choose */
@@ -262,7 +263,7 @@ export async function createChase(renderer, opts = {}) {
     boys.userData.sh.scale.setScalar(1 - Math.min(0.6, ST.y * 0.3));
     boysPose(dt); tzviTick(dt); scrapTick(dt);
     /* the place: nearer with every right note; at the catch they run up to its door */
-    if (run.catching >= 0) pl$.td = 12; pl$.d += (pl$.td - pl$.d) * Math.min(1, dt * (run.catching >= 0 ? 1.4 : 0.6)); placeG.position.z = run.z - pl$.d;
+    if (run.catching >= 0) pl$.td = 12; pl$.d += (pl$.td - pl$.d) * Math.min(1, dt * (run.catching >= 0 ? 3.2 : 0.6)); placeG.position.z = run.z - pl$.d;
     /* the treadmill: the road, the walks and the field follow him; houses and lanterns are moved ahead as he passes them */
     const base = Math.round(run.z / TILE) * TILE; road.position.z = base - SPAN / 2 + 14; walks.forEach(w => w.position.z = Math.round(run.z / 2.6) * 2.6 - SPAN / 2 + 14);
     field.position.z = run.z - SPAN / 2 + 10; field.material.map.offset.y = -run.z / (SPAN + 40) * 30 % 1;
