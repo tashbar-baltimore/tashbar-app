@@ -48,3 +48,10 @@ node kit.js                    # rewrites speech-kit/ RECORDING-SCRIPT.md, ANSWE
 ## STRICT-3 (DEC25, REV-SPEECH-TRUTH-3 SHOULD)
 - `--planned-labels` on real-format phones is refused (any tau, calibrate or split); MOCK dry runs unchanged. Adapter 107 ok, kit 47 ok, both receipts identical, reviewer probes 54/55 identical plus the intended refusal. `RECEIPT-STRICT-3.md`.
 - Next: a fresh reviewer (not this session, not 3CC) re-looks; mock only, no real voice.
+
+## SPEECH-ENGINES (separate seat, branch `claude/claim-speech-engines`, from strict3 `2074a2c0c`, which stays frozen for REV-SPEECH-TRUTH-4)
+- **Done:** `engines/` (hyps.js, run.py, score.js, clips.js, README) and the teaching-clip register `docs/kriah/royal/teaching-sounds/register.json`. Four open engines installed and run locally on non-speech controls only: receipt `RECEIPT-ENGINES-CONTROL.md`. No voice, no accuracy.
+- **Decided:** forced choice only behind a speech gate (it "picks" readings on silence); Allosaurus compared letter by letter (no eɪ/oɪ symbols); Whisper is a negative control only; teaching clips are a separate register and need granted permission, an adult reader, an expert havara check and a teacher's approval; generated speech refused.
+- **Next step:** waits on the HoS line approving the protocol; then two consented adults, the kit's blind truth, and `run.py` + `score.js`. Meanwhile, offline: a fresh reviewer for `engines/` (not me).
+- **Blockers:** no approved adult audio; havara maps provisional (qualified Ashkenazi reader); Partners in Torah permission requested, not granted; MyRabbi has no integration or API permission and its recordings are never copied (manual UI check only after approval).
+- **Checks:** `node engines/hyps.js --self-test` (16), `node engines/score.js --self-test` (13), `node engines/clips.js --self-test` (12), `python3 engines/run.py --self-test` (12 with torch).
