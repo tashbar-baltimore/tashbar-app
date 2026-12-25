@@ -87,6 +87,9 @@
     word: ['Read the question: what must you find?', 'Read the message word by word.', 'Tap the word that answers it.'],
     line: ['Read the question.', 'Read each sentence. Ask: does this one show it?', 'Tap the one that does.'],
     clue: ['Read the question first.', 'Read each sentence. Ask: does this one help answer it?', 'The clue is the sentence that shows the answer. Tap it.', 'Then light the lantern that says the same.'] };
+  /* REV-K1-TOWER SHOULD: Level 1 How to do it in a first reader's words */
+  var HOW1 = { word: ['Hear the question again. Tap the speaker.', 'Who means a person. What means a thing. A spot means a place.', 'Look at each word. Tap the one that answers.'],
+    line: ['Hear the question again. Tap the speaker.', 'Look at each sentence. Ask: does this one answer it?', 'Tap that sentence.'] };
   function start(lv) {
     document.body.classList.remove('wt-sail');
     var l = B.by[lv]; if (!l) return map();
@@ -122,7 +125,8 @@
         onPassed: function () { if (R.waitPass) { R.waitPass = false; next(); } },
         onRock: function () { if (K) K.sound('sfx-bump-1', 0.35); },
         easy: easy(),   /* K1-TOWER: a first reader is never bumped by rocks while he reads, and the sea's lines are said aloud */
-        onSay: function (t) { if (easy()) S.speak(t); },
+        onSay: function (t) { if (!easy() || S.mute) return; var now = Date.now(), ss = window.speechSynthesis;   /* REV-K1-TOWER MUST-1: a sea line never cuts another line */
+          if (!ss || ss.speaking || ss.pending || now - (R.seaT || 0) < 3000) return; R.seaT = now; R.seaSaid = (R.seaSaid || 0) + 1; S.speak(t); },
         onPass: function () { if (K) K.sound('game-sfx-horn', 0.35); boy('We passed Captain Turner! He waves.', 'happy'); },
         onHome: function () { if (R.homeWait) { R.homeWait = false; end(); } } });
       if (!R.sail) return; $('#play').classList.add('wt-3d'); document.body.classList.add('wt-sail'); if (window.__wtRobot) R.sail.drive({});
@@ -488,7 +492,7 @@
   }
   function why(h, again, plainSteps) {
     if (!plainSteps && (cur.clueHelp || proofLike(cur.d))) return coach(h, again);
-    var st = (cur.clueHelp ? HOW.clue : cur.d[0] === 'pick' && /___/.test(cur.d[1]) ? HOW.fill : HOW[cur.d[0]]) || HOW.pick, d = document.createElement('div'); d.className = 'wt-why';
+    var st = (easy() && HOW1[cur.d[0]]) || (cur.clueHelp ? HOW.clue : cur.d[0] === 'pick' && /___/.test(cur.d[1]) ? HOW.fill : HOW[cur.d[0]]) || HOW.pick, d = document.createElement('div'); d.className = 'wt-why';
     d.innerHTML = '<div><img class="wt-whyimg" src="' + PIC.shimon + '" alt="Reb Shimon holds up his lantern"><h3>How to do it</h3><ol>' + st.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><p class="wt-q">' + esc(cur.d[2]) + '</p>' + (again && FROM ? '<button class="wt-plain" id="wt-back">Back to the lesson</button>' : '') + '<button class="wt-gold">Got it</button></div>';
     d.setAttribute('role', 'dialog'); document.body.appendChild(d); S.speak(st.join(' ')); focusIn(d);
     var bk = d.querySelector('#wt-back'); if (bk) bk.onclick = function () { d.remove(); backToLesson(); };

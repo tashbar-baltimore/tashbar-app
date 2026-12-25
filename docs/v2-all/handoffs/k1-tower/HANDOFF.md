@@ -15,5 +15,16 @@ Branch: claude/festive-thompson-de53d9. Only v2/app/games/word-tower/ (game.js, 
 - 13 s idle: reminders = 1, the same message stays, no rock hits (390 sail).
 WT_SHOTS pictures were looked at for 1366 and 390.
 
+## REV-K1-TOWER fixes (after NOT PASSED on bac9f9a85)
+- MUST-1 (the sea lines said aloud cut each other at every gate):
+  - On Level 1, a boy who has tapped his answer is steered to the lit gap (the assist that used to start only after 2 bumps), and free rocks never bump him. So "Rocks!", "Follow the beam!" and "Bump!" no longer happen for him.
+  - Any sea line that is still said (for example "Steer into a gap first.") is said only when nothing else is being said and no sea line was said in the last 3 s.
+- SHOULD (How to do it on Level 1): Level 1 word and sentence messages get first-reader steps ("Hear the question again. Tap the speaker." / "Who means a person. What means a thing. A spot means a place." / "Look at each word. Tap the one that answers.").
+- Test: Level 1 runs now use a stand-in voice that logs every line and every cut, and they fail if a sea line is cut off. It caught that the test's own quiet voice had been silencing the check, which is now fixed.
+- The reviewer's own probe (docs/v2-all/handoffs/rev-k1-tower/tower-play.js) on the fix:
+  - 1366 R1-1: 36 lines, 0 sea lines, 0 cut, done 8;
+  - 390 R1-2: 32 lines, 0 sea lines, 0 cut, done 8.
+  - It was 6/6 and 4/4 cut before.
+
 ## Next
-A fresh reviewer (seat REV-K1-TOWER), never this builder.
+A fresh reviewer (seat REV-K1-TOWER-2), never this builder.

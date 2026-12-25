@@ -219,7 +219,7 @@ function mount(host, o) {
     st.vx += (steer * 7.5 - st.vx) * Math.min(1, dt * 8);
     const fin = G.final, wind = (fin ? 2.2 : 1.2) * Math.sin(st.s * 0.06 + 1.7) + (fin ? 0.6 * Math.sin(st.t * 2.1) : 0);
     const calmWater = G.state === 'open' && (G.going || st.s > G.s - HOLD - 3);   /* calm water by the reef: the gap he steered into holds while he reads */
-    const assist = G.state === 'clear' && G.bumps >= 2 ? (G.lanes[G.safe] - st.x) * 2.2 : G.state === 'open' && G.going && !steer ? (G.lanes[G.goLane] - st.x) * 1.5 : 0;   /* after Go she holds the gap he chose */   /* after two bumps the beam's current carries her into the safe gap */
+    const assist = G.state === 'clear' && (G.bumps >= 2 || o.easy) ?   /* K1-TOWER review MUST-1: a first reader who tapped his answer is steered to the lit gap, so no rock lines pile up */ (G.lanes[G.safe] - st.x) * 2.2 : G.state === 'open' && G.going && !steer ? (G.lanes[G.goLane] - st.x) * 1.5 : 0;   /* after Go she holds the gap he chose */   /* after two bumps the beam's current carries her into the safe gap */
     st.x = clamp(st.x + (st.vx + (calmWater ? 0 : steer ? wind : wind * 0.6) + assist) * dt, -EDGE, EDGE);
     if (Math.abs(st.x) >= EDGE - 0.01 && Math.random() < dt * 3) splash(st.x + Math.sign(st.x), -st.s, 8, 0xffffff);
     /* speed: she sails at her base speed, faster with a boost; she always stops before the reef until he has answered */
@@ -234,7 +234,7 @@ function mount(host, o) {
     /* free rocks: a harmless bump */
     /* G-TOWER 2026-12-23 (session_011zsETGENyZkiAU3QYzCzpR): a rock he only just steered past is a near miss: spray off the rock and a cheer, so dodging is thrilling */
     for (const k of rk) if (!k.reef && !k.hit && !k.near && k.s < st.s - 0.6 && k.s > st.s - 2 && Math.abs(k.x - st.x) < 1.15 * k.sc + 1.1 && st.v > 4) { k.near = 1; st.nears = (st.nears || 0) + 1; splash(k.x, -k.s, 16, 0xffffff); if (!G.final || st.nears % 2) say(NEAR[st.nears % NEAR.length], true, 900); st.boost = Math.max(st.boost, 0.6); }
-    for (const k of rk) if (!k.reef && !k.hit && !(o.easy && G.state === 'open' && !G.going) /* K1-TOWER: no bumps while a first reader reads */ && Math.abs(k.s - st.s) < 1.2 && Math.abs(k.x - st.x) < 1.15 * k.sc) { k.hit = 1; st.hits++; st.v *= 0.35; st.kick = calm() ? 0 : 1; splash(st.x, -st.s - 1, 22, 0xffffff); gullFlap(); if (o.onRock) o.onRock(); say(st.hits === 1 ? 'Bump! Steer around the rocks.' : 'Bump!', false, 1200); }
+    for (const k of rk) if (!k.reef && !k.hit && !o.easy /* K1-TOWER: a first reader taps his answers; the free rocks never bump him (REV-K1-TOWER MUST-1: no rock lines over the messages) */ && Math.abs(k.s - st.s) < 1.2 && Math.abs(k.x - st.x) < 1.15 * k.sc) { k.hit = 1; st.hits++; st.v *= 0.35; st.kick = calm() ? 0 : 1; splash(st.x, -st.s - 1, 22, 0xffffff); gullFlap(); if (o.onRock) o.onRock(); say(st.hits === 1 ? 'Bump! Steer around the rocks.' : 'Bump!', false, 1200); }
     /* the reef */
     if (st.s >= G.s - 1.6 && G.state !== 'passed' && G.state !== 'home' && !(G.state === 'none')) {
       const l = lane();

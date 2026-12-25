@@ -45,6 +45,12 @@ module.exports = async function (browser) {
   const SHOTS = process.env.WT_SHOTS; if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
   async function play(w, h, all, misses, lv, flat) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], tag = w + 'x' + h + '-' + lv.id;
+    /* REV-K1-TOWER MUST-1: on Level 1 a stand-in voice (speaks 300 ms + 70 ms a letter) logs every line and every line cut short */
+    if (/^R1-/.test(lv.id)) await pg.addInitScript(() => { window.SpeechSynthesisUtterance = function (t) { this.text = t; }; const ss = {}; let busy = 0, tm = null; window.__said = [];
+      try { Object.defineProperty(window, 'speechSynthesis', { value: ss, configurable: true }); } catch (e) { window.speechSynthesis = ss; }
+      ss.getVoices = () => [{ name: 'Google US English', lang: 'en-US', default: true }]; Object.defineProperty(ss, 'speaking', { get: () => !!busy }); Object.defineProperty(ss, 'pending', { get: () => false });
+      ss.cancel = () => { if (busy) window.__said.push('CUT'); busy = 0; clearTimeout(tm); };
+      Object.defineProperty(ss, 'speak', { writable: false, value: (u) => { if (busy) window.__said.push('CUT'); clearTimeout(tm); busy = 1; window.__said.push(String(u.text)); tm = setTimeout(() => { busy = 0; if (u.onend) u.onend({}); }, (300 + 70 * String(u.text).length) / 3); } }); });   /* not replaced by the quiet voice below; a third of real time, as the run is sped up */
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
     await pg.addInitScript(() => { window.GKIT_SPEED = 8; window.__wtRobot = true; window.WTSAIL_SPEED = 3; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; window.__posted = []; const p = window.parent; window.parent.postMessage = function (m) { window.__posted.push(m); }; });
     await pg.route('**/*', r => { const u = new URL(r.request().url());
@@ -161,6 +167,11 @@ module.exports = async function (browser) {
         if (posted.indexOf('half-done') < 0) out.fails.push('Word Tower ' + tag + ': Back to the lesson did not post half-done');
         else out.oks.push('Word Tower ' + tag + ': opened at ' + lv.id + ' from the lesson, played the night with ' + missed + ' misses, ' + (steered ? 'a pick steered through its gap, ' : '') + (s.secs ? 'home in ' + s.secs + ' s, ' : '') + ' tricks ' + (s.tricks || []).join(' ') + ', (he found each one himself, the answer never shown), the beam on every pick, payoff and end card, ' + s.firsts + ' paid, Back to the lesson posts half-done');
       } else out.oks.push('Word Tower ' + tag + ': first ' + seen + ' messages played');
+      if (/^R1-/.test(lv.id)) { const said = await pg.evaluate(() => window.__said || []), SEA = /^(Rocks!|Follow the beam|Bump!|A rock!|That lantern is out|Steer into a gap|Read it first|First tap the answer)/;
+        const sea = said.filter(x => SEA.test(x)).length, cut = said.filter((x, i) => SEA.test(x) && said[i + 1] === 'CUT').length;
+        if (said.length < 3) out.fails.push('Word Tower ' + tag + ': the stand-in voice heard ' + said.length + ' lines (the check saw nothing)');
+        else if (cut) out.fails.push('Word Tower ' + tag + ': ' + cut + ' of ' + sea + ' sea lines were cut off by the next line: ' + JSON.stringify(said.slice(0, 30)).slice(0, 400));
+        else out.oks.push('Word Tower ' + tag + ': ' + sea + ' sea lines said, none cut off (' + said.length + ' lines said; ' + said.filter(x => x === 'CUT').length + ' other lines cut, by his own taps)'); }
       if (wide) out.fails.push('Word Tower ' + tag + ': wider than the screen on ' + wide + ' messages');
       if (errs.length) out.fails.push('Word Tower ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
       if (SHOTS) { await pg.goto('http://v2.test/games/word-tower/index.html'); await pg.waitForSelector('#go'); await pg.evaluate(() => window.__tower.map()); await pg.waitForTimeout(300); await shot('map'); }
