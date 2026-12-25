@@ -1326,8 +1326,8 @@
    "page": "g4-math/add5.html",
    "rung": "MATH.OPS.L05.03",
    "game": "yard",
-   "status": "gated",
-   "why": "COORD 12-25: board ledger at d7d45dfc1 says VERIFY (checks) on these same files"
+   "status": "ready",
+   "why": ""
   },
   {
    "id": "g4-math-sub5",
@@ -8670,8 +8670,8 @@
    "page": "reading/r5-1.html",
    "rung": "RDG.L05.01",
    "game": "word-tower",
-   "status": "gated",
-   "why": "VERIFY (look)"
+   "status": "ready",
+   "why": ""
   },
   {
    "id": "reading-r5-2",
@@ -8802,8 +8802,8 @@
    "page": "reading/t0033.html",
    "rung": "RDG.RR0033.L05",
    "game": "word-tower",
-   "status": "gated",
-   "why": "COORD 12-25: board ledger at d7d45dfc1 says VERIFY (look) on these same files"
+   "status": "ready",
+   "why": ""
   },
   {
    "id": "reading-t0040",
@@ -8814,8 +8814,8 @@
    "page": "reading/t0040.html",
    "rung": "RDG.RR0040.L05",
    "game": "word-tower",
-   "status": "gated",
-   "why": "COORD 12-25: board ledger at d7d45dfc1 says VERIFY (look) on these same files"
+   "status": "ready",
+   "why": ""
   },
   {
    "id": "reading-t0047",
@@ -8970,8 +8970,8 @@
    "page": "reading/t0041.html",
    "rung": "RDG.RR0041.L06",
    "game": "word-tower",
-   "status": "gated",
-   "why": "COORD 12-25: board ledger at d7d45dfc1 says VERIFY (look) on these same files"
+   "status": "ready",
+   "why": ""
   },
   {
    "id": "reading-t0048",
@@ -9006,8 +9006,8 @@
    "page": "reading/r7-2.html",
    "rung": "RDG.L07.02",
    "game": "word-tower",
-   "status": "gated",
-   "why": "VERIFY (look)"
+   "status": "ready",
+   "why": ""
   },
   {
    "id": "reading-r7-3",
@@ -9054,8 +9054,8 @@
    "page": "reading/t0005.html",
    "rung": "RDG.RR0005.L07",
    "game": "word-tower",
-   "status": "gated",
-   "why": "COORD 12-25: board ledger at d7d45dfc1 says VERIFY (look) on these same files"
+   "status": "ready",
+   "why": ""
   },
   {
    "id": "reading-t0014",
@@ -9066,8 +9066,8 @@
    "page": "reading/t0014.html",
    "rung": "RDG.RR0014.L07",
    "game": "word-tower",
-   "status": "gated",
-   "why": "COORD 12-25: board ledger at d7d45dfc1 says VERIFY (look) on these same files"
+   "status": "ready",
+   "why": ""
   },
   {
    "id": "reading-t0021",
@@ -9078,8 +9078,8 @@
    "page": "reading/t0021.html",
    "rung": "RDG.RR0021.L07",
    "game": "word-tower",
-   "status": "gated",
-   "why": "COORD 12-25: board ledger at d7d45dfc1 says VERIFY (look) on these same files"
+   "status": "ready",
+   "why": ""
   },
   {
    "id": "reading-t0028",
@@ -9302,6 +9302,24 @@
     "reading/t0050"
    ],
    "how": "status only; each opened lesson's own html/js equal the board files its DONE was recorded on"
+  },
+  {
+   "at": "2026-12-25T19:47:00.329Z",
+   "by": "COORD",
+   "ledger": "eb62458b2",
+   "opened": [
+    "reading/r5-1",
+    "reading/t0033",
+    "reading/t0040",
+    "reading/t0041",
+    "reading/r7-2",
+    "reading/t0005",
+    "reading/t0014",
+    "reading/t0021",
+    "g4-math/add5"
+   ],
+   "closed": [],
+   "how": "status only; LOOK-SLICE57 fresh looks (9377e1bbe) and passes.py; each opened lesson own html/js equal the board files"
   }
  ]
 }
