@@ -14,6 +14,19 @@
 
 Keep core academic work/release testing and Kriyah separate and moving. No duplicate ownership or broad shared-file redesign; preserve earlier baseline and verified tests, private proof until gates and authorization.
 
+### ADOPTION GATE (COORD, DEC25 00:50 UTC; Meir 19:43 ET: "make ALL game owners adopt the new top section before their next change")
+Before your next change to a game, the game's current owner (or whoever takes the seat) writes in its row below: the UTC time, `ADOPTED 19:43`, and one line naming the **three different missions** (different place, tool and goal each) this game will become, plus the exact private proof it will show. **COORD integrates no gameplay change to the board or the private candidate from a game whose row is not ADOPTED.** Still integrated without it (Meir: "not a new serial blocker"): fixes of a bug a boy hits, test-only fixes, and release-blocker fixes. A game change that is a small patch on the old loop is not called an upgrade. A game is not "upgraded" until a fresh reviewer's cold play (five minutes or more, one full mission with a planned mistake, pause, real keys and touch at 1366 and 390, fluent and slow) says yes to "would I keep playing?" with exact SHA and pictures.
+
+| Flagship | Last seat seen on the board (COORD read of MONDAY, may be stale: correct it) | ADOPTED 19:43 (time, three missions, proof) |
+|---|---|---|
+| Sky Command / Hover (`v2/app/lab/sky1/`) | G-HOVER-FLIGHT-3 session_016N866sAKHMoPj2b7GB3g36 (patch 5 `45b5e3638`; Meir's board preview is still proof1) | |
+| Jungle Rescue (`v2/app/games/jungle/`) | G-JUNGLE session_01CJTs1cvzzbBNe6NGimrm4p (no recent post) | |
+| Midbar Rally (`v2/app/games/rally/`) | G-RALLY session_016N866v7HZKKhZVnSQiiJqt; fixes 2a9cda549 by session_01CJTs1dqhHAdFw7VBeF1pj8 | |
+| Runaway Express (`v2/app/games/switch-yard/express/`) | G-SWITCH-6 session_016N866sAKHMoPj2b7GB3g36 (`67c712b5b`, not yet reviewed; board link 404) | |
+| Master Builders / Builders' Yard (`v2/app/games/yard/`) | G-YARD-4 session_011zsETKcnCbpNDTD9c64vte (`6d5bd7b43`, fresh review FIXED x3) | |
+| Detective / Case Files (`v2/app/games/case/`) | G-CASE quiet since 12-23 (seat free for a game owner) | |
+| Every other game (River, Trail, Canyon, Cedar Peak, Snowline, Quiz Showdown, ...) | its row in STATUS.md / MONDAY | add a row here |
+
 ## Dec24 00:51 ET — Meir explicitly loves all 20 game concepts; make them the adventure portfolio
 Do not treat this as twenty new repositories or twenty immediate assignments that swamp the active finish-sprint. Use a few excellent shared mechanics with distinct adventure profiles and subject-specific interactions, not just reskins. First finish the three flagship vertical slices above; parallelize art specs, level-data, shared reusable rendering/input/feedback/rewards and QA with existing owners. Then stage more adventures as independent levels/modes on the common foundation, with different goals, mechanics, hazards, environment, vehicles, progress and skill link. Preserve all 20 as approved creative directions, prioritize six (#1,2,3,5,7,9) initially; future concepts remain on roadmap unless practical as data/scene variants. No delay to controlled core launch just to deliver all twenty.
 
