@@ -18,7 +18,7 @@ module.exports = async function (browser) {
   /* G-BAKE DEPTH 1 (009, 063): fresh orders. Deal 150 of every kind of every level (and 150 revisits that must not repeat the order
      missed) BEFORE the checks below, so the same two-right checks judge every fresh order too. Then: a fresh order is the level's own kind,
      its bottoms are only ones that level's hand-written orders use (its grade), the kiddush places are untouched, asks name real people. */
-  const fb = [], dens = d => d[0] === 'cmp' || d[0] === 'same' ? [d[1][1], d[2][1]] : d[0] === 'big' ? d[1] : d[0] === 'equal' ? [d[1], d[3]] : [d[1]];
+  const hardN = [], fb = [], dens = d => d[0] === 'cmp' || d[0] === 'same' ? [d[1][1], d[2][1]] : d[0] === 'big' ? d[1] : d[0] === 'equal' ? [d[1], d[3]] : [d[1]];
   B.levels.forEach(l => { const kid0 = JSON.stringify(l.kid), own = l.items.filter((d, i) => !(l.kid || []).includes(i)), ks = [...new Set(own.map(d => d[0]))],
       G = [...new Set(l.items.flatMap(d => dens(d)).concat(l.id === 'B1' ? [] : l.id === 'B2' ? [] : [2, 3, 4, 6, 8]))];
     if (JSON.stringify(B.kinds(l.id).sort()) !== JSON.stringify(ks.slice().sort())) fb.push(l.id + ': kinds ' + B.kinds(l.id) + ' vs ' + ks);
@@ -28,9 +28,12 @@ module.exports = async function (browser) {
       if (!/^(The |Two |Three |Four |No marks|The marks|[A-Z][a-z]+ |Reb )/.test(d[d.length - 2])) fb.push(l.id + ': odd ask ' + d[d.length - 2]);
       if (/ (wants|is) .*Give (it to )?them|^The \w+s (wants|is) |^The [\w ]+ (want|are) .*Give (it to )?him/.test(d[d.length - 2])) fb.push(l.id + ': grammar ' + d[d.length - 2]);
       const r = B.fresh(l.id, k, d); if (JSON.stringify(l.items[r].slice(0, -2)) === JSON.stringify(d.slice(0, -2)) && new Set(l.items.filter(x => x.fresh && x[0] === k).map(x => JSON.stringify(x.slice(0, -2)))).size > 1) fb.push(l.id + ': a revisit repeated ' + JSON.stringify(d.slice(0, -2))); } });
+    /* DEPTH 2 (066): master orders (3 stars) are the same kinds and grade, judged below too, and their bottoms are on average bigger */
+    ks.forEach(k => { const avg = h => { const a = []; for (let j = 0; j < 120; j++) { const d = l.items[B.fresh(l.id, k, null, h)]; if (h && !d.hard) fb.push(l.id + ': a master order not marked'); a.push(Math.max(...dens(d))); } return a.reduce((x, y) => x + y, 0) / a.length; };
+      const e = avg(false), hd = avg(true); if (hd + 1e-9 < e) fb.push(l.id + ' ' + k + ': master orders are not bigger (' + hd.toFixed(2) + ' vs ' + e.toFixed(2) + ')'); hardN.push(l.id + ' ' + k + ' ' + e.toFixed(1) + '->' + hd.toFixed(1)); });
     if (JSON.stringify(l.kid) !== kid0) fb.push(l.id + ': kiddush places moved'); });
   if (fb.length) out.fails.push('Bakery fresh orders: ' + [...new Set(fb)].slice(0, 8).join('; '));
-  else out.oks.push('Bakery fresh orders: ' + B.levels.reduce((a, l) => a + l.items.filter(d => d.fresh).length, 0) + ' fresh orders and revisits dealt; each its level\'s own kind and grade; every one judged below by the two-right checks');
+  else out.oks.push('Bakery fresh orders: ' + B.levels.reduce((a, l) => a + l.items.filter(d => d.fresh).length, 0) + ' fresh orders and revisits dealt; each its level\'s own kind and grade; every one judged below by the two-right checks; master orders (bottom avg) ' + hardN.filter(x => !/(\d\.\d)->\1$/.test(x)).join(', '));
   B.levels.forEach((l, n) => {
     if (l.n !== n) bad.push(l.id + ' out of order');
     if (!fs.existsSync(path.join(R, 'v2', 'app', l.lesson + '.html'))) bad.push(l.id + ': no lesson page ' + l.lesson);
@@ -173,7 +176,7 @@ module.exports = async function (browser) {
         kinds[st.cur.kind] = 1;
         await shot('order-' + st.cur.kind);
         const miss = missed < misses && seen % 3 === 1 && !(opt && opt.noMissOn && opt.noMissOn(st.cur));
-        trace.push({ kind: st.cur.kind, d: st.cur.d, revisit: st.cur.revisit, fresh: st.cur.fresh, carry: st.cur.carry, miss, seen });
+        trace.push({ kind: st.cur.kind, d: st.cur.d, revisit: st.cur.revisit, fresh: st.cur.fresh, carry: st.cur.carry, hard: st.cur.hard, tag: await pg.$eval('#tag', e => e.textContent).catch(() => ''), miss, seen });
         const crumbs = st.crumbs;
         await doIt(st.cur.d, miss);
         if (miss) {
@@ -247,6 +250,12 @@ module.exports = async function (browser) {
         const e = await pg.evaluate(() => ({ t: document.querySelector('.bk-end').innerText, miss: JSON.parse(localStorage.getItem('bk-miss') || '{}') }));
         if (!/You fixed/.test(e.t) || (e.miss.B3D || []).length) dp.push('(b) the carried kind was right first time but not fixed: ' + JSON.stringify(e.miss));
         dp.push('OK b: ' + tr.map(x => x.kind + (x.carry ? '^' : '') + (x.fresh ? '+' : '')).join(' ')); } });
+    /* (d) DEPTH 2 (066): a morning he has 3 stars on: 3 master orders (marked, tagged 'Master baker order'), played right like any order */
+    await play(1366, 768, true, 0, B.by.B3, { init: () => localStorage.setItem('bk-stars', JSON.stringify({ B3: 3 })),
+      check: async (pg, tr) => { const hs = tr.filter(x => x.hard), n = new Set(hs.map(x => JSON.stringify(x.d))).size;
+        if (n !== 3) dp.push('(d) 3-star morning: ' + n + ' master orders (want 3)');
+        if (!hs.some(x => /Master baker order/.test(x.tag))) dp.push('(d) no Master baker order tag: ' + hs.map(x => x.tag).join('/'));
+        dp.push('OK d: ' + hs.map(x => x.kind + ' ' + x.d[2] + '/' + x.d[1]).join(', ')); } });
     for (const [w, h] of [[1366, 768], [390, 844]]) {
       const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
       pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));

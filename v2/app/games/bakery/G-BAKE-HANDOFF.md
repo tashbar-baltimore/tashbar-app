@@ -152,8 +152,12 @@ Rejected as noise for this layer: equipment/vehicle upgrades (the bike already r
 - `BK_LV=DEPTH node docs/v2-all/program/run-test.js $PWD/v2/tests/bakery.js`: (a) B3D first morning at 1366, one miss: the revisit is the same kind, new numbers, 3 orders later in the trace, right first try: "You fixed" on the end card, book fixed 1, missed list empty; 1 fresh order. (b) replay with a missed kind and 2 stars: order 2 is the carried kind, 3 fresh orders, fixed. (c) map at 1366 and 390: special row, window 2 bakes with pictures loaded, next goal named, book opens and closes, nothing wider than the screen. FAILS 0, run twice.
 - Looked at: fresh order (Reb Ezra, 1/4 vs 1/2 pans) 1366, end card with "You fixed" 1366, map window 1366 + 390, Baker's book 390.
 
+## DEPTH 2 (2026-12-25, same session): MASTER BAKER ORDERS (catalog 066, fluency path)
+- Once he has 3 stars on a morning, its 3 fresh orders are **master orders**: the same kinds, drawn from the upper half of that level's own bottoms (B1 quarters, B2 thirds/fourths and the closest sizes for "bigger piece", Grade 3 sixths and eighths, 2-3 whole trays, kugel pans in sixths and eighths). Tag "Master baker order"; Tzvi Hirsch: "A master baker order! Bigger numbers, same skill." Nothing else changes (no timer, same pay per first try).
+- Bank test: 120 normal and 120 master orders per kind per level; every master order is marked, judged by the same two-right checks, and its average bottom is never smaller (e.g. B3 line 4.6 -> 6.1, B3E tray 4.6 -> 6.3, B3D cmp 5.7 -> 6.9). `BK_LV=DEPTH` (d): a 3-star B3 morning has 3 master orders, tagged. FAILS 0.
+
 ## Next (exact, after DEPTH 1)
-1. **rev4** (a seat that built none of the Bakery; not session_013cXNjfPWmyqtpC5MsJMnBS for DEPTH 1): steps 8-11 at 5b539cc67 and DEPTH 1 at the newest commit of `claude/vigilant-galileo-rpwtiy`: play 5 minutes and a full morning twice (miss one, see the second look, replay), `BK_LV=DEPTH,RIDESTILL,RIDE,RIDE3`; person look; Chromebook FPS.
+1. **rev4** (a seat that built none of the Bakery; not session_013cXNjfPWmyqtpC5MsJMnBS): steps 8-11 at 5b539cc67 and DEPTH 1-2 at the newest commit of `claude/vigilant-galileo-rpwtiy`: play 5 minutes and a full morning twice (miss one, see the second look, replay), `BK_LV=DEPTH,RIDESTILL,RIDE,RIDE3`; person look; Chromebook FPS.
 2. DEPTH 2 idea (same seat): the Delivery Run takes the missed kind too (a basket from his MISS list), and B4's morning deals fresh orders of every Grade 3 kind.
 
 ## Next (exact, after step 11)

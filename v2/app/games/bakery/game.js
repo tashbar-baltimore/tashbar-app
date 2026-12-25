@@ -151,7 +151,8 @@
     var rev = prev ? shuf(prev.items.map(function (d, i) { return { lv: prev.id, i: i, rev: true }; }).filter(function (o) { return plain(prev)(0, o.i); })).slice(0, 2) : [];
     var kid = l.kid ? l.kid.map(function (i) { return { lv: l.id, i: i }; }) : own.splice(0, 2); own = own.slice(0, RUN - 1 - rev.length);
     /* DEPTH 1 (009): fresh orders, new numbers and customers he has never seen: 1 on his first morning, 3 once he has played it */
-    var nf = Math.min(own.length, STARS[l.id] ? 3 : 1); for (var f = 0; f < nf; f++) own[f] = { lv: l.id, i: B.fresh(l.id), fresh: true };
+    /* DEPTH 2 (066): after 3 stars, his fresh orders are master orders: the level's bigger bottoms, more trays (same skill, a stretch) */
+    var nf = Math.min(own.length, STARS[l.id] ? 3 : 1), hard = STARS[l.id] === 3; for (var f = 0; f < nf; f++) own[f] = { lv: l.id, i: B.fresh(l.id, null, null, hard), fresh: true, hard: hard };
     /* DEPTH 1 (063): a kind he missed last time and has not fixed comes back as a new example (second order of the morning) */
     var carry = (MISS[l.id] || []).filter(function (k) { return B.kinds(l.id).indexOf(k) >= 0; })[0], cq = null;
     if (carry && own.length > nf) { own.pop(); cq = { lv: l.id, i: B.fresh(l.id, carry), fresh: true, revisit: true, carry: true }; }
@@ -200,10 +201,11 @@
       if (R.back && R.done >= R.back.at) { var isKid = function (o) { return R.l.kid && o.lv === R.lv && R.l.kid.indexOf(o.i) >= 0; }, j = -1;
         R.queue.forEach(function (o, n) { if (j < 0 && !isKid(o) && !o.fresh) j = n; }); if (j < 0) R.queue.forEach(function (o, n) { if (j < 0 && !isKid(o)) j = n; });
         if (j >= 0) { R.queue.splice(j, 1); R.queue.unshift({ lv: R.back.lv, i: B.fresh(R.back.lv, R.back.kind, R.back.avoid), fresh: true, revisit: true }); } R.back = null; }
-      var o = R.queue.shift(); cur = { lv: o.lv, i: o.i, d: B.by[o.lv].items[o.i], rev: !!o.rev, revisit: !!o.revisit, carry: !!o.carry, fresh: !!o.fresh, kid: R.done === RUN - 1 ? (R.queue.length ? 1 : 2) : 0, missed: false, seq: ++R.k }; S.item();
+      var o = R.queue.shift(); cur = { lv: o.lv, i: o.i, d: B.by[o.lv].items[o.i], rev: !!o.rev, revisit: !!o.revisit, carry: !!o.carry, fresh: !!o.fresh, hard: !!o.hard, kid: R.done === RUN - 1 ? (R.queue.length ? 1 : 2) : 0, missed: false, seq: ++R.k }; S.item();
       if (cur.kid === 1) { R.news = 'The shul\'s kiddush! Two parts, both right!'; snd('sfx-bell-1', 0.7); }
       else if (cur.kid === 2) R.news = 'Part 2 of the kiddush!';
       else if (R.done === R.surp || (R.special && R.done === R.surp2)) { cur.surp = true; R.news = 'A rush order! Right the first time: a golden box!'; snd('sfx-bell-1', 0.6); }
+      else if (cur.hard && !R.hardSaid) { R.hardSaid = true; R.news = 'A master baker order! Bigger numbers, same skill.'; }
       else if (cur.carry) R.news = 'Last time this kind was tricky. Here is a new one!';
       else if (cur.revisit) R.news = 'Another one like the tricky one. You can do it now!';
       else if (cur.rev && !R.news) R.news = 'An order from yesterday!';
@@ -214,7 +216,7 @@
       (again ? 'Here is a new one.' : news || who()) + '</span></div>' +
       '<div class="bk-ask"><h2>' + esc(ask(d)) + '</h2><button class="bk-say" aria-label="Hear it again">🔊</button></div></div>' +
       '<div class="bk-work bk-k-' + kind + '" id="work"></div>';
-    $('#tag').textContent = cur.surp ? 'A rush order!' : cur.revisit ? 'A second look' : cur.kid ? 'The kiddush order: part ' + cur.kid + ' of 2' : R.final ? 'Shabbos orders: ' + (RUN - R.done) + ' to go' : 'Order ' + (R.done + 1) + ' of ' + (RUN + 1);
+    $('#tag').textContent = cur.surp ? 'A rush order!' : cur.revisit ? 'A second look' : cur.hard ? 'Master baker order' : cur.kid ? 'The kiddush order: part ' + cur.kid + ' of 2' : R.final ? 'Shabbos orders: ' + (RUN - R.done) + ' to go' : 'Order ' + (R.done + 1) + ' of ' + (RUN + 1);
     cur.say = ask(d); S.speak(cur.say); pose(1);
     var ab = !news || innerWidth < 760 ? null : /kiddush/.test(news) ? [1, 'Fresh challah for the kiddush!'] : /shul/.test(news) ? [3, 'Here comes the shul\'s list!'] :
       /Shabbos orders/.test(news) ? [3, 'Three big ones before Shabbos!'] : /rush/i.test(news) ? [3, 'Quick! A rush order!'] : null;
@@ -640,7 +642,7 @@
   window.addEventListener('resize', place);
   var HELP = { map: function () { map(); }, hud: hud, burst: burst, pieSvg: pieSvg, bar: bar, resetFx: function () { FX.pool = null; } };
   window.__bake = { B: B, PIC: PIC, map: function () { map(); }, rush: function (lv) { rush(lv); }, rq: function () { return Rq && { r: Rq.r, got: Rq.got, firsts: Rq.firsts, speed: Rq.speed, stop: Rq.stop, tickets: Rq.tickets.map(function (o) { return o.t; }), adapt: Rq.adapt }; }, state: function () { return { lv: R && R.lv, done: R && R.done, firsts: R && R.firsts, taught: R && R.taught || 0, gold: R && R.gold, surp: R && R.surp, crumbs: R && R.crumbs, zoom: R && R.zoom, tricks: R && R.tricks, sent: SENT,
-    fixed: R && R.fixed, special: R && R.special, cur: cur && { i: cur.i, kind: cur.d[0], d: cur.d, revisit: !!cur.revisit, fresh: !!cur.fresh, carry: !!cur.carry, pos: cur.pos, parts: cur.parts, missed: cur.missed, seq: cur.seq, cuts: cur.cuts && cur.cuts.slice(), plates: cur.plates && cur.plates.slice() }, stage: S.state() }; } };
+    fixed: R && R.fixed, special: R && R.special, cur: cur && { i: cur.i, kind: cur.d[0], d: cur.d, revisit: !!cur.revisit, fresh: !!cur.fresh, carry: !!cur.carry, hard: !!cur.hard, pos: cur.pos, parts: cur.parts, missed: cur.missed, seq: cur.seq, cuts: cur.cuts && cur.cuts.slice(), plates: cur.plates && cur.plates.slice() }, stage: S.state() }; } };
   /* the handoff: a 2.0 lesson opens its level by itself (?lv=<id> or ?skill=<code>) */
   var want = Q.get('lv') || '', sk = Q.get('skill') || '';
   if (B.by[Q.get('ride')]) { title('Delivery Run: ' + B.by[Q.get('ride')].name); $('#go').onclick = function () { ride(Q.get('ride')); }; return; }

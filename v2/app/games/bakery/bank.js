@@ -270,46 +270,49 @@
     ['The Shapiros', 'them', 'want', 'their'], ['The Mizrahis', 'them', 'want', 'their'], ['The Benjamins', 'them', 'want', 'their'],
     ['The Weiss boys', 'them', 'want', 'their'], ['The Cohens', 'them', 'want', 'their'], ['The Sassoons', 'them', 'want', 'their'], ['The Gordons', 'them', 'want', 'their']];
   var NUMW = { 2: 'Two', 3: 'Three', 4: 'Four' }, KIDS = { 2: ['brothers', 'boys', 'twins'], 3: ['brothers', 'cousins', 'friends'], 4: ['cousins', 'friends', 'brothers'] };
+  var HARD = false;   /* DEPTH 2 (066): a master morning (3 stars) draws its bottoms from the upper half of the level's own list */
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function top(a) { return HARD && a.length > 1 ? a.slice(Math.floor(a.length / 2)) : a; }
   function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }).sort(function (x, y) { return x - y; }); }
   function plays(l, kind) { return l.items.filter(function (d, i) { return d[0] === kind && !(l.kid && l.kid.indexOf(i) >= 0) && !d.fresh; }); }
   var MAKE = {
-    cut: function (l, P) { var n = pick(uniq(plays(l, 'cut').map(function (d) { return d[1]; }))), W = l.words[n], who = pick(KIDS[n]);
+    cut: function (l, P) { var n = pick(top(uniq(plays(l, 'cut').map(function (d) { return d[1]; })))), W = l.words[n], who = pick(KIDS[n]);
       return ['cut', n, NUMW[n] + ' ' + who + ' share this pie. Cut it in ' + W[1] + '.',
         n === 2 ? 'One cut right through the middle makes <b>2 equal parts</b>: halves.' : n === 3 ? 'Thirds are <b>3 equal parts</b>. Cut from the middle out, 3 times, evenly.' :
           'Two cuts through the middle, across each other, make <b>4 equal parts</b>: ' + W[1] + '.']; },
-    box: function (l, P) { var n = pick(uniq(plays(l, 'box').map(function (d) { return d[1]; }))), k = 1 + Math.floor(Math.random() * n), W = l.words[n];
+    box: function (l, P) { var n = pick(top(uniq(plays(l, 'box').map(function (d) { return d[1]; })))), k = 1 + Math.floor(Math.random() * n), W = l.words[n];
       var ask = k === n ? P[0] + ' ' + P[2] + ' the whole pie. Box it.' : P[0] + ' ' + P[2] + ' ' + (k === 1 ? 'one ' + W[0] + '. Box it.' : k + ' ' + W[1] + '. Box them.');
       return ['box', n, k, ask, k === n ? 'The whole pie is <b>' + n + ' ' + W[1] + '</b>. Box ' + (n === 2 ? 'them both' : 'all ' + n) + '.' :
         k === 1 ? 'The pie is in ' + n + ' equal parts. <b>One part</b> is one ' + W[0] + '.' : k + ' ' + W[1] + ' is <b>' + k + ' of the ' + n + '</b> equal parts.']; },
     big: function (l, P) { var ns = uniq(plays(l, 'big').concat(plays(l, 'cut')).map(function (d) { return d[0] === 'big' ? d[1][0] : d[1]; }).concat(plays(l, 'big').map(function (d) { return d[1][1]; })));
+      if (top(ns).length > 1) ns = top(ns);   /* master: the two closest sizes (thirds or fourths) */
       var a = pick(ns), b = pick(ns.filter(function (x) { return x !== a; })), lo = Math.min(a, b), hi = Math.max(a, b), W = l.words;
       return ['big', [a, b], P[0] + ' ' + (P[1] === 'him' ? 'is' : 'are') + ' very hungry. Give ' + P[1] + ' the bigger piece.',
         'A ' + W[lo][0] + ' is bigger than a ' + W[hi][0] + '. <b>Fewer parts</b> means bigger parts.']; },
-    tray: function (l, P) { var d = pick(uniq(plays(l, 'tray').map(function (x) { return x[1]; }))), k = 1 + Math.floor(Math.random() * (d - 1));
+    tray: function (l, P) { var d = pick(top(uniq(plays(l, 'tray').map(function (x) { return x[1]; })))), k = 1 + Math.floor(Math.random() * (d - 1));
       return ['tray', d, k, P[0] + ' ' + P[2] + ' ' + FR(k, d) + ' of the honey cake.', 'The bottom, <b>' + d + '</b>: cut ' + d + ' equal pieces. The top, <b>' + k + '</b>: box ' + (k === 1 ? '1.' : k + ' of them.')]; },
-    name: function (l, P) { var d = pick(uniq(plays(l, 'name').map(function (x) { return x[1]; }))), k = 1 + Math.floor(Math.random() * (d - 1));
+    name: function (l, P) { var d = pick(top(uniq(plays(l, 'name').map(function (x) { return x[1]; })))), k = 1 + Math.floor(Math.random() * (d - 1));
       return ['name', d, k, P[0] + ' took the dark pieces. Write ' + P[3] + ' label.', d + ' equal pieces, ' + k + ' in the box: <b>' + FR(k, d) + '</b>. Top: in the box. Bottom: all the pieces.']; },
-    line: function (l, P) { var d = pick(uniq(plays(l, 'line').map(function (x) { return x[1]; }))), k = 1 + Math.floor(Math.random() * (d - 1));
+    line: function (l, P) { var d = pick(top(uniq(plays(l, 'line').map(function (x) { return x[1]; })))), k = 1 + Math.floor(Math.random() * (d - 1));
       return ['line', d, k, P[0] + ' ' + P[2] + ' ' + FR(k, d) + ' of the babka. Cut there.', 'The line has ' + d + ' equal jumps. Count <b>' + k + ' jump' + (k > 1 ? 's' : '') + '</b> from 0.']; },
-    jumps: function (l, P) { var d = pick(uniq(plays(l, 'jumps').map(function (x) { return x[1]; }))), k = 1 + Math.floor(Math.random() * (d - 1));
+    jumps: function (l, P) { var d = pick(top(uniq(plays(l, 'jumps').map(function (x) { return x[1]; })))), k = 1 + Math.floor(Math.random() * (d - 1));
       return ['jumps', d, k, pick(['The marks wore off! ', 'No marks on this one! ']) + P[0] + ' ' + P[2] + ' ' + FR(k, d) + '. Cut there.', FR(k, d) + ': make <b>' + d + ' equal jumps</b>, then count ' + k + ' from 0.']; },
-    equal: function (l, P) { var S = pick([[2, 4], [2, 6], [2, 8], [3, 6], [4, 8]]), d1 = S[0], d2 = S[1], k1 = 1 + Math.floor(Math.random() * (d1 - 1)), k2 = k1 * d2 / d1;
+    equal: function (l, P) { var S = pick(HARD ? [[2, 8], [3, 6], [4, 8]] : [[2, 4], [2, 6], [2, 8], [3, 6], [4, 8]]), d1 = S[0], d2 = S[1], k1 = 1 + Math.floor(Math.random() * (d1 - 1)), k2 = k1 * d2 / d1;
       return ['equal', d1, k1, d2, P[0] + ' got ' + FR(k1, d1) + ' of a tray. Box the same amount.', FR(k1, d1) + ' = ' + FR(k2, d2) + ': <b>' + k2 + ' of the ' + d2 + '</b> pieces cover the same.']; },
-    wholes: function (l, P) { var d = pick([2, 3, 4, 6, 8]), w = pick(d > 4 ? [1, 2] : [1, 2, 3]), n = w * d, NMW = { 2: 'halves', 3: 'thirds', 4: 'fourths', 6: 'sixths', 8: 'eighths' }[d];
+    wholes: function (l, P) { var d = pick(top([2, 3, 4, 6, 8])), w = pick(d > 4 ? [1, 2] : HARD ? [2, 3] : [1, 2, 3]), n = w * d, NMW = { 2: 'halves', 3: 'thirds', 4: 'fourths', 6: 'sixths', 8: 'eighths' }[d];
       return ['wholes', d, n, P[0] + ' ' + P[2] + ' ' + FR(n, d) + ' of a tray. Send whole trays.', w === 1 ? FR(n, d) + ': all ' + d + ' ' + NMW + ' of one tray. <b>1 whole tray</b>.' :
         FR(n, d) + ': ' + n + ' ' + NMW + ', ' + d + ' in each tray. <b>' + w + ' whole trays</b>.']; },
     cmp: function (l, P) { var a, b, NMW = { 2: 'Halves', 3: 'Thirds', 4: 'Fourths', 6: 'Sixths', 8: 'Eighths' }, why;
-      if (Math.random() < 0.5) { var d = pick([3, 4, 6, 8]), x = 1 + Math.floor(Math.random() * (d - 1)), y; do { y = 1 + Math.floor(Math.random() * (d - 1)); } while (y === x);
+      if (Math.random() < 0.5) { var d = pick(top([3, 4, 6, 8])), x = 1 + Math.floor(Math.random() * (d - 1)), y; do { y = 1 + Math.floor(Math.random() * (d - 1)); } while (y === x);
         a = [x, d]; b = [y, d]; var hi = Math.max(x, y); why = FR(hi, d) + ' is more than ' + FR(Math.min(x, y), d) + '. Same bottom: <b>more pieces is more</b>.'; }
-      else { var p = pick([[2, 3], [2, 4], [2, 6], [2, 8], [3, 4], [3, 6], [3, 8], [4, 6], [4, 8], [6, 8]]), t = 1 + Math.floor(Math.random() * (p[0] - 1)); if (t >= p[0]) t = 1;
+      else { var p = pick([[2, 3], [2, 4], [2, 6], [2, 8], [3, 4], [3, 6], [3, 8], [4, 6], [4, 8], [6, 8]].filter(function (x) { return !HARD || x[0] >= 3; })), t = 1 + Math.floor(Math.random() * (p[0] - 1)); if (t >= p[0]) t = 1;
         a = [t, p[0]]; b = [t, p[1]]; why = FR(t, p[0]) + ' is more than ' + FR(t, p[1]) + '. Both take ' + t + ' piece' + (t > 1 ? 's' : '') + '. <b>' + NMW[p[0]] + ' are bigger than ' + NMW[p[1]].toLowerCase() + '</b>.'; }
       if (Math.random() < 0.5) { var s = a; a = b; b = s; }
       return ['cmp', a, b, P[0] + ' ' + P[2] + ' the bigger share. Give it to ' + P[1] + '.', why]; },
     same: function (l, P) { var A, Bq, why;
-      if (Math.random() < 0.6) { var e = pick([[1, 2, 2, 4], [1, 2, 3, 6], [1, 2, 4, 8], [1, 3, 2, 6], [2, 3, 4, 6], [1, 4, 2, 8], [3, 4, 6, 8], [2, 4, 4, 8]]); A = [e[0], e[1]]; Bq = [e[2], e[3]];
+      if (Math.random() < 0.6) { var e = pick([[1, 2, 2, 4], [1, 2, 3, 6], [1, 2, 4, 8], [1, 3, 2, 6], [2, 3, 4, 6], [1, 4, 2, 8], [3, 4, 6, 8], [2, 4, 4, 8]].filter(function (x) { return !HARD || x[3] >= 6; })); A = [e[0], e[1]]; Bq = [e[2], e[3]];
         why = FR(A[0], A[1]) + ' = ' + FR(Bq[0], Bq[1]) + ': <b>the same</b> amount of kugel.'; }
-      else { var q = pick([[2, 4], [2, 6], [2, 8], [3, 6], [4, 8]]), m = q[1] / q[0], k = 1 + Math.floor(Math.random() * (q[0] - 1)), big = k * m, other; do { other = 1 + Math.floor(Math.random() * (q[1] - 1)); } while (other === big);
+      else { var q = pick([[2, 4], [2, 6], [2, 8], [3, 6], [4, 8]].filter(function (x) { return !HARD || x[1] >= 6; })), m = q[1] / q[0], k = 1 + Math.floor(Math.random() * (q[0] - 1)), big = k * m, other; do { other = 1 + Math.floor(Math.random() * (q[1] - 1)); } while (other === big);
         A = [k, q[0]]; Bq = [other, q[1]]; var hiA = big > other;
         why = FR(k, q[0]) + ' = ' + FR(big, q[1]) + ', ' + (hiA ? 'more than ' : 'less than ') + FR(other, q[1]) + ': <b>' + (hiA ? FR(k, q[0]) : FR(other, q[1])) + ' is bigger</b>.'; }
       if (Math.random() < 0.5) { var s2 = A; A = Bq; Bq = s2; }
@@ -318,11 +321,11 @@
   function sameNums(a, b) { return !!a && !!b && JSON.stringify(a.slice(0, -2)) === JSON.stringify(b.slice(0, -2)); }
   function kindsOf(l) { return uniq0(l.items.filter(function (d, i) { return !(l.kid && l.kid.indexOf(i) >= 0) && !d.fresh; }).map(function (d) { return d[0]; })); }
   function uniq0(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
-  function fresh(lv, kind, avoid) {
-    var l = by[lv]; if (!l) return -1; var ks = kindsOf(l); if (!kind || ks.indexOf(kind) < 0) kind = pick(ks);
+  function fresh(lv, kind, avoid, hard) {
+    HARD = !!hard; var l = by[lv]; if (!l) return -1; var ks = kindsOf(l); if (!kind || ks.indexOf(kind) < 0) kind = pick(ks);
     var d = null;
     for (var t = 0; t < 40; t++) { d = MAKE[kind](l, pick(WHO1)); if (!sameNums(d, avoid)) break; }
-    d.fresh = true; l.items.push(d); return l.items.length - 1;
+    HARD = false; d.fresh = true; if (hard) d.hard = true; l.items.push(d); return l.items.length - 1;
   }
   window.BAKEBANK = {
     levels: L, by: by, NM: NM, fresh: fresh, kinds: function (lv) { return by[lv] ? kindsOf(by[lv]) : []; },
