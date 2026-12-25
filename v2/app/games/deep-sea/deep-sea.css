@@ -1,0 +1,83 @@
+/* v2/app/games/deep-sea/deep-sea.css: Deep Sea Expedition's layout over its moving sea. Money, streak, sound, the gold button, stars and
+   sparks come from the lesson stage (v2/app/stage/stage.css), never restyled here. Age-neutral: a research sub's console, not a toy. */
+body.st,body{background:#06243a;overflow:hidden;height:100vh;margin:0;font-family:Andika,system-ui,sans-serif}
+#world{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none}
+[hidden]{display:none!important}
+#ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column}
+#ui button,#ui label,#ui input,#ui .ds-tcard,#ui .ds-card,#ui .ds-how,#ui .gk-miss{pointer-events:auto}
+.ds-loading{margin:auto;font-size:52px;font-weight:900;color:#fff}
+/* title, end, pause */
+.ds-title,.ds-pausebox{position:absolute;inset:0;display:flex;overflow:auto;background:radial-gradient(ellipse at center,rgba(4,20,34,.15),rgba(4,20,34,.65))}
+.ds-pausebox{z-index:8;background:rgba(2,12,22,.6)}
+.ds-tcard{margin:auto;width:min(760px,calc(100% - 20px));max-height:calc(100vh - 20px);overflow:auto;box-sizing:border-box;background:rgba(240,250,255,.95);border:3px solid #2f8db5;border-radius:24px;padding:16px 22px 20px;box-shadow:0 18px 50px rgba(0,0,0,.55);text-align:center;color:#0d2a3c}
+.ds-subpic{width:120px;height:auto;float:right;margin:-6px -6px 0 6px}
+.ds-tcard h1{margin:4px 0 2px;font-size:48px;line-height:1.05;font-weight:900;color:#0b5a80}
+.ds-tline{font-size:20px;margin:6px 0}
+.ds-dives{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;clear:both}
+.ds-dv{font:inherit;text-align:left;background:#fff;border:3px solid #b9dcec;border-radius:16px;padding:10px 14px;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 8px;color:#0d2a3c}
+.ds-dv b{font-size:20px}.ds-dv span{grid-column:1;font-size:15px;color:#3d6478}.ds-dv em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-size:22px;color:#d89a12}
+.ds-dv.on{border-color:#0b6b96;background:#e2f4fc;box-shadow:0 0 0 3px rgba(47,141,181,.3)}
+.ds-dv[data-d=all]{grid-column:1/3}
+.ds-shelf{font-size:17px;color:#3d6478;margin:4px 0 10px}.ds-shelf i{font-style:normal;font-size:24px;margin:0 2px}
+.ds-keys{font-size:15px;color:#3d6478;margin:10px 0 0}.ds-keys span{background:#d6ebf5;border-radius:6px;padding:1px 7px;font-weight:700}
+.ds-plain{font:inherit;font-size:18px;background:none;border:0;color:#0b6b96;text-decoration:underline;cursor:pointer;margin:8px 10px 0;padding:6px}
+.ds-calm{display:block;margin:10px 0 0;font-size:18px}
+/* the run */
+.ds-run{position:absolute;inset:0;display:flex;flex-direction:column}
+.ds-run #hud{padding:6px 8px 0;pointer-events:auto}
+.ds-top{display:flex;align-items:center;gap:8px;padding:4px 10px}
+.ds-stage{flex:1;color:#e8f7ff;min-width:0;text-shadow:0 2px 6px rgba(0,0,0,.6)}.ds-stage b{display:block;font-size:19px}.ds-stage span{font-size:15px;opacity:.9;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds-gauge{display:flex;gap:8px;color:#fff;font-weight:800;font-size:17px}.ds-gauge span{background:rgba(4,20,34,.75);border-radius:12px;padding:6px 10px;white-space:nowrap}
+.ds-hintb,.ds-pause{font:inherit;font-size:22px;height:46px;min-width:52px;border:0;border-radius:14px;background:rgba(4,20,34,.8);color:#fff;cursor:pointer;padding:0 10px}
+.ds-hintb span{font-size:16px;margin-left:3px}.ds-hintb:disabled{opacity:.4;cursor:default}
+/* the station card: right side on a laptop, a bottom sheet on a phone */
+.ds-card{position:absolute;right:14px;top:132px;width:380px;max-height:calc(100% - 146px);overflow:auto;box-sizing:border-box;background:rgba(240,250,255,.96);border:3px solid #2f8db5;border-radius:20px;padding:10px 14px 14px;color:#0d2a3c;box-shadow:0 14px 40px rgba(0,0,0,.45);text-align:center}
+.ds-tag{display:inline-block;margin:0 0 4px;background:#2f8db5;color:#fff;border-radius:999px;padding:2px 14px;font-weight:800;font-size:15px}
+.ds-tag.ds-watch{background:#7a5bd0}.ds-tag.ds-tog{background:#2e9b55}
+.ds-say{float:right;font:inherit;background:none;border:0;cursor:pointer;font-size:20px}
+.ds-help{background:#e4f7e9;border-radius:12px;padding:6px 10px;font-size:16px;margin:4px 0 8px;text-align:left}
+.ds-story{font-size:18px;margin:4px 0}.ds-q{font-size:21px;font-weight:800;margin:4px 0 8px}.ds-sub{font-size:16px;color:#3d6478;margin:0 0 8px}
+.ds-ans{font-size:34px;font-weight:900;background:#fff;border:3px solid #b9dcec;border-radius:14px;padding:2px 10px;margin:0 auto 8px;min-height:44px;max-width:220px}
+.ds-pv{display:flex;justify-content:center;align-items:flex-end;gap:3px;margin:0 0 8px}
+.ds-pvc{display:flex;flex-direction:column;align-items:center;background:#fff;border:2px solid #b9dcec;border-radius:10px;padding:2px 6px;min-width:58px}
+.ds-pvc small{font-size:11px;color:#3d6478}.ds-pvc b{font-size:30px;min-height:38px}
+.ds-pvd{font-size:34px;font-weight:900;width:10px}
+.ds-pair{display:flex;justify-content:center;gap:14px;margin:0 0 8px}.ds-pair label{display:flex;flex-direction:column;font-size:15px;cursor:pointer}
+.ds-pair b{font-size:32px;min-width:70px;background:#fff;border:3px solid #b9dcec;border-radius:12px}.ds-pair b.on{border-color:#0b6b96;box-shadow:0 0 0 3px rgba(47,141,181,.3)}
+.ds-keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ds-k{font:inherit;font-size:24px;font-weight:800;height:50px;border:2px solid #b9dcec;border-radius:12px;background:#fff;color:#0d2a3c;cursor:pointer}
+.ds-keypad .ds-send{grid-column:4;grid-row:1/4;height:auto}
+.ds-picks{display:flex;gap:8px;justify-content:center}
+.ds-pk{font:inherit;position:relative;flex:1;border:3px solid #b9dcec;border-radius:14px;background:#fff;padding:8px 4px;cursor:pointer;font-size:14px;color:#3d6478}
+.ds-pk b{display:block;font-size:22px;color:#0d2a3c;white-space:nowrap}.ds-pk small{position:absolute;left:6px;top:3px;font-size:13px}
+.ds-coach{margin:10px 0 0;background:#fff7e0;border-radius:12px;padding:8px 12px;font-size:18px;text-align:left}
+.ds-coach .st-go{margin:6px 0 0 6px}
+.ds-tank{margin:10px 0 0}.ds-tank p{margin:4px 0 0;font-weight:800}
+.ds-tk{position:relative;width:70px;height:120px;margin:0 auto;border:4px solid #4a6b7c;border-radius:20px;overflow:hidden;background:#dfeaf0}
+.ds-tk i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#7fd3f5,#2f8db5);transition:height 1.2s ease-out}
+.ds-tk b{position:absolute;left:-4px;right:-4px;height:3px;background:#e4572e}
+/* the steering pad (touch) */
+.ds-pad{position:absolute;left:12px;bottom:14px;display:grid;grid-template-columns:62px 62px 62px;grid-template-rows:62px 62px;gap:6px}
+.ds-pb{font:inherit;font-size:24px;border:0;border-radius:16px;background:rgba(4,20,34,.75);color:#fff;touch-action:none;user-select:none}
+.ds-up{grid-column:2}.ds-left{grid-column:1;grid-row:2}.ds-down{grid-column:2;grid-row:2}.ds-right{grid-column:3;grid-row:2}
+.ds-drop{position:absolute;left:210px;bottom:0;height:62px;padding:0 14px;background:#f2b51d;color:#2a1a08;font-weight:800;font-size:18px;white-space:nowrap}
+.ds-banner{position:absolute;left:50%;top:26%;transform:translate(-50%,-50%);background:rgba(4,20,34,.9);border:2px solid #2f8db5;color:#fff;border-radius:22px;padding:12px 28px;text-align:center;z-index:6;pointer-events:none;animation:ds-in .35s ease-out}
+.ds-banner b{display:block;font-size:32px}.ds-banner span{font-size:18px;color:#a8e4ff}
+@keyframes ds-in{from{opacity:0;transform:translate(-50%,-30%)}}
+.ds-how{position:absolute;inset:0;margin:auto;width:min(540px,calc(100% - 24px));height:fit-content;max-height:calc(100% - 40px);overflow:auto;background:#fff;border-radius:22px;padding:14px 20px 18px;box-shadow:0 18px 50px rgba(0,0,0,.5);z-index:7;font-size:20px;text-align:left}
+.ds-how h2{margin:0 0 6px;font-size:24px;color:#0b5a80}.ds-how .st-go{display:block;margin:10px auto 0}
+.ds-run .gk-miss{z-index:5}
+@media (max-width:760px){
+  .ds-tcard h1{font-size:34px}.ds-dives{grid-template-columns:1fr}.ds-dv[data-d=all]{grid-column:auto}.ds-subpic{width:80px}
+  .ds-stage b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ds-stage span{display:none}.ds-gauge{font-size:14px}.ds-gauge span{padding:4px 6px}
+  .ds-card{left:6px;right:6px;top:auto;bottom:6px;width:auto;max-height:52%;padding:8px 10px 10px}
+  .ds-q{font-size:18px}.ds-story{font-size:16px}.ds-k{height:42px;font-size:20px}
+  .ds-keypad{grid-template-columns:repeat(6,1fr)}.ds-keypad span{display:none}.ds-keypad .ds-send{grid-column:1/-1;grid-row:auto;height:46px}
+  .ds-pair b{font-size:26px}.ds-help{font-size:15px;padding:4px 8px}.ds-pvc{min-width:48px}.ds-pvc b{font-size:24px;min-height:30px}
+  html[data-sea-mode=sonar] .ds-card{max-height:50%}
+  html[data-sea-mode=sonar][data-sea-in=drive] .ds-card{max-height:30%}
+  .ds-pad{bottom:auto;top:150px;left:8px;grid-template-columns:54px 54px 54px;grid-template-rows:54px 54px}
+  html[data-sea-mode=sonar] .ds-pad{top:auto;bottom:calc(30% + 14px)}
+  .ds-drop{left:auto;right:-150px;height:54px}
+  .ds-banner{top:20%;width:calc(100% - 40px);box-sizing:border-box;padding:8px 14px}.ds-banner b{font-size:22px}.ds-banner span{font-size:15px}
+}
