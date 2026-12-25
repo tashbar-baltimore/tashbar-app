@@ -1,0 +1,31 @@
+diff --git a/kriah-site/tools/speech-bench/adapter.js b/kriah-site/tools/speech-bench/adapter.js
+index 0bcfd07a5..871c50372 100644
+--- a/kriah-site/tools/speech-bench/adapter.js
++++ b/kriah-site/tools/speech-bench/adapter.js
+@@ -259,6 +259,10 @@ function calibrate(list, hv){ const grid = []; for (let t = .3; t <= .951; t +=
+   const best = okT.sort((a, b) => a.cost - b.cost || b.t - a.t)[0]; return best ? {tau:best.t, cal:best.c} : {tau:null, cal:null, why:'no threshold is safe and useful on the calibration half'}; }
+ if (process.argv.includes('--self-test')) selfTest();
+ const src = arg('--phones'), out = arg('--out'); if (!src || !out) { console.log('usage: see the top of adapter.js'); process.exit(2); }
++/* REV-SPEECH-TRUTH-2 MUST: a refused run leaves no predictions behind: the old --out goes first (never an input file) */
++{ const ins = [src, arg('--split'), arg('--calibrate-from'), arg('--truth')].filter(Boolean).join(',').split(',').map(f => path.resolve(f));
++  if (ins.includes(path.resolve(out))) { console.log('REFUSED: --out is one of the input files'); process.exit(2); }
++  if (fs.existsSync(out)) fs.unlinkSync(out); }
+ const refuse = m => { console.log('REFUSED: ' + m); process.exit(2); };
+ let heard, meta; try { ({heard, meta} = loadPhones(fs.readFileSync(src, 'utf8'))); } catch(e) { refuse(e.message); }
+ const hv = arg('--havara', meta.havara);
+@@ -282,6 +286,7 @@ const calFrom = arg('--calibrate-from');
+ if (calFrom && !arg('--split')) refuse('--calibrate-from needs --split SPLIT.json (which pairs and speakers calibrate is fixed before recording)');
+ if (arg('--split')) { let sp; try { sp = JSON.parse(fs.readFileSync(arg('--split'), 'utf8')); } catch(e) { refuse('--split is not readable JSON'); }
+   const all = [...new Set(rows.map(r => r.id.slice(0, 3)))], c = (sp.pairs || {}).calibration || [], h = (sp.pairs || {}).heldout || [];
++  if (![c, h, (sp.speakers || {}).calibration || [], (sp.speakers || {}).heldout || []].every(x => Array.isArray(x) && x.every(y => typeof y === 'string'))) refuse('SPLIT pairs and speakers must be lists of codes');   /* REV-SPEECH-TRUTH-2: never a crash */
+   if (c.some(p => h.includes(p)) || [...c, ...h].sort().join() !== all.sort().join()) refuse('SPLIT pairs must cover every pair once: calibration or held out');
+   const sc = (sp.speakers || {}).calibration || [], sh = (sp.speakers || {}).heldout || [];
+   if (sc.some(x => sh.includes(x))) refuse('a speaker is both calibration and held out in SPLIT');
+@@ -312,6 +317,7 @@ if (calFrom) {
+   HEADLINE held-out speaker ${meta.speaker} x held-out pairs: ${f(cell([{heard, truth:hoTruth}], 'test'))}
+ -> ${out}`);
+   process.exit(0); }
++if (!meta.mock && !planned) refuse('a real run is scored only on the frozen speaker split: --split SPLIT.json --calibrate-from <calibration speakers>; never a hand-picked --tau or one speaker calibrating on itself');   /* REV-SPEECH-TRUTH-2 MUST */
+ const truth = truthFor(meta, '--phones');
+ if (!planned && truths.length !== 1) refuse('without --split, give exactly one truth file (the --phones speaker)');
+ if (process.argv.includes('--calibrate')) ({tau, cal, why:noWhy} = calibrate([{heard, truth}], hv));
