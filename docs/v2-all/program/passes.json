@@ -2854,18 +2854,14 @@
 "why": ""
 },
 "play": {
-"at": "457c897dd",
+"at": "d89992afa",
 "both": true,
-"stale": [
-"v2/app/g3-math/frac3e.js"
-]
+"stale": []
 },
 "rules": {
-"at": "7f87a1dba",
+"at": "a499be775",
 "ok": true,
-"stale": [
-"v2/app/g3-math/frac3e.js"
-]
+"stale": []
 }
 },
 "g3-math/geo3": {
@@ -3251,18 +3247,14 @@
 "why": ""
 },
 "play": {
-"at": "457c897dd",
+"at": "d89992afa",
 "both": true,
-"stale": [
-"v2/app/g3-words/ws1.js"
-]
+"stale": []
 },
 "rules": {
-"at": "ee2f2af4f",
+"at": "a499be775",
 "ok": true,
-"stale": [
-"v2/app/g3-words/ws1.js"
-]
+"stale": []
 }
 },
 "g3-words/ws10": {
@@ -3901,9 +3893,7 @@
 "play": {
 "at": "1d940243d",
 "both": true,
-"stale": [
-"pass commit not in history"
-]
+"stale": []
 },
 "rules": {
 "at": "e7dc87848",
@@ -16539,18 +16529,14 @@
 "why": ""
 },
 "play": {
-"at": "457c897dd",
+"at": "d89992afa",
 "both": true,
-"stale": [
-"v2/app/reading/t0005.js"
-]
+"stale": []
 },
 "rules": {
-"at": "4754c02dc",
+"at": "a499be775",
 "ok": true,
-"stale": [
-"v2/app/reading/t0005.js"
-]
+"stale": []
 }
 },
 "reading/t0006": {
@@ -16660,18 +16646,14 @@
 "why": "NEEDS FIX: an independent replay found defects on 2026-12-24 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
-"at": "9ed8fa0f3",
+"at": "d89992afa",
 "both": true,
-"stale": [
-"v2/app/reading/t0010.js"
-]
+"stale": []
 },
 "rules": {
-"at": "43a5e78e1",
+"at": "a499be775",
 "ok": true,
-"stale": [
-"v2/app/reading/t0010.js"
-]
+"stale": []
 }
 },
 "reading/t0011": {
@@ -16758,18 +16740,14 @@
 "why": ""
 },
 "play": {
-"at": "457c897dd",
+"at": "d89992afa",
 "both": true,
-"stale": [
-"v2/app/reading/t0014.js"
-]
+"stale": []
 },
 "rules": {
-"at": "4754c02dc",
+"at": "a499be775",
 "ok": true,
-"stale": [
-"v2/app/reading/t0014.js"
-]
+"stale": []
 }
 },
 "reading/t0015": {
@@ -16925,18 +16903,14 @@
 "why": ""
 },
 "play": {
-"at": "457c897dd",
+"at": "d89992afa",
 "both": true,
-"stale": [
-"v2/app/reading/t0021.js"
-]
+"stale": []
 },
 "rules": {
-"at": "4754c02dc",
+"at": "a499be775",
 "ok": true,
-"stale": [
-"v2/app/reading/t0021.js"
-]
+"stale": []
 }
 },
 "reading/t0022": {
@@ -16954,18 +16928,14 @@
 "why": ""
 },
 "play": {
-"at": "457c897dd",
+"at": "d89992afa",
 "both": true,
-"stale": [
-"v2/app/reading/t0022.js"
-]
+"stale": []
 },
 "rules": {
-"at": "a00e3e4db",
+"at": "a499be775",
 "ok": true,
-"stale": [
-"v2/app/reading/t0022.js"
-]
+"stale": []
 }
 },
 "reading/t0023": {
@@ -17052,18 +17022,14 @@
 "why": "NEEDS FIX: an independent replay found defects on 2026-12-23 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
-"at": "1ad63c032",
+"at": "d89992afa",
 "both": true,
-"stale": [
-"v2/app/reading/t0026.js"
-]
+"stale": []
 },
 "rules": {
-"at": "87205ee1c",
+"at": "a499be775",
 "ok": true,
-"stale": [
-"v2/app/reading/t0026.js"
-]
+"stale": []
 }
 },
 "reading/t0027": {
@@ -17081,18 +17047,14 @@
 "why": "NEEDS FIX: an independent replay found defects on 2026-12-24 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
-"at": "9ed8fa0f3",
+"at": "d89992afa",
 "both": true,
-"stale": [
-"v2/app/reading/t0027.js"
-]
+"stale": []
 },
 "rules": {
-"at": "43a5e78e1",
+"at": "a499be775",
 "ok": true,
-"stale": [
-"v2/app/reading/t0027.js"
-]
+"stale": []
 }
 },
 "reading/t0028": {
@@ -17156,18 +17118,14 @@
 "why": "NEEDS FIX: an independent replay found defects on 2026-12-23 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
-"at": "1ad63c032",
+"at": "d89992afa",
 "both": true,
-"stale": [
-"v2/app/reading/t0030.js"
-]
+"stale": []
 },
 "rules": {
-"at": "87205ee1c",
+"at": "a499be775",
 "ok": true,
-"stale": [
-"v2/app/reading/t0030.js"
-]
+"stale": []
 }
 },
 "reading/t0031": {
@@ -17208,18 +17166,14 @@
 "why": "NEEDS FIX: an independent replay found defects on 2026-12-24 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
-"at": "9ed8fa0f3",
+"at": "d89992afa",
 "both": true,
-"stale": [
-"v2/app/reading/t0032.js"
-]
+"stale": []
 },
 "rules": {
-"at": "43a5e78e1",
+"at": "a499be775",
 "ok": true,
-"stale": [
-"v2/app/reading/t0032.js"
-]
+"stale": []
 }
 },
 "reading/t0033": {
@@ -17237,18 +17191,14 @@
 "why": ""
 },
 "play": {
-"at": "5f4160ea3",
+"at": "d89992afa",
 "both": true,
-"stale": [
-"v2/app/reading/t0033.js"
-]
+"stale": []
 },
 "rules": {
-"at": "38b33e489",
+"at": "a499be775",
 "ok": true,
-"stale": [
-"v2/app/reading/t0033.js"
-]
+"stale": []
 }
 },
 "reading/t0034": {
@@ -17266,18 +17216,14 @@
 "why": "NEEDS FIX: an independent replay found defects on 2026-12-24 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
-"at": "9ed8fa0f3",
+"at": "d89992afa",
 "both": true,
-"stale": [
-"v2/app/reading/t0034.js"
-]
+"stale": []
 },
 "rules": {
-"at": "43a5e78e1",
+"at": "a499be775",
 "ok": true,
-"stale": [
-"v2/app/reading/t0034.js"
-]
+"stale": []
 }
 },
 "reading/t0035": {
@@ -17410,18 +17356,14 @@
 "why": ""
 },
 "play": {
-"at": "5f4160ea3",
+"at": "d89992afa",
 "both": true,
-"stale": [
-"v2/app/reading/t0040.js"
-]
+"stale": []
 },
 "rules": {
-"at": "920fc7083",
+"at": "a499be775",
 "ok": true,
-"stale": [
-"v2/app/reading/t0040.js"
-]
+"stale": []
 }
 },
 "reading/t0041": {
@@ -17439,18 +17381,14 @@
 "why": ""
 },
 "play": {
-"at": "457c897dd",
+"at": "d89992afa",
 "both": true,
-"stale": [
-"v2/app/reading/t0041.js"
-]
+"stale": []
 },
 "rules": {
-"at": "a00e3e4db",
+"at": "a499be775",
 "ok": true,
-"stale": [
-"v2/app/reading/t0041.js"
-]
+"stale": []
 }
 },
 "reading/t0042": {
@@ -17491,18 +17429,14 @@
 "why": ""
 },
 "play": {
-"at": "457c897dd",
+"at": "d89992afa",
 "both": true,
-"stale": [
-"v2/app/reading/t0043.js"
-]
+"stale": []
 },
 "rules": {
-"at": "c4c10913d",
+"at": "a499be775",
 "ok": true,
-"stale": [
-"v2/app/reading/t0043.js"
-]
+"stale": []
 }
 },
 "reading/t0044": {
@@ -17589,18 +17523,14 @@
 "why": "NEEDS FIX: an independent replay found defects on 2026-12-23 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
-"at": "1ad63c032",
+"at": "d89992afa",
 "both": true,
-"stale": [
-"v2/app/reading/t0047.js"
-]
+"stale": []
 },
 "rules": {
-"at": "87205ee1c",
+"at": "a499be775",
 "ok": true,
-"stale": [
-"v2/app/reading/t0047.js"
-]
+"stale": []
 }
 },
 "reading/t0048": {
@@ -17618,18 +17548,14 @@
 "why": ""
 },
 "play": {
-"at": "457c897dd",
+"at": "d89992afa",
 "both": true,
-"stale": [
-"v2/app/reading/t0048.js"
-]
+"stale": []
 },
 "rules": {
-"at": "a00e3e4db",
+"at": "a499be775",
 "ok": true,
-"stale": [
-"v2/app/reading/t0048.js"
-]
+"stale": []
 }
 },
 "reading/t0049": {
@@ -17670,18 +17596,14 @@
 "why": ""
 },
 "play": {
-"at": "457c897dd",
+"at": "d89992afa",
 "both": true,
-"stale": [
-"v2/app/reading/t0050.js"
-]
+"stale": []
 },
 "rules": {
-"at": "a00e3e4db",
+"at": "a499be775",
 "ok": true,
-"stale": [
-"v2/app/reading/t0050.js"
-]
+"stale": []
 }
 },
 "reading/t0051": {
@@ -17722,18 +17644,14 @@
 "why": "NEEDS FIX: an independent replay found defects on 2026-12-24 (needs-fix.json); a new look after the fix is needed"
 },
 "play": {
-"at": "9ed8fa0f3",
+"at": "d89992afa",
 "both": true,
-"stale": [
-"v2/app/reading/t0052.js"
-]
+"stale": []
 },
 "rules": {
-"at": "43a5e78e1",
+"at": "a499be775",
 "ok": true,
-"stale": [
-"v2/app/reading/t0052.js"
-]
+"stale": []
 }
 },
 "share0": {
