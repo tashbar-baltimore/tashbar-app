@@ -2,6 +2,15 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What a fraction means</title>
 <link rel="stylesheet" href="../stage/stage.css"><link rel="stylesheet" href="../stage/pv.css">
+<style>/* FIX-FRAC3E-LOOK (LOOK-RR19, 12-25): every strip in this lesson IS Zeidy's honey cake in its tray (art/pics/bake-sheet-tray.webp, the library's
+   honey cake slab): a cut is a knife line across the cake, a shaded part is a slice marked dark with honey. Avi's and Zeidy's cakes look the same as his. */
+.fbar{height:84px;border:5px solid #9aa0a6;border-radius:9px;box-shadow:0 2px 0 #6b7076;background:#c8782a url(/pics/bake-sheet-tray.webp) 50% 45.8%/118.2% 131.6% no-repeat}   /* the cake part of the picture fills the strip; the grey edge is its tray */
+.pv-rboard .fbar{height:50px;border-width:4px}
+.fbar .fbp{background:transparent;border-right:3px solid rgba(70,30,0,.9)}
+.fbar .fbp.on,.fbar:not(.mine) .fbp.on{background:rgba(110,40,0,.58);box-shadow:inset 0 0 0 3px rgba(255,236,180,.9)}
+.fbar.mine .fbp:hover{background:rgba(255,255,255,.22)}
+.fbar.mine .fbp.on:hover{background:rgba(110,40,0,.5)}
+</style>
 </head><body>
 <div id="app"></div>
 <script src="../stage/stage.js"></script><script src="../stage/pv.js"></script><script src="frac3e.js"></script>
