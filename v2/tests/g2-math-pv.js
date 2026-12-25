@@ -175,7 +175,7 @@ module.exports = async function (browser) {
         if (wrong) { const d = tl.findIndex(t => !ai.n.includes(t)); want[Math.min(1, want.length - 1)] = tl[d]; }
         for (const c of want) { const i = tl.findIndex((t, j) => t === c && !used.includes(j)); used.push(i); await pg.click(`[data-st="${i}"]`); }
         await pg.click('#spk'); await pg.waitForTimeout(60); continue; }
-      if (ai.kind === 'wbuild') { const tl = await pg.evaluate(() => window.__ai.tiles), used = []; const want = ai.want.slice(); if (wrong) { const x = want[0]; want[0] = want[1]; want[1] = x; }
+      if (ai.kind === 'wbuild') { const tl = await pg.evaluate(() => window.__ai.tiles), used = []; const want = ai.want.slice(); if (wrong) { if (want.length > 2) want.reverse(); else { const x = want[0]; want[0] = want[1]; want[1] = x; } }   /* a miss is the words backwards: swapping the first two can make an accepted order ('Hop yesterday hid in a boot.', g3-67 alt) */
         for (const t of want) { let i = tl.findIndex((v, j) => v === t && !used.includes(j)); if (i < 0) i = tl.findIndex((v, j) => v.toLowerCase() === t.toLowerCase() && !used.includes(j)); used.push(i); await pg.click(`[data-wb="${i}"]`); } await pg.click('#wbk'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'sort') { for (let i = 0; i < ai.cards.length; i++) { const b = wrong && i === 0 ? (ai.cards[i][1] + 1) % ai.bins.length : ai.cards[i][1]; await pg.click(`[data-so="${i}"]`); await pg.click(`[data-sb="${b}"]`); }
         await pg.click('#sok'); await pg.waitForTimeout(60); continue; }
