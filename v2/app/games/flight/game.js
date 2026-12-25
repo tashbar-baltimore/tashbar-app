@@ -456,7 +456,7 @@ cv.style.touchAction = 'none';
    a TAP on a crossing, a field or a gate sends the plane straight there; it drops or lands when it arrives (the point he picks is
    still the math). Holding and moving the finger steers, as before; the arrow keys cancel the tap and steer. */
 let tapAt = null;
-function tapTarget(x, y) { if (!R || !cur || !armed || cur.ok != null) return null; const pk = W.pickAt(x, y); if (!pk) return null;
+function tapTarget(x, y) { if (!R || !cur || !armed || cur.ok != null) return null; const pk = W.pickAt(x, y, /^roof/.test(cur.kind)); if (!pk) return null;
   if (DROPK[cur.kind] && pk.type === 'cross') return pk;
   if (cur.kind === 'land' && pk.type === 'field') return pk;
   if (GATEK[cur.kind] && pk.type === 'gate' && W.gatesShown()) return pk;

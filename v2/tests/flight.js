@@ -95,7 +95,12 @@ module.exports = async function (browser) {
     return { ctx, pg, errs };
   };
   const dbg = (...a) => { if (process.env.FL_DEBUG) console.error('[fl]', ...a); };
-  const armed = (pg) => pg.waitForFunction(() => { const s = window.__flight.state(); return s.armed && s.cur && s.cur.ok == null; }, null, { timeout: 40000 });
+  /* run 8 shard 11 (fb7df0609): one 'waitForFunction: Timeout 40000ms' named no step and did not come back here (3/3 runs, CPU x4 and x8 pass): a turn
+     that never comes back now says where it stalled and what the game was doing, so the next one can be fixed (the 40 s wait is unchanged) */
+  const armed = (pg) => { const at = 'line ' + ((/flight\.js:(\d+)/.exec(new Error().stack.split('\n').slice(2).join(' ')) || [])[1] || '?'); return pg.waitForFunction(() => { const s = window.__flight.state(); return s.armed && s.cur && s.cur.ok == null; }, null, { timeout: 40000 })
+    .catch(async e => {
+      const q = await pg.evaluate(() => { const s = window.__flight.state(); return { R: !!s.R, lv: s.R && s.R.lv, k: s.R && s.R.k, armed: s.armed, cur: s.cur && { kind: s.cur.kind, ok: s.cur.ok }, miss: !!document.querySelector('.gk-miss'), why: !document.querySelector('#why').hidden, pause: !!document.querySelector('.fl-pause'), goal: !!window.__flight.W.goal() }; }).catch(x => String(x).slice(0, 80));
+      throw new Error('no turn came back in 40 s (' + at + '): ' + JSON.stringify(q)); }); };
   const answer = (pg, right) => pg.evaluate((right) => { const a = right ? window.__right() : window.__wrong(); window.__flight.choose(a.key, a.w); return a.key; }, right);
   /* one whole turn (G-FLIGHT 12-25): a BUILD or PLAN turn has more than one part; answer each part until the turn is counted */
   const playTurn = async (pg, right) => { const n0 = await pg.evaluate(() => window.__flight.state().R.answers.length);
@@ -276,9 +281,16 @@ module.exports = async function (browser) {
       for (const right of [false, true]) {
         await armedR1();
         /* MUST-F4 (REV-G-FLIGHT-3-R3): he taps the drawn red roof of the house, not the ground crossing under it */
+        /* where two houses stand a row apart the front one hides part of the back roof: he taps the part of that roof he can see (the top
+           half of the house's screen box, nearest the roof's middle first) */
         const t = await pg.evaluate((right) => { const F = window.__flight, r = window.__right(), rs = F.W.roofScreen(), o = right ? rs.find(q => q.p.join(',') === r.key) : rs.find(q => q.p.join(',') !== r.key);
-          window.__JL = []; return o ? { key: o.p.join(','), x: o.roof.x, y: o.roof.y, lift: o.ground.y - o.roof.y } : null; }, right);
+          window.__JL = []; if (!o) return null; const key = o.p.join(','), B = o.box, pts = [];
+          for (let i = 1; i < 10; i++) for (let j = 1; j < 6; j++) pts.push({ x: B.x0 + (B.x1 - B.x0) * i / 10, y: B.y0 + (B.y1 - B.y0) * j / 12 });
+          pts.sort((a, b) => Math.hypot(a.x - o.roof.x, a.y - o.roof.y) - Math.hypot(b.x - o.roof.x, b.y - o.roof.y));
+          const v = pts.find(q => { const pk = F.W.pickAt(q.x, q.y, true); return pk && pk.roof && pk.x + ',' + pk.y === key; });
+          return v ? { key, x: v.x, y: v.y, lift: o.ground.y - v.y } : { key, hidden: true }; }, right);
         if (!t) { f.push('no drawn house for the ' + (right ? 'right' : 'wrong') + ' roof'); continue; }
+        if (t.hidden) { f.push('no part of the ' + (right ? 'right' : 'wrong') + ' house at ' + t.key + ' can be tapped (hidden, or a tap on it is not that house)'); continue; }
         if (!(t.lift > 12)) f.push('the roof is drawn only ' + Math.round(t.lift) + ' px above its crossing: this check would not test the roof');
         roofLift.push(Math.round(t.lift));
         await tapAt(t.x, t.y);

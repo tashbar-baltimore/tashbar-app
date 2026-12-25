@@ -413,13 +413,13 @@ export async function createWorld(canvas) {
   function toNdc(x, y) { const r = canvas.getBoundingClientRect(); ndc.set((x - r.left) / r.width * 2 - 1, -((y - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera); }
   function screenOf(v) { const p = v.clone().project(camera), r = canvas.getBoundingClientRect(); return { x: r.left + (p.x + 1) / 2 * r.width, y: r.top + (1 - p.y) / 2 * r.height }; }
   function inPoly(x, z, xy) { let c = false; for (let i = 0, j = xy.length - 1; i < xy.length; j = i++) { const a = xy[i], b = xy[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
-  function pickAt(x, y) {
+  function pickAt(x, y, houses) {   /* houses: a roof turn, where a tap on a drawn house is that house (MUST-F4); other turns pick the ground */
     for (const g of G) { const s = screenOf(g.g.position.clone()), e = screenOf(g.g.position.clone().add(new THREE.Vector3(3.6, 0, 0))), r = Math.max(36, Math.abs(e.x - s.x) * 1.15), b = screenOf(g.g.position.clone().add(new THREE.Vector3(0, 5.1, 0)));
       if (Math.hypot(x - s.x, y - s.y) < r ) return { type: 'gate', i: g.key }; }
     toNdc(x, y);
     /* MUST-F4: a house on a flood turn is drawn standing up, its red roof 1 to 1.5 rows above its crossing on the screen: a tap on the drawn
        house (roof, walls or the boy on it) is that house's crossing, tested before the ground under the finger */
-    const RV = R4.filter(g => g.parent && g.visible);
+    const RV = houses ? R4.filter(g => g.parent && g.visible) : [];
     if (RV.length) { const rh = ray.intersectObjects(RV, true)[0]; let o = rh && rh.object; while (o && !(o.userData && o.userData.p && o.userData.boy)) o = o.parent; if (o) return { type: 'cross', x: o.userData.p[0], y: o.userData.p[1], roof: 1 }; }
     const hit = new THREE.Vector3(); if (!ray.ray.intersectPlane(floorPlane, hit)) return null;
     for (const f of F) if (inPoly(hit.x, hit.z, f.xy)) return { type: 'field', i: f.key };
@@ -563,7 +563,9 @@ export async function createWorld(canvas) {
     birds: sendBirds, climb, flying: () => !!flight || !!flock, flockLive: () => !!flock,
     boardsAt: () => BOARDS.map((B, i) => ({ i, label: B.s.userData.label, up: B.s.center.x === 1 && B.s.center.y === 0.5, across: B.s.center.x === 0.5 && B.s.center.y === 1 && !B.drop, top: B.s.material.depthTest === false && B.s.material.fog === false, at: screenOf(B.s.getWorldPosition(new THREE.Vector3())), px: Math.abs(screenOf(B.s.getWorldPosition(new THREE.Vector3())).y - screenOf(B.s.getWorldPosition(new THREE.Vector3()).addScaledVector(new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion), B.s.scale.y)).y), ground: screenOf(posts.localToWorld(B.p.clone())) })),   /* REV-G-FLIGHT-3: tests check each board against its line */
     missMark, missMarks: () => turn.children.filter(o => o.userData && o.userData.miss).map(o => o.userData.miss),
-    roofScreen: () => R4.filter(g => g.parent && g.visible).map(g => { g.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(g.children[0]), top = screenOf(new THREE.Vector3((b.min.x + b.max.x) / 2, b.max.y - (b.max.y - b.min.y) * 0.18, (b.min.z + b.max.z) / 2)); return { p: g.userData.p.slice(), roof: top, ground: screenOf(new THREE.Vector3(g.position.x, 0, g.position.z)) }; }),
+    roofScreen: () => R4.filter(g => g.parent && g.visible).map(g => { g.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(g.children[0]), top = screenOf(new THREE.Vector3((b.min.x + b.max.x) / 2, b.max.y - (b.max.y - b.min.y) * 0.18, (b.min.z + b.max.z) / 2));
+      const cs = []; for (const X of [b.min.x, b.max.x]) for (const Y of [b.min.y, b.max.y]) for (const Z of [b.min.z, b.max.z]) cs.push(screenOf(new THREE.Vector3(X, Y, Z)));   /* the house's box on the screen, for a test that looks for the part of its roof he can see */
+      return { p: g.userData.p.slice(), roof: top, ground: screenOf(new THREE.Vector3(g.position.x, 0, g.position.z)), box: { x0: Math.min(...cs.map(c => c.x)), x1: Math.max(...cs.map(c => c.x)), y0: Math.min(...cs.map(c => c.y)), y1: Math.max(...cs.map(c => c.y)) } }; }),
     pickAt, planeScreen, screenAtPoint(p) { return screenOf(new THREE.Vector3(gx(p[0]), 0, gz(p[1]))); },
     screenOfGate(i) { const g = G[i]; return g ? screenOf(g.g.position.clone()) : null; }, screenOfField(i) { const f = F[i]; return f ? screenOf(new THREE.Vector3(f.cx, 1, f.cz)) : null; }
   };
