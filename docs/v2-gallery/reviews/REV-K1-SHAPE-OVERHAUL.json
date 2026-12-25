@@ -1,0 +1,40 @@
+{
+  "seat": "REV-K1-SHAPE-OVERHAUL",
+  "reviewer": "session_01T5wrco47A5hZZ6LhGnpp1T (fresh: built, fixed and reviewed none of Shape Train Town; my FIX-K-GAME-PAY-2 changed only k-shapes/kit.js, which the pilot does not use)",
+  "builder": "session_013cXNjeb7kej1xYMnquy8eT",
+  "commit": "8d0770d27b3ebbe358dc430d15ae9340233ba0a8",
+  "branch": "claude/festive-thompson-de53d9",
+  "date": "2026-12-26",
+  "verdict": "PASSED as a private pilot (0 MUST, 4 SHOULD, 4 NIT). SHOULD-1 must be fixed before any lesson opens it.",
+  "how": "Exact-commit checkout. Read all of pilot.js against docs/v2-all/K1-GAME-OVERHAUL.md. Ran the builder's v2/tests/k-shapes-pilot.js. Then my own probe (docs/v2-all/handoffs/rev-k1-shape-overhaul/play.js): REAL speed (no ?fast), school voice blocked, a stand-in device voice that speaks 300 ms + 55 ms a letter and logs every time two lines sound at once; all 3 missions at 1366 (mouse drags) and 390 (touch, tap-tap), two misses on purpose on one own item in each mission, counting taps at a quick child's pace (350 ms); then Home pressed inside a parent frame. Looked at start, guided, own, count, most, pegs and end at both sizes (scale 1).",
+  "kits": {
+    "v2/tests/k-shapes-pilot.js": "FAILS 0, OKS 2 (1366 mouse+keys, 390 touch; 20 of 23 own right; stars 2/3/3)",
+    "probe 1366 mouse, real speed": "255 s for all 3 missions; first touch 10.8 s, first own item 15.6 s; 0 page errors; stars 2/2/2 (one helped item each); 24 own, 21 right first try",
+    "probe 390 touch, real speed": "244 s; first touch 10.7 s, first own 15.5 s; 0 page errors; stars 2/2/2",
+    "voice": "6 overlaps at each size, all counting numbers ('2' over '1', '3' over '2'); 3-4 game cuts, all the last ask line when he acted before it ended (acceptable)",
+    "Home inside a parent": "the parent heard [\"half-done\"] 3 s after Start"
+  },
+  "good": [
+    "Nothing to read: a big Play button, the ask is spoken, the ear repeats the task (never the praise), the hand demonstrates with no voice needed.",
+    "Teach, together, then his own, in every mission; demo and guided never scored; two misses: the hand shows it and it is not counted; idle is the ask again, never an answer.",
+    "Three real, different actions where the move is the skill: put the named shape into the building (turned, big, small, a close look-alike, and a '?' spot with no outline cue); sort by shape into cars, count by touching each one, then most / fewest; make a triangle, square, rectangle on a peg board, judged by real corners (a square is not the rectangle asked; leaning and crossing explained).",
+    "Fast to play: first own move about 15 s after Start (the old Clean-up boxes: about 100 s). Whole game about 4 minutes.",
+    "Real library art (Train Town, Mendy), warm and age-neutral; fits at 1366 and 390. Keys: Enter picks, arrows move, Enter places.",
+    "I would play it again: three missions, a new building order each replay, stars per mission."
+  ],
+  "must": [],
+  "should": [
+    "SHOULD-1 (before any lesson routes here): Home posts 'half-done' to the parent (pilot.js $('home').onclick). In a lesson's game half (games/half.js) and on the desk (index.html), 'half-done' counts as the game PLAYED, so leaving 3 s after Start would finish the lesson. Post {half:'exit'} for Home, and 'half-done' only from the end card.",
+    "SHOULD-2: counting number words overlap: countCar's tap calls say(String(n)) without stopping the last number, so a boy counting at a normal quick pace hears '2' over '1' (6 overlaps a run). K1-GAME-OVERHAUL: no overlapping voices. Use talk() (which hushes) or queue the numbers.",
+    "SHOULD-3: at 1366 the loaded pieces he must touch to count are small (about 20-35 px; the small square about 20 px) and sit on the car's bottom edge; at 390 about 25 px. K1 rule: large stable targets, generous spacing. Make each loaded piece at least about 56 px (or the hit area) when counting.",
+    "SHOULD-4: mission 2's reteach (two misses on a load) adds no fresh item of that shape later (missions 1 and 3 do); one comes only if the dealt pieces happen to hold another. Add one, as in mission 1."
+  ],
+  "nit": [
+    "NIT-1: 'Turned, it is still a square.' is said for a square or rectangle turned 90 or 180 degrees, which looks exactly the same; say it only when the turn shows (not a multiple of 90 for square/rect, not 180 for rect).",
+    "NIT-2: the 'train crosses town' reward is a plain three-colour bar sliding across the middle of the screen, over the cars at 390; a library train picture (traintown has one) would fit the art.",
+    "NIT-3: the rectangle car plate (variant 0, 2:1, in a small circle) reads like a minus sign at 1366.",
+    "NIT-4: speakers off (not a failed voice): noVoice() stays false, so his own items show only the '?' and the name is never seen; that is the skill (hear the name), but the end-card/replay path should be checked with a teacher once on a real Chromebook."
+  ],
+  "limits": "Emulated Chromium, not a Chromebook; nobody listened (school voice blocked here, stand-in device voice); no real child. Private pilot: no lesson, no server, no money.",
+  "scores": { "skill match": 5, "pre-reader": 4, "teach-together-own": 5, "honest credit": 4, "mistakes and reteach": 4, "variety and fun": 4, "art and fit": 4, "voice": 3, "targets and input": 3, "overall": 4 }
+}
