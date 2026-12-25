@@ -33,6 +33,7 @@
       /* never found by one number alone: the cheaper wagon is not always the lower list price or the bigger percent */
       var lowList = a < b ? 0 : 1, bigPct = p > q ? 0 : 1;
       if (lowList === bigPct) continue;   /* the two shortcuts point different ways, so one of them is wrong */
+      if (best === lowList && rnd() < 0.65) continue;   /* and each shortcut wins about half the time: guessing "the lower price" does not pay */
       var side = rnd() < 0.5;   /* which wagon stands on the left */
       var w = [{ list: a, pct: p, net: A }, { list: b, pct: q, net: Bp }]; if (side) { w.reverse(); best = 1 - best; lowList = 1 - lowList; bigPct = 1 - bigPct; }
       return { kind: 'deal', g: g, wagons: w, ans: best, lowList: lowList, bigPct: bigPct, q: 'Two wagons sell the same ' + g.one + '. Walk to the cheaper one.' }; } }
