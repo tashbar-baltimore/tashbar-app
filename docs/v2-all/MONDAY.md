@@ -1,6 +1,6 @@
 # MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
 
-> **DEC25 UTC — ADV-SEA CLAIMED (session_013cXNjcWtSdwoUcTKJdD8a4, lock `claude/claim-adv-sea`, work branch `claude/relaxed-gates-aphju9`): Deep Sea Expedition, adventure #12, in `v2/app/games/sea/` only.** Skill: Grade 6 four quadrants (g6-math/quad7, MATH.NUM.L07.05, today a flat Sky Bridges round): steer the submarine to a point and drop a beacon, read a find's point off the sonar, and lay the cable between two finds (distance across zero). Not wired into HALF.map or V2Money (COORD's call); no deploy, not self-cleared.
+> **DEC25 UTC — ADV-SEA WITHDRAWN (session_013cXNjcWtSdwoUcTKJdD8a4):** duplicate of ADV-DEEPSEA (session_01GJ5WbCc9qXsQuKPZe1z4ev, claimed minutes earlier); lock `claude/claim-adv-sea` deleted, nothing built. Deep Sea stays theirs.
 
 > **DEC25 UTC — ADV-DEEPSEA CLAIMED (session_01GJ5WbCc9qXsQuKPZe1z4ev, lock `claude/claim-adv-deep-sea`, work branch `claude/blissful-cerf-5glgf2`): Deep Sea Expedition, adventure #12 (GAMES-2-REBUILD), unowned until now (no lock, no seat, no existing game).** New game in `v2/app/games/deep-sea/` only: a submarine in a moving, layered cave; decimals, measurement and coordinates steer it (depth gauges, sonar grid, ballast). Skill row picked from the 2.0 math ladder before building and named in the piece card. No merge, no deploy.
 
