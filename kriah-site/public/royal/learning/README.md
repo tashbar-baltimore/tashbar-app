@@ -163,3 +163,18 @@ These are B modules; A decides if and where the grown-up panel shows `RoyalPreci
   Run: `ROOT=<checkout>/kriah-site/public node kriah-site/public/royal/learning/tests/run-precision.js`
 - `tests/journey-check.js`: "3 different items" keyed as records.js counts them (`itemKey` + day), as A asked (11:42 UTC);
   a GAP only when a skill shows as read alone with fewer than 3.
+
+## B-NEXT: the learning side of Royal Next (`next.js`, `RoyalNext`; session_01CJTs1fWAqW8q387SbUjyK9, 2026-12-25)
+
+Brief: `docs/kriah/royal/ROYAL-NEXT.md` (B-NEXT lane). Data and pure functions A reads; no DOM, audio, network or storage; no Hebrew of its own.
+
+| Piece | What A calls | The rule |
+|---|---|---|
+| Placement path | `await RoyalNext.place(ask)` (same `ask` as `quickPlace`) | First sign is Alef, alone (a new reader: 1 sign, starts at lesson 0). After 2 misses in a row the next sign is a **breather** he already read right in this placement; a missed breather means he is tired: placement stops. It **ends on a success**: `landing.kind` `right` (his last read), `read` (one more sign he read right: "One you know. Read it to open the gate!") or `together` (no right read: the gate opens and they learn it together). Same start lesson as the candidate for all 12 made-up readers. `ladder.js quickPlace(ask, {entry, maxRun})`: both off by default, so the candidate is unchanged. |
+| Retry rule | `RoyalNext.afterMiss({show, missesToday, inRow, teachStep, easy, goal, read})` -> steps; `RoyalNext.easySign(R, events, day, not)` | 1st miss: another way (aided), the same sign fresh 2 signs later. 2nd miss of the same sign: back to its teaching (**review signs too**, from the lesson that teaches them), then one fresh read. 3rd: said together, aside until tomorrow's chazara (at most 3 scored tries a sign a day). 2 misses in a row on any signs: the next read is a sign he already read alone today; a run's goal drops by one (never below 2 or below what he has read + 1). |
+| Mastery | `RoyalNext.signs(R, ids, day)`, `RoyalNext.MASTERY` | new, learning, together (with help), alone (stars = different reads alone of 3), mastered (3 different reads alone, grown-up heard, no Not yet between), kept (right again on a later day). A tap, flight, pick, help or gate is never mastery. A Not yet alone resets the stars. |
+| Grown-up map | `RoyalNext.map(R, {lesson, step, steps}, day)` | One line ("<land> · lesson n of m: <title> · step k of K"), the road for him (lands done / now / ahead, no words), per land signs / mastered / learning, trouble (missed 2+ or a marked mix-up), today's chazara, the next lesson. |
+
+Checks: `node kriah-site/public/royal/learning/tests/next.test.js` (ALL PASS: 12 made-up readers' placement, a tired reader at every point, the retry table, a reader who misses every time, mastery states, the map, no DOM/network/Hebrew in next.js). learning, academic and precision tests still ALL PASS.
+
+**Wiring offered to A / COORD** (commit after this one on `claude/claim-b-next`; journey.js + index.html only): placement through `RoyalNext.place` with the landing line, `nextMiss()` / `teachStepOf()` for the retry rule, `c.inRow` reset on a right read alone. With it, on the Royal Next tree: play-royal all ok (209; novice 1 placement read instead of 2; the test's struggling reader 12 instead of 9: the first easy sign, one breather, the landing), road-guard all ok, play-children all ok. A browser drive (Chromium emulation, keys 1366, touch 390): 2 misses in a row -> an easy sign he read; Alef (a review sign) missed twice -> "Let us learn it again", one fresh read, a third miss -> aside; landing "One you know. Read it to open the gate!"; 0 page errors. Not done: a person's look on a real Chromebook; no audio heard.
