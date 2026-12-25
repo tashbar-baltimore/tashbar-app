@@ -1,0 +1,442 @@
+diff --git a/v2/app/games/flight/bank.js b/v2/app/games/flight/bank.js
+index fe3371360..a06ed232f 100644
+--- a/v2/app/games/flight/bank.js
++++ b/v2/app/games/flight/bank.js
+@@ -47,7 +47,7 @@
+     { id: 'c1', name: 'The drops', short: 'Points on the valley grid', levels: ['G1', 'G2', 'G3', 'G4'] },
+     { id: 'c2', name: 'The fields', short: 'Land on the right shape', levels: ['F1', 'F2', 'F3', 'F4'] },
+     { id: 'c3', name: 'The first fields', short: 'Sides and square corners', levels: ['E1', 'E2', 'E3'] },
+-    { id: 'c4', name: 'The flood', short: 'A rescue in three stages', levels: ['R1', 'R2', 'R3'] }
++    { id: 'c4', name: 'The flood', short: 'A rescue in three stages', levels: ['R1', 'R2', 'R3', 'R4'] }
+   ];
+   var LV = [
+     { id: 'G1', ch: 'c1', name: 'Name the point', short: 'Fly through the gate of the flare', skill: 'MATH.GEO.L05.03', lesson: 'g4-math/grid5', items: [] },
+@@ -71,7 +71,8 @@
+        says how far it went, both legs). A many-drop turn is right only when every drop is right the first time. */
+     { id: 'R1', ch: 'c4', name: 'The rooftops', short: 'Drop the raft on the right roof', skill: 'MATH.GEO.L05.03', lesson: 'g4-math/grid5', items: [] },
+     { id: 'R2', ch: 'c4', name: 'The island', short: 'Drop the sandbags: build the shape', skill: 'MATH.GEO.L05.02', lesson: 'g4-math/shp5', items: [] },
+-    { id: 'R3', ch: 'c4', name: 'The night boat', short: 'Find the open way, then how far', skill: 'MATH.GEO.L05.03', lesson: 'g4-math/grid5', boss: true, items: [] }
++    { id: 'R3', ch: 'c4', name: 'The night boat', short: 'Find the open way, then how far', skill: 'MATH.GEO.L05.03', lesson: 'g4-math/grid5', boss: true, items: [] },
++    { id: 'R4', ch: 'c4', name: 'The rising river', short: 'Read the water, build the wall', skill: 'MATH.GEO.L05.03', lesson: 'g4-math/grid5', items: [] }
+   ];
+   LV.forEach(function (l, n) { l.n = n; });
+   function lvl(id) { for (var i = 0; i < LV.length; i++) if (LV[i].id === id) return LV[i]; return null; }
+@@ -251,6 +252,28 @@
+         { x: String(lo), slip: 'count', why: (flat ? 'Across: ' : 'Up: ') + b + ' take away ' + a + ' is ' + d + '.' }],
+       why: (flat ? 'Same up. ' : 'Same across. ') + b + ' take away ' + a + ' is ' + d + '.', path: [A, B2] });
+   }
++  /* THE ROPE (G-FLIGHT depth, catalog 037+005): two roofs on one road; he sets the rope reel to the distance (the bigger number take
++     away the smaller) and fires it. Any length 1-10 can be fired; only the distance holds. */
++  function rope(id) {
++    var flat = R(0, 1), a = R(1, 5), d = R(2, 5), b = a + d, c = R(1, 9), A = flat ? [a, c] : [c, a], B2 = flat ? [b, c] : [c, b];
++    if (R(0, 1)) { var t = A; A = B2; B2 = t; }
++    return push(id, { kind: 'rope', t: 'Set the rope to reach the other roof. Then fire it.', say: 'Set the rope to reach the other roof. Then fire it.', d: { a: A, b: B2, flat: flat, lo: a, hi: b },
++      right: String(d), why: (flat ? 'Same up. ' : 'Same across. ') + b + ' take away ' + a + ' is ' + d + '.', path: [A, B2] });
++  }
++  /* THE RIVER GAUGE (G-FLIGHT depth, catalog 026+028+045): lanterns show the water at three hours as points (hour, height). The water
++     goes up the same each hour. Part 1: drop the lantern for the next hour. Part 2: build the wall as high as the water one hour after
++     that. Then the rain comes and the water rises to that height; his wall holds it. */
++  function gauge(id) {
++    var k = R(1, 2), s0 = R(0, 4), h0 = k === 1 ? R(0, 4) : R(0, 1), pts = [[s0, h0], [s0 + 1, h0 + k], [s0 + 2, h0 + 2 * k]], nx = [s0 + 3, h0 + 3 * k], lv = [s0 + 4, h0 + 4 * k];
++    if (lv[1] > 8) return false;
++    var sayPts = pts.map(function (q) { return P(q[0], q[1]); }).join(', ');
++    return push(id, { kind: 'gauge', t: 'The water each hour: ' + sayPts + '. Drop the lantern for hour ' + nx[0] + '.',
++      say: 'The water each hour: ' + pts.map(function (q) { return q[0] + ', ' + q[1]; }).join('; ') + '. Drop the lantern for hour ' + nx[0] + '.',
++      d: { lit: pts, at: nx, lev: lv, k: k }, right: K(nx[0], nx[1]), swap: K(nx[1], nx[0]),
++      why: 'Up ' + k + ' each hour: ' + pts[2][1] + ' + ' + k + ' = ' + nx[1] + '.', path: [pts[2], nx],
++      then: { kind: 'levee', t: 'Build the wall as high as the water at hour ' + lv[0] + '. Drop a sandbag there.', say: 'Build the wall as high as the water at hour ' + lv[0] + '. Drop a sandbag there.',
++        right: K(lv[0], lv[1]), wrong: [], why: 'Up ' + k + ' more: ' + nx[1] + ' + ' + k + ' = ' + lv[1] + '.' } });
++  }
+   /* close the wall: three corners have sandbags; the 4th makes the rectangle the families wait inside */
+   function wall(id) {
+     var x1 = R(1, 4), x2 = R(6, 9), y1 = R(1, 4), y2 = R(6, 9), C = [[x1, y1], [x2, y1], [x2, y2], [x1, y2]], m = R(0, 3), at = C[m];
+@@ -285,7 +308,8 @@
+   }
+   fill('R1', [roof, roofwalk, roof, roofwalk, roof], 20);
+   fill('R2', [island], 20);
+-  fill('R3', [route], 24);
++  fill('R3', [route, rope, route, rope], 24);
++  fill('R4', [gauge], 16);   /* G-FLIGHT depth: the rope reel he earned in The rooftops */
+   LV.forEach(function (l) { if (l.items.length < 12 && typeof console !== 'undefined') console.warn('FLIGHTBANK: level ' + l.id + ' has only ' + l.items.length + ' turns'); });
+ 
+   /* ---------- one item, as the game shows it (gates and fields shuffled each time) ---------- */
+@@ -312,8 +336,15 @@
+       var ws = hit ? s.why : done.indexOf(k) >= 0 ? 'That corner has a sandbag. Find another.' : s.d.sq ? 'A square: every side ' + s.d.w + '. ' + 'Count from a sandbag.' : 'Across ' + s.d.w + ', up ' + s.d.h + '. Count from a sandbag.';
+       return { ok: hit, right: left[0] || s.right, slip: hit ? null : 'off', why: ws, rule: s.why, left: left.length - (hit ? 1 : 0) };
+     }
++    if (s.kind === 'gauge') { var ph = st && st.phase === 1, want = ph ? s.then.right : s.right, okg = k === want, pq = String(k).split(',').map(Number), at = ph ? s.d.lev : s.d.at;
++      var slg = okg ? null : !ph && k === s.swap ? 'swap' : pq[0] === at[0] && pq[1] === at[1] - s.d.k ? 'same' : pq[0] !== at[0] ? 'hour' : 'off';
++      var wg = okg ? (ph ? s.then.why : s.why) : slg === 'swap' ? 'Hour goes across: ' + at[0] + '. Then up.' : slg === 'same' ? 'The water goes up again: + ' + s.d.k + '.' : slg === 'hour' ? 'Hour ' + at[0] + ' is ' + at[0] + ' across.' : (ph ? s.then.why : s.why);
++      return { ok: okg, right: want, slip: slg, why: wg, rule: ph ? s.then.why : s.why }; }
+     if (s.then && st && st.phase === 1) { var t2 = s.then, w2 = null; t2.wrong.forEach(function (x) { if (x.x === k) w2 = x; });
+       return { ok: k === t2.right, right: t2.right, slip: w2 ? w2.slip : null, why: k === t2.right ? t2.why : w2 ? w2.why : t2.why, rule: t2.why }; }
++    if (s.kind === 'rope') { var n = parseInt(k, 10), dd = parseInt(s.right, 10), okq = n === dd;   /* too short falls in the water; too long sags into it */
++      return { ok: okq, right: s.right, slip: okq ? null : n === dd + 1 ? 'posts' : n < dd ? 'short' : 'long',
++        why: okq ? s.why : n === dd + 1 ? 'Count the jumps, not the posts: ' + dd + '.' : (n < dd ? 'Too short. ' : 'Too long. ') + s.d.hi + ' take away ' + s.d.lo + ' is ' + dd + '.', rule: s.why }; }
+     if (s.kind === 'route') { var okr = k === s.right; return { ok: okr, right: s.right, slip: okr ? null : k === s.swap ? 'tree' : 'other',
+       why: okr ? s.why : k === s.swap ? 'A tree is there. Turn at the other corner.' : 'Turn where the two lines meet, not at the tree.', rule: s.why }; }
+     if (s.kind === 'drop' || s.kind === 'corner' || s.kind === 'walk' || s.kind === 'roof' || s.kind === 'roofwalk' || s.kind === 'wall') {
+diff --git a/v2/app/games/flight/flight.css b/v2/app/games/flight/flight.css
+index 4f3b07a29..6d21dbd76 100644
+--- a/v2/app/games/flight/flight.css
++++ b/v2/app/games/flight/flight.css
+@@ -95,3 +95,9 @@ body.st,body{background:#cfe2ea;overflow:hidden;height:100vh;margin:0;font-famil
+ .fl-pause>div{background:#fffdf6;color:#1c2a3a;border-radius:20px;padding:22px 30px;text-align:center;max-width:min(460px,90vw)}
+ .fl-pause h3{margin:0 0 6px;font-size:28px}.fl-pause p{font-size:21px;margin:0 0 12px}
+ @media (max-width:700px){.fl-pz{top:auto;bottom:14px}}   /* phone: bottom left, clear of the card; Drop is bottom right */
++.fl-reel{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px auto 0;width:max-content;max-width:100%;pointer-events:auto;background:rgba(255,250,235,.96);border-radius:18px;padding:8px 12px;box-shadow:0 4px 14px rgba(0,0,0,.25)}   /* in the card, so the camera keeps the whole farm below it */
++.fl-reelb{min-width:56px;min-height:56px;font-size:34px;font-weight:800;border-radius:14px;border:3px solid #8a6a2a;background:#fff;color:#5a3a0a;cursor:pointer}
++.fl-reeln{display:flex;flex-direction:column;align-items:center;min-width:60px}.fl-reeln small{font-size:14px;color:#6a5a3a}.fl-reeln b{font-size:40px;line-height:1;color:#3a2a0a}
++.fl-reel .st-go{font-size:26px;padding:12px 30px}
++.fl-reelfx{position:fixed;right:22px;bottom:22px;margin:0;z-index:26}
++@media (max-width:700px){.fl-reel{gap:8px;margin-top:6px}.fl-reelb{min-width:50px;min-height:50px;font-size:30px}.fl-reeln b{font-size:34px}.fl-reel .st-go{font-size:22px;padding:10px 22px}}
+diff --git a/v2/app/games/flight/game.js b/v2/app/games/flight/game.js
+index 6c425ca51..5bad966cf 100644
+--- a/v2/app/games/flight/game.js
++++ b/v2/app/games/flight/game.js
+@@ -38,8 +38,8 @@ const PIC = { title: '/pics/game-flight-title.webp', bridge: '/pics/game-flight-
+   night: '/pics/game-flight-night.webp', party: '/pics/game-flight-simcha.webp', zeidy: '/pics/game-flight-zeidy-cut.webp', shmuli: '/pics/game-flight-shmuli-cut.webp' };   /* order GAME-FLIGHT-1, placed by G-FLIGHT 12-22 */
+ const ZEIDY = { pic: PIC.zeidy, alt: 'Zeidy waving, flying goggles on his hat', side: 'left' }, SHMULI = { pic: PIC.shmuli, alt: 'Shmuli holding a crate, thumbs up', side: 'right' };
+ const SOUND = { right: 'game-sfx-glide', thud: 'game-sfx-water', miss: 'game-sfx-soft-miss', bell: 'game-sfx-horn' };   /* /sounds/sfx-tap-1.mp3 (the tap on a crossing; the build copies only the sounds named like this) /sounds/game-sfx-glide.mp3 /sounds/game-sfx-water.mp3 /sounds/game-sfx-horn.mp3 /sounds/game-sfx-soft-miss.mp3 /sounds/game-sfx-wind.mp3 /sounds/sfx-thunder-1.mp3 /sounds/game-music-play.mp3 /sounds/game-music-boss.mp3 /sounds/sfx-whoosh-2.mp3 */
+-const FLOODK = { R1: 0.25, R2: 0.45, R3: 0.5 };   /* the lake round the farm: higher each stage; in the boss it rises with every miss */
+-const MOOD = { R1: 'storm', R2: 'gold', R3: 'night', G1: 'day', G2: 'day', G3: 'gold', G4: 'storm', F1: 'gold', F2: 'gold', F3: 'day', F4: 'night', E1: 'day', E2: 'gold', E3: 'gold' };
++const FLOODK = { R1: 0.25, R2: 0.45, R3: 0.5, R4: 0.3 };   /* the lake round the farm: higher each stage; in the boss it rises with every miss */
++const MOOD = { R4: 'gold', R1: 'storm', R2: 'gold', R3: 'night', G1: 'day', G2: 'day', G3: 'gold', G4: 'storm', F1: 'gold', F2: 'gold', F3: 'day', F4: 'night', E1: 'day', E2: 'gold', E3: 'gold' };
+ const PAY = { R1: [PIC.bridge, [SHMULI]], R2: [PIC.plane, [ZEIDY]], R3: [PIC.party], E1: [PIC.title, [ZEIDY]], E2: [PIC.plane], E3: [PIC.title, [SHMULI]], G1: [PIC.plane], G2: [PIC.plane], G3: [PIC.title, [ZEIDY]], G4: [PIC.storm, [SHMULI]], F1: [PIC.title, [ZEIDY]], F2: [PIC.plane], F3: [PIC.title, [SHMULI]], F4: [PIC.party] };
+ const PAYALT = { [PIC.plane]: 'Zeidy points to the sky beside the small red plane; Shmuli holds a crate', [PIC.title]: 'The valley fields from the sky, the red plane over them',
+   [PIC.storm]: 'Dark storm clouds over the valley; the red plane flies low to the barn', [PIC.party]: 'Zeidy, Shmuli, Eli and the men dance by the barn at the simcha',
+@@ -70,7 +70,8 @@ const LINE = {   /* Zeidy at the start of each level (said, and shown on the car
+   F4: 'It is dark. The lanterns show the fields. Land on each!',
+   R1: 'The water is high! Drop a raft on each roof I call.',
+   R2: 'The low land is under water. Build a dry island with sandbags.',
+-  R3: 'It is dark. Lead the boat round the fallen trees.',
++  R3: 'It is dark. Lead the boat round the fallen trees. Use your rope too.',
++  R4: 'The river is rising! Read the water each hour. Build the wall in time.',
+   E1: 'New fields! Count the sides before you land.',
+   E2: 'Check each corner with my carpenter square.',
+   E3: 'Sides and square corners. Show me everything!'
+@@ -84,9 +85,10 @@ const STORY = {   /* the payoff line when a level is done (12 words at most) */
+   F2: 'The tables are set in the right fields.',
+   F3: 'Every field is folded and ready.',
+   F4: 'The simcha has begun! Everyone is dancing.',
+-  R1: 'Every roof has its raft! The boat took them all.',
++  R1: 'Every roof has its raft! The boat took them all. Now you have a rope reel.',
+   R2: 'The islands are dry. The families wait there, safe!',
+   R3: 'The boat found every family. Everyone is safe at the simcha.',
++  R4: 'Your walls held the river. The town is dry!',
+   E1: 'You counted every side! The new fields are ready.',
+   E2: 'Every square corner found! Zeidy is proud.',
+   E3: 'You know your shapes! Now the big fields.'
+@@ -141,6 +143,7 @@ function pickRun(id) {
+   return q.slice(0, RUN);
+ }
+ function start(id) {
++  if (W && W.shelter) W.shelter(P.saved || 0);
+   const L = B.level(id); K.hush();
+   if (L.ch === 'c4' && !P.floodSeen) { P.floodSeen = 1; save(); return floodStory(() => start(id)); }
+   R = { lv: id, q: pickRun(id), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], slips: {}, pressure: 0, birds: 0, dodged: 0, storm: L.boss ? 0.35 : 0 };   /* the boss starts in rain and wind; the dark closes in */
+@@ -197,11 +200,11 @@ function birdsLater(it) {
+     const r = await p; if (R === run && !r.hit && r.near < 9) R.dodged++; }, 900 + Math.random() * 1800);
+ }
+ const GATE_T = 'Tap the right gate, or steer through it.';
+-const TAP = { island: 'Tap a corner. The plane flies there and drops a sandbag.', route: 'Tap the open turn. The plane flies there and drops the flare.', routefar: GATE_T, gate: GATE_T, what: GATE_T, far: GATE_T, count: GATE_T, roads: GATE_T, boatfar: GATE_T, roof: 'Tap the roof. The plane flies there and drops the raft.', roofwalk: 'Tap the roof. The plane flies there and drops the raft.', wall: 'Tap the empty corner. The plane flies there.',
++const TAP = { gauge: 'Tap the crossing for that hour. The plane drops there.', rope: 'Tap − or + to set the rope. Then tap Fire.', island: 'Tap a corner. The plane flies there and drops a sandbag.', route: 'Tap the open turn. The plane flies there and drops the flare.', routefar: GATE_T, gate: GATE_T, what: GATE_T, far: GATE_T, count: GATE_T, roads: GATE_T, boatfar: GATE_T, roof: 'Tap the roof. The plane flies there and drops the raft.', roofwalk: 'Tap the roof. The plane flies there and drops the raft.', wall: 'Tap the empty corner. The plane flies there.',
+   drop: 'Tap the crossing. The plane flies there and drops.', corner: 'Tap the empty corner. The plane flies there.', walk: 'Tap the crossing. The plane flies there and drops.', land: 'Tap the field. The plane flies there and lands.' };
+ /* the turn's things on the farm */
+ function build(it) {
+-  W.clear(); const d = it.d, ch1 = ['gate', 'what', 'drop', 'far', 'corner', 'walk', 'roof', 'roofwalk', 'wall', 'boatfar', 'island', 'route', 'routefar'].indexOf(it.kind) >= 0; W.grid(ch1);
++  W.clear(); const d = it.d, ch1 = ['gate', 'what', 'drop', 'far', 'corner', 'walk', 'roof', 'roofwalk', 'wall', 'boatfar', 'island', 'route', 'routefar', 'rope', 'gauge'].indexOf(it.kind) >= 0; W.grid(ch1); reelOff();
+   const c4 = B.level(it.lv).ch === 'c4', wetK = (FLOODK[it.lv] || 0) * 0.55 + (R ? R.storm * 0.25 + (R.rise || 0) * 0.5 : 0);   /* the flood: water on some fields, more each stage */
+   if (it.kind === 'gate') { W.flare(d.flare, 'red'); W.gates(it.labels); }
+   else if (it.kind === 'what') { W.houses(d.houses); W.gates(it.labels); }
+@@ -217,6 +220,8 @@ function build(it) {
+   else if (it.kind === 'boatfar') { W.boatAt(d.a); W.roofs([d.b]); W.gates(it.labels); }
+   else if (it.kind === 'island') d.lit.forEach(p => W.sandbag(p));
+   else if (it.kind === 'route') { W.boatAt(d.a); W.roofs([d.b]); W.fallen(d.tree); }
++  else if (it.kind === 'rope') { W.roofs([d.a, d.b]); reelOn(it); }
++  else if (it.kind === 'gauge') d.lit.forEach(p => W.lantern(p));
+   if (c4) W.wet(wetK, [].concat(d.roofs || [], d.lit || [], d.at ? [d.at] : [], d.from ? [d.from] : [], d.a ? [d.a, d.b] : [], d.corners || [], d.tree ? [d.tree] : []));
+ }
+ function hint(t) { const h = $('#hint'); if (!h) return; h.hidden = false; h.textContent = t; setTimeout(() => { if (h.textContent === t) h.hidden = true; }, 4500); }
+@@ -235,7 +240,7 @@ function howTo(it, after) {
+ /* ---------- his answer is where he flies (G-FLIGHT 12-23, GAME LOOP FIRST) ----------
+    a gate: the one he flies through; a crossing: the one under him when he drops; a field: the one under him when he lands.
+    The world says what is under the plane; the game's judge decides. */
+-const DROPK = { drop: 1, corner: 1, walk: 1, roof: 1, roofwalk: 1, wall: 1, island: 1, route: 1 }, GATEK = { gate: 1, what: 1, far: 1, count: 1, roads: 1, boatfar: 1, routefar: 1 };
++const DROPK = { gauge: 1, drop: 1, corner: 1, walk: 1, roof: 1, roofwalk: 1, wall: 1, island: 1, route: 1 }, GATEK = { gate: 1, what: 1, far: 1, count: 1, roads: 1, boatfar: 1, routefar: 1 };
+ let graceT = 0;
+ function overNow(o) {
+   clearTimeout(graceT);
+@@ -266,7 +271,17 @@ function pause(on) {
+   const w = $('#why'); if (!(w && !w.hidden)) W.pause(false); overNow(W.over());
+ }
+ document.addEventListener('visibilitychange', () => { if (document.hidden && R && !PZ) pause(true); });
++/* THE ROPE REEL (G-FLIGHT depth): fewer and more, the length in big numbers, and Fire (the one gold button) */
++let reelN = 1;
++function reelOff() { document.querySelectorAll('.fl-reel').forEach(x => x.remove()); }
++function reelSet(n) { reelN = Math.max(1, Math.min(10, n)); const b = $('#reeln'); if (b) b.textContent = reelN; K.sound('sfx-tap-1', 0.25); }
++function reelOn(it) { reelOff(); reelN = 1; const d = document.createElement('div'); d.className = 'fl-reel';
++  d.innerHTML = '<button class="fl-reelb" id="reeldn" aria-label="Shorter rope">−</button><div class="fl-reeln"><small>Rope</small><b id="reeln">1</b></div><button class="fl-reelb" id="reelup" aria-label="Longer rope">+</button>' + go('Fire', 'reelgo');
++  if (innerWidth > 700) { d.classList.add('fl-reelfx'); ($('.fl-run') || document.body).appendChild(d); } else { ($('#card') || document.body).appendChild(d); fitCam(); }   /* wide: bottom right, clear of the farm; phone: in the card, so the camera keeps the farm below it */
++  $('#reeldn').onclick = () => reelSet(reelN - 1); $('#reelup').onclick = () => reelSet(reelN + 1); $('#reelgo').onclick = fireRope; }
++function fireRope() { if (PZ || !R || !cur || cur.kind !== 'rope' || !armed || cur.ok != null) return; P.flew = 1; choose(String(reelN), { rope: reelN }); }
+ function act() {
++  if (cur && cur.kind === 'rope') return fireRope();
+   if (PZ || !R || !cur || !armed || cur.ok != null || !aimAt) return;
+   if (W.goal && W.goal()) { aimAt = null; return dropBar(false); }   /* MUST-F3: Space or Drop on the way to a tapped spot does nothing */
+   P.flew = 1;
+@@ -289,8 +304,12 @@ async function choose(key, where) {
+   const fast = v.ok && !it.again && it.t0 && performance.now() - it.t0 < FAST_MS;
+   K.sound('sfx-whoosh-2', 0.35);
+   if (where.gate != null) { await W.through(where.gate, v.ok); W.gateLight(where.gate, v.ok ? 'right' : 'wrong'); if (!v.ok) W.gateLight(it.keys.indexOf(v.right), 'right'); if (v.ok && it.phase === 1) P.saved = (P.saved || 0) + 1; }   /* PLAN: the boat reached the family */
++  else if (where.rope != null) { reelOff(); await W.rope(it.d.a, it.d.b, where.rope, v.ok); if (v.ok) { P.saved = (P.saved || 0) + 1; K.sound(SOUND.thud, 0.3); } }   /* THE ROPE: it holds, falls short or sags */
+   else if (where.field != null) { await W.touchdown(where.field, v.ok); if (!v.ok) { W.fieldLight(where.field, 'wrong'); W.fieldLight(it.keys.indexOf(v.right), 'right'); } else W.fieldLight(where.field, 'right'); }
+-  else { W.aim(null); const at = await W.drop(where.at, it.kind === 'corner' ? 'lantern' : 'crate', v.ok);
++  else { W.aim(null); const at = await W.drop(where.at, it.kind === 'corner' || (it.kind === 'gauge' && !it.phase) ? 'lantern' : 'crate', v.ok);
++    if (v.ok && it.kind === 'gauge') { W.land(); if (!R || cur !== it) return;   /* THE RIVER GAUGE: his lantern stays; then the wall, then the rain */
++      if (!it.phase) { W.lantern(where.at); it.phase = 1; return stepOn(it, '', it.then); }
++      await W.river(it.d.lev[1]); if (!R || cur !== it) return; P.saved = (P.saved || 0) + 1; answered(true); return; }
+     if (v.ok && (it.kind === 'roof' || it.kind === 'roofwalk')) { P.saved = (P.saved || 0) + 1; await W.rescue(where.at); } W.land();
+     if (v.ok && it.need) { it.done = (it.done || []).concat([key]); if (v.left > 0) return stepOn(it, v.left + (v.left === 1 ? ' more sandbag.' : ' more sandbags.')); W.wallUp(it.d.corners); P.saved = (P.saved || 0) + 1; }   /* BUILD: the island closes */
+     if (v.ok && it.then && !it.phase) { if (!R || cur !== it) return; hint('The boat goes your way. Count the jumps.'); await W.sail([it.d.a, it.d.at, it.d.b]); if (!R || cur !== it) return;   /* PLAN: the boat sails his way */
+@@ -309,7 +328,7 @@ function stepOn(it, note, ask) {
+   setTimeout(() => { if (cur === it && R) { armed = true; steered = finger != null || tapAt != null || Object.keys(held).some(k => held[k]); overNow(W.over()); nudge(it); } }, 500);
+ }
+ const TRICKS = ['Fast and right!', 'Quick and right!', 'Right on the point!', 'A clean drop!', 'Fast thinking!', 'Quick work!'];   /* plain words (no figures of speech) */
+-const WHAT = { island: 'the corners', route: 'the open turn', routefar: 'how far', roof: 'the point', roofwalk: 'the point', wall: 'the last corner', boatfar: 'how far', gate: 'the point', what: 'the point', far: 'how far', count: 'the number', roads: 'the roads', drop: 'the point', corner: 'the last corner', walk: 'the point', land: 'the field' };
++const WHAT = { gauge: 'the water', rope: 'the rope', island: 'the corners', route: 'the open turn', routefar: 'how far', roof: 'the point', roofwalk: 'the point', wall: 'the last corner', boatfar: 'how far', gate: 'the point', what: 'the point', far: 'how far', count: 'the number', roads: 'the roads', drop: 'the point', corner: 'the last corner', walk: 'the point', land: 'the field' };
+ let lastRadio = '';
+ function radio(line) {   /* Zeidy on the radio: a small note by the corner, no tap, no voice (it never talks over the next question) */
+   const L = R && B.level(R.lv); if (!L) return;
+@@ -353,7 +372,7 @@ function waterStep(ok) {
+   if (R.rise < was) S.banner('<b>The water is going down!</b> 3 in a row', true);
+ }
+ function answered(ok) {
+-  const it = cur; if (!it || !R) return;
++  const it = cur; if (!it || !R) return; W.shelter(P.saved || 0);   /* the boys he saved, on the hill by the shul */
+   const counts = !it.again && !it.more;
+   if (counts) { R.asked++; R.answers.push(ok ? 1 : 0); }
+   if (ok) {
+@@ -445,6 +464,11 @@ addEventListener('keydown', e => {
+   if (!R) return;
+   if (PZ) { if (e.key === 'p' || e.key === 'P' || e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pause(false); } else if (e.key !== 'Tab') e.preventDefault(); return; }
+   if ((e.key === 'p' || e.key === 'P' || e.key === 'Escape') && $('.fl-run') && !document.querySelector('.gk-miss') && $('#why').hidden) { e.preventDefault(); pause(true); return; }
++  if (cur && cur.kind === 'rope' && $('.fl-reel')) {   /* the reel: number keys, - and +; Enter or Space fires */
++    if (/^[1-9]$/.test(e.key)) { e.preventDefault(); return reelSet(+e.key); }
++    if (e.key === '0') { e.preventDefault(); return reelSet(10); }
++    if (e.key === '-' || e.key === '_' || e.key === 'ArrowDown') { e.preventDefault(); return reelSet(reelN - 1); }
++    if (e.key === '+' || e.key === '=' || e.key === 'ArrowUp') { e.preventDefault(); return reelSet(reelN + 1); } }
+   const k = KMAP[e.key]; if (k) { e.preventDefault(); held[k] = 1; steered = true; keyVec(); P.flew = 1; return; }
+   if ((e.key === ' ' || e.key === 'Enter') && !(document.activeElement && document.activeElement.tagName === 'BUTTON')) { e.preventDefault(); act(); }
+ });
+diff --git a/v2/app/games/flight/help.js b/v2/app/games/flight/help.js
+index ea89a5db6..0e2773f2d 100644
+--- a/v2/app/games/flight/help.js
++++ b/v2/app/games/flight/help.js
+@@ -16,12 +16,13 @@
+     F4: ['Read the sides and the corners first.', 'Count the pairs of parallel sides.', 'Fold it in your mind. Do the halves match?'],
+     R1: ['Start where the two roads meet. That is 0.', 'Count the posts across. That is the first number.', 'Then count the posts up. That is the second number.', 'From the flare: go across first, then up.'],
+     R2: ['Start at a sandbag.', 'Count the jumps across for the side across.', 'Count the jumps up for the side up.', 'A square: all 4 sides the same.', 'A rectangle: 4 square corners. Each corner lines up with two others.'],
+-    R3: ['The boat goes along the lines only.', 'It turns once, at a corner on both lines.', 'A tree blocks one corner. Turn at the other one.', 'How far? Count the jumps across. Count the jumps up. Add them.'],
++    R3: ['The boat goes along the lines only.', 'It turns once, at a corner on both lines.', 'A tree blocks one corner. Turn at the other one.', 'How far? Count the jumps across. Count the jumps up. Add them.', 'The rope: both roofs are on one road. Take away the smaller number.'],
++    R4: ['Hour goes across. The water goes up.', 'How much does it go up each hour? Look at two hours in a row.', 'Add that once: the next hour. Drop the lantern there.', 'The wall: add it once more, one hour later.'],
+     E1: ['Put your finger on one side. Count it.', 'Go around. Count each side once.', '3 sides: triangle. 4 sides: quadrilateral.', '5 sides: pentagon. 6 sides: hexagon.'],
+     E2: ['A square corner is a right angle.', 'Hold the carpenter square in each corner.', 'It fits just right? That is a square corner.', 'Count only the corners that fit.', 'Rectangle: 4 square corners. Rhombus: 4 equal sides, no square corners.'],
+     E3: ['Count the sides first. Then name the shape.', 'Check each corner with the square.', 'Count only the corners that fit.']
+   };
+-  var TAG = { roof: 'Drop the raft', roofwalk: 'Fly to the roof', wall: 'Close the wall', island: 'Build the island', route: 'Find the open way', routefar: 'How far?', boatfar: 'How far?', gate: 'Name the point', what: 'Which house?', drop: 'Drop the crate', far: 'How far?', corner: 'The 4th lantern', walk: 'Fly the path', land: 'Land', count: 'Count', roads: 'Two roads' };
++  var TAG = { gauge: 'The river', rope: 'The rope', roof: 'Drop the raft', roofwalk: 'Fly to the roof', wall: 'Close the wall', island: 'Build the island', route: 'Find the open way', routefar: 'How far?', boatfar: 'How far?', gate: 'Name the point', what: 'Which house?', drop: 'Drop the crate', far: 'How far?', corner: 'The 4th lantern', walk: 'Fly the path', land: 'Land', count: 'Count', roads: 'Two roads' };
+   window.FLIGHTHELP = {
+     esc: esc, nums: nums,
+     prompt: function (it) { return { html: nums(it.t), say: it.say, tag: TAG[it.kind] || '' }; },
+diff --git a/v2/app/games/flight/world.js b/v2/app/games/flight/world.js
+index 1ad472538..b3968b545 100644
+--- a/v2/app/games/flight/world.js
++++ b/v2/app/games/flight/world.js
+@@ -471,6 +471,53 @@ export async function createWorld(canvas) {
+       boat.position.set(X + 2.6 + 15.4 * (1 - ease(k)), 0.1 + Math.sin(tt * 3) * 0.08, Z + 1.4 + 4.6 * (1 - ease(k))); boat.rotation.y = -Math.PI / 2 + Math.sin(tt * 2) * 0.05;
+       if (roof && k > 0.6) { const u = Math.min(1, (k - 0.6) / 0.4), by = roof.userData.boy; roof.userData.saved = 1; by.position.set(2.2 * u, (roof.userData.top - 0.35) * (1 - u) + 0.9 * u + Math.sin(u * Math.PI) * 1.2, 1.2 * u); }
+       if (k >= 1) { burst(X + 2.6, 0.4, Z + 1.4, 26, 0xcfe8f0, 2, 6); res(); return false; } } }); }); }
++  /* THE ROPE (G-FLIGHT depth, catalog 037+005): two roofs on one road; he sets the rope to the distance and fires it from the first roof.
++     Right: it holds roof to roof and the boy on the other roof slides across. Too short: its end falls into the water before the roof.
++     Too long: it reaches past the roof and sags into the water between them. Two straight pieces, start to middle and middle to end. */
++  const ropeMat = new THREE.MeshLambertMaterial({ color: 0xffe2a0, emissive: 0x7a5a20 });   /* lit a little, so it shows at night and from the camera's height */
++  function piece() { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 1, 8), ropeMat); m.renderOrder = 5; return m; }
++  function span(m, A, B2) { const d = B2.clone().sub(A), L = Math.max(0.001, d.length()); m.position.copy(A).addScaledVector(d, 0.5); m.scale.set(1, L, 1);
++    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); }
++  function rope(a, b, len, ok) {
++    const ra = R4.find(g => g.userData.p[0] === a[0] && g.userData.p[1] === a[1]), rb = R4.find(g => g.userData.p[0] === b[0] && g.userData.p[1] === b[1]);
++    const ya = ra ? ra.userData.top + 0.2 : 3, yb = rb ? rb.userData.top + 0.2 : 3, A = new THREE.Vector3(gx(a[0]), ya, gz(a[1])), Bp = new THREE.Vector3(gx(b[0]), yb, gz(b[1]));
++    const dir = Bp.clone().sub(A).setY(0).normalize(), gap = Math.hypot(Bp.x - A.x, Bp.z - A.z), want = len * U;
++    const p1 = piece(), p2 = piece(); turn.add(p1); turn.add(p2); const E = A.clone(), M = A.clone();
++    let t = 0; return new Promise(res => { live.push({ obj: p1, tick(dt) { if (!p1.parent) { res(); return false; } t += dt / (still ? 0.3 : 1);
++      const shoot = Math.min(1, t / 0.7), reach = want * ease(shoot);   /* it flies out straight from his roof */
++      E.copy(A).addScaledVector(dir, reach); E.y = ya + (yb - ya) * Math.min(1, reach / gap);
++      let fallK = Math.max(0, Math.min(1, (t - 0.8) / 0.5));
++      if (ok) { E.copy(Bp); fallK = 0; }
++      if (!ok && want < gap) { E.y = E.y + (0.15 - E.y) * ease(fallK); }   /* too short: the end drops into the water */
++      M.copy(A).lerp(E, 0.5); if (!ok && want > gap && fallK > 0) { E.copy(A).addScaledVector(dir, gap + (want - gap) * (1 - fallK)); E.y = yb; M.copy(A).lerp(E, 0.5); M.y = M.y + (0.15 - M.y) * ease(fallK); }   /* too long: slack, it sags into the water */
++      span(p1, A, M); span(p2, M, E);
++      if (ok && rb && t > 0.9) { const u = Math.min(1, (t - 0.9) / 0.9), by = rb.userData.boy; rb.userData.saved = 1;   /* he slides across, hand over hand */
++        const w = Bp.clone().lerp(A, ease(u)); by.position.set(0, 0, 0); rb.worldToLocal(w); by.position.copy(w).add(new THREE.Vector3(0, -1.6, 0)); }
++      if (t >= (ok ? 1.9 : 1.4)) { if (!ok) burst(E.x, 0.3, E.z, 18, 0xcfe8f0, 1.5, 5); else burst(A.x, ya, A.z, 30, 0xe8d29a, 2, 6); res(); return false; } } }); }); }
++  /* THE RIVER (G-FLIGHT depth, catalog 026+028+045): the rain comes; the water fills the grid row by row up to the height he predicted,
++     and the wall of sandbags he built along that row holds it; the rows above stay dry. */
++  const riverMat = new THREE.MeshLambertMaterial({ color: 0x3a78b8, transparent: true, opacity: 0.82 });
++  let riverRows = 0;
++  function river(h) {
++    for (let x = 0; x <= N; x++) { const g = crate('crate'); g.userData.chute.forEach(c => { c.visible = false; }); g.scale.setScalar(0.6); g.position.set(gx(x), 0, gz(h)); turn.add(g); }   /* his wall: along the row */
++    const cells = []; for (let j = 0; j < h; j++) for (let i = 0; i < N; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(U, U), riverMat); m.rotation.x = -Math.PI / 2; m.position.set(gx(i + 0.5), 0.12, gz(j + 0.5)); m.visible = false; m.userData.row = j; turn.add(m); cells.push(m); }
++    setStorm(0.7); riverRows = 0; let t = 0;
++    return new Promise(res => { live.push({ obj: cells[0] || turn, tick(dt) { if (cells[0] && !cells[0].parent) { res(); return false; } t += dt / (still ? 0.25 : 1);
++      const rows = Math.min(h, Math.floor(t * h / 1.6) + 1); if (rows !== riverRows) { riverRows = rows; cells.forEach(m => { m.visible = m.userData.row < rows; }); }
++      if (t >= 2.1) { setStorm(0); burst(gx(5), 0.6, gz(h + 0.6), 40, 0xe8d29a, 3, 8); res(); return false; } } }); }); }
++  function riverNow() { return riverRows; }
++  /* THE SHELTER HILL (G-FLIGHT depth, catalog 057+036): every boy he saved stands on the hill by the shul, and stays (the count is kept
++     on this computer). At most 30 are drawn (library boy), in rows in front of the shul; the newest one waves. */
++  const shelterG = new THREE.Group(); scene.add(shelterG); let shelterN = 0;
++  function shelter(n) { n = Math.max(0, Math.min(30, n | 0)); if (n === shelterN) return shelterN;
++    while (shelterG.children.length > n) shelterG.remove(shelterG.children[shelterG.children.length - 1]);
++    for (let i = shelterG.children.length; i < n; i++) { const b = copy('boy', 4.6), row = Math.floor(i / 6), col = i % 6, x = 39 + col * 2.8 + (row % 2) * 1.4, z = -21 - row * 2.2;   /* the open slope in front of the houses, facing the farm */
++      b.position.set(x, hillH(x, z), z); b.rotation.y = -1.9; shelterG.add(b); }
++    const last = shelterG.children[n - 1]; let armR = null; if (last && n > shelterN) last.traverse(o => { if (/armR/.test(o.name)) armR = o; });
++    if (armR) { let t = 0; live.push({ obj: last, tick(dt) { t += dt; if (!last.parent || t > 3) { armR.rotation.z = 0; return false; } armR.rotation.z = -2.4 + Math.sin(t * 8) * 0.5; } }); }
++    shelterN = n; return n; }
++  /* the rope, on screen (for the test and a reviewer): where its two ends and middle are */
++  function ropeNow() { const r = turn.children.filter(o => o.material === ropeMat); return r.length; }
+   /* a boat waiting at a point (stage 3: how far must it go?) */
+   function boatAt(p) { const b = copy('boat-3', 4.4), bg = glow('blue', 6); bg.position.y = 3; b.add(bg); b.position.set(gx(p[0]), 0.1, gz(p[1])); b.rotation.y = -Math.PI / 2; turn.add(b);
+     const ring = new THREE.Mesh(new THREE.CircleGeometry(2.4, 24), waterMat); ring.rotation.x = -Math.PI / 2; ring.position.set(gx(p[0]), 0.1, gz(p[1])); turn.add(ring);
+@@ -502,7 +549,7 @@ export async function createWorld(canvas) {
+     burst(gx(cx), 0.6, gz(cy), 40, 0xe8d29a, 3, 8); }
+   return {
+     fallen, sail, wallUp,
+-    flood, wet, roofs(l) { R4 = roofs(l); return R4; }, rescue, boatAt(p) { boat3 = boatAt(p); return boat3; }, sandbag, floodNow: () => lake.visible ? floodWant : 0, roofsShown: () => R4.filter(g => g.parent).length,
++    flood, wet, roofs(l) { R4 = roofs(l); return R4; }, rescue, rope, ropeNow, river, riverNow, shelter, shelterNow: () => shelterN, boatAt(p) { boat3 = boatAt(p); return boat3; }, sandbag, floodNow: () => lake.visible ? floodWant : 0, roofsShown: () => R4.filter(g => g.parent).length,
+     setMood, setStorm, resize, frameFor(top) { topFree = top; frameCam(); },
+     pause(p) { paused = !!p; }, isPaused: () => paused, still(s) { still = !!s; }, speed(k) { speedK = k; }, lamps(on) { lampOn = on ? 1 : 0; applyMood(); },
+     grid(on) { gridG.visible = on; farm.visible = true; if (topDown === !on) return; topDown = !on; frameCam(); },
+diff --git a/v2/tests/flight.js b/v2/tests/flight.js
+index 01692f49e..f8c339d91 100644
+--- a/v2/tests/flight.js
++++ b/v2/tests/flight.js
+@@ -42,6 +42,17 @@ module.exports = async function (browser) {
+         if (w !== it.d.w || h !== it.d.h || C[2][0] !== C[1][0] || C[2][1] !== C[3][1] || (it.d.sq && w !== h)) bad.push(t + ': the corners do not make the ' + (it.d.sq ? 'square' : 'rectangle') + ' asked');
+         if (L2.steps.some(k => it.d.lit.some(p => p.join(',') === k))) bad.push(t + ': a given sandbag is also asked');
+         const v = B.judge(L.id, i, '0,0', { done: [] }); if (!v.why || v.why.split(/\s+/).length > 10) bad.push(t + ': miss line "' + v.why + '"');
++      } else if (it.kind === 'gauge') {   /* G-FLIGHT depth: one right crossing for the next hour and one for the wall; misses named, 10 words or fewer */
++        [0, 1].forEach(ph => { const r = []; for (let x = 0; x <= 10; x++) for (let y = 0; y <= 10; y++) { const v = B.judge(L.id, i, x + ',' + y, { phase: ph }); if (v.ok) r.push(x + ',' + y); else if (!v.why || v.why.split(/\s+/).length > 10) bad.push(t + ': miss line "' + v.why + '"'); }
++          const want = ph ? it.d.lev : it.d.at; if (r.length !== 1 || r[0] !== want.join(',')) bad.push(t + ' part ' + (ph + 1) + ': right ' + r.join('/') + ' (want ' + want.join(',') + ')'); });
++        const P3 = it.d.lit, k = P3[1][1] - P3[0][1]; if (P3[2][1] - P3[1][1] !== k || it.d.at[1] - P3[2][1] !== k || it.d.lev[1] - it.d.at[1] !== k || it.d.lev[1] > 8) bad.push(t + ': the water does not go up the same each hour');
++        if (B.judge(L.id, i, it.d.at[0] + ',' + P3[2][1]).slip !== 'same') bad.push(t + ': the same height again is not named');
++      } else if (it.kind === 'rope') {   /* G-FLIGHT depth: one rope length holds; too short, too long and the posts slip are named */
++        const ok = []; for (let n = 1; n <= 10; n++) if (B.judge(L.id, i, String(n)).ok) ok.push(n);
++        const a = it.d.a, b = it.d.b, d = Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]);
++        if (ok.length !== 1 || ok[0] !== d) bad.push(t + ': rope lengths ' + ok.join('/') + ' hold (want ' + d + ')');
++        if (!(a[0] === b[0] || a[1] === b[1]) || d < 2) bad.push(t + ': the two roofs are not on one road, 2 or more apart');
++        [[d - 1, 'short'], [d + 1, 'posts'], [d + 2, 'long']].forEach(([n, sl]) => { if (n < 1) return; const v = B.judge(L.id, i, String(n)); if (v.slip !== sl) bad.push(t + ': rope ' + n + ' is not named ' + sl); if (!v.why || v.why.split(/\s+/).length > 10) bad.push(t + ': miss line "' + v.why + '"'); });
+       } else {
+         let right = [];
+         for (let x = 0; x <= 10; x++) for (let y = 0; y <= 10; y++) if (B.judge(L.id, i, x + ',' + y).ok) right.push(x + ',' + y);
+@@ -89,9 +100,10 @@ module.exports = async function (browser) {
+     const pg = await ctx.newPage(); pg.on('pageerror', e => errs.push(e.message));
+     await pg.goto('http://v2.test/' + url); await pg.waitForFunction(() => window.__flight, null, { timeout: 30000 });
+     await pg.addScriptTag({ content: `window.__right = function () { const F = window.__flight, c = F.state().cur; if (!c) return null; const B = F.B;
++      if (c.kind === 'rope') { for (let n = 1; n <= 10; n++) if (B.judge(c.lv, c.i, String(n), c).ok) return { key: String(n), w: { rope: n } }; return null; }
+       if (c.keys) { for (let i = 0; i < c.keys.length; i++) if (B.judge(c.lv, c.i, c.keys[i], c).ok) return { key: c.keys[i], w: c.kind === 'land' ? { field: i } : { gate: i } }; }
+       for (let x = 0; x <= 10; x++) for (let y = 0; y <= 10; y++) if (B.judge(c.lv, c.i, x + ',' + y, c).ok) return { key: x + ',' + y, w: { at: [x, y] } }; return null; };
+-      window.__wrong = function () { const F = window.__flight, c = F.state().cur, r = window.__right(); if (c.keys) { let j = c.keys.findIndex(k => k !== r.key && F.B.judge(c.lv, c.i, k, c).slip === 'swap'); if (j < 0) j = c.keys.findIndex(k => k !== r.key); return { key: c.keys[j], w: c.kind === 'land' ? { field: j } : { gate: j } }; }
++      window.__wrong = function () { const F = window.__flight, c = F.state().cur, r = window.__right(); if (c.kind === 'rope') { const n = +r.key - 1; return { key: String(n), w: { rope: n } }; } if (c.keys) { let j = c.keys.findIndex(k => k !== r.key && F.B.judge(c.lv, c.i, k, c).slip === 'swap'); if (j < 0) j = c.keys.findIndex(k => k !== r.key); return { key: c.keys[j], w: c.kind === 'land' ? { field: j } : { gate: j } }; }
+         const p = r.key.split(','), sw = p[1] + ',' + p[0]; let k = sw !== r.key && !F.B.judge(c.lv, c.i, sw, c).ok ? sw : (p[0] === '0' ? '1' : '0') + ',' + p[1]; if (F.B.judge(c.lv, c.i, k, c).ok) k = '0,0'; return { key: k, w: { at: k.split(',').map(Number) } }; };` });
+     return { ctx, pg: named(pg), errs };
+   };
+@@ -153,9 +165,8 @@ module.exports = async function (browser) {
+       await pg.evaluate(() => window.__flight.start('G4')); await armed(pg);
+       if (!(await pg.$('#storm b'))) f.push('the storm level has no storm meter');
+       const w0 = await pg.evaluate(() => window.__flight.state().R.storm);
+-      await answer(pg, true); await pg.evaluate(() => window.__flight.radio());   /* the radio comes on about half the right turns; here on this one */
+-      await pg.waitForSelector('.fl-radio', { timeout: 8000 }).catch(() => f.push('no radio note'));
+-      const inList = await pg.evaluate(() => { const p = document.querySelector('.fl-radio p'), R = window.__flight.RADIO; return !!p && R.storm.some(l => p.textContent.endsWith(l)); });
++      await answer(pg, true);   /* the radio comes on about half the right turns; here on this one. Called and read in one step: a cloud bump's own line could come in between (run 2026-12-25) */
++      const inList = await pg.evaluate(() => { window.__flight.radio(); const p = document.querySelector('.fl-radio p'), R = window.__flight.RADIO; return !!p && R.storm.some(l => p.textContent.endsWith(l)); });
+       if (!inList) f.push('the storm level radio line is not one of the storm lines');
+       const line = await pg.evaluate(() => { const p = document.querySelector('.fl-radio p'); return p ? p.textContent : ''; });
+       if (line && line.replace(/^Zeidy on the radio/, '').split(/\s+/).length > 10) f.push('radio line over 10 words: ' + line);
+@@ -227,6 +238,7 @@ module.exports = async function (browser) {
+       /* MISSION 3, PLAN: the tree corner gets its own line; the open turn sails the boat, then three gates ask how far */
+       await closeMiss(); await pg.evaluate(() => { window.__flight.start('R3'); }); await armedAt('R3');
+       { const bl = await boardsLine(pg); if (bl.length) f.push('1366 R3 number boards: ' + bl.slice(0, 4).join('; ')); else out.oks.push('Valley Flight 1366 R3 (flood high): every number board on its own row or column, row 0 and (0, 0) show, boards over the water'); }
++      for (let k = 0; k < 6 && await pg.evaluate(() => window.__flight.state().cur.kind) !== 'route'; k++) { await playTurn(pg, true); await closeMiss(); await armedAt('R3'); }   /* R3 mixes the rope in (G-FLIGHT depth): play on to a route turn */
+       { const tr = await pg.evaluate(() => { const F = window.__flight, c = F.state().cur; return F.B.judge(c.lv, c.i, c.d.tree.join(','), c); });
+         if (tr.slip !== 'tree' || !/tree/i.test(tr.why)) f.push('R3 the tree corner line is "' + tr.why + '"');
+         await answer(pg, true); await armedAt('R3');
+@@ -338,6 +350,69 @@ module.exports = async function (browser) {
+       if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
+       f.length ? out.fails.push('Valley Flight ' + w + ' tap-then-Drop and Pause: ' + f.join('; ')) : out.oks.push('Valley Flight ' + w + ': a tap on the drawn red roof (' + roofLift.join(', ') + ' px above its crossing), wrong then right, is judged at that house even with Drop and Space pressed on the way; Pause stops the world, taps and keys, and the time away is not flight time; the miss card names his drop and a ring marks it; Pause button ' + pzBox + ' px' + (touch ? '; up numbers ' + upPx : ''));
+       await ctx.close(); }
++    /* 2g. THE ROPE (G-FLIGHT depth, catalog 037+005), played with his own controls: number keys and Enter at 1366, the - / + buttons and
++       Fire by touch at 390. A short rope falls in the water and the miss card says so; the right length holds and counts a family. */
++    for (const [w, h, touch] of [[1366, 768, false], [390, 844, true]]) {
++      const { ctx, pg, errs } = await page(w, h, 'games/flight/index.html?lv=G1', touch); const f = []; let seen = '';
++      try {
++        await armed(pg); await pg.evaluate(() => { window.__flight.state().P.floodSeen = 1; window.__flight.start('R3'); });
++        const ropeTurn = async () => { for (let k = 0; k < 14; k++) { await armed(pg); const c = await pg.evaluate(() => { const s = window.__flight.state(); return s.cur && s.cur.lv === 'R3' && !document.querySelector('.gk-miss') ? s.cur.kind : 'other'; });
++          if (c === 'rope') return true; const r = await playTurn(pg, true); if (r === 'end') return false;
++          await pg.evaluate(() => document.querySelectorAll('.gk-miss .gk-gotit, #gotit').forEach(b => b.offsetParent && b.click())); } return false; };
++        const tap = async (sel) => { const b = await pg.$(sel), x = b && await b.boundingBox(); if (!x) throw new Error('no ' + sel + ' on the screen'); if (touch) await pg.touchscreen.tap(x.x + x.width / 2, x.y + x.height / 2); else await pg.mouse.click(x.x + x.width / 2, x.y + x.height / 2); };
++        const setLen = async (n) => { if (!touch) { await pg.keyboard.press(n === 10 ? '0' : String(n)); return; } let now = +(await pg.textContent('#reeln')); while (now !== n) { await tap(now < n ? '#reelup' : '#reeldn'); now = +(await pg.textContent('#reeln')); } };
++        if (!await ropeTurn()) throw new Error('no rope turn in R3');
++        const L = await pg.evaluate(() => { const r = window.__right(), q = [...document.querySelectorAll('.fl-reel button')].map(b => { const x = b.getBoundingClientRect(), e = document.elementFromPoint(x.left + x.width / 2, x.top + x.height / 2); return { w: x.width, h: x.height, in: x.left >= 0 && x.right <= innerWidth && x.top >= 0 && x.bottom <= innerHeight, top: e === b || b.contains(e), by: e ? (e.id || e.className || e.tagName) : 'nothing' }; });
++          return { d: +r.key, q, roofs: window.__flight.W.roofsShown(), saved: window.__flight.state().P.saved || 0 }; });
++        if (L.q.length !== 3) f.push('the reel has ' + L.q.length + ' buttons (want -, + and Fire)');
++        L.q.forEach((b, i) => { if (b.w < 44 || b.h < 44) f.push('reel button ' + i + ' is ' + Math.round(b.w) + 'x' + Math.round(b.h)); if (!b.in) f.push('reel button ' + i + ' is off the screen'); if (!b.top) f.push('reel button ' + i + ' is covered by ' + b.by); });
++        if (L.roofs !== 2) f.push(L.roofs + ' roofs on a rope turn (want 2)');
++        await setLen(L.d - 1); if (touch) await tap('#reelgo'); else await pg.keyboard.press('Enter');
++        await pg.waitForFunction(() => window.__flight.W.ropeNow() === 2, null, { timeout: 8000 });
++        await pg.waitForSelector('.gk-miss', { timeout: 15000 }); const mt = await pg.textContent('.gk-miss');
++        if (!/Too short/.test(mt)) f.push('a short rope: the miss card says ' + JSON.stringify(mt.slice(0, 80)));
++        if (await pg.evaluate(() => window.__flight.state().P.saved || 0) !== L.saved) f.push('a short rope counted a family');
++        await tap('.gk-miss .gk-gotit');
++        if (!await ropeTurn()) throw new Error('no second rope turn in R3');
++        const d2 = await pg.evaluate(() => +window.__right().key), s0 = await pg.evaluate(() => window.__flight.state().P.saved || 0);
++        await setLen(d2); if (touch) await tap('#reelgo'); else await pg.keyboard.press('Enter');
++        await pg.waitForFunction((s0) => (window.__flight.state().P.saved || 0) === s0 + 1, s0, { timeout: 15000 });
++        seen = 'short ' + (L.d - 1) + ' of ' + L.d + ' fell, right ' + d2 + ' held';
++      } catch (e) { f.push(String(e.message || e).split('\n')[0].slice(0, 220)); }
++      if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
++      f.length ? out.fails.push('Valley Flight ' + w + ' rope: ' + f.join('; ')) : out.oks.push('Valley Flight ' + w + ' rope (' + (touch ? 'touch - / + and Fire' : 'number key and Enter') + '): ' + seen + '; the miss card says too short and counts nothing; the right length counts a family; reel buttons 44 px or more, on the screen, not covered');
++      await ctx.close(); }
++    /* 2h. THE RISING RIVER (G-FLIGHT depth, R4), with real taps on the crossings: the same height again is a miss and says why; the next
++       hour's lantern, then the wall one hour later; then the water fills the grid up to his wall and counts a family. */
++    for (const [w, h, touch] of [[1366, 768, false], [390, 844, true]]) {
++      const { ctx, pg, errs } = await page(w, h, 'games/flight/index.html?lv=G1', touch); const f = []; let seen = '';
++      try {
++        await armed(pg); await pg.evaluate(() => { window.__flight.state().P.floodSeen = 1; window.__flight.start('R4'); });
++        const ready = () => pg.waitForFunction(() => { const s = window.__flight.state(); return s.armed && s.cur && s.cur.lv === 'R4' && s.cur.ok == null && !document.querySelector('.gk-miss'); }, null, { timeout: 40000 });
++        const tapPt = async (p) => { const q = await pg.evaluate((p) => window.__flight.W.screenAtPoint(p), p); if (!q) throw new Error('crossing ' + p + ' is not on the screen');
++          if (touch) await pg.touchscreen.tap(q.x, q.y); else await pg.mouse.click(q.x, q.y); };
++        await ready(); const g = await pg.evaluate(() => { const c = window.__flight.state().cur; return { kind: c.kind, d: c.d, q: document.querySelector('.fl-qt h2').textContent }; });
++        if (g.kind !== 'gauge') throw new Error('R4 turn is ' + g.kind);
++        if (!/The water each hour/.test(g.q)) f.push('the card says ' + JSON.stringify(g.q.slice(0, 60)));
++        await tapPt([g.d.at[0], g.d.lit[2][1]]); await pg.waitForSelector('.gk-miss', { timeout: 20000 });
++        const mt = await pg.textContent('.gk-miss'); if (!/goes up again/.test(mt)) f.push('the same height again: the miss card says ' + JSON.stringify(mt.slice(0, 80)));
++        await pg.evaluate(() => document.querySelectorAll('.gk-miss .gk-gotit').forEach(b => b.click()));
++        await ready(); const g2 = await pg.evaluate(() => window.__flight.state().cur.d), s0 = await pg.evaluate(() => window.__flight.state().P.saved || 0);
++        await tapPt(g2.at);
++        await pg.waitForFunction(() => { const s = window.__flight.state(); return s.cur && s.cur.phase === 1 && s.armed && /Build the wall/.test(document.querySelector('.fl-qt h2').textContent); }, null, { timeout: 30000 });
++        await tapPt(g2.lev);
++        await pg.waitForFunction((h) => window.__flight.W.riverNow() === h, g2.lev[1], { timeout: 30000 });
++        await pg.waitForFunction((s0) => (window.__flight.state().P.saved || 0) === s0 + 1, s0, { timeout: 15000 });
++        /* the shelter hill (catalog 057): the boys he saved stand by the shul, and are still there after a reload */
++        const sh = await pg.evaluate(() => ({ n: window.__flight.W.shelterNow(), saved: window.__flight.state().P.saved || 0 }));
++        if (sh.n !== Math.min(30, sh.saved)) f.push('the shelter hill shows ' + sh.n + ' boys, saved ' + sh.saved);
++        await pg.waitForTimeout(1500); await pg.reload(); await pg.waitForFunction(() => window.__flight, null, { timeout: 30000 }); await armed(pg);
++        const sh2 = await pg.evaluate(() => window.__flight.W.shelterNow()); if (sh2 !== Math.min(30, sh.saved)) f.push('after a reload the shelter hill shows ' + sh2 + ' (saved ' + sh.saved + ')');
++        seen = 'lantern (' + g2.at.join(', ') + '), wall (' + g2.lev.join(', ') + '), water to row ' + g2.lev[1];
++      } catch (e) { f.push(String(e.message || e).split('\n')[0].slice(0, 220)); }
++      if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
++      f.length ? out.fails.push('Valley Flight ' + w + ' river: ' + f.join('; ')) : out.oks.push('Valley Flight ' + w + ' river (' + (touch ? 'touch' : 'mouse') + ' taps on crossings): the same height again says "goes up again"; ' + seen + '; counts a family; the shelter hill shows every boy saved, also after a reload');
++      await ctx.close(); }
+   } catch (e) { out.fails.push('Valley Flight page: ' + String(e.message || e).slice(0, 300)); }
+   fs.rmSync(dist, { recursive: true, force: true });
+   return out;

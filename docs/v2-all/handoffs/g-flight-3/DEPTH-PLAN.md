@@ -70,7 +70,7 @@ Art: only approved library models (boy, house-2, boat-3, sandbag, crate, shul-2)
 
 ## Proof in the audit's standard form (G-FLIGHT depth, private)
 - **Game / skill / learner:** Valley Flight, MATH.GEO.L05.03 (grid5) and L05.02 (shp5), Grades 4-5.
-- **Owner + SHA:** 03, the commit after this file (`claude/gifted-franklin-3i71t7`); baseline R5 `e2c699954` (on accepted R4 `634b0f745`).
+- **Owner + SHA:** 03, exact `fa495d16c` (`claude/gifted-franklin-3i71t7`); baseline R5 `e2c699954` (on accepted R4 `634b0f745`).
 - **Three different interactions:** (1) fly and drop on a crossing (rooftops, the river's lantern and wall); (2) set a length on the reel and fire (the rope); (3) close a shape with sandbags (the island), and turn at the open corner, then say how far (the night boat).
 - **Skill does what in the world:** a right rope holds and a boy slides across; a right wall holds the river; a right raft brings the boat. A miss shows what happened (the rope falls or sags; the miss mark on his crossing) with the reason.
 - **Catalog IDs:** 037+005, 026+028+045, 054, 057+036, 063/065 kept. Rejected as noise: turbo, rivals, cosmetics, timers, daily rotation.
@@ -79,3 +79,5 @@ Art: only approved library models (boy, house-2, boat-3, sandbag, crate, shul-2)
 - **Art and sound:** library only (house-2, boy, crate, lantern-2, boat-3, shul-2) and the existing sounds; nothing new ordered.
 - **Chromebook:** not measured; pending a real device. The rope is two cylinders, the river at most 80 flat squares, the hill at most 30 boys.
 - **Independent review:** needed. A fresh reviewer plays R3 (rope) and R4 (river) through, with a miss, pause and idle, at 1366 and 390. Review seat REV-G-FLIGHT-DEPTH-1.
+- **Run:** full flight.js FAILS 0, OK 15 at `fa495d16c`. Bank mutations: a rope that holds one too long fails ("R3#1 rope: rope lengths 4 hold (want 3)"); a wall at the lantern's height fails ("R4#0 gauge part 2: right 7,6 (want 7,8)").
+- **Patch:** `FLIGHT-DEPTH-1.patch` = diff e2c699954..fa495d16c (game and test only).
