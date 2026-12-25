@@ -109,7 +109,7 @@ async function run(mode, size) {
     const x0 = s.x0, lb = await p.evaluate(() => CASTLE.lib()), lk = await p.evaluate(() => CASTLE.lock());
     if (lb) { await until(z => z.guide && z.guide.i >= 2, 9000, 'auto steps'); const L = await p.evaluate(() => CASTLE.lib()); ok(L.face === s.item.word, 'library guided: the whole word shows (' + L.face + ')');
       if (!(await snap()).hero.bag.length) { await tapT(L.scroll.x + 0.5, L.scroll.y + 0.5); await until(u => u.hero.bag.length === 1, 9000, 'pick scroll'); }
-      if (!res.sWrongDone) { res.sWrongDone = true; const o = L.shelves.find(q => q.sp !== L.gs); await tapT(o.x + 0.5, o.y + 0.5); await p.waitForTimeout(900); const z = await snap();
+      if (!res.sWrongDone) { res.sWrongDone = true; const o = L.shelves.find(q => q.sp !== L.gs); await tapT(o.x + 0.5, o.y + 0.5); await p.waitForFunction(() => /^Not the /.test(document.getElementById('sayText').textContent), null, { timeout: 9000 }).catch(() => {}); const z = await snap();
         ok(z.hero.bag.length === 1 && z.guide && /^Not the .+ shelf/.test(await sayText()), 'library guided: a wrong shelf keeps the scroll in his hands and says why: ' + (await sayText()).slice(0, 100)); }
       const o = L.shelves.find(q => q.sp === L.gs); await tapT(o.x + 0.5, o.y + 0.5); }
     else if (lk) { await until(z => z.guide && z.guide.i >= 2, 9000, 'auto steps'); const n = await answer(s), L = await p.evaluate(() => CASTLE.lock());
