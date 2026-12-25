@@ -6,8 +6,8 @@ built with: git checkout 0b6cfd93e && BUILD=0b6cfd93e node kriah-site/public/roy
 
 added beside game/ (the preview pages; not part of candidate 7):
   3bcd92fcf6a14fd54c61e48113642f55fd46fd441c48a4ad902bf43b4cc7ec7f 783 HOW-TO-OPEN.txt
-  cfeee12a2d23b18973cc5ad2635dafebc5bef5563747f5305e355192249f52a4 7561 MAP.html
-  49876e4b432fdff4cf5d8c378d96f9b446bd998059ee52002567c3a912d0c91d 5327 START-HERE.html
+  f301fe0322fba38639f4523c319def327cc40b87bb0d8d0f31d1076bc07b2d5e 7820 MAP.html
+  7d3b65af438cba38a8337804c19147cb1b5f22c5d57689d107cb684e47a03b13 5713 START-HERE.html
   acda44ac7e35bde610a3c7a344f33d045f9061ccd35f7b1dd2b2dc9626ce9600 77142 preview/pics/1-place.jpg
   5df0ed078d3febb923f36adecaeb42540f33fd20c74150cc52e60611e345439a 72220 preview/pics/10-review.jpg
   49dd3d98e03487eb1d55da33e94a876e417368d1277797df82697d74f6f63fa2 58304 preview/pics/11-grownups.jpg
@@ -32,4 +32,6 @@ tested (Chromium, file:// from the folder, network blocked): START page (3 journ
   no page errors; no request leaves the computer except the font request below.
 known: when the computer is online, candidate 7's page asks Google Fonts for its Hebrew font (a font file only, no reader data).
   Offline that request fails and the computer's own Hebrew font is used. Candidate 7 is not changed to remove it.
+reviewed: a fresh reviewer played all three journeys cold (1366 and 390) and checked the hashes and the ladder; its MUST (who says the letter's
+  name and sound) and the wording points are fixed in this version.
 limits: emulation only; not yet opened on a real Chromebook; no real child; nothing recorded; no voice service; no release.

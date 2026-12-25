@@ -10,8 +10,20 @@ the pages beside the game in the zip, and the proof. The zip itself is not kept 
 - `test-pkg.js`: opens the package from the file system with the network blocked and walks all three journeys. `test-output.txt`: its run on the unzipped zip.
 - `RECEIPT.txt`: the exact tree, the manifest check (86 of 86 files byte for byte), the hash of every added file, what was tested, limits.
 
-Zip: `Kriyah-Kingdom-preview.zip`, 9,056,657 bytes, sha256 `51c9ed1497843bc50fe6238df7fd6a3dbaea7d4c519084506d5325024f9d6992`.
+Zip (current): `Kriyah-Kingdom-preview.zip`, 9,057,025 bytes, sha256 `bb2f512ed5301db78ec6d85ad788090823ba74987aab3c70156cb04c92a70f30`
+(first version 51c9ed14...6992 replaced after the fresh review, below).
 Handed to the owner in the session, not uploaded or shared anywhere. Candidate 7, its artifact and stable 6 are unchanged.
 
 Rebuild: `git checkout 0b6cfd93e && BUILD=0b6cfd93e node kriah-site/public/royal/tests/bundle.js <dir>/game`, then put these pages beside
 `game/` (`seed-eli.js` in `preview/`), add the 12 screen pictures to `preview/pics/`, and run `node test-pkg.js <dir>`.
+
+## Fresh review (an agent that did not build it), and what changed
+Played all three journeys cold at 1366 and 390 from file://; checked the 16 added files' hashes, the 86 game files against the manifest,
+and the ladder against the game's own lesson list: all match. Verdict: a non-technical head of school could open it alone.
+- MUST, fixed: MAP step 2 said the guide says the letter's name and sound; the game's voice never says Hebrew. Now: the grown-up says it with him.
+- Fixed in the pages: Eli "yesterday" (the dates age) -> "on an earlier day", "letters he has read before come back first"; the Next / Begin / Go
+  buttons and "Right if he said it" in the steps; "scroll to the top of the panel"; the buttons are bottom right when it is his turn;
+  Back button to return; the Golden Gate row (Ayin to Tuf, Veis and Chaf); the Siddur Palace / Chumash Hall note; review wording
+  (next day vs 1, 3, 7, 14 days after he reads it alone); the background reaches the bottom; "practice".
+- Left in candidate 7 (not changed): the grown-up panel opens scrolled to its bottom and repeats totals; placement says "Good" after a
+  Not yet; B's "no evidence yet" lists letters not taught yet. These go to candidate 8 (A) and to lane B.

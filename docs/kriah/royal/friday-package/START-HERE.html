@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kriyah Kingdom: preview on this computer</title>
 <style>
-  body{margin:0;font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#2b2112;background:#f7efdc url('game/art/kk-kingdom-map.webp') center/cover fixed}
+  body{margin:0;font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#2b2112;background:transparent}
+  html{min-height:100%;background:#f7efdc url('game/art/kk-kingdom-map.webp') center/cover no-repeat fixed}
   .wrap{max-width:1080px;margin:0 auto;padding:22px 18px 40px}
   .top{background:rgba(255,250,238,.96);border-radius:18px;padding:18px 22px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
   h1{margin:0 0 6px;font-size:30px}
@@ -40,23 +41,23 @@
       <button class="go" type="button" data-j="new">Start a new reader</button>
       <p class="what">What to press:</p>
       <ol>
-        <li>Press START. Type any made-up name.</li>
+        <li>Press START. Type any made-up name, then <b>Next</b>.</li>
         <li>Who is setting up: press <b>A teacher</b>.</li>
         <li>Microphone: press <b>No microphone today: the grown-up listens</b>.</li>
-        <li>Finding his place: press <b>Not yet</b> for each sign. He starts at the first lesson.</li>
-        <li>Then the lesson: the guide shows a letter, you read it together, then he reads it alone. At the end, each sign he reads alone walks him one step to the gate.</li>
+        <li>Finding his place: press <b>Not yet</b> for each sign. He starts at the first lesson: press <b>Begin</b>, then <b>Go</b>.</li>
+        <li>Then the lesson: the guide shows a letter; you say it together (Right if he said it); then he reads it alone (Right or Not yet). At the end, each sign he reads alone walks him one step to the gate.</li>
       </ol>
     </div>
     <div class="card">
       <h2>2. A reader coming back</h2>
-      <p class="who">"Eli", made up: he played his first chapter yesterday.</p>
+      <p class="who">"Eli", made up: he played his first chapter on an earlier day.</p>
       <button class="go" type="button" data-j="eli">Continue with Eli</button>
       <p class="what">What to press:</p>
       <ol>
         <li>Press <b>CONTINUE</b>.</li>
-        <li>Yesterday's letters come back first. He reads each one alone (review).</li>
+        <li>Press <b>Go</b>. Letters he has read before come back first. He reads each one alone (review).</li>
         <li>Then the next lesson begins, in the same way.</li>
-        <li>Press <b>For grown-ups</b> (bottom left) to see exactly which signs he reads alone, which he read with help, and what to practise next.</li>
+        <li>Press <b>For grown-ups</b> (bottom left) to see this level's goal and exactly what he reads alone, what with help, and what to practice next. Scroll to the top of the panel first.</li>
       </ol>
     </div>
     <div class="card">
@@ -67,15 +68,15 @@
       <ol>
         <li>Start as in 1, with a made-up name.</li>
         <li>Finding his place: press <b>Right</b> for every letter (or tap the right letter), and <b>Not yet</b> when nekudos appear.</li>
-        <li>He starts at the nekudos (Meet Kometz and Pasach), not at the beginning.</li>
+        <li>He starts at the nekudos (Meet Kometz and Pasach), not at the beginning: press <b>Begin</b>, then <b>Go</b>.</li>
       </ol>
     </div>
   </div>
 
   <div class="keys">
-    <p><b>The grown-up's two buttons</b> (always at the bottom): <b>✓ Right</b> or <kbd>R</kbd> when he read it alone. <b>Not yet</b> or <kbd>N</kbd> when he did not: then you read it with him, and it comes back later. Help never counts as reading alone.</p>
+    <p><b>The grown-up's two buttons</b> (bottom right, when it is his turn to read): <b>✓ Right</b> or <kbd>R</kbd> when he read it alone. <b>Not yet</b> or <kbd>N</kbd> when he did not: then you read it with him, and it comes back later. Help never counts as reading alone.</p>
     <p><b>For grown-ups</b> (bottom left): his skill map. Press and hold its grey button to change readers. "Road" sets how many signs are on the road.</p>
-    <p>Each button above starts over: the readers saved in this preview are replaced. <span id="msg"></span></p>
+    <p>Each button above starts over: the readers saved in this preview are replaced (also a reader you just made). To come back to this page from the game, use the browser's Back button. <span id="msg"></span></p>
   </div>
 </div>
 <script src="preview/seed-eli.js"></script>
