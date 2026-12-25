@@ -159,6 +159,7 @@ function camera(dt) {
     const st = R.camAt; const j = R.cur, size = j ? (j.kind === 'roof' ? Math.max(j.R, j.C) : j.kind === 'wall' ? Math.max(j.L, j.W) : Math.max(j.ans + 3, j.H + 2, 7)) : 8;
     const h = 6 + size * (port ? 2.3 : 1.05);
     wantP.set(st.x + (j && j.kind === 'gate' ? 0 : -1), h, st.z + h * 0.82 + (port ? 2 : 0)); wantA.set(st.x + (j && j.kind === 'gate' ? -1.5 : 0) + (!port && camMode === 'build' ? size * 0.32 + 1.5 : 0), j && j.kind === 'gate' ? 1.4 : 0.6, st.z + (port ? size * 0.45 + 1 : 0));   /* the job sits left of the panel (above it on a phone) */
+  } else if (camMode === 'sky') { wantP.set(-10, 46, 40); wantA.set(0, 0, -30);
   } else if (camMode === 'title') { const a = tAll * 0.05; wantP.set(Math.sin(a) * 70, 34, Math.cos(a) * 70); wantA.set(0, 0, -6); }
   const k = camSnap ? 1 : 1 - Math.exp(-(camMode === 'title' ? 2 : 4) * dt); camSnap = false;
   camPos.lerp(wantP, k); camAim.lerp(wantA, k); W.camera.position.copy(camPos); W.camera.lookAt(camAim);
@@ -347,16 +348,16 @@ function closeJob(ok) {
 /* ---------------- the storm: rain, wind, the stream rising; each thing he built holds ---------------- */
 function storm() {
   if (R.wave >= 2) return nightDone();
-  R.mode = 'storm'; R.storm = 0; hud(); const w = R.wave, jobs = R.waves[w];
-  W.mood(Math.min(3, R.n)); W.rain(1); snd('thunder', GFX.calm() ? 0.2 : 0.55); K.music.play('game-music-boss');
-  coach('Here comes the storm!'); say('Here comes the storm!');
+  R.mode = 'storm'; R.storm = 0; hud(); const w = R.wave, jobs = R.waves[w], fast = GKIT_FAST();
+  W.mood(Math.min(3, R.n + 1)); W.rain(1); W.flood(0.4); snd('thunder', GFX.calm() ? 0.2 : 0.55); K.music.play('game-music-boss');
+  R.cur = null; camMode = 'sky'; coach('Here comes the storm!'); say('Here comes the storm! The stream is rising.');   /* first the whole valley: dark sky, rain, the stream swelling */
   const stops = [0, 1, 2]; let k = 0;
   const show = () => { if (!R || R.mode !== 'storm') return; if (k >= stops.length) return calmAfter();
-    const i = stops[k++]; R.camAt = SITES[w][i]; R.cur = jobs[i]; camMode = 'look'; W.flood(0.25 + 0.2 * k);
-    const at = SITES[w][i]; W.fx.splash(new THREE.Vector3(at.x, 1.5, at.z), GFX.calm() ? 6 : 26);
-    coach(HELD[jobs[i].kind]); say(HELD[jobs[i].kind]); W.lanterns[w][i].visible = true; snd('lamp', 0.5);
-    later(GKIT_FAST() ? 0.25 : 2.6, show); };
-  later(GKIT_FAST() ? 0.2 : 1.6, show);
+    const i = stops[k++]; R.camAt = SITES[w][i]; R.cur = jobs[i]; camMode = 'look'; W.flood(0.4 + 0.2 * k);
+    later(fast ? 0.05 : 1.0, () => { if (!R || R.mode !== 'storm') return; const at = SITES[w][i]; W.fx.splash(new THREE.Vector3(at.x, 1.5, at.z), GFX.calm() ? 6 : 26);
+      coach(HELD[jobs[i].kind]); say(HELD[jobs[i].kind]); W.lanterns[w][i].visible = true; snd('lamp', 0.5); });
+    later(fast ? 0.25 : 3.0, show); };
+  later(fast ? 0.2 : 3.2, show);
 }
 function calmAfter() {
   R.cur = null; W.rain(R.n === 3 ? 0.35 : 0.1); W.flood(0); W.mood(R.n - 1 + 0.4); K.music.play('game-music-kingdom'); coach('');
@@ -450,5 +451,5 @@ function frame(now) {
       x: car.x, z: car.z, h: car.h, v: car.v, paused, extra: !!R.extra, left: R.anim && R.anim.left, watch: R.watch, earned: R.earned,
       sites: jobsNow().map((j, i) => j && { kind: j.kind, x: siteOf(i).x, z: siteOf(i).az, done: R.done[i] }),
       slots: R.cur && R.cur.kind === 'wall' && R.parts[R.curI] ? R.parts[R.curI].slots.map((s) => ({ x: siteOf(R.curI).x + s.x, z: siteOf(R.curI).z + s.z, bag: !!s.bag })) : null },
-    title, pause, setDial, go, manual: (on) => { window.__kdManual = !!on; } };
+    title, pause, setDial, go, storm: () => storm(), manual: (on) => { window.__kdManual = !!on; } };
 })();

@@ -148,10 +148,10 @@ export async function makeWorld(o) {
     if (L && R) { L.position.x = -(w / 2 + 0.36); R.position.x = w / 2 + 0.36; L.scale.y = R.scale.y = (H + 0.5) / 2.4; }
     parts.gateW = w; parts.plank.visible = w > 0; parts.plank.scale.set(Math.max(0.1, w) / 1.3, 1, 1.4); parts.plank.position.set(0, 0.0, 0); }
 
-  /* ---------- rain: one Points cloud that follows the camera (light and movement only) ---------- */
-  const RN = 1400, rp = new Float32Array(RN * 3), rgeo = new THREE.BufferGeometry(); rgeo.setAttribute('position', new THREE.BufferAttribute(rp, 3).setUsage(THREE.DynamicDrawUsage));
-  for (let i = 0; i < RN; i++) { rp[i * 3] = (Math.random() - 0.5) * 70; rp[i * 3 + 1] = Math.random() * 30; rp[i * 3 + 2] = (Math.random() - 0.5) * 70; }
-  const rain = new THREE.Points(rgeo, new THREE.PointsMaterial({ color: 0xcfe0f0, size: 0.18, transparent: true, opacity: 0.0, depthWrite: false })); rain.frustumCulled = false; scene.add(rain);
+  /* ---------- rain: short streaks in one LineSegments that follows the camera (light and movement only) ---------- */
+  const RN = 1100, rp = new Float32Array(RN * 6), rgeo = new THREE.BufferGeometry(); rgeo.setAttribute('position', new THREE.BufferAttribute(rp, 3).setUsage(THREE.DynamicDrawUsage));
+  for (let i = 0; i < RN; i++) { const x = (Math.random() - 0.5) * 80, y = Math.random() * 30, z = (Math.random() - 0.5) * 80; rp.set([x, y, z, x + 0.12, y + 0.9, z + 0.05], i * 6); }
+  const rain = new THREE.LineSegments(rgeo, new THREE.LineBasicMaterial({ color: 0xd8e6f4, transparent: true, opacity: 0.0, depthWrite: false })); rain.frustumCulled = false; scene.add(rain);
   let rainK = 0, floodK = 0;
   const fx = GFX.fx(scene, camera, Q);
 
@@ -160,13 +160,13 @@ export async function makeWorld(o) {
     mood(k) { moodK = k; }, rain(k) { rainK = k; }, flood(k) { floodK = k; },
     resize() { const c = renderer.domElement, w = c.clientWidth || innerWidth, h = c.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); },
     tick(dt, t, noDraw) {
-      mood = lerp(mood, moodK, clamp(dt * 0.8, 0, 1)); applyMood(mood);
+      mood = lerp(mood, moodK, clamp(dt * 1.4, 0, 1)); applyMood(mood);
       water.offset.x = (t * 0.02) % 1; water.offset.y = (t * 0.05) % 1;
-      const ro = rain.material; ro.opacity = lerp(ro.opacity, rainK * (GFX.calm() ? 0.35 : 0.75), clamp(dt * 2, 0, 1)); rain.visible = ro.opacity > 0.02;
-      if (rain.visible) { const n = Math.floor(RN * Math.max(0.15, rainK) * (Q.q === 0 ? 0.4 : 1)); rgeo.setDrawRange(0, n);
-        for (let i = 0; i < n; i++) { rp[i * 3 + 1] -= dt * (GFX.calm() ? 9 : 22); if (rp[i * 3 + 1] < 0) rp[i * 3 + 1] += 30; }
-        rgeo.attributes.position.needsUpdate = true; rain.position.set(camera.position.x, 0, camera.position.z - 10); }
-      floodM.opacity = lerp(floodM.opacity, floodK > 0.02 ? 0.85 : 0, clamp(dt * 2, 0, 1)); flood.position.y = 0.06 + floodK * 0.9; flood.position.z = STREAM_Z - 30 + floodK * 3;
+      const ro = rain.material; ro.opacity = lerp(ro.opacity, rainK * (GFX.calm() ? 0.35 : 0.6), clamp(dt * 2, 0, 1)); rain.visible = ro.opacity > 0.02;
+      if (rain.visible) { const n = Math.floor(RN * Math.max(0.15, rainK) * (Q.q === 0 ? 0.4 : 1)), fall = dt * (GFX.calm() ? 9 : 24); rgeo.setDrawRange(0, n * 2);
+        for (let i = 0; i < n; i++) { const k = i * 6; rp[k + 1] -= fall; rp[k + 4] -= fall; if (rp[k + 1] < 0) { rp[k + 1] += 30; rp[k + 4] += 30; } }
+        rgeo.attributes.position.needsUpdate = true; rain.position.set(camera.position.x, 0, camera.position.z - 14); }
+      floodM.opacity = lerp(floodM.opacity, floodK > 0.02 ? 0.85 : 0, clamp(dt * 2, 0, 1)); flood.position.y = 0.06 + floodK * 0.9; flood.position.z = STREAM_Z - 30 + floodK * 12;   /* the stream swells up its bank toward the floodgates */
       glowM.opacity = 0.4 + 0.25 * Math.sin(t * 3);
       W.glows.flat().forEach((g) => { g.material.opacity = 0.35 + 0.3 * (0.5 + 0.5 * Math.sin(t * 3)); });
       fx.tick(dt);
