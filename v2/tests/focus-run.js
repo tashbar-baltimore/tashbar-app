@@ -195,8 +195,9 @@ module.exports = async function (browser) {
         const c0 = await ev(() => ({ cleared: window.__run.LVS.cleared, n: window.__run.G.log.length })), want = J.p + (ph ? J.size : 0);
         if (!ph) {   /* the robot that counted clicks: hold J 3 s and let go without typing: nothing counts up, no jump, no answer */
           await pg.keyboard.down('KeyJ'); await pg.waitForTimeout(3000); await pg.keyboard.up('KeyJ');
-          const rb = await ev(() => ({ st: window.__run.tasks.t[6].state, c: window.__run.tasks.t[6].c, n: window.__run.G.log.length, shown: document.getElementById('tkN').textContent, why: document.getElementById('tkWhy').textContent }));
+          const rb = await ev(() => ({ st: window.__run.tasks.t[6].state, c: window.__run.tasks.t[6].c, n: window.__run.G.log.length, shown: (document.getElementById('tkN') || {}).textContent, why: (document.getElementById('tkWhy') || {}).textContent || '' }));
           if (rb.st !== 'aim' || rb.c || rb.n !== c0.n || rb.shown !== '?' || !/Type a number first/.test(rb.why)) bad.push('holding Jump without a number jumped or counted ' + JSON.stringify(rb));
+          if (rb.st !== 'aim') throw new Error('holding Jump without a number jumped ' + JSON.stringify(rb));
           for (const ch of String(want)) await pg.keyboard.press('Digit' + ch); await pg.keyboard.press('Enter');
         } else { for (const ch of String(want)) await pg.tap('#task .tk-pad button[data-d="' + ch + '"]'); await pg.tap('#tkJump'); }
         await pg.waitForFunction(() => window.__run.tasks.t[6].state === 'done', null, { timeout: 10000 }); await pg.waitForTimeout(300);

@@ -121,4 +121,4 @@ body.tk #mission, body.tk #pads, body.tk #tb, body.tk #lanes { visibility: hidde
 #task .tk-pad { display: grid; grid-template-columns: repeat(6, minmax(44px, 64px)); gap: 6px; justify-content: center; margin: 0 auto 8px; }
 #task .tk-pad button { min-height: 48px; border-radius: 12px; border: 0; background: #e3d6bd; color: #1f2a44; font: 700 24px Andika, system-ui, sans-serif; cursor: pointer; touch-action: manipulation; }
 body.tk #banner { visibility: hidden; }   /* REV-G-CART-9 SHOULD-1: no "steer" banner over a task he does stopped */
-@media (max-width: 600px), (pointer: coarse) { #task small { display: none; } }   /* REV-G-CART-9 NIT: no keyboard hints on a phone */
+@media (max-width: 600px), (pointer: coarse) { #task .tk-btns button small { display: none; } }   /* REV-G-CART-9 NIT: no keyboard hints on a phone */

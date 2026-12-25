@@ -369,3 +369,22 @@ fixed, right jump lands and counts, next gate opens; 390 touch calm riding past 
 past the landing). Mutations: with the race not waiting, or a long jump counted right, the depth checks fail. `node v2/tests/focus-cart.js`
 7 ok. Test setup in the depth checks moves the craft ahead to just before each task (gates before it marked done); all after is played.
 **Next step (exact):** fresh review REV-G-CART-9 at the exact SHA; then 150% look; then COORD route question (times1-4 lesson files).
+
+## Part 8b: FIX-G-CART-9 (REV-G-CART-9 MUST-1 + SHOULDs), 2026-12-25, same seat, on top of `ab70afbe5`
+- **MUST-1, the ditch gave fact credit for counting clicks:** the counter is gone. At the edge the panel asks "Jump the ditch: 4 × 8 = ?"
+  ("Type the answer. Then tap Jump."); he types (digits / number pad keys, or the on-screen pad: 0-9 and ⌫, 53×48 px at 390) and taps
+  Jump (Enter, J or Space). HIS number sets the jump: 32 lands on the wooden landing, less lands in the ditch, more lands hard past it.
+  Only a typed number is scored; Jump with no number says "Type a number first." and nothing happens. After a miss the card shows
+  the model: "Too far. You jumped 40. Count by 8: 8, 16, 24, 32." The real jump stays (0.9 s flight, landing by his number).
+- SHOULD-1: no stage banner shows over an open task (it was "Steer to the open lane" while he is stopped). SHOULD-3: the teacher's record
+  names the slip (`jump: short`, `jump: too far`, `load: too many rows`, `load: too few rows`; gates now `<kind> gate` instead of
+  `undefined`). NIT: no keyboard hints on the task buttons on a phone. SHOULD-2 (depot asks the missing factor, 24 = ? × 8): kept on
+  purpose, as the related-facts form like the "Which number is missing?" gate; the lessons' product form is the ditch and the gates.
+- Test (`v2/tests/focus-run.js` depth checks): 1366 a robot that holds J 3 s and lets go without a number gets no jump and no answer
+  (shown "?", "Type a number first."), then the typed product lands and counts; 390 touch the on-screen pad typing a × b + b and Jump is a
+  miss past the landing, the fact comes back, the record says `jump: too far` and has no `undefined`. Mutation: with an empty number
+  auto-filled to the answer, the 1366 depth check fails ("holding Jump without a number jumped"). Kit: focus-run 5 ok.
+- Whole races (emulated headless Chromium, software GL; not a person, not a Chromebook): fluent T3 1366 keys 1st, 15/15 first try, 3
+  medals, 3 stars, 113.8 s; struggling T3 390 touch (3 gate misses, a load one row too many then fixed, the ditch typed one group short)
+  2nd, 1 star, 10 right (6 first try), 5 misses, idle 0; record caught {near gate 2, fact gate 1, load: too many rows 1, jump: short 1}.
+**Next step:** a fresh reviewer (REV-G-CART-10) at this exact SHA. Routing (times1-4 lesson files vs half.js) is COORD's.
