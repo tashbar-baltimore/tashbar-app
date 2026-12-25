@@ -75,3 +75,5 @@ REFUSED: D/MOCK-V2.jsonl: no truth file for speaker MOCK-V2
 - **Held-out untouched:** changing only the held-out speaker's truth changes the HEADLINE and nothing else: tau 0.3 and the fit line are byte-identical in both runs.
 - In the end-to-end run, P02-A's made-up tokens happen to contain a sound outside the havara, so the adapter said UNCERTAIN there (no false green in that run); the deterministic case is in the self-test.
 - It does not show how well any engine hears anyone. Nothing acoustic was measured.
+
+**Later, d9488f4c4 (wording only):** a comment in kit.js now says the Hebrew-only filter narrows free text but does not prevent a name (Dot 23:00). No code changed; kit.js sha256 is now `cdf751a88820e2b284b072421c180a929b5bfe9a6c462f281880017d80344ef8`; kit self-test 35 ok.
