@@ -1,0 +1,22 @@
+{
+  "id": "REV-ADV-CANYON-4 (Canyon Wings, fresh review of the reviewer-made fix 535252a5a as on board 180021428)",
+  "reviewer": "independent (built and fixed none of Canyon Wings, did not do rev1-3): session_01AAtYymA1PAu7mozDtKdmwc",
+  "date": "2026-12-25",
+  "kind": "game",
+  "files": ["v2/app/games/canyon/bank.js", "v2/tests/canyon.js"],
+  "how": "Read 535252a5a line by line: deal() keys + and x sums with operands sorted (8 + 9 = 9 + 8), re-deals up to 40 times, adds the key to a used set; 'ten' leaves a - b = 1 to the doubles kind; doubles a = 3..8 in either order; share is spoken 'divided by'. My own script dealt 20,000 flights per mission from the new and the old bank.js. node v2/tests/canyon.js on a fresh build. Then a cold real-time play, my own driver (no C.step, no teleport), the title's own buttons to start: 1366x768 Stunt Master with the real keys (arrows, Space, T, X; 1,425 s wall time under software GL) and 390x844 Cadet with touch-style pointer input on the stick and Gas, taps on Turbo and Stunt (731 s). Two misses on purpose each. Emulated only, no sound heard, no real device.",
+  "results": {
+    "bank_20000_flights_each": "new bank: 0 flights with a repeated sum in Cadet, Ace and Stunt Master; old bank (535252a5a~1): Cadet 19,968 (99.8%), Ace 7,396 (37%), Stunt Master 14,725 (74%). Distinct sums per kind: Cadet ten 16, dbl 6, take 35; Ace next 245, tens 396, fact5 32, near 150; Stunt fact9 18, xten 56, share 49, split 112.",
+    "kit_test": "node v2/tests/canyon.js: 7 ok, 0 fails (bank 21,600 questions, no sum twice a flight).",
+    "cold_1366_stunt_keys": "20 questions, 18 distinct; only the two missed ones came back (9 x 9, 9 x 80); miss line 'That is 2 too many. Do each step again.' with the right answer and 'Not 83.'; How to do it opens 3 true steps; 3 stunts, 3 turbos, payoff and end card reached; 0 page errors, 0 missing files, nothing wider than the screen.",
+    "cold_390_cadet_touch": "20 questions, 18 distinct; only the two missed ones came back (8 + 4, 9 + 3); 3 stunts, 3 turbos, payoff 'You flew the whole canyon! 3 stunts.' and Next; 0 missing files, nothing wider than the screen. The 61 page errors in this run are all setPointerCapture 'No active pointer' from my own synthetic touch events (no real finger), not the game.",
+    "plain_words": "Miss lines, Watch me and Together lines plain; title says 'a roll, a knife edge, a loop' (stunt names, the thing he earns)."
+  },
+  "verdict": "PASS. The fix does what it says: no sum twice in a flight (0 of 60,000 simulated flights; none in either cold play), a missed sum still comes back, doubles in both orders, the How to do it still true for the swapped order (7 + 6: 6 + 6 = 12, 7 is 1 more than 6, 12 + 1 = 13).",
+  "notes_for_owner": [
+    "SHOULD (not from this fix): at 390 the dark 'Together' card sits in the middle of the screen and covers one of the three ring numbers (Cadet leg 2, 9 + 3 retry: the 13 is half hidden). A boy should see all three numbers.",
+    "At 390 the miss bar covers Slow and Gas; harmless while the plane waits for Got it.",
+    "Not checked: what the voice says ('divided by' is in the code; no sound heard), real phone or Chromebook frame rate."
+  ],
+  "rule": "The owner fixes; the reviewer changed nothing."
+}

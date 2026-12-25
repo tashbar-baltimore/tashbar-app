@@ -1,0 +1,28 @@
+{
+  "id": "REV-RIVER-FLAG-1: fresh cold play of the River flagship candidate (G-WATER-9) at exact 671c558f4 (claude/festive-wright-71rmhk-river2): the fork between stages + REV-GORGE-4 fixes",
+  "reviewer": "independent (built, fixed and reviewed none of the River before): session_01T4M7XogVSThs6dthWizYv6, lock claude/claim-rev-river-flag-1",
+  "date": "2026-12-25",
+  "kind": "game",
+  "how": "Built exact 671c558f4. My own driver (not the builder's): held arrow keys at 1366, number pad (4/6, 5 rows) at 1366, held touches left/right of the boat at 390; the right channel/crate from RIVERBANK.judge, planned misses; at the first fork of each run 10 s idle (boat x and fork distance every 0.5 s), then P pause 3 s; on fast water it steers around rocks. 7 whole missions to the end card: W9 1366 keys (twice, one with 6 misses so the stage star is lost), W12 1366 numpad (twice), W16 390 touch (twice), W6 390 touch. Emulated Chromium, software GL: NOT a Chromebook, no sound heard.",
+  "verdict": "NOT PASSED (1 MUST)",
+  "must": [
+    "The current picks the fork for a boy who has not steered. world.js placeFork (line 168) takes his side from the boat's x alone (x < -2.4 or > 2.4 once d < 34), with no check that he is steering, and the current keeps pushing the boat. W12 at 1366, both runs, no key held: x 0.09 -> 2.73 in about 4.5 s, calm water chosen at d = 31 (the boy who earned fast water lost the choice while reading the signs). W6 at 390: stopped at the island (d = 16) the boat still drifts (x 0.94 -> 1.13 in 5 s), so a slow reader is decided for in time. W16 happened to drift the other way. The board says 'the boat ... waits at the island, no clock, until he steers': make that true (no drift while no side is chosen, or a side counts only while he is steering toward it)."
+  ],
+  "evidence": {
+    "missions": "7 of 7 to the end card, 0 page errors (W9 1366 keys 253 s and 312 s; W12 1366 numpad 252 s and 237 s; W16 390 touch 214 s and 220 s; W6 390 touch 192 s)",
+    "fork_open_rule": "open with the stage star (stage 1 at 3 of 4 or 4 of 4), shut without it (W9: 1 of 4): logs over the fast side, hint 'The logs block fast water. Steer right', steering into it does nothing, then calm water",
+    "fork_pause": "P at the fork: distance unchanged over 1.5 s in 4 runs, the Paused box shows; Keep going goes on",
+    "fast_water": "6 fast-water passes by my driver (reading the rock places): 0 bumps; boost banked (cap 3: at the second fork the bank was already 3 in 3 runs, so the fork's boost added nothing)",
+    "miss_lines": "13 read, all true: e.g. 'That is 1 jump. Make 2.', '0.55 is 55/100. 9 ÷ 20 = 0.45.', 'One whole too few. 11/4 makes 2 wholes.'",
+    "end_card": "W9 with 6 misses: 9 of 12 first try, 'Get 10 of 12 right to pass. Ride it again!', stage stars ☆ ⭐ ⭐, men found 4 of 4; passing runs: 3 stars and the next place",
+    "not_checked": "the REV-GORGE-4 phone board edges on W16 were not measured by me (seen whole in my W16 390 rope pictures only); a person; a Chromebook; sound"
+  },
+  "scores": { "feel": 4, "words": 3, "fair": 3, "answers": 5, "never_blocks": 4 },
+  "should": [
+    "390: the orange fork banner is cut at both edges ('n the river! Fast water is open. You got t') at both forks; the Boost button covers the fork hint ('rocks, and a b...').",
+    "Two different things are called 'fast water': the old streak lane ('You found the fast water!', 'That was fast water! Keep going.', end card 'fast water: 7' and '✓ You got through the fast water.') and the new fork's 'Fast water'. At 1366 the two banners overlap at the second fork. Rename one.",
+    "At 390 the stage-1 fork opens with Reb Mendel's leftover line 'Whew! You got through the rapids!' (or 'That was fast water! Keep going.') before any fork or rapids.",
+    "The fork signs are small when the fork is announced (about 60 x 18 px at 1366, smaller at 390); they read well only near the island (d about 16)."
+  ],
+  "still": "after the MUST: a fresh replay of idle at the fork (W12 1366 and W6 390); a person; a real Chromebook."
+}

@@ -12,7 +12,7 @@
     'g4-math/grid5': { game: 'flight', name: 'The Valley Flight', skill: 'MATH.GEO.L05.03', lv: 'G1,G2,G3', does: 'drop crates on points of the farm grid' },
     'g4-math/shp5': { game: 'flight', name: 'The Valley Flight', skill: 'MATH.GEO.L05.02', lv: 'F1,F2,F3', does: 'land on fields by their sides, corners and folds' },
     /* Level 1 Math (seat 2L0) -> The Sky Bridges, chapter 1 (add and take away facts to 20) */
-    'g1-math/add1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.01', lv: 'A6,A5', does: 'add two numbers to 20: fill the ten, then the rest' },   /* MONDAY board 2026-12-22: add1 teaches sums to 20 (fill the first tray); it opened on A1 'Add 0, 1 and 2', a skill it does not teach */
+    'g1-math/add1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.01', lv: 'A5,A6', does: 'add two numbers to 20: fill the ten, then the rest' },   /* MONDAY board 2026-12-22: add1 teaches sums to 20 (fill the first tray); it opened on A1 'Add 0, 1 and 2', a skill it does not teach; FIX-SKY-LEVELS 2026-12-24: A5 'Add 8 and 9' first (one-digit numbers that go past 10, what the lesson's trays teach), A6 'All facts to 20' (6 + 10, 0 + 0) only after he builds A5 */
     'g1-math/addsub': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.02', does: 'take-away facts' },
     'g1-math/dbl': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.04', does: 'doubles' },
     'g1-math/half': { game: 'bakery', name: 'The Bakery', skill: 'MATH.GEO.L02.02', does: 'cut pies in halves and quarters' },
@@ -876,7 +876,10 @@
       var G = GAMES[h.game];
       /* lv (seat 2L): the lesson's own levels ("C1,A2,A4"), when two lessons share a skill code (sky-bridges reads ?lv=) */
       var lv = (o && o.lv) || (m && m.game === h.game && m.lv) || '';
-      return { game: h.game, name: G.name, pic: G.pic, alt: G.alt, skill: skill, lv: lv, does: hit ? hit.does : '', ready: !!hit && G.back !== false };
+      /* page (FIX-PLAY-K1 2026-12-24): a game half outside games/ (the K Numbers and K Shapes pages) keeps its own page; without it url()
+         sent a K boy who passed to /games/k-numbers/index.html, which does not exist (a blank screen). This lesson's own line first, then the level's. */
+      var page = (m && m.game === h.game && m.page) || (hit && hit.page) || '';
+      return { game: h.game, name: G.name, pic: G.pic, alt: G.alt, skill: skill, lv: lv, page: page, does: hit ? hit.does : '', ready: !!hit && G.back !== false };
     },
     url: function (h) { var nm = /[?&]nomoney=1(&|$)/.test(location.search) ? '&nomoney=1' : '';   /* a lesson opened with no money (a 2.0 test boy) opens its game with no money too */
       if (h.page) return h.page + (h.page.indexOf('?') < 0 ? '?' : '&') + 'from=lesson' + nm; return '/games/' + h.game + '/index.html?skill=' + encodeURIComponent(h.skill) + (h.lv ? '&lv=' + encodeURIComponent(h.lv) : '') + '&from=lesson' + nm; },

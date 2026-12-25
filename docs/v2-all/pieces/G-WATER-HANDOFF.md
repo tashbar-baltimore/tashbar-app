@@ -309,3 +309,9 @@ different bottoms, add decimals); fog already covers W11-W16; then Chromebook FP
 is a lit float + a plank board, same as the rope's own).
 
 **Open:** W2 the right place is highest on 57% (pre-existing, under the 60% line); W16 has only 5 spot ropes.
+
+## 2026-12-25 01:50 UTC — G-WATER-9, River flagship candidate (session_01JPKZXDSYPw7HZBdZUg2t7c, lock `claude/claim-g-water-9`)
+- **Done:** `671c558f4` on `claude/festive-wright-71rmhk-river2` (from `fc16892f9`, which stays for REV-GORGE-4): the fork between stages (earned fast water, rocks, boost, race lead; calm water), channel boards kept whole on a phone, gorge boards one even rule (≤7 on a phone, decimal ropes keep decimals). Evidence: MONDAY note DEC25 01:50 UTC.
+- **Next step:** wait for REV-RIVER-FLAG-1 (fresh cold review); meanwhile, if useful, Stage 1 as a cargo run with a dock at each stage end. Fix what the review sends back on the same branch.
+- **Why:** Meir 19:43 ET asked for distinct stages, rewarded route choice and visible progression; the fork is the route choice, earned by skill, never by time.
+- **Checks:** build `V2_OUT=<dir> node v2/build.js`; scratch driver river8.js (`JUMP`, `NP`, `Q`, `MISSRES=all`, `FAR`, `SLOW`, `FORK=calm`, `SHUTTRY`); gorge boards: `window.__river.gm(lv, i)` returns the boards for any rope.
