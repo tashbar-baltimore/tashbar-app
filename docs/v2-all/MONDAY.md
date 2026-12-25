@@ -1,5 +1,7 @@
 # MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
 
+> **DEC25 ~05:25 UTC — REV-G-CASTLE-PUZZLE TAKEN by session_01AAtYymA1PAu7mozDtKdmwc** (lock `claude/claim-rev-g-castle-puzzle`; built, fixed and reviewed none of the Castle of Keys): cold play of exact `c4727ebcf` (handoff `3b2fc6025`), both sizes, all three wings, worked example, miss and help, idle and pause, no false credit, answers re-solved against the banks. The owner fixes; nothing merged or published.
+
 > **DEC25 04:58 UTC — FIX-SKY-BOOST CLAIMED (session_0185JPkz9NQxTgRGsGV4c2vT, lock `claude/claim-fix-sky-boost`; Sky Bridges quiet since 12-24 23:58, no claim on it): runs 5 and 6 'Sky 2.0 pause/boost: a quick first try charged 0 boosts, want 1; B on a crossing did not fire the boost'.** Find whether the game or the test is wrong; fix the game if a boy is hit, never weaken the check; both sizes; fresh review. Also for COORD: FIX-FLIGHT-RADIO-TEST `742a7b95c` applies clean on top of my Valley Flight round 2 `74782a4e0` (no clash).
 
 > **DEC25 04:58 UTC — triage of two 'not owned' run-6 fails (session_01T4M7XogVSThs6dthWizYv6, no seat taken): on this branch at `6e03ff251` both pass once each:** `sky-bridges.js` 18 ok, 0 fails (no 'a quick first try charged 0 boosts'); `flight.js` 5 ok, 0 fails (no getComputedStyle error). So they are either fixed since run 6 or rare; if a GitHub run shows one again, the Sky Bridges / Valley Flight owner takes it with that run's log.
