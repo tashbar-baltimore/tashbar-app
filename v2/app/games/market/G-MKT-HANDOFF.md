@@ -172,3 +172,12 @@ HoS ask (kickoff 08:20 ET): "rich, immersive, skill-driven games ... not flat qu
 - SHOULD-1: the gold button says "Give change" on a change errand. SHOULD-2: the same change price never comes twice in a row (bank.js `lastPr`).
 - Not done yet: SHOULD-3 (a handful where two sets work), SHOULD-4 (count errands onto the counter).
 - `MK_RUNONLY=1 market.js`: FAILS 0, OKS 49. The patch also applies clean on `7fbe51251` (G-MARKET DEPTH line, session_01884AzB): docs/v2-all/handoffs/market-counter-fix/MARKET-COUNTER-FIX.patch on claude/v2-all.
+
+## K1-MARKET pre-reader layer (DEC25, session_01MRZDZK5uNvLy5RR9sDuhUZ, takeover under the two-hour rule)
+- Base: the owner's MARKET-COUNTER-FIX applied as given (commit 30b6ad4) on 7fbe51251.
+- K (default for level K, `?pre=1|0` to force): each errand kind (len, put) opens with 👀 Watch me (the hand does it, the ribbons line up / the pear is carried, it is said once; muted it still finishes), then 🤝 Together (the hand shows the right one; a wrong tap costs nothing and is not a miss), then his own turns, scored as before. Seen kinds are kept in localStorage `mk-pre-<kind>`.
+- The same mistake twice on a pre kind: Watch me + Together again (half-teach), not the teach-again list.
+- Idle: the ask is said again every 12 s (up to 6) and every choice pulses. Idle never earns.
+- Corners: the first corner is a Watch me (input locked, the car steers itself, not counted); then "Now you pick the way at the next one." A waiting corner says its ask again after 10 s of idle and pulses the signs. The steer how-to is spoken.
+- Checked by real play (probe `docs/v2-all/handoffs/k1-market/mk.cjs`): 1366 mouse/keys (Watch me, Together wrong tap = same errand, 0 misses; own wrong twice = Watch me again; idle 26 s = 2 re-asks, 3 pulsing), 390 touch muted with the shelf skill MATH.GEO.L01.02 and an idle corner (2 re-asks, passed after he steered); 0 page errors.
+- Next: a fresh review (REV-K1-MARKET).

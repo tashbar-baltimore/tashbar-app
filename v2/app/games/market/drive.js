@@ -126,7 +126,7 @@
     if (o.ms) { MS = MS.filter(function (x) { return o.ms.indexOf(x.id) >= 0; }); if (!MS.length) MS = [{ id: 'clean', t: 'No bumps on this street' }]; }   /* ADOPTED 19:43: each mission keeps its own kind of street goal */
     if (C && CM === 'corner') MS = [{ id: 'sure', t: 'Pick the right way before the wagon stops' }];
     var mis = o.k >= 1 && !o.short ? MS[(Math.random() * MS.length) | 0] : null, misDone = false, passedHere = 0;
-    var cs = C ? { x: o.cx, shown: false, chose: false, passed: false, wait: false, settle: 0, glow: 0, banner: '', bannerT: 0, lane: -1, ok: null } : null;
+    var cs = C ? { demo: !!(o.pre && o.preDemo), idle: 0, pulse: 0, at: [], x: o.cx, shown: false, chose: false, passed: false, wait: false, settle: 0, glow: 0, banner: '', bannerT: 0, lane: -1, ok: null } : null;
     D.corner = cs ? { mode: CM, kind: C.kind, right: C.right, ask: C.ask, shown: false, waiting: false, passed: false, ok: null } : null;
     var stepT = 0, stepN = 0;
     var sparks = [], words = [], stats = { bumps: 0, apples: 0, near: 0 }, rivalLane = 0, rivalWob = 0, rivalGo = 0, wasAhead = null, finished = false, homeSaid = false, tightSaid = false;
@@ -139,6 +139,7 @@
     if (!line && o.again && C) line = 'Once more: new numbers.';
     if (!line && mis) line = 'Goal: ' + mis.t + '!';
     hint.innerHTML = o.first ? (touch ? '<b>Steer:</b> tap a lane. <b>Hop:</b> Hop. <b>Hold</b> Fast or Slow.' : '<b>Steer:</b> ↑ ↓ <b>Hop:</b> Space. <b>Hold</b> → faster, ← slower. <b>T</b> turbo.') : line ? '<b>' + line + '</b>' : '';
+    if (o.pre && o.first && window.STAGE && STAGE.speak) STAGE.speak(touch ? 'Tap a lane to steer. Hold Fast to go faster.' : 'Press up and down to steer. Hold the right arrow to go faster.');   /* K1-MARKET: the first stretch's how-to is said, not only shown (K1-AUDITION 3a SHOULD-5) */
     hint.classList.toggle('on', !!hint.innerHTML); clearTimeout(hint._t); hint._t = setTimeout(function () { hint.classList.remove('on'); }, o.first ? 5500 / SPEED : (o.mline ? 4200 : 2400) / SPEED);
     var tBtn = ctl.querySelector('.mk-turbo'), bBtn = ctl.querySelector('.mk-bell');
     function tools() { tBtn.querySelector('b').textContent = turbo; tBtn.classList.toggle('ready', turbo > 0); tBtn.classList.toggle('on', tb > 0); tBtn.disabled = turbo <= 0;
@@ -153,6 +154,15 @@
     function hop() { if (S.jump()) { D.stats.hops++; note('hop'); snd('sfx-jump-1', 0.35); } }   /* a hop is not a pick: at a corner only ↑ ↓, → or a tap on a sign picks (REV-G-MARKET-G2 SHOULD 1) */
     /* THE CORNER: any steer, tap or hop after the signs come into view is his own pick; standing at the corner he has a moment to settle */
     function chose() { if (cs && cs.shown && !cs.passed) { cs.chose = true; cs.settle = 0.9; } }
+    /* K1-MARKET: the pre-reader corner. How to pick, said in words; Watch me: the hand on the right sign, then the wagon steers there by itself */
+    function preHow() { return touch ? 'Tap a sign to go that way.' : 'Press up or down to pick a way. Then press the right arrow to go.'; }
+    function preHand(i) { var hd = document.getElementById('mkphand'); cs && (cs.hand = i);
+      if (i < 0 || !cs || !cs.at[i]) { if (hd) hd.remove(); return; }
+      if (!hd) { hd = document.createElement('div'); hd.id = 'mkphand'; hd.className = 'mk-phand tap'; hd.setAttribute('aria-hidden', 'true'); document.body.appendChild(hd); }
+      var r = cv.getBoundingClientRect(), k = r.width / cv.width; hd.style.left = Math.round(r.left + cs.at[i].x * k) + 'px'; hd.style.top = Math.round(r.top + cs.at[i].y * k) + 'px'; }
+    function demoCorner() { var go = function () { if (finished || cs.passed) return; preHand(C.right);
+        setTimeout(function () { if (finished || cs.passed) return; if (S.lane !== C.right) S.to(C.right); cs.chose = true; cs.settle = 0.9; D.stats.preDemo = (D.stats.preDemo || 0) + 1; note('pre-demo'); }, 1500 / SPEED); };
+      if (window.STAGE && STAGE.whenQuiet) STAGE.whenQuiet(go, 400, 9000); else go(); }
     function fire() { if (finished || D.paused || turbo <= 0) return; turbo--; tb = Math.min(5, tb + 2.6); D.stats.turbos++; note('turbo');
       snd('sfx-whoosh', 0.55); say(tb > 3 ? 'Double turbo!' : 'Turbo!', g0().px + g0().ppm * 2, g0().h * 0.5, true); spark(g0().px, laneY(g0(), S.x) - g0().hS * 0.4, 16, '120,200,255'); tools(); }
     function bell() { if (finished || D.paused || !bellOk || bellUsed) return; bellUsed = true; D.stats.bells++; note('bell'); snd('sfx-bell-1', 0.6);
@@ -160,7 +170,7 @@
         if (dx > 0 && dx < 14 && Math.abs(l - S.x) < 0.8 && (!best || dx < best.x - me)) best = th; });
       var g = g0(); if (best) { best.off = 0.01; best.shoo = true; note('shoo-' + best.kind); say(best.kind === 'goat' ? 'Ding ding! The goat steps aside!' : best.kind === 'ducks' ? 'Ding ding! The ducks waddle away!' : 'Ding ding! The pumpkin rolls aside!', g.px + g.ppm * 3, g.h * 0.5); }
       else say('Ding ding!', g.px + g.ppm, g.h * 0.55); tools(); }
-    function key(e) { if (finished || e.ctrlKey || e.metaKey || e.altKey || D.paused) return; var k = e.key;
+    function key(e) { if (finished || e.ctrlKey || e.metaKey || e.altKey || D.paused) return; var k = e.key; if (cs && cs.demo && cs.shown && !cs.passed && /^Arrow|^[wsadWSAD ]$|Enter/.test(k)) { e.preventDefault(); return; }   /* K1-MARKET: Watch me is shown, not played */
       if (k === 'ArrowUp' || k === 'w' || k === 'W') { up(); chose(); e.preventDefault(); }
       else if (k === 'ArrowDown' || k === 's' || k === 'S') { down(); chose(); e.preventDefault(); }
       else if (k === 'ArrowRight' || k === 'd' || k === 'D') { held.fast = 1; held.slow = 0; if (cs && cs.shown && !cs.passed && !e.repeat) { chose(); if (cs.wait) cs.settle = 0; } e.preventDefault(); }   /* once the signs show, a fresh press of Go takes the way he is in (G-MARKET-5: before, only after the wagon stopped, so a boy already in the right way could not go on without stopping) */
@@ -171,13 +181,13 @@
     function keyUp(e) { var k = e.key; if (k === 'ArrowRight' || k === 'd' || k === 'D') held.fast = 0; if (k === 'ArrowLeft' || k === 'a' || k === 'A') held.slow = 0; }
     function blur() { held.fast = 0; held.slow = 0; }
     var pFast = ctl.querySelector('.mk-fast'), pSlow = ctl.querySelector('.mk-slow');
-    function pedal(b, on) { return function (e) { if (D.paused) return; if (e && e.preventDefault) e.preventDefault(); if (on) { held[b] = 1; held[b === 'fast' ? 'slow' : 'fast'] = 0; if (b === 'fast' && cs && cs.shown && !cs.passed) { chose(); if (cs.wait) cs.settle = 0; } } else held[b] = 0; }; }
+    function pedal(b, on) { return function (e) { if (D.paused || (on && cs && cs.demo && cs.shown && !cs.passed)) return; if (e && e.preventDefault) e.preventDefault(); if (on) { held[b] = 1; held[b === 'fast' ? 'slow' : 'fast'] = 0; if (b === 'fast' && cs && cs.shown && !cs.passed) { chose(); if (cs.wait) cs.settle = 0; } } else held[b] = 0; }; }
     pFast.onpointerdown = pedal('fast', 1); pFast.onpointerup = pFast.onpointerleave = pFast.onpointercancel = pedal('fast', 0);
     pSlow.onpointerdown = pedal('slow', 1); pSlow.onpointerup = pSlow.onpointerleave = pSlow.onpointercancel = pedal('slow', 0);
     tBtn.onclick = function () { fire(); }; bBtn.onclick = function () { bell(); };
     var px0 = 0, py0 = 0, pt0 = 0;
     function pdown(e) { if (D.paused) return; px0 = e.clientX; py0 = e.clientY; pt0 = performance.now(); }
-    function pup(e) { if (D.paused) return; var dy = e.clientY - py0, dx = e.clientX - px0;
+    function pup(e) { if (D.paused || (cs && cs.demo && cs.shown && !cs.passed)) return; var dy = e.clientY - py0, dx = e.clientX - px0;
       if (dy < -40 && Math.abs(dy) > Math.abs(dx)) return hop();   /* a swipe up hops */
       if (Math.abs(dy) > 40) return dy > 0 ? down() : up();
       var r = cv.getBoundingClientRect(), fy = (e.clientY - r.top) / r.height, best = 0, bd = 9;   /* a tap on a lane goes to that lane */
@@ -240,7 +250,7 @@
       /* THE CORNER: the signs come into view, Zeidy's list says which way; the wagon slows, and stops at the corner until HE picks a way */
       var cEase = 1, cDist = cs ? cs.x - me : 99, STOP = 3.4;   /* he stops a few steps before the signs, so he sees all three clear of the wagon */
       if (cs && !cs.shown && cDist < (g.w - g.px) / g.ppm - 1.5) { cs.shown = true; if (CM === 'corner') D.stats.corners++; else D.stats.picks = (D.stats.picks || 0) + 1; note(CM); cs.banner = C.ask; cs.bannerT = 99; D.corner.shown = true; clearTimeout(hint._t); hint.classList.remove('on');   /* the ask banner and the steer hint never sit on top of each other */
-        if (window.STAGE && STAGE.speak) STAGE.speak(C.ask); snd('sfx-bell-1', 0.3); }
+        if (window.STAGE && STAGE.speak) STAGE.speak(cs.demo ? 'Watch me. ' + C.ask : o.pre ? C.ask + ' ' + preHow() : C.ask); snd('sfx-bell-1', 0.3); }
       if (cs && cs.shown && !cs.passed) {
         if (!bBtn.hidden) tools();
         if (cs.chose && cs.settle > 0) cs.settle = Math.max(0, cs.settle - dt);
@@ -250,6 +260,11 @@
         else if (cs.wait && !waitHere) { cs.wait = false; D.corner.waiting = false; }
         else if (cs.wait && cs.chose && cDist <= STOP + 0.1) { me = Math.min(me, cs.x - STOP); spd = 0; cEase = 0; }
       }
+      if (o.pre && cs && cs.shown && !cs.passed) {   /* K1-MARKET (K1-AUDITION 3a SHOULD-1, -2) */
+        if (cs.demo && cs.wait && !cs.demoGo) { cs.demoGo = 1; demoCorner(); }
+        if (!cs.demo && cs.wait && !cs.chose) { cs.idle += dt; if (cs.idle > 10 && !(window.speechSynthesis && speechSynthesis.speaking)) { cs.idle = 0; cs.pulse = 2.4; D.stats.preAsks = (D.stats.preAsks || 0) + 1; note('pre-ask'); if (window.STAGE && STAGE.speak) STAGE.speak(C.ask + ' ' + preHow()); } }
+        else cs.idle = 0; }
+      if (cs && cs.pulse > 0) cs.pulse = Math.max(0, cs.pulse - dt);
       if (cs && cs.look > 0) { cs.look = Math.max(0, cs.look - dt); cEase = 0; spd = 0; D.corner.still = cs.look > 0; }   /* after a wrong way the wagon stands still a moment, so the glowing sign stays in view while the banner says why */
       var target = v0 * boost * pedalK * (tb > 0 ? 1.6 : 1) * (slow > 0 ? 0.45 : 1) * (burst > 0 ? 1.15 : 1) * cEase, endEase = me > L - 6 ? Math.max(0.35, (L - me) / 6) : 1;
       spd += (target * endEase - spd) * (1 - Math.exp(-4 * dt)); if (cEase === 0) spd = 0; me += spd * dt;
@@ -265,6 +280,7 @@
         else if (cs.ok) { D.stats.cornerRight++; note('corner-right'); L = Math.max(me + 9, L - 12); cs.banner = C.yes; cs.bannerT = 2.2; say('Shortcut!', bx + g.ppm * 3, g.h * 0.5, true); spark(bx, by - g.hS * 0.5, 22); snd('sfx-bell-1', 0.5); snd('sfx-whoosh', 0.4); }
         else if (CM === 'corner') { D.stats.cornerWrong++; note('corner-wrong'); L += 8; cs.banner = C.why(ln); cs.bannerT = 3.6; cs.glow = 3.6; cs.look = 2.8; say('The long way round!', bx + g.ppm * 3, g.h * 0.5); snd('sfx-boing-1', 0.3);
           if (window.STAGE && STAGE.speak) STAGE.speak(C.why(ln)); } }
+      if (cs && cs.passed && cs.demo && !cs.nowYou) { cs.nowYou = 1; preHand(-1); if (window.STAGE && STAGE.speak) setTimeout(function () { if (!finished) STAGE.speak('Now you pick the way at the next one.'); }, 1200); }
       if (cs && cs.passed && bellOk && bBtn.hidden && cs.bannerT < 0.5) tools();
       if (cs && cs.passed) { cs.bannerT = Math.max(0, cs.bannerT - dt); cs.glow = Math.max(0, cs.glow - dt); }
       S.tick(dt);
@@ -324,7 +340,9 @@
         if (bx2 > -bw && bx2 < g.w + bw) { cs.boards = [0, 1, 2].map(function (i) { return laneY(g, i) - bh * 0.62; });
           [0, 1, 2].forEach(function (i) { signs.push({ l: i, f: function () { var y = cs.boards[i], st = { mine: !cs.passed && Math.round(S.x) === i, glow: cs.glow > 0 && i === C.right, dim: cs.passed && i !== C.right && cs.ok };
             cx.save(); cx.fillStyle = '#5a3a14'; cx.fillRect(bx2 - 3 * g.k, y, 6 * g.k, laneY(g, i) - y); cx.restore();   /* the post */
-            MKCORNER.draw(cx, C, i, bx2 + bw * 0.55, y, bw, bh, st); } }); }); } }
+            MKCORNER.draw(cx, C, i, bx2 + bw * 0.55, y, bw, bh, st); cs.at[i] = { x: bx2 + bw * 0.55, y: y };
+            if (cs.pulse > 0 && !cs.passed) { cx.save(); cx.globalAlpha = 0.5 + 0.5 * Math.abs(Math.sin(cs.pulse * 5)); cx.lineWidth = 6; cx.strokeStyle = '#ffd65a'; cx.strokeRect(bx2 + bw * 0.55 - bw / 2 - 7, y - bh / 2 - 7, bw + 14, bh + 14); cx.restore(); }   /* K1-MARKET: every sign pulses on the re-ask */
+          } }); }); if (cs.hand >= 0) preHand(cs.hand); } }
       /* Shmuli and the wagon */
       draw.push({ l: S.x + 0.01, f: function () { shadow(g.px, myY, myH * (S.air ? 0.6 : 0.9));
         pic(IMG.me, g.px, myY - hop + (S.air ? 0 : Math.abs(Math.sin(t * 11)) * -3), myH, { rot: S.lean * 0.08 + (slow > 0.5 && !calm ? Math.sin(t * 40) * 0.05 : 0) }); } });
@@ -364,10 +382,10 @@
       raf = requestAnimationFrame(frame);
     }
     function missionDone(g) { misDone = true; D.stats.missions++; note('mission-' + mis.id); snd('game-sfx-crystal', 0.5); say('Goal done!', g.px + g.ppm * 3, g.h * 0.45, true); spark(g.px, laneY(g, S.x) - g.hS * 0.5, 18, '120,255,150'); }
-    function stop(gone) { if (finished) return; if (mis && mis.id === 'clean' && !misDone && !stats.bumps && !gone && gLast) missionDone(gLast); finished = true; cancelAnimationFrame(raf); D.running = false;
+    function stop(gone) { if (finished) return; var hd0 = document.getElementById('mkphand'); if (hd0) hd0.remove(); if (mis && mis.id === 'clean' && !misDone && !stats.bumps && !gone && gLast) missionDone(gLast); finished = true; cancelAnimationFrame(raf); D.running = false;
       removeEventListener('keydown', key); removeEventListener('keyup', keyUp); removeEventListener('blur', blur); held.fast = held.slow = 0; ctl.hidden = true; cv.removeEventListener('pointerdown', pdown); cv.removeEventListener('pointerup', pup); hopBtn.onclick = null; hopBtn.hidden = true;
       var rep = M.report(); D.fps.push(rep); note('arrive');
-      var res = { rival: rival, secs: t, bumps: stats.bumps, apples: stats.apples, near: stats.near, lane: S.lane, fps: rep, turbo: turbo, corner: cs ? { ok: cs.ok, lane: cs.lane, mode: CM } : null, mission: mis ? { id: mis.id, done: misDone } : null };
+      var res = { rival: rival, secs: t, bumps: stats.bumps, apples: stats.apples, near: stats.near, lane: S.lane, fps: rep, turbo: turbo, corner: cs ? { ok: cs.ok, lane: cs.lane, mode: CM, demo: !!cs.demo } : null, mission: mis ? { id: mis.id, done: misDone } : null };
       D.legs.push({ boost: o.boost || 0, turbo: D.stats.turbos, corner: cs ? cs.ok : null, short: !!o.short, secs: +t.toFixed(2), bumps: stats.bumps, apples: stats.apples, calm: calm });
       if (gone) return;
       cv.classList.add('out'); hint.classList.remove('on');
