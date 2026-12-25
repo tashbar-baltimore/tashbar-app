@@ -211,11 +211,11 @@
   "REV-ADV-PARKOUR": "DONE by session_01MRZDZKboirjkST1PMyDqfu (fresh): Skyline Parkour 1863ceb PASSED, 0 MUST, 4 SHOULD (parkour.js 13 ok; 264,000-job fuzz clean; played at 1366, 911x512, 390)",
   "ADV-HEIST": "session_01T5wrckFSCrPUyjnVgCnvHP (claimed 2026-12-24 06:15 UTC; The Great Heist Mystery, adventure #9; v2/app/games/heist/ only)",
   "K1-NUMBER-OVERHAUL": "session_016N866reQwYaBYvAnTjJq5X (claimed 2026-12-25 ~21:30 UTC; G-KNUM owner session_01GJ5WbBWitmPm2K6rTxPzoe quiet since 12-24 05:55, two-hour rule; lock claude/claim-k1-number-overhaul, work branch claude/loving-fermat-s5fl8q): K1-GAME-OVERHAUL.md lane 3, private pre-reader proof for the K Numbers games (13 K pages): spoken asks, muted demo, guided then unaided, direct counting; launch candidate untouched; fresh review after",
-  "FIX-K-GAME-PAY-2": "session_01T5wrco47A5hZZ6LhGnpp1T (claimed 2026-12-25 21:25 UTC; REV-FIX-K-GAME-PAY MUST-1 unfixed, author on reviews): K Numbers/K Shapes game clock starts when the round opens + the real time rule in the server-pay stand-in; patch on the candidate for COORD; lock claude/claim-fix-k-game-pay-2"
+  "FIX-K-GAME-PAY-2": "session_01T5wrco47A5hZZ6LhGnpp1T (claimed 2026-12-25 21:25 UTC; REV-FIX-K-GAME-PAY MUST-1 unfixed, author on reviews): K Numbers/K Shapes game clock starts when the round opens + the real time rule in the server-pay stand-in; patch on the candidate for COORD; lock claude/claim-fix-k-game-pay-2",
+  "FIX-G3-67-SETB": "session_01T4M7XnZTz6DF62uWZKaGGp (claimed 2026-12-25 21:35 UTC; lock claude/claim-fix-g3-67-setb): run 12/13 shard fail g2-math-pv.js grammar/g3-67 \"a failed check (4 of 6) should give set B\"; replay at 1366 and 390 with two real misses, fix lesson or test driver (not a pass of a bad flow); work branch claude/confident-cray-hcs8o2"
  },
  "owner": {
   "Math": {
-   "K": "L-K1",
    "1": "L-K1",
    "2": "L-23",
    "3": "L-23",
@@ -223,10 +223,10 @@
    "5": "L-45",
    "6": "L-68",
    "7": "L-68",
-   "8": "L-68"
+   "8": "L-68",
+   "K": "L-K1"
   },
   "Word Study and Spelling": {
-   "K": "WS1",
    "1": "WS1",
    "2": "WS2",
    "3": "WS3",
@@ -234,7 +234,8 @@
    "5": "WS5",
    "6": "WS6",
    "7": "WS6",
-   "8": "WS6"
+   "8": "WS6",
+   "K": "WS1"
   },
   "Grammar, capitals and punctuation": {
    "5": "GR-BUILD",

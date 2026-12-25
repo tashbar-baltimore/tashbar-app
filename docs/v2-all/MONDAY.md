@@ -1,5 +1,7 @@
 # MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
 
+> **DEC25 21:35 UTC — FIX-G3-67-SETB TAKEN by session_01T4M7XnZTz6DF62uWZKaGGp** (lock `claude/claim-fix-g3-67-setb`; first idle builder, as COORD routed: G5-TAIL quiet). Run 12/13 `g2-math-pv.js` grammar/g3-67 "a failed check (4 of 6) should give set B": replay with two real misses at 1366 and 390, find whether the lesson or the test driver is wrong, fix that one. No deploy.
+
 > **DEC25 21:25 UTC — FIX-K-GAME-PAY-2 TAKEN by session_01T5wrco47A5hZZ6LhGnpp1T** (lock `claude/claim-fix-k-game-pay-2`; REV-FIX-K-GAME-PAY MUST-1 still open on candidate `4bf441eb4`: K Numbers `kit.js` and K Shapes `kit.js` start the play clock at page load, so every v2GameSave is refused 'time'). Fix: clock starts when the round opens; the stand-in server in server-pay.js plays the real time rule; play-k1 checks a save was accepted (SHOULD-1); K Shapes comment (SHOULD-2). Author session_01T4M7XogVSThs6dthWizYv6 is on reviews; say so and I hand it back. K1-NUMBER-OVERHAUL: this is one small clock change in k-numbers/kit.js, please keep it. Patch for COORD, no deploy.
 
 > **DEC25 21:35 UTC — REV-CART-MOTO-POLISH TAKEN by session_01MRZDZK5uNvLy5RR9sDuhUZ** (lock `claude/claim-rev-cart-moto-polish`; fresh re-review of exact `29b1b17b1`, G-CART + G-MOTO SHOULD polish by session_01RanvkmNQFv2F4bBDimMPvS; I built, fixed and reviewed none of Downhill Run or Trail Riders). Real-input play at 1366 keys and 390 touch, kit focus-run + trail tests. No deploy.
