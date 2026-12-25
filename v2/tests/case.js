@@ -247,6 +247,14 @@ module.exports = async function (browser) {
     await pg.route('**/*', r => { const u = new URL(r.request().url()); const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (u.host === 'v2.test' && f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.abort(); });
     const S = () => pg.evaluate(() => { const s = window.__case.state(); return { armed: s.armed, cur: s.cur, c: s.chase, right: s.R ? s.R.right : -1, key: s.cur ? window.__case.B.judge(s.cur.lv, s.cur.i, '__').right : null }; });
     try { await pg.goto('http://v2.test/games/case/index.html?lv=M1'); await pg.waitForFunction(() => window.__case && window.__case.state().chase && window.__case.state().chase.obs.length, null, { timeout: 90000 });
+      /* G-CASE-5 (Meir DEC24 22:16 ET "kids appear to walk backwards"): sample who faces where all through the run */
+      await pg.evaluate(() => { const o = window.__orient = { n: 0, frontRun: 0, frames0: -1, frames1: 0, tzIn: 0, tzWrongWay: 0, tzBack: 0, d0: -1, d1: 999, leap: 0 };
+        setInterval(() => { const c = window.__case.state().chase; if (!c || !c.boys) return; o.n++;
+          if (c.v > 3 && !c.air && c.catching < 0 && c.boys.pose === 'front') o.frontRun++;
+          if (c.boys.pose === 'leap') o.leap++;
+          if (o.frames0 < 0) o.frames0 = c.boys.frames; o.frames1 = c.boys.frames;
+          if (c.tzvi.mode === 'in') { o.tzIn++; if (c.tzvi.vx < 0) o.tzWrongWay++; } o.tzBack = c.tzvi.backwards;
+          if (o.d0 < 0) o.d0 = c.place.d; o.d1 = Math.min(o.d1, c.place.d); }, 100); });
       { const a = await S(); got.obstacles = a.c.obs.map(o => o.kind).join(',');
         await pg.keyboard.press('ArrowLeft'); await pg.waitForTimeout(150); const b = await S(); await pg.keyboard.press('ArrowRight'); await pg.keyboard.press('ArrowRight'); await pg.waitForTimeout(150); const c = await S();
         got.keys = b.c.lane === a.c.lane - 1 && c.c.lane === b.c.lane + 2; await pg.keyboard.press('Space'); await pg.waitForTimeout(120); got.jump = (await S()).c.air;
@@ -274,6 +282,10 @@ module.exports = async function (browser) {
           got.card = j.jog && b.right === a.right + 1 && b.c.v > v0 + 1 ? 'jog then dash' : 'bad jog ' + j.jog + ' v ' + v0 + '->' + b.c.v; }
         else await pg.evaluate(() => { const c = window.__case.state().cur; window.__case.send(window.__case.B.judge(c.lv, c.i, '__').right, document.body); });
         await pg.waitForTimeout(200); }
+      { const o = await pg.evaluate(() => window.__orient), ran = o.frames1 - o.frames0;
+        if (o.n > 50 && !o.frontRun && ran >= 8 && o.leap > 0 && o.tzIn > 0 && !o.tzWrongWay && !o.tzBack && o.d1 < o.d0 - 5)
+          out.oks.push('Case 1366 facing: in ' + o.n + ' samples the boys run from behind every time they run (' + ran + ' stride frames, by distance; the leap from behind in the air), Reb Tzvi never moves along the street facing us and runs in from the side facing his way (' + o.tzIn + ' samples), the place came ' + Math.round(o.d0 - o.d1) + ' m nearer');
+        else out.fails.push('Case facing: ' + JSON.stringify(Object.assign({ ran }, o))); }
       const ok = got.obstacles && got.keys && got.jump && got.swipe && got.gateRight === 'judged right' && got.gateWrong === 'judged wrong, right gate lit' && got.card === 'jog then dash' && got.label >= 54 && !errs.length;
       if (ok) out.oks.push('Case chase: things in the street (' + got.obstacles + '), arrows steer, Space jumps, a swipe steers; a gate run through is judged right, a wrong gate wrong with the right one lit; a find-the-word note jogs, then dashes; gate labels ' + got.label + 'px; no page errors');
       else out.fails.push('Case chase: ' + JSON.stringify(got) + (errs.length ? ' errors: ' + errs.slice(0, 2).join(' | ') : ''));

@@ -603,6 +603,7 @@ function chaseEvent(k, x) {
   if (k === 'jump') SND.play('sfx-whoosh-2', 0.18, 1.5);
   else if (k === 'hit') SND.play('sfx-thunk', 0.45, 0.8);
   else if (k === 'over') SND.play('game-sfx-sparkle', 0.14, 1.6);
+  else if (k === 'evidence') { SND.play('game-sfx-page', 0.5, 1.2); SND.play('game-sfx-sparkle', 0.22, 1.1); }   /* G-CASE-5: the boys snatch the case note up off the street */
   else if (k === 'near' && Math.random() < 0.5) SND.play('game-sfx-wind', 0.14, 1.6);
   else if (k === 'gust') SND.play('game-sfx-wind', 0.35);
   else if (k === 'bonk') SND.play('sfx-thunk', 0.6, 0.65);

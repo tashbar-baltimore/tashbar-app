@@ -16,7 +16,10 @@
    /pics/kabc-pic-cat.webp /pics/game-harbour-gull-up.webp /pics/game-harbour-gull-down.webp /pics/game-e4-boys.webp /pics/game-e4-reb-tzvi.webp
    /pics/game-e4-note.webp /pics/game-e5-crate-front.webp /pics/game-sky-dusk-1.webp /pics/game-tex-cobble.webp /pics/game-tex-granite.webp
    /pics/game-tex-meadow.webp /pics/game-e4-housefront-1.webp /pics/game-e4-housefront-2.webp /pics/game-e4-housefront-3.webp
-   /models/game-gate-2.glb /models/game-house-2.glb /models/game-lantern-2.glb */
+   /pics/game-e4-boys-run.webp /pics/game-e4-boys-leap.webp /pics/game-e4-boys-bump.webp /pics/game-e4-tzvi-run.webp /pics/game-e4-stall.webp
+   /pics/game-e4-bridge.webp /pics/game-e4-front-post.webp /pics/game-e4-front-herald.webp /pics/game-e4-front-townhall.webp
+   /pics/game-e4-front-print.webp /pics/game-e4-baker.webp /pics/game-e4-reb-ephraim.webp
+   /models/game-gate-2.glb /models/game-house-2.glb /models/game-lantern-2.glb /models/game-shul-2.glb */
 import * as THREE from '../../lib/three.module.min.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
 import GFX from '../../stage/gfx-kit.js';
@@ -41,7 +44,7 @@ export async function createChase(renderer, opts = {}) {
   const TL = new THREE.TextureLoader(), maxA = renderer.capabilities.getMaxAnisotropy();
   const tex = (p, rx, ry) => { const t = TL.load('/pics/' + p + '.webp'); t.colorSpace = THREE.SRGBColorSpace; if (rx) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry || rx); } t.anisotropy = Math.min(8, maxA); return t; };
   const gl = new GLTFLoader(), load = u => new Promise(res => gl.load(u, g => res(g.scene), undefined, () => res(null)));
-  const [gateS, houseS, lanS] = await Promise.all(['/models/game-gate-2.glb', '/models/game-house-2.glb', '/models/game-lantern-2.glb'].map(load));
+  const [gateS, houseS, lanS, shulS] = await Promise.all(['/models/game-gate-2.glb', '/models/game-house-2.glb', '/models/game-lantern-2.glb', '/models/game-shul-2.glb'].map(load));
 
   /* ---------- dusk sky and light (no shadow map: blob shadows only, for the weakest Chromebook) ---------- */
   const sky = new THREE.Mesh(new THREE.SphereGeometry(700, 24, 12), new THREE.MeshBasicMaterial({ map: tex('game-sky-dusk-1'), side: THREE.BackSide, fog: false, depthWrite: false }));
@@ -87,6 +90,64 @@ export async function createChase(renderer, opts = {}) {
   function cut(pic, h, a) { const g = new THREE.Group(), w = h * a, m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), cutM(pic)); m.geometry.translate(0, h / 2, 0); g.add(m);
     const sh = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.9, Math.max(0.5, w * 0.4)), shadowM); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.03; g.add(sh); g.userData = { fig: m, sh, w, h }; scene.add(g); return g; }
   const boys = cut('game-e4-boys', 1.75, 1), tzvi = cut('game-e4-reb-tzvi', 2.1, 733 / 1100);
+  /* G-CASE-5 (Meir DEC24 22:16 ET: "kids appear to walk backwards"): every person faces the way he goes.
+     Avi and Dov, running away from us, are Dot's back-view run strip (4 cells); its frame steps with the distance they cover, so the
+     stride matches the cobbles under them (standing still holds one frame). In the air: the leap from behind. A bump: the laughing
+     bounce-back. Only when they stop with the caught note do they turn round to us (a quick turn, never a slide). */
+  const sheet = (p, n) => { const t = tex(p); t.repeat.set(1 / n, 1); return new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.08, color: 0xf2e8da, side: THREE.DoubleSide }); };
+  const POSE = { run: sheet('game-e4-boys-run', 4), leap: cutM('game-e4-boys-leap'), bump: cutM('game-e4-boys-bump'), front: cutM('game-e4-boys') };
+  const STRIDE = 0.8;   /* metres a frame: 4 frames = one full stride (about 3.2 m at a run) */
+  const boy$ = { pose: 'run', frame: 0, dist: 0, turn: 0, front: false, frames: 0 };
+  boys.userData.fig.material = POSE.run;
+  function boysPose(dt) { const f = boys.userData.fig;
+    const want = boy$.front ? 'front' : run.stumble > 0 ? 'bump' : ST.air && ST.y > 0.3 ? 'leap' : 'run';
+    if (want !== boy$.pose) { const turning = (want === 'front') !== (boy$.pose === 'front');
+      if (turning && !calm()) { boy$.turn = Math.min(1, boy$.turn + dt * 7); f.scale.x = Math.max(0.05, 1 - boy$.turn); if (boy$.turn < 1) return; }
+      boy$.pose = want; boy$.turn = 0; f.material = POSE[want]; }
+    if (f.scale.x < 1) f.scale.x = Math.min(1, f.scale.x + dt * 7);
+    if (want === 'run') { boy$.dist += run.v * dt; const fr = run.v > 0.3 ? Math.floor(boy$.dist / STRIDE) % 4 : boy$.frame;
+      if (fr !== boy$.frame) { boy$.frame = fr; boy$.frames++; } POSE.run.map.offset.x = boy$.frame / 4; } }
+  /* Reb Tzvi has no back-view painting yet (art order CASE-RUN-2), so he never runs down the street with them (he would run backwards).
+     He waits ahead by a lantern, facing the boys as they run up to him, and once they pass he cuts through an alley and runs in from
+     the side ahead of them: Dot's side-view run strip, facing the way he runs. */
+  const tzSide = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 2.3), sheet('game-e4-tzvi-run', 2)); tzSide.geometry.translate(0, 1.15, 0); tzSide.visible = false; tzvi.add(tzSide);
+  const tz$ = { mode: 'wait', x: -4.3, z: -18, t: 0, vz: 0, vx: 0, dist: 0, gone: 0, backwards: 0 };
+  function tzviTick(dt) { const px = tz$.x, pz = tz$.z;
+    if (tz$.mode === 'wait' && tz$.z > run.z + 4) { tz$.mode = 'gone'; tz$.gone = 0; }   /* the boys passed him: he is behind the camera */
+    if (tz$.mode === 'gone') { tz$.gone += dt; if (tz$.gone > 1.2 && run.catching < 0) { tz$.mode = 'in'; tz$.z = run.z - 24 - Math.random() * 6; tz$.x = -9.2; tz$.dist = 0; } }
+    if (tz$.mode === 'in') { tz$.x = Math.min(-4.3, tz$.x + dt * 5.5); tz$.dist += dt * 5.5; if (tz$.x >= -4.3) { tz$.mode = 'wait'; tz$.t = 0; } }
+    if (tz$.mode === 'wait') tz$.t += dt;
+    tz$.vx = (tz$.x - px) / Math.max(dt, 1e-4); tz$.vz = tz$.mode === 'gone' ? 0 : (tz$.z - pz) / Math.max(dt, 1e-4);
+    const side = tz$.mode === 'in', fig = tzvi.userData.fig; tzSide.visible = side; fig.visible = !side; tzvi.visible = tz$.mode !== 'gone';
+    if (side) { tzSide.material.map.offset.x = (Math.floor(tz$.dist / 0.7) % 2) / 2; tzSide.scale.x = tz$.vx >= 0 ? 1 : -1; }   /* the painting runs to the right */
+    else fig.rotation.z = tz$.mode === 'wait' ? Math.sin(tz$.t * 5) * 0.04 * (calm() ? 0 : 1) : 0;   /* a small wave as they come */
+    tzvi.position.set(tz$.x, side ? Math.abs(Math.sin(tz$.dist * 4.5)) * 0.08 : 0, tz$.z);
+    if (!side && tz$.mode === 'wait' && Math.abs(tz$.vz) > 0.01) tz$.backwards++; }   /* the check: a front-facing Reb Tzvi never moves along the street */
+  /* the place at the end of the street (G-CASE-5, catalog 027 moving landmarks + 002 world-linked progress): the chapter's place stands
+     where the street ends, far off in the dusk; every right note brings it nearer, and the catch is made at its door. */
+  const placeG = new THREE.Group(); scene.add(placeG); const pl$ = { d: 95, td: 95, ch: '' };
+  const darkM = new THREE.MeshStandardMaterial({ color: 0x5b4a3c, roughness: 0.9 });
+  function front(pic, w, z) { const h = w / 1.5, t = tex(pic), g = new THREE.Group();
+    const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 5), darkM); b.position.set(0, h / 2, z - 2.6); g.add(b);
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: 0xffffff, emissiveIntensity: 0.32, roughness: 0.9 })); f.position.set(0, h / 2, z); g.add(f); placeG.add(g); }
+  function prop(pic, h, a, x, z) { const g = new THREE.Group(), m = new THREE.Mesh(new THREE.PlaneGeometry(h * a, h), cutM(pic)); m.geometry.translate(0, h / 2, 0); g.add(m); g.position.set(x, 0, z); placeG.add(g); }
+  const PLACE = {
+    c1: () => { [[-2.6, 0], [2.6, 0], [0, -3]].forEach(s => prop('game-e4-stall', 2.6, 1100 / 733, s[0], s[1])); prop('game-e4-baker', 2.0, 733 / 1100, -4.6, 0.4); front('game-e4-housefront-3', 9, -8); },
+    c2: () => front('game-e4-front-post', 10.5, 0), c3: () => front('game-e4-front-herald', 10.5, 0), c4: () => front('game-e4-front-townhall', 11, 0), c5: () => front('game-e4-front-print', 10.5, 0),
+    c6: () => { if (shulS) { const o = shulS.clone(true); o.scale.setScalar(2.2); o.position.z = -6; placeG.add(o); } else front('game-e4-housefront-1', 9, 0); prop('game-e4-reb-ephraim', 2.05, 733 / 1100, 2.6, 1); },
+    c7: () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(26, 17), new THREE.MeshBasicMaterial({ map: tex('game-e4-bridge'), transparent: true, alphaTest: 0.02 })); m.position.set(0, 6.5, -6); placeG.add(m); }
+  };
+  function setPlace(ch) { if (pl$.ch === ch) return; pl$.ch = ch; while (placeG.children.length) placeG.remove(placeG.children[0]); (PLACE[ch] || PLACE.c1)(); }
+  /* the case-note scrap (G-CASE-5, catalog 051 skill-earned visible progress): every case note he earns lands in the street ahead and
+     the boys snatch it up as they run over it; only a right answer drops one (W.note), never a dodge or a gate he did not choose */
+  const scraps = []; let picked = 0;
+  function dropScrap() { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.9), noteM); m.position.set(ST.x, 0.6, run.z - 14); m.renderOrder = 3; scene.add(m);
+    const h = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.9 })); h.scale.set(2.4, 2.4, 1); m.add(h);
+    scraps.push({ m, t: 0, got: -1 }); }
+  function scrapTick(dt) { for (let i = scraps.length - 1; i >= 0; i--) { const s = scraps[i]; s.t += dt;
+      if (s.got < 0) { s.m.position.x += (ST.x - s.m.position.x) * Math.min(1, dt * 2); s.m.position.y = 0.6 + Math.sin(s.t * 3) * 0.15; s.m.rotation.set(0, s.t * 2.5, Math.sin(s.t * 4) * 0.3);
+        if (s.m.position.z > run.z - 0.6) { s.got = 0; picked++; FX.sparks(v3.set(ST.x, 1.6, run.z), calm() ? 8 : 22, 0xffe08a); on('evidence', picked); } }
+      else { s.got += dt; const k = Math.min(1, s.got / 0.6); s.m.position.set(ST.x + k * -1.2, 1.4 + k * 2.4, run.z - 1.5); s.m.scale.setScalar(1 - k * 0.8); if (k >= 1) { scene.remove(s.m); scraps.splice(i, 1); } } } }
   const noteM = new THREE.MeshStandardMaterial({ map: tex('game-e4-note'), emissive: 0xffffff, emissiveIntensity: 0.4, transparent: true, alphaTest: 0.05 }); noteM.emissiveMap = noteM.map;
   const note = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5), noteM); note.renderOrder = 3; scene.add(note);
   const gullUp = cutM('game-harbour-gull-up'), gullDn = cutM('game-harbour-gull-down'), gull = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5), gullUp); gull.visible = false; scene.add(gull);
@@ -161,7 +222,7 @@ export async function createChase(renderer, opts = {}) {
   function lightNext() { const ahead = lamps.filter(L => L.g.position.z < run.z - 2 && L.want === 0).sort((a, b) => b.g.position.z - a.g.position.z)[0]; lit++;
     if (ahead) { ahead.want = 1; FX.sparks(new THREE.Vector3(ahead.g.position.x, 3.2, ahead.g.position.z), 16); } }
   /* the runaway note: total notes left decide how far ahead it flutters; a gust lifts it further */
-  function closeIn(left, total) { if (run.catching >= 0) return; run.tgap = Math.max(2.5, 2.5 + 13 * Math.max(0, left) / Math.max(1, total)); }
+  function closeIn(left, total) { if (run.catching >= 0) return; run.tgap = Math.max(2.5, 2.5 + 13 * Math.max(0, left) / Math.max(1, total)); pl$.td = 55 + 40 * Math.max(0, left) / Math.max(1, total); }
   function gust() { if (run.catching >= 0) return; run.tgap = Math.min(18, run.tgap + 3); run.gust = 1.6; if (!calm() && Math.random() < 0.6) gullBy(); on('gust'); }
   function gullBy() { gull.visible = true; gull.userData.t = 0; }
   function catchNote(done) { run.catching = 0; run.done = done; on('catch'); }
@@ -193,7 +254,9 @@ export async function createChase(renderer, opts = {}) {
     const stride = run.v > 0.5 ? Math.abs(Math.sin(run.t * (6 + run.v * 0.55))) : 0;
     boys.position.set(ST.x, ST.y + stride * 0.12, run.z); boys.userData.fig.rotation.z = -ST.lean * 0.18 + (run.stumble > 0 ? Math.sin(run.t * 30) * 0.12 : 0);
     boys.userData.sh.scale.setScalar(1 - Math.min(0.6, ST.y * 0.3));
-    tzvi.position.set(-4.3, Math.abs(Math.sin(run.t * 7 + 1)) * (run.v > 0.5 ? 0.1 : 0), run.z - 1.2 + Math.sin(run.t * 0.7) * 0.4);
+    boysPose(dt); tzviTick(dt); scrapTick(dt);
+    /* the place: nearer with every right note; at the catch they run up to its door */
+    if (run.catching >= 0) pl$.td = 12; pl$.d += (pl$.td - pl$.d) * Math.min(1, dt * (run.catching >= 0 ? 1.4 : 0.6)); placeG.position.z = run.z - pl$.d;
     /* the treadmill: the road, the walks and the field follow him; houses and lanterns are moved ahead as he passes them */
     const base = Math.round(run.z / TILE) * TILE; road.position.z = base - SPAN / 2 + 14; walks.forEach(w => w.position.z = Math.round(run.z / 2.6) * 2.6 - SPAN / 2 + 14);
     field.position.z = run.z - SPAN / 2 + 10; field.material.map.offset.y = -run.z / (SPAN + 40) * 30 % 1;
@@ -240,6 +303,8 @@ export async function createChase(renderer, opts = {}) {
     scene.fog.near = 30 - 16 * run.dark; scene.fog.far = 120 - 60 * run.dark;
     /* faces turn to the camera; the camera chases */
     [boys, tzvi].concat(obs.map(o => o.g)).forEach(g => { g.userData.fig.rotation.y = Math.atan2(camera.position.x - g.position.x, camera.position.z - g.position.z); });
+    tzSide.rotation.y = tzvi.userData.fig.rotation.y;
+    if (run.catching > 0.7) boy$.front = true;   /* note in hand: they stop and turn round to us */
     cam.update(dt, { x: ST.x * 0.55, y: ST.y, ground: 0, z: run.z, lean: ST.lean, speed: Math.min(1, run.v / 14), streak: Math.min(1, run.streak / 10), air: ST.air });
     /* a tall phone: the kit widens the view to keep both side lanes in; here the lanes are close, so a narrower view keeps the boys big */
     if (camera.aspect < 0.9) { const f = 64 + (0.9 - camera.aspect) * 20; if (Math.abs(camera.fov - f) > 0.01) { camera.fov = f; camera.updateProjectionMatrix(); } }
@@ -253,7 +318,9 @@ export async function createChase(renderer, opts = {}) {
     get on() { return run.on; },
     /* begin a run at a place: they start running; the first stretch teaches the moves */
     begin(ch) { run.ch = ch || 'c1'; run.on = true; run.z = 0; run.v = 0; run.streak = 0; run.tgap = run.gap = 15; run.catching = -1; run.darkT = 0; run.dark = 0; lit = 0; run.hits = run.jumps = run.near = run.dodges = run.gates = run.shortcuts = 0;
-      obs.forEach(o => scene.remove(o.g)); obs = []; clearGates(); if (shortcut) { scene.remove(shortcut.g); shortcut = null; } lamps.forEach(L => { L.want = 0; L.on = 0; }); ST.to(1); ST.x = 0; cam.snap(); box.hidden = false; resize(); },
+      obs.forEach(o => scene.remove(o.g)); obs = []; clearGates(); if (shortcut) { scene.remove(shortcut.g); shortcut = null; } lamps.forEach(L => { L.want = 0; L.on = 0; }); ST.to(1); ST.x = 0; cam.snap(); box.hidden = false; resize();
+      boy$.front = false; boy$.pose = 'run'; boy$.turn = 0; boys.userData.fig.material = POSE.run; boys.userData.fig.scale.x = 1; boy$.frames = 0; boy$.dist = 0;
+      tz$.mode = 'wait'; tz$.x = -4.3; tz$.z = -16; tz$.backwards = 0; scraps.forEach(x => scene.remove(x.m)); scraps.length = 0; picked = 0; setPlace(run.ch); pl$.d = pl$.td = 95; },
     end() { run.on = false; run.cardKeys = false; clearGates(); obs.forEach(o => scene.remove(o.g)); obs = []; section = null; box.hidden = true; },
     section(done, d) { startSection(done, { d }); },
     calmStretch(done) { startSection(done, { none: true }); },
@@ -264,7 +331,7 @@ export async function createChase(renderer, opts = {}) {
     light(n) { if (n > lit) lightNext(); }, lit() { return lit; },
     pace(streak) { run.streak = streak || 0; }, zoom(f) { if (f) dash(0.8); }, zooming() { return false; },
     trick() { const n = ['Leap!', 'Hop!', 'Up and over!', 'Whee!'][Math.floor(Math.random() * 4)]; if (!ST.air) ST.jump(7); return n; },
-    note() { FX.sparks(v3.set(ST.x, 2.2, run.z - 2), 18, 0xffe08a); }, visit() {}, cheer() { if (!ST.air) ST.jump(6); }, talk() {}, flicker() {},
+    note() { FX.sparks(v3.set(ST.x, 2.2, run.z - 2), 18, 0xffe08a); dropScrap(); }, visit() {}, cheer() { if (!ST.air) ST.jump(6); }, talk() {}, flicker() {},
     miss() { run.stumble = Math.max(run.stumble, 0.6); cam.shake(0.3); gust(); },
     fireworks(n) { FX.fireworks(v3.set(0, 4, run.z - 18), calm() ? 1 : (n || 2)); }, fxLive() { return FX.live; },
     chase(v) { if (v) { gust(); run.tgap = Math.min(18, run.tgap + 2); } }, chaseTo(left, total) { closeIn(left, total); }, gust, chasing() { return run.catching >= 0 ? 'catch' : +run.tgap.toFixed(2); }, catchNote,
@@ -272,7 +339,8 @@ export async function createChase(renderer, opts = {}) {
     fps() { return MET.fps; }, meter() { return Object.assign(MET.report(), { q: Q.q }); },
     state() { return { z: +run.z.toFixed(2), v: +run.v.toFixed(2), lane: ST.lane, x: +ST.x.toFixed(2), y: +ST.y.toFixed(2), air: ST.air, jog: run.jog, wait: run.wait, gap: +run.gap.toFixed(2), tgap: +run.tgap.toFixed(2),
       gates: gates ? { z: gates.z, armed: gates.armed, passed: gates.passed, labels: gates.list.map(x => x.lab.el.textContent) } : null, section: !!section, obs: obs.filter(o => !o.done).map(o => ({ kind: o.kind, lane: o.lane, z: +o.g.position.z.toFixed(1), x: +o.g.position.x.toFixed(2) })),
-      hits: run.hits, jumps: run.jumps, near: run.near, dodges: run.dodges, gatesRun: run.gates, shortcuts: run.shortcuts, shortcut: shortcut ? { lane: shortcut.l, z: shortcut.z } : null, lit, dark: +run.dark.toFixed(2), catching: run.catching, q: Q.q, fps: MET.fps }; }
+      hits: run.hits, jumps: run.jumps, near: run.near, dodges: run.dodges, gatesRun: run.gates, shortcuts: run.shortcuts, shortcut: shortcut ? { lane: shortcut.l, z: shortcut.z } : null, lit, dark: +run.dark.toFixed(2), catching: run.catching, q: Q.q, fps: MET.fps,
+      boys: { pose: boy$.pose, frame: boy$.frame, frames: boy$.frames, dist: +boy$.dist.toFixed(1), scaleX: +boys.userData.fig.scale.x.toFixed(2) }, tzvi: { mode: tz$.mode, vz: +tz$.vz.toFixed(2), vx: +tz$.vx.toFixed(2), backwards: tz$.backwards }, place: { ch: pl$.ch, d: +pl$.d.toFixed(1) }, scraps: scraps.length, picked }; }
   };
   return api;
 }
