@@ -545,7 +545,8 @@ function lockItem(it) { if (lockFits(it)) return it;
   if (!ok.length) return null; const t = B.item(it.lv, ok[Math.floor(Math.random() * ok.length)]); t.review = it.review; return t; }
 let lockDec = false;   /* a decimal rope: the lock speaks in decimals (0.1, 1.2), never 12/10 */
 function stepWord(tk) { if (lockDec) return fmtN(tk); const d = Math.round(1 / tk); return d > 1 && Math.abs(d * tk - 1) < 1e-9 ? '1/' + d : fmtN(tk); }
-function levelText(n, tk) { if (lockDec) return fmtN(Math.round(n * tk * 1000) / 1000); const d = Math.round(1 / tk); return d > 1 && Math.abs(d * tk - 1) < 1e-9 ? n + '/' + d : fmtN(Math.round(n * tk * 1000) / 1000); }
+function levelText(n, tk) { if (lockDec) return fmtN(Math.round(n * tk * 1000) / 1000); const d = Math.round(1 / tk); return d > 1 && Math.abs(d * tk - 1) < 1e-9 ? fracText(n, d) : fmtN(Math.round(n * tk * 1000) / 1000); }
+function fracText(n, d) { if (n % d === 0) return String(n / d); return n > d ? Math.floor(n / d) + ' ' + (n % d) + '/' + d : n + '/' + d; }   /* 7/4 is said and shown as 1 3/4, as the bank writes it */
 function lockTurn(it) { const run = R, L = it.line, tk = L.tick, need = Math.round(rightV(it.lv, it.i) / tk);
   lockDec = /\./.test(B.judge(it.lv, it.i, '').right);
   const first = !P.lockT; it.lock = true; if (first) { it.lockTog = true; it.helped = true; S.paid = true; }   /* the first lock ever: Together (the steps on the card; it does not count) */
@@ -721,7 +722,7 @@ function hbNext(say) { const h = R && R.hb; if (!h) return; const cr = h.pl.crat
 function hbStep(dk) { const h = R && R.hb; if (!h || h.busy || W.isPaused()) return; W.hbMove(dk); K.sound('sfx-tick', 0.25); }
 function hbGo() { const h = R && R.hb; if (!h || h.busy || W.isPaused()) return; const st = W.hbState(); if (!st || !st.hook) return; h.busy = true;
   const cr = h.pl.crates[h.i], at = st.k, ok = at === cr.k, i = W.hbDrop(), L = h.pl.L, run = h.run;
-  const dec = /\./.test(cr.label), spot = at === 0 ? '0' : at % L === 0 ? String(at / L) : dec ? fmtN(Math.round(at / L * 1000) / 1000) : at + '/' + L, unit = dec ? fmtN(Math.round(1000 / L) / 1000) : '1/' + L;
+  const dec = /\./.test(cr.label), spot = at === 0 ? '0' : at % L === 0 ? String(at / L) : dec ? fmtN(Math.round(at / L * 1000) / 1000) : fracText(at, L), unit = dec ? fmtN(Math.round(1000 / L) / 1000) : '1/' + L;
   if (ok) { h.first++; P.hb = P.hb || { runs: 0, best: 0 }; P.hb.wall = (P.hb.wall || 0) + 1; save(); K.sound('game-sfx-sparkle', 0.5); S.banner('<b>Right!</b> ' + HP.nums(cr.label) + ' goes there.', true); h.say = 'Right! ' + cr.label + ' goes there.'; }
   else { h.missed = true; K.sound(SOUND.miss, 0.35); S.banner('<b>Not there.</b> That spot is ' + HP.nums(spot) + '.', true); h.say = 'Not there. That spot is ' + spot + '. Each mark is ' + unit + '. ' + cr.label + ' is ' + cr.k + ' marks.';
     setTimeout(() => { if (R !== run) return; W.hbFix(i, cr.k); }, 900); }
