@@ -93,3 +93,9 @@ body.dr-off #pads, body.dr-off #tb, body.dr-off #mission { display: none; }
 .ftag{position:absolute;left:0;top:0;background:rgba(31,42,68,.88);color:#fff;font:800 15px/1 system-ui,sans-serif;padding:4px 9px;border-radius:10px;white-space:nowrap}
 .ftag.champ{background:#e0a400;color:#2b1d00}
 .fpop{position:absolute;left:0;top:0;font:900 34px/1 system-ui,sans-serif;color:#ffe27a;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+
+/* part 6: the three stages on the start card and the three medals at the end */
+.dr-stages { text-align: left; margin: 6px auto 8px; max-width: 420px; font-size: 19px; } .dr-stages li { margin: 3px 0; }
+.dr-medals { display: flex; flex-direction: column; gap: 4px; margin: 6px auto; max-width: 440px; }
+.dr-medals span { border-radius: 10px; padding: 3px 10px; background: #eef0f5; color: #5a6275; font-size: 17px; } .dr-medals span.on { background: #fff4c7; color: #6b4b00; font-weight: 700; }
+@media (max-width: 600px) { .dr-stages { font-size: 16px; } .dr-medals span { font-size: 15px; } }
