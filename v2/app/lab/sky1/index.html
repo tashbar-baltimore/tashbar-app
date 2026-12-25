@@ -281,7 +281,8 @@ const audio = (() => { let ac = null, master = null; const buf = {}, L = {}; let
   const loop = (k, g0) => { if (!buf[k] || L[k]) return; const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = buf[k]; src.loop = true; g.gain.value = g0; src.connect(g).connect(master); src.start(); L[k] = { src, g }; };
   const A = { stats: { plays: 0 }, start() { if (ac) return; try { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = vol; master.connect(ac.destination);
       Promise.all(Object.keys(FILES).map(ld)).then(() => { loop('wind', 0); loop('motor', 0); loop('music', 0); }); } catch (e) {} },
-    play(k, g = 1, r = 1) { if (!ac || !buf[k] || vol === 0) return; const now = performance.now(); if (last[k] && now - last[k] < 120) return; last[k] = now; const src = ac.createBufferSource(), gn = ac.createGain();
+    log: [], running: () => !!ac,
+    play(k, g = 1, r = 1) { A.log.push({ t: +(performance.now() / 1000).toFixed(2), e: k }); if (A.log.length > 400) A.log.shift(); if (!ac || !buf[k] || vol === 0) return; const now = performance.now(); if (last[k] && now - last[k] < 120) return; last[k] = now; const src = ac.createBufferSource(), gn = ac.createGain();
       src.buffer = buf[k]; src.playbackRate.value = r; gn.gain.value = g * (talking() ? 0.4 : 1); src.connect(gn).connect(master); src.start(); A.stats.plays++; },
     tick(v, hold, still) { if (!ac || !L.wind) return; const q = still ? 0 : talking() ? 0.35 : 1, sp = Math.min(1.6, v / 24);
       L.wind.src.playbackRate.value = 0.55 + sp * 0.6; L.wind.g.gain.value = (0.04 + sp * 0.16) * q; L.motor.src.playbackRate.value = 0.5 + sp * 0.45; L.motor.g.gain.value = (0.05 + sp * 0.07) * q * (hold ? 0.5 : 1);
@@ -289,7 +290,7 @@ const audio = (() => { let ac = null, master = null; const buf = {}, L = {}; let
     pause(on) { if (ac) { if (on) ac.suspend(); else ac.resume(); } }, setVol(x) { vol = x; localStorage.setItem('sky-vol', x); if (master) master.gain.value = x; }, vol: () => vol };
   return A; })();
 const talking = () => { try { return speechSynthesis.speaking; } catch (e) { return false; } };
-const snd = (k, g, r) => audio.play(k, g, r); addEventListener('pointerdown', () => audio.start(), true); addEventListener('keydown', () => audio.start(), true);
+const snd = (k, g, r) => audio.play(k, g, r); window.__aud = audio;   /* proof 11: every sound the race asks for is logged with its time */ addEventListener('pointerdown', () => audio.start(), true); addEventListener('keydown', () => audio.start(), true);
 $('vol').onclick = () => { const v = audio.vol(), n = v > 0.5 ? 0.35 : v > 0 ? 0 : 0.8; audio.setVol(n); $('vol').textContent = n > 0.5 ? '🔊' : n > 0 ? '🔉' : '🔇'; };
 const VOICE = Qs.get('voice') !== '0'; const say = (t) => { if (VOICE && S && S.speak) try { S.speak(t); } catch (e) {} };
 

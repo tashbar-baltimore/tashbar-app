@@ -87,13 +87,14 @@
 <div id="banner"><b></b><span></span></div><div id="toast"></div>
 <div id="start" class="ov" style="display:flex"><div><h2 id="stT">Island Relief</h2><p id="stL"></p><p>The boats and villages need food. Each crate is a times fact. Find the boat or village with its answer, fly over it, and drop. Then land on the home runway for more.</p><p id="stP"></p>
   <button class="st-go" type="button" id="stGo">Start</button><p><small id="stK"></small></p><p><a class="st-go plain" id="toRace" href="./">The race</a> <a class="st-go plain" id="toValley" href="valley.html">Valley Post</a></p></div></div>
-<div id="paused" class="ov"><div><h2>Paused</h2><p>Nothing moves until you go on.</p><button class="st-go" type="button" id="goon">Go on</button><p><button class="st-go plain" type="button" id="slowMode">Slow flying: off</button></p></div></div>
+<div id="paused" class="ov"><div><h2>Paused</h2><p>Nothing moves until you go on.</p><button class="st-go" type="button" id="goon">Go on</button><p><button class="st-go plain" type="button" id="slowMode">Slow flying: off</button></p><p><button class="st-go plain" type="button" id="sndB">Sound: on</button></p></div></div>
 <div id="end" class="ov"><div><h2 id="endT"></h2><p id="endS"></p><p id="endX"></p><button class="st-go" type="button" id="again">Fly again</button> <a class="st-go plain" href="./">The race</a></div></div>
 <script src="../../stage/stage.js"></script><script src="../../stage/game-kit.js"></script><script src="../../stage/focus.js"></script><script src="../../games/sky-bridges/bank.js"></script><script src="../../games/focus-cart/bank.js"></script>
 <script type="module">
 import GFX from '../../stage/gfx-kit.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
 import { PLANE_FILE, mountPlane } from './plane-model.js';
+import { skyAudio } from './sky-audio.js';
 const THREE = GFX.THREE, { clamp, lerp, ease } = GFX;
 const Qs = new URLSearchParams(location.search), B = window.CARTBANK, $ = (id) => document.getElementById(id), rnd = Math.random;
 const touch = matchMedia('(hover: none) and (pointer: coarse)').matches || Qs.get('touch') === '1'; if (touch) document.body.classList.add('touch');
@@ -218,7 +219,9 @@ const ASK = () => ['Find a boat or village with an answer.', 'Fly over it and dr
 
 /* ---------- sounds: library recordings only ---------- */
 const SND = { right: '/sounds/sfx-right-5.mp3', miss: '/sounds/game-sfx-soft-miss.mp3', horn: '/sounds/game-sfx-horn.mp3', water: '/sounds/game-sfx-water.mp3', land: '/sounds/sfx-land.mp3', boost: '/sounds/sfx-launch.mp3', win: '/sounds/game-jingle-summit.mp3', load: '/sounds/game-sfx-sparkle.mp3' };
-const snd = (k, g = 0.8) => { if (Qs.get('voice') === '0' && Qs.get('snd') === '0') return; try { const a = new Audio(SND[k]); a.volume = g; a.play().catch(() => {}); } catch (e) {} };
+/* sound (proof 11): one engine for the flight games (sky-audio.js); each call names what happened, the file picks the library recordings */
+const AUD = skyAudio({ ...SND, motor: '/sounds/sfx-launch.mp3', air: '/sounds/game-sfx-wind.mp3', music: '/sounds/game-music-play.mp3', boost: '/sounds/sfx-launch.mp3', whoosh: '/sounds/sfx-whoosh-2.mp3', sparkle: '/sounds/game-sfx-sparkle.mp3', land: '/sounds/sfx-land.mp3', wind: '/sounds/game-sfx-wind.mp3', thunder: '/sounds/sfx-thunder-1.mp3', water: '/sounds/game-sfx-water.mp3', horn: '/sounds/game-sfx-horn.mp3', kit: '/sounds/game-jingle-chapter.mp3', load: '/sounds/game-sfx-sparkle.mp3' }, { off: Qs.get('snd') === '0' });
+const EVN = { up: 'takeoff', land: 'touchdown', wind: 'approach', water: 'splash', boost: 'turbo' }, snd = (k) => AUD.event(EVN[k] || k, { gt: +P.t.toFixed(2) }); window.__aud = AUD;
 
 /* ---------- crates in the air ---------- */
 const CR = [];   /* { m, x, y, z, vy, tgt, c } */
@@ -231,7 +234,7 @@ function drop(how) {
   const T = near.t; T.done = 2;   /* taken: no second crate on it while this one falls */
   /* which crate? the one whose answer this boat needs; if none, the crate this look-alike was made for */
   let ci = HOLD.findIndex((c) => B.judge(LV.id, c.fi, T.v).ok); const ok = ci >= 0; if (!ok) { ci = HOLD.findIndex((c) => c.fi === T.fi); if (ci < 0) ci = 0; }
-  const c = HOLD[ci]; let m = null; if (M.crate) { m = M.crate.clone(); const k = 3 / Math.max(...size(M.crate).toArray()); m.scale.setScalar(k); scene.add(m); }
+  const c = HOLD[ci]; snd('drop'); let m = null; if (M.crate) { m = M.crate.clone(); const k = 3 / Math.max(...size(M.crate).toArray()); m.scale.setScalar(k); scene.add(m); }
   CR.push({ m, x: P.x, y: P.y - 1, z: P.z, vy: -2, T, c, ok, how, t: 0 });
   if (ok) HOLD.splice(ci, 1); drawHold();
   judge(c, T, ok, how); }
@@ -306,8 +309,9 @@ const hold = (id, k) => { const b = $(id); b.addEventListener('pointerdown', (e)
 hold('leftB', 'Left'); hold('rightB', 'Right'); hold('fastB', 'Fast'); hold('slowB', 'Slow');
 $('dropB').addEventListener('pointerdown', (e) => { e.preventDefault(); drop('tap'); }); $('boostB').addEventListener('pointerdown', (e) => { e.preventDefault(); boost(); });
 function boost() { if (P.boosts < 1 || P.surge > 0.2 || P.land || !started || paused) return; P.boosts--; P.surge = 2.5; snd('boost', 0.6); hudN(); }
-function pause(on) { if (!started || P.done) return; paused = on; $('paused').style.display = on ? 'flex' : 'none'; }
+function pause(on) { if (!started || P.done) return; paused = on; $('paused').style.display = on ? 'flex' : 'none'; AUD.pause(on); }
 $('pause').onclick = () => pause(true); $('goon').onclick = () => pause(false);
+{ const sb = $('sndB'), lab = () => { sb.textContent = 'Sound: ' + (AUD.muted() ? 'off' : 'on'); }; lab(); sb.onclick = () => { AUD.mute(!AUD.muted()); lab(); }; }
 $('slowMode').onclick = () => { P.slow = !P.slow; $('slowMode').textContent = 'Slow flying: ' + (P.slow ? 'on' : 'off'); };
 const go = () => { if (started) return; $('start').style.display = 'none'; started = true; last = performance.now(); canvas.focus(); window.__started = performance.now(); banner('Island Relief', 'Find the boat or village with the answer. Fly over it. Drop.'); load3(); setCard(...ASK()); };
 $('stGo').onclick = go; $('again').onclick = () => { const u = new URL(location.href); u.searchParams.delete('level'); location.href = u.href; };
@@ -319,9 +323,12 @@ const hudN = () => { $('hudN').textContent = 'Fed ' + delivered + ' of ' + TOTAL
 
 /* ---------- the world moves ---------- */
 let last = performance.now(); const meter = GFX.meter(); const tmp = new THREE.Vector3(), camPos = new THREE.Vector3(), camLook = new THREE.Vector3(); let camInit = false;
+const DRING = new THREE.Mesh(new THREE.RingGeometry(0.88, 1, 56).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6, depthWrite: false, side: THREE.DoubleSide })); DRING.renderOrder = 3; DRING.visible = false; scene.add(DRING);
+const ENG = { thr: 0 };
 function frame(now) {
   requestAnimationFrame(frame); const dt = clamp((now - last) / 1000, 0, 0.05); last = Math.max(last, now); meter.tick(now);
   if (started && !paused && !P.done) step(dt);
+  AUD.engine({ v: P.v, vmax: VMAX(), thr: ENG.thr, surge: P.surge ? clamp(P.surge / 2.5, 0, 1) : 0, ground: !!P.land && P.land.ph !== 'glide', still: !started || paused || P.done });
   render(dt);
 }
 function step(dt) {
@@ -333,7 +340,7 @@ function step(dt) {
   /* steering by hand toward a house or boat right beside him: he slows down like the autopilot does, so his turn is tight enough to reach it (at full speed the turn is wider than the drop ring and he would circle it for ever) */
   if (s && !P.goal && HOLD.length) for (const T of TG) { if (T.done === 1) continue; const dx = T.x - P.x, dz = T.z - P.z, gd = Math.hypot(dx, dz); let b = Math.atan2(dx, -dz) - P.h; while (b > Math.PI) b -= 2 * Math.PI; while (b < -Math.PI) b += 2 * Math.PI; if (gd < 40 && Math.abs(b) > 0.45 && Math.sign(b) === Math.sign(s)) { P.near = true; break; } }
   const out = Math.hypot(P.x - HOME.x, P.z - HOME.z) > 380; if (out && !s) { const want = Math.atan2(HOME.x - P.x, -(HOME.z - P.z)); let d = want - P.h; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; s = clamp(d * 2, -1, 1); if (!P.outSaid) { P.outSaid = 1; toast('Turn back to the islands.'); } } if (!out) P.outSaid = 0;
-  const thr = (keys.KeyW || keys.ArrowUp || keys.Numpad8 || keys.Fast ? 1 : 0) - (keys.KeyS || keys.ArrowDown || keys.Numpad2 || keys.Slow ? 1 : 0);
+  const thr = (keys.KeyW || keys.ArrowUp || keys.Numpad8 || keys.Fast ? 1 : 0) - (keys.KeyS || keys.ArrowDown || keys.Numpad2 || keys.Slow ? 1 : 0); ENG.thr = thr;
   P.steer = lerp(P.steer, s, ease(6, dt)); P.h += P.steer * (P.slow ? 1.4 : 1.9) * dt;
   P.surge = Math.max(0, P.surge - dt); if (thr < 0 && apNow) P.flaps = true; if (thr > 0 || !apNow || HOLD.length) P.flaps = false;   /* on the way in to land: once he slows down he stays slow until he lands, presses Faster or flies off (on a phone one finger can steer and still land slowly) */ const want = thr > 0 ? VMAX() : thr < 0 || P.near || P.flaps ? VMIN() : CRUISE(); P.v = lerp(P.v, want + (P.surge > 0 ? 18 : 0), ease(thr ? 1.6 : 0.9, dt));
   const f = fwd(P.h); P.x += f.x * P.v * dt; P.z += f.z * P.v * dt; const apr = !HOLD.length ? approachRW() : null, wy = apr && Math.abs(apr.b) < 30 ? RW.h + 4 + Math.max(0, -apr.a - 20) * 0.1 : 10 + Math.sin(P.t * 0.7) * 0.4; P.y = lerp(P.y, Math.min(10.4, wy), ease(2, dt));   /* coming in to the runway: down onto the glide path */ P.bank = lerp(P.bank, P.steer * 0.6, ease(4, dt));
@@ -359,7 +366,7 @@ let apNow = null;
 function landCheck() {
   apNow = !HOLD.length && delivered < TOTAL ? approachRW() : null; const ap = apNow; if (!ap) return;
   const lined = Math.abs(ap.b) < LANE && ap.dh < ALIGN, slowOk = P.v <= LANDV() && P.surge <= 0;
-  if (lined && slowOk && ap.a < -36) { P.land = { e: ap.e, ph: 'glide', y0: P.y, a0: ap.a, t: 0 }; P.goal = null; snd('land', 0.6); setCard('Landing…', 'Down to the runway.'); return; }
+  if (lined && slowOk && ap.a < -36) { P.land = { e: ap.e, ph: 'glide', y0: P.y, a0: ap.a, t: 0 }; P.goal = null; snd('wind', 0.6); setCard('Landing…', 'Down to the runway.'); return; }
   if (P.goal && P.goal.home && P.goal.leg !== 2) { if (ap.a > -70) { setCard('Flying round to line up.', 'Then slow down to land.'); cardUntil = P.t + 2; } return; }   /* the autopilot is still flying round */
   if (ap.a > -70) { if (!lined) toast('Line up with the runway.'); else if (!slowOk) toast('Too fast to land. Slow down.'); }
   if (ap.a > -36 && (!lined || !slowOk)) { setCard('Come round and try again.', 'Line up with the runway. Slow down.'); cardUntil = P.t + 3; } }
@@ -378,7 +385,7 @@ function landStep(dt) {   /* glide down the line, touch just past the runway's n
     const k = clamp((a - L.a0) / (-15 - L.a0), 0, 1); P.y = lerp(L.y0, gy, k * k * (3 - 2 * k)); P.pitch = lerp(P.pitch, -0.08, ease(3, dt)); P.bank = lerp(P.bank, 0, ease(4, dt)); P.steer = 0;
     if (a >= -15) { L.ph = 'roll'; P.y = gy; snd('land', 0.8); } }
   else if (L.ph === 'roll') { P.v = Math.max(0, P.v - 9 * dt); a += P.v * dt; b = lerp(b, 0, ease(3, dt)); P.h = hd; P.y = gy; P.pitch = lerp(P.pitch, 0, ease(4, dt)); if (P.v < 0.6) { L.ph = 'stop'; L.t = 0; load3(); setCard(...ASK()); snd('load', 0.7); if (!NET.open) banner(CAP + ' new crates', 'Find the boats and villages with the answers.'); } }
-  else if (L.ph === 'stop') { P.v = 0; if (L.t > 1.2 && NET.ph == null && !L.netAsked) { L.netAsked = 1; armNet(); } if (L.t > 1.3 && !NET.open) { L.ph = 'go'; L.t = 0; snd('boost', 0.5); } }
+  else if (L.ph === 'stop') { P.v = 0; if (L.t > 1.2 && NET.ph == null && !L.netAsked) { L.netAsked = 1; armNet(); } if (L.t > 1.3 && !NET.open) { L.ph = 'go'; L.t = 0; snd('up', 0.5); } }
   else if (L.ph === 'go') { P.v = Math.min(CRUISE(), P.v + 14 * dt); a += P.v * dt; b = lerp(b, 0, ease(3, dt)); P.h = hd; const lift = clamp((P.v - CRUISE() * 0.5) / (CRUISE() * 0.3), 0, 1); P.y = Math.max(P.y + lift * 6 * dt, gy); P.pitch = lerp(P.pitch, lift * 0.14, ease(3, dt));
     if (P.y > gy + 6) { P.land = null; P.pitch = 0; if (started && HOLD.length) setCard(...ASK()); } }
   P.x = RW.cx + ux * a - uz * b; P.z = RW.cz + uz * a + ux * b; }
@@ -389,6 +396,7 @@ function render(dt) {
   const want = tmp.set(P.x, P.y, P.z).addScaledVector(f, -back).add(new THREE.Vector3(0, up, 0)); want.x += Math.cos(P.h) * P.steer * 2.5; want.z += Math.sin(P.h) * P.steer * 2.5;
   if (!camInit) { camPos.copy(want); camInit = true; } camPos.lerp(want, ease(3, dt)); camera.position.copy(camPos);
   camLook.set(P.x, P.y + (ph ? 1 : 2), P.z).addScaledVector(f, ph ? 18 : 26); camera.lookAt(camLook); camera.rotateZ(-P.bank * 0.15);
+  { const fv = (port() ? 72 : 58) + clamp((P.v - CRUISE()) / 14, -0.6, 1) * 5 + ((P.surge || 0) > 0 ? 8 : 0) - (P.land ? 3 : 0); if (Math.abs(camera.fov - fv) > 0.05) { camera.fov = lerp(camera.fov, fv, ease(2.5, dt)); camera.updateProjectionMatrix(); } }   /* proof 11: the view widens with speed and turbo, closes in to land */
   if (Qs.get('cam') === 'side') { const sd = +Qs.get('camd') || 11; camera.position.set(P.x + Math.cos(P.h) * sd - Math.sin(P.h) * 3, P.y + 2.2, P.z + Math.sin(P.h) * sd + Math.cos(P.h) * 3); camera.lookAt(P.x, P.y + 0.3, P.z); }   /* test only: a close look at the plane from its side */
   sky.position.x = camera.position.x; sky.position.z = camera.position.z;
   renderer.render(scene, camera);
@@ -414,6 +422,12 @@ function labelsDraw() {
     const d = Math.hypot(T.x - P.x, T.z - P.z); if (!T.done && d < (T.kind === 'village' ? R + 6 : R) && d < ad) { ad = d; aimT = T; } T.el.classList.toggle('goal', P.goal === T); }
   for (const T of TG) if (!T.done) T.el.classList.toggle('aim', T === aimT);
   window.__aim = aimT ? aimT.v : null;
+  /* proof 11, a ring he can read: the drop circle lies on the ground round the house or boat he is heading for (white), and turns gold when he is inside it;
+     the ring sound plays once when he comes in (it is a sign, not a reward: nothing counts until he drops) */
+  { let T = aimT; if (!T) { const f = fwd(P.h); let bs = 1e9; for (const q of TG) { if (q.done) continue; const dx = q.x - P.x, dz = q.z - P.z, d = Math.hypot(dx, dz); if (d < 130 && (dx * f.x + dz * f.z) / (d || 1) > 0.5 && d < bs) { bs = d; T = q; } } }
+    if (T && !P.land) { const r = (T.kind === 'village' ? R + 6 : R); DRING.visible = true; DRING.position.set(T.x, (T.kind === 'village' ? 3 : 0) + 0.35, T.z); DRING.scale.setScalar(r); DRING.material.color.setHex(aimT ? 0xffc531 : 0xffffff); DRING.material.opacity = aimT ? 0.95 : 0.55 + 0.2 * Math.sin(performance.now() / 260); }
+    else DRING.visible = false;
+    if (aimT && aimT !== DRING.userData.last) snd('ring'); DRING.userData.last = aimT; }
   const showHome = started && !HOLD.length && !P.land && delivered < TOTAL; homeEl.style.display = showHome ? '' : 'none'; homeEl.classList.toggle('goal', P.goal === HOMEG); if (showHome) { const on = place(homeEl, RW.cx, 12, RW.cz, true); if (on) homeEl.textContent = 'Home ▼'; }
 }
 function endFlight() { if (P.done) return; P.done = true; snd('win', 0.8);

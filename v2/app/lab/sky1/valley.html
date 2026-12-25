@@ -87,13 +87,14 @@
 <div id="start" class="ov" style="display:flex"><div><h2 id="stT">Valley Post</h2><p id="stL"></p><p>Each sack is a times fact. Find the house with its answer, fly over it, and drop. When the sacks are gone, land on an airstrip: line up with the lamps and slow down.</p>
   <div class="kit" id="stKit"></div><p id="stP"></p>
   <button class="st-go" type="button" id="stGo">Start</button><p><small id="stK"></small></p><p><a class="st-go plain" href="./">The race</a> <a class="st-go plain" href="relief.html">Island Relief</a></p></div></div>
-<div id="paused" class="ov"><div><h2>Paused</h2><p>Nothing moves until you go on.</p><button class="st-go" type="button" id="goon">Go on</button><p><button class="st-go plain" type="button" id="slowMode">Slow flying: off</button></p></div></div>
+<div id="paused" class="ov"><div><h2>Paused</h2><p>Nothing moves until you go on.</p><button class="st-go" type="button" id="goon">Go on</button><p><button class="st-go plain" type="button" id="slowMode">Slow flying: off</button></p><p><button class="st-go plain" type="button" id="sndB">Sound: on</button></p></div></div>
 <div id="end" class="ov"><div><h2 id="endT"></h2><p id="endS"></p><p id="endX"></p><div class="kit" id="endKit"></div><button class="st-go" type="button" id="again">Fly again</button> <a class="st-go plain" href="./">The race</a></div></div>
 <script src="../../stage/stage.js"></script><script src="../../stage/game-kit.js"></script><script src="../../stage/focus.js"></script><script src="../../games/sky-bridges/bank.js"></script><script src="../../games/focus-cart/bank.js"></script>
 <script type="module">
 import GFX from '../../stage/gfx-kit.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
 import { PLANE_FILE, mountPlane } from './plane-model.js';
+import { skyAudio } from './sky-audio.js';
 const THREE = GFX.THREE, { clamp, lerp, ease } = GFX;
 const Qs = new URLSearchParams(location.search), B = window.CARTBANK, $ = (id) => document.getElementById(id), rnd = Math.random;
 const touch = matchMedia('(hover: none) and (pointer: coarse)').matches || Qs.get('touch') === '1'; if (touch) document.body.classList.add('touch');
@@ -174,7 +175,7 @@ gm.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, { tG: { value: tG }, t
   sh.vertexShader = 'varying vec3 vWP; varying vec3 vN;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vWP = (modelMatrix * vec4(position, 1.0)).xyz; vN = normal;');
   sh.fragmentShader = 'uniform sampler2D tG; uniform sampler2D tR; uniform sampler2D tS; varying vec3 vWP; varying vec3 vN;\n' + sh.fragmentShader.replace('#include <map_fragment>',
     'float vNY = normalize(vN).y; vec3 an = abs(normalize(vN)); an = an / (an.x + an.y + an.z);\n' +
-    (weak ? 'vec3 cg = texture2D(tG, vWP.xz * 0.028).rgb; vec3 cr = texture2D(tR, (an.x > an.z ? vWP.zy : vWP.xy) * 0.042).rgb; vec3 cs = vec3(0.93, 0.95, 1.0) * (0.85 + cg.g * 0.25);\n'   /* a weak computer: two reads, not five */
+    (weak ? 'vec3 cg = texture2D(tG, vWP.xz * 0.028).rgb; vec3 cr = texture2D(tR, (an.y > max(an.x, an.z) ? vWP.xz : an.x > an.z ? vWP.zy : vWP.xy) * 0.042).rgb; vec3 cs = vec3(0.93, 0.95, 1.0) * (0.85 + cg.g * 0.25);\n'   /* a weak computer: two reads, not five */
       : 'vec3 cg = texture2D(tG, vWP.xz * 0.028).rgb; vec3 cr = texture2D(tR, vWP.zy * 0.042).rgb * an.x + texture2D(tR, vWP.xy * 0.042).rgb * an.z + texture2D(tR, vWP.xz * 0.042).rgb * an.y; vec3 cs = texture2D(tS, vWP.xz * 0.02).rgb;\n') +   /* rock seen from three sides: never stretched on a wall */
     'float st = smoothstep(0.8, 0.58, vNY); float sn = smoothstep(' + (SNOW - 14).toFixed(1) + ', ' + (SNOW + 12).toFixed(1) + ', vWP.y + (cg.g - 0.4) * 20.0) * smoothstep(0.42, 0.7, vNY);\n' +
     'float sh2 = smoothstep(' + (WATER + 1.5).toFixed(1) + ', ' + (WATER - 0.5).toFixed(1) + ', vWP.y);\n' +
@@ -290,7 +291,9 @@ const ASK = () => ['Find a house with an answer.', 'Fly over it and drop.'];
 
 /* ---------- sounds: library recordings only ---------- */
 const SND = { right: '/sounds/sfx-right-5.mp3', miss: '/sounds/game-sfx-soft-miss.mp3', horn: '/sounds/game-sfx-horn.mp3', land: '/sounds/sfx-land.mp3', up: '/sounds/sfx-launch.mp3', win: '/sounds/game-jingle-summit.mp3', load: '/sounds/game-sfx-sparkle.mp3', wind: '/sounds/game-sfx-wind.mp3', rain: '/sounds/sfx-rain.mp3', thunder: '/sounds/sfx-thunder-1.mp3', whoosh: '/sounds/sfx-whoosh.mp3', kit: '/sounds/game-jingle-chapter.mp3' };
-const snd = (k, g = 0.8) => { if (Qs.get('snd') === '0') return; try { const a = new Audio(SND[k]); a.volume = g; a.play().catch(() => {}); } catch (e) {} };
+/* sound (proof 11): one engine for the flight games (sky-audio.js); each call names what happened, the file picks the library recordings */
+const AUD = skyAudio({ ...SND, motor: '/sounds/sfx-launch.mp3', air: '/sounds/game-sfx-wind.mp3', music: '/sounds/game-music-play.mp3', boost: '/sounds/sfx-launch.mp3', whoosh: '/sounds/sfx-whoosh-2.mp3', sparkle: '/sounds/game-sfx-sparkle.mp3', land: '/sounds/sfx-land.mp3', wind: '/sounds/game-sfx-wind.mp3', thunder: '/sounds/sfx-thunder-1.mp3', water: '/sounds/game-sfx-water.mp3', horn: '/sounds/game-sfx-horn.mp3', kit: '/sounds/game-jingle-chapter.mp3', load: '/sounds/game-sfx-sparkle.mp3' }, { off: Qs.get('snd') === '0' });
+const EVN = { up: 'takeoff', land: 'touchdown', wind: 'approach', whoosh: 'cloud', water: 'splash', boost: 'turbo' }, snd = (k) => AUD.event(EVN[k] || k, { gt: +P.t.toFixed(2) }); window.__aud = AUD;
 
 /* ---------- sacks in the air ---------- */
 const CR = [];
@@ -302,7 +305,7 @@ function drop(how) {
   if (!near || near.d > dropR()) { toast('Fly over a house, then drop.'); return; }   /* nothing below: nothing counts, nothing is lost */
   const T = near.t; T.done = 2;
   let ci = HOLD.findIndex((c) => B.judge(LV.id, c.fi, T.v).ok); const ok = ci >= 0; if (!ok) { ci = HOLD.findIndex((c) => c.fi === T.fi); if (ci < 0) ci = 0; }
-  const c = HOLD[ci]; let m = null; if (M.crate) { m = M.crate.clone(); const k = 3 / Math.max(...size(M.crate).toArray()); m.scale.setScalar(k); scene.add(m); }
+  const c = HOLD[ci]; snd('drop'); let m = null; if (M.crate) { m = M.crate.clone(); const k = 3 / Math.max(...size(M.crate).toArray()); m.scale.setScalar(k); scene.add(m); }
   CR.push({ m, x: P.x, y: P.y - 1, z: P.z, T, c, ok, t: 0 });
   if (ok) HOLD.splice(ci, 1); drawHold();
   judge(c, T, ok, how); }
@@ -330,8 +333,9 @@ const hold = (id, k) => { const b = $(id); b.addEventListener('pointerdown', (e)
   ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => b.addEventListener(ev, () => { keys[k] = 0; b.classList.remove('on'); })); };
 hold('leftB', 'Left'); hold('rightB', 'Right'); hold('fastB', 'Fast'); hold('slowB', 'Slow');
 $('dropB').addEventListener('pointerdown', (e) => { e.preventDefault(); drop('tap'); });
-function pause(on) { if (!started || P.done) return; paused = on; $('paused').style.display = on ? 'flex' : 'none'; }
+function pause(on) { if (!started || P.done) return; paused = on; $('paused').style.display = on ? 'flex' : 'none'; AUD.pause(on); }
 $('pause').onclick = () => pause(true); $('goon').onclick = () => pause(false);
+{ const sb = $('sndB'), lab = () => { sb.textContent = 'Sound: ' + (AUD.muted() ? 'off' : 'on'); }; lab(); sb.onclick = () => { AUD.mute(!AUD.muted()); lab(); }; }
 $('slowMode').onclick = () => { P.slow = !P.slow; $('slowMode').textContent = 'Slow flying: ' + (P.slow ? 'on' : 'off'); };
 const go = () => { if (started) return; $('start').style.display = 'none'; started = true; last = performance.now(); canvas.focus(); window.__started = performance.now(); snd('up', 0.6); banner('Valley Post', 'Take off. Find each house. Drop the mail.'); loadUp(); setCard(...ASK()); };
 $('stGo').onclick = go; $('again').onclick = () => { const u = new URL(location.href); u.searchParams.delete('level'); u.searchParams.delete('kit'); location.href = u.href; };
@@ -460,9 +464,12 @@ function passDone() { PS.ph = null; PS.armed = false; passUI(false); PG.visible 
 
 /* ---------- the world moves ---------- */
 let last = performance.now(); const meter = GFX.meter(); const tmp = new THREE.Vector3(), camPos = new THREE.Vector3(), camLook = new THREE.Vector3(); let camInit = false;
+const DRING = new THREE.Mesh(new THREE.RingGeometry(0.88, 1, 56).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6, depthWrite: false, side: THREE.DoubleSide })); DRING.renderOrder = 3; DRING.visible = false; scene.add(DRING);
+const ENG = { thr: 0 };
 function frame(now) {
   requestAnimationFrame(frame); const dt = clamp((now - last) / 1000, 0, 0.05); last = Math.max(last, now); meter.tick(now);
   if (started && !paused && !P.done) step(dt);
+  AUD.engine({ v: P.v, vmax: VMAX(), thr: ENG.thr, surge: P.surge ? clamp(P.surge / 2.5, 0, 1) : 0, ground: !!P.land && P.land.ph !== 'glide', still: !started || paused || P.done });
   render(dt);
 }
 function goalPoint(G) {   /* a flag: fly to it. An airstrip: first to a point on its line, well back, then down the line */
@@ -489,7 +496,7 @@ function step(dt) {
   if (!s && !P.goal) { const f = fwd(P.h), dir = -Math.sin(t0) * f.x + Math.cos(t0) * f.z >= 0 ? 1 : -1, [qx, qz] = ringPt(t0 + dir * 0.22, RV + dv * 0.55); s = clamp(wrapA(headOf(qx - P.x, qz - P.z) - P.h) * 1.3, -0.55, 0.55); }   /* hands off: the plane follows the valley round (it never flies into the mountain by itself) */
   if (Math.abs(dv) > w * 0.8 && !s) { const f = fwd(P.h), tang = -Math.sin(t0) * f.x + Math.cos(t0) * f.z, dir = tang >= 0 ? 1 : -1, [qx, qz] = ringPt(t0 + dir * 0.25, RV); s = clamp(wrapA(headOf(qx - P.x, qz - P.z) - P.h) * 2, -1, 1); toast('Stay in the valley.'); }
   if (Math.abs(dv) > w * 1.35) { const f = fwd(P.h), tang = -Math.sin(t0) * f.x + Math.cos(t0) * f.z, dir = tang >= 0 ? 1 : -1, [qx, qz] = ringPt(t0 + dir * 0.25, RV); s = clamp(wrapA(headOf(qx - P.x, qz - P.z) - P.h) * 2.5, -1, 1); }
-  const thr = (keys.KeyW || keys.ArrowUp || keys.Numpad8 || keys.Fast ? 1 : 0) - (keys.KeyS || keys.ArrowDown || keys.Numpad2 || keys.Slow ? 1 : 0);
+  const thr = (keys.KeyW || keys.ArrowUp || keys.Numpad8 || keys.Fast ? 1 : 0) - (keys.KeyS || keys.ArrowDown || keys.Numpad2 || keys.Slow ? 1 : 0); ENG.thr = thr;
   P.steer = lerp(P.steer, s, ease(6, dt)); P.h += P.steer * (P.slow ? 1.4 : 1.9) * dt;
   if (thr < 0 && apNow) P.flaps = true; if (thr > 0 || !apNow || HOLD.length) P.flaps = false;   /* on the way in to land: once he slows down he stays slow until he lands, presses Faster or flies off (on a phone one finger can steer and still land slowly) */ const want = thr > 0 ? VMAX() : thr < 0 || P.near || P.flaps ? VMIN() : CRUISE(); P.v = lerp(P.v, want, ease(thr ? 1.6 : 0.9, dt));
   const f = fwd(P.h); P.x += f.x * P.v * dt; P.z += f.z * P.v * dt;
@@ -516,6 +523,7 @@ function render(dt) {
   if (!camInit) { camPos.copy(want); camInit = true; } camPos.lerp(want, ease(3, dt)); camPos.y = Math.max(camPos.y, H(camPos.x, camPos.z) + 2.5); camera.position.copy(camPos);
   if (shakeT > 0) { camPos.x += (rnd() - 0.5) * shakeT * 2; camPos.y += (rnd() - 0.5) * shakeT; camera.position.copy(camPos); }
   camLook.set(P.x, P.y + (ph ? 1 : 2), P.z).addScaledVector(f, rev ? -6 : ph ? 18 : 26); camera.lookAt(camLook); camera.rotateZ(-P.bank * 0.15);
+  { const fv = (port() ? 72 : 58) + clamp((P.v - CRUISE()) / 14, -0.6, 1) * 5 + ((P.surge || 0) > 0 ? 8 : 0) - (P.land ? 3 : 0); if (Math.abs(camera.fov - fv) > 0.05) { camera.fov = lerp(camera.fov, fv, ease(2.5, dt)); camera.updateProjectionMatrix(); } }   /* proof 11: the view widens with speed and turbo, closes in to land */
   if (Qs.get('cam') === 'side') { const sd = +Qs.get('camd') || 11; camera.position.set(P.x + Math.cos(P.h) * sd - Math.sin(P.h) * 3, P.y + 2.2, P.z + Math.sin(P.h) * sd + Math.cos(P.h) * 3); camera.lookAt(P.x, P.y + 0.3, P.z); }   /* test only: a close look at the plane from its side */
   sky.position.x = camera.position.x; sky.position.z = camera.position.z;
   renderer.render(scene, camera);
@@ -544,6 +552,12 @@ function labelsDraw() {
     const d = Math.hypot(T.x - P.x, T.z - P.z); if (!T.done && d < R && d < ad) { ad = d; aimT = T; } T.el.classList.toggle('goal', P.goal === T); }
   for (const T of TG) if (!T.done) T.el.classList.toggle('aim', T === aimT);
   window.__aim = aimT ? aimT.v : null;
+  /* proof 11, a ring he can read: the drop circle lies on the ground round the house or boat he is heading for (white), and turns gold when he is inside it;
+     the ring sound plays once when he comes in (it is a sign, not a reward: nothing counts until he drops) */
+  { let T = aimT; if (!T) { const f = fwd(P.h); let bs = 1e9; for (const q of TG) { if (q.done) continue; const dx = q.x - P.x, dz = q.z - P.z, d = Math.hypot(dx, dz); if (d < 130 && (dx * f.x + dz * f.z) / (d || 1) > 0.5 && d < bs) { bs = d; T = q; } } }
+    if (T && !P.land) { const r = R; DRING.visible = true; DRING.position.set(T.x, Math.max(H(T.x, T.z), WATER) + 0.4, T.z); DRING.scale.setScalar(r); DRING.material.color.setHex(aimT ? 0xffc531 : 0xffffff); DRING.material.opacity = aimT ? 0.95 : 0.55 + 0.2 * Math.sin(performance.now() / 260); }
+    else DRING.visible = false;
+    if (aimT && aimT !== DRING.userData.last) snd('ring'); DRING.userData.last = aimT; }
   /* the two nearest airstrips (or all, on a phone only the nearest two too) */
   const showP = started && !HOLD.length && !P.land && !P.done, near2 = POSTS.slice().sort((a, b) => Math.hypot(a.cx - P.x, a.cz - P.z) - Math.hypot(b.cx - P.x, b.cz - P.z)).slice(0, 2);
   POSTS.forEach((p) => { const sh = showP && near2.includes(p); p.el.style.display = sh ? '' : 'none'; p.el.classList.toggle('goal', P.goal === p.G); if (sh) { const on = place(p.el, p.cx, p.h + 12, p.cz, p.name); if (on) p.el.textContent = p.name + ' ▼'; } });
