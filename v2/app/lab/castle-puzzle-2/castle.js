@@ -147,7 +147,7 @@ var GA = {
     return [{ t: '<b>' + g + '</b>: the ' + b + ' in front means <b>' + b + ' tens</b>. Turn the tens crank until the lift has ' + b + ' beam' + (b === 1 ? '' : 's') + '.', ok: function () { return r.beams === b; },
         warn: function () { return r.beams > b ? 'That is more than ' + b + ' beams. Take one back (X).' : null; } },
       { t: 'The ' + s + ' at the end means <b>' + s + ' ones</b>. ' + (s ? 'Turn the ones crank until the lift has ' + s + ' stone' + (s === 1 ? '' : 's') + '.' : 'No stones at all: the 0 means none.'), ok: function () { return r.beams === b && r.stones === s; },
-        warn: function () { return r.stones > s ? 'That is more than ' + s + ' stones. Take one back (X).' : r.beams !== b ? 'Keep ' + b + ' beams.' : null; } },
+        warn: function () { return r.beams > b ? 'That is more than ' + b + ' beams. Take one back (X).' : r.beams < b ? 'Keep ' + b + ' beams: turn the tens crank once more.' : r.stones > s ? 'That is more than ' + s + ' stones. Take one back (X).' : null; } },
       { t: 'Count: ' + b + ' tens and ' + s + ' ones is ' + g + '. Step on the gold plate.', ok: function () { return false; } }];
   },
   demo: function (r, it) { var g = +YARDBANK.judge(it.lv, it.i, '').right, b = Math.floor(g / 10), s = g % 10, x0 = r.x0, st = [], jump = GA.jump(it);
@@ -325,7 +325,8 @@ var GC = {
     return [{ t: 'Each step on the rail is <b>' + step + '</b>. Go to ' + (it.from ? 'the lamp, <b>' + esc(it.from.label) + '</b>' : '<b>' + fracLabel(Math.max(L.lo, 0)) + '</b>') + '.', ok: function () { var h = GC.heroK(r); return h === k0 || h === kR; } },
       { t: esc(j.rule || '') + ' Count <b>' + m + ' step' + (m === 1 ? '' : 's') + ' ' + dir + '</b> (the numbers on the rail count with you).', ok: function () { return GC.heroK(r) === kR || r.anchor === kR; },
         warn: function () { var h = GC.heroK(r); if (h == null) return null; return (kR >= k0 ? h > kR : h < kR) ? 'Past it: that is more than ' + m + ' steps. Go back one.' : null; } },
-      { t: 'Drop the anchor here.', ok: function () { return r.anchor === kR; }, warn: function () { return r.anchor != null && r.anchor !== kR ? 'The anchor is not on step ' + m + '. Pick it up (X) and drop it on step ' + m + '.' : null; } },
+      { t: 'Drop the anchor here.', ok: function () { return r.anchor === kR; }, warn: function () { var h = GC.heroK(r); if (r.anchor != null && r.anchor !== kR) return 'The anchor is not on step ' + m + '. Pick it up (X) and drop it on step ' + m + '.';
+          if (h != null && h !== kR) return (kR >= k0 ? h > kR : h < kR) ? 'Past it: that is more than ' + m + ' steps. Go back one.' : 'Not there yet: go on to step ' + m + '.'; return null; } },
       { t: 'Pull the lever.', ok: function () { return false; } }]; },
   demo: function (r, it) { var j = RIVERBANK.judge(it.lv, it.i, ''), g = it.it.gates.filter(function (x) { return x.key === j.right; })[0], L = it.it.line, x0 = r.x0, st = [];
     var kR = Math.round((g.v - L.lo) / L.tick), k0 = it.it.from ? Math.round((it.it.from.v - L.lo) / L.tick) : Math.round((Math.max(L.lo, 0) - L.lo) / L.tick), dir = kR >= k0 ? 1 : -1;

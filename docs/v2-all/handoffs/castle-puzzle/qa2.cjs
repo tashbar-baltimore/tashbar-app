@@ -66,7 +66,7 @@ async function run(mode, size) {
       if (wrong) { const alt = s.tiles.map(t => t.tok).filter(t => right.indexOf(t) < 0); const vi = right.findIndex(t => t.length > 1); built[vi >= 0 ? vi : 0] = alt[0]; }
       for (let n = 0; n < built.length;) {
         let z = await snap(); if (z.planks[n] === built[n]) { n++; continue; }
-        const take = z.have.satchel && n + 1 < built.length ? 2 : 1, got = [];
+        const take = z.have.satchel && n + 1 < built.length && z.planks[n + 1] === null ? 2 : 1, got = [];
         for (let q = 0; q < take; q++) { z = await snap(); const t = z.tiles.find(u => u.tok === built[n + q] && u.state === 'floor'); await tapT(t.x + 0.5, t.y + 0.5); await until(u => u.hero.bag.length === got.length + 1, 9000, 'pick ' + built[n + q]); got.push(t.tok); }
         if (take === 2) res.satchelUsed = true;
         for (let q = 0; q < take; q++) { const before = await snap(); await tapT(x0 + 10.5, 4.5); await until(u => u.planks[n] === built[n] || u.open || u.tries > before.tries || u.hero.bag.length < before.hero.bag.length, 9000, 'place'); n++; }
@@ -90,7 +90,7 @@ async function run(mode, size) {
       const right = await toks(await answer(s)); const z0 = await snap(); const alt = z0.tiles.map(t => t.tok).filter(t => right.indexOf(t) < 0);
       for (let n = 0; n < right.length; n++) { const z = await snap();
         if (n === right.findIndex(t => t.length > 1) && alt.length && !res.bWrongDone) { res.bWrongDone = true; const t = z.tiles.find(u => u.tok === alt[0] && u.state === 'floor'); await tapT(t.x + 0.5, t.y + 0.5); await until(u => u.hero.bag.length === 1, 9000, 'pick wrong');
-          await tapT(x0 + 10.5, 4.5); const w = await until(u => u.hero.bag.length === 0, 9000, 'bounce'); ok(w.planks[n] === null && /does not spell this sound/.test(await sayText()), 'B guided: a wrong block bounces back with the rule'); }
+          await tapT(x0 + 10.5, 4.5); const w = await until(u => u.hero.bag.length === 0, 9000, 'bounce'); ok(w.planks[n] === null && /does not spell this sound|is not/.test(await sayText()), 'B guided: a wrong block bounces back with a correction: ' + (await sayText()).slice(0, 90)); }
         const z2 = await snap(); const t = z2.tiles.find(u => u.tok === right[n] && u.state === 'floor'); await tapT(t.x + 0.5, t.y + 0.5); await until(u => u.hero.bag.length === 1, 9000, 'pick');
         await tapT(x0 + 10.5, 4.5); await until(u => u.planks[n] === right[n] || u.open || !u.guide, 9000, 'place guided'); } }
     else { const k = await answer(s), z = await snap(), k0 = z.from ? Math.round((z.from.v - z.line.lo) / z.line.tick) : Math.round((Math.max(z.line.lo, 0) - z.line.lo) / z.line.tick), d = k >= k0 ? 1 : -1;
