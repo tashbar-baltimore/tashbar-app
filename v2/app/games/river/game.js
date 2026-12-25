@@ -283,13 +283,20 @@ const gorgeOf = (id) => GORGE[chOf(id).id] || GORGE.c1;
 function gorgeMarks(it) { const g = gorgeOf(R.lv), full = it.line.full, lo = it.line.lo, hi = it.line.hi; if (g.show === 'all') return;
   if ((hi - lo) / it.line.tick > 40) return;   /* REV-GORGE-2: the small marks of a long rope are not drawn, so it keeps its own boards (there is nothing to count) */
   const end = m => Math.abs(m.v - lo) < 1e-9 || Math.abs(m.v - hi) < 1e-9 || Math.abs(m.v) < 1e-9;
-  const tk = it.line.tick, many = (hi - lo) / tk > 5, five = m => { const q = (m.v - lo) / tk; return Math.abs(q - Math.round(q)) < 1e-6 && Math.round(q) % 5 === 0; };   /* REV-GORGE: a long rope keeps a board every 5 marks, so he never counts more than 4 small marks (readable on a phone) */
+  /* REV-GORGE-3: the boards sit where the rope's own steps make sense: on a rope of 1/d steps a board every d marks (quarters: at each whole number),
+     or the biggest step of 5 or fewer that divides d (eighths: halves, twelfths: thirds); tenths, hundredths and whole ropes every 5 as before */
+  const tk = it.line.tick, many = (hi - lo) / tk > 5, dI = Math.round(1 / tk), unit = dI > 1 && Math.abs(1 / tk - dI) < 1e-6;
+  const BST = unit ? [5, 4, 3, 2, 1].find(b => dI % b === 0) : 5, five = m => { const q = (m.v - lo) / tk; return Math.abs(q - Math.round(q)) < 1e-6 && Math.round(q) % BST === 0; };   /* REV-GORGE: a long rope keeps a board every 5 marks, so he never counts more than 4 small marks (readable on a phone) */
   const marks = full.filter((m, j) => end(m) || (g.show === 'half' && j % 2 === 0) || (many && five(m)));
-  if (many) { const frac = full.some(m => m.label.indexOf('/') >= 0), d = Math.round(1 / tk), dp = Math.max(0, Math.ceil(-Math.log10(tk) - 1e-9));
+  if (many) { const gcd = (a, b) => b ? gcd(b, a % b) : a, bs = BST * tk, d = Math.round(1 / tk);
+    /* REV-GORGE-3 MUST 2: the exact decimals of the board spacing (0.25: 2, 0.125: 3), never rounded (1.25 showed as 1.3) */
+    const dp = (() => { let k = 0; while (k < 7 && Math.abs(bs * 10 ** k - Math.round(bs * 10 ** k)) > 1e-7) k++; return k; })();
+    /* fractions when the rope or the question is in fractions, or the spacing has no short decimal (thirds); the rope's own style: reduced unless it writes 2/4 */
+    const frac = full.some(m => m.label.indexOf('/') >= 0) || /\d\/\d/.test(it.t || '') || dp > 3, raw = full.some(m => { const f = /(\d+)\/(\d+)/.exec(m.label); return f && gcd(+f[1], +f[2]) > 1; });
     const lab = v => { const neg = v < -1e-9 ? '−' : ''; v = Math.abs(v);
-      if (frac) { const n = Math.round(v * d), w = Math.floor(n / d), r = n % d; return neg + (w ? w : '') + (r ? (w ? ' ' : '') + r + '/' + d : (w ? '' : '0')); }
+      if (frac) { const n = Math.round(v * d), w = Math.floor(n / d), r = n % d; const c = raw ? 1 : gcd(r, d) || 1; return neg + (w ? w : '') + (r ? (w ? ' ' : '') + r / c + '/' + d / c : (w ? '' : '0')); }   /* reduced: 2 1/2, not 2 2/4 */
       return neg + String(+v.toFixed(dp)); };
-    for (let q = 0; q <= Math.round((hi - lo) / tk); q += 5) { const v = lo + q * tk; if (!marks.some(m => Math.abs(m.v - v) < 1e-9)) marks.push({ v, label: lab(v) }); }
+    for (let q = 0; q <= Math.round((hi - lo) / tk); q += BST) { const v = lo + q * tk; if (!marks.some(m => Math.abs(m.v - v) < 1e-9)) marks.push({ v, label: lab(v) }); }
     marks.sort((x, y) => x.v - y.v); }
   const has = (L, m) => L.some(x => Math.abs(x.v - m.v) < 1e-9);
   if (marks.length !== it.line.marks.length || it.line.marks.some(m => !has(marks, m))) it.line = Object.assign({}, it.line, { marks });

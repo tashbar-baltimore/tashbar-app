@@ -372,8 +372,9 @@ export async function createWorld(canvas) {
     gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.35, 'rgba(240,246,250,0.95)'); gr.addColorStop(0.8, 'rgba(235,243,248,0.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 256, 64);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
   function rescueAdd(g) {
-    const man = person(2, 1); man.position.set(0, 1.75, -5.5); man.visible = false; man.userData.y0 = 1.75;
-    const raft = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.32, 1.4), logMat); raft.position.set(0, 0.05, -5.5); raft.visible = false;
+    /* REV-GORGE-3 MUST 1: he stands in the right channel, right under its arch at the rope (he was 5.5 behind it, and from a boat off to one side he looked to be under the next arch) */
+    const RZ = 0.9; const man = person(2, 1); man.position.set(0, 1.75, RZ); man.visible = false; man.userData.y0 = 1.75;
+    const raft = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.32, 1.4), logMat); raft.position.set(0, 0.05, RZ); raft.visible = false;
     const spray = new THREE.Mesh(new THREE.PlaneGeometry(RW * 2 + 4, 5.5), new THREE.MeshBasicMaterial({ map: sprayT, transparent: true, depthWrite: false, opacity: 1 })); spray.position.set(0, 2.1, -3.2); spray.renderOrder = 3;
     g.add(man); g.add(raft); g.add(spray); return { man, raft, spray, fade: 0, fly: 0, x: 0 };
   }
