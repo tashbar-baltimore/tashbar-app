@@ -8,16 +8,10 @@ Skills: Reading Level 4, as v2/app/reading/r4-*.js teach them:
 - r4-6 (RDG.L04.06) "I can tell the steps of a process in order."
 
 ## What a boy does
-He is the king's young messenger on a side-scrolling kingdom road with parallax depth:
-- the sky and clouds;
-- the far hills, from the library panoramas (meadow, forest and river hills);
-- the castle wall with towers, the forest, or the river with its mill;
-- the road, and grass in front.
-
-The time of day moves with him: morning at the gate, midday on the road, sunset at the mill. He walks (arrows / A D / the pad), jumps fences and puddles (Up / W / Space), and collects the king's seals, some only reachable by jumping. At each stop he reads a scroll, and the reading is the move:
-- **The Gate of Proof** (r4-1): each sentence of the story hangs on the wall as a numbered banner. He walks to the one that PROVES the claim and presses Up, or taps the sentence. The look-alikes are true but don't show it. A wrong banner falls and is crossed out; the proof raises the portcullis and he walks through. The proof sits at every place, 1st to 4th (3/3/2/4 of the 12 stories).
-- **The Road of Reasons** (r4-2 why, r4-4 what the story doesn't say): three arches, three roads. The right one takes him into the distance. A wrong one takes him to the brambles and back, with its own line pointing back to the clue. Each wrong road is either a detail the story says that isn't the reason, or a guess the story gives no clue for.
-- **The Mill of Steps** (r4-6): four lettered crates; he loads the cart in TIME order. Half the stories use first / then / next / last. The other half use before / after and name the steps out of time order; the step named first in the words is the look-alike, and the game says so. The full cart rolls to the mill and the waterwheel speeds up.
+He is the king's young messenger (Shmuli from the library: kippah, tzitzis, a bag for the scrolls, 8 walking frames) on a side-scrolling kingdom road with parallax depth: the sky and clouds, the far hills from the library panoramas, the forest or the river, the road, and grass in front. The time of day moves with him: morning at the gate, midday on the road, sunset at the mill. He walks (arrows / A D / the pad), jumps stacks of crates and puddles (Up / W / Space), and collects the king's seals, some only reachable by jumping. At each stop he reads a scroll, and the reading is the move:
+- **The Gate of Proof** (r4-1): each sentence of the story is a numbered sandstone gateway on the road before the great castle gate, whose stone plate carries the claim. He walks through the gateway that PROVES the claim (Up, or tap the sentence). The look-alikes are true but don't show it; a wrong gateway sinks, greys and is crossed out. The proof turns gold, the castle's middle door swings open, and he walks in and comes out on the castle's far side. The proof sits at every place, 1st to 4th (3/3/2/4 of the 12 stories).
+- **The Road of Reasons** (r4-2 why, r4-4 what the story doesn't say): the wooden fort's three doors are three roads. The right door swings open and he walks in. A wrong door is locked: he tries it, steps back, it is barred, and its own line points back to the clue. Each wrong road is either a detail the story says that isn't the reason, or a guess the story gives no clue for.
+- **The Mill of Steps** (r4-6): four lettered boxes; he loads the wagon in TIME order. Half the stories use first / then / next / last. The other half use before / after and name the steps out of time order; the step named first in the words is the look-alike, and the game says so. The full wagon rolls on its turning wheels to the mill.
 
 36 stories of our own (12 a realm), each at most 45 words with sentences of 10 words or fewer; boys and men, a kind king, frum life (Shabbos, challah). Numbers 1-4 choose too (he walks there first).
 
@@ -28,7 +22,7 @@ The time of day moves with him: morning at the gate, midday on the road, sunset 
 - Pause on P / Esc and when the tab is hidden; Calm option. Best stars, seals and scrolls are kept in localStorage.
 - On a phone the road drops low while he walks (pad at the bottom) and rises above the card at a stop, where a tapped choice walks him there.
 - Money only through STAGE.right / STAGE.wrong; the server sets every amount (src/V2Money.js id 'royal-quest').
-- Art from the library only: game-race-pano-meadow, game-race-pano-forest, game-river-pano-day (world), core-gm-castle, autumn-forest-path-red-leaves, game-river-timber-yard (opening), bake-shabbos-street (payoff). Sounds: royal-step-gravel, game-sfx-gate, game-sfx-water, royal-coin-ting, game-music-kingdom and others. People, castle, arches, crates and mill are drawn in code. The guard carries a lantern, not a weapon.
+- Art from the library: kk-walk-a-side-1/-2 (the messenger), dash-gate / dash-gate-gold (the gateways), dash-great-gate-1-1/-2 (the castle gate), dash-great-gate-3-1/-2 (the fort), game-e5-wagon-side and game-wheel-wagon (the wagon), g1y-apple-box (the boxes), game-e3-crates (the crates he jumps), the panoramas game-race-pano-meadow / -forest and game-river-pano-day, and core-gm-castle, autumn-forest-path-red-leaves, game-river-timber-yard (opening), bake-shabbos-street (payoff). Big pictures are scaled once and cached. Still drawn in code: the mill house and its wheel (ordered: docs/art-orders/ROYAL-QUEST-ART-1.md, sent 2026-12-25), the road, the trees, the river, seals, puddles and sparks.
 
 ## Proof
 `node v2/tests/royal-quest.js`: 11 ok, 0 fails.
@@ -50,3 +44,10 @@ Looked at 1366 and 390: title, road walk, gate miss, road right (into the arch),
 2. COORD: Reading Level 4's game half today is The Word Tower (key words) in v2/app/stage/plan.js. Royal Quest practises r4-1, r4-2, r4-4 and r4-6 themselves; wiring HALF.map is COORD's call.
 3. Not yet: r4-3 (phrases), r4-5 (message), r4-7 (biography card) and r4-8 (summary) have no realm; a fourth realm (the Throne Room: the message of a story) is the natural next one.
 4. Real Chromebook fps not measured.
+
+## Review fixes (REV-ADV-ROYAL-QUEST, 2026-12-25)
+- MUST-W1: g11's claim is now "Eli did more than his job to help the boy" (no figure of speech).
+- MUST-V1: library art for the messenger, the gateways, the castle, the fort, the wagon, the boxes and the crates (above). Mill house and wheel ordered.
+- SHOULD: the 4th choice is no longer behind the card (gateways stand on the road); the header uses the card's count ("Scroll 1 of 5", "Together", "Watch me"); a cheer from the stop before is cleared when a new stop opens; at 390 the wagon and boxes show above the card.
+- A gate stop now ends once he is through the castle door (at most 8 s), so a proof at gateway 1 never cuts his walk short.
+- Speed with the processor slowed 4x: 36 / 29 / 35 fps (gate / road / mill); it was about 40 with flat shapes. The low-quality fallback still steps in on a slow machine.

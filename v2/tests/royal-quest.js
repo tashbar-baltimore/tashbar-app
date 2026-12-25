@@ -134,15 +134,15 @@ module.exports = async function (browser) {
       let s = E.state(); const f = s.obs.find((o) => o.kind === 'fence' && o.x > s.x + 40); if (!f) return { none: true, obs: s.obs, x: s.x };
       __k('ArrowRight'); for (let g = 0; g < 40; g++) E.step(0.05); const stuck = E.me.x; __k('ArrowUp'); __k('ArrowUp', true); for (let g = 0; g < 30; g++) E.step(0.05); const over = E.me.x; __k('ArrowRight', true);
       return { fence: f.x, stuck, over }; });
-    if (fn.none || fn.stuck > fn.fence - 20 || fn.over < fn.fence + 10) out.fails.push('Royal Quest: the fence ' + JSON.stringify(fn)); else out.oks.push('Royal Quest: a fence stops him (held at ' + Math.round(fn.fence - fn.stuck) + ' px before it) until Up jumps him over');
+    if (fn.none || fn.stuck > fn.fence - 20 || fn.over < fn.fence + 10) out.fails.push('Royal Quest: the fence ' + JSON.stringify(fn)); else out.oks.push('Royal Quest: a stack of crates on the road stops him (held at ' + Math.round(fn.fence - fn.stuck) + ' px before it) until Up jumps him over');
     /* the gate: a look-alike banner, then the proof, chosen by walking with the arrows and Up */
     const gt = await pg.evaluate(async () => { const E = window.__royal, res = {}; E.begin('gate'); let s = await __UNTIL((c) => !c.coach);
       const walkUp = (i) => { for (let g = 0; g < 300; g++) { const dx = E.state().st.pos[i] - E.me.x; ['ArrowRight', 'ArrowLeft'].forEach((k) => __k(k, true)); if (Math.abs(dx) < 10) break; __k(dx > 0 ? 'ArrowRight' : 'ArrowLeft'); E.step(0.05); } ['ArrowRight', 'ArrowLeft'].forEach((k) => __k(k, true)); for (let g = 0; g < 10; g++) E.step(0.05); __k('ArrowUp'); __k('ArrowUp', true); E.step(0.3); };
       const c = s.cur, w = (c.ans + 1) % 4, c0 = window.STAGE.state().cents; walkUp(w); s = E.state(); res.wrong = { crossed: s.st.wrong.includes(w), raised: s.st.raise, miss: !!document.querySelector('.gk-miss'), line: (document.querySelector('.gk-miss') || {}).textContent || '' };
       document.querySelector('.gk-miss .gk-gotit').click(); E.step(0.5); walkUp(c.ans); s = E.state(); res.right = { raised: s.st.raise, right: s.st.right, ans: c.ans, cents: window.STAGE.state().cents - c0 };
-      const gEnd = E.state().st.end; E.step(4.1); res.through = E.me.x > gEnd + 150; return res; });
+      const gEnd = E.state().st.end; for (let g = 0; g < 160 && !(E.me.into >= 1); g++) E.step(0.05); res.through = E.me.x > gEnd + 150 && E.me.into >= 1; return res; });
     if (!gt.wrong.crossed || gt.wrong.raised || !gt.wrong.miss || !/does not show/.test(gt.wrong.line) || !gt.right.raised || gt.right.right !== gt.right.ans || gt.right.cents !== 0 || !gt.through) out.fails.push('Royal Quest: the gate ' + JSON.stringify(gt));
-    else out.oks.push('Royal Quest: the gate: walking to a look-alike banner and pressing Up crosses it out ("' + gt.wrong.line.slice(0, 50) + '...") and the gate stays shut; the proof raises the gate (unpaid after the miss) and he walks through');
+    else out.oks.push('Royal Quest: the gate: walking to a look-alike gateway and pressing Up crosses it out ("' + gt.wrong.line.slice(0, 50) + '...") and the gate stays shut; the proof turns its gateway gold, the castle door swings open (unpaid after the miss) and he walks through');
     /* the road and the mill */
     const rm = await pg.evaluate(async () => { const E = window.__royal, res = {};
       E.begin('road'); let s = await __UNTIL((c) => !c.coach); const c = s.cur, w = (c.ans + 1) % 3; __k('Digit' + (w + 1)); let deep = 0; for (let g = 0; g < 140 && !(document.querySelector('.gk-miss') && !E.state().busy); g++) { E.step(0.05); deep = Math.max(deep, E.me.into || 0); }
@@ -155,7 +155,7 @@ module.exports = async function (browser) {
       for (let r = 0; r < 4; r++) { const st = E.state(); const i = st.cur.crates.findIndex((x) => x.r === r); __k('Digit' + (i + 1)); for (let g = 0; g < 120 && E.state().cur && E.state().cur.placed === r; g++) E.step(0.05); E.step(0.8); }
       const s2 = E.state(); res.mill.load = s2.st.load.map((i) => it.crates[i].r); res.mill.cents = window.STAGE.state().cents - c0; res.mill.shown = s2.cur && s2.cur.shown; return res; });
     if (!(rm.wrong.deep >= 0.45) || rm.wrong.back > 0.05 || !rm.wrong.crossed || !rm.wrong.miss || rm.right.into < 1 || rm.right.right !== rm.right.ans) out.fails.push('Royal Quest: the road ' + JSON.stringify(rm));
-    else out.oks.push('Royal Quest: the road: a wrong arch takes him in to the brambles and back out, crossed; the right arch takes him all the way in');
+    else out.oks.push('Royal Quest: the road: a wrong door of the fort is locked (he tries it, steps back, it is barred); the right door swings open and he walks all the way in');
     if (!/named early in the words/.test(rm.mill.line) || rm.mill.placed !== 0 || rm.mill.load.join() !== '0,1,2,3' || rm.mill.cents !== 0) out.fails.push('Royal Quest: the mill ' + JSON.stringify(rm.mill));
     else out.oks.push('Royal Quest: the mill: in a before / after story the step named first in the words is called out ("' + rm.mill.line.slice(0, 60) + '..."), nothing loads; the crates go on in time order only, and that stop pays nothing after the miss');
     await pg.evaluate(() => { document.querySelectorAll('.gk-miss').forEach((x) => x.remove()); window.__royal.begin('all'); });

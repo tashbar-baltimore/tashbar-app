@@ -25,7 +25,7 @@
     { id: 'g8', s: ['The bridge to the castle was very old.', 'Pinchas saw a crack in one board.', 'He tied a red rag on it for the guards.', 'The guards fixed the board before dark.'], c: 'Pinchas warned the guards', p: 2 },
     { id: 'g9', s: ['Akiva walked every road before he drew it.', "He drew the king's maps.", 'He used a fine pen and black ink.', 'His maps never sent anyone the wrong way.'], c: 'Akiva checked the land himself', p: 0 },
     { id: 'g10', s: ['The well in the square went dry.', 'Leibel took the men up the hill path.', 'He knew a spring was there.', 'By evening, fresh water ran into town.'], c: 'Leibel showed the men where to go', p: 1 },
-    { id: 'g11', s: ['Eli was the youngest guard at the gate.', 'A little boy came in crying.', 'Eli asked him where he lived.', 'Then Eli walked him all the way home.'], c: 'Eli went out of his way to help', p: 3 },
+    { id: 'g11', s: ['Eli was the youngest guard at the gate.', 'A little boy came in crying.', 'Eli asked him where he lived.', 'Then Eli walked him all the way home.'], c: 'Eli did more than his job to help the boy', p: 3 },
     { id: 'g12', s: ["The king's clock stopped one Friday.", 'Boruch climbed the tower and wound it.', 'Everyone needed to know when Shabbos came.', 'By sunset the clock was right again.'], c: 'Boruch fixed the clock himself', p: 1 }
   ];
 
@@ -74,7 +74,7 @@
   ];
 
   var REALMS = [
-    { id: 'gate', name: 'The Gate of Proof', goal: 'Show the guard the sentence that proves it.', skill: 'RDG.L04.01', bank: GATE, plan: ['proof', 'proof', 'proof', 'proof', 'proof'], model: 'proof', together: 'proof' },
+    { id: 'gate', name: 'The Gate of Proof', goal: 'Walk through the gateway with the proof.', skill: 'RDG.L04.01', bank: GATE, plan: ['proof', 'proof', 'proof', 'proof', 'proof'], model: 'proof', together: 'proof' },
     { id: 'road', name: 'The Road of Reasons', goal: 'Take the road the clues point to.', skill: 'RDG.L04.02 + RDG.L04.04', bank: ROAD, plan: ['why', 'infer', 'why', 'infer', 'why'], model: 'why', together: 'infer' },
     { id: 'mill', name: 'The Mill of Steps', goal: 'Load the cart in the order things happen.', skill: 'RDG.L04.06', bank: MILL, plan: ['order', 'before', 'order', 'before', 'before'], model: 'order', together: 'before' }
   ];
