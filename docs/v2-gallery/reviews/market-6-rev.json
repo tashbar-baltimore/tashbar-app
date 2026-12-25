@@ -1,0 +1,28 @@
+{
+  "game": "Market Street (v2/app/games/market), three missions, seat REV-G-MARKET-6",
+  "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS (independent; built none of Market Street)",
+  "builder": "session_01T4M7XogVSThs6dthWizYv6",
+  "date": "2026-12-25",
+  "commit": "6801b2748",
+  "verdict": "FAIL: 1 MUST",
+  "how": "Built the exact SHA in a scratch worktree (V2_OUT, node v2/build.js). Ran v2/tests/market.js with MK_ONLY=g2 at the exact SHA: fails []. Cold-played the whole game 4 times at real speed (no GKIT_SPEED) in headless Chromium, emulation only, synthetic boy, no hardware: keys at 1366x768 and touch at 390x844, each fluent and struggling (planned misses, a planned wrong way at a corner, How to do it opened, pause mid-question and mid-drive). Driver aid, disclosed: in the scratch site copy only, drive.js exposed read-only handles (D._things, D._me, D._S, D._cs) so the bot could see the road and the corner signs; no game logic changed. Nothing stored in the project but this file.",
+  "runs": [
+    "kF 1366 keys, k-long, fluent: 56 s, 8/8 right, 3/3 corners, beat Dovi, all 3 mission stars, 8 turbos, no page errors.",
+    "tF 390 touch, k-where, fluent: 58 s, 8/8, 3/3 corners by tapping the signs, beat Dovi, 3 stars, no errors.",
+    "kS 1366 keys, c-clock, struggling (misses on cards 1 and 4, wrong way at corner 1): 128 s, 11 cards; How to do it text right for the question; stars ☆ Shop Run · ⭐ Clock-Tower Lanes · ⭐ Race Home; beat Dovi; no errors.",
+    "tS 390 touch, m2-coins, struggling (misses on cards 2, 5, 7, wrong way at corner 2, 3.5 s thinking): 143 s, 14 cards; How to do it for 'Pay 36¢' right (quarter, dime, penny; a nickel is too much); stars ☆ · ⭐ · ⭐; Dovi won; corner waited 3 times; no errors."
+  ],
+  "passes": [
+    "Every answer and every How to do it seen was right.",
+    "Pause mid-question: street frozen and the card stays (all 4 runs). Pause mid-drive at 1366: me 23.19 -> 23.19, then resumes. At 390 one 0.3 m step was recorded right after the pause tap (rival 0.002); drive.js frame() returns early while D.paused, so this is one frame already in flight, not a defect.",
+    "The corner waits for him; a hop is not a pick; turbo banks and fires; a miss card waits for Got it.",
+    "Three missions read as three different jobs (shop run, choose the corner, race Dovi) with their own street pictures; screens fit at both sizes."
+  ],
+  "musts": [
+    "MUST 1 (earned reward does not match the mission): Mission 3 says 'The Race Home. Beat Dovi to Zeidy's door!' but mStar(3) (game.js:47) is only R.mMiss[3] <= 1; it never looks at the race. In run tS the end card shows '⭐ The Race Home' right above 'Dovi got there first with the challos. Race him again!'. The star must need what the mission asks (beat Dovi; keeping the miss limit is fine), or the mission line must say what the star is for. A check in market.js should fail when Dovi wins and the star is still given."
+  ],
+  "shoulds": [
+    "Mission 2 says 'Pick the right way at every corner' but its star allows one wrong corner (R.mCorner[1]-R.mCorner[0] <= 1): run tS got ⭐ with 2 of 3. Make the words and the rule say the same thing.",
+    "A fluent run is about 1 minute (8 errands); consider a longer street or more errands at the top level so a strong boy gets more practice."
+  ]
+}
