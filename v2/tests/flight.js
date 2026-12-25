@@ -47,6 +47,7 @@ module.exports = async function (browser) {
         for (let x = 0; x <= 10; x++) for (let y = 0; y <= 10; y++) if (B.judge(L.id, i, x + ',' + y).ok) right.push(x + ',' + y);
         if (right.length !== 1) bad.push(t + ': ' + right.length + ' right crossings');
         const v = B.judge(L.id, i, right[0] === '0,0' ? '1,1' : '0,0'); if (!v.why || v.why.split(/\s+/).length > 10) bad.push(t + ': miss line "' + v.why + '"');
+        if (it.d && it.d.roofs && it.d.at && it.d.roofs.some(q => q[0] === it.d.at[0] && q[1] === it.d.at[1] - 1)) bad.push(t + ': a house stands in front of the right house (one row nearer) and hides its roof');
         if (it.kind === 'drop') { const [x, y] = right[0].split(','); if (x !== y && B.judge(L.id, i, y + ',' + x).slip !== 'swap') bad.push(t + ': the up-first swap is not named'); }
         if (it.kind === 'route') { if (B.judge(L.id, i, it.d.tree.join(',')).slip !== 'tree') bad.push(t + ': the tree corner is not named');
           if (it.d.at[0] !== it.d.a[0] && it.d.at[0] !== it.d.b[0] || it.d.at[1] !== it.d.a[1] && it.d.at[1] !== it.d.b[1]) bad.push(t + ': the open turn is not on both lines');
@@ -92,15 +93,21 @@ module.exports = async function (browser) {
       for (let x = 0; x <= 10; x++) for (let y = 0; y <= 10; y++) if (B.judge(c.lv, c.i, x + ',' + y, c).ok) return { key: x + ',' + y, w: { at: [x, y] } }; return null; };
       window.__wrong = function () { const F = window.__flight, c = F.state().cur, r = window.__right(); if (c.keys) { let j = c.keys.findIndex(k => k !== r.key && F.B.judge(c.lv, c.i, k, c).slip === 'swap'); if (j < 0) j = c.keys.findIndex(k => k !== r.key); return { key: c.keys[j], w: c.kind === 'land' ? { field: j } : { gate: j } }; }
         const p = r.key.split(','), sw = p[1] + ',' + p[0]; let k = sw !== r.key && !F.B.judge(c.lv, c.i, sw, c).ok ? sw : (p[0] === '0' ? '1' : '0') + ',' + p[1]; if (F.B.judge(c.lv, c.i, k, c).ok) k = '0,0'; return { key: k, w: { at: k.split(',').map(Number) } }; };` });
-    return { ctx, pg, errs };
+    return { ctx, pg: named(pg), errs };
   };
   const dbg = (...a) => { if (process.env.FL_DEBUG) console.error('[fl]', ...a); };
   /* run 8 shard 11 (fb7df0609): one 'waitForFunction: Timeout 40000ms' named no step and did not come back here (3/3 runs, CPU x4 and x8 pass): a turn
      that never comes back now says where it stalled and what the game was doing, so the next one can be fixed (the 40 s wait is unchanged) */
-  const armed = (pg) => { const at = 'line ' + ((/flight\.js:(\d+)/.exec(new Error().stack.split('\n').slice(2).join(' ')) || [])[1] || '?'); return pg.waitForFunction(() => { const s = window.__flight.state(); return s.armed && s.cur && s.cur.ok == null; }, null, { timeout: 40000 })
-    .catch(async e => {
-      const q = await pg.evaluate(() => { const s = window.__flight.state(); return { R: !!s.R, lv: s.R && s.R.lv, k: s.R && s.R.k, armed: s.armed, cur: s.cur && { kind: s.cur.kind, ok: s.cur.ok }, miss: !!document.querySelector('.gk-miss'), why: !document.querySelector('#why').hidden, pause: !!document.querySelector('.fl-pause'), goal: !!window.__flight.W.goal() }; }).catch(x => String(x).slice(0, 80));
-      throw new Error('no turn came back in 40 s (' + at + '): ' + JSON.stringify(q)); }); };
+  const lineOf = (st) => 'line ' + ((/flight\.js:(\d+)/.exec(st.split('\n').slice(2).join(' ')) || [])[1] || '?');
+  const snap = (pg) => pg.evaluate(() => { const s = window.__flight && window.__flight.state(); if (!s) return 'no game'; return { R: !!s.R, lv: s.R && s.R.lv, k: s.R && s.R.k, armed: s.armed, cur: s.cur && { kind: s.cur.kind, lv: s.cur.lv, ok: s.cur.ok }, miss: !!document.querySelector('.gk-miss'), why: !(document.querySelector('#why') || {}).hidden, pause: !!document.querySelector('.fl-pause'), end: !!document.querySelector('.fl-end'), goal: !!window.__flight.W.goal() }; }).catch(x => String(x).slice(0, 80));
+  const armed = (pg) => { const at = lineOf(new Error().stack); return pg.waitForFunction(() => { const s = window.__flight.state(); return s.armed && s.cur && s.cur.ok == null; }, null, { timeout: 40000 })
+    .catch(async e => { throw new Error('no turn came back in 40 s (' + at + '): ' + JSON.stringify(await snap(pg))); }); };
+  /* REV-G-FLIGHT-3-R4 SHOULD-2: every other wait in this test that runs out says its line and what the game was doing (no wait is longer or shorter) */
+  const named = (pg) => new Proxy(pg, { get: (t, k) => {
+    if (k === 'waitForFunction' || k === 'waitForSelector') return (...a) => { const at = lineOf(new Error().stack);
+      return t[k](...a).catch(async e => { if (/^no turn came back/.test(e.message) || / \(line \d+\): /.test(e.message)) throw e;
+        throw new Error(k + ' ran out (' + at + '): ' + String(e.message).split('\n')[0].slice(0, 120) + ': ' + JSON.stringify(await snap(t))); }); };
+    const v = t[k]; return typeof v === 'function' ? v.bind(t) : v; } });
   const answer = (pg, right) => pg.evaluate((right) => { const a = right ? window.__right() : window.__wrong(); window.__flight.choose(a.key, a.w); return a.key; }, right);
   /* one whole turn (G-FLIGHT 12-25): a BUILD or PLAN turn has more than one part; answer each part until the turn is counted */
   const playTurn = async (pg, right) => { const n0 = await pg.evaluate(() => window.__flight.state().R.answers.length);

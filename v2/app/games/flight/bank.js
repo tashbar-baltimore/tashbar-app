@@ -224,7 +224,8 @@
   fillShapes('E3', [function (id) { landN(id, R(3, 6)); }, function (id) { countRA(id, PICK([0, 1, 2, 4])); }, function (id) { countSides(id, PICK(['iso', 'rhom', 'para', 'house', 'pent', 'hex'])); }, function (id) { landRA(id, PICK([0, 1, 2, 4])); }, function (id) { name3(id, PICK(['rect', 'rhom'])); }], 24);
 
   /* ---------- chapter 4: the flood (rescue) ---------- */
-  function offOf(p) { return R(0, 1) ? [p[0] + (p[0] < 9 ? 1 : -1), p[1]] : [p[0], p[1] + (p[1] < 9 ? 1 : -1)]; }
+  /* REV-G-FLIGHT-3-R4 SHOULD-1: the house one post off is beside his house or behind it, never in front (a house one row nearer hid his roof: 390, about 19x19 px left) */
+  function offOf(p) { return R(0, 1) || p[1] >= 9 ? [p[0] + (p[0] < 9 ? 1 : -1), p[1]] : [p[0], p[1] + 1]; }
   /* a raft on a roof: three roofs stand at the point, its swap and one post off; any crossing can be his drop */
   function roof(id) {
     var p = pt(), sw = [p[1], p[0]], off = offOf(p);
