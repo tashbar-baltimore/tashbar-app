@@ -48,11 +48,22 @@ function repairFor(id, opts){ opts = opts || {}; const i = lessonOfSkill(id), ch
    one he does not have. Before the letters band counts as passed, the later letter of each "Side by side" look-alike lesson is read
    (hidden look-alike gaps); a miss there starts him at that side-by-side lesson. One slip in the whole placement is forgiven (another
    item of the same lesson is asked). At most MAXP reads. ask(item) -> true / false, or a Promise of it (the grown-up's tap). Returns a Promise. */
-async function quickPlace(ask){ const C = CO(), secs = SY().placeSections(), log = [], verifyLater = []; let n = 0, start = null, why = '', forgiven = false;
-  const cap = () => log.filter(x => !x.ok).length <= 2 ? MAXP_STRONG : MAXP;
-  const probe = async (it, sec) => { n++; const ok = !!(await ask(copy(it))); log.push({sec, lesson: it.lesson, skill: it.skill, show: it.show, ok}); return ok; };
+async function quickPlace(ask, opts){ opts = opts || {}; const C = CO(), secs = SY().placeSections(), log = [], verifyLater = []; let n = 0, start = null, why = '', forgiven = false, run2 = 0, halted = false;
+  /* Royal Next (B-NEXT) options, all off by default so the candidate's placement is unchanged:
+     opts.entry: the very first sign is the easiest one (the first letter); a miss there places him at lesson 0 after one read.
+     opts.maxRun = k: never k+1 misses in a row: after k misses in a row the next ask is a BREATHER, a sign he already read right
+       in this placement (a real read, kept in the log as breather:true, not a placement probe and not counted toward the cap);
+       a miss on a breather means he is tired: the placement stops there and he starts at the lowest lesson still open. */
+  const cap = () => halted ? n : log.filter(x => !x.ok && !x.breather).length <= 2 ? MAXP_STRONG : MAXP, rights = [];
+  const breathe = async () => { const b = rights.filter(x => !log.some(y => y.breather && y.show === x.show)).pop() || rights[rights.length - 1]; if(!b) return true;
+    const ok = !!(await ask(copy(b))); log.push({sec: 'breather', lesson: b.lesson, skill: b.skill, show: b.show, ok, breather: true}); run2 = 0; if(!ok) halted = true; return ok; };
+  const probe = async (it, sec) => { if(halted) return false; if(opts.maxRun && run2 >= opts.maxRun && !(await breathe())) return false;
+    n++; const ok = !!(await ask(copy(it))); log.push({sec, lesson: it.lesson, skill: it.skill, show: it.show, ok});
+    if(ok) rights.push(it); run2 = ok ? 0 : run2 + 1; return ok; };
   const again = async (it, sec, items) => { if(forgiven || n >= cap()) return false; forgiven = true;   // the one forgiven slip: another item of the same skill (a different skill would hide a gap)
     const alt = items.find(x => x.skill === it.skill && x.show !== it.show); return alt ? await probe(alt, sec) : false; };
+  if(opts.entry && secs.length){ const e = secs[0].items[0];
+    if(!(await probe(e, secs[0].id))) return done(e.lesson, 'He starts at the very beginning: ' + C.SEQ[e.lesson].t + '.'); }
   let items = [], floor = -1;   // items: this section's items above what earlier sections already proved (floor = the last lesson proven)
   const firm = async (s, k) => { const it = items[k]; return (await probe(it, secs[s].id)) || (await again(it, secs[s].id, secs[s].items)); };
   const twins = async (s, below) => { const lo = items[0].lesson, hi = Math.min(items[items.length - 1].lesson, below - 1);
@@ -79,8 +90,10 @@ async function quickPlace(ask){ const C = CO(), secs = SY().placeSections(), log
     if(s === 0 && n < cap()){ const t = await twins(s, start); if(t >= 0 && t < start){ start = t; why = 'He mixes a look-alike pair; he starts at ' + C.SEQ[t].t + '.'; break; } }
     why = hi > lo ? 'Not sure where in ' + secs[s].name + ' (reads ran out); he starts at the first lesson not shown. The grown-up can run the detailed check.' : 'First lesson he does not have yet, in ' + secs[s].name + '.'; }
   if(start == null){ start = C.SEQ.length - 1; why = 'He read every sampled item; he starts at the top. The detailed check confirms.'; }
-  const confident = !/not sure|stopped/i.test(why);
-  return {start, title: C.SEQ[start].t, land: (C.LANDS[C.SEQ[start].u] || {}).name, reads: n, misses: log.filter(x => !x.ok).length, log, verifyLater, confident, why, version: version()}; }
+  if(halted && start != null) why = 'He missed a sign he had read a minute before, so placement stopped (he was tired); he starts at ' + C.SEQ[start].t + ', the first lesson he did not show. It is checked again as he goes.';
+  return done(start, why);
+  function done(start, why){ const confident = !/not sure|stopped/i.test(why);
+  return {start, title: C.SEQ[start].t, land: (C.LANDS[C.SEQ[start].u] || {}).name, reads: n, misses: log.filter(x => !x.ok && !x.breather).length, breathers: log.filter(x => x.breather).length, log, verifyLater, confident, why, halted, version: version()}; } }
 
 /* the full 1.0 checkup on a copy, for comparison and for the grown-up's detailed check */
 function authorityPlace(ask){ const Y = SY(), P = Y.placeStart(), S = {}; let n = 0;
