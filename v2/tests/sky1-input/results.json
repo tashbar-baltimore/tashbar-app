@@ -2664,5 +2664,1631 @@
     "what": "Valley beside the strip on purpose, numpad 1366"
    }
   }
+ },
+ "proof9b_models_landing": {
+  "game_sha": "c0eba22725b8831fb89f4b0c4de44ab137cc0de7",
+  "drivers_sha": "see the commit after 4e005bbb7 (relief-play.js phone offset 22)",
+  "how": "Emulated Chromium (SwiftShader, no GPU), scripted player with real key, number-pad and one-finger on-screen button events, served locally. Not a person, not hardware. Frame rates are measured in the page (requestAnimationFrame gaps) by perf-probe.js; one play at a time except the refused-landing plays (two at a time).",
+  "findings": [
+   "Phone card no longer covers anything: 0 overlaps of card, counters, hold, hint, landing panel and flags in every full phone play (vt, rt, vst, rst); 1-2 touching samples in the idle plays.",
+   "Frames: phone 59.9 fps median and 10th percentile, flying and in every landing phase; laptop Valley 30/20, Relief 60/30 flying and 30/30 landing (SwiftShader, CPU only). His plane model on screen in 210-270 ms (local files).",
+   "Refused landings with real input: off the line (laptop and phone) and straight across before the strip (laptop and phone): never landed, card says Line up / Come round, then he lands. Speed at the crossing 14 m/s on laptop and Relief phone; the Valley phone cross was at 26.7 m/s (one finger cannot turn and hold Slower), so only the laptop Valley cross isolates the heading.",
+   "Mutants (copies of the page, not kept): a 40 m lane lands him off the line; a heading rule of 3.2 rad lands him across: both caught.",
+   "Driver bugs found and fixed on the way: the phone driver lifted its finger every loop (0/1 vs true/false); the old beside-the-runway mode circled its own point.",
+   "vk first run took 357 s (about 4 minutes between mail 11 and 13, plane far from the houses); not reproduced (rerun 126 s); cause not found."
+  ],
+  "runs": {
+   "vk": {
+    "what": "Valley Gold keys 1366 L1 n=20 (first run 357 s, see note; rerun vk2 126 s)",
+    "mode": "keys",
+    "W": "1366",
+    "secs": 357,
+    "right": 20,
+    "wrong": 1,
+    "factsPerMin": 3.4,
+    "landings": 5,
+    "stars": 3,
+    "errs": [],
+    "plane": "game-plane-gold",
+    "comeRounds": 0,
+    "frames": {
+     "go": {
+      "frames": 264,
+      "fps": 29.9,
+      "fps10": 20,
+      "worstMs": 50
+     },
+     "fly": {
+      "frames": 9075,
+      "fps": 30,
+      "fps10": 29.9,
+      "worstMs": 67
+     },
+     "glide": {
+      "frames": 640,
+      "fps": 30,
+      "fps10": 20,
+      "worstMs": 50
+     },
+     "roll": {
+      "frames": 205,
+      "fps": 30,
+      "fps10": 20,
+      "worstMs": 50
+     },
+     "stop": {
+      "frames": 110,
+      "fps": 29.9,
+      "fps10": 20,
+      "worstMs": 50
+     }
+    },
+    "landingFrames": {
+     "frames": 1219,
+     "fps": 30,
+     "fps10": 20,
+     "worstMs": 50
+    },
+    "load_ms": {
+     "plane": 255,
+     "world": 255
+    },
+    "modelCost": {
+     "fly": {
+      "calls": 122,
+      "tris": 65660
+     },
+     "land": {
+      "calls": 129,
+      "tris": 66346
+     }
+    },
+    "overlap": {
+     "samples": 1420,
+     "hits": 0,
+     "kinds": {}
+    },
+    "waitFair": true
+   },
+   "vn": {
+    "what": "Valley Hawk numpad 1366 L3 n=20",
+    "mode": "numpad",
+    "W": "1366",
+    "secs": 122,
+    "right": 20,
+    "wrong": 0,
+    "factsPerMin": 9.8,
+    "landings": 5,
+    "stars": 3,
+    "errs": [],
+    "plane": "game-plane-hawk",
+    "comeRounds": 0,
+    "frames": {
+     "go": {
+      "frames": 268,
+      "fps": 30,
+      "fps10": 20,
+      "worstMs": 50
+     },
+     "fly": {
+      "frames": 2212,
+      "fps": 30,
+      "fps10": 20,
+      "worstMs": 67
+     },
+     "glide": {
+      "frames": 661,
+      "fps": 30,
+      "fps10": 29.9,
+      "worstMs": 50
+     },
+     "roll": {
+      "frames": 216,
+      "fps": 30,
+      "fps10": 20,
+      "worstMs": 50
+     },
+     "stop": {
+      "frames": 112,
+      "fps": 29.9,
+      "fps10": 20,
+      "worstMs": 50
+     }
+    },
+    "landingFrames": {
+     "frames": 1257,
+     "fps": 30,
+     "fps10": 20,
+     "worstMs": 50
+    },
+    "load_ms": {
+     "plane": 256,
+     "world": 256
+    },
+    "modelCost": {
+     "fly": {
+      "calls": 124,
+      "tris": 66358
+     },
+     "land": {
+      "calls": 118,
+      "tris": 66398
+     }
+    },
+    "overlap": {
+     "samples": 485,
+     "hits": 1,
+     "kinds": {
+      "flag+flag": 1
+     }
+    },
+    "waitFair": true
+   },
+   "vt": {
+    "what": "Valley Storm touch 390 L2 n=20",
+    "mode": "touch",
+    "W": "390",
+    "secs": 152,
+    "right": 20,
+    "wrong": 1,
+    "factsPerMin": 7.9,
+    "landings": 5,
+    "stars": 3,
+    "errs": [],
+    "plane": "game-plane-storm",
+    "comeRounds": 0,
+    "frames": {
+     "go": {
+      "frames": 590,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 33
+     },
+     "fly": {
+      "frames": 6096,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 50
+     },
+     "glide": {
+      "frames": 1493,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     },
+     "roll": {
+      "frames": 449,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     },
+     "stop": {
+      "frames": 251,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 50
+     }
+    },
+    "landingFrames": {
+     "frames": 2783,
+     "fps": 59.9,
+     "fps10": 59.9,
+     "worstMs": 50
+    },
+    "load_ms": {
+     "plane": 253,
+     "world": 253
+    },
+    "modelCost": {
+     "fly": {
+      "calls": 100,
+      "tris": 63592
+     },
+     "land": {
+      "calls": 90,
+      "tris": 62712
+     }
+    },
+    "overlap": {
+     "samples": 602,
+     "hits": 0,
+     "kinds": {}
+    },
+    "waitFair": true
+   },
+   "vst": {
+    "what": "Valley slow (6 s waits) touch 390",
+    "mode": "touch",
+    "W": "390",
+    "secs": 189,
+    "right": 10,
+    "wrong": 0,
+    "factsPerMin": 3.2,
+    "landings": 3,
+    "stars": 3,
+    "errs": [],
+    "plane": "game-plane-2",
+    "comeRounds": 0,
+    "frames": {
+     "go": {
+      "frames": 177,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 33
+     },
+     "fly": {
+      "frames": 10021,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 50
+     },
+     "glide": {
+      "frames": 753,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     },
+     "roll": {
+      "frames": 140,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     },
+     "stop": {
+      "frames": 85,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     }
+    },
+    "landingFrames": {
+     "frames": 1155,
+     "fps": 59.9,
+     "fps10": 59.9,
+     "worstMs": 33
+    },
+    "load_ms": {
+     "plane": 259,
+     "world": 259
+    },
+    "modelCost": {
+     "fly": {
+      "calls": 90,
+      "tris": 62168
+     },
+     "land": {
+      "calls": 80,
+      "tris": 61810
+     }
+    },
+    "overlap": {
+     "samples": 750,
+     "hits": 0,
+     "kinds": {}
+    },
+    "waits": 10,
+    "waitFair": true
+   },
+   "vit": {
+    "what": "Valley idle 45 s + pause touch 390",
+    "mode": "touch",
+    "W": "390",
+    "secs": 98,
+    "right": 5,
+    "wrong": 0,
+    "factsPerMin": 3.1,
+    "landings": 1,
+    "stars": 3,
+    "errs": [],
+    "plane": "game-plane-2",
+    "comeRounds": 0,
+    "frames": {
+     "go": {
+      "frames": 99,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     },
+     "fly": {
+      "frames": 5026,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 50
+     },
+     "glide": {
+      "frames": 378,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     },
+     "roll": {
+      "frames": 93,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     }
+    },
+    "landingFrames": {
+     "frames": 570,
+     "fps": 59.9,
+     "fps10": 59.9,
+     "worstMs": 17
+    },
+    "load_ms": {
+     "plane": 237,
+     "world": 237
+    },
+    "modelCost": {
+     "fly": {
+      "calls": 106,
+      "tris": 64284
+     },
+     "land": {
+      "calls": 64,
+      "tris": 60208
+     }
+    },
+    "overlap": {
+     "samples": 388,
+     "hits": 1,
+     "kinds": {
+      "edge+panel": 1
+     }
+    },
+    "waitFair": true,
+    "idle": {
+     "secs": 45,
+     "counted": 0,
+     "holdSame": true,
+     "inValley": true,
+     "ground": -7,
+     "y": 6
+    },
+    "pause": {
+     "movedBeforeKey": 3.71,
+     "moved": 0,
+     "counted": 0,
+     "holdSame": true,
+     "movesAfter": true
+    }
+   },
+   "rk": {
+    "what": "Relief Hawk keys 1366 L1 n=20",
+    "mode": "keys",
+    "W": "1366",
+    "secs": 133,
+    "right": 20,
+    "wrong": 1,
+    "factsPerMin": 9,
+    "landings": 4,
+    "stars": 3,
+    "errs": [],
+    "plane": "game-plane-hawk",
+    "comeRounds": 0,
+    "frames": {
+     "go": {
+      "frames": 326,
+      "fps": 30,
+      "fps10": 29.9,
+      "worstMs": 34
+     },
+     "fly": {
+      "frames": 4902,
+      "fps": 59.9,
+      "fps10": 30,
+      "worstMs": 50
+     },
+     "glide": {
+      "frames": 467,
+      "fps": 59.9,
+      "fps10": 29.9,
+      "worstMs": 33
+     },
+     "roll": {
+      "frames": 164,
+      "fps": 30,
+      "fps10": 29.9,
+      "worstMs": 34
+     },
+     "stop": {
+      "frames": 126,
+      "fps": 30,
+      "fps10": 29.9,
+      "worstMs": 33
+     }
+    },
+    "landingFrames": {
+     "frames": 1083,
+     "fps": 30,
+     "fps10": 29.9,
+     "worstMs": 34
+    },
+    "load_ms": {
+     "plane": 214,
+     "world": 214
+    },
+    "modelCost": {
+     "fly": {
+      "calls": 207,
+      "tris": 18820
+     },
+     "land": {
+      "calls": 130,
+      "tris": 11994
+     }
+    },
+    "overlap": {
+     "samples": 530,
+     "hits": 0,
+     "kinds": {}
+    },
+    "waitFair": true
+   },
+   "rn": {
+    "what": "Relief Storm numpad 1366 L3 n=20",
+    "mode": "numpad",
+    "W": "1366",
+    "secs": 145,
+    "right": 20,
+    "wrong": 0,
+    "factsPerMin": 8.3,
+    "landings": 4,
+    "stars": 3,
+    "errs": [],
+    "plane": "game-plane-storm",
+    "comeRounds": 0,
+    "frames": {
+     "go": {
+      "frames": 322,
+      "fps": 30,
+      "fps10": 29.9,
+      "worstMs": 50
+     },
+     "fly": {
+      "frames": 5434,
+      "fps": 59.9,
+      "fps10": 30,
+      "worstMs": 34
+     },
+     "glide": {
+      "frames": 757,
+      "fps": 59.9,
+      "fps10": 29.9,
+      "worstMs": 33
+     },
+     "roll": {
+      "frames": 168,
+      "fps": 30,
+      "fps10": 29.9,
+      "worstMs": 33
+     },
+     "stop": {
+      "frames": 122,
+      "fps": 30,
+      "fps10": 29.9,
+      "worstMs": 50
+     }
+    },
+    "landingFrames": {
+     "frames": 1369,
+     "fps": 30.1,
+     "fps10": 29.9,
+     "worstMs": 50
+    },
+    "load_ms": {
+     "plane": 209,
+     "world": 209
+    },
+    "modelCost": {
+     "fly": {
+      "calls": 157,
+      "tris": 14544
+     },
+     "land": {
+      "calls": 124,
+      "tris": 11626
+     }
+    },
+    "overlap": {
+     "samples": 578,
+     "hits": 0,
+     "kinds": {}
+    },
+    "waitFair": true
+   },
+   "rt": {
+    "what": "Relief Gold touch 390 L2 n=20",
+    "mode": "touch",
+    "W": "390",
+    "secs": 158,
+    "right": 20,
+    "wrong": 1,
+    "factsPerMin": 7.6,
+    "landings": 4,
+    "stars": 3,
+    "errs": [],
+    "plane": "game-plane-gold",
+    "comeRounds": 0,
+    "frames": {
+     "go": {
+      "frames": 536,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     },
+     "fly": {
+      "frames": 7418,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 33
+     },
+     "glide": {
+      "frames": 973,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     },
+     "roll": {
+      "frames": 275,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     },
+     "stop": {
+      "frames": 237,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     }
+    },
+    "landingFrames": {
+     "frames": 2021,
+     "fps": 59.9,
+     "fps10": 59.9,
+     "worstMs": 17
+    },
+    "load_ms": {
+     "plane": 208,
+     "world": 208
+    },
+    "modelCost": {
+     "fly": {
+      "calls": 111,
+      "tris": 10288
+     },
+     "land": {
+      "calls": 64,
+      "tris": 6298
+     }
+    },
+    "overlap": {
+     "samples": 629,
+     "hits": 0,
+     "kinds": {}
+    },
+    "waitFair": true
+   },
+   "rst": {
+    "what": "Relief slow (6 s waits) touch 390",
+    "mode": "touch",
+    "W": "390",
+    "secs": 204,
+    "right": 10,
+    "wrong": 0,
+    "factsPerMin": 2.9,
+    "landings": 2,
+    "stars": 3,
+    "errs": [],
+    "plane": "game-plane-2",
+    "comeRounds": 0,
+    "frames": {
+     "go": {
+      "frames": 146,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     },
+     "fly": {
+      "frames": 11145,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 50
+     },
+     "glide": {
+      "frames": 716,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     },
+     "roll": {
+      "frames": 61,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     },
+     "stop": {
+      "frames": 79,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     }
+    },
+    "landingFrames": {
+     "frames": 1002,
+     "fps": 59.9,
+     "fps10": 59.9,
+     "worstMs": 17
+    },
+    "load_ms": {
+     "plane": 232,
+     "world": 232
+    },
+    "modelCost": {
+     "fly": {
+      "calls": 112,
+      "tris": 10116
+     },
+     "land": {
+      "calls": 78,
+      "tris": 7150
+     }
+    },
+    "overlap": {
+     "samples": 810,
+     "hits": 0,
+     "kinds": {}
+    },
+    "waits": 10,
+    "waitFair": true
+   },
+   "rit": {
+    "what": "Relief idle 45 s + pause touch 390",
+    "mode": "touch",
+    "W": "390",
+    "secs": 76,
+    "right": 5,
+    "wrong": 0,
+    "factsPerMin": 4,
+    "landings": 0,
+    "stars": 3,
+    "errs": [],
+    "plane": "game-plane-2",
+    "comeRounds": 0,
+    "frames": {
+     "go": {
+      "frames": 89,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     },
+     "fly": {
+      "frames": 4187,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 33
+     }
+    },
+    "landingFrames": {
+     "frames": 89,
+     "fps": 59.9,
+     "fps10": 59.9,
+     "worstMs": 17
+    },
+    "load_ms": {
+     "plane": 216,
+     "world": 216
+    },
+    "modelCost": {
+     "fly": {
+      "calls": 182,
+      "tris": 15608
+     },
+     "land": {
+      "calls": 68,
+      "tris": 5874
+     }
+    },
+    "overlap": {
+     "samples": 300,
+     "hits": 2,
+     "kinds": {
+      "flag+flag": 2
+     }
+    },
+    "waitFair": true,
+    "idle": {
+     "secs": 45,
+     "counted": 0,
+     "holdSame": true,
+     "inBay": true
+    },
+    "pause": {
+     "moved": 0,
+     "counted": 0,
+     "movesAfter": true
+    }
+   },
+   "vbf": {
+    "what": "Valley too fast on purpose keys 1366",
+    "mode": "keys",
+    "W": "1366",
+    "secs": 33,
+    "right": 5,
+    "wrong": 0,
+    "factsPerMin": 9.1,
+    "landings": 2,
+    "stars": 3,
+    "errs": [],
+    "plane": "game-plane-2",
+    "comeRounds": 1,
+    "frames": {
+     "go": {
+      "frames": 40,
+      "fps": 29.9,
+      "fps10": 20,
+      "worstMs": 50
+     },
+     "fly": {
+      "frames": 673,
+      "fps": 29.9,
+      "fps10": 20,
+      "worstMs": 67
+     },
+     "glide": {
+      "frames": 67,
+      "fps": 30,
+      "fps10": 20,
+      "worstMs": 50
+     },
+     "roll": {
+      "frames": 40,
+      "fps": 29.9,
+      "fps10": 20,
+      "worstMs": 50
+     }
+    },
+    "landingFrames": {
+     "frames": 147,
+     "fps": 29.9,
+     "fps10": 20,
+     "worstMs": 50
+    },
+    "load_ms": {
+     "plane": 429,
+     "world": 429
+    },
+    "modelCost": {
+     "fly": {
+      "calls": 103,
+      "tris": 63420
+     },
+     "land": {
+      "calls": 119,
+      "tris": 64976
+     }
+    },
+    "overlap": {
+     "samples": 128,
+     "hits": 0,
+     "kinds": {}
+    },
+    "waitFair": true
+   },
+   "rbf": {
+    "what": "Relief too fast on purpose keys 1366",
+    "mode": "keys",
+    "W": "1366",
+    "secs": 76,
+    "right": 10,
+    "wrong": 0,
+    "factsPerMin": 7.9,
+    "landings": 2,
+    "stars": 3,
+    "errs": [],
+    "plane": "game-plane-2",
+    "comeRounds": 1,
+    "frames": {
+     "go": {
+      "frames": 124,
+      "fps": 30,
+      "fps10": 29.9,
+      "worstMs": 50
+     },
+     "fly": {
+      "frames": 2787,
+      "fps": 59.9,
+      "fps10": 29.9,
+      "worstMs": 67
+     },
+     "glide": {
+      "frames": 74,
+      "fps": 30,
+      "fps10": 29.9,
+      "worstMs": 33
+     },
+     "roll": {
+      "frames": 46,
+      "fps": 30,
+      "fps10": 29.9,
+      "worstMs": 34
+     },
+     "stop": {
+      "frames": 38,
+      "fps": 30,
+      "fps10": 20,
+      "worstMs": 50
+     }
+    },
+    "landingFrames": {
+     "frames": 282,
+     "fps": 30,
+     "fps10": 29.9,
+     "worstMs": 50
+    },
+    "load_ms": {
+     "plane": 311,
+     "world": 311
+    },
+    "modelCost": {
+     "fly": {
+      "calls": 201,
+      "tris": 17998
+     },
+     "land": {
+      "calls": 106,
+      "tris": 9186
+     }
+    },
+    "overlap": {
+     "samples": 301,
+     "hits": 0,
+     "kinds": {}
+    },
+    "waitFair": true
+   },
+   "vol": {
+    "what": "Valley off the line (24 m) numpad 1366",
+    "mode": "numpad",
+    "W": "1366",
+    "secs": 50,
+    "right": 5,
+    "wrong": 0,
+    "factsPerMin": 6,
+    "landings": 2,
+    "stars": 3,
+    "errs": [],
+    "plane": "game-plane-2",
+    "comeRounds": 1,
+    "frames": {
+     "go": {
+      "frames": 42,
+      "fps": 29.9,
+      "fps10": 20,
+      "worstMs": 50
+     },
+     "fly": {
+      "frames": 1131,
+      "fps": 29.9,
+      "fps10": 20,
+      "worstMs": 67
+     },
+     "glide": {
+      "frames": 90,
+      "fps": 30,
+      "fps10": 20,
+      "worstMs": 50
+     },
+     "roll": {
+      "frames": 41,
+      "fps": 30,
+      "fps10": 20,
+      "worstMs": 50
+     }
+    },
+    "landingFrames": {
+     "frames": 173,
+     "fps": 29.9,
+     "fps10": 20,
+     "worstMs": 50
+    },
+    "load_ms": {
+     "plane": 384,
+     "world": 384
+    },
+    "modelCost": {
+     "fly": {
+      "calls": 109,
+      "tris": 63324
+     },
+     "land": {
+      "calls": 119,
+      "tris": 64636
+     }
+    },
+    "overlap": {
+     "samples": 197,
+     "hits": 0,
+     "kinds": {}
+    },
+    "waitFair": true,
+    "offTest": {
+     "mode": "line",
+     "ph": 1,
+     "n": 52,
+     "minB": 22.03699999999999,
+     "maxB": 29.182,
+     "minDh": 0.003795993481561899,
+     "landed": false,
+     "cards": [
+      "Land to finish. | ",
+      "Land to finish. | Line up with the lamps.",
+      "Come round and try again. | Line up with the lamps.",
+      "Come round and try again. | "
+     ],
+     "done": true,
+     "vMax": 14,
+     "slowN": 52
+    }
+   },
+   "rol": {
+    "what": "Relief off the line (16 m) keys 1366",
+    "mode": "keys",
+    "W": "1366",
+    "secs": 113,
+    "right": 10,
+    "wrong": 0,
+    "factsPerMin": 5.3,
+    "landings": 2,
+    "stars": 3,
+    "errs": [],
+    "plane": "game-plane-2",
+    "comeRounds": 1,
+    "frames": {
+     "go": {
+      "frames": 134,
+      "fps": 30,
+      "fps10": 29.9,
+      "worstMs": 34
+     },
+     "fly": {
+      "frames": 4615,
+      "fps": 59.9,
+      "fps10": 29.9,
+      "worstMs": 50
+     },
+     "glide": {
+      "frames": 78,
+      "fps": 30,
+      "fps10": 29.9,
+      "worstMs": 33
+     },
+     "roll": {
+      "frames": 51,
+      "fps": 30,
+      "fps10": 29.9,
+      "worstMs": 33
+     },
+     "stop": {
+      "frames": 41,
+      "fps": 30,
+      "fps10": 29.9,
+      "worstMs": 33
+     }
+    },
+    "landingFrames": {
+     "frames": 304,
+     "fps": 30,
+     "fps10": 29.9,
+     "worstMs": 34
+    },
+    "load_ms": {
+     "plane": 295,
+     "world": 295
+    },
+    "modelCost": {
+     "fly": {
+      "calls": 152,
+      "tris": 13428
+     },
+     "land": {
+      "calls": 114,
+      "tris": 10098
+     }
+    },
+    "overlap": {
+     "samples": 447,
+     "hits": 0,
+     "kinds": {}
+    },
+    "waitFair": true,
+    "offTest": {
+     "mode": "line",
+     "ph": 1,
+     "n": 64,
+     "minB": 14.600000000000001,
+     "maxB": 16.5,
+     "minDh": 0.0013889803846896204,
+     "landed": false,
+     "cards": [
+      "Fly home and land. | ",
+      "Fly home and land. | Line up with the runway.",
+      "Come round and try again. | Line up with the runway."
+     ],
+     "done": true,
+     "vMax": 14,
+     "slowN": 64
+    }
+   },
+   "voc": {
+    "what": "Valley straight across 60 m before the strip keys 1366",
+    "mode": "keys",
+    "W": "1366",
+    "secs": 42,
+    "right": 5,
+    "wrong": 0,
+    "factsPerMin": 7.2,
+    "landings": 2,
+    "stars": 3,
+    "errs": [],
+    "plane": "game-plane-2",
+    "comeRounds": 0,
+    "frames": {
+     "go": {
+      "frames": 42,
+      "fps": 29.9,
+      "fps10": 20,
+      "worstMs": 50
+     },
+     "fly": {
+      "frames": 904,
+      "fps": 29.9,
+      "fps10": 20,
+      "worstMs": 67
+     },
+     "glide": {
+      "frames": 109,
+      "fps": 29.9,
+      "fps10": 20,
+      "worstMs": 50
+     },
+     "roll": {
+      "frames": 39,
+      "fps": 29.9,
+      "fps10": 20,
+      "worstMs": 50
+     }
+    },
+    "landingFrames": {
+     "frames": 190,
+     "fps": 29.9,
+     "fps10": 20,
+     "worstMs": 50
+    },
+    "load_ms": {
+     "plane": 404,
+     "world": 404
+    },
+    "modelCost": {
+     "fly": {
+      "calls": 109,
+      "tris": 63448
+     },
+     "land": {
+      "calls": 119,
+      "tris": 64760
+     }
+    },
+    "overlap": {
+     "samples": 163,
+     "hits": 1,
+     "kinds": {
+      "flag+flag": 1
+     }
+    },
+    "waitFair": true,
+    "offTest": {
+     "mode": "cross",
+     "ph": 1,
+     "n": 27,
+     "minB": 0.7682399999999792,
+     "maxB": 0,
+     "minDh": 1000000000,
+     "landed": false,
+     "cards": [
+      "Land to finish. | "
+     ],
+     "done": true,
+     "side": -1,
+     "vAtCross": 14,
+     "dhAtCross": 1.66,
+     "vMax": 14,
+     "slowN": 27,
+     "off90": 0.005610256614885456
+    }
+   },
+   "roc": {
+    "what": "Relief straight across 60 m before the runway numpad 1366",
+    "mode": "numpad",
+    "W": "1366",
+    "secs": 95,
+    "right": 10,
+    "wrong": 0,
+    "factsPerMin": 6.3,
+    "landings": 2,
+    "stars": 3,
+    "errs": [],
+    "plane": "game-plane-2",
+    "comeRounds": 0,
+    "frames": {
+     "go": {
+      "frames": 137,
+      "fps": 30,
+      "fps10": 29.9,
+      "worstMs": 50
+     },
+     "fly": {
+      "frames": 3615,
+      "fps": 59.9,
+      "fps10": 29.9,
+      "worstMs": 50
+     },
+     "glide": {
+      "frames": 161,
+      "fps": 59.5,
+      "fps10": 29.9,
+      "worstMs": 33
+     },
+     "roll": {
+      "frames": 49,
+      "fps": 30,
+      "fps10": 29.9,
+      "worstMs": 33
+     },
+     "stop": {
+      "frames": 42,
+      "fps": 30,
+      "fps10": 29.9,
+      "worstMs": 50
+     }
+    },
+    "landingFrames": {
+     "frames": 389,
+     "fps": 30,
+     "fps10": 29.9,
+     "worstMs": 50
+    },
+    "load_ms": {
+     "plane": 288,
+     "world": 288
+    },
+    "modelCost": {
+     "fly": {
+      "calls": 179,
+      "tris": 15444
+     },
+     "land": {
+      "calls": 94,
+      "tris": 7944
+     }
+    },
+    "overlap": {
+     "samples": 375,
+     "hits": 0,
+     "kinds": {}
+    },
+    "waitFair": true,
+    "offTest": {
+     "mode": "cross",
+     "ph": 1,
+     "n": 30,
+     "minB": 0.5,
+     "maxB": 0,
+     "minDh": 1000000000,
+     "landed": false,
+     "cards": [
+      "Fly home and land. | Line up with the runway."
+     ],
+     "done": true,
+     "side": -1,
+     "vAtCross": 14,
+     "dhAtCross": 1.47,
+     "vMax": 14,
+     "slowN": 30,
+     "off90": 0.02200000000000002
+    }
+   },
+   "votl": {
+    "what": "Valley off the line (28 m) one-finger touch 390",
+    "mode": "touch",
+    "W": "390",
+    "secs": 53,
+    "right": 5,
+    "wrong": 0,
+    "factsPerMin": 5.6,
+    "landings": 2,
+    "stars": 3,
+    "errs": [],
+    "plane": "game-plane-2",
+    "comeRounds": 1,
+    "frames": {
+     "go": {
+      "frames": 96,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 33
+     },
+     "fly": {
+      "frames": 2522,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 33
+     },
+     "glide": {
+      "frames": 369,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     },
+     "roll": {
+      "frames": 108,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     }
+    },
+    "landingFrames": {
+     "frames": 573,
+     "fps": 59.9,
+     "fps10": 59.9,
+     "worstMs": 33
+    },
+    "load_ms": {
+     "plane": 411,
+     "world": 411
+    },
+    "modelCost": {
+     "fly": {
+      "calls": 80,
+      "tris": 62744
+     },
+     "land": {
+      "calls": 69,
+      "tris": 61738
+     }
+    },
+    "overlap": {
+     "samples": 210,
+     "hits": 0,
+     "kinds": {}
+    },
+    "waitFair": true,
+    "offTest": {
+     "mode": "line",
+     "ph": 1,
+     "n": 70,
+     "minB": 19.679619999999968,
+     "maxB": 28.758729999999996,
+     "minDh": 0.026999236999575765,
+     "landed": false,
+     "cards": [
+      "Land to finish. | ",
+      "Land to finish. | Line up with the lamps.",
+      "Come round and try again. | Line up with the lamps.",
+      "Come round and try again. | "
+     ],
+     "done": true,
+     "vMax": 19.7,
+     "slowN": 69
+    }
+   },
+   "rotl": {
+    "what": "Relief off the line (22 m) one-finger touch 390 (rerun; first phone run drifted to 9.0 m, inside the 9 m lane, and was rightly landed)",
+    "mode": "touch",
+    "W": "390",
+    "secs": 121,
+    "right": 10,
+    "wrong": 0,
+    "factsPerMin": 4.9,
+    "landings": 2,
+    "stars": 3,
+    "errs": [],
+    "plane": "game-plane-2",
+    "comeRounds": 1,
+    "frames": {
+     "go": {
+      "frames": 238,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     },
+     "fly": {
+      "frames": 6480,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 33
+     },
+     "glide": {
+      "frames": 336,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     },
+     "roll": {
+      "frames": 93,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     },
+     "stop": {
+      "frames": 79,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     }
+    },
+    "landingFrames": {
+     "frames": 746,
+     "fps": 59.9,
+     "fps10": 59.9,
+     "worstMs": 17
+    },
+    "load_ms": {
+     "plane": 232,
+     "world": 232
+    },
+    "modelCost": {
+     "fly": {
+      "calls": 93,
+      "tris": 7854
+     },
+     "land": {
+      "calls": 68,
+      "tris": 5826
+     }
+    },
+    "overlap": {
+     "samples": 483,
+     "hits": 0,
+     "kinds": {}
+    },
+    "waitFair": true,
+    "offTest": {
+     "mode": "line",
+     "ph": 1,
+     "n": 90,
+     "minB": 10.600000000000001,
+     "maxB": 18.700000000000003,
+     "minDh": 0.0007963267948964958,
+     "landed": false,
+     "cards": [
+      "Fly home and land. | ",
+      "Fly home and land. | Line up with the runway.",
+      "Come round and try again. | Line up with the runway."
+     ],
+     "done": true,
+     "vMax": 15.9,
+     "slowN": 90
+    }
+   },
+   "votc": {
+    "what": "Valley across, one-finger touch 390 (fast: 26.7 m/s at the crossing)",
+    "mode": "touch",
+    "W": "390",
+    "secs": 47,
+    "right": 5,
+    "wrong": 0,
+    "factsPerMin": 6.4,
+    "landings": 2,
+    "stars": 3,
+    "errs": [],
+    "plane": "game-plane-2",
+    "comeRounds": 0,
+    "frames": {
+     "go": {
+      "frames": 95,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 33
+     },
+     "fly": {
+      "frames": 2117,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 50
+     },
+     "glide": {
+      "frames": 373,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 33
+     },
+     "roll": {
+      "frames": 97,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     }
+    },
+    "landingFrames": {
+     "frames": 565,
+     "fps": 59.9,
+     "fps10": 59.9,
+     "worstMs": 33
+    },
+    "load_ms": {
+     "plane": 374,
+     "world": 374
+    },
+    "modelCost": {
+     "fly": {
+      "calls": 72,
+      "tris": 60522
+     },
+     "land": {
+      "calls": 64,
+      "tris": 59568
+     }
+    },
+    "overlap": {
+     "samples": 184,
+     "hits": 0,
+     "kinds": {}
+    },
+    "waitFair": true,
+    "offTest": {
+     "mode": "cross",
+     "ph": 1,
+     "n": 13,
+     "minB": 0.5367700000000308,
+     "maxB": 0,
+     "minDh": 1000000000,
+     "landed": false,
+     "cards": [
+      "Land to finish. | Line up with the lamps.",
+      "Land to finish. | "
+     ],
+     "done": true,
+     "side": 1,
+     "vAtCross": 26.7,
+     "dhAtCross": 2.02,
+     "vMax": 28.1,
+     "slowN": 0,
+     "off90": 0.041982396974907354
+    }
+   },
+   "rotc": {
+    "what": "Relief across, one-finger touch 390",
+    "mode": "touch",
+    "W": "390",
+    "secs": 73,
+    "right": 10,
+    "wrong": 0,
+    "factsPerMin": 8.2,
+    "landings": 2,
+    "stars": 3,
+    "errs": [],
+    "plane": "game-plane-2",
+    "comeRounds": 0,
+    "frames": {
+     "go": {
+      "frames": 238,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     },
+     "fly": {
+      "frames": 3567,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 50
+     },
+     "glide": {
+      "frames": 357,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     },
+     "roll": {
+      "frames": 104,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     },
+     "stop": {
+      "frames": 79,
+      "fps": 59.9,
+      "fps10": 59.9,
+      "worstMs": 17
+     }
+    },
+    "landingFrames": {
+     "frames": 778,
+     "fps": 59.9,
+     "fps10": 59.9,
+     "worstMs": 17
+    },
+    "load_ms": {
+     "plane": 371,
+     "world": 371
+    },
+    "modelCost": {
+     "fly": {
+      "calls": 93,
+      "tris": 8116
+     },
+     "land": {
+      "calls": 68,
+      "tris": 5996
+     }
+    },
+    "overlap": {
+     "samples": 290,
+     "hits": 0,
+     "kinds": {}
+    },
+    "waitFair": true,
+    "offTest": {
+     "mode": "cross",
+     "ph": 1,
+     "n": 42,
+     "minB": 0.6000000000000014,
+     "maxB": 0,
+     "minDh": 1000000000,
+     "landed": false,
+     "cards": [
+      "Fly home and land. | Line up with the runway."
+     ],
+     "done": true,
+     "side": -1,
+     "vAtCross": 14,
+     "dhAtCross": 1.46,
+     "vMax": 14.3,
+     "slowN": 42,
+     "off90": 0.1125926535897932
+    }
+   },
+   "vk2": {
+    "what": "Valley Gold keys 1366 L1 n=20, rerun of vk",
+    "factsPerMin": 9.5,
+    "secs": 126,
+    "stars": 3,
+    "frames": {
+     "go": {
+      "frames": 262,
+      "fps": 29.9,
+      "fps10": 20,
+      "worstMs": 50
+     },
+     "fly": {
+      "frames": 2165,
+      "fps": 30,
+      "fps10": 20,
+      "worstMs": 67
+     },
+     "glide": {
+      "frames": 737,
+      "fps": 30,
+      "fps10": 20,
+      "worstMs": 50
+     },
+     "roll": {
+      "frames": 211,
+      "fps": 30,
+      "fps10": 20,
+      "worstMs": 50
+     },
+     "stop": {
+      "frames": 110,
+      "fps": 29.9,
+      "fps10": 20,
+      "worstMs": 83
+     }
+    },
+    "overlap": {
+     "samples": 500,
+     "hits": 0
+    }
+   }
+  }
  }
 }
