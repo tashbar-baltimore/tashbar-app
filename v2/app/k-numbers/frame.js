@@ -232,11 +232,38 @@
     else if (C.idle >= 1 && quiet > 10000) { C.idle++; C.last = Date.now(); var m = firstMove();
       if (NK.last) F.say(NK.last, { noRepeat: true }); if (m) { S.helped[S.round] = true; F.dots(); F.point(m); } }
   }
+  /* KEYBOARD (coach pages): what he can touch can also be reached with Tab or the arrow keys and pressed with Enter or Space.
+     The things he may touch are found from the game's own moves (GAME.right/GAME.wrong) and their look-alike neighbours
+     (same parent, same first class), so every choice is reachable and none is marked as the right one. */
+  function keyEls() {
+    var out = [], seen = new Set(), add = function (e) { if (e && !seen.has(e) && e.offsetParent !== null) { seen.add(e); out.push(e); } };
+    var acts = []; try { acts = (GAME.right ? GAME.right() : []).concat(GAME.wrong ? GAME.wrong() : []); } catch (e) { acts = []; }
+    acts.forEach(function (a) { [a.tap, a.drag && a.drag[0], a.drag && a.drag[1]].forEach(function (s) {
+      var el = typeof s === 'string' ? document.querySelector(s) : null; if (!el) return;
+      var cls = el.classList[0], par = el.parentElement;
+      if (cls && par) [].forEach.call(par.children, function (c) { if (c.classList.contains(cls)) add(c); }); else add(el); }); });
+    return out;
+  }
+  function keyMark() { if (!cfg.coach || GAME.phase !== 'answer') return; keyEls().forEach(function (e) { if (!/^(BUTTON|A|INPUT)$/.test(e.tagName) && !e.hasAttribute('tabindex')) e.setAttribute('tabindex', '0'); e.classList.add('kkey'); }); }   /* buttons too: one press = one tap, whatever event the game listens for */
+  function tapEl(el) {   /* a keyboard press = a tap in the middle of it (the game's own pointer code runs) */
+    var r = el.getBoundingClientRect(), o = { bubbles: true, cancelable: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, pointerId: 7, isPrimary: true, pointerType: 'mouse', button: 0 };
+    el.dispatchEvent(new PointerEvent('pointerdown', o)); el.dispatchEvent(new PointerEvent('pointerup', o)); el.dispatchEvent(new MouseEvent('click', o));
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!cfg || !cfg.coach) return; var a = document.activeElement;
+    if ((e.key === 'Enter' || e.key === ' ') && a && a.classList && a.classList.contains('kkey')) { e.preventDefault(); NK.unlock(); tapEl(a); return; }
+    if (/^Arrow/.test(e.key) && GAME.phase === 'answer') {
+      var list = keyEls(); [].slice.call(document.querySelectorAll('#check:not([hidden]), #go:not([hidden])')).forEach(function (x) { if (x.offsetParent !== null && list.indexOf(x) < 0) { x.classList.add('kkey'); list.push(x); } });
+      if (!list.length) return; e.preventDefault(); keyMark();
+      var i = list.indexOf(a), d = (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 1; list[(i < 0 ? (d > 0 ? 0 : list.length - 1) : (i + d + list.length) % list.length)].focus();
+    }
+  });
+
   function coachStart() {
     if (C.timer || !cfg.coach) return;
     ['pointerdown', 'keydown'].forEach(function (ev) { document.addEventListener(ev, touched, true); });
     document.addEventListener('pointerup', function () { if (S.together) { C.shown = false; C.last = Date.now(); } }, true);
-    C.timer = setInterval(tick, 250);
+    C.timer = setInterval(function () { tick(); keyMark(); }, 250);
   }
 
   /* ---------- the flow ---------- */

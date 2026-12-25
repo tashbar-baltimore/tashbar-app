@@ -46,6 +46,7 @@ svg{ display:block; }
 .dots i{ width:clamp(18px,2.4vw,28px); height:clamp(18px,2.4vw,28px); border-radius:50%; background:radial-gradient(circle at 40% 35%,#fff,#DDEBFA); border:3px solid #fff; box-shadow:0 3px 0 rgba(30,60,120,.18); transition:all .3s; }
 .dots i.now{ background:radial-gradient(circle at 40% 35%,var(--sun-l),var(--sun) 65%); box-shadow:0 3px 0 var(--sun-d),0 0 0 5px rgba(255,201,61,.35); transform:scale(1.25); }
 .dots i.ok{ background:radial-gradient(circle at 40% 35%,var(--green-l),var(--green) 65%); box-shadow:0 3px 0 var(--green-d); }
+.kkey:focus-visible{ outline:6px solid #FFC93D; outline-offset:4px; border-radius:16px; }
 .dots i.help{ background:radial-gradient(circle at 40% 35%,#DDF2FF,#8FC9F0 65%); box-shadow:0 3px 0 #5A9CCB; }   /* looked at together: not his own */
 .dots i.fix{ background:radial-gradient(circle at 40% 35%,#D6F5E0,#8FD3A8 65%); box-shadow:0 3px 0 #5FAE7E; }
 
@@ -361,6 +362,16 @@ svg{ display:block; }
     if (d.from === 'pile' && overBasket) addOne(d.el, g); else if (d.from === 'basket' && !overBasket) removeOne(g);
     g.remove();
   }
+  /* KEYBOARD (K1-NUMBER-OVERHAUL): arrows move between the fruit in the crate, the fruit in the basket and the check; Enter or Space presses */
+  function keyList() { return [].slice.call(document.querySelectorAll('#crate .pa, #inb .ba, #check')).filter(function (e) { return e.offsetParent !== null && getComputedStyle(e).visibility !== 'hidden'; }); }
+  document.addEventListener('keydown', function (e) {
+    var a = document.activeElement;
+    if ((e.key === 'Enter' || e.key === ' ') && a && a.classList && a.classList.contains('kkey') && a.id !== 'check') { e.preventDefault(); NK.unlock(); if (!canPlay()) return;
+      if (a.classList.contains('pa')) addOne(a); else removeOne(a); setTimeout(function () { var l = keyList(); (l.indexOf(a) >= 0 ? a : l[0] || $('check')).focus(); }, 320); return; }
+    if (/^Arrow/.test(e.key) && canPlay()) { var l = keyList(); if (!l.length) return; e.preventDefault();
+      l.forEach(function (x) { x.classList.add('kkey'); if (x.tagName !== 'BUTTON') x.setAttribute('tabindex', '0'); });
+      var i = l.indexOf(a), d = (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 1; l[i < 0 ? (d > 0 ? 0 : l.length - 1) : (i + d + l.length) % l.length].focus(); }
+  });
   document.addEventListener('pointerup', endDrag); document.addEventListener('pointercancel', function () { if (drag && drag.ghost) { drag.ghost.remove(); drag.el.classList.remove('ghosted'); } drag = null; });
 
   /* ---------- talking ---------- */
