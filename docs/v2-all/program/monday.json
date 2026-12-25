@@ -232,7 +232,8 @@
   "FIX-G1-ADDSUB-CHECK": "session_01T4M7XnZTz6DF62uWZKaGGp: DONE 2026-12-25 22:34 UTC, exact 6b7043252 on claude/confident-cray-hcs8o2 (v2/app/g1-math/addsub.js it.auto only; handoff docs/v2-all/handoffs/fix-g1-addsub-check/HANDOFF.md)",
   "REV-FIX-G1-ADDSUB-CHECK": "FREE: a fresh session (not session_01T4M7XnZTz6DF62uWZKaGGp) reads the diff of 6b7043252 (addsub.js it.auto), forces a 10 - b check item locally and runs G2ONLY=g1-math/addsub g2-math-pv.js old/new; lock claude/claim-rev-fix-g1-addsub-check",
   "REV-K1-NUMBER-OVERHAUL-1B": "FREE: a fresh session (not session_016N866reQwYaBYvAnTjJq5X; the REV-K1-NUMBER-OVERHAUL reviewer may take it after their review); exact 8bcde7f4a: keyboard-only play of 3 coached pages + Peek at 1366, grad-mixed miss -> new item; lock claude/claim-rev-k1-number-overhaul-1b",
-  "K1-BAKERY": "session_016N866reQwYaBYvAnTjJq5X (claimed 2026-12-25 ~23:00 UTC; G-BAKE owner quiet since 13:57, two-hour rule; lock claude/claim-k1-bakery, work branch claude/loving-fermat-s5fl8q): K1-AUDITION 3c's four SHOULDs for The Bakery B1 (g1-math/half): muted-safe Watch me before the first cut and box, a reteach that moves (not a read-aloud list), idle re-ask, short spoken end card; fresh review after"
+  "K1-BAKERY": "BUILT by session_016N866reQwYaBYvAnTjJq5X at exact 88c773ef790382ca1323974cd548f54a0b7654bf (claude/loving-fermat-s5fl8q; patch docs/v2-all/handoffs/k1-bakery/KB-PRELAYER.patch): Watch me + guided copy, moving reteach, idle re-ask, short spoken end card; bakery.js FAILS 0, probe FAILS 0",
+  "REV-K1-BAKERY": "FREE: a fresh session (not session_016N866reQwYaBYvAnTjJq5X); play exact 88c773ef790382ca1323974cd548f54a0b7654bf B1 (?skill=MATH.GEO.L02.02&from=lesson) muted at 1366 and 390 on a clean device: the four K1-AUDITION 3c SHOULDs, a guided order never paid; lock claude/claim-rev-k1-bakery"
  },
  "owner": {
   "Math": {
