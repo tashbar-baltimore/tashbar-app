@@ -95,3 +95,9 @@ body.st,body{background:#cfe2ea;overflow:hidden;height:100vh;margin:0;font-famil
 .fl-pause>div{background:#fffdf6;color:#1c2a3a;border-radius:20px;padding:22px 30px;text-align:center;max-width:min(460px,90vw)}
 .fl-pause h3{margin:0 0 6px;font-size:28px}.fl-pause p{font-size:21px;margin:0 0 12px}
 @media (max-width:700px){.fl-pz{top:auto;bottom:14px}}   /* phone: bottom left, clear of the card; Drop is bottom right */
+.fl-reel{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px auto 0;width:max-content;max-width:100%;pointer-events:auto;background:rgba(255,250,235,.96);border-radius:18px;padding:8px 12px;box-shadow:0 4px 14px rgba(0,0,0,.25)}   /* in the card, so the camera keeps the whole farm below it */
+.fl-reelb{min-width:56px;min-height:56px;font-size:34px;font-weight:800;border-radius:14px;border:3px solid #8a6a2a;background:#fff;color:#5a3a0a;cursor:pointer}
+.fl-reeln{display:flex;flex-direction:column;align-items:center;min-width:60px}.fl-reeln small{font-size:14px;color:#6a5a3a}.fl-reeln b{font-size:40px;line-height:1;color:#3a2a0a}
+.fl-reel .st-go{font-size:26px;padding:12px 30px}
+.fl-reelfx{position:fixed;right:22px;bottom:22px;margin:0;z-index:26}
+@media (max-width:700px){.fl-reel{gap:8px;margin-top:6px}.fl-reelb{min-width:50px;min-height:50px;font-size:30px}.fl-reeln b{font-size:34px}.fl-reel .st-go{font-size:22px;padding:10px 22px}}

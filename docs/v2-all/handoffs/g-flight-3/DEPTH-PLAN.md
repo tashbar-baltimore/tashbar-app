@@ -38,3 +38,12 @@ The night boat stays as the climb.
 4. The proof in the audit's standard form, at 1366 and 390, with a full play and a deliberate miss, pause and idle. Chromebook frames/s stay "pending" until a real device is used.
 
 Art: only approved library models (boy, house-2, boat-3, sandbag, crate, shul-2). Any new need goes into the art queue, not drawn in code.
+
+## Progress
+### Step 1, the rope: built (see the commit after a777a63be)
+- **Bank:** new kind `rope` in R3 (12 of its 24 turns; the night boat's route turns stay). Two roofs on one road, 2-5 apart. Any length 1-10 can be fired; only the distance holds. Misses are named: "Too short. 6 take away 3 is 3.", "Too long. ...", and "Count the jumps, not the posts: 3." for one too many.
+- **Controls:** the reel has − and + (56 px), the length in big numbers, and Fire (the one gold button). Keys: 1-9 and 0 (10), − and +, arrow up and down, Enter or Space to fire. On a wide screen it sits bottom right, clear of the farm. On a phone it sits under the card, so the camera keeps the whole grid and its numbers below it (the first try covered the bottom rows; fixed).
+- **World:** the rope flies out from one roof. Right: it holds roof to roof and the boy slides across, and it counts a family. Too short: its end drops into the water. Too long: it reaches past the roof and sags into the water. It is a lit rope, 0.26 m thick, so it shows at night (the first try was too thin to see; fixed).
+- **Earned:** The rooftops ends with "Now you have a rope reel." and The night boat starts with "Use your rope too."
+- **Checks:** `flight.js`: bank check for rope (one length holds; short, posts and long named; miss lines 10 words or fewer). New play check 2g: at 1366 a number key and Enter, at 390 a touch on − / + and Fire. A short rope falls (the rope is drawn) and the miss card says "Too short" and counts nothing; the right length counts a family; the reel buttons are 44 px or more, on the screen and not covered. I looked at screenshots at both sizes (not stored).
+- **Next:** step 2, the river gauge and levee (new level R4).

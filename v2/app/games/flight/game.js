@@ -38,8 +38,8 @@ const PIC = { title: '/pics/game-flight-title.webp', bridge: '/pics/game-flight-
   night: '/pics/game-flight-night.webp', party: '/pics/game-flight-simcha.webp', zeidy: '/pics/game-flight-zeidy-cut.webp', shmuli: '/pics/game-flight-shmuli-cut.webp' };   /* order GAME-FLIGHT-1, placed by G-FLIGHT 12-22 */
 const ZEIDY = { pic: PIC.zeidy, alt: 'Zeidy waving, flying goggles on his hat', side: 'left' }, SHMULI = { pic: PIC.shmuli, alt: 'Shmuli holding a crate, thumbs up', side: 'right' };
 const SOUND = { right: 'game-sfx-glide', thud: 'game-sfx-water', miss: 'game-sfx-soft-miss', bell: 'game-sfx-horn' };   /* /sounds/sfx-tap-1.mp3 (the tap on a crossing; the build copies only the sounds named like this) /sounds/game-sfx-glide.mp3 /sounds/game-sfx-water.mp3 /sounds/game-sfx-horn.mp3 /sounds/game-sfx-soft-miss.mp3 /sounds/game-sfx-wind.mp3 /sounds/sfx-thunder-1.mp3 /sounds/game-music-play.mp3 /sounds/game-music-boss.mp3 /sounds/sfx-whoosh-2.mp3 */
-const FLOODK = { R1: 0.25, R2: 0.45, R3: 0.5 };   /* the lake round the farm: higher each stage; in the boss it rises with every miss */
-const MOOD = { R1: 'storm', R2: 'gold', R3: 'night', G1: 'day', G2: 'day', G3: 'gold', G4: 'storm', F1: 'gold', F2: 'gold', F3: 'day', F4: 'night', E1: 'day', E2: 'gold', E3: 'gold' };
+const FLOODK = { R1: 0.25, R2: 0.45, R3: 0.5, R4: 0.3 };   /* the lake round the farm: higher each stage; in the boss it rises with every miss */
+const MOOD = { R4: 'gold', R1: 'storm', R2: 'gold', R3: 'night', G1: 'day', G2: 'day', G3: 'gold', G4: 'storm', F1: 'gold', F2: 'gold', F3: 'day', F4: 'night', E1: 'day', E2: 'gold', E3: 'gold' };
 const PAY = { R1: [PIC.bridge, [SHMULI]], R2: [PIC.plane, [ZEIDY]], R3: [PIC.party], E1: [PIC.title, [ZEIDY]], E2: [PIC.plane], E3: [PIC.title, [SHMULI]], G1: [PIC.plane], G2: [PIC.plane], G3: [PIC.title, [ZEIDY]], G4: [PIC.storm, [SHMULI]], F1: [PIC.title, [ZEIDY]], F2: [PIC.plane], F3: [PIC.title, [SHMULI]], F4: [PIC.party] };
 const PAYALT = { [PIC.plane]: 'Zeidy points to the sky beside the small red plane; Shmuli holds a crate', [PIC.title]: 'The valley fields from the sky, the red plane over them',
   [PIC.storm]: 'Dark storm clouds over the valley; the red plane flies low to the barn', [PIC.party]: 'Zeidy, Shmuli, Eli and the men dance by the barn at the simcha',
@@ -70,7 +70,8 @@ const LINE = {   /* Zeidy at the start of each level (said, and shown on the car
   F4: 'It is dark. The lanterns show the fields. Land on each!',
   R1: 'The water is high! Drop a raft on each roof I call.',
   R2: 'The low land is under water. Build a dry island with sandbags.',
-  R3: 'It is dark. Lead the boat round the fallen trees.',
+  R3: 'It is dark. Lead the boat round the fallen trees. Use your rope too.',
+  R4: 'The river is rising! Read the water each hour. Build the wall in time.',
   E1: 'New fields! Count the sides before you land.',
   E2: 'Check each corner with my carpenter square.',
   E3: 'Sides and square corners. Show me everything!'
@@ -84,9 +85,10 @@ const STORY = {   /* the payoff line when a level is done (12 words at most) */
   F2: 'The tables are set in the right fields.',
   F3: 'Every field is folded and ready.',
   F4: 'The simcha has begun! Everyone is dancing.',
-  R1: 'Every roof has its raft! The boat took them all.',
+  R1: 'Every roof has its raft! The boat took them all. Now you have a rope reel.',
   R2: 'The islands are dry. The families wait there, safe!',
   R3: 'The boat found every family. Everyone is safe at the simcha.',
+  R4: 'Your walls held the river. The town is dry!',
   E1: 'You counted every side! The new fields are ready.',
   E2: 'Every square corner found! Zeidy is proud.',
   E3: 'You know your shapes! Now the big fields.'
@@ -197,11 +199,11 @@ function birdsLater(it) {
     const r = await p; if (R === run && !r.hit && r.near < 9) R.dodged++; }, 900 + Math.random() * 1800);
 }
 const GATE_T = 'Tap the right gate, or steer through it.';
-const TAP = { island: 'Tap a corner. The plane flies there and drops a sandbag.', route: 'Tap the open turn. The plane flies there and drops the flare.', routefar: GATE_T, gate: GATE_T, what: GATE_T, far: GATE_T, count: GATE_T, roads: GATE_T, boatfar: GATE_T, roof: 'Tap the roof. The plane flies there and drops the raft.', roofwalk: 'Tap the roof. The plane flies there and drops the raft.', wall: 'Tap the empty corner. The plane flies there.',
+const TAP = { gauge: 'Tap the crossing for that hour. The plane drops there.', rope: 'Tap − or + to set the rope. Then tap Fire.', island: 'Tap a corner. The plane flies there and drops a sandbag.', route: 'Tap the open turn. The plane flies there and drops the flare.', routefar: GATE_T, gate: GATE_T, what: GATE_T, far: GATE_T, count: GATE_T, roads: GATE_T, boatfar: GATE_T, roof: 'Tap the roof. The plane flies there and drops the raft.', roofwalk: 'Tap the roof. The plane flies there and drops the raft.', wall: 'Tap the empty corner. The plane flies there.',
   drop: 'Tap the crossing. The plane flies there and drops.', corner: 'Tap the empty corner. The plane flies there.', walk: 'Tap the crossing. The plane flies there and drops.', land: 'Tap the field. The plane flies there and lands.' };
 /* the turn's things on the farm */
 function build(it) {
-  W.clear(); const d = it.d, ch1 = ['gate', 'what', 'drop', 'far', 'corner', 'walk', 'roof', 'roofwalk', 'wall', 'boatfar', 'island', 'route', 'routefar'].indexOf(it.kind) >= 0; W.grid(ch1);
+  W.clear(); const d = it.d, ch1 = ['gate', 'what', 'drop', 'far', 'corner', 'walk', 'roof', 'roofwalk', 'wall', 'boatfar', 'island', 'route', 'routefar', 'rope', 'gauge'].indexOf(it.kind) >= 0; W.grid(ch1); reelOff();
   const c4 = B.level(it.lv).ch === 'c4', wetK = (FLOODK[it.lv] || 0) * 0.55 + (R ? R.storm * 0.25 + (R.rise || 0) * 0.5 : 0);   /* the flood: water on some fields, more each stage */
   if (it.kind === 'gate') { W.flare(d.flare, 'red'); W.gates(it.labels); }
   else if (it.kind === 'what') { W.houses(d.houses); W.gates(it.labels); }
@@ -217,6 +219,8 @@ function build(it) {
   else if (it.kind === 'boatfar') { W.boatAt(d.a); W.roofs([d.b]); W.gates(it.labels); }
   else if (it.kind === 'island') d.lit.forEach(p => W.sandbag(p));
   else if (it.kind === 'route') { W.boatAt(d.a); W.roofs([d.b]); W.fallen(d.tree); }
+  else if (it.kind === 'rope') { W.roofs([d.a, d.b]); reelOn(it); }
+  else if (it.kind === 'gauge') d.lit.forEach(p => W.lantern(p));
   if (c4) W.wet(wetK, [].concat(d.roofs || [], d.lit || [], d.at ? [d.at] : [], d.from ? [d.from] : [], d.a ? [d.a, d.b] : [], d.corners || [], d.tree ? [d.tree] : []));
 }
 function hint(t) { const h = $('#hint'); if (!h) return; h.hidden = false; h.textContent = t; setTimeout(() => { if (h.textContent === t) h.hidden = true; }, 4500); }
@@ -235,7 +239,7 @@ function howTo(it, after) {
 /* ---------- his answer is where he flies (G-FLIGHT 12-23, GAME LOOP FIRST) ----------
    a gate: the one he flies through; a crossing: the one under him when he drops; a field: the one under him when he lands.
    The world says what is under the plane; the game's judge decides. */
-const DROPK = { drop: 1, corner: 1, walk: 1, roof: 1, roofwalk: 1, wall: 1, island: 1, route: 1 }, GATEK = { gate: 1, what: 1, far: 1, count: 1, roads: 1, boatfar: 1, routefar: 1 };
+const DROPK = { gauge: 1, drop: 1, corner: 1, walk: 1, roof: 1, roofwalk: 1, wall: 1, island: 1, route: 1 }, GATEK = { gate: 1, what: 1, far: 1, count: 1, roads: 1, boatfar: 1, routefar: 1 };
 let graceT = 0;
 function overNow(o) {
   clearTimeout(graceT);
@@ -266,7 +270,17 @@ function pause(on) {
   const w = $('#why'); if (!(w && !w.hidden)) W.pause(false); overNow(W.over());
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden && R && !PZ) pause(true); });
+/* THE ROPE REEL (G-FLIGHT depth): fewer and more, the length in big numbers, and Fire (the one gold button) */
+let reelN = 1;
+function reelOff() { document.querySelectorAll('.fl-reel').forEach(x => x.remove()); }
+function reelSet(n) { reelN = Math.max(1, Math.min(10, n)); const b = $('#reeln'); if (b) b.textContent = reelN; K.sound('sfx-tap-1', 0.25); }
+function reelOn(it) { reelOff(); reelN = 1; const d = document.createElement('div'); d.className = 'fl-reel';
+  d.innerHTML = '<button class="fl-reelb" id="reeldn" aria-label="Shorter rope">−</button><div class="fl-reeln"><small>Rope</small><b id="reeln">1</b></div><button class="fl-reelb" id="reelup" aria-label="Longer rope">+</button>' + go('Fire', 'reelgo');
+  if (innerWidth > 700) { d.classList.add('fl-reelfx'); ($('.fl-run') || document.body).appendChild(d); } else { ($('#card') || document.body).appendChild(d); fitCam(); }   /* wide: bottom right, clear of the farm; phone: in the card, so the camera keeps the farm below it */
+  $('#reeldn').onclick = () => reelSet(reelN - 1); $('#reelup').onclick = () => reelSet(reelN + 1); $('#reelgo').onclick = fireRope; }
+function fireRope() { if (PZ || !R || !cur || cur.kind !== 'rope' || !armed || cur.ok != null) return; P.flew = 1; choose(String(reelN), { rope: reelN }); }
 function act() {
+  if (cur && cur.kind === 'rope') return fireRope();
   if (PZ || !R || !cur || !armed || cur.ok != null || !aimAt) return;
   if (W.goal && W.goal()) { aimAt = null; return dropBar(false); }   /* MUST-F3: Space or Drop on the way to a tapped spot does nothing */
   P.flew = 1;
@@ -289,8 +303,12 @@ async function choose(key, where) {
   const fast = v.ok && !it.again && it.t0 && performance.now() - it.t0 < FAST_MS;
   K.sound('sfx-whoosh-2', 0.35);
   if (where.gate != null) { await W.through(where.gate, v.ok); W.gateLight(where.gate, v.ok ? 'right' : 'wrong'); if (!v.ok) W.gateLight(it.keys.indexOf(v.right), 'right'); if (v.ok && it.phase === 1) P.saved = (P.saved || 0) + 1; }   /* PLAN: the boat reached the family */
+  else if (where.rope != null) { reelOff(); await W.rope(it.d.a, it.d.b, where.rope, v.ok); if (v.ok) { P.saved = (P.saved || 0) + 1; K.sound(SOUND.thud, 0.3); } }   /* THE ROPE: it holds, falls short or sags */
   else if (where.field != null) { await W.touchdown(where.field, v.ok); if (!v.ok) { W.fieldLight(where.field, 'wrong'); W.fieldLight(it.keys.indexOf(v.right), 'right'); } else W.fieldLight(where.field, 'right'); }
-  else { W.aim(null); const at = await W.drop(where.at, it.kind === 'corner' ? 'lantern' : 'crate', v.ok);
+  else { W.aim(null); const at = await W.drop(where.at, it.kind === 'corner' || (it.kind === 'gauge' && !it.phase) ? 'lantern' : 'crate', v.ok);
+    if (v.ok && it.kind === 'gauge') { W.land(); if (!R || cur !== it) return;   /* THE RIVER GAUGE: his lantern stays; then the wall, then the rain */
+      if (!it.phase) { W.lantern(where.at); it.phase = 1; return stepOn(it, '', it.then); }
+      await W.river(it.d.lev[1]); if (!R || cur !== it) return; P.saved = (P.saved || 0) + 1; answered(true); return; }
     if (v.ok && (it.kind === 'roof' || it.kind === 'roofwalk')) { P.saved = (P.saved || 0) + 1; await W.rescue(where.at); } W.land();
     if (v.ok && it.need) { it.done = (it.done || []).concat([key]); if (v.left > 0) return stepOn(it, v.left + (v.left === 1 ? ' more sandbag.' : ' more sandbags.')); W.wallUp(it.d.corners); P.saved = (P.saved || 0) + 1; }   /* BUILD: the island closes */
     if (v.ok && it.then && !it.phase) { if (!R || cur !== it) return; hint('The boat goes your way. Count the jumps.'); await W.sail([it.d.a, it.d.at, it.d.b]); if (!R || cur !== it) return;   /* PLAN: the boat sails his way */
@@ -309,7 +327,7 @@ function stepOn(it, note, ask) {
   setTimeout(() => { if (cur === it && R) { armed = true; steered = finger != null || tapAt != null || Object.keys(held).some(k => held[k]); overNow(W.over()); nudge(it); } }, 500);
 }
 const TRICKS = ['Fast and right!', 'Quick and right!', 'Right on the point!', 'A clean drop!', 'Fast thinking!', 'Quick work!'];   /* plain words (no figures of speech) */
-const WHAT = { island: 'the corners', route: 'the open turn', routefar: 'how far', roof: 'the point', roofwalk: 'the point', wall: 'the last corner', boatfar: 'how far', gate: 'the point', what: 'the point', far: 'how far', count: 'the number', roads: 'the roads', drop: 'the point', corner: 'the last corner', walk: 'the point', land: 'the field' };
+const WHAT = { gauge: 'the water', rope: 'the rope', island: 'the corners', route: 'the open turn', routefar: 'how far', roof: 'the point', roofwalk: 'the point', wall: 'the last corner', boatfar: 'how far', gate: 'the point', what: 'the point', far: 'how far', count: 'the number', roads: 'the roads', drop: 'the point', corner: 'the last corner', walk: 'the point', land: 'the field' };
 let lastRadio = '';
 function radio(line) {   /* Zeidy on the radio: a small note by the corner, no tap, no voice (it never talks over the next question) */
   const L = R && B.level(R.lv); if (!L) return;
@@ -445,6 +463,11 @@ addEventListener('keydown', e => {
   if (!R) return;
   if (PZ) { if (e.key === 'p' || e.key === 'P' || e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pause(false); } else if (e.key !== 'Tab') e.preventDefault(); return; }
   if ((e.key === 'p' || e.key === 'P' || e.key === 'Escape') && $('.fl-run') && !document.querySelector('.gk-miss') && $('#why').hidden) { e.preventDefault(); pause(true); return; }
+  if (cur && cur.kind === 'rope' && $('.fl-reel')) {   /* the reel: number keys, - and +; Enter or Space fires */
+    if (/^[1-9]$/.test(e.key)) { e.preventDefault(); return reelSet(+e.key); }
+    if (e.key === '0') { e.preventDefault(); return reelSet(10); }
+    if (e.key === '-' || e.key === '_' || e.key === 'ArrowDown') { e.preventDefault(); return reelSet(reelN - 1); }
+    if (e.key === '+' || e.key === '=' || e.key === 'ArrowUp') { e.preventDefault(); return reelSet(reelN + 1); } }
   const k = KMAP[e.key]; if (k) { e.preventDefault(); held[k] = 1; steered = true; keyVec(); P.flew = 1; return; }
   if ((e.key === ' ' || e.key === 'Enter') && !(document.activeElement && document.activeElement.tagName === 'BUTTON')) { e.preventDefault(); act(); }
 });

@@ -47,7 +47,7 @@
     { id: 'c1', name: 'The drops', short: 'Points on the valley grid', levels: ['G1', 'G2', 'G3', 'G4'] },
     { id: 'c2', name: 'The fields', short: 'Land on the right shape', levels: ['F1', 'F2', 'F3', 'F4'] },
     { id: 'c3', name: 'The first fields', short: 'Sides and square corners', levels: ['E1', 'E2', 'E3'] },
-    { id: 'c4', name: 'The flood', short: 'A rescue in three stages', levels: ['R1', 'R2', 'R3'] }
+    { id: 'c4', name: 'The flood', short: 'A rescue in three stages', levels: ['R1', 'R2', 'R3', 'R4'] }
   ];
   var LV = [
     { id: 'G1', ch: 'c1', name: 'Name the point', short: 'Fly through the gate of the flare', skill: 'MATH.GEO.L05.03', lesson: 'g4-math/grid5', items: [] },
@@ -71,7 +71,8 @@
        says how far it went, both legs). A many-drop turn is right only when every drop is right the first time. */
     { id: 'R1', ch: 'c4', name: 'The rooftops', short: 'Drop the raft on the right roof', skill: 'MATH.GEO.L05.03', lesson: 'g4-math/grid5', items: [] },
     { id: 'R2', ch: 'c4', name: 'The island', short: 'Drop the sandbags: build the shape', skill: 'MATH.GEO.L05.02', lesson: 'g4-math/shp5', items: [] },
-    { id: 'R3', ch: 'c4', name: 'The night boat', short: 'Find the open way, then how far', skill: 'MATH.GEO.L05.03', lesson: 'g4-math/grid5', boss: true, items: [] }
+    { id: 'R3', ch: 'c4', name: 'The night boat', short: 'Find the open way, then how far', skill: 'MATH.GEO.L05.03', lesson: 'g4-math/grid5', boss: true, items: [] },
+    { id: 'R4', ch: 'c4', name: 'The rising river', short: 'Read the water, build the wall', skill: 'MATH.GEO.L05.03', lesson: 'g4-math/grid5', items: [] }
   ];
   LV.forEach(function (l, n) { l.n = n; });
   function lvl(id) { for (var i = 0; i < LV.length; i++) if (LV[i].id === id) return LV[i]; return null; }
@@ -251,6 +252,28 @@
         { x: String(lo), slip: 'count', why: (flat ? 'Across: ' : 'Up: ') + b + ' take away ' + a + ' is ' + d + '.' }],
       why: (flat ? 'Same up. ' : 'Same across. ') + b + ' take away ' + a + ' is ' + d + '.', path: [A, B2] });
   }
+  /* THE ROPE (G-FLIGHT depth, catalog 037+005): two roofs on one road; he sets the rope reel to the distance (the bigger number take
+     away the smaller) and fires it. Any length 1-10 can be fired; only the distance holds. */
+  function rope(id) {
+    var flat = R(0, 1), a = R(1, 5), d = R(2, 5), b = a + d, c = R(1, 9), A = flat ? [a, c] : [c, a], B2 = flat ? [b, c] : [c, b];
+    if (R(0, 1)) { var t = A; A = B2; B2 = t; }
+    return push(id, { kind: 'rope', t: 'Set the rope to reach the other roof. Then fire it.', say: 'Set the rope to reach the other roof. Then fire it.', d: { a: A, b: B2, flat: flat, lo: a, hi: b },
+      right: String(d), why: (flat ? 'Same up. ' : 'Same across. ') + b + ' take away ' + a + ' is ' + d + '.', path: [A, B2] });
+  }
+  /* THE RIVER GAUGE (G-FLIGHT depth, catalog 026+028+045): lanterns show the water at three hours as points (hour, height). The water
+     goes up the same each hour. Part 1: drop the lantern for the next hour. Part 2: build the wall as high as the water one hour after
+     that. Then the rain comes and the water rises to that height; his wall holds it. */
+  function gauge(id) {
+    var k = R(1, 2), s0 = R(0, 4), h0 = k === 1 ? R(0, 4) : R(0, 1), pts = [[s0, h0], [s0 + 1, h0 + k], [s0 + 2, h0 + 2 * k]], nx = [s0 + 3, h0 + 3 * k], lv = [s0 + 4, h0 + 4 * k];
+    if (lv[1] > 8) return false;
+    var sayPts = pts.map(function (q) { return P(q[0], q[1]); }).join(', ');
+    return push(id, { kind: 'gauge', t: 'The water each hour: ' + sayPts + '. Drop the lantern for hour ' + nx[0] + '.',
+      say: 'The water each hour: ' + pts.map(function (q) { return q[0] + ', ' + q[1]; }).join('; ') + '. Drop the lantern for hour ' + nx[0] + '.',
+      d: { lit: pts, at: nx, lev: lv, k: k }, right: K(nx[0], nx[1]), swap: K(nx[1], nx[0]),
+      why: 'Up ' + k + ' each hour: ' + pts[2][1] + ' + ' + k + ' = ' + nx[1] + '.', path: [pts[2], nx],
+      then: { kind: 'levee', t: 'Build the wall as high as the water at hour ' + lv[0] + '. Drop a sandbag there.', say: 'Build the wall as high as the water at hour ' + lv[0] + '. Drop a sandbag there.',
+        right: K(lv[0], lv[1]), wrong: [], why: 'Up ' + k + ' more: ' + nx[1] + ' + ' + k + ' = ' + lv[1] + '.' } });
+  }
   /* close the wall: three corners have sandbags; the 4th makes the rectangle the families wait inside */
   function wall(id) {
     var x1 = R(1, 4), x2 = R(6, 9), y1 = R(1, 4), y2 = R(6, 9), C = [[x1, y1], [x2, y1], [x2, y2], [x1, y2]], m = R(0, 3), at = C[m];
@@ -285,7 +308,8 @@
   }
   fill('R1', [roof, roofwalk, roof, roofwalk, roof], 20);
   fill('R2', [island], 20);
-  fill('R3', [route], 24);
+  fill('R3', [route, rope, route, rope], 24);
+  fill('R4', [gauge], 16);   /* G-FLIGHT depth: the rope reel he earned in The rooftops */
   LV.forEach(function (l) { if (l.items.length < 12 && typeof console !== 'undefined') console.warn('FLIGHTBANK: level ' + l.id + ' has only ' + l.items.length + ' turns'); });
 
   /* ---------- one item, as the game shows it (gates and fields shuffled each time) ---------- */
@@ -312,8 +336,15 @@
       var ws = hit ? s.why : done.indexOf(k) >= 0 ? 'That corner has a sandbag. Find another.' : s.d.sq ? 'A square: every side ' + s.d.w + '. ' + 'Count from a sandbag.' : 'Across ' + s.d.w + ', up ' + s.d.h + '. Count from a sandbag.';
       return { ok: hit, right: left[0] || s.right, slip: hit ? null : 'off', why: ws, rule: s.why, left: left.length - (hit ? 1 : 0) };
     }
+    if (s.kind === 'gauge') { var ph = st && st.phase === 1, want = ph ? s.then.right : s.right, okg = k === want, pq = String(k).split(',').map(Number), at = ph ? s.d.lev : s.d.at;
+      var slg = okg ? null : !ph && k === s.swap ? 'swap' : pq[0] === at[0] && pq[1] === at[1] - s.d.k ? 'same' : pq[0] !== at[0] ? 'hour' : 'off';
+      var wg = okg ? (ph ? s.then.why : s.why) : slg === 'swap' ? 'Hour goes across: ' + at[0] + '. Then up.' : slg === 'same' ? 'The water goes up again: + ' + s.d.k + '.' : slg === 'hour' ? 'Hour ' + at[0] + ' is ' + at[0] + ' across.' : (ph ? s.then.why : s.why);
+      return { ok: okg, right: want, slip: slg, why: wg, rule: ph ? s.then.why : s.why }; }
     if (s.then && st && st.phase === 1) { var t2 = s.then, w2 = null; t2.wrong.forEach(function (x) { if (x.x === k) w2 = x; });
       return { ok: k === t2.right, right: t2.right, slip: w2 ? w2.slip : null, why: k === t2.right ? t2.why : w2 ? w2.why : t2.why, rule: t2.why }; }
+    if (s.kind === 'rope') { var n = parseInt(k, 10), dd = parseInt(s.right, 10), okq = n === dd;   /* too short falls in the water; too long sags into it */
+      return { ok: okq, right: s.right, slip: okq ? null : n === dd + 1 ? 'posts' : n < dd ? 'short' : 'long',
+        why: okq ? s.why : n === dd + 1 ? 'Count the jumps, not the posts: ' + dd + '.' : (n < dd ? 'Too short. ' : 'Too long. ') + s.d.hi + ' take away ' + s.d.lo + ' is ' + dd + '.', rule: s.why }; }
     if (s.kind === 'route') { var okr = k === s.right; return { ok: okr, right: s.right, slip: okr ? null : k === s.swap ? 'tree' : 'other',
       why: okr ? s.why : k === s.swap ? 'A tree is there. Turn at the other corner.' : 'Turn where the two lines meet, not at the tree.', rule: s.why }; }
     if (s.kind === 'drop' || s.kind === 'corner' || s.kind === 'walk' || s.kind === 'roof' || s.kind === 'roofwalk' || s.kind === 'wall') {

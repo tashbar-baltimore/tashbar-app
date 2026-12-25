@@ -471,6 +471,43 @@ export async function createWorld(canvas) {
       boat.position.set(X + 2.6 + 15.4 * (1 - ease(k)), 0.1 + Math.sin(tt * 3) * 0.08, Z + 1.4 + 4.6 * (1 - ease(k))); boat.rotation.y = -Math.PI / 2 + Math.sin(tt * 2) * 0.05;
       if (roof && k > 0.6) { const u = Math.min(1, (k - 0.6) / 0.4), by = roof.userData.boy; roof.userData.saved = 1; by.position.set(2.2 * u, (roof.userData.top - 0.35) * (1 - u) + 0.9 * u + Math.sin(u * Math.PI) * 1.2, 1.2 * u); }
       if (k >= 1) { burst(X + 2.6, 0.4, Z + 1.4, 26, 0xcfe8f0, 2, 6); res(); return false; } } }); }); }
+  /* THE ROPE (G-FLIGHT depth, catalog 037+005): two roofs on one road; he sets the rope to the distance and fires it from the first roof.
+     Right: it holds roof to roof and the boy on the other roof slides across. Too short: its end falls into the water before the roof.
+     Too long: it reaches past the roof and sags into the water between them. Two straight pieces, start to middle and middle to end. */
+  const ropeMat = new THREE.MeshLambertMaterial({ color: 0xffe2a0, emissive: 0x7a5a20 });   /* lit a little, so it shows at night and from the camera's height */
+  function piece() { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 1, 8), ropeMat); m.renderOrder = 5; return m; }
+  function span(m, A, B2) { const d = B2.clone().sub(A), L = Math.max(0.001, d.length()); m.position.copy(A).addScaledVector(d, 0.5); m.scale.set(1, L, 1);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); }
+  function rope(a, b, len, ok) {
+    const ra = R4.find(g => g.userData.p[0] === a[0] && g.userData.p[1] === a[1]), rb = R4.find(g => g.userData.p[0] === b[0] && g.userData.p[1] === b[1]);
+    const ya = ra ? ra.userData.top + 0.2 : 3, yb = rb ? rb.userData.top + 0.2 : 3, A = new THREE.Vector3(gx(a[0]), ya, gz(a[1])), Bp = new THREE.Vector3(gx(b[0]), yb, gz(b[1]));
+    const dir = Bp.clone().sub(A).setY(0).normalize(), gap = Math.hypot(Bp.x - A.x, Bp.z - A.z), want = len * U;
+    const p1 = piece(), p2 = piece(); turn.add(p1); turn.add(p2); const E = A.clone(), M = A.clone();
+    let t = 0; return new Promise(res => { live.push({ obj: p1, tick(dt) { if (!p1.parent) { res(); return false; } t += dt / (still ? 0.3 : 1);
+      const shoot = Math.min(1, t / 0.7), reach = want * ease(shoot);   /* it flies out straight from his roof */
+      E.copy(A).addScaledVector(dir, reach); E.y = ya + (yb - ya) * Math.min(1, reach / gap);
+      let fallK = Math.max(0, Math.min(1, (t - 0.8) / 0.5));
+      if (ok) { E.copy(Bp); fallK = 0; }
+      if (!ok && want < gap) { E.y = E.y + (0.15 - E.y) * ease(fallK); }   /* too short: the end drops into the water */
+      M.copy(A).lerp(E, 0.5); if (!ok && want > gap && fallK > 0) { E.copy(A).addScaledVector(dir, gap + (want - gap) * (1 - fallK)); E.y = yb; M.copy(A).lerp(E, 0.5); M.y = M.y + (0.15 - M.y) * ease(fallK); }   /* too long: slack, it sags into the water */
+      span(p1, A, M); span(p2, M, E);
+      if (ok && rb && t > 0.9) { const u = Math.min(1, (t - 0.9) / 0.9), by = rb.userData.boy; rb.userData.saved = 1;   /* he slides across, hand over hand */
+        const w = Bp.clone().lerp(A, ease(u)); by.position.set(0, 0, 0); rb.worldToLocal(w); by.position.copy(w).add(new THREE.Vector3(0, -1.6, 0)); }
+      if (t >= (ok ? 1.9 : 1.4)) { if (!ok) burst(E.x, 0.3, E.z, 18, 0xcfe8f0, 1.5, 5); else burst(A.x, ya, A.z, 30, 0xe8d29a, 2, 6); res(); return false; } } }); }); }
+  /* THE RIVER (G-FLIGHT depth, catalog 026+028+045): the rain comes; the water fills the grid row by row up to the height he predicted,
+     and the wall of sandbags he built along that row holds it; the rows above stay dry. */
+  const riverMat = new THREE.MeshLambertMaterial({ color: 0x3a78b8, transparent: true, opacity: 0.82 });
+  let riverRows = 0;
+  function river(h) {
+    for (let x = 0; x <= N; x++) { const g = crate('crate'); g.userData.chute.forEach(c => { c.visible = false; }); g.scale.setScalar(0.6); g.position.set(gx(x), 0, gz(h)); turn.add(g); }   /* his wall: along the row */
+    const cells = []; for (let j = 0; j < h; j++) for (let i = 0; i < N; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(U, U), riverMat); m.rotation.x = -Math.PI / 2; m.position.set(gx(i + 0.5), 0.12, gz(j + 0.5)); m.visible = false; m.userData.row = j; turn.add(m); cells.push(m); }
+    setStorm(0.7); riverRows = 0; let t = 0;
+    return new Promise(res => { live.push({ obj: cells[0] || turn, tick(dt) { if (cells[0] && !cells[0].parent) { res(); return false; } t += dt / (still ? 0.25 : 1);
+      const rows = Math.min(h, Math.floor(t * h / 1.6) + 1); if (rows !== riverRows) { riverRows = rows; cells.forEach(m => { m.visible = m.userData.row < rows; }); }
+      if (t >= 2.1) { setStorm(0); burst(gx(5), 0.6, gz(h + 0.6), 40, 0xe8d29a, 3, 8); res(); return false; } } }); }); }
+  function riverNow() { return riverRows; }
+  /* the rope, on screen (for the test and a reviewer): where its two ends and middle are */
+  function ropeNow() { const r = turn.children.filter(o => o.material === ropeMat); return r.length; }
   /* a boat waiting at a point (stage 3: how far must it go?) */
   function boatAt(p) { const b = copy('boat-3', 4.4), bg = glow('blue', 6); bg.position.y = 3; b.add(bg); b.position.set(gx(p[0]), 0.1, gz(p[1])); b.rotation.y = -Math.PI / 2; turn.add(b);
     const ring = new THREE.Mesh(new THREE.CircleGeometry(2.4, 24), waterMat); ring.rotation.x = -Math.PI / 2; ring.position.set(gx(p[0]), 0.1, gz(p[1])); turn.add(ring);
@@ -502,7 +539,7 @@ export async function createWorld(canvas) {
     burst(gx(cx), 0.6, gz(cy), 40, 0xe8d29a, 3, 8); }
   return {
     fallen, sail, wallUp,
-    flood, wet, roofs(l) { R4 = roofs(l); return R4; }, rescue, boatAt(p) { boat3 = boatAt(p); return boat3; }, sandbag, floodNow: () => lake.visible ? floodWant : 0, roofsShown: () => R4.filter(g => g.parent).length,
+    flood, wet, roofs(l) { R4 = roofs(l); return R4; }, rescue, rope, ropeNow, river, riverNow, boatAt(p) { boat3 = boatAt(p); return boat3; }, sandbag, floodNow: () => lake.visible ? floodWant : 0, roofsShown: () => R4.filter(g => g.parent).length,
     setMood, setStorm, resize, frameFor(top) { topFree = top; frameCam(); },
     pause(p) { paused = !!p; }, isPaused: () => paused, still(s) { still = !!s; }, speed(k) { speedK = k; }, lamps(on) { lampOn = on ? 1 : 0; applyMood(); },
     grid(on) { gridG.visible = on; farm.visible = true; if (topDown === !on) return; topDown = !on; frameCam(); },
