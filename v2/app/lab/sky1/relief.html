@@ -94,7 +94,7 @@
 import GFX from '../../stage/gfx-kit.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
 import { PLANE_FILE, PLANE_URL, mountPlane } from './plane-model.js';
-import { skyAudio } from './sky-audio.js';
+import { skyAudio } from './sky-audio.js'; import { skyCoach, cardVoice } from './sky-coach.js';
 const THREE = GFX.THREE, { clamp, lerp, ease } = GFX;
 const Qs = new URLSearchParams(location.search), B = window.CARTBANK, $ = (id) => document.getElementById(id), rnd = Math.random;
 const touch = matchMedia('(hover: none) and (pointer: coarse)').matches || Qs.get('touch') === '1'; if (touch) document.body.classList.add('touch');
@@ -200,7 +200,14 @@ function drawHold() { const H = $('hold'); H.innerHTML = '';
   if (!HOLD.length && !P.done && !P.land) setCard('Fly home and land.', 'Line up with the runway. Slow down.'); lay(); }
 
 /* ---------- words on the screen ---------- */
-const setCard = (b, s, k) => { $('cardB').textContent = b; $('cardS').textContent = s || ''; $('card').className = k || ''; lay(); };
+/* proof 13: the lesson voice reads each new card, and his first flight has a coach that points at the button he needs (sky-coach.js) */
+const sayL = (t) => { try { if (Qs.get('voice') !== '0' && window.STAGE) window.STAGE.speak(t); } catch (e) {} }, VO = cardVoice(sayL), TOUCHY = matchMedia('(pointer: coarse)').matches;
+const COACH = skyCoach({ on: Qs.get('coach') === '1' || (Qs.get('coach') !== '0' && !(HG.flights > 0)), say: (t) => { VO.holdFor(3200); sayL(t); }, steps: [
+  { btn: ['fastB'], keys: ['KeyW', 'ArrowUp', 'Numpad8'], line: TOUCHY ? 'Tap Faster to fly.' : 'Press W to fly faster.' },
+  { btn: ['leftB', 'rightB'], keys: ['ArrowLeft', 'ArrowRight', 'KeyA', 'KeyD', 'Numpad4', 'Numpad6'], line: TOUCHY ? 'Tap the arrows to turn.' : 'Press the arrow keys to turn.' },
+  { btn: ['dropB'], keys: ['Space', 'Enter', 'NumpadEnter', 'Numpad0'], line: 'Fly over the boat or village with the answer. Then ' + (TOUCHY ? 'tap Drop.' : 'press Space.') }] });
+window.__coach = COACH; addEventListener('resize', () => COACH.place());
+const setCard = (b, s, k) => { $('cardB').textContent = b; $('cardS').textContent = s || ''; $('card').className = k || ''; lay(); if (started) VO.card(b, s, k); else VO.pend(b, s); };
 /* phone layout (proof 9b): the card can wrap to 2-3 lines; the counters, the hold row and the hint go under its real bottom, and flags stay under the hold */
 var TOPBAND = 110, BOTBAND = 0, PADS = [];   /* proof 11: the on-screen buttons; no flag or arrow sits under one */
 const offPads = (x, y, hw, hh) => { for (const q of PADS) if (x + hw > q.left - 4 && x - hw < q.right + 4 && y > q.top - 4 && y - hh < q.bottom) y = q.top - 6; return y; };
@@ -320,7 +327,7 @@ function pause(on) { if (!started || P.done) return; paused = on; $('paused').st
 $('pause').onclick = () => pause(true); $('goon').onclick = () => pause(false);
 { const sb = $('sndB'), lab = () => { sb.textContent = 'Sound: ' + (AUD.muted() ? 'off' : 'on'); }; lab(); sb.onclick = () => { AUD.mute(!AUD.muted()); lab(); }; }
 $('slowMode').onclick = () => { P.slow = !P.slow; $('slowMode').textContent = 'Slow flying: ' + (P.slow ? 'on' : 'off'); };
-const go = () => { if (started) return; $('start').style.display = 'none'; started = true; last = performance.now(); canvas.focus(); window.__started = performance.now(); banner('Island Relief', 'Find the boat or village with the answer. Fly over it. Drop.'); load3(); setCard(...ASK()); };
+const go = () => { if (started) return; $('start').style.display = 'none'; started = true; setTimeout(() => COACH.start(), 1200); last = performance.now(); canvas.focus(); window.__started = performance.now(); banner('Island Relief', 'Find the boat or village with the answer. Fly over it. Drop.'); load3(); setCard(...ASK()); };
 $('stGo').onclick = go; $('again').onclick = () => { const u = new URL(location.href); u.searchParams.delete('level'); location.href = u.href; };
 $('stT').textContent = 'Island Relief · Level ' + LVL.n + ': ' + LVL.name; $('stL').textContent = LVL.words + '.';
 $('stP').textContent = 'Your plane: ' + VCUR.name + '.';
@@ -332,7 +339,7 @@ const hudN = () => { $('hudN').textContent = 'Fed ' + delivered + ' of ' + TOTAL
 let last = performance.now(); const meter = GFX.meter(); const tmp = new THREE.Vector3(), camPos = new THREE.Vector3(), camLook = new THREE.Vector3(); let camInit = false;
 const DRING = new THREE.Mesh(new THREE.RingGeometry(0.88, 1, 56).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6, depthWrite: false, side: THREE.DoubleSide })); DRING.renderOrder = 3; DRING.visible = false; scene.add(DRING);
 const ENG = { thr: 0 };
-function frame(now) {
+function frame(now) { COACH.tick(); VO.tick();
   requestAnimationFrame(frame); const dt = clamp((now - last) / 1000, 0, 0.05); last = Math.max(last, now); meter.tick(now);
   if (started && !paused && !P.done) step(dt);
   AUD.engine({ v: P.v, vmax: VMAX(), thr: ENG.thr, surge: P.surge ? clamp(P.surge / 2.5, 0, 1) : 0, ground: !!P.land && P.land.ph !== 'glide', still: !started || paused || P.done });
