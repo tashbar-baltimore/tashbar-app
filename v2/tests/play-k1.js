@@ -195,7 +195,7 @@ async function playSky(fr, pg) {
   for (let k = 0; k < 400; k++) {
     const s = await fr.evaluate(() => { const s = window.__sky.state(); return { R: !!s.R, armed: s.armed }; });
     if (!s.R) break;
-    if (!s.armed) { await fr.waitForTimeout(250); continue; }
+    if (!s.armed) { const go = await fr.$('#prego'); if (go) await go.click().catch(() => {}); await fr.waitForTimeout(250); continue; }   /* K1-SKY: a G1 road waits for his tap on Start */
     await fr.evaluate(() => { const s = window.__sky.state(), B = window.__sky.B; for (let v = 0; v <= 400; v++) if (B.judge(s.cur.lv, s.cur.i, String(v)).ok) return window.__sky.answer(v); return false; });
     await fr.waitForFunction(q => { const s = window.__sky.state(); return !s.R || !s.armed || s.seq !== q; }, await fr.evaluate(() => window.__sky.state().seq), { timeout: 30000 }).catch(() => {});
   }

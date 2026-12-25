@@ -639,14 +639,16 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && R &
    - how to answer is said with every new kind of turn (type and Build; tap the beam; tap the friend; It fits or Fix it) and again with
      the fact every 12 s while he waits; the jump lines (crystals, stones) are said too. The math is never said for him. */
 let PRE = false;
+function preMath(t) { return sayMath(t).replace(/ \+ /g, ' plus ').replace(/ = /g, ' is ').replace(/\s+/g, ' ').trim(); }   /* said as words: 7 plus 9 is 16 */
+const dot = (t) => /[.?!]$/.test(String(t).trim()) ? String(t).trim() : String(t).trim() + '.';
 const PREHOW = { type: TOUCH ? 'Tap the number. Then tap Build.' : 'Type the number. Then press Enter, or tap Build.', pick: 'Tap the beam that fits.', who: 'Tap the friend who is right.', check: 'Tap It fits, or Fix it.' };
 function preAsk(say, again) {   /* the fact, and how to answer the first time this kind of turn comes on this road (and on the ear button) */
   if (!PRE || !R) return say; const mv = R.fix ? 'type' : R.move || 'type'; if (mv !== 'type') return say;   /* pick / who / check say how with their own line */
-  R.howSaid = R.howSaid || {}; if (!again && R.howSaid[mv]) return say; R.howSaid[mv] = 1; return say + ' ' + PREHOW[mv];
+  R.howSaid = R.howSaid || {}; if (!again && R.howSaid[mv]) return say; R.howSaid[mv] = 1; return dot(say) + ' ' + PREHOW[mv];
 }
 function preChoiceSay(it, said) { R.howSaid = R.howSaid || {}; const first = !R.howSaid[R.move]; R.howSaid[R.move] = 1; if (first) preHand($('#panel'), 2600); return said + ' ' + PREHOW[R.move]; }
 function preNudge(it, say) {   /* he waits: the fact and how to answer again, every 12 s, until he types or taps */
-  const s0 = seq, run = R, tick = () => { if (R !== run || seq !== s0 || !armed || cur !== it || PZ) return; if (!inp && !R.fix) S.speak(say + ' ' + PREHOW[R.move || 'type']); setTimeout(tick, 12000); };
+  const s0 = seq, run = R, tick = () => { if (R !== run || seq !== s0 || !armed || cur !== it || PZ) return; if (!inp && !R.fix) S.speak(dot(say) + ' ' + PREHOW[R.move || 'type']); setTimeout(tick, 12000); };
   setTimeout(tick, 12000);
 }
 function preTell(t) {   /* a banner that asks him to DO something, said without cutting the fact (queued) */
@@ -694,30 +696,30 @@ function preBridge(it, mode, done, again) {   /* one shown or shared bridge: a r
     '<button class="sk-hear" id="hear" aria-label="Hear it again">🔊</button></div>'; requestAnimationFrame(crysPlace);
   panel(); armed = true; askedAt = performance.now(); W.wait(true);
   const lead = mode === 'watch' ? (again ? 'Let me show you. ' : 'Watch me. ') : 'Now you, with my help. ';
-  $('#hear').onclick = () => S.speak(sh.say + (mode === 'watch' ? '' : ' ' + PREHOW.type));
+  $('#hear').onclick = () => S.speak(dot(sh.say) + (mode === 'watch' ? '' : ' ' + PREHOW.type));
   if (mode === 'watch') {
-    S.speakThen(lead + sh.say, () => { if (R !== run || seq !== s0) return;   /* the hand presses each digit, then Build */
+    S.speakThen(lead + dot(sh.say), () => { if (R !== run || seq !== s0) return;   /* the hand presses each digit, then Build */
       const ds = String(B.judge(it.lv, it.i, '').right).split(''); let k = 0;
       const step = () => { if (R !== run || seq !== s0) return;
         if (k < ds.length) { const b = document.querySelector('#panel .sk-key[data-k="' + ds[k] + '"]'); preHand(b); setTimeout(() => { if (R !== run || seq !== s0) return; key(ds[k], true); k++; setTimeout(step, 450); }, 650); return; }
         const sb = $('#send'); preHand(sb); setTimeout(() => { if (R !== run || seq !== s0) return; preHand(null); send(true); }, 750); };
       step(); }, { min: 900 });
   } else {
-    S.speakThen(lead + sh.say + ' ' + PREHOW.type, () => {}, {}); preHand($('#panel .sk-pad'), 3500);
+    S.speakThen(lead + dot(sh.say) + ' ' + PREHOW.type, () => {}, {}); preHand($('#panel .sk-pad'), 3500);
     preNudge(it, sh.say);
   }
 }
 function preRight(it, fixed) {   /* the beam landed: say what happened, walk over, go on; nothing counted */
-  const run = R, a = B.judge(it.lv, it.i, '').right, fact = H.fact ? sayMath(H.fact(it, a)) : a;
+  const run = R, a = B.judge(it.lv, it.i, '').right, fact = H.fact ? preMath(H.fact(it, a)) : a;
   W.cheer(); SFX.sparkle && SFX.sparkle();
   const line = it.pre === 'watch' ? fact + '. The beam fits!' : fixed ? 'Yes! ' + a + '. Now you do it.' : 'Yes! ' + fact + '. Now you do it.';
-  S.speakThen(line, () => { if (R !== run) return; W.cross(() => { if (R === run && it.preDone) it.preDone(); }, true); }, { min: 1000 });
+  S.whenQuiet(() => { if (R !== run) return; S.speakThen(line, () => { if (R !== run) return; W.cross(() => { if (R === run && it.preDone) it.preDone(); }, true); }, { min: 1000 }); }, 0, 8000);   /* never over the line he is hearing */
 }
 function preMiss(it) {   /* Together, a wrong beam: it falls; the right number shows and he builds it (the hand on its digits); nothing counted */
   const a = String(B.judge(it.lv, it.i, '').right), short = Number(it.sent) < Number(a);
   R.fix = it; it.right = a; inp = ''; const sl = $('#slot'); if (sl) { sl.textContent = '?'; sl.classList.add('sk-fixing'); }
   panel(); armed = true; banner((short ? 'Too short! ' : 'Too long! ') + 'Type ' + a + '.', true);
-  S.speak((short ? 'Too short! ' : 'Too long! ') + sayMath(H.fact ? H.fact(it, a) : a) + '. Type ' + a + '.');
+  S.speak((short ? 'Too short! ' : 'Too long! ') + preMath(H.fact ? H.fact(it, a) : a) + '. Type ' + a + '.');
   preHand(document.querySelector('#panel .sk-key[data-k="' + a[0] + '"]'), 4000);
 }
 
@@ -735,7 +737,7 @@ addEventListener('keydown', e => {
   W.sounds({ tick: f => SFX.tick(f), thunk: SFX.thunk, fall: SFX.fall, thunder: SFX.thunder, chime: SFX.chime, step: SFX.step, creak: SFX.creak, boing: SFX.boing }); W.onTrick(trickPop); W.onDash(dashEvent);
   W.band = BAND();
   stormTimer = setInterval(stormTick, 400);
-  window.__sky = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, op: cur.op, a: cur.a, b: cur.b, pre: cur.pre || '' }, armed, P, stage: S.state(), world: W.stats(), pre: PRE }), send, start, map, title, key, pause, fireBoost, answer: v => { if (!armed) return false;
+  window.__sky = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, op: cur.op, a: cur.a, b: cur.b, pre: cur.pre || '' }, armed, P, stage: S.state(), world: W.stats(), pre: PRE }), send, start, map, title, key, pause, fireBoost, answer: v => { if (!armed || (cur && cur.pre === 'watch')) return false;
     const bs = [...document.querySelectorAll('#panel [data-v]')];
     if (bs.length) { const b = bs.find(x => x.dataset.v === String(v)) || bs.find(x => !B.judge(cur.lv, cur.i, x.dataset.v).ok); b.click(); return true; }
     inp = ''; String(v).split('').forEach(key); send(); return true; } };
