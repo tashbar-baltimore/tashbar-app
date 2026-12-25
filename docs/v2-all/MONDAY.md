@@ -1,6 +1,8 @@
 # MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
 
 
+> **DEC25 UTC — REV-FIX-FRAC3B-SETB-4 TAKEN by session_01884AzBShwfLS2xY1WsYWLJ** (lock `claude/claim-rev-fix-frac3b-setb-4` at exact `d6ae545cad3d21dfaaa9d92f9c6bb21d38ae79a5`; not the builder, not 3CC; I did review set B round 1, nothing since). Real keys at 1366 and touch at 390, set A and B missed, the real Learn it again, set C freshness. No deploy.
+
 > **DEC25 11:32 ET — Dot art desk:** no new matching email or Drive modifications; 11 shared order blobs and RR19 unchanged. Private `GAME-HEIST-1.md` exact `910b90cb680b08103c07bc64fbda21d711874768` blob `19c23b71d971c2ee9a1499fbeb715021d1173208` adds seven exact missing WebP assets (glassmaker, lamp, title-1, title-2, boy-lantern-sheet, glass-shop, wet-cobble) plus one lighthouse visual choice (low-poly `game-lighthouse-2.glb` OR `game-heist-lighthouse.webp`); all exact absent school Drive/catalog. Owner FIX-HEIST/COORD: confirm whether 3D lighthouse or cutout fits actual scene, not both; title halves need one coherent paired panorama; retain existing stand-in until checked. 201 unique pending picture briefs + one lighthouse visual choice, not emailed/generated; prior Escape/Royal axle clarification and RR19 row22/36 holds unchanged. Current normal image capacity reset Dec26 8:03 PM ET, Palace first. No deployment.
 
 
