@@ -106,23 +106,23 @@
       { word: 'export', parts: [pre('ex'), root('port')], need: 'I need a word that means carry out of the land.' },
       { word: 'import', parts: [pre('im'), root('port')], need: 'I need a word that means carry into the land.' },
       { word: 'portable', parts: [root('port'), suf('able', 'can')], need: 'I need a word that means it can be carried.' },
-      { word: 'inspect', parts: [pre('in'), root('spect')], need: 'I need a word that means look into it closely.' },
-      { word: 'inspector', parts: [pre('in'), root('spect'), suf('or', 'a person who')], need: 'I need a word for a man who looks closely at things.' },
+      { word: 'inspect', parts: [pre('in', 'into'), root('spect')], need: 'I need a word that means look into it closely.' },
+      { word: 'inspector', parts: [pre('in', 'into'), root('spect'), suf('or', 'a person who')], need: 'I need a word for a man who looks closely at things.' },
       { word: 'spectator', parts: [root('spect'), suf('ator', 'a person who')], need: 'I need a word for a person who looks at a game.' },
       { word: 'tractor', parts: [root('tract'), suf('or', 'a thing that')], need: 'I need a word for a machine that pulls.' },
       { word: 'distract', parts: [pre('dis', 'away'), root('tract')], need: 'I need a word that means pull his mind away.' },
-      { word: 'subtraction', parts: [pre('sub', 'away'), root('tract'), suf('ion')], need: 'I need a word for taking away numbers.' },
+      { word: 'subtraction', parts: [pre('sub', 'under or away'), root('tract'), suf('ion')], need: 'I need a word for taking away numbers.' },
       { word: 'attraction', parts: [pre('at'), root('tract'), suf('ion')], need: 'I need a word for something that pulls people to it.' }
     ],
     stamp: [
       { word: 'transportation', parts: [pre('trans'), root('port'), suf('ation')], rule: 'trans + port + ation. No change.' },
-      { word: 'respect', parts: [pre('re'), root('spect')], rule: 're + spect. No change.' },
+      { word: 'respect', parts: [pre('re', 'back'), root('spect')], rule: 're + spect. No change.' },
       { word: 'attraction', parts: [pre('at'), root('tract'), suf('ion')], rule: 'at + tract: two t’s.' }
     ],
     split: [
-      { word: 'inspector', parts: [pre('in'), root('spect'), suf('or')] },
+      { word: 'inspector', parts: [pre('in', 'into'), root('spect'), suf('or')] },
       { word: 'transportation', parts: [pre('trans'), root('port'), suf('ation')] },
-      { word: 'distract', parts: [pre('dis'), root('tract')] },
+      { word: 'distract', parts: [pre('dis', 'away'), root('tract')] },
       { word: 'portable', parts: [root('port'), suf('able')] },
       { word: 'export', parts: [pre('ex'), root('port')] },
       { word: 'tractor', parts: [root('tract'), suf('or')] }
@@ -196,9 +196,11 @@
     o.how = how(o);
     return o; }
   function how(o) {
-    if (o.kind === 'build') return ['Find what each word part means.', o.parts.map((p) => p.t + (p.mean ? ' = ' + p.mean : '')).join(', ') + '.', 'Take ' + o.parts.map((p) => p.t).join(' + ') + '.', 'Join them: ' + o.word + '.'];
+    if (o.kind === 'build') { const np = o.parts.find((p) => p.k === 'pre' && p.mean === 'not'), nb = o.parts.find((p) => p.k === 'base');
+      const say = np && nb ? ['Say each: ' + ['un', 'in', 'dis'].map((t) => t + nb.t).join(', ') + '. Which is a real word?'] : [];   /* REV-ADV-FORGE SHOULD: un, in or dis is chosen by ear */
+      return ['Find what each word part means.', o.parts.map((p) => p.t + (p.mean ? ' = ' + p.mean : '')).join(', ') + '.'].concat(say, ['Take ' + o.parts.map((p) => p.t).join(' + ') + '.', 'Join them: ' + o.word + '.']); }
     if (o.kind === 'stamp') return ['Say the parts: ' + o.parts.map((p) => p.t).join(' + ') + '.', o.rule, 'Spell it: ' + o.word.split('').join('-') + '.'];
-    return ['Find the base word first.', 'Cut off what comes before it and after it.', o.parts.map((p) => p.t).join(' | ') + '.']; }
+    return ['Find the base word first.', 'Cut off what comes before it and after it.', o.parts.length + ' parts: ' + o.parts.map((p) => p.t).join(' | ') + '.']; }
 
   function round(n, s) {
     if (s != null) seed = s % 2147483646 + 1; else seed = (Date.now() % 2147483646) + 1;

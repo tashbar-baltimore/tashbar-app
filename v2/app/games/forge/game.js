@@ -240,10 +240,10 @@ function anvilShow(word, color, kInt) {
   anvilBar = W.M['game-bar-2'].clone(true); anvilBar.scale.set(len, 1.3, 1.6); anvilBar.position.set(ANVIL.x - 0.05, W.ANVIL_TOP, ANVIL.z + 0.02); heat(anvilBar, color, kInt); W.scene.add(anvilBar);
   anvilBar.userData.len = len; return anvilBar; }
 const letterX = (i, n) => ANVIL.x - 0.05 - (n * 0.24) / 2 + 0.12 + i * 0.24;
-function pinLetters(word, cls) {
-  letterTags.forEach((t) => lab.drop(t)); letterTags = [];
+function pinLetters(word, cls, n) {
+  letterTags.forEach((t) => lab.drop(t)); letterTags = []; n = n || word.length;
   word.split('').forEach((ch, i) => { const e = document.createElement('div'); e.className = 'fg-let ' + (cls ? cls(i) : ''); e.textContent = ch;
-    letterTags.push(lab.pin(e, new THREE.Vector3(letterX(i, word.length), W.ANVIL_TOP + 0.3, ANVIL.z + 0.2), { minPx: 34, scale: false })); }); }
+    letterTags.push(lab.pin(e, new THREE.Vector3(letterX(i, n), W.ANVIL_TOP + 0.3, ANVIL.z + 0.2), { minPx: 34, scale: false })); }); }
 function anvilClear() { if (anvilBar) { W.scene.remove(anvilBar); anvilBar = null; } letterTags.forEach((t) => lab.drop(t)); letterTags = []; if (chisel) { W.scene.remove(chisel); chisel = null; } }
 
 function openPanel(kind) {
@@ -257,7 +257,7 @@ function openPanel(kind) {
     $('#join').onclick = () => joinBuild(); $('#back').onclick = () => leaveAnvil();
     say('Join them?');
   } else if (kind === 'stamp') {
-    R.typed = ''; anvilShow(j.word, 0xff6a1a, 1.0); pinStamp();
+    R.typed = ''; anvilShow(' '.repeat(STAMP_N), 0xff6a1a, 1.0); pinStamp();
     p.innerHTML = `<h2>Stamp the word: ${esc(j.parts.map((q) => q.t).join(' + '))}</h2><div class="fg-typed" id="typed" aria-live="polite"></div>
       <div class="fg-keys" id="fgkeys">${'abcdefghijklmnopqrstuvwxyz'.split('').map((c) => '<button data-c="' + c + '">' + c + '</button>').join('')}<button data-c="del" class="fg-wide" aria-label="Rub out">⌫</button></div>
       <button class="st-go" id="stampgo" disabled>Done</button>`;
@@ -267,7 +267,7 @@ function openPanel(kind) {
   } else {
     R.cuts = []; R.chi = 1; anvilShow(j.word, 0x000000, 0); pinLetters(j.word, null);
     chisel = W.M['game-chisel-2'].clone(true); chisel.scale.setScalar(0.9); W.scene.add(chisel); placeChisel();
-    p.innerHTML = `<h2>Cut <em>${esc(j.word)}</em> into its parts.</h2><p class="fg-small">${j.parts.length} parts: ${j.parts.length - 1} cut${j.parts.length > 2 ? 's' : ''}.</p>
+    p.innerHTML = `<h2>Cut <em>${esc(j.word)}</em> into its parts.</h2>
       <div class="fg-cutpad"><button id="cl" aria-label="Chisel left">◀</button><button id="cut" class="fg-cutbtn">Cut</button><button id="cr" aria-label="Chisel right">▶</button></div>
       <button class="st-go" id="splitgo" disabled>Done</button>`;
     $('#cl').onclick = () => moveChisel(-1); $('#cr').onclick = () => moveChisel(1); $('#cut').onclick = () => cutHere(); $('#splitgo').onclick = () => checkSplit();
@@ -290,11 +290,13 @@ function joinBuild() {
     missJob(B.why(j, got), () => { R.carry.forEach((q) => { q.from.taken = false; q.from.b.visible = true; q.from.it.el.classList.remove('fg-gone'); }); R.carry = []; leaveAnvil(); coach('Take the parts again.'); handsBar(); }); });
 }
 /* STAMP: he types the whole word; each letter is stamped onto the hot bar */
-function pinStamp() { const j = R.job; pinLetters(j.word.replace(/./g, ' '), () => 'fg-slot'); }
-function stampShow() { const t = R.typed, j = R.job; letterTags.forEach((it, i) => { it.el.textContent = t[i] || ''; it.el.className = 'fg-let gfx-label ' + (t[i] ? 'fg-ok' : 'fg-slot'); });
+/* REV-ADV-FORGE MUST-A2: the bar is always STAMP_N long and shows only the letters he has typed: no empty slots, so its length never gives the spelling away */
+const STAMP_N = 14;
+function pinStamp() { pinLetters(R.typed, null, STAMP_N); }
+function stampShow() { const t = R.typed, j = R.job; letterTags.forEach((it, i) => { it.el.textContent = t[i] || ''; it.el.className = 'fg-let gfx-label'; });
   const ty = $('#typed'); if (ty) ty.textContent = t || ' '; const g = $('#stampgo'); if (g) g.disabled = !t.length; }
-function stampKey(c) { if (!R || R.mode !== 'stamp') return; if (c === 'del') R.typed = R.typed.slice(0, -1); else if (R.typed.length < R.job.word.length + 3) { R.typed += c; snd('strike', 0.25); W.fx.sparks(new THREE.Vector3(letterX(Math.min(R.typed.length - 1, R.job.word.length - 1), R.job.word.length), W.ANVIL_TOP + 0.15, ANVIL.z), GFX.calm() ? 2 : 6); }
-  const n = Math.max(R.job.word.length, R.typed.length); if (letterTags.length !== n) pinLetters(' '.repeat(n), () => 'fg-slot');
+function stampKey(c) { if (!R || R.mode !== 'stamp') return; if (c === 'del') R.typed = R.typed.slice(0, -1); else if (R.typed.length < STAMP_N) { R.typed += c; snd('strike', 0.25); W.fx.sparks(new THREE.Vector3(letterX(R.typed.length - 1, STAMP_N), W.ANVIL_TOP + 0.15, ANVIL.z), GFX.calm() ? 2 : 6); }
+  if (letterTags.length !== R.typed.length) pinStamp();
   stampShow(); }
 function checkStamp() {
   const j = R.job, t = R.typed, ok = t === j.word; $('#panel').hidden = true; R.mode = 'forging'; R.log.push({ word: j.word, kind: 'stamp', got: t });
@@ -326,7 +328,7 @@ function hammer(n, then) { let k = 0; const hit = () => { if (!R) return; snd('s
 /* right: the word glows gold; it is his to carry to the repair */
 function rightJob(word) {
   const j = R.job; R.mode = 'result'; j.ok = true; R.right++; const firstTry = !R.tries; if (firstTry) R.first++;
-  S.right($('#hud') || document.body, { what: j.word }); snd('ring', 0.6); K.music.level(S.streak || 0); hud();
+  S.right($('#hud') || document.body);   /* REV-ADV-FORGE: the stage's own lines (not "You saw unicycle!"); the forge says the word itself below */ snd('ring', 0.6); K.music.level(S.streak || 0); hud();
   coach(j.kind === 'split' ? coachText() : j.word + '!'); say(j.word + '!');
   later(FAST() ? 0.1 : 1.4, () => { anvilClear(); $('#panel').hidden = true; R.atAnvil = false; R.carry = []; camMode = 'walk'; R.mode = 'walk'; me.z = ANVIL.z + 3.0; me.h = 0;
     if (R.round >= 2 || W.pieces[R.ch.machine].length >= 6) { finishJob(); return; }

@@ -63,7 +63,10 @@ const BOT = async function (o) {
     if (s.mode === 'build') { if (o.shot && !out.shotjoin) { out.shotjoin = 1; await o.shot('join'); } out.jobs.push({ kind: 'build', word: s.job.word, first: !out.jobs.some((j) => j.word === s.job.word) }); tap('Enter'); await tick(0.1); continue; }
     if (s.mode === 'stamp') { const w = s.job.word; let t = w;
       if (o.miss && o.miss.stamp && !missed.stamp) { missed.stamp = 1; const plain = s.job.parts.map((p) => p.t).join(''); t = plain !== w ? plain : w.replace(/(.)\1/, '$1'); out.misses.push({ kind: 'stamp', typed: t, want: w }); }
-      for (const c of t) { tap('Key' + c.toUpperCase()); }
+      { const shown = () => { const els = [...document.querySelectorAll('.fg-let')]; return { n: els.length, text: els.map((e) => e.textContent).join('') }; };   /* REV-ADV-FORGE MUST-A2: the bar shows only what he typed (no slot for a letter not yet typed) */
+        if (!out.slotsChecked) { const a0 = shown(); if (a0.n !== 0) out.slotLeak = 'before typing: ' + a0.n + ' letter places shown'; }
+        for (const c of t) { tap('Key' + c.toUpperCase()); }
+        if (!out.slotsChecked) { out.slotsChecked = 1; const a1 = shown(); if (a1.n !== t.length || a1.text !== t) out.slotLeak = (out.slotLeak ? out.slotLeak + '; ' : '') + 'after typing ' + t + ': ' + a1.n + ' places, "' + a1.text + '"'; } }
       if (o.shot && !out.shotstamp) { out.shotstamp = 1; await tick(0.2); await o.shot('stamp'); }
       out.jobs.push({ kind: 'stamp', word: w }); tap('Enter'); await tick(0.1); continue; }
     if (s.mode === 'split') { let cuts = s.job.cuts.slice();
@@ -105,7 +108,10 @@ module.exports = async function (browser) {
       if (o.kind === 'split') { let at = 0; const want = []; o.parts.forEach((p, i) => { at += p.t.length; if (i < o.parts.length - 1) want.push(at); }); if (want.join() !== o.cuts.join()) bad.push(o.word + ' cuts ' + o.cuts);
         for (const cuts of [[], [o.cuts[0] + 1], o.cuts.slice(0, -1)]) { const ln = B.why(o, cuts); if (words(ln) > 10) bad.push('split slip over 10 words: ' + ln); } }
       if (o.kind === 'stamp') for (const t of [o.parts.map((p) => p.t).join(''), o.word.replace(/(.)\1/, '$1'), o.word + 'e', o.word.slice(0, -1)]) { if (t === o.word) continue; const ln = B.why(o, t); if (words(ln) > 10) bad.push('stamp slip over 10 words: ' + ln); }
-      if (!o.how || o.how.length < 2) bad.push(o.word + ': no How to do it'); } }
+      if (!o.how || o.how.length < 2) bad.push(o.word + ': no How to do it');
+      /* REV-ADV-FORGE MUST-A1: a part means "not" only where the word means not (Chapters 3 and 4 have no "not" words) */
+      if (c >= 3) o.parts.forEach((p) => { if (p.mean === 'not' || (p.k === 'pre' && !p.mean && B.PRE[p.t] === 'not')) bad.push(o.word + ': ' + p.t + ' taught as not'); });
+      if (o.how && o.how.some((l) => / = not\b/.test(l)) && c >= 3) bad.push(o.word + ': How to do it says not'); } }
   /* the meanings the units teach (a wrong one here is a wrong lesson) */
   const M = { un: 'not', re: 'again', trans: 'across', ex: 'out', im: 'in', uni: 'one', bi: 'two', tri: 'three', mis: 'wrong' };
   for (const k in M) if (B.PRE[k] !== M[k]) bad.push(k + ' does not mean ' + B.PRE[k]);
@@ -171,6 +177,8 @@ module.exports = async function (browser) {
     const t = await runBot(pg, {}, 'c2');
     const stars = await pg.evaluate(() => (window.GKIT.state.payoff || {}).stars);
     const stamps = t.jobs.filter((j) => j.kind === 'stamp').length;
+    if (t.slotLeak || !t.slotsChecked) out.fails.push('Wordsmith’s Forge stamp bar gives the length away: ' + (t.slotLeak || 'not checked'));
+    else out.oks.push('Wordsmith’s Forge stamp bar: no letter places before he types; after typing it shows exactly his letters');
     if (!t.payoff || stars !== 3 || t.lines.length || stamps < 3 || !t.spin || t.state.cap !== 3) out.fails.push('Wordsmith’s Forge Chapter 2: ' + JSON.stringify({ payoff: t.payoff, stars, lines: t.lines, stamps, spin: t.spin, cap: t.state.cap, stuck: t.stuck }));
     else out.oks.push('Wordsmith’s Forge Chapter 2 all right: ' + stamps + ' words stamped with their spelling change, no miss, 3 stars, the mill wheel turns; Big tongs (earned in Chapter 1) carry 3');
     /* Chapters 3 and 4, every answer right: the roots build the village gate, uni / bi / tri light the road lamps */

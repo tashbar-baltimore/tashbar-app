@@ -53,8 +53,15 @@ Rejected as noise: timers, lives, a shop, random loot. Nothing runs on a clock.
 - 390 x 844 touch: the walk pad and the rack's parts on the screen.
 Screens looked at (1366 and 390): title, the finished gate, lamps and bridge, Watch me, rack, join, miss, How to do it, split, stamp, bridge fit, mill wheel, payoff, end card, phone walk and rack.
 
+## REV-ADV-FORGE fixes (review of a1cae2c93: NOT PASSED, 2 MUST, 5 SHOULD)
+- MUST-A1 fixed: inspect and inspector use `in = into` (not "not"); distract's split uses `dis = away`, respect `re = back`, subtraction `sub = under or away` (Chapter 1 taught sub = under). The test now fails any Chapter 3 or 4 part taught as "not".
+- MUST-A2 fixed: the stamp bar is always 14 letters long and shows only the letters he has typed (no empty slots), so its length never gives the spelling away. The test checks it: 0 letter places before typing, exactly his letters after.
+- SHOULD fixed: the split panel no longer says how many cuts (the count is in How to do it); a "not" build's How to do it says "Say each: unhonest, inhonest, dishonest. Which is a real word?"; the stage's generic praise replaces "You saw unicycle!" (the forge says the word itself).
+- SHOULD noted: Chapter 4 (uni, bi, tri) has build and split orders only: no stamp, because those words have no spelling change at the join.
+- `node v2/tests/forge.js`: 11 ok, 0 fails.
+
 ## Next (exact)
-1. A fresh independent reviewer (not this session): REV-ADV-FORGE: cold play 5+ minutes and one whole chapter at 1366 and 390, keys and touch, a deliberate miss of each kind, pause; score with GAMES-2-REBUILD / the depth audit.
+1. A NEW fresh independent reviewer (not this session, not the REV-ADV-FORGE reviewer): REV-ADV-FORGE-2 at the new exact SHA: check MUST-A1 and MUST-A2, cold play one chapter at 1366 and 390.
 2. COORD: add `forge` to `src/V2Money.js` and decide the HALF.map lines (suggested, replacing the Snowline rows for these units):
    `'g5-words/ws17': { game: 'forge', name: 'Wordsmith’s Forge', skill: 'WS.G5.U17', does: 'forge words with un, dis, re and more' }`,
    `'g5-words/ws21': { game: 'forge', name: 'Wordsmith’s Forge', skill: 'WS.G5.U21', does: 'stamp words with endings, the spelling change at the join' }`,
