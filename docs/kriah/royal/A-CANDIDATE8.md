@@ -82,3 +82,29 @@ DONE
   - The precision view lists letters not yet taught under "no evidence yet".
   - The panel shows several totals that differ (with help, alone, skill map).
 - **Not yet done:** the A device checklist (`docs/kriah/royal/A-C7-DEVICE-QA.md`) on a real Chromebook.
+
+## Round 2: lane B's audit items for A (board c42a91130, `AUDIT-103.md` on `claude/kriyah-2-learning` 973ace702)
+Commits `08619b4ab` and `fcde61d2f`; candidate 7 and stable 6 untouched.
+
+| Item | Before (candidate 7) | Now |
+|---|---|---|
+| MUST-A1 look-alike letters only tapped | stage 11 read בּ כּ ג; 12 read ו; 18 read none | every tapped letter is read aloud alone: 11 `בּ כּ ג נ` / `ט נ מ ג`; 12 `ו ז ן ס` / `ם ס ן ז`; 18 `ד ר ה ח` / `תּ ע צ`; 5 `ו ז א בּ` / `ג בּ א ז` |
+| MUST-A2 Meet Sheva, no read-together | none | `לְבָנָה` read together, then the row alone |
+| SHOULD-A3 stage 98 lamp, 12 words | longest line | shortest line, 7 words (the pasuk he just read with the grown-up in two halves, now read whole by himself) |
+| SHOULD-A6 stages 78, 81 no read-together | none | the first row is read together |
+| A4 (stage 45 lamp made-up), A5 (repair restates the rule) | | not done yet |
+
+- **What the plans show:** the plans of all 103 stages were compared with candidate 7. They differ only on stages 5, 11, 12, 18, 45, 78, 81 and 98. The nekudah look-alike days (23-26, 35, 42) are unchanged.
+- **Fresh review of `08619b4ab`:** the new rows also ran on the nekudah look-alike days, which gave rows like `יַ יָ יַ` with Hebrew in the grown-up's line. Fixed in `fcde61d2f`: only letter look-alikes get the rows. The reviewer's other notes:
+  - **Weak check:** fixed. road-guard now checks every look-alike day, any repeated item in a row, Hebrew in the grown-up's line, and that stage 45 is read together first. The check fails on `08619b4ab` and on candidate 7.
+  - **Stage 98's lamp repeats the read-together line:** kept on purpose (see the table).
+
+### Tests on `fcde61d2f` (all exit 0; bundle fp 9bc71057a75bbe0d)
+- **play-royal:** source 198, bundle 198
+- **Lane C:** flight-look 204, run-check 50, check-flight-combined 220, offline-regress 28, play-royal-flight 34, flight-lands 67
+- **Kids:** noam 8, eli 5, moshe 11, dovi 3; bundle noam 8, moshe 11
+- **Lane B:** learning 66, academic 47, journey-check 26, new-reader 34, returning 28, academic-flow 101, precision.test 55, run-precision 20
+- **road-guard:** source 47, bundle 47 (8 new plan checks)
+- **Privacy:** 52
+- **Audit:** plan 2, ari 99, shmuel 58, eli 48, avi 82, avi on the bundle 82
+- **Re-run:** the long suite hit its one-hour limit during audit-avi, and academic-flow wrote no summary line. Those three were re-run alone on the same tree and passed (101 / 82 / 82).
