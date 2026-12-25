@@ -1,0 +1,27 @@
+{
+ "seat": "REV-SKY-DEPTH",
+ "reviewer": "session_01T4M7XogVSThs6dthWizYv6",
+ "builder": "session_015qUdtmpGrUMuMvnC96qe7r",
+ "commit": "95323d494d5eaad8d75df00e6e7203515f2e5d8c",
+ "branch": "claude/vigilant-newton-uzx0a5",
+ "date": "2026-12-25 16:24 UTC",
+ "verdict": "NOT PASSED (2 MUST, 4 SHOULD). CLOUD PASS (Valley) passes; both MUSTs are in SPLIT THE NET (Relief).",
+ "how": "Exact-commit worktree, v2/build.js to a local folder, served over http. The builder's own drivers with real events: valley-play.js level 3, 20 sacks, 1366x768 keys, WRONGPASS=1 (220 s); valley-play.js level 3, 12 sacks, 390x844 touch, WRONGPASS=1, PASSSHOTS (110 s); relief-play.js level 2, 20 crates, 390x844 touch, WRONGNET=1, NETSHOTS (150 s). 36 screenshots looked at. Code read: relief.html armNet/netSplit/KNOWN/TAUGHT; g3-math times2.js and times3.js for how the lessons split.",
+ "kits": "three.js stage, library game-cloud.glb, game-rock-2.glb, g1y-crate.webp, library sounds",
+ "good": [
+  "CLOUD PASS teaches: he sets a numbered height gauge to a times fact (Climb/Down or type), flies in blind, and the world answers: 'Too high: storm! You flew at 70.' then '7 × 9 = 63. 7 rows of 9 is 63.'; the right height breaks out into sun with the houses beyond. The missed fact comes back at the next pass (7×9 asked again, right).",
+  "No false credit: Valley 1 wrong height = 1 miss; Relief wrong total 'Not 28. 14 + 7 = ?' then 21 right; both runs end 3 stars with 23/24 and 21/22 first try.",
+  "SPLIT THE NET is a real model: the crates sit in rows, the cut shows each part's fact (2 × 8 = 16, 1 × 8 = 8), then he taps the total on a pad that fits at 390.",
+  "Both new actions work by touch at 390 and keys at 1366; no page errors in any run; the whole rest of the load sits past the cloud (no long detour seen; longest gap 38.8 s)."
+ ],
+ "must": [
+  "MUST-A1 (Relief net, words against the lesson): the card says '7 × 3 is 3 rows of 7' and '3 × 8 is 3 rows of 8' (relief.html:257, rows = the factor with the new table even when it is the second number). The lessons teach 'a × c is a rows of c' (times2.js:22/33 '3 × 4 is 3 rows of 4'; times3.js:20), and the net's own part labels follow the lesson ('2 × 8 = 16' for 2 rows of 8). So the same card has 3 × 8 meaning 3 rows while the title says 3 × 8 is 3 rows of 8 for a fact shown as '3 × 8'... and for '7 × 3' says 3 rows of 7: the first number is the rows in one line and the columns in the next. Fix: write the fact in the lesson's order for the net ('3 × 7 is 3 rows of 7'), and if the crate shows 7 × 3, say so once ('7 × 3 is the same as 3 × 7.').",
+  "MUST-A2 (Relief net refuses the lesson's own split): at Sea Wind (T2) KNOWN is [1, 2, 5, 10] (relief.html:250), so a net of 6 rows cut 3 + 3 is refused with 'you do not know one of these yet'. But times2.js:62 teaches 6 × 5 exactly that way: '3 rows of 5: 15. 3 more rows. The same: 15.' A boy who does what the lesson showed is told he is wrong. Fix: at T2 allow 3 (and 4, which the lesson builds as 2 + 2) as known parts once that table's lesson is done, or at least accept a cut of two equal halves the lesson used (6 = 3 + 3), and add a check that every split the lessons demo (times2 3=2+1, 4=2+2, 6=3+3; times3 7=5+2, 8=4+4) is accepted."
+ ],
+ "should": [
+  "The ~1 s white screen inside the cloud after a wrong height (seen at 390, p-3-back), as the builder lists.",
+  "At Storm Wing (level 3, times 7, 8, 9) the 1366 run's pass asked 5 × 3 three times (a review fact from the hold); the pass is the big moment of the level, so take its fact from the level's new tables when one is in the hold.",
+  "On the phone, the touch buttons still print key names (W, S, Space) under Climb, Down and Fly in; a boy on a phone has no keys. Drop them on touch.",
+  "Frame rate: 15 fps on the 1366 flight here (SwiftShader, two runs at once, so not a real measure); the Chromebook check is still pending."
+ ]
+}
