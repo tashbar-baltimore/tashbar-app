@@ -65,6 +65,7 @@ module.exports = async function (browser) {
       if (/^R/.test(l.id) && all.length) out.fails.push('Trail stops: ' + l.id + ' (Grade 2) must have no stop');
       all.forEach(x => { sn++; const a = T.answer(x), c = calc(l.id, kind, x.t), it = { _x: x }, bad = [];
         if (!Number.isInteger(a) || a < 2 || a > T.MAX || a + 2 > T.CAP) bad.push('answer ' + a);
+        if (l.id === 'H3' && kind === 'fuel' && !(a < x.n[0])) bad.push('the tank of ' + x.n[0] + ' is full at the answer');
         if (c !== a) bad.push('words give ' + c + ', answer ' + a);
         if (!T.judge(it, a).ok) bad.push('the judge turns down its own answer');
         [a - 1, a + 1].forEach(g => { const j = T.judge(it, g); if (j.ok || !j.slip || String(j.why).split(/\s+/).length > 10 || (g > a) !== !!j.more) bad.push(g + ': ' + JSON.stringify(j)); });

@@ -318,9 +318,9 @@ function stopRun(it) {
   $('#hear').onclick = () => SP(say);
   $('#how').onclick = () => stopHow(it, null, false);
   let hold = null, held = 0;
-  const show = () => { const n = $('#stopn'); if (n) n.textContent = it.n; const g = $('#gauge'); if (g) g.style.width = (it.n / ST.CAP * 100) + '%'; };
+  const show = () => { const n = $('#stopn'); if (n) n.textContent = it.n; const g = $('#gauge'); if (g) g.style.width = (it.n / (it.cap || ST.CAP) * 100) + '%'; };
   const add = (d) => { if (!R || R !== run || R.paused || cur !== it || it.done || W.isPaused()) return false;
-    const n = Math.max(0, Math.min(ST.CAP, it.n + d)); if (n === it.n) { if (d > 0) hint(load ? 'The trailer is full.' : 'The tank is full.'); return false; }
+    const n = Math.max(0, Math.min(it.cap || ST.CAP, it.n + d)); if (n === it.n) { if (d > 0) hint(load ? 'The trailer is full.' : 'The tank is full.'); return false; }
     it.n = n; show(); if (load) W.trailer(n);
     K.sound(load ? (d > 0 ? 'game-sfx-step' : 'game-sfx-click') : (d > 0 ? 'game-sfx-water' : 'game-sfx-click'), load ? 0.55 : 0.3); return true; };
   const up = () => { if (hold) clearTimeout(hold); hold = null; held = 0; const b = $('#stopadd'); if (b) b.classList.remove('on'); };

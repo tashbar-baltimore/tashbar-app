@@ -68,7 +68,7 @@
   const all = (lv, kind) => list(lv, kind);
   /* the item for the page: the words and the unit, never the answer */
   function make(lv, kind, avoid) { const o = list(lv, kind).filter(x => x.t !== avoid); if (!o.length) return null; const x = o[Math.floor(Math.random() * o.length)];
-    return { stop: kind, lv, unit: x.unit, thing: x.thing, t: x.t, _x: x }; }
+    return { stop: kind, lv, unit: x.unit, thing: x.thing, t: x.t, cap: lv === 'H3' && kind === 'fuel' ? x.n[0] : CAP, _x: x }; }   /* H3 fuel: the pump stops at the tank's own size (every answer is at most 90% of it) */
   const has = (lv) => list(lv, 'load').length > 0 && list(lv, 'fuel').length > 0;
   /* How to do it: before he answers, every step but the last (he works out the last himself); after a miss, every step */
   const steps = (it, all) => all ? it._x.steps : it._x.steps.slice(0, -1).concat(['Now you work out the last step.']);
