@@ -94,7 +94,7 @@
 <script type="module">
 import GFX from '../../stage/gfx-kit.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
-import { PLANE_FILE, mountPlane } from './plane-model.js';
+import { PLANE_FILE, PLANE_URL, mountPlane } from './plane-model.js';
 import { skyAudio } from './sky-audio.js';
 const THREE = GFX.THREE, { clamp, lerp, ease } = GFX;
 const Qs = new URLSearchParams(location.search), B = window.CARTBANK, $ = (id) => document.getElementById(id), rnd = Math.random;
@@ -197,7 +197,7 @@ const M = {};
 function instanced(src, list, mk) {   /* one InstancedMesh per part of a library model: many trees for the cost of a few */
   src.updateMatrixWorld(true); const parts = []; src.traverse((o) => { if (o.isMesh) parts.push(o); }); const mt = new THREE.Matrix4();
   return parts.map((o) => { const im = new THREE.InstancedMesh(o.geometry, o.material, list.length); list.forEach((q, i) => { mk(q, mt); im.setMatrixAt(i, mt.clone().multiply(o.matrixWorld)); }); im.frustumCulled = false; scene.add(im); return im; }); }
-const ready = Promise.all([PLANE_FILE[VCUR.id].slice(5), 'house-2', 'shul-2', 'boat-2', 'crate-chute-2', 'lantern-2', 'pine-2', 'peak-snow-2', 'rock-2', 'airstrip', 'cloud'].map((k) => load('/models/game-' + k + '.glb'))).then(([pl, house, shul, boat, crate, lantern, pine, peak, rock, strip, cloud]) => {
+const ready = Promise.all([PLANE_URL[VCUR.id], '/models/game-house-2.glb', '/models/game-shul-2.glb', '/models/game-boat-2.glb', '/models/game-crate-chute-2.glb', '/models/game-lantern-2.glb', '/models/game-pine-2.glb', '/models/game-peak-snow-2.glb', '/models/game-rock-2.glb', '/models/game-airstrip.glb', '/models/game-cloud.glb'].map((u) => load(u))).then(([pl, house, shul, boat, crate, lantern, pine, peak, rock, strip, cloud]) => {
   Object.assign(M, { pl, house, shul, boat, crate, lantern, pine, peak, rock, strip, cloud });
   if (pl) { const w = mountPlane(THREE, pl); scene.add(w.g); M.plane = w.g; M.prop = w.prop; M.wheel = w.wheel; M.planeFile = PLANE_FILE[VCUR.id]; }   /* the plane he earned, its own model */
   const LAMPS = [];
@@ -298,11 +298,11 @@ const ASK = () => ['Find a house with an answer.', 'Fly over it and drop.'];
 const SND = { right: '/sounds/sfx-right-5.mp3', miss: '/sounds/game-sfx-soft-miss.mp3', horn: '/sounds/game-sfx-horn.mp3', land: '/sounds/sfx-land.mp3', up: '/sounds/sfx-launch.mp3', win: '/sounds/game-jingle-summit.mp3', load: '/sounds/game-sfx-sparkle.mp3', wind: '/sounds/game-sfx-wind.mp3', rain: '/sounds/sfx-rain.mp3', thunder: '/sounds/sfx-thunder-1.mp3', whoosh: '/sounds/sfx-whoosh.mp3', kit: '/sounds/game-jingle-chapter.mp3' };
 /* proof 12: the SKY-AUDIO-1 ORIGINAL PROCEDURAL PREVIEW (synthesized by the art desk; not native Sound, not recordings; snd-preview/README.md).
    Measured better than the stand-ins (steady loops, no clipping, short cues), so it is the lab default; ?sndset=library plays the old stand-ins to compare. */
-const SKYPREV = (() => { if (Qs.get('sndset') === 'library') return { set: 'library', files: {}, events: {} }; const P = (k) => './snd-preview/game-sky-' + k + '.mp3';
+const SKYPREV = (() => { if (Qs.get('sndset') === 'library') return { set: 'library', files: {}, events: {}, trim: { motor: [0.05, 0.72], air: [0.35, 0.65] } }; const P = (k) => './snd-preview/game-sky-' + k + '.mp3';
   return { set: 'procedural-preview', files: { motor: P('prop-loop'), air: P('air-loop'), pturbo: P('turbo'), pring: P('ring'), ptouch: P('touchdown'), ptakeoff: P('takeoff'), pdrop: P('drop'), pcloud: P('cloud-in') },
     events: { turbo: [['pturbo', 0.75, 1]], ring: [['pring', 0.6, 1]], touchdown: [['ptouch', 0.85, 1]], takeoff: [['ptakeoff', 0.65, 1]], drop: [['pdrop', 0.65, 1]], cloud: [['pcloud', 0.75, 1]] } }; })();
 /* sound (proof 11): one engine for the flight games (sky-audio.js); each call names what happened, the file picks the library recordings */
-const AUD = skyAudio({ ...SND, motor: '/sounds/sfx-launch.mp3', air: '/sounds/game-sfx-wind.mp3', music: '/sounds/game-music-play.mp3', boost: '/sounds/sfx-launch.mp3', whoosh: '/sounds/sfx-whoosh-2.mp3', sparkle: '/sounds/game-sfx-sparkle.mp3', land: '/sounds/sfx-land.mp3', wind: '/sounds/game-sfx-wind.mp3', thunder: '/sounds/sfx-thunder-1.mp3', water: '/sounds/game-sfx-water.mp3', horn: '/sounds/game-sfx-horn.mp3', kit: '/sounds/game-jingle-chapter.mp3', load: '/sounds/game-sfx-sparkle.mp3', ...SKYPREV.files }, { off: Qs.get('snd') === '0', set: SKYPREV.set, events: SKYPREV.events });
+const AUD = skyAudio({ ...SND, motor: '/sounds/sfx-launch.mp3', air: '/sounds/game-sfx-wind.mp3', music: '/sounds/game-music-play.mp3', boost: '/sounds/sfx-launch.mp3', whoosh: '/sounds/sfx-whoosh-2.mp3', sparkle: '/sounds/game-sfx-sparkle.mp3', land: '/sounds/sfx-land.mp3', wind: '/sounds/game-sfx-wind.mp3', thunder: '/sounds/sfx-thunder-1.mp3', water: '/sounds/game-sfx-water.mp3', horn: '/sounds/game-sfx-horn.mp3', kit: '/sounds/game-jingle-chapter.mp3', load: '/sounds/game-sfx-sparkle.mp3', ...SKYPREV.files }, { off: Qs.get('snd') === '0', set: SKYPREV.set, events: SKYPREV.events, trim: SKYPREV.trim });
 const EVN = { up: 'takeoff', land: 'touchdown', wind: 'approach', whoosh: 'cloud', water: 'splash', boost: 'turbo' }, snd = (k) => AUD.event(EVN[k] || k, { gt: +P.t.toFixed(2) }); window.__aud = AUD;
 
 /* ---------- sacks in the air ---------- */

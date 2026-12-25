@@ -93,7 +93,7 @@
 <script type="module">
 import GFX from '../../stage/gfx-kit.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
-import { PLANE_FILE, mountPlane } from './plane-model.js';
+import { PLANE_FILE, PLANE_URL, mountPlane } from './plane-model.js';
 import { skyAudio } from './sky-audio.js';
 const THREE = GFX.THREE, { clamp, lerp, ease } = GFX;
 const Qs = new URLSearchParams(location.search), B = window.CARTBANK, $ = (id) => document.getElementById(id), rnd = Math.random;
@@ -134,7 +134,7 @@ const ROCKS = [];  /* { x, z, r, top } */
 const loader = new GLTFLoader(), load = (u) => new Promise((ok) => loader.load(u, (g) => ok(g.scene), undefined, () => ok(null)));
 const box = (m) => new THREE.Box3().setFromObject(m), size = (m) => box(m).getSize(new THREE.Vector3());
 const M = {};
-const ready = Promise.all([PLANE_FILE[VCUR.id].slice(5), 'boat-2', 'boat-3', 'crate-chute-2', 'island-sea', 'house-2', 'shul-2', 'airstrip', 'rock-2'].map((k) => load('/models/game-' + k + '.glb'))).then(([pl, b2, b3, crate, isl, house, shul, strip, rock]) => {
+const ready = Promise.all([PLANE_URL[VCUR.id], '/models/game-boat-2.glb', '/models/game-boat-3.glb', '/models/game-crate-chute-2.glb', '/models/game-island-sea.glb', '/models/game-house-2.glb', '/models/game-shul-2.glb', '/models/game-airstrip.glb', '/models/game-rock-2.glb'].map((u) => load(u))).then(([pl, b2, b3, crate, isl, house, shul, strip, rock]) => {
   Object.assign(M, { pl, boats: [b2, b3].filter(Boolean), crate, isl, house, shul, strip, rock });
   /* his plane: the model of the plane he earned (plane-model.js), not a repaint */
   if (pl) { const w = mountPlane(THREE, pl); scene.add(w.g); M.plane = w.g; M.prop = w.prop; M.wheel = w.wheel; M.planeFile = PLANE_FILE[VCUR.id]; }
@@ -223,11 +223,11 @@ const ASK = () => ['Find a boat or village with an answer.', 'Fly over it and dr
 const SND = { right: '/sounds/sfx-right-5.mp3', miss: '/sounds/game-sfx-soft-miss.mp3', horn: '/sounds/game-sfx-horn.mp3', water: '/sounds/game-sfx-water.mp3', land: '/sounds/sfx-land.mp3', boost: '/sounds/sfx-launch.mp3', win: '/sounds/game-jingle-summit.mp3', load: '/sounds/game-sfx-sparkle.mp3' };
 /* proof 12: the SKY-AUDIO-1 ORIGINAL PROCEDURAL PREVIEW (synthesized by the art desk; not native Sound, not recordings; snd-preview/README.md).
    Measured better than the stand-ins (steady loops, no clipping, short cues), so it is the lab default; ?sndset=library plays the old stand-ins to compare. */
-const SKYPREV = (() => { if (Qs.get('sndset') === 'library') return { set: 'library', files: {}, events: {} }; const P = (k) => './snd-preview/game-sky-' + k + '.mp3';
+const SKYPREV = (() => { if (Qs.get('sndset') === 'library') return { set: 'library', files: {}, events: {}, trim: { motor: [0.05, 0.72], air: [0.35, 0.65] } }; const P = (k) => './snd-preview/game-sky-' + k + '.mp3';
   return { set: 'procedural-preview', files: { motor: P('prop-loop'), air: P('air-loop'), pturbo: P('turbo'), pring: P('ring'), ptouch: P('touchdown'), ptakeoff: P('takeoff'), pdrop: P('drop'), pcloud: P('cloud-in') },
     events: { turbo: [['pturbo', 0.75, 1]], ring: [['pring', 0.6, 1]], touchdown: [['ptouch', 0.85, 1]], takeoff: [['ptakeoff', 0.65, 1]], drop: [['pdrop', 0.65, 1]], cloud: [['pcloud', 0.75, 1]] } }; })();
 /* sound (proof 11): one engine for the flight games (sky-audio.js); each call names what happened, the file picks the library recordings */
-const AUD = skyAudio({ ...SND, motor: '/sounds/sfx-launch.mp3', air: '/sounds/game-sfx-wind.mp3', music: '/sounds/game-music-play.mp3', boost: '/sounds/sfx-launch.mp3', whoosh: '/sounds/sfx-whoosh-2.mp3', sparkle: '/sounds/game-sfx-sparkle.mp3', land: '/sounds/sfx-land.mp3', wind: '/sounds/game-sfx-wind.mp3', thunder: '/sounds/sfx-thunder-1.mp3', water: '/sounds/game-sfx-water.mp3', horn: '/sounds/game-sfx-horn.mp3', kit: '/sounds/game-jingle-chapter.mp3', load: '/sounds/game-sfx-sparkle.mp3', ...SKYPREV.files }, { off: Qs.get('snd') === '0', set: SKYPREV.set, events: SKYPREV.events });
+const AUD = skyAudio({ ...SND, motor: '/sounds/sfx-launch.mp3', air: '/sounds/game-sfx-wind.mp3', music: '/sounds/game-music-play.mp3', boost: '/sounds/sfx-launch.mp3', whoosh: '/sounds/sfx-whoosh-2.mp3', sparkle: '/sounds/game-sfx-sparkle.mp3', land: '/sounds/sfx-land.mp3', wind: '/sounds/game-sfx-wind.mp3', thunder: '/sounds/sfx-thunder-1.mp3', water: '/sounds/game-sfx-water.mp3', horn: '/sounds/game-sfx-horn.mp3', kit: '/sounds/game-jingle-chapter.mp3', load: '/sounds/game-sfx-sparkle.mp3', ...SKYPREV.files }, { off: Qs.get('snd') === '0', set: SKYPREV.set, events: SKYPREV.events, trim: SKYPREV.trim });
 const EVN = { up: 'takeoff', land: 'touchdown', wind: 'approach', water: 'splash', boost: 'turbo' }, snd = (k) => AUD.event(EVN[k] || k, { gt: +P.t.toFixed(2) }); window.__aud = AUD;
 
 /* ---------- crates in the air ---------- */

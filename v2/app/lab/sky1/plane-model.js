@@ -5,6 +5,8 @@
    docs/v2-all/handoffs/sky-civilian-planes/README.md).
    One scale for all four (the red plane's 9.8 m wing = 6.5 game units), so a smaller plane looks smaller; the prop spins on its own hub. */
 export const PLANE_FILE = { mail: 'game-plane-2', hawk: 'game-plane-hawk', storm: 'game-plane-storm', gold: 'game-plane-gold' };
+/* REV-SKY-AV MUST-1: the build copies only model paths written out in full, so each earned plane's file is named here whole */
+export const PLANE_URL = { mail: '/models/game-plane-2.glb', hawk: '/models/game-plane-hawk.glb', storm: '/models/game-plane-storm.glb', gold: '/models/game-plane-gold.glb' };
 export const PLANE_SCALE = 6.5 / 9.8;
 /* wrap the loaded model: a group whose origin is the plane's middle (it banks and pitches round its own middle);
    returns { g, prop, wheel } where wheel is how far below that middle the wheels or floats touch */

@@ -98,7 +98,7 @@ import GFX from '../../stage/gfx-kit.js';
 import { course } from '../../stage/race-loop.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
 import { flightLook } from './flight-look.js';
-import { PLANE_FILE, mountPlane } from './plane-model.js';
+import { PLANE_FILE, PLANE_URL, mountPlane } from './plane-model.js';
 const THREE = GFX.THREE, { clamp, lerp, ease, calm } = GFX;
 const Qs = new URLSearchParams(location.search), B = window.CARTBANK, S = window.STAGE, $ = (id) => document.getElementById(id);
 if (Qs.get('calm') === '1') document.documentElement.classList.add('gk-still');
@@ -238,7 +238,7 @@ const AMB = []; function life(boats, house) {
   window.__AMB = AMB; window.__life = { boats: AMB.filter((a) => !a.still).length, houses: AMB.filter((a) => a.still).length }; }
 function lifeStep(wdt) { for (const a of AMB) { if (a.still) continue; a.s += a.v * wdt; a.bob += wdt; a.m.visible = Math.abs(a.s - P.s) < 520;
   if (a.m.visible) { const p = pt(a.s, a.off, -7.5); a.m.position.set(p.x, p.y + a.m.userData.y0 - 0.35 + Math.sin(a.bob * 1.4) * 0.15, p.z); a.m.rotation.y = Math.PI - headAt(a.s); a.m.rotation.z = Math.sin(a.bob) * 0.05; } } }
-const ready = Promise.all([load('/models/' + PLANE_FILE[VCUR.id] + '.glb'), load('/models/game-rock-2.glb'), load('/models/game-cloud.glb'), load('/models/game-boat-2.glb'), load('/models/game-boat-3.glb'),
+const ready = Promise.all([load(PLANE_URL[VCUR.id]), load('/models/game-rock-2.glb'), load('/models/game-cloud.glb'), load('/models/game-boat-2.glb'), load('/models/game-boat-3.glb'),
   load('/models/game-crate-chute-2.glb'), load('/models/game-eagle.glb'), load('/models/game-gate-2.glb'), load('/models/game-house-2.glb')]).then(([pl, rock, cloud, b2, b3, crate, eagle, gate, house]) => {
   const fit = (m, w, axis = 'x') => { const b = new THREE.Box3().setFromObject(m), sz = b.getSize(new THREE.Vector3()); return w / (sz[axis] || 1); };
   if (pl) { const w = mountPlane(THREE, pl, RACE_SCALE); scene.add(w.g); M.plane = w.g; M.prop = w.prop; M.planeFile = PLANE_FILE[VCUR.id]; M.wheel = w.wheel; GEAR = -w.wheel + 0.03; PSZ = clamp(w.size / (9.8 * RACE_SCALE), 0.9, 1.3); }   /* his earned plane, its own model (not a repaint) */

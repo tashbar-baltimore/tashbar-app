@@ -10,7 +10,8 @@ const wrapA = (d) => { while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const touch = mode === 'touch';
   const p = await (await b.newContext({ viewport: { width: +W, height: +H }, hasTouch: touch, isMobile: touch, deviceScaleFactor: 1 })).newPage(); const errs = [];
   p.on('pageerror', (e) => errs.push(String(e).slice(0, 200))); p.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 160)); });
-  await p.addInitScript({ path: require('path').join(__dirname, 'perf-probe.js') });   // proof 9b: frames by landing phase, model load, on-screen overlap
+  await p.addInitScript({ path: require('path').join(__dirname, 'perf-probe.js') });
+  if (process.env.AUDPROBE) await p.addInitScript({ path: require('path').join(__dirname, 'audprobe.js') });   // proof 13: the real audio graph (REV-SKY-AV probe)   // proof 9b: frames by landing phase, model load, on-screen overlap
   if (process.env.PLANE) await p.addInitScript((pl) => { localStorage.setItem('sky-command', JSON.stringify({ lvlOpen: 4, best: {}, medals: ['supply', 'storm', 'master'], flights: 1, checks: [], veh: pl })); }, process.env.PLANE);   // fly an earned plane
   await p.goto(url); await p.waitForFunction(() => window.__models, null, { timeout: 90000 }); await p.waitForTimeout(1500); if (shots) await p.screenshot({ path: shots + '-start.png' });
   if (touch) await p.tap('#stGo'); else await p.keyboard.press('Enter'); const t0 = Date.now(); await p.waitForTimeout(600);
@@ -79,9 +80,10 @@ const wrapA = (d) => { while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI
   }
   await key('l', 0); await key('r', 0); await key('s', 0);
   const out = await p.evaluate(() => ({ hangar: JSON.parse(localStorage.getItem('sky-command') || 'null'), probe: window.__probe ? window.__probe.report() : null, plane: window.__valley.M.planeFile, end: window.__end || null, s: window.__valley.state(), log: window.__valley.log , aud: window.__aud ? { set: window.__aud.set, loaded: window.__aud.loaded(), stats: window.__aud.stats, now: window.__aud.now || null, running: window.__aud.running(), log: window.__aud.log } : null}));
+  out.graph = process.env.AUDPROBE ? await require('./audgraph.js')(p) : null;   // proof 13: real starts and the level at the speakers
   if (shots) await p.screenshot({ path: shots + '-end.png' });
   const secs = (Date.now() - t0) / 1000, right = out.log.filter((x) => x.ok).length;
-  console.log(JSON.stringify({ sound: (() => { const A = out.aud; if (!A) return null; const n = {}; A.log.forEach((x) => { n[x.e] = (n[x.e] || 0) + 1; });
+  console.log(JSON.stringify({ graph: out.graph, sound: (() => { const A = out.aud; if (!A) return null; const n = {}; A.log.forEach((x) => { n[x.e] = (n[x.e] || 0) + 1; });
     const judged = out.log.filter((x) => x.kind !== 'net' && x.kind !== 'pass'), late = judged.map((x) => { const e = A.log.filter((y) => y.e === (x.ok ? 'right' : 'miss')).map((y) => Math.abs(y.gt - x.t)); return e.length ? Math.min(...e) : 99; });
     const pl = {}; A.log.forEach((x) => (x.played || []).forEach((k) => { pl[x.e + '>' + k] = (pl[x.e + '>' + k] || 0) + 1; }));
     return { set: A.set, loaded: A.loaded.length, played: pl, running: A.running, plays: A.stats.plays, loops: A.stats.loops, engineNow: A.now, events: n, judgedWithSoundSameFrame: late.filter((d) => d <= 0.051).length + ' of ' + judged.length, notMatched: judged.filter((x, i) => late[i] > 0.051).map((x) => ({ t: x.t, ok: x.ok, how: x.how, kind: x.kind })) }; })(), pass: { n: PASS.n, log: PASS.log, waits: PASS.waitLog, ok: out.s.passOk }, hangar: out.hangar, manual: MAN || !touch ? { loops: MT.loops, autopilotLoops: MT.apLoops, taps } : undefined, timeline: TL.rows, gapMax: TL.rows.reduce((m, r, i) => i ? Math.max(m, +(r[0] - TL.rows[i - 1][0]).toFixed(1)) : m, 0), gapTrace: TL.trace, mode, W, H, wait: WAIT, secs: Math.round(secs), end: out.end, right, wrong: out.log.filter((x) => !x.ok).length, factsPerMin: +(right / secs * 60).toFixed(1), gameFactsPerMin: out.end ? +(right / out.end.t * 60).toFixed(1) : null, attemptsPerMin: +(out.log.length / secs * 60).toFixed(1),
