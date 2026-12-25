@@ -691,10 +691,50 @@ function bumped(hit, good, label) { if (!R) return; const c = R.crate || { right
   else { R.skips = (R.skips || 0) + 1; S.banner('<b>Right! You let it go by.</b>', true); }
   save(); tag(); }
 
+/* G-WATER-DEPTH (proof 8) THE HARBOUR: at the dock he puts the crates of the run's right answers up on the harbour wall, each one at
+   its place on the wall's measured line (only the whole numbers are written there). No money: the crates are cargo for the shul. */
+function denV(v) { for (let d = 1; d <= 12; d++) if (Math.abs(v * d - Math.round(v * d)) < 1e-9) return d; return 0; }
+function lcm(a, b) { const g = (x, y) => (y ? g(y, x % y) : x); return a / g(a, b) * b; }
+function harbourPlan() { const got = (R && R.got) || [], seen = new Set(), c = [];
+  got.forEach(it => { const v = rightV(it.lv, it.i), label = B.judge(it.lv, it.i, '').right, d = denV(v);
+    if (!(v > 0) || !d || d === 1 || v > 3 || seen.has(String(v)) || /\./.test(label)) return; seen.add(String(v)); c.push({ v, label, d }); });
+  const tall = innerWidth / innerHeight < 0.8; let best = null;
+  for (let s = 0; s < c.length; s++) { const pick = [c[s]];
+    for (let j = 0; j < c.length && pick.length < 3; j++) { if (j === s) continue; const t = pick.concat([c[j]]), L = t.reduce((m, x) => lcm(m, x.d), 1), hi = Math.max(1, Math.ceil(Math.max(...t.map(x => x.v)) - 1e-9)), n = hi * L;
+      const gap = Math.max(2, Math.ceil(n * (tall ? 0.17 : 0.1))), ks = t.map(x => Math.round(x.v * L)).sort((a, b) => a - b);
+      if (L <= 12 && n <= 24 && ks.every((k, q) => !q || k - ks[q - 1] >= gap)) pick.push(c[j]); }
+    if (pick.length >= 2 && (!best || pick.length > best.length)) best = pick; }
+  if (!best) return null; const L = best.reduce((m, x) => lcm(m, x.d), 1), hi = Math.max(1, Math.ceil(Math.max(...best.map(x => x.v)) - 1e-9));
+  return { L, n: hi * L, line: { lo: 0, hi, tick: 1 / L }, crates: best.map(x => ({ label: x.label, k: Math.round(x.v * L) })) }; }
+function harbourTurn(pl) { const run = R; R.hb = { pl, i: 0, first: 0, run, busy: false, missed: false };
+  W.harbour(pl.line, pl.n); card('<div class="rv-q"><div class="rv-qt"><small>The harbour</small><h2 id="hbq"></h2></div></div>'); const c = $('#card'); if (c) c.style.visibility = '';
+  const pad = document.createElement('div'); pad.id = 'hbpad'; pad.className = 'rv-lk';
+  pad.innerHTML = '<button class="rv-lkb" id="hbl" type="button" aria-label="Move the crate back one mark">◀ Back</button><button class="rv-lkb" id="hbr" type="button" aria-label="Move the crate on one mark">On ▶</button><button class="st-go rv-lko" id="hbgo" type="button">Put it here</button>';
+  ($('.rv-run') || document.body).appendChild(pad); const bo = document.getElementById('boost'); if (bo) bo.remove(); $('#hbl').onclick = () => hbStep(-1); $('#hbr').onclick = () => hbStep(1); $('#hbgo').onclick = () => hbGo();
+  hint('Move with ◀ ▶ or ← →. Then tap Put it here.'); SP('The harbour! Put each crate in its place on the wall.'); hbNext(); }
+function hbNext() { const h = R && R.hb; if (!h) return; const cr = h.pl.crates[h.i];
+  const q = $('#hbq'); if (q) q.innerHTML = 'Put ' + HP.nums(cr.label) + ' on the wall.' + (h.missed ? '<br><small>Each mark is ' + HP.nums('1/' + h.pl.L) + '.</small>' : '');
+  W.hbHook(cr.label, 0); h.busy = false; }
+function hbStep(dk) { const h = R && R.hb; if (!h || h.busy || W.isPaused()) return; W.hbMove(dk); K.sound('sfx-tick', 0.25); }
+function hbGo() { const h = R && R.hb; if (!h || h.busy || W.isPaused()) return; const st = W.hbState(); if (!st || !st.hook) return; h.busy = true;
+  const cr = h.pl.crates[h.i], at = st.k, ok = at === cr.k, i = W.hbDrop(), L = h.pl.L, run = h.run;
+  const spot = at === 0 ? '0' : at % L === 0 ? String(at / L) : at + '/' + L;
+  if (ok) { h.first++; K.sound('game-sfx-sparkle', 0.5); S.banner('<b>Right!</b> ' + HP.nums(cr.label) + ' goes there.', true); }
+  else { h.missed = true; K.sound(SOUND.miss, 0.35); S.banner('<b>Not there.</b> That spot is ' + HP.nums(spot) + '.', true); SP('Not there. That spot is ' + spot + '. Each mark is 1/' + L + '. ' + cr.label + ' is ' + cr.k + ' marks.');
+    setTimeout(() => { if (R !== run) return; W.hbFix(i, cr.k); }, 900); }
+  setTimeout(() => { if (R !== run) return; h.i++; if (h.i < h.pl.crates.length) return hbNext();
+    const all = h.pl.crates.length; P.hb = P.hb || { runs: 0, best: 0 }; P.hb.runs++; const isBest = h.first > P.hb.best; P.hb.best = Math.max(P.hb.best, h.first); save();
+    const lp = $('#hbpad'); if (lp) lp.remove(); S.banner('<b>The cargo is on the wall!</b> ' + h.first + ' of ' + all + ' right the first time.' + (isBest && P.hb.runs > 1 ? ' A new best!' : ''), true);
+    SP('The cargo is on the wall! ' + h.first + ' of ' + all + ' right the first time.'); setTimeout(() => { if (R !== run) return; R.hb = null; W.hbOff(); finish(); }, 2600); }, ok ? 1100 : 2400); }
+addEventListener('keydown', e => { const h = R && R.hb; if (!h) return; if (e.target.closest && e.target.closest('input,textarea')) return;
+  const l = e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A' || e.code === 'Numpad4', r = e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D' || e.code === 'Numpad6';
+  const go = (e.key === ' ' || e.key === 'Enter' || e.code === 'Numpad5') && !(e.target.closest && e.target.closest('button'));
+  if (l || r || go || e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); e.stopImmediatePropagation(); if (e.repeat && go) return; if (l) hbStep(-1); else if (r) hbStep(1); else if (go) hbGo(); } }, true);
 function finish() {
   /* MONDAY 2026-12-22 (G-WATER): the run ends at the dock: the shul close, the boat glides in, then the payoff */
   if (R && !R.docked && W.arrive) { const run = R; R.docked = true; R.raceEnd = W.race ? W.race() : null; cur = null; armed = false; const c = $('#card'); if (c) c.style.visibility = 'hidden'; hint('The dock! The shul is right there.');
     SP('The dock! The shul is right there.'); W.arrive(() => { if (R === run) finish(); }); return; }
+  if (R && R.docked && !R.hbDone && W.harbour) { R.hbDone = 1; const pl = harbourPlan(); if (pl) return harbourTurn(pl); }
   if (R && R.stg && !R.starDone) { R.starDone = 1; stageStar(R.stg); }
   if (W.flood) W.flood(false);
   const r = R, secs = Math.round(W.clock() - r.c0); if (!r.raceEnd && W.race) r.raceEnd = W.race(); if (W.rival) W.rival(false); R = null; cur = null; W.ride(false); W.rapids(false); W.clear(); W.dockOff && W.dockOff(); K.music.stop();

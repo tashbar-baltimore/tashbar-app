@@ -181,6 +181,24 @@ export async function createWorld(canvas) {
       if (whole || i === n) drawNum(g, ((line.full || []).find(m => Math.abs(m.v - v) < 1e-9) || {}).label || fmtV(v), w * 0.24, y, 62, '#2b1a08', w * 0.4); }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
   function fmtV(v) { return String(Math.round(v * 1000) / 1000); }
+  /* G-WATER-DEPTH (proof 8) THE HARBOUR: at the dock the crates go up on the harbour wall, each one at its place on the wall's measured line.
+     The wall is set once in front of the stopped boat (the world no longer moves there), sized to the screen so a phone sees all of it. */
+  const hb = { g: null, on: false, n: 0, w: 0, cs: 0, k: 0, hx: 0, hook: null, arrow: null, put: [], cb: null };
+  function hbX(k) { return -hb.w / 2 + k / hb.n * hb.w; }
+  function wallTex(line, n, w, h, big) { const cw = 1024, ch = Math.round(cw * h / w), c = document.createElement('canvas'); c.width = cw; c.height = ch; const g = c.getContext('2d');
+    g.fillStyle = '#f6ecd2'; g.fillRect(0, 0, cw, ch); g.strokeStyle = '#6b4a22'; g.lineWidth = 12; g.strokeRect(6, 6, cw - 12, ch - 12);
+    const pad = cw * 0.04, xOf = k => pad + k / n * (cw - 2 * pad), y = ch * 0.3;
+    g.strokeStyle = '#2b1a08'; g.lineWidth = 7; g.beginPath(); g.moveTo(xOf(0), y); g.lineTo(xOf(n), y); g.stroke();
+    for (let k = 0; k <= n; k++) { const v = line.lo + k * line.tick, whole = Math.abs(v - Math.round(v)) < 1e-9; g.lineWidth = whole ? 9 : 5; g.beginPath(); g.moveTo(xOf(k), y - ch * (whole ? 0.2 : 0.13)); g.lineTo(xOf(k), y + ch * (whole ? 0.2 : 0.13)); g.stroke();
+      if (whole) drawNum(g, fmtV(v), xOf(k), ch * 0.72, cw * (big ? 0.075 : 0.045), '#2b1a08', cw * 0.2); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+  function hbCrate(label) { const m = new THREE.Group(), box = new THREE.Sprite(new THREE.SpriteMaterial({ map: crateT, transparent: true, depthTest: false, depthWrite: false })); box.center.set(0.5, 0); box.scale.set(hb.cs, hb.cs, 1); box.renderOrder = 11; m.add(box);
+    const bd = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.7), new THREE.MeshBasicMaterial({ map: boardTex(label, 300, 210), transparent: true, depthTest: false, depthWrite: false })); bd.scale.setScalar(hb.cs * 0.86); bd.position.set(0, hb.cs * 0.5, 0.02); bd.renderOrder = 12; m.add(bd);
+    hb.g.add(m); return m; }
+  function hbOff() { if (!hb.g) return; scene.remove(hb.g); hb.g.traverse(o => { if (o.material) { if (o.material.map && o.material.map !== crateT && o.material.map !== T.planks) o.material.map.dispose(); o.material.dispose(); } if (o.geometry) o.geometry.dispose(); }); hb.g = null; hb.on = false; hb.put = []; hb.hook = null; }
+  function placeHarbour(dt) { if (!hb.on) return; const e = Math.min(1, dt * 9);
+    if (hb.hook) { hb.hx += (hbX(hb.k) - hb.hx) * e; hb.hook.position.x = hb.hx; hb.arrow.position.x = hb.hx; hb.rope.position.x = hb.hx; }
+    hb.put.forEach(p => { p.x += (hbX(p.k) - p.x) * Math.min(1, dt * (p.slow ? 2.2 : 9)); p.y += (0 - p.y) * Math.min(1, dt * 7); p.m.position.set(p.x, hb.top + p.y, 0); }); }
   function placeLock(dt) { if (!lk.on) { lk.lift += (0 - lk.lift) * Math.min(1, dt * 1.5); return; }
     const d = lk.s - Tr; lk.g.position.z = -d;
     lk.k += (lk.n / lk.max - lk.k) * Math.min(1, dt * 3.2);
@@ -564,7 +582,7 @@ export async function createWorld(canvas) {
         if (!L.hit && d < -1.2 && !L.told) { L.told = true; onBump(false, L.good, L.label); }
         if (d < -12) { L.live = false; L.m.visible = false; } }
       placeRival(dt); placeFast(dt);
-      placeChunks(false); placeProps(); placeDock(); placeFork(dt); placeLock(dt);
+      placeChunks(false); placeProps(); placeDock(); placeFork(dt); placeLock(dt); placeHarbour(dt);
       /* water flows toward him and swells */
       T.water.offset.y = -Tr / 340 * 30 * 1;
       const wp = water.geometry.attributes.position; for (let i = 0; i < wp.count; i++) { const x = wBase[i * 3], y = wBase[i * 3 + 1]; wp.setZ(i, (Math.sin(x * 0.6 + st.clock * 1.6 + y * 0.2) * 0.07 + Math.sin(y * 0.35 - st.clock * 2.2) * 0.06) * (1 + st.rapids * 3.5)); }
@@ -677,6 +695,23 @@ export async function createWorld(canvas) {
     lockPour(dn) { if (!lk.on || !lk.ready || lk.free) return lk.n; const n = Math.max(0, Math.min(lk.max, lk.n + dn)); if (n !== lk.n) { lk.n = n; if (dn > 0) foam(-3, lk.g.position.z - 10.6, 18, 3, 1.4); } return lk.n; },
     lockSet(n) { if (lk.on) lk.n = Math.max(0, Math.min(lk.max, n)); },
     lockOpen() { if (lk.on) lk.free = true; },
+    /* THE HARBOUR: harbour(line, n) builds the wall with n marks; hbHook(label) hangs the next crate; hbMove(dk) moves it one mark; hbDrop() puts it down */
+    harbour(line, n) { hbOff(); camera.updateMatrixWorld(); const D = 11, hh = D * Math.tan(camera.fov * Math.PI / 360), hw = hh * camera.aspect, tall = camera.aspect < 0.8;
+      hb.n = n; hb.w = Math.min(hw * 2 * 0.86, hh * 2 * 1.5) * (1 - 0.08); hb.cs = hb.w * (tall ? 0.16 : 0.085); const W2 = hb.w / (1 - 0.08), ph = W2 * (tall ? 0.2 : 0.1);
+      hb.g = new THREE.Group(); hb.g.position.copy(new THREE.Vector3(0, -hh * (tall ? 0.18 : 0.3), -D).applyMatrix4(camera.matrixWorld)); hb.g.quaternion.copy(camera.quaternion);
+      const wood = new THREE.Mesh(new THREE.PlaneGeometry(W2 * 1.04, ph * 1.6 + hh), new THREE.MeshBasicMaterial({ map: T.planks, color: 0xb08a5a, transparent: true, depthTest: false, depthWrite: false })); wood.position.set(0, -ph * 0.8 - hh / 2 + ph * 0.3, -0.05); wood.renderOrder = 9; hb.g.add(wood);
+      const plate = new THREE.Mesh(new THREE.PlaneGeometry(W2, ph), new THREE.MeshBasicMaterial({ map: wallTex(line, n, W2, ph, tall), transparent: true, depthTest: false, depthWrite: false })); plate.position.set(0, -ph * 0.3 + ph * 0.0, 0); plate.renderOrder = 10; hb.g.add(plate);
+      hb.top = ph * 0.2 + ph * 0.02; hb.lineY = 0;
+      const ag = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-1, 1, 0), new THREE.Vector3(1, 1, 0), new THREE.Vector3(0, 0, 0)]); ag.setIndex([0, 2, 1]);
+      hb.arrow = new THREE.Mesh(ag, new THREE.MeshBasicMaterial({ color: 0xf5a623, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide })); hb.arrow.scale.setScalar(hb.cs * 0.22); hb.arrow.position.set(0, hb.top + 0.02 * hb.cs, 0.03); hb.arrow.renderOrder = 13; hb.g.add(hb.arrow);
+      hb.rope = new THREE.Mesh(new THREE.PlaneGeometry(0.06 * hb.cs, hh), new THREE.MeshBasicMaterial({ map: T.rope, color: 0x8a6a3a, transparent: true, depthTest: false, depthWrite: false })); hb.rope.position.set(0, hb.top + hb.cs * 0.75 + hb.cs + hh / 2, -0.01); hb.rope.renderOrder = 10; hb.g.add(hb.rope);
+      hb.arrow.visible = hb.rope.visible = false; scene.add(hb.g); hb.on = true; return true; },
+    hbHook(label, k) { if (!hb.on) return; hb.k = k || 0; hb.hx = hbX(hb.k); hb.hook = hbCrate(label); hb.hook.position.set(hb.hx, hb.top + hb.cs * 0.75, 0); hb.arrow.visible = hb.rope.visible = true; },
+    hbMove(dk) { if (!hb.hook) return hb.k; hb.k = Math.max(0, Math.min(hb.n, hb.k + dk)); return hb.k; },
+    hbDrop() { if (!hb.hook) return null; const m = hb.hook, p = { m, k: hb.k, x: hb.hx, y: hb.cs * 0.75 }; hb.put.push(p); hb.hook = null; hb.arrow.visible = hb.rope.visible = false; return hb.put.length - 1; },
+    hbFix(i, k) { const p = hb.put[i]; if (p) { p.k = k; p.slow = true; } },
+    hbOff,
+    hbState: () => (hb.on ? { n: hb.n, k: hb.k, hook: !!hb.hook, put: hb.put.map(p => ({ k: p.k, x: +p.x.toFixed(2) })) } : null),
     lockState: () => (lk.on ? { d: lk.s - Tr, n: lk.n, max: lk.max, k: lk.k, ready: lk.ready, free: lk.free, lift: lk.lift, front: lk.frontK } : null),
     tagBoxes() { if (!G || G.done) return []; const w = canvas.clientWidth || innerWidth, v = new THREE.Vector3(); return G.tags.filter(t => t.visible && t.material.opacity > 0.3).map(t => { t.getWorldPosition(v); const hw = 0.95 * t.scale.x, a = v.clone(), b = v.clone(); a.x -= hw; b.x += hw; a.project(camera); b.project(camera); return [Math.round((a.x + 1) / 2 * w), Math.round((b.x + 1) / 2 * w)]; }); },
     rivalBack(d) { if (rv.on) rv.s -= d; },
