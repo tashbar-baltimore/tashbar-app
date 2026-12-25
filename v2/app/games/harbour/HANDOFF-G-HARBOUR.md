@@ -143,6 +143,7 @@ Review `docs/v2-gallery/reviews/rev-g-harbour-canal.json` on claude/v2-all: NOT 
   - The judge is unchanged (sum = answer). Checked: 21,000 items all fit their post on a whole step, and each item's own answer is judged right.
 - **SHOULD fixed:** "You beat your best time!" is no longer shouted over the lock question. It comes after a first-try right lock ("Right, and you beat your best time!").
 - **SHOULD fixed:** at phone width the up-close sits tight beside the post (92 px), clear of the boat.
+- **SHOULD (pace) partly fixed:** buoy gates now start once he is steady, meaning 3 first-try locks in a row (or 4 of 5). Before, they started only after the first 5 locks, so a fluent boy meets river questions from lock 4.
 - **Still open (SHOULD):**
   - pace: about 3 locks a minute, and no buoy gate in short runs;
   - the percent up-close for P1 read items;

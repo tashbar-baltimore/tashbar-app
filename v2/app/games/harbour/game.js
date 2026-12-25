@@ -400,7 +400,7 @@
      time), then EVERY stretch (G-HARBOUR 12-23, Meir 00:59 "quick decisions that need the skill": every second lock left 70% of the river with no math), never in Calm, never on the last lock; the pressure moves every 3 channels toward about 8 of 10 ---------- */
   function channelFor(it) {
     if (!CH || !R || R.done >= RUN || (K && K.still && K.still()) || P.noChannel) return null;
-    if (!R.chan.on) { var p5 = R.pace.slice(0, 5); if (p5.length < 5 || p5.filter(function (x) { return x.first; }).length < 4) return null; R.chan.on = true; }
+    if (!R.chan.on) { var p5 = R.pace.slice(-5); if (!(p5.length >= 3 && p5.slice(-3).every(function (x) { return x.first; })) && !(p5.length >= 5 && p5.filter(function (x) { return x.first; }).length >= 4)) return null; R.chan.on = true; }   /* REV-G-HARBOUR-CANAL pace: steady = 3 first-try locks in a row (or 4 of 5), so a fluent boy meets buoys from lock 4 */
     if (it.kind === 'pick' || it.k % 1000 === 0) return null;
     return CH.make(it.k, { pct: !!(it.g && it.g.pct), slip: it.slip });
   }
