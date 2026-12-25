@@ -1,0 +1,30 @@
+{
+ "seat": "REV-K1-SNOW",
+ "reviewer": "session_01MRZDZK5uNvLy5RR9sDuhUZ (fresh: built, fixed and reviewed none of Snowline)",
+ "exact": "6da51d41f4033d27b0cc0adc26e8ebbeee3979cf (K1-SNOW by session_01GJ5WbBinfdatYX1gBAU2uy, branch claude/sleepy-faraday-ohtytz)",
+ "verdict": "NOT PASSED: 1 MUST, 1 SHOULD. Everything else in the pre-reader slope works; the MUST has a 12-line fix patch, tested.",
+ "how": "Real headless Chromium (SwiftShader), site built from the exact tree, opened as the lesson opens it (/games/snowline/?skill=WS.G1.U01&from=lesson, frame not yet touched). A stand-in voice logs every line (start, end, cut). Real keys at 1366x768 (arrow held, short 90 ms tap, slow step-by-step), real taps at 390x844. Own driver cold.cjs; pool.cjs counts the Level 1 gates. Owner tests on the exact tree: snowline-pre.js 22 ok / 0 fails; snowline.js (Level 2) 40 ok / 0 fails.",
+ "good": [
+  "Before his tap: nothing said, big Start with a hand on it (1366 and 390).",
+  "After Start: one line, said to its end, then Watch me (never cut in 12 runs).",
+  "Watch me: the skier steers to the right gate and skis through; Space and arrows pressed during it do nothing; not counted (asked stays 0).",
+  "Together: hand on the right board; a wrong gate costs nothing ('That gate says cap. Find bag.'), the same word comes again; right: 'Yes! cat. Now you do it.'",
+  "His own gates: hold an arrow (or tap a board at 390), let go, he skis through by himself, no Space or Go!; each one counted.",
+  "Two misses in a row: the reason is said, then Watch me on the gate he actually missed (not the next one, the Yard bug is not here), then a new Together, then on.",
+  "Idle 20 s on a gate: no answer, no push; the word and how to play are said again with the arrow keys shown.",
+  "Fit gates hum the gap ('The mmm has a van.'); read gates never say their words. The miss card closes by itself after its spoken reason.",
+  "0 page errors in 12 runs."
+ ],
+ "MUST": [
+  "M1 A gate he was shown (Watch me) or helped on (Together, hand on the right board) later comes back as one of HIS OWN scored, paid first-try gates. Level 1 (G1U1) has 12 read gates and his run holds 20 gates, 10 of them read gates, so only 2 are free; the first Watch me and Together use them, and preItem's fallback (pool.filter(i => i !== not)) then picks a gate still waiting in his run. A second path: after a miss, the 'new gate with the same rule' (game.js:422 fresh) can be a gate he was helped on. Seen by real play at 390: run c1, the very first Together was gate 1, still queued; later own gates 5 and 1 came back and were counted right (right# 9 -> 11); run c2, own gate 0 counted after Together on it. A coached answer is not mastery (Teaching gate). Fix: handoffs/rev-k1-snow/SNOW-PREITEM.patch (game.js only): preItem swaps that gate's place in his run for a gate he has not been shown (else drops it) and takes it out of R.again; the miss path's fresh gate excludes R.preUsed. With the patch: 4 of 4 runs at 390 with two reteaches each, 0 coached gates ever scored, 0 errors; snowline-pre.js 22 ok and snowline.js 40 ok unchanged."
+ ],
+ "SHOULD": [
+  "S1 Rhyme and fit gates say their three words ('pan, hat, or cat?') in left-to-right order, but nothing ties each word to its board, so a boy who cannot read cannot use them (the skill there is the sound or the meaning, K1-GAME-OVERHAUL: narrate each relevant target). Say each word as his line reaches its board (or light the board as its word is said)."
+ ],
+ "NIT": [
+  "A short arrow tap (90 ms) does not move the line; he skis through the gate he was already on after 0.7 s. Harmless, but a boy who taps may be surprised.",
+  "The Watch me 'seen' mark is per device (owner's own limit)."
+ ],
+ "limits": "SwiftShader, no Chromebook; voice is a stand-in that logs lines, nobody listened; Level 1 (G1U1) only; mute checked only by the owner's test.",
+ "no": "No merge, no deploy, no approval line."
+}

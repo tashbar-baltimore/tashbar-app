@@ -1,0 +1,5 @@
+# REV-FIX-G3-67-SETB mutations (review only; none committed)
+- Probe: a scratch copy of the fixed g2-math-pv.js appends one line to a log file each time a sentence build is a planned miss.
+- **A, lenient lesson:** in `v2/app/stage/pv.js` wbuild, `wok` also true when the tiles are the right words in ANY order (case-blind). Fixed test, g3-67, 8 runs: FAILS 1 "a failed check (4 of 6) should give set B" in exactly the 3 runs where a build was a planned check miss (logged), 0 in the other 5. (A first, case-sensitive version of A was too weak: "Will we sing..." differs from "We will sing..." by its capitals, so it stayed wrong.)
+- **B, every one-word swap listed as right:** 5 more alt orders for "Yesterday Hop hid in a boot." in g3-67.js. 8 runs: FAILS 2 "wbuild at check: no word swap gives a wrong order (390px)" + "should give set B" in the one run where that build was the planned miss; 0 in the other 7.
+- So the fix cannot pass a lesson that grades a wrong order right, and says so by name when it cannot make a wrong order.

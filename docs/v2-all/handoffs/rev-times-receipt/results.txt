@@ -1,0 +1,56 @@
+# 390
+ok   REV-TIMES-RECEIPT: T1 390: desk shows only his own lesson: Math Times 0, 1, 2, 5 and 10 Start
+ok   REV-TIMES-RECEIPT: T1 390: lesson answered with taps; its game opened: /games/focus-cart/index.html?skill=MATH.OPS.L04.04&from=lesson
+ok   REV-TIMES-RECEIPT: T1 390: The Downhill Run played to its end card in 127 s
+ok   REV-TIMES-RECEIPT: T1 390: the server saved the lesson as done; his Math now says: Times 3, 4 and 6
+ok   REV-TIMES-RECEIPT: T1 390: money off: his lesson was received (v2LessonSave) and nothing paid
+ok   REV-TIMES-RECEIPT: T1 390: money off: no jar in his lesson
+ok   REV-TIMES-RECEIPT: T1 390: The Downhill Run sent his round to the server (v2GameSave)
+ok   REV-TIMES-RECEIPT: T1 390: Sign out returns to the Royal Gate code screen
+ok   REV-TIMES-RECEIPT: T1 390: re-sign-in on a fresh page: desk ["Math Times 3, 4 and 6 Start"]; server Math: g3-math-times2
+ok   REV-TIMES-RECEIPT: T3 390: desk shows only his own lesson: Math Times 7, 8 and 9 Start
+ok   REV-TIMES-RECEIPT: T3 390: lesson answered with taps; its game opened: /games/focus-cart/index.html?skill=MATH.OPS.L04.06&from=lesson
+ok   REV-TIMES-RECEIPT: T3 390: The Downhill Run played to its end card in 129 s
+ok   REV-TIMES-RECEIPT: T3 390: the server saved the lesson as done; his Math now says: Every fact to 10 × 10
+ok   REV-TIMES-RECEIPT: T3 390: money off: his lesson was received (v2LessonSave) and nothing paid
+ok   REV-TIMES-RECEIPT: T3 390: money off: no jar in his lesson
+ok   REV-TIMES-RECEIPT: T3 390: The Downhill Run sent his round to the server (v2GameSave)
+ok   REV-TIMES-RECEIPT: T3 390: Sign out returns to the Royal Gate code screen
+ok   REV-TIMES-RECEIPT: T3 390: re-sign-in on a fresh page: desk ["Math Every fact to 10 × 10 Start"]; server Math: g3-math-times4
+calls: msSignInCode v2bMyDay v2Comeback v2bOpened v2LessonStart v2LessonSave v2GameStart v2GameSave v2bFinished
+RX:
+v2LessonStart {"ok":true,"result":{"ok":true,"id":"…","pay":{"right":50,"streak":100,"passed":1000,"clean":500},"nopay":true}}
+v2LessonSave {"ok":true,"result":{"ok":false,"why":"time"}}
+v2LessonSave {"ok":true,"result":{"ok":true,"paid":[],"cents":0,"balance":0}}
+v2LessonSave {"ok":true,"result":{"ok":true,"paid":[],"cents":0,"balance":0,"why":"time"}}
+v2GameStart {"ok":true,"result":{"ok":true,"id":"…","pay":{"right":2,"streak":20,"best":50,"cap":300},"nopay":true,"today":{"cents":0,"cap":300}}}
+v2GameSave {"ok":true,"result":{"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}}
+FAILS 0
+# 1366
+ok   REV-TIMES-RECEIPT: T1 1366: desk shows only his own lesson: Math Times 0, 1, 2, 5 and 10 Start
+ok   REV-TIMES-RECEIPT: T1 1366: lesson answered with taps; its game opened: /games/focus-cart/index.html?skill=MATH.OPS.L04.04&from=lesson
+ok   REV-TIMES-RECEIPT: T1 1366: The Downhill Run played to its end card in 126 s
+ok   REV-TIMES-RECEIPT: T1 1366: the server saved the lesson as done; his Math now says: Times 3, 4 and 6
+ok   REV-TIMES-RECEIPT: T1 1366: money off: his lesson was received (v2LessonSave) and nothing paid
+ok   REV-TIMES-RECEIPT: T1 1366: money off: no jar in his lesson
+ok   REV-TIMES-RECEIPT: T1 1366: The Downhill Run sent his round to the server (v2GameSave)
+ok   REV-TIMES-RECEIPT: T1 1366: Sign out returns to the Royal Gate code screen
+ok   REV-TIMES-RECEIPT: T1 1366: re-sign-in on a fresh page: desk ["Math Times 3, 4 and 6 Start"]; server Math: g3-math-times2
+ok   REV-TIMES-RECEIPT: T3 1366: desk shows only his own lesson: Math Times 7, 8 and 9 Start
+ok   REV-TIMES-RECEIPT: T3 1366: lesson answered with taps; its game opened: /games/focus-cart/index.html?skill=MATH.OPS.L04.06&from=lesson
+ok   REV-TIMES-RECEIPT: T3 1366: The Downhill Run played to its end card in 126 s
+ok   REV-TIMES-RECEIPT: T3 1366: the server saved the lesson as done; his Math now says: Every fact to 10 × 10
+ok   REV-TIMES-RECEIPT: T3 1366: money off: his lesson was received (v2LessonSave) and nothing paid
+ok   REV-TIMES-RECEIPT: T3 1366: money off: no jar in his lesson
+ok   REV-TIMES-RECEIPT: T3 1366: The Downhill Run sent his round to the server (v2GameSave)
+ok   REV-TIMES-RECEIPT: T3 1366: Sign out returns to the Royal Gate code screen
+ok   REV-TIMES-RECEIPT: T3 1366: re-sign-in on a fresh page: desk ["Math Every fact to 10 × 10 Start"]; server Math: g3-math-times4
+calls: msSignInCode v2bMyDay v2Comeback v2bOpened v2LessonStart v2LessonSave v2GameStart v2GameSave v2bFinished
+RX:
+v2LessonStart {"ok":true,"result":{"ok":true,"id":"…","pay":{"right":50,"streak":100,"passed":1000,"clean":500},"nopay":true}}
+v2LessonSave {"ok":true,"result":{"ok":false,"why":"time"}}
+v2LessonSave {"ok":true,"result":{"ok":true,"paid":[],"cents":0,"balance":0}}
+v2LessonSave {"ok":true,"result":{"ok":true,"paid":[],"cents":0,"balance":0,"why":"time"}}
+v2GameStart {"ok":true,"result":{"ok":true,"id":"…","pay":{"right":2,"streak":20,"best":50,"cap":300},"nopay":true,"today":{"cents":0,"cap":300}}}
+v2GameSave {"ok":true,"result":{"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}}
+FAILS 0

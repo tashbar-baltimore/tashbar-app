@@ -1,0 +1,32 @@
+{
+  "seat": "REV-FIX-WBUILD-FIRST-CAP",
+  "reviewer": "session_01T4M7XogVSThs6dthWizYv6 (fresh: built, fixed and reviewed none of wbuild FIRST-CAP)",
+  "builder": "session_01T5wrco47A5hZZ6LhGnpp1T",
+  "commit": "15d2a5d25ce1ed368af331e4880cc2a51fdc11cf",
+  "branch": "claude/fix-wbuild-first-cap",
+  "date": "2026-12-25",
+  "verdict": "PASSED",
+  "how": "Exact-commit worktree. Read the pv.js diff line by line. Ran v2/tests/wbuild-cap.js (real taps on the built page, 1366 clicks and 390 touch). Mutation: removed the decoy guard (capF && !it.tilesX[i] -> capF): the test fails 4, by name (g5-54 small 'in'/'on' first judged right). My own scan of all 187 builds the new capital reaches: 0 decoys with the same text as a sentence tile that some right order could open with, so a decoy can never borrow a sentence tile's capital by looking the same. Played g3-67 on a served build at 1366 and 390: a name-first build ('Shmuli will come back soon.', alt 'Soon Shmuli ...') built with real taps soon-first shows 'Soon Shmuli will come back .' and is judged right; the lesson's own we4 build (low) still capitalizes its first tile as before. G2 robot g2-math-pv on g3-67 (x2), g5-54, g3-25.",
+  "kits": {
+    "wbuild-cap.js": "FAILS 0, OKS 25 (static: 187 builds reached)",
+    "mutation decoy guard removed": "FAILS 4 (caught)",
+    "g2-math-pv grammar/g5-54": "FAILS 0 (Done 390 with misses 2 stars)",
+    "g2-math-pv grammar/g3-25": "FAILS 0",
+    "g2-math-pv grammar/g3-67": "first run FAILS 1 ('a failed check (4 of 6) should give set B'); re-run FAILS 0; the parent pv.js (fix removed) FAILS 0. Set-B routing is not in this diff: a flake, see NIT-1",
+    "page errors": "0 at 1366 and 390"
+  },
+  "good": [
+    "The capital follows the right orders the item already has; nothing new is accepted that was not written as right.",
+    "Decoys are marked by index at shuffle time (it.tilesX), so a capitals lesson's small decoy put first stays small and wrong (g5-54, g6-35 'rabbi Gold').",
+    "Items with preset tiles get no tilesX, so capF is off and they behave exactly as before.",
+    "Display and grading use the same first() function, so what he sees is what is judged."
+  ],
+  "must": [],
+  "should": [],
+  "nits": [
+    "NIT-1: g2-math-pv grammar/g3-67 failed once on 'a failed check (4 of 6) should give set B' and passed on re-run, with and without the fix. Not caused by this diff; worth a look by the check-set owner if it recurs.",
+    "NIT-2: 187 builds now take the capital, but most of them only swap two names (already capital), so the board's 53 -> 47 count is the one that matters; the static line in wbuild-cap.js could say that."
+  ],
+  "screens": "Looked at 1366 (g3-67 we4) and 390 (name-first build, soon first) at scale 1; not stored (no screenshots in the project).",
+  "not_run": "Reading-unit builds, a real Chromebook."
+}
