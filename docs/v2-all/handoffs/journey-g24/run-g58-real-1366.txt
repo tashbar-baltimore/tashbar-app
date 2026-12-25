@@ -1,0 +1,96 @@
+note G5 1366: his day gives 4 lessons: MATH g5-math-pv6a, WORDS g5-words-ws1, GRAMMAR grammar-g5-1, READING reading-r5-1
+note G6 1366: his day gives 4 lessons: MATH g6-math-exp7, WORDS g6-words-ws1, GRAMMAR grammar-g6-1, READING reading-r6-1
+note G7 1366: his day gives 3 lessons: MATH g7-math-rat8a, WORDS g7-words-ws1, READING reading-r7-1 | none: GRAMMAR: Not part of your work yet.
+note G8 1366: his day gives 3 lessons: MATH g8-math-fn9, WORDS g8-words-ws1, READING reading-r8-1 | none: GRAMMAR: Not part of your work yet.
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G5 1366: desk shows his 4 lessons: Math Numbers to the billions Start | Word Study Level 5 Word Study · Unit 1 · Short vowels Start | Grammar Level 5 Grammar · Lesson 1 · Sentences and fragments Start | Reading Level 5 Reading · Lesson 1 · A mashal and its nimshal Start
+ok   G5 1366 [Math Numbers to the billions Start]: g5-math/pv6a answered with taps in 46 s; its game opened: /games/yard/index.html?skill=MATH.PV.L06.01&from=lesson
+ok   G5 1366 [Math Numbers to the billions Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G5 1366 [Math Numbers to the billions Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G5 1366 [Math Numbers to the billions Start]: back on his desk, Math now shows the next lesson: Math Multiply by 2 digits Start
+ok   G5 1366 [Word Study Level 5 Word Study · Unit 1 · Short vowels Start]: g5-words/ws1 answered with taps in 44 s; its game opened: /games/snowline/index.html?skill=WS.G5.U01&from=lesson
+ok   G5 1366 [Word Study Level 5 Word Study · Unit 1 · Short vowels Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G5 1366 [Word Study Level 5 Word Study · Unit 1 · Short vowels Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G5 1366 [Word Study Level 5 Word Study · Unit 1 · Short vowels Start]: back on his desk, Word Study now shows the next lesson: Word Study Level 5 Word Study · Unit 2 · Long vowels Start
+ok   G5 1366 [Grammar Level 5 Grammar · Lesson 1 · Sentences and fragments]: grammar/g5-1 answered with taps in 29 s; its game opened: /games/switch-yard/index.html?skill=GRAM.L05.01&from=lesson
+ok   G5 1366 [Grammar Level 5 Grammar · Lesson 1 · Sentences and fragments]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G5 1366 [Grammar Level 5 Grammar · Lesson 1 · Sentences and fragments]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G5 1366 [Grammar Level 5 Grammar · Lesson 1 · Sentences and fragments]: back on his desk, Grammar now shows the next lesson: Grammar Level 5 Grammar · Lesson 2 · Commands and exclamations Start
+ok   G5 1366 [Reading Level 5 Reading · Lesson 1 · A mashal and its nimsha]: reading/r5-1 answered with taps in 23 s; its game opened: /games/word-tower/index.html?skill=RDG.L05.01&from=lesson
+ok   G5 1366 [Reading Level 5 Reading · Lesson 1 · A mashal and its nimsha]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G5 1366 [Reading Level 5 Reading · Lesson 1 · A mashal and its nimsha]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G5 1366 [Reading Level 5 Reading · Lesson 1 · A mashal and its nimsha]: back on his desk, Reading now shows the next lesson: Reading Level 5 Reading · Lesson 2 · The halacha clue Start
+ok   G5 1366: the server moved him on: MATH -> g5-math-mul6, WORDS -> g5-words-ws2, GRAMMAR -> grammar-g5-2, READING -> reading-r5-2
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G5 1366: fresh sign-in desk: Math Multiply by 2 digits Start | Word Study Level 5 Word Study · Unit 2 · Long vowels Start | Grammar Level 5 Grammar · Lesson 2 · Commands and exclamations Start | Reading Level 5 Reading · Lesson 2 · The halacha clue Start
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6 1366: desk shows his 4 lessons: Math Powers and the order of operations Start | Word Study Level 6 Word Study · Unit 1 · Greek roots Start | Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Start | Reading Level 6 Reading · Lesson 1 · Get ready to read Start
+ok   G6 1366 [Math Powers and the order of operations Start]: g6-math/exp7 answered with taps in 49 s; its game opened: /games/sky-bridges/index.html?skill=MATH.OPS.L07.03&from=lesson
+ok   G6 1366 [Math Powers and the order of operations Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6 1366 [Math Powers and the order of operations Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G6 1366 [Math Powers and the order of operations Start]: back on his desk, Math now shows the next lesson: Math Properties: same value, new look Start
+ok   G6 1366 [Word Study Level 6 Word Study · Unit 1 · Greek roots Start]: g6-words/ws1 answered with taps in 38 s; its game opened: /games/snowline/index.html?skill=WS.G6.U01&from=lesson
+ok   G6 1366 [Word Study Level 6 Word Study · Unit 1 · Greek roots Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6 1366 [Word Study Level 6 Word Study · Unit 1 · Greek roots Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G6 1366 [Word Study Level 6 Word Study · Unit 1 · Greek roots Start]: back on his desk, Word Study now shows the next lesson: Word Study Level 6 Word Study · Unit 2 · Greek roots 2 Start
+ok   G6 1366 [Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Star]: grammar/g6-1 answered with taps in 29 s; its game opened: /games/switch-yard/index.html?skill=GRAM.L06.01&from=lesson
+ok   G6 1366 [Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Star]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6 1366 [Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Star]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G6 1366 [Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Star]: back on his desk, Grammar now shows the next lesson: Grammar Level 6 Grammar · Lesson 2 · Fragments and run-ons Start
+ok   G6 1366 [Reading Level 6 Reading · Lesson 1 · Get ready to read Start]: reading/r6-1 answered with taps in 32 s; its game opened: /games/word-tower/index.html?skill=RDG.L06.01&from=lesson
+ok   G6 1366 [Reading Level 6 Reading · Lesson 1 · Get ready to read Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6 1366 [Reading Level 6 Reading · Lesson 1 · Get ready to read Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G6 1366 [Reading Level 6 Reading · Lesson 1 · Get ready to read Start]: back on his desk, Reading now shows the next lesson: Reading Level 6 Reading · Lesson 2 · What does he want? Start
+ok   G6 1366: the server moved him on: MATH -> g6-math-prop7, WORDS -> g6-words-ws2, GRAMMAR -> grammar-g6-2, READING -> reading-r6-2
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6 1366: fresh sign-in desk: Math Properties: same value, new look Start | Word Study Level 6 Word Study · Unit 2 · Greek roots 2 Start | Grammar Level 6 Grammar · Lesson 2 · Fragments and run-ons Start | Reading Level 6 Reading · Lesson 2 · What does he want? Start
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G7 1366: desk shows his 3 lessons: Math Add and subtract rational numbers Start | Word Study Level 7 Word Study · Unit 1 · Latin spir, flect, fract Start | Reading Level 7 Reading · Lesson 1 · A word part that unlocks new wo Start
+ok   G7 1366 [Math Add and subtract rational numbers Start]: g7-math/rat8a answered with taps in 35 s; its game opened: /games/sky-bridges/index.html?skill=MATH.NUM.L08.01&from=lesson
+ok   G7 1366 [Math Add and subtract rational numbers Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G7 1366 [Math Add and subtract rational numbers Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G7 1366 [Math Add and subtract rational numbers Start]: back on his desk, Math now shows the next lesson: Math Multiply and divide rational numbers Start
+ok   G7 1366 [Word Study Level 7 Word Study · Unit 1 · Latin spir, flect, ]: g7-words/ws1 answered with taps in 36 s; its game opened: /games/snowline/index.html?skill=WS.G7.U01&from=lesson
+ok   G7 1366 [Word Study Level 7 Word Study · Unit 1 · Latin spir, flect, ]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G7 1366 [Word Study Level 7 Word Study · Unit 1 · Latin spir, flect, ]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G7 1366 [Word Study Level 7 Word Study · Unit 1 · Latin spir, flect, ]: back on his desk, Word Study now shows the next lesson: Word Study Level 7 Word Study · Unit 2 · Latin cede, ceed, cess Start
+ok   G7 1366 [Reading Level 7 Reading · Lesson 1 · A word part that unlock]: reading/r7-1 answered with taps in 20 s; its game opened: /games/word-tower/index.html?skill=RDG.L07.01&from=lesson
+ok   G7 1366 [Reading Level 7 Reading · Lesson 1 · A word part that unlock]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G7 1366 [Reading Level 7 Reading · Lesson 1 · A word part that unlock]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G7 1366 [Reading Level 7 Reading · Lesson 1 · A word part that unlock]: back on his desk, Reading now shows the next lesson: Reading Level 7 Reading · Lesson 2 · How a character changes Start
+ok   G7 1366: the server moved him on: MATH -> g7-math-rat8b, WORDS -> g7-words-ws2, READING -> reading-r7-2
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G7 1366: fresh sign-in desk: Math Multiply and divide rational numbers Start | Word Study Level 7 Word Study · Unit 2 · Latin cede, ceed, cess Start | Reading Level 7 Reading · Lesson 2 · How a character changes Start
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G8 1366: desk shows his 3 lessons: Math Functions: rules and sequences Start | Word Study Level 8 Word Study · Unit 1 · Latin roots ten, tain, ver Start | Reading Level 8 Reading · Lesson 1 · Theme across a long story Start
+ok   G8 1366 [Math Functions: rules and sequences Start]: g8-math/fn9 answered with taps in 37 s; its game opened: /games/sky-bridges/index.html?skill=MATH.FUNC.L09.01&from=lesson
+ok   G8 1366 [Math Functions: rules and sequences Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G8 1366 [Math Functions: rules and sequences Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G8 1366 [Math Functions: rules and sequences Start]: back on his desk, Math now shows the next lesson: Math Slope and rate of change Start
+ok   G8 1366 [Word Study Level 8 Word Study · Unit 1 · Latin roots ten, ta]: g8-words/ws1 answered with taps in 36 s; its game opened: /games/snowline/index.html?skill=WS.G8.U01&from=lesson
+ok   G8 1366 [Word Study Level 8 Word Study · Unit 1 · Latin roots ten, ta]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G8 1366 [Word Study Level 8 Word Study · Unit 1 · Latin roots ten, ta]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G8 1366 [Word Study Level 8 Word Study · Unit 1 · Latin roots ten, ta]: back on his desk, Word Study now shows the next lesson: Word Study Level 8 Word Study · Unit 2 · Latin roots grad, gress, sequ
+ok   G8 1366 [Reading Level 8 Reading · Lesson 1 · Theme across a long sto]: reading/r8-1 answered with taps in 20 s; its game opened: /games/word-tower/index.html?skill=RDG.L08.01&from=lesson
+ok   G8 1366 [Reading Level 8 Reading · Lesson 1 · Theme across a long sto]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G8 1366 [Reading Level 8 Reading · Lesson 1 · Theme across a long sto]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G8 1366 [Reading Level 8 Reading · Lesson 1 · Theme across a long sto]: back on his desk, Reading now shows the next lesson: Reading Level 8 Reading · Lesson 2 · Explain a quote Start
+ok   G8 1366: the server moved him on: MATH -> g8-math-slope9, WORDS -> g8-words-ws2, READING -> reading-r8-2
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G8 1366: fresh sign-in desk: Math Slope and rate of change Start | Word Study Level 8 Word Study · Unit 2 · Latin roots grad, gress, sequ, Start | Reading Level 8 Reading · Lesson 2 · Explain a quote Start
+FAILS 0
+OKS 68

@@ -43,3 +43,10 @@ Chromium at Chromebook size, not a real Chromebook.
 - **F4 (NIT, ONE-DOOR):** the desk has 4 gold Start buttons (one per subject); ONE-DOOR says one gold Start for boys. Same on G5-7; owner decides.
 
 Next step for whoever continues: none for this seat. Optional: second rung (JRUNG), money on.
+
+## Follow-up JOURNEY-G58-REAL (same session, 2026-12-26): FAILS 0 at both sizes, 68 checks each
+`JG=G5,G6,G7,G8`, real approved list. Logs: `run-g58-real-1366.txt`, `run-g58-real-390.txt`.
+- **F1 settled:** with the real list, Grades 5-7 get exactly the first lessons G57 tested (pv6a/exp7/rat8a, ws1, g5-1/g6-1, r5-1..r7-1):
+  there are no approved lessons on their first rungs, so G57's result stands as the true first day.
+- **Grade 8 (new):** g8-math/fn9 (sky-bridges), g8-words/ws1 (snowline), reading/r8-1 (word-tower); answered, game round, saved, moved on
+  (slope9, ws2, r8-2), fresh sign-in shows them. No Grammar for G8 ("Not part of your work yet"), same as G57 F1 for G7.
