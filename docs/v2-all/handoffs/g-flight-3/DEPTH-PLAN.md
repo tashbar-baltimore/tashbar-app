@@ -46,4 +46,36 @@ Art: only approved library models (boy, house-2, boat-3, sandbag, crate, shul-2)
 - **World:** the rope flies out from one roof. Right: it holds roof to roof and the boy slides across, and it counts a family. Too short: its end drops into the water. Too long: it reaches past the roof and sags into the water. It is a lit rope, 0.26 m thick, so it shows at night (the first try was too thin to see; fixed).
 - **Earned:** The rooftops ends with "Now you have a rope reel." and The night boat starts with "Use your rope too."
 - **Checks:** `flight.js`: bank check for rope (one length holds; short, posts and long named; miss lines 10 words or fewer). New play check 2g: at 1366 a number key and Enter, at 390 a touch on − / + and Fire. A short rope falls (the rope is drawn) and the miss card says "Too short" and counts nothing; the right length counts a family; the reel buttons are 44 px or more, on the screen and not covered. I looked at screenshots at both sizes (not stored).
-- **Next:** step 2, the river gauge and levee (new level R4).
+
+
+### Step 2, the rising river: built
+- **New level R4 "The rising river"** (chapter 4 now has 4 stages; R3 stays the boss). 16 turns, each with two parts.
+- **Part 1:** lanterns show the water at three hours as points, for example (4, 0), (5, 2), (6, 4). He drops the lantern for the next hour (7, 6).
+- **Part 2:** he builds the wall as high as the water one hour later (8, 8).
+- The water goes up 1 or 2 each hour, starting at hour 0 to 4, and is never over 8.
+- **Misses are named:** "Hour goes across: 7. Then up." (the swap); "The water goes up again: + 2." (the same height again); "Hour 7 is 7 across." (the wrong hour).
+- **World:** his lantern stays. Then the rain comes, the water fills the grid row by row up to his wall of sandbags along that row, and the rows above stay dry; it counts a family.
+- **Words:** the start line is "The river is rising! Read the water each hour. Build the wall in time." The done line is "Your walls held the river. The town is dry!" "How to do it" has 4 steps (hour goes across; how much each hour; add it once; once more for the wall).
+- **Checks:** bank (one right crossing per part, each miss named, a steady rise, at most 8). New play check 2h at 1366 (mouse) and 390 (touch), tapping the crossings on screen: the same height again shows "goes up again"; the lantern, then "Build the wall", then the water fills to his row and counts a family.
+
+### Step 3, the shelter hill: built
+- Every boy he saved (rooftops, the island, the rope, the boat, the river) stands on the open slope in front of the houses by the shul, facing the farm. At most 30 are drawn; the newest one waves.
+- The count stays on this computer between visits (`P.saved`, local only; no money, no server write).
+- **Check:** in 2h, the hill shows every boy saved, and still does after a reload.
+
+### Test fixes on the way (my own test, nothing weakened)
+- 2e played on to a route turn (R3 now mixes in the rope).
+- The storm radio check calls the radio and reads it in one step: a cloud bump's own line could come in between and make it fail at random.
+- After a reload, the test waits for the game before reading it.
+
+## Proof in the audit's standard form (G-FLIGHT depth, private)
+- **Game / skill / learner:** Valley Flight, MATH.GEO.L05.03 (grid5) and L05.02 (shp5), Grades 4-5.
+- **Owner + SHA:** 03, the commit after this file (`claude/gifted-franklin-3i71t7`); baseline R5 `e2c699954` (on accepted R4 `634b0f745`).
+- **Three different interactions:** (1) fly and drop on a crossing (rooftops, the river's lantern and wall); (2) set a length on the reel and fire (the rope); (3) close a shape with sandbags (the island), and turn at the open corner, then say how far (the night boat).
+- **Skill does what in the world:** a right rope holds and a boy slides across; a right wall holds the river; a right raft brings the boat. A miss shows what happened (the rope falls or sags; the miss mark on his crossing) with the reason.
+- **Catalog IDs:** 037+005, 026+028+045, 054, 057+036, 063/065 kept. Rejected as noise: turbo, rivals, cosmetics, timers, daily rotation.
+- **Wrong, help, pause, idle:** unchanged from R4/R5 (same slip twice gives "Show me how"; pause stops world and clock; 30 s idle gives a hint, never credit). New turns use the same judge and the same counts.
+- **Keyboard and touch:** rope keys 1-9, 0, − +, arrows up/down, Enter/Space; touch − / + / Fire 50-56 px; crossings by tap.
+- **Art and sound:** library only (house-2, boy, crate, lantern-2, boat-3, shul-2) and the existing sounds; nothing new ordered.
+- **Chromebook:** not measured; pending a real device. The rope is two cylinders, the river at most 80 flat squares, the hill at most 30 boys.
+- **Independent review:** needed. A fresh reviewer plays R3 (rope) and R4 (river) through, with a miss, pause and idle, at 1366 and 390. Review seat REV-G-FLIGHT-DEPTH-1.

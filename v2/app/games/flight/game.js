@@ -143,6 +143,7 @@ function pickRun(id) {
   return q.slice(0, RUN);
 }
 function start(id) {
+  if (W && W.shelter) W.shelter(P.saved || 0);
   const L = B.level(id); K.hush();
   if (L.ch === 'c4' && !P.floodSeen) { P.floodSeen = 1; save(); return floodStory(() => start(id)); }
   R = { lv: id, q: pickRun(id), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], slips: {}, pressure: 0, birds: 0, dodged: 0, storm: L.boss ? 0.35 : 0 };   /* the boss starts in rain and wind; the dark closes in */
@@ -371,7 +372,7 @@ function waterStep(ok) {
   if (R.rise < was) S.banner('<b>The water is going down!</b> 3 in a row', true);
 }
 function answered(ok) {
-  const it = cur; if (!it || !R) return;
+  const it = cur; if (!it || !R) return; W.shelter(P.saved || 0);   /* the boys he saved, on the hill by the shul */
   const counts = !it.again && !it.more;
   if (counts) { R.asked++; R.answers.push(ok ? 1 : 0); }
   if (ok) {

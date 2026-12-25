@@ -506,6 +506,16 @@ export async function createWorld(canvas) {
       const rows = Math.min(h, Math.floor(t * h / 1.6) + 1); if (rows !== riverRows) { riverRows = rows; cells.forEach(m => { m.visible = m.userData.row < rows; }); }
       if (t >= 2.1) { setStorm(0); burst(gx(5), 0.6, gz(h + 0.6), 40, 0xe8d29a, 3, 8); res(); return false; } } }); }); }
   function riverNow() { return riverRows; }
+  /* THE SHELTER HILL (G-FLIGHT depth, catalog 057+036): every boy he saved stands on the hill by the shul, and stays (the count is kept
+     on this computer). At most 30 are drawn (library boy), in rows in front of the shul; the newest one waves. */
+  const shelterG = new THREE.Group(); scene.add(shelterG); let shelterN = 0;
+  function shelter(n) { n = Math.max(0, Math.min(30, n | 0)); if (n === shelterN) return shelterN;
+    while (shelterG.children.length > n) shelterG.remove(shelterG.children[shelterG.children.length - 1]);
+    for (let i = shelterG.children.length; i < n; i++) { const b = copy('boy', 4.6), row = Math.floor(i / 6), col = i % 6, x = 39 + col * 2.8 + (row % 2) * 1.4, z = -21 - row * 2.2;   /* the open slope in front of the houses, facing the farm */
+      b.position.set(x, hillH(x, z), z); b.rotation.y = -1.9; shelterG.add(b); }
+    const last = shelterG.children[n - 1]; let armR = null; if (last && n > shelterN) last.traverse(o => { if (/armR/.test(o.name)) armR = o; });
+    if (armR) { let t = 0; live.push({ obj: last, tick(dt) { t += dt; if (!last.parent || t > 3) { armR.rotation.z = 0; return false; } armR.rotation.z = -2.4 + Math.sin(t * 8) * 0.5; } }); }
+    shelterN = n; return n; }
   /* the rope, on screen (for the test and a reviewer): where its two ends and middle are */
   function ropeNow() { const r = turn.children.filter(o => o.material === ropeMat); return r.length; }
   /* a boat waiting at a point (stage 3: how far must it go?) */
@@ -539,7 +549,7 @@ export async function createWorld(canvas) {
     burst(gx(cx), 0.6, gz(cy), 40, 0xe8d29a, 3, 8); }
   return {
     fallen, sail, wallUp,
-    flood, wet, roofs(l) { R4 = roofs(l); return R4; }, rescue, rope, ropeNow, river, riverNow, boatAt(p) { boat3 = boatAt(p); return boat3; }, sandbag, floodNow: () => lake.visible ? floodWant : 0, roofsShown: () => R4.filter(g => g.parent).length,
+    flood, wet, roofs(l) { R4 = roofs(l); return R4; }, rescue, rope, ropeNow, river, riverNow, shelter, shelterNow: () => shelterN, boatAt(p) { boat3 = boatAt(p); return boat3; }, sandbag, floodNow: () => lake.visible ? floodWant : 0, roofsShown: () => R4.filter(g => g.parent).length,
     setMood, setStorm, resize, frameFor(top) { topFree = top; frameCam(); },
     pause(p) { paused = !!p; }, isPaused: () => paused, still(s) { still = !!s; }, speed(k) { speedK = k; }, lamps(on) { lampOn = on ? 1 : 0; applyMood(); },
     grid(on) { gridG.visible = on; farm.visible = true; if (topDown === !on) return; topDown = !on; frameCam(); },

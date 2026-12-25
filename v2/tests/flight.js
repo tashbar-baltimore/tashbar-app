@@ -403,10 +403,15 @@ module.exports = async function (browser) {
         await tapPt(g2.lev);
         await pg.waitForFunction((h) => window.__flight.W.riverNow() === h, g2.lev[1], { timeout: 30000 });
         await pg.waitForFunction((s0) => (window.__flight.state().P.saved || 0) === s0 + 1, s0, { timeout: 15000 });
+        /* the shelter hill (catalog 057): the boys he saved stand by the shul, and are still there after a reload */
+        const sh = await pg.evaluate(() => ({ n: window.__flight.W.shelterNow(), saved: window.__flight.state().P.saved || 0 }));
+        if (sh.n !== Math.min(30, sh.saved)) f.push('the shelter hill shows ' + sh.n + ' boys, saved ' + sh.saved);
+        await pg.waitForTimeout(1500); await pg.reload(); await pg.waitForFunction(() => window.__flight, null, { timeout: 30000 }); await armed(pg);
+        const sh2 = await pg.evaluate(() => window.__flight.W.shelterNow()); if (sh2 !== Math.min(30, sh.saved)) f.push('after a reload the shelter hill shows ' + sh2 + ' (saved ' + sh.saved + ')');
         seen = 'lantern (' + g2.at.join(', ') + '), wall (' + g2.lev.join(', ') + '), water to row ' + g2.lev[1];
       } catch (e) { f.push(String(e.message || e).split('\n')[0].slice(0, 220)); }
       if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
-      f.length ? out.fails.push('Valley Flight ' + w + ' river: ' + f.join('; ')) : out.oks.push('Valley Flight ' + w + ' river (' + (touch ? 'touch' : 'mouse') + ' taps on crossings): the same height again says "goes up again"; ' + seen + '; counts a family');
+      f.length ? out.fails.push('Valley Flight ' + w + ' river: ' + f.join('; ')) : out.oks.push('Valley Flight ' + w + ' river (' + (touch ? 'touch' : 'mouse') + ' taps on crossings): the same height again says "goes up again"; ' + seen + '; counts a family; the shelter hill shows every boy saved, also after a reload');
       await ctx.close(); }
   } catch (e) { out.fails.push('Valley Flight page: ' + String(e.message || e).slice(0, 300)); }
   fs.rmSync(dist, { recursive: true, force: true });
