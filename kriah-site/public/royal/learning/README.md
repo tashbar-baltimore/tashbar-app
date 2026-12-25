@@ -169,3 +169,10 @@ These are B modules; A decides if and where the grown-up panel shows `RoyalPreci
 - The grown-up report on candidate 7 is B's precision view, not the old "Read aloud, scored by you" line. `new-reader-flow` checks the shown numbers (read alone right of reads, with help) against his own events, counted one per press (attemptId). It does not use B's code.
 - journey-check skips the strip-position check during the walk, when there is no strip.
 - Still passes on the older candidate (A d566b57f3 with B): new-reader, returning and journey-check all ok. App code unchanged. Needs another reviewer (B's own repair).
+
+## Round 9: chazara fits the reader's stage (learning-quality audit, Dec 25)
+- Found on the real path of candidate 7 (`0b6cfd93e`): a made-up fluent 12-year-old placed at the Chumash Hall (lesson 102) opened every chapter by naming the bare letters בּ, א, ד; a remedial 12-year-old at the closed words (80) named נ. `itemFor` picked the shortest item, which is always a letter's name.
+- Now one fixed rule (`review.js`, `NEK0 = 22`, `WORDS0 = 70`). Before the first nekudah: the shortest item, as before. From the first nekudah: never a bare letter name when another item shows the skill. From the closed words: a real word first. Within a stage: the shortest. A fresh item is still preferred, unless only a younger kind is fresh.
+- After the fix: the fluent reader at 102 reads בָּא, אָב, יָד; the remedial reader at 80 reads זֶה, נָא, שֵׂה; at 45 he reads זָ, נַ, שָׂ; a beginner before the nekudos still reads letters alone.
+- Tests: `academic.test.js` section 6. It covers chazara at 102, 45 and 10, checks that only taught skills are used, and sweeps every (lesson, letter) pick from lesson 22 on. Its 3 new checks fail on the old `review.js` and pass on the new one.
+- Needs another reviewer (B's own repair). Not in candidate 7 (`0b6cfd93e` is kept exact).

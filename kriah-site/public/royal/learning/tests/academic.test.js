@@ -113,5 +113,18 @@ const ev = (skillId, itemId, o) => Object.assign({syntheticReaderKey: K, skillId
   RE.add(R, e('L:ן', 'review:ן', d2));
   ok(!RE.summary(R, 'L:ן').repair && RE.summary(R, 'L:ן').oralItems === 2, 'right alone on the next day: the repair is cleared (2 different reads)'); }
 
+/* 6. chazara fits the reader's stage (learning-quality audit, Dec 25): a reader at the Chumash Hall was asked to name bare letters */
+{ const R = RE.empty(K); ['L:בּ', 'L:א', 'L:ד'].forEach((id, j) => RE.add(R, ev(id, 'read:w' + j, {at: at(20)})));   // one read each: 'build'
+  const p102 = RV.plan(R, RE.dayOf(at(21)), 102), p45 = RV.plan(R, RE.dayOf(at(21)), 45), p10 = RV.plan(R, RE.dayOf(at(21)), 10);
+  ok(p102.length === 3 && p102.every(x => x.kind !== 'name' && ['real', 'part', 'line'].includes(x.kind)), 'chazara at the Chumash Hall (102): real words with the letter, never a bare letter name', p102.map(x => x.skill + ' ' + x.show + ':' + x.kind));
+  ok(p45.length === 3 && p45.every(x => x.kind !== 'name'), 'chazara at Meet Sheva (45): the letter read with a nekudah, never its bare name', p45.map(x => x.skill + ' ' + x.show + ':' + x.kind));
+  ok(p10.length && p10.some(x => x.kind === 'name'), 'chazara before the nekudos (10): a letter alone is still right', p10.map(x => x.show + ':' + x.kind));
+  ok(p102.every(x => C.teachOf(x.skill) < 102 && [...C.skillsOf(x.show, x.kind, x.answer)].every(id => C.teachOf(id) < 102)), 'each chazara word uses only what was taught before the lesson');
+  let bad = [], n = 0;   // every lesson from the first nekudah, every letter: a bare name only when the course has nothing else for it
+  for(let i = RV.NEK0; i < C.SEQ.length; i++) for(const id of Object.keys(RV.pool()).filter(id => /^L:/.test(id) && C.teachOf(id) < i)){ n++;
+    const it = RV.itemFor(RE.empty(K), id, i, new Set()), alt = RV.pool()[id].some(x => x.top < i && x.kind !== 'name'), real = RV.pool()[id].some(x => x.top < i && ['real', 'part', 'line'].includes(x.kind));
+    if(it && it.kind === 'name' && alt) bad.push(i + ' ' + id); else if(it && i >= RV.WORDS0 && real && !['real', 'part', 'line'].includes(it.kind)) bad.push(i + ' ' + id + ' ' + it.kind); }
+  ok(!bad.length && n > 1000, 'all ' + n + ' (lesson, letter) chazara picks: no bare name after the nekudos start, a real word from the closed words on', bad.slice(0, 8)); }
+
 console.log(fails ? fails + ' FAIL' : 'ALL PASS'); process.exitCode = fails ? 1 : 0;
 })();

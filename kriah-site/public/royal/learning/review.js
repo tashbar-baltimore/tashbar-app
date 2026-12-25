@@ -21,13 +21,20 @@ function pool(){ if(cache) return cache; const C = CO(), out = {};   // every re
       if(!ids.length || top < 0) return;
       ids.forEach(id => { const a = out[id] = out[id] || []; if(!a.some(x => x.show === it.show)) a.push({show: it.show, say: it.say, kind: it.kind, answer: it.answer, from: i, top}); }); })); }
   return (cache = out); }
+/* the reader's stage decides what a chazara read looks like (learning-quality audit, Dec 25: a reader placed at the Chumash Hall was
+   asked to name bare letters). Before the nekudos (lesson < NEK0): the shortest item, a letter alone is right. From the first nekudah on: never
+   a bare letter name when another item shows the skill (he reads it with its nekudah, as he reads now). From the closed words on
+   (lesson >= WORDS0): a real word first. Within a stage: the shortest, least else to get wrong. */
+const NEK0 = 22, WORDS0 = 70, REAL = {real: 1, part: 1, line: 1};
+const tier = (x, lesson) => lesson < NEK0 ? 0 : x.kind === 'name' ? 2 : lesson >= WORDS0 && !REAL[x.kind] ? 1 : 0;
+const byStage = lesson => (a, b) => tier(a, lesson) - tier(b, lesson) || a.show.length - b.show.length || a.from - b.from;
 /* a fresh item for skill id, taught entirely before lesson, not already read for this skill and not in avoid */
 function itemFor(R, id, lesson, avoid){ const s = R && R.skills[id], key = RE().itemKey, seen = new Set();
   if(s){ [s.oral.right, s.oral.since, s.oral.aided].forEach(o => Object.keys(o || {}).forEach(k => seen.add(key(k)))); }
   const c = (pool()[id] || []).filter(x => x.top < lesson && !seen.has(x.show) && !avoid.has(x.show));
-  c.sort((a, b) => a.show.length - b.show.length || a.from - b.from);   // the shortest item that shows the skill: least else to get wrong
-  if(c[0]) return Object.assign({fresh: true}, c[0]);
-  const old = (pool()[id] || []).filter(x => x.top < lesson && !avoid.has(x.show)).sort((a, b) => a.show.length - b.show.length || a.from - b.from);
+  c.sort(byStage(lesson));
+  const old = (pool()[id] || []).filter(x => x.top < lesson && !avoid.has(x.show)).sort(byStage(lesson));
+  if(c[0] && !(old[0] && tier(old[0], lesson) < tier(c[0], lesson))) return Object.assign({fresh: true}, c[0]);   // a fresh item, unless only a younger kind is fresh: then a stage item again (a new day is a new read)
   return old[0] ? Object.assign({fresh: false}, old[0]) : null; }   // nothing new yet (a single letter before nekudos): the same item on a new day still counts
 function plan(R, today, lesson, opts){ opts = opts || {}; const C = CO(), max = opts.max == null ? MAX : opts.max, avoid = new Set(opts.avoid || []), out = [], used = new Set();
   const today_ = new Set(), q = C.SEQ[lesson] || {};   // what this lesson itself teaches or contrasts is taught today: never asked as chazara before it
@@ -49,6 +56,6 @@ function plan(R, today, lesson, opts){ opts = opts || {}; const C = CO(), max = 
   return out; }
 /* the words for the grown-up, one line per item */
 const WHY = {repair: 'missed last time', due: 'spaced check (remembers it?)', build: 'one more different item', check: 'not heard yet'};
-const API = {plan, itemFor, pool, WHY, MAX};
+const API = {plan, itemFor, pool, WHY, MAX, NEK0, WORDS0};
 if(typeof module !== 'undefined' && module.exports) module.exports = API; else root.RoyalReview = API;
 })(typeof self !== 'undefined' ? self : this);
