@@ -1,0 +1,37 @@
+{
+ "id": "REV-ADV-HEIST-3",
+ "reviewer": "independent reviewer, session_01RmCu9qcGssSV74pdeFWcUt (built, fixed and reviewed none of the Heist before)",
+ "date": "2026-12-25",
+ "exact": "910b90cb680b08103c07bc64fbda21d711874768 (claude/relaxed-gates-aphju9), v2/app/games/heist/",
+ "kind": "emulation only (headless Chromium + SwiftShader WebGL, no Chromebook, sound not heard)",
+ "how": "Cold play at real speed, driver docs/v2-all/handoffs/rev-adv-heist-3/hx-drv.js. 1366x768 keys: he WALKS with held arrows to each thing and door, Space to choose. 390x844 touch: taps the thing's label in the world when it is on screen, otherwise holds the on-screen pad (CDP touch), then taps the gold button; reading cards tapped. One planned wrong per step kind each stage. Every stage 1-4 at both sizes. Kit: run-test.js v2/tests/heist.js.",
+ "verdict": "NOT PASSED: 1 MUST (phone, stage 4), 4 SHOULD. Rev2 M1 and S1-S4 all fixed.",
+ "rev2_fixes": {
+  "M1": "FIXED: lamp2 proof reads 'Big wet boot prints go in. They are Berel's size.'",
+  "S1": "FIXED: at the door step the camera pulls back over all three doors (seen at 390 stage 1: Sail loft, Ice house, Tool shed all on screen).",
+  "S2": "FIXED in the bank (paint, whistle need both clues; the kit checks one clue never opens the doors).",
+  "S3": "Listed as a stand-in, row 7 of GAME-HEIST-1 (order still not sent).",
+  "S4": "FIXED: 'Walk to the note on the glass shop door.'"
+ },
+ "must": [
+  {"id": "MUST-1", "what": "390x844, stage 4 The Night Watch: the door step cannot be finished by touch. Long door names make the gold button 'Go in: Yesterday's bread shop' wide; at bottom:14px right:12px it runs under the ▶ walk pad, which sits on top, so a tap on the gold button walks him right instead of going in. Reproduced in 2 of 2 touch runs (Playwright: '▶ from #pad intercepts pointer events'). Measured even with short names: ▶ covers 23 px of 'This is the clue' at 390, 53 px at 360, and 60-80 px of 'Go in: Harbour office'. Same screen: the three door labels ('Round bread bakery', 'Yesterday's bread shop', 'Long bread b…') overlap each other and run off the edge, hiding their numbers, and at night the houses themselves are not visible (screenshot hx-390-s4-doors6).", "fix": "On phones put the action bar above the pad (e.g. .hx-actbar{bottom:96px} at max-width 600px) or cap the button with max-width: calc(100vw - 222px) and wrap its label; at the door step on portrait, stack the three door labels by number (1/2/3) with short names and keep the camera pulled back far enough that no label leaves the screen; light the door fronts at night (the lantern light already exists)."}
+ ],
+ "should": [
+  "Phone (390), stages 1 and 2: only one of the three things is on screen when a case opens; my touch driver needed the pad for 53 of 65 walks in stage 2 (37 s of pad holding). Say 'Three things on this stretch' or show small arrows at the screen edge toward the ones he has not read.",
+  "Phone: in the door-step pull-back the clue's own label shrinks to about 8 px text ('A wet trail drips from the boat to the sail loft.'); keep the found clue in the card at full size while he picks a door.",
+  "Session length: each stage took a fluent boy 2.1-3.1 min (1366) and 1.3-2.1 min (390), not the handoff's 4-6 min. Fine as a game half; for the '5 minutes + mission' bar, play two stages per session or add a 6th case.",
+  "Sound check (calls only, not heard): sfx-scan (the clue sound) played once in a whole stage 1 though 9 clues were found; sparkle (11), door slide (6), key (6), soft miss (2), unlock (1), steps (110) and music all fire. Play the clue sound on each found clue as the code intends."
+ ],
+ "audit_sound_3d_motion": {
+  "sound": "UNVERIFIED by ear (headless). Play calls counted in stage 1 at 1366: game-music-city 1, royal-step-gravel 110 (steps while walking), game-sfx-sparkle 11 (rights), sfx-door-slide 6, sfx-key 6, game-sfx-soft-miss 2 (misses), sfx-scan 1, sfx-unlock-1 1; 70 oscillator starts (kit tones); 38 spoken lines. 9 distinct library sound files loaded, all in art/sounds.",
+  "3d": "Real three.js scene: 11 library models loaded (game-house-2, shul-2, lantern-2, crate-chute-2, boat-2, boat-3, bollard-2, gate-2, plank-2, stone-2, rock-2) + 18 library pictures (painted cut-outs for the boy, Reb Ezra and witnesses, textures). The lighthouse is still a code-built stand-in.",
+  "spatial_actions": "Distinct: walk the quay (keys, pad, tap the ground, tap a label), approach a thing to read it (the label opens as he nears), choose by standing at a door/thing, walk through the arch of a thought (stage 2), cross the pier between waves that push him back (stage 3), mark two clues then the door that fits both (stage 4).",
+  "camera": "Follows from over the water; at the door step pulls back to show all three doors (works at 1366 and 390 stage 1); portrait uses a wider lens (fov 60).",
+  "input": "Keys walk with held arrows (verified, no teleport); touch walks by label tap and pad (verified); the gold button blocked by the pad on phone in stage 4 (MUST-1)."
+ },
+ "tests": {
+  "kit": "run-test.js v2/tests/heist.js: 5 ok, 0 fails",
+  "1366 keys": "stage 1 6 cases 2.4 min 2 stars; stage 2 5 cases 3.1 min; stage 3 5 stops 2.4 min; stage 4 6 cases 2.9 min 3 stars; every planned wrong named in a short line; 0 page errors; 0 stuck",
+  "390 touch": "stage 1 6 cases 1.7 min; stage 2 5 cases 2.1 min; stage 3 5 stops 1.3 min; stage 4 BLOCKED at the door step (MUST-1), 2 of 2 runs; 0 page errors"
+ }
+}
