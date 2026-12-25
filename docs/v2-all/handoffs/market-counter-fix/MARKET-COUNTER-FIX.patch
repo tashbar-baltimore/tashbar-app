@@ -1,0 +1,90 @@
+diff --git a/v2/app/games/market/G-MKT-HANDOFF.md b/v2/app/games/market/G-MKT-HANDOFF.md
+index 59677e409..a4c346968 100644
+--- a/v2/app/games/market/G-MKT-HANDOFF.md
++++ b/v2/app/games/market/G-MKT-HANDOFF.md
+@@ -166,3 +166,9 @@ HoS ask (kickoff 08:20 ET): "rich, immersive, skill-driven games ... not flat qu
+ 1. Fresh review REV-G-MARKET-COUNTER (not this session).
+ 2. The count errand ("How much does Eli have?") could use the same counter: he slides coins in the order he counts (biggest first) before typing the total.
+ 3. A receipt on the counter that fills with what he bought (catalog 051), and the next stall opens when a shop is mastered (057).
++
++## REV-G-MARKET-COUNTER fix (DEC25, owner session_01T4M7Xo)
++- MUST-1 fixed with the reviewer's tested diff: change errands (g2-math/money2) count UP from the price, smallest coin first (45, 50, 75, $1); the counter says "$1" when right; the tray says "Count up from 45¢ to $1."
++- SHOULD-1: the gold button says "Give change" on a change errand. SHOULD-2: the same change price never comes twice in a row (bank.js `lastPr`).
++- Not done yet: SHOULD-3 (a handful where two sets work), SHOULD-4 (count errands onto the counter).
++- `MK_RUNONLY=1 market.js`: FAILS 0, OKS 49. The patch also applies clean on `7fbe51251` (G-MARKET DEPTH line, session_01884AzB): docs/v2-all/handoffs/market-counter-fix/MARKET-COUNTER-FIX.patch on claude/v2-all.
+diff --git a/v2/app/games/market/bank.js b/v2/app/games/market/bank.js
+index 20ed3374d..8c519fff0 100644
+--- a/v2/app/games/market/bank.js
++++ b/v2/app/games/market/bank.js
+@@ -156,7 +156,8 @@
+     var yes = shuf(HEAVY.filter(function (x) { return x.h === h; }))[0], no = shuf(HEAVY.filter(function (x) { return x.h !== h; })).slice(0, 2), items = shuf([yes].concat(no));
+     return { kind: 'heavy', h: h, unit: unit, items: items, right: items.indexOf(yes), ask: 'Which one do we weigh in ' + unit + '?' }; }
+   /* change from a dollar (g2-math/money2): count up from the price to 100 */
+-  function change(by5) { var pr = by5 ? m5(3, 18) : rnd(21, 94); if (pr % 5 === 0 && !by5) pr++;
++  var lastPr = 0;   /* REV-G-MARKET-COUNTER SHOULD-2: never the same price twice in a row */
++  function change(by5) { var pr; do { pr = by5 ? m5(3, 18) : rnd(21, 94); if (pr % 5 === 0 && !by5) pr++; } while (pr === lastPr); lastPr = pr;
+     return { kind: 'pay', n: 100 - pr, price: pr, coinset: ['q', 'd', 'n', 'p'], purse: purse(100 - pr, true), change: true, what: 'his change', ask: 'Eli paid $1 for ' + pr + '¢. Give his change.' }; }
+   /* the ruler counter (g2-math/len1 inches, len2 centimeters): a ruler is a number line */
+   function rread(u, max, trap) { for (;;) { var n = rnd(2, max - 3), s0 = trap ? rnd(1, Math.min(4, max - n)) : 0, o = [n];
+diff --git a/v2/app/games/market/game.js b/v2/app/games/market/game.js
+index 376f5cf23..d070bc400 100644
+--- a/v2/app/games/market/game.js
++++ b/v2/app/games/market/game.js
+@@ -413,10 +413,10 @@
+     var tag = e.change ? '<span class="mk-ptag big">It costs ' + e.price + '¢</span><span class="mk-ptag big">Eli gave $1</span>' : '<span class="mk-ptag">' + e.n + '¢</span>',
+       goods = e.change ? '' : (PIC.fruit[e.what] || []).map(function (u) { return '<img class="mk-good" src="' + u + '" alt="' + esc(e.what) + '">'; }).join('');
+     return '<div class="mk-counter"><div class="mk-goods" id="goods">' + goods + tag + '</div>' +
+-      '<div class="mk-tray mk-ctop" id="tray" aria-label="The counter"><span class="mk-traynote">Tap Eli\'s coins to put them here.</span></div><div class="mk-sum" id="mksum" aria-live="polite"></div></div>' +
++      '<div class="mk-tray mk-ctop" id="tray" aria-label="The counter"><span class="mk-traynote">' + (e.change ? 'Count up from ' + e.price + '¢ to $1.' : 'Tap Eli\'s coins to put them here.') + '</span></div><div class="mk-sum" id="mksum" aria-live="polite"></div></div>' +
+       '<div class="mk-purse" id="purse" aria-label="Eli\'s coins">' + e.purse.map(function (c, i) {
+         return '<button class="mk-coin mk-pc c-' + c + '" data-c="' + c + '" data-i="' + i + '" aria-label="' + B.CN[c] + ', ' + B.CV[c] + ' cents"><img src="' + PIC.coin[c] + '" alt=""><span>' + B.CV[c] + '¢</span></button>'; }).join('') + '</div>' +
+-      '<button class="mk-gold" id="paybtn">Pay</button>';
++      '<button class="mk-gold" id="paybtn">' + (e.change ? 'Give change' : 'Pay') + '</button>';
+   }
+   function still() { return !!(K && K.still && K.still()); }
+   /* a coin slides from where it was to where it goes (no slide in Calm) */
+@@ -429,18 +429,19 @@
+     var e = cur.e, t = $('#tray'); if (!t) return;
+     [].forEach.call(document.querySelectorAll('.mk-pc'), function (b) { b.classList.toggle('gone', cur.tray.indexOf(+b.dataset.i) >= 0); b.disabled = cur.tray.indexOf(+b.dataset.i) >= 0; });
+     t.innerHTML = cur.tray.length ? cur.tray.map(function (i, k) { var c = e.purse[i]; return '<button class="mk-tc c-' + c + '" data-k="' + k + '" aria-label="Take back a ' + B.CN[c] + '"><img src="' + PIC.coin[c] + '" alt=""><em></em></button>'; }).join('')
+-      : '<span class="mk-traynote">Tap Eli\'s coins to put them here.</span>';
++      : '<span class="mk-traynote">' + (e.change ? 'Count up from ' + e.price + '¢ to $1.' : 'Tap Eli\'s coins to put them here.') + '</span>';
+     [].forEach.call(t.querySelectorAll('.mk-tc'), function (b) { b.onclick = function () { if (busy || cur.tallying) return; cur.tray.splice(+b.dataset.k, 1); trayDraw2(); }; });   /* catalog 084: a coin goes back with one tap */
+     var s = $('#mksum'); if (s) { s.textContent = ''; s.className = 'mk-sum'; }
+   }
+   /* Pay: the shopkeeper counts on, biggest coin first (the way the lesson teaches), one number over each coin; then the judge decides */
+   function tally(e, btn) {
+     cur.tallying = true; var t0 = Date.now();
+-    cur.tray.sort(function (a, b) { return B.CV[e.purse[b]] - B.CV[e.purse[a]]; }); trayDraw2();
+-    var coins = cur.tray.map(function (i) { return e.purse[i]; }), els = document.querySelectorAll('#tray .mk-tc'), run = 0, k = 0, gap = still() ? 0 : Math.round(330 / (window.GKIT_SPEED || 1));
++    /* REV-G-MARKET-COUNTER: change is counted UP from the price, smallest coin first (g2-math/money2): 45, 50, 75, 100 */
++    var up = !!e.change; cur.tray.sort(function (a, b) { return up ? B.CV[e.purse[a]] - B.CV[e.purse[b]] : B.CV[e.purse[b]] - B.CV[e.purse[a]]; }); trayDraw2();
++    var coins = cur.tray.map(function (i) { return e.purse[i]; }), els = document.querySelectorAll('#tray .mk-tc'), run = up ? e.price : 0, k = 0, gap = still() ? 0 : Math.round(330 / (window.GKIT_SPEED || 1));
+     var step = function () {
+       if (k < coins.length) { run += B.CV[coins[k]]; var x = els[k]; if (x) { x.querySelector('em').textContent = run; x.classList.add('on'); } if (K && gap) K.sound('sfx-coin-1', 0.35); k++; return gap ? setTimeout(step, gap) : step(); }
+-      var s = $('#mksum'), ok = run === e.n; if (s) { s.textContent = run + '¢' + (ok ? '' : run > e.n ? ': too much' : ': not enough'); s.className = 'mk-sum ' + (ok ? 'ok' : 'no'); }
++      var goal = up ? 100 : e.n, s = $('#mksum'), ok = run === goal; if (s) { s.textContent = (up && ok ? '$1' : run + '¢') + (ok ? '' : run > goal ? ': too much' : ': not enough'); s.className = 'mk-sum ' + (ok ? 'ok' : 'no'); }
+       cur.tallying = false; if (cur.t0) cur.t0 += Date.now() - t0;   /* the count is the shopkeeper's time, not his */
+       if (ok && !still()) { [].forEach.call(document.querySelectorAll('#goods .mk-good'), function (g) { g.classList.add('mk-bought'); }); if (K) K.sound('sfx-coin-stack-1', 0.5); }
+       answer(coins, btn);
+diff --git a/v2/tests/market.js b/v2/tests/market.js
+index 1358979e7..3308158f0 100644
+--- a/v2/tests/market.js
++++ b/v2/tests/market.js
+@@ -107,12 +107,12 @@ module.exports = async function (browser) {
+       for (const c of cs) await pg.click('.mk-pc:not(.gone)[data-c="' + c + '"]');
+       if (wrong) await pg.click('.mk-pc:not(.gone)');   /* one coin too many */
+       await pg.click('#paybtn');
+-      await pg.waitForFunction(() => /¢/.test((document.querySelector('#mksum') || {}).textContent || ''), null, { timeout: 8000 }).catch(() => {});
++      await pg.waitForFunction(() => /¢|\$1/.test((document.querySelector('#mksum') || {}).textContent || ''), null, { timeout: 8000 }).catch(() => {});
+       const t = await pg.evaluate(() => ({ lab: [...document.querySelectorAll('#tray .mk-tc em')].map(x => +x.textContent), cv: [...document.querySelectorAll('#tray .mk-tc')].map(x => x.className.match(/c-(\w)/)[1]), sum: (document.querySelector('#mksum') || {}).textContent || '' }));
+-      let run = 0; const want = t.cv.map(c => (run += B.CV[c]));
++      let run = e.change ? e.price : 0; const want = t.cv.map(c => (run += B.CV[c]));   /* change: counted up from the price */
+       if (t.lab.join() !== want.join()) f('the count-on numbers ' + t.lab.join(',') + ' are not the running total ' + want.join(','));
+-      if (t.cv.some((c, i) => i && B.CV[c] > B.CV[t.cv[i - 1]])) f('the shopkeeper did not count biggest coin first: ' + t.cv.join(''));
+-      if (wrong ? !/too much/.test(t.sum) : t.sum !== e.n + '¢') f('the counter total says "' + t.sum + '"');
++      if (t.cv.some((c, i) => i && (e.change ? B.CV[c] < B.CV[t.cv[i - 1]] : B.CV[c] > B.CV[t.cv[i - 1]]))) f('the shopkeeper did not count in the taught order (' + (e.change ? 'smallest first, up from the price' : 'biggest first') + '): ' + t.cv.join(''));
++      if (wrong ? !/too much/.test(t.sum) : t.sum !== (e.change ? '$1' : e.n + '¢')) f('the counter total says "' + t.sum + '"');
+       counterOk.push(e.n + '¢ ' + (wrong ? 'one too many: "' + t.sum + '"' : t.cv.join('') + ' counted ' + t.lab.join(',')));
+       return; }
+     else if (e.kind === 'pay') { const cs = B.fewest(e.n, (e.coinset || []).indexOf('q') >= 0); if (wrong) cs.push('p'); for (const c of cs) await pg.click('.mk-coin[data-c="' + c + '"]'); await pg.click('#paybtn'); }
