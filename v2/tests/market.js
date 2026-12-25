@@ -343,6 +343,7 @@ module.exports = async function (browser) {
       }
       const z = await D();
       /* ADOPTED 19:43: three missions; the end card gives a mission star each (all right here, so 3 of 3) */
+      const rc = await pg.evaluate(() => Object.assign({}, window.__market.state().race));
       if (forceWin) await pg.evaluate(() => { window.__market.state().race.rival = 0; });
       const pay = await pg.$('.gk-pay button, .gk-payoff button'); if (pay) { await pay.click().catch(() => {}); await pg.waitForSelector('.mk-end', { timeout: 10000 }).catch(() => {}); }
       const ms = await pg.evaluate(() => (document.querySelector('.mk-mstars') || {}).textContent || '');
@@ -355,7 +356,7 @@ module.exports = async function (browser) {
       else if (z.s.cornerWaits) bad('the wagon waited at a corner ' + z.s.cornerWaits + ' times though he picked as soon as the signs showed');
       else if (sure !== 3) bad('the corner mission (right way before the wagon stops) was done on ' + sure + ' of 3 corner stretches');
       else if (ms.trim() !== (missFirst ? '☆' : '⭐') + ' The Shop Run · ⭐ The Clock-Tower Lanes · ' + rs + ' The Race Home') bad('(race ' + (won ? 'won' : 'lost') + ') '+'the end card mission stars are wrong for ' + (missFirst ? missFirst + ' misses in mission 1' : 'a run with no misses') + ' ("' + ms + '")');
-      else out.oks.push('Market Street ' + tag + ': a whole run of 3 missions' + (missFirst ? ' with ' + missFirst + ' misses in mission 1' : '') + ' (stretches ' + bgs.join(',') + '), a corner on each stretch of mission 2, all the right way with no wait, each corner mission done, race ' + (won ? 'won' : 'lost') + ', end card "' + ms + '"');
+      else out.oks.push('Market Street ' + tag + ': a whole run of 3 missions' + (missFirst ? ' with ' + missFirst + ' misses in mission 1' : '') + ' (stretches ' + bgs.join(',') + '), a corner on each stretch of mission 2, all the right way with no wait, each corner mission done, race ' + (won ? 'won' : 'lost') + ' (Dovi at ' + (+rc.rival).toFixed(2) + ' of 8, ' + rc.bumps + ' bumps, ' + Math.round(rc.secs) + ' s on the road), end card "' + ms + '"');
     } catch (e) { bad('after ' + corners + ' corners: ' + String(e).split('\n')[0].slice(0, 220)); if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, 'g2run-' + lvId + '-' + w + '-stop.png') }).catch(() => {}); }
     if (errs.length) bad('page errors: ' + errs.slice(0, 3).join(' | '));
     await ctx.close();
