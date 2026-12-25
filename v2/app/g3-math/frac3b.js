@@ -38,17 +38,18 @@
   var ckKey = function (k, p) { return k + ' ' + p.join('/'); };
   var ckTag = function (x, r) { x.ckRound = r; if (x.then) x.then.ckRound = r; return x; };
   var ckMake = function (r) {
-    if (!r) return [I.cover([1, 4, 8]), I.name([1, 3, 6]), I.same([2, 4, 8]), I.cover([3, 4, 8]), I.name([2, 3, 6]), I.cover([1, 2, 6])];   /* FRESH CHECK 2026-12-23: the first was we1 itself (1/2 in 4); 1/4 in 8 is new to him */
+    if (!r) return [I.cover([1, 4, 8]), I.name([1, 3, 6]), I.same([2, 4, 8]), I.cover([3, 4, 8]), I.name([3, 5, 10]), I.cover([1, 2, 6])];   /* REV-FIX-FRAC3B-SETB-3 SHOULD: not 2/3 = ?/6, which we4 just walked him through (4/6) */   /* FRESH CHECK 2026-12-23: the first was we1 itself (1/2 in 4); 1/4 in 8 is new to him */
     var kinds = ['cover', 'name', 'same', 'cover', 'name', 'cover'], used = [], out = [], halves = 0, tail = ckPrev.slice(-2).map(String);
     try { var ai = window.__ai && /(\d+\/\d+\/\d+)/.exec(window.__ai.short || ''); if (ai) tail.push(ai[1].split('/').map(Number).join()); } catch (e) {}
+    var seen = {}; try { Object.keys(PV._shown || {}).forEach(function (q) { var m = /"short":"(cover|name) (\d+\/\d+\/\d+)"/.exec(q); if (m) ['cover', 'name', 'same'].forEach(function (k) { seen[k + ' ' + m[2]] = 1; }); }); } catch (e) {}   /* REV-FIX-FRAC3B-SETB-3: a pair he was walked through (warm-up, I do, we do, and the reteach just before set C) is not asked again in any form (same answer) while a fresh one is left */
     kinds.forEach(function (k, i) {
-      var best = null, bs = Infinity;
-      CK_PAIRS.forEach(function (p) {
+      var best = null, bs = Infinity, bk = k;
+      (k === 'cover' ? ['cover', 'name'] : [k]).forEach(function (kk) { CK_PAIRS.forEach(function (p) {   /* a shade question with no fresh pair left asks a fresh pair by name instead */
         if (used.indexOf(String(p)) >= 0) return;
-        var sc = (ckAsked[ckKey(k, p)] ? 100 : 0) + (ckPrev.map(String).indexOf(String(p)) >= 0 ? 10 : 0) + (i === 0 && tail.indexOf(String(p)) >= 0 ? 1000 : 0) + (p[1] === 2 && halves >= 2 ? 20 : 0) + Math.random();
-        if (sc < bs) { bs = sc; best = p; } });
-      used.push(String(best)); if (best[1] === 2) halves++;
-      out.push(k === 'same' ? I.same(best) : I[k](best)); });
+        var sc = (kk !== k ? 5 : 0) + (ckAsked[ckKey(kk, p)] ? 100 : 0) + (ckPrev.map(String).indexOf(String(p)) >= 0 ? 10 : 0) + (i === 0 && tail.indexOf(String(p)) >= 0 ? 1000 : 0) + (seen[ckKey(kk, p)] ? 50 : 0) + (p[0] * 2 === p[1] && halves >= 2 ? 20 : 0) + Math.random();
+        if (sc < bs) { bs = sc; best = p; bk = kk; } }); });
+      used.push(String(best)); if (best[0] * 2 === best[1]) halves++;   /* 2/4 is a half too */
+      out.push(bk === 'same' ? I.same(best) : I[bk](best)); });
     return out; };
   var checkSet = function () {
     /* r3 (REV-FIX-FRAC3B-SETB-2 MUST): a new round starts on the first call after PV.check's draw loop (it calls up to 12 times in one go);
@@ -101,7 +102,7 @@
       opts: [{ name: 'Avi', say: '4/5: add 3 to each', pic: PIC.avi }, { name: 'Shmuli', say: '3/6: times 3', pic: PIC.shmuli }, { name: 'Eli', say: '1/6: one piece of 6', pic: PIC.eli }], right: 1,
       why: 'Each half becomes 3 pieces: <b>3/6</b>. 3 times as many pieces. Avi added 3. Eli counted only one piece.', pay: 'Shmuli multiplied!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Shade the same share. Count the small pieces.', true]; PV.ask(sc, I.same(), 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Shade the same share. Count the small pieces.', true]; PV.ask(sc, I.same(PV.pick([[1, 2, 8], [1, 2, 10], [2, 5, 10]])), 'learn', PV.go); } });   /* REV-FIX-FRAC3B-SETB-3 SHOULD: never a share set A asks (it is fixed) */
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Each third is 2 pieces.', true]; PV.ask(sc, I.cover([2, 3, 6]), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   var stars = 1;
