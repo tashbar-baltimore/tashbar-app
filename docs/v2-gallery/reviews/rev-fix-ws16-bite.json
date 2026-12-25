@@ -1,0 +1,14 @@
+{
+  "seat": "REV-FIX-WS16-BITE",
+  "reviewer": "session_01T4M7XogVSThs6dthWizYv6",
+  "builder": "session_01F5TiTzfjSzVZdqsPzEGgCU",
+  "commit": "6c9904e62 (FIX-WS16-BITE.patch gives the same ws16.js on candidate fb7df0609)",
+  "date": "2026-12-25T10:04:00Z",
+  "verdict": "PASSED (0 MUST, 0 SHOULD)",
+  "checks": [
+    "tests/lib/v2check.js on fb7df0609 + patch: 0 fails. Without the patch: 1 fail, 'v2/app/g2-words/ws16.js has the word \"bite\"' (the run 8 kit failure).",
+    "No other 'bite'/'bites' left in v2/app .js/.html.",
+    "Robot g2-math-pv G2ONLY=g2-words/ws16: Done at 1366 (3 stars) and 390 with misses (2 stars), 2 ok, 0 fails."
+  ],
+  "words": "'A ___ is a bug that flies.' and the clue 'a bug that flies' are true and plain, and only gnat fits among the unit's words (comb crumb scene scent gnat sign knife know wrist writing, cube music): no other bug or flier. No new word; 'flies' was already there. Only 2 lines changed."
+}

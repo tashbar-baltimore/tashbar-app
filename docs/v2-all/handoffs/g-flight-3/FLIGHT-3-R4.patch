@@ -1,0 +1,120 @@
+diff --git a/v2/app/games/flight/flight.css b/v2/app/games/flight/flight.css
+index da6b0ed08..4f3b07a29 100644
+--- a/v2/app/games/flight/flight.css
++++ b/v2/app/games/flight/flight.css
+@@ -89,7 +89,7 @@ body.st,body{background:#cfe2ea;overflow:hidden;height:100vh;margin:0;font-famil
+ .fl-time{font-size:20px;margin:4px 0;color:#1d4a63}.fl-time b{color:#b26a00}
+ 
+ /* PAUSE (as in Sky Bridges) */
+-.fl-pz{position:fixed;left:10px;top:66px;z-index:30;font:800 17px Andika,system-ui,sans-serif;color:#fff;background:rgba(10,30,50,.72);border:2px solid rgba(255,255,255,.85);border-radius:14px;padding:6px 12px;min-height:44px;cursor:pointer}
++.fl-pz{position:fixed;left:10px;top:66px;z-index:30;font:800 17px Andika,system-ui,sans-serif;color:#fff;background:rgba(10,30,50,.72);border:2px solid rgba(255,255,255,.85);border-radius:14px;padding:6px 12px;min-height:44px;min-width:44px;cursor:pointer}   /* a 44 px tap target at least, like the button kit's round buttons (docs/BUTTON-SYSTEM.md) */
+ .fl-pz:focus-visible,.fl-pause button:focus-visible{outline:4px solid #4ab3ff;outline-offset:3px}
+ .fl-pause{position:fixed;inset:0;z-index:2147483200;background:rgba(5,15,30,.94);display:grid;place-items:center}
+ .fl-pause>div{background:#fffdf6;color:#1c2a3a;border-radius:20px;padding:22px 30px;text-align:center;max-width:min(460px,90vw)}
+diff --git a/v2/app/games/flight/game.js b/v2/app/games/flight/game.js
+index b83068a6c..eb6393bc6 100644
+--- a/v2/app/games/flight/game.js
++++ b/v2/app/games/flight/game.js
+@@ -387,7 +387,9 @@ function answered(ok) {
+     R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 6, it: B.item(it.lv, j), more: true });
+   }
+   const run = R, on = () => { if (R === run) setTimeout(() => { if (R === run) next(); }, 700); };
+-  K.miss({ line: it.v.why, go: R.sendBack ? 'Show me how' : 'Fly on', onGo: R.sendBack ? () => howTo(it, on) : on, howTo: R.sendBack ? null : (h) => { h.close(true); howTo(it, on); } });
++  const mine = DROPK[it.kind] && /^\d+,\d+$/.test(it.key || '') ? 'You dropped it at (' + it.key.replace(',', ', ') + '). ' : '';   /* he sees where his drop went (SHOULD, REV-G-FLIGHT-3-R3) */
++  if (mine) W.missMark(it.key.split(',').map(Number));
++  K.miss({ line: mine + it.v.why, go: R.sendBack ? 'Show me how' : 'Fly on', onGo: R.sendBack ? () => howTo(it, on) : on, howTo: R.sendBack ? null : (h) => { h.close(true); howTo(it, on); } });
+   save(); tag();
+ }
+ /* between turns, now and then (never while he thinks, off in Calm): one gust of wind a run */
+diff --git a/v2/app/games/flight/world.js b/v2/app/games/flight/world.js
+index 9834d3ffc..4e5eb9b38 100644
+--- a/v2/app/games/flight/world.js
++++ b/v2/app/games/flight/world.js
+@@ -416,7 +416,12 @@ export async function createWorld(canvas) {
+   function pickAt(x, y) {
+     for (const g of G) { const s = screenOf(g.g.position.clone()), e = screenOf(g.g.position.clone().add(new THREE.Vector3(3.6, 0, 0))), r = Math.max(36, Math.abs(e.x - s.x) * 1.15), b = screenOf(g.g.position.clone().add(new THREE.Vector3(0, 5.1, 0)));
+       if (Math.hypot(x - s.x, y - s.y) < r ) return { type: 'gate', i: g.key }; }
+-    toNdc(x, y); const hit = new THREE.Vector3(); if (!ray.ray.intersectPlane(floorPlane, hit)) return null;
++    toNdc(x, y);
++    /* MUST-F4: a house on a flood turn is drawn standing up, its red roof 1 to 1.5 rows above its crossing on the screen: a tap on the drawn
++       house (roof, walls or the boy on it) is that house's crossing, tested before the ground under the finger */
++    const RV = R4.filter(g => g.parent && g.visible);
++    if (RV.length) { const rh = ray.intersectObjects(RV, true)[0]; let o = rh && rh.object; while (o && !(o.userData && o.userData.p && o.userData.boy)) o = o.parent; if (o) return { type: 'cross', x: o.userData.p[0], y: o.userData.p[1], roof: 1 }; }
++    const hit = new THREE.Vector3(); if (!ray.ray.intersectPlane(floorPlane, hit)) return null;
+     for (const f of F) if (inPoly(hit.x, hit.z, f.xy)) return { type: 'field', i: f.key };
+     const gxv = hit.x / U + 5, gyv = -hit.z / U + 5, cx = Math.round(gxv), cy = Math.round(gyv);
+     if (cx < 0 || cx > N || cy < 0 || cy > N) return null;
+@@ -455,6 +460,10 @@ export async function createWorld(canvas) {
+       live.push({ obj: g, tick(dt, t) { if (!g.parent) return false; if (armR && !g.userData.saved) armR.rotation.z = -2.4 + Math.sin(t * 7 + i) * 0.5; } });
+       return g; }); }
+   let R4 = [];
++  /* where his drop went on a miss: an orange ring on that crossing, until the next turn (SHOULD, REV-G-FLIGHT-3-R3) */
++  function missMark(p) { const m = new THREE.Mesh(new THREE.RingGeometry(1.1, 1.6, 32), new THREE.MeshBasicMaterial({ color: 0xff7a1a, transparent: true, opacity: 0.95, depthTest: false }));
++    m.rotation.x = -Math.PI / 2; m.position.set(gx(p[0]), 0.25, gz(p[1])); m.renderOrder = 21; m.userData.miss = p.slice(); turn.add(m);
++    live.push({ obj: m, tick(dt, t) { if (!m.parent) return false; const k = 1 + Math.sin(t * 6) * 0.12; m.scale.set(k, k, k); } }); return m; }
+   /* the boat comes in to the raft; the boy on that roof climbs down into it; it sails off to the barn */
+   function rescue(p) { const X = gx(p[0]), Z = gz(p[1]), roof = R4.find(g => g.userData.p[0] === p[0] && g.userData.p[1] === p[1]);
+     const boat = copy('boat-3', 4.4); boat.position.set(X + 18, 0.1, Z + 6); turn.add(boat);
+@@ -553,6 +562,8 @@ export async function createWorld(canvas) {
+       return new Promise(res => { flock.res = res; }); },
+     birds: sendBirds, climb, flying: () => !!flight || !!flock, flockLive: () => !!flock,
+     boardsAt: () => BOARDS.map((B, i) => ({ i, label: B.s.userData.label, up: B.s.center.x === 1 && B.s.center.y === 0.5, across: B.s.center.x === 0.5 && B.s.center.y === 1 && !B.drop, top: B.s.material.depthTest === false && B.s.material.fog === false, at: screenOf(B.s.getWorldPosition(new THREE.Vector3())), px: Math.abs(screenOf(B.s.getWorldPosition(new THREE.Vector3())).y - screenOf(B.s.getWorldPosition(new THREE.Vector3()).addScaledVector(new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion), B.s.scale.y)).y), ground: screenOf(posts.localToWorld(B.p.clone())) })),   /* REV-G-FLIGHT-3: tests check each board against its line */
++    missMark, missMarks: () => turn.children.filter(o => o.userData && o.userData.miss).map(o => o.userData.miss),
++    roofScreen: () => R4.filter(g => g.parent && g.visible).map(g => { g.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(g.children[0]), top = screenOf(new THREE.Vector3((b.min.x + b.max.x) / 2, b.max.y - (b.max.y - b.min.y) * 0.18, (b.min.z + b.max.z) / 2)); return { p: g.userData.p.slice(), roof: top, ground: screenOf(new THREE.Vector3(g.position.x, 0, g.position.z)) }; }),
+     pickAt, planeScreen, screenAtPoint(p) { return screenOf(new THREE.Vector3(gx(p[0]), 0, gz(p[1]))); },
+     screenOfGate(i) { const g = G[i]; return g ? screenOf(g.g.position.clone()) : null; }, screenOfField(i) { const f = F[i]; return f ? screenOf(new THREE.Vector3(f.cx, 1, f.cz)) : null; }
+   };
+diff --git a/v2/tests/flight.js b/v2/tests/flight.js
+index 0d7a2044c..79f6c105e 100644
+--- a/v2/tests/flight.js
++++ b/v2/tests/flight.js
+@@ -266,7 +266,7 @@ module.exports = async function (browser) {
+        passes (the drop is judged at the tapped roof, right or wrong). Pause: P / the Pause button stops the world, taps and keys do nothing,
+        the time away is not flight time. Phone: up numbers at least 15 px (when the rows leave room). */
+     for (const [w, h, touch] of [[1366, 768, false], [390, 844, true]]) {
+-      const { ctx, pg, errs } = await page(w, h, 'games/flight/index.html?lv=G1', touch); const f = []; let upPx = '';
++      const { ctx, pg, errs } = await page(w, h, 'games/flight/index.html?lv=G1', touch); const f = []; let upPx = '', pzBox = '', roofLift = [];
+       try {
+       await armed(pg); await pg.evaluate(() => { window.__flight.state().P.floodSeen = 1; window.__flight.start('R1'); });
+       const armedR1 = () => pg.waitForFunction(() => { const s = window.__flight.state(); return s.armed && s.cur && s.cur.lv === 'R1' && s.cur.ok == null && !document.querySelector('.gk-miss'); }, null, { timeout: 40000 });
+@@ -275,7 +275,12 @@ module.exports = async function (browser) {
+       const tapAt = async (x, y) => { if (touch) await pg.touchscreen.tap(x, y); else await pg.mouse.click(x, y); };
+       for (const right of [false, true]) {
+         await armedR1();
+-        const t = await pg.evaluate((right) => { const F = window.__flight, a = right ? window.__right() : window.__wrong(); window.__JL = []; const p = F.W.screenAtPoint(a.w.at); return { key: a.key, x: p.x, y: p.y }; }, right);
++        /* MUST-F4 (REV-G-FLIGHT-3-R3): he taps the drawn red roof of the house, not the ground crossing under it */
++        const t = await pg.evaluate((right) => { const F = window.__flight, r = window.__right(), rs = F.W.roofScreen(), o = right ? rs.find(q => q.p.join(',') === r.key) : rs.find(q => q.p.join(',') !== r.key);
++          window.__JL = []; return o ? { key: o.p.join(','), x: o.roof.x, y: o.roof.y, lift: o.ground.y - o.roof.y } : null; }, right);
++        if (!t) { f.push('no drawn house for the ' + (right ? 'right' : 'wrong') + ' roof'); continue; }
++        if (!(t.lift > 12)) f.push('the roof is drawn only ' + Math.round(t.lift) + ' px above its crossing: this check would not test the roof');
++        roofLift.push(Math.round(t.lift));
+         await tapAt(t.x, t.y);
+         let shown = 0, pressed = 0;
+         for (let k = 0; k < 40; k++) {
+@@ -287,10 +292,16 @@ module.exports = async function (browser) {
+         if (got !== t.key) f.push((right ? 'right' : 'wrong') + ' roof tapped at ' + t.key + ' but the drop was judged at ' + got + ' (' + pressed + ' Drop/Space presses on the way)');
+         if (shown) f.push('Drop showed ' + shown + ' times while flying to the tapped roof');
+         if (!pressed) f.push('the plane reached the ' + (right ? 'right' : 'wrong') + ' roof before Drop could be pressed (no check made)');
+-        if (!right) { await pg.waitForSelector('.gk-miss', { timeout: 20000 }); for (let k = 0; k < 6 && await pg.$('.gk-miss'); k++) { await pg.evaluate(() => { const b = [...document.querySelectorAll('.gk-miss .gk-gotit, #gotit')].find(x => x.offsetParent); if (b) b.click(); }); await pg.waitForTimeout(500); } }
++        if (!right) { await pg.waitForSelector('.gk-miss', { timeout: 20000 });
++          const mk = await pg.evaluate(() => ({ txt: document.querySelector('.gk-miss').innerText, marks: window.__flight.W.missMarks().map(p => p.join(',')) }));
++          const named = '(' + t.key.replace(',', ', ') + ')';
++          if (!mk.txt.includes('You dropped it at ' + named)) f.push('the miss card does not say where his drop went (' + named + '): ' + JSON.stringify(mk.txt.slice(0, 120)));
++          if (!mk.marks.includes(t.key)) f.push('no mark on the crossing where his drop went (' + t.key + '; marks ' + JSON.stringify(mk.marks) + ')'); for (let k = 0; k < 6 && await pg.$('.gk-miss'); k++) { await pg.evaluate(() => { const b = [...document.querySelectorAll('.gk-miss .gk-gotit, #gotit')].find(x => x.offsetParent); if (b) b.click(); }); await pg.waitForTimeout(500); } }
+       }
+       /* Pause */
+       await armedR1();
++      { const q = await pg.$eval('#pz', b => { const r = b.getBoundingClientRect(); return { w: r.width, h: r.height }; }).catch(() => null);
++        if (!q || q.w < 44 || q.h < 44) f.push('the Pause button is smaller than 44 x 44 px (' + JSON.stringify(q) + ')'); else pzBox = Math.round(q.w) + 'x' + Math.round(q.h); }
+       const t0 = await pg.evaluate(() => window.__flight.state().R.t0);
+       if (touch) { const b = await pg.$('#pz'); if (!b) f.push('no Pause button'); else { const q = await b.boundingBox(); await tapAt(q.x + q.width / 2, q.y + q.height / 2); } } else await pg.keyboard.press('p');
+       const p1 = await pg.evaluate(() => ({ dlg: !!document.querySelector('.fl-pause'), world: window.__flight.W.isPaused() }));
+@@ -306,7 +317,7 @@ module.exports = async function (browser) {
+       if (touch) { const u = await pg.evaluate(() => window.__flight.W.boardsAt().filter(B => B.up).map(B => +B.px.toFixed(1))); upPx = Math.min(...u) + '-' + Math.max(...u) + ' px'; if (Math.min(...u) < 12) f.push('up numbers under 12 px: ' + u.join(', ')); }   /* the rows at the far end are about 14-16 px apart on a phone: a board may not grow past them */
+       } catch (e) { f.push(String(e.message || e).split('\n')[0].slice(0, 160)); }
+       if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
+-      f.length ? out.fails.push('Valley Flight ' + w + ' tap-then-Drop and Pause: ' + f.join('; ')) : out.oks.push('Valley Flight ' + w + ': a tapped roof, wrong then right, is judged where he tapped even with Drop and Space pressed on the way; Pause stops the world, taps and keys, and the time away is not flight time' + (touch ? '; up numbers ' + upPx : ''));
++      f.length ? out.fails.push('Valley Flight ' + w + ' tap-then-Drop and Pause: ' + f.join('; ')) : out.oks.push('Valley Flight ' + w + ': a tap on the drawn red roof (' + roofLift.join(', ') + ' px above its crossing), wrong then right, is judged at that house even with Drop and Space pressed on the way; Pause stops the world, taps and keys, and the time away is not flight time; the miss card names his drop and a ring marks it; Pause button ' + pzBox + ' px' + (touch ? '; up numbers ' + upPx : ''));
+       await ctx.close(); }
+   } catch (e) { out.fails.push('Valley Flight page: ' + String(e.message || e).slice(0, 300)); }
+   fs.rmSync(dist, { recursive: true, force: true });

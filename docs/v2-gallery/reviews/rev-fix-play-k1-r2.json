@@ -1,0 +1,17 @@
+{
+  "seat": "REV-FIX-PLAY-K1-R2",
+  "reviewer": "session_01T4M7XogVSThs6dthWizYv6",
+  "builder": "session_0185JPkz9NQxTgRGsGV4c2vT",
+  "commit": "04e1946ec (v2/tests/play-k1.js; PLAY-K1-R2.patch gives the same file)",
+  "date": "2026-12-25T10:01:00Z",
+  "verdict": "PASSED (0 MUST, 1 SHOULD, 1 note for the Sky owner)",
+  "runs": [
+    "candidate fb7df0609 + patch (applies clean; file equals 04e1946ec): real Chromium, K and G1 at 1366 and 390 plus the 1.0 K castle: FAILS 0, 45 ok. Money off: no v2Money/v2Lesson*/v2Game* call, no jar, v2bFinished saved and still done after reload, round reported OPEN.",
+    "board v2-all + patch: FAILS 0, 41 ok. Money on: paid $4.50 (K) and $5.30 (G1) by the server, Sky Bridges sent v2GameSave, Peek gap noted."
+  ],
+  "read": "The contract comes from the built page (NO_MONEY = true), money on with no src/V2Money.js fails, each boy's calls are sliced to his own, and a boy who opens and closes at once is not moved on. Nothing is waived: the OPEN line names a missing capability, not a pass.",
+  "should": [
+    "The money-off contract switches on from the page alone. A build with NO_MONEY = true while src/V2Money.js is there (for example the switch carried onto the board by a merge) would pass with nothing paid. Fail NO_MONEY on + V2Money.js present, or accept money off only when docs/v2-candidate/CANDIDATE.md exists."
+  ],
+  "note_for_sky_owner": "Seen in the candidate run's picture v2-k1-g1-390-4-game.png: the label says 'ADD 8 AND 9' over the sum '8 + 7 = ?'. Plain words rule: the label must match the sum. Check whether the label is left over from the last question."
+}

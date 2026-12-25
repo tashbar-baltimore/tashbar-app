@@ -1,0 +1,55 @@
+== A. stale --out: a good run, then each kind of refusal with the same --out
+  pairs swapped: exit 2; REFUSED: SPLIT pairs differ from the frozen docs/kriah/royal/speech-kit/SPLIT.json | p.csv before True, after gone
+  held-out truth missing: exit 2; REFUSED: --phones: no truth file for speaker V2 | p.csv before True, after gone
+  phones file missing: exit 2; REFUSED: ENOENT: no such file or directory, open 'NOPE.jsonl' | p.csv before True, after gone
+  split file is not JSON: exit 2; REFUSED: --split is not readable JSON | p.csv before True, after gone
+  held-out speaker in --calibrate-from: exit 2; REFUSED: V2.jsonl: speaker V2 is not a calibration speaker in SPLIT (a held-out sp | p.csv before True, after gone
+== A2. --out naming an input another way (the input must survive)
+  same path: exit 2; REFUSED: --out is one of the input files | inputs unchanged: True
+  via ..: exit 2; REFUSED: --out is one of the input files | inputs unchanged: True
+  the split file: exit 2; REFUSED: --out is one of the input files | inputs unchanged: True
+  a calibration phones file: exit 2; REFUSED: --out is one of the input files | inputs unchanged: True
+  symlink to T2.csv: exit 0; tau 0.3 from calibration speakers V1 V3 on calibration pairs only | T2.csv intact
+== B. real format must use the frozen speaker split
+  --tau 0.4, no split: exit 2; REFUSED: a real run is scored only on the frozen speaker split: --split SPLIT.json --calibrate-from <calibration speakers>; never  | q.csv written: False
+  --calibrate on itself, no split: exit 2; REFUSED: a real run is scored only on the frozen speaker split: --split SPLIT.json --calibrate-from <calibration speakers>; never  | q.csv written: False
+  --planned-labels, no split, --tau 0.4: exit 0; scored against PLANNED LABELS (a dry run of the pipe, NOT adjudicated truth: never a result); tau 0.4 | q.csv written: True
+  no truth, no split, no tau: exit 2; REFUSED: --truth actual-truth.csv[,...] is needed (what each speaker really said, from kit.js resolve); --planned-labels only for  | q.csv written: False
+  frozen split run: exit 0; tau 0.3; HEADLINE held-out speaker V2 x held-out pairs: right 24/25 (false red 1), misses caught 20/21 (false green 0), no-evidence to grow
+  frozen split + --tau 0.9: exit 0; tau 0.3; tau 0.3 from calibration speakers V1 V3 on calibration pairs only
+  frozen split + --calibrate: exit 0; tau 0.3; tau 0.3 from calibration speakers V1 V3 on calibration pairs only
+  frozen split + --planned-labels: exit 2; tau None; REFUSED: --planned-labels and --truth together: pick one
+== C. scored against actual truth (flip held-out speaker V2 truth on held-out pairs only)
+  5 held-out RIGHT clips of V2 become NOT_YET (he misread them): tau 0.3 (was 0.3); HEADLINE held-out speaker V2 x held-out pairs: right 20/20 (false red 0), misses caught 21/26 (false green 4), no-ev
+== D. held-out data cannot move tau
+  held-out speaker V2 truth changed on calibration pairs (5 clips): tau 0.3 (was 0.3)
+  calibration speakers V1 V3 truth changed on held-out pairs (5+5 clips): tau 0.3 (was 0.3); headline same
+  control: calibration speaker V1 truth changed on calibration pairs (5 clips): tau 0.3 (was 0.3) (may move: that is where tau comes from)
+== E. bad split shapes and codes (each must be refused, never a crash, never a headline)
+  ok   pairs a string: exit 2; REFUSED: SPLIT pairs and speakers must be lists of codes
+  ok   null: exit 2; REFUSED: SPLIT must be an object with only pairs and speakers
+  ok   a list: exit 2; REFUSED: SPLIT must be an object with only pairs and speakers
+  ok   extra top key: exit 2; REFUSED: SPLIT must be an object with only pairs and speakers
+  ok   extra pairs key: exit 2; REFUSED: SPLIT pairs may hold only calibration and heldout
+  ok   V03: exit 2; REFUSED: SPLIT speakers must be codes like V1 (no spaces, no leading 0, no names)
+  ok   lower v1: exit 2; REFUSED: SPLIT speakers must be codes like V1 (no spaces, no leading 0, no names)
+  ok   " V1": exit 2; REFUSED: SPLIT speakers must be codes like V1 (no spaces, no leading 0, no names)
+  ok   number 1: exit 2; REFUSED: SPLIT pairs and speakers must be lists of codes
+  ok   V1 twice: exit 2; REFUSED: SPLIT lists a code twice
+  ok   MOCK-V1 in a real run: exit 2; REFUSED: SPLIT speakers must be codes like V1 (no spaces, no leading 0, no names)
+  ok   pair P1 (no 0): exit 2; REFUSED: SPLIT pairs must be codes like P01
+  ok   pair twice: exit 2; REFUSED: SPLIT lists a code twice
+  ok   nested list: exit 2; REFUSED: SPLIT pairs and speakers must be lists of codes
+  ok   speakers missing: exit 2; REFUSED: --phones speaker V2 is not a held-out speaker in SPLIT (none listed)
+  ok   empty heldout speakers: exit 2; REFUSED: --phones speaker V2 is not a held-out speaker in SPLIT (none listed)
+== F. truth / sheet extra columns
+  truth with a notes column: exit 2; REFUSED: T2x.csv: truth must have exactly the columns speaker,id,havara,actual_lab
+  control session: (0, 'truth: 100 trials {"RIGHT":49,"NOT_YET":45,"UNCERTAIN":6}; ambiguous P40-B; unresolved 0; actual-truth {"RIGHT', True)
+  AGREED.csv extra header column: (2, 'REFUSED: AGREED must have exactly the columns id,heard (it has id,heard,notes)', False)
+  AGREED.csv extra cell on the first row: (2, 'REFUSED: AGREED row 2 has 3 cells, not 2', False)
+  KEY-ADJ.csv extra header column: (2, 'REFUSED: KEY-ADJ must have exactly the columns code,id (it has code,id,notes)', False)
+  KEY-ADJ.csv extra cell on the first row: (no rows in this made-up session)
+  ADJUDICATE.csv extra header column: (2, 'REFUSED: ADJUDICATE must keep exactly code,heard_a,heard_b,decision: must have exactly the columns code,heard_', False)
+  ADJUDICATE.csv extra cell on the first row: (no rows in this made-up session)
+== G. output files and claims
+  files written by these runs: ['.bak', '.csv', '.json', '.jsonl', '.txt']

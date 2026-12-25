@@ -68,3 +68,13 @@ The review target `8d95bebbf` is untouched. `FLIGHT-3-R2.patch` holds both later
 - **Real touch taps at 390** (R1, R3, every 3rd step wrong): all 40 judged at the crossing tapped. 30 s idle shows the reminder; no false star.
 - **Screens looked at:** the Pause button at both sizes is clear of the card, the numbers and Drop; the pause screen is shown at 390.
 - **Still SHOULD:** one count on the end card; name the swap on the miss card; a bigger phone grid; the flood level gold when new; Enter on the title.
+
+## Round 4 (MUST-F4 from REV-G-FLIGHT-3-R3, 08:40 UTC), exact e841ca8fd on claude/gifted-franklin-3i71t7 (on top of 094d2efcb, which stays the reviewed R3)
+- world.js pickAt: on a flood turn the drawn houses (roof, walls, the boy on it) are hit-tested first, and a hit returns that house's crossing. Otherwise the ground under the finger is used, as before. roofScreen() and missMarks() are exposed for tests.
+- game.js: on a drop miss, the card starts "You dropped it at (x, y)." and an orange ring (W.missMark) marks that crossing until the next turn.
+- flight.css: .fl-pz now has min-width 44px as well as min-height 44px. It is a game HUD button like Sky Bridges' Break; the button kit (docs/BUTTON-SYSTEM.md) has no in-game pause button.
+- v2/tests/flight.js block 2d: he taps the DRAWN RED ROOF of a wrong house, then the right house, at 1366 (mouse) and 390 (touch). Each tap must be judged at that house. The roof must sit more than 12 px above its crossing, so the check really tests the roof. The miss card must name the drop and the ring must be on it, and the Pause box must be at least 44x44.
+- Proof: flight.js FAILS 0 / 11 ok. Roof lift 41/33 px at 1366, 15/15 px at 390.
+- Mutation: with the house hit-test taken out, the test fails by name at both sizes with the reviewer's own misses (390: right roof 6,9 judged 6,10; wrong 4,8 judged 4,9. 1366: 8,7 judged 8,9; 4,5 judged 4,7).
+- Looked at as a boy: the miss card at 1366 and 390 shows "You dropped it at (3, 4)..." / "(5, 7)..." and the orange ring on that crossing (pictures not stored).
+- Patch: FLIGHT-3-R4.patch (diff 094d2efcb..e841ca8fd, 4 files). Seat REV-G-FLIGHT-3-R4 is free; I do not self-clear.
