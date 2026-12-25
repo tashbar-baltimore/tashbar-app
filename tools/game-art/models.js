@@ -266,7 +266,27 @@ const MODELS = {
     return { parts: [P('fern', tex(merge(move(scale(ico(0.5, 0, C.pineLight, 0.2), 1, 0.7, 1), 0, 0.3, 0), ...g), 'game-tex-meadow', 0.8, '#a6d283'))] }; },
   'game-boy': () => person({ h: 1.0, shirt: C.shirt, pants: C.pants, kippah: true }),
   /* the guide (a rebbe): 1.8 m, a black hat, a beard, a dark suit, white shirt */
-  'game-guide': () => person({ h: 1.28, shirt: C.suit, pants: C.suit, hat: true, beard: true, collar: true })
+  'game-guide': () => person({ h: 1.28, shirt: C.suit, pants: C.suit, hat: true, beard: true, collar: true }),
+  /* ADV-KINGDOM (Kingdom Defense, 2026-12-25): the village's storm repairs. One unit = one foot of the game's grid.
+     sandbag: a plump burlap bag 1 long (laid end to end round a garden: one bag per foot of the edge).
+     board: one square roof board, 1 by 1 (one board = one square foot: the area the boy loads and lays).
+     cart: the repair cart he drives (bed, two wheels that turn: parts wheelL / wheelR, a handle).
+     shed: a small shed with walls and roof beams but no roof (the boards go on top); 1 by 1 inside per board, made at 1 x 1 and scaled by the game.
+     floodgate: two stone posts with grooves on a low wall; the plank slides down between them. */
+  'game-sandbag-2': () => { rs = 97; const bag = xf(ico(0.5, 1, '#c8a86b', 0.05, 0.55, true), v => [v[0] * 1.02, v[1] + 0.26, v[2] * 0.62]);
+    const tie = merge(move(cyl(0.07, 0.05, 0.12, 6, '#7a5a34'), 0.5, 0.2, 0), move(cyl(0.07, 0.05, 0.12, 6, '#7a5a34'), -0.5, 0.2, 0));
+    return { parts: [P('sandbag', merge(tex(bag, 'game-tex-cloth-white', 0.8, '#c9a874'), tie))] }; },
+  'game-board-2': () => ({ parts: [P('board', tex(merge(slab(0.98, 0.08, 0.98, 0.02, C.wood), box(-0.49, 0.08, -0.03, 0.49, 0.1, 0.03, C.woodDark)), 'game-tex-planks', 1.0))] }),
+  'game-cart-2': () => { const bed = tex(merge(box(-0.8, 0.55, -1.1, 0.8, 0.65, 1.1, C.wood), box(-0.8, 0.65, -1.1, -0.72, 1.05, 1.1, C.woodDark), box(0.72, 0.65, -1.1, 0.8, 1.05, 1.1, C.woodDark),
+      box(-0.8, 0.65, -1.1, 0.8, 1.05, -1.02, C.woodDark), box(-0.8, 0.65, 1.02, 0.8, 1.05, 1.1, C.woodDark)), 'game-tex-planks', 1.2);
+    const handle = merge(box(-0.6, 0.85, 1.1, -0.52, 0.93, 2.0, C.woodDark), box(0.52, 0.85, 1.1, 0.6, 0.93, 2.0, C.woodDark), box(-0.6, 0.85, 1.95, 0.6, 0.95, 2.05, C.goldDeep), box(-0.05, 0, 0.9, 0.05, 0.6, 1.0, C.woodDark));
+    const wheel = () => merge(rotZ(cyl(0.48, 0.48, 0.1, 12, C.woodDark), Math.PI / 2), rotZ(cyl(0.12, 0.12, 0.16, 8, C.slate), Math.PI / 2), box(-0.04, -0.44, -0.04, 0.04, 0.44, 0.04, C.wood), box(-0.04, -0.04, -0.44, 0.04, 0.04, 0.44, C.wood));
+    return { parts: [P('cart', merge(bed, handle, box(-0.95, 0.42, -0.35, 0.95, 0.52, -0.25, C.slate)), [0, 0, 0], [P('wheelL', move(wheel(), -0.05, 0, 0), [0.9, 0.48, -0.3]), P('wheelR', move(wheel(), 0.05, 0, 0), [-0.9, 0.48, -0.3])])] }; },
+  'game-shed-2': () => { const t = 0.14;   /* pieces the game lays along any outline: wall (1 long, 1 high, plaster), beam (1 long, the dark top), door */
+    return { parts: [P('shed', G(), [0, 0, 0], [P('wall', tex(box(-0.5, 0, -t / 2, 0.5, 1, t / 2, C.plaster), 'game-tex-plaster', 1.2)), P('beam', box(-0.5, 0, -t / 2 - 0.03, 0.5, 0.08, t / 2 + 0.03, C.woodDark), [0, 1, 0]),
+      P('door', box(-0.18, 0, 0, 0.18, 0.7, 0.02, C.woodDark), [0, 0, t / 2])])] }; },
+  'game-floodgate-2': () => { const post = () => merge(tex(merge(box(-0.35, 0, -0.35, 0.35, 2.4, 0.35, C.stone), box(-0.4, 2.4, -0.4, 0.4, 2.55, 0.4, C.stoneDark)), 'game-tex-dressed-stone', 1.4), box(-0.02, 0.1, -0.12, 0.02, 2.4, 0.12, C.slate));
+    return { parts: [P('floodgate', G(), [0, 0, 0], [P('postL', post(), [-0.85, 0, 0]), P('postR', post(), [0.85, 0, 0])])] }; }
 };
 /* harbour helpers: a gable roof (ridge along x), the triangles under it, a lit window, an arched window or door */
 function gableRoof(w, d, y, rh, hx, small) { const g = G(), c = col(hx), x = w / 2, z = d / 2, th = small ? 0.06 : 0.12;

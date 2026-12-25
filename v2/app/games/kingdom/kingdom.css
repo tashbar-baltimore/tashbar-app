@@ -1,0 +1,62 @@
+/* v2/app/games/kingdom/kingdom.css: Kingdom Defense's layout over its 3D village. Money, streak, sound, the gold button, stars and sparks come from the
+   lesson stage (v2/app/stage/stage.css), never restyled here. Age-neutral: a builder's job board, not a toy. */
+body.st,body{background:#8fa7b8;overflow:hidden;height:100vh;margin:0;font-family:Andika,system-ui,sans-serif}
+#world{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none}
+[hidden]{display:none!important}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column}
+#ui button,#ui .kd-tcard,#ui .kd-panel,#ui .kd-how,#ui .gk-miss,#ui output{pointer-events:auto}
+.kd-loading{margin:auto;font-size:54px;font-weight:900;color:#fff;text-shadow:0 4px 18px rgba(10,30,40,.6)}
+/* side lengths pinned to the world */
+.kd-len{font-size:26px;font-weight:900;color:#fff;background:rgba(25,40,55,.82);border:3px solid #ffb13d;border-radius:12px;padding:0 10px;line-height:1.3;white-space:nowrap}
+.kd-len.kd-in{border-color:#7fd0ff}
+.kd-len.kd-big{font-size:30px;background:rgba(80,50,20,.85)}
+/* title, end, pause */
+.kd-title,.kd-end{margin:auto;width:min(780px,calc(100% - 20px));max-height:calc(100vh - 16px);overflow:auto;position:relative;z-index:5}
+.kd-pause{position:fixed;inset:0;display:flex;background:rgba(10,20,30,.45);pointer-events:auto;z-index:30}
+.kd-pause .kd-tcard{margin:auto;width:min(560px,calc(100% - 24px))}
+.kd-tcard{background:rgba(250,251,248,.94);backdrop-filter:blur(6px);border-radius:26px;padding:16px 22px 20px;box-shadow:0 18px 50px rgba(10,20,30,.45);text-align:center}
+.kd-tcard h1{margin:4px 0 0;font-size:50px;line-height:1.05;font-weight:900;color:#203a52}
+.kd-tline{margin:8px auto 12px;font-size:21px;font-weight:700;color:#30475a;max-width:620px}
+.kd-nights{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 8px}
+.kd-night{font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;border-radius:16px;padding:10px 6px;background:#e7edf2;cursor:pointer;color:#203347}
+.kd-night b{font-size:19px}.kd-night span{font-size:15px;color:#4c6070}.kd-night i{font-style:normal;color:#d99a00;font-size:18px;letter-spacing:2px}
+.kd-night.on{background:linear-gradient(#fff7da,#ffe7a0);box-shadow:0 0 0 4px #f0b400 inset}
+.kd-night:disabled{opacity:.5;cursor:default}.kd-night:disabled i{color:#5d6b77;font-size:14px;letter-spacing:0}
+.kd-gear{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:4px 0 12px;font-size:16px;color:#2d4356}.kd-gear span{background:#eef3e6;border-radius:10px;padding:2px 10px;font-weight:700}
+.kd-earn{font-size:20px;color:#2d5a2b}
+.kd-again{font:inherit;font-size:19px;font-weight:700;margin:10px 0 0 12px;border:0;background:none;color:#2b4a6b;text-decoration:underline;cursor:pointer}
+/* the run */
+.kd-run{position:absolute;inset:0;display:flex;flex-direction:column}
+.kd-run #hud{pointer-events:auto;padding:6px 8px 0}
+.kd-top{display:flex;align-items:center;gap:10px;padding:4px 12px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+.kd-top b{font-size:20px}.kd-top span{font-size:17px;font-weight:700;flex:1}
+.kd-pausebtn{font:inherit;font-size:22px;width:50px;height:50px;border-radius:50%;border:0;background:rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(0,0,0,.3);cursor:pointer;color:#203347}
+.kd-compass{position:absolute;top:118px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:rgba(20,35,50,.72);color:#fff;border-radius:30px;padding:4px 14px 4px 8px;font-size:17px;font-weight:700}
+.kd-compass i{display:inline-block;font-style:normal;font-size:28px;color:#ffd54a;transition:transform .15s}
+.kd-coach{position:absolute;top:166px;left:50%;transform:translateX(-50%);background:rgba(255,250,235,.95);color:#2b3a20;border-radius:16px;padding:6px 16px;font-size:22px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.3);max-width:calc(100% - 24px);text-align:center}
+.kd-coach:empty{display:none}
+/* the job panel: the ask and the number */
+.kd-panel{position:absolute;right:12px;bottom:12px;width:min(470px,calc(100% - 24px));background:rgba(250,251,248,.96);border-radius:22px;padding:12px 16px 14px;box-shadow:0 14px 40px rgba(10,20,30,.45);z-index:6}
+.kd-watch{font-size:16px;color:#7a5200;font-weight:700;margin-bottom:2px}
+.kd-ask b{font-size:16px;color:#4c6070}.kd-ask p{margin:2px 40px 6px 0;font-size:22px;font-weight:800;color:#1e3346;line-height:1.25}
+.kd-ask{position:relative}.kd-hear{position:absolute;right:0;top:4px;font-size:22px;width:42px;height:42px;border-radius:50%;border:0;background:#e7edf2;cursor:pointer}
+.kd-steps{margin:2px 0 6px 20px;padding:0;font-size:19px;color:#2c4257}.kd-steps li{margin:2px 0}
+.kd-dial{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0 10px}
+.kd-step{font:inherit;font-size:20px;font-weight:800;min-width:54px;height:50px;border-radius:14px;border:2px solid #c3d0db;background:#fff;color:#203347;cursor:pointer}
+.kd-num{display:inline-block;min-width:86px;text-align:center;font-size:44px;font-weight:900;color:#1e3346;background:#fffbe9;border:3px solid #f0b400;border-radius:14px;line-height:1.15}
+.kd-unit{font-size:18px;font-weight:700;color:#4c6070;margin-right:4px}
+.kd-go{text-align:center}
+.kd-how{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:#fffdf4;border-radius:22px;padding:12px 18px 16px;box-shadow:0 14px 40px rgba(10,20,30,.45);z-index:9;text-align:center}
+.kd-how h2{margin:2px 0 6px;font-size:24px;color:#203a52}.kd-how ol{text-align:left;font-size:21px;margin:0 0 12px 22px;padding:0;color:#203347}.kd-how li{margin:4px 0}
+/* touch driving */
+.kd-touch{position:absolute;left:0;right:0;bottom:10px;display:none;justify-content:space-between;padding:0 12px;pointer-events:none}
+.kd-touch button{font:inherit;font-weight:900;border:0;border-radius:18px;box-shadow:0 5px 0 rgba(0,0,0,.25);cursor:pointer;touch-action:none;user-select:none}
+.kd-steer,.kd-pedals{display:flex;gap:10px}
+.kd-steer button{width:74px;height:74px;font-size:30px;background:rgba(255,255,255,.88);color:#203347}
+.kd-gas{width:92px;height:74px;font-size:22px;background:#6fcf6a;color:#11330f}.kd-brake{width:80px;height:74px;font-size:18px;background:#f3b0a4;color:#4a120a}
+.kd-touch button.on{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+@media (hover:none),(pointer:coarse){.kd-touch{display:flex}}
+body.kd-building .kd-touch{display:none!important}
+@media (max-width:600px){.kd-tcard h1{font-size:38px}.kd-nights{grid-template-columns:1fr}.kd-panel{right:8px;left:8px;width:auto;bottom:8px}.kd-ask p{font-size:19px}
+  .kd-num{font-size:36px;min-width:70px}.kd-step{min-width:46px;height:46px;font-size:18px}.kd-compass{top:126px}.kd-coach{top:172px;font-size:19px}}
