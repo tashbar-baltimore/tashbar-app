@@ -252,12 +252,13 @@ function leave(T, after) { T.done = 2; setTimeout(() => { T.done = 1; T.el.remov
 const TAUGHT = { T1: [0, 1, 2, 5, 10], T2: [0, 1, 2, 3, 4, 5, 6, 10], T3: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], T4: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] };
 const KNOWN = { T1: [1, 2, 5, 10], T2: [1, 2, 3, 4, 5, 6, 10], T3: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], T4: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] };   /* parts he can use: what he knew before, and (review fix REV-SKY-DEPTH A2) the level's own smaller tables, so every split the lessons show is right: times2 3 = 2 + 1, 4 = 2 + 2, 6 = 3 + 3; times3 7 = 5 + 2, 8 = 4 + 4, 9 = 5 + 4 */
 const LESSON_SPLITS = [[3, 2], [4, 2], [6, 3], [7, 5], [8, 4], [9, 5]];
-const NET = { open: false, ph: null, c: null, a: 0, b: 0, k: 0, typed: '', tries: 0, t0: 0, n: 0, ok: 0 };
+const NET = { recent: [], open: false, ph: null, c: null, a: 0, b: 0, k: 0, typed: '', tries: 0, t0: 0, n: 0, ok: 0 };
 function armNet() {   /* after a landing: a crate of this load whose fact has a new table (3, 4, 6 at Sea Wind; 7, 8, 9 after) */
   const t = TAUGHT[LVL.lv] || [], hard = (x) => t.includes(x) && ({ T2: [3, 4, 6], T3: [7, 8, 9], T4: [3, 4, 6, 7, 8, 9] }[LVL.lv] || []).includes(x);   /* the level's new tables */
-  const fits = (q) => (hard(+q.it.a) || hard(+q.it.b)) && Math.min(q.it.a, q.it.b) >= 2, c = HOLD.find((q) => q.re && fits(q)) || HOLD.find(fits);   /* a crate he missed comes first */
+  const fits = (q) => (hard(+q.it.a) || hard(+q.it.b)) && Math.min(q.it.a, q.it.b) >= 2, c = HOLD.find((q) => q.re && fits(q)) || HOLD.find((q) => fits(q) && !NET.recent.includes(q.fi)) || HOLD.find(fits);   /* not the fact of the last two nets, when the load has another */   /* a crate he missed comes first */
   if (!c) return false;
   const A = +c.it.a, Bb = +c.it.b, rows = hard(A) ? A : Bb, cols = rows === A ? Bb : A;   /* rows = the new table */
+  NET.recent = [c.fi].concat(NET.recent).slice(0, 2);
   Object.assign(NET, { open: true, ph: 'split', c, a: rows, b: cols, k: 0, typed: '', tries: 0, t0: P.t, n: NET.n + 1 }); for (const k in keys) keys[k] = 0;
   const G = $('netG'), sz = Math.max(14, Math.min(34, Math.floor(Math.min((innerWidth - 180) / cols, (innerHeight * 0.5) / rows) - 4))); G.style.setProperty('--c', sz + 'px'); G.innerHTML = '';
   for (let r = 0; r < rows; r++) { if (r) { const cut = document.createElement('div'); cut.className = 'cut'; cut.dataset.k = r; cut.addEventListener('pointerdown', (e) => { e.stopPropagation(); netCut(r); }); G.appendChild(cut); }

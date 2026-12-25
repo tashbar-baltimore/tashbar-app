@@ -515,7 +515,7 @@ function render(dt) {
   want.y = Math.max(want.y, H(want.x, want.z) + 3);
   if (!camInit) { camPos.copy(want); camInit = true; } camPos.lerp(want, ease(3, dt)); camPos.y = Math.max(camPos.y, H(camPos.x, camPos.z) + 2.5); camera.position.copy(camPos);
   if (shakeT > 0) { camPos.x += (rnd() - 0.5) * shakeT * 2; camPos.y += (rnd() - 0.5) * shakeT; camera.position.copy(camPos); }
-  camLook.set(P.x, P.y + (ph ? 1 : 2), P.z).addScaledVector(f, rev ? -30 : ph ? 18 : 26); camera.lookAt(camLook); camera.rotateZ(-P.bank * 0.15);
+  camLook.set(P.x, P.y + (ph ? 1 : 2), P.z).addScaledVector(f, rev ? -6 : ph ? 18 : 26); camera.lookAt(camLook); camera.rotateZ(-P.bank * 0.15);
   if (Qs.get('cam') === 'side') { const sd = +Qs.get('camd') || 11; camera.position.set(P.x + Math.cos(P.h) * sd - Math.sin(P.h) * 3, P.y + 2.2, P.z + Math.sin(P.h) * sd + Math.cos(P.h) * 3); camera.lookAt(P.x, P.y + 0.3, P.z); }   /* test only: a close look at the plane from its side */
   sky.position.x = camera.position.x; sky.position.z = camera.position.z;
   renderer.render(scene, camera);
