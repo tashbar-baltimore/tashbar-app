@@ -53,7 +53,7 @@ root.innerHTML = `
   <div class="rj-bg"><img class="rj-bga" alt=""><img class="rj-bgb" alt=""></div>
   <header class="rj-top" hidden><div class="rj-today"><small>YOUR GOAL</small><b></b></div><div class="rj-chips" dir="rtl"></div><div class="rj-next"></div></header>
   <main class="rj-scene"></main>
-  <div class="rj-guide" hidden><img alt=""><p></p></div>
+  <div class="rj-guide" hidden><img alt=""><p></p><button class="rj-again-say" type="button" aria-label="Hear it again">🔊</button></div>
   <footer class="rj-strip">
     <button class="rj-grown" type="button">For grown-ups</button>
     <p class="rj-line"></p>
@@ -76,6 +76,7 @@ addEventListener('keydown', e => { if(e.target && /INPUT|TEXTAREA/.test(e.target
   else if((e.key === 'Enter' || e.key === ' ') && !/BUTTON|A/.test((document.activeElement||{}).tagName||'')){ const g = $('.rj-go:not([disabled])', scene); if(g){ e.preventDefault(); g.click(); } }
   else if(e.key === 'Escape' && $('.rj-panel:not(.rj-micpause)')) closePanel(); });
 $('.rj-grown').onclick = () => grownUps();
+$('.rj-again-say').onclick = () => replay();
 const snd = $('.rj-snd'); const sndShow = () => { snd.textContent = DB.sound ? '🔊' : '🔈'; snd.classList.toggle('off', !DB.sound); }; sndShow();
 snd.onclick = () => { DB.sound = !DB.sound; save(); sndShow(); if(!DB.sound) speechSynthesis && speechSynthesis.cancel(); };
 
@@ -84,7 +85,10 @@ let bgFlip = false;
 function bg(pic, move, pos){ roomOff(); const a = $('.rj-bga'), b = $('.rj-bgb'), [show, hide] = bgFlip ? [a, b] : [b, a]; bgFlip = !bgFlip;
   show.onerror = () => { show.onerror = null; show.src = ART + (/map/.test(pic) ? 'kk-kingdom-map-t1' : 'kk-courtyard') + '.webp'; };   // a missing picture falls back to a library painting, never a blank screen
   show.style.objectPosition = pos || ''; show.src = ART + pic + '.webp'; show.className = (show === a ? 'rj-bga' : 'rj-bgb') + ' on' + (move && !RM() ? ' ' + move : ''); hide.classList.remove('on'); }
-function guide(pose, text){ const g = $('.rj-guide'); if(!pose){ g.hidden = true; return; } g.hidden = false; const gi = $('img', g); gi.onerror = () => { gi.onerror = null; gi.src = ART + 'kk-yanky-jump.webp'; }; gi.src = ART + 'kk-gen-' + pose + '.webp'; $('p', g).textContent = text; speak(text); }
+/* replay (Royal Next): the guide's line again; a line the machine may not say (a name, Hebrew), or sound off: the grown-up's line lights up for him to say */
+let lastLine = '';
+function replay(){ if(DB.sound && sayable(lastLine)) return speak(lastLine); strip.classList.remove('sayit'); void strip.offsetWidth; strip.classList.add('sayit'); }
+function guide(pose, text){ const g = $('.rj-guide'); if(!pose){ g.hidden = true; return; } g.hidden = false; lastLine = text || ''; const gi = $('img', g); gi.onerror = () => { gi.onerror = null; gi.src = ART + 'kk-yanky-jump.webp'; }; gi.src = ART + 'kk-gen-' + pose + '.webp'; $('p', g).textContent = text; speak(text); }
 /* English instructions only, short, one at a time (a placeholder voice: the machine never says Hebrew) */
 /* VOICE RULE (1.0 say.js, HoS 2026-12-17): a machine never says a letter's or a nekudah's name, its memory word, or any Hebrew.
    Any line holding one of those words is shown, not spoken; the grown-up reads it. (Same filter as the Royal Flight.) */
@@ -97,7 +101,9 @@ const sayable = t => !!t && !/[\u0590-\u05FF]/.test(t) && !String(t).toLowerCase
 function speak(t){ try{ if(!DB.sound || !window.speechSynthesis || !sayable(t)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.rate = .95; speechSynthesis.speak(u); }catch(e){} }
 function top(on){ const h = $('.rj-top'); h.hidden = !on; if(!on) return; const c = R().ch, L = c && lessonOf(c.lesson);
   const g = c && goalOf(c); $('.rj-today b', h).textContent = g ? g.text : '';
-  $('.rj-chips', h).innerHTML = g ? g.chips.map(x => `<span class="rj-chip${x.lit ? ' lit' : ''}${x.ids ? ' word' : ''}" title="${x.lit ? 'read alone' : 'not yet alone'}">${x.icon ? `<span class="rj-icon">${x.icon}</span>` : heb(x.show)}</span>`).join('') : '';
+  const key = c ? c.lesson + '|' + (c.t0 || 0) : '', was = top.lit && top.lit.key === key ? top.lit.on : null, litNow = g ? g.chips.map(x => !!x.lit) : [];
+  top.lit = {key, on:litNow};
+  $('.rj-chips', h).innerHTML = g ? g.chips.map((x, j) => `<span class="rj-chip${x.lit ? ' lit' : ''}${x.lit && was && !was[j] ? ' just' : ''}${x.ids ? ' word' : ''}" title="${x.lit ? 'read alone' : 'not yet alone'}">${x.icon ? `<span class="rj-icon">${x.icon}</span>` : heb(x.show)}</span>`).join('') : '';
   const lp = c && lampsOf(c.lesson), lit = lp ? lp.list.filter(x => R().done[x.id]).length : 0;
   $('.rj-next', h).innerHTML = lp ? `<img src="${ART}kk-room-${roomKey(lp.land)}-light-on.webp" alt="" onerror="this.remove()"><span><small>LAMPS</small>${lit} of ${lp.list.length}</span>` : ''; }
 /* the child's goal for this chapter: today's signs (live Hebrew), each turns gold when he reads it alone today (an unaided right, marked by the grown-up) */
@@ -133,7 +139,7 @@ const pegOf = it => { const g = it.glyph || it.show || ''; if(it.kind === 'nek' 
 function home(){ top(false); guide(null); score(''); bg('kk-kingdom-map', 'pan');
   const r = R(), cont = r && (r.ch || r.place);
   const u = r && r.ch ? lessonOf(r.ch.lesson).u : 0, LS = C.LANDS || [], dest = (LS.find(l => /siddur/i.test(l.id)) || {}).name || 'The Siddur Palace';
-  guide('forward', !cont ? 'This road goes to the Siddur Palace. There you will read the tefillos from a Siddur by yourself.' : 'Welcome back. Your next step on the road is ready.');
+  guide('forward', !cont ? 'Come! We are going to the King\'s palace.' : 'Welcome back! Press the gold button.');
   view(`<div class="rj-title"><h1>Kriyah Kingdom</h1><p>The road to ${esc(dest.replace(/^The /, 'the '))}</p></div>
     <ol class="rj-road" aria-label="The road">${LS.map((l, k) => `<li class="${k < u ? 'done' : k === u ? 'now' : ''}${/siddur|chumash/i.test(l.id) ? ' dest' : ''}" title="${esc(l.name)}"><i></i>${k === u || /siddur/i.test(l.id) ? `<span>${esc(l.name)}</span>` : ''}</li>`).join('')}</ol>
     <button class="rj-go rj-gold" type="button">${cont ? 'CONTINUE' : 'START'}</button>
@@ -143,14 +149,15 @@ function home(){ top(false); guide(null); score(''); bg('kk-kingdom-map', 'pan')
 
 /* ---------------- the grown-up: who is reading (one unique name each) ---------------- */
 function setup(){ score(''); bg('kk-courtyard');
-  view(`<form class="rj-card rj-form"><h2>Who is reading?</h2><p>A grown-up sets this up once.</p>
+  guide('forward', 'Hello! The grown-up types your name.');
+  view(`<form class="rj-card rj-form"><h2>Grown-up: type his first name</h2><p>Then he starts reading right away. You press Right or Not yet for him.</p>
     <label>His first name <input id="rjname" autocomplete="off" maxlength="20" required></label><p class="rj-err" hidden></p>
     <button class="rj-go rj-gold" type="submit">Next</button></form>`, 'form');
   const f = $('form', scene), inp = $('#rjname'); setTimeout(() => inp.focus(), 50);
   f.onsubmit = e => { e.preventDefault(); const n = inp.value.trim(); if(!n) return;
     const same = Object.values(DB.readers).find(x => x.name.toLowerCase() === n.toLowerCase());
     if(same){ DB.last = same.key; save(); return home(); }   // one reader per name: the same name opens him, never a second copy
-    newReader(n); consent(); }; }
+    newReader(n); const r = R(); r.mic = 'adult'; r.consentLater = true; save(); probe(); }; }   // Royal Next: no microphone, nothing recorded; the grown-up listens. The microphone check and the parent's questions are in For grown-ups
 /* seat D: the parent's or guardian's two recording questions (royal/privacy, on 1.0 consent.js read only); teaching never waits on it */
 function consent(){ const r = R(); if(!window.RoyalPrivacy || !window.RoyalPrivacy.needsConsent(r) || r.consentLater) return mic();
   score(''); bg('kk-courtyard'); view('', 'consent'); window.RoyalPrivacy.consentView(scene, r, {name:r.name, onDone:() => { save(); mic(); }}); }
@@ -165,10 +172,11 @@ function mic(err){ score(''); bg('kk-courtyard'); const r = R();
     <div class="rj-meter"><i></i></div>
     <button class="rj-go rj-gold" type="button">${err ? 'Try again' : 'Check the microphone'}</button>
     <button class="rj-plain rj-adult" type="button">No microphone today: the grown-up listens</button></div>`, 'form');
-  $('.rj-adult').onclick = () => { r.mic = 'adult'; save(); probe(); };
+  const after = () => (r.ch || (r.place && r.place.start != null)) ? home() : probe();   // from For grown-ups: back home, his place kept
+  $('.rj-adult').onclick = () => { r.mic = 'adult'; save(); after(); };
   $('.rj-go').onclick = async () => { const b = $('.rj-go'); b.disabled = true; b.textContent = 'Listening…';
     try{ const st = await navigator.mediaDevices.getUserMedia({audio:true}); const ok = await level(st); st.getTracks().forEach(t => t.stop());
-      if(!ok) return mic('quiet'); r.mic = 'ok'; save(); probe(); }
+      if(!ok) return mic('quiet'); r.mic = 'ok'; save(); after(); }
     catch(e){ if(window.top !== window && e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) return mic('frame'); mic(e && e.name in {NotAllowedError:1, NotFoundError:1, NotReadableError:1} ? e.name : e && e.name === 'SecurityError' ? 'NotAllowedError' : 'NotFoundError'); } }; }
 function level(st){ return new Promise(ok => { try{ const ac = new (window.AudioContext || window.webkitAudioContext)(), an = ac.createAnalyser(), d = new Uint8Array(256), m = $('.rj-meter i');
   ac.createMediaStreamSource(st).connect(an); let peak = 0, t0 = performance.now();
@@ -178,7 +186,7 @@ function level(st){ return new Promise(ok => { try{ const ac = new (window.Audio
 /* ---------------- the probe: a short, honest starting place ---------------- */
 const LETTERS8 = ['בּ', 'כּ', 'ד', 'ר', 'ה', 'ח', 'ש', 'ע'];
 function probe(){ const r = R(); r.place = r.place || {probes:[], start:null}; save(); top(false); bg('kk-fortress-closed');
-  guide('forward', 'Let us see what you can read already.'); nextProbe(); }
+  guide('forward', 'The gate is shut. Read the signs to open it!'); nextProbe(); }
 function nextProbe(){ const r = R(), pr = r.place.probes;
   if(window.RoyalLadder && window.KriahSystem && window.KriahSystem.placeSections){ let i = 0; const tok = nextProbe.tok = (nextProbe.tok || 0) + 1;
     window.RoyalLadder.quickPlace(it => { if(i < pr.length && pr[i].show === it.show) return Promise.resolve(pr[i++].ok);   // a reopened page replays his saved answers
@@ -189,14 +197,14 @@ function nextProbe(){ const r = R(), pr = r.place.probes;
   if(plan.start != null){ r.place.start = plan.start; r.place.why = plan.why; r.place.provisional = plan.provisional; save(); return placed(); }
   probeCard(plan.it, ok => { pr.push({show:plan.it.show, ok}); save(); nextProbe(); }); }
 function probeCard(it, done){ const n = (R().place.probes || []).length, dots = Array.from({length:Math.max(6, n + 2)}, (_, i) => `<i class="${i < n ? 'done' : i === n ? 'now' : ''}"></i>`).join('');
-  guide('forward', n ? 'Read the next sign.' : 'Read these signs to me. Then we know where your journey starts.');
-  view(`<div class="rj-place"><b>Find your starting gate</b><span class="rj-pdots">${dots}</span><small>${n} read</small></div><div class="rj-scroll rj-unroll"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(it.show)}</div></div>`, 'read');
+  guide('forward', n ? 'Good. The next sign.' : 'Read this sign to the grown-up.');
+  view(`<div class="rj-place"><img class="rj-pkey" src="${ART}kk-icon-key.webp" alt=""><span class="rj-pdots" aria-label="${n} signs read">${dots}</span></div><div class="rj-scroll rj-unroll"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(it.show)}</div></div>`, 'read');
   if(it.kind === 'pick' && it.answer){ const opts = it.show.split(/\s+/).filter(Boolean);   // a look-alike pair: he points to the one the grown-up names (recognition, his own tap)
     guide('forward', 'Listen to the grown-up. Tap the sign.');
     $('.rj-scroll', scene).outerHTML = `<div class="rj-signs">${opts.map(o => `<button class="rj-sign" type="button" data-o="${esc(o)}">${heb(o)}</button>`).join('')}</div>`;
     let fin = false; const finish = (ok, by, el) => { if(fin) return; fin = true; scene.querySelectorAll('.rj-sign').forEach(x => x.disabled = true); if(el) el.classList.add(ok ? 'yes' : 'nope');
       attempt(it, {mode:'recognize', ok, by, itemId:'probe:' + it.show}); setTimeout(() => done(ok), el && !RM() ? 500 : 60); };
-    score(`Ask him: <b>${esc(it.ask || 'Which one is ' + it.say + '?')}</b> He taps it (or points).`, ok => finish(ok, 'none'));   // he taps it himself, or points and the grown-up scores it (recognition: never verified, never mastery)
+    score(`Ask him: <b>${esc(it.ask || 'Which one is ' + it.say + '?')}</b> He taps it. (If he points, you tap the one he points to.)`);   // Royal Next: his own tap answers; Right / Not yet stay put but are off, so it is clear who answers (recognition: never verified, never mastery)
     scene.querySelectorAll('.rj-sign').forEach(b => b.onclick = () => { if(fin) return; score(''); finish(b.dataset.o === it.answer, 'none', b); });
     return; }
   score(`He reads it to you. He should say: <b>${esc(it.say)}</b>`, ok => { attempt(it, {mode:'read', ok, itemId:'probe:' + it.show}); done(ok); }); }
@@ -214,9 +222,9 @@ function probePlan(pr){ const at = s => pr.find(x => x.show === s), L = s => ({s
   const vmiss = pr.filter(x => /[ַָ]/.test(x.show) && !x.ok), kp = C.SEQ.findIndex(s => s.id === 'n:kometz+pasach');
   if(vmiss.length) return {start:kp, provisional:true, why:'He read all 10 letters we showed him, but not Kometz and Pasach. He starts at Kometz and Pasach. This is a first guess: the other letters are checked again as he goes.'};
   return {start:kp + 1, provisional:true, why:'He read 10 letters and Kometz and Pasach. He starts just after them. This is a first guess: a fuller check is in the grown-ups area.'}; }
-function placed(){ const r = R(), L = lessonOf(r.place.start); score(r.place.why ? `Grown-up: ${esc(r.place.why)}` : ''); guide('cheer', 'Now we know where your journey starts.');
-  view(`<div class="rj-card"><h2>Your journey starts here</h2><p class="rj-big">${esc(L.t)}</p>
-    <button class="rj-go rj-gold" type="button">Begin</button></div>`, 'form');
+function placed(){ const r = R(), L = lessonOf(r.place.start); score(r.place.why ? `Grown-up: ${esc(r.place.why)}` : ''); bg('kk-fortress-open'); guide('cheer', 'The gate is open! Come in.');
+  view(`<div class="rj-opened"><div class="rj-gatefx" aria-hidden="true"><i></i><i></i></div><div class="rj-banner"><p class="rj-big">${esc(L.t)}</p>
+    <button class="rj-go rj-gold" type="button">Go in</button></div></div>`, 'form placed');
   $('.rj-go').onclick = () => { r.ch = newChapter(r.place.start); save(); chapter(); }; }
 
 /* ---------------- the chapter: learn the signs, fly the valley, read the gate ---------------- */
@@ -394,11 +402,11 @@ function teach(s, c){ const m = s.it, pg = pegOf(m) || {}; inRoom(c);
       attempt({show:ex, kind:'read'}, {mode:'read', ok, aid:true, itemId:'teach:' + ex});
       if(!ok){ guide('forward', 'That is fine. Read it with me again.'); return teach(s, c); }
       sparks($('.rj-on'), 8); step(); }); return; }
-  guide('forward', coach(m));
+  guide('forward', m.kind === 'nek' ? 'A new sign! Say it with the grown-up.' : 'A new letter! Say it with the grown-up.');
   view(`<div class="rj-teach"><div class="rj-scroll onstand rj-unroll rj-hang"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(m.glyph || m.t)}</div>
     ${pg.pic ? `<img class="rj-peg rj-onscroll" src="${ART}${pg.pic}.webp" alt="${esc(pg.word || m.name)}" onerror="this.remove()">` : ''}</div>
     <p class="rj-say"><b>${esc(m.name)}</b>${pg.word ? ' · ' + esc(pg.word) : ''}</p></div>`, 'teach');
-  score(`Point and say it together: <b>${esc(pg.line || (m.name + ', ' + m.sound))}</b> Did he say it?`, ok => {
+  score(`Point and say it together: <b>${esc(pg.line || (m.name + ', ' + m.sound))}</b> <span class="rj-more">${esc(coach(m).replace(/ ?Say it with me:.*$/, ''))}</span> Did he say it?`, ok => {
     attempt({show:m.glyph || m.t, kind:m.kind === 'nek' ? 'beat' : 'name', skills:[m.kind === 'nek' ? 'N:' + m.t : m.kind === 'tw' ? 'TW:' + String(m.glyph).split(' ').join('|') : 'L:' + (m.glyph || m.t)]}, {mode:'read', ok, aid:true, itemId:'teach:' + (m.glyph || m.t)});
     if(!ok){ guide('forward', 'That is fine. Say it with me again.'); return teach(s, c); }
     sparks($('.rj-on'), 8); step(); }); }
@@ -465,10 +473,11 @@ function miss(it, c){ const key = it.show, n = c.misses[key] = (c.misses[key] ||
 function repair(s, c){ const it = s.it, pg = P.letters[it.show] || P.letters[(it.show.match(/^.\u05BC?/) || [''])[0]] || {};
   const nk = (Object.entries(P.neks).find(([k]) => C.NEK && C.NEK[k] && it.show.includes(C.NEK[k][0])) || [])[1] || null;
   const one = pg.name && [...it.show.replace(/\u05BC/g, '')].length === 1, tip = s.n >= 2 ? 'We will practise this one again next time.' : one ? coach({name:pg.name, sound:pg.sound, glyph:it.show}) : `It says ${it.say}. Say it with me.`;
-  inRoom(c); guide('forward', s.n >= 2 ? 'Good try. We will come back to it.' : tip);
-  view(`<div class="rj-teach"><div class="rj-scroll onstand rj-hang"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(it.show)}</div>${pg.pic ? `<img class="rj-peg rj-onscroll" src="${ART}${pg.pic}.webp" alt="" onerror="this.remove()">` : nk && nk.pic ? `<img class="rj-peg rj-onscroll" src="${ART}${nk.pic}.webp" alt="" onerror="this.remove()">` : ''}</div>
-    <p class="rj-say">${esc(pg.name ? pg.name + (pg.word ? ' · ' + pg.word : '') : it.say)}</p></div>`, 'teach');
-  score(`Show him, then say it together: <b>${esc(it.say)}</b>`, ok => { attempt(it, {mode:'read', ok, aid:true, itemId:'repair:' + it.show}); step(); }); }
+  inRoom(c); guide('forward', s.n >= 2 ? 'Good try. We will come back to it.' : 'Look at the picture. Then say it together.');
+  const pic = pg.pic || (nk && nk.pic) || '';
+  view(`<div class="rj-teach rj-again"><div class="rj-pair"><div class="rj-lcard"><div class="rj-on rj-trace">${heb(it.show)}</div></div>${pic ? `<img class="rj-bigpeg" src="${ART}${pic}.webp" alt="" onerror="this.remove()">` : ''}</div>
+    <p class="rj-say">${esc(pg.name ? pg.name + (pg.word ? ' · ' + pg.word : '') : it.say)}</p></div>`, 'teach again');
+  score(`Another way: point to the picture, then to the sign${s.n >= 2 ? '' : ' (' + esc(tip.replace(/ ?Say it with me:.*$/, '')) + ')'}. Say it together: <b>${esc(it.say)}</b>`, ok => { attempt(it, {mode:'read', ok, aid:true, itemId:'repair:' + it.show}); step(); }); }
 
 /* listening (no Hebrew to read): the grown-up says a word from the strip, he taps the open gate or the closed gate (Dot's kk-gate pictures).
    The machine voice never says the word. A tap is recognition only: it never counts as reading and never lifts a skill. */
@@ -627,12 +636,14 @@ function grownUps(){ const r = R(); closePanel(); runPause(); const p = document
     <table><thead><tr><th>Skill</th><th>Read aloud</th><th>Tapped</th><th>Now</th></tr></thead><tbody>${rows || '<tr><td colspan="4">Nothing yet.</td></tr>'}</tbody></table></details>` : '<p>No reader yet.</p>'}
     <button class="rj-hold" type="button"><i></i><span>Grown-ups: press and hold to change readers or recording</span></button>
     <div class="rj-locked" hidden>${r && window.RoyalPrivacy ? window.RoyalPrivacy.panelHTML(r) : ''}
+    ${r ? '<div class="rj-prow"><button type="button" data-mic>Microphone check (not needed: you score him)</button></div>' : ''}
     <div class="rj-prow">${Object.values(DB.readers).map(x => `<button type="button" data-k="${x.key}" class="${x.key === DB.last ? 'cur' : ''}">${esc(x.name)}</button>`).join('')}<button type="button" data-new>Add a reader</button></div></div>
     <div class="rj-prow">${r && r.ch ? '<button type="button" data-stop>Stop for today</button>' : ''}${r ? `<button type="button" data-road>Road: ${r.road ? r.road + ' signs' : 'usual length'}</button>` : ''}<button type="button" data-calm>${document.body.classList.contains('rj-calm') ? 'Movement on' : 'Less movement'}</button><button type="button" data-close class="rj-gold">Back</button></div></div>`;
   document.body.appendChild(p);
   if(r && window.RoyalPrivacy) window.RoyalPrivacy.bindPanel(p, r, {DB, save, ask:rr => { closePanel(); score(''); view('', 'consent'); window.RoyalPrivacy.consentView(scene, rr, {name:rr.name, full:true, onDone:() => { save(); home(); }}); }, done:() => { closePanel(); home(); }});
   p.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { DB.last = b.dataset.k; save(); closePanel(); home(); });
   $('[data-new]', p).onclick = () => { closePanel(); setup(); };
+  if($('[data-mic]', p)) $('[data-mic]', p).onclick = () => { closePanel(); r.consentLater = false; save(); consent(); };
   if($('[data-road]', p)) $('[data-road]', p).onclick = () => { const o = [undefined, 4, 6, 10]; r.road = o[(o.indexOf(r.road) + 1) % o.length]; save(); closePanel(); grownUps(); };   // the grown-up sets the pace: a shorter or longer road (from the next road on)
   $('[data-calm]', p).onclick = () => { document.body.classList.toggle('rj-calm'); closePanel(); grownUps(); };
   if($('[data-stop]', p)) $('[data-stop]', p).onclick = () => { closePanel(); home(); };   // the chapter is saved at this step: CONTINUE brings him back here

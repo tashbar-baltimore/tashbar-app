@@ -33,9 +33,7 @@ async function score(p, how, right){ await p.waitForSelector('.rj-strip.on', {ti
 let url;
 async function begin(p, how, name, o){ await p.goto(o.url); await J(p, () => { window.RoyalJourney.reset(); window.RoyalJourney.state().sound = true; });
   await press(p, how, '.rj-go'); await p.waitForSelector('#rjname'); await p.fill('#rjname', name); await press(p, how, '.rj-go');
-  await p.waitForSelector('.rp-card', {timeout:9000}); await press(p, how, '.rp-teacher');
-  await J(p, () => window.__setMic('denied', true)); await p.waitForSelector('.rj-meter, .rj-adult', {timeout:9000});
-  await press(p, how, '.rj-go').catch(() => {}); await p.waitForTimeout(700); await press(p, how, '.rj-adult');
+  // Royal Next: after the name he reads at once (the grown-up listens; the microphone check is in For grown-ups)
   await p.waitForSelector('.rj-on .rj-heb, .rj-signs .rj-sign', {timeout:12000}); }
 const HID = () => { let h = sessionStorage.getItem('rjhid') === '1'; window.__hide = v => { h = !!v; sessionStorage.setItem('rjhid', v ? '1' : '0'); document.dispatchEvent(new Event('visibilitychange')); };
   Object.defineProperty(Document.prototype, 'hidden', {configurable:true, get(){ return h; }}); Object.defineProperty(Document.prototype, 'visibilityState', {configurable:true, get(){ return h ? 'hidden' : 'visible'; }}); };

@@ -118,19 +118,20 @@ async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positi
     ok(!!homeOk, `${tag}: home shows a real picture (${homeOk})`);
     await p.click('.rj-snd'); // sound on, so every line the guide would speak is checked against the voice rule
     const t0 = Date.now(); await act(p, how, '.rj-go'); await p.waitForSelector('#rjname'); await p.fill('#rjname', name); await shot(p, tag + '-1-name'); await act(p, how, '.rj-go');
-    await p.waitForSelector('.rp-card', {timeout:8000}).catch(() => {}); ok(!!(await p.$('.rp-card')), `${tag}: the parent's recording questions come after the name`); await shot(p, tag + '-1b-consent');
-    if(await p.$('.rp-teacher')) await act(p, how, '.rp-teacher');   // "a teacher is setting him up": teaching goes on, recording off
-    await p.waitForSelector('.rj-meter'); await shot(p, tag + '-2-mic'); await act(p, how, '.rj-go');
     await p.waitForSelector('.rj-scroll .rj-heb, .rj-signs .rj-sign', {timeout:12000}); const tSetup = Date.now(), cSetup = await taps(p); await shot(p, tag + '-3-probe');
+    const st0 = await p.evaluate(() => ({mic:window.RoyalJourney.reader().mic, form:!!document.querySelector('.rp-card, .rj-meter')}));   // Royal Next: one grown-up screen, then reading at once
+    ok(st0.mic === 'adult' && !st0.form, `${tag}: after the name he reads at once (no microphone or recording screens; the grown-up listens)`);
     // probe: novice says Not yet to Alef and Beis; remedial reads every letter but no nekudos
-    let probes = 0; while(!(await p.$('.rj-card .rj-big'))){
-      await p.waitForSelector('.rj-on .rj-heb, .rj-signs .rj-sign:not([disabled]), .rj-card .rj-big', {timeout:8000}); if(await p.$('.rj-card .rj-big')) break;
+    let probes = 0; while(!(await p.$('.rj-banner .rj-big'))){
+      await p.waitForSelector('.rj-on .rj-heb, .rj-signs .rj-sign:not([disabled]), .rj-banner .rj-big', {timeout:8000}); if(await p.$('.rj-banner .rj-big')) break;
       if(await p.$('.rj-signs .rj-sign:not([disabled])')){   // a look-alike pair in placement: he taps the one the grown-up names (remedial right, novice wrong)
         const pk = await p.evaluate(() => { const m = (document.querySelector('.rj-line') || {}).textContent.match(/Which one is ([^?]+)\?/), N = window.KriahCourse.NAME || {}, o = [...document.querySelectorAll('.rj-sign')].map(b => b.dataset.o); const r = o.find(x => N[x] === (m && m[1].trim())) || o[0]; return {r, w:o.find(x => x !== r)}; });
+        ok(!(await p.$('.rj-strip.on')), `${tag}: a tap card is his own tap: Right / Not yet are off`);
         await p.click(`.rj-sign[data-o="${profile === 'remedial' ? pk.r : pk.w}"]`); probes++; await p.waitForTimeout(700); if(probes > 14) break; continue; }
       const t = await p.textContent('.rj-on .rj-heb'); const right = profile === 'remedial' && !/[\u05B0-\u05BB\u05C7]/.test(t);
       await scoreIt(p, how, right); probes++; await p.waitForTimeout(150); if(probes > 14) break; }
-    const placed = (await p.textContent('.rj-card .rj-big').catch(() => '')).trim(); await shot(p, tag + '-4-placed');
+    const placed = (await p.textContent('.rj-banner .rj-big').catch(() => '')).trim(); await shot(p, tag + '-4-placed');
+    ok(/kk-fortress-open/.test(await p.evaluate(() => (document.querySelector('.rj-bg img.on') || {}).src || '')), `${tag}: placement ends with the gate open (the picture changes)`);
     ok(profile === 'novice' ? /Alef and Beis/.test(placed) : /Kometz and Pasach/.test(placed), `${tag}: placed at "${placed}" after ${probes} probe reads`);
     await act(p, how, '.rj-go'); const tBegin = Date.now(), cBegin = await taps(p);
     const half = await playChapter(p, how, tag, {stopAt:profile === 'remedial' ? 'read' : null, missRead:profile === 'novice', pickMiss:profile === 'novice', flyMiss:profile === 'novice'});
@@ -168,7 +169,9 @@ async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positi
   for(const [kind, setup] of [['blocked', {permissions:[]}], ['unplugged', null]]){
     const {ctx, p} = await ctxFor(b, false); if(kind === 'blocked') await p.addInitScript(() => { navigator.mediaDevices.getUserMedia = () => Promise.reject(Object.assign(new Error('denied'), {name:'NotAllowedError'})); });
     else await p.addInitScript(() => { navigator.mediaDevices.getUserMedia = () => Promise.reject(Object.assign(new Error('none'), {name:'NotFoundError'})); });
-    await p.goto(url); await p.evaluate(() => window.RoyalJourney.reset()); await p.click('.rj-go'); await p.fill('#rjname', 'Test' + kind); await p.click('.rj-go'); await p.click('.rp-teacher'); await p.click('.rj-go');
+    await p.goto(url); await p.evaluate(() => window.RoyalJourney.reset()); await p.click('.rj-go'); await p.fill('#rjname', 'Test' + kind); await p.click('.rj-go');
+    await p.waitForSelector('.rj-scroll .rj-heb, .rj-signs .rj-sign'); await p.click('.rj-grown'); await p.waitForSelector('.rj-panel'); await p.evaluate(() => document.querySelector('[data-mic]').click());   // Royal Next: the microphone check is in For grown-ups
+    await p.waitForSelector('.rp-teacher'); await p.click('.rp-teacher'); await p.click('.rj-go');
     await p.waitForFunction(() => /Try again/.test((document.querySelector('.rj-go') || {}).textContent || '')); const msg = (await p.textContent('.rj-card p')).trim(); await shot(p, '1366-mic-' + kind);
     ok(kind === 'blocked' ? /blocked/.test(msg) : /No microphone/.test(msg), `mic ${kind}: "${msg}"`);
     await p.click('.rj-adult'); await p.waitForSelector('.rj-scroll .rj-heb, .rj-signs .rj-sign'); const m = await p.evaluate(() => window.RoyalJourney.reader().mic); ok(m === 'adult', `mic ${kind}: the grown-up listens, the probe starts (mic=${m})`); await ctx.close(); }

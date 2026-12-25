@@ -38,20 +38,20 @@ async function press(p, how, sel){ await p.waitForSelector(sel, {state:'visible'
 async function score(p, how, right){ await p.waitForSelector('.rj-strip.on', {timeout:9000}); if(how === 'keys') await p.keyboard.press(right ? 'r' : 'n'); else await press(p, how, right ? '.rj-ok' : '.rj-no'); await p.waitForTimeout(150); }
 // what he sees: the screen's words (guide line, card, strip), the Hebrew he reads, and where it sits
 const words = p => J(p, () => { const t = s => [...document.querySelectorAll(s)].filter(e => e.offsetParent).map(e => e.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean);
-  const st = window.RoyalJourney.step(); return {step: st && st.t, lesson: st && st.lesson, guide: t('.rj-guide:not([hidden]) p'), card: t('.rj-card h2, .rj-card p, .rj-goal, .rj-objective'), strip: t('.rj-strip.on .rj-line'),
+  const st = window.RoyalJourney.step(); return {step: st && st.t, lesson: st && st.lesson, guide: t('.rj-guide:not([hidden]) p'), card: t('.rj-card h2, .rj-card p, .rj-banner p, .rj-goal, .rj-objective'), strip: t('.rj-strip.on .rj-line'),
     heb: t('.rj-on .rj-heb, .rj-gatesign .rj-heb'), gold: [...document.querySelectorAll('.rj-gold, .rj-go')].filter(e => e.offsetParent && !e.closest('.rj-panel')).length,
     bg: ([...document.querySelectorAll('.rj-bga.on, .rj-bgb.on')][0] || {src:''}).src.split('/').pop(), lights: document.querySelectorAll('.rj-lamp').length, lit: document.querySelectorAll('.rj-lamp.on').length}; });
 async function note(p, who, what){ const w = await words(p); LOG.push(Object.assign({who, what}, w)); return w; }
 
 // the child's knowledge: placement answers and the reads he gets right (a deliberate miss where asked)
-async function placement(p, how, knows, who){ let n = 0; while(!(await p.$('.rj-card .rj-big')) && n < 16){
-    await p.waitForSelector('.rj-on .rj-heb, .rj-signs .rj-sign:not([disabled]), .rj-card .rj-big', {timeout:8000});
+async function placement(p, how, knows, who){ let n = 0; while(!(await p.$('.rj-banner .rj-big')) && n < 16){
+    await p.waitForSelector('.rj-on .rj-heb, .rj-signs .rj-sign:not([disabled]), .rj-banner .rj-big', {timeout:8000});
     if(await p.$('.rj-signs .rj-sign:not([disabled])')){   // a look-alike pair: he taps the one the grown-up names
       const pk = await J(p, () => { const m = (document.querySelector('.rj-line') || {}).textContent.match(/Which one is ([^?]+)\?/), N = window.KriahCourse.NAME || {}, nm = m && m[1].trim();
         const opts = [...document.querySelectorAll('.rj-sign')].map(b => b.dataset.o), right = opts.find(o => N[o] === nm) || opts[0]; return {opts, right}; });
       if(!n) await note(p, who, 'place-pick'), await shot(p, who + '-03d-place-pick');
       const tap = knows(pk.right) ? pk.right : pk.opts.find(o => o !== pk.right); await p.click(`.rj-sign[data-o="${tap}"]`); n++; await p.waitForTimeout(700); continue; }
-    if(await p.$('.rj-card .rj-big')) break;
+    if(await p.$('.rj-banner .rj-big')) break;
     const t = (await p.textContent('.rj-on .rj-heb').catch(() => '')) || ''; await score(p, how, knows(t)); n++; await p.waitForTimeout(160); }
   await note(p, who, 'placed'); await shot(p, who + '-04-placed'); return n; }
 
@@ -87,6 +87,9 @@ async function chapter(p, how, who, o){ o = o || {}; const seen = {}; let missRe
 
 async function begin(p, how, who, name, o){ await p.goto(o.url); await J(p, () => { window.RoyalJourney.reset(); window.RoyalJourney.state().sound = true; });   // the voice on, so the voice rule is really checked await p.waitForSelector('.rj-go'); await note(p, who, 'home'); await shot(p, who + '-00-home');
   const t0 = Date.now(); await press(p, how, '.rj-go'); await p.waitForSelector('#rjname'); await p.fill('#rjname', name); await shot(p, who + '-01-name'); await press(p, how, '.rj-go');
+  await p.waitForSelector('.rj-on .rj-heb, .rj-signs .rj-sign', {timeout:12000});   // Royal Next: he reads at once; the parent's questions and the microphone are in For grown-ups
+  if(!o.parent && !o.micDenied){ const setup = Math.round((Date.now() - t0) / 100) / 10; await note(p, who, 'first-read'); await shot(p, who + '-03c-first-read'); return setup; }
+  await press(p, how === 'keys' ? 'mouse' : how, '.rj-grown'); await p.waitForSelector('.rj-panel'); await J(p, () => document.querySelector('[data-mic]').click());
   await p.waitForSelector('.rp-card', {timeout:9000}); await shot(p, who + '-02-consent');
   if(o.parent){ await press(p, how, '.rp-parent'); await p.waitForSelector('#kkc-rec'); await p.check('input[name="kkc-who"][value="parent"]'); await p.check('input[name="kkc-rec"][value="no"]'); await shot(p, who + '-02b-consent-parent'); await press(p, how, 'form.rp-card .rj-go'); }
   else await press(p, how, '.rp-teacher');

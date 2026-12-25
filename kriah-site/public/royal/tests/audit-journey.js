@@ -165,16 +165,14 @@ async function runChecks(p, how, who, st){ const S = () => J(p, () => { const r 
 
 async function begin(p, how, name, o){ await p.goto(o.url); await J(p, () => { window.RoyalJourney.reset(); window.RoyalJourney.state().sound = true; });
   await press(p, how, '.rj-go'); await p.waitForSelector('#rjname'); await p.fill('#rjname', name); await press(p, how, '.rj-go');
-  await p.waitForSelector('.rp-card', {timeout:9000}); await press(p, how, '.rp-teacher');
-  await J(p, () => window.__setMic('denied', true)); await p.waitForSelector('.rj-meter, .rj-adult', {timeout:9000});
-  await press(p, how, '.rj-go').catch(() => {}); await p.waitForTimeout(700); await press(p, how, '.rj-adult');
+  // Royal Next: after the name he reads at once (the grown-up listens; the microphone check is in For grown-ups)
   await p.waitForSelector('.rj-on .rj-heb, .rj-signs .rj-sign', {timeout:12000}); }
-async function placement(p, how, knows){ let n = 0; while(!(await p.$('.rj-card .rj-big')) && n < 16){
-    await p.waitForSelector('.rj-on .rj-heb, .rj-signs .rj-sign:not([disabled]), .rj-card .rj-big', {timeout:8000});
+async function placement(p, how, knows){ let n = 0; while(!(await p.$('.rj-banner .rj-big')) && n < 16){
+    await p.waitForSelector('.rj-on .rj-heb, .rj-signs .rj-sign:not([disabled]), .rj-banner .rj-big', {timeout:8000});
     if(await p.$('.rj-signs .rj-sign:not([disabled])')){ const pk = await J(p, () => { const m = (document.querySelector('.rj-line') || {}).textContent.match(/Which one is ([^?]+)\?/), N = window.KriahCourse.NAME || {}, nm = m && m[1].trim();
         const opts = [...document.querySelectorAll('.rj-sign')].map(b => b.dataset.o); return {opts, right:opts.find(o => N[o] === nm) || opts[0]}; });
       const tap = knows(pk.right) ? pk.right : pk.opts.find(o => o !== pk.right); await p.click(`.rj-sign[data-o="${tap}"]`); n++; await p.waitForTimeout(700); continue; }
-    if(await p.$('.rj-card .rj-big')) break; const t = (await p.textContent('.rj-on .rj-heb').catch(() => '')) || ''; await score(p, how, knows(t)); n++; await p.waitForTimeout(160); }
+    if(await p.$('.rj-banner .rj-big')) break; const t = (await p.textContent('.rj-on .rj-heb').catch(() => '')) || ''; await score(p, how, knows(t)); n++; await p.waitForTimeout(160); }
   return {n, start:await J(p, () => window.RoyalJourney.reader().place.start)}; }
 async function next(p, how){ await press(p, how, '.rj-go'); await p.waitForSelector('.rj-home, .rj-title', {timeout:9000}).catch(() => {}); await p.waitForTimeout(400); await press(p, how, '.rj-go'); }
 
