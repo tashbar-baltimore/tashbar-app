@@ -24,32 +24,32 @@
     'g3-math/frac3d': { game: 'bakery', name: 'The Bakery', skill: 'MATH.FRAC.L04.05', does: 'hand over the bigger share' },
     /* Level K Math (g0-math) -> The Builders' Yard, chapter c00 The Tiny Yard (seat 2G, YARD-K 2026-12-17): K1 count, K2 teens, K3 make ten, K4 put together and take away, K5 tens */
     /* Kindergarten reading K-R1..K-R15 (Word Study K, seat WS1, k-read/mk.js): the K ABC games are the game halves */
-'k-read/r1': { game: 'k-abc', page: '/k-abc/play.html?u=1&g=train', name: 'K ABC: The Picture Train', skill: 'WS.GK.R01', does: "read pictures from left to right" },
+'k-read/r1': { game: 'k-abc', page: '/k-abc/play.html?u=1&g=train', name: 'K ABC: The Picture Train', skill: 'WS.GK.R01', does: "read pictures from left to right", more: ['/k-abc/play.html?u=1&g=opener', '/k-abc/play.html?u=1&g=paths'] },
     'k-read/r2': { game: 'k-abc', page: '/k-abc/play.html?u=1&g=rhyme', name: 'K ABC: Rhyme Pond', skill: 'WS.GK.R02', does: "hear words that rhyme" },
     'k-read/r3': { game: 'k-abc', page: '/k-abc/play.html?u=1&g=clap', name: 'K ABC: Drum Hill', skill: 'WS.GK.R03', does: "clap the parts of a word" },
-    'k-read/r4': { game: 'k-abc', page: '/k-abc/play.html?u=1&g=sort', name: 'K ABC: Sound Garden', skill: 'WS.GK.R04', does: "hear the first sound of a word" },
-    'k-read/r5': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=s-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R05', does: "find the letter for the start of sun" },
-    'k-read/r6': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=a-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R06', does: "find the letter for the start of apple" },
-    'k-read/r7': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=t-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R07', does: "find the letter for the start of top" },
-    'k-read/r8': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=p-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R08', does: "find the letter for the start of pot" },
-    'k-read/r9': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=slide', name: 'K ABC: The Word Slide', skill: 'WS.GK.R09', does: "put sounds together to read a word" },
-    'k-read/r10': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=i-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R10', does: "find the letter for the start of igloo" },
-    'k-read/r11': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=n-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R11', does: "find the letter for the start of nest" },
-    'k-read/r12': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=m-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R12', does: "find the letter for the start of moon" },
-    'k-read/r13': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=d-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R13', does: "find the letter for the start of dog" },
-    'k-read/r14': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=boxes', name: 'K ABC: Sound Boxes', skill: 'WS.GK.R14', does: "hear each sound in a word" },
-    'k-read/r15': { game: 'k-abc', page: '/k-abc/play.html?u=ra&g=opener', name: 'K ABC: Review Day', skill: 'WS.GK.R15', does: "read and build words with 8 letters" },
-    'k-read/r16': { game: 'k-abc', page: '/k-abc/play.html?u=4&g=g-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R16', does: "find the letter for the start of goat" },
-    'k-read/r17': { game: 'k-abc', page: '/k-abc/play.html?u=4&g=o-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R17', does: "find the letter for the start of octopus" },
-    'k-read/r18': { game: 'k-abc', page: '/k-abc/play.html?u=4&g=c-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R18', does: "find the letter for the start of cat" },
-    'k-read/r19': { game: 'k-abc', page: '/k-abc/play.html?u=4&g=k-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R19', does: "find the letter for the start of kite" },
-    'k-read/r20': { game: 'k-abc', page: '/k-abc/play.html?u=4&g=e-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R20', does: "find the letter for the start of egg" },
+    'k-read/r4': { game: 'k-abc', page: '/k-abc/play.html?u=1&g=sort', name: 'K ABC: Sound Garden', skill: 'WS.GK.R04', does: "hear the first sound of a word", more: ['/k-abc/play.html?u=1&g=fixit', '/k-abc/play.html?u=1&g=review', '/k-abc/play.html?u=1&g=check'] },
+    'k-read/r5': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=s-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R05', does: "find the letter for the start of sun", more: ['/k-abc/play.html?u=2&g=opener', '/k-abc/play.html?u=2&g=s-trace', '/k-abc/play.html?u=2&g=s-hunt'] },
+    'k-read/r6': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=a-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R06', does: "find the letter for the start of apple", more: ['/k-abc/play.html?u=2&g=a-trace', '/k-abc/play.html?u=2&g=a-hunt'] },
+    'k-read/r7': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=t-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R07', does: "find the letter for the start of top", more: ['/k-abc/play.html?u=2&g=t-trace', '/k-abc/play.html?u=2&g=t-hunt'] },
+    'k-read/r8': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=p-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R08', does: "find the letter for the start of pot", more: ['/k-abc/play.html?u=2&g=p-trace', '/k-abc/play.html?u=2&g=p-hunt'] },
+    'k-read/r9': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=slide', name: 'K ABC: The Word Slide', skill: 'WS.GK.R09', does: "put sounds together to read a word", more: ['/k-abc/play.html?u=2&g=slide2', '/k-abc/play.html?u=2&g=story', '/k-abc/play.html?u=2&g=fixit', '/k-abc/play.html?u=2&g=review', '/k-abc/play.html?u=2&g=check'] },
+    'k-read/r10': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=i-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R10', does: "find the letter for the start of igloo", more: ['/k-abc/play.html?u=3&g=opener', '/k-abc/play.html?u=3&g=i-trace', '/k-abc/play.html?u=3&g=i-hunt'] },
+    'k-read/r11': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=n-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R11', does: "find the letter for the start of nest", more: ['/k-abc/play.html?u=3&g=n-trace', '/k-abc/play.html?u=3&g=n-hunt'] },
+    'k-read/r12': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=m-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R12', does: "find the letter for the start of moon", more: ['/k-abc/play.html?u=3&g=m-trace', '/k-abc/play.html?u=3&g=m-hunt'] },
+    'k-read/r13': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=d-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R13', does: "find the letter for the start of dog", more: ['/k-abc/play.html?u=3&g=d-trace', '/k-abc/play.html?u=3&g=d-hunt'] },
+    'k-read/r14': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=boxes', name: 'K ABC: Sound Boxes', skill: 'WS.GK.R14', does: "hear each sound in a word", more: ['/k-abc/play.html?u=3&g=slide', '/k-abc/play.html?u=3&g=slide2', '/k-abc/play.html?u=3&g=fixit', '/k-abc/play.html?u=3&g=review', '/k-abc/play.html?u=3&g=check'] },
+    'k-read/r15': { game: 'k-abc', page: '/k-abc/play.html?u=ra&g=opener', name: 'K ABC: Review Day', skill: 'WS.GK.R15', does: "read and build words with 8 letters", more: ['/k-abc/play.html?u=ra&g=bingo', '/k-abc/play.html?u=ra&g=chalk', '/k-abc/play.html?u=ra&g=catch', '/k-abc/play.html?u=ra&g=bridge', '/k-abc/play.html?u=ra&g=speed', '/k-abc/play.html?u=ra&g=check'] },
+    'k-read/r16': { game: 'k-abc', page: '/k-abc/play.html?u=4&g=g-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R16', does: "find the letter for the start of goat", more: ['/k-abc/play.html?u=4&g=opener', '/k-abc/play.html?u=4&g=g-meet', '/k-abc/play.html?u=4&g=g-trace'] },
+    'k-read/r17': { game: 'k-abc', page: '/k-abc/play.html?u=4&g=o-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R17', does: "find the letter for the start of octopus", more: ['/k-abc/play.html?u=4&g=o-meet', '/k-abc/play.html?u=4&g=o-trace', '/k-abc/play.html?u=4&g=slide'] },
+    'k-read/r18': { game: 'k-abc', page: '/k-abc/play.html?u=4&g=c-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R18', does: "find the letter for the start of cat", more: ['/k-abc/play.html?u=4&g=c-meet', '/k-abc/play.html?u=4&g=c-trace'] },
+    'k-read/r19': { game: 'k-abc', page: '/k-abc/play.html?u=4&g=k-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R19', does: "find the letter for the start of kite", more: ['/k-abc/play.html?u=4&g=k-meet', '/k-abc/play.html?u=4&g=k-trace', '/k-abc/play.html?u=4&g=ksort'] },
+    'k-read/r20': { game: 'k-abc', page: '/k-abc/play.html?u=4&g=e-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R20', does: "find the letter for the start of egg", more: ['/k-abc/play.html?u=4&g=e-meet', '/k-abc/play.html?u=4&g=e-trace', '/k-abc/play.html?u=4&g=slide2', '/k-abc/play.html?u=4&g=fixit', '/k-abc/play.html?u=4&g=review', '/k-abc/play.html?u=4&g=check'] },
     /* K-R21..K-R46 (seat WSK-GAME 2026-12-22): K ABC Units 5-7 (u5.js, u6.js, u7.js); hunts made from units/hunts.js, never the same play twice in a row */
     'k-read/r21': { game: 'k-abc', page: '/k-abc/play.html?u=5&g=u-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R21', does: "find the letter for the start of umbrella" },
     'k-read/r22': { game: 'k-abc', page: '/k-abc/play.html?u=5&g=r-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R22', does: "find the letter for the start of rabbit" },
     'k-read/r23': { game: 'k-abc', page: '/k-abc/play.html?u=5&g=h-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R23', does: "find the letter for the start of horse" },
     'k-read/r24': { game: 'k-abc', page: '/k-abc/play.html?u=5&g=b-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R24', does: "find the letter for the start of bee" },
-    'k-read/r25': { game: 'k-abc', page: '/k-abc/play.html?u=5&g=f-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R25', does: "find the letter for the start of fish" },
+    'k-read/r25': { game: 'k-abc', page: '/k-abc/play.html?u=5&g=f-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R25', does: "find the letter for the start of fish", more: ['/k-abc/play.html?u=5&g=slide'] },
     'k-read/r26': { game: 'k-abc', page: '/k-abc/play.html?u=6&g=l-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R26', does: "find the letter for the start of lock" },
     'k-read/r27': { game: 'k-abc', page: '/k-abc/play.html?u=6&g=j-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R27', does: "find the letter for the start of jar" },
     'k-read/r28': { game: 'k-abc', page: '/k-abc/play.html?u=6&g=v-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R28', does: "find the letter for the start of van" },
@@ -876,7 +876,11 @@
       var G = GAMES[h.game];
       /* lv (seat 2L): the lesson's own levels ("C1,A2,A4"), when two lessons share a skill code (sky-bridges reads ?lv=) */
       var lv = (o && o.lv) || (m && m.game === h.game && m.lv) || '';
-      return { game: h.game, name: G.name, pic: G.pic, alt: G.alt, skill: skill, lv: lv, does: hit ? hit.does : '', ready: !!hit && G.back !== false };
+      /* G-KABC 12-25: a game that lives outside games/ (K ABC, K Numbers, K Shapes) has its page on the lesson's own line; without it the
+         lesson's button opened /games/<game>/index.html, a page that does not exist. The lesson's own line first (lessons can share a skill). */
+      var src = m && m.game === h.game && m.page ? m : hit && hit.page ? hit : null;
+      return { game: h.game, name: G.name, pic: G.pic, alt: G.alt, skill: skill, lv: lv, does: hit ? hit.does : '', ready: !!hit && G.back !== false,
+        page: src ? src.page : undefined, more: src && src.more ? src.more : undefined, key: k };
     },
     url: function (h) { var nm = /[?&]nomoney=1(&|$)/.test(location.search) ? '&nomoney=1' : '';   /* a lesson opened with no money (a 2.0 test boy) opens its game with no money too */
       if (h.page) return h.page + (h.page.indexOf('?') < 0 ? '?' : '&') + 'from=lesson' + nm; return '/games/' + h.game + '/index.html?skill=' + encodeURIComponent(h.skill) + (h.lv ? '&lv=' + encodeURIComponent(h.lv) : '') + '&from=lesson' + nm; },
@@ -884,6 +888,14 @@
     open: function (k, onClose) {
       var h = k && typeof k === 'object' ? k : this.of(k);   /* k may be a picked half ({ game, name, skill }) */
       if (!h || open) { if (!h && onClose) onClose(); return !!h; }
+      /* THE RETURNING ROUTE (G-KABC 12-25): a lesson line may list more games for the same skill (more: [pages]). The first time he opens
+         the lesson's game he gets its own game; each time he comes back to it, the next one in the list, in order, then its own game again.
+         The daily lesson does not change (one button, one game); kept on this device ('tl2-more'), never money or mastery. */
+      if (h.more && h.more.length && h.page) {
+        var mk = (typeof k === 'string' ? k : h.key) || here(), mt = {}; try { mt = JSON.parse(localStorage.getItem('tl2-more') || '{}') || {}; } catch (e) {}
+        var turn = (+mt[mk] || 0) % (h.more.length + 1); mt[mk] = turn + 1; try { localStorage.setItem('tl2-more', JSON.stringify(mt)); } catch (e) {}
+        if (turn) { h = Object.assign({}, h, { page: h.more[turn - 1] }); }
+      }
       var d = document.createElement('div');
       d.className = 'half-game';
       d.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#0d1a33';
