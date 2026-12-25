@@ -1,0 +1,9 @@
+# Orbital Expedition proof 7 — short viewport and reteach repair (not independently cleared)
+
+Exact game commit `45ec0f0ee46fc4adf0926b8680a7bcc63f386460`, isolated branch `claude/claim-g-orbital-expedition`; proof6 exact a04cee9dd16f059660055d52c85a2a96e46469d7 preserved.
+
+- Wide short CSS (width >=651, height <=620): fixed viewport shell with title/controls, task at left above 44px D-pad/answer controls, world at right spanning both lower rows. Existing desktop and tall phone layouts retained. Compact narrow short CSS reduces padding and controls, keeps task and canvas visible before flight. No game/academic changes. Actual CSS layout must be independently verified, especially 911x512 and 1024x576 and narrow 260x563.
+- Rectangle worked example uses a different correct plotted point: if job answer is (4,3), example uses valid (3,4), and text/SVG built from the same point. All 1024 possible jobs tested, including all 16 matching the old example; no matching target.
+- Same 1596 practice variants, private receipts, deck behavior, physical cargo/dock and no idle credit. Slight cargo edge lean left unchanged: no unrelated geometry change.
+
+Owner tests: exact replay 260 expeditions / 3120 jobs, 12,000 cargo layouts pass; help7 1024/1024 distinct; native canvas VM 1366x490/390x405 12 jobs/9 unaided/22 decisions each, simulated only. Browser regression `test-layout7.py` targets actual 1366x768, 390x844, 911x512, 1024x576, 260x563 with true map clicks and viewport geometry checks before/after flight; syntax verified. Not executed because Playwright Chromium executable is absent. To run: local server at 8874 from repo root then Python test; set ORBITAL_CHROMIUM if needed. Independent REV-G-ORBITAL-7 free; inspect at 150% equivalent, actual keyboard/touch and no scroll loss. No publication, audio/art changes or release.
