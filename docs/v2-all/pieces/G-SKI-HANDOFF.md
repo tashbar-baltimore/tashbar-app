@@ -25,6 +25,13 @@ All sounds go through `K.sound` (after a tap only, mute, and ducked under the vo
 
 Not done: no new scenery art. The ridges are the gate rows and the chart on the existing slope sections; a painted twin-ridge backdrop needs an art order.
 
+**REV-G-SKI-5 fixes (same commit):**
+- **MUST-1:** when the line comes, his skis go to the gold flag (world.js `line()` and `fine(true)` set `st.tx = lineX(spec.start)`; the skier glides there). Each tap is one mark counted from the flag. Standing still crosses on the start number, which is always wrong.
+  - Test: the gk5 line check now spends its first line doing nothing. It must be a miss that is not counted; the next line, stepped mark by mark, must be right.
+- **SHOULD-1:** on a phone, the racer twist says its line aloud but shows no banner over the Trail Markers, Pick-up or Twin Ridges card.
+- **SHOULD-2:** a right mark shows one pop line ("On the mark: 357!"); the hop shows itself, with no "Big hop!" text.
+- **SHOULD-3:** Numpad 4 and Numpad 6 steer, read by `e.code`, so NumLock does not matter.
+
 Checks: `CP_ONLY=ridge node v2/tests/cedar-peak.js` (1366 keys: a planted wrong row must name the place and not count, then a right ridge counts; 390 taps: right and counted).
 
 ## 2026-12-25: G-SKI-5, PATROL PICK-UP + TRAIL MARKERS + natural motion and sound (session_012aQwm2dTR6Hmws2oujQJwv, two-hour rule: G-SKI quiet since 12-24 06:29)

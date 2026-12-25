@@ -159,6 +159,11 @@ module.exports = async function (browser) {
           if (!e.dropped) out.fails.push(tag + ': Drop one never ran'); if (!e.ok) out.fails.push(tag + ': an exact load (after Drop one) was not judged right: ' + JSON.stringify(e.got) + ' for ' + JSON.stringify(e.dig));
           else if (e.right !== r0 + 1) out.fails.push(tag + ': the right load did not count (' + r0 + ' then ' + e.right + ')');
           else out.oks.push(tag + ': by keys he loaded exactly ' + JSON.stringify(e.dig) + ' (one extra, then Drop one), judged right and counted'); done = true; break; }
+        if (c && c.ln && !c.ln.done && s.line && !pg.__idled) {   /* REV-G-SKI-5 MUST-1: the first line he does nothing: his skis are on the gold flag, so he crosses on the start number and it is a miss, never counted */
+          pg.__idled = true; const ri = s.right; await pg.waitForFunction(() => { const c = window.__peak.state().cur; return !c || !c.ln || c.ln.done; }, null, { timeout: 40000, polling: 150 });
+          const e = await pg.evaluate(() => { const s = window.__peak.state(); return { ok: s.cur && s.cur.ok, right: s.R.right, at: window.__peak.W.pk().line ? window.__peak.W.pk().line.at : null }; });
+          if (e.ok || e.right !== ri) out.fails.push(tag + ': a skier who never moved on the line was counted right (from the gold flag ' + c.ln.start + ')'); else out.oks.push(tag + ': still on the line: his skis sit on the gold flag (' + c.ln.start + '), crossing there is a miss, not counted');
+          continue; }
         if (c && c.ln && !c.ln.done && s.line) { if (r0 == null) { r0 = s.right; c.want = +(await pg.evaluate(([lv, i]) => window.__peak.B.judge(lv, i, '').right, [c.lv, c.i])); pg.__want = c.want; }
           const at = s.line.at; if (at !== pg.__want) { if (touch) await pg.touchscreen.tap(at < pg.__want ? w * 0.9 : w * 0.1, h * 0.6); else await pg.keyboard.press(at < pg.__want ? 'ArrowRight' : 'ArrowLeft'); await pg.waitForTimeout(140); continue; }
           if (s.line.d < 3) { await pg.waitForFunction(() => { const c = window.__peak.state().cur; return !c || !c.ln || c.ln.done; }, null, { timeout: 30000, polling: 150 });

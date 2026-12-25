@@ -333,7 +333,7 @@ function lineCross(v) {
   const j = B.judge(it.lv, it.i, String(v)); it.ok = !!j.ok; it.right = j.right; it.chosen = String(v); it.mistake = j.ok ? null : j.mistake || 'other';
   if (!j.ok && (!j.mistake || j.mistake === 'other')) it.px = { say: 'That was ' + v + '. ' + it.q + ' is ' + j.right + '.', html: HP.why(it, j.right, 'other') };
   const S5 = gk5().line; if (!it.again && !it.more) { if (it.ok) { S5.row++; S5.ok++; if (S5.row >= 2 && S5.lv < 2) { S5.lv = 2; setTimeout(() => K.sound('game-jingle-chapter', 0.5), 1400); setTimeout(() => S.banner('<b>Trail Markers, Level 2!</b> Now only the hundreds are marked.'), 1400); } if (S5.ok === 3) setTimeout(() => { SFX.earned(); S.banner('<b>You earned Sharp edges!</b> You slow down sooner for the line.'); }, 2600); } else S5.row = 0; save(); }
-  if (it.ok) { trickPop('On the mark: ' + v + '!'); SFX.mark(); setTimeout(() => { if (W.jump()) { SFX.whoosh(); trickPop('Big hop!'); } }, 350); }   /* right on the mark: he springs off it */
+  if (it.ok) { trickPop('On the mark: ' + v + '!'); SFX.mark(); setTimeout(() => { if (W.jump()) SFX.whoosh(); }, 350); }   /* REV-G-SKI-5 SHOULD-2: one pop line, the hop shows itself */   /* right on the mark: he springs off it */
   passed(it.ok);
 }
 /* ---------- G-SKI-6 (DEC25): TWIN RIDGES (P3 Compare) ----------
@@ -660,7 +660,7 @@ function twistKind(ch) { const n = parseInt(String(ch).slice(1), 10) || 1; retur
    level, a miss lets it pull away. 2 of the 3 right: he caught it, a head start in the final stretch. No money. */
 function chaseStep(ok) { const t = R && R.twist; if (!t || t.done || t.chase == null) return; t.ok += ok ? 1 : 0; t.chase = Math.max(-0.9, Math.min(0.3, t.chase + (ok ? 0.25 : -0.3))); W.sled(t.chase); if (ok && t.ok === 1) oops(1100); }
 function twistStart() { const k = twistKind(R.ch); R.twist = { kind: k, left: 2, got: 0, ok: 0, chase: -0.35 };
-  const run = R; setTimeout(() => { if (R === run && R.twist && !R.twist.done) { W.sled(R.twist.chase); TELL('The Pine Ridge racer is ahead! Catch him.'); S.banner(innerWidth < 600 ? '<b>The racer!</b> Catch him: 2 of 3 right.' : '<b>The Pine Ridge racer is ahead!</b> Catch him: 2 of these 3 right.'); SFX.bells(); } }, 1800); S.banner('<b>' + TWISTS[k].split('!')[0] + '!</b>' + TWISTS[k].slice(TWISTS[k].indexOf('!') + 1));
+  const run = R; setTimeout(() => { if (R === run && R.twist && !R.twist.done) { W.sled(R.twist.chase); TELL('The Pine Ridge racer is ahead! Catch him.'); if (!(innerWidth < 600 && cur && (cur.lnOn || cur.pk || cur.rr))) S.banner(innerWidth < 600 ? '<b>The racer!</b> Catch him: 2 of 3 right.' : '<b>The Pine Ridge racer is ahead!</b> Catch him: 2 of these 3 right.'); SFX.bells(); } }, 1800); S.banner('<b>' + TWISTS[k].split('!')[0] + '!</b>' + TWISTS[k].slice(TWISTS[k].indexOf('!') + 1));
   if (k === 'crystal') W.crystal(true); if (k === 'whiteout') { W.whiteout(true); SFX.wind(true, 0.12); } if (k === 'rush') { SFX.bells(); R.twist.sp = W.want(); W.speed(R.twist.sp * 1.5); W.tuck(true); SFX.wind(true, 0.1); } }   /* J4 review 2: a rush he feels: half again as fast, tucked, wind up */
 function twistEnd(quiet) { const t = R.twist; if (!t || t.done) return; t.done = true;
   if (t.chase != null) { R.caught = t.ok >= 2; W.sled(R.caught ? 0.4 : -0.9); const run = R; setTimeout(() => { if (R === run && !R.stretch) W.sled(null); }, 2200);
@@ -734,6 +734,7 @@ function backToLesson() { try { SP(''); if (window.speechSynthesis) window.speec
    before them (no clock). The gate his skis cross is his answer (W.onCross), never a tap. A pole clipped is a wobble, never the answer. */
 const TOUCH = () => innerWidth < 600 || !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
 const HK = { ArrowLeft: -1, a: -1, A: -1, ArrowRight: 1, d: 1, D: 1 }, held = new Set(), sides = new Map();
+function kk(e) { return e.code === 'Numpad4' ? 'ArrowLeft' : e.code === 'Numpad6' ? 'ArrowRight' : e.key; }
 function feed() { let d = 0; held.forEach(k => { d += HK[k]; }); sides.forEach(v => { d += v; }); W.hold(Math.sign(d)); }
 function readyToGo() { return !!(R && armed && cur && cur.ok == null && W.gatesUp() && !W.going() && !W.isPaused() && $('#why') && $('#why').hidden); }
 function push() { if (!readyToGo()) return false; input(); if (W.go()) { cur.goAt = performance.now(); const h = $('#hint'); if (h) h.hidden = true; SFX.carve(); return true; } return false; }
@@ -743,14 +744,14 @@ addEventListener('keydown', e => {
   if (W && W.free && R && (e.target.closest && e.target.closest('input,textarea'))) return;
   if (R && cur && cur.pk && !cur.pk.judged && (e.key === 'Backspace' || e.key === 'z' || e.key === 'Z')) { e.preventDefault(); pickDrop(); return; }   /* G-SKI-5: Drop one */
   if (ctlKey(e)) return;   /* CEDAR-PEAK-2: pause, turbo, speed up and slow down; while paused nothing else moves */
-  if (W && W.free && R && HK[e.key]) { e.preventDefault(); input(); if (!e.repeat && !W.gatesUp()) W.steer(HK[e.key]); held.add(e.key); feed(); return; }   /* held: he steers, also across the gate line */
+  const hk = kk(e); if (W && W.free && R && HK[hk]) { e.preventDefault(); input(); if (!e.repeat && !W.gatesUp()) W.steer(HK[hk]); held.add(hk); feed(); return; }   /* REV-G-SKI-5 SHOULD-3: the number pad's 4 and 6 steer too */   /* held: he steers, also across the gate line */
   if (W && W.free && R && armed && /^[1-4]$/.test(e.key)) { const n = +e.key - 1; if (n < W.lanes()) { e.preventDefault(); input(); W.aim(n); push(); } return; }   /* a number: his line to that gate, and on */
   if (W && W.free && R && armed && W.gatesUp() && (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === 'Enter') && !(e.target.closest && e.target.closest('button'))) { e.preventDefault(); push(); return; }
   const l = laneFromKey(e.key); input(); if (l >= 0 && armed && !(W && W.free)) { e.preventDefault(); if (!/^Arrow/.test(e.key) || performance.now() - steerAt > 700) choose(l); }   /* an arrow still held from steering a bend never picks a gate by itself */
   else if (!armed && R && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && W.steer(e.key === 'ArrowLeft' ? -1 : 1)) { e.preventDefault(); steerAt = performance.now(); }
   else if (R && e.key === ' ' && $('#why') && $('#why').hidden && !document.querySelector('.gk-pay, .sl-end')) {   /* jump: Space (any time he rides, never a focused button's click), or Up between gates */
     e.preventDefault(); if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); W.jump(); } });
-addEventListener('keyup', e => { if (PEDAL[e.key] && pedal.delete(e.key)) throttle(); if (HK[e.key] && held.delete(e.key) && W) feed(); });
+addEventListener('keyup', e => { if (PEDAL[e.key] && pedal.delete(e.key)) throttle(); const hk = kk(e); if (HK[hk] && held.delete(hk) && W) feed(); });
 addEventListener('blur', () => { held.clear(); sides.clear(); fing.clear(); pedal.clear(); padHeld = 0; if (W) { feed(); throttle(); } });
 $('#world').addEventListener('pointerdown', e => { if (PZ) return; if (W && W.free && R) { input();
     if (armed && W.gatesUp()) { const l = W.laneAt(e.clientX), sc = l >= 0 && W.screenOf(l); if (sc && Math.abs(sc.x - e.clientX) < 70 && Math.abs(sc.y - e.clientY) < 60) { W.aim(l); return; } }   /* a tap on a board: his line goes there */
