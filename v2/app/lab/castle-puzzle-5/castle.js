@@ -402,7 +402,7 @@ var GS = {
   plaque: function (r) { return GS.face(r); },
   layout: function (r) { var x0 = r.x0;
     if (!r.shelves) { var sp = {}, L = SNOWBANK.level(r.slv); L.items.forEach(function (x, i) { if (x[0] === 'sort') SNOWBANK.item(r.slv, i).gates.forEach(function (g) { sp[g] = 1; }); }); r.shelves = shuffle(Object.keys(sp)); r.placed = []; }
-    var n = r.shelves.length; r.objs = [{ id: 'bell', x: x0 + 1, y: 1, solid: true, label: 'Ring the bell to hear the word' }].concat(r.shelves.map(function (s, k) { return { id: 'shelf', sp: s, x: x0 + 7 - (n - 1) + 2 * k, y: 7, solid: true, label: 'Put it on the ' + s + ' shelf' }; })); },
+    var n = r.shelves.length; r.objs = [{ id: 'bell', x: x0 + 1, y: 1, solid: true, label: 'Ring the bell to hear the word' }].concat(r.shelves.map(function (s, k) { return { id: 'shelf', sp: s, x: x0 + 7 - (n - 1) + 2 * k, y: 6, solid: true, label: 'Put it on the ' + s + ' shelf' }; })); },
   begin: function (r) { var it = r.item.it; hero.bag = []; r.gs = GS.right(r.item); r.showWord = !voiceOK;
     r.tiles = [{ tok: '', x: r.x0 + 2, y: 3, home: [r.x0 + 2, 3], state: 'floor', scroll: true }]; GS.refresh(r);
     if (voiceOK) setTimeout(function () { if (r.item && r.item.it === it && !demo) speak(it.word, true); }, 450); },
@@ -455,9 +455,9 @@ var GS = {
     /* the bookcase door: it slides up when the wall is full */
     var dy = r.open ? -Math.min(1, r.lightT == null ? 1 : r.lightT * 2) * 0.9 * S : 0, dxp = P(x0 + 14), dyp = Q(4) + dy;
     ctx.fillStyle = '#5a3f28'; ctx.fillRect(dxp, dyp, S, S); for (var s = 0; s < 3; s++) { ctx.fillStyle = ['#7a3b2a', '#2f5a6b', '#6b5a2a'][s]; ctx.fillRect(dxp + 0.12 * S + s * 0.26 * S, dyp + 0.12 * S, 0.2 * S, 0.34 * S); ctx.fillRect(dxp + 0.12 * S + s * 0.26 * S, dyp + 0.56 * S, 0.2 * S, 0.34 * S); }
-    label('LIBRARY · ' + (r.placed ? r.placed.length : 0) + ' of ' + (NEED[r.kind] || 3), P(x0 + 13.6), Q(8.5), S * 0.26, '#c9bfa8', 'right');
+    label('LIBRARY · ' + (r.placed ? r.placed.length : 0) + ' of ' + (NEED[r.kind] || 3), P(x0 + 7.5), Q(8.5), S * 0.26, '#c9bfa8');
     if (r.open) banner(P(x0 + 4), Q(0.05), S, DEFS.B.color); },
-  plaqueX: 4, plaqueW: 6
+  plaqueX: 8.2, plaqueW: 4.6
 };
 function scrollIcon(x, y, S, txt) { var w = 1.1 * S, h = 0.5 * S; ctx.fillStyle = '#efe2c0'; ctx.fillRect(x - w / 2, y - h / 2, w, h); ctx.fillStyle = '#c9a45a'; ctx.fillRect(x - w / 2 - 0.06 * S, y - h / 2 - 0.05 * S, 0.12 * S, h + 0.1 * S); ctx.fillRect(x + w / 2 - 0.06 * S, y - h / 2 - 0.05 * S, 0.12 * S, h + 0.1 * S);
   ctx.strokeStyle = '#5b4a3c'; ctx.lineWidth = 1.5; ctx.strokeRect(x - w / 2, y - h / 2, w, h); if (txt) label(txt, x, y + 0.02 * S, h * 0.62, '#2b1d06', 'center', w - 6); }
@@ -473,8 +473,8 @@ var GL = {
   ask: function (it) { return 'Fill the lock to ' + GL.target(it) + '.'; },
   sub: function (it) { return 'The lock has ' + GL.d(it) + ' equal parts. Turn the wheel. Then pull the lever.'; },
   plaque: function (r) { return GL.target(r.item) + ' full'; },
-  layout: function (r) { var x0 = r.x0; for (var x = LK0; x < LK1; x++) for (var y = 1; y < RH - 1; y++) setT(x0 + x, y, 2); r.bridgeRow = 4;
-    r.objs = [{ id: 'wheel', x: x0 + 6, y: 6, solid: true, label: 'Turn the wheel: 1 more part' }, { id: 'lever', x: x0 + 6, y: 2, solid: true, label: 'Pull the lever' }]; },
+  layout: function (r) { var x0 = r.x0; for (var x = LK0; x < LK1; x++) { for (var y = 1; y < 7; y++) setT(x0 + x, y, 2); setT(x0 + x, 7, 1); } r.bridgeRow = 4;
+    r.objs = [{ id: 'wheel', x: x0 + 6, y: 5, solid: true, label: 'Turn the wheel: 1 more part' }, { id: 'lever', x: x0 + 6, y: 2, solid: true, label: 'Pull the lever' }]; },
   begin: function (r) { r.n = 0; r.d = GL.d(r.item); r.wl = r.wl || 0; },
   turn: function (r, dn) { if (r.busy || r.open) return; var n = r.n + dn;
     if (n > r.d) { say('The lock is full. Take one back.', 'miss', 2200); return; } if (n < 0) return;
@@ -494,16 +494,16 @@ var GL = {
     return 'You filled <b>' + r.n + '/' + r.d + '</b>. That is ' + (mine > want ? 'more' : 'less') + ' than <b>' + esc(GL.target(r.item)) + '</b>. ' + (mine > want ? 'Let some out.' : 'Let more in.'); },
   guide: function (r) { var it = r.item, j = RIVERBANK.judge(it.lv, it.i, ''), n = +j.right.split('/')[0];
     return [{ t: 'The lock has <b>' + r.d + ' equal parts</b>.', auto: 2.2 },
-      { t: esc(j.why), auto: 3.4 },
+      { t: '<b>' + esc(GL.target(it)) + '</b> is the same as <b>' + j.right + '</b>.', auto: 3 },
       { t: 'Turn the wheel until <b>' + n + ' of ' + r.d + '</b> parts are full.', ok: function () { return r.n === n; }, warn: function () { return r.n > n ? 'Too much. Take one back.' : ''; } },
       { t: 'Pull the lever.', ok: function () { return false; }, warn: function () { return r.n !== n ? 'Make it ' + n + ' parts again.' : ''; } }]; },
   demo: function (r, it) { var j = RIVERBANK.judge(it.lv, it.i, ''), n = +j.right.split('/')[0], x0 = r.x0, st = [];
     st.push({ act: function () { r.n = 0; } }, { say: '<b>Watch me.</b> Fill the lock to <b>' + esc(GL.target(it)) + '</b>. It has <b>' + r.d + ' equal parts</b>.' }, { wait: 2.6 });
-    st.push({ say: esc(j.why) }, { wait: 3 }, { walk: [x0 + 5.5, 6.5] });
+    st.push({ say: '<b>' + esc(GL.target(it)) + '</b> is the same as <b>' + j.right + '</b>. Watch the water.' }, { wait: 3 }, { walk: [x0 + 5.5, 5.5] });
     for (var c = 1; c <= n; c++) (function (c) { st.push({ act: function () { r.n = c; r.drop = { t: 0.3 }; sfx('water', 0.35); say(c + ' of ' + r.d + ' parts.', 'demo', 0, 'point'); } }, { wait: 0.9 }); })(c);
     st.push({ walk: [x0 + 5.5, 2.5] }, { act: function () { sfx('lever', 0.5); r.anim = { k: 'float', t: 0 }; say('<b>' + n + '/' + r.d + '</b> is the same as <b>' + esc(GL.target(it)) + '</b>. The boat rises!', 'good'); } }, { wait: 2.4 }, { act: function () { r.anim = null; } });
     return st; },
-  draw: function (r, P, Q, S) { var x0 = r.x0, cx = P(x0 + LK0), cw = (LK1 - LK0) * S, top = Q(1), hh = (RH - 2) * S, bot = top + hh, d = r.d || 1;
+  draw: function (r, P, Q, S) { var x0 = r.x0, cx = P(x0 + LK0), cw = (LK1 - LK0) * S, top = Q(1), hh = 6 * S, bot = top + hh, d = r.d || 1;
     var fl = r.anim && r.anim.k === 'float', want = r.open ? 1 : r.n / d; r.wl = (r.wl || 0) + (want - (r.wl || 0)) * 0.12;
     ctx.fillStyle = '#2a221d'; ctx.fillRect(cx, top, cw, hh);
     var slosh = r.anim && r.anim.k === 'jam' ? Math.sin(r.anim.t * 18) * 0.12 * S * Math.max(0, 1 - r.anim.t) : 0, wy = bot - r.wl * hh;
@@ -523,9 +523,9 @@ var GL = {
     ctx.fillStyle = '#4b3a2c'; ctx.fillRect(lx - 0.25 * S, lyy, 0.5 * S, 0.18 * S); ctx.strokeStyle = '#c9a45a'; ctx.lineWidth = Math.max(3, 0.08 * S); ctx.beginPath(); ctx.moveTo(lx, lyy); ctx.lineTo(lx + (pulled ? 0.32 : -0.32) * S, lyy - 0.5 * S); ctx.stroke();
     ctx.fillStyle = '#b5483a'; ctx.beginPath(); ctx.arc(lx + (pulled ? 0.32 : -0.32) * S, lyy - 0.5 * S, 0.1 * S, 0, 7); ctx.fill();
     label(r.n + ' of ' + d + ' parts', P(x0 + 6.5), Q(4.5), S * 0.3, '#c9bfa8');
-    label('WATER LOCK', P(x0 + 13.6), Q(8.5), S * 0.26, '#c9bfa8', 'right');
+    label('WATER LOCK', P(x0 + 7.5), Q(8.5), S * 0.26, '#c9bfa8');
     if (r.open) banner(P(x0 + 4), Q(0.05), S, DEFS.C.color); },
-  plaqueX: 1.5, plaqueW: 5.5
+  plaqueX: 2.1, plaqueW: 4.1
 };
 var NEED = { sort: 3, lock: 2, rapid: 4 };
 var PLANS = { A: PLAN, B: ['demo', 'p', 'p', 'sort', 'sort', 'rapid', 'crest'], C: ['demo', 'p', 'p', 'lock', 'lock', 'rapid', 'crest'] };
@@ -537,15 +537,19 @@ function rapidMode(r) { var k = wing.id === 'B' ? 'sort' : wing.id === 'C' ? 'lo
   if (mk <= mb) return 'base'; if (k === 'sort') r.slv = Object.keys(lvs).sort(function (a, b) { return lvs[b] - lvs[a]; })[0]; return k; }
 
 /* ---------------- sound (approved library sounds only; Sound on/off; music after the first tap, quiet under speech) ---------------- */
-var SND = ART.replace(/pics\/$/, 'sounds/'), soundOn = true, sfxCache = {}, music = null;
-function playFile(f, vol) { if (!soundOn) return; try { var a = sfxCache[f]; if (!a) { a = sfxCache[f] = new Audio(SND + f + '.mp3'); a.preload = 'auto'; } var b = a.cloneNode(); b.volume = vol; var p = b.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+var SND = ART.replace(/pics\/$/, 'sounds/'), soundOn = true, bufs = {}, actx = null, music = null;
+/* each sound file is fetched once and decoded; every play is a cheap buffer source (Chromebook friendly) */
+function audioCtx() { if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { actx = false; } } return actx || null; }
+function loadBuf(f) { var c = audioCtx(); if (!c) return Promise.resolve(null); if (!bufs[f]) bufs[f] = fetch(SND + f + '.mp3').then(function (r) { return r.arrayBuffer(); }).then(function (a) { return new Promise(function (ok, no) { c.decodeAudioData(a, ok, no); }); }).catch(function () { return null; }); return bufs[f]; }
+function playFile(f, vol) { if (!soundOn || !started) return; var c = audioCtx(); if (!c) return; loadBuf(f).then(function (b) { if (!b || !soundOn) return; try { var src = c.createBufferSource(), g = c.createGain(); g.gain.value = vol; src.buffer = b; src.connect(g); g.connect(c.destination); src.start(); } catch (e) {} }); }
 function sfx(n, vol) { playFile('game-sfx-' + n, vol || 0.4); }
 function jingle(n) { playFile('game-jingle-' + n, 0.5); }
 function startMusic() { if (music || !soundOn) return; try { music = new Audio(SND + 'game-music-kingdom.mp3'); music.loop = true; music.volume = 0; var p = music.play(); if (p && p.catch) p.catch(function () {}); } catch (e) { music = null; } }
 function duck() { if (!music) return; var sp = false; try { sp = voiceOK && speechSynthesis.speaking; } catch (e) {} var v = !soundOn ? 0 : sp ? 0.04 : 0.14; music.volume = Math.max(0, Math.min(1, music.volume + (v - music.volume) * 0.15)); }
 function setSound(on) { soundOn = on; var b = $('bSound'); if (b) { b.textContent = on ? 'Sound on' : 'Sound off'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
   if (music) { if (on) { var p = music.play(); if (p && p.catch) p.catch(function () {}); } else music.pause(); } else if (on && started) startMusic(); }
-var started = false; ['pointerdown', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { if (!started) { started = true; startMusic(); } }, true); });
+var started = false; ['pointerdown', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { if (started) return; started = true; var c = audioCtx(); if (c && c.resume) c.resume();
+  ['click', 'page', 'water', 'lever', 'rise', 'crystal', 'soft-miss', 'gate', 'stone-1', 'sparkle'].forEach(function (n) { loadBuf('game-sfx-' + n); }); startMusic(); }, true); });
 
 /* ---------------- drawing helpers ---------------- */
 function label(t, x, y, size, color, align, maxW) { ctx.font = '700 ' + Math.max(11, size) + 'px system-ui,sans-serif'; ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = color || '#fff'; if (maxW) ctx.fillText(t, x, y, maxW); else ctx.fillText(t, x, y); }
@@ -847,7 +851,8 @@ function darkness(P, Q, S, x0, x1) { var dim = map.rooms.filter(function (r) { r
   dctx.globalCompositeOperation = 'destination-out';
   function hole(x, y, rad) { var g = dctx.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); dctx.fillStyle = g; dctx.beginPath(); dctx.arc(x, y, rad, 0, 7); dctx.fill(); }
   hole(P(hero.x), Q(hero.y), 3.4 * S); if (npc.show) hole(P(npc.x), Q(npc.y), 2.2 * S);
-  dim.forEach(function (r) { hole(P(r.x0 + 1.5), Q(0.7), 1.8 * S); if (r.torch) hole(P(r.x0 + 6.5), Q(0.7), 1.8 * S); });
+  dim.forEach(function (r) { hole(P(r.x0 + 1.5), Q(0.7), 1.8 * S); if (r.torch) hole(P(r.x0 + 6.5), Q(0.7), 1.8 * S);
+    (r.started && r.objs || []).forEach(function (o) { if (o.id === 'shelf' || o.id === 'wheel' || o.id === 'lever') hole(P(o.x + 0.5), Q(o.y + 0.3), 1.25 * S); }); });   /* proof 5: a lamp over each shelf, the wheel and the lever */
   dctx.globalCompositeOperation = 'source-over'; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(dk, 0, 0); ctx.restore(); }
 function drawCourt(P, Q, S) {
   ['A', 'B', 'C'].forEach(function (id) { var d = DEFS[id], x = P(d.col + 0.5), w = WINGS[id], lit = w ? w.rooms ? w.rooms.filter(function (r) { return r.kind !== 'crest' && r.open; }).length : 0 : 0;
@@ -869,8 +874,8 @@ function drawCrest(r, P, Q, S) { var x = P(r.x0 + 7.5), y = Q(4.5), c = wing.def
   ctx.fillStyle = '#7d5833'; if (open) ctx.fillRect(x - 0.45 * S, y - 0.55 * S, 0.9 * S, 0.2 * S); else ctx.fillRect(x - 0.45 * S, y - 0.35 * S, 0.9 * S, 0.2 * S);
   ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y + 0.08 * S, 0.12 * S, 0, 7); ctx.fill();
   var lit = wing.log.filter(function (l) { return l.first; }).length; for (var i = 0; i < Math.min(12, lit); i++) drawTorch(P(r.x0 + 2 + i), Q(7.6), S * 0.7, true, true); }
-var FT = [];   /* 092: the last 600 frame times, for the QA script */
-function frame(t) { if (last) { FT.push(t - last); if (FT.length > 600) FT.shift(); } duck(); var dt = Math.min(0.05, (t - last) / 1000 || 0); last = t; now = t / 1000; if (!lastInput) lastInput = now; update(dt); draw(); requestAnimationFrame(frame); }
+var FT = [];   /* 092: the last 3000 frame times, for the QA script */
+function frame(t) { if (last) { FT.push(t - last); if (FT.length > 3000) FT.shift(); } duck(); var dt = Math.min(0.05, (t - last) / 1000 || 0); last = t; now = t / 1000; if (!lastInput) lastInput = now; update(dt); draw(); requestAnimationFrame(frame); }
 
 /* ---------------- for the private QA scripts only: read the state, never change it ---------------- */
 window.CASTLE = {

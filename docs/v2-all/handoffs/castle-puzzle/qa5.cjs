@@ -23,6 +23,7 @@ async function run(mode, size) {
   const spoken = () => p.evaluate(() => window.__spoken || []);
   p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   p.on('requestfailed', r => badReq.push(r.url())); p.on('response', r => { if (r.status() >= 400) badReq.push(r.status() + ' ' + r.url()); });
+  if (process.env.PERF) { const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: +process.env.PERF }); console.log('  CPU slowed ' + process.env.PERF + 'x in Chromium (emulation, not a Chromebook)'); }
   const t0 = Date.now(); await p.goto(URL); await p.waitForFunction(() => window.CASTLE && window.YARDBANK && window.SNOWBANK && window.RIVERBANK);
   const snap = () => p.evaluate(() => CASTLE.snap());
   const tapAt = async (x, y) => { if (size === 390) await p.touchscreen.tap(x, y); else await p.mouse.click(x, y); };
@@ -139,7 +140,7 @@ async function run(mode, size) {
 
   const res = { mode, size, wings: {} };
   for (const W of ['A', 'B', 'C']) {
-    const w0 = Date.now(), col = { A: 3, B: 7, C: 11 }[W];
+    const w0 = Date.now(), col = { A: 3, B: 7, C: 11 }[W]; await p.evaluate(() => CASTLE.perf(true));
     await tapT(col + 0.5, 0.5); await until(s => s.scene === 'wing' && s.wing === W, 9000, 'enter ' + W);
     let s = await until(s => s.demo, 3000, 'demo starts'); ok(s.room === 0, W + ': Zeidy shows a worked example first');
     if (W === 'A') await shot('A-1-dark-demo'); await wide(W + ' wing');
@@ -157,7 +158,7 @@ async function run(mode, size) {
         break;
       }
       if (s.kind === 'rapid' && !res['mode' + W]) { res['mode' + W] = s.mode; console.log('  ' + W + ' Chazara Hall mode: ' + s.mode); if (s.mode !== 'base') await shot(W + '-8-revisit'); }
-      if (s.item && !s.open && !s.demo && (s.kind === 'sort' || s.kind === 'lock') && !res['shot' + s.kind + s.room]) { res['shot' + s.kind + s.room] = 1; await shot(W + '-6-' + s.kind + s.room); }
+      if (s.item && !s.open && !s.demo && s.camStill && !s.busy && (s.kind === 'sort' || s.kind === 'lock') && !res['shot' + s.kind + s.room]) { res['shot' + s.kind + s.room] = 1; await shot(W + '-6-' + s.kind + s.room); }
       if (s.open) { if (s.room === 2 && W === 'A') { await p.waitForTimeout(800); await shot('A-4-lit'); } await tapT(s.x0 + 14.5, 4.5); await until(z => z.room > s.room, 12000, 'next room'); await until(z => z.camStill || z.demo, 3000, 'camera'); continue; }
       if (!s.item || s.busy || !s.camStill) { await p.waitForTimeout(80); continue; }
       const plan = mode === 'struggle' ? ((W === 'A' ? { 1: 2, 2: 1, 3: 2 } : { 1: 2, 3: 2, 4: 1 })[s.room] || 0) : 0, wrong = (missN[s.room] || 0) < plan; if (wrong) missN[s.room] = (missN[s.room] || 0) + 1;
@@ -177,6 +178,7 @@ async function run(mode, size) {
     ok((await snap()).done[W], `${W}: the courtyard changed (${DEF[W]})`);
     if (W === 'A') { await tapT(7.5, 8.5); await p.waitForTimeout(300); ok(/First fix/.test(await sayText()), 'Great Hall before all three wings: says what is still to do: ' + await sayText()); }
     console.log(`  ${W}: ${res.wings[W].secs}s · ${res.wings[W].summary.slice(0, 170)}`);
+    { const f = await p.evaluate(() => CASTLE.perf()); res.perf = res.perf || {}; res.perf[W] = f; console.log(`  ${W} frames: ${f.n}, ${f.fps.toFixed(1)} fps, avg ${f.avgMs.toFixed(1)} ms, p95 ${f.p95Ms.toFixed(1)} ms, max ${f.maxMs.toFixed(0)} ms`); }
   }
   if (mode === 'fluent') { ok((await snap()).have.boots, 'Swift Boots earned (3 first tries in a row)'); if (!process.env.CROSS) ok(res.held, 'Crank Gear used: holding kept the crank turning');   /* a crossing item needs one beam turn: no hold */ ok(res.satchelUsed, 'Satchel used: carried two blocks at once'); }
   ok(res.sortSeen >= 6 && res.lockSeen >= 4, `new rooms played: ${res.sortSeen} library scrolls, ${res.lockSeen} water locks; faces ${(res.faces || []).join(', ')}`);
@@ -184,6 +186,13 @@ async function run(mode, size) {
   /* the Great Hall: over the new bridge, through the raised gate */
   await tapT(7.5, 8.5); await until(z => z.overlay && z.hall, 12000, 'great hall'); const hallTxt = await p.textContent('#card'); ok(/fixed the castle/.test(hallTxt), 'the Great Hall opens: you fixed the castle'); await shot('11-hall');
   await tapSel('#cEnd'); await until(z => !z.overlay, 3000);
+  /* replay: the bank pools deal fresh items (061) */
+  { await tapT(7.5, 0.5); await until(z => z.scene === 'wing' && z.wing === 'B' && z.demo, 9000, 'B again'); const d = await snap(); await useBtn(); const z = await until(q => !q.demo && q.item, 9000, 'B again item');
+    ok(!words.has(d.item.lv + ':' + d.item.word) && !words.has(z.item.lv + ':' + z.item.word), `B again: fresh words (${d.item.word}, ${z.item.word}) not seen in the first run`);
+    await tapSel('#bPause'); await tapSel('#cOut'); await until(q => q.scene === 'court' && !q.overlay, 5000, 'court'); }
+  /* sound: one button, said state, nothing breaks */
+  { await tapSel('#bSound'); const a = await p.evaluate(() => [CASTLE.sound(), document.getElementById('bSound').textContent]); await tapSel('#bSound'); const b = await p.evaluate(() => [CASTLE.sound(), document.getElementById('bSound').textContent]);
+    ok(!a[0].on && a[1] === 'Sound off' && b[0].on && b[1] === 'Sound on' && b[0].music, 'Sound button: off and on again, music started after the first tap: ' + JSON.stringify(b[0])); }
   /* pause and idle */
   await tapT(3.5, 0.5); await until(s => s.scene === 'wing' && s.demo, 9000, 'reenter'); await useBtn(); await until(s => !s.demo, 9000);
   const a = await snap(); await tapSel('#bPause'); await p.waitForTimeout(2500); const b2 = await snap();
