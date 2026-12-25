@@ -12,7 +12,7 @@
   function sames(k, pct) {
     var o = [], neg = k < 0; if (neg || k <= 0) return o;
     if (pct && k <= 1000 && k % 10 === 0) o.push({ t: (k / 10) + '%', w: fmt(k) + ' is ' + (k / 10) + ' hundredths: ' + (k / 10) + '%.' });
-    if (k % 100 === 0 && k < 10000) o.push({ t: (k / 100) + '/10', w: fmt(k) + ' is ' + (k / 100) + ' tenths.' });
+    if (k % 100 === 0 && k < 10000) o.push({ t: (k / 100) + '/10', w: fmt(k) + ' is ' + (k / 100) + (k === 100 ? ' tenth.' : ' tenths.') });
     else if (k % 10 === 0 && k < 10000) o.push({ t: (k / 10) + '/100', w: fmt(k) + ' is ' + (k / 10) + ' hundredths.' });
     else if (k < 10000) o.push({ t: k + '/1000', w: fmt(k) + ' is ' + k + ' thousandths.' });
     if (k % 1000 !== 0 && k % 10 === 0) o.push({ t: fmt(k) + '0', w: 'A zero at the end changes nothing: ' + fmt(k) + '0 = ' + fmt(k) + '.' });

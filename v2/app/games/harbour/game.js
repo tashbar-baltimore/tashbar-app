@@ -29,6 +29,8 @@
   var CHLINE = { c1: 'The low locks. Fill each one to its mark.', c2: 'The scale house. Marks to the thousandth!', c3: 'The cargo quay. Load the boat, and let water out.',
     c4: 'The crane docks. Work out each price.', c5: 'The market quay. Count the places.', c6: 'Snow on the locks. The gauge reads in percent.', c7: 'A storm on the channel. Top divided by bottom.' };
   var RUN = 12, PASS = 10;
+  /* G-HARBOUR 12-24 (Meir 00:39): one plain line under every question says exactly what to do next */
+  var MISSION = { fill: 'Raise the water to it, then open the gate.', read: 'Type what the gauge reads, then Check.', pad: 'Type the number, then open the gate.', pick: 'Tap one, or press its number.' };
   var Q = new URLSearchParams(location.search), FROM = Q.get('from') === 'lesson';
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var P = { lv: {} }; try { P = JSON.parse(localStorage.getItem('hb-prog') || '{"lv":{}}'); } catch (e) {}
@@ -105,8 +107,42 @@
     if (FX) { FX.mount($('#fx')); FX.weather(L.ch === 'c6' ? 'snow' : L.ch === 'c7' ? 'rain' : null); }
     R.t0 = Date.now(); R.pace = []; R.best = 0; R.last = false; R.chan = { n: 0, right: 0, speed: 0, log: [], on: false }; R.river = { n: 0, t: 0, hits: 0, cuts: 0, beat: 0 };
     hud(); var ln = CHLINE[L.ch]; if (ln && !R.saidCh) { R.saidCh = 1; S.banner(esc(B.chapters[L.ch])); }
-    climb(); next(ln);
+    climb();
+    var pz = document.createElement('button'); pz.className = 'hb-pz'; pz.id = 'pz'; pz.type = 'button'; pz.setAttribute('aria-label', 'Pause (P)'); pz.innerHTML = '<i class="hb-pzi"></i>Pause'; pz.onclick = function () { pause(true); }; $('#play').appendChild(pz);
+    P.demo = P.demo || {}; if (!passed(id) && !P.demo[id] && !Q.get('nodemo')) demo(id, function () { next(ln); }); else next(ln);
   }
+  /* ---------- ONE WORKED MOVE (Meir 00:39 "show one actual worked movement ... then a supported practice"): before his first lock on a
+     level he has not passed, the keeper raises the water to a DIFFERENT number, one mark at a time, counting the marks out loud; the
+     right mark glows; then "Your turn". Enter, Space or Skip ends it. Only on the plain gauges (tenths, hundredths, thousandths). ---------- */
+  function demo(id, done) {
+    var it = null; for (var i = 0; i < 60 && !it; i++) { var x = B.item(id, 7000 + i); if (x && x.kind === 'fill' && x.g && !x.g.pct && !x.g.lab && x.g.max <= 1000 && x.k > 0) it = x; }
+    if (!it) return done();
+    busy = true; cur = { it: it, val: 0, typed: '', missed: false, seq: ++seq, t0: Date.now(), demo: true };
+    var units = [[100, 'tenth'], [10, 'hundredth'], [1, 'thousandth']].filter(function (u) { return u[0] >= it.g.step; }), steps = [], k = 0, cnt = {};
+    units.forEach(function (u) { var n = Math.floor(it.k / u[0]) % 10; for (var j = 0; j < n; j++) steps.push(u); });
+    var say1 = function () { return units.filter(function (u) { return cnt[u[1]]; }).map(function (u) { var n = cnt[u[1]]; return n + ' ' + u[1] + (n === 1 ? '' : 's'); }).join(' and '); };
+    $('#card').innerHTML = '<div class="hb-tag">Watch the keeper first</div><div class="hb-qt">Watch: the water goes up to ' + esc(B.fmt(it.k)) + '.</div><div class="hb-why ok" id="why"></div>';
+    $('#ctl').innerHTML = '<div class="hb-demo"><button class="hb-plain" id="dskip" type="button">Skip</button></div>';
+    $('#play').classList.add('hb-ongauge'); $('#play').classList.remove('hb-padg'); gauge(); setWater(0, true); S.speak('Watch. The water goes up to ' + B.fmt(it.k) + '.');
+    var ended = false, t = null, fin = function () { if (ended) return; ended = true; clearTimeout(t); P.demo[id] = 1; save(); busy = false; done(); };
+    $('#dskip').onclick = fin;
+    (function step() { if (ended || !$('#dskip')) return;
+      if (!steps.length) { goldMark(it.k); var line = say1() + ' is ' + B.fmt(it.k) + '. Now your turn!'; $('#why').textContent = line; S.speak(sayMath(line)); $('#dskip').textContent = 'My turn'; t = setTimeout(fin, 3200); return; }
+      var u = steps.shift(); k += u[0]; cnt[u[1]] = (cnt[u[1]] || 0) + 1; snd('game-sfx-water', 0.2); setWater(k); $('#why').textContent = say1();
+      t = setTimeout(step, steps.length && steps[0][0] !== u[0] ? 700 : 450); })();
+  }
+  /* ---------- PAUSE (GAMES-2-REBUILD universal features): the button, P, or leaving the tab. The river, the voice and the music stop under
+     a cover; Keep going / P / Escape / Enter goes on from the same spot. A break never counts. ---------- */
+  function pause(on) {
+    if (!R || !$('#play') || !!document.querySelector('.hb-pause') === !!on) return;
+    if (window.HBRUN && window.HBRUN.setPaused) window.HBRUN.setPaused(!!on);
+    if (on) { hush(); if (K) K.music.play(null);
+      var d = document.createElement('div'); d.className = 'hb-pause'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Paused');
+      d.innerHTML = '<div><h3>Paused</h3><p>Take a break. Your boat waits right here.</p><button class="st-go" id="pzgo" type="button">Keep going</button></div>';
+      document.body.appendChild(d); $('#pzgo').onclick = function () { pause(false); }; try { $('#pzgo').focus({ preventScroll: true }); } catch (e) {} return; }
+    var c = document.querySelector('.hb-pause'); if (c) c.remove(); if (K) K.music.play(R.last ? 'game-music-boss' : 'game-music-play');
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden && R && $('#play') && R.done < RUN) pause(true); });
   function hud() { var h = $('#hud'); if (h) { h.innerHTML = S.hud(); S.wire(); } if (K && K.music.level) K.music.level(S.streak); }
   /* the painted harbour climbs with him: lock 0 at the foot of the hill, the last lock by the shul */
   /* the sun goes down lock by lock (never by the clock: nothing runs while he thinks); the last three locks are the last light before Shabbos */
@@ -137,7 +173,7 @@
     S.item();
     var tag = '<span class="hb-tn">' + (it.rev ? 'From before: ' + esc(B.level(it.lv).name) : esc(B.level(it.lv).name)) + ' \u00b7 </span>lock ' + (R.done + 1) + ' of ' + RUN;
     $('#card').innerHTML = '<div class="hb-tag">' + tag + '</div><div class="hb-qt">' + (it.kind === 'fill' ? esc(it.t).replace(/\s*\{in\}/, '') : esc(it.t).replace('{in}', '<b class="hb-blank" id="blank">?</b>')) + '</div>' +
-      '<div class="hb-why" id="why" hidden></div><div class="hb-cbtn"><button class="hb-say" id="say" aria-label="Say it again">\ud83d\udd0a</button><button class="hb-how" id="how">How to do it</button></div>';
+      '<div class="hb-mis">' + esc(MISSION[it.kind] || '') + '</div><div class="hb-why" id="why" hidden></div><div class="hb-cbtn"><button class="hb-say" id="say" aria-label="Say it again">\ud83d\udd0a</button><button class="hb-how" id="how">How to do it</button></div>';
     $('#say').onclick = function () { S.speak(sayMath(it.say)); };
     $('#how').onclick = function () { help(it, false); };
     $('#play').classList.toggle('hb-ongauge', it.kind !== 'pad' && it.kind !== 'pick'); $('#play').classList.remove('hb-padg');
@@ -180,7 +216,7 @@
   }
   function setWater(k, instant) {
     var it = cur.it, g = it.g || { max: 1000, step: 100 }; k = Math.max(0, Math.min(g.max, k)); cur.lvl = k;
-    if (it.kind === 'fill') cur.val = k;
+    if (it.kind === 'fill') { cur.val = k; var wv = $('#wv'); if (wv) wv.textContent = cur.tw != null ? cur.tw : fmtShow(it, k); }
     var pct = 100 * k / g.max, w = $('#water'), b = $('#boat');
     w.style.transition = b.style.transition = instant ? 'none' : ''; w.style.height = pct + '%'; b.style.bottom = (7 + 0.85 * pct).toFixed(2) + '%';   /* the chamber is 7% to 92% of the lock */
     var mk = $('#gk'); if (mk) { var Y = 980 - 960 * k / g.max; mk.innerHTML = it.kind === 'pad' ? '' : '<path d="M 0 ' + (Y - 18) + ' L 30 ' + Y + ' L 0 ' + (Y + 18) + ' Z" fill="#1f6fb2" stroke="#fff" stroke-width="3"/>'; }
@@ -195,9 +231,9 @@
     var it = cur.it, c = $('#ctl');
     if (it.kind === 'fill') {
       var g = it.g, places = [[100, g.pct ? '10%' : 'tenth', '0.1'], [10, g.pct ? '1%' : 'hundredth', '0.01'], [1, 'thousandth', '0.001']].filter(function (p) { return p[0] >= g.step; });
-      c.innerHTML = '<div class="hb-fill">' + places.map(function (p) { return '<div class="hb-step"><button data-d="' + p[0] + '" aria-label="Up one ' + p[1] + '">\u25b2</button><span>' + (g.pct ? p[1] : p[2]) + '</span><button data-d="-' + p[0] + '" aria-label="Down one ' + p[1] + '">\u25bc</button></div>'; }).join('') +
-        '<button class="st-go hb-open" id="open">Open the gate</button></div><p class="hb-hint">Drag the water, or lift it one mark at a time.</p>';
-      c.querySelectorAll('[data-d]').forEach(function (b) { b.onclick = function () { if (busy) return; snd('game-sfx-water', 0.25); setWater(cur.lvl + Number(b.dataset.d)); }; });
+      c.innerHTML = '<div class="hb-fill"><div class="hb-wread" aria-live="polite"><small>Water</small><b id="wv">0</b></div>' + places.map(function (p) { return '<div class="hb-step"><button data-d="' + p[0] + '" aria-label="Up one ' + p[1] + '">\u25b2</button><span>' + (g.pct ? p[1] : p[2]) + '</span><button data-d="-' + p[0] + '" aria-label="Down one ' + p[1] + '">\u25bc</button></div>'; }).join('') +
+        '<button class="st-go hb-open" id="open">Open the gate</button></div><p class="hb-hint">Drag the water, use \u25b2 \u25bc, or type the number. Then open the gate.</p>';
+      c.querySelectorAll('[data-d]').forEach(function (b) { b.onclick = function () { if (busy) return; cur.tw = null; snd('game-sfx-water', 0.25); setWater(cur.lvl + Number(b.dataset.d)); }; });
       $('#open').onclick = function () { check(B.fmt(cur.val)); };
       drag();
     } else if (it.kind === 'pick') {
@@ -213,21 +249,32 @@
   }
   /* the keyboard (PAD-KEYS for this game's own pad): digits, point, Backspace/Delete, Enter; on the water: Up/Down one small mark,
      Shift or Page Up/Down one tenth. It never takes a key while the help is open or after the run. */
+  /* G-HARBOUR 12-24 (Meir 00:39 "numbers did not work"): digits now work everywhere. On the water he can TYPE the number: the water
+     rises to what he typed (the readout shows it, the gauge shows where it stands); on a pick, 1, 2, 3 ... choose. P pauses. */
   document.addEventListener('keydown', function (e) {
-    if (!cur || busy || !R || R.done >= RUN || document.querySelector('.hb-help') || !$('#open') || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (document.querySelector('.hb-pause')) { if (/^(p|P|Escape|Enter| )$/.test(e.key)) { e.preventDefault(); pause(false); } return; }
+    if (document.querySelector('.hb-demo') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); var sk = $('#dskip'); if (sk) sk.click(); return; }
+    if ((e.key === 'p' || e.key === 'P') && R && $('#play') && !document.querySelector('.hb-help, .gk-pay')) { e.preventDefault(); pause(true); return; }
+    if (!cur || busy || !R || R.done >= RUN || document.querySelector('.hb-help')) return;
     var it = cur.it, k = e.key, b = null;
     if (k === 'Enter') { b = $('#open'); }
     else if (it.kind === 'fill') { var g = it.g, big = e.shiftKey || /^Page/.test(k), d = big ? Math.max(100, g.step) : g.step;
-      if (k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); snd('game-sfx-water', 0.2); setWater(cur.lvl + d); return; }
-      if (k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); snd('game-sfx-water', 0.2); setWater(cur.lvl - d); return; } }
-    else if (it.kind === 'pick') { if (k === '1' || k === '2') b = document.querySelector('.hb-pick [data-v="' + k + '"]'); if (k === 'Enter') b = null; }
+      if (k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); cur.tw = null; snd('game-sfx-water', 0.2); setWater(cur.lvl + d); return; }
+      if (k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); cur.tw = null; snd('game-sfx-water', 0.2); setWater(cur.lvl - d); return; }
+      var m0 = k === ',' ? '.' : k, tw = cur.tw || '';
+      if (/^[0-9.]$/.test(m0) || k === 'Backspace' || k === 'Delete') { e.preventDefault();
+        tw = (k === 'Backspace' || k === 'Delete') ? tw.slice(0, -1) : m0 === '.' && tw.indexOf('.') >= 0 ? tw : (tw + m0).slice(0, 6); cur.tw = tw;
+        var kk = !tw ? 0 : g.pct ? Math.round(parseFloat(tw) * 10) : B.toK(tw); if (!isNaN(kk)) { snd('game-sfx-water', 0.15); setWater(kk); } else { var wv = $('#wv'); if (wv) wv.textContent = tw; }
+        return; } }
+    else if (it.kind === 'pick') { if (/^[1-9]$/.test(k)) b = document.querySelector('.hb-pick [data-v="' + k + '"]'); else if (k === 'Enter') b = null; }
     else { var m = k === 'Backspace' || k === 'Delete' ? '\u232b' : k === ',' ? '.' : k; if (/^[0-9.]$/.test(m) || m === '\u232b') b = document.querySelector('.hb-pad [data-k="' + m + '"]'); }
     if (b) { e.preventDefault(); b.click(); }
   });
   function drag() {
     var ch = $('#lock'), on = false;
     function at(e) { var r = $('#cham').getBoundingClientRect(), g = cur.it.g, f = 1 - (e.clientY - r.top) / r.height; return Math.round(Math.max(0, Math.min(1, f)) * g.max / g.step) * g.step; }
-    ch.onpointerdown = function (e) { if (busy || cur.it.kind !== 'fill' || e.target.closest('button')) return; on = true; ch.setPointerCapture(e.pointerId); setWater(at(e), true); };
+    ch.onpointerdown = function (e) { if (busy || cur.it.kind !== 'fill' || e.target.closest('button')) return; on = true; ch.setPointerCapture(e.pointerId); cur.tw = null; setWater(at(e), true); };
     ch.onpointermove = function (e) { if (on) setWater(at(e), true); };
     ch.onpointerup = ch.onpointercancel = function () { if (on) { on = false; snd('game-sfx-water', 0.25); } };
   }
@@ -262,7 +309,7 @@
     if (it.kind === 'fill' && cur.val > want) { if (FX && wt) FX.spill(wt.x + wt.w * 0.9, wt.y, 36); $('#quay').classList.remove('hb-wet'); void $('#quay').offsetWidth; $('#quay').classList.add('hb-wet'); snd('sfx-splash-1', 0.45); shout('Whoa! The water sloshes over!'); }
     else if (it.kind === 'fill') { if (FX && bt) FX.spray(bt.x + bt.w * 0.2, bt.y, bt.w * 0.6, 18, { col: 'sand', up: 120 }); shout('Scrape! The boat sits too low.'); }
     else { var gt = $('#gate'); gt.classList.remove('hb-rattle'); void gt.offsetWidth; gt.classList.add('hb-rattle'); showTyped(it, B.toK(v), false); }
-    var first = !cur.missed; cur.missed = true;
+    var first = !cur.missed; cur.missed = true; cur.tw = null;   /* a new try types from empty */
     if (it.g && it.kind !== 'pad') goldMark(it.kind === 'read' ? it.level : it.k);
     var w = $('#why'); w.hidden = false; w.className = 'hb-why'; w.innerHTML = (it.kind === 'fill' ? 'You filled to ' + esc(fmtShow(it, cur.val)) + '. ' : it.kind === 'pick' ? 'You chose \u201c' + esc(it.opts[+v - 1] || v) + '\u201d. ' : 'You wrote ' + esc(v) + '. ') + esc(it.w);
     S.speak(sayMath(it.w));
@@ -291,6 +338,7 @@
     if (!R || R.done >= RUN || (K && K.still && K.still()) || P.noChannel) return null;
     var ch = channelFor(it);
     if (!(window.HBRUN && window.HBRUN.ready) || R.noRun) return ch ? { ch: ch } : null;
+    if (DOCKS.indexOf(R.done) >= 0) return { run: true, ch: null, dock: dockFor(DOCKS.indexOf(R.done) + 1), steam: first };   /* stage 3: the harbour */
     /* G-HARBOUR 12-23 14:40 (playtest: about 4 answers a minute, 11-22 s of river per lock): once steady, three gates one after another,
        about 4 s apart: the first is the number he just made, the next two are new numbers of the same level (the same skill) */
     if (ch && R.lastLv) { var chs = [ch]; for (var t = 0; t < 30 && chs.length < 3; t++) { var o2 = B.item(R.lastLv, 9000 + Math.floor(Math.random() * 90000));
@@ -299,13 +347,29 @@
       ch.k = it.k; ch = chs; }
     return { run: true, ch: ch, steam: first };
   }
+  /* ---------- STAGE 3, THE HARBOUR (G-HARBOUR 12-24, GAMES-2-REBUILD "a purposeful job ... visible consequences"): after locks 4, 8 and 11
+     the river ends at a town quay whose edge is a number line from 0 to 1. The order names a berth (a number of his own level); he moves the
+     boat along the quay mark by mark and ties up there. A wrong berth shows where he tied up and lights the right one; he goes again. ---------- */
+  var DOCKS = [4, 8, 11], CARGO = ['flour', 'apples', 'wood', 'bricks', 'oranges', 'potatoes', 'rope', 'paint'];
+  function dockFor(n) {
+    var k = 0, lv = R.lastLv || R.lv;
+    for (var i = 0; i < 60 && !k; i++) { var x = B.item(lv, 5000 + Math.floor(Math.random() * 90000)); if (x && x.kind !== 'pick' && x.g && !x.g.pct && x.k > 0 && x.k < 1000 && x.k % 10 === 0) k = x.k; }
+    if (!k) { k = 10 * (1 + Math.floor(Math.random() * 99)); if (k % 100 === 0) k += 30; }
+    var t = B.fmt(k), cg = pick(CARGO), big = Math.floor(k / 100), sm = (k % 100) / 10;
+    var pl = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }, how = sm ? t + ' is ' + pl(sm, 'small mark') + ' after ' + (big ? B.fmt(big * 100) : '0') + '.'   /* hundredths: the tenths are written over the bollards */
+      : big === 5 ? '0.5 is the middle bollard.' : big > 5 ? t + ' is ' + pl(big - 5, 'bollard') + ' after 0.5.' : t + ' is ' + pl(big, 'bollard') + ' after 0.';   /* tenths: only 0, 0.5 and 1 are written */
+    return { k: k, t: t, n: n, of: DOCKS.length, town: P.deliv || 0, fmt: B.fmt, cargo: cg, ask: 'Bring the ' + cg + ' to the quay. Tie up at ' + t + '.',
+      yes: 'Delivered! The ' + cg + (/s$/.test(cg) ? ' are' : ' is') + ' on the quay at ' + t + '.', why: function (v) { return 'You tied up at ' + B.fmt(v) + '. ' + how + ' It is lit green.'; } };
+  }
   function runStretch(str, ln) {
     hush(); busy = true; $('#lock').classList.add('hb-away'); $('#card').classList.add('hb-away'); $('#ctl').classList.add('hb-dim');
     if (str.steam) { shout('Full steam! First try.'); snd('game-sfx-horn', 0.3); }
     var ch0 = Array.isArray(str.ch) ? str.ch[0] : str.ch;
     if (ch0) S.speak(sayMath(ch0.ask.replace('Steer to it!', 'Steer through it.')));
-    var kind = R.lv + ':' + (str.ch ? 'g' : 'p'), gh = P.ghost || (P.ghost = {}), best = gh[kind] || 0;
-    R.chanRun = window.HBRUN.run($('#play'), str.ch, { chapter: R.L.ch, steam: str.steam, pressure: R.chan.speed, best: best,
+    if (str.dock) { S.speak(str.dock.ask); shout('Delivery ' + str.dock.n + ' of ' + str.dock.of + ': ' + str.dock.cargo + '!'); }
+    var kind = R.lv + ':' + (str.dock ? 'd' : str.ch ? 'g' : 'p'), gh = P.ghost || (P.ghost = {}), best = str.dock ? 0 : gh[kind] || 0;
+    R.chanRun = window.HBRUN.run($('#play'), str.ch, { chapter: R.L.ch, steam: str.steam, pressure: R.chan.speed, best: best, dock: str.dock || null,
+      onDock: function (ok, v) { snd(ok ? 'game-sfx-gate' : 'sfx-bump-1', 0.55); if (ok) setTimeout(function () { snd('sfx-bell-2', 0.4); }, 300); S.speak(sayMath(ok ? str.dock.yes : str.dock.why(v))); },
       onHit: function (b) { snd(b.ok ? 'sfx-bell-2' : 'sfx-bump-1', 0.5); },
       onAsk: function (c) { S.speak(sayMath(c.ask.replace('Steer to it!', 'Steer through it.'))); },
       onRock: function () { snd('sfx-bump-1', 0.45); }, onShort: function () { snd('sfx-bell-2', 0.3); },
@@ -313,11 +377,13 @@
         R.chanRun = null; $('#lock').classList.remove('hb-away'); $('#card').classList.remove('hb-away'); $('#ctl').classList.remove('hb-dim');
         if (res.skipped) { R.noRun = true; if (ch0) return runChannel(ch0, ln); return next(ln); }
         var v = R.river; v.n++; v.t += res.time; v.hits += res.hits; if (res.shortcut) v.cuts++; if (res.beat) v.beat++;
-        if (!best || res.time < best) { gh[kind] = res.time; save(); }
+        if (!str.dock && (!best || res.time < best)) { gh[kind] = res.time; save(); }
         (res.gates || []).forEach(function (g) { var c = R.chan; c.n++; if (g.caught) c.right++; c.log.push({ ok: !!g.caught, t: g.buoy && g.buoy.t });
           if (c.n % 3 === 0) { var last = c.log.slice(-3).filter(function (x) { return x.ok; }).length; c.speed = Math.max(0, Math.min(2, c.speed + (last === 3 ? 1 : last <= 1 ? -1 : 0))); } });
         if (res.gates && res.gates.length > 1) { var gr = res.gates.filter(function (g) { return g.caught; }).length; if (gr === res.gates.length) shout('All ' + gr + ' gates true!'); }
-        if (res.beat) shout('You beat your best time!');
+        if (res.beat && !str.dock) shout('You beat your best time!');
+        if (res.dock) { (R.docks || (R.docks = [])).push(res.dock); P.deliv = (P.deliv || 0) + 1; save();
+          if (P.deliv % 3 === 0 && P.deliv <= 9) shout('The town grows! A new house on the quay.'); else if (res.dock.first) shout('Delivered on the first try!'); }
         next(ln); } });
   }
   function runChannel(ch, ln) {
@@ -367,6 +433,7 @@
     var chDone = pass && B.levels.filter(function (l) { return l.ch === L.ch; }).every(function (l) { return passed(l.id); });
     hush(); if (K) K.music.play(pass ? 'game-music-play' : 'game-music-play');
     var html = '<h2>' + (pass ? 'The boat is at the top!' : 'Good piloting!') + '</h2>' + S.finish(stars).replace(' on the Locks right first time', ' of ' + RUN + ' locks right the first time') +
+      (r.docks && r.docks.length ? '<p class="hb-rec">Deliveries: <b>' + r.docks.length + ' of ' + DOCKS.length + '</b> \u00b7 Tied up right the first time: <b>' + r.docks.filter(function (x) { return x.first; }).length + '</b> \u00b7 Cargo delivered in all: <b>' + (P.deliv || 0) + '</b></p>' : '') +
       (pass ? '' : '<p class="hb-res2">Get ' + PASS + ' of ' + RUN + ' right the first time to reach the top. Try again!</p>') +
       '<p class="hb-rec">' + (rec ? '<b>New best on this stretch!</b> ' : '') + 'Best run: <b>' + runBest + '</b> in a row \u00b7 Locks climbed in all: <b>' + P.locks + '</b>' + (r.chan.n ? ' \u00b7 Buoys: <b>' + r.chan.right + ' of ' + r.chan.n + '</b>' : '') + '</p>' +
       (r.river.n ? '<p class="hb-rec">River time: <b>' + r.river.t.toFixed(1) + ' s</b> \u00b7 Rocks bumped: <b>' + r.river.hits + '</b>' + (r.river.cuts ? ' \u00b7 Shortcuts: <b>' + r.river.cuts + '</b>' : '') + (r.river.beat ? ' \u00b7 Beat your best: <b>' + r.river.beat + '</b> times' : '') + '</p>' : '');
@@ -389,7 +456,7 @@
   }
 
   /* for the tests: the state, and his answer (a fill sets the water first) */
-  window.__harbour = { B: B, state: function () { return { R: R, cur: cur, busy: busy, seq: seq, chan: R && R.chanRun ? true : false }; }, channel: function () { return R && R.chanRun; },
+  window.__harbour = { B: B, pause: function (on) { pause(on); }, state: function () { return { paused: !!document.querySelector('.hb-pause'), R: R, cur: cur, busy: busy, seq: seq, chan: R && R.chanRun ? true : false }; }, channel: function () { return R && R.chanRun; },
     answer: function (v) { if (!cur || busy) return; if (cur.it.kind === 'fill') { setWater(B.toK(v)); check(B.fmt(cur.val)); } else { cur.typed = String(v); check(cur.typed); } } };
   if (Q.get('skill') || Q.get('lv')) start(firstLevel().id); else title();
 })();
