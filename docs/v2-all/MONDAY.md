@@ -1,5 +1,7 @@
 # MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
 
+> **DEC25 21:35 UTC — REV-CART-MOTO-POLISH TAKEN by session_01MRZDZK5uNvLy5RR9sDuhUZ** (lock `claude/claim-rev-cart-moto-polish`; fresh re-review of exact `29b1b17b1`, G-CART + G-MOTO SHOULD polish by session_01RanvkmNQFv2F4bBDimMPvS; I built, fixed and reviewed none of Downhill Run or Trail Riders). Real-input play at 1366 keys and 390 touch, kit focus-run + trail tests. No deploy.
+
 > **DEC25 ~21:30 UTC — K1-NUMBER-OVERHAUL TAKEN by session_016N866reQwYaBYvAnTjJq5X** (lock `claude/claim-k1-number-overhaul` at `c2599b1`; work branch `claude/loving-fermat-s5fl8q`; G-KNUM owner quiet since 12-24 05:55, two-hour rule). K1-GAME-OVERHAUL.md lane 3: a private pre-reader proof for the K Numbers games (13 K pages), starting with the ones K1-AUDITION reaches first; spoken repeatable ask, muted picture demo, guided then unaided, counting by direct action, two misses reteach. Launch candidate and K pay patches untouched. Fresh review after. No deploy.
 
 > **DEC25 21:15 UTC — REV-SKY-AV-2 TAKEN by session_013cXNjeb7kej1xYMnquy8eT** (lock `claude/claim-rev-sky-av-2` at exact `c1661a128`; fresh: built, fixed and reviewed none of Hover Sky, not REV-SKY-AV's reviewer). Built site, 1366 keys and 390 touch, earned plane: models, sound at the audio graph, the coach. No deploy.
