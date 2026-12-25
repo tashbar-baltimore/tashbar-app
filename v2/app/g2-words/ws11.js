@@ -58,7 +58,7 @@ WSU({
 "steak": "meat you can grill",
 "stay": "not go",
 "break": "to crack into pieces",
-"main": "the most important one",
+"main": "the big one, the top one",
 "hay": "grass for a horse to eat"
 },
 "RHY": [

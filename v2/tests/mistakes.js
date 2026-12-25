@@ -24,8 +24,11 @@ module.exports = async function () {
   const was = Object.values(base).reduce((s, o) => s + Object.values(o).reduce((a, c) => a + c, 0), 0);
   if (!worse) out.oks.push(`MISTAKES check: ${Object.keys(rep).length} lessons, ${n} left to fix (baseline ${was}), none new`);
   /* words not taught yet (Word Study Level 2) */
-  let dec = null; try { dec = cp.execFileSync('python3', [path.join(P, 'decodable.py')], { encoding: 'utf8', maxBuffer: 1 << 24 }); } catch (e) { dec = e.stdout || null; }
-  if (dec == null) out.oks.push('Words not taught yet: python3 not found here, skipped');
+  /* FIX-WS2-0A-2: only a missing python3 skips; decodable.py failing (e.g. its word list is not in this checkout) is a FAIL, never a quiet skip */
+  let dec = null, broke = ''; try { dec = cp.execFileSync('python3', [path.join(P, 'decodable.py')], { encoding: 'utf8', maxBuffer: 1 << 24, stdio: ['ignore', 'pipe', 'pipe'] }); }
+  catch (e) { if (e.code !== 'ENOENT') broke = String(e.stderr || e.message).trim().split('\n').pop(); }
+  if (broke) out.fails.push('Words not taught yet: decodable.py did not run (' + broke.slice(0, 200) + ')');
+  else if (dec == null) out.oks.push('Words not taught yet: python3 not found here, skipped');
   else { const bad = [...dec.matchAll(/^## (.+?): (\d+) words he reads/gm)].filter(m => +m[2] > 0);
     if (bad.length) out.fails.push('Words not taught yet (MISTAKES 0a): ' + bad.map(m => `${m[1]}: ${m[2]}`).join('; ').slice(0, 400) + ' (python3 docs/v2-all/program/decodable.py)');
     else out.oks.push('Words not taught yet: none in Word Study Level 2'); }
