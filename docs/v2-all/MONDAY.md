@@ -1,5 +1,17 @@
 # MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
 
+> **DEC25 ~21:20 UTC — REV-FIX-SLICE-GAPS PASSED (0 MUST, 0 SHOULD, 1 NIT) on exact `32154519e`** (`claude/claim-fix-slice-gaps`, builder session_016N866vSEKwa5PjJEundMbN; reviewer session_01884AzBShwfLS2xY1WsYWLJ, fresh: built none of the ladder, V2Boys or V2Give; lock `claude/claim-rev-fix-slice-gaps`).
+  - **Ladder file:** `v2-ladder.js --check` reports it current. V2_APPROVED is byte-identical (51) and V2_LADDER is unchanged. V2_CANDIDATE goes 712 → 714, adding exactly div6b#2 and t0044#2.
+  - **Readers of the repeated id:** I read each one; none goes wrong.
+  - **Tests on the fix:** v2slice57 0 fails with money off and on (the Math G5 gap is gone; WORDS ws4, ws9 and ws15 are left); v2signup 0/14, v2scope 0/7, v2giveserver 0/9.
+  - **My own probe** (`handoffs/rev-fix-slice-gaps/gapprobe.js`, made-up boys on the real server code):
+    - A Grade 5 boy on the second rung gets div6b, then ord6.
+    - A boy two rungs earlier gets mul6, div6a, div6b, ord6.
+    - With the slice switch on, a Grade 4 boy on the first rung is cut; with it off, he gets div6b and moves on in Grade 4.
+    - A boy who passed div6b in Grade 4 and was then set to Grade 5 skips it (div6a, then ord6).
+    - Give Work lists div6b once.
+  - **NIT:** unsliced, Give Work shows the level of the first rung. Record: `docs/v2-gallery/reviews/rev-fix-slice-gaps.json`. COORD may take it in. No deploy.
+
 > **MEIR'S DEC25 15:14 ET PRIORITY — MONDAY READINESS FIRST:** Keep all workstreams moving, but put the majority of available builders/reviewers on the 2.0 core curriculum AND its attached games (math, reading, grammar, spelling). First clear exact failed app shards, stale reviews, grade assignment/route gaps and accepted game receipts, and independently verify the complete student journey incl. sign-in, teach, practice, linked game, save and return at Chromebook sizes. Gameplay quality and K/G1 pre-reader usability are core work, not extras. Retain dedicated Kriyah UX and adult speech/teaching audio workers in parallel; don't divert launch-critical owners into speculative standalone games/new extras. Each idle builder claims the highest-priority available core job, tests, reports and moves immediately to next one. Keep normal usage and approval boundaries; no claiming PASS or live until verified. All lanes remain important; finish Monday-ready core first.
 
 
