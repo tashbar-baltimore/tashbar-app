@@ -6,14 +6,14 @@
 <title>Sky Command · Island Relief</title>
 <!-- SKY COMMAND · ISLAND RELIEF (G-HOVER, proof 7, Meir 22:18 ET: "keep the best racing ... diversify actual player actions, camera, world and goals")
      A different kind of flying from the race: an OPEN BAY, no lanes, no answer gates, no rivals, no clock.
-     He carries three crates, each a times fact (6 × 4). Boats and island villages around the bay each fly a flag with the number they need.
+     He carries up to five crates, each a times fact (6 × 4). Boats and island villages around the bay each fly a flag with the number they need.
      He chooses which one to fly to (route), finds it (on the water or by the arrows at the edge of the screen), flies over it and drops.
-     The crate lands; B.judge (the times bank, the only rule) says if 24 is 6 × 4. Hold empty: fly home through the gate and land to load three more.
+     The crate lands; B.judge (the times bank, the only rule) says if 24 is 6 × 4. Hold empty: line up with the home runway (the airstrip model on the home island), slow down and land to load more.
      FAIR TO A SLOW THINKER: nothing is timed and nothing is lost by waiting; the plane flies on, he can circle, slow down or pause.
      NO FALSE CREDIT: nothing drops by itself; a crate dropped over open water comes back to the hold and counts nothing.
      A wrong drop: "6 × 4 = 24. This boat needs 28." That fact stays in the hold and comes back.
-     Art: library only (plane, boats, parachute crate, islands, houses, shul, gate, rocks, sea stack sheet, water texture, coast panorama).
-     The earned planes are repaints of game-plane-2.glb, not new models (their own models: docs/art-orders/G-HOVER-SKY.md rows 4-6).
+     Art: library only (plane models, boats, parachute crate, island-sea, airstrip, houses, shul, rocks, sea stack sheet, water texture, coast panorama).
+     The earned planes are their own models (game-plane-hawk, -storm, -gold), loaded by plane-model.js.
      Library sounds only. Private lab page; not live. -->
 <link rel="stylesheet" href="../../stage/stage.css">
 <style>
@@ -106,7 +106,7 @@ const sea = new THREE.Mesh(new THREE.PlaneGeometry(5000, 5000).rotateX(-Math.PI 
 const skyT = tex('/pics/game-race-pano-coast.webp'); skyT.wrapS = THREE.MirroredRepeatWrapping; skyT.repeat.set(4, 1);
 const sky = new THREE.Mesh(new THREE.CylinderGeometry(1500, 1500, 1300, 48, 1, true), new THREE.MeshBasicMaterial({ map: skyT, side: THREE.BackSide, fog: false, depthWrite: false })); sky.position.y = 420; sky.renderOrder = -10; scene.add(sky);
 
-/* ---------- the bay: home island with the gate, five village islands, rocks and sea stacks ---------- */
+/* ---------- the bay: home island with the runway, five village islands, rocks and sea stacks ---------- */
 const HOME = new THREE.Vector3(0, 0, 0);   /* the middle of the bay */
 const RW = { cx: 0, cz: -40, dx: 1, dz: 0, h: 3 };   /* the home runway: the airstrip model on the home island's meadow (crest y = 3), running east-west; he lands either way */
 const ISL = [];   /* { x, z, r, top, houses: [] } */
@@ -153,7 +153,7 @@ const CRUISE = () => (P.slow ? 14 : 32), VMIN = () => (P.slow ? 8 : 14), VMAX = 
 const LANDV = () => (P.slow ? 12 : 19), LANE = 9, ALIGN = 0.45;   /* the runway is 15 wide: come in within 9 of its middle line, lined up, slow */
 const fwd = (h) => new THREE.Vector3(Math.sin(h), 0, -Math.cos(h));
 
-/* ---------- a load: three crates and six flags (each crate's answer and one look-alike, never twice the same number) ---------- */
+/* ---------- a load: up to five crates and their flags (each crate's answer and one look-alike, never twice the same number) ---------- */
 function load3() {
   const used = new Set(TG.filter((t) => !t.done).map((t) => t.v));
   while (HOLD.length < CAP && delivered + HOLD.length < TOTAL) { let fi = nextFi(), tries = 0; while (tries++ < 8 && (used.has(prod(fi)) || HOLD.some((c) => c.fi === fi))) fi = nextFi();

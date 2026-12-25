@@ -26,7 +26,7 @@ const wrapA = (d) => { while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI
   while ((Date.now() - t0) / 1000 < +maxS) {
     await p.waitForTimeout(90); const s = await st(); if (s.done) break;
     if (s.land && !wasLand) landings++; if (!s.land && wasLand === 'glide') goArounds++; wasLand = s.land;
-    if (lastAp && !s.land && !s.hold.length && ((s.ap && s.ap.a < lastAp.a - 50) || (!s.ap && lastAp.a > -45)) && /Come round/.test(lastCard)) { goArounds++; passCards.push(lastCard); }   // a come-round the game asked for (not the autopilot flying on past to the other end) lastAp = s.ap; if (s.ap && s.ap.a > -30) lastCard = await p.evaluate(() => document.getElementById('cardB').textContent + ' | ' + document.getElementById('toast').textContent);
+    if (lastAp && !s.land && !s.hold.length && ((s.ap && s.ap.a < lastAp.a - 50) || (!s.ap && lastAp.a > -45)) && /Come round/.test(lastCard)) { goArounds++; passCards.push(lastCard); }   /* a come-round the game asked for (not the autopilot flying on past to the other end) */ lastAp = s.ap; if (s.ap && s.ap.a > -30) lastCard = await p.evaluate(() => document.getElementById('cardB').textContent + ' | ' + document.getElementById('toast').textContent);
     kitSeen = s.kit;
     if (process.env.LANDSHOTS && s.land && s.land !== (globalThis.__lph || null) && (globalThis.__lsn = (globalThis.__lsn || 0)) < 12 && !(globalThis.__lsn === 0 && s.land === 'go')) { globalThis.__lsn++; await p.screenshot({ path: process.env.LANDSHOTS + '-' + globalThis.__lsn + '-' + s.land + '.png' }); } globalThis.__lph = s.land || null;   // the landing, phase by phase
     if (shots && Date.now() - lastShot > 15000 && shotN < 8) { lastShot = Date.now(); await p.screenshot({ path: shots + '-' + (shotN++) + '.png' }); }
