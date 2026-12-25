@@ -286,7 +286,37 @@ const MODELS = {
     return { parts: [P('shed', G(), [0, 0, 0], [P('wall', tex(box(-0.5, 0, -t / 2, 0.5, 1, t / 2, C.plaster), 'game-tex-plaster', 1.2)), P('beam', box(-0.5, 0, -t / 2 - 0.03, 0.5, 0.08, t / 2 + 0.03, C.woodDark), [0, 1, 0]),
       P('door', box(-0.18, 0, 0, 0.18, 0.7, 0.02, C.woodDark), [0, 0, t / 2])])] }; },
   'game-floodgate-2': () => { const post = () => merge(tex(merge(box(-0.35, 0, -0.35, 0.35, 2.4, 0.35, C.stone), box(-0.4, 2.4, -0.4, 0.4, 2.55, 0.4, C.stoneDark)), 'game-tex-dressed-stone', 1.4), box(-0.02, 0.1, -0.12, 0.02, 2.4, 0.12, C.slate));
-    return { parts: [P('floodgate', G(), [0, 0, 0], [P('postL', post(), [-0.85, 0, 0]), P('postR', post(), [0.85, 0, 0])])] }; }
+    return { parts: [P('floodgate', G(), [0, 0, 0], [P('postL', post(), [-0.85, 0, 0]), P('postR', post(), [0.85, 0, 0])])] }; },
+  /* ADV-FORGE (Wordsmith's Forge, 2026-12-25): the smith's courtyard.
+     anvil: a dark iron anvil (horn at +x) on a wooden stump; its face is at y = 0.95.
+     hearth: a stone forge with a hood and a bed of coals (part coals, so the game can make them glow); the bellows on the left.
+     rack: a wooden rack 2.4 wide with six pegs on its top bar (y = 1.45), where the word bars hang.
+     bar: one iron bar 1 long (part bar), plain; the game heats it (emissive) and sets its word as a label.
+     chisel: a cold chisel point-down (part chisel, the tip at y = 0).
+     wheel: a mill wheel 4 across that turns about x (part wheel); its paddles are game-board-2, fitted by the game one by one. */
+  'game-anvil-2': () => { const iron = '#3c4048', ironL = '#575c66';
+    const stump = tex(cyl(0.42, 0.46, 0.55, 10, C.woodDark), 'game-tex-bark', 1.0);
+    const body = merge(box(-0.32, 0.55, -0.2, 0.32, 0.65, 0.2, iron), box(-0.18, 0.65, -0.12, 0.18, 0.8, 0.12, iron), box(-0.42, 0.8, -0.17, 0.38, 0.95, 0.17, ironL, { top: 1.25 }),
+      move(rotZ(cyl(0.14, 0.0, 0.42, 8, iron), -Math.PI / 2), 0.38, 0.88, 0), box(-0.55, 0.84, -0.1, -0.42, 0.95, 0.1, iron));
+    return { parts: [P('anvil', merge(stump, body))] }; },
+  'game-hearth-2': () => { const st = (g) => tex(g, 'game-tex-dressed-stone', 1.2);
+    const base = st(merge(box(-1.1, 0, -0.8, 1.1, 0.9, 0.8, C.stone), box(-1.2, 0.9, -0.9, 1.2, 1.05, 0.9, C.stoneDark)));
+    const hood = st(merge(box(-0.9, 2.2, -0.75, 0.9, 2.5, 0.75, C.stoneDark), box(-0.5, 2.5, -0.45, 0.5, 4.2, 0.45, C.stone), box(-0.95, 1.05, -0.8, -0.8, 2.2, -0.6, C.stoneDark), box(0.8, 1.05, -0.8, 0.95, 2.2, -0.6, C.stoneDark)));
+    rs = 131; const coals = merge(...Array.from({ length: 14 }, (_, i) => move(ico(0.13, 0, i % 3 ? '#4a2a1a' : '#7a2d14', 0.25), -0.7 + (i % 7) * 0.23, 1.08, -0.35 + Math.floor(i / 7) * 0.4)));
+    const bellows = merge(tex(box(-1.75, 0.6, -0.35, -1.25, 0.8, 0.35, C.wood), 'game-tex-leather', 0.8), box(-1.75, 0.8, -0.3, -1.25, 0.86, 0.3, C.woodDark), box(-2.2, 0.75, -0.05, -1.75, 0.8, 0.05, C.woodDark));
+    return { parts: [P('hearth', merge(base, hood, bellows), [0, 0, 0], [P('coals', coals)])] }; },
+  'game-rack-2': () => { const w = tex(merge(box(-1.25, 0, -0.08, -1.1, 1.6, 0.08, C.woodDark), box(1.1, 0, -0.08, 1.25, 1.6, 0.08, C.woodDark), box(-1.3, 1.45, -0.1, 1.3, 1.6, 0.1, C.wood),
+      box(-1.25, 0.3, -0.06, 1.25, 0.38, 0.06, C.wood), box(-1.45, 0, -0.35, -0.9, 0.08, 0.35, C.woodDark), box(0.9, 0, -0.35, 1.45, 0.08, 0.35, C.woodDark)), 'game-tex-planks', 1.2);
+    const pegs = merge(...Array.from({ length: 6 }, (_, i) => move(rotX(cyl(0.03, 0.03, 0.2, 6, C.slate), Math.PI / 2), -1.0 + i * 0.4, 1.4, 0.05)));
+    return { parts: [P('rack', merge(w, pegs))] }; },
+  'game-bar-2': () => ({ parts: [P('bar', merge(box(-0.5, 0, -0.09, 0.5, 0.12, 0.09, '#5b606a', { top: 1.2 }), box(-0.5, 0.12, -0.07, 0.5, 0.14, 0.07, '#6c717b')))] }),
+  'game-chisel-2': () => ({ parts: [P('chisel', merge(move(cyl(0.0, 0.05, 0.12, 6, '#8c9099'), 0, 0, 0), move(cyl(0.05, 0.05, 0.45, 6, '#8c9099'), 0, 0.12, 0), move(cyl(0.07, 0.07, 0.08, 8, '#575c66'), 0, 0.57, 0)))] }),
+  'game-wheel-2': () => { const wd = (g) => tex(g, 'game-tex-planks', 1.0); const n = 8, R = 2;
+    const rim = []; for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, b = (i + 1) / 16 * Math.PI * 2; rim.push(xf(box(-0.36, -0.07, 0, 0.36, 0.07, 1, C.woodDark), v => { const t = v[2], ang = a + (b - a) * t, r = R + v[1]; return [v[0], Math.sin(ang) * r, Math.cos(ang) * r]; })); }
+    const spokes = merge(...Array.from({ length: n }, (_, i) => rotX(box(-0.06, -0.05, 0, 0.06, 0.05, R, C.woodDark), i / n * Math.PI * 2)));
+    const hub = rotZ(cyl(0.3, 0.3, 0.8, 10, C.slate, { y0: -0.4 }), Math.PI / 2);
+    return { parts: [P('wheel', merge(wd(merge(...rim, spokes)), hub), [0, 2.3, 0])] }; }
+
 };
 /* harbour helpers: a gable roof (ridge along x), the triangles under it, a lit window, an arched window or door */
 function gableRoof(w, d, y, rh, hx, small) { const g = G(), c = col(hx), x = w / 2, z = d / 2, th = small ? 0.06 : 0.12;
