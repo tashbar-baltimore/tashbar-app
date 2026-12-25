@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Sky Command · Island Relief</title>
+<!-- SKY COMMAND · ISLAND RELIEF (G-HOVER, proof 7, Meir 22:18 ET: "keep the best racing ... diversify actual player actions, camera, world and goals")
+     A different kind of flying from the race: an OPEN BAY, no lanes, no answer gates, no rivals, no clock.
+     He carries three crates, each a times fact (6 × 4). Boats and island villages around the bay each fly a flag with the number they need.
+     He chooses which one to fly to (route), finds it (on the water or by the arrows at the edge of the screen), flies over it and drops.
+     The crate lands; B.judge (the times bank, the only rule) says if 24 is 6 × 4. Hold empty: fly home through the gate and land to load three more.
+     FAIR TO A SLOW THINKER: nothing is timed and nothing is lost by waiting; the plane flies on, he can circle, slow down or pause.
+     NO FALSE CREDIT: nothing drops by itself; a crate dropped over open water comes back to the hold and counts nothing.
+     A wrong drop: "6 × 4 = 24. This boat needs 28." That fact stays in the hold and comes back.
+     Art: library only (plane, boats, parachute crate, islands, houses, shul, gate, rocks, sea stack sheet, water texture, coast panorama).
+     The earned planes are repaints of game-plane-2.glb, not new models (their own models: docs/art-orders/G-HOVER-SKY.md rows 4-6).
+     Library sounds only. Private lab page; not live. -->
+<link rel="stylesheet" href="../../stage/stage.css">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #6a9ad8; font-family: Andika, system-ui, sans-serif; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #world { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+  #labels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
+  .tg { position: absolute; transform: translate(-50%, -100%); background: #fffdf6; color: #1d2433; border: 5px solid #2bb3e8; border-radius: 16px; padding: 0 12px; font: 800 36px Andika, system-ui, sans-serif;
+    white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,.3); pointer-events: auto; cursor: pointer; }
+  #hold div { white-space: nowrap; }
+  .tg.aim { border-color: #ffc21a; background: #fff4c2; } .tg.good { border-color: #34c759; background: #e9ffe4; } .tg.bad { border-color: #d9534f; background: #ffe9e9; } .tg.goal { outline: 4px dashed #ffc21a; }
+  .tg.edge { font-size: 22px; border-width: 4px; padding: 0 8px; transform: translate(-50%, -50%); opacity: .95; } .tg.edge i { font-style: normal; display: inline-block; margin-right: 4px; color: #2b6cb0; }
+  .tg.home { border-color: #f5a524; background: #fff7e0; font-size: 24px; } .tg.home.edge { font-size: 20px; }
+  #card { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 5; background: rgba(255,253,246,.96); color: #1d2433; border-radius: 20px; padding: 6px 22px 8px; text-align: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,.25); max-width: 92vw; } #card b { display: block; font-size: 30px; line-height: 1.15; } #card small { display: block; font-size: 19px; color: #374151; } #card.bad { background: #fff1ec; } #card.good { background: #effbe9; }
+  #hold { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; z-index: 6; }
+  #hold div { min-width: 120px; padding: 2px 14px; border-radius: 18px; background: #fffdf6; border: 6px solid #9aa6b6; font: 800 38px Andika, system-ui, sans-serif; color: #1d2433; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+  #hold div small { display: block; font-size: 13px; color: #6b7280; font-weight: 700; margin-top: -4px; } #hold div.re { border-color: #f5a524; } #hold div.empty { opacity: .35; }
+  #hud { position: fixed; top: 10px; left: 10px; z-index: 5; display: flex; flex-direction: column; gap: 6px; }
+  #hud div { background: rgba(20,30,50,.7); color: #fff; border-radius: 12px; padding: 3px 10px; font-size: 17px; font-weight: 700; width: max-content; }
+  #pause { position: fixed; top: 10px; right: 10px; z-index: 6; width: 52px; height: 52px; border-radius: 50%; border: 0; background: rgba(255,253,246,.92); font-size: 24px; cursor: pointer; }
+  #pads { position: fixed; bottom: 14px; left: 0; right: 0; pointer-events: none; z-index: 5; }
+  #pads button { pointer-events: auto; position: absolute; bottom: 0; width: 92px; height: 70px; border-radius: 18px; border: 0; font: 800 19px Andika, system-ui, sans-serif; color: #fff; cursor: pointer; }
+  #pads button small { display: block; font-size: 12px; opacity: .8; }
+  #leftB { left: 12px; background: #4b6584; } #rightB { left: 112px; background: #4b6584; } #fastB { left: 12px; bottom: 78px !important; background: #2b8a3e; height: 52px !important; } #slowB { left: 112px; bottom: 78px !important; background: #6b7280; height: 52px !important; }
+  #dropB { right: 12px; background: #1c7ed6; width: 110px !important; height: 84px !important; font-size: 24px !important; } #boostB { right: 130px; background: #e8590c; } #boostB.off { background: #9aa6b6; }
+  #pads button.on { filter: brightness(1.3); }
+  #banner { position: fixed; left: 50%; top: 70%; transform: translate(-50%,-50%); z-index: 7; background: rgba(15,25,45,.78); color: #fff; padding: 10px 24px; border-radius: 18px; text-align: center; pointer-events: none; opacity: 0; transition: opacity .4s; max-width: 86vw; }
+  #banner.on { opacity: 1; } #banner b { display: block; font-size: 30px; } #banner span { font-size: 18px; }
+  #toast { position: fixed; left: 50%; top: 116px; transform: translateX(-50%); z-index: 6; background: rgba(20,30,50,.8); color: #fff; padding: 6px 16px; border-radius: 14px; font-size: 20px; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  #toast.on { opacity: 1; }
+  .ov { position: fixed; inset: 0; z-index: 9; display: none; align-items: center; justify-content: center; background: rgba(15,25,45,.45); }
+  .ov > div { background: #fffdf6; border-radius: 24px; padding: 20px 26px; max-width: 560px; width: 88vw; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); max-height: 92vh; overflow: auto; }
+  .ov h2 { margin: 4px 0 8px; font-size: 30px; } .ov p { font-size: 19px; margin: 6px 0; }
+  .st-go { font: 800 24px Andika, system-ui, sans-serif; background: linear-gradient(#ffd24a, #f5a524); color: #3a2600; border: 0; border-radius: 18px; padding: 12px 30px; cursor: pointer; box-shadow: 0 4px 0 #b97700; margin: 6px; display: inline-block; text-decoration: none; }
+  .st-go.plain { background: #eef1f6; color: #1d2433; box-shadow: 0 4px 0 #b9c2cf; font-size: 20px; }
+  @media (max-width: 600px) {
+    .tg { font-size: 28px; padding: 0 8px; border-width: 4px; } .tg.edge { font-size: 17px; } #card b { font-size: 22px; } #card small { font-size: 15px; } #card { padding: 4px 12px 6px; }
+    #hold { bottom: auto; top: 86px; gap: 4px; } #hold div { min-width: 0; font-size: 21px; padding: 1px 6px; border-width: 3px; border-radius: 12px; } #hold div small { font-size: 10px; }
+    #pads button { width: 78px; height: 66px; font-size: 16px; } #rightB { left: 96px; } #slowB { left: 96px; } #dropB { width: 96px !important; height: 74px !important; } #boostB { right: 116px; width: 78px; }
+    #hud div { font-size: 14px; } #banner { top: 64%; } #banner b { font-size: 24px; } #banner span { font-size: 15px; } #toast { top: 132px; font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="world" tabindex="0"></canvas><div id="labels"></div>
+<div id="hud"><div id="hudT"></div><div id="hudN"></div></div>
+<div id="card"><b id="cardB"></b><small id="cardS"></small></div>
+<div id="hold"></div>
+<button id="pause" type="button" aria-label="Pause">⏸</button>
+<div id="pads"><button id="fastB" type="button">Faster<small>W</small></button><button id="slowB" type="button">Slower<small>S</small></button><button id="leftB" type="button">◀<small>Left</small></button><button id="rightB" type="button">▶<small>Right</small></button>
+  <button id="boostB" type="button" class="off">Boost<small>B</small></button><button id="dropB" type="button">Drop<small>Space</small></button></div>
+<div id="banner"><b></b><span></span></div><div id="toast"></div>
+<div id="start" class="ov" style="display:flex"><div><h2 id="stT">Island Relief</h2><p id="stL"></p><p>The boats and villages need food. Each crate is a times fact. Find the boat with its answer, fly over it, and drop.</p><p id="stP"></p>
+  <button class="st-go" type="button" id="stGo">Start</button><p><small id="stK"></small></p><p><a class="st-go plain" id="toRace" href="./">The race</a></p></div></div>
+<div id="paused" class="ov"><div><h2>Paused</h2><p>Nothing moves until you go on.</p><button class="st-go" type="button" id="goon">Go on</button><p><button class="st-go plain" type="button" id="slowMode">Slow flying: off</button></p></div></div>
+<div id="end" class="ov"><div><h2 id="endT"></h2><p id="endS"></p><p id="endX"></p><button class="st-go" type="button" id="again">Fly again</button> <a class="st-go plain" href="./">The race</a></div></div>
+<script src="../../stage/stage.js"></script><script src="../../stage/game-kit.js"></script><script src="../../stage/focus.js"></script><script src="../../games/sky-bridges/bank.js"></script><script src="../../games/focus-cart/bank.js"></script>
+<script type="module">
+import GFX from '../../stage/gfx-kit.js';
+import { GLTFLoader } from '../../lib/GLTFLoader.js';
+import { paintPlane } from './plane-paint.js';
+const THREE = GFX.THREE, { clamp, lerp, ease } = GFX;
+const Qs = new URLSearchParams(location.search), B = window.CARTBANK, $ = (id) => document.getElementById(id), rnd = Math.random;
+const touch = matchMedia('(hover: none) and (pointer: coarse)').matches || Qs.get('touch') === '1';
+const port = () => innerHeight > innerWidth;
+
+/* ---------- level, hangar (shared with the race: same save) ---------- */
+const LEVELS = [{ n: 1, name: 'First Flight', lv: 'T1', words: 'Times 0, 1, 2, 5 and 10' }, { n: 2, name: 'Sea Wind', lv: 'T2', words: 'Times 3, 4 and 6' },
+  { n: 3, name: 'Storm Wing', lv: 'T3', words: 'Times 7, 8 and 9' }, { n: 4, name: 'Sky Commander', lv: 'T4', words: 'Every times fact' }];
+const HKEY = 'sky-command'; let HG; try { HG = JSON.parse(localStorage.getItem(HKEY) || 'null'); } catch (e) {} if (!HG) HG = { lvlOpen: 1, best: {}, medals: [], flights: 0, checks: [] };
+const saveHG = () => { try { localStorage.setItem(HKEY, JSON.stringify(HG)); } catch (e) {} };
+const LVL = LEVELS[clamp(+Qs.get('level') || HG.lvlPick || 1, 1, 4) - 1], LV = B.level(LVL.lv);
+const VEH = [{ id: 'mail', name: 'Red Mail Plane', need: null, tint: null }, { id: 'hawk', name: 'Blue Sea Hawk', need: 'supply', tint: 0x2f74d6 },
+  { id: 'storm', name: 'Silver Storm Wing', need: 'storm', tint: 0xb9c3cf }, { id: 'gold', name: 'Gold Commander', need: 'master', tint: 0xe3b23c }];
+const vOpen = (v) => !v.need || (HG.medals || []).includes(v.need), VCUR = VEH.find((v) => v.id === (Qs.get('plane') || HG.veh) && vOpen(v)) || VEH[0];
+const TOTAL = +Qs.get('n') || 40;   /* crates in one mission: 8 loads of 5 */
+
+/* ---------- renderer, scene ---------- */
+const canvas = $('world'), weak = /swiftshader|llvmpipe|software/i.test((() => { try { const g = document.createElement('canvas').getContext('webgl'), d = g.getExtension('WEBGL_debug_renderer_info'); return String(g.getParameter(d.UNMASKED_RENDERER_WEBGL)); } catch (e) { return ''; } })());
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !weak, powerPreference: 'high-performance' }); renderer.setPixelRatio(weak ? 0.75 : Math.min(devicePixelRatio, 1.5)); renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x9fb9cc, 220, 1100); scene.background = new THREE.Color(0x8fb6d6);
+const camera = new THREE.PerspectiveCamera(60, 1, 0.5, 2600);
+const resize = () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.fov = port() ? 72 : 58; camera.updateProjectionMatrix(); }; addEventListener('resize', resize); resize();
+scene.add(new THREE.HemisphereLight(0xdfefff, 0x4a6a7a, 1.1)); const sun = new THREE.DirectionalLight(0xfff4e0, 2.2); sun.position.set(-300, 400, 200); scene.add(sun);
+const TL = new THREE.TextureLoader(), tex = (u, rep) => { const t = TL.load(u); t.colorSpace = THREE.SRGBColorSpace; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); } return t; };
+/* the sea: the library water texture, wide enough that he never sees its edge */
+const sea = new THREE.Mesh(new THREE.PlaneGeometry(5000, 5000).rotateX(-Math.PI / 2), new THREE.MeshPhongMaterial({ map: tex('/pics/game-tex-water.webp', 170), shininess: 60, specular: 0x334455, color: 0xcfe6ff })); scene.add(sea);
+/* the sky: the coast panorama, carried round with the camera */
+const skyT = tex('/pics/game-race-pano-coast.webp'); skyT.wrapS = THREE.MirroredRepeatWrapping; skyT.repeat.set(4, 1);
+const sky = new THREE.Mesh(new THREE.CylinderGeometry(1500, 1500, 1300, 48, 1, true), new THREE.MeshBasicMaterial({ map: skyT, side: THREE.BackSide, fog: false, depthWrite: false })); sky.position.y = 420; sky.renderOrder = -10; scene.add(sky);
+
+/* ---------- the bay: home island with the gate, five village islands, rocks and sea stacks ---------- */
+const HOME = new THREE.Vector3(0, 0, 0), HOME_H = 0;   /* he lands through the gate heading north (-z) onto the home island */
+const ISL = [];   /* { x, z, r, top, houses: [] } */
+const ROCKS = [];  /* { x, z, r, top } */
+const loader = new GLTFLoader(), load = (u) => new Promise((ok) => loader.load(u, (g) => ok(g.scene), undefined, () => ok(null)));
+const box = (m) => new THREE.Box3().setFromObject(m), size = (m) => box(m).getSize(new THREE.Vector3());
+const M = {};
+const ready = Promise.all(['plane-2', 'boat-2', 'boat-3', 'crate-chute-2', 'island-2', 'house-2', 'shul-2', 'gate-2', 'rock-2'].map((k) => load('/models/game-' + k + '.glb'))).then(([pl, b2, b3, crate, isl, house, shul, gate, rock]) => {
+  Object.assign(M, { pl, boats: [b2, b3].filter(Boolean), crate, isl, house, shul, gate, rock });
+  /* his plane, painted if he earned another (a repaint of the one approved model, not a new model) */
+  if (pl) { const s = size(pl), k = 6.5 / Math.max(s.x, s.z), g = new THREE.Group(); pl.scale.setScalar(k); pl.position.y = -box(pl).getCenter(new THREE.Vector3()).y; g.add(pl); g.rotation.order = 'YXZ'; scene.add(g); M.plane = g;
+    pl.traverse((o) => { if (o.name === 'prop') M.prop = o; }); if (VCUR.tint) paintPlane(pl, VCUR.tint); }
+  /* islands: the home island in the middle, five villages round the bay */
+  const putIsland = (x, z, w, hs, withShul) => { if (!isl) return; const m = isl.clone(), s = size(isl), k = w / Math.max(s.x, s.z); m.scale.setScalar(k); const b = box(m); m.position.set(x, 3 - b.max.y, z); m.rotation.y = rnd() * 6; scene.add(m);
+    const I = { x, z, r: w * 0.46, top: 3, houses: [] }; ISL.push(I);
+    if (house) for (let i = 0; i < hs; i++) { const h = house.clone(), hk = 6 / size(house).y, a = i * 2.1 + rnd(), rr = w * (0.12 + 0.18 * (i % 2)); h.scale.setScalar(hk); h.position.set(x + Math.cos(a) * rr, 3 - box(h).min.y - 0.2, z + Math.sin(a) * rr); h.rotation.y = rnd() * 6; scene.add(h); I.houses.push(h); }
+    if (withShul && shul) { const h = shul.clone(), hk = 10 / size(shul).y; h.scale.setScalar(hk); h.position.set(x + w * 0.18, 3 - box(h).min.y - 0.2, z - w * 0.1); scene.add(h); }
+    return I; };
+  putIsland(HOME.x, HOME.z - 46, 74, 3, true);
+  for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + (i - 2) * 0.95 + Math.PI, r = 210 + (i % 2) * 60; putIsland(Math.sin(a) * r, Math.cos(a) * r, 64 + (i % 3) * 10, 4); }
+  if (gate) { const g = gate.clone(), k = 16 / size(gate).y; g.scale.setScalar(k); g.position.set(HOME.x, -box(g).min.y - 0.4, HOME.z); scene.add(g); M.gateM = g; }
+  /* rocks and sea stacks to steer round (a bump turns him, it never costs anything) */
+  if (rock) for (let i = 0; i < 16; i++) { let x, z, t = 0; do { const a = rnd() * Math.PI * 2, r = 90 + rnd() * 300; x = Math.sin(a) * r; z = Math.cos(a) * r; t++; } while (t < 30 && (ISL.some((I) => Math.hypot(I.x - x, I.z - z) < I.r + 30) || Math.hypot(x, z - 30) < 60));
+    const m = rock.clone(), w = 7 + rnd() * 7, k = w / Math.max(size(rock).x, size(rock).z); m.scale.setScalar(k); m.position.set(x, -1.2, z); m.rotation.y = rnd() * 6; scene.add(m); ROCKS.push({ x, z, r: w * 0.55, top: box(m).max.y }); }
+  const stT = tex('/pics/game-sea-stack.webp'); const sm = new THREE.SpriteMaterial({ map: stT, transparent: true, alphaTest: 0.05 });
+  for (let i = 0; i < 12; i++) { const a = rnd() * Math.PI * 2, r = 300 + rnd() * 380, sp = new THREE.Sprite(sm), h = 24 + rnd() * 22; sp.scale.set(h * 0.42, h, 1); sp.position.set(Math.sin(a) * r, h / 2 - 1.5, Math.cos(a) * r); scene.add(sp); ROCKS.push({ x: sp.position.x, z: sp.position.z, r: h * 0.16, top: h }); }
+  window.__models = Object.keys(M).filter((k) => M[k]);
+});
+
+/* ---------- facts ---------- */
+const order = []; for (let i = 0; i < LV.count; i++) order.push(i); for (let i = order.length - 1; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; [order[i], order[j]] = [order[j], order[i]]; }
+let queue = []; const nextFi = () => { if (!queue.length) queue = order.slice(); return queue.shift(); };
+const prod = (fi) => { const it = B.item(LV.id, fi); return it.a * it.b; };
+const CAP = 5; const HOLD = [];   /* five crates a load: five choices, then one landing */   /* { fi, it, v, re } */
+const TG = [];     /* targets: { fi, v, right, kind: 'boat'|'village', x, z, m, el, island, done } */
+const log = []; let delivered = 0, firstTry = 0, askedFirst = 0, misses = 0, row = 0, missN = {};
+
+/* ---------- the plane ---------- */
+const P = { x: 0, z: 30, y: 10, h: Math.PI, v: 26, bank: 0, steer: 0, thr: 0, boosts: 0, surge: 0, t: 0, landing: 0, goal: null, bump: 0, done: false, slow: false };
+const CRUISE = () => (P.slow ? 14 : 32), VMIN = () => (P.slow ? 8 : 14), VMAX = () => (P.slow ? 20 : 46);
+const fwd = (h) => new THREE.Vector3(Math.sin(h), 0, -Math.cos(h));
+
+/* ---------- a load: three crates and six flags (each crate's answer and one look-alike, never twice the same number) ---------- */
+function load3() {
+  const used = new Set(TG.filter((t) => !t.done).map((t) => t.v));
+  while (HOLD.length < CAP && delivered + HOLD.length < TOTAL) { let fi = nextFi(), tries = 0; while (tries++ < 8 && (used.has(prod(fi)) || HOLD.some((c) => c.fi === fi))) fi = nextFi();
+    const it = B.item(LV.id, fi), v = it.a * it.b; used.add(v); HOLD.push({ fi, it, v, re: 0 }); }
+  /* the look-alikes are the real mistakes (focus.js lures through B.row): one for each crate */
+  HOLD.forEach((c) => { if (TG.some((t) => !t.done && t.fi === c.fi && t.right)) return; addTarget(c.fi, c.v, true);
+    const r = (B.row(LV.id, c.fi, 3, 1, rnd) || []).map((x) => +x.v).filter((v) => !used.has(v) && !B.judge(LV.id, c.fi, v).ok); const w = r.length ? r[0] : c.v + (rnd() < 0.5 ? -1 : 1) * (1 + ((rnd() * 3) | 0)); used.add(w); addTarget(c.fi, w, false); });
+  drawHold(); }
+function spot() {   /* a free place on the water, spread round the bay, within a short flight */
+  for (let t = 0; t < 80; t++) { const a = rnd() * Math.PI * 2, r = 45 + rnd() * 100 + t, x = HOME.x + Math.sin(a) * r, z = HOME.z + 30 + Math.cos(a) * r;
+    if (ISL.some((I) => Math.hypot(I.x - x, I.z - z) < I.r + 20) || ROCKS.some((k) => Math.hypot(k.x - x, k.z - z) < k.r + 18) || TG.some((g) => !g.done && Math.hypot(g.x - x, g.z - z) < 38) || Math.hypot(x - HOME.x, z - HOME.z) < 45) continue; return [x, z]; }
+  const a = rnd() * 6.28; return [Math.sin(a) * 200, Math.cos(a) * 200]; }
+function addTarget(fi, v, right) {
+  /* a village on a free island when one is near enough, else a boat at anchor */
+  let I = rnd() < 0.3 ? ISL.slice(1).find((q) => !TG.some((g) => !g.done && g.island === q) && Math.hypot(q.x - HOME.x, q.z - HOME.z) < 260) : null, x, z, m = null;
+  if (I) { x = I.x; z = I.z; } else { [x, z] = spot(); const src = M.boats[(rnd() * M.boats.length) | 0]; if (src) { m = src.clone(); const k = 10 / Math.max(size(src).x, size(src).z); m.scale.setScalar(k); m.userData.y0 = -box(m).min.y - 0.5; m.position.set(x, m.userData.y0, z); m.rotation.y = rnd() * 6; scene.add(m); } }
+  const el = document.createElement('div'); el.className = 'tg'; el.textContent = v; $('labels').appendChild(el);
+  const T = { fi, v, right, kind: I ? 'village' : 'boat', x, z, m, el, island: I, done: 0, bob: rnd() * 6, top: I ? 12 : 7 };
+  el.addEventListener('pointerdown', (e) => { e.stopPropagation(); P.goal = T; });   /* tap a flag: the plane turns toward it (he still flies over it and drops) */
+  TG.push(T); }
+function drawHold() { const H = $('hold'); H.innerHTML = '';
+  for (let i = 0; i < CAP; i++) { const c = HOLD[i], d = document.createElement('div'); if (c) { d.innerHTML = c.it.a + ' × ' + c.it.b + (c.re ? '<small>try again</small>' : ''); if (c.re) d.className = 're'; } else { d.className = 'empty'; d.textContent = '—'; } H.appendChild(d); }
+  if (!HOLD.length && !P.done) setCard('Fly home and land.', 'Fly through the gate on the home island.'); }
+
+/* ---------- words on the screen ---------- */
+const setCard = (b, s, k) => { $('cardB').textContent = b; $('cardS').textContent = s || ''; $('card').className = k || ''; };
+let toastT = 0; const toast = (t) => { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2000); };
+let banT = 0; const banner = (b, s) => { const el = $('banner'); el.querySelector('b').textContent = b; el.querySelector('span').textContent = s; el.classList.add('on'); clearTimeout(banT); banT = setTimeout(() => el.classList.remove('on'), 2800); };
+const ASK = () => ['Find a boat with an answer.', 'Fly over it and drop.'];
+
+/* ---------- sounds: library recordings only ---------- */
+const SND = { right: '/sounds/sfx-right-5.mp3', miss: '/sounds/game-sfx-soft-miss.mp3', horn: '/sounds/game-sfx-horn.mp3', water: '/sounds/game-sfx-water.mp3', land: '/sounds/sfx-land.mp3', boost: '/sounds/sfx-launch.mp3', win: '/sounds/game-jingle-summit.mp3', load: '/sounds/game-sfx-sparkle.mp3' };
+const snd = (k, g = 0.8) => { if (Qs.get('voice') === '0' && Qs.get('snd') === '0') return; try { const a = new Audio(SND[k]); a.volume = g; a.play().catch(() => {}); } catch (e) {} };
+
+/* ---------- crates in the air ---------- */
+const CR = [];   /* { m, x, y, z, vy, tgt, c } */
+function drop(how) {
+  if (P.done || P.landing || paused || !started) return;
+  if (!HOLD.length) { toast('The hold is empty. Fly home.'); return; }
+  const near = TG.filter((t) => !t.done).map((t) => ({ t, d: Math.hypot(t.x - P.x, t.z - P.z) - (t.kind === 'village' ? 6 : 0) })).sort((a, b) => a.d - b.d)[0]; if (near && near.t.kind === 'village') near.d += 0;
+  const R = P.slow ? 13 : 11;
+  if (!near || near.d > (near.t.kind === 'village' ? R + 6 : R)) { toast('Fly over a boat, then drop.'); return; }   /* nothing below: nothing counts, nothing is lost */
+  const T = near.t; T.done = 2;   /* taken: no second crate on it while this one falls */
+  /* which crate? the one whose answer this boat needs; if none, the crate this look-alike was made for */
+  let ci = HOLD.findIndex((c) => B.judge(LV.id, c.fi, T.v).ok); const ok = ci >= 0; if (!ok) { ci = HOLD.findIndex((c) => c.fi === T.fi); if (ci < 0) ci = 0; }
+  const c = HOLD[ci]; let m = null; if (M.crate) { m = M.crate.clone(); const k = 3 / Math.max(...size(M.crate).toArray()); m.scale.setScalar(k); scene.add(m); }
+  CR.push({ m, x: P.x, y: P.y - 1, z: P.z, vy: -2, T, c, ok, how, t: 0 });
+  if (ok) HOLD.splice(ci, 1); drawHold();
+  judge(c, T, ok, how); }
+function judge(c, T, ok, how) {
+  if (!c.re) askedFirst++;
+  log.push({ a: c.it.a, b: c.it.b, v: T.v, ok, re: c.re, how, t: +P.t.toFixed(1), kind: T.kind });
+  if (ok) { delivered++; row++; if (!c.re) { firstTry++; if (P.boosts < 3) P.boosts++; } T.el.className = 'tg good'; T.el.textContent = '✓ ' + T.v; snd('right', 0.8);
+    setCard(c.it.a + ' × ' + c.it.b + ' = ' + c.v, (T.kind === 'village' ? 'The village has its food!' : 'The boat has its food!') + (!c.re ? ' +1 boost' : ''), 'good');
+    const twin = TG.find((t) => !t.done && t.fi === c.fi && !t.right); if (twin) leave(twin, 0.4);   /* its look-alike sails away too */
+    leave(T, 1.6); if (row % 3 === 0) toast(row + ' in a row!'); }
+  else { misses++; row = 0; c.re = 1; missN[c.fi] = (missN[c.fi] || 0) + 1; T.el.className = 'tg bad'; snd('miss', 0.8);
+    setCard(c.it.a + ' × ' + c.it.b + ' = ' + c.v + '.', 'This boat needs ' + T.v + '. ' + c.it.a + ' rows of ' + c.it.b + ' is ' + c.v + '.', 'bad'); leave(T, 1.8); drawHold(); }
+  cardUntil = P.t + (ok ? 2 : 4.5); hudN();
+  if (delivered >= TOTAL) setTimeout(endFlight, 1800); }
+function leave(T, after) { T.done = 2; setTimeout(() => { T.done = 1; T.el.remove(); if (T.m) T.sail = 1; }, after * 1000); }
+
+/* ---------- input: keys, number pad, touch pads, tap a flag ---------- */
+const keys = {}; let started = false, paused = false, cardUntil = 0;
+addEventListener('keydown', (e) => { if ($('start').style.display === 'flex') { if (['Enter', 'NumpadEnter', 'Space'].includes(e.code)) { e.preventDefault(); go(); } return; }
+  keys[e.code] = 1; if (['Space', 'Numpad0', 'NumpadEnter', 'Enter'].includes(e.code)) { e.preventDefault(); drop('key'); } if (e.code === 'KeyB' || e.code === 'ShiftLeft' || e.code === 'NumpadAdd') boost(); if (e.code === 'KeyP' || e.code === 'Escape') pause(!paused);
+  if (e.code.startsWith('Arrow')) e.preventDefault(); P.goal = null; });
+addEventListener('keyup', (e) => { keys[e.code] = 0; });
+const hold = (id, k) => { const b = $(id); b.addEventListener('pointerdown', (e) => { e.preventDefault(); keys[k] = 1; b.classList.add('on'); if (k !== 'Fast' && k !== 'Slow') P.goal = null; });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => b.addEventListener(ev, () => { keys[k] = 0; b.classList.remove('on'); })); };
+hold('leftB', 'Left'); hold('rightB', 'Right'); hold('fastB', 'Fast'); hold('slowB', 'Slow');
+$('dropB').addEventListener('pointerdown', (e) => { e.preventDefault(); drop('tap'); }); $('boostB').addEventListener('pointerdown', (e) => { e.preventDefault(); boost(); });
+function boost() { if (P.boosts < 1 || P.surge > 0.2 || P.landing || !started || paused) return; P.boosts--; P.surge = 2.5; snd('boost', 0.6); hudN(); }
+function pause(on) { if (!started || P.done) return; paused = on; $('paused').style.display = on ? 'flex' : 'none'; }
+$('pause').onclick = () => pause(true); $('goon').onclick = () => pause(false);
+$('slowMode').onclick = () => { P.slow = !P.slow; $('slowMode').textContent = 'Slow flying: ' + (P.slow ? 'on' : 'off'); };
+const go = () => { if (started) return; $('start').style.display = 'none'; started = true; last = performance.now(); canvas.focus(); window.__started = performance.now(); banner('Island Relief', 'Find each boat. Fly over it. Drop.'); load3(); setCard(...ASK()); };
+$('stGo').onclick = go; $('again').onclick = () => { const u = new URL(location.href); u.searchParams.delete('level'); location.href = u.href; };
+$('stT').textContent = 'Island Relief · Level ' + LVL.n + ': ' + LVL.name; $('stL').textContent = LVL.words + '.';
+$('stP').textContent = 'Your plane: ' + VCUR.name + '.';
+$('stK').textContent = touch ? 'Hold ◀ ▶ to turn. Tap a flag to fly to it. Tap Drop.' : 'Arrows or 4 6 to turn, W S or 8 2 for speed. Space or 0: drop. P: pause.';
+$('hudT').textContent = 'Island Relief · ' + LVL.words;
+const hudN = () => { $('hudN').textContent = 'Fed ' + delivered + ' of ' + TOTAL + (P.boosts ? '  ·  Boost ' + '⚡'.repeat(P.boosts) : ''); $('boostB').classList.toggle('off', P.boosts < 1); }; hudN();
+
+/* ---------- the world moves ---------- */
+let last = performance.now(); const meter = GFX.meter(); const tmp = new THREE.Vector3(), camPos = new THREE.Vector3(), camLook = new THREE.Vector3(); let camInit = false;
+function frame(now) {
+  requestAnimationFrame(frame); const dt = clamp((now - last) / 1000, 0, 0.05); last = Math.max(last, now); meter.tick(now);
+  if (started && !paused && !P.done) step(dt);
+  render(dt);
+}
+function step(dt) {
+  P.t += dt;
+  /* steering: keys, number pad, pads, or the flag he tapped */
+  let s = (keys.ArrowRight || keys.KeyD || keys.Numpad6 || keys.Right ? 1 : 0) - (keys.ArrowLeft || keys.KeyA || keys.Numpad4 || keys.Left ? 1 : 0);
+  if (!s && P.goal && !P.goal.done) { const want = Math.atan2(P.goal.x - P.x, -(P.goal.z - P.z)); let d = want - P.h; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; const gd = Math.hypot(P.goal.x - P.x, P.goal.z - P.z); s = gd < 34 && Math.abs(d) > 1.1 ? 0 : clamp(d * 2.2, -1, 1); P.near = gd < 45; }   /* too close to turn onto it: fly on a little, then come round (never circle it) */ else P.near = false;
+  const out = Math.hypot(P.x - HOME.x, P.z - HOME.z) > 380; if (out && !s) { const want = Math.atan2(HOME.x - P.x, -(HOME.z - P.z)); let d = want - P.h; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; s = clamp(d * 2, -1, 1); if (!P.outSaid) { P.outSaid = 1; toast('Turn back to the islands.'); } } if (!out) P.outSaid = 0;
+  const thr = (keys.KeyW || keys.ArrowUp || keys.Numpad8 || keys.Fast ? 1 : 0) - (keys.KeyS || keys.ArrowDown || keys.Numpad2 || keys.Slow ? 1 : 0);
+  if (P.landing) return landStep(dt);
+  P.steer = lerp(P.steer, s, ease(6, dt)); P.h += P.steer * (P.slow ? 1.4 : 1.9) * dt;
+  P.surge = Math.max(0, P.surge - dt); const want = thr > 0 ? VMAX() : thr < 0 || P.near ? VMIN() : CRUISE(); P.v = lerp(P.v, want + (P.surge > 0 ? 18 : 0), ease(thr ? 1.6 : 0.9, dt));
+  const f = fwd(P.h); P.x += f.x * P.v * dt; P.z += f.z * P.v * dt; P.y = lerp(P.y, 10 + Math.sin(P.t * 0.7) * 0.4, ease(2, dt)); P.bank = lerp(P.bank, P.steer * 0.6, ease(4, dt));
+  /* rocks, stacks and islands: a gentle push and a turn, never a loss */
+  for (const k of ROCKS) { const d = Math.hypot(P.x - k.x, P.z - k.z); if (d < k.r + 2.5 && P.y < k.top + 1.5) { const a = Math.atan2(P.x - k.x, P.z - k.z); P.x = k.x + Math.sin(a) * (k.r + 2.6); P.z = k.z + Math.cos(a) * (k.r + 2.6); P.h += 0.5 * Math.sign(P.steer || 1); if (P.t - P.bump > 3) { P.bump = P.t; toast('Steer round the rocks.'); } } }
+  /* home: with an empty hold, the gate brings him down to land and load */
+  if (!HOLD.length && delivered < TOTAL && M.gateM && Math.hypot(P.x - HOME.x, P.z - HOME.z) < 20) { P.landing = 1; P.lt = 0; P.goal = null; P.lx = P.x; P.lz = P.z; snd('land', 0.8); setCard('Landing…', ''); }
+  /* targets bob; a fed boat sails off */
+  for (const T of TG) { if (!T.m) continue; T.bob += dt; if (T.sail) { const sf = fwd(T.m.rotation.y); T.m.position.x += 6 * dt; T.m.position.z -= 4 * dt; T.m.position.y -= dt * 0.8; if (T.m.position.y < -6) { scene.remove(T.m); T.m = null; } continue; }
+    T.m.position.y = T.m.userData.y0 + Math.sin(T.bob * 1.6) * 0.15; T.m.rotation.z = Math.sin(T.bob) * 0.04; }
+  /* crates fall under their chutes onto the boat */
+  for (let i = CR.length - 1; i >= 0; i--) { const c = CR[i]; c.t += dt; const k = clamp(c.t / 1.1, 0, 1); const tx = c.T.x, tz = c.T.z, gy = c.T.kind === 'village' ? 3.5 : 1.5;
+    const x = lerp(c.x, c.ok ? tx : tx + 5, k * k), z = lerp(c.z, c.ok ? tz : tz + 3, k * k), y = lerp(c.y, c.ok ? gy : -1, k);
+    if (c.m) { c.m.position.set(x, y, z); c.m.rotation.z = Math.sin(c.t * 3) * 0.1; } if (k >= 1) { if (c.m) scene.remove(c.m); if (!c.ok) snd('water', 0.6); else snd('horn', 0.5); CR.splice(i, 1); } }
+  if (cardUntil && P.t > cardUntil) { cardUntil = 0; if (HOLD.length) setCard(...ASK()); else drawHold(); }
+  /* flags: where the drop would land is lit; a tapped flag is marked */
+  hudN();
+}
+function landStep(dt) {   /* through the gate, down onto the island, three new crates, and up again */
+  P.lt += dt; const t = P.lt, f = fwd(P.h);
+  if (t < 1.1) { P.v = lerp(P.v, 10, ease(3, dt)); P.x += f.x * P.v * dt; P.z += f.z * P.v * dt; P.y = lerp(P.y, 3.8, ease(4, dt)); P.bank = lerp(P.bank, 0, ease(4, dt)); P.steer = 0; }
+  else if (t < 1.7) { P.v = lerp(P.v, 0, ease(4, dt)); P.x += f.x * P.v * dt; P.z += f.z * P.v * dt; if (!P.loaded) { P.loaded = 1; load3(); snd('load', 0.7); banner(CAP + ' new crates', 'Find the boats with the answers.'); } }
+  else { P.v = lerp(P.v, CRUISE(), ease(2.5, dt)); P.x += f.x * P.v * dt; P.z += f.z * P.v * dt; P.y = lerp(P.y, 10, ease(2, dt)); if (t > 2.9) { P.landing = 0; P.loaded = 0; setCard(...ASK()); } }
+}
+function render(dt) {
+  if (M.plane) { M.plane.position.set(P.x, P.y, P.z); M.plane.rotation.set(-(P.surge > 0 ? 0.08 : 0), -P.h + Math.PI, -P.bank); if (M.prop) M.prop.rotation.z += dt * 40; }
+  /* the chase camera: behind and above, swinging with the turn; higher and farther on a phone so the flags round him show */
+  const f = fwd(P.h), ph = port(), back = ph ? 24 : 17, up = ph ? 13 : 7.5;
+  const want = tmp.set(P.x, P.y, P.z).addScaledVector(f, -back).add(new THREE.Vector3(0, up, 0)); want.x += Math.cos(P.h) * P.steer * 2.5; want.z += Math.sin(P.h) * P.steer * 2.5;
+  if (!camInit) { camPos.copy(want); camInit = true; } camPos.lerp(want, ease(3, dt)); camera.position.copy(camPos);
+  camLook.set(P.x, P.y + (ph ? 1 : 2), P.z).addScaledVector(f, ph ? 18 : 26); camera.lookAt(camLook); camera.rotateZ(-P.bank * 0.15);
+  sky.position.x = camera.position.x; sky.position.z = camera.position.z;
+  renderer.render(scene, camera);
+  labelsDraw();
+}
+/* flags over each target; off the screen, an arrow at the edge with the number (and home, when the hold is empty) */
+const edges = []; const homeEl = document.createElement('div'); homeEl.className = 'tg home'; homeEl.textContent = 'Home'; $('labels').appendChild(homeEl); homeEl.style.display = 'none'; const HOMEG = { x: HOME.x, z: HOME.z, done: 0, home: 1 }; homeEl.addEventListener('pointerdown', (e) => { e.stopPropagation(); P.goal = HOMEG; });   /* tap Home: the plane turns for the gate */
+function place(el, x, y, z, home) {
+  const v = tmp.set(x, y, z).project(camera), W = innerWidth, H = innerHeight; let sx = (v.x + 1) / 2 * W, sy = (1 - v.y) / 2 * H; const behind = v.z > 1;
+  const pad = 40, top = W < 600 ? 150 : 110, bot = H - (W < 600 ? 160 : 120), on = !behind && sx > pad && sx < W - pad && sy > top && sy < bot;
+  if (on) { el.classList.remove('edge'); el.style.left = sx + 'px'; el.style.top = sy + 'px'; const d = Math.hypot(x - P.x, z - P.z); el.style.fontSize = ''; el.style.opacity = d > 380 ? 0.8 : 1; return true; }
+  /* edge arrow: the direction from the middle of the screen */
+  let dx = sx - W / 2, dy = sy - H / 2; if (behind) { dx = -dx; dy = -dy; if (Math.abs(dy) < 1) dy = 1; } const k = Math.min((W / 2 - pad) / Math.max(1, Math.abs(dx)), (Math.min(H / 2 - top, bot - H / 2)) / Math.max(1, Math.abs(dy)));
+  el.classList.add('edge'); const ex = W / 2 + dx * k; let ey = H / 2 + dy * k; for (let n = 0; n < 8 && edges.some((q) => Math.abs(q[0] - ex) < 70 && Math.abs(q[1] - ey) < 34); n++) ey += ey > H / 2 ? -36 : 36; edges.push([ex, ey]); el.style.left = ex + 'px'; el.style.top = ey + 'px'; const a = Math.atan2(dy, dx) * 180 / Math.PI;
+  el.innerHTML = '<i style="transform:rotate(' + a.toFixed(0) + 'deg)">➜</i>' + (home ? 'Home' : el.dataset.v); return false; }
+function labelsDraw() {
+  edges.length = 0;
+  const R = P.slow ? 13 : 11; let aimT = null, ad = 1e9;
+  for (const T of TG) { if (T.done === 1) continue; T.el.dataset.v = T.v; const was = T.el.classList.contains('edge'); const on = place(T.el, T.x, T.top + (T.m ? T.m.position.y : 0), T.z);
+    if (on && was) T.el.textContent = T.done === 2 && T.el.classList.contains('good') ? '✓ ' + T.v : T.v;
+    const d = Math.hypot(T.x - P.x, T.z - P.z); if (!T.done && d < (T.kind === 'village' ? R + 6 : R) && d < ad) { ad = d; aimT = T; } T.el.classList.toggle('goal', P.goal === T); }
+  for (const T of TG) if (!T.done) T.el.classList.toggle('aim', T === aimT);
+  window.__aim = aimT ? aimT.v : null;
+  const showHome = started && !HOLD.length && !P.landing && delivered < TOTAL; homeEl.style.display = showHome ? '' : 'none'; homeEl.classList.toggle('goal', P.goal === HOMEG); if (showHome) { const on = place(homeEl, HOME.x, 14, HOME.z, true); if (on) homeEl.textContent = 'Home ▼'; }
+}
+function endFlight() { if (P.done) return; P.done = true; snd('win', 0.8);
+  const pct = askedFirst ? firstTry / askedFirst : 0, stars = pct >= 0.9 ? 3 : pct >= 0.75 ? 2 : 1;
+  HG.relief = HG.relief || {}; HG.relief[LVL.n] = Math.max(HG.relief[LVL.n] || 0, stars); saveHG();
+  $('endT').textContent = 'Every boat and village has food!'; $('endS').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+  $('endX').textContent = firstTry + ' of ' + askedFirst + ' right the first time.'; $('end').style.display = 'flex';
+  window.__end = { stars, firstTry, askedFirst, delivered, misses, t: +P.t.toFixed(1) }; }
+ready.then(() => requestAnimationFrame(frame));
+window.__relief = { P, TG, HOLD, log, M, camera, state: () => ({ x: +P.x.toFixed(1), z: +P.z.toFixed(1), h: +P.h.toFixed(3), v: +P.v.toFixed(1), landing: P.landing, delivered, firstTry, askedFirst, misses, boosts: P.boosts, done: P.done, fps: meter.fps, aim: window.__aim,
+  hold: HOLD.map((c) => ({ fi: c.fi, a: c.it.a, b: c.it.b, v: c.v, re: c.re })), targets: TG.filter((t) => !t.done).map((t) => ({ v: t.v, x: +t.x.toFixed(1), z: +t.z.toFixed(1), right: t.right, kind: t.kind, ok: HOLD.some((c) => B.judge(LV.id, c.fi, t.v).ok) })) }) };
+</script>
+</body>
+</html>

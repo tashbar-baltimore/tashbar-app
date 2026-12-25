@@ -17,3 +17,12 @@ The game now has four planes a boy earns (Red Mail Plane, Blue Sea Hawk, Silver 
 | 4 | game-plane-hawk.glb | Sky Command, the Blue Sea Hawk (earned: every boat right the first time); same scale and axes as game-plane-2 (nose +z, prop a separate part named prop), under 300 KB | A small high-wing seaplane: deep blue body with a white band, two long floats under the body instead of wheels, white wing tips, the same cab windows as Zeidy's mail plane | repainted game-plane-2 (blue) | G-HOVER | needs a model builder |
 | 5 | game-plane-storm.glb | Sky Command, the Silver Storm Wing (earned: 1st place in the storm race); same scale and axes, under 300 KB | A sleek low-wing two-seat sport plane: brushed silver body with a dark blue stripe, shorter swept wings, a bubble canopy, a three-blade propeller part named prop | repainted game-plane-2 (silver) | G-HOVER | needs a model builder |
 | 6 | game-plane-gold.glb | Sky Command, the Gold Commander (earned: pass the Level 4 mastery check); same scale and axes, under 300 KB | A twin-boom high-wing plane, gold and cream body, a navy nose, two small tail fins, one propeller part named prop at the front | repainted game-plane-2 (gold) | G-HOVER | needs a model builder |
+
+## Island Relief (added 2026-12-25, proof 7)
+
+Island Relief uses only library models today. Precise gaps (3D models: a model builder's job, like rows 4-6; not built or sent from this session):
+
+| # | File name (art/models/...) | Where and size | What it must look like | Waiting | Ordered by | Status |
+|---|---|---|---|---|---|---|
+| 7 | game-island-sea.glb | Island Relief: the village islands and the home island; about 70 units across, top 3 units above the water, under 400 KB | A low sea island: a sand beach all round, a few grey rocks at the water's edge, grass on top, a short wooden dock on one side; painted like game-island-2 | game-island-2 (a floating island) set in the sea | G-HOVER | needs a model builder |
+| 8 | game-airstrip.glb | Island Relief: the landing on the home island; about 40 units long, under 200 KB | A short grass airstrip with a painted white centre line, a windsock on a pole and a small wooden shed | the landing is the gate (game-gate-2) | G-HOVER | needs a model builder |

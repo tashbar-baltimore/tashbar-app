@@ -1836,5 +1836,101 @@
    "cliff-top houses are seen only now and then at the cliff edge",
    "earned planes are repaints of game-plane-2.glb; their own models need a model builder (art orders 4-6)"
   ]
+ },
+ "proof7_island_relief": {
+  "base": "on top of 18f92431d (proof 6 kept exact for review)",
+  "page": "v2/app/lab/sky1/relief.html (+ plane-paint.js; race page gets a plain Island Relief link)",
+  "all": "emulated Chromium (SwiftShader), made-up player driven by v2/tests/sky1-input/relief-play.js; author check only, not a review; no real Chromebook, no person look",
+  "what_he_does": "free flight over an open bay (no lanes, no answer gates, no rivals, no clock); five crates in the hold, each a times fact; ten flags on boats and island villages (each crate's answer and one real look-alike); he chooses which to fly to, finds it on the water or by the edge arrows, flies over it and drops; the crate lands under its chute; hold empty: fly home through the gate and land to load five more",
+  "runs": [
+   {
+    "run": "fluent, keys 1366, L1, 40 crates, 2 wrong drops on purpose",
+    "secs": 239,
+    "stars": 3,
+    "firstTry": "38/40",
+    "fed": 40,
+    "wrongDropsOnPurpose": 2,
+    "factsPerMin": 10,
+    "landings": 7,
+    "slowWaits": 0,
+    "waitsFair": true,
+    "touchRetaps": 0,
+    "fpsEmulated": 45,
+    "pageErrors": 0
+   },
+   {
+    "run": "fluent, number pad 1366, L3, 40 crates",
+    "secs": 238,
+    "stars": 3,
+    "firstTry": "40/40",
+    "fed": 40,
+    "wrongDropsOnPurpose": 0,
+    "factsPerMin": 10.1,
+    "landings": 7,
+    "slowWaits": 0,
+    "waitsFair": true,
+    "touchRetaps": 0,
+    "fpsEmulated": 44,
+    "pageErrors": 0
+   },
+   {
+    "run": "fluent, touch 390 (tap a flag, Drop button, tap Home), L2, 40 crates, 1 wrong drop",
+    "secs": 253,
+    "stars": 3,
+    "firstTry": "39/40",
+    "fed": 40,
+    "wrongDropsOnPurpose": 1,
+    "factsPerMin": 9.5,
+    "landings": 7,
+    "slowWaits": 0,
+    "waitsFair": true,
+    "touchRetaps": 18,
+    "fpsEmulated": 60,
+    "pageErrors": 0
+   },
+   {
+    "run": "slow thinker, keys 1366, Slow flying on, waits 6 s with no input before every choice, L2, 20 crates, 1 wrong drop",
+    "secs": 450,
+    "stars": 3,
+    "firstTry": "19/20",
+    "fed": 20,
+    "wrongDropsOnPurpose": 1,
+    "factsPerMin": 2.7,
+    "landings": 3,
+    "slowWaits": 21,
+    "waitsFair": true,
+    "touchRetaps": 0,
+    "fpsEmulated": 43,
+    "pageErrors": 0
+   },
+   {
+    "run": "slow thinker, touch 390, Slow flying on, waits 6 s before every choice, L4, 20 crates, 1 wrong drop",
+    "secs": 406,
+    "stars": 3,
+    "firstTry": "19/20",
+    "fed": 20,
+    "wrongDropsOnPurpose": 1,
+    "factsPerMin": 3,
+    "landings": 3,
+    "slowWaits": 21,
+    "waitsFair": true,
+    "touchRetaps": 8,
+    "fpsEmulated": 60,
+    "pageErrors": 0
+   }
+  ],
+  "idle_and_pause": "both sizes: 45 s with no input = 0 fed, 0 asked, 0 misses, plane kept inside the bay; Pause: plane moved 0 in 4 s; the prompt stays on the card",
+  "throughput_vs_race": "fluent 9.5-10.1 facts/min over a full 40-crate mission (12.1 on a short run) against 4.4-7.1 in the race; includes 7 landings; the driver is a script, a real child may be slower or faster",
+  "honest_gaps": [
+   "the driver flies by a script: steering skill of a real child is untested",
+   "slow thinker 2.7-3.0 facts/min because of the 6 s waits it chooses; nothing is lost by waiting",
+   "plane is a repaint of game-plane-2.glb (earned planes); no new models (orders 4-6 need a model builder)",
+   "island model is the floating island (game-island-2) set in the sea; a real low sea island with a beach and a dock model would read better (precise gap below)"
+  ],
+  "art_gaps": [
+   "game-island-sea.glb: a low sea island with a sand beach, rocks and a small wooden dock, top 3 units above the water, same look as game-island-2 (for the villages and home)",
+   "game-dock-airstrip.glb: a short grass airstrip with a windsock on the home island (the landing)",
+   "earned planes rows 4-6 (models, model builder)"
+  ]
  }
 }

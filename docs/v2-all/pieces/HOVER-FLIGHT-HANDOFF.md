@@ -1,5 +1,11 @@
 # G-HOVER-FLIGHT: the Hover Run: race6 free flight, race7 road + sky, race8 (current)
 
+## SKY COMMAND proof 7 (2026-12-25, on top of 18f92431d, which stays exact for review): ISLAND RELIEF, a different kind of flying (Meir 22:18 ET)
+- **What he does:** `v2/app/lab/sky1/relief.html`. Free flight over an open bay: no lanes, no answer gates, no rivals, no clock. Five crates in the hold, each a times fact; ten flags on boats and island villages (each crate's answer and one real look-alike from focus.js through B.row). He chooses which to fly to, finds it (or follows the edge arrows), flies over it and drops; B.judge says right or wrong. Wrong: "6 × 4 = 24. This boat needs 28." and the crate stays ("try again"). Hold empty: fly home (tap Home on touch) through the gate and land to load five more. Tap a flag on touch: the plane turns for it; he still drops.
+- **Fair:** nothing timed; nothing drops by itself; a crate over open water comes back and counts nothing; Slow flying in Pause; idle 45 s = 0 credit; Pause freezes.
+- **Runs (emulated, scripted player):** fluent 40 crates: keys 1366 10.0/min, number pad 1366 10.1/min, touch 390 9.5/min; slow thinker (6 s before each choice) keys 1366 2.7/min and touch 390 3.0/min, every wait fair; all 3 stars, 0 page errors. Race was 4.4-7.1/min. `v2/tests/sky1-input/results.json` proof7_island_relief; driver `relief-play.js` (WAIT, WRONG).
+- **Next:** COORD/fresh reviewer cold-plays the exact SHA; real child steering untested; art gaps rows 7-8 (sea island, airstrip) and 4-6 (planes) need a model builder.
+
 ## SKY COMMAND proof 6 (2026-12-25, on top of 8e965ac26, which stays exact for the fresh reviewer): ADOPTED 19:43
 - **Gate:** ADOPTED 19:43 row written in `docs/v2-all/GAMES-2-REBUILD.md` (Mail Run, Rescue Run, Canyon Post, exact proof).
 - **Done:** opening crane shot with the mission story (he flies from the first second); moves he earns that only turn the plane (roll on 3 in a row, wing wave after a right drop, pull-up on a right wind, nose down on boost); working boats at sea and cliff-top houses (library models); start screen shows the three missions with best stars, paint swatches, the plane he flies; banner moved below the plane (it covered the answers at 1366); phone start card fits.
