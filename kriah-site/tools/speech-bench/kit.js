@@ -8,7 +8,8 @@
    - Then the computer compares the two by SOUND (per havara); a disagreement goes to a SEPARATE adjudicator (not listener 1 or 2), again
      blind: new codes, only the two transcriptions. Only after that does the computer compare what was heard with the target.
    - Free text stays local: real sheets, keys and results are refused inside a git worktree; any text that is not short pointed Hebrew or a
-     fixed word is refused (Latin letters, digits, @, long text), so a name, an address or a note cannot be written into a sheet.
+     fixed word is refused (Latin letters, digits, @, long text). This narrows what a sheet can hold; it does NOT stop a name spelled in short pointed Hebrew
+     (Dot 23:00): listeners write OTHER_SPEECH for any name, sheets stay offline and unsynced, and only counts leave the laptop.
    - SPLIT.json fixes calibration vs held-out prompt pairs and the rule for calibration vs held-out speakers (adapter.js --split).
 
    node kit.js                                  papers: docs/kriah/royal/speech-kit/{RECORDING-SCRIPT.md, ANSWER-KEY.csv, SPLIT.json, MANIFEST-TEMPLATE.json}

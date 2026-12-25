@@ -33,7 +33,7 @@
 - **What a listener writes:** for each code, what they heard, from the audio only.
   - Pointed Hebrew of at most 3 words, or
   - `UNCLEAR`, `NO_SPEECH`, or `OTHER_SPEECH` (any speech that is not a short Hebrew reading; never write the words).
-- **Anything else is refused,** so free text cannot carry a name or a note: Latin letters, digits, punctuation, unpointed Hebrew, long text, an extra column, a code from the other listener, a missing code.
+- **Anything else is refused:** Latin letters, digits, punctuation, unpointed Hebrew, long text, an extra column, a code from the other listener, a missing code. This narrows what free text can hold but does **not** prevent a name: a short pointed Hebrew word can still spell one. So: a listener who hears a name writes OTHER_SPEECH; sheets stay offline, never synced, with no notes; only the report's counts leave the laptop.
 
 ## 3. Compare, then separate blind adjudication
 - `kit.js merge --key KEY.csv --l1 ... --l2 ... --havara h --out <folder>` compares the two hearings **by sound** in that havara. If the spelling differs but the sound is the same, they agree.
