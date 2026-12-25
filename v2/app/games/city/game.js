@@ -213,7 +213,7 @@
     R.cur = it; it.tries = it.tries || 0; var fired = false; R.done = function () { if (fired) return; fired = true; var g = $('#gotit'); if (g) g.disabled = true; done(); };   /* once only: a double tap never skips a step */ R.typed = ''; R.ruler = 0; R.pickd = -1; R.tq = R.gt; setPhase('ask');
     if (!it.model && !it.coach) { S.item(); if (it.practice) { S.miss = true; S.prevMiss = true; } }
     var head = it.model ? '<p class="cr-tag cr-watch">Watch me</p>' : it.coach ? '<p class="cr-tag cr-tog">Together</p>' : it.practice ? '<p class="cr-tag">Practice</p>' : '';
-    var help = it.coach ? '<p class="cr-help">' + esc(B.howTo(it).slice(0, 2).join(' ')) + '</p>' : '';
+    var help = it.coach ? '<p class="cr-help">' + esc(it.kind === 'fastest' ? B.howTo(it)[0] + ' Do the same for the other two.' : B.howTo(it).slice(0, 2).join(' ')) + '</p>' : '';
     card(head + '<p class="cr-q">' + esc(it.q) + ' <button class="cr-say" data-say="' + esc(it.say) + '" aria-label="Hear it again">🔊</button></p>' + help +
       '<div class="cr-model" id="model">' + modelHTML(it) + '</div><div class="cr-in" id="in">' + inputHTML(it) + '</div><div class="cr-coach" id="coach" hidden></div>');
     wireInput(it); drawMini(it);
@@ -292,7 +292,8 @@
   /* ================= answering ================= */
   function submit(v) {
     if (!R || R.phase !== 'ask' || !R.cur || R.cur.model || v == null || v === '' || isNaN(v)) return;
-    var it = R.cur, j = B.judge(it, v), el = $('#card');
+    var it = R.cur; if (it.input === 'ruler' && v === 0) { coach('Move the ruler first: ← → or drag it.'); return; }
+    var j = B.judge(it, v), el = $('#card');
     R.log.push({ kind: it.kind, ok: j.ok, first: !it.tries && !it.coach && !it.practice, coach: !!it.coach, practice: !!it.practice, slip: j.slip || null, ms: Math.round((R.gt - R.tq) * 1000) });
     if (it.kind === 'fastest') race(it, v);
     if (j.ok) return rightAns(it, el, v);
