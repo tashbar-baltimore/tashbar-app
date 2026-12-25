@@ -1,0 +1,55 @@
+diff --git a/kriah-site/tools/speech-bench/pilot/pilot.py b/kriah-site/tools/speech-bench/pilot/pilot.py
+index dcb17ee..0fd38a8 100644
+--- a/kriah-site/tools/speech-bench/pilot/pilot.py
++++ b/kriah-site/tools/speech-bench/pilot/pilot.py
+@@ -357,7 +357,9 @@ def make_server(sd, port=0, test=False):
+             self.wfile.write(b)
+ 
+         def _local(self):
+-            if self.client_address[0] not in ("127.0.0.1", "::1"):
++            host = "127.0.0.1:%d" % self.server.server_address[1]
++            origin = self.headers.get("Origin")
++            if self.client_address[0] not in ("127.0.0.1", "::1") or self.headers.get("Host") != host or (origin and origin != "http://" + host):
+                 self._send(403, {"error": "local only"})
+                 return False
+             return True
+@@ -412,7 +414,7 @@ def record(code, test=False, open_browser=True):
+     code_ok(code, test)
+     if not test:
+         team_ok(d)
+-        need_offline("recording")
++    need_offline("recording" + (" (a TEST session too: its microphone is real)" if test else ""))
+     sd = os.path.join(d, "sessions", code)
+     if not os.path.isfile(os.path.join(sd, "session.json")):
+         raise Refused("no session %s: run pilot session first" % code)
+@@ -442,7 +444,7 @@ def finish(code, test=False):
+         p = os.path.join(sd, c["id"] + ".wav")
+         if s["kept"].get(c["id"]) == "kept" and os.path.isfile(p):
+             items.append({"id": c["id"], "wav": c["id"] + ".wav", "sha256": sha(p)})
+-    m = {"approved_by": "Head of School", "approval_ref": APPROVAL, "consent_ref": "V1" if test else code, "havara": s["havara"], "delete_by": s["delete_by"],
++    m = {"approved_by": "Head of School", "approval_ref": APPROVAL, "consent_ref": "TEST" if test else code, "havara": s["havara"], "delete_by": s["delete_by"],
+          "adult_only": True, "source": "consented-adult-volunteer", "items": items}
+     if test:
+         m["_TEST"] = "plumbing test with a NON-SPEECH tone, never a voice; delete it"
+@@ -541,7 +543,7 @@ def delete(code=None, everything=False, answers=None):
+     else:
+         if not re.fullmatch(r"V[1-9]\d?|TEST", code or ""):
+             raise Refused("delete V1 (a code) or --all")
+-        for sub in (os.path.join("sessions", code), os.path.join("truth", code)):
++        for sub in (os.path.join("sessions", code), os.path.join("truth", code), os.path.join("listen", code)):
+             wipe(os.path.join(d, sub))
+         for f in (os.path.join(d, "heard", code + ".jsonl"),):
+             if os.path.isfile(f):
+diff --git a/kriah-site/tools/speech-bench/teaching/teach-audio.js b/kriah-site/tools/speech-bench/teaching/teach-audio.js
+index 77b6579..d25bbd2 100644
+--- a/kriah-site/tools/speech-bench/teaching/teach-audio.js
++++ b/kriah-site/tools/speech-bench/teaching/teach-audio.js
+@@ -9,7 +9,7 @@
+ (function(root){
+ 'use strict';
+ const ok = c => c && c.status === 'approved' && c.synthetic === false && c.reader_age === 'adult' && /^[0-9a-f]{64}$/.test(c.sha256 || '')
+-  && !!c.expert_havara_check && !!(c.teacher_approval && c.teacher_approval.role && c.teacher_approval.ref) && !!c.file && !/tts|synth|generat|clone|model/i.test(String(c.made_with || ''));
++  && !!c.expert_havara_check && !!(c.teacher_approval && c.teacher_approval.role && c.teacher_approval.ref) && /^[\w-]+(\.[\w-]+)*\.(mp3|ogg|wav|m4a)$/.test(String(c.file || '')) && !/tts|synth|generat|clone|model/i.test(String(c.made_with || ''));
+ const keyOf = c => { const k = c.kind || 'sound'; return k === 'line' ? 'line:' + c.line : k === 'name' ? 'name:' + c.letter : k === 'word' ? 'word:' + c.say_as : 'sound:' + c.text; };
+ function make(env){
+   env = env || {};

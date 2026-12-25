@@ -1,0 +1,27 @@
+[
+ [
+  "P1 delete V1 leaves none of V1's audio or sheets",
+  true,
+  "left: []"
+ ],
+ [
+  "P2 TEST recording refused while online / without team",
+  true,
+  ""
+ ],
+ [
+  "P3 foreign Host/Origin refused by the card server",
+  true,
+  "status 403"
+ ],
+ [
+  "P3b cross-origin POST (skip) refused",
+  true,
+  "status 403"
+ ],
+ [
+  "P4 TEST manifest does not claim a volunteer consent ref",
+  true,
+  "consent_ref='TEST'"
+ ]
+]
