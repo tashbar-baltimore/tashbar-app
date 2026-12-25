@@ -6,10 +6,16 @@
 - A class quiz show run by the teacher, with no typing: a team answers out loud, the teacher shows the answer and taps ✓ RIGHT or ✗ WRONG, and the score goes up by itself. Turns go Team 1, 2, 3, ... Upgraded from the Sign of the Beaver game a 5th grader wrote (that game is the first ready-made game, `boards/sign-of-the-beaver.js`).
 - Home: Play a game (ready-made games and My games), Make one from lessons, Make a new game, Open a game file, Continue.
 - 5 looks (Forest Trail, TV Studio, Outer Space, Stadium, Gold Scroll) and 4 music choices (Game Show, Rock Arena, Silly, No music). Real recorded music by Kevin MacLeod (CC BY 4.0, credited on the Credits screen). The real Jeopardy theme is owned by Sony, so it is not used.
-- 1 to 6 teams, 2 to 6 categories, 3 to 5 questions in each, a timer, 0 to 2 hidden bonus squares with bets, a final round with bets, a "take money away" choice, a podium tap to fix a score, "Oops, undo", ON FIRE streaks, new-leader banners, read-aloud.
+- 1 to 6 teams, 2 to 6 categories, 3 to 5 questions in each, a timer, 0 to 2 hidden bonus squares with bets, a final round with bets, a "take points away" choice, a podium tap to fix a score, "Oops, undo", ON FIRE streaks, new-leader banners, read-aloud.
 - Game Maker (`maker.js`): type questions, add pictures, fill one category or the whole board from lessons, save in My games, download one file to email (opens with no internet), download/open a .json of the questions.
 - Lessons: `boards/lesson-bank.js` holds 1,754 lessons (all subjects) taken from 1.0 by `tools/quiz-show/extract-lessons.js` and cleaned by `tools/quiz-show/clean.js` (no "Tap it" questions, no typing instructions, fraction answers as fractions).
 - One-file build to email: `node tools/quiz-show/build.js out.html` (about 11 MB).
+
+## G-QS-FIX (2026-12-25, session_01T5wrcm8oP5WY38Hy7p6k1a; REV-QUIZ-SHOW MUSTs)
+- **Points, not dollars:** squares, scores, bets, the final and the Game Maker show points (`money()` in qs.js is the one place; `pts()` adds the word "points" where a number stands alone). The bonus square shows a trophy, not dollar bills. 2.0 money is real and only the server sets it (HoS 12-20).
+- **One door back:** the show's menu has "◀ Back to the Arena" (goes back a page when opened from the Royal Road, else to the Royal Road; hidden in the emailed one-file game).
+- **1366 setup:** START THE SHOW! stays at the bottom of the screen while the settings scroll. **Keyboard:** Space opens a game card, as Enter did.
+- Still open: "Make one from lessons" uses the 1.0 lesson bank (Arena owner decides the 2.0 source); 390 "WANTED" answer card overflow; a test in `v2/tests/`.
 
 ## Checks (run these)
 - Build: `node tools/quiz-show/build.js /tmp/qs.html`
