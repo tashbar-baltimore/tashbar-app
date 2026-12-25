@@ -1,0 +1,96 @@
+/* v2/app/games/city/city.css: City Rescue's layout over its top-down city. Money, streak, sound, the gold button, stars and sparks come
+   from the lesson stage (v2/app/stage/stage.css), never restyled here. Age-neutral: a dispatcher's board and a truck's controls. */
+body.st,body{background:#0e1424;overflow:hidden;height:100vh;margin:0;font-family:Andika,system-ui,sans-serif}
+#world{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none}
+[hidden]{display:none!important}
+#ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column}
+#ui button,#ui label,#ui .cr-tcard,#ui .cr-how,#ui .cr-panel,#ui .gk-miss,#ui .cr-pausecard{pointer-events:auto}
+.cr-loading{margin:auto;font-size:54px;font-weight:900;color:#fff}
+/* the title and the end */
+.cr-title{margin:auto;width:min(780px,calc(100% - 20px));max-height:calc(100vh - 16px);overflow:auto;position:relative;z-index:5}
+.cr-tcard{background:rgba(248,250,253,.95);border-radius:26px;padding:16px 22px 20px;box-shadow:0 18px 50px rgba(0,0,0,.55);text-align:center}
+.cr-tcard h1{margin:4px 0 0;font-size:52px;line-height:1.05;font-weight:900;color:#8f1d1d}
+.cr-tline{margin:8px auto 12px;font-size:21px;font-weight:700;color:#2b3550;max-width:640px}
+.cr-hub{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 12px}
+.cr-dist{border-radius:14px;padding:8px 6px;background:#1d2740;color:#9fb0d0;display:flex;flex-direction:column;align-items:center;gap:1px}
+.cr-dist i{font-style:normal;font-size:24px}.cr-dist b{font-size:17px;color:#d9e2f5}.cr-dist span{font-size:14px}
+.cr-dist.lit{background:linear-gradient(#ffe9a8,#ffd166);color:#5a4200}.cr-dist.lit b{color:#3d2c00}
+.cr-missions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:6px 0 8px}
+.cr-mis{font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;border-radius:16px;padding:10px 6px;background:#e9edf4;cursor:pointer;color:#1e2a44}
+.cr-mis b{font-size:23px}.cr-mis span{font-size:15px;color:#4c5a76}.cr-mis em{font-style:normal;color:#e0a800;font-size:20px;letter-spacing:2px}
+.cr-mis.on{background:linear-gradient(#fff7da,#ffe7a0);box-shadow:0 0 0 4px #f0b400 inset}
+.cr-log{margin:6px 0 12px;font-size:17px;color:#46506a}
+.cr-keys{margin:12px 0 0;font-size:15px;color:#4c5a76;line-height:1.9}
+.cr-keys span{display:inline-block;background:#fff;border:1px solid #c3cbe0;border-bottom-width:3px;border-radius:7px;padding:0 7px;font-weight:800;color:#24304e}
+.cr-calm{display:flex;gap:8px;justify-content:center;align-items:center;margin:12px 0 2px;font-size:17px;color:#35405a}.cr-calm input{width:22px;height:22px}
+.cr-again{font:inherit;font-size:19px;font-weight:800;margin:10px 0 0 12px;border:0;background:none;color:#2b4a8a;text-decoration:underline;cursor:pointer}
+/* the run */
+.cr-run{position:absolute;inset:0;display:flex;flex-direction:column}
+.cr-run #hud{pointer-events:auto;padding:6px 8px 0}
+.cr-top{display:flex;align-items:flex-start;gap:8px;padding:2px 10px}
+.cr-stage{flex:1;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.8)}.cr-stage b{display:block;font-size:19px}.cr-stage span{font-size:15px;font-weight:700}
+.cr-pause{font:inherit;font-size:26px;width:50px;height:50px;border-radius:50%;border:0;background:rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(0,0,0,.4);cursor:pointer}
+.cr-card{position:absolute;left:12px;top:108px;width:min(420px,calc(100% - 24px));background:rgba(250,251,254,.95);border-radius:18px;padding:8px 50px 10px 16px;box-shadow:0 8px 26px rgba(0,0,0,.45);box-sizing:border-box}
+.cr-card:empty{display:none}
+.cr-tag{display:inline-block;font-style:normal;font-weight:800;font-size:14px;color:#fff;background:#3b5bdb;border-radius:8px;padding:1px 8px;margin-bottom:2px}
+.cr-ask{margin:0;line-height:1.15}.cr-num{font-size:26px;font-weight:900;color:#8f1d1d}.cr-ask small{display:block;font-size:14px;color:#5a6684;font-weight:700}
+.cr-q{margin:3px 0 0;font-size:18px;font-weight:700;color:#24304e;line-height:1.3}
+.cr-say{position:absolute;right:8px;top:8px;font-size:22px;border:0;background:#e8edf7;border-radius:12px;width:38px;height:38px;cursor:pointer}
+.cr-roads{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.cr-road{display:flex;gap:8px;align-items:baseline;background:#eef2fa;border-radius:10px;padding:3px 10px;font-size:17px}
+.cr-road b{color:#1e2a44}.cr-road span{font-weight:800;color:#8f1d1d}.cr-road em{margin-left:auto;font-style:normal;font-size:14px;color:#5a6684;font-weight:800}
+.cr-scale{position:absolute;right:12px;top:108px;background:rgba(250,251,254,.95);border-radius:14px;padding:6px 12px;box-shadow:0 6px 18px rgba(0,0,0,.4);text-align:center;color:#24304e}
+.cr-scale b{display:block;font-size:14px;color:#5a6684}.cr-scale span{font-size:24px;font-weight:900;color:#8f1d1d}
+.cr-bar{height:12px;margin:4px auto 2px;border:2px solid #24304e;border-top:0;box-sizing:border-box;position:relative;min-width:20px}
+.cr-bar i{position:absolute;left:0;top:0;bottom:0;width:50%;background:#24304e}
+.cr-coach{position:absolute;left:50%;transform:translateX(-50%);bottom:150px;font-size:20px;font-weight:700;color:#fff;background:rgba(14,22,44,.9);border-radius:14px;padding:6px 16px;max-width:min(760px,calc(100% - 24px));text-align:center;box-sizing:border-box}
+.cr-coach b{color:#ffd65a}
+.cr-side{position:absolute;right:12px;top:44%;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.cr-siren{display:flex;align-items:center;gap:5px;background:rgba(14,22,44,.8);color:#fff;border-radius:14px;padding:6px 10px;font-weight:800;font-size:16px}
+.cr-siren i{width:16px;height:24px;border-radius:5px;background:rgba(255,255,255,.2)}.cr-siren i.on{background:linear-gradient(#ff6b6b,#4dabf7);box-shadow:0 0 10px #ff8a8a}
+.cr-siren em{font-style:normal;color:#ffd65a}
+.cr-read{background:#ffd54a;color:#2d2300;border-radius:14px;padding:4px 12px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.cr-read b{display:block;font-size:30px;font-weight:900;line-height:1.1}.cr-read span{font-size:13px;font-weight:800}
+.cr-banner{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);text-align:center;color:#fff;background:linear-gradient(rgba(143,29,29,.94),rgba(90,15,15,.94));border:3px solid #ffd65a;border-radius:20px;padding:10px 26px;animation:crb 2.6s both;pointer-events:none;max-width:calc(100% - 30px)}
+.cr-banner b{display:block;font-size:36px;font-weight:900}.cr-banner span{font-size:19px;font-weight:700}
+@keyframes crb{0%{opacity:0;transform:translate(-50%,-40%) scale(.9)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}85%{opacity:1}100%{opacity:0}}
+.gk-still .cr-banner{animation:none}
+/* the panels: the loading bay and the pump */
+.cr-panel{position:absolute;right:12px;top:108px;width:min(400px,calc(100% - 24px));background:rgba(250,251,254,.97);border-radius:18px;padding:10px 14px 12px;box-shadow:0 10px 30px rgba(0,0,0,.5);box-sizing:border-box;z-index:4}
+.cr-ptitle{font-size:16px;font-weight:800;color:#5a6684;margin-bottom:6px}
+.cr-pq{margin:0 0 6px;font-size:18px;font-weight:700;color:#24304e}
+.cr-table{border-collapse:collapse;margin:0 auto 6px;font-size:19px}
+.cr-table th{text-align:right;padding:3px 8px;color:#5a6684;font-size:15px;font-weight:800}
+.cr-table td{min-width:40px;text-align:center;padding:3px 6px;border:2px solid #c9d2e6;font-weight:800;color:#1e2a44;background:#fff}
+.cr-table td.need{background:#fff6d6;border-color:#f0b400}
+.cr-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:6px}
+.cr-tool{font:inherit;font-size:16px;font-weight:800;border:0;border-radius:10px;padding:6px 12px;background:#e3e9f6;color:#24304e;cursor:pointer}
+.cr-keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cr-key{font:inherit;font-size:22px;font-weight:900;border:0;border-radius:12px;padding:6px 0;background:#e9edf4;color:#1e2a44;cursor:pointer;min-height:44px}
+.cr-keypad .cr-load{grid-column:span 2;font-size:18px}
+.cr-keypad.small .cr-key{font-size:19px;min-height:40px}
+.cr-dial{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 8px}
+.cr-dial .cr-key{width:56px;font-size:30px}
+.cr-time{background:#1e2a44;color:#ffd54a;border-radius:12px;padding:2px 18px;text-align:center}.cr-time b{display:block;font-size:34px;line-height:1.1}.cr-time span{font-size:13px;color:#c9d2e6}
+.cr-how{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,calc(100% - 24px));background:#fffdf6;border-radius:20px;padding:14px 18px;box-shadow:0 14px 40px rgba(0,0,0,.55);z-index:20;box-sizing:border-box}
+.cr-how b{font-size:22px;color:#8f1d1d}.cr-how ol{font-size:19px;font-weight:700;color:#24304e;padding-left:24px;margin:8px 0 12px}.cr-how li{margin:4px 0}
+.cr-pausecard{position:absolute;inset:0;display:flex;background:rgba(6,10,22,.55);z-index:30}
+.cr-pausecard>div{margin:auto;background:#fff;border-radius:22px;padding:18px 26px;text-align:center}
+.cr-pausecard h2{margin:0;font-size:34px;color:#24304e}
+/* the controls */
+.cr-pad{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 12px;pointer-events:none}
+.cr-steer,.cr-btns{display:flex;gap:10px;pointer-events:none}
+.cr-b{font:inherit;font-size:20px;font-weight:900;width:74px;height:74px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#1e2a44;box-shadow:0 4px 12px rgba(0,0,0,.4);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.cr-b.on{background:#ffd54a}.cr-gas{background:rgba(120,220,140,.92)}.cr-brake{background:rgba(255,160,150,.92)}.cr-boost{font-size:15px}
+.cr-b:disabled{opacity:.45}
+.cr-act{position:absolute;right:16px;bottom:100px;font-size:22px!important;z-index:3}
+@media (hover:hover) and (pointer:fine){.cr-b{width:56px;height:56px;font-size:16px;opacity:.85}.cr-act{bottom:80px}.cr-coach{bottom:90px}}
+@media (max-width:600px){
+  .cr-card{top:auto;bottom:178px;left:8px;width:calc(100% - 16px);padding:6px 46px 8px 12px}.cr-num{font-size:21px}.cr-q{font-size:16px}
+  .cr-scale{top:100px;right:8px;padding:4px 8px}.cr-scale span{font-size:18px}
+  .cr-panel{top:auto;bottom:8px;right:8px;width:calc(100% - 16px);padding:8px 10px}
+  .cr-coach{bottom:auto;top:96px;left:8px;transform:none;font-size:15px;max-width:calc(100% - 150px);padding:5px 10px;text-align:left}
+  .cr-side{top:186px}.cr-banner b{font-size:26px}.cr-banner span{font-size:16px}.cr-banner{top:42%;padding:8px 16px}.cr-b{width:64px;height:64px}.cr-act{bottom:90px}
+  .cr-stage b{font-size:16px}.cr-stage span{display:none}
+  .cr-hub{grid-template-columns:1fr}.cr-tcard h1{font-size:40px}
+}

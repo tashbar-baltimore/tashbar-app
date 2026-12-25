@@ -64,7 +64,7 @@
       if (dep > 0 && !T.highWheels) max = Math.min(max, dep > 1 ? 60 : 120);
       if (T.slow > 0) max = Math.min(max, T.slow);
       if (I.lock) max = 0;
-      if (I.gas && !I.lock) T.v += (T.v < 0 ? 520 : 260) * dt;
+      if (I.gas && !I.lock) T.v += (T.v < 0 ? 520 : I.crawl ? 130 : 260) * dt;   /* Shift: a gentle crawl for stopping on a mark */
       else if (I.brake) T.v -= (T.v > 0 ? 520 : 140) * dt;
       else T.v -= Math.sign(T.v) * Math.min(Math.abs(T.v), 150 * dt);
       T.v = clamp(T.v, I.lock ? 0 : -70, max + (T.v > max ? 0 : 0)); if (T.v > max) T.v = Math.max(max, T.v - 600 * dt);
