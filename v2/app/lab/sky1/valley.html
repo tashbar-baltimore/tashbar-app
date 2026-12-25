@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Sky Command · Valley Post</title>
+<!-- SKY COMMAND · VALLEY POST (G-HOVER, proof 8; asked 2026-12-25: "a separate genuine free-flight mission with convincing landing/terrain and earned equipment using existing approved assets")
+     A third kind of flying, not the race and not the open bay: a RING VALLEY in the mountains. Meadow floor, cliff-rock walls, snow on the high peaks,
+     a lake where the valley dips, pine woods on the slopes. Four mountain airstrips round the ring.
+     He carries mail sacks, each a times fact (6 × 4). Houses on the valley floor (and boats on the lake) fly a flag with the number they need.
+     He chooses where to fly (round the valley either way), finds the house, flies over it and drops (B.judge, the times bank, is the only rule).
+     Hold empty: he LANDS at any airstrip himself. That is real piloting: line up with the lamps, slow down, and the plane glides down,
+     touches the strip, rolls to a stop, loads, and takes off again. Not lined up or too fast: it says so and he comes round; nothing is lost.
+     EARNED KIT (kept in his hangar save): a load with at most one miss earns the next piece at the next landing.
+       Cargo net (6 sacks a load; the library parachute crate hangs under the plane), Landing lamp (the library lantern on the nose; a wider, faster
+       landing), Spotter glass (drops count from a little farther). Library models attached to the one approved plane; not new planes.
+     FAIR TO A SLOW THINKER: nothing is timed and nothing is lost by waiting; the plane flies on round the valley, he can slow down or pause.
+     NO FALSE CREDIT: nothing drops by itself; a sack dropped where no house is comes back to the hold and counts nothing.
+     Art: library only (plane, houses, shul, boats, parachute crate, lanterns, pines, snow peaks; meadow, cliff-rock, snow, gravel and water textures;
+     the peak panorama). The land is shaped in code from those textures, like the race's valley. Library sounds only. Private lab page; not live. -->
+<link rel="stylesheet" href="../../stage/stage.css">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #8fb6d6; font-family: Andika, system-ui, sans-serif; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #world { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+  #labels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
+  .tg { position: absolute; transform: translate(-50%, -100%); background: #fffdf6; color: #1d2433; border: 5px solid #2bb3e8; border-radius: 16px; padding: 0 12px; font: 800 36px Andika, system-ui, sans-serif;
+    white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,.3); pointer-events: auto; cursor: pointer; }
+  .tg.aim { border-color: #ffc21a; background: #fff4c2; } .tg.good { border-color: #34c759; background: #e9ffe4; } .tg.bad { border-color: #d9534f; background: #ffe9e9; } .tg.goal { outline: 4px dashed #ffc21a; }
+  .tg.edge { font-size: 22px; border-width: 4px; padding: 0 8px; transform: translate(-50%, -50%); opacity: .95; } .tg.edge i { font-style: normal; display: inline-block; margin-right: 4px; color: #2b6cb0; }
+  .tg.post { border-color: #f5a524; background: #fff7e0; font-size: 24px; } .tg.post.edge { font-size: 19px; }
+  #card { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 5; background: rgba(255,253,246,.96); color: #1d2433; border-radius: 20px; padding: 6px 22px 8px; text-align: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,.25); max-width: 92vw; } #card b { display: block; font-size: 30px; line-height: 1.15; } #card small { display: block; font-size: 19px; color: #374151; } #card.bad { background: #fff1ec; } #card.good { background: #effbe9; }
+  #hold { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 6; }
+  #hold div { min-width: 110px; padding: 2px 12px; border-radius: 18px; background: #fffdf6; border: 6px solid #9aa6b6; font: 800 36px Andika, system-ui, sans-serif; color: #1d2433; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,.25); white-space: nowrap; }
+  #hold div small { display: block; font-size: 13px; color: #6b7280; font-weight: 700; margin-top: -4px; } #hold div.re { border-color: #f5a524; } #hold div.empty { opacity: .35; }
+  #hud { position: fixed; top: 10px; left: 10px; z-index: 5; display: flex; flex-direction: column; gap: 6px; }
+  #hud div { background: rgba(20,30,50,.7); color: #fff; border-radius: 12px; padding: 3px 10px; font-size: 17px; font-weight: 700; width: max-content; }
+  #kitH span { margin-right: 6px; } #kitH span.off { opacity: .35; }
+  #pause { position: fixed; top: 10px; right: 10px; z-index: 6; width: 52px; height: 52px; border-radius: 50%; border: 0; background: rgba(255,253,246,.92); font-size: 24px; cursor: pointer; }
+  #pads { position: fixed; bottom: 14px; left: 0; right: 0; pointer-events: none; z-index: 5; }
+  #pads button { pointer-events: auto; position: absolute; bottom: 0; width: 92px; height: 70px; border-radius: 18px; border: 0; font: 800 19px Andika, system-ui, sans-serif; color: #fff; cursor: pointer; }
+  #pads button small { display: block; font-size: 12px; opacity: .8; }
+  #leftB { left: 12px; background: #4b6584; } #rightB { left: 112px; background: #4b6584; } #fastB { left: 12px; bottom: 78px !important; background: #2b8a3e; height: 52px !important; } #slowB { left: 112px; bottom: 78px !important; background: #6b7280; height: 52px !important; }
+  #dropB { right: 12px; background: #1c7ed6; width: 110px !important; height: 84px !important; font-size: 24px !important; }
+  #pads button.on { filter: brightness(1.3); }
+  #glide { position: fixed; right: 14px; top: 50%; transform: translateY(-50%); z-index: 5; background: rgba(20,30,50,.72); color: #fff; border-radius: 16px; padding: 8px 12px; font-size: 17px; font-weight: 700; display: none; width: 150px; }
+  #glide div { display: flex; justify-content: space-between; margin: 3px 0; } #glide b.ok { color: #7ee787; } #glide b.no { color: #ffb4a8; }
+  #banner { position: fixed; left: 50%; top: 70%; transform: translate(-50%,-50%); z-index: 7; background: rgba(15,25,45,.78); color: #fff; padding: 10px 24px; border-radius: 18px; text-align: center; pointer-events: none; opacity: 0; transition: opacity .4s; max-width: 86vw; }
+  #banner.on { opacity: 1; } #banner b { display: block; font-size: 30px; } #banner span { font-size: 18px; }
+  #toast { position: fixed; left: 50%; top: 116px; transform: translateX(-50%); z-index: 6; background: rgba(20,30,50,.8); color: #fff; padding: 6px 16px; border-radius: 14px; font-size: 20px; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  #toast.on { opacity: 1; }
+  .ov { position: fixed; inset: 0; z-index: 9; display: none; align-items: center; justify-content: center; background: rgba(15,25,45,.45); }
+  .ov > div { background: #fffdf6; border-radius: 24px; padding: 18px 24px; max-width: 580px; width: 88vw; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); max-height: 92vh; overflow: auto; }
+  .ov h2 { margin: 4px 0 8px; font-size: 28px; } .ov p { font-size: 18px; margin: 6px 0; }
+  .kit { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 8px 0; } .kit div { border: 3px solid #cbd5e1; border-radius: 14px; padding: 4px 10px; font-size: 16px; min-width: 120px; }
+  .kit div b { display: block; font-size: 17px; } .kit div.got { border-color: #34c759; background: #effbe9; } .kit div.lock { opacity: .55; }
+  .st-go { font: 800 24px Andika, system-ui, sans-serif; background: linear-gradient(#ffd24a, #f5a524); color: #3a2600; border: 0; border-radius: 18px; padding: 12px 30px; cursor: pointer; box-shadow: 0 4px 0 #b97700; margin: 6px; display: inline-block; text-decoration: none; }
+  .st-go.plain { background: #eef1f6; color: #1d2433; box-shadow: 0 4px 0 #b9c2cf; font-size: 19px; }
+  @media (max-width: 600px) {
+    .tg { font-size: 28px; padding: 0 8px; border-width: 4px; } .tg.edge { font-size: 17px; } .tg.post { font-size: 18px; } #card b { font-size: 21px; } #card small { font-size: 15px; } #card { padding: 4px 12px 6px; }
+    #hold { bottom: auto; top: 86px; gap: 4px; } #hold div { min-width: 0; font-size: 19px; padding: 1px 5px; border-width: 3px; border-radius: 12px; } #hold div small { font-size: 10px; }
+    #pads button { width: 78px; height: 66px; font-size: 16px; } #rightB { left: 96px; } #slowB { left: 96px; } #dropB { width: 96px !important; height: 74px !important; }
+    #hud div { font-size: 13px; } #banner { top: 62%; } #banner b { font-size: 23px; } #banner span { font-size: 15px; } #toast { top: 128px; font-size: 16px; }
+    #glide { top: auto; bottom: 168px; right: 8px; font-size: 14px; width: 124px; padding: 5px 8px; } .ov h2 { font-size: 23px; } .ov p { font-size: 16px; } .kit div { min-width: 0; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="world" tabindex="0"></canvas><div id="labels"></div>
+<div id="hud"><div id="hudT"></div><div id="hudN"></div><div id="kitH"></div></div>
+<div id="card"><b id="cardB"></b><small id="cardS"></small></div>
+<div id="hold"></div>
+<div id="glide"><div>Lined up <b id="gL">no</b></div><div>Slow <b id="gS">no</b></div></div>
+<button id="pause" type="button" aria-label="Pause">⏸</button>
+<div id="pads"><button id="fastB" type="button">Faster<small>W</small></button><button id="slowB" type="button">Slower<small>S</small></button><button id="leftB" type="button">◀<small>Left</small></button><button id="rightB" type="button">▶<small>Right</small></button>
+  <button id="dropB" type="button">Drop<small>Space</small></button></div>
+<div id="banner"><b></b><span></span></div><div id="toast"></div>
+<div id="start" class="ov" style="display:flex"><div><h2 id="stT">Valley Post</h2><p id="stL"></p><p>Each sack is a times fact. Find the house with its answer, fly over it, and drop. When the sacks are gone, land on an airstrip: line up with the lamps and slow down.</p>
+  <div class="kit" id="stKit"></div><p id="stP"></p>
+  <button class="st-go" type="button" id="stGo">Start</button><p><small id="stK"></small></p><p><a class="st-go plain" href="./">The race</a> <a class="st-go plain" href="relief.html">Island Relief</a></p></div></div>
+<div id="paused" class="ov"><div><h2>Paused</h2><p>Nothing moves until you go on.</p><button class="st-go" type="button" id="goon">Go on</button><p><button class="st-go plain" type="button" id="slowMode">Slow flying: off</button></p></div></div>
+<div id="end" class="ov"><div><h2 id="endT"></h2><p id="endS"></p><p id="endX"></p><div class="kit" id="endKit"></div><button class="st-go" type="button" id="again">Fly again</button> <a class="st-go plain" href="./">The race</a></div></div>
+<script src="../../stage/stage.js"></script><script src="../../stage/game-kit.js"></script><script src="../../stage/focus.js"></script><script src="../../games/sky-bridges/bank.js"></script><script src="../../games/focus-cart/bank.js"></script>
+<script type="module">
+import GFX from '../../stage/gfx-kit.js';
+import { GLTFLoader } from '../../lib/GLTFLoader.js';
+import { paintPlane } from './plane-paint.js';
+const THREE = GFX.THREE, { clamp, lerp, ease } = GFX;
+const Qs = new URLSearchParams(location.search), B = window.CARTBANK, $ = (id) => document.getElementById(id), rnd = Math.random;
+const touch = matchMedia('(hover: none) and (pointer: coarse)').matches || Qs.get('touch') === '1';
+const port = () => innerHeight > innerWidth;
+const wrapA = (d) => { while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; };
+
+/* ---------- level, hangar (the race's save: same levels, same planes, his kit) ---------- */
+const LEVELS = [{ n: 1, name: 'First Flight', lv: 'T1', words: 'Times 0, 1, 2, 5 and 10' }, { n: 2, name: 'Sea Wind', lv: 'T2', words: 'Times 3, 4 and 6' },
+  { n: 3, name: 'Storm Wing', lv: 'T3', words: 'Times 7, 8 and 9' }, { n: 4, name: 'Sky Commander', lv: 'T4', words: 'Every times fact' }];
+const HKEY = 'sky-command'; let HG; try { HG = JSON.parse(localStorage.getItem(HKEY) || 'null'); } catch (e) {} if (!HG) HG = { lvlOpen: 1, best: {}, medals: [], flights: 0, checks: [] };
+const saveHG = () => { try { localStorage.setItem(HKEY, JSON.stringify(HG)); } catch (e) {} };
+const LVL = LEVELS[clamp(+Qs.get('level') || HG.lvlPick || 1, 1, 4) - 1], LV = B.level(LVL.lv);
+const VEH = [{ id: 'mail', name: 'Red Mail Plane', need: null, tint: null }, { id: 'hawk', name: 'Blue Sea Hawk', need: 'supply', tint: 0x2f74d6 },
+  { id: 'storm', name: 'Silver Storm Wing', need: 'storm', tint: 0xb9c3cf }, { id: 'gold', name: 'Gold Commander', need: 'master', tint: 0xe3b23c }];
+const vOpen = (v) => !v.need || (HG.medals || []).includes(v.need), VCUR = VEH.find((v) => v.id === (Qs.get('plane') || HG.veh) && vOpen(v)) || VEH[0];
+const KIT = [{ id: 'net', name: 'Cargo net', does: '6 sacks a load', ic: '🪂' }, { id: 'lamp', name: 'Landing lamp', does: 'easier landings', ic: '🏮' }, { id: 'glass', name: 'Spotter glass', does: 'drop from farther', ic: '🔭' }];
+if (Qs.get('kit') != null) HG.kit = Qs.get('kit').split(',').filter((k) => KIT.some((q) => q.id === k));   /* test hook: start with this kit */
+HG.kit = HG.kit || []; const has = (k) => HG.kit.includes(k);
+const TOTAL = +Qs.get('n') || 40;
+
+/* ---------- renderer, scene ---------- */
+const canvas = $('world'), weak = /swiftshader|llvmpipe|software/i.test((() => { try { const g = document.createElement('canvas').getContext('webgl'), d = g.getExtension('WEBGL_debug_renderer_info'); return String(g.getParameter(d.UNMASKED_RENDERER_WEBGL)); } catch (e) { return ''; } })());
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !weak, powerPreference: 'high-performance' }); renderer.setPixelRatio(weak ? 0.65 : Math.min(devicePixelRatio, 1.5)); renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0xb4c8d8, 260, 1250); scene.background = new THREE.Color(0xa9c4dc);
+const camera = new THREE.PerspectiveCamera(60, 1, 0.5, 3000);
+const resize = () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.fov = port() ? 72 : 58; camera.updateProjectionMatrix(); }; addEventListener('resize', resize); resize();
+scene.add(new THREE.HemisphereLight(0xe4f0ff, 0x56664a, 1.15)); const sun = new THREE.DirectionalLight(0xfff1d8, 2.3); sun.position.set(-320, 420, 180); scene.add(sun);
+const TL = new THREE.TextureLoader(), tex = (u, rx, ry) => { const t = TL.load(u); t.colorSpace = THREE.SRGBColorSpace; if (rx) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry || rx); } t.anisotropy = 4; return t; };
+
+/* ---------- the land: a ring valley (fixed noise, the same valley every flight) ---------- */
+const RV = 320, WATER = -13, SNOW = 92;
+const hash2 = (i, j) => { const x = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return x - Math.floor(x); };
+const n2 = (x, z) => { const i = Math.floor(x), j = Math.floor(z), fx = x - i, fz = z - j, u = fx * fx * (3 - 2 * fx), v = fz * fz * (3 - 2 * fz);
+  return lerp(lerp(hash2(i, j), hash2(i + 1, j), u), lerp(hash2(i, j + 1), hash2(i + 1, j + 1), u), v); };
+const fbm = (x, z) => n2(x, z) * 0.55 + n2(x * 2.1 + 5, z * 2.1 + 9) * 0.3 + n2(x * 4.3 + 1, z * 4.3 + 3) * 0.15;
+const floorAt = (t) => 14 * Math.sin(2 * t + 0.6) + 9 * Math.sin(t + 1.2) + 3.5 * Math.sin(5 * t + 2);   /* the valley floor rises and dips round the ring */
+const halfW = (t) => 66 + 16 * Math.sin(3 * t + 0.4);
+const POSTS = [];   /* { k, name, t, cx, cz, dx, dz, h } airstrips: centre, direction along the strip, height */
+const ringPt = (t, r) => [Math.cos(t) * r, Math.sin(t) * r];
+function rawH(x, z) {
+  const r = Math.hypot(x, z), t = Math.atan2(z, x), f = floorAt(t), w = halfW(t), dv = Math.abs(r - RV), e = Math.max(0, dv - w);
+  let h = f + (n2(x * 0.03, z * 0.03) - 0.5) * 3 + (dv / w) ** 2 * 5;
+  h += Math.min(e ** 1.22 * 0.55 + Math.max(0, e - 70) ** 1.35 * 0.6, 170 + e * 0.3) + (fbm(x * 0.009, z * 0.009) - 0.3) * Math.min(1, e / 25) * 46;   /* wooded slopes first, then rock walls, snow on top */
+  if (r < RV - w) h += Math.min(1, (RV - w - r) / 140) * 70;   /* the middle of the ring is one big snowy mountain */
+  return h; }
+function H(x, z) {
+  let h = rawH(x, z);
+  for (const p of POSTS) { const ax = x - p.cx, az = z - p.cz, a = ax * p.dx + az * p.dz, b = -ax * p.dz + az * p.dx;
+    if (Math.abs(a) > 200 || Math.abs(b) > 60) continue;
+    const m = (1 - clamp((Math.abs(a) - 48) / 30, 0, 1)) * (1 - clamp((Math.abs(b) - 11) / 22, 0, 1)); h = lerp(h, p.h, m * m * (3 - 2 * m));
+    /* the approach is clear: the floor runs gently down to the strip, so the glide never meets a hill */
+    const c = 1 - clamp((Math.abs(b) - 18) / 26, 0, 1); if (c > 0) h = lerp(h, Math.min(h, p.h + Math.max(0, Math.abs(a) - 48) * 0.1), c); }
+  return h; }
+['Home Field', 'Pine Post', 'Lake Post', 'Snow Post'].forEach((name, k) => {
+  let t = k * Math.PI / 2 + 0.25, best = t; for (let d = 0; d <= 0.5; d += 0.02) { if (floorAt(t + d) >= WATER + 7) { best = t + d; break; } if (floorAt(t - d) >= WATER + 7) { best = t - d; break; } }
+  const [cx, cz] = ringPt(best, RV); POSTS.push({ k, name, t: best, cx, cz, dx: -Math.sin(best), dz: Math.cos(best), h: Math.max(floorAt(best), WATER + 6) + 0.4 }); });
+
+/* the ground mesh: meadow on the floor, cliff rock on the steep walls, snow up high (blended by slope and height) */
+const SZ = 1560, SEG = weak ? 130 : 230; const gg = new THREE.PlaneGeometry(SZ, SZ, SEG, SEG).rotateX(-Math.PI / 2); { const pa = gg.attributes.position; for (let i = 0; i < pa.count; i++) pa.setY(i, H(pa.getX(i), pa.getZ(i))); gg.computeVertexNormals(); }
+const tG = tex('/pics/game-tex-meadow.webp', 1), tR = tex('/pics/game-tex-cliffrock.webp', 1), tS = tex('/pics/game-tex-snow.webp', 1);
+const gm = new THREE.MeshLambertMaterial({ color: 0xffffff });
+gm.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, { tG: { value: tG }, tR: { value: tR }, tS: { value: tS } });
+  sh.vertexShader = 'varying vec3 vWP; varying vec3 vN;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vWP = (modelMatrix * vec4(position, 1.0)).xyz; vN = normal;');
+  sh.fragmentShader = 'uniform sampler2D tG; uniform sampler2D tR; uniform sampler2D tS; varying vec3 vWP; varying vec3 vN;\n' + sh.fragmentShader.replace('#include <map_fragment>',
+    'float vNY = normalize(vN).y; vec3 an = abs(normalize(vN)); an = an / (an.x + an.y + an.z);\n' +
+    'vec3 cg = texture2D(tG, vWP.xz * 0.028).rgb; vec3 cr = texture2D(tR, vWP.zy * 0.042).rgb * an.x + texture2D(tR, vWP.xy * 0.042).rgb * an.z + texture2D(tR, vWP.xz * 0.042).rgb * an.y; vec3 cs = texture2D(tS, vWP.xz * 0.02).rgb;\n' +   /* rock seen from three sides: never stretched on a wall */
+    'float st = smoothstep(0.8, 0.58, vNY); float sn = smoothstep(' + (SNOW - 14).toFixed(1) + ', ' + (SNOW + 12).toFixed(1) + ', vWP.y + (cg.g - 0.4) * 20.0) * smoothstep(0.42, 0.7, vNY);\n' +
+    'float sh2 = smoothstep(' + (WATER + 1.5).toFixed(1) + ', ' + (WATER - 0.5).toFixed(1) + ', vWP.y);\n' +
+    'vec3 c = mix(cg, cr, st); c = mix(c, cs, sn); c = mix(c, cr * 0.8, sh2 * 0.6); diffuseColor.rgb *= c;'); };
+const ground = new THREE.Mesh(gg, gm); scene.add(ground);
+const lake = new THREE.Mesh(new THREE.PlaneGeometry(3200, 3200).rotateX(-Math.PI / 2), new THREE.MeshPhongMaterial({ map: tex('/pics/game-tex-water.webp', 90), shininess: 70, specular: 0x334455, color: 0xcfe6ff, transparent: true, opacity: 0.92 }));
+lake.position.y = WATER; scene.add(lake);
+const skyT = tex('/pics/game-race-pano-peak.webp'); skyT.wrapS = THREE.MirroredRepeatWrapping; skyT.repeat.set(4, 1);
+const sky = new THREE.Mesh(new THREE.CylinderGeometry(1600, 1600, 1400, 48, 1, true), new THREE.MeshBasicMaterial({ map: skyT, side: THREE.BackSide, fog: false, depthWrite: false })); sky.position.y = 520; sky.renderOrder = -10; scene.add(sky);
+/* the airstrips: gravel, laid flat on the levelled ground */
+const stripT = tex('/pics/game-tex-gravel.webp', 2, 12);
+POSTS.forEach((p) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(14, 92).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ map: stripT, polygonOffset: true, polygonOffsetFactor: -3 }));
+  m.position.set(p.cx, p.h + 0.12, p.cz); m.rotation.y = Math.atan2(p.dx, p.dz); scene.add(m); });
+
+/* ---------- library models: plane, houses, shul, boats, sack, lanterns, pines, peaks ---------- */
+const loader = new GLTFLoader(), load = (u) => new Promise((ok) => loader.load(u, (g) => ok(g.scene), undefined, () => ok(null)));
+const box = (m) => new THREE.Box3().setFromObject(m), size = (m) => box(m).getSize(new THREE.Vector3());
+const M = {};
+function instanced(src, list, mk) {   /* one InstancedMesh per part of a library model: many trees for the cost of a few */
+  src.updateMatrixWorld(true); const parts = []; src.traverse((o) => { if (o.isMesh) parts.push(o); }); const mt = new THREE.Matrix4();
+  parts.forEach((o) => { const im = new THREE.InstancedMesh(o.geometry, o.material, list.length); list.forEach((q, i) => { mk(q, mt); im.setMatrixAt(i, mt.clone().multiply(o.matrixWorld)); }); im.frustumCulled = false; scene.add(im); }); }
+const ready = Promise.all(['plane-2', 'house-2', 'shul-2', 'boat-2', 'crate-chute-2', 'lantern-2', 'pine-2', 'peak-snow-2', 'rock-2'].map((k) => load('/models/game-' + k + '.glb'))).then(([pl, house, shul, boat, crate, lantern, pine, peak, rock]) => {
+  Object.assign(M, { pl, house, shul, boat, crate, lantern, pine, peak, rock });
+  if (pl) { const s = size(pl), k = 6.5 / Math.max(s.x, s.z), g = new THREE.Group(); pl.scale.setScalar(k); pl.position.y = -box(pl).getCenter(new THREE.Vector3()).y; g.add(pl); g.rotation.order = 'YXZ'; scene.add(g); M.plane = g;
+    M.wheel = box(pl).min.y; pl.traverse((o) => { if (o.name === 'prop') M.prop = o; }); if (VCUR.tint) paintPlane(pl, VCUR.tint); }
+  /* each airstrip: lamps down both edges, a house or two, the shul at Home Field */
+  POSTS.forEach((p) => {
+    if (lantern) for (let i = -4; i <= 4; i++) for (const sd of [-1, 1]) { const l = lantern.clone(), k = 2.6 / size(lantern).y; l.scale.setScalar(k); const a = i * 11, b = sd * 9.5;
+      l.position.set(p.cx + p.dx * a - p.dz * b, p.h - box(l).min.y, p.cz + p.dz * a + p.dx * b); scene.add(l); }
+    const put = (src, hgt, a, b) => { if (!src) return; const m = src.clone(), k = hgt / size(src).y; m.scale.setScalar(k); const x = p.cx + p.dx * a - p.dz * b, z = p.cz + p.dz * a + p.dx * b; m.position.set(x, H(x, z) - box(m).min.y - 0.2, z); m.rotation.y = Math.atan2(p.dx, p.dz) + (b > 0 ? -Math.PI / 2 : Math.PI / 2); scene.add(m); };
+    put(house, 7, 18, 24); if (p.k === 0) put(shul, 11, -14, -26); else put(house, 6, -22, -25); });
+  /* pine woods on the lower slopes and the edges of the floor */
+  if (pine) { const L = []; for (let i = 0; i < (weak ? 320 : 700); i++) { const t = rnd() * Math.PI * 2, w = halfW(t), r = RV + (rnd() < 0.5 ? -1 : 1) * (w * (0.75 + rnd() * 1.4)), x = Math.cos(t) * r, z = Math.sin(t) * r, h = H(x, z);
+      if (h < WATER + 1 || h > SNOW - 22 || POSTS.some((p) => Math.hypot(x - p.cx, z - p.cz) < 70)) continue; L.push({ x, z, h, s: 7 + rnd() * 6, ry: rnd() * 6 }); }
+    const k0 = 1 / size(pine).y, mn = box(pine).min.y; instanced(pine, L, (q, mt) => mt.compose(new THREE.Vector3(q.x, q.h - mn * q.s * k0 - 0.3, q.z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), q.ry), new THREE.Vector3(1, 1, 1).multiplyScalar(q.s * k0))); M.pines = L.length; }
+  /* boulders on the valley floor */
+  if (rock) { const L = []; for (let i = 0; i < 60; i++) { const t = rnd() * Math.PI * 2, r = RV + (rnd() - 0.5) * halfW(t) * 1.6, x = Math.cos(t) * r, z = Math.sin(t) * r; if (H(x, z) < WATER + 0.5 || POSTS.some((p) => Math.hypot(x - p.cx, z - p.cz) < 60)) continue; L.push({ x, z, h: H(x, z), s: 2 + rnd() * 3, ry: rnd() * 6 }); }
+    const k0 = 1 / Math.max(size(rock).x, size(rock).z); instanced(rock, L, (q, mt) => mt.compose(new THREE.Vector3(q.x, q.h - 0.6, q.z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), q.ry), new THREE.Vector3(1, 0.7, 1).multiplyScalar(q.s * k0 * 3))); }
+  /* far snow peaks all round, past the valley walls */
+  if (peak) for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2 + rnd() * 0.2, r = 820 + rnd() * 160, m = peak.clone(), k = (220 + rnd() * 140) / size(peak).y; m.scale.setScalar(k); m.position.set(Math.cos(a) * r, -40 - box(m).min.y, Math.sin(a) * r); m.rotation.y = rnd() * 6; scene.add(m); }
+  wearKit(); window.__models = Object.keys(M).filter((k) => M[k]);
+});
+/* his kit, worn on the plane: library models attached, not a new plane */
+function wearKit() { if (!M.plane) return;
+  if (has('net') && M.crate && !M.netM) { const c = M.crate.clone(), k = 2.2 / Math.max(...size(M.crate).toArray()); c.scale.setScalar(k); c.position.set(0, -1.9, -0.4); M.plane.add(c); M.netM = c; }
+  if (has('lamp') && M.lantern && !M.lampM) { const l = M.lantern.clone(), k = 1.1 / size(M.lantern).y; l.scale.setScalar(k); l.position.set(0, -0.9, 2.6); M.plane.add(l); M.lampM = l; }
+  kitHud(); }
+
+/* ---------- facts ---------- */
+const order = []; for (let i = 0; i < LV.count; i++) order.push(i); for (let i = order.length - 1; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; [order[i], order[j]] = [order[j], order[i]]; }
+let queue = []; const nextFi = () => { if (!queue.length) queue = order.slice(); return queue.shift(); };
+const prod = (fi) => { const it = B.item(LV.id, fi); return it.a * it.b; };
+const CAP = () => (has('net') ? 6 : 5); const HOLD = [];   /* { fi, it, v, re } */
+const TG = [];     /* targets: { fi, v, right, kind: 'house'|'boat', x, z, gy, top, m, el, done } */
+const log = []; let delivered = 0, firstTry = 0, askedFirst = 0, misses = 0, row = 0, loadMiss = 0, loadN = 0, landings = 0;
+
+/* ---------- the plane ---------- */
+const P = { x: 0, z: 0, y: 0, h: 0, v: 0, bank: 0, pitch: 0, steer: 0, t: 0, land: null, goal: null, done: false, slow: false, near: false };
+const CRUISE = () => (P.slow ? 15 : 32), VMIN = () => (P.slow ? 9 : 14), VMAX = () => (P.slow ? 21 : 46);
+const LANDV = () => (P.slow ? 13 : 19) + (has('lamp') ? 6 : 0), LANE = () => (has('lamp') ? 19 : 13), ALIGN = () => (has('lamp') ? 0.62 : 0.42);
+const fwd = (h) => new THREE.Vector3(Math.sin(h), 0, -Math.cos(h));
+const headOf = (dx, dz) => Math.atan2(dx, -dz);
+{ const p = POSTS[0]; P.h = headOf(p.dx, p.dz); P.x = p.cx - p.dx * 34; P.z = p.cz - p.dz * 34; P.y = p.h + 1.6; P.land = { p, e: 1, ph: 'go', t: 0 }; }
+
+/* ---------- a load: five sacks (six with the net), ten flags (each sack's answer and one look-alike) ---------- */
+function loadUp() {
+  const used = new Set(TG.filter((t) => !t.done).map((t) => t.v)); loadMiss = 0; loadN = 0;
+  while (HOLD.length < CAP() && delivered + HOLD.length < TOTAL) { let fi = nextFi(), tries = 0; while (tries++ < 8 && (used.has(prod(fi)) || HOLD.some((c) => c.fi === fi))) fi = nextFi();
+    const it = B.item(LV.id, fi), v = it.a * it.b; used.add(v); HOLD.push({ fi, it, v, re: 0 }); }
+  HOLD.forEach((c) => { if (TG.some((t) => !t.done && t.fi === c.fi && t.right)) return; addTarget(c.fi, c.v, true);
+    const r = (B.row(LV.id, c.fi, 3, 1, rnd) || []).map((x) => +x.v).filter((v) => !used.has(v) && !B.judge(LV.id, c.fi, v).ok); const w = r.length ? r[0] : c.v + (rnd() < 0.5 ? -1 : 1) * (1 + ((rnd() * 3) | 0)); used.add(w); addTarget(c.fi, w, false); });
+  drawHold(); }
+const angOf = (x, z) => Math.atan2(z, x);
+function spot() {   /* a free place on the valley floor ahead of him (whichever way round he flies), within a short flight */
+  const t0 = angOf(P.x, P.z), f = fwd(P.h), tang = -Math.sin(t0) * f.x + Math.cos(t0) * f.z, dir = tang >= 0 ? 1 : -1;
+  for (let n = 0; n < 120; n++) { const t = t0 + dir * (0.14 + rnd() * (0.75 + n * 0.01)) + (n > 60 ? (rnd() - 0.5) * 2 : 0), w = halfW(t), r = RV + (rnd() * 2 - 1) * w * 0.72, x = Math.cos(t) * r, z = Math.sin(t) * r, h = H(x, z);
+    if (POSTS.some((p) => Math.hypot(x - p.cx, z - p.cz) < 62) || TG.some((g) => !g.done && Math.hypot(g.x - x, g.z - z) < 34) || Math.hypot(x - P.x, z - P.z) < 40 || h > floorAt(t) + 12) continue;
+    return [x, z, h]; }
+  const t = t0 + dir * 0.5, [x, z] = ringPt(t, RV); return [x, z, H(x, z)]; }
+function addTarget(fi, v, right) {
+  const [x, z, h] = spot(), wet = h < WATER + 0.6; let m = null, gy = Math.max(h, WATER), top;
+  const src = wet ? M.boat : M.house; if (src) { m = src.clone(); const k = wet ? 10 / Math.max(size(src).x, size(src).z) : 7 / size(src).y; m.scale.setScalar(k); m.position.set(x, (wet ? WATER - 0.4 : h - 0.2) - box(m).min.y, z); m.rotation.y = rnd() * 6; scene.add(m); top = box(m).max.y; } else top = gy + 7;
+  const el = document.createElement('div'); el.className = 'tg'; el.textContent = v; $('labels').appendChild(el);
+  const T = { fi, v, right, kind: wet ? 'boat' : 'house', x, z, gy: wet ? WATER + 1 : top - 1.5, top: top + 2, m, el, done: 0 };
+  el.addEventListener('pointerdown', (e) => { e.stopPropagation(); P.goal = T; });   /* tap a flag: the plane turns toward it (he still flies over it and drops) */
+  TG.push(T); }
+function drawHold() { const Hd = $('hold'); Hd.innerHTML = '';
+  for (let i = 0; i < CAP(); i++) { const c = HOLD[i], d = document.createElement('div'); if (c) { d.innerHTML = c.it.a + ' × ' + c.it.b + (c.re ? '<small>try again</small>' : ''); if (c.re) d.className = 're'; } else { d.className = 'empty'; d.textContent = '—'; } Hd.appendChild(d); }
+  if (!HOLD.length && !P.done && !P.land) setCard(delivered >= TOTAL ? 'Land to finish.' : 'Land for more sacks.', 'Fly to an airstrip. Line up with the lamps. Slow down.'); }
+
+/* ---------- words on the screen ---------- */
+const setCard = (b, s, k) => { $('cardB').textContent = b; $('cardS').textContent = s || ''; $('card').className = k || ''; };
+let toastT = 0, toastSaid = '', toastAt = 0; const toast = (t) => { if (t === toastSaid && P.t - toastAt < 3) return; toastSaid = t; toastAt = P.t; const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2000); };
+let banT = 0; const banner = (b, s) => { const el = $('banner'); el.querySelector('b').textContent = b; el.querySelector('span').textContent = s; el.classList.add('on'); clearTimeout(banT); banT = setTimeout(() => el.classList.remove('on'), 3000); };
+const ASK = () => ['Find a house with an answer.', 'Fly over it and drop.'];
+
+/* ---------- sounds: library recordings only ---------- */
+const SND = { right: '/sounds/sfx-right-5.mp3', miss: '/sounds/game-sfx-soft-miss.mp3', horn: '/sounds/game-sfx-horn.mp3', land: '/sounds/sfx-land.mp3', up: '/sounds/sfx-launch.mp3', win: '/sounds/game-jingle-summit.mp3', load: '/sounds/game-sfx-sparkle.mp3', wind: '/sounds/game-sfx-wind.mp3', kit: '/sounds/game-jingle-chapter.mp3' };
+const snd = (k, g = 0.8) => { if (Qs.get('snd') === '0') return; try { const a = new Audio(SND[k]); a.volume = g; a.play().catch(() => {}); } catch (e) {} };
+
+/* ---------- sacks in the air ---------- */
+const CR = [];
+const dropR = () => (P.slow ? 13 : 11) + (has('glass') ? 4 : 0);
+function drop(how) {
+  if (P.done || P.land || paused || !started) return;
+  if (!HOLD.length) { toast('The hold is empty. Land on an airstrip.'); return; }
+  const near = TG.filter((t) => !t.done).map((t) => ({ t, d: Math.hypot(t.x - P.x, t.z - P.z) })).sort((a, b) => a.d - b.d)[0];
+  if (!near || near.d > dropR()) { toast('Fly over a house, then drop.'); return; }   /* nothing below: nothing counts, nothing is lost */
+  const T = near.t; T.done = 2;
+  let ci = HOLD.findIndex((c) => B.judge(LV.id, c.fi, T.v).ok); const ok = ci >= 0; if (!ok) { ci = HOLD.findIndex((c) => c.fi === T.fi); if (ci < 0) ci = 0; }
+  const c = HOLD[ci]; let m = null; if (M.crate) { m = M.crate.clone(); const k = 3 / Math.max(...size(M.crate).toArray()); m.scale.setScalar(k); scene.add(m); }
+  CR.push({ m, x: P.x, y: P.y - 1, z: P.z, T, c, ok, t: 0 });
+  if (ok) HOLD.splice(ci, 1); drawHold();
+  judge(c, T, ok, how); }
+function judge(c, T, ok, how) {
+  if (!c.re) askedFirst++;
+  log.push({ a: c.it.a, b: c.it.b, v: T.v, ok, re: c.re, how, t: +P.t.toFixed(1), kind: T.kind });
+  const who = T.kind === 'boat' ? 'boat' : 'house';
+  if (ok) { delivered++; row++; if (!c.re) firstTry++; T.el.className = 'tg good'; T.el.textContent = '✓ ' + T.v; snd('right', 0.8);
+    setCard(c.it.a + ' × ' + c.it.b + ' = ' + c.v, 'The ' + who + ' has its mail!', 'good');
+    const twin = TG.find((t) => !t.done && t.fi === c.fi && !t.right); if (twin) leave(twin, 0.4);
+    leave(T, 1.6); if (row % 3 === 0) toast(row + ' in a row!'); }
+  else { misses++; loadMiss++; row = 0; c.re = 1; T.el.className = 'tg bad'; snd('miss', 0.8);
+    setCard(c.it.a + ' × ' + c.it.b + ' = ' + c.v + '.', 'This ' + who + ' needs ' + T.v + '. ' + c.it.a + ' rows of ' + c.it.b + ' is ' + c.v + '.', 'bad'); leave(T, 1.8); drawHold(); }
+  loadN++; cardUntil = P.t + (ok ? 2 : 4.5); hudN(); }
+function leave(T, after) { T.done = 2; setTimeout(() => { T.done = 1; T.el.remove(); if (T.m) { scene.remove(T.m); T.m = null; } }, after * 1000); }
+
+/* ---------- input ---------- */
+const keys = {}; let started = false, paused = false, cardUntil = 0;
+addEventListener('keydown', (e) => { if ($('start').style.display === 'flex') { if (['Enter', 'NumpadEnter', 'Space'].includes(e.code)) { e.preventDefault(); go(); } return; }
+  keys[e.code] = 1; if (['Space', 'Numpad0', 'NumpadEnter', 'Enter'].includes(e.code)) { e.preventDefault(); drop('key'); } if (e.code === 'KeyP' || e.code === 'Escape') pause(!paused);
+  if (e.code.startsWith('Arrow')) e.preventDefault(); if (['ArrowLeft', 'ArrowRight', 'KeyA', 'KeyD', 'Numpad4', 'Numpad6'].includes(e.code)) P.goal = null; });
+addEventListener('keyup', (e) => { keys[e.code] = 0; });
+const hold = (id, k) => { const b = $(id); b.addEventListener('pointerdown', (e) => { e.preventDefault(); keys[k] = 1; b.classList.add('on'); if (k !== 'Fast' && k !== 'Slow') P.goal = null; });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => b.addEventListener(ev, () => { keys[k] = 0; b.classList.remove('on'); })); };
+hold('leftB', 'Left'); hold('rightB', 'Right'); hold('fastB', 'Fast'); hold('slowB', 'Slow');
+$('dropB').addEventListener('pointerdown', (e) => { e.preventDefault(); drop('tap'); });
+function pause(on) { if (!started || P.done) return; paused = on; $('paused').style.display = on ? 'flex' : 'none'; }
+$('pause').onclick = () => pause(true); $('goon').onclick = () => pause(false);
+$('slowMode').onclick = () => { P.slow = !P.slow; $('slowMode').textContent = 'Slow flying: ' + (P.slow ? 'on' : 'off'); };
+const go = () => { if (started) return; $('start').style.display = 'none'; started = true; last = performance.now(); canvas.focus(); window.__started = performance.now(); snd('up', 0.6); banner('Valley Post', 'Take off. Find each house. Drop the mail.'); loadUp(); setCard(...ASK()); };
+$('stGo').onclick = go; $('again').onclick = () => { const u = new URL(location.href); u.searchParams.delete('level'); u.searchParams.delete('kit'); location.href = u.href; };
+const kitHtml = () => KIT.map((q) => '<div class="' + (has(q.id) ? 'got' : 'lock') + '"><b>' + q.ic + ' ' + q.name + '</b>' + q.does + (has(q.id) ? '' : '<br><small>Earn it: a load with one miss or none</small>') + '</div>').join('');
+$('stT').textContent = 'Valley Post · Level ' + LVL.n + ': ' + LVL.name; $('stL').textContent = LVL.words + '.'; $('stKit').innerHTML = kitHtml();
+$('stP').textContent = 'Your plane: ' + VCUR.name + '.';
+$('stK').textContent = touch ? 'Hold ◀ ▶ to turn. Tap a flag or an airstrip to fly to it. Hold Slower to land.' : 'Arrows or 4 6 to turn, W S or 8 2 for speed. Space or 0: drop. P: pause.';
+$('hudT').textContent = 'Valley Post · ' + LVL.words;
+const hudN = () => { $('hudN').textContent = 'Mail ' + delivered + ' of ' + TOTAL; };
+const kitHud = () => { $('kitH').innerHTML = KIT.map((q) => '<span class="' + (has(q.id) ? '' : 'off') + '" title="' + q.name + '">' + q.ic + '</span>').join(''); };
+hudN(); kitHud();
+
+/* ---------- landing: is he lined up with an airstrip, and slow enough? ---------- */
+function approach() {   /* the strip he is coming in to, if any: { p, e, a, b, dh } */
+  let best = null; for (const p of POSTS) { const f = fwd(P.h), e = f.x * p.dx + f.z * p.dz >= 0 ? 1 : -1, ux = p.dx * e, uz = p.dz * e, ax = P.x - p.cx, az = P.z - p.cz, a = ax * ux + az * uz, b = -ax * uz + az * ux;
+    if (a < -150 || a > -18 || Math.abs(b) > 45) continue; const dh = Math.abs(wrapA(P.h - headOf(ux, uz))); if (!best || Math.abs(a) < Math.abs(best.a)) best = { p, e, a, b, dh }; }
+  return best; }
+let apNow = null;
+function landCheck() {
+  apNow = approach(); const want = !HOLD.length; const ap = apNow; const g = $('glide');
+  if (!want || !ap) { g.style.display = 'none'; return; }
+  const lined = Math.abs(ap.b) < LANE() && ap.dh < ALIGN(), slowOk = P.v <= LANDV();
+  g.style.display = 'block'; $('gL').textContent = lined ? 'yes' : 'no'; $('gL').className = lined ? 'ok' : 'no'; $('gS').textContent = slowOk ? 'yes' : 'no'; $('gS').className = slowOk ? 'ok' : 'no';
+  if (lined && slowOk && ap.a < -24) { P.land = { p: ap.p, e: ap.e, ph: 'glide', t: 0, y0: P.y, a0: ap.a, b0: ap.b, h0: P.h }; P.goal = null; snd('wind', 0.5); setCard('Landing at ' + ap.p.name + '…', 'Down to the strip.'); g.style.display = 'none'; return; }
+  if (ap.a > -60) { if (!lined) toast('Line up with the lamps.'); else if (!slowOk) toast('Too fast to land. Slow down.'); }
+  if (ap.a > -26 && (!lined || !slowOk)) { setCard('Come round and try again.', 'Line up with the lamps. Slow down.'); cardUntil = P.t + 3; } }
+function landStep(dt) {
+  const L = P.land, p = L.p, ux = p.dx * L.e, uz = p.dz * L.e, hd = headOf(ux, uz); L.t += dt;
+  const ax = P.x - p.cx, az = P.z - p.cz; let a = ax * ux + az * uz, b = -ax * uz + az * ux; const gy = p.h - (M.wheel || -1.2) + 0.05;
+  if (L.ph === 'glide') {   /* down the glide path: line up, lose height, touch at the near end of the strip */
+    P.v = lerp(P.v, Math.min(P.v, 18), ease(1.5, dt)); a += P.v * dt; b = lerp(b, 0, ease(1.6, dt)); P.h = P.h + wrapA(hd - P.h) * ease(2.2, dt);
+    const k = clamp((a - L.a0) / (-40 - L.a0), 0, 1); P.y = lerp(L.y0, gy, k * k * (3 - 2 * k)); P.pitch = lerp(P.pitch, -0.08, ease(3, dt)); P.bank = lerp(P.bank, 0, ease(4, dt));
+    if (a >= -40) { L.ph = 'roll'; P.y = gy; snd('land', 0.8); } }
+  else if (L.ph === 'roll') { P.v = Math.max(0, P.v - 9 * dt); a += P.v * dt; b = lerp(b, 0, ease(3, dt)); P.h = hd; P.y = gy; P.pitch = lerp(P.pitch, 0, ease(4, dt)); if (P.v < 0.6) { L.ph = 'stop'; L.t = 0; arrived(p); } }
+  else if (L.ph === 'stop') { P.v = 0; if (L.t > (P.done ? 99 : 1.4)) { L.ph = 'go'; L.t = 0; snd('up', 0.6); } }
+  else if (L.ph === 'go') {   /* take-off: run down the strip, lift, climb back to the valley height */
+    P.v = Math.min(CRUISE(), P.v + 14 * dt); a += P.v * dt; b = lerp(b, 0, ease(3, dt)); P.h = hd; const lift = clamp((P.v - 16) / 10, 0, 1); P.y += lift * 7 * dt; P.y = Math.max(P.y, gy); P.pitch = lerp(P.pitch, lift * 0.14, ease(3, dt));
+    if (P.y > gy + 9) { P.land = null; P.pitch = 0; if (started && HOLD.length) setCard(...ASK()); } }
+  P.x = p.cx + ux * a - uz * b; P.z = p.cz + uz * a + ux * b; }
+function arrived(p) {   /* stopped on the strip: load, and maybe the next piece of kit */
+  landings++;
+  if (delivered >= TOTAL) { endFlight(); return; }
+  const earned = loadN > 0 && loadMiss <= 1 ? KIT.find((q) => !has(q.id)) : null;
+  if (earned) { HG.kit.push(earned.id); saveHG(); wearKit(); snd('kit', 0.7); banner('You earned the ' + earned.name.toLowerCase() + '!', earned.ic + ' ' + earned.does[0].toUpperCase() + earned.does.slice(1) + '.'); }
+  else banner(p.name, 'New sacks are on.');
+  loadUp(); snd('load', 0.6); setCard(...ASK()); }
+
+/* ---------- the world moves ---------- */
+let last = performance.now(); const meter = GFX.meter(); const tmp = new THREE.Vector3(), camPos = new THREE.Vector3(), camLook = new THREE.Vector3(); let camInit = false;
+function frame(now) {
+  requestAnimationFrame(frame); const dt = clamp((now - last) / 1000, 0, 0.05); last = Math.max(last, now); meter.tick(now);
+  if (started && !paused && !P.done) step(dt);
+  render(dt);
+}
+function goalPoint(G) {   /* a flag: fly to it. An airstrip: first to a point on its line, well back, then down the line */
+  if (!G.post) return [G.x, G.z, true];
+  const p = G.post, f = fwd(P.h), e = G.e || (f.x * p.dx + f.z * p.dz >= 0 ? 1 : -1); G.e = e; const ux = p.dx * e, uz = p.dz * e, ax = P.x - p.cx, az = P.z - p.cz, a = ax * ux + az * uz, b = -ax * uz + az * ux;
+  if (G.leg !== 2 && (a > -60 || Math.abs(b) > 10 || Math.abs(wrapA(P.h - headOf(ux, uz))) > 0.5)) { const qx = p.cx - ux * 120, qz = p.cz - uz * 120; if (Math.hypot(qx - P.x, qz - P.z) < 22) G.leg = 2; else return [qx, qz, false]; }
+  G.leg = 2; if (a > -16) { G.leg = 0; G.e = -e; } return [p.cx - ux * 10, p.cz - uz * 10, false]; }
+function step(dt) {
+  P.t += dt;
+  if (P.land) return landStep(dt);
+  let s = (keys.ArrowRight || keys.KeyD || keys.Numpad6 || keys.Right ? 1 : 0) - (keys.ArrowLeft || keys.KeyA || keys.Numpad4 || keys.Left ? 1 : 0);
+  P.near = false;
+  if (!s && P.goal && !P.goal.done) { const [gx, gz, flag] = goalPoint(P.goal), d = wrapA(headOf(gx - P.x, gz - P.z) - P.h), gd = Math.hypot(gx - P.x, gz - P.z);
+    s = flag && gd < 34 && Math.abs(d) > 1.1 ? 0 : clamp(d * 2.2, -1, 1); P.near = flag && gd < 45; }
+  /* the valley walls: if he heads into the mountain, the plane turns him back down the valley (never a crash, never a loss) */
+  const t0 = angOf(P.x, P.z), dv = Math.hypot(P.x, P.z) - RV, w = halfW(t0);
+  if (Math.abs(dv) > w * 0.95 && !s) { const f = fwd(P.h), tang = -Math.sin(t0) * f.x + Math.cos(t0) * f.z, dir = tang >= 0 ? 1 : -1, [qx, qz] = ringPt(t0 + dir * 0.25, RV); s = clamp(wrapA(headOf(qx - P.x, qz - P.z) - P.h) * 2, -1, 1); toast('Stay in the valley.'); }
+  if (Math.abs(dv) > w * 1.35) { const f = fwd(P.h), tang = -Math.sin(t0) * f.x + Math.cos(t0) * f.z, dir = tang >= 0 ? 1 : -1, [qx, qz] = ringPt(t0 + dir * 0.25, RV); s = clamp(wrapA(headOf(qx - P.x, qz - P.z) - P.h) * 2.5, -1, 1); }
+  const thr = (keys.KeyW || keys.ArrowUp || keys.Numpad8 || keys.Fast ? 1 : 0) - (keys.KeyS || keys.ArrowDown || keys.Numpad2 || keys.Slow ? 1 : 0);
+  P.steer = lerp(P.steer, s, ease(6, dt)); P.h += P.steer * (P.slow ? 1.4 : 1.9) * dt;
+  const want = thr > 0 ? VMAX() : thr < 0 || P.near ? VMIN() : CRUISE(); P.v = lerp(P.v, want, ease(thr ? 1.6 : 0.9, dt));
+  const f = fwd(P.h); P.x += f.x * P.v * dt; P.z += f.z * P.v * dt;
+  /* height: he flies about 13 over the land, and climbs early for a rise ahead (the land under him is never a crash) */
+  const g = Math.max(H(P.x, P.z), H(P.x + f.x * 25, P.z + f.z * 25), H(P.x + f.x * 50, P.z + f.z * 50) - 4, WATER), apr = !HOLD.length ? approach() : null;
+  let wy = g + 13; if (apr && Math.abs(apr.b) < 30) wy = Math.max(apr.p.h + 4 + Math.max(0, -apr.a - 20) * 0.12, H(P.x, P.z) + 4);   /* coming in to a strip: down onto the glide path */
+  const py = P.y; P.y = lerp(P.y, wy + Math.sin(P.t * 0.7) * 0.3, ease(1.6, dt)); P.y = Math.max(P.y, H(P.x, P.z) + 3); P.pitch = lerp(P.pitch, clamp((P.y - py) / Math.max(dt, 1e-3) / 40, -0.25, 0.25), ease(3, dt));
+  P.bank = lerp(P.bank, P.steer * 0.6, ease(4, dt));
+  landCheck();
+  /* sacks fall under their chutes */
+  for (let i = CR.length - 1; i >= 0; i--) { const c = CR[i]; c.t += dt; const k = clamp(c.t / 1.1, 0, 1), tx = c.T.x, tz = c.T.z;
+    const x = lerp(c.x, c.ok ? tx : tx + 5, k * k), z = lerp(c.z, c.ok ? tz : tz + 3, k * k), y = lerp(c.y, c.ok ? c.T.gy : H(tx + 5, tz + 3), k);
+    if (c.m) { c.m.position.set(x, y, z); c.m.rotation.z = Math.sin(c.t * 3) * 0.1; } if (k >= 1) { if (c.m) scene.remove(c.m); if (c.ok) snd('horn', 0.4); CR.splice(i, 1); } }
+  if (cardUntil && P.t > cardUntil) { cardUntil = 0; if (HOLD.length) setCard(...ASK()); else drawHold(); }
+  hudN();
+}
+function render(dt) {
+  if (M.plane) { M.plane.position.set(P.x, P.y, P.z); M.plane.rotation.set(-P.pitch, -P.h + Math.PI, -P.bank); if (M.prop) M.prop.rotation.z += dt * (P.v > 1 || !P.land ? 40 : 8); }
+  /* the chase camera: behind and above, swinging with the turn; it never goes into the hillside; lower and wider on a landing */
+  const f = fwd(P.h), ph = port(), lo = P.land ? 0.55 : 1, back = (ph ? 24 : 17) * (P.land ? 1.25 : 1), up = (ph ? 13 : 7.5) * lo;
+  const want = tmp.set(P.x, P.y, P.z).addScaledVector(f, -back).add(new THREE.Vector3(0, up, 0)); want.x += Math.cos(P.h) * P.steer * 2.5; want.z += Math.sin(P.h) * P.steer * 2.5;
+  want.y = Math.max(want.y, H(want.x, want.z) + 3);
+  if (!camInit) { camPos.copy(want); camInit = true; } camPos.lerp(want, ease(3, dt)); camPos.y = Math.max(camPos.y, H(camPos.x, camPos.z) + 2.5); camera.position.copy(camPos);
+  camLook.set(P.x, P.y + (ph ? 1 : 2), P.z).addScaledVector(f, ph ? 18 : 26); camera.lookAt(camLook); camera.rotateZ(-P.bank * 0.15);
+  sky.position.x = camera.position.x; sky.position.z = camera.position.z;
+  renderer.render(scene, camera);
+  labelsDraw();
+}
+/* flags over each house; off the screen, an arrow at the edge with the number; airstrip chips when the hold is empty */
+const edges = [], ons = [];
+POSTS.forEach((p) => { const el = document.createElement('div'); el.className = 'tg post'; el.style.display = 'none'; $('labels').appendChild(el); p.el = el; p.G = { post: p, done: 0 };
+  el.addEventListener('pointerdown', (e) => { e.stopPropagation(); p.G.leg = 0; p.G.e = 0; P.goal = p.G; }); });   /* tap an airstrip: the plane flies round onto its line */
+function place(el, x, y, z, txt) {
+  const v = tmp.set(x, y, z).project(camera), W = innerWidth, Hh = innerHeight; let sx = (v.x + 1) / 2 * W, sy = (1 - v.y) / 2 * Hh; const behind = v.z > 1;
+  const pad = 40, top = W < 600 ? 150 : 110, bot = Hh - (W < 600 ? 160 : 120), on = !behind && sx > pad && sx < W - pad && sy > top && sy < bot;
+  if (on) { el.classList.remove('edge'); for (let n = 0; n < 6 && ons.some((q) => Math.abs(q[0] - sx) < (W < 600 ? 52 : 70) && Math.abs(q[1] - sy) < (W < 600 ? 40 : 50)); n++) sy -= W < 600 ? 42 : 52;   /* two flags never cover each other: the farther one steps up */
+    ons.push([sx, sy]); el.style.left = sx + 'px'; el.style.top = sy + 'px'; return true; }
+  let dx = sx - W / 2, dy = sy - Hh / 2; if (behind) { dx = -dx; dy = -dy; if (Math.abs(dy) < 1) dy = 1; } const k = Math.min((W / 2 - pad) / Math.max(1, Math.abs(dx)), (Math.min(Hh / 2 - top, bot - Hh / 2)) / Math.max(1, Math.abs(dy)));
+  el.classList.add('edge'); const ex = W / 2 + dx * k; let ey = Hh / 2 + dy * k; for (let n = 0; n < 8 && edges.some((q) => Math.abs(q[0] - ex) < 70 && Math.abs(q[1] - ey) < 34); n++) ey += ey > Hh / 2 ? -36 : 36; edges.push([ex, ey]); el.style.left = ex + 'px'; el.style.top = ey + 'px'; const a = Math.atan2(dy, dx) * 180 / Math.PI;
+  el.innerHTML = '<i style="transform:rotate(' + a.toFixed(0) + 'deg)">➜</i>' + txt; return false; }
+function labelsDraw() {
+  edges.length = 0; ons.length = 0; const R = dropR(); let aimT = null, ad = 1e9;
+  const near1st = TG.filter((T) => T.done !== 1).sort((p1, p2) => Math.hypot(p1.x - P.x, p1.z - P.z) - Math.hypot(p2.x - P.x, p2.z - P.z));   /* the nearest flag keeps its place */
+  for (const T of near1st) { if (T.done === 1) continue; const was = T.el.classList.contains('edge'); const on = place(T.el, T.x, T.top + 1, T.z, T.v);
+    if (on && was) T.el.textContent = T.el.classList.contains('good') ? '✓ ' + T.v : T.v;
+    const d = Math.hypot(T.x - P.x, T.z - P.z); if (!T.done && d < R && d < ad) { ad = d; aimT = T; } T.el.classList.toggle('goal', P.goal === T); }
+  for (const T of TG) if (!T.done) T.el.classList.toggle('aim', T === aimT);
+  window.__aim = aimT ? aimT.v : null;
+  /* the two nearest airstrips (or all, on a phone only the nearest two too) */
+  const showP = started && !HOLD.length && !P.land && !P.done, near2 = POSTS.slice().sort((a, b) => Math.hypot(a.cx - P.x, a.cz - P.z) - Math.hypot(b.cx - P.x, b.cz - P.z)).slice(0, 2);
+  POSTS.forEach((p) => { const sh = showP && near2.includes(p); p.el.style.display = sh ? '' : 'none'; p.el.classList.toggle('goal', P.goal === p.G); if (sh) { const on = place(p.el, p.cx, p.h + 12, p.cz, p.name); if (on) p.el.textContent = p.name + ' ▼'; } });
+}
+function endFlight() { if (P.done) return; P.done = true; snd('win', 0.8);
+  const pct = askedFirst ? firstTry / askedFirst : 0, stars = pct >= 0.9 ? 3 : pct >= 0.75 ? 2 : 1;
+  HG.valley = HG.valley || {}; HG.valley[LVL.n] = Math.max(HG.valley[LVL.n] || 0, stars); saveHG();
+  $('endT').textContent = 'All the mail is home!'; $('endS').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+  $('endX').textContent = firstTry + ' of ' + askedFirst + ' right the first time. ' + landings + ' landings.'; $('endKit').innerHTML = kitHtml(); $('end').style.display = 'flex';
+  window.__end = { stars, firstTry, askedFirst, delivered, misses, landings, kit: HG.kit.slice(), t: +P.t.toFixed(1) }; }
+ready.then(() => requestAnimationFrame(frame));
+window.__valley = { P, TG, HOLD, POSTS, log, M, camera, H, state: () => ({ x: +P.x.toFixed(1), z: +P.z.toFixed(1), y: +P.y.toFixed(1), h: +P.h.toFixed(3), v: +P.v.toFixed(1), land: P.land ? P.land.ph : null, delivered, firstTry, askedFirst, misses, landings, done: P.done, fps: meter.fps, aim: window.__aim, kit: HG.kit.slice(), started,
+  ground: +H(P.x, P.z).toFixed(1), ap: apNow ? { k: apNow.p.k, a: +apNow.a.toFixed(1), b: +apNow.b.toFixed(1), dh: +apNow.dh.toFixed(2) } : null, landV: LANDV(), lane: LANE(), align: ALIGN(),
+  hold: HOLD.map((c) => ({ fi: c.fi, a: c.it.a, b: c.it.b, v: c.v, re: c.re })), targets: TG.filter((t) => !t.done).map((t) => ({ v: t.v, x: +t.x.toFixed(1), z: +t.z.toFixed(1), right: t.right, kind: t.kind, ok: HOLD.some((c) => B.judge(LV.id, c.fi, t.v).ok) })),
+  posts: POSTS.map((p) => ({ k: p.k, cx: +p.cx.toFixed(1), cz: +p.cz.toFixed(1), dx: +p.dx.toFixed(4), dz: +p.dz.toFixed(4), h: +p.h.toFixed(1) })) }) };
+</script>
+</body>
+</html>
