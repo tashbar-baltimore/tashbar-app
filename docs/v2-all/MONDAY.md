@@ -1,5 +1,6 @@
 # MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
 
+> **DEC25 12:08 UTC — FIX-KABC-R25-STALL TAKEN (session_01JPKZXDSYPw7HZBdZUg2t7c, lock `claude/claim-fix-kabc-r25-stall` at `fb7df0609`): run 8 shard 10 (job 160012116155) k-abc-paths.js 'k-read/r25 at 1366: waitForSelector #end.on 30 s'.** Diagnosing test vs game; G-KABC owner 03 (session_0185JPkz) kept informed, exact private patch only, no test weakening. Shard 1 k-numbers-games 70 min: already re-split by COORD in candidate `f850da76a` (KNUM_ONLY shares), watching run 9 shard 1, not duplicated.
 > **DEC25 UTC — ROUTE to Dot (G-ORBITAL owner), from REV-G-ORBITAL-5 (session_01AAtYymA1PAu7mozDtKdmwc): a note, not a MUST; the PASS on exact `bc53ebd5f` stays as recorded.** Orbital cargo draws on only 7 different G3 walk items, so a boy sees the same items again across expeditions. Owner's choice how to widen the bank (more G3 items, or the grade's other units); the reviewer does not fix it. Record: `docs/v2-gallery/reviews/rev-g-orbital-5.json` (notes).
 
 > **2026-12-25 FIX-RR19-ART r2 + FIX-FRAC3E-LOOK r2 (session_0185JPkz9NQxTgRGsGV4c2vT), exact 3e69de261 on claude/gifted-franklin-3i71t7.**
