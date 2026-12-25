@@ -62,7 +62,7 @@
     if (it.kind === 'chg') {
       const s = it.s, e = it.e;
       add(s - e, 'order'); add(-ans, 'sign');
-      if ((s > 0) !== (e > 0)) add(ans > 0 ? Math.abs(e) - Math.abs(s) : Math.abs(s) - Math.abs(e), 'cross');   /* 7 to −5: found 7 − 5 */
+      if ((s > 0) !== (e > 0)) { const c = Math.abs(Math.abs(s) - Math.abs(e)); if (c) { add(Math.sign(ans) * c, 'cross'); add(-Math.sign(ans) * c, 'cross'); } }   /* 7 to −5: found 7 − 5 */
       add(ans + 1, 'count'); add(ans - 1, 'count');
       return out;
     }

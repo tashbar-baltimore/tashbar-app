@@ -230,19 +230,18 @@
     S.mount({ grower: { label: 'Parcels', slots: total }, key: 'parkour-' + M.id });
     ui.innerHTML = `<div class="pk-run">
       <div id="hud"></div>
-      <div class="pk-top"><div class="pk-stage" id="stg"></div><button class="pk-pause" id="pz" aria-label="Pause">⏸</button></div>
+      <div class="pk-top"><div class="pk-stage" id="stg"></div><div class="pk-flow" id="flow" aria-label="Flow banked"></div><button class="pk-pause" id="pz" aria-label="Pause">⏸</button></div>
       <div class="pk-card" id="card" aria-live="polite"></div>
       <div class="pk-coach" id="coach" hidden></div>
-      <div class="pk-side"><div class="pk-flow" id="flow" aria-label="Flow banked"></div></div>
       <div class="pk-pad" id="pad"></div></div>`;
     $('#pz').onclick = () => pause(true);
     K.music.play('game-music-city'); K.music.level(0);
-    mode = 'run'; startJob(0);
+    mode = 'run'; startJob({ lift: 0, run: 1, zip: 2 }[Q.get('job')] || 0);   /* ?job=run opens one job (for a teacher's look and the tests) */
   }
   function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud(); S.wire();
     const f = $('#flow'); if (f) f.innerHTML = '<b>Flow</b>' + [0, 1, 2].map((i) => '<i class="' + (i < R.flow ? 'on' : '') + '"></i>') .join('') + (R.wall > 0 ? '<em>WALL-RUN!</em>' : '');
     const bw = $('#bwall'); if (bw) bw.disabled = !(R.flow > 0) || R.wall > 0 || !run || run.state !== 'go'; }
-  function banner(a, b) { const d = document.createElement('div'); d.className = 'pk-banner'; d.innerHTML = '<b>' + esc(a) + '</b>' + (b ? '<span>' + esc(b) + '</span>' : ''); ui.appendChild(d); setTimeout(() => d.remove(), 2600); }
+  function banner(a, b) { const d = document.createElement('div'); d.className = 'pk-banner'; d.innerHTML = '<b>' + esc(a) + '</b>' + (b ? '<span>' + esc(b) + '</span>' : ''); ui.appendChild(d); setTimeout(() => d.remove(), 2200); }
   function card(h) { const c = $('#card'); if (c) c.innerHTML = h; }
   function coach(t) { const c = $('#coach'); if (!c) return; c.hidden = !t; if (t) c.innerHTML = t; }
   function sayBtn(t) { return '<button class="pk-say" data-say="' + esc(t) + '" aria-label="Hear it again">🔊</button>'; }
@@ -269,7 +268,8 @@
     R.tq = R.gt; R.state = it.model ? 'model' : 'ask';
     const J = JOBS[R.job].id, tag = it.model ? '<span class="pk-tag">Watch me</span>' : it.coach ? '<span class="pk-tag pk-we">Together</span>' : it.tries ? '<span class="pk-tag pk-again">Try again</span>' : '';
     const ask = J === 'lift' ? 'Ride from ' + N(it.a) + '. Stop on the answer floor.' : J === 'run' ? 'Leap into the door on the answer level.' : (it.ans < 0 ? 'How far down? ' : 'How far up? ') + 'Type the change: end ' + '\u2212' + ' start.';
-    card(tag + '<p class="pk-ask"><span class="pk-num">' + esc(J === 'zip' ? N(it.e) + ' \u2212 ' + B.P(it.s) : it.q) + '</span>' + (J === 'zip' ? '<span class="pk-sub">' + esc(it.q) + '</span>' : '') + '</p><p class="pk-q">' + esc(ask) + '</p>' + sayBtn(J === 'zip' ? it.say + '. What is the change?' : it.say));
+    const sum = J === 'zip' && (R.M.id === 'R' || it.model || it.coach || it.tries);   /* the end − start sum is shown to a Rookie and on a guided call; a Runner works it out */
+    card(tag + '<p class="pk-ask"><span class="pk-num">' + esc(sum ? N(it.e) + ' \u2212 ' + B.P(it.s) : it.q) + '</span>' + (sum ? '<span class="pk-sub">' + esc(it.q) + '</span>' : '') + '</p><p class="pk-q">' + esc(ask) + '</p>' + sayBtn(J === 'zip' ? it.say + '. What is the change?' : it.say));
     coach(it.coach ? '<b>Together:</b> ' + esc(B.howTo(it)[1]) : '');
     if (!it.model && !it.coach && !it.tries) say(J === 'zip' ? it.say : it.say);
     if (J === 'lift') liftAsk(it); else if (J === 'run') runAsk(it); else zipAsk(it);
@@ -282,15 +282,15 @@
     if (j.ok) {
       const first = !it.tries && !it.coach && !it.model;
       if (first) { R.first++; if (R.flow < 3) { R.flow++; snd('spark', 0.4); } }
-      if (!it.model) S.right(el || $('#card'), { what: 'the door' });
+      if (!it.model) S.right(el || $('#card'), { what: ['the floor', 'the door', 'the change'][R.job] });
       R.lit++; store.set('lit', lit() + (it.model ? 0 : 1));
       R.k++; hud(); return true;
     }
     it.tries++; R.misses++; R.slips[j.slip] = (R.slips[j.slip] || 0) + 1;
     S.wrong(el || $('#card'));
     if (!it.again) { it.again = true; R.retry.push(it); }
-    R.state = 'miss';
-    const back = () => { if (!R || R.state !== 'miss') return; R.state = 'between'; R.k++; later(0.4, next); };
+    R.state = 'miss'; const pd = $('#pad'); if (pd) pd.hidden = true;   /* the miss bar and How to do it are never under the pad */
+    const back = () => { if (!R || R.state !== 'miss') return; const pd2 = $('#pad'); if (pd2) pd2.hidden = false; R.state = 'between'; R.k++; later(0.4, next); };
     const sent = it.model || it.coach ? false : K.sameTwice(j.slip, { skill: SKILL, line: j.why, onBack: back, fallback: (done) => howTo(it, { close: done }) });
     if (!sent) K.miss({ line: j.why, host: $('.pk-run') || document.body, howTo: (h) => howTo(it, h), onGo: back });
     hud(); return false;
@@ -429,7 +429,7 @@
       '<button class="pk-b pk-wall" id="bwall">Wall-run<small>F</small></button><button class="pk-b pk-deliver" id="rj">Vault / Leap<small>Space</small></button>');
     $('#ru').onclick = () => runClimb(-1); $('#rd').onclick = () => runClimb(1); hold($('#rs'), 'l'); hold($('#rf'), 'r'); $('#rj').onclick = () => runJump(); $('#bwall').onclick = () => wallRun();
   }
-  const tierY = (i) => VH * (phone ? [0.36, 0.55, 0.74] : [0.36, 0.56, 0.76])[i];
+  const tierY = (i) => VH * (phone ? [0.5, 0.63, 0.76] : [0.45, 0.62, 0.79])[i];
   function runAsk(it) {
     const r = rng((it.ans + 50) * 131 + run.seg * 7);
     run.doors = it.doors.slice(); run.segX = run.x + 140; run.edgeX = run.segX + SEG; run.doorX = run.edgeX + GAP; run.state = it.model ? 'model' : 'go'; run.seg++;
@@ -485,7 +485,8 @@
     if (rn.jump) { rn.jump.t += dt;
       if (rn.jump.leap) { rn.x = lerp(rn.jump.x0, rn.doorX + 26, Math.min(1, rn.jump.t / rn.jump.dur)); }
       if (rn.jump.t >= rn.jump.dur) { const lp = rn.jump.leap; rn.jump = null; if (lp) landDoor(); else puff(rn.x, tierY(rn.ty), 6); } }
-    camX = lerp(camX, rn.x - VW * (phone ? 0.3 : 0.32), Math.min(1, dt * 6)); camY = 0;
+    let cwant = rn.x - VW * (phone ? 0.3 : 0.32); if (rn.doorX != null && rn.edgeX - rn.x < VW) cwant = Math.max(cwant, Math.min(rn.doorX + (phone ? 110 : 280) - VW, rn.x - 40));
+    camX = lerp(camX, cwant, Math.min(1, dt * 4)); camY = 0;
     if (rn.state === 'next' && rn.t0 != null) { rn.t0 -= dt; if (rn.t0 <= 0) { rn.t0 = null; rn.state = 'go'; } }
   }
   function landDoor() {
@@ -495,50 +496,66 @@
     else { rn.missPos = rn.doors.indexOf(R.cur.ans); const back = R.cur; void back; later(0.05, () => {}); rn.onBack = () => { rn.x = rn.doorX + 60; rn.result = null; }; }
   }
   function runDraw() {
-    const rn = run; drawSky('noon', camX, VH * 0.42);
-    /* the street (0) lies between the levels named above and below it */
-    const lv = rn.doors || [6, 0, -6];
-    const streetY = lv[2] > 0 ? VH * 0.93 : lv[0] < 0 ? VH * 0.2 : (() => { for (let i = 0; i < 2; i++) if (lv[i] >= 0 && lv[i + 1] <= 0) return lerp(tierY(i), tierY(i + 1), lv[i] / Math.max(1, lv[i] - lv[i + 1])); return VH * 0.6; })();
-    /* water and docks below the street */
-    const wg = cx.createLinearGradient(0, streetY, 0, VH); wg.addColorStop(0, '#5f7f8f'); wg.addColorStop(1, '#2c4f63'); cx.fillStyle = wg; cx.fillRect(0, streetY, VW, VH - streetY);
-    cx.fillStyle = 'rgba(255,255,255,.18)'; for (let i = 0; i < 14; i++) cx.fillRect(((i * 131 - camX * 0.6 + T * 30) % VW + VW) % VW, streetY + 14 + (i % 5) * ((VH - streetY) / 5), 34, 2);
-    cx.fillStyle = '#8f8a83'; cx.fillRect(0, streetY - 3, VW, 6); cx.font = '800 15px system-ui'; cx.textAlign = 'left'; cx.textBaseline = 'middle';
-    cx.fillStyle = 'rgba(26,122,60,.92)'; cx.fillRect(8, streetY - 12, 86, 24); cx.fillStyle = '#fff'; cx.fillText('Street 0', 16, streetY);
-    /* each level: a long roof, ledge or dock, ending at the edge; the door buildings after the gap */
+    const rn = run; drawSky('noon', camX, VH * 0.5);
+    const lv = rn.doors || [6, 0, -6], sc = phone ? 1.05 : 1.35;
+    /* the street (0) lies between the levels above and below it, at its true place between them */
+    let streetY = VH * 0.6;
+    if (lv[2] > 0) streetY = Math.min(VH - 40, tierY(2) + 70); else if (lv[0] < 0) streetY = tierY(0) - 70;
+    else for (let i = 0; i < 2; i++) if (lv[i] >= 0 && lv[i + 1] <= 0) streetY = lerp(tierY(i), tierY(i + 1), lv[i] / Math.max(1, lv[i] - lv[i + 1]));
+    /* the canal below the street */
+    const wg = cx.createLinearGradient(0, streetY, 0, VH); wg.addColorStop(0, '#6a8b99'); wg.addColorStop(1, '#2a4d61'); cx.fillStyle = wg; cx.fillRect(0, streetY, VW, VH - streetY);
+    cx.fillStyle = 'rgba(255,255,255,.2)'; for (let i = 0; i < 16; i++) cx.fillRect(((i * 131 - camX * 0.7 + T * 30) % VW + VW) % VW, streetY + 18 + (i % 5) * ((VH - streetY) / 5), 34, 2);
+    /* the quay and the street along it (always there: it is 0) */
+    cx.fillStyle = '#9c968c'; cx.fillRect(0, streetY - 5, VW, 10); cx.fillStyle = '#6d6861'; cx.fillRect(0, streetY + 5, VW, 5);
+    for (let lx = Math.floor((camX * 0.9) / 260) * 260; lx < camX * 0.9 + VW + 260; lx += 260) { const x = lx - camX * 0.9; cx.fillStyle = '#3d4247'; cx.fillRect(x, streetY - 46, 3, 41); cx.fillStyle = '#ffe9a8'; cx.beginPath(); cx.arc(x + 1.5, streetY - 48, 5, 0, 7); cx.fill(); }
+    const xe = rn.edgeX != null ? rn.edgeX - camX : VW + 50;
+    /* pass 1: what holds each level up (a building, scaffolding, piles), fading so the level below stays clear */
     for (let i = 0; i < 3; i++) {
-      const y = tierY(i), v = lv[i], below = v < 0, x0 = Math.max(-10, (rn.segX - 140) - camX - 4000), x1 = rn.edgeX - camX;
-      const top = below ? '#8a6a45' : '#7d4a3a', face = below ? '#4c5d66' : ['#a8634b', '#b0795c', '#9b6a52'][i];
-      cx.fillStyle = face; cx.fillRect(x0, y, x1 - x0, (i < 2 ? tierY(i + 1) - y - 26 : VH - y));
-      cx.fillStyle = top; cx.fillRect(x0, y - 2, x1 - x0, 8);
-      /* windows / dock planks */
-      cx.fillStyle = below ? 'rgba(0,0,0,.25)' : 'rgba(200,230,245,.55)';
-      for (let wx = Math.floor((x0 + camX) / 90) * 90; wx < x1 + camX; wx += 90) { const sx = wx - camX; if (below) cx.fillRect(sx, y + 8, 2, 30); else cx.fillRect(sx + 20, y + 22, 26, 30); }
-      /* the level sign, repeated along the way */
-      for (let sx = rn.segX + 200; sx < rn.edgeX - 100; sx += 640) { const px = sx - camX; if (px < -80 || px > VW + 80) continue; levelSign(px, y + 14, v); }
-      /* obstacles */
-      for (const o of rn.obs) if (o.t === i) { const px = o.x - camX; if (px < -60 || px > VW + 60) continue; obstacle(px, y, o); }
-      for (const b of rn.birds) if (b.t === i) { const px = b.x - camX; if (px < -40 || px > VW + 40) continue; if (b.fly) b.fly += 1 / 60; bird(px + b.fly * 160, y - 6 - b.fly * 220, b.fly); }
+      const y = tierY(i), v = lv[i], down = i < 2 ? tierY(i + 1) - y - 18 : VH - y;
+      if (v > 0) { const g = cx.createLinearGradient(0, y, 0, y + down); g.addColorStop(0, ['#a8634b', '#b47a5c', '#9b6a52'][i]); g.addColorStop(0.75, 'rgba(160,100,80,.55)'); g.addColorStop(1, 'rgba(160,100,80,0)');
+        cx.fillStyle = g; cx.fillRect(-10, y, xe + 10, down);
+        cx.fillStyle = 'rgba(205,232,245,.6)'; for (let wx = Math.floor(camX / 110) * 110; wx < camX + xe; wx += 110) { const sx = wx - camX + 30; if (sx > xe - 30) break; cx.fillRect(sx, y + 18, 26, Math.min(30, down * 0.4)); } }
+      else if (v < 0) { cx.fillStyle = '#4a3624'; for (let wx = Math.floor(camX / 70) * 70; wx < camX + xe; wx += 70) { const sx = wx - camX; if (sx > xe) break; cx.fillRect(sx + 4, y + 8, 6, VH - y); } }
+      else { cx.fillStyle = '#7b766e'; cx.fillRect(-10, y + 6, xe + 10, 14); }
+    }
+    /* pass 2: the surface he runs on, its signs, what is on it */
+    for (let i = 0; i < 3; i++) {
+      const y = tierY(i), v = lv[i];
+      if (v > 0) { cx.fillStyle = '#3b3436'; cx.fillRect(-10, y - 2, xe + 10, 9); cx.fillStyle = '#c9a48a'; cx.fillRect(-10, y - 6, xe + 10, 5); }
+      else if (v < 0) { cx.fillStyle = '#8a6a45'; cx.fillRect(-10, y - 2, xe + 10, 9); cx.fillStyle = 'rgba(0,0,0,.25)'; for (let wx = Math.floor(camX / 24) * 24; wx < camX + xe; wx += 24) cx.fillRect(wx - camX, y - 2, 1, 9);
+        cx.strokeStyle = '#5a4630'; cx.lineWidth = 2; cx.beginPath(); for (let wx = Math.floor(camX / 70) * 70; wx < camX + xe; wx += 70) { const sx = wx - camX; cx.moveTo(sx + 7, y - 2); cx.lineTo(sx + 7, y - 22); } cx.moveTo(-10, y - 18); cx.lineTo(xe, y - 18); cx.stroke(); }
+      else { cx.fillStyle = '#9c968c'; cx.fillRect(-10, y - 2, xe + 10, 9); }
+      /* the edge: a clear drop into the alley */
+      cx.fillStyle = 'rgba(0,0,0,.35)'; cx.fillRect(xe - 4, y - 6, 4, 22);
+      for (let sx = (rn.segX || 0) + 260; sx < (rn.edgeX || 0) - 150; sx += 560) { const px = sx - camX; if (px < -90 || px > VW + 90) continue; levelSign(px, y + 16, v); }
+      for (const o of rn.obs) if (o.t === i) { const px = o.x - camX; if (px < -60 || px > VW + 60) continue; obstacle(px, y, o, sc); }
+      for (const b of rn.birds) if (b.t === i) { const px = b.x - camX; if (px < -40 || px > VW + 40) continue; if (b.fly) b.fly += 1 / 60; bird(px + b.fly * 160, y - 8 - b.fly * 220, b.fly); }
       if (rn.cat && rn.cat.t === i) { const px = rn.cat.x - camX; if (rn.cat.hop) rn.cat.hop = Math.min(1, rn.cat.hop + 1 / 50); cat(px, y - rn.cat.hop * 30 * Math.sin(rn.cat.hop * Math.PI), rn.cat.hop); }
-      /* the door building across the gap */
-      const dx = rn.doorX - camX; if (dx < VW + 200) {
-        const res = rn.result, glow = R.state === 'miss' && rn.doors && rn.doors[i] === (R.cur && R.cur.ans);
-        cx.fillStyle = below ? '#55666f' : '#c98a5e'; cx.fillRect(dx, y - 96, 220, (i < 2 ? tierY(i + 1) - y + 70 : VH - y + 96));
-        cx.fillStyle = '#6b3e2a'; cx.fillRect(dx - 4, y - 100, 228, 8);
+      /* across the alley: the door on this level, its address plate above it */
+      const dx = rn.doorX - camX;
+      if (rn.doorX != null && dx < VW + 260) {
+        const res = rn.result, glow = R.state === 'miss' && rn.doors && rn.doors[i] === (R.cur && R.cur.ans), bh = i < 2 ? tierY(i + 1) - y - 22 : VH - y;
+        cx.fillStyle = v < 0 ? '#596a72' : v === 0 ? '#8d8a84' : '#c98a5e'; const top2 = phone ? 104 : 132; cx.fillRect(dx, y - top2, 240, top2 + bh * 0.6);
+        cx.fillStyle = '#6b3e2a'; cx.fillRect(dx - 4, y - top2 - 4, 248, 8); cx.fillStyle = '#3b3436'; cx.fillRect(dx - 6, y - 2, 252, 8);
         const open = res && res.tier === i ? Math.min(1, (res.t += 1 / 60) * 3) : 0;
-        cx.fillStyle = glow ? '#1a9e4b' : res && res.tier === i ? (res.ok ? '#ffe28a' : '#ff8a6a') : '#3b2a20'; cx.fillRect(dx + 14, y - 74, 48, 74);
-        cx.fillStyle = '#5a3a26'; cx.fillRect(dx + 14 + open * 40, y - 74, 48 - open * 40, 74);
-        levelSign(dx + 70, y - 64, v, true, glow);
+        cx.fillStyle = glow ? '#1a9e4b' : res && res.tier === i ? (res.ok ? '#ffe28a' : '#ff8a6a') : '#2c1f18'; cx.fillRect(dx + 20, y - 78, 54, 78);
+        cx.fillStyle = '#6a4630'; cx.fillRect(dx + 20 + open * 46, y - 78, 54 - open * 46, 78); cx.fillStyle = '#d9b44a'; cx.fillRect(dx + 64 - open * 40, y - 42, 4, 4);
+        cx.fillStyle = 'rgba(205,232,245,.7)'; cx.fillRect(dx + 100, y - 100, 40, 44); cx.fillRect(dx + 170, y - 100, 40, 44);
+        levelSign(dx + 18, y - (phone ? 100 : 124), v, true, glow);
       }
     }
+    const sl = 'Street 0'; cx.font = '800 15px system-ui'; cx.textAlign = 'left'; cx.textBaseline = 'middle'; const w = cx.measureText(sl).width + 16;
+    cx.fillStyle = 'rgba(26,122,60,.95)'; cx.fillRect(8, streetY - 12, w, 24); cx.fillStyle = '#fff'; cx.fillText(sl, 16, streetY);
     /* the courier */
     const y = lerp(tierY(Math.floor(rn.ty)), tierY(Math.ceil(rn.ty)), rn.ty - Math.floor(rn.ty));
     let jy = 0, pose = rn.v > 20 ? 'run' : 'stand';
     if (rn.jump) { const k = rn.jump.t / rn.jump.dur; jy = -Math.sin(Math.PI * k) * rn.jump.h; pose = rn.jump.leap ? 'jump' : 'vault'; }
     if (rn.climb > 0) pose = rn.tier < rn.from ? 'climb' : 'fall';
     if (rn.stumble > 0.4) pose = 'roll';
-    if (R.wall > 0 && !K.still()) { cx.fillStyle = 'rgba(255,213,74,.35)'; cx.beginPath(); cx.ellipse(rn.x - camX - 20, y - 30 + jy, 34, 18, 0, 0, 7); cx.fill(); }
-    courier(rn.x - camX, y + jy, phone ? 1.0 : 1.15, pose, rn.ph, 1);
-    if (rn.state === 'edge' && R.state === 'ask') { cx.fillStyle = 'rgba(255,255,255,.95)'; cx.font = '800 15px system-ui'; cx.textAlign = 'center'; cx.fillText('Space: leap!', rn.x - camX, y - 82); }
+    if (R.wall > 0 && !K.still()) { cx.fillStyle = 'rgba(255,213,74,.35)'; cx.beginPath(); cx.ellipse(rn.x - camX - 24, y - 40 + jy, 44, 24, 0, 0, 7); cx.fill(); }
+    courier(rn.x - camX, y + jy, sc, pose, rn.ph, 1);
+    if (rn.state === 'edge' && R.state === 'ask') { const t = 'Space: leap!'; cx.font = '800 16px system-ui'; cx.textAlign = 'center'; const tw = cx.measureText(t).width + 16;
+      cx.fillStyle = 'rgba(20,28,60,.85)'; cx.fillRect(rn.x - camX - tw / 2, y - 100 * sc / 1.15 - 14, tw, 26); cx.fillStyle = '#ffd65a'; cx.fillText(t, rn.x - camX, y - 100 * sc / 1.15); }
   }
   function levelSign(x, y, v, big, glow) {
     const t = N(v), s = big ? 22 : 16; cx.font = '900 ' + s + 'px system-ui, sans-serif'; const w = Math.max(cx.measureText(t).width + 18, big ? 54 : 40);
@@ -546,12 +563,14 @@
     cx.beginPath(); cx.roundRect ? cx.roundRect(x, y, w, s + 14, 6) : cx.rect(x, y, w, s + 14); cx.fill(); cx.stroke();
     cx.fillStyle = glow || v <= 0 ? '#fff' : '#1b2a38'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(t, x + w / 2, y + (s + 14) / 2 + 1);
   }
-  function obstacle(x, y, o) {
+  function obstacle(x, y, o, k) {
+    k = k || 1; cx.save(); cx.translate(x, y); cx.scale(k, k); cx.translate(-x, -y);
     const sh = o.bump ? Math.sin(T * 40) * 2 * (o.bump -= 1 / 60, Math.max(0, o.bump)) : 0;
     if (o.k === 'vent') { cx.fillStyle = '#9aa3a8'; cx.fillRect(x - 14 + sh, y - 22, 28, 22); cx.fillStyle = '#6d777c'; for (let i = 0; i < 4; i++) cx.fillRect(x - 10 + sh, y - 18 + i * 5, 20, 2); }
     else if (o.k === 'chimney') { cx.fillStyle = '#8c4a36'; cx.fillRect(x - 11 + sh, y - 34, 22, 34); cx.fillStyle = '#5f3122'; cx.fillRect(x - 13 + sh, y - 38, 26, 6);
       if (!K.still()) { cx.fillStyle = 'rgba(220,220,220,.35)'; cx.beginPath(); cx.arc(x + 4 + Math.sin(T * 2) * 4, y - 48 - (T * 20 % 20), 7, 0, 7); cx.fill(); } }
     else { cx.fillStyle = '#b48a52'; cx.fillRect(x - 13 + sh, y - 24, 26, 24); cx.strokeStyle = '#7c5a30'; cx.lineWidth = 2; cx.strokeRect(x - 13 + sh, y - 24, 26, 24); cx.beginPath(); cx.moveTo(x - 13 + sh, y - 24); cx.lineTo(x + 13 + sh, y); cx.stroke(); }
+    cx.restore();
   }
   function bird(x, y, f) { cx.strokeStyle = '#444'; cx.lineWidth = 2; const w = f ? Math.sin(T * 30) * 6 : 1; cx.beginPath(); cx.moveTo(x - 7, y - w); cx.quadraticCurveTo(x - 3, y - 4, x, y); cx.quadraticCurveTo(x + 3, y - 4, x + 7, y - w); cx.stroke(); if (!f) { cx.fillStyle = '#777'; cx.beginPath(); cx.ellipse(x, y + 2, 5, 3.5, 0, 0, 7); cx.fill(); } }
   function cat(x, y, h) { cx.fillStyle = '#e08a3a'; cx.beginPath(); cx.ellipse(x, y - 8, 11, 7, 0, 0, 7); cx.fill(); cx.beginPath(); cx.arc(x + 10, y - 14, 5.5, 0, 7); cx.fill();
@@ -588,7 +607,7 @@
   }
   function zipSpin() { if (!zip || !zip.fire || R.flow <= 0 || zip.spin > 0) return; R.flow--; R.spins++; zip.spin = 1; snd('boing', 0.4); hud(); }
   function zipRange() { const lo = Math.min(zip.s, zip.e, 0, zip.end == null ? 0 : zip.end) - 2, hi = Math.max(zip.s, zip.e, 0, zip.end == null ? 0 : zip.end) + 2; return [lo, hi]; }
-  function zipY(v) { const [lo, hi] = zipRange(), top = VH * (phone ? 0.2 : 0.17), bot = VH * (phone ? 0.68 : 0.82); return top + (hi - v) / (hi - lo) * (bot - top); }
+  function zipY(v) { const [lo, hi] = zipRange(), top = VH * (phone ? 0.4 : 0.44), bot = VH * (phone ? 0.66 : 0.9); return top + (hi - v) / (hi - lo) * (bot - top); }
   function zipStep(dt) {
     zip.wind = Math.sin(T * 0.7) * 1.5 + Math.sin(T * 2.3) * 0.5;
     if (!K.still() && Math.random() < dt * 0.08) { zip.flash = 1; }
@@ -604,27 +623,30 @@
   }
   function zipDraw() {
     drawSky('dusk', T * 8, VH * 0.6);
-    const ax = phone ? VW * 0.2 : VW * 0.24, bx = phone ? VW * 0.8 : VW * 0.74, y0 = zipY(0), sy = zipY(zip.s), ey = zipY(zip.e);
+    const ax = phone ? VW * 0.22 : VW * 0.2, bx = phone ? VW * 0.8 : VW * 0.6, y0 = zipY(0), sy = zipY(zip.s), ey = zipY(zip.e);
     /* water and the street (0) */
     cx.fillStyle = '#26384f'; cx.fillRect(0, y0, VW, VH - y0); cx.fillStyle = 'rgba(255,190,120,.25)'; for (let i = 0; i < 10; i++) cx.fillRect(((i * 157 + T * 25) % VW), y0 + 20 + (i % 4) * 24, 40, 2);
     cx.fillStyle = '#8f8a83'; cx.fillRect(0, y0 - 3, VW, 6);
     /* the standing number line on the left: a mark every level, a name on 0, start, end (and every 5 or 10) */
     const [lo, hi] = zipRange(), px = phone ? 26 : 52; cx.strokeStyle = 'rgba(255,255,255,.85)'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(px, zipY(hi)); cx.lineTo(px, zipY(lo)); cx.stroke();
-    cx.font = '700 12px system-ui'; cx.textAlign = 'left'; cx.textBaseline = 'middle';
+    cx.font = '800 15px system-ui'; cx.textAlign = 'left'; cx.textBaseline = 'middle';
     const step = hi - lo > 30 ? 10 : hi - lo > 14 ? 5 : 1;
     for (let v = lo; v <= hi; v++) { const y = zipY(v); cx.fillStyle = 'rgba(255,255,255,.8)'; cx.fillRect(px - 4, y - 0.5, v % step === 0 ? 14 : 8, 1.5);
-      if (v === 0 || v === zip.s || v === zip.e || v % step === 0) { cx.fillStyle = v === 0 ? '#7cf08a' : '#fff'; cx.fillText(v === 0 ? '0 street' : N(v), px + 14, y); } }
+      if (v === 0 || v === zip.s || v === zip.e || v % step === 0) { cx.fillStyle = v === 0 ? '#7cf08a' : '#fff'; cx.fillText(v === 0 ? (phone ? '0' : '0 street') : N(v), px + 14, y); } }
     /* the two roofs (or a dock below 0) */
     const bld = (x, y, w, below) => { cx.fillStyle = below ? '#3b4a56' : '#5a3a40'; cx.fillRect(x - w / 2, y, w, VH - y); cx.fillStyle = below ? '#7b6448' : '#3a2428'; cx.fillRect(x - w / 2 - 4, y - 4, w + 8, 8);
       cx.fillStyle = 'rgba(255,214,120,.85)'; for (let i = 0; i < 12; i++) { const wy = y + 18 + Math.floor(i / 3) * 34; if (wy > VH) break; if ((i * 7) % 3) cx.fillRect(x - w / 2 + 12 + (i % 3) * (w - 24) / 3, wy, 14, 18); } };
     bld(ax, sy, phone ? 90 : 150, zip.s < 0); bld(bx, ey, phone ? 90 : 150, zip.e < 0);
     levelSign(ax - 24, sy - 46, zip.s, true); levelSign(bx - 24, ey - 46, zip.e, true);
     /* the wrong end: a ledge where his number put the line */
-    if (zip.fire && zip.end !== zip.e) { const wy = zipY(zip.end); cx.fillStyle = '#b07a3a'; cx.fillRect(bx - 60, wy, 120, 8); cx.fillStyle = '#ff8a6a'; cx.font = '800 14px system-ui'; cx.textAlign = 'center'; cx.fillText(N(zip.end), bx + 80, wy); }
+    const bw2 = phone ? 45 : 75, wx0 = phone ? bx - bw2 - 84 : bx + bw2 + 10;   /* a wrong number ends the line beside the roof, where his number put it: a ledge above the canal, a mooring post in it */
+    if (zip.fire && zip.end !== zip.e) { const wy = zipY(zip.end); if (zip.end >= 0) { cx.fillStyle = '#b07a3a'; cx.fillRect(wx0, wy, 70, 8); cx.fillStyle = '#7a5226'; cx.fillRect(wx0 + 4, wy + 8, 6, 18); }
+      else { cx.fillStyle = '#6b4a2a'; cx.fillRect(wx0 + 24, wy, 14, VH - wy); cx.fillStyle = '#e44'; cx.fillRect(wx0 + 22, wy - 4, 18, 6); }
+      levelSign(wx0 + 4, wy - 40, zip.end, false); }
     /* the line and the ride */
-    if (zip.fire) { const ty = zipY(zip.end), k = Math.min(1, zip.fire.t / zip.fire.dur), e2 = k * k * (3 - 2 * k);
-      cx.strokeStyle = has('line') ? '#e8eef5' : '#2b2b2b'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(ax, sy - 60); cx.lineTo(bx, ty - 40); cx.stroke();
-      const rx = lerp(ax, bx, e2), ry = lerp(sy - 60, ty - 40, e2);
+    if (zip.fire) { const ty = zipY(zip.end), tx2 = zip.end === zip.e ? bx : wx0 + 30, k = Math.min(1, zip.fire.t / zip.fire.dur), e2 = k * k * (3 - 2 * k);
+      cx.strokeStyle = has('line') ? '#e8eef5' : '#2b2b2b'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(ax, sy - 60); cx.lineTo(tx2, ty - 40); cx.stroke();
+      const rx = lerp(ax, tx2, e2), ry = lerp(sy - 60, ty - 40, e2);
       if (!K.still() && k < 1 && Math.random() < 0.7 * quality) puff(rx + camX, ry + camY, 2, has('line') ? '#cfe8ff' : '#ffd27a', 80, 0.3);
       cx.save(); cx.translate(rx, ry + 44); if (zip.spin > 0) cx.rotate((1 - zip.spin) * Math.PI * 2); cx.translate(-rx, -(ry + 44));
       courier(rx, ry + 44, phone ? 1 : 1.15, k < 1 ? 'hang' : 'stand', T * 8, zip.end > zip.s || bx > ax ? 1 : -1); cx.restore();
