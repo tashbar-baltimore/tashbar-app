@@ -1,0 +1,21 @@
+{
+  "seat": "REV-FIX-FRAC3E-LOOK",
+  "reviewer": "session_01T4M7XogVSThs6dthWizYv6",
+  "builder": "session_0185JPkz9NQxTgRGsGV4c2vT",
+  "commit": "11b65242c (frac3e.html, frac3e.js)",
+  "date": "2026-12-25T11:09:00Z",
+  "verdict": "NOT PASSED (1 MUST, words)",
+  "checks": [
+    "g2-math-pv G2ONLY=g3-math/frac3e on the exact commit: Done at 1366 (3 stars) and 390 with misses (2 stars), 2 ok, 0 fails.",
+    "Every practice screen looked at, at 1366 and 390 (G2SHOTS): Fix the cut, Make your cake like Zeidy's, Name it (count parts, count shaded), Who's right, Serve the guests 5/6 and 8."
+  ],
+  "works": [
+    "Every strip is the honey cake in its tray; cuts are knife lines; shaded slices are dark and easy to tell from the plain ones at both sizes.",
+    "The 6 tries are 6 different jobs (fix Avi's cut, copy Zeidy's, count the parts, count the shaded, who's right, serve), not one screen with new numbers.",
+    "Who's right: the three boys say what they counted (5/8: 8 parts in all; 3/8: 3 not shaded; 5/3: 5 shaded, 3 not); only one is right and the names never come out the same (a = d/2 is moved).",
+    "Zeidy's whole cake on the scene board keeps his own cake big in the card at 390."
+  ],
+  "must": [
+    "MUST-W1 (plain words, every word means what it says): I.serve says 'd guests come. Cut the cake into d equal slices. Shade the a slices they ate.' Seen: '5 guests come ... Shade the 2 slices they ate.' and '8 guests come ... Shade the 6 slices they ate.' If 5 guests came and ate, a boy shades 5; the story does not say why only 2 slices were eaten. Fix the line so every number is true, e.g. 'Cut the cake into 5 equal slices. 2 boys each eat 1 slice. Shade the slices they ate.' (and the why line to match)."
+  ]
+}
