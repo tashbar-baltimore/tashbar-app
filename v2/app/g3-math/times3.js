@@ -74,6 +74,6 @@
         PV.ask(sc, { kind: 'pad', act: 'split', top: 5, n: 9 * d, say: '9 × ' + d + '. Cut it in two.', show: A(9, d), short: 'cut 9 × ' + d, why: '5 rows of ' + d + ': ' + 5 * d + '. 4 rows of ' + d + ': ' + 4 * d + '. ' + 5 * d + ' + ' + 4 * d + ' = <b>' + 9 * d + '</b>.' }, 'learn', back); });
     });
   };
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: T3.SCENE, reteach: reteach, grower: { label: 'Rolls', slots: 20 }, id: 'g3-times3', game: { game: 'sky-bridges', skill: 'MATH.OPS.L04.06' },
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: T3.SCENE, reteach: reteach, grower: { label: 'Rolls', slots: 20 }, id: 'g3-times3', game: { game: 'focus-cart', skill: 'MATH.OPS.L04.06' },
     skill: 'I can multiply by 7, 8 and 9 from facts I know.', builds: 'times2: two parts, the same again', screens: S }); });
 })();
