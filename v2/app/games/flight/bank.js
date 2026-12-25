@@ -64,10 +64,14 @@
     /* chapter 4, THE FLOOD (G-FLIGHT rescue, 12-24): one adventure in three stages, each a new job in the same flooded valley.
        Stage 1 the rooftops: families wait on roofs; three roofs stand at the point, its swap and one post off; the raft he drops is his answer.
        Stage 2 the dry field: the water covers the low fields; the plane lands on the shape Zeidy names (shp5), the families climb in.
-       Stage 3 the wall at dark (the boss): the water rises with every miss; close the rectangle wall, read how far the boat must go, land. */
+       Stage 3 the wall at dark (the boss): the water rises with every miss; close the rectangle wall, read how far the boat must go, land.
+       THREE MISSIONS (G-FLIGHT 12-25: "three dramatically distinct skill-driven missions"): 1 FIND, the rooftops (one drop at a point);
+       2 BUILD, the island (he drops 2 or 3 sandbags, any order, to make the rectangle or square Zeidy describes: its sides and a corner);
+       3 PLAN, the night boat (a fallen tree blocks one way round; he drops the flare at the open turn, the boat sails his way, then he
+       says how far it went, both legs). A many-drop turn is right only when every drop is right the first time. */
     { id: 'R1', ch: 'c4', name: 'The rooftops', short: 'Drop the raft on the right roof', skill: 'MATH.GEO.L05.03', lesson: 'g4-math/grid5', items: [] },
-    { id: 'R2', ch: 'c4', name: 'The dry field', short: 'Land on the shape Zeidy names', skill: 'MATH.GEO.L05.02', lesson: 'g4-math/shp5', items: [] },
-    { id: 'R3', ch: 'c4', name: 'The wall at dark', short: 'Points and shapes, before the water', skill: 'MATH.GEO.L05.03', lesson: 'g4-math/grid5', boss: true, items: [] }
+    { id: 'R2', ch: 'c4', name: 'The island', short: 'Drop the sandbags: build the shape', skill: 'MATH.GEO.L05.02', lesson: 'g4-math/shp5', items: [] },
+    { id: 'R3', ch: 'c4', name: 'The night boat', short: 'Find the open way, then how far', skill: 'MATH.GEO.L05.03', lesson: 'g4-math/grid5', boss: true, items: [] }
   ];
   LV.forEach(function (l, n) { l.n = n; });
   function lvl(id) { for (var i = 0; i < LV.length; i++) if (LV[i].id === id) return LV[i]; return null; }
@@ -252,11 +256,35 @@
     return push(id, { kind: 'wall', t: 'Drop the 4th sandbag. Close the rectangle wall.', say: 'Drop the fourth sandbag. Close the rectangle wall.', d: { lit: C.filter(function (_, j) { return j !== m; }), at: at },
       right: K(at[0], at[1]), swap: K(at[1], at[0]), why: 'Line it up with the other corners: ' + P(at[0], at[1]) + '.', path: [C[(m + 3) % 4], at, C[(m + 1) % 4]] });
   }
+  /* MISSION 2, BUILD: a rectangle or a square on the grid; one or two corners already have sandbags; he drops the rest (any order) */
+  function island(id) {
+    var sq = R(0, 2) === 0, w = R(2, 5), h = sq ? w : R(2, 5); if (!sq && w === h) h = h < 5 ? h + 1 : h - 1;
+    var x1 = R(1, 9 - w), y1 = R(1, 9 - h), C = [[x1, y1], [x1 + w, y1], [x1 + w, y1 + h], [x1, y1 + h]];
+    var two = R(0, 1) === 1, g = R(0, 1) ? 0 : 3, lit = two ? [C[g], C[(g + 1) % 4]] : [C[0]], need = C.filter(function (c) { return !lit.some(function (l) { return l[0] === c[0] && l[1] === c[1]; }); });
+    var say = sq ? 'Build a square, ' + w + ' on each side.' : 'Build a rectangle, ' + w + ' across and ' + h + ' up.';
+    var from = two ? '' : ' The sandbag is the bottom left corner.';
+    return push(id, { kind: 'island', t: say + from + ' Drop the other ' + need.length + '.', say: say + from + ' Drop the other ' + need.length + '.',
+      d: { lit: lit, need: need, at: need[0], w: w, h: h, sq: sq, corners: C }, right: K(need[0][0], need[0][1]), steps: need.map(function (c) { return K(c[0], c[1]); }),
+      why: (sq ? 'A square: all 4 sides ' + w + '.' : 'Across ' + w + ', up ' + h + '.') + ' The corners: ' + C.map(function (c) { return P(c[0], c[1]); }).join(', ') + '.', path: C.concat([C[0]]) });
+  }
+  /* MISSION 3, PLAN: the boat at A, the family at B (not on one line); a fallen tree on one of the two turns; he drops the flare at the
+     open turn (step 1), the boat sails A -> turn -> B; then how far did it go (step 2, gates: both legs added) */
+  function route(id) {
+    var A = [R(1, 4), R(1, 4)], B2 = [R(6, 9), R(6, 9)]; if (R(0, 1)) { var t = A; A = B2; B2 = t; }
+    var t1 = [B2[0], A[1]], t2 = [A[0], B2[1]], open = R(0, 1) ? t1 : t2, tree = open === t1 ? t2 : t1;
+    var dx = Math.abs(B2[0] - A[0]), dy = Math.abs(B2[1] - A[1]), far = dx + dy, one = Math.max(dx, dy);
+    var w2 = far + 1, w3 = one === far ? far - 1 : one;
+    return push(id, { kind: 'route', t: 'A tree blocks one way. Drop the flare at the open turn.', say: 'A tree blocks one way. Drop the flare at the open turn.',
+      d: { a: A, b: B2, tree: tree, at: open }, right: K(open[0], open[1]), swap: K(tree[0], tree[1]),
+      why: 'Go along the lines, round the tree: turn at ' + P(open[0], open[1]) + '.', path: [A, open, B2],
+      then: { kind: 'routefar', t: 'How far did the boat go?', say: 'How far did the boat go?', right: String(far),
+        wrong: [{ x: String(w2), slip: 'posts', why: 'Count the jumps, not the posts: ' + dx + ' and ' + dy + '.' },
+          { x: String(w3), slip: 'one', why: 'Add both parts: ' + dx + ' and ' + dy + ' is ' + far + '.' }],
+        why: dx + ' across and ' + dy + ' up: ' + dx + ' + ' + dy + ' = ' + far + '.' } });
+  }
   fill('R1', [roof, roofwalk, roof, roofwalk, roof], 20);
-  fillShapes('R2', [function (id) { byName(id, PICK(['rect', 'rhom', 'para', 'trap', 'kite'])); }, function (id) { byPairs(id, R(0, 2)); }, function (id) { bySides(id, PICK(['eq', 'iso', 'sca'])); }, function (id) { byAngles(id, R(0, 2)); }], 20);
-  lvl('R2').items.forEach(function (it) { it.d.flood = true; });
-  fillShapes('R3', [wall, boatfar, roof, function (id) { byName(id, PICK(['rect', 'rhom', 'para', 'trap', 'kite'])); }, roofwalk, function (id) { byPairs(id, R(0, 2)); }], 24);
-  lvl('R3').items.forEach(function (it) { if (it.kind === 'land') it.d.flood = true; });
+  fill('R2', [island], 20);
+  fill('R3', [route], 24);
   LV.forEach(function (l) { if (l.items.length < 12 && typeof console !== 'undefined') console.warn('FLIGHTBANK: level ' + l.id + ' has only ' + l.items.length + ' turns'); });
 
   /* ---------- one item, as the game shows it (gates and fields shuffled each time) ---------- */
@@ -272,10 +300,21 @@
       o.keys = keys;
       o.labels = keys.map(function (k) { return s.kind === 'land' ? '' : k; });
     } else o.keys = null;   /* a drop: any crossing of the 11 by 11 valley */
+    if (s.steps) o.need = s.steps.length;
+    if (s.then) { var k2 = shuf([s.then.right].concat(s.then.wrong.map(function (w) { return w.x; }))); o.then = { kind: s.then.kind, t: s.then.t, say: s.then.say, keys: k2, labels: k2.slice() }; }
     return o;
   }
-  function judge(lv, i, k) {
+  function judge(lv, i, k, st) {   /* st: the turn as the game holds it ({ done: [keys placed], phase: 1 for the second part }) */
     var L = lvl(lv), s = L && L.items[i]; if (!s) return { ok: false, right: '' };
+    if (s.steps) {   /* BUILD: any corner still missing is right; one already placed or any other crossing is a miss */
+      var done = (st && st.done) || [], left = s.steps.filter(function (x) { return done.indexOf(x) < 0; }), hit = left.indexOf(k) >= 0;
+      var ws = hit ? s.why : done.indexOf(k) >= 0 ? 'That corner has a sandbag. Find another.' : s.d.sq ? 'A square: every side ' + s.d.w + '. ' + 'Count from a sandbag.' : 'Across ' + s.d.w + ', up ' + s.d.h + '. Count from a sandbag.';
+      return { ok: hit, right: left[0] || s.right, slip: hit ? null : 'off', why: ws, rule: s.why, left: left.length - (hit ? 1 : 0) };
+    }
+    if (s.then && st && st.phase === 1) { var t2 = s.then, w2 = null; t2.wrong.forEach(function (x) { if (x.x === k) w2 = x; });
+      return { ok: k === t2.right, right: t2.right, slip: w2 ? w2.slip : null, why: k === t2.right ? t2.why : w2 ? w2.why : t2.why, rule: t2.why }; }
+    if (s.kind === 'route') { var okr = k === s.right; return { ok: okr, right: s.right, slip: okr ? null : k === s.swap ? 'tree' : 'other',
+      why: okr ? s.why : k === s.swap ? 'A tree is there. Turn at the other corner.' : 'Turn where the two lines meet, not at the tree.', rule: s.why }; }
     if (s.kind === 'drop' || s.kind === 'corner' || s.kind === 'walk' || s.kind === 'roof' || s.kind === 'roofwalk' || s.kind === 'wall') {
       var ok = k === s.right, slip = ok ? null : k === s.swap ? 'swap' : near(k, s.right) ? 'off' : 'other', why = s.why;
       if (slip === 'swap' && (s.kind === 'drop' || s.kind === 'roof')) why = 'That is up first. Across ' + s.right.split(',')[0] + ' first.';

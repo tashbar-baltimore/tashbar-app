@@ -455,8 +455,29 @@ export async function createWorld(canvas) {
     live.push({ obj: b, tick(dt, t) { if (!b.parent) return false; b.position.y = 0.1 + Math.sin(t * 2.6) * 0.08; } }); return b; }
   /* sandbag corners for the wall (a crate with no chute, on the crossing) and the wall between them */
   function sandbag(p) { const g = crate('crate'); g.userData.chute.forEach(c => { c.visible = false; }); const gw = glow('gold', 5); gw.position.y = 2.2; g.add(gw); g.position.set(gx(p[0]), 0, gz(p[1])); turn.add(g); return g; }
+  /* THREE MISSIONS (G-FLIGHT 12-25). PLAN: a fallen pine across one turn (library pine-2, laid down), the boat that sails his way, leg by
+     leg along the lines (the jumps glow as it passes, so he can count them). BUILD: the wall between his sandbags rises when the island is
+     closed, and a boy steps onto the dry island. */
+  let boat3 = null;
+  function fallen(p) { const g = new THREE.Group(), t = copy('pine-2', 5.2); t.rotation.z = Math.PI / 2 - 0.15; t.position.set(-1.6, 0.6, 0); g.add(t);
+    const r = copy('rock-2', 1.2); r.position.set(1.2, 0, 0.8); g.add(r); const w = glow('red', 6); w.position.y = 2.2; g.add(w);   /* a red light: no way through here (seen at night) */
+    live.push({ obj: g, tick(dt, t) { if (!g.parent) return false; w.material.opacity = 0.6 + Math.sin(t * 4) * 0.35; } });
+    g.position.set(gx(p[0]), 0, gz(p[1])); g.rotation.y = 0.7; turn.add(g); return g; }
+  function sail(pts) { const b = boat3; if (!b) return Promise.resolve();
+    const legs = []; for (let i = 1; i < pts.length; i++) legs.push([pts[i - 1], pts[i]]);
+    return legs.reduce((pr, L) => pr.then(() => new Promise(res => { const a = L[0], z = L[1], n = Math.abs(z[0] - a[0]) + Math.abs(z[1] - a[1]); let t = 0, lit = 0;
+      b.rotation.y = Math.atan2(gx(z[0]) - gx(a[0]), gz(z[1]) - gz(a[1]));   /* faces where it sails (the rescue boat: -x is -PI/2) */
+      live.push({ obj: b, tick(dt) { if (!b.parent) { res(); return false; } t += dt / (still ? 0.05 : 0.45 * n); const k = Math.min(1, t), u = k * n;
+        b.position.x = gx(a[0] + (z[0] - a[0]) * k); b.position.z = gz(a[1] + (z[1] - a[1]) * k);
+        while (lit < Math.floor(u + 1e-6) && lit < n) { lit++; const q = [a[0] + Math.sign(z[0] - a[0]) * lit, a[1] + Math.sign(z[1] - a[1]) * lit], gw = glow('blue', 3.2); gw.position.set(gx(q[0]), 0.5, gz(q[1])); turn.add(gw); }
+        if (k >= 1) { res(); return false; } } }); })), Promise.resolve()); }
+  function wallUp(C) { for (let i = 0; i < 4; i++) { const a = C[i], z = C[(i + 1) % 4], n = Math.abs(z[0] - a[0]) + Math.abs(z[1] - a[1]);
+      for (let j = 1; j < n; j++) { const q = [a[0] + Math.sign(z[0] - a[0]) * j, a[1] + Math.sign(z[1] - a[1]) * j], g = crate('crate'); g.userData.chute.forEach(c => { c.visible = false; }); g.scale.setScalar(0.7); g.position.set(gx(q[0]), 0, gz(q[1])); turn.add(g); } }
+    const cx = (C[0][0] + C[2][0]) / 2, cy = (C[0][1] + C[2][1]) / 2, boy = copy('boy', 1.8); boy.position.set(gx(cx), 0.2, gz(cy)); turn.add(boy);
+    burst(gx(cx), 0.6, gz(cy), 40, 0xe8d29a, 3, 8); }
   return {
-    flood, wet, roofs(l) { R4 = roofs(l); return R4; }, rescue, boatAt, sandbag, floodNow: () => lake.visible ? floodWant : 0, roofsShown: () => R4.filter(g => g.parent).length,
+    fallen, sail, wallUp,
+    flood, wet, roofs(l) { R4 = roofs(l); return R4; }, rescue, boatAt(p) { boat3 = boatAt(p); return boat3; }, sandbag, floodNow: () => lake.visible ? floodWant : 0, roofsShown: () => R4.filter(g => g.parent).length,
     setMood, setStorm, resize, frameFor(top) { topFree = top; frameCam(); },
     pause(p) { paused = !!p; }, isPaused: () => paused, still(s) { still = !!s; }, speed(k) { speedK = k; }, lamps(on) { lampOn = on ? 1 : 0; applyMood(); },
     grid(on) { gridG.visible = on; farm.visible = true; if (topDown === !on) return; topDown = !on; frameCam(); },

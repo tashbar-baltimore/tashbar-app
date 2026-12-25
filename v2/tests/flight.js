@@ -33,12 +33,26 @@ module.exports = async function (browser) {
         const right = it.keys.filter(x => B.judge(L.id, i, x).ok);
         if (right.length !== 1) bad.push(t + ': ' + right.length + ' right keys');
         it.keys.forEach(x => { const v = B.judge(L.id, i, x); if (!v.ok && (!v.why || v.why.split(/\s+/).length > 10)) bad.push(t + ': miss line "' + v.why + '"'); });
+      } else if (it.need) {   /* BUILD (G-FLIGHT 12-25): with the sandbags he has placed, exactly the corners still missing are right; a placed one is a miss */
+        const L2 = B.level(L.id).items[i], done = [];
+        for (let s2 = 0; s2 < it.need; s2++) { const r = []; for (let x = 0; x <= 10; x++) for (let y = 0; y <= 10; y++) if (B.judge(L.id, i, x + ',' + y, { done }).ok) r.push(x + ',' + y);
+          if (r.length !== it.need - s2) bad.push(t + ': step ' + (s2 + 1) + ' has ' + r.length + ' right corners (want ' + (it.need - s2) + ')');
+          done.push(r[0]); if (B.judge(L.id, i, r[0], { done }).ok) bad.push(t + ': a corner already placed is judged right'); }
+        const C = it.d.corners, w = C[1][0] - C[0][0], h = C[3][1] - C[0][1];
+        if (w !== it.d.w || h !== it.d.h || C[2][0] !== C[1][0] || C[2][1] !== C[3][1] || (it.d.sq && w !== h)) bad.push(t + ': the corners do not make the ' + (it.d.sq ? 'square' : 'rectangle') + ' asked');
+        if (L2.steps.some(k => it.d.lit.some(p => p.join(',') === k))) bad.push(t + ': a given sandbag is also asked');
+        const v = B.judge(L.id, i, '0,0', { done: [] }); if (!v.why || v.why.split(/\s+/).length > 10) bad.push(t + ': miss line "' + v.why + '"');
       } else {
         let right = [];
         for (let x = 0; x <= 10; x++) for (let y = 0; y <= 10; y++) if (B.judge(L.id, i, x + ',' + y).ok) right.push(x + ',' + y);
         if (right.length !== 1) bad.push(t + ': ' + right.length + ' right crossings');
         const v = B.judge(L.id, i, right[0] === '0,0' ? '1,1' : '0,0'); if (!v.why || v.why.split(/\s+/).length > 10) bad.push(t + ': miss line "' + v.why + '"');
         if (it.kind === 'drop') { const [x, y] = right[0].split(','); if (x !== y && B.judge(L.id, i, y + ',' + x).slip !== 'swap') bad.push(t + ': the up-first swap is not named'); }
+        if (it.kind === 'route') { if (B.judge(L.id, i, it.d.tree.join(',')).slip !== 'tree') bad.push(t + ': the tree corner is not named');
+          if (it.d.at[0] !== it.d.a[0] && it.d.at[0] !== it.d.b[0] || it.d.at[1] !== it.d.a[1] && it.d.at[1] !== it.d.b[1]) bad.push(t + ': the open turn is not on both lines');
+          const r2 = it.then.keys.filter(x => B.judge(L.id, i, x, { phase: 1 }).ok), far = Math.abs(it.d.b[0] - it.d.a[0]) + Math.abs(it.d.b[1] - it.d.a[1]);
+          if (r2.length !== 1 || r2[0] !== String(far)) bad.push(t + ': how far has ' + r2.join('/') + ' right (want ' + far + ')');
+          it.then.keys.forEach(x => { const v = B.judge(L.id, i, x, { phase: 1 }); if (!v.ok && (!v.why || v.why.split(/\s+/).length > 10)) bad.push(t + ': miss line "' + v.why + '"'); }); }
       }
     });
   });
@@ -60,15 +74,20 @@ module.exports = async function (browser) {
     const pg = await ctx.newPage(); pg.on('pageerror', e => errs.push(e.message));
     await pg.goto('http://v2.test/' + url); await pg.waitForFunction(() => window.__flight, null, { timeout: 30000 });
     await pg.addScriptTag({ content: `window.__right = function () { const F = window.__flight, c = F.state().cur; if (!c) return null; const B = F.B;
-      if (c.keys) { for (let i = 0; i < c.keys.length; i++) if (B.judge(c.lv, c.i, c.keys[i]).ok) return { key: c.keys[i], w: c.kind === 'land' ? { field: i } : { gate: i } }; }
-      for (let x = 0; x <= 10; x++) for (let y = 0; y <= 10; y++) if (B.judge(c.lv, c.i, x + ',' + y).ok) return { key: x + ',' + y, w: { at: [x, y] } }; return null; };
-      window.__wrong = function () { const F = window.__flight, c = F.state().cur, r = window.__right(); if (c.keys) { let j = c.keys.findIndex(k => k !== r.key && F.B.judge(c.lv, c.i, k).slip === 'swap'); if (j < 0) j = c.keys.findIndex(k => k !== r.key); return { key: c.keys[j], w: c.kind === 'land' ? { field: j } : { gate: j } }; }
-        const p = r.key.split(','), sw = p[1] + ',' + p[0], k = sw !== r.key ? sw : (p[0] === '0' ? '1' : '0') + ',' + p[1]; return { key: k, w: { at: k.split(',').map(Number) } }; };` });
+      if (c.keys) { for (let i = 0; i < c.keys.length; i++) if (B.judge(c.lv, c.i, c.keys[i], c).ok) return { key: c.keys[i], w: c.kind === 'land' ? { field: i } : { gate: i } }; }
+      for (let x = 0; x <= 10; x++) for (let y = 0; y <= 10; y++) if (B.judge(c.lv, c.i, x + ',' + y, c).ok) return { key: x + ',' + y, w: { at: [x, y] } }; return null; };
+      window.__wrong = function () { const F = window.__flight, c = F.state().cur, r = window.__right(); if (c.keys) { let j = c.keys.findIndex(k => k !== r.key && F.B.judge(c.lv, c.i, k, c).slip === 'swap'); if (j < 0) j = c.keys.findIndex(k => k !== r.key); return { key: c.keys[j], w: c.kind === 'land' ? { field: j } : { gate: j } }; }
+        const p = r.key.split(','), sw = p[1] + ',' + p[0]; let k = sw !== r.key && !F.B.judge(c.lv, c.i, sw, c).ok ? sw : (p[0] === '0' ? '1' : '0') + ',' + p[1]; if (F.B.judge(c.lv, c.i, k, c).ok) k = '0,0'; return { key: k, w: { at: k.split(',').map(Number) } }; };` });
     return { ctx, pg, errs };
   };
   const dbg = (...a) => { if (process.env.FL_DEBUG) console.error('[fl]', ...a); };
   const armed = (pg) => pg.waitForFunction(() => { const s = window.__flight.state(); return s.armed && s.cur && s.cur.ok == null; }, null, { timeout: 40000 });
   const answer = (pg, right) => pg.evaluate((right) => { const a = right ? window.__right() : window.__wrong(); window.__flight.choose(a.key, a.w); return a.key; }, right);
+  /* one whole turn (G-FLIGHT 12-25): a BUILD or PLAN turn has more than one part; answer each part until the turn is counted */
+  const playTurn = async (pg, right) => { const n0 = await pg.evaluate(() => window.__flight.state().R.answers.length);
+    for (let s = 0; s < 5; s++) { await answer(pg, right);
+      const r = await pg.waitForFunction((n0) => { const S = window.__flight.state(); if (!S.R) return 'end'; if (S.cur && S.cur.ok != null && (S.cur.ok === false || S.R.answers.length > n0 || S.cur.again || S.cur.more)) return 'done'; if (S.armed && S.cur && S.cur.ok == null) return 'step'; return false; }, n0, { timeout: 40000, polling: 100 }).then(h => h.jsonValue());
+      if (r !== 'step') return r; } return 'stuck'; };
   const wide = (pg) => pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
   try {
     /* 2a. the lesson's run at 1366: a slip twice, then every turn right */
@@ -170,10 +189,27 @@ module.exports = async function (browser) {
       await armedAt('R1'); const w0 = await pg.evaluate(() => window.__flight.W.floodNow()); await answer(pg, false); await missed();
       const w1 = await pg.evaluate(() => window.__flight.W.floodNow()); if (!(w1 > w0)) f.push('R1: a miss did not raise the water (' + w0 + ' -> ' + w1 + ')');
       const why = await pg.evaluate(() => document.querySelector('.gk-miss').textContent); if (!/across|up/i.test(why)) f.push('R1 miss line "' + why.slice(0, 60) + '"');
+      /* MISSION 2, BUILD: every sandbag is a drop; the island counts a family only when the last corner is in */
+      await closeMiss(); await pg.evaluate(() => { window.__flight.start('R2'); }); await armedAt('R2');
+      { const b0 = await pg.evaluate(() => { const c = window.__flight.state().cur; return { kind: c.kind, need: c.need, saved: window.__flight.state().P.saved }; });
+        if (b0.kind !== 'island' || !(b0.need >= 2)) f.push('R2 turn is ' + b0.kind + ' with ' + b0.need + ' sandbags (want island, 2 or 3)');
+        await answer(pg, true); await armedAt('R2');
+        const b1 = await pg.evaluate(() => { const c = window.__flight.state().cur; return { done: (c.done || []).length, ok: c.ok, saved: window.__flight.state().P.saved }; });
+        if (b1.done !== 1 || b1.saved !== b0.saved) f.push('R2 after one sandbag: ' + b1.done + ' placed, families ' + b0.saved + ' -> ' + b1.saved + ' (want 1 placed, none counted yet)');
+        const rp = await playTurn(pg, true); const b2 = await pg.evaluate(() => window.__flight.state().P.saved);
+        if (rp !== 'done' || b2 !== b0.saved + 1) f.push('R2 the closed island did not count one family (' + rp + ', ' + b0.saved + ' -> ' + b2 + ')'); }
+      /* MISSION 3, PLAN: the tree corner gets its own line; the open turn sails the boat, then three gates ask how far */
+      await closeMiss(); await pg.evaluate(() => { window.__flight.start('R3'); }); await armedAt('R3');
+      { const tr = await pg.evaluate(() => { const F = window.__flight, c = F.state().cur; return F.B.judge(c.lv, c.i, c.d.tree.join(','), c); });
+        if (tr.slip !== 'tree' || !/tree/i.test(tr.why)) f.push('R3 the tree corner line is "' + tr.why + '"');
+        await answer(pg, true); await armedAt('R3');
+        const p1 = await pg.evaluate(() => ({ kind: window.__flight.state().cur.kind, gates: window.__flight.W.gatesShown(), q: document.querySelector('.fl-qt h2').textContent }));
+        if (p1.kind !== 'routefar' || p1.gates !== 3 || !/How far/.test(p1.q)) f.push('R3 after the open turn: ' + p1.kind + ', ' + p1.gates + ' gates, "' + p1.q + '" (want how far, 3 gates)');
+        await playTurn(pg, true); }
       await closeMiss(); await pg.evaluate(() => { window.__flight.start('R3'); }); await armedAt('R3');
       const m0 = await pg.evaluate(() => ({ w: window.__flight.W.floodNow(), bar: (document.querySelector('#storm') || {}).textContent || '' }));
-      if (!/The water/.test(m0.bar)) f.push('R3 has no water meter'); await answer(pg, true); await armedAt('R3');
-      const m1 = await pg.evaluate(() => window.__flight.W.floodNow()); await answer(pg, false); await missed();
+      if (!/The water/.test(m0.bar)) f.push('R3 has no water meter'); await playTurn(pg, true); await armedAt('R3');
+      const m1 = await pg.evaluate(() => window.__flight.W.floodNow()); await playTurn(pg, false); await missed();
       const m2 = await pg.evaluate(() => window.__flight.W.floodNow());
       if (!(m1 > m0.w && m2 - m1 > m1 - m0.w)) f.push('R3 water ' + [m0.w, m1, m2].map(x => x.toFixed(2)).join(' -> ') + ' (a miss must raise it more)');
       if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
