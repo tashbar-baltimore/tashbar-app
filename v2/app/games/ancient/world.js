@@ -185,8 +185,10 @@
       resize(); var w = innerWidth, h = innerHeight, C = CH[W.ch];
       var zt = (w < 600 ? 0.8 : 1.22) * (W.zoom || 1); W.cam.z += (zt - W.cam.z) * 0.1;
       var tx = me.x + me.vx * 0.25, ty = me.y + me.vy * 0.25;
+      if (W.focus) { tx = tx * 0.45 + W.focus.x * 0.55; ty = ty * 0.45 + W.focus.y * 0.55; }   /* near a find: the find comes to the middle */
+      if (W.camDy) ty += W.camDy / W.cam.z;   /* on a phone the card covers the bottom: show the world higher */
       if (W.cam.snap) { W.cam.x = tx; W.cam.y = ty; W.cam.z = zt; W.cam.snap = false; } else { W.cam.x += (tx - W.cam.x) * 0.08; W.cam.y += (ty - W.cam.y) * 0.08; }
-      var hw = w / 2 / W.cam.z, hh = h / 2 / W.cam.z; W.cam.x = Math.max(hw - T, Math.min(NX * T - hw + T, W.cam.x)); W.cam.y = Math.max(hh - T, Math.min(NY * T - hh + T, W.cam.y));
+      var hw = w / 2 / W.cam.z, hh = h / 2 / W.cam.z, mg = T * (W.focus ? 3 : 1); W.cam.x = Math.max(hw - mg, Math.min(NX * T - hw + mg, W.cam.x)); W.cam.y = Math.max(hh - mg, Math.min(NY * T - hh + mg + (W.camDy || 0) / W.cam.z, W.cam.y));
       if (NX * T < hw * 2) W.cam.x = NX * T / 2; if (NY * T < hh * 2) W.cam.y = NY * T / 2;
       g.setTransform(W.dpr, 0, 0, W.dpr, 0, 0); g.fillStyle = C.rock; g.fillRect(0, 0, w, h);
       g.save(); g.translate(w / 2, h / 2); if (W.cam.shake > 0) { if (!W.calm) g.translate((Math.random() - 0.5) * 12 * W.cam.shake, (Math.random() - 0.5) * 12 * W.cam.shake); W.cam.shake -= 0.02; } g.scale(W.cam.z, W.cam.z); g.translate(-W.cam.x, -W.cam.y);

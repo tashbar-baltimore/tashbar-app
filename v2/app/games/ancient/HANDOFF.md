@@ -33,7 +33,8 @@
 ## Proof (builder = B)
 - `node docs/v2-all/program/run-test.js $PWD/v2/tests/ancient.js` → FAILS 0, OKS 13 at the newest commit (twice). Robot runs: 100+ digs with 3 deliberate mistakes, all reach the payoff after the two map fixes.
 - Fixed after robot play: a start pocket closed by rocks (now every open tile joins up); a boy could walk round the end of the old wall (now it spans the chamber, and his side must reach all three doorways).
-- Independent cold review: see the MONDAY row (scores and MUST fixes).
+- **Independent cold review 1** (fresh session, real-keys bot at 1366 and 390 touch, 2,800 digs in Node): Fun 4, Movement 4, Art 3, Skill-driven 4, Progression 3, Teaching 3, Plain words 3, Phone 3, **Academics 2**. MUST: doorway puzzles with two right answers (graph/scribe/script all "write", scope/vis/vid "see", phon/aud "sound"). **Fixed:** roots are grouped by meaning family; a doorway word never shares the family or holds any of its roots (0 ambiguous in 14,000 dealt doorways; the test now checks the family). SHOULD fixed: Unit 1 repeats only after every word is used, never twice running; miss lines quote the piece and say "Find the root for ..."; "each plate" (not "root plate"); the tablet keeps his spelling after a miss; the chamber name sits below the praise pill; the desktop tablet panel sits below the miss bar; on a phone the camera centres the find above the card and pulls back so all three doorways show. Money checked by the reviewer: wrong pays 0, idle 90 s pays 0, Watch me / Together / Again / fixed pay 0.
+- Still open (SHOULD): no difficulty that adjusts every few answers (FOCUS-TRAINING rule 3); doorway decoys are random roots rather than the skill's look-alikes. A second fresh review is needed on the fixed build.
 
 ## Next step
 1. Apply the review's MUST/SHOULD fixes.

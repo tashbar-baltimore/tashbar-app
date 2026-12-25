@@ -25,6 +25,10 @@
   ORDER.sort(function (a, b) { return a - b; });
   /* look-alike roots: same meaning, different spelling (the lesson's own pairs) */
   var PARTNER = { vis: 'vid', vid: 'vis', scribe: 'script', script: 'scribe', duct: 'duce', duce: 'duct', vert: 'vers', vers: 'vert' };
+  /* roots that mean the same thing (write, see, sound, lead, turn): a doorway or a wrong plate never comes from the same family */
+  var SENSE = { graph: 'write', scribe: 'write', script: 'write', scope: 'see', vis: 'see', vid: 'see', phon: 'sound', aud: 'sound', duct: 'lead', duce: 'lead', vert: 'turn', vers: 'turn' };
+  function sense(r) { return SENSE[r] || r; }
+  function family(r) { var f = sense(r); return Object.keys(ROOT).filter(function (x) { return sense(x) === f; }).concat(Object.keys(SENSE).filter(function (x) { return SENSE[x] === f; })); }
 
   var rnd = Math.random;
   function pick(a) { return a[Math.floor(rnd() * a.length)]; }
@@ -48,7 +52,7 @@
   function plates(w, n) {
     var set = w.parts.slice(), dec = [];
     var p = PARTNER[w.root]; if (p && ROOT[p] && set.indexOf(p) < 0) dec.push({ t: p, k: 'partner' });
-    var others = shuffle(rootsUpTo(n).filter(function (g) { return g.root !== w.root && g.root !== p && set.indexOf(g.root) < 0 && g.mean !== w.mean; }));
+    var others = shuffle(rootsUpTo(n).filter(function (g) { return g.root !== w.root && g.root !== p && set.indexOf(g.root) < 0 && sense(g.root) !== sense(w.root); }));
     if (others[0]) dec.push({ t: others[0].root, k: 'root' });
     if (others[1] && dec.length < 2) dec.push({ t: others[1].root, k: 'root' });
     /* a front or end piece from another word of these units */
@@ -61,10 +65,11 @@
   }
   function tunnel(w, n) {
     var used = {}; used[w.w] = 1;
-    var dec = shuffle(rootsUpTo(n).filter(function (g) { return g.mean !== w.mean; })).filter(function (g) { return g.words.length; });
+    var fam = family(w.root);
+    var dec = shuffle(rootsUpTo(n).filter(function (g) { return sense(g.root) !== sense(w.root); })).filter(function (g) { return g.words.length; });
     var picks = [];
     for (var i = 0; i < dec.length && picks.length < 2; i++) {
-      var cand = shuffle(dec[i].words).filter(function (x) { return !used[x.w] && x.w.indexOf(w.root) < 0 && picks.every(function (p) { return p.mean !== x.mean; }); })[0];
+      var cand = shuffle(dec[i].words).filter(function (x) { return !used[x.w] && fam.every(function (r) { return x.w.indexOf(r) < 0; }) && picks.every(function (p) { return sense(p.root) !== sense(x.root); }); })[0];
       if (cand) { picks.push(cand); used[cand.w] = 1; }
     }
     var doors = shuffle([w].concat(picks)).map(function (x) { return { w: x.w, root: x.root, mean: x.mean }; });
@@ -82,11 +87,12 @@
     ['tablet', 'tablet', 'plates', 'tablet', 'tunnel', 'tablet']
   ];
   function deal(n) {
-    n = n || unitOf(); var P = pool(n), used = {};
+    n = n || unitOf(); var P = pool(n), used = {}, lastW = '';
     var take = function (k) {
       var src = (k % 3 === 2 && P.old.length) ? P.old : P.mine.length ? P.mine : P.old;
-      var w = src.filter(function (x) { return !used[x.w]; })[0] || P.mine.concat(P.old).filter(function (x) { return !used[x.w]; })[0] || pick(P.mine.concat(P.old));
-      used[w.w] = 1; return w;
+      var all = P.mine.concat(P.old), w = src.filter(function (x) { return !used[x.w]; })[0] || all.filter(function (x) { return !used[x.w]; })[0];
+      if (!w) { var lo = Math.min.apply(null, all.map(function (x) { return used[x.w]; })); w = shuffle(all.filter(function (x) { return used[x.w] === lo && x.w !== lastW; }))[0] || all[0]; }   /* a small unit: a word comes back only after every word was used, never twice running */
+      used[w.w] = (used[w.w] || 0) + 1; lastW = w.w; return w;
     };
     var c = 0;
     var legs = PLAN.map(function (row, li) { return row.map(function (kind, i) {
@@ -105,13 +111,13 @@
     if (PARTNER[want] === t) return { ok: false, slip: 'partner', why: cap(t) + ' means ' + ROOT[t] + ' too, but this word uses ' + want + '.' };
     if (it.parts.indexOf(t) >= 0) return { ok: false, slip: 'order', why: 'Right piece, wrong place. Build it from the front.' };
     if (ROOT[t] && ROOT[want]) return { ok: false, slip: 'root', why: cap(t) + ' means ' + ROOT[t] + '. This word needs ' + want + ' (' + ROOT[want] + ').' };
-    if (ROOT[t]) return { ok: false, slip: 'root', why: cap(t) + ' means ' + ROOT[t] + '. Next comes ' + want + '.' };
-    return { ok: false, slip: 'piece', why: 'Say it slowly. The next piece is ' + want + '.' };
+    if (ROOT[t]) return { ok: false, slip: 'root', why: cap(t) + ' means ' + ROOT[t] + '. Next comes "' + want + '".' };
+    return { ok: false, slip: 'piece', why: 'Say it slowly. The next piece is "' + want + '".' };
   }
   function judgeDoor(it, k) {
     if (k === it.ans) return { ok: true };
     var d = it.doors[k];
-    return { ok: false, slip: 'door', why: cap(d.w) + ' has ' + d.root + ': ' + d.mean + '. Find ' + it.mean + '.' };
+    return { ok: false, slip: 'door', why: cap(d.root) + ' means ' + d.mean + '. Find the root for "' + it.mean + '".' };
   }
   function judgeTyped(it, v) {
     v = String(v || '').toLowerCase().replace(/[^a-z]/g, '');
@@ -133,6 +139,6 @@
   function watch(it) {
     return ['Read it: "' + it.sent.replace('___', 'blank') + '"', 'The word is ' + it.w + '. Its root ' + it.root + ' means ' + it.mean + '.', 'Its parts: ' + it.parts.join(' + ') + '. Watch me set them, front first.'];
   }
-  window.ANCBANK = { U: U, ORDER: ORDER, ROOT: ROOT, PARTNER: PARTNER, unitOf: unitOf, deal: deal, plates: plates, tunnel: tunnel, tablet: tablet,
+  window.ANCBANK = { SENSE: SENSE, sense: sense, family: family, U: U, ORDER: ORDER, ROOT: ROOT, PARTNER: PARTNER, unitOf: unitOf, deal: deal, plates: plates, tunnel: tunnel, tablet: tablet,
     judgePlate: judgePlate, judgeDoor: judgeDoor, judgeTyped: judgeTyped, howTo: howTo, watch: watch, PLAN: PLAN };
 })();

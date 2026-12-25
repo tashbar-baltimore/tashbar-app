@@ -46,7 +46,7 @@
 
   /* ---------- the title: the expedition map (one site per unit) and the museum ---------- */
   function title() {
-    K.hush(); R = null; paused = false; auto = null; W.chamber(0); W.extraLights = [];
+    K.hush(); R = null; paused = false; auto = null; W.chamber(0); W.extraLights = []; W.focus = null; W.camDy = 0; W.zoom = 1;
     var best = store.get('best', {}), museum = store.get('museum', {}), gear = store.get('gear', {}), pick = B.unitOf();
     var sites = B.ORDER.map(function (n) { var u = B.U[n], roots = u.groups.map(function (g) { return g.root; }).join(' · '), st = best[n] || 0;
       return '<button class="ae-site' + (n === pick ? ' on' : '') + '" data-u="' + n + '"' + (FIXED && n !== pick ? ' disabled' : '') + ' role="radio" aria-checked="' + (n === pick) + '"><b>Site ' + n + '</b><span>' + esc(roots) + '</span><em>' + '★★★'.slice(0, st) + '☆☆☆'.slice(0, 3 - st) + '</em></button>'; }).join('');
@@ -131,7 +131,7 @@
     var f = R.find = { kind: 'plates', x: c.x, y: c.y, at: 0, built: [], plates: it.plates.map(function (p, i) { var a = -Math.PI / 2 + i / n * Math.PI * 2; return { t: p.t, k: p.k, x: c.x + Math.cos(a) * T * 1.75, y: c.y + Math.sin(a) * T * 1.75, glow: 0 }; }) };
     W.objs.push({ t: 'seal', x: c.x, y: c.y, r: 20, solid: true, keep: true, find: f });
     R.target = { x: c.x, y: c.y, r: T * 2.4, label: 'the sealed door' };
-    card(tag + '<h2>Open the sealed door.</h2><p class="ae-q">' + esc(it.q) + sayBtn(it.sent.replace('___', 'blank')) + '</p><p class="ae-sub">Stand on each root plate, front of the word first, and press <b>Set</b>.</p>');
+    card(tag + '<h2>Open the sealed door.</h2><p class="ae-q">' + esc(it.q) + sayBtn(it.sent.replace('___', 'blank')) + '</p><p class="ae-sub">Stand on each plate, front of the word first, and press <b>Set</b>.</p>');
     drawWord(it);
     if (it.model) { R.state = 'model'; var st = B.watch(it);
       st.forEach(function (line, i) { later(0.4 + i * 2.6, function () { coach('<b>Watch me. ' + (i + 1) + ' of ' + st.length + ':</b> ' + esc(line)); say(line); }); });
@@ -230,7 +230,7 @@
       if (R.state === 'fix') { if (v !== it.w) { coach('Use the parts: <b>' + esc(it.parts.join(' + ')) + '</b>'); typed = ''; draw(); return; } return mended(it, true); }
       var j = B.judgeTyped(it, v); log(it, v, j);
       if (j.ok) return mended(it, false);
-      typed = ''; draw(); miss(it, j, function () { R.state = 'fix'; R.panelOpen = true; coach('Type it again, then Carve it.'); draw(); });
+      draw(); miss(it, j, function () { R.state = 'fix'; R.panelOpen = true; coach('Type it again, then Carve it.'); draw(); });
     };
     R.panelKey = function (k) { if (/^[a-z]$/i.test(k)) press(k.toLowerCase()); else if (k === 'Backspace') press('⌫'); else if (k === 'Enter') carve(); };
     R.panelApi = { press: press, carve: carve, type: function (s) { s.split('').forEach(press); } };
@@ -356,6 +356,8 @@
     for (var i = R.wait.length - 1; i >= 0; i--) if (R.wait[i].at <= R.gt) { var f = R.wait[i].f; R.wait.splice(i, 1); f(); }
     var I = input(); W.update(dt, I);
     if (R.find && R.find.kind === 'tunnel') tunnelCheck();
+    var fnd = R.find, near = fnd && !fnd.done && Math.hypot(me.x - fnd.x, me.y - fnd.y) < T * (fnd.kind === 'tunnel' ? 7 : 4.5);
+    W.focus = near ? { x: fnd.x, y: fnd.y } : null; W.camDy = innerWidth < 600 ? 50 : 0;
     W.zoom = R.find && R.find.kind === 'tunnel' && !R.find.done && Math.hypot(me.x - R.find.x, me.y - R.find.y) < T * 7 ? (innerWidth < 600 ? 0.72 : 0.9) : 1;   /* pull back at the old wall: all three doorway words in view */
     var a = actNow(); actBtn(a);
     if (me.run <= 0 && $('#runs em')) hud();

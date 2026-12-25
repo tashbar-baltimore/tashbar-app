@@ -57,7 +57,7 @@ const BOT = async function (opts) {
       if (s.panel) { stop();
         const api = C.panel(); if (!api) { C.step(0.05); continue; }
         const v = bad ? (/ph/.test(it.w) ? it.w.replace(/ph/g, 'f') : it.w.slice(0, -1) + (it.w.slice(-1) === 'e' ? 'a' : 'e')) : it.w;
-        if (typedFor !== tag + s.state + it.tries) { typedFor = tag + s.state + it.tries; if (bad) done.add(tag); for (const ch of v) tap('Key' + ch.toUpperCase(), ch); tap('Enter', 'Enter'); }
+        if (typedFor !== tag + s.state + it.tries) { typedFor = tag + s.state + it.tries; if (bad) done.add(tag); for (let x = 0; x < 18; x++) tap('Backspace', 'Backspace'); for (const ch of v) tap('Key' + ch.toUpperCase(), ch); tap('Enter', 'Enter'); }
       } else { const d = walkTo(s, f.x, f.y); if (d < 58) { stop(); if (s.act === 'Read' && g - lastAct > 6) { tap('Space'); lastAct = g; } } }
     }
     if (s.misses > (out.m0 || 0)) {
@@ -82,7 +82,8 @@ module.exports = async function (browser) {
   if (B.ORDER.length !== 7) bad.push('the bank found ' + B.ORDER.length + ' of the 7 lesson units');
   for (const u of B.ORDER) for (let r = 0; r < 300; r++) { const d = B.deal(u), all = d.legs.flat();
     if (d.legs.length !== 3 || d.legs.some((l) => l.length !== 6)) bad.push('site ' + u + ': a chamber has the wrong number of finds');
-    if (u > 1 && new Set(all.map((i) => i.w)).size !== 18) bad.push('site ' + u + ': a word comes twice in one dig');
+    const cnt = {}; all.forEach((i) => { cnt[i.w] = (cnt[i.w] || 0) + 1; });
+    if (Object.values(cnt).some((c) => c > 2) || all.some((i, k) => k && all[k - 1].w === i.w) || (u > 1 && Object.keys(cnt).length !== 18)) bad.push('site ' + u + ': a word comes twice running, three times, or twice where the unit has enough words');
     if (!all[0].model || all.filter((i) => i.model).length !== 1) bad.push('site ' + u + ': Watch me is not the first find alone');
     for (const it of all) { n++;
       if (it.kind !== 'tunnel' && it.parts.join('') !== it.w) bad.push(it.w + ': parts ' + it.parts.join('+') + ' do not spell it');
@@ -94,7 +95,7 @@ module.exports = async function (browser) {
       }
       if (it.kind === 'tunnel') {
         if (it.doors.length !== 3 || it.doors[it.ans].w !== it.w) bad.push(it.w + ': the doorways are wrong');
-        it.doors.forEach((x, k) => { if (k === it.ans) return; if (x.mean === it.mean || x.w.indexOf(it.root) >= 0) bad.push(it.w + ': doorway ' + x.w + ' also fits');
+        it.doors.forEach((x, k) => { if (k === it.ans) return; if (B.sense(x.root) === B.sense(it.root) || B.family(it.root).some((r) => x.w.indexOf(r) >= 0)) bad.push(it.w + ': doorway ' + x.w + ' also fits (same meaning family)');
           const j = B.judgeDoor(it, k); slips[j.slip] = (slips[j.slip] || 0) + 1; if (words(j.why) > 10) bad.push('miss line "' + j.why + '"'); });
       }
       if (it.kind === 'tablet') {
