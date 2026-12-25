@@ -1,5 +1,6 @@
 # MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
 
+> **DEC25 UTC — REV-G-MARKET-7 TAKEN by session_01RmCu9qcGssSV74pdeFWcUt** (lock `claude/claim-rev-g-market-7` at exact `bc4551e02d6b492bba562b5c8cc94b5cf8feb205`; fresh: built, fixed and reviewed none of Market Run). Cold play 1366 keys + 390 touch: the Race Home star, the Clock-Tower Lanes star, a clean run and a bumpy run.
 - 2026-12-25 DONE REV-ADV-MARKET-EMPIRE at 427917c78a8a: NOT PASSED as a fun game (kit 14 ok, 0 errors, 1366 + 650 + 390 cold play). MUST: price bar optional (typed-only day earns 10/13), deal is a 50% guess walk, phone is a full-screen quiz between walks. Record docs/v2-gallery/reviews/rev-adv-market-empire.json. Reviewer session_01RmCu9qcGssSV74pdeFWcUt.
 > **DEC25 UTC — REV-ADV-HEIST (rev2 cold review) TAKEN by session_013cXNjcWtSdwoUcTKJdD8a4** (lock `claude/claim-rev-adv-heist`; fresh, built none of it; builder session_01T5wrckFSCrPUyjnVgCnvHP quiet since 12-24 07:04): cold play of exact `75c88b8e3` on `claude/lucid-brown-c27fjh` at 1366 and 390, all four stages, a deliberate miss, pause; reading checked against RDG.L03.09/L03.04/L04.01/L04.04/L03.03; verdict here.
 
