@@ -1,0 +1,38 @@
+diff --git a/kriah-site/tools/speech-bench/adapter.js b/kriah-site/tools/speech-bench/adapter.js
+index 18b60aba1..21eed2507 100644
+--- a/kriah-site/tools/speech-bench/adapter.js
++++ b/kriah-site/tools/speech-bench/adapter.js
+@@ -271,7 +271,11 @@ if (arg('--split')) { let sp; try { sp = JSON.parse(fs.readFileSync(arg('--split
+   if (c.some(p => h.includes(p)) || [...c, ...h].sort().join() !== all.sort().join()) refuse('SPLIT pairs must cover every pair once: calibration or held out');
+   const sc = (sp.speakers || {}).calibration || [], sh = (sp.speakers || {}).heldout || [];
+   if (sc.some(x => sh.includes(x))) refuse('a speaker is both calibration and held out in SPLIT');
+-  SPL = {cal:new Set(c), sc, sh}; }
++  SPL = {cal:new Set(c), sc, sh};
++  /* REV-SPEECH-TRUTH MUST: a real run uses the frozen pairs (docs SPLIT.json) and the enrollment rule (odd codes calibrate, even are held out), never a split chosen after the results */
++  if (!meta.mock) { let fz; try { fz = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/kriah/royal/speech-kit/SPLIT.json'), 'utf8')).pairs; } catch(e) { refuse('the frozen docs/kriah/royal/speech-kit/SPLIT.json is not readable'); }
++    if ([...c].sort().join() !== [...fz.calibration].sort().join() || [...h].sort().join() !== [...fz.heldout].sort().join()) refuse('SPLIT pairs differ from the frozen docs/kriah/royal/speech-kit/SPLIT.json');
++    const num = x => +String(x).slice(1); if (sc.some(x => num(x) % 2 !== 1) || sh.some(x => num(x) % 2 !== 0)) refuse('SPLIT speakers break the enrollment rule: odd codes calibrate, even codes are held out'); } }
+ let tau = null, cal = null, noWhy = '', calSpk = [];
+ if (calFrom) {
+   if (planned) refuse('a speaker hold-out is scored only against adjudicated truth: give --truth, not --planned-labels');
+diff --git a/kriah-site/tools/speech-bench/kit.js b/kriah-site/tools/speech-bench/kit.js
+index e55219dcd..ce1f34840 100644
+--- a/kriah-site/tools/speech-bench/kit.js
++++ b/kriah-site/tools/speech-bench/kit.js
+@@ -140,12 +140,15 @@ const ACTUAL = {RIGHT:'RIGHT', NOT_YET:'NOT_YET', AMBIGUOUS:'AMBIGUOUS', NO_SPEE
+ function speakerCode(sp, mock){ if (typeof sp !== 'string' || !(mock ? /^MOCK-V\d{1,2}$/ : /^V\d{1,2}$/).test(sp)) throw new Refused('--speaker must be a volunteer code (' + (mock ? 'MOCK-V1' : 'V1') + ', ...), never a name'); return sp; }
+ function resolve(dir, adjText, hv, speaker, mock){ if (!HVS.includes(hv)) throw new Refused('unknown havara ' + hv); speakerCode(speaker, !!mock);
+   const rows = load(), heard = {}, unresolved = [];
+-  parseCSV(fs.readFileSync(path.join(dir, 'AGREED.csv'), 'utf8')).forEach(r => { heard[r.id] = heardValue(r.heard, 'AGREED ' + r.id); });
++  const known = new Set(rows.map(r => r.id));   /* REV-SPEECH-TRUTH MUST: a clip twice, or not a clip, refuses (never last-one-wins) */
++  parseCSV(fs.readFileSync(path.join(dir, 'AGREED.csv'), 'utf8')).forEach(r => { if (!known.has(r.id)) throw new Refused('AGREED ' + r.id + ' is not a clip of the benchmark');
++    if (r.id in heard) throw new Refused('AGREED ' + r.id + ' appears twice'); heard[r.id] = heardValue(r.heard, 'AGREED ' + r.id); });
+   const kadj = new Map(parseCSV(fs.readFileSync(path.join(dir, 'KEY-ADJ.csv'), 'utf8')).map(r => [r.code, r.id]));
+   const adj = parseCSV(adjText); if (adj.length !== kadj.size) throw new Refused('ADJUDICATE has ' + adj.length + ' rows, the key ' + kadj.size);
+   if (adj.length && Object.keys(adj[0]).join() !== 'code,heard_a,heard_b,decision') throw new Refused('ADJUDICATE must keep exactly code,heard_a,heard_b,decision');
+   const seen = new Set();
+   for (const r of adj){ const id = kadj.get(r.code); if (!id || seen.has(r.code)) throw new Refused('adjudication code ' + r.code + ' unknown or twice'); seen.add(r.code);
++    if (id in heard) throw new Refused('adjudication ' + r.code + ': this clip is already in AGREED');
+     const d = String(r.decision).trim(); if (!d) throw new Refused('adjudication ' + r.code + ': no decision (A, B, UNCLEAR or what was heard)');
+     const v = d.toUpperCase() === 'A' ? heardValue(r.heard_a, r.code) : d.toUpperCase() === 'B' ? heardValue(r.heard_b, r.code) : heardValue(d, 'adjudication ' + r.code);
+     if (v === 'UNCLEAR') { unresolved.push(id); continue; } heard[id] = v; }
