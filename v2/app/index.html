@@ -1589,7 +1589,12 @@ async function kid2Day(b) {
   if (x.lesson && LESSONS.some(l => l.id === x.lesson.id)) { b.mine.push(x.lesson.id); core.push({id:'V2.' + x.lesson.id, name:x.lesson.title});
    if (x.game) { const id = 'G2.' + x.lesson.id; GAME_PIECES[id] = {title:x.game.name, subject:x.subject, page:'games/' + x.game.id + '/index.html?skill=' + encodeURIComponent(x.game.rung || '') + '&from=lesson'};
     addons.push({id, name:'Then: ' + x.game.name, subj:'GAME', kind:'game'}); } }
-  else if (!x.off) lines.push({subject:x.subject, note: x.lesson ? 'Your lesson is on its way.' : x.note || 'No lesson is ready at your level yet.'}); });
+  else if (!x.off) lines.push({subject:x.subject, key:x.key, note: x.lesson ? 'Your lesson is on its way.' : x.note || 'No lesson is ready at your level yet.'}); });
+ /* FIX-DESK-DONE (FIX-PLAY-K1 gap c): a lesson he finished this visit stays on his desk as Done; the server no longer lists it, so without
+    this his only tile vanished and the desk said two "no lesson" lines. That subject's line then says it plainly: done, the next one is coming. */
+ const DESKKEY = {READING:'READ'}, kept = ((b.day && b.day.core) || []).filter(x => x.done && /^V2\./.test(x.id) && !core.some(c => c.id === x.id));
+ kept.forEach(x => { core.unshift({id:x.id, name:x.name, done:true});
+  lines.forEach(l => { if ((DESKKEY[l.key] || l.key) === x.subj && !l.kept) { l.kept = true; l.note = 'Done! Your next lesson is not ready yet.'; } }); });
  return TODAY.normalizeDay({day:'mine', core, addons, lines});
 }
 function showDoor() { const d = boy && boy.day, st = TODAY && d ? TODAY.doorState(d) : {start: false, glow: false};
@@ -1632,7 +1637,7 @@ function openDesk(p) {
   tiles.innerHTML = order.map(k => { const list = by[k], x = list.find(y => !y.done) || list[list.length - 1], all = list.every(y => y.done), again = !all && deskTry[x.id];
    return `<button type="button" class="dktile${all ? ' done' : ''}" role="listitem" data-dk="${esc(x.id)}" aria-label="${esc(x.subjName || k)}: ${esc(x.name)}${all ? ', done' : ''}">
     <img src="${DESK_ICON[k] || '/pics/ycw-ic-lessons.webp'}" alt=""><b>${esc(x.subjName || k)}</b><span>${esc(x.name)}</span><em>${all ? '&#10003; Done' : again ? 'Try again' : 'Start'}</em></button>`; }).join('')
-   || '<p class="dknone">No lesson yet. Your teacher will give you one.</p>';
+   || (d && d.lines && d.lines.length ? '' : '<p class="dknone">No lesson yet. Your teacher will give you one.</p>');   /* the subject lines below already say it */
   lines.innerHTML = ((d && d.lines) || []).map(l => `<p><b>${esc(l.subject)}:</b> ${esc(l.note)}</p>`).join(''); };
  const mark = (id, passed) => { if (!boy || !boy.day) return; if (passed === false) { deskTry[id] = 1; draw(); return; } delete deskTry[id];
   boy.day = TODAY.markDone(boy.day, id); self.RoyalSound?.play(boy.day.complete ? 'royal-garden-glow' : 'royal-done-mark'); draw(); showDoor(); setToday(); };

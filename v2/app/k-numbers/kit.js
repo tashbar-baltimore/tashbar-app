@@ -124,6 +124,18 @@
     if (NK.fromLesson) setTimeout(NK.backToLesson, 6000);   /* the game half of a lesson: after his stars, back to the lesson's Done */
     return g;
   };
+  /* ---------- the school server (FIX-K-GAME-PAY, 2026-12-24; HoS 2026-12-20: every game pays, a little): the shared stage/server.js
+     (src/V2Money.js sets every amount). Each round's real first-try result is one game answer (ok, ms since the last), the end of a run
+     its score; only a signed-in 2.0 boy is paid (a preview or a test sends nothing). Game id: 'k-numbers' (V2M.GAMES). ---------- */
+  NK.gameId = 'k-numbers'; var srvT = Date.now(), srvOn = false;
+  (function () { if (window.TLS) return; var s = document.createElement('script'); s.src = '../stage/server.js'; s.async = true; document.head.appendChild(s); })();
+  NK.answer = function (ok) {
+    var now = Date.now(), ms = now - srvT; srvT = now;
+    if (!window.TLS || !TLS.gameAuto) return;
+    if (!srvOn) { srvOn = true; TLS.gameAuto(NK.gameId); }
+    TLS.gameAnswer(!!ok, ms, 0);
+  };
+  NK.runEnd = function (level, score) { if (window.TLS && TLS.gameEnd && srvOn) TLS.gameEnd(level, score); };
   /* ---------- the game half of a 2.0 lesson (K1M 2026-12-18, docs/v2-all/K1-MOVE.md): opened by games/half.js with ?from=lesson
      inside the lesson's frame. Home, Back and Next go back to the lesson (never to the K Numbers map: MISTAKES 20), and so does the end. */
   NK.fromLesson = /[?&]from=lesson\b/.test(location.search) && window.parent !== window;

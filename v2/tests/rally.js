@@ -8,7 +8,8 @@
       - a bot plays the rest (a wrong gate, a right gate, the charge, a wrong storm answer then right): a wrong gate shows the why and the
         fact comes back; turbo cells are banked but never fire by themselves; a storm wall stays shut on a wrong answer and opens on a right one;
       - the end card with stars; no page errors; nothing wider than the screen.
-   3. At 390x844: the title fits; a fork's three gate numbers are on screen; the number pad shows in the storm.
+   3. At 1366 (keys): typing a gate's number steers there, three forks in a row.
+   4. At 390x844: the title fits; a fork's three gate numbers are on screen and tapping one steers there; the number pad shows in the storm.
    SHOTS=<dir> saves pictures. Run alone: node v2/tests/rally.js. Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..'), APP = path.join(R, 'v2', 'app'), D = path.join(APP, 'games', 'rally');
@@ -84,7 +85,9 @@ module.exports = async function (browser) {
             setTimeout(() => { if (nw++ === 0) { typ(want + 1); setTimeout(() => { window.__botSeen.wallShut = !W.walls[q.wi].open && W.player.s < W.walls[q.wi].at; typ(want); }, 1500); } else typ(want); }, 500); }
         }, 80); })();` });
       await pg.waitForFunction(() => !document.querySelector('#miss').hidden, null, { timeout: 60000 }).then(async () => { await P.shot('fork-miss');
-        const t = await pg.evaluate(() => document.querySelector('#miss').textContent); if (!/=/.test(t)) out.fails.push(tag + ': the wrong gate showed no right answer: ' + t); else out.oks.push(tag + ': a wrong gate shows the right answer and why'); })
+        const t = await pg.evaluate(() => document.querySelector('#miss').textContent); if (!/=/.test(t)) out.fails.push(tag + ': the wrong gate showed no right answer: ' + t); else out.oks.push(tag + ': a wrong gate shows the right answer and why');
+          const zs = await pg.evaluate(() => { const lz = Math.max(0, ...[...document.querySelectorAll('.gfx-label')].map(e => +getComputedStyle(e).zIndex || 0)); return ['#miss', '#panel', '#card'].filter(sel => !(+getComputedStyle(document.querySelector(sel)).zIndex > lz)); });
+          if (zs.length) out.fails.push(tag + ': gate numbers can cover ' + zs.join(', ')); else out.oks.push(tag + ': the why, the panel and the question card sit above the gate numbers'); })
         .catch(() => out.fails.push(tag + ': a wrong gate showed no miss line'));
       await pg.waitForFunction(() => __rally.run.stage === 1 && __rally.run.q, null, { timeout: 120000 }).then(() => P.shot('canyon')).catch(() => out.fails.push(tag + ': never reached the canyon'));
       await pg.waitForFunction(() => __rally.run.stage === 2 && __rally.run.q, null, { timeout: 120000 }).then(() => P.shot('storm')).catch(() => out.fails.push(tag + ': never reached the sandstorm'));
@@ -95,6 +98,23 @@ module.exports = async function (browser) {
       if (seen.wallShut !== true) out.fails.push(tag + ': a wrong storm answer did not keep the wall shut'); else out.oks.push(tag + ': a wrong storm answer keeps the wall shut; the right one opens it');
       if (done) { if (!(done.stars >= 1 && done.decisions >= 7)) out.fails.push(tag + ': end ' + JSON.stringify(done).slice(0, 200)); else out.oks.push(tag + ': full short mission played: ' + done.decisions + ' decisions, ' + done.stars + ' stars, place ' + done.place); }
       if (s9.wide) out.fails.push(tag + ': something is wider than the screen');
+    } catch (e) { out.fails.push(tag + ': ' + String(e).slice(0, 200)); }
+    P.errs.forEach(e => out.fails.push(tag + ': page error ' + e)); await P.ctx.close(); }
+  /* 1366 KEYS: typing a gate's number steers there, fork after fork (the digits typed at one fork never carry into the next) */
+  { const P = await open(1366, 768, 'lv=T3&short=1&q=0'), pg = P.pg, tag = 'Midbar Rally 1366 keys';
+    try {
+      await pg.click('#go'); await pg.click('.gk-skip').catch(() => {}); await pg.click('#go2'); await pg.keyboard.down('ArrowUp');
+      const typedOk = [];
+      for (let k = 0; k < 3; k++) {
+        await pg.waitForFunction(n => __rally.run.q && __rally.run.q.kind === 'fork' && __rally.run.q.fi === n && !__rally.run.q.chosen, k, { timeout: 90000 });
+        const f = await pg.evaluate(() => { const q = __rally.run.q; return { vals: q.vals, li: q.vals.findIndex(v => __rally.B.judge(__rally.lv, q.i, v).ok) }; });
+        await pg.keyboard.type(f.vals[f.li], { delay: 120 }); await pg.waitForTimeout(150);
+        const a = await pg.evaluate(() => __rally.W.input.aim);
+        typedOk.push(a === f.li ? 'ok' : f.vals.join('/') + ' typed ' + f.vals[f.li] + ' aimed ' + f.vals[a]);
+        await pg.waitForFunction(n => !__rally.run.q || __rally.run.q.fi !== n, k, { timeout: 60000 });
+      }
+      if (typedOk.some(x => x !== 'ok')) out.fails.push(tag + ': typing the right gate number went wrong: ' + typedOk.join('; ')); else out.oks.push(tag + ': typing the gate number steers there, 3 forks in a row');
+      await pg.keyboard.up('ArrowUp');
     } catch (e) { out.fails.push(tag + ': ' + String(e).slice(0, 200)); }
     P.errs.forEach(e => out.fails.push(tag + ': page error ' + e)); await P.ctx.close(); }
   /* 390 */
@@ -108,6 +128,12 @@ module.exports = async function (browser) {
       await pg.waitForTimeout(600); await P.shot('fork');
       const vis = await pg.evaluate(() => [...document.querySelectorAll('.ra-gate')].filter(e => { const r = e.getBoundingClientRect(); return e.style.visibility !== 'hidden' && r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight; }).length);
       if (vis !== 3) out.fails.push(tag + ': ' + vis + ' of 3 gate numbers on screen'); else out.oks.push(tag + ': all 3 gate numbers on a phone screen');
+      /* TAP: his finger on a gate number steers to that gate (the number is the button, not a picture of one) */
+      const tp = await pg.evaluate(() => { const q = __rally.run.q, li = q.vals.findIndex(v => __rally.B.judge(__rally.lv, q.i, v).ok), e = document.querySelector('.ra-gate[data-lane="' + li + '"]'), r = e.getBoundingClientRect();
+        return { li, x: r.left + r.width / 2, y: r.top + r.height / 2, top: document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === e }; });
+      await pg.mouse.click(tp.x, tp.y); await pg.waitForTimeout(200);
+      const ta = await pg.evaluate(() => ({ chosen: __rally.run.q && __rally.run.q.chosen, aim: __rally.W.input.aim }));
+      if (!tp.top || !ta.chosen || ta.aim !== tp.li) out.fails.push(tag + ': tapping a gate number did not steer to it (on top ' + tp.top + ', ' + JSON.stringify(ta) + ')'); else out.oks.push(tag + ': tapping a gate number steers to that gate');
       await pg.evaluate(() => { __rally.run.fi = 99; __rally.run.q = null; __rally.W.hold = null; __rally.W.player.s = __rally.plan.s3 + 20; __rally.run.stage = 2; });
       await pg.waitForFunction(() => __rally.run.q && __rally.run.q.kind === 'wall', null, { timeout: 60000 }).catch(() => {});
       const pad = await pg.evaluate(() => { const p = document.querySelector('#pad'), r = p.getBoundingClientRect(); return !p.hidden && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; });

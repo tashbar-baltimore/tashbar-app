@@ -86,12 +86,15 @@ module.exports = async function (browser) {
         const st = await pg.waitForFunction(() => { if (!window.__trail) return 0; const s = window.__trail.state(); return (s.armed && document.querySelector('.tr-board:not(:disabled)')) || document.querySelector('.tr-end, .gk-pay') ? 1 : 0; }, null, { timeout: 60000 });
         if (await pg.$('.tr-end, .gk-pay')) break;
         const c = await pg.evaluate(() => { const s = window.__trail.state(), B = window.__trail.B, right = B.judge(s.cur.lv, s.cur.i, '').right;
-          return { keys: s.cur.keys, right, slips: s.cur.keys.map(k => k === right ? null : B.judge(s.cur.lv, s.cur.i, k).slip), again: false }; });
+          return { keys: s.cur.keys, right, asked: s.R ? s.R.asked : 0, slips: s.cur.keys.map(k => k === right ? null : B.judge(s.cur.lv, s.cur.i, k).slip), again: false }; });
         let pick = c.keys.indexOf(c.right);
         if (full && misses < 2 && done >= 1) { const j = c.slips.findIndex(s => s && (slip == null || s === slip)); if (j >= 0) { pick = j; slip = c.slips[j]; misses++; } }
         if (done === 0) await shot('wait');
         await pg.click('.tr-board[data-i="' + pick + '"]'); done++;
         if (lv && pick === c.keys.indexOf(c.right) && !forked) {   /* a year-long level: the fork comes after a right jump; tap the right sign */
+          /* FIX-TRAIL-R4 (run 51662898584): the fork comes 800 ms after the bike LANDS (game.js landed), not after the tap; on GitHub (about 5 frames
+             a second, each frame's step capped) the ride to the gap and the jump took most of the 9 s, so first wait for the landing, then 9 s for the fork */
+          await pg.waitForFunction(a0 => { const s = window.__trail.state(); return !s.R || s.R.asked > a0 || !!document.querySelector('.tr-end, .gk-pay'); }, c.asked, { timeout: 90000 }).catch(() => {});
           const fr = await pg.waitForFunction(() => { const d = document.querySelector('#fork:not([hidden]) .tr-sign'), s = window.__trail.state(); return d && s.R && s.R.fork ? s.R.fork.right + 1 : 0; }, null, { timeout: 9000 }).then(h => h.jsonValue()).catch(() => 0);
           if (fr) { await shot('fork'); await pg.keyboard.press(String(fr)); await pg.waitForTimeout(300);   /* the signs ride by with the trail: the keys 1 / 2 (a tap works the same, forkPick) */
             const n = await pg.evaluate(() => window.__trail.state().R.forks); forked = true;

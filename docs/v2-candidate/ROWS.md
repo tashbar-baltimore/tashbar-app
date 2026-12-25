@@ -1,4 +1,4 @@
-# The 776 required rungs, reconciled (made by tools/v2-candidate.js from board aed13e2cb; never edit by hand)
+# The 776 required rungs, reconciled (made by tools/v2-candidate.js from board a03eb2eeb; never edit by hand)
 
 Ledger rows: **776** (required rungs). Candidate lessons: **772** (4 lessons sit on two rungs: g2-math-pv3, g5-math-div6b, g1-words-ws9, reading-t0044). By rung: approved 52, ready 706, gated 18 = 776.
 

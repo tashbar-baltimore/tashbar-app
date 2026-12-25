@@ -100,7 +100,7 @@ export async function createSky(canvas) {
   const skyBack = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.ShaderMaterial({ uniforms: backU, depthWrite: false, depthTest: false, fog: false,
     vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
     fragmentShader: 'uniform sampler2D a; uniform sampler2D b; uniform sampler2D c; uniform sampler2D d; uniform sampler2D e; uniform float bolt; uniform float k; uniform float storm; uniform float night; varying vec2 vU; void main(){ vec3 x = texture2D(a, vU).rgb, y = texture2D(b, vU).rgb, z = texture2D(c, vU).rgb; vec3 col = k < 0.5 ? mix(x, y, k * 2.0) : mix(y, z, k * 2.0 - 1.0); col = mix(col, texture2D(d, vU).rgb, night); col = mix(col, texture2D(e, vU).rgb * 1.3, bolt); col = mix(col, col * vec3(0.55, 0.58, 0.68), storm); gl_FragColor = vec4(pow(col, vec3(1.0 / 2.2)), 1.0); }' }));
-  skyBack.renderOrder = -9; skyBack.frustumCulled = false; scene.add(skyBack);
+  skyBack.renderOrder = -9; skyBack.frustumCulled = false; scene.add(skyBack); const _skyDir = new THREE.Vector3();
   scene.fog = new THREE.Fog(DAY.fog.clone(), 70, 520);
   const hemi = new THREE.HemisphereLight(DAY.hemi.clone(), 0x9a8a70, 1.2); scene.add(hemi);
   const sun = new THREE.DirectionalLight(DAY.sun.clone(), 2.7); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
@@ -676,7 +676,10 @@ export async function createSky(canvas) {
     camera.position.copy(cam.pos); camera.lookAt(cam.look);
     if (shake > 0.002) { camera.position.x += (Math.random() - 0.5) * shake; camera.position.y += (Math.random() - 0.5) * shake; shake *= Math.exp(-dt * 9); }
     sky.position.copy(camera.position);
-    skyBack.position.set(camera.position.x, camera.position.y + 250, camera.position.z - 1800); backU.k.value = duskT; backU.storm.value = near; backU.night.value = nightT; backU.bolt.value = nightT * Math.max(0, flashT) * 3.2;
+    /* FIX-SKY-LEVELS (MONDAY FIX-PLAY-K1 gap e): the painted sky turns with the way the camera looks (yaw only). It stood straight ahead
+       along -z, so a camera looking sideways (the end card) saw its edge and the orange dome glow beyond it. In play the camera looks along -z: no change. */
+    camera.getWorldDirection(_skyDir); const skyYaw = Math.atan2(-_skyDir.x, -_skyDir.z);
+    skyBack.rotation.set(0, skyYaw, 0); skyBack.position.set(camera.position.x - Math.sin(skyYaw) * 1800, camera.position.y + 250, camera.position.z - Math.cos(skyYaw) * 1800); backU.k.value = duskT; backU.storm.value = near; backU.night.value = nightT; backU.bolt.value = nightT * Math.max(0, flashT) * 3.2;
     seaG.position.x = camera.position.x * 0.9;
     back.position.x = camera.position.x * 0.6;
     peaks.position.x = camera.position.x * 0.92;

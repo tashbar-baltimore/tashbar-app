@@ -120,3 +120,9 @@ still 2.8 s (Dovi waits too) with the right sign glowing and the reason in the b
 Also: Pause on a phone is 44 px tall. SHOULDs still open: a stray key can pick a lane; missions can be done without skill; 6 of 8 stretches
 have no skill; end card words "(preview)" / "8 on the Errands" come from the shared stage; sound button 28 px (game kit); no Play again in lesson
 mode; B bell key silent until a race is won; bottom sign under Turbo/Hop by ~16 px on desktop.
+
+### G-MARKET-5 (2026-12-25): the two review SHOULDs on skill
+- Corners now come every other stretch (4 of 8, was 2): half the street asks the skill on the move.
+- On a corner stretch the mission is "Pick the right way before the wagon stops" (chip "Mission: right way, no stop"): done only when he picks the right sign before the wagon has to wait. Apples/no bumps/pass Dovi stay on the other stretches.
+- Go (→ key or Fast) now picks as soon as the signs show (before, it picked only after the wagon stopped, so a boy already in the right lane could not pick early).
+- Check: `MK_ONLY=g2 node v2/tests/market.js` 14 ok 0 fails, incl. new whole runs (k-long 1366, m2-coins 390): 4 corners, 0 waits, 4 of 4 corner missions done. `MK_RUNONLY=1` runs only those.

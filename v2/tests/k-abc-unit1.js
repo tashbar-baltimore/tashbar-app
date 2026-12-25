@@ -33,30 +33,33 @@ async function act(pg, a) {
     for (const pts of strokes) { await pg.mouse.move(pts[0].x, pts[0].y); await pg.mouse.down();
       for (let i = 4; i < pts.length; i += 4) await pg.mouse.move(pts[i].x + 3, pts[i].y - 2); await pg.mouse.move(pts[pts.length - 1].x, pts[pts.length - 1].y); await pg.mouse.up(); await pg.waitForTimeout(60); } }
 }
-/* play one game to the end. opt.wrong: make one wrong move in the first round; opt.shot(name): called at key moments */
+/* play one game to the end. opt.wrong: make one wrong move in the first round (opt.wrongs: that many, all in the same round, so the help after a 2nd miss comes); opt.shot(name): called at key moments */
 async function play(pg, opt = {}) {
   await pg.waitForFunction(() => window.__abc && (window.__abc.ready || /nogl|nounit|nogame/.test(window.__abc.name)), null, { timeout: 60000, polling: 100 });
   const nm = await pg.evaluate(() => window.__abc.name); if (/nogl|nounit|nogame/.test(nm)) throw new Error('did not start: ' + nm);
   if (opt.shot) await opt.shot('start');
   await pg.click('#play', { force: true });
-  let wronged = !opt.wrong, waitWrong = 0, shotRounds = new Set(); const t0 = Date.now();
+  const want = opt.wrong ? (opt.wrongs || 1) : 0; let wrongN = 0, wrongRound = -1, waitWrong = 0, shotRounds = new Set(); const t0 = Date.now();
+  const wronged = () => wrongN >= want;
   while (Date.now() - t0 < (opt.limit || 240000)) {
-    const st = await pg.evaluate(() => ({ name: window.__abc.name, step: window.__abc.step || 0, round: window.__abc.round || 0, fixes: window.__abc.fixes, next: window.__abc.nextScreen(), wrong: window.__abc.wrongScreen ? window.__abc.wrongScreen() : null }));
+    const st = await pg.evaluate(() => ({ name: window.__abc.name, step: window.__abc.step || 0, round: window.__abc.round || 0, fixes: window.__abc.fixes, helps: window.__abc.helps, next: window.__abc.nextScreen(), wrong: window.__abc.wrongScreen ? window.__abc.wrongScreen() : null }));
     if (process.env.ABC_DEBUG) console.log((Date.now() % 100000) + ' ' + st.name + ' r' + st.round + ' step' + st.step + ' ' + (st.next && st.next.kind));
     if (st.name === 'end') break;
     if (opt.stopAt && st.round >= opt.stopAt) return pg.evaluate(() => ({ partial: true, items: window.__abc.items(), said: window.__abc.said.slice(), fixes: window.__abc.fixes, mendy: window.__abc.mendyScreen() }));
     if (!st.next) { await pg.waitForTimeout(60); continue; }
     if (opt.shot && !shotRounds.has(st.round)) { shotRounds.add(st.round); await opt.shot('round' + st.round); }
-    if (!wronged && !st.wrong && st.next.kind !== 'trace') { waitWrong = waitWrong || Date.now(); if (Date.now() - waitWrong < 8000) { await pg.waitForTimeout(100); continue; } }   /* moving pictures: wait a moment for a wrong one to come by */
-    if (!wronged && st.wrong) { wronged = true; await act(pg, st.wrong);
+    if (!wronged() && !st.wrong && st.next.kind !== 'trace' && (wrongRound < 0 || st.round === wrongRound)) { waitWrong = waitWrong || Date.now(); if (Date.now() - waitWrong < 8000) { await pg.waitForTimeout(100); continue; } }   /* moving pictures: wait a moment for a wrong one to come by */
+    if (!wronged() && st.wrong && (wrongRound < 0 || st.round === wrongRound)) { wrongN++; waitWrong = 0; if (wrongRound < 0) wrongRound = st.round; await act(pg, st.wrong);
       await pg.waitForFunction(f => window.__abc.fixes > f, st.fixes, { timeout: 4000, polling: 100 }).catch(() => {});
+      /* after a 2nd miss he listens, as a boy does: the kind line, then Mendy shows the way (the help comes after the line; tapping on at once ended the round first) */
+      if (wrongN >= 2) await pg.waitForFunction(hh => window.__abc.helps > hh, st.helps || 0, { timeout: 10000, polling: 100 }).catch(() => {});
       if (opt.shot) await opt.shot('fix'); continue; }
     await act(pg, st.next);
     await pg.waitForFunction(s => window.__abc.step !== s || window.__abc.name === 'end', st.step, { timeout: 5000, polling: 50 }).catch(() => {});
   }
   await pg.waitForSelector('#end.on', { timeout: 30000 });
   if (opt.shot) await opt.shot('end');
-  return pg.evaluate(() => ({ stars: window.__abc.stars, fixes: window.__abc.fixes, rounds: window.__abc.rounds, said: window.__abc.said.slice(), helps: window.__abc.helps }));
+  return Object.assign(await pg.evaluate(() => ({ stars: window.__abc.stars, fixes: window.__abc.fixes, rounds: window.__abc.rounds, said: window.__abc.said.slice(), helps: window.__abc.helps })), { wrongs: wrongN });
 }
 const checkLines = (said, bad, label, names) => said.forEach(t => {
   if (t.split(/\s+/).filter(Boolean).length > 12) bad(label + ': a spoken line is longer than 12 words: "' + t + '"');
