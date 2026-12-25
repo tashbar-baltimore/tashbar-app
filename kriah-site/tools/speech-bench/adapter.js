@@ -75,11 +75,37 @@ function decide(r, h, hv, tau){
 /* ---------- calibration on the odd half, report on the even half (labels used ONLY here, never in decide) ---------- */
 let SPL = null;   /* --split SPLIT.json: the calibration and held-out pairs and speakers, fixed before recording (kit.js writes it) */
 const half = id => SPL ? (SPL.cal.has(id.slice(0, 3)) ? 'cal' : 'test') : (parseInt(id.slice(1), 10) % 2 ? 'cal' : 'test');
-function tally(list){ const t = {right:0, rightAcc:0, fr:0, wrong:0, fg:0, det:0, none:0, noneUnc:0, unc:0};
-  list.forEach(({r, d}) => { if (d.p === 'UNCERTAIN') t.unc++;
-    if (r.proposed_label === 'RIGHT') { t.right++; if (d.p === 'RIGHT') t.rightAcc++; if (d.p === 'NOT_YET') t.fr++; }
-    else if (r.proposed_label === 'NOT_YET') { t.wrong++; if (d.p === 'RIGHT') t.fg++; if (d.p === 'NOT_YET') t.det++; }
-    else { t.none++; if (d.p === 'UNCERTAIN') t.noneUnc++; } }); return t; }
+/* Royal board MUST (DEC25): every count is against what that speaker ACTUALLY said (kit.js resolve -> actual-truth.csv, one file per
+   speaker), never the planned proposed_label. lab: RIGHT / NOT_YET / NO_EVIDENCE / UNRESOLVED / AMBIGUOUS. UNRESOLVED (the listeners could not
+   tell) and AMBIGUOUS are counted apart and scored in no cell; NO_EVIDENCE (no speech, other speech) is the only no-evidence row. */
+function tally(list){ const t = {right:0, rightAcc:0, fr:0, wrong:0, fg:0, det:0, none:0, noneUnc:0, unc:0, unres:0, amb:0};
+  list.forEach(({d, lab}) => { if (lab === 'UNRESOLVED') { t.unres++; return; } if (lab === 'AMBIGUOUS') { t.amb++; return; } if (d.p === 'UNCERTAIN') t.unc++;
+    if (lab === 'RIGHT') { t.right++; if (d.p === 'RIGHT') t.rightAcc++; if (d.p === 'NOT_YET') t.fr++; }
+    else if (lab === 'NOT_YET') { t.wrong++; if (d.p === 'RIGHT') t.fg++; if (d.p === 'NOT_YET') t.det++; }
+    else if (lab === 'NO_EVIDENCE') { t.none++; if (d.p === 'UNCERTAIN') t.noneUnc++; }
+    else throw new Error('no truth label (' + lab + ')'); }); return t; }
+/* --planned-labels only: the plan as a stand-in for truth (a dry run of the pipe, never a result) */
+const plannedTruth = hv => { const amb = evalAmb(hv); return {speaker:'PLANNED', havara:hv, planned:true, label:Object.fromEntries(rows.map(r => [r.id, amb.has(r.id) ? 'AMBIGUOUS' : r.proposed_label === 'RIGHT' || r.proposed_label === 'NOT_YET' ? r.proposed_label : 'NO_EVIDENCE']))}; };
+/* actual-truth.csv (kit.js resolve): exactly speaker,id,havara,actual_label,mock; one speaker, one havara; every clip once; any doubt refuses */
+const LABELS = ['RIGHT', 'NOT_YET', 'NO_EVIDENCE', 'UNRESOLVED', 'AMBIGUOUS'];
+function loadTruth(text){ const t = parseCSV(String(text)); if (!t.length) throw new Refused('empty truth file');
+  if (Object.keys(t[0]).join() !== 'speaker,id,havara,actual_label,mock') throw new Refused('truth must have exactly the columns speaker,id,havara,actual_label,mock (from kit.js resolve)');
+  const ids = new Set(rows.map(r => r.id)), label = {}, sp = t[0].speaker, hv = t[0].havara, mk = t[0].mock;
+  if (mk !== 'true' && mk !== 'false') throw new Refused('truth mock must be true or false');
+  if (!(mk === 'true' ? /^MOCK-V\d{1,2}$/ : /^V\d{1,2}$/).test(sp)) throw new Refused('truth speaker must be a volunteer code (' + (mk === 'true' ? 'MOCK-V1' : 'V1') + ', ...), never a name');
+  if (!HAVARA[hv]) throw new Refused('truth: unknown havara ' + hv);
+  t.forEach(r => { if (r.speaker !== sp) throw new Refused('truth mixes speakers (' + sp + ' and ' + r.speaker + '): one file per speaker');
+    if (r.havara !== hv || r.mock !== mk) throw new Refused('truth ' + r.id + ': mixed havara or mock in one file');
+    if (!ids.has(r.id)) throw new Refused('truth ' + r.id + ' is not a clip of the benchmark');
+    if (label[r.id]) throw new Refused('truth ' + r.id + ' appears twice');
+    if (!LABELS.includes(r.actual_label)) throw new Refused('truth ' + r.id + ': label ' + r.actual_label + ' is not one of ' + LABELS.join(' '));
+    label[r.id] = r.actual_label; });
+  const miss = rows.filter(r => !label[r.id]).map(r => r.id); if (miss.length) throw new Refused('truth for ' + sp + ' is missing ' + miss.length + ' clips (' + miss.slice(0, 4).join(' ') + (miss.length > 4 ? ' ...' : '') + ')');
+  return {speaker:sp, havara:hv, mock:mk === 'true', label}; }
+/* a phones file and its truth file must be the same speaker, havara and mock status */
+function pairTruth(meta, truths, what){ const m = truths.filter(t => t.speaker === meta.speaker); if (m.length !== 1) throw new Refused(what + ': ' + (m.length ? m.length + ' truth files' : 'no truth file') + ' for speaker ' + meta.speaker);
+  const t = m[0]; if (t.havara !== meta.havara) throw new Refused(what + ': truth for ' + t.speaker + ' is ' + t.havara + ', the phones are ' + meta.havara);
+  if (t.mock !== meta.mock) throw new Refused(what + ': truth and phones differ in mock status'); return t; }
 
 const INV = Object.fromEntries(Object.keys(HAVARA).map(h => [h, inventory(h)]));
 if (process.argv.includes('--make-mock')) { makeMock(arg('--make-mock'), arg('--havara', 'yeshivish'), +arg('--seed', 7), arg('--speaker', 'MOCK-V1')); process.exit(0); }
@@ -118,31 +144,70 @@ function selfTest(){   /* fixed MOCK token sequences with known answers (no audi
       const ok = r.startsWith('refused'); if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + `file with ${what}: ${r}`); });
   { const good = loadPhones(L({id:'P01-A'}) + '\n' + L({id:'P01-B', tokens:['b', 'a']})); const ok = Object.keys(good.heard).length === 2 && good.meta.mock === true; if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + 'a clean two-row mock file is read'); }
   /* no safe threshold: every read wrong with high confidence -> no operating point, every answer UNCERTAIN */
-  { const heard = {}; rows.forEach(r => { heard[r.id] = {tokens:['m', 'a'], probs:[.99, .99], speech:.9}; }); const c = calibrate(heard, 'yeshivish');
+  { const heard = {}; rows.forEach(r => { heard[r.id] = {tokens:['m', 'a'], probs:[.99, .99], speech:.9}; }); const c = calibrate([{heard, truth:plannedTruth('yeshivish')}], 'yeshivish');
     const all = rows.every(r => decide(r, heard[r.id], 'yeshivish', c.tau).p === 'UNCERTAIN'), ok = c.tau === null && all; if (!ok) bad++;
     console.log((ok ? 'ok   ' : 'FAIL ') + `calibration with no safe threshold: tau ${c.tau}, every read to the grown-up (${all})`); }
-  { const c = calibrate({'P01-A': {tokens:['b', 'ɔ'], probs:[.9, .9], speech:.8}}, 'yeshivish'), ok = c.tau === null; if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + `calibration with one trial heard: tau ${c.tau} (${c.why})`); }
+  { const c = calibrate([{heard:{'P01-A': {tokens:['b', 'ɔ'], probs:[.9, .9], speech:.8}}, truth:plannedTruth('yeshivish')}], 'yeshivish'), ok = c.tau === null; if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + `calibration with one trial heard: tau ${c.tau} (${c.why})`); }
   /* ambiguity is only scoring: P40-B heard exactly as the target sounds gets an ordinary answer at runtime */
   { const d = decide(R('P40-B'), H(['l', 'ɛ', 'x', 'ɛ', 'm']), 'yeshivish', .7), ok = d.p === 'RIGHT'; if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + `P40-B at runtime: no row-id exception (${d.p}); its ambiguity is applied only when bench.js scores`); }
+
+  /* Royal board MUST (DEC25): counts follow each speaker's ADJUDICATED truth, not the plan. Made-up hearings, no audio. */
+  { const hv = 'yeshivish', heard = {}; rows.forEach(r => { const ok = isEvidence(r.planned_utterance), ph = ok ? (canon(phones(r.planned_utterance, hv)) || []).filter(t => t !== '|') : [];
+      heard[r.id] = {tokens:ph, probs:ph.map(() => .95), speech:ok ? .8 : .05}; });   /* the "model" hears every card exactly as planned */
+    const P = plannedTruth(hv), T = {speaker:'MOCK-V3', havara:hv, mock:true, label:Object.assign({}, P.label, {'P02-A':'NOT_YET', 'P02-B':'RIGHT', 'P04-A':'UNRESOLVED', 'P04-B':'NO_EVIDENCE'})};
+    const held = tr => tally(runAll(heard, hv, .7, tr).filter(x => half(x.r.id) === 'test')), a = held(P), b = held(T), want = (what, ok) => { if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + what); };
+    want(`planned RIGHT, actually read wrong (P02-A), model says RIGHT: a FALSE GREEN against truth (planned ${a.fg}, truth ${b.fg})`, a.fg === 0 && b.fg === 1);
+    want(`planned NOT_YET, actually read right (P02-B), model says NOT_YET: a FALSE RED against truth (planned ${a.fr}, truth ${b.fr})`, a.fr === 0 && b.fr === 1);
+    want(`listeners UNCLEAR (P04-A): unresolved ${b.unres}; right ${b.right} = plan ${a.right} - P04-A - P02-A + P02-B and out of no-evidence ${b.none}`, b.unres === 1 && b.right === a.right - 1 && a.unres === 0);
+    want(`actually silent (P04-B) but the model claims a reading: no-evidence to grown-up ${b.noneUnc}/${b.none} (plan ${a.noneUnc}/${a.none})`, b.none === a.none + 1 && b.noneUnc === a.noneUnc);
+    let thrown = ''; try { tally([{d:{p:'RIGHT'}, lab:undefined}]); } catch(e) { thrown = e.message; } want('a row with no truth label throws, never counted as no-evidence', /no truth label/.test(thrown));
+    const tr = (o, edit) => { const lines = ['speaker,id,havara,actual_label,mock'].concat(rows.map(r => [o.speaker || 'MOCK-V1', r.id, o.havara || hv, P.label[r.id], 'true'].join(','))); return (edit || (x => x))(lines).join('\n') + '\n'; };
+    { const t = loadTruth(tr({})); want('a clean 100-clip truth file is read', Object.keys(t.label).length === 100 && t.speaker === 'MOCK-V1' && t.mock === true); }
+    [['a missing clip', tr({}, l => l.slice(0, -1))], ['a clip twice', tr({}, l => l.concat([l[1]]))], ['a clip not in the benchmark', tr({}, l => l.concat(['MOCK-V1,P99-A,yeshivish,RIGHT,true']))],
+     ['a name as speaker', tr({speaker:'Moshe'})], ['a real code marked mock', tr({speaker:'V1'})], ['two speakers', tr({}, l => [l[0], l[1].replace('MOCK-V1', 'MOCK-V2')].concat(l.slice(2)))],
+     ['two havaros', tr({}, l => [l[0], l[1].replace(',yeshivish,', ',litvish,')].concat(l.slice(2)))], ['an unknown label (UNCERTAIN)', tr({}, l => [l[0], l[1].replace(/,(RIGHT|NOT_YET|NO_EVIDENCE),/, ',UNCERTAIN,')].concat(l.slice(2)))],
+     ['an extra notes column', tr({}, l => [l[0] + ',notes'].concat(l.slice(1).map(x => x + ',')))], ['an empty file', '']]
+      .forEach(([what, text]) => { let r; try { loadTruth(text); r = 'accepted'; } catch(e) { r = e instanceof Refused ? 'refused: ' + e.message : 'CRASH ' + e.message; } want(`truth with ${what}: ${r}`, r.startsWith('refused')); }); }
 
   /* speaker and pair hold-out (--split --calibrate-from): MOCK speakers only; the numbers describe made-up tokens, not any engine or reader */
   { const os = require('os'), cp = require('child_process'), d = fs.mkdtempSync(path.join(os.tmpdir(), 'adapter-split-')), me = __filename;
     const run = a => cp.spawnSync(process.execPath, [me, ...a], {encoding:'utf8'}), F = n => path.join(d, n);
     ['MOCK-V1', 'MOCK-V2', 'MOCK-V3'].forEach((v, i) => run(['--make-mock', F(v + '.jsonl'), '--seed', String(11 + i), '--speaker', v]));
+    const kit = a => cp.spawnSync(process.execPath, [path.join(__dirname, 'kit.js'), 'mock-session', ...a], {encoding:'utf8'});
+    ['MOCK-V1', 'MOCK-V2', 'MOCK-V3'].forEach((v, i) => kit(['--out', F('t' + v), '--speaker', v, '--seed', String(21 + i)]));
+    kit(['--out', F('tX'), '--speaker', 'MOCK-V3', '--seed', '31', '--heard', 'P02-A=מַ,P02-B=מָ,P04-A=UNCLEAR,P04-B=NO_SPEECH']);
+    const T = v => F('t' + v + '/actual-truth.csv'), T3 = [T('MOCK-V1'), T('MOCK-V2'), T('MOCK-V3')].join(','), T13 = [T('MOCK-V1'), T('MOCK-V3')].join(',');
     const pairs = [...new Set(rows.map(r => r.id.slice(0, 3)))], sp = (sc, sh) => { fs.writeFileSync(F('split.json'), JSON.stringify({pairs:{calibration:pairs.filter(p => +p.slice(1) % 2), heldout:pairs.filter(p => !(+p.slice(1) % 2))}, speakers:{calibration:sc, heldout:sh}})); return F('split.json'); };
     const chk = (what, a, re, code) => { const r = run(a), ok = r.status === code && re.test(r.stdout); if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + what + (ok ? '' : ': exit ' + r.status + ' ' + r.stdout.slice(0, 200))); };
-    chk('split run: tau from calibration speakers on calibration pairs; HEADLINE = held-out speaker x held-out pairs', ['--phones', F('MOCK-V3.jsonl'), '--out', F('p.csv'), '--split', sp(['MOCK-V1', 'MOCK-V2'], ['MOCK-V3']), '--calibrate-from', F('MOCK-V1.jsonl') + ',' + F('MOCK-V2.jsonl')], /from calibration speakers MOCK-V1 MOCK-V2[\s\S]*HEADLINE held-out speaker MOCK-V3 x held-out pairs/, 0);
-    chk('split run writes only held-out-speaker rows marked by pair', ['--phones', F('MOCK-V3.jsonl'), '--out', F('p.csv'), '--split', sp(['MOCK-V1'], ['MOCK-V3']), '--calibrate-from', F('MOCK-V1.jsonl')], /HEADLINE/, 0);
+    chk('split run: tau from calibration speakers on calibration pairs; HEADLINE = held-out speaker x held-out pairs', ['--phones', F('MOCK-V3.jsonl'), '--out', F('p.csv'), '--split', sp(['MOCK-V1', 'MOCK-V2'], ['MOCK-V3']), '--calibrate-from', F('MOCK-V1.jsonl') + ',' + F('MOCK-V2.jsonl'), '--truth', T3], /from calibration speakers MOCK-V1 MOCK-V2[\s\S]*HEADLINE held-out speaker MOCK-V3 x held-out pairs/, 0);
+    chk('split run writes only held-out-speaker rows marked by pair', ['--phones', F('MOCK-V3.jsonl'), '--out', F('p.csv'), '--split', sp(['MOCK-V1'], ['MOCK-V3']), '--calibrate-from', F('MOCK-V1.jsonl'), '--truth', T13], /HEADLINE/, 0);
     { const txt = fs.readFileSync(F('p.csv'), 'utf8'), ok = /heldout-speaker\/heldout-pair/.test(txt) && /heldout-speaker\/calibration-pair/.test(txt) && !/,"(cal|test)"\n/.test(txt); if (!ok) bad++; console.log((ok ? 'ok   ' : 'FAIL ') + 'predictions say held-out speaker and which pair half'); }
-    chk('a held-out speaker in --calibrate-from is refused', ['--phones', F('MOCK-V3.jsonl'), '--out', F('p.csv'), '--split', sp(['MOCK-V1'], ['MOCK-V2', 'MOCK-V3']), '--calibrate-from', F('MOCK-V2.jsonl')], /REFUSED: .*not a calibration speaker/, 2);
-    chk('a calibration speaker as --phones is refused', ['--phones', F('MOCK-V1.jsonl'), '--out', F('p.csv'), '--split', sp(['MOCK-V1'], ['MOCK-V3']), '--calibrate-from', F('MOCK-V1.jsonl')], /REFUSED: .*not a held-out speaker/, 2);
-    chk('a speaker on both sides of SPLIT is refused', ['--phones', F('MOCK-V3.jsonl'), '--out', F('p.csv'), '--split', sp(['MOCK-V1', 'MOCK-V3'], ['MOCK-V3']), '--calibrate-from', F('MOCK-V1.jsonl')], /REFUSED: a speaker is both/, 2);
-    chk('the same calibration file twice is refused', ['--phones', F('MOCK-V3.jsonl'), '--out', F('p.csv'), '--split', sp(['MOCK-V1'], ['MOCK-V3']), '--calibrate-from', F('MOCK-V1.jsonl') + ',' + F('MOCK-V1.jsonl')], /REFUSED: a calibration speaker is given twice/, 2);
-    chk('--calibrate-from without --split is refused', ['--phones', F('MOCK-V3.jsonl'), '--out', F('p.csv'), '--calibrate-from', F('MOCK-V1.jsonl')], /REFUSED: --calibrate-from needs --split/, 2);
+    chk('a held-out speaker in --calibrate-from is refused', ['--phones', F('MOCK-V3.jsonl'), '--out', F('p.csv'), '--split', sp(['MOCK-V1'], ['MOCK-V2', 'MOCK-V3']), '--calibrate-from', F('MOCK-V2.jsonl'), '--truth', [T('MOCK-V2'), T('MOCK-V3')].join(',')], /REFUSED: .*not a calibration speaker/, 2);
+    chk('a calibration speaker as --phones is refused', ['--phones', F('MOCK-V1.jsonl'), '--out', F('p.csv'), '--split', sp(['MOCK-V1'], ['MOCK-V3']), '--calibrate-from', F('MOCK-V1.jsonl'), '--truth', T13], /REFUSED: .*not a held-out speaker/, 2);
+    chk('a speaker on both sides of SPLIT is refused', ['--phones', F('MOCK-V3.jsonl'), '--out', F('p.csv'), '--split', sp(['MOCK-V1', 'MOCK-V3'], ['MOCK-V3']), '--calibrate-from', F('MOCK-V1.jsonl'), '--truth', T13], /REFUSED: a speaker is both/, 2);
+    chk('the same calibration file twice is refused', ['--phones', F('MOCK-V3.jsonl'), '--out', F('p.csv'), '--split', sp(['MOCK-V1'], ['MOCK-V3']), '--calibrate-from', F('MOCK-V1.jsonl') + ',' + F('MOCK-V1.jsonl'), '--truth', T13], /REFUSED: a calibration speaker is given twice/, 2);
+    chk('--calibrate-from without --split is refused', ['--phones', F('MOCK-V3.jsonl'), '--out', F('p.csv'), '--calibrate-from', F('MOCK-V1.jsonl'), '--truth', T13], /REFUSED: --calibrate-from needs --split/, 2);
     fs.writeFileSync(F('bad.json'), JSON.stringify({pairs:{calibration:['P01'], heldout:['P01']}, speakers:{calibration:[], heldout:[]}}));
-    chk('a SPLIT that puts a pair on both sides is refused', ['--phones', F('MOCK-V3.jsonl'), '--out', F('p.csv'), '--split', F('bad.json'), '--calibrate-from', F('MOCK-V1.jsonl')], /REFUSED: SPLIT pairs/, 2);
-    chk('a different havara in a calibration file is refused', (() => { run(['--make-mock', F('L.jsonl'), '--seed', '3', '--speaker', 'MOCK-V1', '--havara', 'litvish']); return ['--phones', F('MOCK-V3.jsonl'), '--out', F('p.csv'), '--split', sp(['MOCK-V1'], ['MOCK-V3']), '--calibrate-from', F('L.jsonl')]; })(), /REFUSED: .*havara differs/, 2);
-    chk('plain --calibrate says it is a pair split only, not a speaker hold-out', ['--phones', F('MOCK-V3.jsonl'), '--out', F('p.csv'), '--calibrate'], /SAME speaker \(pair split only, not a speaker hold-out/, 0);
+    chk('a SPLIT that puts a pair on both sides is refused', ['--phones', F('MOCK-V3.jsonl'), '--out', F('p.csv'), '--split', F('bad.json'), '--calibrate-from', F('MOCK-V1.jsonl'), '--truth', T13], /REFUSED: SPLIT pairs/, 2);
+    chk('a different havara in a calibration file is refused', (() => { run(['--make-mock', F('L.jsonl'), '--seed', '3', '--speaker', 'MOCK-V1', '--havara', 'litvish']); return ['--phones', F('MOCK-V3.jsonl'), '--out', F('p.csv'), '--split', sp(['MOCK-V1'], ['MOCK-V3']), '--calibrate-from', F('L.jsonl'), '--truth', T13]; })(), /REFUSED: .*havara differs/, 2);
+    chk('plain --calibrate says it is a pair split only, not a speaker hold-out', ['--phones', F('MOCK-V3.jsonl'), '--out', F('p.csv'), '--calibrate', '--truth', T('MOCK-V3')], /actual truth per speaker[\s\S]*SAME speaker \(pair split only, not a speaker hold-out/, 0);
+    const S = sp(['MOCK-V1', 'MOCK-V2'], ['MOCK-V3']), base = ['--phones', F('MOCK-V3.jsonl'), '--out', F('p.csv'), '--split', S, '--calibrate-from', F('MOCK-V1.jsonl') + ',' + F('MOCK-V2.jsonl')];
+    chk('no --truth is refused (the plan is never the score)', base, /REFUSED: --truth .* is needed/, 2);
+    chk('--planned-labels on a speaker hold-out is refused', base.concat(['--planned-labels']), /REFUSED: a speaker hold-out is scored only against adjudicated truth/, 2);
+    chk('a calibration speaker with no truth file is refused', base.concat(['--truth', T13]), /REFUSED: .*no truth file for speaker MOCK-V2/, 2);
+    chk('the held-out speaker with no truth file is refused', base.concat(['--truth', [T('MOCK-V1'), T('MOCK-V2')].join(',')]), /REFUSED: --phones: no truth file for speaker MOCK-V3/, 2);
+    chk('two truth files for one speaker are refused', base.concat(['--truth', T3 + ',' + F('tX/actual-truth.csv')]), /REFUSED: two truth files for the same speaker/, 2);
+    chk('the same truth file twice is refused', base.concat(['--truth', T3 + ',' + T('MOCK-V1')]), /REFUSED: a truth file is given twice/, 2);
+    run(['--make-mock', F('MOCK-V4.jsonl'), '--seed', '9', '--speaker', 'MOCK-V4']); kit(['--out', F('tMOCK-V4'), '--speaker', 'MOCK-V4', '--seed', '9']);
+    chk('a truth file for a speaker not in the run is refused', base.concat(['--truth', T3 + ',' + T('MOCK-V4')]), /REFUSED: truth for MOCK-V4 has no phones file/, 2);
+    kit(['--out', F('tL'), '--speaker', 'MOCK-V3', '--seed', '5', '--havara', 'litvish']);
+    chk('a truth file in another havara is refused', base.concat(['--truth', [T('MOCK-V1'), T('MOCK-V2'), F('tL/actual-truth.csv')].join(',')]), /REFUSED: .*truth for MOCK-V3 is litvish/, 2);
+    { fs.writeFileSync(F('cut.csv'), fs.readFileSync(T('MOCK-V2'), 'utf8').split('\n').slice(0, -3).join('\n') + '\n');
+      chk('a truth file missing clips is refused', base.concat(['--truth', [T('MOCK-V1'), F('cut.csv'), T('MOCK-V3')].join(',')]), /REFUSED: .*missing 2 clips/, 2); }
+    { const A = run(base.concat(['--truth', T3])), B = run(base.concat(['--truth', [T('MOCK-V1'), T('MOCK-V2'), F('tX/actual-truth.csv')].join(',')]));
+      const tauOf = x => (x.stdout.match(/tau [^ ]+ from calibration speakers/) || [''])[0], fit = x => (x.stdout.match(/fit [^\n]*/) || [''])[0], head = x => (x.stdout.match(/HEADLINE[^\n]*/) || [''])[0];
+      const ok = A.status === 0 && B.status === 0 && tauOf(A) && tauOf(A) === tauOf(B) && fit(A) === fit(B) && head(A) !== head(B) && /unresolved 1/.test(head(B)) && /unresolved 0/.test(head(A)); if (!ok) bad++;
+      console.log((ok ? 'ok   ' : 'FAIL ') + `held-out truth changes the HEADLINE only, never tau or the fit (${tauOf(A)}):\n       ${head(A)}\n       ${head(B)}`); }
     fs.rmSync(d, {recursive:true}); }
   console.log(bad ? bad + ' FAIL' : 'all ok'); process.exit(bad ? 1 : 0); }
 
@@ -167,11 +232,13 @@ function loadPhones(text){
    Ambiguity (corrections) is evaluation-only ground truth: ambiguous rows are left out of these counts, never out of the decisions. */
 const CORR = path.join(path.dirname(CSV), 'SPEECH-BENCHMARK-100-CORRECTIONS.csv');
 const evalAmb = hv => new Set((fs.existsSync(CORR) ? parseCSV(fs.readFileSync(CORR, 'utf8')) : []).filter(c => c.corrected_label === 'AMBIGUOUS' && c.havara.split('|').includes(hv)).map(c => c.id));
-const runAll = (heard, hv, tau) => rows.map(r => ({r, d:decide(r, heard[r.id], hv, tau)}));
-function calibrate(heardOrList, hv){ const list = Array.isArray(heardOrList) ? heardOrList : [heardOrList], amb = evalAmb(hv), grid = []; for (let t = .3; t <= .951; t += .05) grid.push(+t.toFixed(2));
+const runAll = (heard, hv, tau, truth) => { if (!truth || !truth.label) throw new Error('runAll needs a truth'); return rows.map(r => ({r, d:decide(r, heard[r.id], hv, tau), lab:truth.label[r.id]})); };
+/* list: [{heard, truth}], the calibration speakers only */
+function calibrate(list, hv){ const grid = []; for (let t = .3; t <= .951; t += .05) grid.push(+t.toFixed(2));
   /* pooled over the calibration speakers, calibration pairs only: a held-out pair or speaker never chooses tau */
-  const rs = grid.map(t => ({t, c:tally([].concat(...list.map(heard => runAll(heard, hv, t).filter(x => half(x.r.id) === 'cal' && !amb.has(x.r.id)))))}));
-  const calRows = rows.filter(r => half(r.id) === 'cal' && !amb.has(r.id)), heardShare = list.reduce((s, heard) => s + calRows.filter(r => heard[r.id]).length, 0) / ((calRows.length * list.length) || 1);
+  const rs = grid.map(t => ({t, c:tally([].concat(...list.map(x => runAll(x.heard, hv, t, x.truth).filter(y => half(y.r.id) === 'cal'))))}));
+  const scorable = x => rows.filter(r => half(r.id) === 'cal' && !['UNRESOLVED', 'AMBIGUOUS'].includes(x.truth.label[r.id]));
+  const heardShare = list.reduce((s, x) => s + scorable(x).filter(r => x.heard[r.id]).length, 0) / (list.reduce((s, x) => s + scorable(x).length, 0) || 1);
   if (heardShare < .8) return {tau:null, cal:null, why:'only ' + Math.round(heardShare * 100) + '% of the calibration trials were heard'};
   /* a usable point must also say something: at least one right read accepted and one miss caught on the calibration half */
   const okT = rs.filter(x => x.c.right && x.c.wrong && x.c.none && x.c.fg === 0 && x.c.noneUnc === x.c.none && x.c.rightAcc > 0 && x.c.det > 0).map(x => Object.assign(x, {cost:3 * x.c.fr + x.c.unc}));
@@ -182,6 +249,20 @@ const refuse = m => { console.log('REFUSED: ' + m); process.exit(2); };
 let heard, meta; try { ({heard, meta} = loadPhones(fs.readFileSync(src, 'utf8'))); } catch(e) { refuse(e.message); }
 const hv = arg('--havara', meta.havara);
 if (hv !== meta.havara) refuse('the phones file is for ' + meta.havara + ', not ' + hv);
+/* truth: --truth a.csv,b.csv (kit.js resolve actual-truth.csv, one per speaker). --planned-labels (the plan, a dry run) only without --truth. */
+const planned = process.argv.includes('--planned-labels'), truthArg = arg('--truth');
+if (planned && truthArg) refuse('--planned-labels and --truth together: pick one');
+if (!planned && !truthArg) refuse('--truth actual-truth.csv[,...] is needed (what each speaker really said, from kit.js resolve); --planned-labels only for a dry run of the pipe');
+let truths = [];
+if (truthArg) { const files = truthArg.split(','); if (new Set(files.map(f => path.resolve(f))).size !== files.length) refuse('a truth file is given twice');
+  truths = files.map(f => { try { return loadTruth(fs.readFileSync(f, 'utf8')); } catch(e) { refuse(f + ': ' + (e instanceof Refused ? e.message : 'not readable')); } });
+  const sps = truths.map(t => t.speaker); if (new Set(sps).size !== sps.length) refuse('two truth files for the same speaker'); }
+const truthFor = (m, what) => { if (planned) return plannedTruth(hv); try { return pairTruth(m, truths, what); } catch(e) { refuse(e.message); } };
+const f = t => `right ${t.rightAcc}/${t.right} (false red ${t.fr}), misses caught ${t.det}/${t.wrong} (false green ${t.fg}), no-evidence to grown-up ${t.noneUnc}/${t.none}, uncertain ${t.unc}; unresolved ${t.unres} and ambiguous ${t.amb} not scored`;
+const TRUTHWORD = planned ? 'PLANNED LABELS (a dry run of the pipe, NOT adjudicated truth: never a result)' : 'adjudicated actual truth per speaker';
+const esc = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
+const writePred = (res, tau, splitOf) => fs.writeFileSync(out, ['id,prediction,confidence,engine,engine_version,latency_ms,cost,evidence,havara,split'].concat(res.map(({r, d}) =>
+  [r.id, d.p, d.conf == null ? '' : d.conf.toFixed(3), 'phone-adapter' + (meta.mock ? '-MOCK' : ''), meta.model + ' ' + meta.model_sha256 + ' tau=' + (tau === null ? 'none' : tau), (heard[r.id] || {}).latency_ms || 0, 0, d.why || '', hv, splitOf(r)].map(esc).join(','))).join('\n') + '\n');
 /* speaker hold-out: --split SPLIT.json --calibrate-from cal1.jsonl,cal2.jsonl (calibration speakers) and --phones = a held-out speaker */
 const calFrom = arg('--calibrate-from');
 if (calFrom && !arg('--split')) refuse('--calibrate-from needs --split SPLIT.json (which pairs and speakers calibrate is fixed before recording)');
@@ -193,31 +274,29 @@ if (arg('--split')) { let sp; try { sp = JSON.parse(fs.readFileSync(arg('--split
   SPL = {cal:new Set(c), sc, sh}; }
 let tau = null, cal = null, noWhy = '', calSpk = [];
 if (calFrom) {
+  if (planned) refuse('a speaker hold-out is scored only against adjudicated truth: give --truth, not --planned-labels');
   if (!SPL.sh.includes(meta.speaker)) refuse('--phones speaker ' + meta.speaker + ' is not a held-out speaker in SPLIT (' + (SPL.sh.join(' ') || 'none listed') + ')');
-  const list = calFrom.split(',').map(f => { let x; try { x = loadPhones(fs.readFileSync(f, 'utf8')); } catch(e) { refuse(f + ': ' + e.message); }
-    if (!SPL.sc.includes(x.meta.speaker)) refuse(f + ': speaker ' + x.meta.speaker + ' is not a calibration speaker in SPLIT (a held-out speaker never chooses tau)');
-    ['havara', 'model', 'model_sha256', 'mock'].forEach(k => { if (x.meta[k] !== meta[k]) refuse(f + ': ' + k + ' differs from the held-out file (' + x.meta[k] + ' / ' + meta[k] + ')'); });
+  const list = calFrom.split(',').map(fl => { let x; try { x = loadPhones(fs.readFileSync(fl, 'utf8')); } catch(e) { refuse(fl + ': ' + e.message); }
+    if (!SPL.sc.includes(x.meta.speaker)) refuse(fl + ': speaker ' + x.meta.speaker + ' is not a calibration speaker in SPLIT (a held-out speaker never chooses tau)');
+    ['havara', 'model', 'model_sha256', 'mock'].forEach(k => { if (x.meta[k] !== meta[k]) refuse(fl + ': ' + k + ' differs from the held-out file (' + x.meta[k] + ' / ' + meta[k] + ')'); });
     return x; });
   calSpk = list.map(x => x.meta.speaker); if (new Set(calSpk).size !== calSpk.length) refuse('a calibration speaker is given twice');
-  ({tau, cal, why:noWhy} = calibrate(list.map(x => x.heard), hv));
-  const amb = evalAmb(hv), cell = (hs, part) => tally([].concat(...hs.map(h => runAll(h, hv, tau).filter(x => half(x.r.id) === part && !amb.has(x.r.id)))));
-  const calH = list.map(x => x.heard), f = t => `right ${t.rightAcc}/${t.right} (false red ${t.fr}), misses caught ${t.det}/${t.wrong} (false green ${t.fg}), no-evidence to grown-up ${t.noneUnc}/${t.none}, uncertain ${t.unc}`;
-  const res = runAll(heard, hv, tau), esc = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
-  fs.writeFileSync(out, ['id,prediction,confidence,engine,engine_version,latency_ms,cost,evidence,havara,split'].concat(res.map(({r, d}) =>
-    [r.id, d.p, d.conf == null ? '' : d.conf.toFixed(3), 'phone-adapter' + (meta.mock ? '-MOCK' : ''), meta.model + ' ' + meta.model_sha256 + ' tau=' + (tau === null ? 'none' : tau), (heard[r.id] || {}).latency_ms || 0, 0, d.why || '', hv, 'heldout-speaker/' + (half(r.id) === 'cal' ? 'calibration-pair' : 'heldout-pair')].map(esc).join(','))).join('\n') + '\n');
-  console.log(`${meta.mock ? 'MOCK tokens (no audio; says nothing about any engine or reader). ' : ''}havara ${hv}; tau ${tau === null ? 'NONE: no safe operating point (' + noWhy + '), every read to the grown-up' : tau} from calibration speakers ${calSpk.join(' ')} on calibration pairs only
+  const used = [meta.speaker, ...calSpk], extra = truths.filter(t => !used.includes(t.speaker)).map(t => t.speaker); if (extra.length) refuse('truth for ' + extra.join(' ') + ' has no phones file in this run');
+  const hoTruth = truthFor(meta, '--phones'), calX = list.map((x, i) => ({heard:x.heard, truth:truthFor(x.meta, calFrom.split(',')[i])}));
+  ({tau, cal, why:noWhy} = calibrate(calX, hv));   /* the held-out truth is not passed in: it cannot choose tau */
+  const cell = (xs, part) => tally([].concat(...xs.map(x => runAll(x.heard, hv, tau, x.truth).filter(y => half(y.r.id) === part))));
+  writePred(runAll(heard, hv, tau, hoTruth), tau, r => 'heldout-speaker/' + (half(r.id) === 'cal' ? 'calibration-pair' : 'heldout-pair'));
+  console.log(`${meta.mock ? 'MOCK tokens (no audio; says nothing about any engine or reader). ' : ''}havara ${hv}; scored against ${TRUTHWORD}; tau ${tau === null ? 'NONE: no safe operating point (' + noWhy + '), every read to the grown-up' : tau} from calibration speakers ${calSpk.join(' ')} on calibration pairs only
   fit (calibration speakers x calibration pairs): ${cal ? f(cal) : 'n/a'}
-  calibration speakers x held-out pairs: ${f(cell(calH, 'test'))}
-  held-out speaker ${meta.speaker} x calibration pairs: ${f(cell([heard], 'cal'))}
-  HEADLINE held-out speaker ${meta.speaker} x held-out pairs: ${f(cell([heard], 'test'))}
-ambiguous for ${hv} (scoring only): ${[...amb].join(' ') || 'none'}\n-> ${out}`);
+  calibration speakers x held-out pairs: ${f(cell(calX, 'test'))}
+  held-out speaker ${meta.speaker} x calibration pairs: ${f(cell([{heard, truth:hoTruth}], 'cal'))}
+  HEADLINE held-out speaker ${meta.speaker} x held-out pairs: ${f(cell([{heard, truth:hoTruth}], 'test'))}
+-> ${out}`);
   process.exit(0); }
-if (process.argv.includes('--calibrate')) ({tau, cal, why:noWhy} = calibrate(heard, hv));
+const truth = truthFor(meta, '--phones');
+if (!planned && truths.length !== 1) refuse('without --split, give exactly one truth file (the --phones speaker)');
+if (process.argv.includes('--calibrate')) ({tau, cal, why:noWhy} = calibrate([{heard, truth}], hv));
 else { tau = Number(arg('--tau', .7)); if (!(isFinite(tau) && tau > 0 && tau <= 1)) refuse('--tau must be a number above 0 and at most 1'); }
-const amb = evalAmb(hv), res = runAll(heard, hv, tau), test = tally(res.filter(x => half(x.r.id) === 'test' && !amb.has(x.r.id)));
-const esc = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
-const csv = ['id,prediction,confidence,engine,engine_version,latency_ms,cost,evidence,havara,split'].concat(res.map(({r, d}) =>
-  [r.id, d.p, d.conf == null ? '' : d.conf.toFixed(3), 'phone-adapter' + (meta.mock ? '-MOCK' : ''), meta.model + ' ' + meta.model_sha256 + ' tau=' + (tau === null ? 'none' : tau), (heard[r.id] || {}).latency_ms || 0, 0, d.why || '', hv, half(r.id)].map(esc).join(',')));
-fs.writeFileSync(out, csv.join('\n') + '\n');
-const f = t => `right ${t.rightAcc}/${t.right} (false red ${t.fr}), misses caught ${t.det}/${t.wrong} (false green ${t.fg}), no-evidence to grown-up ${t.noneUnc}/${t.none}, uncertain ${t.unc}`;
-console.log(`${meta.mock ? 'MOCK tokens (no audio). ' : ''}havara ${hv}, ${tau === null ? 'NO SAFE OPERATING POINT (' + noWhy + '): every read goes to the grown-up' : 'tau ' + tau}${cal ? ' (calibrated on the calibration pairs: ' + f(cal) + ')' : ''}\nheld-out pairs, SAME speaker (pair split only, not a speaker hold-out; use --split --calibrate-from for that): ${f(test)}\nambiguous for ${hv} (scoring only, never a runtime exception): ${[...amb].join(' ') || 'none'}\n-> ${out}`);
+const res = runAll(heard, hv, tau, truth), test = tally(res.filter(x => half(x.r.id) === 'test'));
+writePred(res, tau, r => half(r.id));
+console.log(`${meta.mock ? 'MOCK tokens (no audio). ' : ''}havara ${hv}; scored against ${TRUTHWORD}; ${tau === null ? 'NO SAFE OPERATING POINT (' + noWhy + '): every read goes to the grown-up' : 'tau ' + tau}${cal ? ' (calibrated on the calibration pairs: ' + f(cal) + ')' : ''}\nheld-out pairs, SAME speaker (pair split only, not a speaker hold-out; use --split --calibrate-from for that): ${f(test)}\n-> ${out}`);

@@ -14,7 +14,12 @@
    node kit.js                                  papers: docs/kriah/royal/speech-kit/{RECORDING-SCRIPT.md, ANSWER-KEY.csv, SPLIT.json, MANIFEST-TEMPLATE.json}
    node kit.js blind   --out D                  D/KEY.csv (coordinator only), D/BLIND-L1.csv, D/BLIND-L2.csv, D/COPY-PLAN.txt (crypto-random codes)
    node kit.js merge   --key D/KEY.csv --l1 a.csv --l2 b.csv --havara h --out D    D/AGREED.csv, D/ADJUDICATE.csv (blind), D/KEY-ADJ.csv
-   node kit.js resolve --dir D --adjudicated D/ADJUDICATE.csv --havara h          D/truth.csv + D/truth-corrections.csv for bench.js
+   node kit.js resolve --dir D --adjudicated D/ADJUDICATE.csv --havara h --speaker V1
+                                                D/truth.csv + D/truth-corrections.csv for bench.js, and D/actual-truth.csv for adapter.js --truth:
+                                                every clip of that ONE speaker, what was really heard: RIGHT / NOT_YET / AMBIGUOUS / NO_EVIDENCE
+                                                (NO_SPEECH, OTHER_SPEECH) / UNRESOLVED (UNCLEAR, or not readable as sounds), never the plan
+   node kit.js mock-session --out D --speaker MOCK-V1 --havara h --seed 5 [--heard P01-A=<pointed Hebrew>,P02-B=NO_SPEECH] [--adjudicate UNCLEAR]
+                                                made-up listeners hear each card as planned unless --heard says otherwise (MOCK only)
    node kit.js --self-test                      MOCK sheets only
    Add --mock to blind/merge/resolve only for made-up sheets; without it, D must be outside any git worktree. */
 'use strict';
@@ -130,7 +135,9 @@ function verdict(r, h, hv){ if (h === 'UNCLEAR' || h === 'NO_SPEECH' || h === 'O
   if (pointed(h) === pointed(r.target)) return {label:'RIGHT', text:h};
   if (a === b) return {label:'AMBIGUOUS', text:h, why:'written differently, sounds the same in ' + hv};
   return {label:'NOT_YET', text:h, why:diff(a.split(' '), b.split(' '))}; }
-function resolve(dir, adjText, hv){ if (!HVS.includes(hv)) throw new Refused('unknown havara ' + hv);
+const ACTUAL = {RIGHT:'RIGHT', NOT_YET:'NOT_YET', AMBIGUOUS:'AMBIGUOUS', NO_SPEECH:'NO_EVIDENCE', OTHER_SPEECH:'NO_EVIDENCE', UNCLEAR:'UNRESOLVED'};
+function speakerCode(sp, mock){ if (typeof sp !== 'string' || !(mock ? /^MOCK-V\d{1,2}$/ : /^V\d{1,2}$/).test(sp)) throw new Refused('--speaker must be a volunteer code (' + (mock ? 'MOCK-V1' : 'V1') + ', ...), never a name'); return sp; }
+function resolve(dir, adjText, hv, speaker, mock){ if (!HVS.includes(hv)) throw new Refused('unknown havara ' + hv); speakerCode(speaker, !!mock);
   const rows = load(), heard = {}, unresolved = [];
   parseCSV(fs.readFileSync(path.join(dir, 'AGREED.csv'), 'utf8')).forEach(r => { heard[r.id] = heardValue(r.heard, 'AGREED ' + r.id); });
   const kadj = new Map(parseCSV(fs.readFileSync(path.join(dir, 'KEY-ADJ.csv'), 'utf8')).map(r => [r.code, r.id]));
@@ -141,14 +148,19 @@ function resolve(dir, adjText, hv){ if (!HVS.includes(hv)) throw new Refused('un
     const d = String(r.decision).trim(); if (!d) throw new Refused('adjudication ' + r.code + ': no decision (A, B, UNCLEAR or what was heard)');
     const v = d.toUpperCase() === 'A' ? heardValue(r.heard_a, r.code) : d.toUpperCase() === 'B' ? heardValue(r.heard_b, r.code) : heardValue(d, 'adjudication ' + r.code);
     if (v === 'UNCLEAR') { unresolved.push(id); continue; } heard[id] = v; }
-  const out = [], amb = [], head = Object.keys(rows[0]);
-  for (const r of rows){ if (heard[r.id] === undefined) continue; const t = verdict(r, heard[r.id], hv);
+  const out = [], amb = [], head = Object.keys(rows[0]), actual = [];
+  for (const r of rows){ const h = heard[r.id];
+    if (h === undefined && !unresolved.includes(r.id)) throw new Refused(r.id + ': in neither AGREED nor the adjudication (a sheet was cut)');
+    const t = h === undefined ? {label:'UNCERTAIN'} : verdict(r, h, hv);
+    actual.push({speaker, id:r.id, havara:hv, actual_label:h === undefined ? 'UNRESOLVED' : ACTUAL[h] || ACTUAL[t.label] || 'UNRESOLVED', mock:mock ? 'true' : 'false'});
+    if (h === undefined) continue;
     if (t.label === 'AMBIGUOUS'){ amb.push({id:r.id, why:t.why}); out.push(Object.assign({}, r, {planned_utterance:t.text, proposed_label:'NOT_YET', approved_havara:hv, notes:'heard: ' + t.why})); }
     else out.push(Object.assign({}, r, {planned_utterance:t.text, proposed_label:t.label, approved_havara:hv, notes:t.why ? 'heard: ' + t.why : ''})); }
   fs.writeFileSync(path.join(dir, 'truth.csv'), toCSV(head, out));
+  fs.writeFileSync(path.join(dir, 'actual-truth.csv'), toCSV(['speaker', 'id', 'havara', 'actual_label', 'mock'], actual));
   fs.writeFileSync(path.join(dir, 'truth-corrections.csv'), toCSV(['id', 'havara', 'original_label', 'corrected_label', 'reason', 'source', 'date', 'reviewer'],
     amb.map(a => ({id:a.id, havara:hv, original_label:'NOT_YET', corrected_label:'AMBIGUOUS', reason:a.why, source:'blind listeners', date:'', reviewer:'two listeners or adjudicator'}))));
-  return {n:out.length, amb:amb.map(a => a.id), unresolved, labels:out.reduce((o, r) => (o[r.proposed_label] = (o[r.proposed_label] || 0) + 1, o), {})}; }
+  return {n:out.length, amb:amb.map(a => a.id), unresolved, actual:actual.reduce((o, r) => (o[r.actual_label] = (o[r.actual_label] || 0) + 1, o), {}), labels:out.reduce((o, r) => (o[r.proposed_label] = (o[r.proposed_label] || 0) + 1, o), {})}; }
 
 /* ---------- self-test: MOCK sheets only (made-up hearings; no voice, no audio) ---------- */
 function selfTest(){ const rows = load(), byId = Object.fromEntries(rows.map(r => [r.id, r])), ok = [], bad = [];
@@ -164,7 +176,8 @@ function selfTest(){ const rows = load(), byId = Object.fromEntries(rows.map(r =
   const session = (o1, o2, adjFill, hv) => { const d = tmp(); makeBlind(d, {seed:5}); const l1 = fill(d, 'L1', o1), l2 = fill(d, 'L2', o2);
     const m = merge(R(path.join(d, 'KEY.csv')), l1, l2, hv || 'yeshivish', d, {seed:5});
     const adj = parseCSV(R(path.join(d, 'ADJUDICATE.csv'))).map(r => Object.assign(r, {decision:adjFill ? adjFill(r) : 'A'}));
-    const res = resolve(d, toCSV(['code', 'heard_a', 'heard_b', 'decision'], adj), hv || 'yeshivish'); return {d, m, res}; };
+    const res = resolve(d, toCSV(['code', 'heard_a', 'heard_b', 'decision'], adj), hv || 'yeshivish', 'MOCK-V1', true); return {d, m, res}; };
+  const actualOf = d => Object.fromEntries(parseCSV(R(path.join(d, 'actual-truth.csv'))).map(r => [r.id, r]));
 
   t('blind sheets: only code and heard; no id, target, card, intent or answer', () => { const d = tmp(); makeBlind(d, {seed:3});
     for (const L of ['L1', 'L2']){ const txt = R(path.join(d, 'BLIND-' + L + '.csv')); if (txt.split('\n')[0] !== 'code,heard') return 'header ' + txt.split('\n')[0];
@@ -207,7 +220,19 @@ function selfTest(){ const rows = load(), byId = Object.fromEntries(rows.map(r =
   refuses('real sheets inside a git worktree are refused', () => outDir(path.join(ROOT, 'docs', 'tmp-speech-sheets'), false), /inside a git worktree/);
   t('mock sheets may be written anywhere; real ones outside a worktree are accepted', () => { outDir(tmp(), false); return true; });
   refuses('an adjudication with no decision is refused', () => { const d = tmp(); makeBlind(d, {seed:2}); merge(R(path.join(d, 'KEY.csv')), fill(d, 'L1', {'P01-A':'בִּ'}), fill(d, 'L2'), 'yeshivish', d, {seed:2});
-    return resolve(d, R(path.join(d, 'ADJUDICATE.csv')), 'yeshivish'); }, /no decision/);
+    return resolve(d, R(path.join(d, 'ADJUDICATE.csv')), 'yeshivish', 'MOCK-V1', true); }, /no decision/);
+  t('actual-truth: all 100 clips of one speaker, what was heard (planned-right read wrong = NOT_YET; planned-wrong read right = RIGHT)', () => {
+    const {d, res} = session({'P01-A':'בַּ', 'P01-B':'בָּ'}, {'P01-A':'בַּ', 'P01-B':'בָּ'}), a = actualOf(d);
+    if (Object.keys(a).length !== 100 || Object.values(a).some(r => r.speaker !== 'MOCK-V1' || r.havara !== 'yeshivish' || r.mock !== 'true')) return 'rows/speaker/havara';
+    return a['P01-A'].actual_label === 'NOT_YET' && a['P01-B'].actual_label === 'RIGHT' && res.actual.RIGHT === 50 && res.actual.NOT_YET === 44 ? true : JSON.stringify([a['P01-A'], a['P01-B'], res.actual]); });
+  t('actual-truth: NO_SPEECH/OTHER_SPEECH = NO_EVIDENCE; UNCLEAR (agreed or adjudicated) = UNRESOLVED, counted apart', () => {
+    const {d} = session({'P04-A':'OTHER_SPEECH', 'P05-A':'UNCLEAR', 'P02-A':'מַ'}, {'P04-A':'OTHER_SPEECH', 'P05-A':'UNCLEAR'}, () => 'UNCLEAR'), a = actualOf(d);
+    return a['P04-A'].actual_label === 'NO_EVIDENCE' && a['P05-A'].actual_label === 'UNRESOLVED' && a['P02-A'].actual_label === 'UNRESOLVED' ? true : JSON.stringify([a['P04-A'], a['P05-A'], a['P02-A']]); });
+  t('actual-truth: same sounds, different nekudos = AMBIGUOUS (not NOT_YET)', () => { const a = actualOf(session(null, null, null, 'chassidish').d); return a['P10-B'].actual_label === 'AMBIGUOUS' && a['P40-B'].actual_label === 'AMBIGUOUS' ? true : a['P10-B'].actual_label; });
+  refuses('resolve with a name as speaker is refused', () => { const d = tmp(); makeBlind(d, {seed:2}); merge(R(path.join(d, 'KEY.csv')), fill(d, 'L1'), fill(d, 'L2'), 'yeshivish', d, {seed:2}); return resolve(d, R(path.join(d, 'ADJUDICATE.csv')), 'yeshivish', 'Moshe', true); }, /never a name/);
+  refuses('resolve with a real code on a mock session is refused', () => { const d = tmp(); makeBlind(d, {seed:2}); merge(R(path.join(d, 'KEY.csv')), fill(d, 'L1'), fill(d, 'L2'), 'yeshivish', d, {seed:2}); return resolve(d, R(path.join(d, 'ADJUDICATE.csv')), 'yeshivish', 'V1', true); }, /volunteer code/);
+  refuses('resolve with a cut AGREED sheet is refused', () => { const d = tmp(); makeBlind(d, {seed:2}); merge(R(path.join(d, 'KEY.csv')), fill(d, 'L1'), fill(d, 'L2'), 'yeshivish', d, {seed:2});
+    const f = path.join(d, 'AGREED.csv'); fs.writeFileSync(f, R(f).split('\n').slice(0, -3).join('\n') + '\n'); return resolve(d, R(path.join(d, 'ADJUDICATE.csv')), 'yeshivish', 'MOCK-V1', true); }, /in neither AGREED/);
   t('the recording order keeps each pair apart and is the same every time', () => { const a = order(rows).map(r => r.id).join(); return a === order(rows).map(r => r.id).join() && !/(P\d\d)-.,\1-/.test(a) ? true : 'order changed or pair adjacent'; });
   t('SPLIT: 25 calibration and 25 held-out pairs, at least 2 of each in every group of 5, no overlap', () => { const s = split(rows), c = new Set(s.pairs.calibration);
     if (c.size !== 25 || s.pairs.heldout.length !== 25 || s.pairs.heldout.some(p => c.has(p))) return 'sizes ' + c.size + '/' + s.pairs.heldout.length;
@@ -222,8 +247,17 @@ if (require.main === module){ const a = process.argv, g = k => { const i = a.ind
     if (cmd === 'blind'){ const d = outDir(g('--out'), mock); console.log('blind: ' + makeBlind(d, {seed:mock && g('--seed') ? +g('--seed') : null}).codes + ' codes in ' + d + (mock ? ' (MOCK)' : '')); }
     else if (cmd === 'merge'){ const d = outDir(g('--out'), mock); const m = merge(fs.readFileSync(g('--key'), 'utf8'), fs.readFileSync(g('--l1'), 'utf8'), fs.readFileSync(g('--l2'), 'utf8'), g('--havara'), d, {seed:mock && g('--seed') ? +g('--seed') : null});
       console.log(`merge: ${m.agreed} agreed, ${m.adjudicate} to a separate blind adjudicator (ADJUDICATE.csv)`); }
-    else if (cmd === 'resolve'){ const d = outDir(g('--dir'), mock); const r = resolve(d, fs.readFileSync(g('--adjudicated'), 'utf8'), g('--havara'));
-      console.log(`truth: ${r.n} trials ${JSON.stringify(r.labels)}; ambiguous ${r.amb.join(' ') || 'none'}; unresolved ${r.unresolved.length}`); }
+    else if (cmd === 'resolve'){ const d = outDir(g('--dir'), mock); const r = resolve(d, fs.readFileSync(g('--adjudicated'), 'utf8'), g('--havara'), g('--speaker'), mock);
+      console.log(`truth: ${r.n} trials ${JSON.stringify(r.labels)}; ambiguous ${r.amb.join(' ') || 'none'}; unresolved ${r.unresolved.length}; actual-truth ${JSON.stringify(r.actual)}`); }
+    else if (cmd === 'mock-session'){ const d = outDir(g('--out'), true), hv = g('--havara') || 'yeshivish', seed = +(g('--seed') || 5), sp = speakerCode(g('--speaker'), true);
+      const over = Object.fromEntries((g('--heard') || '').split(',').filter(Boolean).map(x => { const i = x.indexOf('='); return [x.slice(0, i), x.slice(i + 1)]; }));
+      const rows = load(), byId = Object.fromEntries(rows.map(r => [r.id, r])); Object.keys(over).forEach(id => { if (!byId[id]) throw new Refused(id + ' is not a trial'); });
+      makeBlind(d, {seed}); const key = parseCSV(fs.readFileSync(path.join(d, 'KEY.csv'), 'utf8'));
+      const fillL = L => toCSV(['code', 'heard'], key.filter(k => k.listener === L).map(k => ({code:k.code, heard:over[k.id] !== undefined ? over[k.id] : isEvidence(byId[k.id].planned_utterance) ? byId[k.id].planned_utterance : 'NO_SPEECH'})));
+      merge(fs.readFileSync(path.join(d, 'KEY.csv'), 'utf8'), fillL('L1'), fillL('L2'), hv, d, {seed});
+      const adj = parseCSV(fs.readFileSync(path.join(d, 'ADJUDICATE.csv'), 'utf8')).map(r => Object.assign(r, {decision:g('--adjudicate') || 'A'}));
+      const r = resolve(d, toCSV(['code', 'heard_a', 'heard_b', 'decision'], adj), hv, sp, true);
+      console.log(`MOCK session ${sp} (made-up listeners, no audio): actual-truth ${JSON.stringify(r.actual)} -> ${path.join(d, 'actual-truth.csv')}`); }
     else console.log('kit: ' + writeKit().cards + ' cards written to ' + path.relative(ROOT, KIT));
   } catch (e) { if (e instanceof Refused) { console.error('REFUSED: ' + e.message); process.exit(2); } throw e; } }
-module.exports = {order, split, makeBlind, merge, resolve, heardValue, Refused};
+module.exports = {order, split, makeBlind, merge, resolve, heardValue, Refused, ACTUAL};

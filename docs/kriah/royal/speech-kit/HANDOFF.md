@@ -7,7 +7,8 @@
 | `06b1f7b0c` | `infer.py` (offline, approved manifest only), `adapter.js` (phones to RIGHT / NOT_YET / UNCERTAIN, with calibrated abstain), havara-specific corrections, volunteer protocol draft |
 | `468c86459` | Dot's noon review: bad or mixed input refused, true CTC blank, no safe calibration means no operating point, ambiguity only when scoring |
 | `37f570c52` | first kit: recording script, scorer sheet, manifest template, rubric, sources shortlist, handoff (kept as the proof Dot reviewed) |
-| this commit | Dot's 22:00 review: blind two-listener first pass with crypto-random codes (`kit.js blind/merge`), separate blind adjudication, truth against the target only at the end (`kit.js resolve`); ANSWER-KEY replaces the scorer sheet (never shown to listeners); SPLIT.json + `adapter.js --split --calibrate-from` (held-out speakers and pairs, headline = held-out x held-out, refusals for any leak); speaker codes in infer.py and phones files (names refused); free text limited to short pointed Hebrew or fixed words, real sheets refused inside a git worktree; corrected sources wording; protocol steps updated |
+| `f2e9e04ed` | Dot's 22:00 review: blind two-listener first pass with crypto-random codes (`kit.js blind/merge`), separate blind adjudication, truth against the target only at the end (`kit.js resolve`); ANSWER-KEY replaces the scorer sheet (never shown to listeners); SPLIT.json + `adapter.js --split --calibrate-from` (held-out speakers and pairs, headline = held-out x held-out, refusals for any leak); speaker codes in infer.py and phones files (names refused); free text limited to short pointed Hebrew or fixed words, real sheets refused inside a git worktree; corrected sources wording; protocol steps updated |
+| this commit | Royal board MUST (DEC25) on f2e9e04ed: the adapter's tally, calibration and report now count against each speaker's ADJUDICATED actual truth (`kit.js resolve --speaker` writes `actual-truth.csv`; `adapter.js --truth`), never the planned `proposed_label`; strict speaker/clip/havara/mock matching with refusals for missing, repeated, extra or mismatched truth; UNRESOLVED and AMBIGUOUS counted apart from NO_EVIDENCE; held-out truth never reaches calibration; `kit.js mock-session` for made-up sessions; receipt `speech-kit/RECEIPT-ACTUAL-TRUTH.md` |
 
 **What the tests are:** mock only (made-up phone tokens and made-up listener sheets). **This is not a voice test.** No audio was recorded or used, no model was run, no provider was used, nobody was contacted, nothing was released.
 
@@ -15,6 +16,7 @@
 - **Truth = what two BLIND listeners heard (and, where they differ, a separate blind adjudicator), never what the card planned.** Listeners see only random codes; the target enters only in `kit.js resolve` (Dot 22:00: the old scorer sheet showed target, card and expected sounds to the raters).
 - **The kit finds ambiguity by sound.** It reached P40-B (all havaros) and P10-B (chassidish only) on its own, the same as the hand-written corrections. The corrections file stays as the audit record.
 - **Unresolved trials (adjudicator UNCLEAR) are left out and counted, never guessed.**
+- **The adapter scores against what each speaker actually said, never the plan** (Royal board MUST, DEC25). A volunteer who misreads a RIGHT card makes that clip NOT_YET for that volunteer only; a model that says RIGHT there is a false green. UNRESOLVED (listeners could not tell) is counted apart and is never no-evidence. `--planned-labels` is a dry run only and is refused for a speaker hold-out.
 - **Free text cannot carry a name:** only pointed Hebrew of at most 3 words or UNCLEAR / NO_SPEECH / OTHER_SPEECH; Latin, digits, punctuation, long or unpointed text refused; real sheets refused inside a git worktree.
 - **No tuning on held-out data:** tau comes only from calibration speakers on calibration pairs; the headline is held-out speaker x held-out pairs. On MOCK tokens the hold-out already shows its value: a tau safe on calibration (every no-evidence to the grown-up) let 2 of 6 held-out no-evidence trials through. Not tuned away: it is what a real run must check.
 - **Sources:** the only *presently verified* suitable source of test audio is consenting school adults; licensed external human recordings may qualify if separately verified.
@@ -30,8 +32,8 @@
 ## How to run the checks (no audio, about 5 seconds)
 ```
 cd kriah-site/tools/speech-bench
-node kit.js --self-test        # 29 ok (MOCK sheets)
-node adapter.js --self-test    # all ok (59, MOCK tokens; includes the split refusals)
+node kit.js --self-test        # 35 ok (MOCK sheets)
+node adapter.js --self-test    # all ok (85, MOCK tokens; split and truth refusals, planned-right/actual-wrong and converse)
 python3 infer.py --self-test   # all ok (12)
 node bench.js                  # rewrites docs/kriah/royal/SPEECH-BENCH-REPORT.md (same input, same file)
 node kit.js                    # rewrites speech-kit/ RECORDING-SCRIPT.md, ANSWER-KEY.csv, SPLIT.json, MANIFEST-TEMPLATE.json (same input, same files)

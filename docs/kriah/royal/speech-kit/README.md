@@ -45,15 +45,18 @@
 - **The adjudicator** is a third adult, not listener 1 or 2. For each code they write `A`, `B`, `UNCLEAR`, or their own hearing in the same allowed form. UNCLEAR is left out and counted as unresolved.
 
 ## 4. Only now, against the target
-`kit.js resolve --dir <folder> --adjudicated ADJUDICATE.csv --havara h` is the only step that sees the target. It writes `truth.csv` and `truth-corrections.csv` for the bench:
+`kit.js resolve --dir <folder> --adjudicated ADJUDICATE.csv --havara h --speaker V1` is the only step that sees the target. It writes `truth.csv` and `truth-corrections.csv` for the bench, and `actual-truth.csv` (one row per clip of that one speaker: `speaker,id,havara,actual_label,mock`) for the adapter:
 
-| what was heard (agreed or adjudicated) | truth |
-|---|---|
-| the target's exact pointing | RIGHT |
-| different sounds from the target in this havara | NOT_YET (difference named, e.g. ɔ→a) |
-| different pointing, same sounds in this havara | AMBIGUOUS (scored apart; found by sound: P40-B in every havara, P10-B in chassidish) |
-| UNCLEAR, NO_SPEECH, OTHER_SPEECH | UNCERTAIN (no evidence: the grown-up decides) |
-| adjudicator UNCLEAR | left out, counted as unresolved |
+| what was heard (agreed or adjudicated) | truth.csv | actual-truth.csv |
+|---|---|---|
+| the target's exact pointing | RIGHT | RIGHT |
+| different sounds from the target in this havara | NOT_YET (difference named, e.g. ɔ→a) | NOT_YET |
+| different pointing, same sounds in this havara | AMBIGUOUS (scored apart; P40-B in every havara, P10-B in chassidish) | AMBIGUOUS |
+| NO_SPEECH, OTHER_SPEECH | UNCERTAIN | NO_EVIDENCE |
+| UNCLEAR (both listeners), not readable as sounds | UNCERTAIN | UNRESOLVED |
+| adjudicator UNCLEAR | left out, counted as unresolved | UNRESOLVED |
+
+A clip in neither AGREED nor the adjudication (a cut sheet) is refused.
 
 ## 5. Calibration vs held-out (no tuning on the held-out data)
 **Before the session:**
@@ -62,8 +65,13 @@
 
 **The run:**
 ```
-adapter.js --phones <held-out V>.jsonl --split SPLIT.json --calibrate-from <cal V1>.jsonl,<cal V2>.jsonl --out pred.csv
+adapter.js --phones <held-out V>.jsonl --split SPLIT.json --calibrate-from <cal V1>.jsonl,<cal V2>.jsonl \
+           --truth <V1 dir>/actual-truth.csv,<V2 dir>/actual-truth.csv,<held-out V dir>/actual-truth.csv --out pred.csv
 ```
+- **Every count is against what that speaker actually said** (Royal board MUST, DEC25), never the planned `proposed_label`. Each phones file is matched to exactly one truth file by speaker code, with the same havara and mock status. **Refused:** no `--truth`; a speaker with no truth file, or two; a truth file whose speaker is not in the run; the same file twice; a truth file with a missing, repeated or unknown clip, a name, two speakers or havaros, an unknown label or an extra column.
+- **UNRESOLVED** (the listeners could not tell) and **AMBIGUOUS** are counted apart and scored in no cell. Only **NO_EVIDENCE** rows count as no-evidence.
+- The held-out speaker's truth is never passed to calibration: changing it changes only the headline, never tau or the fit (self-test).
+- `--planned-labels` uses the plan instead of truth, only as a dry run of the pipe, and is refused for a speaker hold-out.
 - tau is chosen **only** from calibration speakers on calibration pairs.
 - **Refused:** a held-out speaker used to calibrate; a calibration speaker used as the held-out file; a speaker on both sides; a pair on both sides; files with different havara, model or mock status.
 
@@ -106,14 +114,14 @@ node kriah-site/tools/speech-bench/kit.js                                   # pa
 node kriah-site/tools/speech-bench/kit.js blind --out <laptop>/s1
 python3 kriah-site/tools/speech-bench/infer.py --manifest <laptop>/V1/manifest.json --model-dir <laptop>/model --out <laptop>/V1.jsonl   # per volunteer
 node kriah-site/tools/speech-bench/kit.js merge --key <laptop>/s1/KEY.csv --l1 <laptop>/s1/BLIND-L1.csv --l2 <laptop>/s1/BLIND-L2.csv --havara <h> --out <laptop>/s1
-node kriah-site/tools/speech-bench/kit.js resolve --dir <laptop>/s1 --adjudicated <laptop>/s1/ADJUDICATE.csv --havara <h>
-node kriah-site/tools/speech-bench/adapter.js --phones <laptop>/V2.jsonl --split <laptop>/SPLIT.json --calibrate-from <laptop>/V1.jsonl --out <laptop>/pred.csv
+node kriah-site/tools/speech-bench/kit.js resolve --dir <laptop>/s1 --adjudicated <laptop>/s1/ADJUDICATE.csv --havara <h> --speaker V1   # one session per volunteer
+node kriah-site/tools/speech-bench/adapter.js --phones <laptop>/V2.jsonl --split <laptop>/SPLIT.json --calibrate-from <laptop>/V1.jsonl --truth <laptop>/s1/actual-truth.csv,<laptop>/s2/actual-truth.csv --out <laptop>/pred.csv
 node kriah-site/tools/speech-bench/bench.js --csv <laptop>/s1/truth.csv --corrections <laptop>/s1/truth-corrections.csv --predictions <laptop>/pred.csv --out <laptop>
 ```
 One blind session is per volunteer: the truth for each volunteer comes from that volunteer's own audio.
 
 **Checks with no audio (all mock):**
-- `node kit.js --self-test`: 29 ok
-- `node adapter.js --self-test`: 59 ok
+- `node kit.js --self-test`: 35 ok
+- `node adapter.js --self-test`: 85 ok, all ok
 - `python3 infer.py --self-test`: 12 ok
 - `node bench.js`: the fixture report, unchanged
