@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Castle of Keys • Mission Lab</title>
+<!-- G-CASTLE-PUZZLE private proof (lab only, not linked from the app). Code-drawn world, no new pictures or sounds.
+     The banks judge every answer: games/yard/bank.js (YARDBANK), games/snowline/ws-bank.js + bank.js (SNOWBANK), games/river/bank.js (RIVERBANK).
+     No server, no money, no saving. -->
+<style>
+:root{color-scheme:dark;font-family:system-ui,"Segoe UI",sans-serif;--gold:#f3c95a;--ink:#f4efe3;--muted:#c9bfa8;--panel:#2a2320;--edge:#5b4a3c}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#17120f;color:var(--ink);overflow:hidden}
+button{font:inherit;font-weight:700;color:var(--ink);background:#3b302a;border:1px solid #7a6553;border-radius:10px;padding:.5rem .8rem;cursor:pointer;touch-action:manipulation}
+button:hover{background:#4a3c33}button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.gold{background:linear-gradient(#f6d77c,#d9a93a);color:#2b1d06;border-color:#f7e2a0}
+.shell{display:grid;grid-template-rows:auto auto 1fr auto;height:100dvh;max-width:1500px;margin:auto;padding:8px;gap:6px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.head h1{font-size:clamp(1rem,2.2vw,1.4rem);margin:0;letter-spacing:.02em}.head .where{font-size:.85rem;color:var(--muted)}
+.head .btns{display:flex;gap:6px}.head .btns button{padding:.4rem .65rem;font-size:.9rem}
+.task{background:linear-gradient(100deg,#33291f,#271f1a);border:1px solid var(--edge);border-radius:12px;padding:8px 12px;display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:64px}
+.task .ask{font-size:clamp(1.05rem,2.3vw,1.5rem);font-weight:800}.task .sub{font-size:.9rem;color:var(--muted);margin-top:2px}
+.task .side{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.world{position:relative;min-height:0;border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:#0d0a08}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.say{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);max-width:min(92%,760px);background:#1d1714f0;border:1px solid #8a7259;border-radius:12px;padding:9px 13px;font-size:1rem;line-height:1.35;display:none}
+.say.on{display:block}.say.good{border-color:#9bd36a}.say.miss{border-color:#e7a35a}.say b{color:var(--gold)}
+.pad{display:flex;justify-content:space-between;align-items:center;gap:10px;user-select:none;-webkit-user-select:none}
+.dpad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,46px);gap:4px}
+.dpad button{padding:0;font-size:1.2rem}.dpad .u{grid-column:2}.dpad .l{grid-row:2;grid-column:1}.dpad .r{grid-row:2;grid-column:3}.dpad .d{grid-row:3;grid-column:2}
+.acts{display:flex;gap:8px;align-items:center}.acts button{min-width:88px;min-height:52px}
+.keys{font-size:.82rem;color:var(--muted);text-align:center;flex:1}
+.over{position:absolute;inset:0;background:#0d0a08e8;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+.over.on{display:flex}.card{max-width:560px;background:var(--panel);border:1px solid #8a7259;border-radius:16px;padding:18px 20px;text-align:center}
+.card h2{margin:.1rem 0 .5rem;font-size:1.4rem}.card p{margin:.4rem 0;line-height:1.4;color:#e8dfcc}.card .row{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.stars{font-size:2rem;color:var(--gold);letter-spacing:.2em}
+@media (pointer:fine) and (min-width:900px){.pad .dpad{display:none}}
+@media (max-width:560px){.shell{padding:5px;gap:5px}.task{min-height:56px;padding:6px 9px}.head .where{display:none}.keys{display:none}.dpad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,42px)}}
+</style></head>
+<body>
+<div class="shell">
+  <div class="head"><div><h1>The Castle of Keys</h1><div class="where" id="where">Courtyard</div></div>
+    <div class="btns"><button id="bHelp" title="Show me how (H)">Show me</button><button id="bPause" title="Pause (P)">Pause</button></div></div>
+  <div class="task" id="task"><div><div class="ask" id="ask">Walk to a gate.</div><div class="sub" id="sub">Each gate is a different part of the castle.</div></div>
+    <div class="side" id="side"></div></div>
+  <div class="world" id="world"><canvas id="cv" aria-label="The castle. Walk with the arrow keys or tap where to go."></canvas>
+    <div class="say" id="say" role="status" aria-live="polite"></div>
+    <div class="over on" id="over"><div class="card" id="card"></div></div></div>
+  <div class="pad" id="pad">
+    <div class="dpad"><button class="u" data-d="0,-1" aria-label="Up">▲</button><button class="l" data-d="-1,0" aria-label="Left">◀</button><button class="r" data-d="1,0" aria-label="Right">▶</button><button class="d" data-d="0,1" aria-label="Down">▼</button></div>
+    <div class="keys">Walk: arrow keys or WASD, or tap where to go · Use: Space · Take back: X · Show me: H · Pause: P</div>
+    <div class="acts"><button id="bBack" title="Take one back (X)">Take back</button><button id="bUse" class="gold" title="Use (Space)">Use</button></div>
+  </div>
+</div>
+<script>
+/* the Snowline bank remembers its last mountain in localStorage when it loads; this lab saves nothing, so that one write is skipped */
+(function(){try{var S=window.Storage&&Storage.prototype;if(S){window.__lsKeep=S.setItem;S.setItem=function(){};}}catch(e){}})();
+</script>
+<script src="../../games/yard/bank.js"></script>
+<script src="../../games/snowline/ws-bank.js"></script>
+<script src="../../games/snowline/bank.js"></script>
+<script src="../../games/river/bank.js"></script>
+<script>(function(){try{if(window.__lsKeep)Storage.prototype.setItem=window.__lsKeep;}catch(e){}})();</script>
+<script src="castle.js"></script>
+</body></html>
