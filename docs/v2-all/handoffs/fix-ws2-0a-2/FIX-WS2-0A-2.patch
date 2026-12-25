@@ -1,0 +1,92 @@
+diff --git a/v2/app/g2-words/ws11.js b/v2/app/g2-words/ws11.js
+index 42af14348..8b3212880 100644
+--- a/v2/app/g2-words/ws11.js
++++ b/v2/app/g2-words/ws11.js
+@@ -58,7 +58,7 @@ WSU({
+ "steak": "meat you can grill",
+ "stay": "not go",
+ "break": "to crack into pieces",
+-"main": "the most important one",
++"main": "the big one, the top one",
+ "hay": "grass for a horse to eat"
+ },
+ "RHY": [
+diff --git a/v2/app/g2-words/ws16.js b/v2/app/g2-words/ws16.js
+index d68bea7b9..81aa815c1 100644
+--- a/v2/app/g2-words/ws16.js
++++ b/v2/app/g2-words/ws16.js
+@@ -63,7 +63,7 @@ WSU({
+ "crumb": "A ___ of cake fell on the rug.",
+ "scene": "The last ___ of the play was fun.",
+ "scent": "The rose has a sweet ___.",
+-"gnat": "A ___ is a tiny bug that flies.",
++"gnat": "A ___ is a bug that flies and bites.",
+ "sign": "Stop at the red ___.",
+ "knife": "Cut the cheese with a ___.",
+ "know": "I ___ the way home.",
+@@ -71,7 +71,7 @@ WSU({
+ "writing": "Dovid is ___ a note."
+ },
+ "CLUE": {
+-"gnat": "a tiny bug that flies",
++"gnat": "a bug that flies and bites",
+ "scent": "a smell",
+ "scene": "one part of a play",
+ "wrist": "the part of your arm that bends by your hand",
+diff --git a/v2/app/g2-words/ws3.js b/v2/app/g2-words/ws3.js
+index b13e45a6b..aa2ce6310 100644
+--- a/v2/app/g2-words/ws3.js
++++ b/v2/app/g2-words/ws3.js
+@@ -47,7 +47,7 @@ WSU({
+ "SENT": {
+ "grass": "Cows like to eat ___.",
+ "milk": "Cows give us ___ to drink.",
+-"mask": "Naftali wore a ___ on Purim.",
++"mask": "Naftali had a ___ on Purim.",
+ "plans": "Our class ___ to go on a trip.",
+ "still": "Sit ___ in your seat.",
+ "west": "Does the sun set in the east or in the ___?",
+diff --git a/v2/app/g2-words/ws6.js b/v2/app/g2-words/ws6.js
+index acd178fad..56f952131 100644
+--- a/v2/app/g2-words/ws6.js
++++ b/v2/app/g2-words/ws6.js
+@@ -38,7 +38,7 @@ WSU({
+ "SENT": {
+ "box": "The game came in a big ___.",
+ "dock": "Pull the boat up to the ___.",
+-"cone": "An orange ___ stands in the road.",
++"cone": "A big ___ stands in the road.",
+ "rope": "Max can jump ___ ten times.",
+ "lock": "Bob will ___ the gate.",
+ "nose": "I smell with my ___.",
+diff --git a/v2/app/g2-words/ws8.js b/v2/app/g2-words/ws8.js
+index d1a516ac1..0f7e8d5e4 100644
+--- a/v2/app/g2-words/ws8.js
++++ b/v2/app/g2-words/ws8.js
+@@ -39,7 +39,7 @@ WSU({
+ "badge": "The cop has a ___ on his vest.",
+ "trace": "___ the line with your pen.",
+ "place": "Avi won first ___ in the race.",
+-"range": "The cows ran on the open ___.",
++"range": "The cows ran on the wide ___.",
+ "space": "The stars shine in ___.",
+ "ice": "The pond froze into ___.",
+ "cage": "The bird sings in its ___.",
+diff --git a/v2/tests/mistakes.js b/v2/tests/mistakes.js
+index 97dd0eb3d..06f3aee64 100644
+--- a/v2/tests/mistakes.js
++++ b/v2/tests/mistakes.js
+@@ -24,8 +24,11 @@ module.exports = async function () {
+   const was = Object.values(base).reduce((s, o) => s + Object.values(o).reduce((a, c) => a + c, 0), 0);
+   if (!worse) out.oks.push(`MISTAKES check: ${Object.keys(rep).length} lessons, ${n} left to fix (baseline ${was}), none new`);
+   /* words not taught yet (Word Study Level 2) */
+-  let dec = null; try { dec = cp.execFileSync('python3', [path.join(P, 'decodable.py')], { encoding: 'utf8', maxBuffer: 1 << 24 }); } catch (e) { dec = e.stdout || null; }
+-  if (dec == null) out.oks.push('Words not taught yet: python3 not found here, skipped');
++  /* FIX-WS2-0A-2: only a missing python3 skips; decodable.py failing (e.g. its word list is not in this checkout) is a FAIL, never a quiet skip */
++  let dec = null, broke = ''; try { dec = cp.execFileSync('python3', [path.join(P, 'decodable.py')], { encoding: 'utf8', maxBuffer: 1 << 24, stdio: ['ignore', 'pipe', 'pipe'] }); }
++  catch (e) { if (e.code !== 'ENOENT') broke = String(e.stderr || e.message).trim().split('\n').pop(); }
++  if (broke) out.fails.push('Words not taught yet: decodable.py did not run (' + broke.slice(0, 200) + ')');
++  else if (dec == null) out.oks.push('Words not taught yet: python3 not found here, skipped');
+   else { const bad = [...dec.matchAll(/^## (.+?): (\d+) words he reads/gm)].filter(m => +m[2] > 0);
+     if (bad.length) out.fails.push('Words not taught yet (MISTAKES 0a): ' + bad.map(m => `${m[1]}: ${m[2]}`).join('; ').slice(0, 400) + ' (python3 docs/v2-all/program/decodable.py)');
+     else out.oks.push('Words not taught yet: none in Word Study Level 2'); }
