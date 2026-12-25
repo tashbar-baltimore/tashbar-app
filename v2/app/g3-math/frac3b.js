@@ -16,7 +16,7 @@
       why: 'Each ' + NM[b] + ' is cut in ' + d / b + '. ' + a + ' × ' + d / b + ' = ' + n + ': <b>' + a + '/' + b + ' = ' + n + '/' + d + '</b>.' }; },
     name: function (p) { p = p || PV.pick(PAIRS); var a = p[0], b = p[1], d = p[2], n = a * d / b, t = d / b; return { kind: 'pad', n: n, say: a + '/' + b + ' = ?/' + d, short: 'name ' + p.join('/'),
       show: '<div class="num" style="text-align:center">' + a + '/' + b + ' = <span style="color:#e0452b">?</span>/' + d + '</div>', why: b + ' × ' + t + ' = ' + d + ', so ' + a + ' × ' + t + ' = <b>' + n + '</b>.' }; },
-    same: function () { var p = PV.pick(PAIRS), a = p[0], b = p[1], d = p[2], ok = R(0, 1), n = ok ? a * d / b : a * d / b + PV.pick([-1, 1]); if (n < 1) { n = a * d / b; ok = 1; }
+    same: function (p) { p = p || PV.pick(PAIRS); var a = p[0], b = p[1], d = p[2], ok = R(0, 1), n = ok ? a * d / b : a * d / b + PV.pick([-1, 1]); if (n < 1) { n = a * d / b; ok = 1; }
       var first = I.cover(p); first.say = 'Shade ' + a + '/' + b + ' in ' + d + ' pieces.';
       first.then = { kind: 'pick', say: 'Are ' + a + '/' + b + ' and ' + n + '/' + d + ' the same share?', show: '<div class="num" style="text-align:center">' + a + '/' + b + ' &nbsp; and &nbsp; ' + n + '/' + d + '</div>',
         opts: ['Yes, the same', 'No, ' + n + '/' + d + ' is more', 'No, ' + n + '/' + d + ' is less'], keep: true, right: ok ? 0 : (n * b > a * d ? 1 : 2), n: ok ? 'yes' : (n * b > a * d ? 'more' : 'less'), short: 'same ' + a + b + n + d,
@@ -28,8 +28,34 @@
     { name: 'Level 2: more than one piece', n: 2, gen: function (k) { return [function () { return I.cover(PV.pick([[2, 3, 6], [3, 4, 8], [2, 5, 10]])); }, I.same, function () { return I.name(); }, function () { return I.cover(); }][k](); } },
     { name: 'Level 3: find the same share', n: 2, gen: function (k) { return [function () { return I.name(); }, function () { return I.cover(); }, function () { return I.name(); }, I.same][k](); } }
   ];
-  var checkN = 0, checkSet = function () { var q = PAIRS.slice().sort(function () { return Math.random() - 0.5; }); return checkN++ ? [I.cover(q[0]), I.name(q[1]), I.same(), I.cover(q[2]), I.name(q[3]), I.cover(q[4])]   /* FIX-FRAC3B-SETB 2026-12-25: after a missed check, set B (and C) is drawn new; it was the same six questions, answers just shown */
-    : [I.cover([1, 4, 8]), I.name([1, 3, 6]), I.same(), I.cover([3, 4, 8]), I.name([2, 3, 6]), I.cover([1, 2, 6])]; };   /* FRESH CHECK 2026-12-23: the first was we1 itself (1/2 in 4); 1/4 in 8 is new to him */
+  /* THE CHECK SETS (FIX-FRAC3B-SETB r2, 2026-12-25, REV-FIX-FRAC3B-SETB MUST 1). PV.check may call checkSet up to 12 times for ONE set, so a
+     set is made once per round and kept (every call in that round gets the same set); the round moves on only when he has been asked a
+     question of it (its items carry ckRound). Set A is fixed (fresh: none of it was shown before). Every later set: no question he was
+     asked in an earlier set (same kind and same numbers), no fact twice in a set, none of the facts that ended the set before (that set's
+     answers were just shown) as its first question, the facts of the set just done only when nothing else is left, at most 2 halves. */
+  var ckR = -1, ckSet = null, ckAsked = {}, ckPrev = [];
+  var ckKey = function (k, p) { return k + ' ' + p.join('/'); };
+  var ckTag = function (x, r) { x.ckRound = r; if (x.then) x.then.ckRound = r; return x; };
+  var ckMake = function (r) {
+    if (!r) return [I.cover([1, 4, 8]), I.name([1, 3, 6]), I.same([2, 4, 8]), I.cover([3, 4, 8]), I.name([2, 3, 6]), I.cover([1, 2, 6])];   /* FRESH CHECK 2026-12-23: the first was we1 itself (1/2 in 4); 1/4 in 8 is new to him */
+    var kinds = ['cover', 'name', 'same', 'cover', 'name', 'cover'], used = [], out = [], halves = 0, tail = ckPrev.slice(-2).map(String);
+    try { var ai = window.__ai && /(\d+\/\d+\/\d+)/.exec(window.__ai.short || ''); if (ai) tail.push(ai[1].split('/').map(Number).join()); } catch (e) {}
+    kinds.forEach(function (k, i) {
+      var best = null, bs = Infinity;
+      PAIRS.forEach(function (p) {
+        if (used.indexOf(String(p)) >= 0) return;
+        var sc = (ckAsked[ckKey(k, p)] ? 100 : 0) + (ckPrev.map(String).indexOf(String(p)) >= 0 ? 10 : 0) + (i === 0 && tail.indexOf(String(p)) >= 0 ? 1000 : 0) + (p[1] === 2 && halves >= 2 ? 20 : 0) + Math.random();
+        if (sc < bs) { bs = sc; best = p; } });
+      used.push(String(best)); if (best[1] === 2) halves++;
+      out.push(k === 'same' ? I.same(best) : I[k](best)); });
+    return out; };
+  var checkSet = function () {
+    var ai = window.__ai;
+    if (!ckSet || (ai && ai.ckRound === ckR)) {   /* a new round: the set before was asked */
+      if (ckSet) ckSet.forEach(function (x) { var m = /^(cover|name) (\d+\/\d+\/\d+)/.exec(x.short || ''); if (m) ckAsked[(x.then ? 'same' : m[1]) + ' ' + m[2]] = 1; });
+      if (ckSet) ckPrev = ckSet.map(function (x) { var m = /(\d+)\/(\d+)\/(\d+)/.exec(x.short || ''); return m ? [+m[1], +m[2], +m[3]] : []; });
+      ckR++; ckSet = ckMake(ckR).map(function (x) { return ckTag(x, ckR); }); }
+    return ckSet.map(function (x) { return x; }); };
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Pizza for Chanukah', run: function (sc) {
