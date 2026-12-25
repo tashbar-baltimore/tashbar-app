@@ -98,9 +98,10 @@ module.exports = async function (browser) {
         const sg = await pg.evaluate(() => { const out = []; for (let ci = 0; ci < window.__run.courses.length; ci++) { const c = window.__run.build(ci); let at = 0; const th = [];
             c.segs.forEach((g) => { if (th[th.length - 1] !== g.theme) th.push(g.theme); at += g.len; });
             const n3 = c.gates.length / 3, e0 = c.gates[n3 - 1] + 40, e1 = c.gates[2 * n3 - 1] + 40, per = (a, b) => c.rocks.filter((r) => r[0] >= a && r[0] < b).length / ((b - a) / 100);
-            out.push({ th: th.join('>'), r0: per(140, e0), r1: per(e0, e1), r2: per(e1, c.gates[c.gates.length - 1] + 150) }); }
+            const bare = c.gates.slice(n3, 2 * n3).filter((g, j) => !c.rocks.some((r) => r[0] > g + 25 && r[0] < (j === n3 - 1 ? e1 : c.gates[n3 + j + 1] - 50))).length;   /* FIX-G-CART-6: every canyon gate has a rockslide ahead to clear */
+            out.push({ th: th.join('>'), r0: per(140, e0), r1: per(e0, e1), r2: per(e1, c.gates[c.gates.length - 1] + 150), bare }); }
           return { out, line: document.getElementById('mission').textContent }; });
-        if (sg.out.some((o) => !/^(forest|meadow)>canyon>peak$/.test(o.th) || !(o.r1 > o.r0 && o.r1 > o.r2)) || !/^Stage [123] of 3: /.test(sg.line)) out.fails.push(`Downhill Run ${tag}: three stages ${JSON.stringify(sg)}`);
+        if (sg.out.some((o) => !/^(forest|meadow)>canyon>peak$/.test(o.th) || !(o.r1 > o.r0 && o.r1 > o.r2) || o.bare) || !/^Stage [123] of 3: /.test(sg.line)) out.fails.push(`Downhill Run ${tag}: three stages ${JSON.stringify(sg)}`);
         /* G-CART part 2: Space = gas, B = brake, T fires a saved turbo, P pauses exactly where he is */
         await pg.keyboard.down('Space'); const gas = await pg.evaluate(() => window.__run.R.ctx.held.up); await pg.keyboard.up('Space');
         await pg.keyboard.down('KeyB'); const brk = await pg.evaluate(() => window.__run.R.ctx.held.dn); await pg.keyboard.up('KeyB');

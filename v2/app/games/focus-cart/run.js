@@ -92,6 +92,10 @@ function build(ci) {
   for (let s = 140; s < gates[N - 1] + 150;) { const st = stageAt(s), rk = c.rocks * [0.5, 1.7, 0.9][st];   /* few rocks in the forest, rockslides in the canyon */
     if (!gates.some((g) => g - s < 50 && g - s > -15)) { const off = [-3.2, 0, 3.2, -1.6, 1.6][Math.floor(rr() * 5)]; rocks.push([s, off]); if (st === 1 && rr() < 0.4) rocks.push([s, off > 0 ? off - 3.2 : off + 3.2]); }
     s += Math.round(60 / rk); }
+  /* FIX-G-CART-6 (REV-G-CART-4 MUST): a right answer at ANY canyon gate clears a real rockslide, so each canyon gate has one ahead of it inside the canyon (the last one sat 40 m from the edge with no rock) */
+  for (let i = SG; i < 2 * SG; i++) { const g0 = gates[i], top = i === 2 * SG - 1 ? EDGE[1] : gates[i + 1] - 50;
+    if (!rocks.some((q) => q[0] > g0 + 25 && q[0] < top)) { const off = [-3.2, 0, 3.2][Math.floor(rr() * 3)]; rocks.push([g0 + 34, off], [g0 + 34, off > 0 ? off - 3.2 : off + 3.2]); } }
+  rocks.sort((a, b) => a[0] - b[0]);
   return { segs, gates, rocks };
 }
 function courseNow() { const forced = Q.get('course'); if (forced != null) return Math.max(0, Math.min(COURSES.length - 1, +forced || 0));
@@ -131,7 +135,7 @@ let P = null, R = null;
 const G = { feedUntil: 0, ci: 0, asked: [], cur: {}, back: [], kinds: [], last: [], missed: {}, right: 0, first: 0, misses: 0, lastMiss: 0, run: 0, nitro: 0, log: [], fixed: [], started: false, fin: false, goatSaid: false };
 
 function pickFact(i) {
-  const due = G.back.findIndex((b) => b.at <= i); if (due >= 0) { const b = G.back.splice(due, 1)[0]; G.last.push(b.fi); if (G.last.length > 5) G.last.shift(); return { fi: b.fi, re: true }; }
+  const due = G.back.findIndex((b) => b.at <= i); if (due >= 0) { const b = G.back.splice(due, 1)[0]; G.last.push(b.fi); if (G.last.length > 5) G.last.shift(); return { fi: b.fi, re: !b.idle }; }   /* FIX-G-CART-6: a gate he never answered comes back as a first try, not as a fix */
   const all = [], rev = []; for (let k = 0; k < LV.count; k++) (B.item(LV.id, k).review ? rev : all).push(k);
   if (i === 0) G.revN = 0;   /* REV-G-CART MUST 3: at most 2 review facts a race, none in the first 3 gates, so the level's own table leads */
   const useRev = rev.length && i >= 3 && (G.revN || 0) < 2 && Math.random() < 0.15; if (useRev) G.revN = (G.revN || 0) + 1; const from = useRev ? rev : all; let fi;
@@ -175,7 +179,7 @@ function howTo(it, stuck) {
 function pickGate(i, item, k, el) {
   const c = G.cur[i], q = c.q;
   if (!G.acted) {   /* he never steered or tapped for this gate: no answer, no pay, no rank help; it comes back */
-    G.open = false; G.idle = (G.idle || 0) + 1; G.back.push({ fi: c.fi, at: i + 2 }); G.run = 0; say('Steer or tap to choose. This one comes back.');
+    G.open = false; G.idle = (G.idle || 0) + 1; G.back.push({ fi: c.fi, at: i + 2, idle: true }); G.run = 0; say('Steer or tap to choose. This one comes back.');
     const cd = $('card'); cd.className = 'hide'; $('lanes').className = 'hide'; $('gates').textContent = (i + 1) + ' of ' + N; return {}; }
   const ok = FM.check(LV.id, c.fi, q, item.v);
   G.open = false; if (target != null) { target = null; R.ctx.held.l = R.ctx.held.r = 0; }   /* a tapped lane is held only to its gate */
@@ -387,7 +391,7 @@ setInterval(() => { if (!R || R.paused || R.P.done || !G.started) return;
   missionShow(); }, 1000);
 function onTurbo(lvl) { banner('<b>' + (lvl === 2 ? 'DOUBLE TURBO!' : 'TURBO!') + '</b>'); K.sound('sfx-whoosh-2', 0.6);
   if (!still() && R.ctx.F.sparks) R.ctx.F.sparks(R.ctx.pt(R.P.s + 2, R.P.off, 1.2), 30 * lvl, 0xffc23a); }
-function onNone(i) { G.open = false; const c = G.cur[i]; if (c) G.back.push({ fi: c.fi, at: i + 2 }); const cd = $('card'); cd.className = 'hide'; $('lanes').className = 'hide'; }
+function onNone(i) { G.open = false; const c = G.cur[i]; if (c) G.back.push({ fi: c.fi, at: i + 2, idle: true }); const cd = $('card'); cd.className = 'hide'; $('lanes').className = 'hide'; }
 /* the pedals and keys (Meir 2:47 PM): Space HELD = gas, B = brake, T or Enter = fire a saved turbo, J = jump, P or Escape = Pause.
    The shared loop's own pedals are for flight only, so the cart sets its held faster/slower itself; ↑ ↓ still work too. */
 let pausedAt = 0;

@@ -261,3 +261,9 @@ Built on part 6 `eeeb9c9dd` (which stays as it is for REV-G-CART-4); this is a s
 - The driver's own 2.2 s screenshot wait at a stage start made it miss the first gate of a stage (bot only; with the wait off, every gate right and idle 0 in 3 of 3 runs).
 - Kits at this SHA: focus-run fails [], focus-cart fails [], game-mistakes focus-cart clean. Screens: stage banners read at 1366 and 390 (summit, canyon).
 **Open / waiting:** a fresh cold review of this SHA by a session that is not session_01RanvkmNQ; Chromebook FPS (Dot); the open reviews of `eeeb9c9dd` and `7034b6362` are untouched by this.
+
+## Part 7b: FIX-G-CART-6 (REV-G-CART-4 MUST + SHOULD 2), 2026-12-25, on top of part 7 `88364e1ff` (which stays as it is for REV-G-CART-5)
+- **MUST, real cause fixed:** the canyon's LAST gate had no rockslide left before the canyon edge (it sat 40 m from the edge, and rocks never stand within 50 m before a gate), so its right answer cleared nothing and counted nothing. Measured on part 7: last canyon gate bare on all 5 courses (`RRRR-`). Now build() puts a rockslide 34 m past any canyon gate that has none ahead of it inside the canyon: all 5 courses `RRRRR`. A right answer at any canyon gate now clears a real rockslide; nothing is counted without a rock. (The review's CANYON.patch would have counted a 'Rockslide cleared!' with no rock; not used.)
+- **SHOULD 2:** a gate he never answered (idle, or passed by) comes back as a first try, not as "You fixed ...".
+- Test: the three-stage check also fails when a canyon gate has no rockslide ahead (fails on part 7's layout, passes now).
+- Evidence (emulated): T3 1366 typed on Canyon Drop, miss at canyon gate 2, last canyon gate right: 'Rockslide Canyon: 4 rockslides cleared.' medal, "You fixed 8 × 7"; T4 390 on The Summit Sprint, gate 3 left untouched: it came back, answered right, no "You fixed" line, "14 of 15 gates right". focus-run fails [].
