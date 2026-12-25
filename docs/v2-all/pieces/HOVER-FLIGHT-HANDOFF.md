@@ -1,5 +1,17 @@
 # G-HOVER-FLIGHT: the Hover Run: race6 free flight, race7 road + sky, race8 (current)
 
+## SKY COMMAND proof 13: REV-SKY-AV fixes, spoken first-flight coach, lit houses (2026-12-25, game exact SHA c1661a1285a0a95684c3744153cdfe97c81a9cda; ae93bc954 stays as reviewed)
+Asked: fix REV-SKY-AV (MUST: built site missing airstrip, island-sea and the earned planes; SHOULD: clipping, pulsing loops, approach not heard, first takeoff/ring silent), test the real audio graph; then deeper terrain, reward variety, race look, a spoken picture tutorial where it fits. No deploy.
+
+Built site, scripted player, emulated Chromium; audio measured at the audio graph (REV-SKY-AV probe). **Nobody listened**, no Chromebook. Numbers: `results.json` `proof13_rev_sky_av_fixes`.
+
+- **MUST-1 fixed:** every model path is written out in full. New kit test `v2/tests/sky1-models.js` builds the site and checks every file (200) and the earned plane on screen, 11 runs at 1366 and 390: all ok; on the reviewed code 10 of 11 fail (the race had lost its earned planes too).
+- **Sound:** limiter + shared room for cues that start together (peak 0.64-0.69, never over full scale); files decoded on page open, context held until his first tap (first takeoff and ring heard every run); approach cue louder, air loop steps back, cue keeps its level under the voice (lift median 3-4x); library stand-in loops play only their steady middle.
+- **5 full missions on the built site** (Valley 1366 and 390 with Hawk; Relief 390 with Hawk and plain; Relief 1366 library set with Storm Wing): 3 stars, 40 delivered, 0 errors, every judged answer with a real sound start.
+- **Spoken first-flight coach** (`sky-coach.js`): his first flight, one step at a time; the button glows, a short line sits right above it and is spoken ("Tap Faster to fly.", "Tap the arrows to turn.", "Fly over the house with the answer. Then tap Drop."); it ends when he presses it. The game never waits on it. Cards are now read aloud by the lesson voice.
+- **Reward that grows:** a served house stays with a lit lantern, so the valley fills with lights; right lines vary. Modest from the flying camera.
+- **Open:** a person listens on a Chromebook; Chromebook fps; race look unchanged; wall stripes up close; terrain beyond proof 12 not deepened this round.
+
 ## SKY COMMAND proof 12: the 8 procedural sound previews, guided retry, terrain (2026-12-25, game exact SHA ec1763f3f; ae93bc954 stays frozen for REV-SKY-AV)
 Asked: evaluate the 8 original procedural previews from the Art Inbox ZIP (board daf3dd9a) and use them only if better, labelled procedural (not native Sound), originals kept; test event timing and controls; keep deepening picture, motion, terrain and the math in the missions. No publication.
 
