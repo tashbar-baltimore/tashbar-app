@@ -454,12 +454,12 @@
     });
     /* (c) a fraction times a whole number: the whole is over 1; the answer on a rope 0 to 3 */
     [[3, 4, 2], [2, 3, 2], [1, 2, 3], [3, 4, 3], [2, 5, 3], [5, 6, 2], [1, 3, 4], [3, 8, 4], [1, 4, 6], [2, 3, 4]].forEach(function (x, xi) {
-      var a = x[0], b = x[1], w = x[2], T = a * w;
+      var a = x[0], b = x[1], w = x[2], T = a * w, so = ' So ' + T + '/' + b + (T > b && T % b ? ' = ' + text(N(T, b, 'm')) : T % b ? '' : ' = ' + (T / b)) + '.';
       push(W6, { kind: 'spot', h: 2, t: 'Steer to ' + a + '/' + b + ' × ' + w + '.', say: 'Steer to ' + sayF(a, b) + ' times ' + w + '.', line: rope(3, b), right: N(T, b, 'm'), cands: [
-        { x: N(a + w * b, b, 'm'), slip: 'add', why: 'Times, not plus. ' + w + ' is ' + w + '/1.' },
-        { x: N(a, b, 'm'), slip: 'bottom', why: w + ' is ' + w + '/1. The bottom times 1 stays ' + b + '.' }].concat(
-        (xi % 2 ? [1, -1] : [-1, 1]).map(function (o) { return { x: N(T + o, b, 'm'), slip: 'count', why: a + ' × ' + w + ' = ' + T + '. So ' + T + '/' + b + '.' }; })),
-        why: a + '/' + b + ' × ' + w + '/1 = ' + T + '/' + b + (T > b ? ' = ' + text(N(T, b, 'm')) : '') + '.' });
+        { x: N(a + w * b, b, 'm'), slip: 'add', why: 'Times, not plus. Multiply the top: ' + a + ' × ' + w + ' = ' + T + '.' + so },
+        { x: N(a, b, 'm'), slip: 'bottom', why: 'Multiply the top by ' + w + ': ' + a + ' × ' + w + ' = ' + T + '. The bottom stays ' + b + '.' + so }].concat(
+        (xi % 2 ? [1, -1] : [-1, 1]).map(function (o) { return { x: N(T + o, b, 'm'), slip: 'count', why: a + ' × ' + w + ' = ' + T + '.' + so }; })),
+        why: 'Multiply the top by ' + w + ': ' + a + ' × ' + w + ' = ' + T + '. The bottom stays ' + b + '.' + so });
     });
     /* (d) the head-on mistake: times a fraction makes it SMALLER (half of 8 is 4, not 16) */
     [[1, 2, 8], [1, 2, 6], [1, 3, 6], [1, 4, 8], [3, 4, 4], [2, 3, 6], [1, 2, 10], [1, 4, 12]].forEach(function (x) {
