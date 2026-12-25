@@ -255,8 +255,8 @@ function newChapter(i){ const L = lessonOf(i), all = [].concat(L.wedo || [], L.y
     (L.wedo || []).filter(x => x.kind === 'beat').slice(0, 2).forEach(it => steps.push({t:'together', it}));
     pk();
     rows.slice(0, 2).forEach(it => steps.push({t:'row', it})); fly();
-    const pair = [...new Set(picks.flatMap(x => String(x.show || '').split(/\s+/).filter(Boolean)))];   // every look-alike of the day, read aloud alone (not only tapped)
-    for(let k = 0; k < pair.length && k < 8; k += 4) steps.push({t:'row', it:letterRow(pair.slice(k, k + 4), pair.length - k < 3 ? pair.slice(0, k).reverse() : [])});   // a short last row mixes back in look-alikes from the first, never one letter three times
+    const pair = [...new Set(picks.flatMap(x => String(x.show || '').split(/\s+/).filter(Boolean)))], said = new Set(steps.filter(s => s.t === 'row').flatMap(s => String(s.it.show).split(/\s+/)));   // every look-alike LETTER of the day, read aloud alone (not only tapped); nekudah look-alikes already have their rows of syllables
+    if(pair.length >= 3 && pair.every(g => /^[\u05D0-\u05EA]\u05BC?$/.test(g)) && pair.some(g => !said.has(g))) for(let k = 0; k < pair.length && k < 8; k += 4) steps.push({t:'row', it:letterRow(pair.slice(k, k + 4), pair.length - k < 3 ? pair.slice(0, k).reverse() : [])});   // a short last row mixes back in look-alikes from the first, never one letter three times
     words.slice(0, 1).forEach(it => steps.push({t:'row', it})); }
   else if(shape === 'rule'){   // a reading rule: taught on its example, read with him, then words read alone
     take(ofK(L.wedo, WORDK), 2).forEach(it => steps.push({t:'together', it}));

@@ -114,14 +114,21 @@ async function play(b, phone){ const how = phone ? 'touch' : 'keys', who = phone
   ok(!q.errs.length && !p.errs.length, `${who}: no page errors ${[...p.errs, ...q.errs].join(' | ')}`); await ctx.close(); }
 // lane B's audit (MUST-A1, A2): every look-alike of a twins day is read aloud alone in a row, not only tapped; Meet Sheva has a read-together step
 async function plans(b){ const p = await page(b, false); await begin(p, 'keys', 'Plan', {url});
-  const P = await J(p, () => [11, 12, 18, 45].map(i => { const RJ = window.RoyalJourney; RJ.startAt(i); const c = RJ.reader().ch;
-    const pair = [...new Set(c.steps.filter(s => s.t === 'pick' || s.t === 'fly').flatMap(s => s.its).flatMap(x => String(x.show).split(/\s+/).filter(Boolean)))];
-    const read = new Set(c.steps.filter(s => s.t === 'row' || s.t === 'read').flatMap(s => String(s.it.show).split(/\s+/).filter(Boolean)));
-    const tri = c.steps.some(s => s.t === 'row' && /^(\S+)\s+\1\s+\1$/.test(String(s.it.show).trim()));
-    return {i, shape:c.shape, pair, miss:pair.filter(g => !read.has(g)), tri, tog:c.steps.filter(s => s.t === 'together').length}; }));
-  P.filter(x => x.shape === 'twins').forEach(x => ok(x.pair.length >= 2 && !x.miss.length && !x.tri, `stage ${x.i} (B's audit numbering; look-alikes ${x.pair.join(' ')}): every one is read aloud alone in a row, none only tapped${x.miss.length ? ' (missing ' + x.miss.join(' ') + ')' : ''}`));
-  const sh = P.find(x => x.i === 45); ok(sh && sh.shape === 'blend' && sh.tog >= 1, `stage 45 Meet Sheva: ${sh && sh.tog} step(s) read together before he reads alone`);
-  ok(P.filter(x => x.shape === 'twins').length === 3, 'stages 11, 12, 18 are look-alike days');
+  const P = await J(p, () => { const RJ = window.RoyalJourney, out = [], W = t => String(t || '').split(/\s+/).filter(Boolean), LET = /^[\u05D0-\u05EA]\u05BC?$/;
+    for(let i = 0; i < window.KriahCourse.SEQ.length; i++){ RJ.startAt(i); const c = RJ.reader().ch; if(c.shape !== 'twins' && i !== 45) continue;
+      const tapped = [...new Set(c.steps.filter(s => s.t === 'pick' || s.t === 'fly').flatMap(s => s.its).flatMap(x => W(x.show)))];
+      const read = new Set(c.steps.filter(s => s.t === 'row' || s.t === 'read').flatMap(s => W(s.it.show)));
+      const dup = c.steps.filter(s => s.t === 'row' && s.it.kind === 'letters').map(s => W(s.it.show)).filter(r => new Set(r).size !== r.length).map(r => r.join(' '));
+      const heb = c.steps.filter(s => s.t === 'row' && /[\u05B0-\u05C7]/.test(String(s.it.show)) && /[\u05D0-\u05EA]/.test(String(s.it.say))).length;
+      const firstAlone = c.steps.findIndex(s => s.t === 'row' || (s.t === 'read' && c.steps.indexOf(s) > c.steps.findIndex(x => x.t === 'teach')));
+      out.push({i, shape:c.shape, letters:tapped.length >= 3 && tapped.every(g => LET.test(g)), tapped, miss:tapped.filter(g => !read.has(g)), dup, heb, tog:c.steps.findIndex(s => s.t === 'together'), firstAlone}); }
+    return out; });
+  const lt = P.filter(x => x.shape === 'twins' && x.letters), all = P.filter(x => x.shape === 'twins');
+  lt.forEach(x => ok(!x.miss.length, `stage ${x.i} (letter look-alikes ${x.tapped.join(' ')}): every one he taps he also reads aloud alone${x.miss.length ? ' (missing ' + x.miss.join(' ') + ')' : ''}`));
+  ok([11, 12, 18].every(i => lt.some(x => x.i === i)), `B's audit stages 11, 12, 18 are among the ${lt.length} letter look-alike days checked (${lt.map(x => x.i).join(', ')})`);
+  ok(all.every(x => !x.dup.length), `no row of letters on any of the ${all.length} look-alike days repeats a letter${all.filter(x => x.dup.length).map(x => ' (stage ' + x.i + ': ' + x.dup.join(' / ') + ')').join('')}`);
+  ok(all.every(x => !x.heb), `no row of syllables on a look-alike day gives the grown-up Hebrew in place of the sound${all.filter(x => x.heb).map(x => ' (stage ' + x.i + ')').join('')}`);
+  const sh = P.find(x => x.i === 45); ok(sh && sh.shape === 'blend' && sh.tog >= 0 && sh.tog < sh.firstAlone, `stage 45 Meet Sheva: a word read together (step ${sh && sh.tog}) before he first reads alone (step ${sh && sh.firstAlone})`);
   await p.context().close(); }
 (async () => { await new Promise(r => srv.listen(0, r)); url = `http://localhost:${srv.address().port}/royal/`;
   const b = await chromium.launch({args:['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--autoplay-policy=no-user-gesture-required']});
