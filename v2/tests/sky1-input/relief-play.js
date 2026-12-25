@@ -19,13 +19,13 @@ const WRONG = (process.env.WRONG || '').split(',').filter(Boolean).map(Number), 
   if (process.env.PAUSECHK) { if (touch) await p.tap('#pause'); else await p.keyboard.press('KeyP'); await p.waitForTimeout(400); const a2 = await st(); await p.waitForTimeout(3000); const z = await st(); await p.click('#goon'); await p.waitForTimeout(800); const y = await st();
     pz = { moved: +Math.hypot(z.x - a2.x, z.z - a2.z).toFixed(2), counted: z.askedFirst + z.misses - a2.askedFirst - a2.misses, movesAfter: Math.hypot(y.x - z.x, y.z - z.z) > 1 }; }
   if (WAIT) { if (touch) await p.tap('#pause'); else await p.keyboard.press('KeyP'); await p.waitForTimeout(300); await p.click('#slowMode'); await p.click('#goon'); }
-  let taps = 0, pick = 0, goal = null, waits = [], drops = 0, empty = 0, held = { l: 0, r: 0, w: 0, s: 0 }, comeRounds = [], lastAp = null, lastCard = '', BAD = process.env.BADLAND ? 'fast' : process.env.BADLINE ? 'line' : '', shotN = 0, lastShot = 0, boosts = 0, landings = 0, wasLanding = 0;
+  let taps = 0, pick = 0, goal = null, waits = [], drops = 0, empty = 0, held = { l: 0, r: 0, w: 0, s: 0 }, comeRounds = [], lastAp = null, lastCard = '', BAD = process.env.BADLAND ? 'fast' : process.env.BADLINE ? 'line' : process.env.BADCROSS ? 'cross' : '', OFFM = /line|cross/.test(process.env.BADLINE ? 'line' : process.env.BADCROSS ? 'cross' : '') ? (process.env.BADLINE ? 'line' : 'cross') : '', OFFR = require('./offline.js').rec(OFFM), offStep = require('./offline.js'), shotN = 0, lastShot = 0, boosts = 0, landings = 0, wasLanding = 0;
   const key = async (k, on) => { const kk = { l: mode === 'numpad' ? 'Numpad4' : 'ArrowLeft', r: mode === 'numpad' ? 'Numpad6' : 'ArrowRight', w: mode === 'numpad' ? 'Numpad8' : 'KeyW', s: mode === 'numpad' ? 'Numpad2' : 'KeyS' }[k];
     if (touch && k !== 'w') { if (on === !!held[k]) return; const id = { l: '#leftB', r: '#rightB', s: '#slowB' }[k]; const bb = await p.locator(id).boundingBox(); if (on) { await p.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await p.mouse.down(); } else await p.mouse.up(); held[k] = on; return; }
     if (on && !held[k]) await p.keyboard.down(kk); if (!on && held[k]) await p.keyboard.up(kk); held[k] = on; };
   while ((Date.now() - t0) / 1000 < +maxS) {
     await p.waitForTimeout(90); const s = await st(); if (s.done) break;
-    if (s.landing && !wasLanding) landings++; wasLanding = s.landing;
+    if (s.landing && !wasLanding) landings++; wasLanding = s.landing; if (s.landing && OFFM && OFFR.ph && !OFFR.done) OFFR.landed = true;
     if (lastAp && !s.landing && !s.hold.length && ((s.ap && s.ap.a < lastAp.a - 50) || (!s.ap && lastAp.a > -45)) && /Come round/.test(lastCard)) comeRounds.push(lastCard);
     lastAp = s.ap; if (s.ap && s.ap.a > -40) lastCard = await p.evaluate(() => document.getElementById('cardB').textContent + ' | ' + document.getElementById('toast').textContent);
     if (process.env.LANDSHOTS && s.landing && s.landing !== (globalThis.__lph || null) && (globalThis.__lsn = (globalThis.__lsn || 0)) < 12 && !(globalThis.__lsn === 0 && s.landing === 'go')) { globalThis.__lsn++; await p.screenshot({ path: process.env.LANDSHOTS + '-' + globalThis.__lsn + '-' + s.landing + '.png' }); } globalThis.__lph = s.landing || null;   // the landing, phase by phase
@@ -33,15 +33,17 @@ const WRONG = (process.env.WRONG || '').split(',').filter(Boolean).map(Number), 
     if (s.landing) { goal = null; await key('l', 0); await key('r', 0); await key('s', 0); continue; }
     // choose: home when the hold is empty, else the nearest flag that answers a crate (or a look-alike on purpose)
     if (!s.hold.length) {   // land on the home runway: onto its line (keys) or tap Home (touch), then hold Slower
-      const R = s.rw, bad = BAD && !comeRounds.length;
+      const R = s.rw, bad = BAD && (OFFM ? !OFFR.done : !comeRounds.length); let o = null;
       if (!goal || !goal.home) { goal = { home: 1, leg: 1, e: Math.sin(s.h) * R.dx - Math.cos(s.h) * R.dz >= 0 ? 1 : -1 }; await key('l', 0); await key('r', 0); await key('s', 0); }
-      if (touch) { const g = await p.evaluate(() => { const G = window.__relief.P.goal; return !!(G && G.home); }); if (!g && Date.now() - (goal.tap || 0) > 1500) { goal.tap = Date.now(); await key('s', 0); const box = await p.evaluate(() => { const e = document.querySelector('.tg.home'); if (!e || e.style.display === 'none') return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }); if (box) { await p.mouse.click(box.x, box.y); taps++; } } }
+      if (touch && !(OFFM && !OFFR.done)) { const g = await p.evaluate(() => { const G = window.__relief.P.goal; return !!(G && G.home); }); if (!g && Date.now() - (goal.tap || 0) > 1500) { goal.tap = Date.now(); await key('s', 0); const box = await p.evaluate(() => { const e = document.querySelector('.tg.home'); if (!e || e.style.display === 'none') return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }); if (box) { await p.mouse.click(box.x, box.y); taps++; } } }
       else { const ux = R.dx * goal.e, uz = R.dz * goal.e, a = (s.x - R.cx) * ux + (s.z - R.cz) * uz, bb = -(s.x - R.cx) * uz + (s.z - R.cz) * ux, hd = Math.atan2(ux, -uz); let tx, tz;
-        if (goal.leg === 1 && (a > -60 || Math.abs(bb) > 6 || Math.abs(wrapA(s.h - hd)) > 0.4)) { tx = R.cx - ux * 130; tz = R.cz - uz * 130; if (Math.hypot(tx - s.x, tz - s.z) < 20) goal.leg = 2; } else { goal.leg = 2; tx = R.cx - ux * 8; tz = R.cz - uz * 8; }
-        if (a > -12) { goal.e = -goal.e; goal.leg = 1; }
-        if (BAD === 'line' && bad) { tx += -uz * 16; tz += ux * 16; }
-        const da = wrapA(Math.atan2(tx - s.x, -(tz - s.z)) - s.h); await key('l', da < -0.05); await key('r', da > 0.05); }
-      await key('s', !(bad && BAD === 'fast') && !!(s.ap && Math.abs(s.ap.b) < 30)); if (BAD === 'fast' && !touch) { if (bad && s.ap) { if (!held.w) { await p.keyboard.down('KeyW'); held.w = 1; } } else if (held.w) { await p.keyboard.up('KeyW'); held.w = 0; } }
+        o = OFFM && bad ? offStep(s, R, goal.e, OFFM, OFFR, 16) : null;   // proof 9b: a real approach off the middle line, or straight across the runway: must be refused
+        if (o) { [tx, tz] = o.t; if (s.landing) OFFR.landed = true; if (o.zone) { const c = await p.evaluate(() => document.getElementById('cardB').textContent + ' | ' + (document.getElementById('toast').classList.contains('on') ? document.getElementById('toast').textContent : '')); if (!OFFR.cards.includes(c)) OFFR.cards.push(c); } }
+        else { if (goal.leg === 1 && (a > -60 || Math.abs(bb) > 6 || Math.abs(wrapA(s.h - hd)) > 0.4)) { tx = R.cx - ux * 130; tz = R.cz - uz * 130; if (Math.hypot(tx - s.x, tz - s.z) < 20) goal.leg = 2; } else { goal.leg = 2; tx = R.cx - ux * 8; tz = R.cz - uz * 8; }
+          if (a > -12) { goal.e = -goal.e; goal.leg = 1; } }
+        const da = wrapA(Math.atan2(tx - s.x, -(tz - s.z)) - s.h); if (o && touch) { if (Math.abs(da) > 0.06) { await key('s', 0); await key(da < 0 ? 'r' : 'l', 0); await key(da < 0 ? 'l' : 'r', 1); } else { await key('l', 0); await key('r', 0); await key('s', o.slow); } continue; }   // one finger: turn, or hold Slower
+        await key('l', da < -0.05); await key('r', da > 0.05); }
+      await key('s', o ? o.slow : !(bad && BAD === 'fast') && !!(s.ap && Math.abs(s.ap.b) < 30)); if (BAD === 'fast' && !touch) { if (bad && s.ap) { if (!held.w) { await p.keyboard.down('KeyW'); held.w = 1; } } else if (held.w) { await p.keyboard.up('KeyW'); held.w = 0; } }
       continue; }
     await key('s', 0);
     if (!goal || goal.home || !s.targets.some((t) => t.v === goal.v)) {
@@ -65,6 +67,6 @@ const WRONG = (process.env.WRONG || '').split(',').filter(Boolean).map(Number), 
   if (shots) await p.screenshot({ path: shots + '-end.png' });
   const secs = (Date.now() - t0) / 1000, right = out.log.filter((x) => x.ok).length;
   console.log(JSON.stringify({ mode, W, H, wait: WAIT, secs: Math.round(secs), end: out.end, right, wrong: out.log.filter((x) => !x.ok).length, factsPerMin: +(right / secs * 60).toFixed(1), dropsLog: process.env.DBG ? out.dropsLog : undefined, attemptsPerMin: +(out.log.length / secs * 60).toFixed(1),
-    drops, landings, comeRounds, idle, pause: pz, plane: out.plane, probe: out.probe, boosts, retaps: taps, gameFactsPerMin: out.end ? +(right / out.end.t * 60).toFixed(1) : null, ts: out.log.map((x) => x.t), waits: waits.length, waitFair: waits.every((w) => w.countedWhileWaiting === 0 && w.holdSame && w.lostTargets === 0), fps: out.s.fps, errs: errs.slice(0, 6) }));
+    drops, landings, comeRounds, idle, pause: pz, plane: out.plane, probe: out.probe, offTest: OFFM ? OFFR : undefined, boosts, retaps: taps, gameFactsPerMin: out.end ? +(right / out.end.t * 60).toFixed(1) : null, ts: out.log.map((x) => x.t), waits: waits.length, waitFair: waits.every((w) => w.countedWhileWaiting === 0 && w.holdSame && w.lostTargets === 0), fps: out.s.fps, errs: errs.slice(0, 6) }));
   await b.close();
 })();
