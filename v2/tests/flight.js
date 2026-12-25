@@ -65,6 +65,20 @@ module.exports = async function (browser) {
   try { cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' }); }
   catch (e) { out.fails.push('Valley Flight: build failed: ' + String(e.stderr || e).slice(0, 200)); return out; }
   const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2', '.glb': 'model/gltf-binary' };
+  /* REV-G-FLIGHT-3 MUST-F1/F2: every up board level with its own row, every across board on its own column below row 0 (origin shown),
+     a tap level with up k picks row k, every board on screen and drawn over the flood water */
+  const boardsLine = (pg) => pg.evaluate(() => { const W = window.__flight.W, bs = W.boardsAt(), bad = [], card = document.querySelector('.fl-qt'), cb = card ? card.getBoundingClientRect().bottom : 0;
+    let ups = 0, acs = 0;
+    for (const B of bs) {
+      if (B.up) { ups++; const k = +B.label, p = W.screenAtPoint([0, k]), d = Math.abs(B.at.y - p.y); if (d > 1.5) bad.push('up ' + k + ' is ' + d.toFixed(1) + ' px off row ' + k);
+        if (B.at.x > p.x) bad.push('up ' + k + ' sits right of column 0'); if (B.at.y < cb) bad.push('up ' + k + ' is under the question card');
+        const q = W.screenAtPoint([3, k]), pk = W.pickAt(q.x, B.at.y); if (!pk || pk.x !== 3 || pk.y !== k) bad.push('a tap level with up ' + k + ' picks ' + JSON.stringify(pk)); }
+      else if (B.across) { acs++; const k = +B.label, p = W.screenAtPoint([k, 0]), d = Math.abs(B.at.x - B.ground.x) + Math.abs(B.at.y - B.ground.y);
+        if (d > 1.5) bad.push('across ' + k + ' is ' + d.toFixed(1) + ' px off its column'); if (B.at.y <= p.y + 2) bad.push('across ' + k + ' covers row 0'); if (B.at.y > innerHeight) bad.push('across ' + k + ' is off the screen'); }
+      if (B.at.x < 0 || B.at.x > innerWidth) bad.push(B.label + ' is off the screen'); }
+    if (ups !== 10 || acs !== 11) bad.push('boards: ' + ups + ' up, ' + acs + ' across');
+    if (bs.some(B => B.top !== true)) bad.push('a board is not drawn over the water');
+    return bad; });
   const page = async (w, h, url) => {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), errs = [];
     await ctx.route('**/*', r => { const u = new URL(r.request().url());
@@ -200,6 +214,7 @@ module.exports = async function (browser) {
         if (rp !== 'done' || b2 !== b0.saved + 1) f.push('R2 the closed island did not count one family (' + rp + ', ' + b0.saved + ' -> ' + b2 + ')'); }
       /* MISSION 3, PLAN: the tree corner gets its own line; the open turn sails the boat, then three gates ask how far */
       await closeMiss(); await pg.evaluate(() => { window.__flight.start('R3'); }); await armedAt('R3');
+      { const bl = await boardsLine(pg); if (bl.length) f.push('1366 R3 number boards: ' + bl.slice(0, 4).join('; ')); else out.oks.push('Valley Flight 1366 R3 (flood high): every number board on its own row or column, row 0 and (0, 0) show, boards over the water'); }
       { const tr = await pg.evaluate(() => { const F = window.__flight, c = F.state().cur; return F.B.judge(c.lv, c.i, c.d.tree.join(','), c); });
         if (tr.slip !== 'tree' || !/tree/i.test(tr.why)) f.push('R3 the tree corner line is "' + tr.why + '"');
         await answer(pg, true); await armedAt('R3');
@@ -220,6 +235,7 @@ module.exports = async function (browser) {
     { const { ctx, pg, errs } = await page(390, 844, 'games/flight/index.html?lv=G1'); const f = [];
       await armed(pg); await pg.evaluate(() => { window.__flight.state().P.floodSeen = 1; window.__flight.start('R2'); });
       await pg.waitForFunction(() => { const s = window.__flight.state(); return s.cur && s.cur.lv !== 'G1' && s.armed; }, null, { timeout: 40000 });
+      { const bl = await boardsLine(pg); if (bl.length) f.push('390 R2 number boards: ' + bl.slice(0, 4).join('; ')); else out.oks.push('Valley Flight 390 R2 (flood): every number board on its own row or column, row 0 and (0, 0) show, boards over the water'); }
       let turns = 0, end = false;
       while (turns < 30) {
         const st = await pg.waitForFunction(() => { if (document.querySelector('.fl-end')) return 'end'; const s = window.__flight.state(); if (s.armed && s.cur && s.cur.ok == null) return 'turn';

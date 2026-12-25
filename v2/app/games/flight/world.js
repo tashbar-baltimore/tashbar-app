@@ -77,18 +77,27 @@ export async function createWorld(canvas) {
     let size = h * (o.size || 0.62); g.font = '900 ' + size + 'px Andika, system-ui, sans-serif'; while (g.measureText(label).width > w * 0.86 && size > 10) { size -= 2; g.font = '900 ' + size + 'px Andika, system-ui, sans-serif'; }
     g.fillText(label, w / 2, h / 2 + size * 0.04);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
-  function sprite(label, w, h, o) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: boardTex(label, 256 * w / h | 0, 256, o), depthWrite: false, fog: false })); s.scale.set(w, h, 1); return s; }
+  function sprite(label, w, h, o) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: boardTex(label, 256 * w / h | 0, 256, o), depthWrite: false, fog: false })); s.scale.set(w, h, 1); s.userData.w = w; s.userData.h = h; s.userData.label = label; return s; }
   const posts = new THREE.Group(); gridG.add(posts);
   const postMat = new THREE.MeshStandardMaterial({ map: T.bark, color: 0x8a6a48 });
+  /* REV-G-FLIGHT-3 MUST-F1/F2: every board is placed each frame on the camera's line of sight to its own spot on the ground, so on screen
+     the up board k sits exactly level with row k and the across board k exactly under column k (a raised board no longer looks like the next
+     row), the across boards hang below row 0 so (0, 0) and row 0 show, and the boards draw over the flood water (never hidden). */
+  const BOARD_H = 2.6, BOARDS = [];
+  const onTop = s => { s.material.depthTest = false; s.renderOrder = 20; return s; };
+  function board(s, ground, cx, cy, drop) { s.center.set(cx, cy); onTop(s); posts.add(s); BOARDS.push({ s, p: new THREE.Vector3(...ground), drop: drop || 0 }); return s; }
+  const stub = (x, z) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.7, 6), postMat); m.position.set(x, 0.35, z); posts.add(m); };
   for (let k = 0; k <= N; k++) {
-    const sx = sprite(String(k), 3, 3, { size: 0.74 }); sx.position.set(gx(k), 2.8, gz(0) + 2.8); posts.add(sx);
-    const px = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.4, 6), postMat); px.position.set(gx(k), 0.7, gz(0) + 2.6); posts.add(px);
-    if (k) { const sy = sprite(String(k), 2.3, 2.3, { size: 0.74 }); sy.position.set(gx(0) - 2.8, 2.4, gz(k));   /* REV-G-FLIGHT: on the slant the rows are closer than 3 m on screen; smaller boards keep 8, 9, 10 apart */ posts.add(sy);
-      const py = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.4, 6), postMat); py.position.set(gx(0) - 2.6, 0.7, gz(k)); posts.add(py); } }
-  const acrossSign = sprite('across →', 7.6, 2.4, { bg: '#fff6dc', size: 0.56 }); acrossSign.position.set(gx(N) + 7, 2.2, gz(0) + 1); posts.add(acrossSign);
-  /* REV-G-FLIGHT (12-22): on a phone the camera cuts the sign off past 10, so there it sits under the middle of the across numbers */
-  if (innerWidth < 700) { acrossSign.position.set(gx(N / 2), 1.2, gz(0) + 5.4); }
-  const upSign = sprite('up ↑', 4.4, 2.4, { bg: '#fff6dc', size: 0.56 }); upSign.position.set(gx(0) - 3, 4.6, gz(N) - 3); posts.add(upSign);
+    board(sprite(String(k), 2.6, 2.6, { size: 0.74 }), [gx(k), 0, gz(0) + 1.2], 0.5, 1); stub(gx(k), gz(0) + 1.2);   /* top edge just below row 0, under its column */
+    if (k) { board(sprite(String(k), 2.1, 2.1, { size: 0.74 }), [gx(0) - 1.2, 0, gz(k)], 1, 0.5); stub(gx(0) - 1.2, gz(k)); } }   /* right edge just left of column 0, level with its row */
+  const acrossSign = innerWidth < 700 ? board(sprite('across →', 7.6, 2.4, { bg: '#fff6dc', size: 0.56 }), [gx(N / 2), 0, gz(0) + 1.2], 0.5, 1, 2.6 + 0.3)   /* phone: under the middle of the across numbers */
+    : board(sprite('across →', 7.6, 2.4, { bg: '#fff6dc', size: 0.56 }), [gx(N) + 1.8, 0, gz(0) + 1.2], 0, 1);
+  const upSign = board(sprite('up ↑', 4.4, 2.4, { bg: '#fff6dc', size: 0.56 }), [gx(0) - 1.2, 0, gz(N) - U * 0.8], 1, 0);
+  const camUp = new THREE.Vector3(), camW = new THREE.Vector3(), tmpV = new THREE.Vector3();
+  function placeBoards() {   /* Q = P + (C - P) * (h / C.y): the point at height h on the line from the camera to P projects onto P */
+    camera.getWorldPosition(camW); camUp.set(0, 1, 0).applyQuaternion(camera.quaternion);
+    for (const B of BOARDS) { const P = posts.localToWorld(tmpV.copy(B.p)), k = BOARD_H / Math.max(1, camW.y);
+      P.lerp(camW, k); if (B.drop) P.addScaledVector(camUp, -B.drop * (1 - k)); B.s.position.copy(posts.worldToLocal(P)); B.s.scale.setScalar(1).multiply(new THREE.Vector3(B.s.userData.w, B.s.userData.h, 1)).multiplyScalar(1 - k); } }
 
   /* ---------- the shared painted models ---------- */
   const gl = new GLTFLoader();
@@ -389,7 +398,7 @@ export async function createWorld(canvas) {
     camera.position.copy(camBase); if (kick > 0 && !still) { camera.position.x += (Math.random() - 0.5) * kick; camera.position.y += (Math.random() - 0.5) * kick; kick = Math.max(0, kick - dt0 * 3); } else kick = 0;
     camera.position.x += Math.sin(t * 0.15) * 0.8;
     if (trick && !still) { const k = Math.sin(trick.t * Math.PI) * 0.22; camera.position.lerp(planeRoot.position, k); }   /* the camera swoops in for the trick */
-    camera.lookAt(look);
+    camera.lookAt(look); camera.updateMatrixWorld(true); placeBoards();
     renderer.render(scene, camera);
     requestAnimationFrame(frame);
   }
@@ -539,6 +548,7 @@ export async function createWorld(canvas) {
       flock = { pilot: true, t: 0, secs: 5.5, dir, x0: dir > 0 ? B.x0 - 14 : B.x1 + 14, x1: dir > 0 ? B.x1 + 14 : B.x0 - 14, z, hit: false, near: 99 };
       return new Promise(res => { flock.res = res; }); },
     birds: sendBirds, climb, flying: () => !!flight || !!flock, flockLive: () => !!flock,
+    boardsAt: () => BOARDS.map((B, i) => ({ i, label: B.s.userData.label, up: B.s.center.x === 1 && B.s.center.y === 0.5, across: B.s.center.x === 0.5 && B.s.center.y === 1 && !B.drop, top: B.s.material.depthTest === false && B.s.material.fog === false, at: screenOf(B.s.getWorldPosition(new THREE.Vector3())), ground: screenOf(posts.localToWorld(B.p.clone())) })),   /* REV-G-FLIGHT-3: tests check each board against its line */
     pickAt, planeScreen, screenAtPoint(p) { return screenOf(new THREE.Vector3(gx(p[0]), 0, gz(p[1]))); },
     screenOfGate(i) { const g = G[i]; return g ? screenOf(g.g.position.clone()) : null; }, screenOfField(i) { const f = F[i]; return f ? screenOf(new THREE.Vector3(f.cx, 1, f.cz)) : null; }
   };
