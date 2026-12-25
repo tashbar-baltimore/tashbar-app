@@ -278,14 +278,17 @@
     for (S.round = 0; S.round < cfg.rounds; S.round++) {
       S.together = !!cfg.coach && S.round === 0 && (first || slow); if (S.together) { S.helped[0] = true; C.shown = false; }
       F.dots(); if (cfg.half && S.round === Math.floor(cfg.rounds / 2)) await cfg.half(F);
-      var right = await cfg.round(F, S.round), helped = !!S.helped[S.round];
+      var right = await cfg.round(F, S.round), helped = !!S.helped[S.round], tog = S.together;
       if (S.together) { S.together = false; F.handHide(); await F.say('Now you!'); }
-      S.results[S.round] = helped ? 'help' : right ? 'ok' : 'fix';
-      if (helped) S.helpedN++; else { if (right) S.first++; NK.answer(right); }   /* to the school server (kit.js): his own answers only */
+      /* REV-K1-NUMBER-OVERHAUL MUST-1: a miss stays a miss. Only the together item, and a right answer made after the hand showed it,
+         are not his own; the hand coming after his wrong first answer (idle in the retry) never wipes that miss out */
+      var mine = !tog && !(helped && right);
+      S.results[S.round] = !mine ? 'help' : right ? 'ok' : 'fix';
+      if (!mine) S.helpedN++; else { if (right) S.first++; NK.answer(right); }   /* to the school server (kit.js): his own answers only */
       F.dots();
     }
     S.playing = false;
-    if (cfg.bonus && S.first >= cfg.rounds - 1) { GAME.phase = 'bonus'; var bs = cfg.bonusSay != null ? cfg.bonusSay : 'Bonus! Super quick!'; if (bs) await F.say(bs); await cfg.bonus(F); }
+    if (cfg.bonus && S.first >= cfg.rounds - (S.helpedN || 0) - 1)   /* REV-K1-NUMBER-OVERHAUL SHOULD-1: one slip among HIS items, as before the together item */ { GAME.phase = 'bonus'; var bs = cfg.bonusSay != null ? cfg.bonusSay : 'Bonus! Super quick!'; if (bs) await F.say(bs); await cfg.bonus(F); }
     finish();
   }
   async function finish() {
