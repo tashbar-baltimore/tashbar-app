@@ -398,8 +398,10 @@
     var card = $('#card'); if (card) card.innerHTML = '';
     var short = R.short; R.boost = 0; R.short = false;
     var run = R;
-    /* GAMES 2.0 THE CORNER (corner.js): two stretches a run fork at a corner where this shop's skill picks the way */
-    var corner = !short && at < RUN - 1 && (at === 0 || at === 4) && window.MKCORNER ? window.MKCORNER.make(R.lv) : null;
+    /* GAMES 2.0 THE CORNER (corner.js): every other stretch forks at a corner where this shop's skill picks the way */
+    /* G-MARKET-5 (2026-12-25; REV-G-MARKET-G2 SHOULD '6 of 8 stretches have no skill'): a corner every other stretch (4 of the 8, not 2);
+       the home stretch stays a plain race to Zeidy's door */
+    var corner = !short && at < RUN - 1 && at % 2 === 0 && window.MKCORNER ? window.MKCORNER.make(R.lv) : null;
     DR.run({ k: Math.max(0, at + 1), run: RUN, bg: SHOP[R.l.shop].bg, boost: 0, short: short, turbo: R.turbo, corner: corner, bell: raceWins() > 0, springs: missionsAll() >= 5, newSprings: missionsAll() >= 5 && !seenSprings(), final: R.final || at >= RUN - FINAL - 1, rival: R.race.rival, at: at, home: at >= RUN - 1,
       speed: window.GKIT_SPEED || 1, first: !R.drove && !seenDrive(), lvl2: /^m2-/.test(R.lv), lane: R.lane, onTick: function (r) { dovi(r.rival); } },
       function (res) { if (R !== run) return; R.turbo = res.turbo || 0; if (res.corner) { R.corners++; if (res.corner.ok) R.cornersRight++; }
