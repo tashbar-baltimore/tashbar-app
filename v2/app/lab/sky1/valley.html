@@ -57,7 +57,7 @@
   .st-go { font: 800 24px Andika, system-ui, sans-serif; background: linear-gradient(#ffd24a, #f5a524); color: #3a2600; border: 0; border-radius: 18px; padding: 12px 30px; cursor: pointer; box-shadow: 0 4px 0 #b97700; margin: 6px; display: inline-block; text-decoration: none; }
   .st-go.plain { background: #eef1f6; color: #1d2433; box-shadow: 0 4px 0 #b9c2cf; font-size: 19px; }
   @media (max-width: 600px) {
-    .tg { font-size: 28px; padding: 0 8px; border-width: 4px; } .tg.edge { font-size: 17px; } .tg.post { font-size: 18px; } #card b { font-size: 21px; } #card small { font-size: 15px; } #card { padding: 4px 12px 6px; }
+    .tg { font-size: 28px; padding: 0 8px; border-width: 4px; } .tg.edge { font-size: 17px; } .tg.post { font-size: 18px; } #card b { font-size: 20px; } #card small { font-size: 14px; } #card { padding: 4px 10px 6px; left: 8px; right: 70px; transform: none; width: auto; max-width: none; }
     #hold { bottom: auto; top: 86px; gap: 4px; } #hold div { min-width: 0; font-size: 19px; padding: 1px 5px; border-width: 3px; border-radius: 12px; } #hold div small { font-size: 10px; }
     #pads button { width: 78px; height: 66px; font-size: 16px; } #rightB { left: 96px; } #slowB { left: 96px; } #dropB { width: 96px !important; height: 74px !important; }
     #hud { top: 64px; flex-direction: row; gap: 4px; } #hudT { display: none; } #hud div { font-size: 13px; } #hold { top: 96px !important; } #banner { top: 62%; } #banner b { font-size: 23px; } #banner span { font-size: 15px; } #toast { top: 140px; font-size: 16px; }
@@ -412,6 +412,7 @@ function labelsDraw() {
   edges.length = 0; ons.length = 0; const R = dropR(); let aimT = null, ad = 1e9;
   const near1st = TG.filter((T) => T.done !== 1).sort((p1, p2) => Math.hypot(p1.x - P.x, p1.z - P.z) - Math.hypot(p2.x - P.x, p2.z - P.z));   /* the nearest flag keeps its place */
   for (const T of near1st) { if (T.done === 1) continue; const was = T.el.classList.contains('edge'); const on = place(T.el, T.x, T.top + 1, T.z, T.v);
+    T.el.style.scale = on ? clamp(1.2 - Math.hypot(T.x - P.x, T.z - P.z) / 360, 0.62, 1).toFixed(2) : '';   /* far flags smaller: the near choices stand out */
     if (on && was) T.el.textContent = T.el.classList.contains('good') ? '✓ ' + T.v : T.v;
     const d = Math.hypot(T.x - P.x, T.z - P.z); if (!T.done && d < R && d < ad) { ad = d; aimT = T; } T.el.classList.toggle('goal', P.goal === T); }
   for (const T of TG) if (!T.done) T.el.classList.toggle('aim', T === aimT);
