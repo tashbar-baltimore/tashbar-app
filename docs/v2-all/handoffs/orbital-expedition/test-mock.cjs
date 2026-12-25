@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm'),{createCanvas}=require('@napi-rs/canvas'),assert=require('assert');
-const ROOT=process.argv[2]||process.cwd(),OUT=process.env.ORBITAL_QA_OUT||'/tmp/orbital-qa';fs.mkdirSync(OUT,{recursive:true});const html=fs.readFileSync(ROOT+'/v2/app/lab/orbital-expedition/index.html','utf8');
+const ROOT=process.argv[2]||process.cwd(),OUT=process.env.ORBITAL_QA_OUT||'/tmp/orbital-qa';const html=fs.readFileSync(ROOT+'/v2/app/lab/orbital-expedition/index.html','utf8');
 const source=html.match(/<script>([\s\S]*?)<\/script>/)[1],bank=fs.readFileSync(ROOT+'/v2/app/games/flight/bank.js','utf8');
 function test(w,h,touch){
  const map=new Map(), handlers={},keys=['up','left','down','right'];let raf=null,time=0;
@@ -18,7 +18,7 @@ function test(w,h,touch){
  function key(k,down){for(const f of handlers[down?'keydown':'keyup']||[])f({key:k,code:k,target:{tagName:'BODY'},preventDefault(){}})}
  function click(id){get(id).click();tick(20)}function touchKey(k){get(k).emit('pointerdown');tick(45);get(k).emit('pointerup');tick(250)}
  function move(p){let G=state().geometry;cv.emit('pointerdown',{clientX:G.left+p[0]*G.s,clientY:G.top+(10-p[1])*G.s});let i=0;while(state().target&&i++<500)tick(16.7);assert(!state().target,'target reached');tick(300)}
- function snap(n){fs.writeFileSync(OUT+'/'+w+'-'+n+'.png',canvas.toBuffer('image/png'))}
+ function snap(n){assert(canvas.toBuffer('image/png').length>1000,'canvas render');}
  click('launch');tick(1000);assert(state().total===0&&get('act').disabled,'idle');click('pause');let pos=JSON.stringify(state().ship);key('ArrowRight',true);tick(1000);key('ArrowRight',false);assert(JSON.stringify(state().ship)===pos,'paused');click('resume');
  if(touch){touchKey('right')}else{key('ArrowRight',true);tick(300);key('ArrowRight',false);tick(250)}
  assert(state().ship.x>.4,'movement');assert.equal(state().ship.z,0);
@@ -26,16 +26,16 @@ function test(w,h,touch){
  for(let stage=0;stage<3;stage++){
   for(let j=0;j<4;j++){
    assert.equal(state().stage,stage);assert.equal(state().turn,j);
-   assert.equal(state().ship.z,0);
+   assert.equal(state().ship.z,0);assert(get('hud').hidden&&get('hud').textContent==='','no coordinate readout leak');
    if(stage===1&&j===0){click('help');assert(state().paused);click('reveal');assert(state().helped);assert(state().revealGuide)}
    if(stage===2&&j===0){let bad=state().rescueSpots[1];assert(bad);for(let k=1;k<=2;k++){move(bad);click('act');assert.equal(state().attempts,k);assert.equal(state().total,8);if(k===1){assert.equal(state().mode,'play');assert(!get('status').textContent.includes(state().item.d.at.join(', ')));}else{assert.equal(state().mode,'help');assert(!state().revealGuide);assert(get('dialog').innerHTML.includes('Do not start at zero.'));click('guide')}}}
    p=state().item.d.at;move(p);assert(!get('act').disabled);click('act');
-   if(stage===2){assert.equal(state().phase,'tow');assert(!state().pending);assert.equal(state().total,8+j);snap('tow');move(state().item.d.from);click('act')}
+   if(stage===2){assert.equal(state().phase,'tow');assert(!state().pending);assert.equal(state().total,8+j);snap('tow');assert(get('ask').textContent==='Deliver cargo to dock ('+state().item.d.from.join(', ')+').');assert(get('hud').hidden&&get('hud').textContent==='');if(j===0){let d=state().item.d.from,bad=[d[0]===10?9:d[0]+1,d[1]];for(let k=3;k<=4;k++){move(bad);click('act');assert.equal(state().total,8);assert.equal(state().attempts,k);if(k===4){assert.equal(state().mode,'help');assert(!state().revealGuide);assert(get('dialog').innerHTML.includes('From (0, 0)'));click('guide')}else assert.equal(state().mode,'play')}}move(state().item.d.from);click('act')}
    assert(state().pending);if(j===0)snap('stage'+(stage+1));click('next')
   }
   click('advance');if(stage<2)click('launch')
  }
- let end=state();assert(end.completed);assert.equal(end.total,12);assert.equal(end.first,9);assert.equal(end.receipts[0].attempts,2);assert(end.receipts[4].helped);assert.equal(end.receipts[8].attempts,2);assert(!end.receipts[8].firstTry);assert(end.receipts.slice(8).every(q=>q.delivery));
+ let end=state();assert(end.completed);assert.equal(end.total,12);assert.equal(end.first,9);assert.equal(end.receipts[0].attempts,2);assert(end.receipts[4].helped);assert.equal(end.receipts[8].attempts,4);assert(!end.receipts[8].firstTry);assert(end.receipts.slice(8).every(q=>q.delivery));
  return {size:w+'x'+h,mode:touch?'synthetic pointer/touch D-pad':'synthetic held keys + pointer',assignments:end.total,unaided:end.first,decisions:end.decisions,playTime:end.playTime.toFixed(1),flightTime:end.flightTime.toFixed(1),status:'PASS in VM with canvas, not browser'};
 }
 console.log(JSON.stringify([test(1366,490,false),test(390,405,true)],null,2))
