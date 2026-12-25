@@ -1,0 +1,93 @@
+/* Shape Train Town (K1-SHAPE-OVERHAUL pilot): the look. Uses kit.css for .btn, #again, #start, .hud, .dots. */
+#sky{ position:fixed; left:0; right:0; top:0; height:46%; background:url(../worlds/traintown.jpg) center bottom/cover no-repeat; }
+#ground{ position:fixed; left:0; right:0; top:46%; bottom:0; background:url(../worlds/traintown-ground.jpg) center/420px repeat; }
+#again{ visibility:visible; }
+#stage{ position:fixed; inset:0; pointer-events:none; }
+#stage > *{ pointer-events:auto; }
+#guide{ position:fixed; left:1.2vw; bottom:2vh; height:min(34vh, 250px); pointer-events:none; filter:drop-shadow(0 6px 10px #0003); transition:transform .25s; z-index:3; }
+#guide.talk{ transform:translateY(-4px) rotate(-1deg); }
+#hand{ position:fixed; width:64px; height:64px; left:0; top:0; display:none; pointer-events:none; z-index:30; filter:drop-shadow(0 4px 6px #0005); transition:left .9s ease-in-out, top .9s ease-in-out; }
+#hand.tap{ animation:tapH .45s ease-in-out 2; }
+@keyframes tapH{ 50%{ transform:scale(.85) translateY(6px); } }
+#fx{ position:fixed; inset:0; pointer-events:none; z-index:40; overflow:hidden; }
+#fx i{ position:absolute; width:14px; height:14px; border-radius:50%; animation:spark .8s ease-out forwards; }
+@keyframes spark{ to{ transform:translate(var(--dx), var(--dy)) scale(.2); opacity:0; } }
+#mstars{ font-size:22px; gap:4px; padding:4px 12px; }
+#mstars b{ color:#d8cfbd; } #mstars b.on{ color:#F5B400; }
+#start{ z-index:20; }
+#end{ position:fixed; inset:0; display:grid; place-items:center; align-content:center; gap:24px; z-index:25; background:#0003; }
+#end[hidden]{ display:none; }
+#endStars{ font-size:min(13vw, 96px); letter-spacing:8px; color:#F5B400; text-shadow:0 4px 0 #b07f00; background:#fffdf6; border-radius:28px; padding:10px 28px; box-shadow:0 10px 30px #0004; }
+#endStars b{ color:#ddd3bf; text-shadow:none; }
+#replay{ width:110px; height:110px; } #replay svg{ width:56px; height:56px; }
+
+/* the scene board: buildings (mission 1), train cars (2), peg board (3) */
+.board{ position:fixed; left:50%; transform:translateX(-50%); top:13vh; width:min(64vw, 560px); height:46vh; }
+.board svg{ width:100%; height:100%; overflow:visible; }
+.slot{ fill:#ffffff55; stroke:#1F2A44; stroke-width:3; stroke-dasharray:9 7; }
+.slot.hidden{ fill:#ffffff66; stroke:#1F2A4466; }
+.slot.glow{ stroke:#F5B400; stroke-width:6; stroke-dasharray:none; animation:glow 1s ease-in-out infinite; }
+@keyframes glow{ 50%{ stroke:#fff3b0; } }
+.slot.target{ cursor:pointer; }
+.fill{ stroke:#1F2A44; stroke-width:3; stroke-linejoin:round; }
+.qmark{ font:800 34px "Andika", system-ui, sans-serif; fill:#1F2A44aa; pointer-events:none; }
+
+/* the tray: the pieces he chooses from (a flat train car) */
+.tray{ position:fixed; left:50%; transform:translateX(-50%); bottom:3vh; display:flex; gap:min(3vw, 26px); padding:14px 22px 22px; border-radius:22px;
+  background:linear-gradient(#b5652e, #8a4a1f); box-shadow:0 8px 0 #5c3010, 0 14px 28px #0004; }
+.tray::after{ content:""; position:absolute; left:30px; right:30px; bottom:-18px; height:26px; background:radial-gradient(circle at 18px 13px, #333 11px, #777 12px, transparent 13px) 0 0/60px 26px repeat-x; }
+.piece{ width:min(15vw, 118px); height:min(15vw, 118px); border:0; border-radius:18px; background:#fff8ea; box-shadow:0 4px 0 #d9c9a8; cursor:grab; padding:6px; touch-action:none; position:relative; }
+.piece svg{ width:100%; height:100%; pointer-events:none; overflow:visible; }
+.piece:focus-visible, .piece.sel{ outline:5px solid #F5B400; outline-offset:3px; }
+.piece.drag{ position:fixed; z-index:50; pointer-events:none; box-shadow:0 14px 26px #0005; }
+.piece.gone{ visibility:hidden; }
+.piece.shake{ animation:shake .45s; }
+@keyframes shake{ 25%{ transform:translateX(-10px) rotate(-4deg); } 75%{ transform:translateX(10px) rotate(4deg); } }
+
+/* mission 2: the train cars */
+.cars{ position:fixed; left:50%; transform:translateX(-50%); top:30vh; display:flex; gap:min(2.4vw, 22px); align-items:flex-end; }
+.car{ position:relative; width:min(21vw, 178px); height:min(22vh, 150px); border:0; padding:0; border-radius:14px 14px 8px 8px; background:linear-gradient(#e2533a, #b23a24);
+  box-shadow:0 6px 0 #7d2414; cursor:pointer; transition:transform .9s ease-in; }
+.car:nth-child(2){ background:linear-gradient(#2f7fd8, #1d5aa6); box-shadow:0 6px 0 #133d70; }
+.car:nth-child(3){ background:linear-gradient(#2fa35a, #1d7a40); box-shadow:0 6px 0 #11522a; }
+.car:focus-visible, .car.sel{ outline:5px solid #F5B400; outline-offset:4px; }
+.car .plate{ position:absolute; left:50%; top:-34px; transform:translateX(-50%); width:64px; height:64px; background:#fffdf6; border-radius:50%; border:4px solid #1F2A44; display:grid; place-items:center; }
+.car .plate svg{ width:44px; height:44px; }
+.car .load{ position:absolute; left:8px; right:8px; bottom:12px; top:36px; display:flex; flex-wrap:wrap-reverse; align-content:flex-start; justify-content:center; gap:4px; }
+.car .load .in{ width:38px; height:38px; position:relative; }
+.car .load .in svg{ width:100%; height:100%; }
+.car .load .in b{ position:absolute; inset:0; display:grid; place-items:center; font:800 22px "Andika", sans-serif; color:#1F2A44; text-shadow:0 0 4px #fff, 0 0 4px #fff; }
+.car::after{ content:""; position:absolute; left:14px; right:14px; bottom:-20px; height:26px; background:radial-gradient(circle at 13px 13px, #333 11px, #777 12px, transparent 13px) 0 0/52px 26px repeat-x; }
+.car.away{ transform:translateX(120vw); }
+.car.glow{ box-shadow:0 0 0 6px #F5B400, 0 6px 0 #0004; }
+.engine{ position:fixed; top:calc(30vh + min(22vh, 150px) - 110px); left:calc(50% + min(34vw, 300px)); width:120px; height:110px; pointer-events:none; }
+
+/* mission 3: the peg board */
+.pegs{ position:fixed; left:50%; top:16vh; transform:translateX(-50%); width:min(70vw, 560px); height:min(52vh, 400px); background:#fffaf0; border-radius:24px; box-shadow:0 8px 0 #d9c9a8, 0 14px 30px #0003; }
+.pegs svg{ width:100%; height:100%; }
+.peg{ fill:#8a4a1f; cursor:pointer; }
+.peg.on{ fill:#F5B400; stroke:#1F2A44; stroke-width:3; }
+.peg.first{ animation:pulseP 1s infinite; }
+@keyframes pulseP{ 50%{ r:17; } }
+.band{ fill:none; stroke:#e2533a; stroke-width:7; stroke-linecap:round; stroke-linejoin:round; }
+.band.closed{ fill:#e2533a33; }
+.band.ghost{ stroke:#1F2A4455; stroke-dasharray:10 8; stroke-width:5; }
+.peghit{ fill:transparent; cursor:pointer; }
+.peghit:focus-visible{ outline:none; stroke:#F5B400; stroke-width:5; }
+.want{ position:fixed; left:50%; transform:translateX(-50%); bottom:3vh; width:110px; height:110px; background:#fffdf6; border-radius:50%; border:5px solid #1F2A44; display:grid; place-items:center; box-shadow:0 8px 20px #0003; }
+.want svg{ width:70px; height:70px; }
+
+@media (max-width: 600px){
+  #sky{ height:30%; } #ground{ top:30%; }
+  #guide{ height:19vh; left:2px; bottom:1vh; }
+  .board{ top:15vh; width:92vw; height:38vh; }
+  .tray{ bottom:2vh; gap:10px; padding:10px 12px 18px; left:58%; }
+  .piece{ width:24vw; height:24vw; }
+  .cars{ top:26vh; flex-direction:column; align-items:center; gap:30px; }
+  .car{ width:56vw; height:13vh; }
+  .car .load{ top:10px; left:70px; }
+  .car .plate{ left:8px; top:50%; transform:translateY(-50%); width:54px; height:54px; }
+  .engine{ display:none; }
+  .pegs{ top:16vh; width:94vw; height:50vh; }
+  .want{ width:88px; height:88px; left:62%; }
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head><link rel="stylesheet" href="../../lib/fonts/andika.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Shape Train Town</title>
+<!-- K1-SHAPE-OVERHAUL private pilot (docs/v2-all/K1-GAME-OVERHAUL.md lane 3; HANDOFF docs/v2-all/handoffs/k1-shape-overhaul/).
+     No lesson door, no server, no money: a proof for review. Three missions where the move IS the skill:
+     1 Build the town (hear a shape name, put that shape in the building, turned or big or small is still the same shape; K.G.2, K.G.6),
+     2 Load the train (sort by shape, count each car by touching each piece, tell which car has the most; K.MD.3, the skill of g0-math/sort),
+     3 Peg board (make a triangle, a square, a rectangle by touching its corners; K.G.4, K.G.5).
+     Every mission: a muted moving demo, one guided try that is never scored, then his own new items. Two misses on one: the hand shows it,
+     it is not counted, and a new one comes. Nothing is ever counted for idle, demo or help. ?fast=1 = no waiting (tests). ?m=1|2|3 = one mission. -->
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="pilot.css">
+</head>
+<body>
+<div id="sky"></div>
+<div id="ground"></div>
+<div class="hud">
+  <button class="btn" id="again" aria-label="Hear it again"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1F2A44" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
+  <div class="mid"><div class="gtitle" id="title">Shape Train Town</div><div class="dots" id="mstars" aria-label="Mission stars"></div></div>
+  <button class="btn" id="home" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1F2A44" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></button>
+</div>
+<div id="stage" aria-live="off"></div>
+<img id="guide" src="../art/mendy-idle.png" alt="Mendy, the guide">
+<svg id="hand" viewBox="0 0 64 64" aria-hidden="true"><path d="M26 6c3 0 5 2 5 5v17l2-1c2-1 5 0 6 2l1 1 2-1c2-1 5 0 6 2l1 2 1-.5c2-1 5 0 6 3l1 9c1 9-5 17-14 17h-6c-5 0-9-2-12-6L12 41c-2-2-2-5 0-7s5-2 7 0l2 2V11c0-3 2-5 5-5z" fill="#fff" stroke="#1F2A44" stroke-width="3" stroke-linejoin="round"/></svg>
+<div id="fx" aria-hidden="true"></div>
+<button class="btn" id="start" aria-label="Start"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M8 5v14l11-7z"/></svg></button>
+<div id="end" hidden>
+  <div id="endStars" aria-label="Stars"></div>
+  <button class="btn" id="replay" aria-label="Play again"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1F2A44" d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg></button>
+</div>
+<script type="module" src="pilot.js"></script>
+</body>
+</html>
