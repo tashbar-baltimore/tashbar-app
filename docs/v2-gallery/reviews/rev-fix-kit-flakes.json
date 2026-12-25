@@ -1,0 +1,25 @@
+{
+  "seat": "REV-FIX-KIT-FLAKES",
+  "reviewer": "session_01GJ5WbBinfdatYX1gBAU2uy (independent: built none of FIX-KIT-FLAKES, BonusOffer, k1fast or the city shell; lock claude/claim-rev-fix-kit-flakes)",
+  "date": "2026-12-25",
+  "commit": "ALL-3.patch at bd05edb0a (claude/confident-cray-hcs8o2, docs/v2-all/handoffs/fix-kit-flakes/) against candidate claude/v2-core-candidate 4bf441eb4",
+  "how": "git apply --check and git apply on a clean 4bf441eb4 tree (3 files, +6 -2). Read each fix against the code: (1) OneBite's quietSync() sets tl-quiet from tlQuiet(), which is false on the Done screen of a lesson that is not quiet; BonusOffer's tick read the class before OneBite's own 250 ms timer, so a stale class hid the offer; the new line syncs first, guarded by W.OB && OB.quietSync (OB is window.OB). (2) k1fast: the lesson-count read moved before k1home.js, whose page restore lets Speed.js reload the K-1-first page; same check, same threshold, same oks text. (3) shell-city: ShCity's 'ans' handler returns while R.busy, and 'pw' sets R.busy until arPower answers; the test now waits for SHC.arena.busy to clear before the answer tap; every arAnswer, evidence and cy-done check is unchanged. Ran the builder's three probes on the candidate (before) and the patched tree (after), plus one mutation per fix in throwaway copies (restored).",
+  "results": {
+    "fix3_city_arPower_300ms_late_before": "2 of 2 runs fail with the CI line 'new shell D (city games): an answer goes to arAnswer ...'",
+    "fix3_city_arPower_300ms_late_after": "0 of 2 runs fail that line",
+    "fix3_city_normal": "before and after: 0 fails on run 0 (run 1 in one page fails 'picking an avatar keeps it' in BOTH trees: a probe-repeat artifact, not the CI line)",
+    "fix2_k1fast_normal": "before 0/2, after 0/2 (no natural repro, as the builder found)",
+    "fix2_mutation_slow_step_after_k1home_250_and_400ms_before": "4 of 4 crash: 'K-1 FIRST check crashed: page.evaluate: Execution context was destroyed' (the CI text)",
+    "fix2_mutation_same_after": "0 of 4",
+    "fix1_bonus_SKIPQ_THR6_3x4_parallel": "before 0/12, after 0/12 (no natural repro here)",
+    "fix1_bonus_quietmode_first_THR6_4_runs": "before: run 1 failed 2 (section 3 card missing, then crash 'null (reading skills)'); after: run 1 failed 1 (crash 'null (reading balance)'); runs 0, 2, 3 clean in both. Same run index in both trees and A.st null in both: a looping-probe artifact, not the CI line and not caused by the fix",
+    "fix1_mutation_OneBite_sync_timer_250_to_4000ms_before": "3 of 3 runs fail 'bonus offer 390px: finishing a lesson must show exactly one offer card (got 0 ...)' (the CI line; 1366 too in 2 runs)",
+    "fix1_mutation_same_after": "0 of 3"
+  },
+  "not_weakened": "No check removed or loosened: bonustests, k1home, the lesson count (< 1000 fails) and every shell-city assertion keep their text and thresholds. Fix 1 changes 1.0 page code by one guarded line that makes the app right for a boy (a quiet lesson, then another Done screen within 250 ms) and cannot show an offer in a quiet or young state, because young()/calmNow() still run after the sync.",
+  "verdict": "PASS",
+  "musts": [],
+  "shoulds": [
+    "Probe-only (not for this patch): running quietmode.js + bonustests.page or shell-city.page repeatedly in one page gives a second-run failure in both trees (A.st null; avatar). CI runs each once, so it does not touch the kit; whoever reuses these probes should open a fresh page per run."
+  ]
+}
