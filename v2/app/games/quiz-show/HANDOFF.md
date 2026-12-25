@@ -15,7 +15,8 @@
 - **Points, not dollars:** squares, scores, bets, the final and the Game Maker show points (`money()` in qs.js is the one place; `pts()` adds the word "points" where a number stands alone). The bonus square shows a trophy, not dollar bills. 2.0 money is real and only the server sets it (HoS 12-20).
 - **One door back:** the show's menu has "◀ Back to the Arena" (goes back a page when opened from the Royal Road, else to the Royal Road; hidden in the emailed one-file game).
 - **1366 setup:** START THE SHOW! stays at the bottom of the screen while the settings scroll. **Keyboard:** Space opens a game card, as Enter did.
-- Still open: "Make one from lessons" uses the 1.0 lesson bank (Arena owner decides the 2.0 source); 390 "WANTED" answer card overflow; a test in `v2/tests/`.
+- **Test:** `node v2/tests/quiz-show.js` (QSW=1366 or 390): 1366 the whole show to a winner, 390 menu, setup and board; no dollars, Back to the Arena, START on screen, 0 page errors (about 2.5 min; fails on the old code).
+- Still open: "Make one from lessons" uses the 1.0 lesson bank (Arena owner decides the 2.0 source); 390 "WANTED" answer card overflow.
 
 ## Checks (run these)
 - Build: `node tools/quiz-show/build.js /tmp/qs.html`
