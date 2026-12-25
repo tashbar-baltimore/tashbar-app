@@ -352,6 +352,8 @@ export async function createWorld(canvas, opts = {}) {
 
   /* fly by himself to a crossing (the model: across first, then up) */
   function autoTo(gx, gy) { return new Promise(done => { st.auto = { legs: [[gx, gyOf(heli.position.z)], [gx, gy]], i: 0, done }; }); }
+  /* Skip on a demo: end the flight now (a leg can take many seconds where a machine draws few frames, and he asked to skip) */
+  function stopAuto() { if (!st.auto) return; const a = st.auto; st.auto = null; st.vel.multiplyScalar(0.2); a.done(); }
 
   function resize() {
     const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
@@ -451,7 +453,7 @@ export async function createWorld(canvas, opts = {}) {
   const toScreen = (gx, gy, y = 2) => { const p = new THREE.Vector3(wx(gx), y, wz(gy)).project(camera); return { x: (p.x + 1) / 2 * canvas.clientWidth, y: (1 - p.y) / 2 * canvas.clientHeight, on: p.z < 1 && Math.abs(p.x) < 1 && Math.abs(p.y) < 1 }; };
   return {
     U, kit, flood: (f) => { st.flood = clamp(f, 0, 1); },
-    setLevel, setMood, guide, flare, clearFlares, crate: (x, y) => crate(x, y), winch, autoTo, flock, burst: (gx, gy, n, cols, sp) => burst(wx(gx), 3, wz(gy), n || 40, cols || [0xffd23a, 0xff7a3d, 0x7dff8a, 0x4aa3ff], sp),
+    setLevel, setMood, guide, flare, clearFlares, crate: (x, y) => crate(x, y), winch, autoTo, stopAuto, flock, burst: (gx, gy, n, cols, sp) => burst(wx(gx), 3, wz(gy), n || 40, cols || [0xffd23a, 0xff7a3d, 0x7dff8a, 0x4aa3ff], sp),
     addSpot, removeSpot, clearSpots, spot: (x, y) => spots[k2(x, y)], smoke: (gx, gy, color) => smokers.push({ x: wx(gx), z: wz(gy), c: color || 0x8aff9a }), clearSmoke: () => { smokers.length = 0; },
     ruleLine: setRuleLine, nearest, toScreen,
     input: (x, y) => st.input.set(clamp(x, -1, 1), clamp(y, -1, 1)),
