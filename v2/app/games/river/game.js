@@ -234,6 +234,7 @@ function fork(to) { const run = R, was = to - 1, sc = R.st[was] || [0, 0], open 
 function numOf(k) { let s = String(k).replace(/\u2212/g, '-').trim(), m, pc = 1; if (/%$/.test(s)) { s = s.slice(0, -1); pc = 100; }
   if ((m = /^(-?)(\d+) (\d+)\/(\d+)$/.exec(s))) return (m[1] ? -1 : 1) * (+m[2] + +m[3] / +m[4]) / pc;
   if ((m = /^(-?\d+)\/(\d+)$/.exec(s))) return +m[1] / +m[2] / pc;
+  if ((m = /^(-?\d+) - (\d+)$/.exec(s))) return (+m[1] - +m[2]) / pc;   /* '1 − 4' */
   if (/^-?\d+(\.\d+)?$/.test(s)) return +s / pc; return NaN; }
 function otherForm(k) { let s = String(k).replace(/\u2212/g, '-').trim(), m; const neg = s[0] === '-' ? '-' : ''; if (neg) s = s.slice(1);
   const dec = v => { for (let p = 1; p <= 2; p++) { const n = Math.round(v * 10 ** p); if (Math.abs(n / 10 ** p - v) < 1e-9) return (neg ? '\u2212' : '') + String(+(n / 10 ** p).toFixed(p)); } return null; };
@@ -242,9 +243,10 @@ function otherForm(k) { let s = String(k).replace(/\u2212/g, '-').trim(), m; con
   if ((m = /^(\d+) (\d+)\/(\d+)$/.exec(s))) return neg + (+m[1] * +m[3] + +m[2]) + '/' + m[3];
   if ((m = /^(\d+)\/(\d+)$/.exec(s))) { const n = +m[1], d = +m[2]; if (!n) return null; if (n >= d && n % d) return neg + Math.floor(n / d) + ' ' + (n % d) + '/' + d;
     if ([2, 4, 5, 10, 20, 25, 50, 100].indexOf(d) >= 0) return dec(n / d); return d * 2 <= 24 ? neg + n * 2 + '/' + d * 2 : null; }
+  if (/^\d+$/.test(s) && neg) { const v = (neg ? -1 : 1) * +s, k = 4; return String(v + k).replace('-', '\u2212') + ' \u2212 ' + k; }   /* integers (W13-W16): −3 = 1 − 4; the look-alike takes 4 from a wrong answer */
   return null; }
 function denOf(x) { const m = /\/(\d+)$/.exec(x); return m ? m[1] : 'd' + ((/\.(\d+)/.exec(x) || ['', ''])[1].length); }   /* the two crates look alike: same bottom number, or as many decimal places */
-function shapeOf(x) { return /\//.test(x) ? (/ /.test(x) ? 'm' : 'f') : 'd'; }
+function shapeOf(x) { return / \u2212 /.test(x) ? 'e' : /\//.test(x) ? (/ /.test(x) ? 'm' : 'f') : 'd'; }
 function echoPair(it) { if (!it || !it.v || !it.v.right) return null; const right = it.v.right, good = otherForm(right), rv = numOf(right);
   if (!good || !isFinite(rv) || Math.abs(numOf(good) - rv) > 1e-9) return null;
   const bad = shuffle((it.keys || []).filter(k => k !== right)).map(k => ({ k, f: otherForm(k) })).find(o => o.f && o.f !== good && shapeOf(o.f) === shapeOf(good) && denOf(o.f) === denOf(good) && isFinite(numOf(o.f)) && Math.abs(numOf(o.f) - rv) > 1e-9 && Math.abs(numOf(o.f) - numOf(o.k)) < 1e-9);
