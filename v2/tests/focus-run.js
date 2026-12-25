@@ -146,6 +146,67 @@ module.exports = async function (browser) {
       } catch (e) { out.fails.push(`Downhill Run ${tag}: ${String(e).slice(0, 200)}`); }
       await ctx.close();
     }
+    /* G-CART DEPTH (2026-12-25): LOAD THE SLED and JUMP THE DITCH, each in place of one gate (?sled=2&jump=6 fix the places).
+       Test setup only: the craft is moved ahead to just before each task (the gates before it marked done); everything after is played.
+       1366 (keys): Brake stops him at the depot; the race and the rivals wait; Pause then Go on keeps it waiting; a wrong load (one pallet
+       too many) is scored once as a miss with the plain line, the fact comes back, he fixes it and rides on; at the ditch J held until the
+       number shows a × b lands him on the landing, counts for the canyon and the next gate opens.
+       390 (touch, calm): riding past the depot without braking gives no crate and no log, costs ground and the fact comes back; holding
+       Jump one step too far is a miss: it lands past the landing, slows him and the fact comes back. */
+    for (const [W, H] of [[1366, 768], [390, 844]]) {
+      const ph = W < 600, ctx = await browser.newContext(ph ? { viewport: { width: W, height: H }, hasTouch: true, isMobile: true } : { viewport: { width: W, height: H } }), pg = await ctx.newPage(), errs = [], tag = `${W}x${H} depth`, bad = [];
+      pg.on('pageerror', (e) => errs.push(e.message)); const ev = (f, a) => pg.evaluate(f, a);
+      const press = async (sel, on) => { const bb = await (await pg.$(sel)).boundingBox(); await pg.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await (on ? pg.mouse.down() : pg.mouse.up()); };
+      try {
+        await pg.goto(base + '/games/focus-cart/index.html?lv=T3&skip=1&fresh=1&nomoney=0&sled=2&jump=6' + (ph ? '&calm=1' : ''));
+        await pg.waitForSelector('#go', { timeout: 20000 }); await pg.click('#go');
+        await pg.waitForFunction(() => window.__run.R && window.__run.G.started, null, { timeout: 30000 });
+        await ev(() => { const R = window.__run.R; R.G.list.forEach((g) => { if (g.i < 2) g.done = true; }); R.P.s = 220 + 2 * 152 - 190; });
+        await pg.waitForFunction(() => window.__run.tasks.t[2], null, { timeout: 15000 });
+        const T = await ev(() => { const t = window.__run.tasks.t[2]; return { z0: t.z0, z1: t.z1, p: t.p, size: t.size, groups: t.groups }; });
+        if (T.p !== T.size * T.groups || T.size < 2 || T.groups < 2) bad.push('depot order ' + JSON.stringify(T));
+        await pg.waitForFunction((z) => window.__run.R.P.s > z - 30, T.z0, { timeout: 20000 });
+        const s0 = await ev(() => ({ idle: window.__run.G.idle || 0, log: window.__run.G.log.length, back: window.__run.G.back.length }));
+        if (!ph) {
+          await pg.keyboard.down('KeyB'); await pg.waitForFunction(() => window.__run.tasks.cur || window.__run.tasks.t[2].state === 'done', null, { timeout: 15000 }); await pg.keyboard.up('KeyB');
+          const d = await ev(() => ({ st: window.__run.tasks.t[2].state, s: window.__run.R.P.s, paused: window.__run.R.paused, riv: window.__run.R.ctx.rivals.map((r) => r.s) }));
+          if (d.st !== 'load' || !d.paused || d.s < T.z0 - 2 || d.s > T.z1) bad.push('Brake did not stop him on the depot ' + JSON.stringify(d));
+          await pg.keyboard.press('KeyP'); await pg.waitForTimeout(300); await pg.click('#goon'); await pg.waitForTimeout(900);
+          const d2 = await ev(() => ({ paused: window.__run.R.paused, riv: window.__run.R.ctx.rivals.map((r) => r.s), panel: document.getElementById('task').className }));
+          if (!d2.paused || d2.riv.some((x, k) => Math.abs(x - d.riv[k]) > 0.01) || d2.panel !== 'sled') bad.push('the race moved while he loads (or after Go on) ' + JSON.stringify([d.riv, d2]));
+          for (let k = 0; k <= T.groups; k++) await pg.keyboard.press('NumpadAdd');
+          await pg.keyboard.press('Enter'); await pg.waitForTimeout(200);
+          const w = await ev(() => ({ why: document.getElementById('tkWhy').textContent, log: window.__run.G.log.slice(-1)[0], n: window.__run.G.log.length, back: window.__run.G.back.slice(-1)[0], st: window.__run.tasks.t[2].state }));
+          if (!w.log || w.log.ok !== false || w.log.kind !== 'sled' || w.log.chose !== T.p + T.size || w.st !== 'load' || !new RegExp('The hut needs ' + T.p + '\\. Take a row off').test(w.why) || !w.back || w.back.at !== 5) bad.push('a wrong load is not a miss with its plain line and the fact back ' + JSON.stringify(w));
+          await pg.click('#tkOff'); await pg.click('#tkGo'); await pg.waitForTimeout(1400);
+          const f = await ev(() => ({ st: window.__run.tasks.t[2].state, n: window.__run.G.log.length, paused: window.__run.R.paused, cur: !!window.__run.tasks.cur, crates: window.__run.LVS.crates, right: window.__run.G.right }));
+          if (f.st !== 'done' || f.n !== w.n || f.paused || f.cur || f.crates !== 0 || f.right !== 0) bad.push('the fixed load is not scored again and the race goes on ' + JSON.stringify(f));
+        } else {
+          await pg.waitForFunction(() => window.__run.tasks.t[2].state === 'done', null, { timeout: 20000 });
+          const r = await ev(() => ({ idle: window.__run.G.idle || 0, log: window.__run.G.log.length, back: window.__run.G.back.slice(-1)[0], crates: window.__run.LVS.crates, v: window.__run.R.P.v, skid: window.__run.R.P.skid }));
+          if (r.idle !== s0.idle + 1 || r.log !== s0.log || !r.back || !r.back.idle || r.crates !== 0 || !(r.skid > 0.5)) bad.push('riding past the depot is not an unanswered fact with a cost ' + JSON.stringify([s0, r]));
+        }
+        await ev(() => { const R = window.__run.R; R.G.list.forEach((g) => { if (g.i < 6) g.done = true; }); R.P.s = 220 + 6 * 152 - 200; });
+        await pg.waitForFunction(() => window.__run.tasks.cur && window.__run.tasks.cur.kind === 'jump', null, { timeout: 30000 });
+        const J = await ev(() => { const t = window.__run.tasks.t[6]; return { lip: t.lip, gap: t.gap, p: t.p, size: t.size, groups: t.groups, s: window.__run.R.P.s, paused: window.__run.R.paused, q: document.querySelector('#task .tk-q').textContent }; });
+        if (!J.paused || J.s > J.lip || J.q.indexOf(J.groups + '\u00a0×\u00a0' + J.size) < 0) bad.push('he does not stop at the ditch edge with its fact ' + JSON.stringify(J));
+        const c0 = await ev(() => ({ cleared: window.__run.LVS.cleared, n: window.__run.G.log.length })), want = J.p + (ph ? J.size : 0);
+        if (ph) await press('#tkJump', true); else await pg.keyboard.down('KeyJ');
+        await pg.waitForFunction((n) => window.__run.tasks.t[6].c >= n, want, { timeout: 25000, polling: 20 });
+        if (ph) await press('#tkJump', false); else await pg.keyboard.up('KeyJ');
+        await pg.waitForFunction(() => window.__run.tasks.t[6].state === 'done', null, { timeout: 10000 }); await pg.waitForTimeout(300);
+        const L = await ev(() => { const t = window.__run.tasks.t[6]; return { c: t.c, s: window.__run.R.P.s, v: window.__run.R.P.v, log: window.__run.G.log.slice(-1)[0], cleared: window.__run.LVS.cleared, card: document.getElementById('card').className + ': ' + document.getElementById('card').textContent, back: window.__run.G.back.slice(-1)[0] }; });
+        const pad = [J.lip + J.gap + 2, J.lip + J.gap + 12];
+        if (L.c !== want) bad.push(`let go at ${want} but the jump took ${L.c}`);
+        else if (!ph && (!L.log || L.log.ok !== true || L.log.kind !== 'jump' || L.s < pad[0] || L.s > pad[1] + 3 || L.cleared !== c0.cleared + 1 || !/^ok:/.test(L.card))) bad.push('the right count does not land on the landing and count ' + JSON.stringify([J, L]));
+        else if (ph && (!L.log || L.log.ok !== false || L.s <= pad[1] || L.cleared !== c0.cleared || !/^why:.*Too far\. You let go at/.test(L.card) || !L.back || L.back.at !== 9 || L.v > 12)) bad.push('one step too far is not a miss past the landing ' + JSON.stringify([J, L]));
+        if (!ph) { await pg.waitForFunction(() => { const g = window.__run.R.G.list.find((x) => x.q && !x.done); return g && g.i === 7; }, null, { timeout: 15000 }).catch(() => bad.push('the next gate did not open after the ditch')); }
+        if (errs.length) bad.push('page errors ' + errs.slice(0, 3).join(' | '));
+        if (bad.length) bad.forEach((b) => out.fails.push(`Downhill Run ${tag}: ${b}`));
+        else out.oks.push(`Downhill Run ${tag}: ` + (ph ? 'riding past the depot gives no crate and no answer, costs ground and the fact comes back; Jump held one step too far lands past the landing as a miss (the fact comes back)' : 'Brake stops him at the depot, the race waits (Pause and Go on too), a wrong load is a miss with its plain line and is fixed, the right count lands on the landing and counts for the canyon, the next gate opens'));
+      } catch (e) { out.fails.push(`Downhill Run ${tag}: ${String(e).slice(0, 200)}`); }
+      await ctx.close();
+    }
   } finally { srv.close(); }
   return out;
 };
