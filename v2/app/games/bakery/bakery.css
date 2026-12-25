@@ -317,3 +317,18 @@ button{font-family:inherit}
 .bk-rshow{font-size:17px;color:#5a3410;line-height:1.1}
 .bk-rbm .bk-tp{border-right-color:#fff3d6}
 @media (max-width:760px){.bk-trays .bk-bar{height:22px}.bk-trays.n1 .bk-bar{height:28px}.bk-rbm>.bk-bar{height:40px}.bk-rshow{font-size:14px}}
+/* K1-BAKERY: Watch me hand, the drawn cut, the count on a lifted piece, the idle pulse */
+.bk-hand{ position:fixed; left:-200px; top:-200px; width:84px; height:84px; z-index:2147483200; pointer-events:none; opacity:0; filter:drop-shadow(0 8px 6px rgba(0,0,0,.3)); transition:opacity .2s; }
+.bk-hand.on{ opacity:1; }
+.bk-hand svg{ width:100%; height:100%; display:block; transition:transform .15s; }
+.bk-hand.tap svg{ animation:bk-htap .35s ease-out; }
+@keyframes bk-htap{ 40%{ transform:scale(.82) translateY(4px); } }
+.bk-pie .bk-dcut{ stroke:#5a2e0c; stroke-width:4.5; stroke-linecap:round; stroke-dasharray:260; stroke-dashoffset:260; animation:bk-draw .9s ease-in-out forwards; }
+@keyframes bk-draw{ to{ stroke-dashoffset:0; } }
+.bk-pie .bk-cnt{ font:900 30px system-ui, sans-serif; fill:#fff; stroke:#7A4A2B; stroke-width:5px; paint-order:stroke; text-anchor:middle; pointer-events:none; }
+.bk-work.bk-watch{ pointer-events:none; }
+.bk-say.bk-pulse{ animation:bk-spulse .7s ease-in-out 3; }
+@keyframes bk-spulse{ 50%{ transform:scale(1.25); box-shadow:0 0 0 8px rgba(255,201,61,.55); } }
+.bk-show .bk-pie{ width:min(240px, 60vw); height:min(240px, 60vw); display:block; margin:6px auto; }
+.bk-show .bk-gold[disabled]{ opacity:.45; }
+@media (prefers-reduced-motion: reduce){ .bk-pie .bk-dcut{ animation-duration:.01s; } .bk-say.bk-pulse{ animation:none; outline:4px solid #FFC93D; } }
