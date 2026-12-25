@@ -1,0 +1,21 @@
+{
+ "seat": "REV-K1-NUMBER-OVERHAUL",
+ "reviewer": "session_01MRZDZK5uNvLy5RR9sDuhUZ (fresh: built, fixed and reviewed none of K Numbers)",
+ "exact": "1688bc8d50bb38802b7f844c02008885dd1c0446 (K1-NUMBER-OVERHAUL proof 1 by session_016N866reQwYaBYvAnTjJq5X, branch claude/loving-fermat-s5fl8q)",
+ "verdict": "NOT PASSED: 1 MUST, 1 SHOULD. The pre-reader coach itself works; the MUST is one rule in frame.js and peek.html, with a tested 10-line patch.",
+ "how": "Real headless Chromium, site built from the exact tree. Own driver kn.cjs: stand-in voice logging every line, NK.answer and NK.runEnd wrapped to record every send; moves made by real mouse clicks/drags (1366) and real taps (390) at the places GAME.right()/GAME.wrong() name. Pages: more7 (1366, 390), jump (1366), giveme (1366, 390). Owner checks re-run on my patch: coach.js giveme/more7/jump 0 fails, peek-coach.js 0 fails, k-numbers-peek.js 0 fails, k-numbers-games.js (giveme, more7, jump, beads, chart14, match4) 0 fails.",
+ "good": [
+  "Together: 'Now you! I will help you this time.', the hand shows the move about 2.7 s after the last line ends; blue dot; nothing sent.",
+  "Idle on a fresh item: the ask again at about 9.5 s ('Four or two. Which is more?'), the hand at about 22.5 s; that item is blue and not sent.",
+  "His own right items are sent; end score = rights sent; no speech cut; 0 page errors.",
+  "Give me!: Bubby's order as a picture (4 and a roll) at the top left, clear of the plate (1366)."
+ ],
+ "MUST": [
+  "M1 A miss is wiped out by waiting. If he answers WRONG and then waits in the retry, the idle hand comes (29-40 s after the wrong answer) and marks the item helped; the frame then records 'help' instead of 'fix' and sends nothing, so the wrong first answer never reaches the server and his stars count it as not his. Seen by real play: jump 1366 (wrong count, wait): dots help,help,ok,ok,ok, sent [true,true,true], end 3; more7 390 (tap the smaller number, wait): dots help,help,ok,ok,ok,ok, sent 4 rights, 3 stars, saved 'passed'. Same rule in Peek! (peek.html:486, idle fires in phase 'fix'). Fix: handoffs/rev-k1-number-overhaul/KN-MISS-STAYS.patch: only the together item and a RIGHT answer made after the hand are not his own (frame.js 'mine = !tog && !(helped && right)'; peek.html S.tog flag and '!S.missed'). With it: jump 1366 and more7 390 give help,fix,ok,... sent [false,true,...], 2 stars; all the owner's checks above still pass."
+ ],
+ "SHOULD": [
+  "S1 The bonus round still needs S.first >= rounds - 1, but the together item can never count, so the bonus now needs a perfect run, and is out of reach if any item was idle-helped (read from frame.js:261). In the same patch: S.first >= rounds - helpedN - 1 (one slip among his own items, as before)."
+ ],
+ "limits": "Headless Chromium, not a Chromebook; the voice is a stand-in that logs lines; beads, chart14, match4 and the grad pages only through the owner's tests; drags made with a mouse at 390 (taps are real taps).",
+ "no": "No merge, no deploy, no approval line."
+}
