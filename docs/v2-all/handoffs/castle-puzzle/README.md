@@ -210,3 +210,41 @@ Proofs 1-3 keep their folders and SHAs: `c4727ebcf`, `1db56ebea` and `89db7a5c3`
 - no false credit
 
 Not claimed yet. The builder does not self-pass.
+
+---
+
+# Proof 5 (in progress): `v2/app/lab/castle-puzzle-5/`, game depth (HoS game-depth directive, GAME-FEATURE-CATALOG.md)
+
+Proof 4 (`253dd1f73`) stays frozen for REV-G-CASTLE-PUZZLE-4. Proof 5 is a copy of it that adds the next layer named for Castle in GAME-DEPTH-AUDIT.md: varied new puzzles and real construction.
+
+## Plan (decided before building)
+**What already exists and is not claimed as new:**
+- three wings, each with its own action: turn cranks to load a lift; carry sound blocks to build a word bridge; anchor on a fraction rail
+- the courtyard changes as each wing is fixed, and the Great Hall opens when all three are done (057)
+- earned equipment (054), a mixed Chazara Hall (062), teaching on repeated errors (065, 089), and pause (014)
+
+**Chosen catalog features (8):**
+
+| ID | Feature | How it shows in Castle |
+|---|---|---|
+| 034 + 007 | **New action 1: the Sorting Library** (Wing B) | Word scrolls lie on the floor; each one is a real SNOWBANK `sort` word (WS17 er/ir/ur/or, WS18 or/ore/oar/ar, WS20 air/are/ear/ere, WS24 aw/au/all/augh-ough/alk). He carries each scroll to the shelf with its spelling of the sound. A right shelf takes it; a wrong one gives it back with the reason. A full shelf wall opens the secret door. The bank judges each scroll. |
+| 001 + 026 | **New action 2: the Water Lock** (Wing C) | A real RIVERBANK W1 item ("one half", "one third" …). The lock wall is cut into the equal parts of the item's own fractions (fourths, sixths, eighths, twelfths). He turns the sluice wheel to let in one part at a time (Take back lets one part out), then pulls the gate lever. The bank judges the level he made, e.g. 2/4 for one half. The water really rises, and the boat floats through when it is right. |
+| 032 | Mission variety | Wing B becomes bridge, bridge, library, library; Wing C becomes rail, rail, lock, lock. Each new room kind opens with Zeidy working one, then he does one. |
+| 042 + 044 | Sound that matches the action | Library sounds only, all with catalog rows: crank and lever (`game-sfx-lever`), block or scroll set down (`game-sfx-click`), door opens (`game-sfx-gate`), right answer (`game-sfx-crystal`), kind miss (`game-sfx-soft-miss`), water rising (`game-sfx-rise`), wing fixed (`game-jingle-chapter`), castle restored (`game-jingle-summit`). One Sound on/off button. |
+| 049 | Soft music under the voice | `game-music-kingdom`, low, loaded after the first tap, quieter while Zeidy speaks. Off with Sound. |
+| 061 + 068 | Replay and a private best | "Play this wing again" deals fresh bank items. A private best for the page session (stars and first tries per wing) shows on the card. Nothing is saved. |
+| 092 | Frame-time measurement | A QA hook reports frame times. Proof QA measures 1366 and 390 with the CPU slowed 4x in Chromium. This is labelled emulation, not a Chromebook. |
+| 063 | Missed-skill revisit | In the Chazara Hall, an item kind he missed earlier in this wing comes back first, as a different item. |
+
+**Rejected as noise for Castle:** races, rivals and multiplayer (71–80), a timed run (035), weather (028), cosmetic shop (055), a daily rotation (067) and saved progress (090), since the lab saves nothing.
+
+**Skills stay the bank's.** Each new room uses real items only. Help and Watch-me rooms never earn a key, and idle earns nothing.
+
+**Build order:**
+1. the room-kind dispatcher
+2. the Sorting Library
+3. the Water Lock
+4. sound
+5. replay, best and revisit
+6. QA at 1366, 390 and 150%, keys, touch and number pad, fluent and struggling, with CPU-slowed frame times
+7. handoff and the seat REV-G-CASTLE-PUZZLE-5
