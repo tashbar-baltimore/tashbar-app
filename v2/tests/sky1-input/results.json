@@ -1606,5 +1606,235 @@
    ],
    "endScreen": "F run (touch 390 L1, boost): New planes: Silver Storm Wing and Blue Sea Hawk. Pick one on the start screen."
   }
+ },
+ "proof6_adopted_1943": {
+  "base": "on top of 8e965ac26 (kept exact for the fresh reviewer)",
+  "all": "emulated Chromium (SwiftShader), made-up player, author check only (not a review, not self-clear); no real Chromebook, no person look",
+  "built": [
+   "opening: a 2.6 s crane shot down the course onto his plane with the mission name and one story line; he is flying the whole time",
+   "story lines: Mail Run (take the mail to the village before dark), Rescue Run (the boats need food), Canyon Post (low clouds, fly low)",
+   "moves he earns, turning only (never moving the plane for him): a roll for each 3 in a row, a wing wave to the boat after a right drop, a pull-up on a right wind, nose down on boost",
+   "life at sea: 7 working boats out past his lane, a few cliff-top houses (library game-boat-2/3, game-house-2)",
+   "progress he sees: the three missions with best stars on the start screen, a paint swatch on each plane, the plane he flies",
+   "phone: start card fits (Start at y 675 of 844); banner below the plane at both sizes (it covered the answer labels at 1366)",
+   "Fly again keeps the mission rotation (drops ?mission/?plane)"
+  ],
+  "firstChoiceAfterStartMs": {
+   "1366 L1 Mail": 8503,
+   "390 L2 Rescue": 12038,
+   "note": "emulated frame rate; first choice within 60 units"
+  },
+  "runs": [
+   {
+    "run": "Mail Run, slow struggler (6 s wait, misses 4 and 15), keys 1366, L1",
+    "secs": 556,
+    "stars": 3,
+    "firstTry": "23/25",
+    "place": 1,
+    "answers": 27,
+    "wrongTaps": 2,
+    "factsPerMin": 2.9,
+    "tapToPickMs": {
+     "median": 114,
+     "max": 141
+    },
+    "moves": {
+     "roll": 8,
+     "wave": 4,
+     "pull": 6
+    },
+    "mission": "Mail Run",
+    "boostsUsed": 0,
+    "splash": 0,
+    "fpsMed": 26,
+    "pageErrors": 0,
+    "newPlanes": [
+     "Silver Storm Wing"
+    ],
+    "holds": {
+     "n": 27,
+     "allHeld": true
+    }
+   },
+   {
+    "run": "Mail Run, fast fluent, touch 390, boost + Faster/Slower, L1",
+    "secs": 356,
+    "stars": 3,
+    "firstTry": "27/27",
+    "place": 1,
+    "answers": 27,
+    "wrongTaps": 0,
+    "factsPerMin": 4.6,
+    "tapToPickMs": {
+     "median": 323,
+     "max": 378
+    },
+    "moves": {
+     "roll": 9,
+     "wave": 6,
+     "pull": 6
+    },
+    "mission": "Mail Run",
+    "boostsUsed": 25,
+    "splash": 0,
+    "fpsMed": 43,
+    "pageErrors": 0,
+    "newPlanes": [
+     "Silver Storm Wing",
+     "Blue Sea Hawk"
+    ]
+   },
+   {
+    "run": "Rescue Run, slow struggler (6 s wait, misses 4 and 15), touch 390, L2",
+    "secs": 570,
+    "stars": 3,
+    "firstTry": "24/26",
+    "place": 1,
+    "answers": 28,
+    "wrongTaps": 2,
+    "factsPerMin": 2.9,
+    "tapToPickMs": {
+     "median": 322,
+     "max": 388
+    },
+    "moves": {
+     "wave": 5,
+     "roll": 8,
+     "pull": 6
+    },
+    "mission": "Rescue Run",
+    "boostsUsed": 0,
+    "splash": 0,
+    "fpsMed": 44,
+    "pageErrors": 0,
+    "newPlanes": [
+     "Silver Storm Wing"
+    ],
+    "holds": {
+     "n": 28,
+     "allHeld": true
+    }
+   },
+   {
+    "run": "Rescue Run, fast fluent, numpad 1366, boost, L2",
+    "secs": 238,
+    "stars": 3,
+    "firstTry": "28/28",
+    "place": 1,
+    "answers": 28,
+    "wrongTaps": 0,
+    "factsPerMin": 7.1,
+    "tapToPickMs": {
+     "median": 111,
+     "max": 130
+    },
+    "moves": {
+     "wave": 6,
+     "roll": 9,
+     "pull": 6
+    },
+    "mission": "Rescue Run",
+    "boostsUsed": 27,
+    "splash": 0,
+    "fpsMed": 26,
+    "pageErrors": 0,
+    "newPlanes": [
+     "Silver Storm Wing",
+     "Blue Sea Hawk"
+    ]
+   },
+   {
+    "run": "Canyon Post, slow struggler (6 s wait, misses 4 and 15), keys 1366, L3",
+    "secs": 575,
+    "stars": 3,
+    "firstTry": "23/25",
+    "place": 1,
+    "answers": 27,
+    "wrongTaps": 2,
+    "factsPerMin": 2.8,
+    "tapToPickMs": {
+     "median": 123,
+     "max": 139
+    },
+    "moves": {
+     "roll": 8,
+     "wave": 4,
+     "pull": 6
+    },
+    "mission": "Canyon Post",
+    "boostsUsed": 0,
+    "splash": 0,
+    "fpsMed": 25,
+    "pageErrors": 0,
+    "newPlanes": [
+     "Silver Storm Wing"
+    ],
+    "holds": {
+     "n": 27,
+     "allHeld": true
+    }
+   },
+   {
+    "run": "Canyon Post, fast fluent, touch 390, boost + Faster/Slower, L4",
+    "secs": 368,
+    "stars": 3,
+    "firstTry": "27/27",
+    "place": 1,
+    "answers": 27,
+    "wrongTaps": 0,
+    "factsPerMin": 4.4,
+    "tapToPickMs": {
+     "median": 313,
+     "max": 380
+    },
+    "moves": {
+     "roll": 9,
+     "wave": 6,
+     "pull": 6
+    },
+    "mission": "Canyon Post",
+    "boostsUsed": 25,
+    "splash": 0,
+    "fpsMed": 44,
+    "pageErrors": 0,
+    "newPlanes": [
+     "Silver Storm Wing",
+     "Blue Sea Hawk"
+    ]
+   },
+   {
+    "run": "final build after banner/boat moves: Rescue Run, touch 390, boost, miss 5, L1",
+    "secs": 244,
+    "stars": 3,
+    "firstTry": "26/27",
+    "place": 1,
+    "answers": 28,
+    "wrongTaps": 1,
+    "factsPerMin": 6.9,
+    "tapToPickMs": {
+     "median": 290,
+     "max": 358
+    },
+    "moves": {
+     "wave": 5,
+     "roll": 8,
+     "pull": 6
+    },
+    "mission": "Rescue Run",
+    "boostsUsed": 25,
+    "splash": 0,
+    "fpsMed": 47,
+    "pageErrors": 0,
+    "newPlanes": [
+     "Silver Storm Wing"
+    ]
+   }
+  ],
+  "honest_gaps": [
+   "facts per minute is low: 2.8-2.9 slow, 4.4-7.1 fast (driver waits 2.6 s after each boost press, so fast is an under-count); a full flight asks about 27 facts. Raising it needs more choices per part (next)",
+   "tap-to-pick times include the driver polling and Playwright tap time (touch ~320 ms, keys ~115 ms): upper bounds, not real latency",
+   "cliff-top houses are seen only now and then at the cliff edge",
+   "earned planes are repaints of game-plane-2.glb; their own models need a model builder (art orders 4-6)"
+  ]
  }
 }

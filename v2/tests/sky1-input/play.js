@@ -13,7 +13,7 @@ const WRONG = (process.env.WRONG || '').split(',').filter(Boolean).map(Number);
   await p.goto(url); await p.waitForTimeout(2500);
   if (shots) await p.screenshot({ path: shots + '-start.png' });
   if (touch) await p.tap('#stGo'); else await p.keyboard.press('Enter');
-  const t0 = Date.now(); let boostLog = [], thrLog = []; let seen = -1, qn = 0, shotAt = { 0: 0, 1: 0, 2: 0, 3: 0 }, holds = [], fpsLog = [];
+  const t0 = Date.now(); let lat = [], boostLog = [], thrLog = []; let seen = -1, qn = 0, shotAt = { 0: 0, 1: 0, 2: 0, 3: 0 }, holds = [], fpsLog = [];
   if (mode === 'slow') { await p.waitForTimeout(500); await p.keyboard.press('KeyL'); } if (mode === 'numpad') await p.keyboard.press('NumpadEnter');
   while ((Date.now() - t0) / 1000 < +maxS) {
     await p.waitForTimeout(400);
@@ -37,7 +37,8 @@ const WRONG = (process.env.WRONG || '').split(',').filter(Boolean).map(Number);
         if (Math.abs(d) < 1.2) { await p.waitForTimeout(150); continue; } const key = d > 0 ? 'ArrowRight' : 'ArrowLeft'; await p.keyboard.down(key); await p.waitForTimeout(Math.min(260, Math.abs(d) * 40)); await p.keyboard.up(key); await p.waitForTimeout(120); }
       continue; }
     if (mode === 'steer' && c.st === 1) { await p.keyboard.press('Digit' + (j + 1)); continue; }
-    if (touch) await p.tap('#lanes button[data-j="' + j + '"]'); else await p.keyboard.press((mode === 'numpad' ? 'Numpad' : 'Digit') + (j + 1));
+    const tp = Date.now(); if (touch) await p.tap('#lanes button[data-j="' + j + '"]'); else await p.keyboard.press((mode === 'numpad' ? 'Numpad' : 'Digit') + (j + 1));
+    for (let k = 0; k < 40; k++) { const pk = await p.evaluate(() => { const c = window.__sky.state().cur; return c ? c.pick : -2; }); if (pk !== -1) break; await p.waitForTimeout(10); } lat.push(Date.now() - tp);
     if (process.env.BOOST) { await p.waitForTimeout(2600); const b0 = await p.evaluate(() => window.__P.boosts);
       if (b0 > 0) { if (touch) await p.tap('#boostB'); else await p.keyboard.press(mode === 'numpad' ? 'NumpadEnter' : 'KeyB'); await p.waitForTimeout(300);
         const b1 = await p.evaluate(() => ({ b: window.__P.boosts, surge: +window.__P.surge.toFixed(2), v: +window.__P.v.toFixed(1), s: window.__sky.state() })); boostLog.push({ q: qn, before: b0, after: b1.b, surge: b1.surge, nextChoice: b1.s.cur && b1.s.cur.i, part: b1.s.st }); } }
@@ -50,6 +51,7 @@ const WRONG = (process.env.WRONG || '').split(',').filter(Boolean).map(Number);
   const out = await p.evaluate(() => ({ end: window.__end || null, state: window.__sky.state(), log: window.__log, check: window.__check || null, twice: window.__twice || 0, models: window.__models, meter: { fps: window.__sky.meter.fps, slow: window.__sky.meter.slow, frames: window.__sky.meter.frames } }));
   if (shots) await p.screenshot({ path: shots + '-end.png' });
   const lg = out.log.filter((x) => x.a != null);
-  console.log(JSON.stringify({ holds, boostLog, thrLog, mode, W, H, secs: Math.round((Date.now() - t0) / 1000), end: out.end, state: out.state, answers: lg.length, splash: out.log.filter((x) => x.splash).length, boosts: out.log.filter((x) => x.boost).length, wrong: lg.filter((x) => !x.ok).length, hows: [...new Set(lg.map((x) => x.how))], held: lg.map((x) => x.held), twice: out.twice, models: out.models, fpsMed: fpsLog.sort((a, b) => a - b)[fpsLog.length >> 1], errs: errs.slice(0, 8) }));
+  const extra = await p.evaluate(() => ({ man: window.__sky.MAN, life: window.__life, plane: window.__sky.veh && window.__sky.veh(), mission: window.__sky.mis && window.__sky.mis() })); lat.sort((a, b) => a - b);
+  console.log(JSON.stringify({ extra, latMed: lat[lat.length >> 1], latMax: lat[lat.length - 1], holds, boostLog, thrLog, mode, W, H, secs: Math.round((Date.now() - t0) / 1000), end: out.end, state: out.state, answers: lg.length, splash: out.log.filter((x) => x.splash).length, boosts: out.log.filter((x) => x.boost).length, wrong: lg.filter((x) => !x.ok).length, hows: [...new Set(lg.map((x) => x.how))], held: lg.map((x) => x.held), twice: out.twice, models: out.models, fpsMed: fpsLog.sort((a, b) => a - b)[fpsLog.length >> 1], errs: errs.slice(0, 8) }));
   await b.close();
 })();
