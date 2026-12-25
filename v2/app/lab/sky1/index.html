@@ -189,6 +189,10 @@ const SLOTS = [[-13.5, -4.5, 4.5, 13.5], null, [-12, -4, 4, 12]];
 const partAt = (s) => (s < SUMMIT ? Math.floor(Math.max(0, s) / 1700) : 3);
 const stageAt = (s) => { const p = partAt(s); return p < 3 ? STAGES[p].m : 3; };   /* the action at this place (3: the landing) */
 const CHEAP = Qs.get('cheap') != null ? Qs.get('cheap') === '1' : weak;
+/* the sea cliff's shading: grass where the top flattens, dark wet rock at the waterline, the bands in between */
+const hs1 = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); }, n1s = (x) => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return hs1(i) + (hs1(i + 1) - hs1(i)) * u; };
+function cliffTint(s, off, h, SEA) { const r = h - SEA, top = clamp((r - 13) / 5, 0, 1) * clamp((Math.abs(off) - 22) / 6, 0, 1), wet = clamp(1 - r / 3, 0, 1), b = 0.86 + n1s(s * 0.02 + r * 0.15) * 0.22;
+  return [lerp(b, 0.52, top) * (1 - wet * 0.45), lerp(b, 0.74, top) * (1 - wet * 0.4), lerp(b * 0.97, 0.36, top) * (1 - wet * 0.3)]; }
 const LK = flightLook({ cheap: CHEAP, alias: { storm: 'pass', canyon: 'pass', snowpass: 'pass', bay: 'coast', dusk: 'village' }, bare: { canyon: 1 }, passHalf: 15,
   ridges: RIDGES, sea: -7.5, hi: 9, half: 120, gateS: SUMMIT, noEagle: 1,
   stackOffs: [-24, -30, -21, -34, -27, -38], laneClear: 22, coastBlend: 240,
@@ -197,12 +201,15 @@ const LK = flightLook({ cheap: CHEAP, alias: { storm: 'pass', canyon: 'pass', sn
   ground: { pass: '/pics/game-tex-granite.webp', canyon: '/pics/game-tex-canyon.webp', snowpass: '/pics/game-tex-snow.webp', coast: '/pics/game-tex-seacliff.webp', bay: '/pics/game-tex-seacliff.webp',
     storm: '/pics/game-tex-granite.webp', dusk: '/pics/game-tex-meadow.webp' },
   water: '/pics/game-tex-water.webp', stackPic: '/pics/game-sea-stack.webp', groundTurn: { coast: true, bay: true },
+  /* REV-SKY-COMMAND-P4: the cliff's rock bands at a real size, grass on its tops, dark wet feet; the far sea fades to the painted sea's blue; the storm's rock dark and wet */
+  uvScale: { coast: 20, bay: 20 }, seaFog: { coast: 0x47b2e2, bay: 0x9a9ccc }, storm: 1, onLightning: () => { if (!calm()) setTimeout(() => snd('thunder', 0.35, 0.9 + Math.random() * 0.2), 400 + Math.random() * 700); },
+  tint: { coast: cliffTint, bay: cliffTint, storm: (s, off, h) => { const k = 0.42 + n1s(s * 0.05 + off * 0.11) * 0.12, w = h < -4 ? 0.85 : 1; return [k * w, (k + 0.02) * w, (k + 0.07) * w]; } },
   skies: { pass: '/pics/game-race-pano-peak.webp', canyon: '/pics/game-race-pano-canyon.webp', snowpass: '/pics/game-race-pano-peak.webp', coast: '/pics/game-race-pano-coast.webp',
     bay: '/pics/game-sky-dusk-2.webp', storm: '/pics/game-rescue-pano-storm.webp', dusk: '/pics/game-sky-dusk-1.webp' } });
 const LOOKS = { pass: { fog: 0xdbe6ee, near: 70, far: 330, sun: 0xfff4e0, si: 2.2, hemi: 1.0 }, canyon: { fog: 0xe8cfb4, near: 70, far: 330, sun: 0xffe6c4, si: 2.3, hemi: 1.0 },
   snowpass: { fog: 0xe4ecf4, near: 60, far: 300, sun: 0xffffff, si: 2.0, hemi: 1.1 }, coast: { fog: 0xd8e8f2, near: 80, far: 360, sun: 0xfff6e8, si: 2.3, hemi: 1.05 },
-  bay: { fog: 0xc9b2c8, near: 70, far: 330, sun: 0xffc28a, si: 1.8, hemi: 0.85 }, storm: { fog: 0x8d97a6, near: 45, far: 250, sun: 0xc9d4e6, si: 1.3, hemi: 0.75 },
-  dusk: { fog: 0xb9a7c4, near: 60, far: 300, sun: 0xffc28a, si: 1.6, hemi: 0.8 } };
+  bay: { fog: 0xc9b2c8, near: 70, far: 330, sun: 0xffc28a, si: 1.8, hemi: 0.85 }, storm: { fog: 0x5e6878, near: 38, far: 220, sun: 0xb9c6dc, si: 1.0, hemi: 0.6 },
+  dusk: { fog: 0xb9a7c4, near: 90, far: 620, sun: 0xffc28a, si: 1.6, hemi: 0.8 } };   /* the landing: haze only far off (the tall hillsides were washed lavender with a sharp edge) */
 const LOOK = STAGES.map((g) => LOOKS[g.th]).concat([LOOKS.dusk]);   /* by part */
 
 /* ---------- three.js ---------- */
@@ -266,7 +273,7 @@ hold('fastB', 'KeyE'); hold('slowB', 'KeyQ');
 const audio = (() => { let ac = null, master = null; const buf = {}, L = {}; let vol = +(localStorage.getItem('sky-vol') || 0.8), last = {};
   const FILES = { wind: '/sounds/game-sfx-wind.mp3', motor: '/sounds/sfx-launch.mp3', music: '/sounds/game-music-play.mp3', whoosh: '/sounds/sfx-whoosh-2.mp3', right: '/sounds/sfx-right-5.mp3',
     miss: '/sounds/game-sfx-soft-miss.mp3', fog: '/sounds/game-sfx-fog.mp3', horn: '/sounds/game-sfx-horn.mp3', water: '/sounds/game-sfx-water.mp3', rise: '/sounds/game-sfx-rise.mp3',
-    gate: '/sounds/game-sfx-gate.mp3', part: '/sounds/game-jingle-chapter.mp3', win: '/sounds/game-jingle-summit.mp3', boost: '/sounds/sfx-launch.mp3', land: '/sounds/sfx-land.mp3', sparkle: '/sounds/game-sfx-sparkle.mp3' };
+    gate: '/sounds/game-sfx-gate.mp3', part: '/sounds/game-jingle-chapter.mp3', win: '/sounds/game-jingle-summit.mp3', boost: '/sounds/sfx-launch.mp3', land: '/sounds/sfx-land.mp3', thunder: '/sounds/sfx-thunder-1.mp3', sparkle: '/sounds/game-sfx-sparkle.mp3' };
   const ld = (k) => fetch(FILES[k]).then((r) => r.arrayBuffer()).then((a) => ac.decodeAudioData(a)).then((b) => { buf[k] = b; }).catch(() => {});
   const loop = (k, g0) => { if (!buf[k] || L[k]) return; const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = buf[k]; src.loop = true; g.gain.value = g0; src.connect(g).connect(master); src.start(); L[k] = { src, g }; };
   const A = { stats: { plays: 0 }, start() { if (ac) return; try { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = vol; master.connect(ac.destination);

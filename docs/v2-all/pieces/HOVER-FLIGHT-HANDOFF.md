@@ -234,3 +234,19 @@ Other checks: focus-run.js 3 ok, gfx-kit.js 3 ok (race-loop changes are opt-in).
 2. HOVER-ART-5 (coast sky, sea-cliff texture, sea stack): send to Dot; place when READY.
 3. A person look at 1366 and 390 on the look link; a real Chromebook frame-rate run (meter bottom right).
 4. Medals for newly mastered facts; the server save of the hangar (with Meir).
+
+## Sky Command patch 5: REV-SKY-COMMAND-P4 scenery MUSTs (G-HOVER-FLIGHT-3, session_016N866sAKHMoPj2b7GB3g36, 2026-12-24; owner quiet since 19:06 UTC)
+On 73a6e6581, only `v2/app/lab/sky1/flight-look.js` and `v2/app/lab/sky1/index.html`; library art only (no new pictures), no game rule changed.
+1. **Sea Run cliff (was a flat tan straw slab):** the cliff face wiggles outward only (his lane still ends at 17), with buttresses, coves,
+   ledges and a rolling top; the sea-cliff texture at 20 units a band (was 9: thatch); a vertex tint (`o.tint`, `cliffTint`): grass on the
+   flat tops, dark wet rock at the waterline, band shading. The gorge floor meets the water in 60 units (was 240: a rock floor with a
+   puddle of sea); the walls still lower slowly (`coastBlend`).
+2. **Sea Run seam (a white line at the horizon):** the sea plane's own fog colour (`o.seaFog`, shader patch on the sea material only):
+   far water fades to the painted sea's blue (0x47b2e2 renders like the painting after tone mapping); cliffs keep the white haze.
+3. **Storm Race (was the grey pass with a storm sky):** granite tinted dark and wet (`tint.storm`), darker closer fog (0x5e6878, 38-220),
+   less sun; rain streaks round the plane (`o.storm`; softer and slower in Calm); a murk of soft grey drifting along the canyon walls,
+   above his flying height, never across an answer; lightning every 3.5-8 s that lights the rock (an ambient flash, light only; none in
+   Calm, none while paused) with the library thunder (`sfx-thunder-1`, `onLightning`).
+Seen at 1366x768 and 390x844 (`?part=2`, `?part=3`, `?part=4`, a lightning frame): 0 page errors. Full flights (`v2/tests/sky1-input/play.js` on a local build): 1366 keys with misses at 2 and 4: 23 of 25 first try, 3 stars, 1st, 256 s; 390 touch: 27 of 27, 3 stars, 1st, 245 s. Not touched: the landing's
+lavender fog wedge only softened (dusk fog 90-620: the right hillside is clean; a pale band remains on the left ridge at both sizes, likely the hemisphere light, not fog), the Mountain Pass, small boats (reviewer SHOULDs). Next: a fresh cold play (REV-SKY-COMMAND-P5) by a seat that built
+none of it; a real Chromebook frame rate.
