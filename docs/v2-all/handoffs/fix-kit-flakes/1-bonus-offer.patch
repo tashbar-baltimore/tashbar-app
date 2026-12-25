@@ -1,0 +1,12 @@
+diff --git a/src/BonusOffer.html b/src/BonusOffer.html
+index 98cb4e73..8db5ee24 100644
+--- a/src/BonusOffer.html
++++ b/src/BonusOffer.html
+@@ -138,6 +138,7 @@
+       var r = A.res;
+       if (A.view === 'result' && r && r !== BT.seen && OKS[r.outcome]) {
+         BT.seen = r; var id = r.id || r.skill || ''; BT.last = { id: id, at: Date.now(), shown: false };
++        try { if (W.OB && OB.quietSync) OB.quietSync(); } catch (e) {}   /* the quiet / solemn body classes follow the screen on their own 250 ms timer: bring them to THIS Done screen first, so a quiet lesson a moment ago cannot hide this offer (FIX-KIT-FLAKES, bonus offer 390px) */
+         if (young() || calmNow(id)) { BT.last.shown = true; return; }
+         var last = BT.last;
+         setTimeout(function () { if (BT.last !== last) return; decide(id, function () { return A.view === 'result' && A.res === r; }).then(function (o) { if (o) last.shown = true; }); }, 1200);
