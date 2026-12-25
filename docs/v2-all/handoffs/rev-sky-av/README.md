@@ -1,4 +1,4 @@
-# REV-SKY-AV probes (Enterprise, in progress)
+# REV-SKY-AV probes (Enterprise, done: NOT PASSED, see docs/v2-gallery/reviews/rev-sky-av.json)
 
 Exact `ae93bc9542cdf88b62ed16de47d91fd6f3567d9f`, built with `V2_OUT=<dir> node v2/build.js`, served by `python3 -m http.server`.
 
