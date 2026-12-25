@@ -191,15 +191,16 @@ function probe(){ const r = R(); r.place = r.place || {probes:[], start:null}; s
   guide('forward', 'The gate is shut. Read the signs to open it!'); nextProbe(); }
 function nextProbe(){ const r = R(), pr = r.place.probes;
   if(window.RoyalLadder && window.KriahSystem && window.KriahSystem.placeSections){ let i = 0; const tok = nextProbe.tok = (nextProbe.tok || 0) + 1;
-    window.RoyalLadder.quickPlace(it => { if(i < pr.length && pr[i].show === it.show) return Promise.resolve(pr[i++].ok);   // a reopened page replays his saved answers
-        pr.length = i; i++; return new Promise(res => probeCard(it, ok => { pr.push({show:it.show, ok}); save(); res(ok); })); })
-      .then(q => { if(tok !== nextProbe.tok || R() !== r) return; Object.assign(r.place, {start:q.start, why:q.why, provisional:!q.confident, by:q.version, later:q.verifyLater}); save(); placed(); });
+    const ask = it => { if(i < pr.length && pr[i].show === it.show) return Promise.resolve(pr[i++].ok);   // a reopened page replays his saved answers
+        pr.length = i; i++; return new Promise(res => probeCard(it, ok => { pr.push({show:it.show, ok}); save(); res(ok); })); };
+    (window.RoyalNext ? window.RoyalNext.place(ask) : window.RoyalLadder.quickPlace(ask))   // B-NEXT: the easiest sign first, a breather after 2 misses in a row, it ends on a success
+      .then(q => { if(tok !== nextProbe.tok || R() !== r) return; Object.assign(r.place, {start:q.start, why:q.why, provisional:!q.confident, by:q.plan || q.version, later:q.verifyLater, landing:q.landing || null}); save(); placed(); });
     return; }
   const plan = probePlan(pr);
   if(plan.start != null){ r.place.start = plan.start; r.place.why = plan.why; r.place.provisional = plan.provisional; save(); return placed(); }
   probeCard(plan.it, ok => { pr.push({show:plan.it.show, ok}); save(); nextProbe(); }); }
 function probeCard(it, done){ const n = (R().place.probes || []).length, dots = Array.from({length:Math.max(6, n + 2)}, (_, i) => `<i class="${i < n ? 'done' : i === n ? 'now' : ''}"></i>`).join('');
-  guide('forward', n ? 'Good. The next sign.' : 'Read this sign to the grown-up.');
+  guide('forward', it.landing ? 'One you know. Read it to open the gate!' : n ? 'Good. The next sign.' : 'Read this sign to the grown-up.');
   view(`<div class="rj-place"><img class="rj-pkey" src="${ART}kk-icon-key.webp" alt=""><span class="rj-pdots" aria-label="${n} signs read">${dots}</span></div><div class="rj-scroll rj-unroll"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(it.show)}</div></div>`, 'read');
   if(it.kind === 'pick' && it.answer){ const opts = it.show.split(/\s+/).filter(Boolean);   // a look-alike pair: he points to the one the grown-up names (recognition, his own tap)
     guide('forward', 'Listen to the grown-up. Tap the sign.');
@@ -224,7 +225,7 @@ function probePlan(pr){ const at = s => pr.find(x => x.show === s), L = s => ({s
   const vmiss = pr.filter(x => /[ַָ]/.test(x.show) && !x.ok), kp = C.SEQ.findIndex(s => s.id === 'n:kometz+pasach');
   if(vmiss.length) return {start:kp, provisional:true, why:'He read all 10 letters we showed him, but not Kometz and Pasach. He starts at Kometz and Pasach. This is a first guess: the other letters are checked again as he goes.'};
   return {start:kp + 1, provisional:true, why:'He read 10 letters and Kometz and Pasach. He starts just after them. This is a first guess: a fuller check is in the grown-ups area.'}; }
-function placed(){ const r = R(), L = lessonOf(r.place.start); score(r.place.why ? `Grown-up: ${esc(r.place.why)}` : ''); bg('kk-fortress-open'); guide('cheer', 'The gate is open! Come in.');
+function placed(){ const r = R(), L = lessonOf(r.place.start); score(r.place.why ? `Grown-up: ${esc(r.place.why)}` : ''); bg('kk-fortress-open'); guide('cheer', r.place.landing && r.place.landing.kind === 'together' ? 'The gate is open! We will learn it together.' : 'The gate is open! Come in.');
   view(`<div class="rj-opened"><div class="rj-gatefx" aria-hidden="true"><i></i><i></i></div><div class="rj-banner"><p class="rj-big">${esc(L.t)}</p>
     <button class="rj-go rj-gold" type="button">Go in</button></div></div>`, 'form placed');
   $('.rj-go').onclick = () => { r.ch = newChapter(r.place.start); save(); chapter(); }; }
@@ -457,7 +458,7 @@ function row(s, c){ if(s.done) return step(); const parts = partsOf(s.it), k = s
   const x = parts[k];
   score(`He reads the bright one alone. He should say: <b>${esc(x.say)}</b>`, ok => { c.reads++; if(ok) c.right++;
     attempt(x, {mode:'read', ok, itemId:(s.again ? 'again:' : 'row:') + s.it.show + '#' + k});
-    if(ok){ s.p = k + 1; save(); sparks($('.rj-part.now'), 8); if(s.p >= parts.length) grow(); return setTimeout(() => row(s, c), RM() ? 60 : 380); }
+    if(ok){ s.p = k + 1; c.inRow = 0; save(); sparks($('.rj-part.now'), 8); if(s.p >= parts.length) grow(); return setTimeout(() => row(s, c), RM() ? 60 : 380); }
     const n = c.misses[x.show] = (c.misses[x.show] || 0) + 1; s.done = 1;
     const m2 = n === 2 && (lessonOf(c.lesson).meet || []).find(m => (m.glyph || m.t) === x.show);   // Royal Next: missed twice: back to its teaching, then the row once more
     if(m2) c.steps.splice(c.k + 1, 0, {t:'teach', it:m2, back:1}, {t:'row', it:s.it, again:true});
@@ -467,11 +468,21 @@ function read(s, c){ if(s.done) return step(); const it = s.it; inRoom(c); guide
   view(scrollV(heb(it.show), '', fitCq(it.show)), 'read');
   score(`He reads it alone. He should say: <b>${esc(it.say)}</b>`, ok => { c.reads++; if(ok) c.right++;
     attempt(it, {mode:'read', ok, itemId:(s.again ? 'again:' : 'read:') + it.show});
-    if(ok){ s.done = 1; save(); sparks($('.rj-on'), 10); grow(); guide('cheer', CHEER[(c.right + c.k) % CHEER.length]); return setTimeout(step, RM() ? 100 : 500); }
+    if(ok){ s.done = 1; c.inRow = 0; save(); sparks($('.rj-on'), 10); grow(); guide('cheer', CHEER[(c.right + c.k) % CHEER.length]); return setTimeout(step, RM() ? 100 : 500); }
     miss(it, c); }); }
 
 /* a specific miss: the feature named, said together, then a fresh read of the same thing two steps later */
+function teachStepOf(key, c){ const here = (lessonOf(c.lesson).meet || []).find(m => (m.glyph || m.t) === key); if(here) return here;   // B-NEXT: a review sign is taught from the lesson that teaches it
+  let ids = []; try{ ids = [...C.skillsOf(key, 'name')]; }catch(e){} const t = ids.length === 1 ? C.teachOf(ids[0]) : -1;
+  return t >= 0 ? (lessonOf(t).meet || []).find(m => (m.glyph || m.t) === key) || null : null; }
+function nextMiss(it, c, n){ const NX = window.RoyalNext; if(!NX) return null; c.inRow = (c.inRow || 0) + 1;
+  const easy = c.inRow >= 2 ? NX.easySign(null, R().events, window.RoyalRecords ? window.RoyalRecords.dayOf(now()) : 0, it.show) : null;
+  const res = NX.afterMiss({show:it.show, missesToday:n, inRow:c.inRow, teachStep:n === 2 ? teachStepOf(it.show, c) : null, easy});
+  return res.steps.map(x => x.t === 'teach' ? {t:'teach', it:x.it, back:1} : x.t === 'repair' ? {t:'repair', it, n:x.teach ? 1 : n} : x.t === 'aside' ? {t:'repair', it, n:2}
+    : x.easy ? {t:'read', it:{show:x.show, say:(P.letters[x.show] || {}).name || x.show, kind:'name'}, easy:true} : {t:'read', it, again:true, gap:x.gap}); }
 function miss(it, c){ const key = it.show, n = c.misses[key] = (c.misses[key] || 0) + 1; save();
+  const nx = nextMiss(it, c, n);
+  if(nx){ let at = c.k + 1; nx.forEach(x => { const g = x.gap || 0; delete x.gap; const j = g ? Math.min(c.steps.length, at + g) : at; c.steps.splice(j, 0, x); if(!g) at = j + 1; }); save(); return step(); }
   const m2 = n === 2 && (lessonOf(c.lesson).meet || []).find(m => (m.glyph || m.t) === key);   // Royal Next: the same sign missed twice goes back to its teaching, then one more fresh read
   if(m2){ c.steps.splice(c.k + 1, 0, {t:'teach', it:m2, back:1}, {t:'read', it, again:true}); save(); return step(); }
   c.steps.splice(c.k + 1, 0, {t:'repair', it, n}); if(n < 2) c.steps.splice(Math.min(c.steps.length - 1, c.k + 3), 0, {t:'read', it, again:true});
