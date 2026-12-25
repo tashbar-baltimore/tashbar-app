@@ -1,5 +1,23 @@
 # G-HOVER-FLIGHT: the Hover Run: race6 free flight, race7 road + sky, race8 (current)
 
+## SKY COMMAND proof 10b: REV-SKY-DEPTH fixes (2026-12-25, game exact SHA be4e8684bb8153bc3683b59de6ec5f4c191e55c6; 95323d494 stays as reviewed)
+Everything below is emulated Chromium with a scripted player using real keys and touch. No person and no Chromebook.
+- **MUST-A1 fixed:** the net says its fact the lessons' way: "3 × 5 is 3 rows of 5." When the crate shows the turned-round fact, the next line says once "5 × 3 is the same as 3 × 5." The part labels and the "Loaded!" card use the same order.
+- **MUST-A2 fixed:** the level's own smaller tables count as parts he knows, so every split the lessons show is accepted. `v2/tests/sky1-input/netsplits.js` checks all 8 (times2: 3 = 2 + 1, 4 = 2 + 2, 6 = 3 + 3; times3: 7 = 5 + 2, 8 = 4 + 4, 9 = 5 + 4); 8 of 8 pass. The driver now cuts the lesson's way. In full play, 6 rows were cut 3 + 3 by touch 5 times at 390, all accepted.
+- **SHOULDs:**
+  - White screen: a wrong height throws the plane straight out of the cloud, and the camera looks back at the plane in front of the cloud wall.
+  - Repeats: the cloud pass asks a fact from the level's new tables and never one of the last two passes; a missed fact still comes back. Nets follow the same rule.
+  - Phone: no key names under the buttons on touch, in both games.
+  - Chromebook: still pending.
+- **Full missions, 40 each, final SHA, each with one wrong answer and its recovery:**
+  - Relief, 390 touch, T2: 357 s. Wrong total 35 for 6 × 5, then 30.
+  - Relief, 1366 keys, T3: 333 s. Wrong total 45 for 8 × 5, then 40.
+  - Valley, 1366 keys, T3: 344 s, longest stretch 42 s. Wrong height 72 for 8 × 8, then 64; the fact came back on the next load and was right.
+  - Valley, 390 touch, T3: 397 s, longest stretch 37 s. Wrong height 30 for 3 × 9, then 27.
+  - All four: 3 stars, 0 page errors. Each wrong answer counted as a miss and was not counted right the first time.
+- **Regression:** layout at 18 sizes, 0 covered; 30 edge arrows at 390, 0 cut.
+- **Next:** fresh seat REV-SKY-DEPTH-2 on be4e8684b.
+
 ## SKY COMMAND proof 10: game depth (2026-12-25, game exact SHA 95323d494d5eaad8d75df00e6e7203515f2e5d8c; c0eba2272 and 4bd3d7251 stay frozen for their reviewers)
 Audit template (`docs/v2-all/GAME-DEPTH-AUDIT.md`, "Standard for every next proof"). Everything below is emulated Chromium (SwiftShader) with a scripted player using real key, number-pad and touch events. No person and no Chromebook.
 - **GAME / skills / learner:** Sky Command, Grade 3 times facts. Levels: T1 = times 0, 1, 2, 5, 10; T2 = 3, 4, 6 ("two parts I know"); T3 = 7, 8, 9 ("from facts I know"). The missing factor is not used, because only the division lessons teach it.

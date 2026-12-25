@@ -4686,5 +4686,96 @@
    "Not wired to a lesson button or receipt: lab pages",
    "No Chromebook or person: pending"
   ]
+ },
+ "proof10b_rev_sky_depth_fixes": {
+  "game_sha": "be4e8684bb8153bc3683b59de6ec5f4c191e55c6",
+  "review": "REV-SKY-DEPTH NOT PASSED on 95323d494 (2 MUST, 4 SHOULD), docs/v2-gallery/reviews/rev-sky-depth.json",
+  "how": "Emulated Chromium (SwiftShader), scripted player with real key and touch events, served locally. Not a person, not a Chromebook.",
+  "fixed": {
+   "MUST-A1": "net fact in the lessons' order: '3 \u00d7 5 is 3 rows of 5'; a turned-round crate adds '5 \u00d7 3 is the same as 3 \u00d7 5.'; Loaded card in the same order",
+   "MUST-A2": "the level's own smaller tables are usable parts; netsplits.js: times2 3=2+1, 4=2+2, 6=3+3, times3 7=5+2, 8=4+4, 9=5+4 all accepted (8/8)",
+   "SHOULD-white": "a wrong height throws the plane out of the cloud at once; camera ahead looking back at the plane and the cloud",
+   "SHOULD-repeat": "pass fact from the level's new tables, never one of the last two passes (a missed fact still returns); net facts the same",
+   "SHOULD-phone-keys": "no key names under the buttons on touch (both games)",
+   "SHOULD-chromebook": "still pending"
+  },
+  "full_missions_final_sha": {
+   "relief_390_touch_T2": {
+    "secs": 357,
+    "nets": 7,
+    "netFirstTry": 6,
+    "cuts": [
+     "3+3",
+     "3+3",
+     "3+3",
+     "2+1",
+     "2+2",
+     "3+3",
+     "3+3"
+    ],
+    "wrongTotal": "35 for 6\u00d75 refused, 30 right",
+    "stars": 3,
+    "errs": 0
+   },
+   "relief_1366_keys_T3": {
+    "secs": 333,
+    "nets": 7,
+    "netFirstTry": 6,
+    "cuts": [
+     "5+2",
+     "5+4",
+     "4+4",
+     "5+4",
+     "4+4",
+     "5+2",
+     "4+4"
+    ],
+    "wrongTotal": "45 for 8\u00d75 refused, 40 right",
+    "stars": 3,
+    "errs": 0
+   },
+   "valley_1366_keys_T3": {
+    "secs": 344,
+    "passes": 8,
+    "passFirstTry": 7,
+    "facts": [
+     "8\u00d78 (72 refused, 64 right, back next load)",
+     "4\u00d78",
+     "8\u00d75",
+     "6\u00d78",
+     "9\u00d77",
+     "9\u00d78"
+    ],
+    "gapMax_s": 41.9,
+    "stars": 3,
+    "kit": 3,
+    "errs": 0
+   },
+   "valley_390_touch_T3": {
+    "secs": 397,
+    "passes": 8,
+    "passFirstTry": 7,
+    "facts": [
+     "3\u00d79 (30 refused, 27 right, back next load)",
+     "7\u00d75",
+     "7\u00d74",
+     "9\u00d78",
+     "6\u00d78",
+     "8\u00d75"
+    ],
+    "gapMax_s": 36.6,
+    "stars": 3,
+    "kit": 3,
+    "errs": 0
+   }
+  },
+  "regression": {
+   "layout_18_sizes": "0 hidden, 0 off",
+   "edge_arrows_390": {
+    "edge": 30,
+    "cut": 0
+   },
+   "netsplits": "8/8"
+  }
  }
 }
