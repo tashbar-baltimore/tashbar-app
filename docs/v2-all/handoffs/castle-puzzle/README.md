@@ -153,3 +153,60 @@ Open it: http://localhost:8875/v2/app/lab/castle-puzzle-3/. QA: `node docs/v2-al
 - no false credit
 
 Not claimed yet. The builder does not self-pass.
+
+---
+
+# Proof 4: `v2/app/lab/castle-puzzle-4/` (proofs 1-3 left as they are)
+
+Proofs 1-3 keep their folders and SHAs: `c4727ebcf`, `1db56ebea` and `89db7a5c3`. Proof 4 answers REV-G-CASTLE-PUZZLE-3 (`docs/v2-gallery/reviews/rev-g-castle-puzzle-3.json`): 1 MUST and its SHOULDs.
+- Open it: http://localhost:8875/v2/app/lab/castle-puzzle-4/
+- QA: `node docs/v2-all/handoffs/castle-puzzle/qa4.cjs [fluent|struggle|all] [1366|390|150|all]`
+- `CROSS=1` adds the lab switch `?a1cross`, so every Gate item is a ten-crossing item (19+1 ... 99+1).
+
+## What changed
+- **MUST: the castle uses the full width.** The reviewer's CASTLE-WIDTH.patch is applied (`.world{grid-column:1}`). The reviewer's width-check, run on proof 4:
+
+  | Screen | Canvas x | Canvas width |
+  |---|---|---|
+  | 1366 | 9 | 1348 (proof 3: x 731, width 626) |
+  | 1280 | 9 | 1262 |
+  | 1920 | 219 | 1482 |
+
+  At 1920 the castle is centred by the 1500 px shell cap, the same as in proof 2. qa4 checks the width in the courtyard and in each wing.
+- **Fractions are said in words.** "1 2/4 + 3/4" is said "1 and 2 fourths plus 3 fourths"; − is said "minus" and = is said "is". The screen text stays the same.
+- **Hints are said aloud.** The small line under the task is spoken whenever it changes (for example "Pick a gate.", "Turn the 10 crank.").
+- **The 10 and 1 crank labels** now sit above the cranks. They were clipped before.
+- **Zeidy's picture** is loaded before play, so it shows in the first example at 150%.
+- **Courtyard:**
+  - A tap on a gate walks him there and opens the wing.
+  - The courtyard line is shorter, and so is the hall line ("First fix all 3 gates.").
+
+## Checks run on code commit 253dd1f733d5ca82715b613483d5ab1b92f06809 (real Chromium, real input only, cold start each run)
+- **qa4.cjs, all three wings in each run.** FAILS 0 for every run:
+  - fluent and struggle at 1366, at 390 (iPhone 13) and at 150% (911x512 at 1.5)
+  - each run checks the width and the 44 px buttons, that nothing is wider than the screen, the 7 beams + 15 stones probe (not accepted, no key), no false credit, 0 page errors, and empty localStorage
+- **Ten-crossing items (`CROSS=1`).** FAILS 0 for every run:
+  - fluent at 1366 and 390: all 9 Gate items were crossing items (for example 49+1 and 69+1). Each starts with 9 stones, and one more 1 turn stays at 9 and says "10 stones make 1 beam. Turn the 10 crank."
+  - struggle at 1366 and 390: 11 crossing items, guided twice, 2 stars. The trade line, the Gate task, Zeidy's example and the miss lines were all said.
+- **Stand-in voice** (records what the page says). Across the runs:
+  - no "2/4"-style text was spoken; the fractions were said in words
+  - the hint under the task was said
+  - no own line has a sentence over 10 words
+- **Looked at:** Zeidy shows in the first example at 150%, and the crank labels are whole at 390.
+
+## Known gaps (proof 4)
+- Not played by a person yet. No real Chromebook frame rate. The voice was a stand-in.
+- The door stall seen once in proof 3 (B, the quick-review door) was not seen again; the cause was never found. A tap on a gate in the courtyard now walks him in.
+- At 1920 the castle is centred (1500 px cap), not edge to edge.
+- `?a1cross` is a lab QA switch only.
+- Lab only: no server, no money, not linked from the app.
+
+## Review seat
+**REV-G-CASTLE-PUZZLE-4** asks for an independent cold play of exact `253dd1f733d5ca82715b613483d5ab1b92f06809`. Preferably not the proof 3 reviewer, if another reviewer is free. Play it at 1366, 1280, 1920, 390 and 150%, in all three wings, and check:
+- the width
+- fractions said in words, and the hints said aloud
+- crank labels and Zeidy
+- a ten-crossing item (`?a1cross`)
+- no false credit
+
+Not claimed yet. The builder does not self-pass.

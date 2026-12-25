@@ -157,7 +157,7 @@ async function run(mode, size) {
     if (W === 'A') { await tapT(7.5, 8.5); await p.waitForTimeout(300); ok(/First fix/.test(await sayText()), 'Great Hall before all three wings: says what is still to do: ' + await sayText()); }
     console.log(`  ${W}: ${res.wings[W].secs}s · ${res.wings[W].summary.slice(0, 170)}`);
   }
-  if (mode === 'fluent') { ok((await snap()).have.boots, 'Swift Boots earned (3 first tries in a row)'); ok(res.held, 'Crank Gear used: holding kept the crank turning'); ok(res.satchelUsed, 'Satchel used: carried two blocks at once'); }
+  if (mode === 'fluent') { ok((await snap()).have.boots, 'Swift Boots earned (3 first tries in a row)'); if (!process.env.CROSS) ok(res.held, 'Crank Gear used: holding kept the crank turning');   /* a crossing item needs one beam turn: no hold */ ok(res.satchelUsed, 'Satchel used: carried two blocks at once'); }
   ok(words.size >= 9, `Rune Bridge words seen this run: ${words.size} (${[...words].join(' ')})`);
   /* the Great Hall: over the new bridge, through the raised gate */
   await tapT(7.5, 8.5); await until(z => z.overlay && z.hall, 12000, 'great hall'); const hallTxt = await p.textContent('#card'); ok(/fixed the castle/.test(hallTxt), 'the Great Hall opens: you fixed the castle'); await shot('11-hall');
@@ -169,6 +169,10 @@ async function run(mode, size) {
   await tapSel('#cRes'); await until(z => !z.overlay, 3000, 'resume');
   /* MUST A: ones stop at 9. 7 beams, then 15 turns of the ones crank (the 2nd one tapped 20 px off the crank's middle) */
   { let z = await until(q => q.item && !q.busy && q.camStill, 9000, 'gate item'); const x0 = z.x0, want = await answer(z);
+    if (process.env.CROSS) { ok(z.stones === 9, 'a crossing item starts with 9 stones (' + z.item.d.join('+') + ')'); await tapT(x0 + 3.5, 6.5); await p.waitForTimeout(1500); z = await snap();
+      ok(z.stones === 9 && /10 stones make 1 beam/.test(await sayText()), 'one more stone on 9 stays 9 and says: ' + await sayText());
+      if (VOICE) ok((await spoken()).some(t => /10 stones make 1 beam/.test(t)), 'the trade is said aloud'); }
+    else {
     await crankTo(x0, 'beams', 7, 2); await tapT(x0 + 3.5, 6.5); await until(q => q.stones === 1, 8000, 'ones 1');
     const c = await p.evaluate(([x, y]) => CASTLE.toClient(x, y), [x0 + 3.5, 6.5]); if (size === 390) await p.touchscreen.tap(c.x + 20, c.y + 12); else await p.mouse.click(c.x + 20, c.y + 12);
     z = await until(q => q.stones === 2, 6000, 'off-centre tap turns the crank'); ok(true, 'a tap 23 px off the ones crank still turns it (tile ' + Math.round(z.tilePx) + ' px)');
@@ -178,11 +182,11 @@ async function run(mode, size) {
     const n0 = z.log.length, k0 = z.keys; await tapT(x0 + 11.5, 4.5); await p.waitForTimeout(1500); z = await snap();
     if (want !== 79) ok(!z.open && z.keys === k0 && !(z.log.length > n0 && z.log[z.log.length - 1].first), `7 beams + 15 stones (it stays 79) is not accepted for ${want}: no key, door shut`);
     else ok(true, 'item happened to be 79: judged by the bank');
-    if (VOICE) { const sp = await spoken(); ok(sp.some(t => /10 stones make 1 beam/.test(t)), 'the 10th-stone line is said aloud'); } }
+    if (VOICE) { const sp = await spoken(); ok(sp.some(t => /10 stones make 1 beam/.test(t)), 'the 10th-stone line is said aloud'); } } }
   if (mode === 'struggle') { const c = await snap(); await p.waitForTimeout(27000); const d = await snap();
     ok(d.keys === c.keys && d.log.length === c.log.length && d.beams === c.beams && !d.open, 'idle 27 s: no progress, no credit'); ok(/Take your time/.test(await sayText()), 'idle: a calm reminder'); }
   /* said aloud (struggle runs, stand-in voice): the task, the worked example, a miss line, the spelling word */
-  if (VOICE) { const sp = await spoken(); ok(sp.some(t => /^Load the lift with \d+\.$/.test(t)), 'the Gate task is said aloud'); ok(sp.some(t => /^Watch me\./.test(t)), 'Zeidy\'s worked example is said aloud');
+  if (VOICE) { const sp = await spoken(); ok(sp.some(t => /^(Load the lift with \d+|The lift has \d+\. Put \d+ more)\.$/.test(t)), 'the Gate task is said aloud'); ok(sp.some(t => /^Watch me\./.test(t)), 'Zeidy\'s worked example is said aloud');
     ok(sp.some(t => /^Not yet\./.test(t)), 'a miss line is said aloud: ' + (sp.find(t => /^Not yet\./.test(t)) || ''));
     ok([...words].some(w => sp.indexOf(w.split(':')[1]) >= 0), 'the spelling word is said aloud');
     ok(!sp.some(t => /\d\/\d/.test(t)), 'no raw fraction goes to the voice' + (sp.find(t => /\d\/\d/.test(t)) || ''));
