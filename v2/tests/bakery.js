@@ -15,6 +15,22 @@ module.exports = async function (browser) {
   /* ---------- 1. the bank ---------- */
   const win = {}; new Function('window', fs.readFileSync(path.join(D, 'bank.js'), 'utf8'))(win); const B = win.BAKEBANK, bad = [];
   const ring = (n, turn) => Array.from({ length: n }, (_, i) => turn + i * 360 / n);
+  /* G-BAKE DEPTH 1 (009, 063): fresh orders. Deal 150 of every kind of every level (and 150 revisits that must not repeat the order
+     missed) BEFORE the checks below, so the same two-right checks judge every fresh order too. Then: a fresh order is the level's own kind,
+     its bottoms are only ones that level's hand-written orders use (its grade), the kiddush places are untouched, asks name real people. */
+  const fb = [], dens = d => d[0] === 'cmp' || d[0] === 'same' ? [d[1][1], d[2][1]] : d[0] === 'big' ? d[1] : d[0] === 'equal' ? [d[1], d[3]] : [d[1]];
+  B.levels.forEach(l => { const kid0 = JSON.stringify(l.kid), own = l.items.filter((d, i) => !(l.kid || []).includes(i)), ks = [...new Set(own.map(d => d[0]))],
+      G = [...new Set(l.items.flatMap(d => dens(d)).concat(l.id === 'B1' ? [] : l.id === 'B2' ? [] : [2, 3, 4, 6, 8]))];
+    if (JSON.stringify(B.kinds(l.id).sort()) !== JSON.stringify(ks.slice().sort())) fb.push(l.id + ': kinds ' + B.kinds(l.id) + ' vs ' + ks);
+    ks.forEach(k => { for (let j = 0; j < 150; j++) { const i = B.fresh(l.id, k), d = l.items[i];
+      if (d[0] !== k) fb.push(l.id + ': asked ' + k + ', made ' + d[0]);
+      dens(d).forEach(x => { if (!G.includes(x)) fb.push(l.id + ' ' + JSON.stringify(d.slice(0, -2)) + ': bottom ' + x + ' is not this grade'); });
+      if (!/^(The |Two |Three |Four |No marks|The marks|[A-Z][a-z]+ |Reb )/.test(d[d.length - 2])) fb.push(l.id + ': odd ask ' + d[d.length - 2]);
+      if (/ (wants|is) .*Give (it to )?them|^The \w+s (wants|is) |^The [\w ]+ (want|are) .*Give (it to )?him/.test(d[d.length - 2])) fb.push(l.id + ': grammar ' + d[d.length - 2]);
+      const r = B.fresh(l.id, k, d); if (JSON.stringify(l.items[r].slice(0, -2)) === JSON.stringify(d.slice(0, -2)) && new Set(l.items.filter(x => x.fresh && x[0] === k).map(x => JSON.stringify(x.slice(0, -2)))).size > 1) fb.push(l.id + ': a revisit repeated ' + JSON.stringify(d.slice(0, -2))); } });
+    if (JSON.stringify(l.kid) !== kid0) fb.push(l.id + ': kiddush places moved'); });
+  if (fb.length) out.fails.push('Bakery fresh orders: ' + [...new Set(fb)].slice(0, 8).join('; '));
+  else out.oks.push('Bakery fresh orders: ' + B.levels.reduce((a, l) => a + l.items.filter(d => d.fresh).length, 0) + ' fresh orders and revisits dealt; each its level\'s own kind and grade; every one judged below by the two-right checks');
   B.levels.forEach((l, n) => {
     if (l.n !== n) bad.push(l.id + ' out of order');
     if (!fs.existsSync(path.join(R, 'v2', 'app', l.lesson + '.html'))) bad.push(l.id + ': no lesson page ' + l.lesson);
@@ -88,9 +104,10 @@ module.exports = async function (browser) {
   catch (e) { out.fails.push('Bakery: build failed: ' + String(e.stderr || e).slice(0, 200)); return out; }
   const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
   const SHOTS = process.env.BK_SHOTS; if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
-  async function play(w, h, all, misses, lv) {
+  async function play(w, h, all, misses, lv, opt) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], tag = w + 'x' + h + '-' + lv.id;
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    if (opt && opt.init) await pg.addInitScript(opt.init); const trace = [];
     await pg.addInitScript(() => { window.GKIT_SPEED = 8; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; window.__posted = []; window.parent.postMessage = function (m) { window.__posted.push(m); }; });
     await pg.route('**/*', r => { const u = new URL(r.request().url());
       if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
@@ -155,7 +172,8 @@ module.exports = async function (browser) {
         if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2 || [].some.call(document.querySelectorAll('.bk-counter, .bk-plate, .bk-pie, .bk-gold'), e => { const r = e.getBoundingClientRect(); return r.right > innerWidth + 1 || r.left < -1 || r.bottom > innerHeight + 1; }))) wide++;
         kinds[st.cur.kind] = 1;
         await shot('order-' + st.cur.kind);
-        const miss = missed < misses && seen % 3 === 1;
+        const miss = missed < misses && seen % 3 === 1 && !(opt && opt.noMissOn && opt.noMissOn(st.cur));
+        trace.push({ kind: st.cur.kind, d: st.cur.d, revisit: st.cur.revisit, fresh: st.cur.fresh, carry: st.cur.carry, miss, seen });
         const crumbs = st.crumbs;
         await doIt(st.cur.d, miss);
         if (miss) {
@@ -183,6 +201,7 @@ module.exports = async function (browser) {
       if (all) {
         await pg.waitForSelector('.gk-pay', { timeout: 15000 }); await pg.waitForTimeout(1500); await shot('payoff'); await pg.click('.gk-payok');
         await pg.waitForSelector('.bk-end #back', { timeout: 8000 }); await pg.waitForTimeout(1300); await shot('end');
+        if (opt && opt.check) await opt.check(pg, trace, tag, shot);
         const s = await pg.evaluate(() => window.__bake.state());
         if (s.stage.firstTry !== s.firsts) out.fails.push('Bakery ' + tag + ': paid ' + s.stage.firstTry + ' times for ' + s.firsts + ' first-try right answers');
         const tr = s.tricks || []; if (tr.some((x, i) => i && x === tr[i - 1])) out.fails.push('Bakery ' + tag + ': the same trick twice in a row (' + tr.join(', ') + ')');
@@ -202,6 +221,57 @@ module.exports = async function (browser) {
   if (want(B.levels[1].id)) await play(1366, 768, true, 1, B.levels[1]);
   if (want(B.levels[1].id)) await play(390, 844, false, 1, B.levels[1]);
   if (want(B.levels[0].id)) await play(390, 844, false, 0, B.levels[0]);
+  /* G-BAKE DEPTH 1 (BK_LV=DEPTH): (a) a first morning: 1 fresh order; one miss brings, two orders later, a NEW order of the same kind
+     ('A second look', other numbers); right the first time: 'You fixed' on the end card, the Baker's book counts it, the kind leaves the
+     missed list. (b) a replay morning with that kind still missed (and 2 stars, so 3 fresh): order 2 is the carried kind, new numbers.
+     (c) the bakery map: today's special, the window (2 bakes in it, the next one named), the Baker's book opens and closes. */
+  if (ONLY && ONLY.indexOf('DEPTH') >= 0) {
+    const lvA = B.by.B3D, dp = [];
+    await play(1366, 768, true, 1, lvA, { check: async (pg, tr, tag, shot) => {
+      const mi = tr.findIndex(x => x.miss), m = tr[mi], back = tr.slice(mi + 1).find(x => x.revisit);
+      if (!m) dp.push('(a) no miss was made');
+      else if (!back) dp.push('(a) no revisit after the miss on ' + m.kind + ' (orders: ' + tr.map(x => x.kind + (x.revisit ? '*' : '')).join(' ') + ')');
+      else { if (back.kind !== m.kind) dp.push('(a) revisit kind ' + back.kind + ' after a miss on ' + m.kind);
+        if (JSON.stringify(back.d.slice(0, -2)) === JSON.stringify(m.d.slice(0, -2))) dp.push('(a) the revisit repeated the same numbers ' + JSON.stringify(m.d.slice(0, -2)));
+        if (tr.indexOf(back) - mi !== 3) dp.push('(a) the revisit came ' + (tr.indexOf(back) - mi) + ' orders after the miss (want 3: the missed order again, then one more... counted as orders seen)'); }
+      const nf1 = new Set(tr.filter(x => x.fresh && !x.revisit).map(x => JSON.stringify(x.d))).size; if (nf1 !== 1) dp.push('(a) first morning: ' + nf1 + ' fresh orders (want 1)');
+      const e = await pg.evaluate(() => ({ t: document.querySelector('.bk-end').innerText, book: JSON.parse(localStorage.getItem('bk-book') || '{}'), miss: JSON.parse(localStorage.getItem('bk-miss') || '{}') }));
+      if (!/You fixed: /.test(e.t)) dp.push('(a) end card lacks "You fixed": ' + e.t.slice(0, 160));
+      if (!e.book.B3D || e.book.B3D.fixed !== 1 || e.book.B3D.mornings !== 1) dp.push('(a) book ' + JSON.stringify(e.book));
+      if ((e.miss.B3D || []).length) dp.push('(a) the fixed kind is still on the missed list ' + JSON.stringify(e.miss));
+      dp.push('OK a: ' + tr.map(x => x.kind + (x.miss ? '!' : '') + (x.revisit ? '*' : '') + (x.fresh ? '+' : '')).join(' ')); } });
+    await play(1366, 768, true, 0, lvA, { init: () => { if (!sessionStorage.getItem('bkdepth')) { sessionStorage.setItem('bkdepth', '1'); localStorage.setItem('bk-miss', JSON.stringify({ B3D: ['cmp'] })); localStorage.setItem('bk-stars', JSON.stringify({ B3D: 2 })); } },
+      check: async (pg, tr, tag) => {
+        const c = tr[1]; if (!c || !c.carry || c.kind !== 'cmp') dp.push('(b) order 2 is not the carried cmp: ' + JSON.stringify(c && { k: c.kind, carry: c.carry }));
+        const nf = new Set(tr.filter(x => x.fresh && !x.revisit).map(x => JSON.stringify(x.d))).size; if (nf !== 3) dp.push('(b) replay morning: ' + nf + ' fresh orders (want 3)');
+        const e = await pg.evaluate(() => ({ t: document.querySelector('.bk-end').innerText, miss: JSON.parse(localStorage.getItem('bk-miss') || '{}') }));
+        if (!/You fixed/.test(e.t) || (e.miss.B3D || []).length) dp.push('(b) the carried kind was right first time but not fixed: ' + JSON.stringify(e.miss));
+        dp.push('OK b: ' + tr.map(x => x.kind + (x.carry ? '^' : '') + (x.fresh ? '+' : '')).join(' ')); } });
+    for (const [w, h] of [[1366, 768], [390, 844]]) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
+      pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+      await pg.addInitScript(() => { window.GKIT_SPEED = 8; localStorage.setItem('bk-seen', '1'); localStorage.setItem('bk-stars', JSON.stringify({ B1: 3, B2: 2, B3E: 1 })); localStorage.setItem('bk-book', JSON.stringify({ B1: { mornings: 4, fresh: 9, fixed: 2, fixedKinds: ['box', 'cut'] } })); });
+      await pg.route('**/*', r => { const u = new URL(r.request().url()); if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); } return r.abort(); });
+      await pg.goto('http://v2.test/games/bakery/index.html'); await pg.waitForTimeout(800);
+      if (!(await pg.$('.bk-map'))) { const go = await pg.$('#go'); if (go) await go.click(); await pg.waitForSelector('.bk-map', { timeout: 8000 }).catch(() => {}); }
+      const m = await pg.evaluate(() => ({ on: document.querySelectorAll('.bk-wslot.on img').length, nx: (document.querySelector('.bk-wnext') || {}).innerText || '', sp: (document.querySelector('.bk-special') || {}).innerText || '',
+        imgs: [].every.call(document.querySelectorAll('.bk-wslot.on img'), i => i.complete && i.naturalWidth > 0), wide: document.documentElement.scrollWidth > innerWidth + 2 }));
+      if (m.on !== 2 || !m.imgs) dp.push('(c) ' + w + ': window shows ' + m.on + ' bakes (want 2, pictures loaded ' + m.imgs + ')');
+      if (!/Name the part/.test(m.nx)) dp.push('(c) ' + w + ': next goal ' + m.nx);
+      if (!/Today's special/.test(m.sp)) dp.push('(c) ' + w + ': no special row');
+      if (m.wide) dp.push('(c) ' + w + ': map wider than the screen');
+      if (SHOTS) { await pg.$eval('.bk-win', e => e.scrollIntoView()); await pg.screenshot({ path: path.join(SHOTS, w + '-depth-map.png') }); }
+      await pg.click('#bookgo'); await pg.waitForSelector('.bk-book table');
+      const bt = await pg.$eval('.bk-book', e => e.innerText); if (!/cutting fair pieces/.test(bt) || !/boxing the right pieces/.test(bt)) dp.push('(c) ' + w + ': book ' + bt.slice(0, 120));
+      if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, w + '-depth-book.png') });
+      await pg.click('.bk-book button'); if (await pg.$('.bk-book')) dp.push('(c) ' + w + ': the book did not close');
+      if (errs.length) dp.push('(c) ' + w + ': page errors ' + errs.join(' | '));
+      dp.push('OK c ' + w + ': window ' + m.on + ', ' + m.sp.replace(/\s+/g, ' ').slice(0, 70)); await ctx.close();
+    }
+    const bad2 = dp.filter(x => !/^OK/.test(x));
+    if (bad2.length) out.fails.push('Bakery DEPTH: ' + bad2.join('; '));
+    else out.oks.push('Bakery DEPTH: ' + dp.join(' | '));
+  }
   for (const id of ['B3E', 'B3', 'B3B', 'B3C', 'B3D', 'B4']) if (want(id)) { await play(1366, 768, true, 2, B.by[id]); await play(390, 844, false, 1, B.by[id]); }
   /* Ticket Rush in the browser: 12 right tickets at 1366 (one look-alike on purpose: coached, counted), the rail speeds up as he does well;
      at 390 the first 3 tickets. Tickets are tapped where they are on the screen, while they move. */

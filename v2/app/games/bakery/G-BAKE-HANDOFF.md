@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Seat / session | G-BAKE / session_01CJTs1cgrh4yCiJyQ7oyHRJ (took over 2026-12-24 ~05:30 UTC, two-hour rule: no Bakery commit since 12-23 14:55; step 8, rev3 MUSTs). Before: session_016N866v3ik5YqgWqd6mGXun (step 7), session_01TScHB4oWTqhW6LSLvPKLBL (02:45, no commit), session_01Cri5bSAT4nYJupCJ6zQeCx (steps 5-6), session_01DTZeS9JBFNr38SzyewA2MM (steps 1-4) |
+| Seat / session | G-BAKE / **session_013cXNjfPWmyqtpC5MsJMnBS** (took over 2026-12-25 13:45 UTC, two-hour rule: Bakery quiet since 12-24 07:34; DEPTH 1; branch `claude/vigilant-galileo-rpwtiy`, steps 8-11 brought in exact from `claude/stoic-brown-fph2jh` as 5b539cc67). Before: session_01CJTs1cgrh4yCiJyQ7oyHRJ (took over 2026-12-24 ~05:30 UTC, two-hour rule: no Bakery commit since 12-23 14:55; step 8, rev3 MUSTs). Before: session_016N866v3ik5YqgWqd6mGXun (step 7), session_01TScHB4oWTqhW6LSLvPKLBL (02:45, no commit), session_01Cri5bSAT4nYJupCJ6zQeCx (steps 5-6), session_01DTZeS9JBFNr38SzyewA2MM (steps 1-4) |
 | Lock / work branch | step 8: `claude/stoic-brown-fph2jh` (based on `claude/v2-all` b06152701). Earlier: `claude/claim-g-bake-2` / `claude/lucid-bell-bp871w` (merged into `claude/v2-all`; steps 1-4: `claude/claim-g-bake`, `claude/eloquent-fermat-vaz86h`) |
 | HoS ask (his words) | "Upgrade ALL games to be genuinely exciting, immersive and replayable: fast movement, academic decisions, humor, suspense, age-appropriate danger, satisfying victories and authentic varied chizuk ... Improve existing games ... reuse art" |
 | Files I own | `v2/app/games/bakery/*` (incl. `ride.js`), `v2/tests/bakery.js` |
@@ -128,6 +128,33 @@ B2 no longer rides the naming lanes. The basket says "Share it fairly: 3 brother
 
 ## Step 11 (2026-12-24, same session): the number line block joins the B4 mix
 B4 "The Erev Shabbos rush" now deals name / same amount / whole trays / more / **number line block** (in-grade chazara of frac3a; the Grade 2 fair pies stay in B2). The basket title and the hint change with each kind (the boss ask names "a spot on the block"). RIDESTILL's idle run handles a line box (no input = no answer at the block too; a drop then delivers). Forced-mix check (line, lane, line, lane by keys at 1366): 4 of 4, no page errors. `BK_LV=RIDE3,RIDESTILL` FAILS 0.
+
+## DEPTH 1 (2026-12-25, session_013cXNjfPWmyqtpC5MsJMnBS): fresh orders, a second look at what he missed, the bakery window
+DEC25 kickoff (GAME-FEATURE-CATALOG + GAME-DEPTH-AUDIT Bakery row: "vary customers/order goals ... unlock ... warm original art"). Built only in `bank.js`, `game.js`, `bakery.css`, `v2/tests/bakery.js`; ride.js and Ticket Rush untouched (steps 8-11 stay exact for rev4).
+
+**Baseline audit (exact base 5b539cc67, scored 0/1/2 per catalog step 2):** skill action 2 (cut, box, line, tray, label, pans: the move is the skill); missions 2 (counter morning, Ticket Rush, Delivery Run); input 2 (keys + touch, Pause in the ride); art 2 (GAME7-BAKERY set placed); sound/chizuk 1-2; **progression/replay 1: each level has about 10 hand-written orders with the same 7 customers (Kahns, Zeidy, Levins, Moshe, Avi, Chaim, Golds), so by his third morning he has seen every order and can answer from memory; a miss is fixed only on that same order, never on a new one; nothing grows between mornings except stars and a sent count**; accessibility 1-2; Chromebook FPS pending (not measured).
+
+**Chosen (6 IDs, 4 families; 009 and 063 change the skill play):**
+| ID | What he sees | Why it fits |
+|---|---|---|
+| 009 Procedural variation | `BAKEBANK.fresh(lv, kind)` writes new orders of the level's own kinds, numbers only from that level's own bottoms (B1 halves/quarters, B2 to fourths, Grade 3 to eighths), 22 new customers (Shimon, Reb Ezra, the Abadis, the Mizrahis, the Sassoons ...). First morning 1 fresh order, every replay 3 of the 7 own orders are fresh. | Memorizing the 10 orders no longer works; he must do the fraction. |
+| 063 Missed-skill revisit | A first-try miss: the same order comes back (as before), then **two orders later a NEW order of the same kind with other numbers** ("Another one like the tricky one. You can do it now!", tag "A second look"). A kind still missed at the end comes back as order 2 of his next morning ("Last time this kind was tricky. Here is a new one!"). | A fix counts only on a fresh example, right the first time; the old retry is helped, never counted as fixed. |
+| 067 Daily rotation | "Today's special" on the bakery map: one morning he has opened (or his next) changes each day and brings a second rush order (golden box). | A reason to come back, no streak pressure, no penalty for a missed day. |
+| 057 Visible hub restoration + 026 | **The bakery window** on the map: 8 places, one per level; 2 stars puts that level's bake in it (honey pie, fair-share boxes, honey cake tray, babka, kugel pans, challah trays, baker's scale, Shabbos challah; all art/ pictures already in the library) and names the next one. | Mastery builds something he can see. |
+| 058 Completion ceremony | The end card shows "New in the bakery window: ..." with its picture, once, when he first gets 2 stars. | Earned, shown once, no delay. |
+| 059 Achievement record | **My Baker's book** (map button): per level stars, best in a row, mornings, fixed; "You fixed: the bigger share, cutting fair pieces ...". Private, this device. End card: "You fixed: ... It is in your Baker's book." | Personal growth, no ranking. |
+Rejected as noise for this layer: equipment/vehicle upgrades (the bike already rides; a tool that helps would give false mastery), competitive features (Arena gate), more effects (the scene is already busy).
+
+**Money:** unchanged: the stage pays per first-try right as before; nothing new pays (the server sets every amount).
+
+**Checks (emulated Chromium in a cloud container, NOT a person, NOT a Chromebook, no sound heard):**
+- Bank: 6,600 fresh orders and revisits dealt before the two-right checks, so every one is judged by the same checks as the hand-written orders (`Bakery fresh orders` + `Bakery bank`); each is its level's own kind, its bottoms the level's own grade, a revisit never repeats the missed numbers, the kiddush places do not move. Mutation (a box asking for n+1 pieces, a 5-piece tray in Grade 3 whole trays): FAILS 2, both by name.
+- `BK_LV=DEPTH node docs/v2-all/program/run-test.js $PWD/v2/tests/bakery.js`: (a) B3D first morning at 1366, one miss: the revisit is the same kind, new numbers, 3 orders later in the trace, right first try: "You fixed" on the end card, book fixed 1, missed list empty; 1 fresh order. (b) replay with a missed kind and 2 stars: order 2 is the carried kind, 3 fresh orders, fixed. (c) map at 1366 and 390: special row, window 2 bakes with pictures loaded, next goal named, book opens and closes, nothing wider than the screen. FAILS 0, run twice.
+- Looked at: fresh order (Reb Ezra, 1/4 vs 1/2 pans) 1366, end card with "You fixed" 1366, map window 1366 + 390, Baker's book 390.
+
+## Next (exact, after DEPTH 1)
+1. **rev4** (a seat that built none of the Bakery; not session_013cXNjfPWmyqtpC5MsJMnBS for DEPTH 1): steps 8-11 at 5b539cc67 and DEPTH 1 at the newest commit of `claude/vigilant-galileo-rpwtiy`: play 5 minutes and a full morning twice (miss one, see the second look, replay), `BK_LV=DEPTH,RIDESTILL,RIDE,RIDE3`; person look; Chromebook FPS.
+2. DEPTH 2 idea (same seat): the Delivery Run takes the missed kind too (a basket from his MISS list), and B4's morning deals fresh orders of every Grade 3 kind.
 
 ## Next (exact, after step 11)
 1. **rev4** (not this session): steps 8-11 on `claude/stoic-brown-fph2jh`: `BK_LV=RIDESTILL,RIDE,RIDE3`, `v2/tests/bake-rev3/ride.js` idle/stop/slow; B2 pies and B3 block by keys and touch; person look; Chromebook FPS.

@@ -40,6 +40,22 @@
   /* G-BAKE: his best run of first-try right orders on each morning (a record to beat; never time, never money) */
   var BEST = {}; try { BEST = JSON.parse(localStorage.getItem('bk-best') || '{}'); } catch (e) {}
   var R = null, cur = null, busy = false, seen = false;
+  /* G-BAKE DEPTH 1 (2026-12-25, GAME-FEATURE-CATALOG 009 063 067 057 058 059): what he keeps between mornings, on this device only.
+     MISS: the kinds of order he missed and has not yet fixed, per level (one comes back early next morning, a new example).
+     BOOK: his private Baker's book (mornings played, fresh orders made, tricky orders fixed on the first try). Nothing here is money. */
+  var MISS = {}, BOOK = {}; try { MISS = JSON.parse(localStorage.getItem('bk-miss') || '{}'); BOOK = JSON.parse(localStorage.getItem('bk-book') || '{}'); } catch (e) {}
+  function keep() { try { localStorage.setItem('bk-miss', JSON.stringify(MISS)); localStorage.setItem('bk-book', JSON.stringify(BOOK)); } catch (e) {} }
+  function book(lv) { return BOOK[lv] = BOOK[lv] || { mornings: 0, fresh: 0, fixed: 0, fixedKinds: [] }; }
+  /* the bakery window (057): each level he gets 2 stars on puts its own bake in the window, a real picture from art/ */
+  var WIN = { B1: ['/pics/bake-cake-top.webp', 'the honey pie'], B2: ['/pics/g4-bake-box-top.webp', 'the fair-share boxes'], B3E: ['/pics/bake-sheet-tray.webp', 'the honey cake tray'],
+    B3: ['/pics/bake-babka-long.webp', 'the long babka'], B3B: ['/pics/bake-kugel-pan.webp', 'the kugel pans'], B3C: ['/pics/challah-on-shabbos-tray.webp', 'the challah trays'],
+    B3D: ['/pics/bake-scale.webp', 'the baker\'s scale'], B4: ['/pics/braided-challah-sesame.webp', 'the big Shabbos challah'] };
+  var KINDW = { cut: 'cutting fair pieces', box: 'boxing the right pieces', big: 'the bigger piece', tray: 'cutting the honey cake', name: 'writing the label',
+    line: 'cutting on the line', jumps: 'making equal jumps', equal: 'the same amount', wholes: 'whole trays', cmp: 'the bigger share', same: 'bigger or the same', share: 'fair plates' };
+  /* today's special (067): one morning he has already opened (or his next one) changes each day; it brings a second rush order */
+  function special() { var open = B.levels.filter(function (l) { return STARS[l.id]; }), nx = B.levels.filter(function (l) { return !STARS[l.id]; })[0];
+    var pool = open.concat(nx ? [nx] : []), day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+    return pool.length ? pool[day % pool.length] : B.levels[0]; }
   try { seen = localStorage.getItem('bk-seen') === '1'; } catch (e) {}
   function hush() { if (K && K.hush) K.hush(); else S.speak(''); }
   function snd(n, v) { if (K) K.sound(n, v || 0.5); }
@@ -65,7 +81,9 @@
         '<span class="bk-st">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= st ? 'on' : '') + '">★</i>'; }).join('') + '</span>' +
         (BEST[l.id] ? '<span class="bk-best">Best: ' + BEST[l.id] + ' in a row</span>' : '') + '</button>'; }).join('');
     $('#ui').innerHTML = '<div class="bk-map" style="background-image:url(' + PIC.front + ')"><div class="bk-map-in"><h1>The Bakery</h1><p class="bk-home">' + home() + '</p>' +
-      '<p class="bk-sub">Pick a morning at the counter.</p><div class="bk-lvs">' + rows + '</div>' + rideRow() + rushRow() + '<button class="bk-plain" id="again">Watch the story</button></div></div>';
+      specialRow() + '<p class="bk-sub">Pick a morning at the counter.</p><div class="bk-lvs">' + rows + '</div>' + rideRow() + rushRow() + windowRow() +
+      '<button class="bk-plain" id="bookgo">Baker\'s book</button><button class="bk-plain" id="again">Watch the story</button></div></div>';
+    $('#bookgo').onclick = bookOpen; if ($('#spgo')) $('#spgo').onclick = function () { start($('#spgo').dataset.lv); };
     [].forEach.call(document.querySelectorAll('.bk-lv'), function (b) { b.onclick = function () { start(b.dataset.lv); }; });
     [].forEach.call(document.querySelectorAll('.bk-rgo'), function (b) { b.onclick = function () { rush(b.dataset.lv); }; });
     [].forEach.call(document.querySelectorAll('.bk-dgo'), function (b) { b.onclick = function () { ride(b.dataset.lv); }; });
@@ -79,6 +97,18 @@
   function rushRow() { var open = B.levels.filter(function (l) { return rushOpen(l.id); });
     return '<div class="bk-rushes"><b>Ticket Rush</b> ' + (open.length ? open.map(function (l) { return '<button class="bk-plain bk-rgo" data-lv="' + l.id + '">' + esc(l.name) + (RBEST[l.id] ? ' · best ' + RBEST[l.id] : '') + '</button>'; }).join('') :
       '<span>Get 2 stars on a morning to open its Ticket Rush.</span>') + '</div>'; }
+  function specialRow() { var s = special(); return '<div class="bk-special"><b>Today\'s special:</b> ' + esc(s.name) + '. Abba baked extra, so two rush orders come in! <button class="bk-plain bk-spgo" id="spgo" data-lv="' + s.id + '">Play it</button></div>'; }
+  function windowRow() { var nx = B.levels.filter(function (l) { return (STARS[l.id] || 0) < 2; })[0];
+    return '<div class="bk-win" aria-label="The bakery window"><b>The bakery window</b><div class="bk-wslots">' + B.levels.map(function (l) { var on = (STARS[l.id] || 0) >= 2, w = WIN[l.id];
+      return '<span class="bk-wslot' + (on ? ' on' : '') + '" title="' + esc(on ? w[1] : 'Get 2 stars on ' + l.name) + '">' + (on ? '<img alt="' + esc(w[1]) + '" src="' + w[0] + '">' : '<i>?</i>') + '</span>'; }).join('') + '</div>' +
+      '<span class="bk-wnext">' + (nx ? 'Next for the window: 2 stars on <b>' + esc(nx.name) + '</b> puts ' + esc(WIN[nx.id][1]) + ' in it.' : 'The whole window is full. Every bake is yours!') + '</span></div>'; }
+  /* his private Baker's book (059): only his own progress on this device, never a ranking */
+  function bookOpen() { var d = document.createElement('div'); d.className = 'bk-why bk-book';
+    d.innerHTML = '<div><h3>My Baker\'s book</h3><table><tr><th>Morning</th><th>★</th><th>Best in a row</th><th>Mornings</th><th>Fixed</th></tr>' + B.levels.map(function (l) { var b = BOOK[l.id] || {};
+      return '<tr><td>' + esc(l.name) + '</td><td>' + (STARS[l.id] || 0) + '</td><td>' + (BEST[l.id] || 0) + '</td><td>' + (b.mornings || 0) + '</td><td>' + (b.fixed || 0) + '</td></tr>'; }).join('') +
+      '</table><p class="bk-q">' + (function () { var f = []; B.levels.forEach(function (l) { ((BOOK[l.id] || {}).fixedKinds || []).forEach(function (k) { if (f.indexOf(KINDW[k]) < 0) f.push(KINDW[k]); }); });
+        return f.length ? 'You fixed: ' + f.map(esc).join(', ') + '.' : 'Miss an order, then get the next one like it right: it goes in your book.'; })() + '</p><button class="bk-gold">Close</button></div>';
+    document.body.appendChild(d); d.querySelector('button').focus(); d.querySelector('button').onclick = function () { d.remove(); }; }
   /* progress he keeps (GREAT-GAMES 8): every morning finished fills a shelf */
   function home() { var n = 0, st = 0; B.levels.forEach(function (l) { if (STARS[l.id]) { n++; st += STARS[l.id]; } });
     return '<b>' + n + '</b> of ' + B.levels.length + ' mornings done · <b>' + st + '</b> ★ · <b>' + SENT + '</b> orders sent</p><p class="bk-window">' +
@@ -97,6 +127,8 @@
     var l = B.by[lv]; if (!l) return map();
     S.mount({ grower: { label: 'Orders', slots: RUN + 1 }, key: 'bakery' }); FX.pool = null;
     R = { lv: lv, l: l, run: 0, best0: BEST[lv] || 0, queue: order(l), done: 0, firsts: 0, crumbs: 0, final: false, k: 0, zoom: 0, last: '', surp: 2 + Math.floor(Math.random() * 3), gold: [] };   /* REV2: one rush order each morning (order 3, 4 or 5): a golden box for a first-try right */
+    R.special = special().id === lv; if (R.special) R.surp2 = R.surp >= 3 ? R.surp - 2 : R.surp + 2;
+    R.fixed = []; R.back = null; book(lv).mornings++; keep();
     var away = AWAY[lv];   /* REV2: B3C and B3D play in a second place (out front, the back room) */
     $('#ui').innerHTML = '<div class="bk-play' + (away ? ' bk-away bk-away-' + lv : '') + '" id="play"><div class="bk-bg" style="background-image:url(' + (away ? away.bg : PIC.counter) + ')"></div>' +
       '<div class="bk-clock" id="clock" aria-hidden="true"><b class="f"></b><i class="h"></i><i class="m"></i></div><div class="bk-steam"><i></i><i></i><i></i></div>' +
@@ -108,7 +140,7 @@
       '<div class="bk-shelf" id="shelf" aria-label="Orders sent"></div></div>';
     if (l.boss) { R.final = true; R.news = 'The shul\'s list! Every kind of order, before Shabbos!'; oven(); }   /* REV3: the Erev Shabbos rush is a rush from the first order */
     hud(); place(); clock(); if (K) K.music.play(l.boss ? 'game-music-boss' : 'game-music-city'); if (l.boss) $('#play').classList.add('bk-rush');
-    S.banner('<b>' + esc(l.name) + '.</b> ' + (l.boss ? 'The clock is late. Every order before Shabbos!' : away ? away.line : innerWidth < 600 ? '' : 'Make every order fair.'));
+    S.banner('<b>' + esc(l.name) + '.</b> ' + (l.boss ? 'The clock is late. Every order before Shabbos!' : R.special ? 'Today\'s special! Two rush orders this morning.' : away ? away.line : innerWidth < 600 ? '' : 'Make every order fair.'));
     setTimeout(next, 900);
   }
   /* the morning's 8 orders: shuffled, but never the same kind 3 times in a row when the level has more than one kind */
@@ -117,10 +149,17 @@
   function order(l) { var prev = B.levels[l.n - 1], plain = function (x) { return function (d, i) { return !x.kid || x.kid.indexOf(i) < 0; }; },
       own = shuf(l.items.map(function (d, i) { return { lv: l.id, i: i }; }).filter(function (o) { return plain(l)(0, o.i); }));
     var rev = prev ? shuf(prev.items.map(function (d, i) { return { lv: prev.id, i: i, rev: true }; }).filter(function (o) { return plain(prev)(0, o.i); })).slice(0, 2) : [];
-    var kid = l.kid ? l.kid.map(function (i) { return { lv: l.id, i: i }; }) : own.splice(0, 2), q = shuf(own.slice(0, RUN - 1 - rev.length).concat(rev));
+    var kid = l.kid ? l.kid.map(function (i) { return { lv: l.id, i: i }; }) : own.splice(0, 2); own = own.slice(0, RUN - 1 - rev.length);
+    /* DEPTH 1 (009): fresh orders, new numbers and customers he has never seen: 1 on his first morning, 3 once he has played it */
+    var nf = Math.min(own.length, STARS[l.id] ? 3 : 1); for (var f = 0; f < nf; f++) own[f] = { lv: l.id, i: B.fresh(l.id), fresh: true };
+    /* DEPTH 1 (063): a kind he missed last time and has not fixed comes back as a new example (second order of the morning) */
+    var carry = (MISS[l.id] || []).filter(function (k) { return B.kinds(l.id).indexOf(k) >= 0; })[0], cq = null;
+    if (carry && own.length > nf) { own.pop(); cq = { lv: l.id, i: B.fresh(l.id, carry), fresh: true, revisit: true, carry: true }; }
+    var q = shuf(own.concat(rev));
     var K2 = function (e) { return B.by[e.lv].items[e.i][0]; };
     for (var t = 0; t < 30; t++) { var bad = -1; for (var i = 2; i < q.length; i++) if (K2(q[i]) === K2(q[i - 1]) && K2(q[i]) === K2(q[i - 2])) { bad = i; break; }
       if (bad < 0) break; var j = Math.floor(Math.random() * q.length), x = q[bad]; q[bad] = q[j]; q[j] = x; }
+    if (cq) q.splice(Math.min(1, q.length), 0, cq);
     return q.concat(kid); }
   /* the clock face in the painting, wherever the painting is cropped (background-size: cover) */
   function place() { var b = $('.bk-bg'), c = $('#clock'); if (!b || !c) return; var r = b.getBoundingClientRect(), k = Math.max(r.width / 1100, r.height / 619),
@@ -157,10 +196,16 @@
       if (!R.queue.length) return end();
       if (!R.final && R.done >= RUN - FINAL) { R.final = true; $('#play').classList.add('bk-rush'); if (K) K.music.play('game-music-boss'); snd('sfx-bell-1', 0.6);
         R.news = 'Shabbos orders! 3 to go!'; oven(); }   /* said by Tzvi Hirsch in his bubble: a banner here would cover the new order */
-      var o = R.queue.shift(); cur = { lv: o.lv, i: o.i, d: B.by[o.lv].items[o.i], rev: !!o.rev, kid: R.done === RUN - 1 ? (R.queue.length ? 1 : 2) : 0, missed: false, seq: ++R.k }; S.item();
+      /* DEPTH 1 (063): two orders after a miss, the same kind comes back with new numbers (it takes the place of an ordinary order) */
+      if (R.back && R.done >= R.back.at) { var isKid = function (o) { return R.l.kid && o.lv === R.lv && R.l.kid.indexOf(o.i) >= 0; }, j = -1;
+        R.queue.forEach(function (o, n) { if (j < 0 && !isKid(o) && !o.fresh) j = n; }); if (j < 0) R.queue.forEach(function (o, n) { if (j < 0 && !isKid(o)) j = n; });
+        if (j >= 0) { R.queue.splice(j, 1); R.queue.unshift({ lv: R.back.lv, i: B.fresh(R.back.lv, R.back.kind, R.back.avoid), fresh: true, revisit: true }); } R.back = null; }
+      var o = R.queue.shift(); cur = { lv: o.lv, i: o.i, d: B.by[o.lv].items[o.i], rev: !!o.rev, revisit: !!o.revisit, carry: !!o.carry, fresh: !!o.fresh, kid: R.done === RUN - 1 ? (R.queue.length ? 1 : 2) : 0, missed: false, seq: ++R.k }; S.item();
       if (cur.kid === 1) { R.news = 'The shul\'s kiddush! Two parts, both right!'; snd('sfx-bell-1', 0.7); }
       else if (cur.kid === 2) R.news = 'Part 2 of the kiddush!';
-      else if (R.done === R.surp) { cur.surp = true; R.news = 'A rush order! Right the first time: a golden box!'; snd('sfx-bell-1', 0.6); }
+      else if (R.done === R.surp || (R.special && R.done === R.surp2)) { cur.surp = true; R.news = 'A rush order! Right the first time: a golden box!'; snd('sfx-bell-1', 0.6); }
+      else if (cur.carry) R.news = 'Last time this kind was tricky. Here is a new one!';
+      else if (cur.revisit) R.news = 'Another one like the tricky one. You can do it now!';
       else if (cur.rev && !R.news) R.news = 'An order from yesterday!';
     } else cur.seq = ++R.k;
     cur.t0 = Date.now(); clock(); var news = R.news; R.news = '';
@@ -169,7 +214,7 @@
       (again ? 'Here is a new one.' : news || who()) + '</span></div>' +
       '<div class="bk-ask"><h2>' + esc(ask(d)) + '</h2><button class="bk-say" aria-label="Hear it again">🔊</button></div></div>' +
       '<div class="bk-work bk-k-' + kind + '" id="work"></div>';
-    $('#tag').textContent = cur.surp ? 'A rush order!' : cur.kid ? 'The kiddush order: part ' + cur.kid + ' of 2' : R.final ? 'Shabbos orders: ' + (RUN - R.done) + ' to go' : 'Order ' + (R.done + 1) + ' of ' + (RUN + 1);
+    $('#tag').textContent = cur.surp ? 'A rush order!' : cur.revisit ? 'A second look' : cur.kid ? 'The kiddush order: part ' + cur.kid + ' of 2' : R.final ? 'Shabbos orders: ' + (RUN - R.done) + ' to go' : 'Order ' + (R.done + 1) + ' of ' + (RUN + 1);
     cur.say = ask(d); S.speak(cur.say); pose(1);
     var ab = !news || innerWidth < 760 ? null : /kiddush/.test(news) ? [1, 'Fresh challah for the kiddush!'] : /shul/.test(news) ? [3, 'Here comes the shul\'s list!'] :
       /Shabbos orders/.test(news) ? [3, 'Three big ones before Shabbos!'] : /rush/i.test(news) ? [3, 'Quick! A rush order!'] : null;
@@ -424,10 +469,14 @@
     if (R.run > (BEST[R.lv] || 0)) { BEST[R.lv] = R.run; try { localStorage.setItem('bk-best', JSON.stringify(BEST)); } catch (e) {}
       if (R.best0 >= 2 && !R.newBest) { R.newBest = true; setTimeout(function () { S.banner('<b>New record!</b> ' + R.run + ' in a row'); burst($('#tower') || el, 48, true); snd('game-sfx-sparkle', 0.6); }, 300); } }
     if (cur.surp && !cur.missed) { R.gold.push(R.done); snd('game-sfx-sparkle', 0.6); }
+    if (cur.fresh) book(cur.lv).fresh++;
+    if (cur.revisit && !cur.missed) { var fk = cur.d[0], bk = book(cur.lv); R.fixed.push(fk); bk.fixed++; if (bk.fixedKinds.indexOf(fk) < 0) bk.fixedKinds.push(fk);
+      MISS[cur.lv] = (MISS[cur.lv] || []).filter(function (k) { return k !== fk; }); cur.fixedNow = true; }
+    if (cur.fresh || cur.revisit) keep();
     if (cur.kid !== 1) R.done++; SENT++; try { localStorage.setItem('bk-sent', SENT); } catch (e) {} hud(); shelf(); clock();
     var fast = !cur.missed && Date.now() - cur.t0 < FAST_MS;
     R.zoom = fast ? R.zoom + 1 : 0; $('#play').classList.toggle('bk-zoom', R.zoom > 0);
-    say(cur.surp && !cur.missed ? 'A golden box! The rush order is out!' : cur.kid === 1 ? 'Part 1 is out! Now part 2!' : cur.missed ? TZVI.again : TZVI.right[R.done % TZVI.right.length], 'happy');
+    say(cur.fixedNow ? 'You fixed it! That one was tricky before.' : cur.surp && !cur.missed ? 'A golden box! The rush order is out!' : cur.kid === 1 ? 'Part 1 is out! Now part 2!' : cur.missed ? TZVI.again : TZVI.right[R.done % TZVI.right.length], 'happy');
     var wait = 1150, out = 380;   /* ZOOM: a quick right first try brings the next order sooner (after the trick, never before it ends). G-BAKE: faster all round */
     if (cur.missed) { S.banner('<b>Yes!</b> ' + v.why); wait = 2100; }
     else if (fast) { trick(); wait = 900; out = 220; }
@@ -439,6 +488,8 @@
     setTimeout(function () { next(false); }, wait);
   }
   function wrong(el, v, line) {
+    if (!cur.missed && !cur.kid) { var mk = cur.d[0]; if (!R.back && !cur.revisit) R.back = { lv: cur.lv, kind: mk, avoid: cur.d, at: R.done + 2 };   /* DEPTH 1 (063) */
+      MISS[cur.lv] = MISS[cur.lv] || []; if (MISS[cur.lv].indexOf(mk) < 0) MISS[cur.lv].push(mk); keep(); }
     cur.missed = true; R.zoom = 0; R.run = 0; $('#play').classList.remove('bk-zoom'); S.wrong(el); hud(); R.crumbs++; shelf();
     say(TZVI.wrong[R.k % TZVI.wrong.length], 'sad'); react('bk-tsag'); pose(3); wobble(); var wk = $('#walk'); if (wk) { wk.classList.remove('wait', 'go'); void wk.offsetWidth; wk.classList.add('wait'); } snd('game-sfx-soft-miss', 0.5);
     var w = $('#work'); if (w) { w.classList.remove('bk-shake'); void w.offsetWidth; w.classList.add('bk-shake'); }
@@ -481,6 +532,7 @@
   function end() {
     var ovl = ovenDone();
     var stars = R.firsts >= RUN + 1 ? 3 : R.firsts >= RUN - 1 ? 2 : 1;   /* 9 orders: the kiddush has 2 parts */
+    var winNew = stars >= 2 && (STARS[R.lv] || 0) < 2 && WIN[R.lv];   /* DEPTH 1 (057, 058): a new bake goes in the window, shown once */
     if ((STARS[R.lv] || 0) < stars) { STARS[R.lv] = stars; try { localStorage.setItem('bk-stars', JSON.stringify(STARS)); } catch (e) {} }
     if (K) K.music.play(null);
     /* G-BAKE: the delivery bike rides through with the boxes (1.4 s), sprinkles over the tower, then Shabbos comes in on the street */
@@ -492,6 +544,8 @@
       $('#ui').innerHTML = '<div class="bk-end" style="background-image:url(' + PIC.street + ')"><div class="bk-end-in"><h1>' + (stars === 3 ? 'Every order was fair!' : 'All the orders went out!') + '</h1>' + S.finish(stars) +
         '<p class="bk-sub">' + R.firsts + ' of ' + (RUN + 1) + ' orders right the first time.' + (ovl ? ' ' + ovl : '') + '</p>' +
         '<p class="bk-sub bk-rec">' + (R.newBest ? '<b>New record!</b> ' : '') + 'Your best: ' + (BEST[R.lv] || 0) + ' right in a row.' + (!R.newBest && R.best0 ? ' Can you beat it?' : '') + '</p>' +
+        (winNew ? '<div class="bk-wnew"><img alt="' + esc(winNew[1]) + '" src="' + winNew[0] + '"><span><b>New in the bakery window:</b> ' + esc(winNew[1]) + '!</span></div>' : '') +
+        (R.fixed.length ? '<p class="bk-sub bk-fixed"><b>You fixed:</b> ' + R.fixed.map(function (k) { return esc(KINDW[k] || k); }).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(', ') + '. It is in your Baker\'s book.</p>' : '') +
         (stars >= 2 ? '<p class="bk-sub">Ticket Rush is open for this morning!</p>' : '') +
         (FROM ? '<button class="bk-gold" id="back">Back to the lesson</button>' + (stars >= 2 ? '<button class="bk-plain" id="rushgo">Ticket Rush</button>' : '') + '<button class="bk-plain" id="ridego">Ride the deliveries</button>' :
           (nx ? '<button class="bk-gold" id="nx">Next: ' + esc(nx.name) + '</button>' : '') + '<button class="bk-plain" id="ridego">Ride the deliveries</button>' + (stars >= 2 ? '<button class="bk-plain" id="rushgo">Ticket Rush</button>' : '') + '<button class="bk-plain" id="street">The bakery</button><button class="bk-plain" id="redo">Play this morning again</button>') + '</div></div>';
@@ -586,7 +640,7 @@
   window.addEventListener('resize', place);
   var HELP = { map: function () { map(); }, hud: hud, burst: burst, pieSvg: pieSvg, bar: bar, resetFx: function () { FX.pool = null; } };
   window.__bake = { B: B, PIC: PIC, map: function () { map(); }, rush: function (lv) { rush(lv); }, rq: function () { return Rq && { r: Rq.r, got: Rq.got, firsts: Rq.firsts, speed: Rq.speed, stop: Rq.stop, tickets: Rq.tickets.map(function (o) { return o.t; }), adapt: Rq.adapt }; }, state: function () { return { lv: R && R.lv, done: R && R.done, firsts: R && R.firsts, taught: R && R.taught || 0, gold: R && R.gold, surp: R && R.surp, crumbs: R && R.crumbs, zoom: R && R.zoom, tricks: R && R.tricks, sent: SENT,
-    cur: cur && { i: cur.i, kind: cur.d[0], d: cur.d, pos: cur.pos, parts: cur.parts, missed: cur.missed, seq: cur.seq, cuts: cur.cuts && cur.cuts.slice(), plates: cur.plates && cur.plates.slice() }, stage: S.state() }; } };
+    fixed: R && R.fixed, special: R && R.special, cur: cur && { i: cur.i, kind: cur.d[0], d: cur.d, revisit: !!cur.revisit, fresh: !!cur.fresh, carry: !!cur.carry, pos: cur.pos, parts: cur.parts, missed: cur.missed, seq: cur.seq, cuts: cur.cuts && cur.cuts.slice(), plates: cur.plates && cur.plates.slice() }, stage: S.state() }; } };
   /* the handoff: a 2.0 lesson opens its level by itself (?lv=<id> or ?skill=<code>) */
   var want = Q.get('lv') || '', sk = Q.get('skill') || '';
   if (B.by[Q.get('ride')]) { title('Delivery Run: ' + B.by[Q.get('ride')].name); $('#go').onclick = function () { ride(Q.get('ride')); }; return; }

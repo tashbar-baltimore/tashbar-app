@@ -333,3 +333,20 @@ button{font-family:inherit}
 .bk-rshow{font-size:17px;color:#5a3410;line-height:1.1}
 .bk-rbm .bk-tp{border-right-color:#fff3d6}
 @media (max-width:760px){.bk-trays .bk-bar{height:22px}.bk-trays.n1 .bk-bar{height:28px}.bk-rbm>.bk-bar{height:40px}.bk-rshow{font-size:14px}}
+/* G-BAKE DEPTH 1 (2026-12-25): today's special, the bakery window (a bake per level with 2 stars), the Baker's book, the new-bake card */
+.bk-special{margin:4px 0 8px;padding:8px 10px;border-radius:12px;background:rgba(255,215,90,.16);border:2px solid rgba(255,215,90,.6);font-size:17px}
+.bk-special .bk-plain{display:inline-block;margin:4px 0 0 6px;padding:5px 14px;font-size:16px}
+.bk-win{margin-top:12px;padding:8px;border-radius:14px;background:rgba(255,248,230,.1);border:2px solid rgba(255,255,255,.35)}
+.bk-win>b{display:block;font-size:18px;color:#ffd75a;margin-bottom:6px}
+.bk-wslots{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.bk-wslot{aspect-ratio:1;border-radius:10px;background:rgba(0,0,0,.35);border:2px dashed rgba(255,255,255,.35);display:grid;place-items:center;overflow:hidden}
+.bk-wslot i{font-style:normal;font-size:20px;color:rgba(255,255,255,.5)}
+.bk-wslot.on{background:#f6e6c6;border:2px solid #ffd75a;box-shadow:0 0 10px rgba(255,215,90,.55)}
+.bk-wslot img{width:92%;height:92%;object-fit:contain}
+.bk-wnext{display:block;margin-top:6px;font-size:15px}
+.bk-book table{border-collapse:collapse;width:100%;font-size:17px;margin:4px 0 10px}
+.bk-book th,.bk-book td{padding:4px 6px;border-bottom:1px solid #e0cfa6;text-align:center}.bk-book td:first-child,.bk-book th:first-child{text-align:left}
+.bk-wnew{display:flex;align-items:center;gap:12px;justify-content:center;margin:6px auto 10px;padding:8px 12px;border-radius:14px;background:rgba(255,215,90,.18);border:2px solid #ffd75a;animation:bk-pop .5s ease-out}
+.bk-wnew img{width:72px;height:72px;object-fit:contain;background:#f6e6c6;border-radius:10px}.bk-wnew span{font-size:19px;text-align:left}
+.bk-fixed b{color:#ffd75a}
+@media (max-width:600px){.bk-wslots{grid-template-columns:repeat(4,1fr)}.bk-special{font-size:15px}.bk-book table{font-size:14px}}
