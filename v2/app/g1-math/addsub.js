@@ -30,7 +30,9 @@
         $$('[data-pm]').forEach(function (b) { b.onclick = function () { n--; STAGE.tone([[700 - n * 30, .05, .08, 'triangle']]); draw(); }; }); };
       $('#pmk').onclick = function () { if (n === a) { PV.info('Read the sign. Then put or take.'); return; } finish(n === ans, n, $('#pmk'), it.why); };
       draw(); };
-    it.auto = function (wrong) { var up = add !== !!wrong; for (var k = 0; k < b; k++) { var el = up ? $('#pmpile') : $('[data-pm]'); if (el) el.click(); } $('#pmk').click(); };
+    it.auto = function (wrong) { var up = add !== !!wrong, m = b;
+      if (wrong && !add && a >= 10) { up = false; m = b > 1 ? b - 1 : b + 1; }   /* FIX-G1-ADDSUB-CHECK: 10 − b on a full board: putting changes nothing ('All 10 places are full', then 'Read the sign'), so the robot's miss takes one too few (or too many) instead */
+      for (var k = 0; k < m; k++) { var el = up ? $('#pmpile') : $('[data-pm]'); if (el) el.click(); } $('#pmk').click(); };
     return it;
   };
   var pair = function (add) { var a, b; if (add) { a = R(1, 7); b = R(1, 9 - a); } else { a = R(4, 10); b = R(1, a - 1); } return [a, b]; };
