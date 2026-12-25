@@ -20,11 +20,16 @@ Library art only (`k-shapes/worlds/traintown*`, Mendy from `k-shapes/art/`), lib
 3. **Peg board** (K.G.4, K.G.5): make a triangle, square, rectangle by touching corners and closing on the first one; judged by real corners (a point on a straight line is not a corner; crossing lines; a square is not the rectangle asked; leaning sides), explained by corners.
 - Every mission: demo, guided, own. Two misses on an own item: the hand shows it, not counted, and a fresh item of the same shape comes later. Idle (9 s): the ask again, never an answer, never counted. The ear says the task, never the praise. Right place is dealt (never 3 times running). Earned: each own first-try right lights a spark; every 3 in a row a train crosses the town; mission stars; end card with replay (a new building order each play).
 
-## Checks
+- No voice here (the device voice fails at once twice): his own items show the part's outline / the shape picture too, so a muted pre-reader is never asked by sound alone. The demo hand moves with or without a voice.
+- Peg board: 7 dots without closing: "Too many corners. Let's start again." (never judged, never counted).
+
+## Checks (emulated Chromium, not a Chromebook; nobody listened)
 - `node v2/tests/k-shapes-pilot.js`: 1366 mouse+keys ok, 390 touch ok (0 FAIL).
+- Real speed, stand-in voice that speaks for the length of each line: mission 1 at 1366 his first touch 12.6 s after Start, first own item 17.9 s (the old Clean-up boxes: about 100 s to his first own move), 0 lines cut, 6/6; mission 2 at 390 first touch 13.6 s, 125 s for the mission, 0 cut, 12/12; mission 3 at 1366 first touch 15.7 s, 0 cut by the game. Muted at 390: mission 1 done, demo hand seen, his own items with the outline.
+- Looked at every screen at 1366 and 390 (start, build own, train, pegs, end); fixed: phone Home button off screen, small floating train cars, focus box on pegs, guide over the tray, ground shadow under the buildings.
 
 ## Next step
-Real-speed cold play (no ?fast) at 1366 and 390 with a stand-in voice: time to his first own move, cut-off lines, the muted demo; look at every screen; then the board row FOR FRESH REVIEW.
+Fresh review (seat REV-K1-SHAPE-OVERHAUL; never me): cold play at 1366 keys/mouse and 390 touch, as a pre-reader, muted and with a voice.
 
 ## Open / waits
 - Not heard by ear (TTS teacher voice blocked here; device voice fallback). Not on a Chromebook.

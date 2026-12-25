@@ -45,8 +45,9 @@
 @keyframes shake{ 25%{ transform:translateX(-10px) rotate(-4deg); } 75%{ transform:translateX(10px) rotate(4deg); } }
 
 /* mission 2: the train cars */
-.cars{ position:fixed; left:50%; transform:translateX(-50%); top:30vh; display:flex; gap:min(2.4vw, 22px); align-items:flex-end; }
-.car{ position:relative; width:min(21vw, 178px); height:min(22vh, 150px); border:0; padding:0; border-radius:14px 14px 8px 8px; background:linear-gradient(#e2533a, #b23a24);
+.cars{ position:fixed; left:50%; transform:translateX(-50%); top:40vh; display:flex; gap:min(2.4vw, 22px); align-items:flex-end; padding:0 30px; }
+.cars::before{ content:""; position:absolute; left:-12vw; right:-12vw; bottom:-26px; height:12px; background:repeating-linear-gradient(90deg, #6b4a2b 0 14px, transparent 14px 34px), linear-gradient(transparent 4px, #555 4px 7px, transparent 7px); }
+.car{ position:relative; width:min(23vw, 230px); height:min(25vh, 176px); border:0; padding:0; border-radius:14px 14px 8px 8px; background:linear-gradient(#e2533a, #b23a24);
   box-shadow:0 6px 0 #7d2414; cursor:pointer; transition:transform .9s ease-in; }
 .car:nth-child(2){ background:linear-gradient(#2f7fd8, #1d5aa6); box-shadow:0 6px 0 #133d70; }
 .car:nth-child(3){ background:linear-gradient(#2fa35a, #1d7a40); box-shadow:0 6px 0 #11522a; }
@@ -54,16 +55,15 @@
 .car .plate{ position:absolute; left:50%; top:-34px; transform:translateX(-50%); width:64px; height:64px; background:#fffdf6; border-radius:50%; border:4px solid #1F2A44; display:grid; place-items:center; }
 .car .plate svg{ width:44px; height:44px; }
 .car .load{ position:absolute; left:8px; right:8px; bottom:12px; top:36px; display:flex; flex-wrap:wrap-reverse; align-content:flex-start; justify-content:center; gap:4px; }
-.car .load .in{ width:38px; height:38px; position:relative; }
+.car .load .in{ width:50px; height:50px; position:relative; }
 .car .load .in svg{ width:100%; height:100%; }
 .car .load .in b{ position:absolute; inset:0; display:grid; place-items:center; font:800 22px "Andika", sans-serif; color:#1F2A44; text-shadow:0 0 4px #fff, 0 0 4px #fff; }
 .car::after{ content:""; position:absolute; left:14px; right:14px; bottom:-20px; height:26px; background:radial-gradient(circle at 13px 13px, #333 11px, #777 12px, transparent 13px) 0 0/52px 26px repeat-x; }
 .car.away{ transform:translateX(120vw); }
 .car.glow{ box-shadow:0 0 0 6px #F5B400, 0 6px 0 #0004; }
-.engine{ position:fixed; top:calc(30vh + min(22vh, 150px) - 110px); left:calc(50% + min(34vw, 300px)); width:120px; height:110px; pointer-events:none; }
 
 /* mission 3: the peg board */
-.pegs{ position:fixed; left:50%; top:16vh; transform:translateX(-50%); width:min(70vw, 560px); height:min(52vh, 400px); background:#fffaf0; border-radius:24px; box-shadow:0 8px 0 #d9c9a8, 0 14px 30px #0003; }
+.pegs{ position:fixed; left:50%; top:17vh; transform:translateX(-50%); width:min(66vw, 640px); height:min(62vh, 440px); background:#fffaf0; border-radius:24px; box-shadow:0 8px 0 #d9c9a8, 0 14px 30px #0003; }
 .pegs svg{ width:100%; height:100%; }
 .peg{ fill:#8a4a1f; cursor:pointer; }
 .peg.on{ fill:#F5B400; stroke:#1F2A44; stroke-width:3; }
@@ -73,21 +73,25 @@
 .band.closed{ fill:#e2533a33; }
 .band.ghost{ stroke:#1F2A4455; stroke-dasharray:10 8; stroke-width:5; }
 .peghit{ fill:transparent; cursor:pointer; }
-.peghit:focus-visible{ outline:none; stroke:#F5B400; stroke-width:5; }
+.peghit{ outline:none; } .peghit:focus-visible{ stroke:#F5B400; stroke-width:5; }
+.car .load .in{ outline:none; }
 .want{ position:fixed; left:50%; transform:translateX(-50%); bottom:3vh; width:110px; height:110px; background:#fffdf6; border-radius:50%; border:5px solid #1F2A44; display:grid; place-items:center; box-shadow:0 8px 20px #0003; }
 .want svg{ width:70px; height:70px; }
 
 @media (max-width: 600px){
   #sky{ height:30%; } #ground{ top:30%; }
-  #guide{ height:19vh; left:2px; bottom:1vh; }
+  .hud{ grid-template-columns:72px 1fr 72px; padding:8px 10px; }
+  .hud .btn{ min-width:60px; min-height:60px; width:60px; height:60px; }
+  #guide{ height:15vh; left:2px; bottom:calc(24vw + 46px); }
   .board{ top:15vh; width:92vw; height:38vh; }
-  .tray{ bottom:2vh; gap:10px; padding:10px 12px 18px; left:58%; }
+  .tray{ bottom:2vh; gap:10px; padding:10px 12px 18px; }
   .piece{ width:24vw; height:24vw; }
-  .cars{ top:26vh; flex-direction:column; align-items:center; gap:30px; }
+  .cars{ top:24vh; flex-direction:column; align-items:center; gap:34px; }
+  .cars::before{ display:none; }
   .car{ width:56vw; height:13vh; }
   .car .load{ top:10px; left:70px; }
+  .car .load .in{ width:40px; height:40px; }
   .car .plate{ left:8px; top:50%; transform:translateY(-50%); width:54px; height:54px; }
-  .engine{ display:none; }
   .pegs{ top:16vh; width:94vw; height:50vh; }
   .want{ width:88px; height:88px; left:62%; }
 }

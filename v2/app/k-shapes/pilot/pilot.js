@@ -52,14 +52,16 @@ function say(t) {   /* one line, in the school's teacher voice, else the device 
   return new Promise((done) => {
     let fin = false; const end = () => { if (fin) return; fin = true; if (my === vtok) { talking = false; $('guide').classList.remove('talk'); $('guide').src = '../art/mendy-idle.png'; } done(); };
     setTimeout(end, t.length * 85 + 2200);
-    const dev = () => { if (my !== vtok) return end(); try { const u = new SpeechSynthesisUtterance(t); u.rate = 0.92; u.pitch = 1.05; u.onend = end; u.onerror = end; speechSynthesis.speak(u); } catch (e) { end(); } };
-    const playUrl = (url) => { if (my !== vtok) return end(); const a = new Audio(url); audio = a; a.onended = end; a.onerror = dev; const p = a.play(); if (p && p.catch) p.catch(dev); };
+    const t0 = performance.now(), heard = () => { W.voiceOk = true; end(); }, failed = () => { if (performance.now() - t0 < 250 && my === vtok) W.voiceFail = (W.voiceFail || 0) + 1; end(); };
+    const dev = () => { if (my !== vtok) return end(); try { const u = new SpeechSynthesisUtterance(t); u.rate = 0.92; u.pitch = 1.05; u.onend = () => (performance.now() - t0 < 250 ? failed() : heard()); u.onerror = failed; speechSynthesis.speak(u); } catch (e) { failed(); } };
+    const playUrl = (url) => { if (my !== vtok) return end(); const a = new Audio(url); audio = a; a.onended = heard; a.onerror = dev; const p = a.play(); if (p && p.catch) p.catch(dev); };
     if (vcache[t]) return playUrl(vcache[t]);
     Promise.race([fetch(TTS, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: t, voice: 'teacher' }) }).then((r) => r.json()).then((j) => { if (j && j.ok && j.url) { vcache[t] = j.url; return j.url; } throw new Error('tts'); }),
       new Promise((_, rej) => setTimeout(() => rej(new Error('slow')), 1500))]).then(playUrl).catch(dev);
   });
 }
 let runTok = 0;
+const noVoice = () => !W.voiceOk && (W.voiceFail || 0) >= 2;   /* the voice cannot speak here: his own items show the shape as a picture too */
 async function talk(lines, keepAsk) {   /* a new set of lines stops the old set; returns false if something newer started */
   const my = ++runTok; hush(); for (const t of [].concat(lines)) { if (my !== runTok) return false; await say(t); } return my === runTok;
 }
@@ -139,7 +141,7 @@ function newTray(cls = 'tray') { if (tray) tray.remove(); tray = el('div', { cls
 function piecesFor(kind, n = 3) {   /* the right shape (a random turn, size and color) + look-alikes, one of them close */
   const cl = CLOSE[kind], others = [cl[0], pick(cl.slice(1))], at = dealRight(n), out = [];
   for (let i = 0, o = 0; i < n; i++) { const k = i === at ? kind : others[o++ % others.length];
-    out.push({ k, v: Math.floor(rnd() * 4), rot: k === 'circle' || k === 'oval' ? 0 : pick([0, 0, 15, 30, 45, 90, 180, -20]), scale: pick([0.72, 0.86, 1]), color: pick(COLORS) }); }
+    out.push({ k, v: Math.floor(rnd() * 4), rot: k === 'circle' || k === 'oval' ? 0 : pick([0, 0, 15, 30, 45, 90, 180, -20]), scale: pick([0.8, 0.9, 1]), color: pick(COLORS) }); }
   return { list: out, at };
 }
 function drawTray(list) { const t = newTray(); targets = []; return list.map((d, i) => { const b = el('button', { cls: 'piece', 'aria-label': 'Piece ' + (i + 1) }, t); const s = el('svg', { viewBox: '0 0 100 100' }, b); shapeEl(d.k, d.v, s, d); b._d = d; makePiece(b); return b; }); }
@@ -166,9 +168,9 @@ async function mission1() {
 }
 function buildItem(svg, B, p, mode, drawn) {
   return new Promise(async (resolve) => {
-    svg.innerHTML = ''; for (const d of drawn) slotGeom(d.k, d.g, svg, 'fill', d.c);
+    svg.innerHTML = ''; el('ellipse', { cx: 200, cy: 284, rx: 165, ry: 14, fill: '#3a2a1a33' }, svg); for (const d of drawn) slotGeom(d.k, d.g, svg, 'fill', d.c);
     /* the empty part: its outline in the demo and the guided try; in his own items only a spot and the spoken name */
-    const showOutline = mode !== 'own';
+    const showOutline = mode !== 'own' || noVoice();
     const outline = slotGeom(p.k, p.g, svg, 'slot glow');
     let slot = outline, qm = null;
     if (!showOutline) {   /* the same rounded spot for every shape (no outline, no long or tall cue): he must know the name */
@@ -312,7 +314,7 @@ function pegItem(kind, mode) {
     if (board) board.remove(); const box = el('div', { cls: 'pegs' }, $('stage')); board = box; targets = [];
     const svg = el('svg', { viewBox: '0 0 600 400', 'aria-label': 'Peg board' }, box), X = (c) => 60 + c * 96, Y = (r) => 60 + r * 93;
     const old = document.querySelector('.want'); if (old) old.remove(); const want = el('div', { cls: 'want', 'aria-hidden': 'true' }, $('stage')); shapeEl(kind, 0, el('svg', { viewBox: '0 0 100 100' }, want), { color: '#e2533a' });
-    if (mode === 'own') want.style.visibility = 'hidden';   /* his own: he hears the name; no picture to copy */
+    if (mode === 'own' && !noVoice()) want.style.visibility = 'hidden';   /* his own: he hears the name; no picture to copy */
     const ghost = mode === 'guided' ? el('polygon', { cls: 'band ghost', points: GHOST[kind].map(([c, r]) => X(c) + ',' + Y(r)).join(' ') }, svg) : null;
     const band = el('polyline', { cls: 'band', points: '' }, svg), pegs = []; let path = [];
     const item = { m: 3, mode, kind, misses: 0, first: false, helped: false }; W.items.push(item); W.phase = mode; W.target = { kind };
@@ -338,7 +340,8 @@ function pegItem(kind, mode) {
         if (mode === 'own' && item.misses >= 2) { item.helped = true; await talk([...why, 'Watch.']); await show(); return done('helped'); }
         await talk(why); path = []; draw(); busy = false; return; }
       if (path.some(([a, b]) => a === c && b === r)) { talk(['Touch the first one to close it.']); return; }
-      path.push([c, r]); draw(); sfx('count', 0.9 + path.length * 0.08); };
+      path.push([c, r]); draw(); sfx('count', 0.9 + path.length * 0.08);
+      if (path.length >= 7) { item.resets = (item.resets || 0) + 1; busy = true; await talk(['Too many corners.', "Let's start again."]); path = []; draw(); busy = false; talk(W.ask); } };   /* never judged, never counted */
     for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
       const dot = el('circle', { cls: 'peg', cx: X(c), cy: Y(r), r: 13 }, svg), hit = el('circle', { cls: 'peghit', cx: X(c), cy: Y(r), r: 40, tabindex: 0, role: 'button', 'aria-label': 'Peg ' + (r * COLS + c + 1) }, svg);
       hit.addEventListener('click', () => touch(c, r)); hit.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); touch(c, r); } }); pegs.push({ c, r, dot, hit }); }
