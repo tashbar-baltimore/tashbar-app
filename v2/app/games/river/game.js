@@ -262,17 +262,42 @@ function echoPair(it) { if (!it || !it.v || !it.v.right) return null; const righ
   if (!good || !isFinite(rv) || Math.abs(numOf(good) - rv) > 1e-9) return null;
   const bad = shuffle((it.keys || []).filter(k => k !== right)).map(k => ({ k, f: otherForm(k) })).find(o => o.f && o.f !== good && shapeOf(o.f) === shapeOf(good) && denOf(o.f) === denOf(good) && isFinite(numOf(o.f)) && Math.abs(numOf(o.f) - rv) > 1e-9 && Math.abs(numOf(o.f) - numOf(o.k)) < 1e-9);
   return bad ? { right, good, bad: bad.f, badOf: bad.k } : null; }
+/* G-WATER-12 (proof 6): two academic answers on one stretch of river. After a right rope the cargo check can be two rows of crates:
+   "Catch the 2 crates that are 3/4." Row 1 holds one equal form (6/8) and a look-alike; row 2, 14 m behind on the same stretch, holds a
+   different equal form (0.75) and its own look-alike. Each row is its own choice, judged alone; the boat eases up to each row and waits
+   unless he is rowing on. Forms: each has a tag, so a look-alike is made from a wrong channel by the same change (same shape, same bottom). */
+function formsOf(k) { let s = String(k).replace(/\u2212/g, '-').trim(), m; const neg = s[0] === '-' ? '-' : ''; if (neg) s = s.slice(1); const out = [], N = neg ? '\u2212' : '';
+  const dec = v => { for (let p = 1; p <= 2; p++) { const n = Math.round(v * 10 ** p); if (Math.abs(n / 10 ** p - v) < 1e-9) return N + String(+(n / 10 ** p).toFixed(p)); } return null; };
+  const add = (t, f) => { if (f && out.every(o => o.f !== f)) out.push({ t, f }); };
+  if ((m = /^(\d+)%$/.exec(s))) { add('dec', dec(+m[1] / 100)); if (+m[1] % 100) add('hund', N + m[1] + '/100'); return out; }
+  if ((m = /^(\d+)\.(\d{1,2})$/.exec(s))) { const w = +m[1], n = +m[2], d = 10 ** m[2].length; if (!n) return out; add('frac', N + (w ? w + ' ' : '') + n + '/' + d); if (d === 10) add('frac100', N + (w ? w + ' ' : '') + n * 10 + '/100'); return out; }
+  if ((m = /^(\d+) (\d+)\/(\d+)$/.exec(s))) { const w = +m[1], n = +m[2], d = +m[3]; add('imp', N + (w * d + n) + '/' + d); if (d * 2 <= 24) add('x2m', N + w + ' ' + n * 2 + '/' + d * 2); if ([2, 4, 5, 10, 20, 25, 50, 100].indexOf(d) >= 0) add('decm', dec(w + n / d)); return out; }
+  if ((m = /^(\d+)\/(\d+)$/.exec(s))) { const n = +m[1], d = +m[2]; if (!n) return out; if (n >= d && n % d) add('mix', N + Math.floor(n / d) + ' ' + (n % d) + '/' + d);
+    if ([2, 4, 5, 10, 20, 25, 50, 100].indexOf(d) >= 0) add('dec', dec(n / d)); if (d * 2 <= 24) add('x2', N + n * 2 + '/' + d * 2); if (d * 3 <= 24) add('x3', N + n * 3 + '/' + d * 3); return out; }
+  if (/^\d+$/.test(s) && neg) { const v = -s; add('m4', String(v + 4).replace('-', '\u2212') + ' \u2212 4'); add('m6', String(v + 6).replace('-', '\u2212') + ' \u2212 6'); return out; }
+  return out; }
+function echoRows(it) { const one = echoPair(it); if (!one || !R) return null; const right = it.v.right, rv = numOf(right), gf = formsOf(right);
+  const g1 = gf.find(o => o.f === one.good), wrong = shuffle((it.keys || []).filter(k => k !== right)), used = new Set([one.good, one.bad]);
+  for (const g2 of gf) { if (!g1 || g2.t === g1.t || used.has(g2.f) || Math.abs(numOf(g2.f) - rv) > 1e-9) continue;
+    for (const k of wrong) { const b = formsOf(k).find(o => o.t === g2.t); if (b && !used.has(b.f) && shapeOf(b.f) === shapeOf(g2.f) && denOf(b.f) === denOf(g2.f) && isFinite(numOf(b.f)) && Math.abs(numOf(b.f) - rv) > 1e-9 && Math.abs(numOf(b.f) - numOf(k)) < 1e-9)
+      return [one, { right, good: g2.f, bad: b.f, badOf: k }]; } }
+  return null; }
 function echo(it, back, dist) { const p = echoPair(it); if (!p || !R) return whenClear(next); const first = !P.echoT;
-  R.echo = { it, p, first }; if (cur) cur.echo = true;
-  card('<div class="rv-q"><div class="rv-qt"><small>' + (first ? 'Watch me' : 'Cargo check') + '</small><h2>Catch the crate that is ' + HP.nums(esc(p.right)) + '.</h2></div></div>');
-  SP('Catch the crate that is ' + p.right + '.');
-  if (!W.crateWave(shuffle([{ key: p.good, label: p.good, glow: first }, { key: p.bad, label: p.bad }]), dist || 22)) { R.echo = null; return whenClear(next); }
+  let rows = !first && !back ? echoRows(it) : null;   /* G-WATER-12: two rows on one stretch once he has had the Watch me (not after a fork: that one stays one row) */
+  const one = () => shuffle([{ key: p.good, label: p.good, glow: first }, { key: p.bad, label: p.bad }]);
+  let put = rows && W.crateWave(shuffle([{ key: rows[0].good, label: rows[0].good }, { key: rows[0].bad, label: rows[0].bad }]).concat(shuffle([{ key: rows[1].good, label: rows[1].good, row: 1 }, { key: rows[1].bad, label: rows[1].bad, row: 1 }])), dist || 22);
+  if (!put) { rows = null; put = W.crateWave(one(), dist || 22); }
+  if (!put) return whenClear(next);
+  R.echo = { it, p, first, rows, row: 0 }; if (cur) cur.echo = true;
+  card('<div class="rv-q"><div class="rv-qt"><small>' + (first ? 'Watch me' : 'Cargo check') + '</small><h2>' + (rows ? 'Catch the 2 crates that are ' : 'Catch the crate that is ') + HP.nums(esc(p.right)) + '.</h2></div></div>');
+  SP((rows ? 'Catch the 2 crates that are ' : 'Catch the crate that is ') + p.right + '.');
   if (first) hint('Watch me: ' + p.right + ' = ' + p.good + '. The gold crate. Steer to it, then row.'); }
-function echoCaught(key) { const e = R.echo, run = R; R.echo = null; const p = e.p;
-  if (key == null) hint('It floated by. The next rope is coming.');
+function echoCaught(key) { const e = R.echo, run = R, p = e.rows ? e.rows[e.row] : e.p; const more = e.rows && e.row === 0; if (more) e.row = 1; else R.echo = null;
+  if (key == null) hint(more ? 'It floated by. One more crate is coming.' : 'It floated by. The next rope is coming.');
   else { R.decs = (R.decs || 0) + 1; if (!e.first) { R.echoN = (R.echoN || 0) + 1; } else { P.echoT = 1; save(); }
     if (key === p.good) { if (!e.first) R.echoR = (R.echoR || 0) + 1; K.sound('game-sfx-sparkle', 0.5); R.saved = (R.saved || 0) + 1; if (W.deck) W.deck(Math.min(4, R.saved)); S.banner('<b>Cargo in!</b> ' + HP.nums(p.right + ' = ' + p.good), true); }
     else { K.sound(SOUND.miss, 0.35); R.echoX = (R.echoX || 0) + 1; hint(p.bad + ' is ' + p.badOf + ', not ' + p.right + '. ' + p.right + ' = ' + p.good + '.'); } }
+  if (more) { const q = e.rows[1]; card('<div class="rv-q"><div class="rv-qt"><small>Cargo check</small><h2>1 more crate that is ' + HP.nums(esc(q.right)) + '.</h2></div></div>'); tag(); return; }   /* G-WATER-12: row 2 is already on the water; no new prompt is spoken over the banner */
   tag(); R.quick = 1; setTimeout(() => { if (R === run) next(); }, key == null ? 900 : 150); }   /* straight on: the next rope rises right away (close, already in reading range) */
 function stageStar(s) { const sc = R.st[s] || [0, 0]; if (sc[1] && sc[0] >= Math.min(3, sc[1])) { R.stars.push(s); P.stageStars = (P.stageStars || 0) + 1; save();
     setTimeout(() => { if (R) S.banner('<b>⭐ Stage ' + s + ' star!</b> ' + sc[0] + ' of ' + sc[1] + ' right on the first try.', true); }, 1200); } }
@@ -687,7 +712,7 @@ setInterval(() => { const r = $('#row'); if (!r || !W) return; const sh = !!(R &
   W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; cur.t0 = performance.now(); if (cur.watch && !cur.helped) setTimeout(() => { if (cur && cur.watch && !cur.helped && cur.ok == null && R) howTo(cur); }, 300);   /* Watch me: the rope is in view behind the box */ if (!P.taught) hint(matchMedia('(pointer: coarse)').matches ? 'Hold the left or right side of the water to steer. Then tap Row.' : cur.kind === 'pick' ? 'Steer to the right number. Then row!' : 'Steer to the right place on the rope. Then row!');
     const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { SP(it.say); hint(it.kind === 'pick' ? 'Steer to the right number. Then row.' : 'Steer to the right place. Then row.'); } setTimeout(nudge, 12000); };
     setTimeout(nudge, 12000); });
-  window.__river = { pause: (on) => pause(on), W, B, ep: (lv, i) => { const it = B.item(lv, i); it.v = B.judge(lv, i, ''); const p = echoPair(it); return p && Object.assign({ rv: numOf(p.right), gv: numOf(p.good), bv: numOf(p.bad), bov: numOf(p.badOf) }, p); }, gm: (lv, i) => { const it = B.item(lv, i), was = R.lv; R.lv = lv; gorgeMarks(it); R.lv = was; return { t: it.t, kind: it.kind, show: gorgeOf(lv).show, tick: it.line && it.line.tick, lo: it.line && it.line.lo, hi: it.line && it.line.hi, marks: it.line ? it.line.marks.map(m => [m.v, m.label]) : [] }; }, state: () => ({ R, cur: cur && { lv: cur.lv, i: cur.i, keys: W.keys(), kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };
+  window.__river = { pause: (on) => pause(on), W, B, er: (lv, i) => { const it = B.item(lv, i); it.v = B.judge(lv, i, ''); const r = echoRows(it); return r && r.map(p => Object.assign({ rv: numOf(p.right), gv: numOf(p.good), bv: numOf(p.bad), bov: numOf(p.badOf), gs: shapeOf(p.good), bs: shapeOf(p.bad) }, p)); }, ep: (lv, i) => { const it = B.item(lv, i); it.v = B.judge(lv, i, ''); const p = echoPair(it); return p && Object.assign({ rv: numOf(p.right), gv: numOf(p.good), bv: numOf(p.bad), bov: numOf(p.badOf) }, p); }, gm: (lv, i) => { const it = B.item(lv, i), was = R.lv; R.lv = lv; gorgeMarks(it); R.lv = was; return { t: it.t, kind: it.kind, show: gorgeOf(lv).show, tick: it.line && it.line.tick, lo: it.line && it.line.lo, hi: it.line && it.line.hi, marks: it.line ? it.line.marks.map(m => [m.v, m.label]) : [] }; }, state: () => ({ R, cur: cur && { lv: cur.lv, i: cur.i, keys: W.keys(), kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };
   document.body.classList.add('rv-ready');
   const q = new URLSearchParams(location.search), want = B.level(q.get('lv') || '') || B.levels.find(l => l.skill === q.get('skill'));
   if (want) { P.seen = true; save(); start(want.id); } else title();

@@ -514,8 +514,8 @@ export async function createWorld(canvas) {
       /* logs */
       for (const L of logs) { if (!L.live) continue; const d = L.s - Tr; L.m.position.set(L.x + Math.sin(st.clock * 0.7 + L.s) * 0.2, -0.05 + Math.sin(st.clock * 2 + L.s) * 0.06, -d); L.m.rotation.z = Math.sin(st.clock * 1.4 + L.s) * 0.05;
         if (L.wave) { if (!L.hit && !L.wave.done && d < 1.2 && d > -1.2 && Math.abs(L.x - st.x) < 2.1) { L.hit = true; L.wave.done = true; L.m.visible = false; foam(L.x, -1, 34, 1.8, 1.8);
-            logs.forEach(o => { if (o.wave === L.wave && o !== L) o.gone = true; }); if (onWave) onWave(L.key); }
-          else if (!L.wave.done && d < -1.6 && logs.filter(o => o.wave === L.wave).every(o => o.s - Tr < -1.6)) { L.wave.done = true; if (onWave) onWave(null); }   /* he caught none: no answer */
+            logs.forEach(o => { if (o.wave === L.wave && o !== L) o.gone = true; }); if (waveS() != null && !st.hard) st.go = false; if (onWave) onWave(L.key); }   /* G-WATER-12: another row waits: the boat eases up to it again unless he is rowing hard */
+          else if (!L.wave.done && d < -1.6 && logs.filter(o => o.wave === L.wave).every(o => o.s - Tr < -1.6)) { L.wave.done = true; if (waveS() != null && !st.hard) st.go = false; if (onWave) onWave(null); }   /* he caught none: no answer */
           if (L.gone) { L.m.position.y -= 0.6; L.m.visible = d > -3 && L.m.position.y > -2; }
           if (d < -12) { L.live = false; L.m.visible = false; L.wave = null; L.gone = false; } continue; }
         if (!L.hit && d < 1.2 && d > -1.2 && Math.abs(L.x - st.x) < 1.9) { L.hit = true; L.m.visible = false; if (!L.good) { st.slow = 0.9; st.bump = 0.5; } foam(L.x, -1, 30, 1.6, 1.6); onBump(true, L.good, L.label); }
@@ -585,8 +585,10 @@ export async function createWorld(canvas) {
     /* a crate with a number: good = it equals his last answer (catch it), else a look-alike (steer around it) */
     /* G-WATER rapids mission, stage 2 (Flood rescue): three crates float in the three channels at once, each with a number;
        the one he steers into is his answer (onWave(key)); if he lets all three go by, onWave(null) and nothing is judged */
-    crateWave(list, dist) { st.go = false; const free = logs.filter(l => !l.live); if (free.length < list.length) return false; const w = { done: false };
-      list.forEach((c, i) => { const L = free[i]; L.live = true; L.hit = false; L.told = true; L.gone = false; L.wave = w; L.key = c.key; L.label = c.label; L.good = false; L.s = Tr + (dist || 60); L.x = (list.length === 2 ? [-3.4, 3.4] : [-4.6, 0, 4.6])[i];
+    /* G-WATER-12 two rows on one stretch: items may carry row 0/1; each row is its own wave (its own answer), row 1 floats ROW2 m behind row 0 */
+    crateWave(list, dist) { st.go = false; const free = logs.filter(l => !l.live); if (free.length < list.length) return false; const ws = [{ done: false }, { done: false }], ROW2 = 14;
+      const rowOf = list.map(c => c.row || 0), nIn = r => rowOf.filter(x => x === r).length, at = list.map((c, i) => rowOf.slice(0, i).filter(x => x === rowOf[i]).length);
+      list.forEach((c, i) => { const L = free[i], r = rowOf[i], n = nIn(r); L.live = true; L.hit = false; L.told = true; L.gone = false; L.wave = ws[r]; L.key = c.key; L.label = c.label; L.good = false; L.s = Tr + (dist || 60) + r * ROW2; L.x = (n === 2 ? [-3.4, 3.4] : [-4.6, 0, 4.6])[at[i]];
         if (L.bd.material.map) L.bd.material.map.dispose(); L.bd.material.map = boardTex(c.label, 300, 210, false, c.glow ? '#e0a400' : null); L.bd.material.needsUpdate = true; L.bd.scale.setScalar(1.5 * BS()); L.bd.position.y = 1.4 + 0.7 * BS(); L.m.visible = true; });
       return true; },
     waveLanes: () => logs.filter(l => l.live && l.wave && !l.wave.done).map(l => ({ key: l.key, x: l.x, d: l.s - Tr })),
