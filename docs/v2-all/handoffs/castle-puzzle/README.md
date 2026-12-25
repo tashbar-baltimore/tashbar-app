@@ -213,7 +213,7 @@ Not claimed yet. The builder does not self-pass.
 
 ---
 
-# Proof 5: `v2/app/lab/castle-puzzle-5/` at code `763011beb`, game depth (HoS game-depth directive, GAME-FEATURE-CATALOG.md)
+# Proof 5: `v2/app/lab/castle-puzzle-5/` at code `d8e1e971b`, game depth (HoS game-depth directive, GAME-FEATURE-CATALOG.md)
 
 Proof 4 (`253dd1f73`) stays frozen for REV-G-CASTLE-PUZZLE-4. Proof 5 is a copy of it that adds the next layer named for Castle in GAME-DEPTH-AUDIT.md: varied new puzzles and real construction.
 
@@ -249,7 +249,7 @@ Proof 4 (`253dd1f73`) stays frozen for REV-G-CASTLE-PUZZLE-4. Proof 5 is a copy 
 6. QA at 1366, 390 and 150%, keys, touch and number pad, fluent and struggling, with CPU-slowed frame times
 7. handoff and the seat REV-G-CASTLE-PUZZLE-5
 
-## Proof 5 result (code `763011beb984c0f03d0f7d2d7ede56781b712c3a`, QA `qa5.cjs`)
+## Proof 5 result (code `d8e1e971bcac7dde0c283ef94f969c4d6242ead6`, QA `qa5.cjs`)
 
 **What a boy now does (two new actions, both judged by the bank):**
 - **Sorting Library (Wing B, rooms 3 and 4).** He hears the word. The scroll shows it with a gap ("p _ k"). He picks it up, walks it to the shelf with the letters that fill the gap, and sets it down. A wrong shelf gives the scroll back and says what he spelled ("hurd is not how herd is spelled.") plus the unit's rule. 3 right scrolls fill the wall and the bookcase door slides up. Items: the 40 SNOWBANK `sort` words of WS17, WS18, WS20 and WS24; the shelves are that unit's own spellings in a shuffled order. Every scroll has its gap (checked for all 40). With no computer voice the whole word shows (the same fallback as the Rune Bridge).
@@ -279,3 +279,5 @@ The 4x runs are **Chromium CPU throttling, emulation, not a Chromebook**. A real
 - Proof 4 stays frozen. Seat **REV-G-CASTLE-PUZZLE-5** is free; the builder does not pass it.
 
 Run: `python3 -m http.server 8875` at the repo root, then `node docs/v2-all/handoffs/castle-puzzle/qa5.cjs [fluent|struggle] [1366|390|150]`; `PERF=4` slows the CPU 4x.
+
+**Carried over from REV-G-CASTLE-PUZZLE-4 (PASS, 0 MUST) at `d8e1e971b`:** qa5 taps wait for the camera to settle (SHOULD 1). The rail example's two-step rule is now said as two short sentences ("1 1/2 + 1/2 = 1 2/2. That is 2."; NIT). After both changes I re-ran 4 runs, all FAILS 0: struggle 390, struggle 1366, and CROSS=1 fluent and struggle 1366 (SHOULD 2 and 3: CROSS reproduces FAILS 0 with qa5). The 8-run table above is at `763011beb`, which differs only in that line and the QA script.
