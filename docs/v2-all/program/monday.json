@@ -212,7 +212,7 @@
   "REV-ADV-MARKET-EMPIRE": "FREE: a fresh session that built none of Market Empire; cold play of 427917c at 1366x768, 1366x650 and 390, a whole day with misses; lock claude/claim-rev-adv-market-empire",
   "REV-ADV-PARKOUR": "DONE by session_01MRZDZKboirjkST1PMyDqfu (fresh): Skyline Parkour 1863ceb PASSED, 0 MUST, 4 SHOULD (parkour.js 13 ok; 264,000-job fuzz clean; played at 1366, 911x512, 390)",
   "ADV-HEIST": "session_01T5wrckFSCrPUyjnVgCnvHP (claimed 2026-12-24 06:15 UTC; The Great Heist Mystery, adventure #9; v2/app/games/heist/ only)",
-  "K1-NUMBER-OVERHAUL": "session_016N866reQwYaBYvAnTjJq5X: PROOF 1 BUILT 2026-12-25 ~22:50 UTC, exact 1688bc8d5 on claude/loving-fermat-s5fl8q (patches in docs/v2-all/handoffs/k1-number-overhaul/, also on fix-k-game-pay-2); REV-K1-NUMBER-OVERHAUL FREE",
+  "K1-NUMBER-OVERHAUL": "session_016N866reQwYaBYvAnTjJq5X: proof 1 at 1688bc8d5 (under review by REV-K1-NUMBER-OVERHAUL); proof 1b additions at 8bcde7f4a on claude/loving-fermat-s5fl8q (Graduation new item after help; keyboard play); REV-K1-NUMBER-OVERHAUL-1B FREE",
   "FIX-K-GAME-PAY-2": "DONE by session_01T5wrco47A5hZZ6LhGnpp1T: exact 41d8249dd on claude/fix-k-game-pay-2 (candidate 4bf441eb4 + 2); K Numbers/K Shapes round + clock at Play; real-server play-k1 K Peek 11/11 saves accepted (old 0/21); handoffs/fix-k-game-pay-2",
   "REV-FIX-K-GAME-PAY-2": "session_01T4M7XnZTz6DF62uWZKaGGp: DONE 2026-12-25 22:24 UTC, exact 41d8249dd PASSED (0 MUST, 0 SHOULD, 2 notes); record docs/v2-gallery/reviews/rev-fix-k-game-pay-2.json",
   "FIX-G3-67-SETB": "session_01T4M7XnZTz6DF62uWZKaGGp: DONE 2026-12-25 21:30 UTC, exact cc895ec72 on claude/confident-cray-hcs8o2 (v2/tests/g2-math-pv.js only; handoff docs/v2-all/handoffs/fix-g3-67-setb/HANDOFF.md). Cause: test driver wrong-build swap gave a listed right order (\"Hop yesterday hid in a boot.\" in alt); lesson unchanged.",
@@ -228,7 +228,8 @@
   "JOURNEY-G57": "DONE session_01T5wrco47A5hZZ6LhGnpp1T: exact ed36f33b4 on claude/journey-g57; G5-7 whole day at 1366 and 390 FAILS 0; findings F1 G7 no grammar rung, F2 desk game half has no round end, F3 v2Comeback missing, F4 switch-yard 390 card; handoff docs/v2-all/handoffs/journey-g57/",
   "REV-K1-SHAPE-OVERHAUL": "session_01T5wrco47A5hZZ6LhGnpp1T (claimed 2026-12-26 ~00:50 UTC): fresh review of exact 8d0770d27 (Shape Train Town pilot); lock claude/claim-rev-k1-shape-overhaul",
   "FIX-G1-ADDSUB-CHECK": "session_01T4M7XnZTz6DF62uWZKaGGp: DONE 2026-12-25 22:34 UTC, exact 6b7043252 on claude/confident-cray-hcs8o2 (v2/app/g1-math/addsub.js it.auto only; handoff docs/v2-all/handoffs/fix-g1-addsub-check/HANDOFF.md)",
-  "REV-FIX-G1-ADDSUB-CHECK": "FREE: a fresh session (not session_01T4M7XnZTz6DF62uWZKaGGp) reads the diff of 6b7043252 (addsub.js it.auto), forces a 10 - b check item locally and runs G2ONLY=g1-math/addsub g2-math-pv.js old/new; lock claude/claim-rev-fix-g1-addsub-check"
+  "REV-FIX-G1-ADDSUB-CHECK": "FREE: a fresh session (not session_01T4M7XnZTz6DF62uWZKaGGp) reads the diff of 6b7043252 (addsub.js it.auto), forces a 10 - b check item locally and runs G2ONLY=g1-math/addsub g2-math-pv.js old/new; lock claude/claim-rev-fix-g1-addsub-check",
+  "REV-K1-NUMBER-OVERHAUL-1B": "FREE: a fresh session (not session_016N866reQwYaBYvAnTjJq5X; the REV-K1-NUMBER-OVERHAUL reviewer may take it after their review); exact 8bcde7f4a: keyboard-only play of 3 coached pages + Peek at 1366, grad-mixed miss -> new item; lock claude/claim-rev-k1-number-overhaul-1b"
  },
  "owner": {
   "Math": {
