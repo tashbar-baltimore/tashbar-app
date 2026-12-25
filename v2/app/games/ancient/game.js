@@ -114,7 +114,7 @@
     later(1.4, next);
   }
   function next() {
-    coach(''); R.find = null; R.target = null; $('#word').hidden = true;
+    coach(''); R.find = null; R.target = null; R.arrived = false; $('#word').hidden = true;
     var it = R.k < R.items.length ? R.items[R.k] : R.retry.shift();
     if (!it) return legDone();
     R.cur = it; it.tries = it.tries || 0; R.state = 'walk'; R.tq = R.gt;
@@ -356,10 +356,12 @@
     for (var i = R.wait.length - 1; i >= 0; i--) if (R.wait[i].at <= R.gt) { var f = R.wait[i].f; R.wait.splice(i, 1); f(); }
     var I = input(); W.update(dt, I);
     if (R.find && R.find.kind === 'tunnel') tunnelCheck();
+    W.zoom = R.find && R.find.kind === 'tunnel' && !R.find.done && Math.hypot(me.x - R.find.x, me.y - R.find.y) < T * 7 ? (innerWidth < 600 ? 0.72 : 0.9) : 1;   /* pull back at the old wall: all three doorway words in view */
     var a = actNow(); actBtn(a);
     if (me.run <= 0 && $('#runs em')) hud();
     var b = $('#brun'); if (b) b.disabled = !(R.charges > 0) || me.run > 0 || nearFind();
     if (R.state === 'walk' && me.speed < 4 && !a) R.idle += dt; else R.idle = 0;
+    if (R.target && !R.arrived && Math.hypot(me.x - R.target.x, me.y - R.target.y) < R.target.r + 20) { R.arrived = true; var co = $('#coach'); if (co && /Follow the/.test(co.textContent)) coach(''); }
     if (R.idle > 25 && R.target) { R.idle = 0; coach('Follow the gold arrow to <b>' + esc(R.target.label) + '</b>.'); }
     var objs = W.objs; for (var k = 0; k < objs.length; k++) { var o = objs[k]; if (o.open != null && o.open < 1) o.open = Math.min(1, o.open + dt * 0.8); }
     if (R.find && R.find.mend > 0 && R.find.mend < 1) R.find.mend = Math.min(1, R.find.mend + dt * 1.2);

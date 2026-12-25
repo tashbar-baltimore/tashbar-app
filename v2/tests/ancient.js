@@ -29,8 +29,11 @@ const BOT = async function (opts) {
     key('ArrowRight', dx > 5); key('ArrowLeft', dx < -5); key('ArrowDown', dy > 5); key('ArrowUp', dy < -5);
     return Math.hypot(x - s.x, y - s.y);
   };
+  { const s0 = C.state(); out.m0 = s0 ? s0.misses : 0; }
+  const until = opts.untilSrc ? new Function('s', 'return (' + opts.untilSrc + ')(s)') : null;
   for (; g < (opts.maxG || 60000); g++) {
     if (document.querySelector('.gk-pay')) { out.payoff = true; break; }
+    if (until) { const s0 = C.state(); if (s0 && until(s0)) { out.stopped = true; break; } }
     const how = document.querySelector('#howok'); if (how) { stop(); how.click(); C.step(0.1); continue; }
     const sb = document.querySelector('.gk-sendback button'); if (sb) { stop(); out.sendBack = (out.sendBack || 0) + 1; sb.click(); C.step(0.1); continue; }
     const got = document.querySelector('.gk-miss .gk-gotit'); if (got) { stop(); got.click(); C.step(0.1); continue; }
@@ -59,7 +62,7 @@ const BOT = async function (opts) {
     }
     if (s.misses > (out.m0 || 0)) {
       const l = s.log[s.log.length - 1]; out.misses.push(l ? l.kind + ':' + l.slip : '?'); out.m0 = s.misses;
-      if (l && l.kind === 'tunnel') { const d0 = f.doors[l.v]; out.caveBack = { shut: d0.state === 'shut', away: Math.abs(C.state().y - d0.y) > T * 0.9 }; }
+      if (l && l.kind === 'tunnel' && f && f.doors) { const d0 = f.doors[l.v]; out.caveBack = { shut: d0.state === 'shut', away: Math.abs(C.state().y - d0.y) > T * 0.9 }; }
     }
     C.step(0.05);
   }

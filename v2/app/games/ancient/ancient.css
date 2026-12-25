@@ -123,5 +123,15 @@ body.st,body{background:#3a2414;overflow:hidden;height:100vh;margin:0;font-famil
 .ae-carve{width:100%}
 @media (hover:hover) and (pointer:fine){.ae-joy{display:none}}
 @media (max-width:600px){.ae-sites{grid-template-columns:repeat(2,1fr)}.ae-word{top:58px;font-size:20px;padding:3px 10px}.ae-joy{width:118px;height:118px}.ae-card h2{font-size:17px}}
-.ae-card{top:128px}
+@media (min-width:601px){.ae-card{top:128px}}
 .ae-banner{top:auto;bottom:24%;transform:translate(-50%,0);animation:none}
+.ae-banner{top:112px;bottom:auto}@media (max-width:600px){.ae-banner{top:150px;bottom:auto}}
+@media (max-width:600px){
+  .ae-word{top:86px;font-size:19px}
+  .ae-coach{top:130px}
+  .ae-side{top:130px}
+  .ae-banner{top:196px}.ae-banner b{font-size:19px}.ae-banner span{font-size:14px}
+  .ae-tcard h1{font-size:32px}.ae-tline{font-size:17px;margin:4px auto 8px}.ae-site{padding:5px 4px}.ae-site b{font-size:16px}
+  .ae-museum{padding:5px 8px;font-size:13px}.ae-log{font-size:14px;margin:4px 0 8px}.ae-keys{display:none}
+  .ae-panel{max-height:calc(100vh - 120px);overflow:auto}
+}

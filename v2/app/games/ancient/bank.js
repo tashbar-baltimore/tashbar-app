@@ -104,7 +104,7 @@
     if (t === want) return { ok: true };
     if (PARTNER[want] === t) return { ok: false, slip: 'partner', why: cap(t) + ' means ' + ROOT[t] + ' too, but this word uses ' + want + '.' };
     if (it.parts.indexOf(t) >= 0) return { ok: false, slip: 'order', why: 'Right piece, wrong place. Build it from the front.' };
-    if (ROOT[t] && ROOT[want]) return { ok: false, slip: 'root', why: cap(t) + ' means ' + ROOT[t] + '. Here you need ' + ROOT[want] + '.' };
+    if (ROOT[t] && ROOT[want]) return { ok: false, slip: 'root', why: cap(t) + ' means ' + ROOT[t] + '. This word needs ' + want + ' (' + ROOT[want] + ').' };
     if (ROOT[t]) return { ok: false, slip: 'root', why: cap(t) + ' means ' + ROOT[t] + '. Next comes ' + want + '.' };
     return { ok: false, slip: 'piece', why: 'Say it slowly. The next piece is ' + want + '.' };
   }
