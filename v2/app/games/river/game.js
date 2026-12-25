@@ -314,17 +314,27 @@ function gorgeMarks(it) { const g = gorgeOf(R.lv), full = it.line.full, lo = it.
   /* REV-GORGE-3: the boards sit where the rope's own steps make sense: on a rope of 1/d steps a board every d marks (quarters: at each whole number),
      or the biggest step of 5 or fewer that divides d (eighths: halves, twelfths: thirds); tenths, hundredths and whole ropes every 5 as before */
   const tk = it.line.tick, many = (hi - lo) / tk > 5, dI = Math.round(1 / tk), unit = dI > 1 && Math.abs(1 / tk - dI) < 1e-6;
-  const BST = unit ? [5, 4, 3, 2, 1].find(b => dI % b === 0) : 5, five = m => { const q = (m.v - lo) / tk; return Math.abs(q - Math.round(q)) < 1e-6 && Math.round(q) % BST === 0; };   /* REV-GORGE: a long rope keeps a board every 5 marks, so he never counts more than 4 small marks (readable on a phone) */
-  const marks = full.filter((m, j) => end(m) || (g.show === 'half' && j % 2 === 0) || (many && five(m)));
-  if (many) { const gcd = (a, b) => b ? gcd(b, a % b) : a, bs = BST * tk, d = Math.round(1 / tk);
+  const BST = unit ? [5, 4, 3, 2, 1].find(b => dI % b === 0) : 5, N = Math.round((hi - lo) / tk), z0 = lo < 0 && hi > 0 ? Math.round(-lo / tk) : 0;
+  /* REV-GORGE-4 SHOULD 1 + 3: one rule per rope: a board every k marks, evenly from the ends and through 0, at most 7 boards on a phone
+     (11 on a wide screen); on a 1/d rope k is a whole number of steps when that fits, else the biggest k of 5 or fewer that fits */
+  const cap = innerWidth < 700 ? 7 : 11, fits = k => k >= 1 && N % k === 0 && z0 % k === 0 && N / k + 1 <= cap;
+  let K = 0; if (unit) for (let k = BST; k <= N && !K; k += BST) if (fits(k) && N / k >= 3) K = k;   /* whole steps, if that leaves at least 4 boards */
+  if (!K) K = [5, 4, 3, 2, 10].find(fits) || 0; if (!K && unit) for (let k = BST; k <= N && !K; k += BST) if (fits(k)) K = k; if (!K) K = BST;
+  const five = m => { const q = (m.v - lo) / tk; return Math.abs(q - Math.round(q)) < 1e-6 && Math.round(q) % K === 0; };
+  const marks = full.filter((m, j) => end(m) || (!many && g.show === 'half' && j % 2 === 0) || (many && five(m)));
+  if (many) { const gcd = (a, b) => b ? gcd(b, a % b) : a, bs = K * tk, d = Math.round(1 / tk);
     /* REV-GORGE-3 MUST 2: the exact decimals of the board spacing (0.25: 2, 0.125: 3), never rounded (1.25 showed as 1.3) */
     const dp = (() => { let k = 0; while (k < 7 && Math.abs(bs * 10 ** k - Math.round(bs * 10 ** k)) > 1e-7) k++; return k; })();
-    /* fractions when the rope or the question is in fractions, or the spacing has no short decimal (thirds); the rope's own style: reduced unless it writes 2/4 */
-    const frac = full.some(m => m.label.indexOf('/') >= 0) || /\d\/\d/.test(it.t || '') || dp > 3, raw = full.some(m => { const f = /(\d+)\/(\d+)/.exec(m.label); return f && gcd(+f[1], +f[2]) > 1; });
+    const fracRope = full.some(m => m.label.indexOf('/') >= 0), decRope = !fracRope && full.some(m => m.label.indexOf('.') >= 0);
+    /* REV-GORGE-4 SHOULD 2: a decimal rope whose board spacing has no short decimal (thirtieths) keeps its own boards: no '4/15' on a decimal rope */
+    if (dp > 3 && decRope) it.line.marks.forEach(m => { if (!marks.some(x => Math.abs(x.v - m.v) < 1e-9)) marks.push(m); });
+    else {
+    /* fractions when the rope or the question is in fractions; the rope's own style: reduced unless it writes 2/4 */
+    const frac = !decRope && (fracRope || /\d\/\d/.test(it.t || '') || dp > 3), raw = full.some(m => { const f = /(\d+)\/(\d+)/.exec(m.label); return f && gcd(+f[1], +f[2]) > 1; });
     const lab = v => { const neg = v < -1e-9 ? '−' : ''; v = Math.abs(v);
       if (frac) { const n = Math.round(v * d), w = Math.floor(n / d), r = n % d; const c = raw ? 1 : gcd(r, d) || 1; return neg + (w ? w : '') + (r ? (w ? ' ' : '') + r / c + '/' + d / c : (w ? '' : '0')); }   /* reduced: 2 1/2, not 2 2/4 */
       return neg + String(+v.toFixed(dp)); };
-    for (let q = 0; q <= Math.round((hi - lo) / tk); q += BST) { const v = lo + q * tk; if (!marks.some(m => Math.abs(m.v - v) < 1e-9)) marks.push({ v, label: lab(v) }); }
+    for (let q = 0; q <= N; q += K) { const v = lo + q * tk; if (!marks.some(m => Math.abs(m.v - v) < 1e-9)) marks.push({ v, label: lab(v) }); } }
     marks.sort((x, y) => x.v - y.v); }
   const has = (L, m) => L.some(x => Math.abs(x.v - m.v) < 1e-9);
   if (marks.length !== it.line.marks.length || it.line.marks.some(m => !has(marks, m))) it.line = Object.assign({}, it.line, { marks });
@@ -622,7 +632,7 @@ setInterval(() => { const r = $('#row'); if (!r || !W) return; const sh = !!(R &
   W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; cur.t0 = performance.now(); if (cur.watch && !cur.helped) setTimeout(() => { if (cur && cur.watch && !cur.helped && cur.ok == null && R) howTo(cur); }, 300);   /* Watch me: the rope is in view behind the box */ if (!P.taught) hint(matchMedia('(pointer: coarse)').matches ? 'Hold the left or right side of the water to steer. Then tap Row.' : cur.kind === 'pick' ? 'Steer to the right number. Then row!' : 'Steer to the right place on the rope. Then row!');
     const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { SP(it.say); hint(it.kind === 'pick' ? 'Steer to the right number. Then row.' : 'Steer to the right place. Then row.'); } setTimeout(nudge, 12000); };
     setTimeout(nudge, 12000); });
-  window.__river = { pause: (on) => pause(on), W, B, state: () => ({ R, cur: cur && { lv: cur.lv, i: cur.i, keys: W.keys(), kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };
+  window.__river = { pause: (on) => pause(on), W, B, gm: (lv, i) => { const it = B.item(lv, i), was = R.lv; R.lv = lv; gorgeMarks(it); R.lv = was; return { t: it.t, kind: it.kind, show: gorgeOf(lv).show, tick: it.line && it.line.tick, lo: it.line && it.line.lo, hi: it.line && it.line.hi, marks: it.line ? it.line.marks.map(m => [m.v, m.label]) : [] }; }, state: () => ({ R, cur: cur && { lv: cur.lv, i: cur.i, keys: W.keys(), kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };
   document.body.classList.add('rv-ready');
   const q = new URLSearchParams(location.search), want = B.level(q.get('lv') || '') || B.levels.find(l => l.skill === q.get('skill'));
   if (want) { P.seen = true; save(); start(want.id); } else title();
