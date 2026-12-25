@@ -18596,6 +18596,286 @@
    "teaching": "pass",
    "date": "2026-12-25T19:13Z",
    "note": "LOOK-SLICE57 (fresh, built and changed none): robot play to Done at 1366 (all right, 3 stars) and 390 with misses (2 stars), FAILS 0; every distinct screen looked at on contact sheets: picture rules kept, Watch me before each ask, warm-up, together, try, check; words plain for the grade."
+  },
+  {
+   "lesson": "g5-words/ws4",
+   "commit": "5219fab3d41f83533c36adccaaa8b41e6ba9dbfb",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/5219fab3d41f83533c36adccaaa8b41e6ba9dbfb/v2/app/g5-words",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+   "builder": "1L2 (lessons), S1-FIX (scenes); files changed since by session_01JPKZXHCAZ6Jw2Y2MzeX8iG",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T20:13Z",
+   "note": "LOOK-STALE-14 on exact candidate 5219fab3d (fresh, built and changed none): robot play to Done at 1366 (all right, 3 stars) and 390 with misses (2 stars), 28 ok 0 fails; every distinct screen looked at: Watch me before each ask, together, try, check; pictures meet the rules; words plain for the grade. 4f611a1e8 seen: the spelling test hides the sign words."
+  },
+  {
+   "lesson": "g6-words/ws9",
+   "commit": "5219fab3d41f83533c36adccaaa8b41e6ba9dbfb",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/5219fab3d41f83533c36adccaaa8b41e6ba9dbfb/v2/app/g6-words",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+   "builder": "WS1-CONNEC; files changed since by session_01JPKZXHCAZ6Jw2Y2MzeX8iG",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T20:13Z",
+   "note": "LOOK-STALE-14 on exact candidate 5219fab3d (fresh, built and changed none): robot play to Done at 1366 (all right, 3 stars) and 390 with misses (2 stars), 28 ok 0 fails; every distinct screen looked at: Watch me before each ask, together, try, check; pictures meet the rules; words plain for the grade. 4f611a1e8 seen: Check stays above the 1366 fold in the sorts."
+  },
+  {
+   "lesson": "g6-words/ws15",
+   "commit": "5219fab3d41f83533c36adccaaa8b41e6ba9dbfb",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/5219fab3d41f83533c36adccaaa8b41e6ba9dbfb/v2/app/g6-words",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+   "builder": "WS1-CONNEC; files changed since by session_01JPKZXHCAZ6Jw2Y2MzeX8iG",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T20:13Z",
+   "note": "LOOK-STALE-14 on exact candidate 5219fab3d (fresh, built and changed none): robot play to Done at 1366 (all right, 3 stars) and 390 with misses (2 stars), 28 ok 0 fails; every distinct screen looked at: Watch me before each ask, together, try, check; pictures meet the rules; words plain for the grade. 4f611a1e8 seen: Check stays above the 1366 fold in the sorts."
+  },
+  {
+   "lesson": "g3-math/times1",
+   "commit": "5219fab3d41f83533c36adccaaa8b41e6ba9dbfb",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/5219fab3d41f83533c36adccaaa8b41e6ba9dbfb/v2/app/g3-math",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+   "builder": "L23-VER / L23-G3 seats; fixed by LOOK-M3 session_01GJ5WbAGWbY9CmCK3mLEmE8; files changed since by session_01JPKZXHCAZ6Jw2Y2MzeX8iG",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T20:13Z",
+   "note": "LOOK-STALE-14 on exact candidate 5219fab3d (fresh, built and changed none): robot play to Done at 1366 (all right, 3 stars) and 390 with misses (2 stars), 28 ok 0 fails; every distinct screen looked at: Watch me before each ask, together, try, check; pictures meet the rules; words plain for the grade."
+  },
+  {
+   "lesson": "g3-math/times2",
+   "commit": "5219fab3d41f83533c36adccaaa8b41e6ba9dbfb",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/5219fab3d41f83533c36adccaaa8b41e6ba9dbfb/v2/app/g3-math",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+   "builder": "L23-G3 seats (session_01BjtXCSm242N5Ftc7dM72, session_01T5wrcmCmzQTWTknGobFeSf); files changed since by session_01JPKZXHCAZ6Jw2Y2MzeX8iG",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T20:13Z",
+   "note": "LOOK-STALE-14 on exact candidate 5219fab3d (fresh, built and changed none): robot play to Done at 1366 (all right, 3 stars) and 390 with misses (2 stars), 28 ok 0 fails; every distinct screen looked at: Watch me before each ask, together, try, check; pictures meet the rules; words plain for the grade."
+  },
+  {
+   "lesson": "g3-math/times3",
+   "commit": "5219fab3d41f83533c36adccaaa8b41e6ba9dbfb",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/5219fab3d41f83533c36adccaaa8b41e6ba9dbfb/v2/app/g3-math",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+   "builder": "L23-G3 seats (session_01BjtXCSm242N5Ftc7dM72, session_01T5wrcmCmzQTWTknGobFeSf); files changed since by session_01JPKZXHCAZ6Jw2Y2MzeX8iG",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T20:13Z",
+   "note": "LOOK-STALE-14 on exact candidate 5219fab3d (fresh, built and changed none): robot play to Done at 1366 (all right, 3 stars) and 390 with misses (2 stars), 28 ok 0 fails; every distinct screen looked at: Watch me before each ask, together, try, check; pictures meet the rules; words plain for the grade. NIT: at 390 the \"Watch me do 9 × 4\" title breaks after \"×\"."
+  },
+  {
+   "lesson": "g3-math/times4",
+   "commit": "5219fab3d41f83533c36adccaaa8b41e6ba9dbfb",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/5219fab3d41f83533c36adccaaa8b41e6ba9dbfb/v2/app/g3-math",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+   "builder": "L23-G3 seats (session_01BjtXCSm242N5Ftc7dM72, session_01T5wrcmCmzQTWTknGobFeSf); files changed since by session_01JPKZXHCAZ6Jw2Y2MzeX8iG",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T20:13Z",
+   "note": "LOOK-STALE-14 on exact candidate 5219fab3d (fresh, built and changed none): robot play to Done at 1366 (all right, 3 stars) and 390 with misses (2 stars), 28 ok 0 fails; every distinct screen looked at: Watch me before each ask, together, try, check; pictures meet the rules; words plain for the grade."
+  },
+  {
+   "lesson": "g3-math/frac3e",
+   "commit": "5219fab3d41f83533c36adccaaa8b41e6ba9dbfb",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/5219fab3d41f83533c36adccaaa8b41e6ba9dbfb/v2/app/g3-math",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+   "builder": "M3-VERIFY-L23-G3 builder seat; files changed since by session_01JPKZXHCAZ6Jw2Y2MzeX8iG",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T20:13Z",
+   "note": "LOOK-STALE-14 on exact candidate 5219fab3d (fresh, built and changed none): robot play to Done at 1366 (all right, 3 stars) and 390 with misses (2 stars), 28 ok 0 fails; every distinct screen looked at: Watch me before each ask, together, try, check; pictures meet the rules; words plain for the grade."
+  },
+  {
+   "lesson": "reading/t0050",
+   "commit": "5219fab3d41f83533c36adccaaa8b41e6ba9dbfb",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/5219fab3d41f83533c36adccaaa8b41e6ba9dbfb/v2/app/reading",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC; files changed since by session_01JPKZXHCAZ6Jw2Y2MzeX8iG",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T20:13Z",
+   "note": "LOOK-STALE-14 on exact candidate 5219fab3d (fresh, built and changed none): robot play to Done at 1366 (all right, 3 stars) and 390 with misses (2 stars), 28 ok 0 fails; every distinct screen looked at: Watch me before each ask, together, try, check; pictures meet the rules; words plain for the grade."
+  },
+  {
+   "lesson": "grammar/g2-30",
+   "commit": "5219fab3d41f83533c36adccaaa8b41e6ba9dbfb",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/5219fab3d41f83533c36adccaaa8b41e6ba9dbfb/v2/app/grammar",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+   "builder": "GR2-FIX/REV-GR2 seats; files changed since by session_01JPKZXHCAZ6Jw2Y2MzeX8iG",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T20:13Z",
+   "note": "LOOK-STALE-14 on exact candidate 5219fab3d (fresh, built and changed none): robot play to Done at 1366 (all right, 3 stars) and 390 with misses (2 stars), 28 ok 0 fails; every distinct screen looked at: Watch me before each ask, together, try, check; pictures meet the rules; words plain for the grade. NIT: at 1366 the opening picture is small."
+  },
+  {
+   "lesson": "reading/r3-2",
+   "commit": "5219fab3d41f83533c36adccaaa8b41e6ba9dbfb",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/5219fab3d41f83533c36adccaaa8b41e6ba9dbfb/v2/app/reading",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+   "builder": "RD-CORE and Review Room builders; fixes by REV-RDT25 (session_01TScHB3RHD3vFMh4PfBGtnE), REV-RD3/RD3-FIX/RD-NEWCHECK (session_01Cri5bRk48qe7xYukUP71Dd), r4/r5 fixes and art (session_01CJTs1fjDA4DPEqJgaU7aDy and others)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T20:13Z",
+   "note": "LOOK-STALE-14 on exact candidate 5219fab3d (fresh, built and changed none): robot play to Done at 1366 (all right, 3 stars) and 390 with misses (2 stars), 28 ok 0 fails; every distinct screen looked at: Watch me before each ask, together, try, check; pictures meet the rules; words plain for the grade."
+  },
+  {
+   "lesson": "reading/r3-3",
+   "commit": "5219fab3d41f83533c36adccaaa8b41e6ba9dbfb",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/5219fab3d41f83533c36adccaaa8b41e6ba9dbfb/v2/app/reading",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+   "builder": "RD-NEWCHECK2 session_01RanvkkmUoRuVwFQt6jiY37 (check on a new story)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T20:13Z",
+   "note": "LOOK-STALE-14 on exact candidate 5219fab3d (fresh, built and changed none): robot play to Done at 1366 (all right, 3 stars) and 390 with misses (2 stars), 28 ok 0 fails; every distinct screen looked at: Watch me before each ask, together, try, check; pictures meet the rules; words plain for the grade."
+  },
+  {
+   "lesson": "reading/r3-5",
+   "commit": "5219fab3d41f83533c36adccaaa8b41e6ba9dbfb",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/5219fab3d41f83533c36adccaaa8b41e6ba9dbfb/v2/app/reading",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+   "builder": "RD-NEWCHECK2 session_01RanvkkmUoRuVwFQt6jiY37 (check on a new story)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T20:13Z",
+   "note": "LOOK-STALE-14 on exact candidate 5219fab3d (fresh, built and changed none): robot play to Done at 1366 (all right, 3 stars) and 390 with misses (2 stars), 28 ok 0 fails; every distinct screen looked at: Watch me before each ask, together, try, check; pictures meet the rules; words plain for the grade."
+  },
+  {
+   "lesson": "reading/r4-7",
+   "commit": "5219fab3d41f83533c36adccaaa8b41e6ba9dbfb",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/5219fab3d41f83533c36adccaaa8b41e6ba9dbfb/v2/app/reading",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+   "builder": "RD-NEWCHECK2 session_01RanvkkmUoRuVwFQt6jiY37 (check on a new story); files changed since by session_01JPKZXHCAZ6Jw2Y2MzeX8iG",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T20:13Z",
+   "note": "LOOK-STALE-14 on exact candidate 5219fab3d (fresh, built and changed none): robot play to Done at 1366 (all right, 3 stars) and 390 with misses (2 stars), 28 ok 0 fails; every distinct screen looked at: Watch me before each ask, together, try, check; pictures meet the rules; words plain for the grade."
   }
  ]
 }
