@@ -44,6 +44,6 @@ hint), 028 collectibles (pearls, finds shelf), 036 boss dive, 045 practice of wh
 
 ## Next
 1. REV-ADV-DEEPSEA: a fresh cold play by a seat that did not build it.
-2. COORD: HALF.map wiring (grid5 has no game half today; dec5 / adec5 have River Run / Harbour Pilot).
+2. COORD: HALF.map wiring (dec5 / adec5 / grid5 have River Run / Harbour Pilot / The Valley Flight today).
 3. Visual: the sub and fish are drawn in code; a 3D sub model (art/models) and a library picture set for the opening could be ordered.
 4. Real Chromebook frame rate.

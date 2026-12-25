@@ -129,7 +129,7 @@
     R.tq = R.t; R.typed = ''; R.pair = { x: '', y: '', f: 'x' };
     if (!it.model && !it.coach) { S.item(); if (it.practice) S.miss = true; }
     var tag = it.model ? '<p class="ds-tag ds-watch">Watch me</p>' : it.coach ? '<p class="ds-tag ds-tog">Together</p>' : it.practice ? '<p class="ds-tag">Practice</p>' : '<p class="ds-tag">Station ' + (R.deal.items.indexOf(it) + 1) + ' of 5</p>';
-    var help = it.coach ? '<p class="ds-help">' + esc(B.howTo(it).slice(0, -1).join(' ')) + '</p>' : '';
+    var help = it.coach ? '<p class="ds-help">' + esc(B.howTo(it)[0]) + ' Now you try.</p>' : '';   /* the first step only: Together is not a copy */
     var body = '';
     if (it.input === 'num') body = (it.story ? '<p class="ds-story">' + esc(it.story) + '</p>' : '') + '<p class="ds-q">' + esc(it.q) + '</p>' +
       (it.kind === 'write' ? '<div class="ds-pv" id="pv" aria-label="Your depth in places"></div>' : '<div class="ds-ans" id="ans" aria-live="polite">?</div>') + keypad(true);
