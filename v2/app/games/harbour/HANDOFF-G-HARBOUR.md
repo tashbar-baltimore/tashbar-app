@@ -144,10 +144,10 @@ Review `docs/v2-gallery/reviews/rev-g-harbour-canal.json` on claude/v2-all: NOT 
 - **SHOULD fixed:** "You beat your best time!" is no longer shouted over the lock question. It comes after a first-try right lock ("Right, and you beat your best time!").
 - **SHOULD fixed:** at phone width the up-close sits tight beside the post (92 px), clear of the boat.
 - **SHOULD (pace) partly fixed:** buoy gates now start once he is steady, meaning 3 first-try locks in a row (or 4 of 5). Before, they started only after the first 5 locks, so a fluent boy meets river questions from lock 4.
-- **Still open (SHOULD):**
-  - pace: about 3 locks a minute, and no buoy gate in short runs;
-  - the percent up-close for P1 read items;
+- **Checked, no change:** the P1 percent up-close follows the water in real Chromium at 390. Typing 40 shows 40-50%, and a 48% reading shows 40-50%.
+- **Lock art ordered** 2026-12-25 by email (order HARBOUR-LOCK, rows H2-H4 in `docs/art-orders/HARBOUR.md` on claude/v2-all): stone walls, oak gate, granite coping, all tileable textures. When they arrive in the Art Inbox, put them into `art/pics/` and map them in `run.js` makeLock.
+- **Still open:**
   - the quay dead end;
-  - the lock art order;
-  - Chromebook FPS.
+  - Chromebook FPS;
+  - lock in/out time.
 - **Next:** NEW fresh reviewer (not REV-G-HARBOUR-CANAL's) on the newest commit.
