@@ -96,3 +96,60 @@ Open it locally: http://localhost:8875/v2/app/lab/castle-puzzle-2/. QA: `node do
 - whether the castle's changes and the equipment make a boy want to go on
 
 Not claimed yet.
+
+---
+
+# Proof 3: `v2/app/lab/castle-puzzle-3/` (proofs 1 and 2 left as they are)
+
+Proof 1 stays at `c4727ebcf`, proof 2 at `1db56ebea`; their folders have not changed. Proof 3 answers the 3 MUSTs of REV-G-CASTLE-PUZZLE-2 (`docs/v2-gallery/reviews/rev-g-castle-puzzle-2.json`, by 3CC).
+Open it: http://localhost:8875/v2/app/lab/castle-puzzle-3/. QA: `node docs/v2-all/handoffs/castle-puzzle/qa3.cjs [fluent|struggle|all] [1366|390|150|all]`.
+
+## What changed
+- **MUST A: the ones stop at 9.**
+  - The 1 crank stops at 9 stones. A 10th turn says (aloud too): "10 stones make 1 beam. Turn the 10 crank."
+  - The bank's ten-crossing items (19+1 ... 99+1) are now real trades: one more beam, then take the 9 stones off. They get their own guided steps, their own Zeidy example and their own miss line ("9 stones and 1 more make 10. 10 stones make 1 beam.").
+  - In proof 2, 3 beams and 10 stones passed as 40.
+- **MUST 2: said aloud, short and plain.** When the computer has a voice, these are all spoken:
+  - every new task (queued after a line already being said)
+  - every Zeidy line: worked examples, miss lines, praise, corrections
+  - each guided step as it lights up
+  - the spelling word (after the task)
+
+  Own lines rewritten in short, plain sentences ("You made 54. The front digit tells the beams. The end digit tells the stones. Try again."); "restored", "first sound first", "mastered", "(X)" and the 5-line courtyard task are gone. Bank rule lines are kept as the bank says them.
+- **MUST 1: targets and space.**
+  - Every button is at least 44x44, measured at all three sizes, rail pad included. The phone d-pad is 54 px and Use and Take back are 64 px tall.
+  - A tap snaps to the nearest crank, block, bell, lever, plate or crest within 26 px (a 52 px target). Blocks now sit 2 or more tiles apart.
+  - The phone view shows 12 of 15 columns: 378x287 with 32 px tiles (was 378x229 with 25 px). It holds still on columns 0-11 while he works, since every machine part is there (the Gate plate moved one tile left, beside the lift). Once the room is open it follows him, and a gold arrow at the edge points to the door.
+  - A short screen (a Chromebook at 150%: 911x512) gets a side-by-side layout: the castle on the left (37 px tiles) and the task, Zeidy, rail pad and buttons on the right, so Zeidy's box never covers the rail.
+- **Also fixed:**
+  - "1 ones". The examples now say beams and stones (1 stone).
+  - The wing card counts every item he met, the helped ones included.
+  - The canvas now recalculates its size when the rail pad comes and goes. In proof 2 a short screen drew the rail off its tap points.
+  - The last guided step corrects a wrong turn too: for 80, the ones step finishes at once, and then a 9th beam got no word.
+
+## Checks run on code commit 89db7a5c303771a1335e658819b29ee42da673af (real Chromium, real input only, cold start each run)
+- qa3.cjs, all three wings each run, FAILS 0 for each:
+  - fluent at 1366, 390 and 150% (911x512 at 1.5); 27/27 first try, 3 stars per wing, gear, satchel, boots and sled all used
+  - struggle at 1366, 390 and 150%; guided twice per wing, Zeidy's other-item example, a wrong step corrected in each wing, 2 stars, idle 27 s and pause give nothing
+- Every run: 7 beams + 15 turns of the 1 crank leaves 7 beams and 9 stones; the 10th-stone line shows; the plate does not accept it (no key, door shut). A tap 23 px off the crank's middle turns it.
+- Struggle runs with a stand-in voice (it records what the page says): the task ("Load the lift with 36."), "Watch me. ...", a miss line, the 10th-stone line and the spelling word were all said. No own line has a sentence over 10 words.
+- Every run: nothing wider than the screen (page, shell, task and pad, during the guided steps and at the end), localStorage empty, 0 page errors, every file loaded.
+- A separate check in the Drawbridge Tower at 390, 911 (150%) and 1366: every rail, head and pad button has a smallest side of 44 px.
+- Seen once: a fluent 1366 run (run alongside another) stopped before the Rune Bridge quick-review door after a tap. It passed when run again alone and in two earlier 1366 runs; the cause was not found. If it is real, a second tap on the door works.
+
+## Known gaps (proof 3)
+- Not played by a person yet; no real Chromebook frame rate; the voice was a stand-in (a real voice's timing and the queue are not heard).
+- No run happened to draw a ten-crossing item; that path is checked by reading the code only.
+- On a phone the courtyard view follows him, so a gate name at the far side is cut until he walks toward it.
+- Lab only: no server, no money, not linked from the app.
+
+## Review seat
+**REV-G-CASTLE-PUZZLE-3** asks for an independent cold play of exact `89db7a5c303771a1335e658819b29ee42da673af` by a session that did not build the Castle, at 1366, 390 and 150%, in all three wings. It should check:
+- the ones cap and a ten-crossing item
+- what is said aloud (with a real voice if possible)
+- the line lengths
+- the 44 px targets on the canvas and buttons
+- the phone and 150% views
+- no false credit
+
+Not claimed yet. The builder does not self-pass.
