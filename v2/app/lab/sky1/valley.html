@@ -260,7 +260,7 @@ const angOf = (x, z) => Math.atan2(z, x);
 function spot() {   /* a free place on the valley floor ahead of him (whichever way round he flies), within a short flight */
   const t0 = angOf(P.x, P.z), f = fwd(P.h), tang = -Math.sin(t0) * f.x + Math.cos(t0) * f.z, dir = tang >= 0 ? 1 : -1;
   for (let n = 0; n < 120; n++) { const t = t0 + dir * (0.14 + rnd() * (0.75 + n * 0.01)) + (n > 60 ? (rnd() - 0.5) * 2 : 0), w = halfW(t), r = RV + (rnd() * 2 - 1) * w * 0.72, x = Math.cos(t) * r, z = Math.sin(t) * r, h = H(x, z);
-    if (POSTS.some((p) => Math.hypot(x - p.cx, z - p.cz) < 62) || Math.abs(passArc(x, z)) < PASS_HOLD + 24 || TG.some((g) => !g.done && Math.hypot(g.x - x, g.z - z) < 34) || Math.hypot(x - P.x, z - P.z) < 40 || h > floorAt(t) + 12) continue;
+    if (POSTS.some((p) => Math.hypot(x - p.cx, z - p.cz) < 62) || Math.abs(passArc(x, z)) < PASS_HOLD + 24 || TG.some((g) => !g.done && Math.hypot(g.x - x, g.z - z) < 34) || SERVED.some((g) => g.m && Math.hypot(g.x - x, g.z - z) < 26) || Math.hypot(x - P.x, z - P.z) < 40 || h > floorAt(t) + 12) continue;
     return [x, z, h]; }
   const t = t0 + dir * 0.5, [x, z] = ringPt(t, RV); return [x, z, H(x, z)]; }
 function addTarget(fi, v, right) {
@@ -331,12 +331,19 @@ function judge(c, T, ok, how) {
   log.push({ a: c.it.a, b: c.it.b, v: T.v, ok, re: c.re, how, t: +P.t.toFixed(1), kind: T.kind });
   const who = T.kind === 'boat' ? 'boat' : 'house';
   if (ok) { delivered++; row++; if (!c.re) firstTry++; T.el.className = 'tg good'; T.el.textContent = '✓ ' + T.v; snd('right', 0.8);
-    setCard(c.it.a + ' × ' + c.it.b + ' = ' + c.v, 'The ' + who + ' has its mail!', 'good');
+    setCard(c.it.a + ' × ' + c.it.b + ' = ' + c.v, ['The ' + who + ' has its mail!', 'Mail in! A light goes on.', 'Right ' + who + '. The mail is in.'][delivered % 3], 'good');
     const twin = TG.find((t) => !t.done && t.fi === c.fi && !t.right); if (twin) leave(twin, 0.4);
-    leave(T, 1.6); if (row % 3 === 0) toast(row + ' in a row!'); }
+    serve(T); if (row % 3 === 0) toast(row + ' in a row!'); }
   else { misses++; loadMiss++; row = 0; c.re = 1; if (!REV.includes(c.fi)) REV.push(c.fi); T.el.className = 'tg bad'; snd('miss', 0.8);
     setCard(c.it.a + ' × ' + c.it.b + ' = ' + c.v + '.', 'This ' + who + ' needs ' + T.v + '. ' + c.it.a + (+c.it.a === 1 ? ' row of ' : ' rows of ') + c.it.b + ' is ' + c.v + '.', 'bad'); leave(T, 1.8); drawHold(); }
   loadN++; cardUntil = P.t + (ok ? 2 : 4.5); hudN(); }
+/* proof 13 (reward that grows): a house or boat he served stays in the valley with a lit lantern beside it, so the valley fills with
+   lights as he works (the 14 newest stay; the label goes). New houses are never put on top of a served one. */
+const SERVED = [];
+function serve(T) { T.done = 2; T.served = 1; setTimeout(() => { T.done = 1; T.el.remove(); }, 1600);
+  if (T.m && M.lantern) { const l = M.lantern.clone(), k = 3.2 / size(M.lantern).y, a = rnd() * 6, wet = T.kind === 'boat', gx = wet ? T.x : T.x + Math.cos(a) * 5.5, gz = wet ? T.z : T.z + Math.sin(a) * 5.5;   /* on a boat: on its deck */
+    l.scale.setScalar(k); l.position.set(gx, (wet ? box(T.m).max.y - 0.6 : H(gx, gz)) - 0.1, gz); l.traverse((o) => { if (o.isMesh && o.material) { o.material = o.material.clone(); o.material.emissive = new THREE.Color(0xffb84a); o.material.emissiveIntensity = 0.9; } }); scene.add(l); T.lamp = l; }
+  SERVED.push(T); if (SERVED.length > 14) { const o = SERVED.shift(); if (o.m) scene.remove(o.m); if (o.lamp) scene.remove(o.lamp); o.m = null; } }
 function leave(T, after) { T.done = 2; setTimeout(() => { T.done = 1; T.el.remove(); if (T.m) { scene.remove(T.m); T.m = null; } }, after * 1000); }
 
 /* ---------- input ---------- */

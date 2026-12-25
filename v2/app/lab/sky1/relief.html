@@ -256,7 +256,7 @@ function judge(c, T, ok, how) {
   if (!c.re) askedFirst++;
   log.push({ a: c.it.a, b: c.it.b, v: T.v, ok, re: c.re, how, t: +P.t.toFixed(1), kind: T.kind });
   if (ok) { delivered++; row++; if (!c.re) { firstTry++; if (P.boosts < 3) P.boosts++; } T.el.className = 'tg good'; T.el.textContent = '✓ ' + T.v; snd('right', 0.8);
-    setCard(c.it.a + ' × ' + c.it.b + ' = ' + c.v, (T.kind === 'village' ? 'The village has its food!' : 'The boat has its food!') + (!c.re ? ' +1 boost' : ''), 'good');
+    setCard(c.it.a + ' × ' + c.it.b + ' = ' + c.v, ((w) => ['The ' + w + ' has its food!', 'Food in! The ' + w + ' is fed.', 'Right ' + w + '. The food is in.'][delivered % 3])(T.kind === 'village' ? 'village' : 'boat') + (!c.re ? ' +1 boost' : ''), 'good');
     const twin = TG.find((t) => !t.done && t.fi === c.fi && !t.right); if (twin) leave(twin, 0.4);   /* its look-alike sails away too */
     leave(T, 1.6); if (row % 3 === 0) toast(row + ' in a row!'); }
   else { misses++; row = 0; c.re = 1; missN[c.fi] = (missN[c.fi] || 0) + 1; T.el.className = 'tg bad'; snd('miss', 0.8);
