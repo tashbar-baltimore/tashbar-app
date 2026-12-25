@@ -250,6 +250,8 @@ module.exports = async function (browser) {
       await pg.waitForFunction(() => window.MKDRIVE.corner && window.MKDRIVE.corner.waiting, null, { timeout: 25000 });
       const w0 = await D(); await pg.waitForTimeout(2500); const w1 = await D();
       if (w0.r.me !== w1.r.me || w0.r.rival !== w1.r.rival || w1.c.passed) bad('the idle wagon (or Dovi) moved at the corner');
+      await pg.keyboard.press('Space'); await pg.waitForTimeout(1500); const w2 = await D();   /* a hop is not a pick (REV-G-MARKET-G2 SHOULD 1) */
+      if (w2.r.me !== w1.r.me || w2.c.passed || !w2.c.waiting) bad('a hop at the corner took a way (it must wait for ↑ ↓, → or a tap on a sign)');
       if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, 'g2-' + lvId + '-' + w + '-corner.png') });
       const want = wrongWay ? (w1.c.right + 1) % 3 : w1.c.right; let l = w1.r.lane;
       while (l !== want) { await pg.keyboard.press(l > want ? 'ArrowUp' : 'ArrowDown'); l += l > want ? -1 : 1; await pg.waitForTimeout(80); }
@@ -259,7 +261,7 @@ module.exports = async function (browser) {
       d = await D();
       if (wrongWay && !d.c.still) bad('after a wrong way the wagon should stand still while the glowing sign and the reason are on screen');
       if (d.c.ok !== !wrongWay || d.c.lane !== want) bad('the corner judged the way wrong (picked ' + want + ', right ' + d.c.right + ', ok ' + d.c.ok + ')');
-      else out.oks.push('Market Street ' + tag + ': Pause freezes street and card; first try banks a turbo, T fires it; hold right runs faster; the corner (' + d.c.kind + ') waits for him (idle 2.5 s: no move), ' + (wrongWay ? 'the wrong sign takes the long way round' : 'the right sign takes the shortcut'));
+      else out.oks.push('Market Street ' + tag + ': Pause freezes street and card; first try banks a turbo, T fires it; hold right runs faster; the corner (' + d.c.kind + ') waits for him (idle 2.5 s: no move; a hop is not a pick), ' + (wrongWay ? 'the wrong sign takes the long way round' : 'the right sign takes the shortcut'));
     } catch (e) { if (String(e).indexOf('stop') < 0) bad(String(e).slice(0, 220)); }
     if (errs.length) bad('page errors: ' + errs.slice(0, 3).join(' | '));
     await ctx.close();
