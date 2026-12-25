@@ -53,6 +53,11 @@ async function play(b, phone){ const how = phone ? 'touch' : 'keys', who = phone
   await begin(p, how === 'keys' ? 'mouse' : how, 'Test reader ' + (phone ? 'P' : 'C'), {url}); await toRoad(p, how);
   let a = await S(p); ok(a.t === 'run' && a.st && a.st.presses === 0 && a.goal >= 6, `${who}: on the road of lesson ${LESSON + 1} (goal ${a.goal}, lane C's run mounted, nothing counted)`);
   if(SHOTS) await p.screenshot({path:path.join(SHOTS, `guard-${phone ? 'phone' : 'cb'}-road.png`)});
+  // candidate 8: the first line sits clear of the scroll and the goal bar; Shmuli is big enough to follow
+  const lay = await J(p, () => { const r = e => e && e.getBoundingClientRect(), cap = r(document.querySelector('.rj-runcap')), sc = r(document.querySelector('.rj-runon .rj-scroll')), g = r(document.querySelector('.rj-goal, .rj-top')), w = r(document.querySelector('.rj-walker i'));
+    const hit = (a, b) => !!a && !!b && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom; return {cap:!!cap, capScroll:hit(cap, sc), scrollGoal:hit(sc, g), wh:w ? Math.round(w.height) : 0, vh:innerHeight}; });
+  ok(lay.cap && !lay.capScroll && !lay.scrollGoal, `${who}: the road's first line is clear of the scroll, and the scroll clear of the goal bar`);
+  ok(lay.wh >= Math.min(phone ? 160 : 190, lay.vh * (phone ? .2 : .26)), `${who}: Shmuli on the road is ${lay.wh} px tall (big enough to follow)`);
   // fast deliberate presses: two Rights 90 ms apart are two reads and two moves
   await p.waitForTimeout(400); let e0 = a.ev; await p.keyboard.press('r'); await p.waitForTimeout(90); await p.keyboard.press('r'); await p.waitForTimeout(500); let b1 = await S(p), E = await evs(p, e0);
   ok(b1.n === a.n + 2 && new Set(E.map(e => e.id)).size === 2 && b1.st.presses === 2 && b1.st.rights === 2, `${who}: two quick deliberate Rights (90 ms apart): 2 reads, 2 attemptIds, 2 steps (n ${a.n} -> ${b1.n})`);
@@ -69,6 +74,8 @@ async function play(b, phone){ const how = phone ? 'touch' : 'keys', who = phone
   // the grown-up panel open: R, N, and a click forced on the buttons do nothing; the run is paused
   await press(p, 'mouse', '.rj-grown'); await p.waitForSelector('.rj-pin'); await p.focus('.rj-panel [data-close]'); e0 = f1.ev;
   await p.keyboard.press('r'); await p.keyboard.press('n'); await J(p, () => { document.querySelector('.rj-ok').click(); document.querySelector('.rj-no').click(); }); await p.waitForTimeout(400); let g1 = await S(p);
+  const top0 = await J(p, () => { const pin = document.querySelector('.rj-pin'); return {st:pin.scrollTop, goal:/This level's goal/.test(pin.textContent)}; });
+  ok(top0.st === 0, `${who}: For grown-ups opens at its top (name, today's count, this level's goal), scrollTop ${top0.st}`);
   const prec = await p.$eval('.rj-pin', e => /Exactly where he is/.test(e.textContent) && /one read = one grown-up press/.test(e.textContent)).catch(() => false);
   if(SHOTS) await p.screenshot({path:path.join(SHOTS, `guard-${phone ? 'phone' : 'cb'}-panel.png`)});
   ok(g1.ev === e0 && g1.n === f1.n && !g1.fix, `${who}: grown-up panel open, its Back button focused: R, N and clicks forced on Right / Not yet score nothing`);

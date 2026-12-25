@@ -189,7 +189,7 @@ function nextProbe(){ const r = R(), pr = r.place.probes;
   if(plan.start != null){ r.place.start = plan.start; r.place.why = plan.why; r.place.provisional = plan.provisional; save(); return placed(); }
   probeCard(plan.it, ok => { pr.push({show:plan.it.show, ok}); save(); nextProbe(); }); }
 function probeCard(it, done){ const n = (R().place.probes || []).length, dots = Array.from({length:Math.max(6, n + 2)}, (_, i) => `<i class="${i < n ? 'done' : i === n ? 'now' : ''}"></i>`).join('');
-  guide('forward', n ? 'Good. Read the next sign.' : 'Read these signs to me. Then we know where your journey starts.');
+  guide('forward', n ? 'Read the next sign.' : 'Read these signs to me. Then we know where your journey starts.');
   view(`<div class="rj-place"><b>Find your starting gate</b><span class="rj-pdots">${dots}</span><small>${n} read</small></div><div class="rj-scroll rj-unroll"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(it.show)}</div></div>`, 'read');
   if(it.kind === 'pick' && it.answer){ const opts = it.show.split(/\s+/).filter(Boolean);   // a look-alike pair: he points to the one the grown-up names (recognition, his own tap)
     guide('forward', 'Listen to the grown-up. Tap the sign.');
@@ -635,7 +635,7 @@ function grownUps(){ const r = R(); closePanel(); runPause(); const p = document
   hold.addEventListener('pointerdown', hold0); ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => hold.addEventListener(n, hold1));
   hold.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); hold0(e); } }); hold.addEventListener('keyup', e => { if(e.key === 'Enter' || e.key === ' ') hold1(); });
   hold.addEventListener('contextmenu', e => e.preventDefault());
-  $('[data-close]', p).onclick = closePanel; $('[data-close]', p).focus(); }
+  $('[data-close]', p).onclick = closePanel; $('[data-close]', p).focus({preventScroll:true}); $('.rj-pin', p).scrollTop = 0; }   // candidate 8: the panel opens at its top (name, today, this level's goal)
 function closePanel(){ const p = $('.rj-panel:not(.rj-micpause)'); if(p){ p.remove(); runPause(); } }
 
 /* test hooks (made-up readers only) */
