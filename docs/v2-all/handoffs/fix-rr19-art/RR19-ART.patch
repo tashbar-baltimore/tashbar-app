@@ -1,0 +1,434 @@
+diff --git a/review-room/lessons/T-0005.json b/review-room/lessons/T-0005.json
+index 531cd2252..86512cec5 100644
+--- a/review-room/lessons/T-0005.json
++++ b/review-room/lessons/T-0005.json
+@@ -204,6 +204,8 @@
+     "kind": "evidence for an inference",
+     "twin": {
+      "text": "Last winter, Zeidy slipped on the ice by the shul steps. He broke his hip and spent two months in bed. He still walks with a cane today. This morning, Yisroel spread salt on every step before anyone came out.",
++     "pic": "g7-res-salt-truck",
++     "alt": "A salt truck spreads salt on a snowy Baltimore street while a father and boy watch from their steps",
+      "q": "Which claim does this text give evidence for?",
+      "choices": [
+       "Yisroel knows how dangerous ice can be",
+diff --git a/review-room/lessons/T-0014.json b/review-room/lessons/T-0014.json
+index 276bbee50..63b72de68 100644
+--- a/review-room/lessons/T-0014.json
++++ b/review-room/lessons/T-0014.json
+@@ -326,6 +326,8 @@
+     "partNote": "That is the result. Now find what he stopped doing while he hurried.",
+     "twin": {
+      "text": "Naftali had one hour to paint the sign for the Chanukah sale. He skipped the pencil outline to save time. The letters ran crooked, and he had to paint the whole sign again.",
++     "pic": "lang-mech7-chesed-sale",
++     "alt": "Boys set out blankets, scarves, hats and boxes of rugelach while a boy tapes up a hand-drawn sign and their rebbe smiles.",
+      "q": "Naftali slips. How does this test the lesson about patience?",
+      "choices": [
+       "Skipping a step made the job take longer",
+@@ -394,6 +396,8 @@
+     "pickHint": "Is Zeidy choosing fast, or right?",
+     "twin": {
+      "text": "The baker on Park Heights saw that his new oven baked unevenly. He closed the shop for a week to fix it. He would rather sell no challah than sell bad challah.",
++     "pic": "bake-abba-poses-1",
++     "alt": "A bearded man in a black kippah and green apron is sliding a tray of challahs out of the oven.",
+      "q": "How does the baker's choice fit the lesson of doing it right?",
+      "choices": [
+       "Waiting is better than baking it wrong",
+@@ -518,6 +522,8 @@
+      "slot": "what",
+      "twin": {
+       "text": "Yitzy wanted to bake challah alone for the first time. He did not wait for the dough to rise. The challah came out flat and hard as a brick. The next week he waited the whole hour.",
++      "pic": "core-math-meas0404-today",
++      "alt": "A boy kneads challah dough in a kitchen under a wall clock while his grandfather smiles",
+       "q": "What is the test?",
+       "choices": [
+        "He skips a step, and the bread fails",
+@@ -552,6 +558,8 @@
+      "slot": "glass",
+      "twin": {
+       "text": "Shmuli wanted to read a whole Mishnah on his first day. Rebbi had him read one line, slowly, again and again. By Pesach, Shmuli could read a whole perek out loud with no mistakes.",
++      "pic": "core-w13-readaloud-today",
++      "alt": "A small boy reads his page out loud, pointing, while his friend listens",
+       "q": "Which theme does the whole story build?",
+       "choices": [
+        "Going slowly at the start builds real skill",
+diff --git a/review-room/lessons/T-0021.json b/review-room/lessons/T-0021.json
+index 128e599e2..47f2bc5da 100644
+--- a/review-room/lessons/T-0021.json
++++ b/review-room/lessons/T-0021.json
+@@ -196,6 +196,8 @@
+     "fill": "no one in or out",
+     "twin": {
+      "text": "Snow fell all night on the shul's back steps. At 6:30, the shammes looked out the window. The snow on the steps was smooth. There was no footprint and no boot mark.",
++     "pic": "mx-shul-dark",
++     "alt": "A small plain wooden shul with dark windows and snow on its flat roof, a lamp glowing by the door.",
+      "q": "What does the smooth snow tell the shammes?",
+      "choices": [
+       "No one has used the back door since the snow fell.",
+@@ -507,6 +509,8 @@
+     "hint": "Compare how he felt at the start of the story with how he feels now.",
+     "twin": {
+      "text": "Before camp, Dovid dreaded the long bus ride and the cold lake. By the last day, he had learned to swim and made three friends. On the ride home he asked, \"Can we go back next summer?\"",
++     "pic": "ws-u13-float",
++     "alt": "Zaidy helps Dovid float in a lake",
+      "q": "How did camp change Dovid?",
+      "choices": [
+       "He went from dreading camp to wanting to return.",
+@@ -592,6 +596,8 @@
+      "label": "Setting?",
+      "twin": {
+       "text": "The heat wave hit on the first day of camp. By noon, the water fountain by the ball field had run dry. Two hundred thirsty boys lined up at the kitchen door.",
++      "pic": "wpara-hot-yeshiva-yard",
++      "alt": "Boys on a sunny, shadeless blacktop fan their faces and line up at a water fountain on a very hot day.",
+       "q": "Which part of the setting creates the problem?",
+       "choices": [
+        "Very hot weather that empties the fountain",
+@@ -623,6 +629,8 @@
+      "label": "Effect?",
+      "twin": {
+       "text": "The flood closed the bridge into town on Erev Pesach. The matzah order was stuck on the other side of the river. So Fishel rowed his uncle's small boat across and brought the boxes back.",
++      "pic": "game-flight-bridge",
++      "alt": "A flooded river has broken a wooden bridge and a loaded truck cannot cross.",
+       "q": "What does the setting force Fishel to do?",
+       "choices": [
+        "Cross the water by boat to get the matzah",
+diff --git a/review-room/lessons/T-0033.json b/review-room/lessons/T-0033.json
+index 0061804c5..bc2f4ccd2 100644
+--- a/review-room/lessons/T-0033.json
++++ b/review-room/lessons/T-0033.json
+@@ -133,6 +133,8 @@
+     "kind": "review: Grade 4 structure (problem and solution)",
+     "twin": {
+      "text": "Every Friday, the challah burned on the bottom. This week, Ima put a second tray under the pan. The challah came out golden.",
++     "pic": "challah-on-shabbos-tray",
++     "alt": "A big braided challah with sesame seeds on a silver challah tray, on a dining table",
+      "q": "How is this little text built?",
+      "choices": [
+       "Problem and solution: a trouble, and a fix that worked",
+@@ -545,6 +547,8 @@
+      "kind": "what a stanza adds",
+      "twin": {
+       "text": "I built a tower out of blocks,\nas tall as I could reach.\n\nMy brother bumped it with his arm,\nand down came every piece.",
++      "pic": "core-math-ops0405-today",
++      "alt": "Boys watch a friend build a tower of colored blocks in matching groups",
+       "q": "What does stanza 2 add to stanza 1?",
+       "choices": [
+        "How the tower fell",
+diff --git a/review-room/lessons/T-0040.json b/review-room/lessons/T-0040.json
+index 1f4dca753..62a2cf54e 100644
+--- a/review-room/lessons/T-0040.json
++++ b/review-room/lessons/T-0040.json
+@@ -247,6 +247,8 @@
+     "kind": "point of view (trap: numbers mean he was there)",
+     "twin": {
+      "text": "From the school newsletter: On Sunday, 140 boys ran in the Chesed Run. They raised $4,200 for families in need. The fastest boy finished in 9 minutes.",
++     "pic": "read-lit-relay-race",
++     "alt": "A boy runs toward the finish ribbon in a park relay race while his teammates cheer",
+      "q": "What is the newsletter's point of view?",
+      "choices": [
+       "A writer telling the whole school the facts",
+@@ -332,6 +334,8 @@
+     "kind": "shared fact across accounts (proofAll)",
+     "twin": {
+      "text": "Yaakov: “The lights blinked and went out.” The electric company: “A fallen tree cut power to 3,000 homes.” The gabbai: “Twelve men came.”",
++     "pic": "g7-essay-storm-branch",
++     "alt": "A father and his son look from their porch at a big branch lying across a power line and the wet sidewalk after a storm",
+      "q": "Which fact do two of the accounts share?",
+      "choices": [
+       "Houses lost electricity.",
+@@ -505,6 +509,8 @@
+      "kind": "focus from point of view",
+      "twin": {
+       "text": "Account A, a boy's diary: The flood came up to our porch. Abba carried my baby brother out on his shoulders. We slept at Zeidy's house that night.\n\nAccount B, a town report: The river rose six feet in two hours. About 200 homes were flooded. The water went down by Thursday.",
++      "pic": "game-river-open-2",
++      "alt": "A brown flooded river at dawn with floating branches and a red and white buoy washed loose, a harbour town behind.",
+       "q": "What does the boy's diary care about most?",
+       "choices": [
+        "How fast the river rose that day",
+@@ -579,6 +585,8 @@
+      "kind": "which account to trust (trap: being there)",
+      "twin": {
+       "text": "Account A, a boy's letter: The lights in our shul went out during Maariv. We finished davening by flashlight.\n\nAccount B, the power company: A tree branch fell on a wire on Elm Street. It cut the power to 400 homes for two hours.",
++      "pic": "g7-essay-storm-branch",
++      "alt": "A father and his son look from their porch at a big branch lying across a power line and the wet sidewalk after a storm",
+       "q": "Which account would you trust for why the lights went out?",
+       "choices": [
+        "The boy: he was right there in the shul.",
+diff --git a/review-room/lessons/T-0041.json b/review-room/lessons/T-0041.json
+index 731e11b07..8aa0a8b02 100644
+--- a/review-room/lessons/T-0041.json
++++ b/review-room/lessons/T-0041.json
+@@ -558,6 +558,8 @@
+      "kind": "find the evidence (trap: the other writer's evidence)",
+      "twin": {
+       "text": "Our class wants a fish tank. Ari says a tank costs too much. Dovi answers: “My uncle keeps fish. He thinks a small tank might cost about forty dollars. I asked our rebbe to call the pet store for a real price.”",
++      "pic": "aquarium-with-plants",
++      "alt": "A fish tank with green water plants and small fish",
+       "q": "What evidence does Dovi give that a tank costs less?",
+       "choices": [
+        "A guess from a relative who keeps fish",
+diff --git a/review-room/lessons/T-0050.json b/review-room/lessons/T-0050.json
+index adf5b90bf..b7bc38b3c 100644
+--- a/review-room/lessons/T-0050.json
++++ b/review-room/lessons/T-0050.json
+@@ -175,6 +175,8 @@
+     "fill": "paper and problem",
+     "twin": {
+      "text": "Our class worked hard on the bake sale. Every cake sold, and we raised four hundred dollars. Rabbi Stern said, “That was a sweet success.”",
++     "pic": "lang-mech7-chesed-sale",
++     "alt": "Boys set out blankets, scarves, hats and boxes of rugelach while a boy tapes up a hand-drawn sign and their rebbe smiles.",
+      "q": "Sweet success. Sweet can mean full of sugar, or very nice. Which meaning fits?",
+      "choices": [
+       "Both: there were sugary treats, and it went very well.",
+@@ -284,6 +286,8 @@
+     "hint": "Tap the line that takes the promise further.",
+     "twin": {
+      "text": "Zeidy fixed old clocks. He would say, “A clock must be wound every day, or it stops.” Then he winked. “Same with a good habit.”",
++     "pic": "g3-clock-c2",
++     "alt": "An old clockmaker oils big brass gears and listens. Boys watch. By a round window, a boy holds up a black feather.",
+      "q": "Zeidy starts with winding a clock. Where does he take that idea in the end?",
+      "choices": [
+       "From clocks to the habits people keep.",
+@@ -389,6 +393,8 @@
+     "hint": "Tap what Eli wrote on the board first.",
+     "twin": {
+      "text": "“Who leaves a whole pizza on the bus?” Mendy laughed. “Somebody wanted it gone. That pizza was dropped on purpose.”",
++     "pic": "cheese-pizza-basil",
++     "alt": "A round pizza with tomato sauce, cheese and green basil leaves",
+      "q": "Mendy asks, Who leaves a whole pizza on the bus? What does he really mean?",
+      "choices": [
+       "Nobody forgets that much. He is sure it was meant.",
+@@ -485,6 +491,8 @@
+      "label": "Noach:",
+      "twin": {
+       "text": "Shimmy gave his last candy to the new boy, then his snack, then his spot in line. “He’s a real Avraham Avinu,” Rebbi said with a smile.",
++      "pic": "g7-lit-new-boy-seat",
++      "alt": "In a sunny classroom, a boy keeps his hand on the empty chair beside him and smiles at a shy new boy in the doorway.",
+       "q": "A real Avraham Avinu. What does that tell you about Shimmy?",
+       "choices": [
+        "He is kind and loves to give to others.",
+diff --git a/v2/app/reading/t0005.js b/v2/app/reading/t0005.js
+index 8c53274bf..bd76dfb07 100644
+--- a/v2/app/reading/t0005.js
++++ b/v2/app/reading/t0005.js
+@@ -151,6 +151,8 @@ RDR(Object.assign({ code: 'RDG.RR0005.L07', game: { game: 'word-tower', skill: '
+     "kind": "evidence for an inference",
+     "twin": {
+      "text": "Last winter, Zeidy slipped on the ice by the shul steps. He broke his hip and spent two months in bed. He still walks with a cane today. This morning, Yisroel spread salt on every step before anyone came out.",
++     "pic": "/pics/g7-res-salt-truck.webp",
++     "alt": "A salt truck spreads salt on a snowy Baltimore street while a father and boy watch from their steps",
+      "q": "Which claim does this text give evidence for?",
+      "choices": [
+       "Yisroel knows how dangerous ice can be",
+diff --git a/v2/app/reading/t0014.js b/v2/app/reading/t0014.js
+index 9abe1118f..0a4a374fc 100644
+--- a/v2/app/reading/t0014.js
++++ b/v2/app/reading/t0014.js
+@@ -277,6 +277,8 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
+     "partNote": "That is the result. Now find what he stopped doing while he hurried.",
+     "twin": {
+      "text": "Naftali had one hour to paint the sign for the Chanukah sale. He skipped the pencil outline to save time. The letters ran crooked, and he had to paint the whole sign again.",
++     "pic": "/pics/lang-mech7-chesed-sale.webp",
++     "alt": "Boys set out blankets, scarves, hats and boxes of rugelach while a boy tapes up a hand-drawn sign and their rebbe smiles.",
+      "q": "Naftali slips. How does this test the lesson about patience?",
+      "choices": [
+       "Skipping a step made the job take longer",
+@@ -345,6 +347,8 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
+     "pickHint": "Is Zeidy choosing fast, or right?",
+     "twin": {
+      "text": "The baker on Park Heights saw that his new oven baked unevenly. He closed the shop for a week to fix it. He would rather sell no challah than sell bad challah.",
++     "pic": "/pics/bake-abba-poses-1.webp",
++     "alt": "A bearded man in a black kippah and green apron is sliding a tray of challahs out of the oven.",
+      "q": "How does the baker's choice fit the lesson of doing it right?",
+      "choices": [
+       "Waiting is better than baking it wrong",
+@@ -469,6 +473,8 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
+      "slot": "what",
+      "twin": {
+       "text": "Yitzy wanted to bake challah alone for the first time. He did not wait for the dough to rise. The challah came out flat and hard as a brick. The next week he waited the whole hour.",
++      "pic": "/pics/core-math-meas0404-today.webp",
++      "alt": "A boy kneads challah dough in a kitchen under a wall clock while his grandfather smiles",
+       "q": "What is the test?",
+       "choices": [
+        "He skips a step, and the bread fails",
+@@ -503,6 +509,8 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
+      "slot": "glass",
+      "twin": {
+       "text": "Shmuli wanted to read a whole Mishnah on his first day. Rebbi had him read one line, slowly, again and again. By Pesach, Shmuli could read a whole perek out loud with no mistakes.",
++      "pic": "/pics/core-w13-readaloud-today.webp",
++      "alt": "A small boy reads his page out loud, pointing, while his friend listens",
+       "q": "Which theme does the whole story build?",
+       "choices": [
+        "Going slowly at the start builds real skill",
+diff --git a/v2/app/reading/t0021.js b/v2/app/reading/t0021.js
+index 7a46dca1b..882979518 100644
+--- a/v2/app/reading/t0021.js
++++ b/v2/app/reading/t0021.js
+@@ -150,6 +150,8 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
+     "fill": "no one in or out",
+     "twin": {
+      "text": "Snow fell all night on the shul's back steps. At 6:30, the shammes looked out the window. The snow on the steps was smooth. There was no footprint and no boot mark.",
++     "pic": "/pics/mx-shul-dark.webp",
++     "alt": "A small plain wooden shul with dark windows and snow on its flat roof, a lamp glowing by the door.",
+      "q": "What does the smooth snow tell the shammes?",
+      "choices": [
+       "No one has used the back door since the snow fell.",
+@@ -461,6 +463,8 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
+     "hint": "Compare how he felt at the start of the story with how he feels now.",
+     "twin": {
+      "text": "Before camp, Dovid dreaded the long bus ride and the cold lake. By the last day, he had learned to swim and made three friends. On the ride home he asked, \"Can we go back next summer?\"",
++     "pic": "/pics/ws-u13-float.webp",
++     "alt": "Zaidy helps Dovid float in a lake",
+      "q": "How did camp change Dovid?",
+      "choices": [
+       "He went from dreading camp to wanting to return.",
+@@ -546,6 +550,8 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
+      "label": "Setting?",
+      "twin": {
+       "text": "The heat wave hit on the first day of camp. By noon, the water fountain by the ball field had run dry. Two hundred thirsty boys lined up at the kitchen door.",
++      "pic": "/pics/wpara-hot-yeshiva-yard.webp",
++      "alt": "Boys on a sunny, shadeless blacktop fan their faces and line up at a water fountain on a very hot day.",
+       "q": "Which part of the setting creates the problem?",
+       "choices": [
+        "Very hot weather that empties the fountain",
+@@ -577,6 +583,8 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
+      "label": "Effect?",
+      "twin": {
+       "text": "The flood closed the bridge into town on Erev Pesach. The matzah order was stuck on the other side of the river. So Fishel rowed his uncle's small boat across and brought the boxes back.",
++      "pic": "/pics/game-flight-bridge.webp",
++      "alt": "A flooded river has broken a wooden bridge and a loaded truck cannot cross.",
+       "q": "What does the setting force Fishel to do?",
+       "choices": [
+        "Cross the water by boat to get the matzah",
+@@ -766,6 +774,8 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
+     "slot": "what",
+     "twin": {
+      "text": "Yitzy wanted to bake challah alone for the first time. He did not wait for the dough to rise. The challah came out flat and hard as a brick. The next week he waited the whole hour.",
++     "pic": "/pics/core-math-meas0404-today.webp",
++     "alt": "A boy kneads challah dough in a kitchen under a wall clock while his grandfather smiles",
+      "q": "What is the test?",
+      "choices": [
+       "He skips a step, and the bread fails",
+diff --git a/v2/app/reading/t0033.js b/v2/app/reading/t0033.js
+index da4127603..e46b01511 100644
+--- a/v2/app/reading/t0033.js
++++ b/v2/app/reading/t0033.js
+@@ -78,6 +78,8 @@ RDR(Object.assign({ code: 'RDG.RR0033.L05', game: { game: 'word-tower', skill: '
+     "kind": "review: Grade 4 structure (problem and solution)",
+     "twin": {
+      "text": "Every Friday, the challah burned on the bottom. This week, Ima put a second tray under the pan. The challah came out golden.",
++     "pic": "/pics/challah-on-shabbos-tray.webp",
++     "alt": "A big braided challah with sesame seeds on a silver challah tray, on a dining table",
+      "q": "How is this little text built?",
+      "choices": [
+       "Problem and solution: a trouble, and a fix that worked",
+@@ -490,6 +492,8 @@ RDR(Object.assign({ code: 'RDG.RR0033.L05', game: { game: 'word-tower', skill: '
+      "kind": "what a stanza adds",
+      "twin": {
+       "text": "I built a tower out of blocks,\nas tall as I could reach.\n\nMy brother bumped it with his arm,\nand down came every piece.",
++      "pic": "/pics/core-math-ops0405-today.webp",
++      "alt": "Boys watch a friend build a tower of colored blocks in matching groups",
+       "q": "What does stanza 2 add to stanza 1?",
+       "choices": [
+        "How the tower fell",
+diff --git a/v2/app/reading/t0040.js b/v2/app/reading/t0040.js
+index f42edb769..6b0835c2d 100644
+--- a/v2/app/reading/t0040.js
++++ b/v2/app/reading/t0040.js
+@@ -172,6 +172,8 @@ RDR(Object.assign({ code: 'RDG.RR0040.L05', game: { game: 'word-tower', skill: '
+     "kind": "point of view (trap: numbers mean he was there)",
+     "twin": {
+      "text": "From the school newsletter: On Sunday, 140 boys ran in the Chesed Run. They raised $4,200 for families in need. The fastest boy finished in 9 minutes.",
++     "pic": "/pics/read-lit-relay-race.webp",
++     "alt": "A boy runs toward the finish ribbon in a park relay race while his teammates cheer",
+      "q": "What is the newsletter's point of view?",
+      "choices": [
+       "A writer telling the whole school the facts",
+@@ -257,6 +259,8 @@ RDR(Object.assign({ code: 'RDG.RR0040.L05', game: { game: 'word-tower', skill: '
+     "kind": "shared fact across accounts (proofAll)",
+     "twin": {
+      "text": "Yaakov: “The lights blinked and went out.” The electric company: “A fallen tree cut power to 3,000 homes.” The gabbai: “Twelve men came.”",
++     "pic": "/pics/g7-essay-storm-branch.webp",
++     "alt": "A father and his son look from their porch at a big branch lying across a power line and the wet sidewalk after a storm",
+      "q": "Which fact do two of the accounts share?",
+      "choices": [
+       "Houses lost electricity.",
+@@ -430,6 +434,8 @@ RDR(Object.assign({ code: 'RDG.RR0040.L05', game: { game: 'word-tower', skill: '
+      "kind": "focus from point of view",
+      "twin": {
+       "text": "Account A, a boy's diary: The flood came up to our porch. Abba carried my baby brother out on his shoulders. We slept at Zeidy's house that night.\n\nAccount B, a town report: The river rose six feet in two hours. About 200 homes were flooded. The water went down by Thursday.",
++      "pic": "/pics/game-river-open-2.webp",
++      "alt": "A brown flooded river at dawn with floating branches and a red and white buoy washed loose, a harbour town behind.",
+       "q": "What does the boy's diary care about most?",
+       "choices": [
+        "How fast the river rose that day",
+@@ -504,6 +510,8 @@ RDR(Object.assign({ code: 'RDG.RR0040.L05', game: { game: 'word-tower', skill: '
+      "kind": "which account to trust (trap: being there)",
+      "twin": {
+       "text": "Account A, a boy's letter: The lights in our shul went out during Maariv. We finished davening by flashlight.\n\nAccount B, the power company: A tree branch fell on a wire on Elm Street. It cut the power to 400 homes for two hours.",
++      "pic": "/pics/g7-essay-storm-branch.webp",
++      "alt": "A father and his son look from their porch at a big branch lying across a power line and the wet sidewalk after a storm",
+       "q": "Which account would you trust for why the lights went out?",
+       "choices": [
+        "The boy: he was right there in the shul.",
+@@ -653,6 +661,8 @@ RDR(Object.assign({ code: 'RDG.RR0040.L05', game: { game: 'word-tower', skill: '
+     "kind": "what a stanza adds",
+     "twin": {
+      "text": "I built a tower out of blocks,\nas tall as I could reach.\n\nMy brother bumped it with his arm,\nand down came every piece.",
++     "pic": "/pics/core-math-ops0405-today.webp",
++     "alt": "Boys watch a friend build a tower of colored blocks in matching groups",
+      "q": "What does stanza 2 add to stanza 1?",
+      "choices": [
+       "How the tower fell",
+diff --git a/v2/app/reading/t0041.js b/v2/app/reading/t0041.js
+index 660054185..fbb6e9e5b 100644
+--- a/v2/app/reading/t0041.js
++++ b/v2/app/reading/t0041.js
+@@ -483,6 +483,8 @@ RDR(Object.assign({ code: 'RDG.RR0041.L06', game: { game: 'word-tower', skill: '
+      "kind": "find the evidence (trap: the other writer's evidence)",
+      "twin": {
+       "text": "Our class wants a fish tank. Ari says a tank costs too much. Dovi answers: “My uncle keeps fish. He thinks a small tank might cost about forty dollars. I asked our rebbe to call the pet store for a real price.”",
++      "pic": "/pics/aquarium-with-plants.webp",
++      "alt": "A fish tank with green water plants and small fish",
+       "q": "What evidence does Dovi give that a tank costs less?",
+       "choices": [
+        "A guess from a relative who keeps fish",
+diff --git a/v2/app/reading/t0050.js b/v2/app/reading/t0050.js
+index 1748a618a..854d7270a 100644
+--- a/v2/app/reading/t0050.js
++++ b/v2/app/reading/t0050.js
+@@ -120,6 +120,8 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
+     "fill": "paper and problem",
+     "twin": {
+      "text": "Our class worked hard on the bake sale. Every cake sold, and we raised four hundred dollars. Rabbi Stern said, “That was a sweet success.”",
++     "pic": "/pics/lang-mech7-chesed-sale.webp",
++     "alt": "Boys set out blankets, scarves, hats and boxes of rugelach while a boy tapes up a hand-drawn sign and their rebbe smiles.",
+      "q": "Sweet success. Sweet can mean full of sugar, or very nice. Which meaning fits?",
+      "choices": [
+       "Both: there were sugary treats, and it went very well.",
+@@ -229,6 +231,8 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
+     "hint": "Tap the line that takes the promise further.",
+     "twin": {
+      "text": "Zeidy fixed old clocks. He would say, “A clock must be wound every day, or it stops.” Then he winked. “Same with a good habit.”",
++     "pic": "/pics/g3-clock-c2.webp",
++     "alt": "An old clockmaker oils big brass gears and listens. Boys watch. By a round window, a boy holds up a black feather.",
+      "q": "Zeidy starts with winding a clock. Where does he take that idea in the end?",
+      "choices": [
+       "From clocks to the habits people keep.",
+@@ -334,6 +338,8 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
+     "hint": "Tap what Eli wrote on the board first.",
+     "twin": {
+      "text": "“Who leaves a whole pizza on the bus?” Mendy laughed. “Somebody wanted it gone. That pizza was dropped on purpose.”",
++     "pic": "/pics/cheese-pizza-basil.webp",
++     "alt": "A round pizza with tomato sauce, cheese and green basil leaves",
+      "q": "Mendy asks, Who leaves a whole pizza on the bus? What does he really mean?",
+      "choices": [
+       "Nobody forgets that much. He is sure it was meant.",
+@@ -430,6 +436,8 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
+      "label": "Noach:",
+      "twin": {
+       "text": "Shimmy gave his last candy to the new boy, then his snack, then his spot in line. “He’s a real Avraham Avinu,” Rebbi said with a smile.",
++      "pic": "/pics/g7-lit-new-boy-seat.webp",
++      "alt": "In a sunny classroom, a boy keeps his hand on the empty chair beside him and smiles at a shy new boy in the doorway.",
+       "q": "A real Avraham Avinu. What does that tell you about Shimmy?",
+       "choices": [
+        "He is kind and loves to give to others.",
