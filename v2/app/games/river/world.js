@@ -329,9 +329,10 @@ export async function createWorld(canvas) {
   }
   let G = null;   /* the gate (rope) coming: { s, item, group, lanes: [{ x, v, key, label }], chosen, done, mist } */
   function xOf(v, line) { return -RA + (v - line.lo) / (line.hi - line.lo) * RA * 2; }
+  function flowS() { let m = -1e9; snags.forEach(l => { if (l.live && !l.hit) m = Math.max(m, l.s); }); if (fast.live) m = Math.max(m, fast.s); return m; }
   function spawnGate(it, who) {
     if (G) killGate(); st.go = false;   /* a new rope: he rows on through it only once it is up */
-    const g = new THREE.Group(), line = it.line, s = Tr + 40;   /* rotation 07:00: the next rope rises closer (was 52 m): less riding to it, the same reading time at it */
+    const g = new THREE.Group(), line = it.line, s = Math.max(Tr + 40, flowS() + 16);   /* G-WATER-9 flow: the rope rises behind any rocks still ahead, so he steers through them and on to it, no waiting */   /* rotation 07:00: the next rope rises closer (was 52 m): less riding to it, the same reading time at it */
     /* the rope itself, slack between two posts on the banks */
     const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(-RW - 2, 1.3, 0), new THREE.Vector3(-RA - 0.6, 0.45, 0), new THREE.Vector3(0, 0.4, 0), new THREE.Vector3(RA + 0.6, 0.45, 0), new THREE.Vector3(RW + 2, 1.3, 0)]);
     const rope = new THREE.Mesh(new THREE.TubeGeometry(curve, 96, 0.22, 8, false), ropeMat.clone()); g.add(rope);
@@ -452,7 +453,8 @@ export async function createWorld(canvas) {
       const hold = wv != null && !st.go ? Math.max(0.08, Math.min(1, (wv - Tr - WW) / 18)) : G && G.stuck && !G.freed ? 0 : G && !G.done && G.chosen < 0 && !st.go ? Math.max(st.rapids > 0.5 ? 0.04 : 0.08, Math.min(1, (G.s - Tr - wait) / 18)) : 1;   /* he has not rowed on: the boat eases up to the rope and waits, no clock while he thinks */   /* he has not steered yet: the boat eases up to the rope and waits */
       st.rapids += (st.rapidsTo - st.rapids) * Math.min(1, dt * 0.8);
       { const atRope = G && !G.done && G.s - Tr < 36, want = atRope || dock.on ? 0 : Math.sin(Tr * 0.012) * 0.0007 * (1 + st.rapids * 0.6); bendU.value += (want - bendU.value) * Math.min(1, dt * (want === 0 ? 1.6 : 0.5)); }
-      const target = st.ride ? st.want * (1 + st.rapids * 0.35) * hold * (st.slow > 0 ? 0.35 : 1) * (st.zoom > 0 ? 1.6 : 1) * (st.hard ? 1.3 : 1) * (st.brake ? 0.4 : 1) : 0;
+      const cruise = G && !G.done && G.chosen < 0 && G.s - Tr > 34 && !st.calm ? 1.3 : 1;   /* G-WATER-9 flow: open water between ropes goes by quicker */
+      const target = st.ride ? st.want * (1 + st.rapids * 0.35) * hold * cruise * (st.slow > 0 ? 0.35 : 1) * (st.zoom > 0 ? 1.6 : 1) * (st.hard ? 1.3 : 1) * (st.brake ? 0.4 : 1) : 0;
       st.speed += (target - st.speed) * Math.min(1, dt * (st.slow > 0 ? 6 : 1.6));
       st.slow -= dt; st.zoom -= dt; if (st.zoom > 0 && G && !G.done && G.near && G.chosen < 0) st.zoom = 0;   /* a boost never eats reading time */
       Tr += st.speed * dt;
@@ -582,6 +584,7 @@ export async function createWorld(canvas) {
     crate(label, good) { if (st.calm) return false; const L = logs.find(l => !l.live); if (!L) return false; L.live = true; L.hit = false; L.told = false; L.good = !!good; L.label = label; L.s = Tr + 40;
       L.x = Math.max(-RW + 2.5, Math.min(RW - 2.5, st.x + (Math.random() < 0.5 ? -1 : 1) * (Math.random() < 0.5 ? 0 : 3)));
       if (L.bd.material.map) L.bd.material.map.dispose(); L.bd.material.map = boardTex(label, 300, 210); L.bd.material.needsUpdate = true; L.bd.scale.setScalar(1.5 * BS()); L.bd.position.y = 1.4 + 0.7 * BS(); L.m.visible = true; return true; },
+    crateAhead: () => logs.some(l => l.live && l.s - Tr > -1),
     logAhead: () => logs.some(l => l.live && l.s - Tr > -1) || snags.some(l => l.live && l.s - Tr > -1) || (fast.live && fast.s - Tr > -2),
     /* G-WATER pass 2: rock formations that change (never the same one twice in a row): 'one' in his line, 'pair' a gap he must find,
        'slalom' one then the other side, 'chicane' three in turn. Returns how many rocks it placed. */

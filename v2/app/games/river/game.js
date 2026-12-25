@@ -443,7 +443,8 @@ function passedRope(ok) {
     const L = B.level(it.lv), inRun = new Set(R.q.filter(x => x.lv === it.lv).map(x => x.i)), same = L.items.map((_, i) => i).filter(i => i !== it.i && !inRun.has(i) && B.item(it.lv, i).kind === it.kind);
     const pool = same.length ? same : L.items.map((_, i) => i).filter(i => i !== it.i), j = pool[Math.floor(Math.random() * pool.length)];
     R.again.push({ at: R.k + 1, it: B.item(it.lv, j), sub: true }); }
-  if (it.rescue) { if (counts) R.resN++; if (ok) { if (counts) R.res++; setTimeout(() => { if (R) say(PIC.keeper, it.helped ? 'He is safe. Next time, find him with no help.' : 'You got him! He is on the boat.'); }, 700); }
+  if (it.rescue) { if (counts) R.resN++; if (ok) { if (counts) R.res++; setTimeout(() => { if (R) say(PIC.keeper, it.helped ? 'He is safe. Next time, find him with no help.' : 'You got him! He is on the boat.'); }, 700);
+    if (counts) setTimeout(() => { if (R) { S.banner('<b>Rescued!</b> ' + R.res + ' of ' + rapidsN() + ' men are on the boat.', true); K.sound('game-sfx-sparkle', 0.5); } }, 1300); }   /* G-WATER-9: every rescue is counted out loud on the screen */
     else setTimeout(() => { if (R) say(PIC.keeper, 'He was at the other place. He waits for the next rope.'); }, 700); }   /* a rescue only counts when he found the place himself */
   if (ok && it.together) { P.lvT = P.lvT || {}; P.lvT[it.lv] = 1; save(); setTimeout(() => { if (R) { S.banner('<b>Now you!</b> No help this time.', true); SP('Now you! No help this time.'); } }, 500); }
   if (ok) {
@@ -460,7 +461,7 @@ function passedRope(ok) {
     if (counts && R.asked === SURGE_AT && !P.calm && !R.surged && !R.rapids) return surge(() => { if (R === run) whenClear(next); });   /* danger between ropes: never while a rope waits */
     if (counts && (R.asked === 2 || R.asked === 4 || R.asked === 8) && !R.rapids) setTimeout(() => { if (R === run) bankLine(); }, 700);
     if (counts && R.asked >= 3 && R.asked <= 9 && !R.gulled && !P.calm && W.gull && Math.random() < 0.45) setTimeout(() => { if (R === run && W.gull()) R.gulled = 1; }, 1200);   /* the gull steals Reb Mendel's lunch, once a run */
-    setTimeout(() => { if (R === run) whenClear(next); }, W.zooming() ? 350 : 600);   /* rapids mission: less dead time between ropes */
+    setTimeout(() => { if (R === run) whenClear(next); }, 380);   /* after the rocks (300 ms) are on the water, so the rope rises behind them */   /* rapids mission: less dead time between ropes */
     return;
   }
   /* a miss: the boat scraped the shallows; one line why, with the rope showing every channel's place */
@@ -519,7 +520,7 @@ function surge(then) {   /* the sudden rapids: about 5 seconds of white water be
   K.sound('sfx-splash-2', 0.7); W.rapids(true, false); S.banner('<b>' + pick(FUN.surge) + '</b>', true);
   setTimeout(() => { if (R === run) { const f = pick(FUN.splash); say(f[0], f[1]); } }, 2600);   /* a laugh in the white water (rev2 SHOULD 3) */
   setTimeout(() => { if (R !== run) return; if (!R.rapids) W.rapids(false); K.sound('sfx-splash-1', 0.5); say(PIC.keeper, pick(FUN.surgeOut)); then(); }, 5200); }
-function whenClear(fn) { const t0 = Date.now(); (function wait() { if (!R) return; if ((W.logAhead() && Date.now() - t0 < 9000) || document.querySelector('.st-banner')) return setTimeout(wait, 150); fn(); })(); }
+function whenClear(fn) { const t0 = Date.now(); (function wait() { if (!R) return; if (((W.crateAhead ? W.crateAhead() : W.logAhead()) && Date.now() - t0 < 9000) || (document.querySelector('.st-banner') && Date.now() - t0 < 700)) return setTimeout(wait, 150); fn(); })(); }   /* G-WATER-9 flow: rocks never hold the next rope back (it rises behind them); a banner holds it at most 0.7 s */
 /* THE SECOND JOB (FOCUS-TRAINING 2.1, review 1: it must be an academic answer): after a right rope, a crate floats down with a number.
    He catches it only if it equals the answer he just steered to (6/8 for 3/4, 0.70 for 0.7, 9/4 for 2 1/4), and steers around a
    look-alike (the rope's own wrong channels). No money: crates are cargo for the shul, counted and kept. */
