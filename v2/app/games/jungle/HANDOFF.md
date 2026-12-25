@@ -27,7 +27,7 @@
 
 **Checks (local, SwiftShader, not a Chromebook):** `node v2/tests/jungle.js` 7 ok 0 fails (bank: 2,520 points incl. 180 rafts, 180 zip lines; every crossing tried for every raft; every cable reply judged; miss lines 10 words or fewer). Looked at as a boy at 1366 and 390: the raft task, a swap miss (red ropes, "That is (9, 1). Across 1 first, then up 9."), the right drop (deck, family, flag, sailing); the zip task, arrived, a "posts" miss (cable in the water), the right cable (taut, riders). No page errors.
 
-**Still open (SHOULD):** on a phone a 9-step cable runs past the screen edges (the cable is seen, the end trees are not); hikers on the cable are small; a picture order for a zip-line platform, a rescue raft and hikers in harnesses (JUNGLE-ART-2, to write); a real Chromebook frame rate; a fresh cold review (seat REV-G-JUNGLE-3, free).
+**Still open (SHOULD):** on a phone a 9-step cable runs past the screen edges (the cable is seen, the end trees are not); hikers on the cable are small; picture order JUNGLE-ART-2 SENT (raft card, zip-line card, rope texture; Gmail 1a2ad8f8b6047f06); a real Chromebook frame rate; a fresh cold review (seat REV-G-JUNGLE-3, free).
 
 ---
 

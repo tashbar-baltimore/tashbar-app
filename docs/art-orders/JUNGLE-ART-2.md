@@ -1,0 +1,15 @@
+# Picture order JUNGLE-ART-2: Jungle Rescue's two new missions (3 pictures)
+
+**Why:** G-JUNGLE-2 (2026-12-25, session_01T5wrcksQfsfWNhLYhMvfid) added two missions where the boy's answer builds something: **Build the raft** (Stage 1, the 4th corner of a rectangle) and **The zip line** (Stage 3, the distance between two points on one line). The game runs now on library textures and shapes made in code; these pictures make the first-time "New: ..." card a real scene (Meir 2026-12-22: "a real scene for every lesson"; Dot's original ChatGPT art only) and give the ropes a real look.
+**Same style as JUNGLE-ART-1:** grounded and real (real wood, real rope, real light), never plastic or toy-like; no text or letters anywhere; boys and men only, modest, frum (yarmulke or cap, tzitzis may show); no other religions' symbols. Owner of every file below: G-JUNGLE.
+
+| # | File | Size | What (the exact prompt) | Where it shows | Status |
+|---|---|---|---|---|---|
+| 1 | `art/pics/game-jungle-raft-card.webp` | 1100 x 620, RGB, at most 140 KB | "A painted scene, seen from a rescue helicopter above a flooded jungle valley in morning light: a big square rescue raft of wooden planks floats on brown-green floodwater, held up by four bright orange rescue barrels with white bands, one barrel at each corner, yellow ropes along the four sides; a father and two boys in modest clothes and caps step onto the raft from a flooded roof and wave up; mist and tall jungle trees at the edges; grounded, realistic, cinematic; no text." | the "New: build the raft" demo card (Stage 1) | SENT |
+| 2 | `art/pics/game-jungle-zip-card.webp` | 1100 x 620, RGB, at most 140 KB | "A painted night scene in a jungle storm: a taut yellow rescue cable runs straight across a dark flooded river between two tall jungle trees, each tree with a small wooden platform; a teenage boy in a modest jacket, cap and a safety harness rides the cable across, holding the pulley handles, two more boys wait on the near platform; a white helicopter searchlight beam lights the cable from above; rain streaks, wet leaves; grounded, realistic, cinematic; no text." | the "New: the zip line" demo card (Stage 3) | SENT |
+| 3 | `art/pics/game-tex-rope.webp` | 512 x 128, seamless left to right, at most 60 KB | "A seamless painted texture of one thick braided yellow rescue rope, seen from the side, filling the picture top to bottom; even light, no background, no text." | the raft's ropes and the zip cable (wrapped on the rope shapes) | SENT |
+
+**Reference pictures:** `art/pics/game-rescue-heli-back.webp` (the helicopter's colours), `art/pics/game-tex-planks.webp` (the raft's wood), `art/pics/game-rescue-pano-storm.webp` (the night storm, item 2), `art/pics/game-tex-meadow.webp` (texture style, item 3).
+**Until they come:** the game runs on library textures and code shapes; nothing waits on this order.
+
+**SENT 2026-12-25** to khaver.meir@gmail.com (Gmail message 1a2ad8f8b6047f06). References named, not attached (this environment cannot attach files); the JUNGLE-ART-1 email of 2026-12-24 carries the helicopter and texture references.
