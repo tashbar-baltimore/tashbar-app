@@ -16,7 +16,7 @@
  },
  "seats": {
   "K1-MARKET": "session_01MRZDZK5uNvLy5RR9sDuhUZ: Market Street pre-reader layer (K1-G1-TRANSFER); lock claude/claim-k1-market; base 7fbe51251 + MARKET-COUNTER-FIX.patch",
-  "REV-K1-NUMBER-OVERHAUL": "FREE: a fresh session (not session_016N866reQwYaBYvAnTjJq5X); cold play of exact 1688bc8d5 as a pre-reader at 1366 and 390: Peek, Give me!, Which Is More?, Number Chart to 20 + one more; together item, idle ask/hand, helped not sent, stars; lock claude/claim-rev-k1-number-overhaul",
+  "REV-K1-NUMBER-OVERHAUL": "NOT PASSED on 1688bc8d5 (session_01MRZDZK5uNvLy5RR9sDuhUZ: MUST-1 a miss wiped by waiting, SHOULD-1 bonus); fixed in proof 2, see REV-K1-NUMBER-OVERHAUL-2",
   "REV-K1-SNOW": "FREE: a fresh session that built none of Snowline (not session_01GJ5WbBinfdatYX1gBAU2uy); cold pre-reader play of exact 6da51d41f on claude/sleepy-faraday-ohtytz at ?skill=WS.G1.U01&from=lesson, 1366 keys and 390 touch, muted, ?pre=0; lock claude/claim-rev-k1-snow",
   "REV-CART-MOTO-POLISH": "session_01MRZDZK5uNvLy5RR9sDuhUZ (fresh): exact 29b1b17b1; lock claude/claim-rev-cart-moto-polish",
   "CORE58-LOOK-W": "session_01DTZeS6fHAK3NWaT6FKnWgp",
@@ -234,7 +234,8 @@
   "REV-FIX-G1-ADDSUB-CHECK": "FREE: a fresh session (not session_01T4M7XnZTz6DF62uWZKaGGp) reads the diff of 6b7043252 (addsub.js it.auto), forces a 10 - b check item locally and runs G2ONLY=g1-math/addsub g2-math-pv.js old/new; lock claude/claim-rev-fix-g1-addsub-check",
   "REV-K1-NUMBER-OVERHAUL-1B": "FREE: a fresh session (not session_016N866reQwYaBYvAnTjJq5X; the REV-K1-NUMBER-OVERHAUL reviewer may take it after their review); exact 8bcde7f4a: keyboard-only play of 3 coached pages + Peek at 1366, grad-mixed miss -> new item; lock claude/claim-rev-k1-number-overhaul-1b",
   "K1-BAKERY": "BUILT by session_016N866reQwYaBYvAnTjJq5X at exact 88c773ef790382ca1323974cd548f54a0b7654bf (claude/loving-fermat-s5fl8q; patch docs/v2-all/handoffs/k1-bakery/KB-PRELAYER.patch): Watch me + guided copy, moving reteach, idle re-ask, short spoken end card; bakery.js FAILS 0, probe FAILS 0",
-  "REV-K1-BAKERY": "FREE: a fresh session (not session_016N866reQwYaBYvAnTjJq5X); play exact 88c773ef790382ca1323974cd548f54a0b7654bf B1 (?skill=MATH.GEO.L02.02&from=lesson) muted at 1366 and 390 on a clean device: the four K1-AUDITION 3c SHOULDs, a guided order never paid; lock claude/claim-rev-k1-bakery"
+  "REV-K1-BAKERY": "FREE: a fresh session (not session_016N866reQwYaBYvAnTjJq5X); play exact 88c773ef790382ca1323974cd548f54a0b7654bf B1 (?skill=MATH.GEO.L02.02&from=lesson) muted at 1366 and 390 on a clean device: the four K1-AUDITION 3c SHOULDs, a guided order never paid; lock claude/claim-rev-k1-bakery",
+  "REV-K1-NUMBER-OVERHAUL-2": "FREE: a NEW fresh session (not session_016N866reQwYaBYvAnTjJq5X, not session_01MRZDZK5uNvLy5RR9sDuhUZ); check MUST-1 and SHOULD-1 and the proof 1b additions at exact 8db7ee37e925682cbb31409aad4c53194bafa7ad at 1366 and 390 (wrong then idle then right stays a miss; graduation new item; keyboard); lock claude/claim-rev-k1-number-overhaul-2"
  },
  "owner": {
   "Math": {
