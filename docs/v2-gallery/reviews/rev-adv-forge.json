@@ -1,0 +1,28 @@
+{
+ "seat": "REV-ADV-FORGE",
+ "reviewer": "session_01T5wrcksQfsfWNhLYhMvfid (built, fixed and reviewed none of Wordsmith's Forge)",
+ "builder": "session_013cXNjcWtSdwoUcTKJdD8a4",
+ "commit": "a1cae2c93",
+ "branch": "claude/relaxed-gates-aphju9",
+ "date": "2026-12-25",
+ "verdict": "NOT PASSED (2 MUST)",
+ "how": "Exact a1cae2c93 in its own worktree, built with V2_OUT. Ran v2/tests/forge.js whole, then again with SHOTS and looked at all 34 pictures (1366 and 390). Read every word in bank.js against its rule and meaning; bank probe over all chapters. Played a Chapter 2 stamp order myself with real keys at 1366x768 and 390x844 (touch), typing a wrong spelling on purpose, and Esc pause (probe rev-adv-forge-probe.js).",
+ "kits": "forge.js 10 ok, 0 fails (bank 9,600 orders; idle; pause; Chapter 1 real keys with a wrong prefix and a wrong cut; Chapters 2-4; lesson link; 390). My probe: 0 page errors at 1366 and 390; Esc pauses while stamping.",
+ "good": [
+  "The move is the skill, three ways: he walks to the racks and takes the parts that mean what the villager asked (build), types the whole word with the change at the join onto the hot bar (stamp), and moves a chisel to cut a word at its joins (split). Each right word is carried out and fitted: bridge planks over the stream, mill paddles, gate stones, road lamps. A real courtyard with villagers, racks, forge and anvil; earned gear (Big tongs, Quick boots) changes play.",
+  "Misses are named in short, right lines (\"inhonest is not a word. Say dishonest.\", \"The base word is way. Cut around it.\"), How to do it lists the steps, the same job comes back unpaid, a missed kind comes back with a new word. Watch me unpaid; idle 90 s pays nothing.",
+  "Words match the Words Books units (L4 U6, U28; L5 U17, U21, U26, U27); every other rule line, meaning and split I checked is right; words he would not know (replenish, unchanged, triple, binoculars, unison, unify) were left out on purpose.",
+  "Fits at 390: walk pad, the rack's parts, the stamp keyboard and Done all on screen; HUD whole."
+ ],
+ "must": [
+  "MUST-A1 (wrong teaching): in Chapter 3, inspect and inspector use pre('in') with no meaning, so they take PRE.in = 'not' from Chapter 1. The boy is told \"in = not, spect = look\" (How to do it), the rack bar says \"in means not.\", a wrong prefix gets \"trans means across. You need not: in.\", and picking in for transport says \"in means not\". Fix: pre('in', 'into') for inspect and inspector (and check the 'not' rack rule in offer() then no longer adds un/in/dis to these orders). Add a bank check that no Chapter 3 or 4 part says 'not' unless the word means not.",
+  "MUST-A2 (the answer shows by count): stamping draws one empty slot per letter of the right word (pinStamp: j.word length), so the slots tell the spelling change. In 12 of 25 stamp words the right length differs from the usual slip: after \"finall\" one slot is left (finally), \"carefull\" leaves one (carefully), \"usualy\" leaves one, \"microscopeic\" overflows by one, \"activeity\", \"allergyic\", \"mispell\", \"unatural\", \"atraction\", \"sicknes\". Seen on screen at 1366 and 390. Fix: draw letters only as he types (no empty slots ahead), or a fixed bar with no length shown; add a test that the bar shows no slot past what he typed."
+ ],
+ "should": [
+  "Split says \"2 parts: 1 cut.\" before he cuts: this tells how many joins there are; let him find them, and say the count only in How to do it or after a miss.",
+  "Chapter 1's rack offers in/un/dis/mis/under for every 'not' word, but the only way to pick among un, in, dis is to know the word; a one-line How to do it hint (\"Say it: does unhonest sound right?\") would make the miss teach.",
+  "Chapter 3 uses sub = 'away' (subtraction) while Chapter 1 taught sub = 'under'; say 'under, away' once, or keep one meaning.",
+  "\"You saw unicycle!\" (shared stage rightWhat line) reads oddly in a forge; Forge could pass its own right lines (\"You forged unicycle!\").",
+  "Chapter 4 has no stamp orders (all three were skipped), so the chapter is build and split only; fine, but say so in the piece card."
+ ]
+}
