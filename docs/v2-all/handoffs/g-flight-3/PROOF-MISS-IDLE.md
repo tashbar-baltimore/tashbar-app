@@ -78,3 +78,20 @@ The review target `8d95bebbf` is untouched. `FLIGHT-3-R2.patch` holds both later
 - Mutation: with the house hit-test taken out, the test fails by name at both sizes with the reviewer's own misses (390: right roof 6,9 judged 6,10; wrong 4,8 judged 4,9. 1366: 8,7 judged 8,9; 4,5 judged 4,7).
 - Looked at as a boy: the miss card at 1366 and 390 shows "You dropped it at (3, 4)..." / "(5, 7)..." and the orange ring on that crossing (pictures not stored).
 - Patch: FLIGHT-3-R4.patch (diff 094d2efcb..e841ca8fd, 4 files). Seat REV-G-FLIGHT-3-R4 is free; I do not self-clear.
+
+## Round 4b, exact 634b0f745 (replaces e841ca8fd as the R4 review target; FLIGHT-3-R4.patch is now diff 094d2efcb..634b0f745)
+A later full run of e841ca8fd found two problems with my own R4.
+1. The number-board check failed: "a tap level with up 2 picks the roof at (3,1)". On a turn that is not about a roof, a tall drawn house took taps meant for the crossing above it.
+2. Where two houses stand a row apart, the front house hides part of the back roof. The test's single roof point then landed on the front house: "right roof 6,9 judged 6,8".
+
+Fixes:
+- pickAt(x, y, houses) hit-tests houses only when game.js asks for it, which is on roof and roofwalk turns. Every other turn picks the ground, as before.
+- The test now taps a part of the roof he can see. It samples the top half of the house's box on the screen, nearest the roof's middle first.
+- A turn that never comes back now names its test line and the game state. Run 8 shard 11's 'Valley Flight page: Timeout 40000ms' named no step. It does not reproduce on fb7df0609: 3/3 at normal speed, and passes with the CPU slowed 4x and 8x.
+
+Proof:
+- flight.js twice: **FAILS 0, 11 ok** both times. Roof lift 36/33 and 40/30 px at 1366, 14 px at 390.
+- Mutation A, no house hit-test in world.js: fails at both sizes.
+- Mutation B, game.js not asking for houses: fails at both sizes, end to end. "wrong roof tapped at 9,6 but the drop was judged at 9,8"; at 390, "7,9 judged 7,10".
+
+Seat REV-G-FLIGHT-3-R4 (free) reviews 634b0f745.
