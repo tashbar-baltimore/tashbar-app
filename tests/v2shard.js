@@ -12,7 +12,9 @@ const S = process.env.V2SHARD || '1/1', LIMIT = Number(process.env.V2TEST_MIN ||
 /* g2-math-pv.js plays EVERY lesson (772) at both sizes, about 3.5 hours on one machine: instead of one shard, every shard plays its own
    share of its lessons (G2ONLY, which the test already reads), round-robin over the test's own LESSONS list; the shares cover every lesson once. */
 const SPLIT = { 'g2-math-pv.js': { env: 'G2ONLY', items: (() => { try { const s = fs.readFileSync(path.join(V2T, 'g2-math-pv.js'), 'utf8'), m = /const LESSONS = \[([\s\S]*?)\];\n/.exec(s);
-  return m ? [...m[1].matchAll(/page: '([^']+)'/g)].map(x => x[1]) : []; } catch (e) { return []; } })() } };
+  return m ? [...m[1].matchAll(/page: '([^']+)'/g)].map(x => x[1]) : []; } catch (e) { return []; } })() },
+  /* FIX-SWITCH-YARD-TEST 969834b6f: its 50 browser parts (1366 line, G6 tapping, each 390 line) shared out, one at a time in a share */
+  'switch-yard.js': { env: 'SWONLY', items: (() => { try { return require(path.join(V2T, 'switch-yard.js')).PARTS; } catch (e) { return []; } })() } };
 /* NOT A TEST (named, with the reason; COORD 2026-12-24): a file here runs as a script when loaded and exports no test, so it can never pass or fail.
    It is left out only while it really has no module.exports; once it exports a test it runs like every other file. Every shard prints this list. */
 const NOTEST = { 'math-status.js': 'a status writer, not a test: it rewrites docs/v2-math/STATUS.json and STATUS.md and never reports a pass or a fail (run by hand: node v2/tests/math-status.js); its lesson plays are g2-math-pv.js, which every shard runs' };

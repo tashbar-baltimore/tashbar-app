@@ -145,11 +145,11 @@ async function showMe(it, title) {
   const st = B.steps(it); cur = null; setupItem(it);
   R.marks = it.kind === 'mirror' ? [[it.from[0], it.from[1], '#4aa3ff']] : it.kind === 'walk' ? [[it.from[0], it.from[1], '#9ad0ff']] : [];
   radioCard(title, it, '<div class="step" id="mstep">' + esc(st[0]) + '</div>', '<button class="jr-plain" id="skip" style="margin:6px 0 0">Skip</button>');
-  $('#skip').onclick = () => { R.skipModel = true; };
+  $('#skip').onclick = () => { R.skipModel = true; W.stopAuto(); };
   S.speak(it.say + ' ' + st.join(' '));
   if (it.keys) {   /* a flare: the model names it from the map */
     await wait(1800); if (R.skipModel) return;
-    W.guide({ col: it.x, colTo: it.y, row: it.y, rowTo: it.x }); $('#mstep').textContent = st[0] + ' ' + st[1]; await wait(2200); $('#mstep').textContent = st[2]; await wait(1600); W.guide(null); return;
+    W.guide({ col: it.x, colTo: it.y, row: it.y, rowTo: it.x }); $('#mstep').textContent = st[0] + ' ' + st[1]; await wait(2200); if (R.skipModel) return; $('#mstep').textContent = st[2]; await wait(1600); W.guide(null); return;
   }
   if (it.kind === 'mirror' || it.kind === 'walk') {   /* fly to the start, then across the line to the point */
     await W.autoTo(it.from[0], it.from[1]); if (R.skipModel) return;

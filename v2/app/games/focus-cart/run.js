@@ -133,7 +133,7 @@ function ask(i) {
 function cardHTML(q, state, chosen) {
   const story = q.kind === 'story' || !!q.q;   /* a level gate (forms.js LEVELS) shows like a story: what he knows, then the question */
   if (!state) return (story ? '<p class="dr-story">' + esc(q.card) + '</p><b>' + esc(q.q) + '</b>' : '<b>' + nb(esc(q.card)) + '</b><small>' + esc(q.sub) + '</small>');
-  const it = q.it, p = q.p, full = it.a + ' × ' + it.b + ' = ' + p;
+  const it = q.it, p = q.p, full = q.q && /× \d+ = \?$/.test(q.q) ? q.q.replace('?', p) : it.a + ' × ' + it.b + ' = ' + p;   /* FIX-RUN-DEAL 70f0454fe: the answer reads the way he was asked (7 × 3, not 3 × 7) */
   if (state === 'ok') return '<b>' + nb(esc(full)) + '</b><small>' + esc(pick(['Boost!', 'Right! Boost!', 'Yes! Fly!'])) + '</small>';
   const w = FM.way(it, LV.id);
   /* a miss: the true fact, then what his number is ("Not 70. That is 10 groups of 7."), then the lesson's way once. Only the why's first

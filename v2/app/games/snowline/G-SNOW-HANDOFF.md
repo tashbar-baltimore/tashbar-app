@@ -52,3 +52,8 @@ Next: (1) SHOULD: random start x before the gates; check the send-back card's wa
 - `ws-bank.js` remade by the test (it was not current with the Word Study units; one line).
 - Checks: `snowline.js` 40 ok 0 fails; `cedar-peak.js` 9 ok 0 fails; looked at 390 (starts on gates 1, 2, 3; he steers across; boards readable).
 - Next: a fresh look by another session; the send-back card's way off (rev1 note) not yet checked; a real Chromebook FPS.
+
+## 2026-12-25 FIX-SNOWLINE-STEER (session_01T4M7XogVSThs6dthWizYv6, lock `claude/claim-fix-snowline-steer`)
+- The flake "gate 1: steered to gate 2 but crossed another" was the game, not the test. Held, his target (`st.tx`) runs up to 2.5 ahead of his skis; the gate that grew was the one nearest his skis (`st.x`). He let go on the middle gate and slid on through the next one (probe at 1366, speed 40: 2 of 8 steered middle gates went to gate 3).
+- Fix (`world.js`): while the gates wait, the gate that grows (and `W.lineLane()`) is the one his skis are heading to (`st.tx`); when he lets go, his target settles on that gate's board, never on the line between two gates. Tapping still moves him gate by gate.
+- Proof: the same probe after the fix, 14 of 14 gates crossed where he steered (8 middle-gate tries from both sides, 6 outer). Full `v2/tests/snowline.js` runs: see the board line.
