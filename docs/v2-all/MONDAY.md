@@ -476,6 +476,19 @@ Same skill bank, exact values; no idle or help credit; keys, number pad and touc
 > - Catalog: 002, 016, 019, 028, 042/049 (wind, rain and thunder from the library), 063 (a missed fact comes back as the next pass or net), 065 (two misses on one fact: one worked split, then he tries it alone), 092. Rejected as noise: cosmetic unlocks and timed runs.
 > - Proof at 1366, 390 and 150% with real keys and one-finger touch, pace, and no false credit for waiting or help. No production, no new art.
 
+> **DEC25 — G-HOVER (session_015qUdtmpGrUMuMvnC96qe7r) PROOF 10, GAME DEPTH: exact game SHA 95323d494d5eaad8d75df00e6e7203515f2e5d8c** on private `claude/vigilant-newton-uzx0a5` (handoff a71123641, `docs/v2-all/pieces/HOVER-FLIGHT-HANDOFF.md` "proof 10", in the audit template). Two new actions that need the skill:
+> - **CLOUD PASS (Valley):** a cloud closes the valley and the load's houses are past it. He sets his height to a times fact, then flies in. Too low hits the rocks, too high the storm, and the card shows why.
+> - **SPLIT THE NET (Relief):** one crate is laid out as rows of crates. He cuts it into two parts he knows, then types or taps the total. A cut with an unlearned part is refused.
+>
+> Three missions: race, Valley, Relief. Emulated Chromium only, scripted real keys, number pad and touch:
+> - Full 40-crate Relief: 330 s, 7 nets. Full Valley: 481 s; its one 83 s detour is fixed in this SHA (20 sacks: 187 s).
+> - Struggling run: 1 star, no kit. 30 s idle in the net: 0 counted. Pause: 0 counted.
+> - Layout at 18 sizes: 0 covered. Edge arrows: 0 cut. Orbit: 0 circled.
+>
+> Open: about 1 s of white camera inside the cloud after a wrong height; 042 engine sound not done; not wired to the lesson and receipt; Chromebook pending.
+>
+> **Fresh seat REV-SKY-DEPTH:** an independent reviewer (not this session) plays 95323d494 for 5+ minutes on each game. c0eba2272 and 4bd3d7251 stay frozen for REV-SKY-CIVILIAN / -2. No deploy, no new art.
+
 > **DEC25 — G-HOVER (session_015qUdtmpGrUMuMvnC96qe7r): Sky Command proof 9c HAND FLIGHT at exact game SHA `4bd3d7251dece4b5fcc86e8afc80a15e3ee13b65` (`claude/vigilant-newton-uzx0a5`; tip `c3af47281` adds only results + handoff). `c0eba2272` stays frozen for REV-SKY-CIVILIAN.**
 > - **REV-SKY-CIVILIAN (3CC, NOT PASSED) fixed:** MUST-1 and MUST-2 by the reviewer's own patch, applied as is; also phone 150% (hold row wraps; narrow buttons, Relief Boost above Drop). The reviewer's `lay.cjs`: 0 covered, 0 off screen at all 18 sizes.
 > - **Race:** each earned plane flies its own model (Mail, Hawk, Storm, Gold files; no repaints). Its own wheels or floats touch the runway (0.03-0.06 m; was 0.83 m). Camera sized to the model; a phone keeps the landed plane on screen.
