@@ -695,13 +695,13 @@ function bumped(hit, good, label) { if (!R) return; const c = R.crate || { right
    its place on the wall's measured line (only the whole numbers are written there). No money: the crates are cargo for the shul. */
 function denV(v) { for (let d = 1; d <= 12; d++) if (Math.abs(v * d - Math.round(v * d)) < 1e-9) return d; return 0; }
 function lcm(a, b) { const g = (x, y) => (y ? g(y, x % y) : x); return a / g(a, b) * b; }
-function harbourPlan() { const got = (R && R.got) || [], seen = new Set(), c = [];
+function harbourPlan(gl) { const got = gl || (R && R.got) || [], seen = new Set(), c = [];
   got.forEach(it => { const v = rightV(it.lv, it.i), label = B.judge(it.lv, it.i, '').right, d = denV(v);
-    if (!(v > 0) || !d || d === 1 || v > 3 || seen.has(String(v)) || /\./.test(label)) return; seen.add(String(v)); c.push({ v, label, d }); });
+    if (!(v > 0) || !d || d === 1 || v > 3 || seen.has(String(v))) return; seen.add(String(v)); c.push({ v, label, d }); });
   const tall = innerWidth / innerHeight < 0.8; let best = null;
   for (let s = 0; s < c.length; s++) { const pick = [c[s]];
     for (let j = 0; j < c.length && pick.length < 3; j++) { if (j === s) continue; const t = pick.concat([c[j]]), L = t.reduce((m, x) => lcm(m, x.d), 1), hi = Math.max(1, Math.ceil(Math.max(...t.map(x => x.v)) - 1e-9)), n = hi * L;
-      const gap = Math.max(2, Math.ceil(n * (tall ? 0.17 : 0.1))), ks = t.map(x => Math.round(x.v * L)).sort((a, b) => a - b);
+      const gap = Math.max(2, Math.ceil(n * (tall ? 0.24 : 0.1))), ks = t.map(x => Math.round(x.v * L)).sort((a, b) => a - b);
       if (L <= 12 && n <= 24 && ks.every((k, q) => !q || k - ks[q - 1] >= gap)) pick.push(c[j]); }
     if (pick.length >= 2 && (!best || pick.length > best.length)) best = pick; }
   if (!best) return null; const L = best.reduce((m, x) => lcm(m, x.d), 1), hi = Math.max(1, Math.ceil(Math.max(...best.map(x => x.v)) - 1e-9));
@@ -713,7 +713,7 @@ function harbourTurn(pl) { const run = R; R.hb = { pl, i: 0, first: 0, run, busy
   ($('.rv-run') || document.body).appendChild(pad); const bo = document.getElementById('boost'); if (bo) bo.remove(); $('#hbl').onclick = () => hbStep(-1); $('#hbr').onclick = () => hbStep(1); $('#hbgo').onclick = () => hbGo();
   hint('Move with ◀ ▶ or ← →. Then tap Put it here.'); SP('The harbour! Put each crate in its place on the wall.'); hbNext(); }
 function hbNext() { const h = R && R.hb; if (!h) return; const cr = h.pl.crates[h.i];
-  const q = $('#hbq'); if (q) q.innerHTML = 'Put ' + HP.nums(cr.label) + ' on the wall.' + (h.missed ? '<br><small>Each mark is ' + HP.nums('1/' + h.pl.L) + '.</small>' : '');
+  const q = $('#hbq'); if (q) q.innerHTML = 'Put ' + HP.nums(cr.label) + ' on the wall.' + (h.missed ? '<span class="rv-hbtip">Each mark is ' + HP.nums('1/' + h.pl.L) + '.</span>' : '');
   W.hbHook(cr.label, 0); h.busy = false; }
 function hbStep(dk) { const h = R && R.hb; if (!h || h.busy || W.isPaused()) return; W.hbMove(dk); K.sound('sfx-tick', 0.25); }
 function hbGo() { const h = R && R.hb; if (!h || h.busy || W.isPaused()) return; const st = W.hbState(); if (!st || !st.hook) return; h.busy = true;
@@ -823,7 +823,7 @@ setInterval(() => { const r = $('#row'); if (!r || !W) return; const sh = !!(R &
   W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; cur.t0 = performance.now(); if (cur.watch && !cur.helped) setTimeout(() => { if (cur && cur.watch && !cur.helped && cur.ok == null && R) howTo(cur); }, 300);   /* Watch me: the rope is in view behind the box */ if (!P.taught) hint(matchMedia('(pointer: coarse)').matches ? 'Hold the left or right side of the water to steer. Then tap Row.' : cur.kind === 'pick' ? 'Steer to the right number. Then row!' : 'Steer to the right place on the rope. Then row!');
     const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { SP(it.say); hint(it.kind === 'pick' ? 'Steer to the right number. Then row.' : 'Steer to the right place. Then row.'); } setTimeout(nudge, 12000); };
     setTimeout(nudge, 12000); });
-  window.__river = { pause: (on) => pause(on), W, B, er: (lv, i) => { const it = B.item(lv, i); it.v = B.judge(lv, i, ''); const r = echoPlan(it); return r && r.map(p => Object.assign({ rv: numOf(p.right), gv: numOf(p.good), bv: numOf(p.bad), bov: numOf(p.badOf), gs: shapeOf(p.good), bs: shapeOf(p.bad), bov: p.badOf == null ? numOf(p.bad) : numOf(p.badOf) }, p)); }, ep: (lv, i) => { const it = B.item(lv, i); it.v = B.judge(lv, i, ''); const p = echoPair(it); return p && Object.assign({ rv: numOf(p.right), gv: numOf(p.good), bv: numOf(p.bad), bov: numOf(p.badOf) }, p); }, gm: (lv, i) => { const it = B.item(lv, i), was = R.lv; R.lv = lv; gorgeMarks(it); R.lv = was; return { t: it.t, kind: it.kind, show: gorgeOf(lv).show, tick: it.line && it.line.tick, lo: it.line && it.line.lo, hi: it.line && it.line.hi, marks: it.line ? it.line.marks.map(m => [m.v, m.label]) : [] }; }, state: () => ({ R, cur: cur && { lv: cur.lv, i: cur.i, keys: W.keys(), kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };
+  window.__river = { pause: (on) => pause(on), W, B, hp: (got) => harbourPlan(got), er: (lv, i) => { const it = B.item(lv, i); it.v = B.judge(lv, i, ''); const r = echoPlan(it); return r && r.map(p => Object.assign({ rv: numOf(p.right), gv: numOf(p.good), bv: numOf(p.bad), bov: numOf(p.badOf), gs: shapeOf(p.good), bs: shapeOf(p.bad), bov: p.badOf == null ? numOf(p.bad) : numOf(p.badOf) }, p)); }, ep: (lv, i) => { const it = B.item(lv, i); it.v = B.judge(lv, i, ''); const p = echoPair(it); return p && Object.assign({ rv: numOf(p.right), gv: numOf(p.good), bv: numOf(p.bad), bov: numOf(p.badOf) }, p); }, gm: (lv, i) => { const it = B.item(lv, i), was = R.lv; R.lv = lv; gorgeMarks(it); R.lv = was; return { t: it.t, kind: it.kind, show: gorgeOf(lv).show, tick: it.line && it.line.tick, lo: it.line && it.line.lo, hi: it.line && it.line.hi, marks: it.line ? it.line.marks.map(m => [m.v, m.label]) : [] }; }, state: () => ({ R, cur: cur && { lv: cur.lv, i: cur.i, keys: W.keys(), kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };
   document.body.classList.add('rv-ready');
   const q = new URLSearchParams(location.search), want = B.level(q.get('lv') || '') || B.levels.find(l => l.skill === q.get('skill'));
   if (want) { P.seen = true; save(); start(want.id); } else title();

@@ -697,8 +697,8 @@ export async function createWorld(canvas) {
     lockOpen() { if (lk.on) lk.free = true; },
     /* THE HARBOUR: harbour(line, n) builds the wall with n marks; hbHook(label) hangs the next crate; hbMove(dk) moves it one mark; hbDrop() puts it down */
     harbour(line, n) { hbOff(); camera.updateMatrixWorld(); const D = 11, hh = D * Math.tan(camera.fov * Math.PI / 360), hw = hh * camera.aspect, tall = camera.aspect < 0.8;
-      hb.n = n; hb.w = Math.min(hw * 2 * 0.86, hh * 2 * 1.5) * (1 - 0.08); hb.cs = hb.w * (tall ? 0.16 : 0.085); const W2 = hb.w / (1 - 0.08), ph = W2 * (tall ? 0.2 : 0.1);
-      hb.g = new THREE.Group(); hb.g.position.copy(new THREE.Vector3(0, -hh * (tall ? 0.18 : 0.3), -D).applyMatrix4(camera.matrixWorld)); hb.g.quaternion.copy(camera.quaternion);
+      hb.n = n; hb.w = Math.min(hw * 2 * 0.86, hh * 2 * 1.5) * (1 - 0.08); hb.cs = hb.w * (tall ? 0.22 : 0.085); const W2 = hb.w / (1 - 0.08), ph = W2 * (tall ? 0.2 : 0.1);
+      hb.g = new THREE.Group(); hb.g.position.copy(new THREE.Vector3(0, -hh * (tall ? 0.04 : 0.3), -D).applyMatrix4(camera.matrixWorld)); hb.g.quaternion.copy(camera.quaternion);
       const wood = new THREE.Mesh(new THREE.PlaneGeometry(W2 * 1.04, ph * 1.6 + hh), new THREE.MeshBasicMaterial({ map: T.planks, color: 0xb08a5a, transparent: true, depthTest: false, depthWrite: false })); wood.position.set(0, -ph * 0.8 - hh / 2 + ph * 0.3, -0.05); wood.renderOrder = 9; hb.g.add(wood);
       const plate = new THREE.Mesh(new THREE.PlaneGeometry(W2, ph), new THREE.MeshBasicMaterial({ map: wallTex(line, n, W2, ph, tall), transparent: true, depthTest: false, depthWrite: false })); plate.position.set(0, -ph * 0.3 + ph * 0.0, 0); plate.renderOrder = 10; hb.g.add(plate);
       hb.top = ph * 0.2 + ph * 0.02; hb.lineY = 0;
