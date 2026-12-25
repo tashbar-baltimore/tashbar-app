@@ -254,6 +254,51 @@ const MODELS = {
     const blades = merge(box(-0.07, -1.05, -0.03, 0.07, 1.05, 0.03, C.woodDark), move(along(cyl(0.14, 0.02, 0.3, 8, C.gold)), 0, 0, 0));
     return { parts: [P('plane', merge(body, cowl, stripe, cab, wing, tips, strut(-1), strut(1), tailH, fin, wheel(-0.9), wheel(0.9), legs, tailWheel)), P('prop', tex(blades, 'game-tex-planks', 0.5), [0, 0.95, z0 + 5.25])] };
   },
+  /* Earned civilian Sky Command aircraft: distinctive meshes rather than mere repaints.
+     Same +z nose, metre units, y=0 ground and prop pivot as game-plane-2. */
+  'game-plane-hawk': () => {
+    const L = 5.2, z0 = -L / 2;
+    const along = g => rotX(g, Math.PI / 2);   /* a cylinder made along y, laid along +z */
+    const body = (merge(move(along(cyl(0.16, 0.52, 3.4, 10, '#164e83')), 0, 0.95, z0), move(along(cyl(0.52, 0.5, 1.3, 10, '#164e83')), 0, 0.95, z0 + 3.4)));
+    const cowl = tex(move(along(cyl(0.5, 0.38, 0.5, 10, C.slate)), 0, 0.95, z0 + 4.7), 'game-tex-slate', 0.6);
+    const stripe = move(along(cyl(0.535, 0.535, 0.16, 10, C.plaster, { open: true })), 0, 0.95, z0 + 3.2);
+    const glass = col(C.crystal), cab = G();
+    [-1, 1].forEach(sd => { const x = sd * 0.5; quad(cab, [x, 1.05, z0 + 3.6], [x, 1.05, z0 + 4.4], [x, 1.38, z0 + 4.35], [x, 1.38, z0 + 3.65], shade(glass, 1)); quad(cab, [x, 1.05, z0 + 3.6], [x, 1.38, z0 + 3.65], [x, 1.38, z0 + 4.35], [x, 1.05, z0 + 4.4], shade(glass, 1)); });
+    quad(cab, [-0.42, 1.2, z0 + 4.62], [0.42, 1.2, z0 + 4.62], [0.34, 1.45, z0 + 4.4], [-0.34, 1.45, z0 + 4.4], shade(glass, 1.1)); quad(cab, [-0.42, 1.2, z0 + 4.62], [-0.34, 1.45, z0 + 4.4], [0.34, 1.45, z0 + 4.4], [0.42, 1.2, z0 + 4.62], shade(glass, 1.1));
+    const wing = (merge(box(-4.6, 1.48, z0 + 3.45, 4.6, 1.6, z0 + 4.55, '#164e83', { top: 1.12 }), box(-0.9, 1.6, z0 + 3.45, 0.9, 1.62, z0 + 4.55, C.plaster)));
+    const tips = (merge(box(-4.9, 1.48, z0 + 3.45, -4.6, 1.6, z0 + 4.55, C.plaster), box(4.6, 1.48, z0 + 3.45, 4.9, 1.6, z0 + 4.55, C.plaster)));
+    const strut = sd => tex(xf(box(-0.04, 0, -0.04, 0.04, 1.9, 0.04, C.slate), v => { const a = Math.atan2(2.2, 1.0); return [sd * (0.45 + v[1] * Math.sin(a)) + v[0], 0.62 + v[1] * Math.cos(a) * 0.47, v[2] + z0 + 3.95]; }), 'game-tex-slate', 0.4);
+    const tailH = box(-1.5, 1.0, z0 - 0.1, 1.5, 1.08, z0 + 0.7, '#164e83');
+    const fin = G(), fc = col('#164e83'); [[0.04], [-0.04]].forEach(([x]) => { quad(fin, [x, 1.05, z0 - 0.05], [x, 1.05, z0 + 0.9], [x, 1.35, z0 + 0.9], [x, 2.0, z0 + 0.15], fc); quad(fin, [x, 1.05, z0 - 0.05], [x, 2.0, z0 + 0.15], [x, 1.35, z0 + 0.9], [x, 1.05, z0 + 0.9], fc); });
+    const float=sd=>merge(move(scale(ico(1,2,'#dfe9ec',0),.26,.25,1.78),sd*.94,.25,.48),box(sd*.94-.23,.25,-.6,sd*.94+.23,.33,1.55,'#164e83'),box(sd*.94-.07,.28,.42,sd*.94+.07,.82,.58,C.slate),box(sd*.94-.07,.28,1.27,sd*.94+.07,.86,1.41,C.slate));
+    const floatSupports=merge(...[-1,1].map(sd=>xf(box(-.055,0,-.055,.055,.95,.055,C.slate), v=>[sd*(.95-v[1]*.58)+v[0],.30+v[1]*.75,v[2]+.95])));
+    const blades = merge(box(-0.07, -1.05, -0.03, 0.07, 1.05, 0.03, C.woodDark), move(along(cyl(0.14, 0.02, 0.3, 8, C.gold)), 0, 0, 0));
+    return { parts: [P('plane', merge(body, cowl, stripe, cab, wing, tips, strut(-1), strut(1), tailH, fin, float(-1), float(1), floatSupports)), P('prop', tex(blades, 'game-tex-planks', 0.5), [0, 0.95, z0 + 5.25])] };
+  },
+  'game-plane-storm': () => {
+    const along = g=>rotX(g,Math.PI/2), silver='#b4c4d0', navy='#183d68';
+    const body=merge(move(along(cyl(.14,.44,2.9,12,silver)),0,.76,-2.6),move(along(cyl(.44,.5,1.4,12,silver)),0,.76,.3),move(along(cyl(.5,.30,.9,12,silver)),0,.76,1.7),
+      move(scale(ico(1,2,'#527e9f',0),.41,.36,.87),0,1.02,.62));
+    const stripe=move(along(cyl(.46,.46,.18,12,navy,{open:true})),0,.76,.26);
+    const wings=G();
+    for(const s of [-1,1]){const F=[[s*.30,.63,1.20],[s*3.55,.74,-.26],[s*3.55,.74,-.78],[s*.30,.63,-.25]],B=F.map(v=>[v[0],v[1]-.10,v[2]]);
+      quad(wings,...F,col(silver));quad(wings,...F.slice().reverse(),col(silver));for(let i=0;i<4;i++)quad(wings,F[i],F[(i+1)%4],B[(i+1)%4],B[i],col(navy));quad(wings,...B,col(silver));}
+    const fin=G();quad(fin,[-.04,.87,-2.65],[-.04,.87,-1.63],[-.04,1.23,-1.86],[-.04,1.83,-2.40],col(navy));quad(fin,[.04,1.83,-2.40],[.04,1.23,-1.86],[.04,.87,-1.63],[.04,.87,-2.65],col(navy));
+    const tail=box(-1.15,.73,-2.55,1.15,.83,-1.95,silver);
+    const wheels=merge(...[-1,1].map(s=>merge(move(rotZ(cyl(.22,.22,.13,12,C.funnel),Math.PI/2),s*.78,.22,.60),box(s*.78-.045,.2,.56,s*.78+.045,.69,.64,C.slate))),move(rotZ(cyl(.13,.13,.1,10,C.funnel),Math.PI/2),.05,.13,2.05),box(-.045,.13,2.00,.045,.52,2.10,C.slate));
+    const blade=box(-.065,.10,-.035,.065,.91,.035,C.slate), prop=merge(...[0,2*Math.PI/3,4*Math.PI/3].map(a=>rotZ(blade,a)),along(cyl(.13,.025,.28,10,C.slate)));
+    return {parts:[P('plane',merge(body,stripe,wings,fin,tail,wheels)),P('prop',prop,[0,.76,2.63])]};
+  },
+  'game-plane-gold': () => {
+    const along=g=>rotX(g,Math.PI/2), gold='#d5a02e', cream='#f4e8c6', navy='#1d3659';
+    const pod=merge(move(along(cyl(.20,.50,1.5,12,cream)),0,.94,-.95),move(along(cyl(.50,.47,1.35,12,gold)),0,.94,.55),move(along(cyl(.47,.32,.7,12,navy)),0,.94,1.90),move(scale(ico(1,2,'#638caa',0),.41,.36,.64),0,1.22,.78));
+    const wing=merge(box(-4.5,1.60,.05,4.5,1.75,1.30,gold),box(-4.83,1.60,.05,-4.5,1.75,1.30,cream),box(4.5,1.60,.05,4.83,1.75,1.30,cream));
+    const booms=merge(...[-1,1].map(s=>merge(move(along(cyl(.12,.19,3.9,10,cream)),s*1.23,1.45,-2.60),box(s*1.23-.07,1.45,-2.65,s*1.23+.07,2.04,-2.05,gold),box(s*1.23-.07,.28,.4,s*1.23+.07,1.47,.56,C.slate),move(rotZ(cyl(.27,.27,.14,12,C.funnel),Math.PI/2),s*1.23+.07,.27,.48))));
+    const tail=box(-1.46,1.45,-2.59,1.46,1.55,-1.96,gold);
+    const frontwheel=merge(move(rotZ(cyl(.16,.16,.1,10,C.funnel),Math.PI/2),.05,.16,1.85),box(-.05,.16,1.80,.05,.62,1.9,C.slate));
+    const prop=merge(box(-.075,-1.04,-.04,.075,1.04,.04,C.woodDark),along(cyl(.14,.025,.3,10,gold)));
+    return {parts:[P('plane',merge(pod,wing,booms,tail,frontwheel)),P('prop',tex(prop,'game-tex-planks',.5),[0,.94,2.65])]};
+  },
   /* The Valley Flight: a supply crate on a parachute. Parts: crate (stands on y = 0) and chute (the canopy and its cords, so a game
      can fold it away when the crate lands). */
   'game-crate-chute-2': () => {
