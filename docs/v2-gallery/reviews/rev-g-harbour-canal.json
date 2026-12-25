@@ -1,0 +1,26 @@
+{
+ "seat": "REV-G-HARBOUR-CANAL",
+ "reviewer": "session_01T5wrcksQfsfWNhLYhMvfid (built, fixed and reviewed none of Harbour)",
+ "builder": "session_01MRZDZHQx3q5grcXoHrQ65T",
+ "commit": "3ba2da0bf",
+ "branch": "claude/affectionate-sagan-9610sg",
+ "date": "2026-12-25",
+ "verdict": "NOT PASSED (1 MUST)",
+ "how": "Exact 3ba2da0bf in its own worktree, built with V2_OUT. Ran v2/tests/harbour.js whole. Played with the builder's real-key/touch driver v2/tests/harbour-look/play.js (not the test's robot): struggling (every lock wrong) T2 at 1366 keys 110 s with pictures, slow P1 at 390 touch 110 s with pictures, fluent K2 1366, Q1 390, C2 1366, M2 390, N2 1366 (75 s each): every chapter c1-c7. Bank: 20,256 arithmetic and fraction items recomputed on my own; kinds counted per level over 2,400 items each.",
+ "kits": "harbour.js 14 ok, 0 fails. My runs: 0 page errors in all 7; FPS here (SwiftShader) 15-23 at 1366, 29-56 at 390. Bank: 0 wrong answers in 20,256 recomputed items.",
+ "good": [
+  "Meir's DEC24 22:16 picture is there: the boat sits in a stone lock chamber, the gauge post stands in the chamber with tenths and hundredths, his fill raises the water on the post, a miss surges at the gate and leaves the gold mark, the up-close panel shows the marks big. Fill items: typed digits, arrows or a drag move the water.",
+  "Misses teach: each names his number and the right reading (\"You filled to 0.94. 0.93 is 9 tenths and 3 hundredths.\", \"You wrote 4. Each tenth is 10 hundredths. 4 tenths = 40 hundredths.\"); the same mistake twice opens a short worked card with an example; every answer, slip and why line I checked is right (dec3, dec5, adec5, mdec6, dec7, fdp7, dec8).",
+  "Fits at 390 (card, gauge, keypad, Open the gate, Pause); pause works; money only through the stage (2 cents a first-try lock in my runs); idle earns nothing (test)."
+ ],
+ "must": [
+  "MUST-D1 (the lock is not the skill in 7 of 15 levels): T3, Q2, C1, C2, M1, M2 and P2 are 100% 'pad' items (counted over 2,400 items each): a number typed on a keypad under a card (\"0.27 x 10 = __\", \"12 / 1.5 = __\", \"$10 - $6.41 = $__\"), while the gauge post shows no marks and the water plays no part. Chapters c4 The Crane Docks and c5 The Market Quay are entirely this: a quiz card in a 3D lock. Fix: make the answer the water (fill the lock to the product or quotient on a gauge that fits it, e.g. GL 0-3 or a 0-10 / 0-100 post; for money, fill a $ gauge; or let the crane lift the load whose weight he set), so the move is the skill in every chapter, as in c1, c2 K2, c3 Q1 and c6 P1."
+ ],
+ "should": [
+  "Pace: a fluent boy made 4 locks in 75 s (about 3 a minute; N2 only 2) and no buoy gate came up in any of my 75-110 s runs; the steer-in, gates and river between locks take most of the time. Shorten the lock in/out or put a buoy gate (a real answer) in every river stretch so practice per minute rises.",
+  "390: the up-close panel sits over the boat and most of the gauge post in every lock; place it beside the post (or smaller) so he sees the boat rise.",
+  "\"You beat your best time!\" (river ghost) shouts while the lock card asks a question, also to a boy who has missed every lock; say it on the river only, before the lock card.",
+  "Percent read at 390: the up-close shows 0%-10% while the post reads 0-100%; check the up-close follows the water (it looked fixed at the bottom).",
+  "Open from the HANDOFF: the quay is a dead end after a delivery; lock art is library stand-ins (order not written); Chromebook FPS."
+ ]
+}
