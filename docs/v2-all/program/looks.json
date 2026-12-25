@@ -18116,6 +18116,26 @@
    "teaching": "pass",
    "date": "2026-12-24T02:39Z",
    "note": "CORE29-LOOK-AFTER. Local build of 8c40645d3 in emulated Chromium (board host not reachable from this seat). Robot 1366 all right + 390 with misses: FAILS 0; mistakes.js 0. solve9: 'challah' for one, bakery counter model, every screen inside 768. ord6: 1b shape (today, warm-ups, watch me, together, your turn L1-3, on your own, done), no big moment/mixed review, every screen inside 768. 390: long expressions (4x[29-(2+4)], 3(x+5)=3x+15) readable, keypad and choices fit. The reviewer only restored others' exact files (no authoring)."
+  },
+  {
+   "lesson": "reading/r7-3",
+   "commit": "99a96fea234aabc8cca9015a06550317fa788cbf",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/99a96fea234aabc8cca9015a06550317fa788cbf/v2/app/reading",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01F5TiTzfjSzVZdqsPzEGgCU",
+   "builder": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "game": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T05:09Z",
+   "note": "LOOK-21-A: local v2 build of this commit, robot g2-math-pv 1366 all right + 390 with misses, 0 fails; Check above the 1366 fold (FIX-SORT-FOLD by session_01JPKZXHCAZ6Jw2Y2MzeX8iG). SHOULD: after a right answer Next can sit just below the 1366 fold (pv.js PV.fb scrolls the feedback only); bracket cards mix capitals (With a sigh / here it is)."
   }
  ]
 }
