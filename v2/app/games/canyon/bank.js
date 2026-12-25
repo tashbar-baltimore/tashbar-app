@@ -26,15 +26,16 @@
   function make(kind, r) {
     let a, b, ans, w;
     switch (kind) {
-      case 'ten': a = rnd(6, 9, r); b = rnd(11 - a, 9, r); if (a + b < 11) b = 11 - a; ans = a + b;   /* 8 + 5: crosses 10 */
+      case 'ten': do { a = rnd(6, 9, r); b = rnd(11 - a, 9, r); if (a + b < 11) b = 11 - a; } while (Math.abs(a - b) === 1); ans = a + b;   /* 8 + 5: crosses 10 (6 + 7 and the like are the doubles kind's) */
         w = [[10 + b, 'kept'], [ans - 10, 'ten'], [ans + 1, 'count'], [ans - 1, 'count'], [ans + 2, 'off']];
         return { kind, a, b, ans, q: a + ' + ' + b, say: a + ' plus ' + b, wrong: w };
       case 'take': a = rnd(11, 17, r); b = rnd(a - 9, 9, r); if (b <= a - 10) b = a - 9; ans = a - b;   /* 14 - 6: crosses 10 */
         w = [[10 + (b - (a - 10)), 'flip'], [ans - 1, 'count'], [ans + 1, 'count'], [ans - 2, 'off']];
         return { kind, a, b, ans, q: a + ' ' + MINUS + ' ' + b, say: a + ' take away ' + b, wrong: w };
-      case 'dbl': a = rnd(4, 8, r); b = a + 1; ans = a + b;   /* 6 + 7: double 6, one more */
+      case 'dbl': { a = rnd(3, 8, r); b = a + 1; ans = a + b;   /* 6 + 7 (or 7 + 6): double 6, one more */
         w = [[a + a, 'dbl'], [b + b, 'dbl2'], [ans + 2, 'off'], [ans - 2, 'off']];
-        return { kind, a, b, ans, q: a + ' + ' + b, say: a + ' plus ' + b, wrong: w };
+        const sw = r() < 0.5;   /* rev3: both orders, so 4 doubles a flight are not the same few sums */
+        return { kind, a, b, ans, q: sw ? b + ' + ' + a : a + ' + ' + b, say: sw ? b + ' plus ' + a : a + ' plus ' + b, wrong: w }; }
       case 'next': { const t = rnd(2, 8, r) * 10; const o = rnd(3, 9, r); a = t + o; b = rnd(11 - o, 9, r); if (o + b < 11) b = 11 - o; ans = a + b;   /* 47 + 8 */
         w = [[ans - 10, 'ten'], [ans + 10, 'ten'], [ans + 1, 'count'], [ans - 1, 'count']];
         return { kind, a, b, ans, q: a + ' + ' + b, say: a + ' plus ' + b, wrong: w }; }
@@ -56,7 +57,7 @@
         return { kind, a, b, ans, q: a + ' ' + TIMES + ' ' + b, say: a + ' times ' + b, wrong: w };
       case 'share': b = rnd(3, 9, r); ans = rnd(3, 9, r); a = ans * b;   /* 56 / 8 */
         w = [[ans - 1, 'share'], [ans + 1, 'share'], [ans + 2, 'share'], [ans - 2, 'share']];   /* the quotient next to it: check by times */
-        return { kind, a, b, ans, q: a + ' ' + SHARE + ' ' + b, say: a + ' shared by ' + b, wrong: w };
+        return { kind, a, b, ans, q: a + ' ' + SHARE + ' ' + b, say: a + ' divided by ' + b, wrong: w };
       case 'split': { const t = rnd(1, 4, r) * 10, o = rnd(2, 8, r); a = t + o; b = rnd(3, 6, r); ans = a * b;   /* 23 x 4 */
         w = [[t * b + o, 'part'], [ans + 10, 'ten'], [ans - 10, 'ten'], [ans + b, 'fact'], [ans - b, 'fact']];
         return { kind, a, b, ans, q: a + ' ' + TIMES + ' ' + b, say: a + ' times ' + b, wrong: w }; }
@@ -82,7 +83,9 @@
 
   function deal(id, rr) {
     const r = rr || Math.random, M = mission(id);
-    const legs = M.legs.map((kinds, L) => kinds.map((kind, i) => { let it, n = 0; do { it = gates(make(kind, r), r); } while (n++ < 20 && it.chutes.some((v) => v <= 0)); it.leg = L; it.n = i; return it; }));
+    /* rev3: no sum twice in one flight (8 + 9 and 9 + 8 count as the same sum); only a missed one comes back */
+    const used = new Set(), key = (it) => /[+\u00d7]/.test(it.q) ? it.q.split(/ [+\u00d7] /).map(Number).sort((x, y) => x - y).join(it.q.includes('+') ? '+' : 'x') : it.q;
+    const legs = M.legs.map((kinds, L) => kinds.map((kind, i) => { let it, n = 0; do { it = gates(make(kind, r), r); } while (n++ < 40 && (it.chutes.some((v) => v <= 0) || used.has(key(it)))); used.add(key(it)); it.leg = L; it.n = i; return it; }));
     legs[0][0].model = true; legs[0][1].coach = true;   /* Watch me, then together */
     return { legs };
   }

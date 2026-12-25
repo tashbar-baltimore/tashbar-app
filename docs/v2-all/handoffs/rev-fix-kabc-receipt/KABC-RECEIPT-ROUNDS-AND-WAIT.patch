@@ -1,0 +1,52 @@
+diff --git a/v2/app/k-abc/game.js b/v2/app/k-abc/game.js
+index a1d2c3381..9c4ab9215 100644
+--- a/v2/app/k-abc/game.js
++++ b/v2/app/k-abc/game.js
+@@ -125,10 +125,11 @@ export function makeGame(host, o) {
+   let srvT = Date.now(), srvOn = false;
+   if (!window.TLS) { const sc = document.createElement('script'); sc.src = '../stage/server.js'; sc.async = true; document.head.appendChild(sc); }
+   const srvAnswer = ok => { const now = Date.now(), ms = now - srvT; srvT = now; if (!window.TLS || !TLS.gameAuto) return; if (!srvOn) { srvOn = true; TLS.gameAuto('k-abc'); } TLS.gameAnswer(!!ok, ms, 0); };
++  G.srvRound = ok => srvAnswer(!!ok);   /* REV-FIX-KABC-RECEIPT MUST-1: a round a unit counts itself (the train cars, a drum round missed twice) is sent too, right or not */
+   const srvEnd = (level, score) => { if (window.TLS && TLS.gameEnd && srvOn) TLS.gameEnd(level, score); };
+   G.newRound = () => { miss = 0; A.round = (A.round || 0) + 1; G.hintFn = null; };
+   G.right = async (at, line) => { audio.chime([784, 988, 1319]); if (at) G.P.burst(at, 0.12);   /* a small reward burst near the answer, not a storm over the screen (K clarity 10) */ G.mendy.set('happy', 1.1); G.mendy.hopNow();
+-    A.rounds++; if (miss === 0) { A.firstTry++; A.run = (A.run || 0) + 1; } else A.run = 0; srvAnswer(miss === 0); const d = pips.children[G.ri++]; if (d) d.className = miss === 0 ? 'star' : 'done';
++    A.rounds++; if (miss === 0) { A.firstTry++; A.run = (A.run || 0) + 1; } else A.run = 0; if (!G.noSrv) srvAnswer(miss === 0);   /* MUST-2: a round where the right move is to wait (G.noSrv) is not a game answer: no pay for no touch */ const d = pips.children[G.ri++]; if (d) d.className = miss === 0 ? 'star' : 'done';
+     /* a bigger cheer he can see at 3 and 5 in a row: Mendy jumps twice and the sky sparkles (between rounds, never over a question) */
+     const big = A.run === 3 || A.run === 5;
+     if (big) { A.cheers = (A.cheers || 0) + 1; audio.party(); G.P.burst(V(-3.2, 4.4, 1), 0.3); G.P.burst(V(3.2, 4.4, 1), 0.3);   /* out at the sides, off the tiles he just read (review 1) */ setTimeout(() => { G.mendy.set('happy', 1.4); G.mendy.hopNow(); }, 380); }
+diff --git a/v2/app/k-abc/units/u1.js b/v2/app/k-abc/units/u1.js
+index 6d8b11d46..67713805c 100644
+--- a/v2/app/k-abc/units/u1.js
++++ b/v2/app/k-abc/units/u1.js
+@@ -250,7 +250,7 @@ const train = {
+         await new Promise(res => { G.onDrop(async (it, at) => {
+           const sp = [0, 1, 2].map(slotPos), hitP = G.near(it, sp, 130); if (!hitP) return false; const near = { i: sp.indexOf(hitP) };
+           if (near.i === k) { G.onDrop(null); it.placed = true; loaded.push(it); it.size *= 0.85; await it.moveTo(slotPos(k), 300); it.home = slotPos(k);
+-            T.cars[k].userData.slot.material.opacity = 0; audio.pop(); G.A.rounds++; if (G.missed() === 0) G.A.firstTry++; const d = document.getElementById('pips').children[G.ri++]; if (d) d.className = G.missed() ? 'done' : 'star'; res(); return true; }
++            T.cars[k].userData.slot.material.opacity = 0; audio.pop(); G.A.rounds++; if (G.missed() === 0) G.A.firstTry++; if (G.srvRound) G.srvRound(G.missed() === 0); const d = document.getElementById('pips').children[G.ri++]; if (d) d.className = G.missed() ? 'done' : 'star'; res(); return true; }
+           await G.wrong(['We start at the green flag.', 'Fill this car first.']); T.cars[k].userData.slot.material.opacity = 1; return false; }); });
+       }
+       /* the train "reads" left to right */
+diff --git a/v2/app/k-abc/units/u3.js b/v2/app/k-abc/units/u3.js
+index 080688653..f4ab64cfc 100644
+--- a/v2/app/k-abc/units/u3.js
++++ b/v2/app/k-abc/units/u3.js
+@@ -148,7 +148,7 @@ const hunt = {
+         for (;;) { tries++;
+         /* he has a few seconds: tap (yes) or wait (no); the hourglass is the glowing ring around the stump */
+         const ring = new THREE.Mesh(new THREE.RingGeometry(1.05, 1.18, 48, 1, 0, Math.PI * 2), new THREE.MeshBasicMaterial({ color: C(0xFFF3A0).multiplyScalar(1.4), side: THREE.DoubleSide, transparent: true, opacity: 0.8 })); ring.rotation.x = -Math.PI / 2; ring.position.set(0, 1.02, -1.2); S.scene.add(ring);
+-        G.expect(yes ? { kind: 'tap', at: drum } : { kind: 'wait' }); G.A.wrongMove = yes ? null : { kind: 'tap', at: drum };
++        G.noSrv = !yes; G.expect(yes ? { kind: 'tap', at: drum } : { kind: 'wait' }); G.A.wrongMove = yes ? null : { kind: 'tap', at: drum };
+         const T0 = S.t, limit = FAST ? 3.5 : 4.5; let ok = null;
+         await new Promise(res => { const id = setInterval(() => { const el = S.t - T0; ring.scale.setScalar(Math.max(0.01, 1 - el / limit));
+           if (tapped > 0) { clearInterval(id); ok = yes; res(); } else if (el > limit) { clearInterval(id); ok = !yes ? true : null; res(); } }, 50); });
+@@ -157,7 +157,7 @@ const hunt = {
+         else if (ok === null && tries < 2) { await G.wrong([say(w) + '!', snd('d'), 'It starts with this sound. Try again!']); drum.scale.setScalar(1.9); setTimeout(() => drum.scale.setScalar(1.6), 900); tapped = 0; continue; }   /* one more try, the drum glows big */
+         else { if (ok === false) await G.wrong([say(w) + '. Listen to the start.', 'Wait when it is not this sound.']);
+           else await G.wrong([say(w) + ' starts with this sound.', 'Next time, tap the drum!']);
+-          G.A.rounds++; const pip = document.getElementById('pips').children[G.ri++]; if (pip) pip.className = 'done'; }   /* a missed round still counts (no star) */
++          G.A.rounds++; if (G.srvRound) G.srvRound(false); const pip = document.getElementById('pips').children[G.ri++]; if (pip) pip.className = 'done'; }   /* a missed round still counts (no star) */
+         break; }
+         await it.remove();
+       }

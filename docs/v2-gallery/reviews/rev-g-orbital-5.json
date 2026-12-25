@@ -1,0 +1,24 @@
+{
+  "id": "REV-G-ORBITAL-5: cold real-browser review of Orbital Expedition proof 5 at exact bc53ebd5f3a1d0774e124380ce4d7df31b025d29",
+  "reviewer": "independent (built none of Orbital; reviewed neither proof 4 nor proof 5; reviewed proof 1 only, as REV-G-ORBITAL-1; not Dot, not 3CC): session_01AAtYymA1PAu7mozDtKdmwc, lock claude/claim-rev-g-orbital-5",
+  "date": "2026-12-25",
+  "kind": "lab game proof (private, not linked)",
+  "how": "Diff a81655f34..bc53ebd5f: index.html only (crateTrio, phaseMisses, tow-phase example, short-screen CSS, map margin). Real Chromium served v2/app/lab/orbital-expedition and ../../games/flight/bank.js unchanged. My own driver through the page's own controls only (canvas taps/clicks at the drawn crossing, the act button, Continue/Launch/Advance/I can try; touch at 390 and 260): 1366x768 mouse, 390x844 touch (isMobile), 150% as 911x512 at dpr 1.5 and 260x563 at dpr 4.5. Fairness with the page's own choiceSpots/crateTrio/makeReceivingDocks on the real FLIGHTBANK, 12,000 cargo jobs. window.__orbital.state() read only to check results.",
+  "verdict": "PASSES (no MUST)",
+  "evidence": [
+    "Crate fairness (12,000 page-code jobs, the 7 G3 walk items): the right crate is uniquely the hub of the three 34.8%, nearest the base 31.5%, farthest 28.5%, leftmost 18.4%, rightmost 22.1%, lowest 20.1%, highest 20.8% (chance 33%); the old biased trio fallback was used 0 times; no crate off the grid. MUST-O4 fixed.",
+    "Dock fairness: right dock uniquely the hub 33.2%, leftmost 21.6%, rightmost 21.0%, lowest 21.7%, highest 20.9%.",
+    "Physical pickup and arrival: the button stays disabled while the ship is still flying to a tapped point (checked at every size); judging uses the ship's rounded position; after a right crate the crate hangs behind the ship and the other crates are gone (screenshot); delivery needs the ship at the dock.",
+    "Separate miss counters, every size: wrong crate then right crate then one wrong dock = no teaching; a second wrong dock opens 'Try another way' with example (4, 1), not his dock; the job then gets no first-try credit; clean jobs do. Mission 1-2 jobs with one miss: no credit, no early teaching.",
+    "No idle credit: 20 s idle in play changed nothing (jobs, first-try, decisions, flight time 0.00); a hidden tab pauses; 3 s hidden added 0 play time.",
+    "Five-minute plays: 1366 mouse 5.6 real min, 84 jobs, 7 full expeditions; 390 touch 5.3 real min, 60 jobs, 5 expeditions, 93 map taps all selected the tapped point; 0 page errors everywhere. Short runs at 911x512 and 260x563 finished all 12 jobs with 0 findings.",
+    "Layout: every visible button at least 44x44 at all four sizes; nothing wider than the screen; stage, ask, status, act, Pause, Help, arrows and the map all reachable. At 390 the page fits exactly (844 = 844); at 150% it scrolls (740 of 512, 618-668 of 563) and Continue is reachable by scrolling."
+  ],
+  "must": [],
+  "should": [],
+  "notes": [
+    "My first phone driver hit 6-14 'wrong point' taps in 135-143; every one came within one frame of a Continue/Launch/Advance tap, when my driver read the old canvas size (Continue makes the map 50 px shorter until the next job draws). With a 300 ms pause after each button (faster than a boy) it was 0 of 93. Not a game problem.",
+    "Cargo uses only 7 different G3 walk items, so a boy sees repeats across expeditions (bank size, not this proof).",
+    "Emulated made-up player only; no real phone, no person. Nothing merged or published."
+  ]
+}

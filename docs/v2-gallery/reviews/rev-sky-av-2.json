@@ -1,0 +1,29 @@
+{
+  "seat": "REV-SKY-AV-2",
+  "reviewer": "session_013cXNjeb7kej1xYMnquy8eT (fresh: built, fixed and reviewed none of Sky Command; not REV-SKY-AV's reviewer)",
+  "exact": "c1661a1285a0a95684c3744153cdfe97c81a9cda",
+  "branch": "claude/vigilant-newton-uzx0a5 (builder session_015qUdtmpGrUMuMvnC96qe7r)",
+  "verdict": "NOT PASSED: 1 MUST, 1 SHOULD, 1 NIT. The REV-SKY-AV MUST and all four SHOULDs are fixed; the new first-flight coach hides answer flags.",
+  "how": "Worktree at the exact commit, the site built as published (v2/build.js) and served over http. Own probes in docs/v2-all/handoffs/rev-sky-av-2/; REV-SKY-AV's audprobe.js (unchanged) and speechmock.js on the builder's drivers. Headless Chromium with SwiftShader, not a Chromebook. The voice is caught, not heard; nobody listened to the sound.",
+  "rev_sky_av_must1_models": "FIXED. sky1-models.js on the built site 11 ok 0 fail: Valley mail/hawk/storm/gold 1366, Relief mail/gold 1366, race mail/storm 1366, Valley hawk 390, Relief hawk 390, race gold 390; every /models/ /sounds/ /pics/ file 200, airstrip (and Relief's island) in the scene, the earned plane loaded and on screen. Also seen in my mission pictures (Hawk in Valley 1366, Storm Wing in Relief 390).",
+  "rev_sky_av_shoulds": {
+    "over_full_scale": "FIXED. Peak at the speakers 0.628 (Valley 1366 Hawk, 6130 samples) and 0.627 (Relief 390 Storm Wing, 13620 samples); 0 samples at or over full scale (was 1.19, 43 times a mission).",
+    "first_takeoff_ring_silent": "FIXED. First takeoff and first ring each have a real AudioBufferSourceNode start within 60 ms (Valley 3.4 s / 7.1 s; Relief ring 13.2 s). No start before his first tap.",
+    "approach_cue": "FIXED (audible rise). REV-SKY-AV's 400 ms windows: lift median 1.53 (Valley, n 13, min 0.46) and 1.94 (Relief, n 7, min 1.5); the builder's 0.8 s windows: median 3.95 and 3.9. One Valley approach came right after another cue, so its 'before' was louder (min 0.46): NIT only.",
+    "stand_in_loops_pulse": "Code read: TRIM sets loopStart/loopEnd to the steady middle of each library stand-in loop. Not listened."
+  },
+  "missions": [
+    "Valley 1366 keys, Hawk, stand-in voice: 601 s (my 600 s cap), 42 right 0 wrong, 35 drops, 7 landings, 42 of 42 judged answers with a real sound start, 0 page errors; did not reach the end card in my cap (18 fps under SwiftShader at 1366).",
+    "Relief 390 touch, Storm Wing, stand-in voice: 344 s, 3 stars, 40 delivered, 47 first try, 0 misses, 54 of 54 judged answers with a real sound start, 0 page errors, 60 fps."
+  ],
+  "coach": "Builder's coach.js 4 of 4 ok (lights the button, line above it, spoken, ends when he does it, cards read aloud). My own new-boy runs (coachcold.js, 1366 keys and 390 taps, Valley and Relief): a wrong first move does not advance it; the line is said again after 8 s; it ends after Drop; 0 page errors.",
+  "must": [
+    { "id": "MUST-1", "what": "The coach line hides answer flags. The edge arrows keep off the pad buttons (offPads) but not off #coachL, which is opaque. A new boy flying for 25 s with the line up (coachcover.js, every 250 ms): a number flag sits under the line in 30% of samples (Valley 1366), 24% (Valley 390), 36% (Relief 1366), 25% (Relief 390); e.g. '36' under 'Press W to fly faster.' at 1366 (pictures with and without the line). The Drop step stays up for his whole first search, so he can be looking for an answer that is behind the helper. Meir's rule: labels and answer inputs stay clear.", "fix": "Add the coach line's box to PADS in lay() (or keep edge arrows and flags off #coachL the same way they keep off the buttons), and re-place it on each coach step; or move the line where no flag can be." }
+  ],
+  "should": [
+    { "id": "SHOULD-1", "what": "The coach starts 1.2 s after Start (setTimeout COACH.start 1200). (a) A boy who presses Faster at once is not counted: the coach then tells him 'Press W to fly faster.' and waits for a second press (seen at 1366 keys and 390 taps). (b) The opening card ('Find a house with an answer. Fly over it and drop.') is spoken at Start and cut off after about 1.2 s by the first coach line, and is not said again (same card).", "fix": "Count his presses from Start (or skip a step he has already done), and start the coach when the opening card has been said (or let the card finish first)." }
+  ],
+  "nit": [ "One Valley approach cue rose less than the cue before it (lift 0.46) when it came right after a ring." ],
+  "not_checked": "Listening by ear; a real Chromebook's frame rate; the race look (unchanged in this proof).",
+  "deploy": "none"
+}

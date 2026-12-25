@@ -1,0 +1,59 @@
+{
+  "seat": "REV-G-YARD-5",
+  "exact": "16770f85299aed0f7e0a31f7fff22409f39b2cf5",
+  "game": "Builders' Yard, G-YARD-5 (v2/app/games/yard), branch claude/sleepy-davinci-3sltz0",
+  "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ (not the builder session_012aQwm2dTR6Hmws2oujQJwv; built none of Builders' Yard)",
+  "date": "2026-12-25",
+  "kind": "emulation only: headless Chromium (SwiftShader, about 6 fps for the 3D yard at 1366), real keyboard at 1366x768 and real touch taps at 390x844 (iPhone 13 profile), built with V2_OUT=dir node v2/build.js and served locally; no hardware, no real child, no sound heard, no deploy",
+  "verdict": "NOT PASSED",
+  "must": [
+    {
+      "id": "M1",
+      "what": "After he lifts a piece off his wagon and puts it back on its stack, Send the load stays shut, even when the load is right. He cannot send. This hits every take-away by crane (A9 'LESS' review orders such as 70 - 30 and 80 - 60), every over-build he fixes by lifting a piece off, and any 'Fix it' order where the crew loaded too many.",
+      "where": "game.js cabSync (line 490): 'if (s && h.n) s.disabled = true' shuts Send while a piece hangs. Only tally() (line 556) opens it again, and tally() runs only from change(). cabDrop's put-back path (line 506: h.from === 'wagon', back to the stack) empties the sling without calling change(), so nothing opens Send. The builder's own check (v2/tests/yard.js 267-270) lifts one and presses Undo, which does call change(), so it never meets this.",
+      "evidence": [
+        "putback.cjs (390 taps, B1 order 1): 2 blocks dropped -> load 2, Send open; tap the wagon -> one lifted, load 1; tap Put back -> sling empty, not moving, load 1, Send disabled 2.5 s later. Screenshot shows Send greyed with 'Grab' and 'Undo' only.",
+        "play.cjs B1 1366 keys, run 2: A9 '70 - 30' from 70: three beams lifted off and put back -> AFTERLIFT {dis:true, v:''} at loads 60, 50, 40; Enter does nothing; order times out with the right load 40 on the wagon.",
+        "play.cjs B1 1366 keys, run 1: A9 '80 - 60' -> load 20 (right), Send never opened (timeout sent).",
+        "play.cjs B1 390 taps: order 15 stuck the same way ('locator resolved to <button disabled id=send>')."
+      ],
+      "fix_hint": "Call tally() (or re-run the Send rule) when the sling empties in cabDrop's put-back path and in cabUndo's stack-sling path; then a check that lifts, puts back and sends a right load."
+    }
+  ],
+  "should": [
+    {
+      "id": "S1",
+      "what": "At low frame rates the key drive overshoots. The builder's own YARD_ONLY=cab check fails here at 1366 (waitForFunction 15000 ms) while 390 passes.",
+      "why": "cabStep integrates with raw dt up to 0.25 s and a = 30*sp*raw, so one slow frame moves the bridge about 0.8 m; the stop only settles within 0.9 and under speed 2.5, and at the x = +-4 end clamp the nearest stop is 1.6 away. Holding an arrow can run past a stack. Sub-step the drive at a fixed dt, as the swing loop already does. Emulation evidence only; a real Chromebook may run faster."
+    },
+    {
+      "id": "S2",
+      "what": "A fresh order of the same skill after a miss (the k+7 sibling, e.g. 'Again: Build 746' when he never saw 746) is labelled 'Again:' and pays no right answer. A boy reads 'Again' on a number he has not seen.",
+      "why": "game.js 759-760 pushes both the same item (k+2) and a sibling (k+7) as again; 285 tags both 'Again:'. Label the sibling as a new order (e.g. 'One more like it'), or say why it pays nothing."
+    },
+    {
+      "id": "S3",
+      "what": "Crane orders are slow for a fluent boy by taps: 3-digit builds took 4-15 s at 390 (e.g. 400 in 5.1 s, 110 in 6.3 s, 549 in 14.9 s, 392 in 13 s) against the 6 s aim; by keys at 1366 17-38 s (emulation fps). Wagon picks are quick (2.7-3.5 s).",
+      "why": "Measured with scripted taps, so a real boy is slower still; consider a multi-grab (hold, or tap count) for big digits."
+    }
+  ],
+  "nit": [],
+  "evidence": {
+    "builder_check_here": "YARD_ONLY=cab node v2/tests/yard.js: 390 ok; 1366 keys FAIL (waitForFunction 15000 ms timeout), see S1.",
+    "B1_part1_crane": "Right crane builds added a right answer each time (1366: 164, 106, 435, 268, 154; 390: 210, 242, 147, 380, 392, 363, 422, 322, 185, 611, 424).",
+    "B1_part2_picks": "CHECK THE WAGONS: 325, 274, 517, 456, 436, 614, 624, 718 right in 2.7-3.5 s each.",
+    "reviews": "W3 story sums by crane right (9, 4, 12); A8 '+10' jumps right (28+10).",
+    "misses": "Planned misses are clear: '1 beam too many.' with the extra beam tumbling off and outlined red, a Got it card that waits; another read '1 slab missing, 3 beams missing.' The same order comes back at k+2 ('Again: Build 210') and pays nothing.",
+    "no_false_credit": "Re-asks and the k+7 sibling add no right answer (o5, o11, o13 at 390; checked with a ZERO log and screenshots).",
+    "quick_send": "Send pressed while the last pieces were still dropping (load 291 of 292) was judged on the full 292 and right, 3 of 3 rounds (eager390.cjs). Not a bug.",
+    "page_errors": "0 page errors in every run."
+  },
+  "not_checked": [
+    "B1 part 3 'Fix it' orders were not reached (the M1 stall stopped every long run first); D1 (count back, lift-off heavy) and K1 were not played, and D1 will meet M1.",
+    "A truly cold first load (opening story) was not checked; runs started with the story marked seen.",
+    "Idle and Pause were not checked beyond the Pause button showing.",
+    "Sound was not heard; real Chromebook speed not measured."
+  ],
+  "scripts": "docs/v2-all/handoffs/rev-g-yard-5/ (play.cjs <lv> <1366|390> <orders> [misses], putback.cjs, eager390.cjs); they expect the built site at http://localhost:8877.",
+  "fair_to_say": "The yard looks rich and the misses teach well; the block is one shut button after a put-back. Fix M1 and re-review at a new exact SHA."
+}

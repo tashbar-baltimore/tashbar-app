@@ -1,0 +1,75 @@
+0 1366 A ['cover 1/4/8', 'name 1/3/6', 'same 2/4/8', 'cover 3/4/8', 'name 3/5/10', 'cover 1/2/6'] 
+   B ['cover 4/5/10', 'name 1/2/8', 'same 2/5/10', 'cover 1/5/10', 'name 3/4/8', 'cover 3/5/10'] 
+   RT ['cover 1/2/4', 'cover 1/2/4', 'cover 2/3/6', 'same 1/2/10', 'cover 2/3/6', 'who 1/2/6'] 
+   C ['cover 1/3/6', 'name 1/4/8', 'name 2/4/8', 'name 2/5/10', 'name 1/5/10', 'name 4/5/10']
+1 390 A ['name 1/3/6', 'cover 1/4/8', 'same 2/4/8', 'cover 3/4/8', 'name 3/5/10', 'cover 1/2/6'] 
+   B ['cover 2/5/10', 'name 1/5/10', 'same 1/2/8', 'cover 4/5/10', 'name 1/4/8', 'cover 3/5/10'] 
+   RT ['cover 1/2/4', 'cover 1/2/4', 'cover 2/3/6', 'same 1/2/10', 'cover 2/3/6', 'who 1/2/6'] 
+   C ['cover 1/3/6', 'name 2/4/8', 'name 3/4/8', 'cover 1/5/10', 'name 2/5/10', 'name 4/5/10']
+2 1366 A ['cover 1/4/8', 'name 1/3/6', 'same 2/4/8', 'cover 3/4/8', 'name 3/5/10', 'cover 1/2/6'] 
+   B ['cover 1/5/10', 'name 4/5/10', 'same 2/5/10', 'cover 1/2/8', 'name 3/4/8', 'cover 3/5/10'] 
+   RT ['cover 1/2/4', 'cover 1/2/4', 'cover 2/3/6', 'same 1/2/10', 'cover 2/3/6', 'who 1/2/6'] 
+   C ['cover 1/3/6', 'name 2/4/8', 'name 1/4/8', 'cover 4/5/10', 'name 2/5/10', 'name 1/5/10']
+3 390 A ['cover 1/4/8', 'name 1/3/6', 'same 2/4/8', 'cover 3/4/8', 'name 3/5/10', 'cover 1/2/6'] 
+   B ['cover 2/5/10', 'name 4/5/10', 'same 1/5/10', 'cover 1/2/8', 'name 1/4/8', 'cover 1/3/6'] 
+   RT ['cover 1/2/4', 'cover 1/2/4', 'cover 2/3/6', 'same 1/2/10', 'cover 2/3/6', 'who 1/2/6'] 
+   C ['cover 3/5/10', 'name 3/4/8', 'name 2/4/8', 'cover 4/5/10', 'name 2/5/10', 'name 1/5/10']
+4 1366 A ['name 1/3/6', 'cover 1/4/8', 'same 2/4/8', 'cover 3/4/8', 'name 3/5/10', 'cover 1/2/6'] 
+   B ['cover 4/5/10', 'name 1/2/8', 'same 1/5/10', 'cover 2/5/10', 'name 1/4/8', 'cover 3/5/10'] 
+   RT ['cover 1/2/4', 'cover 1/2/4', 'cover 2/3/6', 'same 1/2/8', 'cover 2/3/6', 'who 1/2/6'] 
+   C ['cover 1/3/6', 'name 3/4/8', 'name 4/5/10', 'name 2/5/10', 'name 1/5/10', 'cover 1/4/8']
+5 390 A ['name 1/3/6', 'cover 1/4/8', 'same 2/4/8', 'cover 3/4/8', 'name 3/5/10', 'cover 1/2/6'] 
+   B ['cover 1/5/10', 'name 1/2/10', 'same 4/5/10', 'cover 1/2/8', 'name 3/4/8', 'cover 3/5/10'] 
+   RT ['cover 1/2/4', 'cover 1/2/4', 'cover 2/3/6', 'same 1/2/8', 'cover 2/3/6', 'who 1/2/6'] 
+   C ['cover 1/3/6', 'name 1/4/8', 'same 1/2/10', 'name 1/5/10', 'name 4/5/10', 'cover 3/4/8']
+6 1366 A ['cover 1/4/8', 'name 1/3/6', 'same 2/4/8', 'cover 3/4/8', 'name 3/5/10', 'cover 1/2/6'] 
+   B ['cover 1/2/8', 'name 4/5/10', 'same 1/5/10', 'cover 1/2/10', 'name 3/4/8', 'cover 1/3/6'] 
+   RT ['cover 1/2/4', 'cover 1/2/4', 'cover 2/3/6', 'same 1/2/8', 'cover 2/3/6', 'who 1/2/6'] 
+   C ['cover 3/5/10', 'name 1/4/8', 'same 4/5/10', 'name 1/5/10', 'name 1/2/10', 'cover 3/4/8']
+7 390 A ['cover 1/4/8', 'name 1/3/6', 'same 2/4/8', 'cover 3/4/8', 'name 3/5/10', 'cover 1/2/6'] 
+   B ['cover 1/5/10', 'name 1/2/10', 'same 1/2/8', 'cover 4/5/10', 'name 3/4/8', 'cover 3/5/10'] 
+   RT ['cover 1/2/4', 'cover 1/2/4', 'cover 2/3/6', 'same 2/5/10', 'cover 2/3/6', 'who 1/2/6'] 
+   C ['cover 1/3/6', 'name 1/4/8', 'name 2/4/8', 'cover 1/2/10', 'name 1/5/10', 'name 4/5/10']
+8 1366 A ['cover 1/4/8', 'name 1/3/6', 'same 2/4/8', 'cover 3/4/8', 'name 3/5/10', 'cover 1/2/6'] 
+   B ['cover 4/5/10', 'name 1/5/10', 'same 1/2/10', 'cover 1/2/8', 'name 3/4/8', 'cover 3/5/10'] 
+   RT ['cover 1/2/4', 'cover 1/2/4', 'cover 2/3/6', 'same 2/5/10', 'cover 2/3/6', 'who 1/2/6'] 
+   C ['cover 1/3/6', 'name 2/4/8', 'name 1/4/8', 'cover 1/5/10', 'name 4/5/10', 'name 1/2/10']
+9 390 A ['name 1/3/6', 'cover 1/4/8', 'same 2/4/8', 'cover 3/4/8', 'name 3/5/10', 'cover 1/2/6'] 
+   B ['cover 1/2/10', 'name 2/5/10', 'same 1/5/10', 'cover 4/5/10', 'name 1/4/8', 'cover 1/3/6'] 
+   RT ['cover 1/2/4', 'cover 1/2/4', 'cover 2/3/6', 'same 2/5/10', 'cover 2/3/6', 'who 1/2/6'] 
+   C ['cover 3/5/10', 'name 3/4/8', 'name 4/5/10', 'name 1/2/10', 'name 1/5/10', 'cover 1/4/8']
+10 1366 A ['cover 1/4/8', 'name 1/3/6', 'same 2/4/8', 'cover 3/4/8', 'name 3/5/10', 'cover 1/2/6'] 
+   B ['cover 1/2/10', 'name 1/2/8', 'same 1/5/10', 'cover 4/5/10', 'name 3/4/8', 'cover 1/3/6'] 
+   RT ['cover 1/2/4', 'cover 1/2/4', 'cover 2/3/6', 'same 1/2/8', 'cover 2/3/6', 'who 1/2/6'] 
+   C ['cover 3/5/10', 'name 1/4/8', 'name 1/2/10', 'name 4/5/10', 'name 1/5/10', 'cover 3/4/8']
+11 390 A ['cover 1/4/8', 'name 1/3/6', 'same 2/4/8', 'cover 3/4/8', 'name 3/5/10', 'cover 1/2/6'] 
+   B ['cover 1/2/8', 'name 1/5/10', 'same 2/5/10', 'cover 4/5/10', 'name 1/4/8', 'cover 3/5/10'] 
+   RT ['cover 1/2/4', 'cover 1/2/4', 'cover 2/3/6', 'same 2/5/10', 'cover 2/3/6', 'who 1/2/6'] 
+   C ['cover 1/3/6', 'name 3/4/8', 'name 2/4/8', 'cover 1/5/10', 'name 4/5/10', 'cover 1/4/8']
+{
+"A sets": 12,
+"A same SHARE (value) twice in set": 12,
+"A same ANSWER (n of d) twice in set": 0,
+"A halves>2 (value 1/2)": 0,
+"A questions walked through before (lesson)": 10,
+"B sets": 12,
+"B same SHARE (value) twice in set": 5,
+"B same ANSWER (n of d) twice in set": 0,
+"B halves>2 (value 1/2)": 0,
+"B questions walked through before (lesson)": 6,
+"C sets": 12,
+"C same SHARE (value) twice in set": 2,
+"C same ANSWER (n of d) twice in set": 0,
+"C halves>2 (value 1/2)": 0,
+"C questions walked through before (lesson)": 18,
+"B repeats a question of A": 0,
+"B opens with a share of A's last question": 4,
+"C repeats a question of A or B": 6,
+"C questions identical to a reteach question": 0,
+"C questions with a share taught in the reteach": 13,
+"C questions with an answer shown in the reteach": 0,
+"C Q1 identical to a reteach question": 0,
+"C Q1 share = the reteach's last share": 0,
+"C Q1 or Q2 share taught in reteach": 3,
+"errors": 0
+}

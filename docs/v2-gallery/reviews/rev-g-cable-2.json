@@ -1,0 +1,24 @@
+{
+ "seat": "REV-G-CABLE-2",
+ "reviewer": "session_01T4M7XogVSThs6dthWizYv6",
+ "builder": "session_01CJTs1dqhHAdFw7VBeF1pj8",
+ "commit": "a5ae5a89a",
+ "branch": "claude/g-cable-depth",
+ "date": "2026-12-25T15:00:00Z",
+ "verdict": "NOT PASSED (1 MUST)",
+ "how": "Exact a5ae5a89a in its own worktree. cable-car.js run whole. Then a probe (rev-g-cable-2-probe.js, copy into v2/tests/) plays U2 (The Fair) with real clicks at 1366x768 and 390x844 until the load job, loads the big units only (a real slip), opens How to do it; screenshots looked at. Read bank.js J.load/J.pour, the judge, and the lessons the stops name (g3-math/unit3.js, g4-math/unit5).",
+ "kits": "cable-car.js 7 ok, 0 fails. Probe 11 ok, 0 page errors at both sizes.",
+ "good": [
+  "The load job is real thinking: the dock holds fewer than one big unit of small ones (e.g. 3 quarts), so 19 quarts can only be sent as 4 gallons and 3 quarts; the bank check proves one right load in 300 rounds of every job.",
+  "A wrong load shows why on the scene: the station counts the jugs (4, 8, 12, 16 quarts), \"You sent 16 quarts. They need 19.\", and the right load under it. How to do it has the units table and 3 short steps.",
+  "Real library jugs and the cable car; the car rides along the cable; Send is disabled until something is loaded; tap a jug in the car to take it out. Fits at 390 (card, dock and Send all on screen)."
+ ],
+ "must": [
+  "MUST-A1 (academic): U2 \"The Fair\" names g3-math/unit3, whose lesson and check only change whole amounts (3 gallons = 12 quarts; 10 pints = 5 quarts; never a leftover). J.load always has a leftover (r from 1 to x-1: \"Send 19 quarts\" = 4 gallons and 3 quarts, \"Send 5 pints\" = 2 quarts and 1 pint): splitting an amount into big units plus leftover small units is not taught there (it is the two-part skill of g4-math/unit5). Worse, the same slip twice sends him to the teaching and, from the lesson, \"Back to the lesson\", which does not show it. FN (Grade 3 time3 boss) deals the same load. Fix: at U2 and FN deal the load with no leftover (n = k x big, e.g. \"Send 12 quarts\": 3 gallons; it is still small to big, divide, the U2 skill, and the short dock still makes him change it); keep the leftover load at U4 (two parts) and say so in the test."
+ ],
+ "should": [
+  "The pictures do not match the words: the quart piece is cc-jug-quart (apple juice) in \"5 pints of milk\"; the yd job loads wood-board-grain-lines as \"1 foot\" of rope. Use a milk quart and a short rope piece from the library (or order them) so the picture is the thing.",
+  "cable-car.js never plays a load job by real taps (0 uses of .cc-pile): only the bank and send(). Add one: tap the piles, tap a jug out, Send, check the count and the miss line.",
+  "At U4 (g4-math/unit5: 2 ft 5 in -> inches) the load asks the reverse (inches -> ft and in). Fine as the deepen step, but How to do it should say it in that lesson's words (multiply, then add) so the way back matches."
+ ]
+}

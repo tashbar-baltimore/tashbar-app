@@ -1,0 +1,27 @@
+[
+ [
+  "an approved granted clip plays",
+  true,
+  null
+ ],
+ [
+  "a register file that is a remote URL is refused",
+  true,
+  "play -> grownup src undefined"
+ ],
+ [
+  "a register file outside sfx/ (../) is refused",
+  true,
+  "play -> grownup src undefined"
+ ],
+ [
+  "the bytes are checked against sha256 before play (no fetch/digest in teach-audio.js)",
+  false,
+  "sha256 is checked only for its shape"
+ ],
+ [
+  "a clip made with a named TTS product (no tts/synth word) is refused",
+  false,
+  "\"ElevenLabs\" passes the made_with word list; synthetic:false is the only guard"
+ ]
+]

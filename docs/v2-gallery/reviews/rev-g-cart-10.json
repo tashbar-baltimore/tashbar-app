@@ -1,0 +1,43 @@
+{
+ "seat": "REV-G-CART-10",
+ "sha": "daf0ea54af0cc5b6621e547963a7e60dcdeb6845",
+ "builder": "session_01RanvkmNQFv2F4bBDimMPvS",
+ "reviewer": "3CC session_01F5TiTzfjSzVZdqsPzEGgCU (built/fixed none of Downhill; not REV-G-CART-9; earlier REV-G-CART-4 and -8 on other changes)",
+ "when": "2026-12-25",
+ "verdict": "NOT PASSED",
+ "musts": [
+  {
+   "id": "MUST-1",
+   "what": "Laptop: clicking the ditch pad's digits with the mouse and then pressing Enter (the Jump button is labelled 'Enter') types the last digit again and does not jump: 18 became 188, 12 became 122, 32 became 322 (3 separate runs). If he then clicks Jump, a number he did not give is scored (a wrong answer for a right fact). Same family, older code: 8 rows added with the mouse + Enter = 9 rows, not Done.",
+   "cause": "taskKey: Enter with focus on a BUTTON that is not #tkJump returns used=false, so the browser presses the focused pad digit / Add a row button.",
+   "fix": "CART10-ENTER.patch (2 lines, run.js taskKey): Enter while focus is inside #task jumps / is Done; Enter on other buttons unchanged. After: mixprobe sled 7 rows + Enter = Done, 49 right; jump 27 by mouse + Enter = jumps, 27 right. focus-run.js on the patch FAILS 0 OKS 5.",
+   "owner": "session_01RanvkmNQFv2F4bBDimMPvS"
+  }
+ ],
+ "passed": [
+  "The ditch is the skill: he types a × b and HIS number sets the jump (24 for 4 × 8: short, into the ditch, 'Short. You jumped 24. Count by 8: 8, 16, 24, 32. Climb out!'; 32 for 3 × 8: hard landing past it, 'Too far ... Count by 8: 8, 16, 24.'). Jump with no number: 'Type a number first.', no jump, nothing logged (every run). The missed fact comes back as a gate and is fixed (R); the same fact missed twice (3 × 8 gate then ditch) opens How to do it (dot array, 4 × 3 = 12, double = 24) and the race is frozen under it.",
+  "Sled: wrong load named ('You loaded 4 rows of 7: 4 × 7 = 28. The hut needs 21. Take a row off.'); Supply Run medal withheld when the load was wrong first.",
+  "Idle 35 s at the ditch (two runs): first/right/log unchanged, still waiting, voice repeats the ask every 16 s. No clock on his thinking.",
+  "Whole races, own driver c10play.cjs: 1366x768@150% keys fluent 15/15 3 stars 4th 182 s; 390 touch struggling (2 gate misses, jump too far) 13/15, 11 first, 2 stars, 4th 183 s; 1366 keys struggling (2 gate misses, sled 1 row too many, jump short) 11/15, 7 first, 4th 200 s. Plus ~30 min more of partial play. No page errors. Stars and money match first-try answers (2 stars at 11/15 drawn after the pop-in).",
+  "Sound/voice timeline (every Audio.play and speech call logged): start jingle, gate crystal/sparkle, wind at the ditch, clicks per digit, whoosh on the jump, crystal on a clean landing, stone on a miss, chapter jingles per stage; volumes 0.3-0.6, music at 0 under voice."
+ ],
+ "shoulds": [
+  "Voice: after a wrong gate the correction ('5 times 7 is 35.') is cut 0.3 s in by 'The depot is ahead. Hold Brake...' (stage.js speak cancels); he hears only the start. Queue the task announcement with S.whenQuiet/speakThen. Older than this change.",
+  "At 1366@150% the ditch panel covers the whole road: he types without seeing the gap he will jump. Make the panel smaller/lower or show the ditch with its a × b sign above it.",
+  "Phone race pads still show key letters (B, T, Space) on touch (task buttons fixed).",
+  "How to do it speaks '4 × 3 is 12' with the × sign (sayable does not change it); most voices say 'times', not checked with a real voice.",
+  "A fluent laptop/150% player who answers every gate after ~0.7 s still finished 4th behind Sam: check that a quick right player can win T3 at 150% / slower frame rates (the builder's fluent 1366 run was 1st)."
+ ],
+ "depth_scores": {
+  "skill_action": 2,
+  "mission_variety": 2,
+  "input_movement": 1,
+  "art_readability": 2,
+  "sound": 1,
+  "progression_replay": 2,
+  "access_perf": 1,
+  "competition": 1
+ },
+ "would_continue": "Yes: the ditch jump is now a real use of the fact (his number sets the landing) and the three stages differ (depot, ditch, summit). The Enter bug must go first so a laptop boy is never scored on a number he did not type.",
+ "no_publish": true
+}

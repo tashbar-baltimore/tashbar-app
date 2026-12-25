@@ -111,6 +111,14 @@ export function startGame(cfg) {
   $('#gtitle').textContent = cfg.title || document.title;   /* the game's name is always on screen (K-CLARITY-RULES 13) */
   const facers = [], _fq = new THREE.Quaternion(), solidLabels = [];   /* solidLabels: on a phone they float over their own box, never between two rows */   /* box labels that always face the camera (a circle label never looks like an oval, K-CLARITY-RULES 9) */
   const W = window.__shp = { hasBonus: !!(cfg.bonus || cfg.bonusRounds), hasChant: false /* Esti 2026-12-02: no clap-along chant in Shapes */, nb: cfg.boxes.length, game: cfg.id, name: 'start', misses: 0, stars: 0, said: [], done: false, again: 0, found: 0, ready: false };
+  /* FIX-KSHAPE-PAY: every game pays a little (HoS). Each answer goes to the school server (stage/server.js), which sets every amount:
+     the first answer opens one 'k-shapes' round, a right or wrong pick sends { ok, ms }, the stars screen sends the first-try score. */
+  if (!window.TLS) { const sv = document.createElement('script'); sv.src = '../stage/server.js'; sv.async = true; document.head.appendChild(sv); }
+  let payT = Date.now(), payOn = false, payLast = true;
+  W.paid = { right: 0, wrong: 0, first: 0 };
+  const pay = ok => { const now = Date.now(), ms = now - payT; payT = now; ok = !!ok;
+    W.paid[ok ? 'right' : 'wrong']++; if (ok && payLast) W.paid.first++; payLast = ok;
+    if (!window.TLS || !TLS.gameAuto) return; if (!payOn) { payOn = true; TLS.gameAuto('k-shapes'); } TLS.gameAnswer(ok, ms, 0); };
   const wait = ms => new Promise(r => setTimeout(r, FAST ? 0 : ms));
   const NB = cfg.boxes.length;
   const sortBox = (color, scale) => cfg.boxes.findIndex(b => cfg.sortBy === 'color' ? b.acceptColor === color : (scale >= 0.85) === (b.acceptSize === 'big'));
@@ -819,11 +827,11 @@ export function startGame(cfg) {
         idle();
         if (bi < 0) { goHome(o); play(['Put it in the gap.']); return; }
         if (o.box === 0) {
-          allow = false; onDrop = null; stopIdle(); o.g.visible = false;
+          pay(true); allow = false; onDrop = null; stopIdle(); o.g.visible = false;
           closeIt(o).then(() => play([R.done, { wait: 300 }])).then(ok => resolve(ok));
           return;
         }
-        if (!bonus) W.misses++; chime(false);
+        if (!bonus) W.misses++; chime(false); pay(false);
         o.g.visible = false;
         const lines = cfg.why[o.kind];
         tryInGap(o).then(() => { o.g.visible = true; o.g.position.copy(o.home); });
@@ -954,7 +962,7 @@ export function startGame(cfg) {
         if (bi < 0) { goHome(o); play([cfg.putLine || 'Put it on the string.']); return; }
         if (bi === 2) { goHome(o); play(['That one is right.', 'Find the wrong one.']); return; }
         if (o.box === 0) {
-          chime(true); const last = PS.R.fixAt != null || PS.next + 1 >= PS.n;
+          chime(true); pay(true); const last = PS.R.fixAt != null || PS.next + 1 >= PS.n;
           if (last) { allow = false; onDrop = null; stopIdle(); }
           placeBead(o).then(() => {
             if (!last) { play([R.copy ? 'Yes! And next?' : 'Yes! And next?']); return; }
@@ -963,7 +971,7 @@ export function startGame(cfg) {
           });
           return;
         }
-        if (!bonus) W.misses++; chime(false); goHome(o);
+        if (!bonus) W.misses++; chime(false); pay(false); goHome(o);
         /* the first miss already SHOWS how (K-CLARITY-RULES 16): the part that repeats glows while the pattern is sung; fixing: the ring sits on the wrong one */
         const rightOne = shapes.find(x => x.box === 0 && !x.inBox && x.g.visible);   /* the first miss also points at the one that fits (review round 2) */
         const steps = ['Not that one.', () => { coreGlow(true); if (R.copy && PS.model) { ringsOff(); ringOn(PS.model[Math.min(PS.next, PS.model.length - 1)]); ringOn(rightOne); } }, ...(R.copy ? ['Look at the pattern above.'] : []), () => sing(R.copy ? 0 : R.fixAt != null ? undefined : PS.next, null), () => wait(900), () => { if (SHOT) glowHeld = true; else coreGlow(false); }];   /* the glow stays a moment after the song, so he sees the part that repeats */
@@ -1097,7 +1105,7 @@ export function startGame(cfg) {
         if (bi < 0) { goHome(o); play(['Put it in a hole on the board.']); return; }
         const sl = PZ.slots[bi];
         if (sl.k === o.k && !sl.filled) {
-          chime(true); const last = PZ.slots.filter(q => !q.filled).length === 1;
+          chime(true); pay(true); const last = PZ.slots.filter(q => !q.filled).length === 1;
           if (last) { allow = false; onDrop = null; stopIdle(); }
           fillSlot(o, sl).then(() => {
             if (!last) { play(['Yes! It fits!']); return; }
@@ -1106,7 +1114,7 @@ export function startGame(cfg) {
           });
           return;
         }
-        if (!bonus) W.misses++; chime(false); goHome(o);
+        if (!bonus) W.misses++; chime(false); pay(false); goHome(o);
         const steps = ['That shape does not fit there.', () => flashSlot(sl, 1600), 'Look at the hole. ' + cap(FAMILY(sl.k)) + ' fits there.'];
         if (o.box >= 0) steps.push('Watch. This one goes here.', () => showSlotFor(o));
         if (W.misses >= 2 && !help.done && !bonus) { help.done = true; steps.push(cfg.remember); }
@@ -1210,11 +1218,11 @@ export function startGame(cfg) {
         idle();
         if (!z) { goHome(o); play([...ask]); return; }
         if (z === R.where || (R.where === 'left' && z === 'right') || (R.where === 'right' && z === 'left')) {
-          allow = false; onDrop = null; stopIdle(); chime(true); showRing(null, false);
+          allow = false; onDrop = null; stopIdle(); chime(true); pay(true); showRing(null, false);
           placeAt(o, z).then(() => play(['Yes! ' + cap(ZWORD[z]) + ' the bridge!', () => cheer(mendy), { wait: 300 }])).then(ok => resolve(ok));
           return;
         }
-        if (!bonus) W.misses++; chime(false);
+        if (!bonus) W.misses++; chime(false); pay(false);
         placeAt(o, z).then(() => {
           const steps = ['Oops! That is ' + ZWORD[z] + ' the bridge.', () => { showRing(R.where, true); showHandAt(toScreen(zoneWorld(R.where))); W.posHand = (W.posHand || 0) + 1; return wait(300); }, ({ top: 'Here is on top.', under: 'Here is under.', left: 'Here is next to it.', right: 'Here is next to it.', front: 'Here is in front.', behind: 'Here is behind.' })[R.where], () => { if (!SHOT) hand.style.display = 'none'; return goHome(o).then(() => { o.busy = false; }); }];
           if (W.misses >= 2 && !help.done && !bonus) { help.done = true; steps.push(cfg.remember); }
@@ -1329,9 +1337,9 @@ export function startGame(cfg) {
       shapeTap = (cx, cy) => {
         let best = -1, bd = 1e9; MS.items.forEach((o, i) => { const p = msItemPt(o), d = Math.hypot(p.x - cx, p.y - cy); if (d < bd) { bd = d; best = i; } });
         if (bd > Math.max(130, innerWidth * 0.12)) return;
-        if (best === ans) { shapeTap = null; task = null; endMarks(false); chime(true); burst(MS.items[ans].g.position.clone().setY(1), 26);
+        if (best === ans) { shapeTap = null; task = null; endMarks(false); chime(true); pay(true); burst(MS.items[ans].g.position.clone().setY(1), 26);
           play(['Yes! The ' + MS.items[ans].word + ' one is ' + R.ask + '!', () => cheer(mendy), { wait: 300 }]).then(done); return; }
-        if (!costed && !bonus) { W.misses++; costed = true; } chime(false);
+        if (!costed && !bonus) { W.misses++; costed = true; } chime(false); pay(false);
         const steps = ['Look again.', () => endMarks(true), R.kind === 'tall' ? 'Look at the tops.' : 'Look at the other ends.', () => wait(1500), () => { if (!SHOT) endMarks(false); }];
         if (W.misses >= 2 && !help.done && !bonus) { help.done = true; steps.push(cfg.remember); }
         play([...steps, q]);
@@ -1352,12 +1360,12 @@ export function startGame(cfg) {
         idle();
         const left = o.g.position.x - o.len / 2;
         if (Math.abs(left - LINE_X()) < 0.9) {
-          chime(true); const last = MS.items.filter(q => !q.inBox).length === 1;
+          chime(true); pay(true); const last = MS.items.filter(q => !q.inBox).length === 1;
           if (last) { allow = false; onDrop = null; }
           alignRod(o).then(() => { if (last) compareStep(R, bonus, help).then(resolve); else play(['Yes! On the line.']); });
           return;
         }
-        if (!bonus) W.misses++; chime(false);
+        if (!bonus) W.misses++; chime(false); pay(false);
         moveTo(o, new THREE.Vector3(o.g.position.x, ROD_Y, o.home.z), 300).then(() => { o.home.copy(o.g.position); });
         const steps = ['Not yet! The end must touch the start line.', 'Watch.', () => showLineFor(o)];
         if (W.misses >= 2 && !help.done && !bonus) { help.done = true; steps.push(cfg.remember); }
@@ -1467,8 +1475,8 @@ export function startGame(cfg) {
       shapeTap = (cx, cy) => {
         let best = -1, bd = 1e9; BS.items.forEach((o, i) => { const p = ptOf(o), d = Math.hypot(p.x - cx, p.y - cy); if (d < bd) { bd = d; best = i; } });
         if (bd > Math.max(130, innerWidth * 0.12)) return;
-        if (best === ans) { shapeTap = null; task = null; chime(true); play(['Yes! The ' + BS.items[ans].word + ' is ' + R.ask + '!', () => cheer(mendy), { wait: 300 }]).then(done); return; }
-        if (!costed && !bonus) { W.misses++; costed = true; } chime(false);
+        if (best === ans) { shapeTap = null; task = null; chime(true); pay(true); play(['Yes! The ' + BS.items[ans].word + ' is ' + R.ask + '!', () => cheer(mendy), { wait: 300 }]).then(done); return; }
+        if (!costed && !bonus) { W.misses++; costed = true; } chime(false); pay(false);
         const steps = ['Look at the scale.', () => showHandAt(ptOf(BS.items[ans])), /light/.test(R.ask) ? 'The light side goes up.' : 'The heavy side goes down.', () => wait(1200), () => { if (!SHOT) hand.style.display = 'none'; }];   /* the hand points at the side that went down (up): it SHOWS how to read the scale (K-CLARITY-RULES 16) */
         if (W.misses >= 2 && !help.done && !bonus) { help.done = true; steps.push(cfg.remember); }
         play([...steps, q]);
@@ -1486,14 +1494,14 @@ export function startGame(cfg) {
       onDrop = (o, bi) => {
         idle();
         if (bi < 0 || BS.pans[bi].item) {
-          if (!bonus) W.misses++; chime(false); goHome(o);
+          if (!bonus) W.misses++; chime(false); pay(false); goHome(o);
           const steps = [bi < 0 ? 'Not yet! Put it on a pan of the scale.' : 'That pan is full. Use the other pan.'];
           const free = BS.pans.findIndex(P => !P.item); if (free >= 0) steps.push('Watch.', () => { handOn = o; hand.style.display = 'block'; const hw = ms => (SHOT ? new Promise(r => setTimeout(r, ms)) : wait(ms));
             return hw(1100).then(() => { handOn = null; showHandAt(toScreen(panWorld(free).add(new THREE.Vector3(0, 0.3, 0)))); return hw(1300); }).then(() => { if (!SHOT) hand.style.display = 'none'; }); });   /* the hand goes from the thing to the empty pan */
           if (W.misses >= 2 && !help.done && !bonus) { help.done = true; steps.push(cfg.remember); }
           allow = false; play([...steps, ...ask]).then(() => { if (onDrop) allow = true; }); return;
         }
-        chime(true); const last = BS.pans.filter(P => !P.item).length === 1;
+        chime(true); pay(true); const last = BS.pans.filter(P => !P.item).length === 1;
         if (last) { allow = false; onDrop = null; }
         putOnPan(o, bi).then(() => { if (last) wait(900).then(() => weighStep(R, bonus, help)).then(resolve); else play(['Yes! Now the other one.']); });
       };
@@ -1649,7 +1657,7 @@ export function startGame(cfg) {
       idle();
       if (bi < 0) { goHome(o); play([NB === 1 ? 'Put it in the box.' : 'Put it in a box.']); return; }
       if (o.box === bi) {
-        chime(true); left--;
+        chime(true); pay(true); left--;
         if (left === 0) { allow = false; onDrop = null; stopIdle(); }
         (cfg.mode === 'clues' && clueProof(o).length ? play(clueProof(o)) : Promise.resolve()).then(() => dropInBox(o, bi)).then(() => {
           const yes = (cfg.yes && cfg.yes[o.id]) || cfg.yesDefault(o);
@@ -1662,7 +1670,7 @@ export function startGame(cfg) {
         });
         return;
       }
-      if (!bonus) W.misses++; chime(false);
+      if (!bonus) W.misses++; chime(false); pay(false);
       const lines = cfg.wrong(o, bi);
       goHome(o).then(() => {
         const steps = [lines[0]];
@@ -1733,9 +1741,9 @@ export function startGame(cfg) {
           const pts = [boxAt(i).clone().setY(0.6)]; if (bigTags[i]) pts.push(bigTags[i].position.clone()); counts[i].forEach(q => pts.push(q.g.getWorldPosition(new THREE.Vector3())));
           pts.forEach(v => { const p = toScreen(v), d = Math.hypot(p.x - cx, p.y - cy); if (d < bd) { bd = d; best = i; } }); });
         if (bd > Math.max(120, innerWidth * 0.1)) return;
-        if (best === most) { shapeTap = null; task = null; chime(true); burst(boxAt(best).clone().setY(1.2), 30);
+        if (best === most) { shapeTap = null; task = null; chime(true); pay(true); burst(boxAt(best).clone().setY(1.2), 30);
           play([cfg.mostYes, () => cheer(mendy)]).then(() => { tags.forEach(t => scene.remove(t)); return Promise.all(countBack.map(([o, p, sc]) => { o.g.scale.setScalar(sc); return moveTo(o, p, 300, 0.3); })); }).then(() => done(true)); return; }   /* the things go back into their boxes */
-        if (!costed) { W.misses++; costed = true; } chime(false);
+        if (!costed) { W.misses++; costed = true; } chime(false); pay(false);
         /* a wrong tap SHOWS how: each box's big number grows as it is said, then the hand points at the box with more (review 3: words only) */
         const throb = i => () => { const t = bigTags[i]; if (!t) return wait(300); const s0 = t.scale.x; return tween(700, k => t.scale.setScalar(s0 * (1 + 0.35 * Math.sin(Math.PI * k)))); };
         const handBox = () => { const p = toScreen(boxAt(most).clone().setY(1.1)); hand.style.left = p.x + 'px'; hand.style.top = p.y + 'px'; hand.style.display = 'block'; W.countHelp = (W.countHelp || 0) + 1; return wait(1600).then(() => { hand.style.display = 'none'; }); };
@@ -1816,7 +1824,7 @@ export function startGame(cfg) {
       const hw = ms => (SHOT ? new Promise(r => setTimeout(r, ms)) : wait(ms)); return hw(900).then(() => { showHandAt(toScreen(boxAt(want).clone().setY(1.0))); return hw(900); }); });   /* sorting: the hand goes from the piece to the box it belongs in */
     /* K-CLARITY-RULES 16: every wrong answer on the friend's mistake gets help he can SEE (review 2) */   /* M.sides: the friend's claim is about sides, so the sides light */
     wrong.onclick = () => {
-      if (answered) return; if (!costed) { W.misses++; costed = true; } chime(false); wrong.classList.remove('shake'); void wrong.offsetWidth; wrong.classList.add('shake');
+      if (answered) return; if (!costed) { W.misses++; costed = true; } chime(false); pay(false); wrong.classList.remove('shake'); void wrong.offsetWidth; wrong.classList.add('shake');
       const per = q => { for (let k = 1; k <= q.length; k++) if (q.every((t, i) => t === q[i % k])) return k; return q.length; };
       const patShow = M.pattern && PS ? (M.pattern.bad != null ? [() => { ghost.visible = true; ghost.position.copy(slotAt(M.pattern.bad, PS.n, PS.z)); if (ghost.isGroup) ghost.scale.setScalar(tall ? (WRAP ? (WRAP > 3 ? 0.8 : 0.9) : 0.72) : 1);
           if (M.pattern.fix && BEADS[M.pattern.fix] && !fixCar) { fixCar = beadMesh(M.pattern.fix); fixCar.traverse(c => { if (c.isMesh && c.material && c.material.visible !== false) { c.material = c.material.clone(); c.material.transparent = true; c.material.opacity = 0.6; } }); fixCar.position.copy(slotAt(M.pattern.bad, PS.n, PS.z)).add(new THREE.Vector3(0, tall ? 0.95 : 1.15, 0)); scene.add(fixCar); PS.parts.push(fixCar); pop(); } }]   /* review 4: a see-through car of the right colour floats over the wrong one, so he SEES what belongs there */
@@ -1824,7 +1832,7 @@ export function startGame(cfg) {
       play([...explain, ...patShow, ...(M.join ? [() => joinSide(true)] : []), ...M.explain, ...(measureSlide && MS ? [measureSlide, 'Now we can see.'] : []), ...(M.join ? [() => joinSide(false)] : []), () => { if (!SHOT) clearCorners(d); }, M.ask]);
     };
     right.onclick = () => {
-      if (answered) return; answered = true; j.classList.remove('show'); chime(true); clearCorners(d); clearBars(d); if (M.where) showRing('front', false); if (M.measure) { endMarks(false); if (MS_LINE) MS_LINE.material.color.set('#22304F'); } if (M.pattern) { ghost.visible = false; if (fixCar) fixCar.visible = false; } if (curvyLine) { curvyLine.parent.remove(curvyLine); curvyLine = null; } if (!SHOT) hand.style.display = 'none';
+      if (answered) return; answered = true; j.classList.remove('show'); chime(true); pay(true); clearCorners(d); clearBars(d); if (M.where) showRing('front', false); if (M.measure) { endMarks(false); if (MS_LINE) MS_LINE.material.color.set('#22304F'); } if (M.pattern) { ghost.visible = false; if (fixCar) fixCar.visible = false; } if (curvyLine) { curvyLine.parent.remove(curvyLine); curvyLine = null; } if (!SHOT) hand.style.display = 'none';
       const prove = M.prove && d.marks.length ? ['Show ' + F.name + ' the corners.', () => { task = ['Tap each corner.']; return tapCorners(d); }, () => { task = null; clearCorners(d); }] : [];
       const fixBad = () => { const m = PS.beads[M.pattern.bad], want = BEADS[M.pattern.seq.map((t, i) => i === M.pattern.bad ? M.pattern.fix : t)[M.pattern.bad]];
         if (m.userData.recolor) m.userData.recolor(want.color); else m.material.color.set(want.color); PS.R = { ...PS.R, seq: M.pattern.seq.map((t, i) => i === M.pattern.bad ? M.pattern.fix : t) }; chime(true); return sing(); };
@@ -1839,7 +1847,7 @@ export function startGame(cfg) {
   }
   function end() {
     const m = W.misses, stars = m === 0 ? 3 : m <= 2 ? 2 : 1;
-    W.stars = stars; W.done = true; setName('end'); hand.style.display = 'none'; handOn = null;   /* no help hand left on a box at the end (review 3) */ dots(STEPS);
+    W.stars = stars; W.done = true; if (payOn && window.TLS && TLS.gameEnd) TLS.gameEnd(cfg.id, W.paid.first); setName('end'); hand.style.display = 'none'; handOn = null;   /* no help hand left on a box at the end (review 3) */ dots(STEPS);
     burst(boxAt(0).clone().setY(1.4), 60); chime(true); task = null; cheer(mendy).then(() => cheer(mendy));
     if (LK && PARENTS) { placeFamily(true); LK.family(true, true); }   /* Mommy and Tatty only at the very end, and only once Esti says yes to how they look (?parents=1 to preview) */
     const STAR = on => '<svg viewBox="0 0 100 100"><path d="M50 6l13 28 30 3-23 20 7 30-27-16-27 16 7-30L7 37l30-3z" fill="' + (on ? '#F5B400' : '#EDE6D6') + '" stroke="' + (on ? '#C48F00' : '#D8CFBC') + '" stroke-width="4" stroke-linejoin="round"/></svg>';

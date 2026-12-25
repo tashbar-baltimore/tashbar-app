@@ -1,0 +1,17 @@
+diff --git a/v2/app/games/focus-cart/run.js b/v2/app/games/focus-cart/run.js
+index 7b3107df6..3139d99e4 100644
+--- a/v2/app/games/focus-cart/run.js
++++ b/v2/app/games/focus-cart/run.js
+@@ -491,10 +491,10 @@ function taskSkip(T) { T.state = 'done'; G.idle = (G.idle || 0) + 1; G.run = 0;
+ function taskKey(e, down) { const T = TK.cur, c = e.code; if (!T) return false; let used = true;
+   if (T.kind === 'sled') { if (!down) return false;
+     if (/^(NumpadAdd|Equal|KeyL|ArrowUp|ArrowRight)$/.test(c)) sledAdd(T, 1); else if (/^(NumpadSubtract|Minus|Backspace|ArrowDown|ArrowLeft)$/.test(c)) sledAdd(T, -1);
+-    else if (/^(Enter|NumpadEnter)$/.test(c)) { if (!(document.activeElement && document.activeElement.tagName === 'BUTTON')) sledDone(T); else used = false; } else used = false; }
++    else if (/^(Enter|NumpadEnter)$/.test(c)) { const a = document.activeElement; if (!(a && a.tagName === 'BUTTON') || a.closest('#task')) sledDone(T); else used = false; } else used = false; }   /* REV-G-CART-10: Enter after a mouse click on Add a row is Done, not one more row */
+   else { if (!down) return /^(KeyJ|Space|Enter|NumpadEnter|Backspace|Digit\d|Numpad\d)$/.test(c) && (e.preventDefault(), e.stopImmediatePropagation(), true);
+     const m = /^(?:Digit|Numpad)(\d)$/.exec(c); if (m) jumpType(T, m[1]); else if (c === 'Backspace') jumpType(T, 'x');
+-    else if (/^(KeyJ|Space|Enter|NumpadEnter)$/.test(c)) { if (c.indexOf('Enter') >= 0 && document.activeElement && document.activeElement.tagName === 'BUTTON' && document.activeElement.id !== 'tkJump') used = false; else if (!e.repeat) jumpGo(T); } else used = false; }
++    else if (/^(KeyJ|Space|Enter|NumpadEnter)$/.test(c)) { if (c.indexOf('Enter') >= 0 && document.activeElement && document.activeElement.tagName === 'BUTTON' && !document.activeElement.closest('#task')) used = false; else if (!e.repeat) jumpGo(T); }   /* REV-G-CART-10 MUST: Enter after a mouse click on a pad digit jumps; it never types that digit again (18 became 188) */ else used = false; }
+   if (used) { e.preventDefault(); e.stopImmediatePropagation(); } return used;
+ }
+ function taskScore(T, ok, chose) { const it = T.it, el = document.querySelector('#task .st-go');

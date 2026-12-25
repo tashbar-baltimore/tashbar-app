@@ -1738,7 +1738,14 @@
           if (c < 0) { var got = +(String(ans.extra || '') + ans.join('')); if (dp) got = got / Math.pow(10, dp); if (!add) for (var lz = 0; lz < L - 1 - dp && ans[lz] === 0; lz++) ans[lz] = '';   /* no leading 0 in the answer (05,493 is 5,493) */ drawC(); finish(!bad && Math.abs(got - it.n) < 1e-9, got, b, it.why || ('The answer is <b>' + PV.fmt(it.n) + '</b>.')); return; }
           drawC(); }; });
       };
-      drawC(); return;
+      drawC();
+      /* FIX-SUB5-PHONE 2026-12-25: on a phone (390x844) the column tool's Write key started at y 841, under the bottom edge: he saw the keys
+         but not the one that sends his answer. Once, when the tool first shows: scroll just enough to bring that key up, never past the
+         top of the numbers (they stay in view). */
+      setTimeout(function () { var ck = $('#w .colwrap [data-k="ck"]'), top = $('#w .colwrap'); if (!ck || !top) return;
+        var over = ck.getBoundingClientRect().bottom + 12 - window.innerHeight, room = top.getBoundingClientRect().top - 8;
+        if (over > 0 && room > 0) window.scrollBy({ top: Math.min(over, room), behavior: 'smooth' }); }, 60);
+      return;
     }
     if (it.kind === 'pad') {
       PV.show(sc, head + STAGE.say(it.say) + '<div class="ask2"><div>' + (it.show || '') + '</div><div id="w"></div></div>');
@@ -1795,7 +1802,9 @@
     var one = function () {
       if (li >= levels.length) { done(); return; }
       var L = levels[li], it = L.gen(k), tries = 0;
-      var sig = function (o) { return JSON.stringify(o, function (key, v) { return key.charAt(0) === '_' || key === 'res' ? undefined : v; }); };   /* _steps etc. are added by the tool */
+      var sig = function (o) { return JSON.stringify(o, function (key, v) { return key.charAt(0) === '_' || key === 'res' || key === 'right' ? undefined : key === 'opts' && Array.isArray(v) ? v.map(function (x) { return JSON.stringify(x); }).sort() : v; }); };   /* _steps etc. are added by the tool */
+      /* FIX-SUB5-PHONE 2026-12-25: the choices' order is not part of the question. The page shuffles them when it shows them (L.shufPicks), so after a
+         miss the same question (g4-math/sub5: trade across zeros in 50,000) came straight back, often in the same order: he could tap where the answer was. */
       while (tries++ < 8 && sig(it) === sig(window.__ai)) it = L.gen(k);   /* never the same item twice in a row */
       var head = '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">' + L.name + '<span class="lvl">' + (count + 1) + ' of ' + total + '</span></p>';
       PV.ask(sc, it, 'learn', function (ok) {
@@ -1868,7 +1877,15 @@
       do { set = mk0(); t++;
         var n = set.some(function (x, i) { return i && J(x) === J(set[i - 1]) || last.indexOf(K(x)) >= 0; }) ? 1e6 : set.filter(function (x) { return sh[PV.qkey(x)]; }).length;
         if (n < bestN) { best = set; bestN = n; } } while (t < 12 && bestN > 0);
-      set = best; last = set.map(K); return set; };
+      set = best;
+      /* FIX-FRAC3B-PHONE 2026-12-25: a lesson whose check set is fixed (frac3b opens with 1/4 in 8) draws the same set every time, so when practice
+         ended on that very question, the check opened with it straight back (he had just been shown its answer). Then put another question of
+         the set first, one that is not the question just asked and makes no two the same in a row. */
+      if (set.length > 1 && last.indexOf(K(set[0])) >= 0) for (var j = 1; j < set.length; j++) {
+        if (last.indexOf(K(set[j])) >= 0) continue;
+        var sw = set.slice(); sw[0] = set[j]; sw[j] = set[0];
+        if (!sw.some(function (x, i) { return i && J(x) === J(sw[i - 1]); })) { set = sw; break; } }
+      last = set.map(K); return set; };
     var K = function (x) { return (x && (x.short || '') + '|' + (x.say || x.q || '')) || ''; }, last = []; try { if (window.__ai) last = [K(window.__ai)]; } catch (e) {}   /* nor the question asked just before the check (div3: practice 25 ÷ 5, then check 25 ÷ 5) */
     var run = function (set, which) {
       var i = 0, res = [];

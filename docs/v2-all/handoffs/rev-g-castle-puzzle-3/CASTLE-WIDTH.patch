@@ -1,0 +1,13 @@
+diff --git a/v2/app/lab/castle-puzzle-3/index.html b/v2/app/lab/castle-puzzle-3/index.html
+index 59e9948b7..14e059cd6 100644
+--- a/v2/app/lab/castle-puzzle-3/index.html
++++ b/v2/app/lab/castle-puzzle-3/index.html
+@@ -23,7 +23,7 @@ button.gold{background:linear-gradient(#f6d77c,#d9a93a);color:#2b1d06;border-col
+ .eq{font-size:.78rem;border:1px solid #6d5a48;border-radius:999px;padding:2px 8px;color:#8b7d6a}.eq.on{color:#2b1d06;background:var(--gold);border-color:#f7e2a0}
+ .world{position:relative;min-height:0;border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:#0d0a08}
+ canvas{display:block;width:100%;height:100%;touch-action:none}
+-.head{grid-row:1}.task{grid-row:2}.world{grid-row:3}.rail{grid-row:4}.pad{grid-row:5}
++.head{grid-row:1}.task{grid-row:2}.world{grid-row:3;grid-column:1}.rail{grid-row:4}.pad{grid-row:5}
+ .say{pointer-events:none;position:relative;grid-row:3;grid-column:1;align-self:end;justify-self:center;margin-bottom:10px;z-index:3;width:min(94%,820px);background:#1d1714f2;border:1px solid #8a7259;border-radius:12px;padding:8px 12px 8px 76px;font-size:1rem;line-height:1.35;display:none;min-height:70px}
+ .say.on{display:block}.say.good{border-color:#9bd36a}.say.miss{border-color:#e7a35a}.say b{color:var(--gold)}
+ .zeidy{position:absolute;left:4px;bottom:4px;width:66px;height:66px;background-repeat:no-repeat;background-size:200% auto;background-position:0 0}

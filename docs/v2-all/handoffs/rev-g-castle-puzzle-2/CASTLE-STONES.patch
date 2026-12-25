@@ -1,0 +1,13 @@
+diff --git a/v2/app/lab/castle-puzzle-2/castle.js b/v2/app/lab/castle-puzzle-2/castle.js
+index 80eb7f1c6..a2fcd09f6 100644
+--- a/v2/app/lab/castle-puzzle-2/castle.js
++++ b/v2/app/lab/castle-puzzle-2/castle.js
+@@ -119,7 +119,7 @@ var GA = {
+   begin: function (r) { r.beams = 0; r.stones = 0; if (GA.jump(r.item)) { r.beams = Math.floor(r.item.d[0] / 10); r.stones = r.item.d[0] % 10; } },
+   crank: function (r, id, alt) { if (r.busy) return;
+     if (id === 'tens') { if (alt) { if (r.beams > 0) r.beams--; } else if (r.beams < 15) r.beams++; }
+-    else { if (alt) { if (r.stones > 0) r.stones--; } else if (r.stones < 19) r.stones++; }
++    else { if (alt) { if (r.stones > 0) r.stones--; } else if (r.stones < 9) r.stones++; else { say('10 stones make 1 beam. Take the stones off and turn the tens crank.', 'miss', 2600); return; } }   /* REV-G-CASTLE-PUZZLE-2 MUST: at most 9 stones, so 85 is only 8 beams and 5 stones (7 beams + 15 stones had earned a key) */
+     r.drop = { k: id, t: 0.3 }; guideCheck(r); },
+   onPlate: function (r) { return Math.floor(hero.x) === r.x0 + 12 && Math.floor(hero.y) === 4; },
+   use: function (r, o, alt, rep) { if (!alt && !rep && GA.onPlate(r)) { GA.step(r, 12, 4); return true; }

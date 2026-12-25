@@ -1,0 +1,34 @@
+{
+  "seat": "REV-SPEECH-ENGINES",
+  "exact": "a11cee38e",
+  "page": "kriah-site/tools/speech-bench/pilot (pilot.py, recorder.html, START/SETUP .bat, models.lock.json) + teaching/teach-audio.js, plan.js + engines self-tests + docs/kriah/royal/teaching-sounds (register.json, TEACHING-PLAN.md) + docs/kriah/royal/speech-kit/RECEIPT-PILOT-KIT.md",
+  "builder": "C session_01AAtYymA1PAu7mozDtKdmwc",
+  "reviewer": "session_012D4Av6HF3r7TXAumKnNgpV (fresh: built nothing in Kriyah, the speech kit or the teaching plan; not C, 3CC, Enterprise or Dot)",
+  "date": "2026-12-25",
+  "how": "Control-only. Read pilot.py and teach-audio.js in full. Ran every shipped self-test at the exact commit. Own probes (handoffs/rev-speech-engines/probe.py, teach-probe.js) on made-up sessions with SILENT 16 kHz WAVs and a stand-in Audio: no microphone, no voice, no model, no child data, nothing installed on a school machine. The patch was checked the same way, plus the real recorder page in Chromium with a fake device (br.py).",
+  "verdict": "NOT PASSED (2 MUST, 3 SHOULD, 1 NIT); a tested 55-line patch clears both MUSTs and 2 SHOULDs",
+  "self_tests_at_exact": {"pilot.py": "26 ok, 0 fails", "run.py": "13 ok, 0 fails (the board line says 14; 8494776 updated the receipt counts after this commit)", "score.js": "14 ok", "hyps.js": "16 ok", "clips.js": "15 ok", "kit.js": "47 ok", "teach-audio.test.js": "23 ok"},
+  "must": [
+    "MUST-1 'delete V1' leaves that adult's audio. listeners() puts the blind copies in <data>/listen/V1 (COPY-PLAN: L1/<code>.wav, L2/<code>.wav, plus the BLIND sheets, KEY.csv and actual-truth.csv), but delete(code) wipes only sessions/V1, truth/V1 and heard/V1.jsonl. Probe: after delete V1, listen/V1/L1/ABC234.wav, listen/V1/L2/XYZ567.wav and listen/V1/BLIND-L1.csv remain, while it prints 'DELETED V1' for the coordinator to sign on paper. Only 'delete --all' removes listen/. Fix: add listen/<code> to the per-code wipe.",
+    "MUST-2 A TEST session records from the real microphone with no team check and while ONLINE. record(code, test=True) skips both team_ok and need_offline, and session TEST needs no consent answers. Probe: with need_offline made to refuse (the machine counts as online) and no team.json, record TEST opens the card server and a clip POST returns 200. The receipt and board say the code refuses recording while online and without the 7-yes team check; for TEST it does not (only the screen's banner 'plumbing only. Never a person's voice.' stands in the way). Fix: need_offline for TEST too (the beep check works offline)."
+  ],
+  "should": [
+    "SHOULD-1 The card server checks only the client IP, not Host or Origin: a request with Host evil.example and Origin http://evil.example gets /state (all 100 cards) and a cross-origin POST /skip changes session.json (both 200). Offline use makes a remote page unlikely, but a local page or DNS rebinding can still drive it. Fix (in the patch): Host must be 127.0.0.1:<port>, Origin absent or the same; the real recorder page still works (Chromium, fake device: 100 cards, POST 200).",
+    "SHOULD-2 teach-audio.js plays any register 'file': a remote URL ('https://elsewhere.example/bet.mp3') or a path out of sfx/ ('../../private/V1/P01-A.wav') both return 'clip'. sha256 is checked only for its shape; the bytes are never checked before play, so 'sha-pinned' holds only if the register and the files are reviewed together. Fix in the patch: a plain file name with an audio extension (no '/', ':' or '..'); checking the bytes against sha256 (fetch + crypto.subtle.digest) is left to C.",
+    "SHOULD-3 made_with refuses only the words tts/synth/generat/clone/model; a named product ('ElevenLabs') passes, so synthetic:false is the only guard. A human must still sign each clip (teacher_approval), so this is a SHOULD: an allowed list of how it was made (e.g. 'microphone') instead of a refused list."
+  ],
+  "nit": ["finish TEST writes consent_ref 'V1' (a TEST manifest names a volunteer's consent); the patch writes 'TEST'."],
+  "good": [
+    "Data folder: a OneDrive path and a folder inside a git checkout are refused; a plain folder is accepted.",
+    "Team: any 'no' or a name instead of yes/no stops it; no names are stored.",
+    "Session: name as code, delete-by past 30 days, missing individual consent, unknown havara, a code reused while files exist: all refused.",
+    "WAV rules (16 kHz mono 16-bit, 0.2-10 s), unknown card, Again once only: as the receipt says.",
+    "export refuses a report with a card id or Hebrew.",
+    "recorder.html: relative fetch only, no localStorage/sessionStorage/IndexedDB, raw mic (no echo/noise processing).",
+    "teach-audio: an approved clip from a granted source plays; everything else returns 'grownup'; listening paused while a clip plays (shipped test 23 ok). register.json has 0 clips and no granted source, so today every line is 'grownup', as the plan says.",
+    "run.py refuses any file whose sha256 is in the teaching register (self-test)."
+  ],
+  "not_run": ["prepare / fetch-models / verify / dry-run (1.8 GB of models from hosts this session does not reach; the receipt's dry-run is the builder's, not re-run)", "a real Windows install", "any voice, any accuracy"],
+  "patch": "docs/v2-all/handoffs/rev-speech-engines/REV-SPEECH-ENGINES.patch (applies clean to a11cee38e; pilot self-test 26 ok, teach-audio 23 ok, clips 15 ok after it; probes P1-P4 and the two path probes pass; SHOULD-2 sha bytes and SHOULD-3 left to C)",
+  "next": "C applies the patch (or its own fix) on claude/claim-speech-engines; a fresh reviewer (not C, not me) re-checks with probe.py / teach-probe.js. No approval to record anyone."
+}

@@ -1,0 +1,13 @@
+diff --git a/v2/app/games/flight/world.js b/v2/app/games/flight/world.js
+index 1f64bff7f..54587f309 100644
+--- a/v2/app/games/flight/world.js
++++ b/v2/app/games/flight/world.js
+@@ -377,7 +377,7 @@ export async function createWorld(canvas) {
+       placePlane(p, f.t >= 1 ? p.clone().add(tan) : ah, bank);
+       while (f.at.length && u >= f.at[0].u) f.at.shift().fn();
+       if (f.t >= 1) { flightTan = tan.clone(); flight = null; rejoin(); f.done(); } }
+-    else if (pilot && !paused) pilotStep(dtP, t);   /* his own flying keeps the 0.05 s step: on a slow machine the plane he steers never jumps half a crossing in one frame */
++    else if (pilot && !paused) { for (let r = dt; r > 1e-4 && pilot && !paused; r -= 0.05) pilotStep(Math.min(0.05, r), t); }   /* REV-G-FLIGHT-CLOCK SHOULD-1: steps of at most 0.05 s, as many as the frame needs: real time on a slow machine, and the plane still never jumps half a crossing */   /* his own flying keeps the 0.05 s step: on a slow machine the plane he steers never jumps half a crossing in one frame */
+     else if (pilot) { /* paused: the plane holds still */ }
+     else { loopA += dt * 0.32 * speedK; const p = loopPos(loopA), ah = loopPos(loopA + 0.02); placePlane(p, ah, -0.32);
+       if (trick) { trick.t = Math.min(1, trick.t + dt / 1.6); const k = Math.sin(trick.t * Math.PI), e = trick.t * trick.t * (3 - 2 * trick.t);   /* a trick for a run: a roll, a loop or a wing-over, never the same twice */

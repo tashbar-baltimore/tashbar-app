@@ -1,0 +1,36 @@
+{
+  "id": "REV-G-CART-3: fresh cold play of the Downhill Run (games/focus-cart) at exact d21366dd6 (G-CART part 5)",
+  "reviewer": "independent (built, fixed and reviewed none of the Downhill Run before): session_01T4M7XogVSThs6dthWizYv6, lock claude/claim-rev-g-cart-3",
+  "date": "2026-12-25",
+  "kind": "game",
+  "how": "Built exact d21366dd6. Builder's checks: focus-run.js 3 ok 0 fails, focus-cart.js 7 ok 0 fails. My own driver (not the builder's): 9 whole races to the end card, T1-T4 at 1366x768 (typed top-row digits, keys) and 390x844 (touch taps), T1 390 twice; 2 planned misses each (gates 2 and 6); after every answer a boy taps the green answer again at once; idle 45 s at 1366 and 390. Emulated Chromium, software GL: NOT a Chromebook, no sound heard.",
+  "verdict": "PASSES (no MUST)",
+  "evidence": {
+    "races": "9 of 9 to the end card, 0 page errors",
+    "old_answer_taps": "99 taps on the last gate's green answer right after it was judged: none chose the next gate (the only 'acted' reading was the last gate's own choice)",
+    "typed": "4 races at 1366: every typed answer lit and chose its gate (0 failures)",
+    "misses": "only the 18 planned misses; 0 unplanned; every fact came back and was fixed ('You fixed 2 x 8 and got it right the next time!')",
+    "miss_lines": "18 read: all true and said once, e.g. 'Not 77. That is 11 groups of 7.' / '10 x 7 is 70. Take away one 7: 63.'",
+    "missions": "T1 200 of 200 crystals, mission done; T2 ahead of both twins, mission done (1st at 390, 2nd behind the leader at 1366, shown honestly); T3 5 of 5 rockslides, mission done; T4 with 2 misses 2nd both sizes, 'Mission not yet: Beat Sam the Champ to the finish.'",
+    "stars": "8 first-try of 12 -> 1 star every race (honest)",
+    "end_card_1366": "fits: panel 88-681, 133-636, 151-618 of 768; Race/Done visible",
+    "idle": "45 s no input at 1366 and 390: $0.00, nothing in the log, 0 errors"
+  },
+  "scores": {
+    "feel": 4,
+    "words": 3,
+    "fair": 4,
+    "answers": 5,
+    "never_blocks": 4
+  },
+  "should": [
+    "390x844 end card after a WIN (cup line + next course): Race/Done sit below the card's fold (panel 34-810, button cut at the bottom); he must scroll inside the card to find the gold button. T4 loss card fits.",
+    "Two miss lines are short on the why: T4 'Not 57. Add one 6, not 9: 54.' (does not say 8 x 6 = 48 first); T2 'Not 40. Double 16 is 16 + 16 = 32.' then the way 'Double 8 is 16. Double 16 is 32.' (double 16 said twice, 40 never explained). forms.js lines 59, 61, 67.",
+    "Two 'of 12' numbers on screen that differ at 1366 (left 'Gates 3 of 12', right '4 of 12')."
+  ],
+  "nit": [
+    "FOCUS report caught{} is keyed 'undefined' (run.js line 165 passes the lure without a kind); it only reaches window.__runEnd today, not a teacher screen.",
+    "390 miss card breaks '8 x 5 = / 40' across lines."
+  ],
+  "still": "a person playing T1-T4 at both sizes; a real Chromebook FPS read and sound."
+}

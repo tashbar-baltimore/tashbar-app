@@ -119,6 +119,10 @@
     /* GAMES 2.0 MISSIONS: one small street goal a stretch, his choice to try (never needed, never about the errands): pick up 3 apples,
        no bumps, or pass Dovi when he is ahead. Five missions done earn SPRING WHEELS (he can hop even the goat). */
     var behind = (o.rival || 0) > (o.at || 0) + 0.05, MS = [{ id: 'apples', t: 'Pick up 3 apples' }, { id: 'clean', t: 'No bumps on this street' }].concat(behind ? [{ id: 'pass', t: 'Pass Dovi' }] : []);
+    /* G-MARKET-5 (2026-12-25; REV-G-MARKET-G2 SHOULD 'missions can be done without skill'): on a corner stretch the mission IS the skill:
+       read Zeidy's sign and pick the right way before the wagon has to stop and wait for him. */
+    if (o.ms) { MS = MS.filter(function (x) { return o.ms.indexOf(x.id) >= 0; }); if (!MS.length) MS = [{ id: 'clean', t: 'No bumps on this street' }]; }   /* ADOPTED 19:43: each mission keeps its own kind of street goal */
+    if (C) MS = [{ id: 'sure', t: 'Pick the right way before the wagon stops' }];
     var mis = o.k >= 1 && !o.short ? MS[(Math.random() * MS.length) | 0] : null, misDone = false, passedHere = 0;
     var cs = C ? { x: o.cx, shown: false, chose: false, passed: false, wait: false, settle: 0, glow: 0, banner: '', bannerT: 0, lane: -1, ok: null } : null;
     D.corner = cs ? { kind: C.kind, right: C.right, ask: C.ask, shown: false, waiting: false, passed: false, ok: null } : null;
@@ -126,13 +130,13 @@
     var sparks = [], words = [], stats = { bumps: 0, apples: 0, near: 0 }, rivalLane = 0, rivalWob = 0, rivalGo = 0, wasAhead = null, finished = false, homeSaid = false, tightSaid = false;
     D.running = true; D.paused = false; D.stats.stretches++; if (o.short) { D.stats.shortcuts++; note('shortcut'); } if (o.boost) { D.stats.boosts++; note('boost' + o.boost); }
     play.classList.add('mk-driving'); cv.classList.remove('out'); hopBtn.hidden = false;
-    var line = o.short ? 'The shortcut! Through the alley!' : o.boost === 2 ? 'Shmuli races ahead!' : o.boost ? 'First try! Shmuli runs faster!' : o.final ? 'Faster now: the clock is ticking toward four!' : '';
+    var line = o.mline ? o.mline : o.short ? 'The shortcut! Through the alley!' : o.boost === 2 ? 'Shmuli races ahead!' : o.boost ? 'First try! Shmuli runs faster!' : o.final ? 'Faster now: the clock is ticking toward four!' : '';
     var touch = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
     if (!line && turbo) line = 'You have ' + (turbo === 1 ? 'a turbo' : '2 turbos') + '. Fire one when the street is clear!';
     if (o.newSprings) line = 'Spring wheels! Now you can hop right over a goat.';
-    if (!line && mis) line = 'Mission: ' + mis.t + '!';
+    if (!line && mis) line = 'Goal: ' + mis.t + '!';
     hint.innerHTML = o.first ? (touch ? '<b>Steer:</b> tap a lane. <b>Hop:</b> Hop. <b>Hold</b> Fast or Slow.' : '<b>Steer:</b> ↑ ↓ <b>Hop:</b> Space. <b>Hold</b> → faster, ← slower. <b>T</b> turbo.') : line ? '<b>' + line + '</b>' : '';
-    hint.classList.toggle('on', !!hint.innerHTML); clearTimeout(hint._t); hint._t = setTimeout(function () { hint.classList.remove('on'); }, o.first ? 5500 / SPEED : 2400 / SPEED);
+    hint.classList.toggle('on', !!hint.innerHTML); clearTimeout(hint._t); hint._t = setTimeout(function () { hint.classList.remove('on'); }, o.first ? 5500 / SPEED : (o.mline ? 4200 : 2400) / SPEED);
     var tBtn = ctl.querySelector('.mk-turbo'), bBtn = ctl.querySelector('.mk-bell');
     function tools() { tBtn.querySelector('b').textContent = turbo; tBtn.classList.toggle('ready', turbo > 0); tBtn.classList.toggle('on', tb > 0); tBtn.disabled = turbo <= 0;
       bBtn.hidden = !bellOk || !!(cs && cs.shown && !cs.passed); bBtn.disabled = bellUsed; }   /* the bell steps aside while the corner signs are up */
@@ -143,7 +147,7 @@
     /* ---------- his controls ---------- */
     function up() { if (S.lane > 0) { S.to(S.lane - 1); D.stats.steers++; note('steer'); } }
     function down() { if (S.lane < 2) { S.to(S.lane + 1); D.stats.steers++; note('steer'); } }
-    function hop() { if (S.jump()) { D.stats.hops++; note('hop'); snd('sfx-jump-1', 0.35); chose(); } }
+    function hop() { if (S.jump()) { D.stats.hops++; note('hop'); snd('sfx-jump-1', 0.35); } }   /* a hop is not a pick: at a corner only ↑ ↓, → or a tap on a sign picks (REV-G-MARKET-G2 SHOULD 1) */
     /* THE CORNER: any steer, tap or hop after the signs come into view is his own pick; standing at the corner he has a moment to settle */
     function chose() { if (cs && cs.shown && !cs.passed) { cs.chose = true; cs.settle = 0.9; } }
     function fire() { if (finished || D.paused || turbo <= 0) return; turbo--; tb = Math.min(5, tb + 2.6); D.stats.turbos++; note('turbo');
@@ -156,7 +160,7 @@
     function key(e) { if (finished || e.ctrlKey || e.metaKey || e.altKey || D.paused) return; var k = e.key;
       if (k === 'ArrowUp' || k === 'w' || k === 'W') { up(); chose(); e.preventDefault(); }
       else if (k === 'ArrowDown' || k === 's' || k === 'S') { down(); chose(); e.preventDefault(); }
-      else if (k === 'ArrowRight' || k === 'd' || k === 'D') { held.fast = 1; held.slow = 0; if (cs && cs.wait && !e.repeat) { chose(); cs.settle = 0; } e.preventDefault(); }   /* at the corner a fresh press of Go takes the way he is in */
+      else if (k === 'ArrowRight' || k === 'd' || k === 'D') { held.fast = 1; held.slow = 0; if (cs && cs.shown && !cs.passed && !e.repeat) { chose(); if (cs.wait) cs.settle = 0; } e.preventDefault(); }   /* once the signs show, a fresh press of Go takes the way he is in (G-MARKET-5: before, only after the wagon stopped, so a boy already in the right way could not go on without stopping) */
       else if (k === 'ArrowLeft' || k === 'a' || k === 'A') { held.slow = 1; held.fast = 0; e.preventDefault(); }
       else if (k === 't' || k === 'T' || k === 'Shift') { fire(); e.preventDefault(); }
       else if (k === 'b' || k === 'B') { bell(); e.preventDefault(); }
@@ -164,7 +168,7 @@
     function keyUp(e) { var k = e.key; if (k === 'ArrowRight' || k === 'd' || k === 'D') held.fast = 0; if (k === 'ArrowLeft' || k === 'a' || k === 'A') held.slow = 0; }
     function blur() { held.fast = 0; held.slow = 0; }
     var pFast = ctl.querySelector('.mk-fast'), pSlow = ctl.querySelector('.mk-slow');
-    function pedal(b, on) { return function (e) { if (D.paused) return; if (e && e.preventDefault) e.preventDefault(); if (on) { held[b] = 1; held[b === 'fast' ? 'slow' : 'fast'] = 0; if (b === 'fast' && cs && cs.wait) { chose(); cs.settle = 0; } } else held[b] = 0; }; }
+    function pedal(b, on) { return function (e) { if (D.paused) return; if (e && e.preventDefault) e.preventDefault(); if (on) { held[b] = 1; held[b === 'fast' ? 'slow' : 'fast'] = 0; if (b === 'fast' && cs && cs.shown && !cs.passed) { chose(); if (cs.wait) cs.settle = 0; } } else held[b] = 0; }; }
     pFast.onpointerdown = pedal('fast', 1); pFast.onpointerup = pFast.onpointerleave = pFast.onpointercancel = pedal('fast', 0);
     pSlow.onpointerdown = pedal('slow', 1); pSlow.onpointerup = pSlow.onpointerleave = pSlow.onpointercancel = pedal('slow', 0);
     tBtn.onclick = function () { fire(); }; bBtn.onclick = function () { bell(); };
@@ -239,7 +243,7 @@
         if (cs.chose && cs.settle > 0) cs.settle = Math.max(0, cs.settle - dt);
         var waitHere = !cs.chose || cs.settle > 0;
         if (waitHere && cDist < 14) cEase = Math.max(0.12, (cDist - STOP) / 10) * (held.fast && cs.chose ? 2 : 1);
-        if (!cs.chose && cDist <= STOP + 0.1) { if (!cs.wait) { cs.wait = true; D.stats.cornerWaits++; note('corner-wait'); D.corner.waiting = true; } me = Math.min(me, cs.x - STOP); spd = 0; cEase = 0; }
+        if (!cs.chose && cDist <= STOP + 0.1) { if (!cs.wait) { cs.wait = true; cs.waited = true; D.stats.cornerWaits++; note('corner-wait'); D.corner.waiting = true; } me = Math.min(me, cs.x - STOP); spd = 0; cEase = 0; }
         else if (cs.wait && !waitHere) { cs.wait = false; D.corner.waiting = false; }
         else if (cs.wait && cs.chose && cDist <= STOP + 0.1) { me = Math.min(me, cs.x - STOP); spd = 0; cEase = 0; }
       }
@@ -248,6 +252,7 @@
       spd += (target * endEase - spd) * (1 - Math.exp(-4 * dt)); if (cEase === 0) spd = 0; me += spd * dt;
       if (cs && cs.shown && !cs.passed && me >= cs.x) { cs.passed = true; var ln = Math.round(S.x); cs.lane = ln; cs.ok = ln === C.right; D.corner.passed = true; D.corner.ok = cs.ok; D.corner.waiting = false; D.corner.lane = ln;
         var bx = g.px, by = laneY(g, C.right);
+        if (mis && mis.id === 'sure' && !misDone && cs.ok && !cs.waited) missionDone(g);
         if (cs.ok) { D.stats.cornerRight++; note('corner-right'); L = Math.max(me + 9, L - 12); cs.banner = C.yes; cs.bannerT = 2.2; say('Shortcut!', bx + g.ppm * 3, g.h * 0.5, true); spark(bx, by - g.hS * 0.5, 22); snd('sfx-bell-1', 0.5); snd('sfx-whoosh', 0.4); }
         else { D.stats.cornerWrong++; note('corner-wrong'); L += 8; cs.banner = C.why(ln); cs.bannerT = 3.6; cs.glow = 3.6; cs.look = 2.8; say('The long way round!', bx + g.ppm * 3, g.h * 0.5); snd('sfx-boing-1', 0.3);
           if (window.STAGE && STAGE.speak) STAGE.speak(C.why(ln)); } }
@@ -327,7 +332,7 @@
         cx.lineWidth = 6; cx.strokeStyle = 'rgba(60,30,10,0.85)'; cx.strokeText(w.text, x, y); cx.fillStyle = w.big ? '#ffd65a' : '#fff'; cx.fillText(w.text, x, y); cx.restore(); return true; });
       /* the mission chip (top left) and its payoff */
       if (mis && !misDone && (mis.id === 'apples' ? stats.apples >= 3 : mis.id === 'pass' ? passedHere > 0 : false)) missionDone(g);
-      if (mis && (!cs || !cs.shown || cs.passed) && !hint.classList.contains('on')) {   /* the start line says the mission first; then the chip keeps it */ var mt = misDone ? 'Mission done! ✓' : mis.id === 'apples' ? 'Mission: 3 apples (' + Math.min(3, stats.apples) + '/3)' : mis.id === 'clean' ? (stats.bumps ? 'Mission: no bumps ✗' : 'Mission: no bumps') : 'Mission: pass Dovi';
+      if (mis && (!cs || !cs.shown || cs.passed) && !hint.classList.contains('on')) {   /* the start line says the mission first; then the chip keeps it */ var mt = misDone ? 'Goal done! ✓' : mis.id === 'apples' ? 'Goal: 3 apples (' + Math.min(3, stats.apples) + '/3)' : mis.id === 'clean' ? (stats.bumps ? 'Goal: no bumps ✗' : 'Goal: no bumps') : mis.id === 'sure' ? (cs && cs.passed ? 'Goal: right way, no stop ✗' : 'Goal: right way, no stop') : 'Goal: pass Dovi';
         cx.save(); var mf = Math.round(Math.max(15, Math.min(20, g.w / 60))); cx.font = '800 ' + mf + 'px system-ui, sans-serif'; var mw = cx.measureText(mt).width + 24, my = g.h > g.w * 1.1 ? g.h * 0.215 : g.h * 0.215;
         cx.fillStyle = misDone ? 'rgba(20,110,50,0.9)' : 'rgba(40,24,8,0.82)'; cx.beginPath(); cx.roundRect ? cx.roundRect(10, my, mw, mf + 16, 10) : cx.rect(10, my, mw, mf + 16); cx.fill();
         cx.fillStyle = misDone ? '#fff' : '#ffd65a'; cx.textBaseline = 'top'; cx.fillText(mt, 22, my + 8); cx.restore(); }
@@ -347,7 +352,7 @@
       if (typeof o.onTick === 'function') o.onTick(D.race);
       raf = requestAnimationFrame(frame);
     }
-    function missionDone(g) { misDone = true; D.stats.missions++; note('mission-' + mis.id); snd('game-sfx-crystal', 0.5); say('Mission done!', g.px + g.ppm * 3, g.h * 0.45, true); spark(g.px, laneY(g, S.x) - g.hS * 0.5, 18, '120,255,150'); }
+    function missionDone(g) { misDone = true; D.stats.missions++; note('mission-' + mis.id); snd('game-sfx-crystal', 0.5); say('Goal done!', g.px + g.ppm * 3, g.h * 0.45, true); spark(g.px, laneY(g, S.x) - g.hS * 0.5, 18, '120,255,150'); }
     function stop(gone) { if (finished) return; if (mis && mis.id === 'clean' && !misDone && !stats.bumps && !gone && gLast) missionDone(gLast); finished = true; cancelAnimationFrame(raf); D.running = false;
       removeEventListener('keydown', key); removeEventListener('keyup', keyUp); removeEventListener('blur', blur); held.fast = held.slow = 0; ctl.hidden = true; cv.removeEventListener('pointerdown', pdown); cv.removeEventListener('pointerup', pup); hopBtn.onclick = null; hopBtn.hidden = true;
       var rep = M.report(); D.fps.push(rep); note('arrive');

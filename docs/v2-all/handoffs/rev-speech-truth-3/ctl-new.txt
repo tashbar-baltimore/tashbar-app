@@ -1,0 +1,4 @@
+base (0, ['havara yeshivish; scored against adjudicated actual truth per speaker; tau 0.3 from calibration speakers V1 V3 on calibration pairs only', '  HEADLIN
+cal NOT_YET->RIGHT (0, ['havara yeshivish; scored against adjudicated actual truth per speaker; tau NONE: no safe operating point (no threshold is safe and usef
+cal RIGHT->NOT_YET (0, ['havara yeshivish; scored against adjudicated actual truth per speaker; tau NONE: no safe operating point (no threshold is safe and usef
+held-out pairs inverted (0, ['havara yeshivish; scored against adjudicated actual truth per speaker; tau 0.3 from calibration speakers V1 V3 on calibration pair

@@ -1,0 +1,25 @@
+{
+  "seat": "REV-FIX-SKY-LABEL",
+  "reviewer": "session_01AAtYymA1PAu7mozDtKdmwc",
+  "builder": "session_015qUdtmpGrUMuMvnC96qe7r",
+  "commit": "70df02393 (docs/v2-all/handoffs/fix-sky-label/SKY-LABEL.patch; fix commit 58b262fd1)",
+  "applied_to": "claude/v2-all b8b3e17fa (applies cleanly)",
+  "date": "2026-12-25",
+  "independence": "Built none of Sky Bridges or this fix. Disclosed: I passed the earlier test-only REV-FIX-SKY-BOOST ecc2b90e1.",
+  "verdict": "NOT PASSED (1 MUST)",
+  "kits": "sky-bridges-label.js 5 ok alone (with two of my play browsers running at the same time: 4 ok, 1 fail at 1366, see SHOULD-1); sky-bridges.js 18 ok; half.js 7 ok. Emulated Chromium + SwiftShader, not a Chromebook.",
+  "play": [
+    "A5 at 1366, real number keys and Enter, about 1.5 s a card, every 6th first try wrong, 330 s: 18 answers, 15 bridges, 3 misses; each miss built the wrong length (2 + 8 = 11: one beam too long, red tip past the edge) and came back as 'Again'; boost banked 3; pause (P) held the card and the world for 4 s; no page errors.",
+    "A5 at 390, real taps on the number pad and Build, slow (6 s a card), every 5th first try wrong, 330 s: 14 answers, 12 bridges, misses came back as 'Again'; pause held; no page errors.",
+    "Every A5 card read 'SUMS WITH 8 OR 9' above a sum with an 8 or a 9 at both sizes (screenshots checked): the reported 'ADD 8 AND 9' over '9 + 2' is fixed."
+  ],
+  "must": [
+    "MUST-1 (plain words, CLAUDE.md: a line a boy can misread is fixed before it goes live): three other level names in the same game still read as an order with other numbers, right over the fact: D1 'DIVIDE BY 1, 2, 5 AND 10' over '8 ÷ 2 =' (seen at 390), M3 'Times 5 and 10' over '6 × 10 = ?', M1 'Times 0 and 1'. Same defect as A1/A5. Rename them the same way (e.g. 'Facts with 5 or 10', 'Facts with 0 or 1', 'Sharing by 1, 2, 5 or 10' or the owner's plainer words) and widen the test's ORDER pattern to times/divide/multiply so it catches them."
+  ],
+  "should": [
+    "SHOULD-1: the boost half of sky-bridges-label.js needs its first hook answer to count as 'quick'. With other browsers running on the same machine it failed at 1366 with 'a quick right answer banked 0 boosts (cannot test)' and then a chain of follow-on fails; alone it passed. On a loaded CI shard this can flake; give the precondition its own margin (e.g. answer the moment the card is armed and retry once if no boost was banked, saying so)."
+  ],
+  "notes": [
+    "Depth bar (GAME-FEATURE-CATALOG step 5) not graded here: this seat is a two-name label fix plus a test. What I saw: the wrong answer builds a bridge of the wrong length, which is the math itself; decisions per minute were low on this emulated machine (about 3 a minute at 1366 with 1.5 s thinking), not a Chromebook measure."
+  ]
+}

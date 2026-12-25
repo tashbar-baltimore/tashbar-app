@@ -292,7 +292,7 @@ WSU({
 "notes": [
 "c, l at the start.",
 "Short i.",
-"f at the end. Write two f's. But <b>if</b> has one f."
+"f at the end. Write two f's. But the word <b>if</b> has one f."
 ],
 "end": "Short vowel, then f at the end: most often ff."
 }
@@ -367,7 +367,7 @@ WSU({
 ],
 "right": 0,
 "n": "ff",
-"why": "Short i, then f: most often <b>ff</b>. cl-i-ff. But <b>if</b> has one f.",
+"why": "Short i, then f: most often <b>ff</b>. cl-i-ff. But the word <b>if</b> has one f.",
 "pay": "Cliff has ff!",
 "w": "cliff"
 },

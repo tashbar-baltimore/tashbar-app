@@ -1,0 +1,28 @@
+{
+ "id": "REV-G-ORBITAL-6: fresh independent cold play of Orbital Expedition proof 6 (varied coordinate practice decks) at exact a04cee9dd16f059660055d52c85a2a96e46469d7 (claude/claim-g-orbital-expedition)",
+ "reviewer": "independent (built, fixed and reviewed none of Orbital before): session_01884AzBShwfLS2xY1WsYWLJ, lock claude/claim-rev-g-orbital-6",
+ "date": "2026-12-25",
+ "kind": "game",
+ "how": "Served the exact commit's v2/app (python http.server). Plays use the UNCHANGED page; a separate review copy only adds one line exposing the closure's own functions (practicePool, practiceVerdict, makePlan, crateTrio, makeReceivingDocks) for the data checks. Data (orbdata.js, deck.js): my own answer for every job (drop from 'Dock at', missing corner from the three lit corners, walk from base + offsets), every one of the 121 grid points through the game's judge, 20,000 cargo crate layouts and 20,000 receiving-dock layouts against looks-only rules, 300 Play again plans. Play (play.js), my own driver, reading the job from the screen: 1366 held arrow keys + Space, iPhone 13 (390) map taps + one job on the arrow pad, 150% (911x512 at dpr 1.5) mouse clicks; 3 expeditions each with Play again; in the first: 10 s idle, Escape pause, two corner misses, a walk swap miss, a wrong receiving dock. Then a 5-minute run at 1366 with 3 s thinking before every move. Emulated Chromium: NOT a Chromebook, not a person.",
+ "verdict": "NOT PASSED (1 MUST, layout at 150%, older than proof 6; everything proof 6 added passes)",
+ "must": [
+  "At 150% (911x512, a 1366 Chromebook at 150%) the job words and the place he counts from are never on screen together. The page is 740 px tall for 512. At the start of a job the task 'Dock at (6, 4)' shows, but the map's rows 0-1, the ACROSS numbers 0-10, the Dock button (625-669 px) and the arrow pad (635-679 px) are below the screen; once he flies, the page scrolls to the ship (scrollY 27 -> 228) and then the Dock button and row 0 show but the task line is gone (measured: askVisible false while actVisible true). Jobs that start or end on row 0-1 (cargo bases at y = 0, docks at y = 1) are off screen at the start. 'Start counting at (0, 0). Read across, then up.' cannot be done without scrolling back and forth on every job. Same at 1024x576 (801 of 576); 1366x768, 1280x720 and 390 fit. The layout is unchanged since proof 5 (whose review saw the scroll and accepted it as reachable); I do not accept it, because the scroll hides the job itself. Fix is layout only: at short heights fit the task, the map and the controls into the screen (smaller header, map sized to the height left, or task beside the map)."
+ ],
+ "good": [
+  "Data, 0 problems: pools are exactly the claimed 1596 (drop 72, corner 1024, walk 500), all unique; 40 real bank items keep their real level and index (drop G2/G1/G4, corner G3/G4, walk G3/G4), the other 1556 are marked orbital-equivalent with item null. Every job's answer equals my own; of 193,116 judged points exactly one per job is accepted; every corner is a true rectangle; every walk has across != up, both 1-5; everything inside 0-10; every swap is named 'swap'.",
+  "Honest provenance: G1-G4 share one skill and lesson (MATH.GEO.L05.03, g4-math/grid5), so a generated job's receipt (level G2 drop, G3 corner/walk, item null, practiceId, practiceSource orbital-equivalent) names the true skill; every receipt in 12 expeditions checked.",
+  "Play again: no repeat within an expedition; the first repeat comes exactly when a deck runs out (pick 68 of 72, 1020 of 1024, 496 of 500), as written; 36 different jobs in each 3-expedition run.",
+  "No looks bias worth a boy's guess: over 20,000 cargo layouts the right crate is the cluster middle 0.34, most-right 0.33, highest 0.33 (chance 0.33); receiving docks the same.",
+  "Physical cargo and dock: a wrong crate never tows, a right crate tows and then only the asked dock delivers; idle 10 s changes nothing (Dock stays off); Escape pauses the clock; two misses open 'Try another way / Watch me first'; the swap miss says 'You switched across and up. Start at the green base.'",
+  "1366, 390, 150%: every button at least 44 px, nothing wider than the screen, 0 page errors, 0 failed files in 10 runs. A fluent expedition takes about 40-60 s for the driver; at a boy's pace 5.2 minutes gave 3 full expeditions."
+ ],
+ "should": [
+  "The corner help example always lands on (4, 3). For 16 of the 1024 corner jobs (all generated, none from the bank) (4, 3) is his own answer, so 'Here is a different example' shows his exact point. Choose another example when the job's answer is (4, 3), as the drop and walk examples already do. Only after help, so no false first-try credit.",
+  "The crate nearest the board edge is the right one only 0.22 of the time (chance 0.33), so 'never the edge crate' wins 0.39: a small lean from crateTrio's retries near the edges. Not a giveaway."
+ ],
+ "evidence": {
+  "runs": "p-1366, p-390, p-150 (3 expeditions each), p-1366-long (5.2 min, THINK=3000)",
+  "150%": "911x512: docH 740, ask 76-100, scene 163-604, act 625-669, pad 635-679; after flying scrollY 228, ask hidden. 1024x576 docH 801. 1366x768 and 1280x720 fit."
+ },
+ "not_checked": "No Chromebook, no person, no sound. The handoff's own test-replay.cjs and test-replay-mock.cjs were not rerun (I used my own checks)."
+}

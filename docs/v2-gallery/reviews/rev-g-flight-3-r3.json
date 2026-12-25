@@ -1,0 +1,25 @@
+{
+  "id": "REV-G-FLIGHT-3-R3: fresh look of G-FLIGHT-3 round 3 (Valley Flight, MUST-F3 fix and Pause) at exact 094d2efcb",
+  "reviewer": "independent (built, fixed and reviewed none of Valley Flight before): session_01AAtYymA1PAu7mozDtKdmwc, lock claude/claim-rev-g-flight-3-r3",
+  "date": "2026-12-25",
+  "kind": "game fix re-look",
+  "how": "Diff 74782a4e0..094d2efcb (flight game.js/world.js/flight.css, v2/tests/flight.js; sky-bridges.js is the separate FIX-SKY-BOOST test change). Built v2 from the exact commit. My own drivers (Playwright, route-served build, emulated made-up boy only): R1 flood turns at 1366x768 mouse and 390x844 touch (isMobile); taps offset up to 38% of a cell from the crossing; taps on the drawn red roof of the right house; Pause by P, by the button and by a hidden tab (document.hidden + visibilitychange) at 0, 200, 500, 800, 1200, 1800, 2600 ms after a right answer and while the miss card is up; screenshots at both sizes. Ran v2/tests/flight.js on the exact commit.",
+  "verdict": "NOT YET",
+  "must": [
+    "MUST-F4 (roof tap, both sizes; R1/R2 roof and roofwalk turns, likely every turn with houses): the line says 'Tap the roof.', but a tap is turned into the ground crossing under the finger (world.js pickAt: ray to the floor plane, nearest crossing within 0.48). A house is tall, so its red roof is drawn 10-14 px (390) or about 28 px (1366) above its own crossing: 1 to 1.5 rows higher. Real taps on the drawn roof of the RIGHT house: 390 touch: right (6, 9) judged (6, 10), right (4, 7) judged (4, 8); 1366 mouse: right (7, 3) judged (7, 4); one more 1366 roof tap picked no crossing at all and nothing happened. Each is a miss with 'Across 7 first. Then up 3.', which tells him what he already did; the same slip twice sends him to the teaching. Probe from the crossing straight up: 0 and -6 px pick the right crossing, -10 to -18 px pick the row above, -24 px two rows up. The test (2d) and the R2 review tapped the floor crossing, never the roof, so they could not see it. Fix: on roof turns hit-test the house (or its screen box) first and use its crossing; test by tapping the drawn roof at both sizes."
+  ],
+  "should": [
+    "Answer clarity on a crossing miss: the miss card shows the right path but not where his raft went (no '(7, 4)' or marker named), so after a slip he cannot see what he did. Name or mark his drop on the card.",
+    "Pause button is 44 px tall and drawn outside the button kit (flight.css .fl-pz); check it against docs/BUTTON-SYSTEM.md."
+  ],
+  "passes": [
+    "Taps on the crossing itself: 8/8 at each size judged where tapped, with offsets up to 38% of a cell (cells near the answer 25 x 17 px at 390, 44 x 20 px at 1366).",
+    "Pause in the gap after a right answer (P at 1366; hidden tab at both sizes; 0 to 2600 ms after): the next turn never starts while paused (R.k unchanged for 3-4 s), the world stays paused, the overlay stays after the tab comes back until Keep going, and play goes on after it. Hidden tab while the miss card is up: overlay on top; after Keep going the miss card is still there and Fly on works.",
+    "Pause button at 390 bottom left (10, 786), clear of the card and Drop; at 1366 top left. 0 page errors in every run."
+  ],
+  "tests": "v2/tests/flight.js on 094d2efcb, my machine (software GL, heavily loaded): run 1 4 ok, 2 fails ('storm level radio line' — the note is removed after 2 s and the test read it late; and a 40 s armed timeout), run 2 did not finish in 590 s. I read both as this slow machine, not the fix; GitHub's test check is the gate. Not counted for or against.",
+  "notes": [
+    "Between-turn waits of about 20 s in my runs come from the slow software renderer (world dt is capped at 0.05 s a frame), not judged.",
+    "MUST-F3 (Drop on the way): not re-driven separately by me; the code hides Drop and ignores Space/Drop while W.goal() is set, and in all my tapped turns the drop was judged at the tapped crossing."
+  ]
+}

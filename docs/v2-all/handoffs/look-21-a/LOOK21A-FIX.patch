@@ -1,0 +1,51 @@
+diff --git a/v2/app/g2-words/ws-unit.js b/v2/app/g2-words/ws-unit.js
+index b7ed7036f..89527ae08 100644
+--- a/v2/app/g2-words/ws-unit.js
++++ b/v2/app/g2-words/ws-unit.js
+@@ -405,7 +405,7 @@
+       PV.show(sc, STAGE.say('Let\'s <em>look at it again</em>.')); PV.next('Show me', one);
+     };
+     if (!document.getElementById('wsre-css')) { var rs = document.createElement('style'); rs.id = 'wsre-css'; rs.textContent = '.wsre{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}.wsre .wspic img{max-height:180px}.wsbig{font-size:72px;font-weight:900;letter-spacing:4px;margin:10px 0;color:#2c3e66}.wslit{background:#ffe27a;color:#b5321b;border-radius:10px;padding:0 6px}'; document.head.appendChild(rs); }
+-    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, builds: C.builds, game: C.game || (LEAN ? 'snowline' : undefined), lean: LEAN, shufPicks: C.shufPicks !== false,   /* every unit: the right reason is never always first (g3-words-ws3ver-fresh must) */   /* cfg.shufPicks: picks come in a new order each time (WS6) */
++    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, builds: C.builds, game: C.game || (LEAN ? 'snowline' : undefined), lean: LEAN, sortSide: !!C.sortSide, /* REV LOOK-21-A: a unit sets sortSide: true when its 4-pile sorts push Check below the 1366 fold (FIX-SORT-FOLD) */ shufPicks: C.shufPicks !== false,   /* every unit: the right reason is never always first (g3-words-ws3ver-fresh must) */   /* cfg.shufPicks: picks come in a new order each time (WS6) */
+       guide: C.guide, grower: C.grower || { label: 'Word wall', slots: 40 }, screens: S, scene: SCN || undefined, reteach: reteach,
+       /* the unit's story pictures beside every screen that shows none of its own (STANDARD.md: no screen only words) */
+       photos: C.photos || [[C.hook.pic, C.hook.alt], [C.par.pic, C.par.alt]] }); });
+diff --git a/v2/app/g5-words/ws4.js b/v2/app/g5-words/ws4.js
+index 1d649bcec..f317257be 100644
+--- a/v2/app/g5-words/ws4.js
++++ b/v2/app/g5-words/ws4.js
+@@ -19,6 +19,7 @@ scene: { pic: '/pics/ws4-sc-campout.webp', alt: 'A campout at dusk: two boys roa
+  grows: { pieces: ['/pics/ws-w-thorn.webp', '/pics/ws-w-barge.webp'], size: 7, n: 8, path: [[26,91],[74,91],0] },
+  draw: function (grew) { var it = window.__ai, w = it && typeof it.n === 'string' ? it.n.toLowerCase() : '';
+    if (grew && w && !PV.inCheck) GROUPS.forEach(function (g, j) { if (g.words.indexOf(w) >= 0 && ON_SIGN[j].indexOf(w) < 0) { ON_SIGN[j].push(w); if (ON_SIGN[j].length > 3) ON_SIGN[j].shift(); } });
++   if (PV.inCheck) return '';   /* REV LOOK-21-A MUST: the spelling test draws from these same words; the signs show nothing while it asks */
+    var P = this.places; return ON_SIGN.map(function (ws, j) { if (!ws.length) return ''; var pl = P[j];
+      return '<div style="position:absolute;left:' + pl.x + '%;top:' + pl.y + '%;width:' + (pl.w * .86) + '%;transform:translate(-50%,-50%);text-align:center;font-weight:800;color:#3a2414;line-height:1.15;font-size:clamp(11px,1.45vw,18px);text-shadow:0 0 3px #fff8e8,0 0 6px #fff8e8">' + ws.map(function (x) { return '<div>' + x + '</div>'; }).join('') + '</div>'; }).join(''); } },
+ say: { fare: 'f · are (are says /air/)', flare: 'f · l · are (are says /air/)', swore: 's · w · ore (ore says /or/)', bruise: 'b · r · ui · s · e (ui says /oo/)', view: 'v · iew (says /yoo/)', bear: 'b · ear (ear says /air/)', wear: 'w · ear (ear says /air/)', four: 'f · our (our says /or/)', heart: 'h · ear · t (ear says /ar/ here)', swear: 's · w · ear (ear says /air/ here)', sword: 's · or · d (w is silent)', source: 's · our · ce (our says /or/, c says /s/)', course: 'c · our · se (our says /or/)',
+diff --git a/v2/app/g6-words/ws15.js b/v2/app/g6-words/ws15.js
+index 5f0538b6f..ab564bb30 100644
+--- a/v2/app/g6-words/ws15.js
++++ b/v2/app/g6-words/ws15.js
+@@ -11,7 +11,7 @@ cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
+ shufPicks: true,
+ guide: '/pics/guide-m68-gavriel-talk.webp',
+ todayPair: true,
+-id: 'g6-ws15', skill: 'I can drop the silent e or keep it.', builds: 'Unit 14: ment, ity and ship', teams: 'ing|able|ful|ment|less|ly|ty',
++id: 'g6-ws15', sortSide: true, skill: 'I can drop the silent e or keep it.', builds: 'Unit 14: ment, ity and ship', teams: 'ing|able|ful|ment|less|ly|ty',
+ say: { hoping: 'hope, drop the e, + ing', making: 'make, drop the e, + ing', writing: 'write, drop the e, + ing', closing: 'close, drop the e, + ing', sharing: 'share, drop the e, + ing', smiling: 'smile, drop the e, + ing',
+  careful: 'care + ful', basement: 'base + ment', useless: 'use + less', lovely: 'love + ly', statement: 'state + ment', safety: 'safe + ty',
+  noticeable: 'notice + able (soft c)', manageable: 'manage + able (soft g)', changeable: 'change + able (soft g)', replaceable: 're + place + able (soft c)',
+diff --git a/v2/app/g6-words/ws9.js b/v2/app/g6-words/ws9.js
+index d3699bd6d..b287953f8 100644
+--- a/v2/app/g6-words/ws9.js
++++ b/v2/app/g6-words/ws9.js
+@@ -12,7 +12,7 @@ build: true,
+ shufPicks: true,
+ guide: '/pics/guide-m68-gavriel-talk.webp',
+ todayPair: true,
+-id: 'g6-ws9', skill: 'I can spell words with anti, inter, super and semi.', builds: 'Unit 8: in, im, il and ir', teams: 'anti|inter|super|semi|tion',
++id: 'g6-ws9', sortSide: true, skill: 'I can spell words with anti, inter, super and semi.', builds: 'Unit 8: in, im, il and ir', teams: 'anti|inter|super|semi|tion',
+ say: { antifreeze: 'anti + freeze', antiseptic: 'anti + septic', antidote: 'anti + dote', antibody: 'anti + body',
+  interstate: 'inter + state', international: 'inter + national', interview: 'inter + view', intersection: 'inter + section', interact: 'inter + act',
+  supermarket: 'super + market', supervisor: 'super + vis + or', superior: 'super + i + or', supersonic: 'super + sonic',

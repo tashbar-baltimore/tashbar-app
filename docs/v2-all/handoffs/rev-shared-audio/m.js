@@ -1,0 +1,12 @@
+const { chromium } = require('playwright'); const path = require('path'), fs = require('fs'), http = require('http');
+const DIST = path.join(__dirname, '..', 'src', 'v2', 'dist');
+(async () => { const srv = http.createServer((q, r) => { const f = path.join(DIST, decodeURIComponent(q.url.split('?')[0])); if (fs.existsSync(f) && fs.statSync(f).isFile()) { r.writeHead(200, { 'content-type': /\.js$/.test(f) ? 'text/javascript' : /\.html$/.test(f) ? 'text/html' : 'application/octet-stream' }); fs.createReadStream(f).pipe(r); } else { r.writeHead(404); r.end(); } }).listen(0);
+  const br = await chromium.launch({ args: ['--autoplay-policy=user-gesture-required'] }), pg = await br.newPage();
+  await pg.addInitScript(() => { window.__pairs = []; const AC = AudioContext, cb = AC.prototype.createBufferSource, cg = AC.prototype.createGain; let last = null;
+    AC.prototype.createBufferSource = function () { last = cb.apply(this, arguments); return last; };
+    AC.prototype.createGain = function () { const g = cg.apply(this, arguments); if (last) { window.__pairs.push([last, g]); last = null; } return g; }; });
+  await pg.goto(`http://127.0.0.1:${srv.address().port}/games/market/index.html?lv=1`); await pg.waitForFunction(() => window.GKIT && GKIT.cue); await pg.mouse.click(5, 5); await pg.waitForTimeout(2000);
+  const r = await pg.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)); const h = GKIT.loop('air'); await w(1200); const p = __pairs.filter(x => x[0].loop).pop(); const a = p[1].gain.value;
+    STAGE.mute = true; await w(1000); const b = p[1].gain.value; STAGE.mute = false; await w(1000); const c = p[1].gain.value; h.set(1); await w(800); const d = p[1].gain.value;
+    STAGE.mute = true; const t0 = __pairs.length; GKIT.cue('ring'); const cueWhileMuted = __pairs.length - t0; return { on: a, muted: b, back: c, full: d, cueWhileMuted }; });
+  console.log(JSON.stringify(r, (k, v) => typeof v === 'number' ? +v.toFixed(3) : v)); await br.close(); srv.close(); })();

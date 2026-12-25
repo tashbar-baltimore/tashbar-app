@@ -1,0 +1,33 @@
+{
+ "game": "sky1 (Sky Command: Valley Post, Island Relief)",
+ "chapter": "G-HOVER proof 11, sound and picture: 95323d494..ae93bc954",
+ "reviewer": "fresh (no commit of mine touches Sky; never reviewed Sky): REV-SKY-AV, Enterprise session_01JPKZXDSYPw7HZBdZUg2t7c",
+ "date": "2026-12-25",
+ "branch": "claude/vigilant-newton-uzx0a5",
+ "commit": "ae93bc9542cdf88b62ed16de47d91fd6f3567d9f",
+ "verdict": "NOT PASSED",
+ "how": "Built with v2/build.js (as the site is built) and served over http. The builder's own real-input drivers (valley-play.js, relief-play.js: real key down/up, real touch on the buttons, 2 wrong answers) with my init script audprobe.js: every real AudioBufferSourceNode.start with its file, every game sound event, and the level reaching the speakers (an analyser in front of the destination, every 25 ms). Probes in docs/v2-all/handoffs/rev-sky-av/. I cannot listen: audibility here is the measured signal, not a person hearing it.",
+ "runs": {
+  "valley_1366_keys": "full mission 391 s, 47 right, 2 wrong, 3 stars, all kit; 218 real sound starts; 42 of 42 judged drops had a real start within 60 ms; context running.",
+  "valley_390_touch": "full mission 362 s, 47 right, 2 wrong, 3 stars; 42 of 42 judged drops with a real start.",
+  "relief_390_touch": "full mission 329 s, 40 fed, 2 wrong, 3 stars; 42 of 42.",
+  "relief_1366_keys_pause": "full mission 291 s, 3 stars, 0 autopilot loops; pause: context suspended, plane moved 0, counted 0, flies on after.",
+  "valley_1366_pause_voice": "pause: moved 0, counted 0, hold kept. A stand-in voice was ready, but Valley and Relief never speak (no speechSynthesis call in either page), so 'loops go quieter under the voice' has nothing to duck under."
+ },
+ "must": [
+  {
+   "id": "MUST-1",
+   "what": "The built site is missing five models, because the pages make their names in code ('/models/game-' + k + '.glb' and PLANE_FILE 'game-plane-hawk' ...) and v2/build.js copies only /models/<file> names written out in full. On the build: game-airstrip.glb and game-island-sea.glb 404 in Valley and Relief (strip is null: no airstrip model at the runways; no island-sea in Relief), and the three earned planes game-plane-hawk / -storm / -gold are not copied. A boy who earned the Hawk flies with no plane on screen at all (plane.js: M.plane missing; picture hawk.png). The files exist in art/models; only the build leaves them out.",
+   "fix": "Write each model path out in full in the page (e.g. a list of '/models/game-airstrip.glb', '/models/game-island-sea.glb', '/models/game-plane-hawk.glb' ...), and add a check that every /models/ request the built page makes returns 200 (f404.js does this in 12 s)."
+  }
+ ],
+ "should": [
+  {"id": "SHOULD-1", "what": "Clipping: drop + right (or miss) + ring start together and the mix peaks over full scale: Valley 20-24 moments a mission (max 1.15), Relief 43 (max 1.19; the median peak on a right answer is 1.01-1.02). That is a crack on the speaker at the best moment. A DynamicsCompressor on the master, or lower gains when events stack."},
+  {"id": "SHOULD-2", "what": "The two engine loops are one-shot recordings looped: sfx-launch (motor) holds about -10 dB then fades to -26 dB in its last 0.3 s; game-sfx-wind (air) swells from -49 to -12 and back to -61 dB. Looped, both pulse every 1.3-2.6 s (slower with the rate) instead of a steady hum. Known stand-ins (SKY-AUDIO-1 order); until the real loops come, crossfade the seam or loop only the steady middle."},
+  {"id": "SHOULD-3", "what": "The 'approach' cue (wind, 0.45) does not rise above the air loop, which is the same recording: level after / before 0.83-0.95 in every run. As a signal for 'line up now' it is not there."},
+  {"id": "SHOULD-4", "what": "The first takeoff (Valley) and the first ring (Relief, 3.4 s) are silent: the recordings are still loading 0.3-1.3 s after the first key. Load on page open (decoding needs no gesture) and start only the context on the first tap."}
+ ],
+ "nits": ["sky-audio.js has setVol and says 'one volume', but the pages offer only Sound on/off.", "The builder's 'judged with sound same frame' reads the game's own event log, which is written even when nothing plays; my count of real starts agrees this time (42 of 42 per run)."],
+ "would_continue": "Yes: the flying, the drops and the lively right/wrong sounds carry a whole mission at both sizes, and pause is clean. But a boy who earns a plane must see it, and the runways must have their airstrip, on the real build.",
+ "not_seen": "A person listening; Chromebook speakers; the race page (not in this range's change list beyond its log)."
+}

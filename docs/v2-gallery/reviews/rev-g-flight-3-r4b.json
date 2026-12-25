@@ -1,0 +1,27 @@
+{
+  "seat": "REV-G-FLIGHT-3-R4 (exact 634b0f745, the R4b correction)",
+  "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS (built, fixed and reviewed none of Valley Flight; lock claude/claim-rev-g-flight-3-r4b)",
+  "builder": "03 (session_0185JPkz9NQxTgRGsGV4c2vT)",
+  "commit": "634b0f7450f6293b53341bc8c90a58ab7f936a1e",
+  "date": "2026-12-25",
+  "verdict": "PASSED, 0 MUST, 2 SHOULD, 1 NIT",
+  "how": "Emulated Chromium (swiftshader), no hardware. Exact commit in a worktree, built with v2/build.js. Kit v2/tests/flight.js on the exact commit. Cold probe rev-g-flight-3-r4b-probe.js at real speed: 1366 real mouse clicks, 390 real touch taps; R1 started from the page hook (start('R1'), floodSeen) rather than played through chapters 1-3; drops finished with Space and the Drop button; judged keys read from a B.judge wrapper. Overlap sampler rev-g-flight-3-r4b-overlap.js: 40 R1 roof turns per size, tappable area of the right house = share of its screen box that pickAt(x, y, true) gives to that house.",
+  "kit": "flight.js 11 ok, 0 fails.",
+  "passes": [
+    "Roof taps: a tap on the visible part of the drawn roof is judged at that house, right and wrong: 1366 6 of 6 (roof 31-43 px above its crossing), 390 6 of 6 (14-15 px).",
+    "Crossing taps: a tap on the ground point of the right house is that house (1366 4,7; 390 2,4); an empty crossing (0,0) on a roof turn is judged (0,0), not a house; G1 drop turns judged at the crossing tapped (1366 2 of 2, 390 4 of 4, including a wrong one).",
+    "Miss marker: every miss card starts 'You dropped it at (x, y).' with his crossing ((7, 9), (8, 9), (0, 0), (2, 7)) and missMarks() holds that crossing.",
+    "Repeat: the same slip twice (an empty crossing two turns running) changes the card's button to 'Show me how' (both sizes); the first time it is 'How to do it | Fly on'.",
+    "Slow/idle: 30 s without a touch on a roof turn: the hint 'Tap the roof. The plane flies there and drops the raft.' comes back at 11-12 s and hides after about 4.5 s; the turn stays armed, nothing is judged; a roof tap after it is judged right.",
+    "Timeout diagnostics: with armed()'s wait cut to 50 ms in a scratch copy, the kit fails with 'no turn came back in 40 s (line 114): {R, lv G1, k 0, armed false, cur null, ...}' (line and state named).",
+    "0 page errors in all runs."
+  ],
+  "should": [
+    "SHOULD-1 (carried from REV-G-FLIGHT-3-R4, not touched by 634b0f745): offOf puts the third house one row in front of a right house in row 9. 390: right (6, 9) with (6, 8) in front: 358 px2 of 865 tappable (about 19 x 19 px); 1366 worst of 40 turns 2030 px2 (no row-9 case drawn in that sample). Put it beside instead.",
+    "SHOULD-2: the R4b stall names cover only armed(). Six other 40 s waits in v2/tests/flight.js (lines 108, 131, 199, 242, 247, 277; 277 is 2d's armedR1) still fail with a bare message: with armedR1 cut to 50 ms the kit says only 'page.waitForFunction: Timeout 50ms exceeded' (1366 and 390), no line, no state. So run 8 shard 11's unnamed 40 s timeout can come back unnamed. Give them the same at/state message."
+  ],
+  "nit": [
+    "One stall in the main page block ends it ('Valley Flight page: ...'): the sections after it do not run, so one stall hides later failures."
+  ],
+  "not_checked": "Real devices; the How-to screen's content after 'Show me how' (the probe clicked through it); R2/R3 levels in the cold probe (the kit covers them)."
+}

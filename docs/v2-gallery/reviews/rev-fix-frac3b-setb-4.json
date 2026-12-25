@@ -1,0 +1,30 @@
+{
+ "seat": "REV-FIX-FRAC3B-SETB-4",
+ "exact": "d6ae545cad3d21dfaaa9d92f9c6bb21d38ae79a5",
+ "lesson": "g3-math/frac3b (Equal fractions), check sets A/B/C and Learn it again",
+ "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ (not the builder session_01T4M7Xo, not 3CC; I reviewed set B round 1 only)",
+ "date": "2026-12-25",
+ "verdict": "NOT PASSED: 1 MUST",
+ "how": "(1) My own real-input play of the whole lesson (frplay.cjs): 1366 with mouse clicks plus real keyboard digits and Enter, 390 with touch taps only; warm-up, I do, we do, practice, every question of check sets A and B missed on purpose, the real 'Learn it again', set C right, through to the game's start screen (The Bakery). PV.ask is wrapped only to read the question. (2) 3CC's probe frprobe.cjs + franalyze.py, 12 loads at 1366/390, unchanged, on d6ae545ca; plus my own count of the Who's right? screen, which the analyzer cannot see (it has no short).",
+ "musts": [
+  "MUST-1 (repeat right after the reteach, one more source): 'Learn it again' replays we2, Who's right?, which works out 1/2 = 3/6 ('Each half becomes 3 pieces: 3/6.'). Set C then asks '1/2 = ?/6' in 10 of 12 probe loads (as question 2 in 4 loads, 4 or 5 in the rest), and in my real 1366 run as question 2. Cause: ckMake marks shown pairs from PV._shown keys with a 'short' (cover/name) and from we3seen; we2 is a kind 'who' item with no short, so its pair [1,2,6] is never marked. This is the same rule the r4 change states in (4): an answer he was shown counts as seen."
+ ],
+ "must_fix_note": "Tested one line (FRAC3B-WE2.patch: we2 pushes [1,2,6] into we3seen): set C asks 1/2 in 6 in 0 of 12 loads (was 10), 0 page errors. But the 13-fact pool then runs out. Over 12 loads, set C asks the same answer twice in a set 4 times (was 0). It asks a question identical to a reteach question 2 times (was 0), and an answer the reteach showed 2 times (was 0): cover 1/2/4 and cover 2/3/6 as last questions. So the line alone is not enough. Widen the check pool within the lesson's range, or let set C, when nothing fresh is left, prefer a share asked in set A over one shown in the reteach. Then re-run the probe, counting we2.",
+ "shoulds": [
+  "Set A is fixed, and its question 6 is cover 1/2/6 ('Shade the same as 1/2' in 6). We2 worked out exactly that (3/6) earlier in the same lesson. This is the same reason r4 moved 2/3 = ?/6 (we4) out of set A. Practice comes in between, so this is a SHOULD.",
+  "The 390 real run's set C asked 'Are 1/2 and 4/8 the same share?' (shade 1/2 in 8) and then '2/4 = ?/8': the same answer, 4/8, twice in one set. The builder already lists this (1 of 12)."
+ ],
+ "checks_passed": {
+  "real_play_1366": "Whole lesson by mouse and keyboard; A and B missed; Learn it again replays teach1, we1, teach2, we2, we3, we4; set C right; 'You got 6 of 6' then the game's start; 0 page errors; 246 s.",
+  "real_play_390": "Whole lesson by touch only; same path; 0 page errors; 352 s.",
+  "probe_12_loads_d6ae545ca": "C repeats A or B 0; C identical to a reteach question 0 (shorts only); C Q1 identical 0; C Q1 share = reteach's last 0; C halves > 2 0; C same answer twice 0; C answer shown in reteach 0 (shorts only, we2 not counted); B repeats A 0; 0 page errors.",
+  "set_A_change": "Set A Q5 is now name 3/5/10 (not 2/3 = ?/6), seen in both real runs.",
+  "we3": "we3's same-share item came from 1/2 in 8 or 2/5 in 10 in the real runs, never a share set A asks."
+ },
+ "not_checked": [
+  "Sound",
+  "Seeds other than the 12 probe loads and 2 real runs",
+  "The Bakery game itself"
+ ],
+ "scripts": "docs/v2-all/handoffs/rev-fix-frac3b-setb-4/ (frplay.cjs <repo root> <1366|390> <seed>; FRAC3B-WE2.patch); 3CC's probe in docs/v2-all/handoffs/rev-fix-frac3b-setb-3/."
+}

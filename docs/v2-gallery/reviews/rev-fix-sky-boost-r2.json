@@ -1,0 +1,25 @@
+{
+  "id": "REV-FIX-SKY-BOOST-R2: independent review of exact be842b098 (v2/tests/sky-bridges.js only; FIX-SKY-BOOST r2 by session_0185JPkz9NQxTgRGsGV4c2vT)",
+  "reviewer": "independent (built and fixed none of Sky Bridges or this fix; did not review ecc2b90e1): 3CC session_01F5TiTzfjSzVZdqsPzEGgCU, lock claude/claim-rev-fix-sky-boost-r2",
+  "date": "2026-12-25",
+  "kind": "test fix",
+  "verdict": "PASS (no MUST, 1 SHOULD). COORD may integrate be842b098.",
+  "how": "Read be842b098^..be842b098 (1 file, 15+/7-; game.js unchanged since). Full new sky-bridges.js in this container: all ok (9m36s). Then boost-only copies (trim.py drops the road play() runs and the G6 block, nothing else) of the old test (ecc2b90e1) and the new one, with optional CDP CPU throttling, real Chromium, software GL.",
+  "evidence": {
+    "same_load_5_vs_5": "5 old + 5 new run at the same time on 4 cores: old 0/5 pass (each 'a quick first try charged 0 boosts, want 1; B on a crossing did not fire the boost (zoom false, left 0)'), new 5/5 pass.",
+    "load_10_way": "first batch of 10 concurrent runs: old at 1x also failed the same way; new at 1x passed.",
+    "quiet": "alone: old and new both pass at 1x and at 6x CPU throttle. 20x throttle: both time out at page.goto (30 s), before the boost block, so 20x is not a usable test here.",
+    "mutants_new_test_fails_each": {
+      "M1 no charge (removed 'if (it.quick) chargeBoost();')": "FAIL: charged 0 boosts, want 1; B on a crossing did not fire",
+      "M2 B on a crossing does nothing": "FAIL: B on a crossing did not fire the boost (zoom false, left 1)",
+      "M3 charge auto-fires (boostArm=true)": "FAIL: charged 0, want 1; the boost fired by itself"
+    },
+    "assertions": "all three old messages kept with the same conditions (charge exactly 1 and not zooming before B; zooming and 0 left after B); P pause, '7' keys-off and paused-card-no-charge checks unchanged and still use real pg.keyboard.press; added a hard throw when no crossing comes in 30 s."
+  },
+  "should": [
+    "S1: B is now window.dispatchEvent(new KeyboardEvent('keydown',{key:'b'})) in the crossing frame, not pg.keyboard.press('b'). It reaches the game's own window keydown listener (game.js ~611), so the boost logic is still proven, but no real B key from the keyboard is tested any more (a focused element that swallowed B would not be caught). Cheap add, no timing risk: after the in-frame check, on a later card with a charge, press a real pg.keyboard.press('b') while NOT crossing and assert it arms (boostArm) and fires at the next crossing. Owner: Sky owner (session_0185JPkz9NQxTgRGsGV4c2vT); not blocking."
+  ],
+  "sizes": "the pause/boost block runs at 1366x768 only, before and after this change; phone size is covered by the road play() runs, which this change does not touch. Not weaker.",
+  "no_product_edits": "true: no game or app file changed by the fix or by me; my mutants and copies lived only in scratch worktrees.",
+  "files": "docs/v2-all/handoffs/rev-fix-sky-boost-r2/trim.py"
+}

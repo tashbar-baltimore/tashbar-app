@@ -1,0 +1,20 @@
+{
+ "seat": "REV-RIVER-FLAG-7",
+ "reviewer": "session_01T4M7XogVSThs6dthWizYv6 (built, fixed and reviewed none of the River before; not the proof 6 reviewer)",
+ "builder": "session_01JPKZXDSYPw7HZBdZUg2t7c",
+ "commit": "99fda7af7",
+ "branch": "claude/festive-wright-71rmhk-river8",
+ "date": "2026-12-25",
+ "verdict": "PASSED (0 MUST, 1 SHOULD)",
+ "how": "Exact 99fda7af7 in its own worktree, own build. Read the +9 -5 diff (game.js echoCaught, world.js passed row, waveSeen) and STAGE.speakThen. Ran the builder harness (handoffs/river-proof7 river9f.js + srv.js, SPEECHLOG=1, FLUENT=1): FLOAT=1 1366 W5, FLOAT=2 390 W6, FLOAT=1 390 W5. Ran v2/tests/river-monkey.js. Looked at the 390 cargo-check screen.",
+ "kits": "river-monkey.js 2 ok, 0 fails (1366 and 390, CPU 4x slower, 0 page errors). Harness runs: 34 ropes each, 0 misses forced, errs [] at 1366 and 390.",
+ "checked": [
+  "SHOULD 1 done: a passed row sinks. In every FLOAT run both row-1 crates read shown:false, done:true at -4.3 to -5 m (0, 0.7, 2 s) while row 2 shows at 9 m.",
+  "SHOULD 2 done: row 2 let go by (390 W6): said \"It floated by. The next rope is coming.\", END, and the next question starts 125 ms later, never over it. A cargo miss with row 2 waiting (1366 W5): \"8 sixteenths is 4 eighths, not 7 eighths. 7 eighths = 14 sixteenths. 1 more crate that is 7 eighths.\" said in full (no CUT). No new line is CUT in any log; the CUT lines left (praise, fork line, stage titles) are the old ones, as the handoff says.",
+  "Code: a floated row 1 says \"It floated by. 1 more crate that is X\" (said + row-2 prompt); a right catch says only the row-2 prompt; with no speech, speakThen waits the reading time (about 0.9 s + 0.4 s a word), so the line can still be read."
+ ],
+ "must": [],
+ "should": [
+  "The harness FLOAT=1 does not make row 1 float: in both my FLOAT=1 runs (1366 W5, 390 W5) the boat crossed a row-1 crate on its way to the gap at x=0 and caught it (one wrong, one right), so the \"It floated by. 1 more crate\" line was proved only by reading the code and the builder log. Steer to the gap before the row is near, and fail the run when row 1 was caught."
+ ]
+}

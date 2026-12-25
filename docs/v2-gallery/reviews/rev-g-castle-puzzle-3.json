@@ -1,0 +1,40 @@
+{
+ "seat": "REV-G-CASTLE-PUZZLE-3",
+ "exact": "89db7a5c303771a1335e658819b29ee42da673af",
+ "page": "v2/app/lab/castle-puzzle-3/",
+ "builder": "session_01884AzBShwfLS2xY1WsYWLJ",
+ "reviewer": "session_01JPKZXDSYPw7HZBdZUg2t7c (built, fixed and reviewed none of the Castle before)",
+ "date": "2026-12-25",
+ "how": "Cold Chromium (swiftshader, no sound) on the exact commit served as files. The builder's qa3.cjs run unchanged, fluent at 1366, 390 (iPhone 13 touch) and 150% (911x512 at 1.5): 89 ok, 0 FAIL. My copy of it with two recorders added (every task, Zeidy line and guided step shown vs every line sent to a stand-in voice; the smallest side of every visible button on every screen), struggle at 1366, 390 and 150%: 84 + 59 + 61 ok, 0 FAIL (1366 struggle once timed out at the very start, the first gate tap did not take him in; the rerun passed). My own width check (width-check.cjs). I looked at the screens at all three sizes.",
+ "verdict": "NOT PASSED (1 MUST, new, one-line fix tested)",
+ "must": [
+  "MUST W (new in proof 3, every Chromebook and desktop size): in the courtyard and every wing the castle is drawn in a narrow right column and the left half of the screen is empty dark space. 1366x768: the castle is 626 px wide at x 731 (proof 2: 1348 px at x 9); 1280x800: 583 px; 1920x1080: 693 px. Cause: the new rule .say{grid-row:3;grid-column:1} puts Zeidy's box in column 1 of row 3, so .world (grid-row:3, no column) is pushed into a new implicit column 2. Fix (CASTLE-WIDTH.patch, 1 line): .world{grid-row:3;grid-column:1}. After: 1366 1348 px at x 9, 1280 1262 px, 1920 1482 px, Zeidy's box sits over the bottom of the castle as in proof 2; the phone and 150% layouts set their own columns and do not change. The builder's qa3.cjs fluent 1366 on the patched copy: 33 ok, 0 FAIL."
+ ],
+ "fixed_from_proof_2": [
+  "MUST A (false credit): the 1 crank stops at 9 and says '10 stones make 1 beam. Turn the 10 crank.' (said aloud); 7 beams + 15 turns stays 79 and earns no key at all three sizes; the 19+1 ... 99+1 items are real trades with their own guided steps (turn the 10 crank, take the 9 stones off).",
+  "MUST 2 (voice): every task line, every Zeidy line (example, counting, miss, praise, correction) and every guided step that was shown was also sent to the voice, at 1366, 390 and 150% (1366: 155 lines shown, all said). Not said: the first 'Walk to a gate.' on load (before any tap) and the small second lines under the task (see SHOULDs).",
+  "MUST 1 (targets): no visible button under 44 px on any screen at any of the three sizes; an off-centre tap on a crank turns it.",
+  "SHOULD '1 ones': now '1 stone'. End card counts every item: '8 of 11 right the first time. We did 2 together.' with 2 of 3 stars."
+ ],
+ "should": [
+  "Fractions go to the voice as raw text ('Set the anchor at 1 2/4 + 3/4.', '2/8 is 1/4.'). Some computer voices read 2/4 as a date or as 'two slash four'. Say them in words (2 fourths, 1 and 2 fourths), as Zeidy already does in '2 sixths'. Check on a Chromebook voice.",
+  "The second line under the task is never said, and in the Drawbridge Tower it holds the place to start ('The lamp is at 1 2/4. Walk the rail ...'). Say it once, or move the lamp's place into the spoken task.",
+  "390: in a lit Gate Wing room the '10' and '1' labels of the cranks fall off the left edge of the view.",
+  "150%: in Zeidy's first example the box shows no Zeidy picture (it shows in later lines).",
+  "1 of 7 runs: the first tap on the Gate Wing door from the courtyard did not take him in (not seen again in 6 runs)."
+ ],
+ "ok": [
+  "A wrong answer never opens the door or earns a key; a miss is never first try; 2 guided items are logged as helped, never mastered (all sizes)",
+  "Zeidy works an example first in each wing, counting aloud (10, 20 ... 80, 81 ...); the second time he works a different item first",
+  "Pause holds everything; no page errors; nothing wider than the screen",
+  "Fluent: each wing 9 of 9, about 1 minute a wing; struggle: about 1.5 to 2 minutes a wing"
+ ],
+ "scores": {
+  "feel": 3,
+  "words": 4,
+  "fair": 5,
+  "answers": 5
+ },
+ "scores_note": "feel 3 as built, only because of MUST W at the Chromebook size; with the patch I would score feel 4.",
+ "shots": "local only, not stored (CLAUDE.md)."
+}

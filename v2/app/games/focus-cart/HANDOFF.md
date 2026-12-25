@@ -225,3 +225,184 @@ REV-G-CART (03, on `322053c6b`) found three MUSTs. Fixed in `run.js` only:
 3. **T3 bank.** The level's own gate (near: 10, 5 or 4 rows) now opens the race and comes at least every third gate (not on comeback or review facts); review facts at most 2 a race and none in the first 3 gates (15%). Bot: T3 near gates 5-6 of 12, review 0 and 2; every non-review fact has a 7, 8 or 9 (bank check: 33 own facts all 7/8/9).
 Checks: `v2/tests/focus-run.js` 3 ok, 0 fails; bot T2/T3 at 1366 and 390, 0 page errors. Emulated Chromium only.
 **Next:** a fresh reviewer who is not session_01RanvkmNQ re-plays T2 and T3 (and spot-checks T1/T4, which share the level-gate change) at 1366 and 390.
+
+## Part 5: answers that can't slip, typed numbers, true miss lines (2026-12-25, session_01RanvkmNQFv2F4bBDimMPvS, the builder)
+Found in cold plays of the integrated build (1366 typed/keys, 390 taps; T1-T4; planned misses; turbo pressed whenever one was saved):
+1. **A tap could choose the next, unseen gate.** For 1.3 s after a right answer (3.2 s after a miss) the old numbers stay on the answer buttons while the next gate is already open; a tap on them (a boy tapping the green answer again) set the next gate's lane and counted as his choice. Now he can choose only once the next gate's numbers show (`G.open`); a stale tap or typed digit does nothing; steering or a tap before the new card is cleared when it shows. Kit check added (fails on the old code: `acted:true`).
+2. **Typing the answer (keyboard).** Top-row digits steer to the gate with that number, like a tap (a stray digit first is dropped; Backspace takes one back; the chosen answer glows). The number pad stays the steering pad (4/6 steer, 5 jump, 0 gas). A "which fact" gate is chosen by steering or a tap. Kit check added (1366).
+3. **Miss line is true and said once.** It was "7 × 9 = 63 / That is 10 groups. Take away one 7: 63. / 10 × 7 is 70. Take away one 7: 63.". Now "Not 70. That is 10 groups of 7." then the way once. Every "That is N groups" names the group (`forms.js`).
+4. **End card** fits at 1366x768 (it opened scrolled to the button with the stars cut off); mission line plain ("Mission done! You cleared 5 rockslides."); the crystal meter stops at "200 of 200"; the T1 banner says crystals, not cones.
+Evidence (emulated Chromium, software GL; never a Chromebook number): 12 cold races; every planned answer reached its gate (typed and tapped), the only misses were the planned ones, idle 0, up to 12 turbos a race with no extra miss. T4 is won only when earned: all right and rocks jumped, 1st by 56-95 m; with 2 misses and no dodging, 2nd. Stars stay honest (T3 with 8 first-try of 12: 1 star). Checks: `v2/tests/focus-run.js` and `focus-cart.js` fails [], game-mistakes focus-cart clean, v2check fails [].
+**Next:** a fresh reviewer who is not session_01RanvkmNQ cold-plays this SHA (taps on the old answer, typed answers, miss lines, end card at 1366/390).
+
+## Part 5b: FIX-RUN-DEAL taken in (2026-12-25, `7034b6362`)
+COORD 01:46 UTC: 70f0454fe (session_011zsETKcnCbpNDTD9c64vte) conflicted with part 5 in forms.js. Taken in by hand: the 7× near gate's second "8 groups" look-alike (p + c and 5c + 3c are the same number) is now the real slip 10 groups (5 groups doubled), worded like part 5: "That is 10 groups of 3. Add just 2 more 3s: 21."; run.js shows the fact as asked (7 × 3, not 3 × 7) and keeps part 5's single WHY line. 1320 deals of 7× near gates: right answer smallest/middle/biggest 35/35/30%, no repeated why. Kits fails [].
+
+## Part 6: ADOPTED 19:43, three stages in every race (2026-12-25, session_01RanvkmNQFv2F4bBDimMPvS, the builder)
+Row in `docs/v2-all/GAMES-2-REBUILD.md` ADOPTION GATE. Every race (any level, any of the 5 courses) is one run down the mountain in three stages, 4 gates each, the level's facts at every gate:
+1. **Supply Run** (forest or meadow by course; few rocks): crystal rows count by the level's own numbers (T1 2/5/10, T2 3/4/6, T3 7/8/9, T4 3/6/9) and pop the count (7, 14, 21); goal: a crate per right gate, pack 3.
+2. **Rockslide Canyon** (red canyon, steeper hills, 1.7x rocks that fall in front of him, paired rocks): each right answer clears the next rockslide; goal: clear 3.
+3. **Summit Sprint** (snow peak, ice on every bend, sharper bends): Sam the Champ waits 28 m ahead; a right answer saves a turbo (banked, he fires it; it never burns near a gate), a draft behind Sam saves one; Sam pushes now and then when just passed; goal: beat Sam to the line.
+Stage line on screen all race ("Stage 2 of 3: Rockslide Canyon. Rockslides cleared 1 of 3"); a banner at each stage; segments end at the stage line so the place changes with the stage. End card: 3 medals; all 3 earns the third turbo tank for that level (kept in localStorage, earned once); 9 right opens the next course; stars stay first-try accuracy. Level extras kept: T2 a right doubling gate slows the racers ahead; T4 "one more group" gate saves a turbo, Sam faster. No idle penalty: an unchosen gate only comes back.
+**Also fixed (found in this cold play):** at lower picture quality only some road rocks were drawn but all of them bumped him (now every road rock is always drawn); a page error in falling rocks at low quality; road posts replaced by the library rock on every course.
+**Evidence** (emulated Chromium, software GL; no Chromebook number). Cold races with the scratch driver (typed or tapped answers, jumps, steering back onto the road between gates, turbo whenever saved): fluent all-right T4 1366 typed: 1st, all 3 medals, tank 3 earned, 113.6 s (6.3 facts/min); fluent T1 390 taps: 1st, 3 medals, 111.9 s; T2 1366 with 2 misses: 3 medals (each stage goal met), 1st; struggling T3 390 (4 misses): 0 medals, 2nd, Sam 15 m ahead, 145 s (~5 facts/min, How to do it once); struggling T4 390 (3 misses): 1 medal, 2nd by 10 m; T1 390 (3 misses): 2 medals, 2nd by 16 m. Only planned misses in every run; idle 0. Kit: `v2/tests/focus-run.js` adds "three stages (forest, canyon, peak)" for all 5 courses; focus-run and focus-cart fails [], game-mistakes clean.
+**Open / waiting:** a fresh cold review (five minutes, full race, both sizes, fluent and slow) by a session that is not session_01RanvkmNQ; Chromebook FPS (Dot); fluent racers win the summit by 220-300 m (Sam is close only for struggling racers; a reviewer may want him stronger for fluent ones); no new art used (all library). Stage banners can overlap a rival's line at 390.
+
+## Part 7: a fair, close Sam, 15 gates, banners that are seen (2026-12-25, session_01RanvkmNQFv2F4bBDimMPvS, the builder)
+Built on part 6 `eeeb9c9dd` (which stays as it is for REV-G-CART-4); this is a separate new candidate.
+- **More facts a minute, learners not rushed:** 5 gates per stage (15 in a race), 152 m apart, same 2.8 km course. Stage goals are 4 of 5 (one miss still earns the medal). The next card opens only after the last gate (`openNext`). While he has not chosen yet and the gate is under 95 m away, the craft eases to 9 m/s (ice included); holding the gas or having chosen skips that, so a fluent racer is never slowed.
+- **A fair Sam:** at the summit line Sam starts level (3 m, no 28 m head start) and keeps one fixed pace (24.4 m/s; T4 Sam the Champ 25 = full speed, never above). No speed-up when behind, no slow-down when ahead, no random push when just passed. He has turbos of his own at fixed places (1, T4 2), 1.6 s each, announced. The player beats him only by racing: full speed, no bumps, turbos he earned with right answers.
+- **Banners:** one at a time (a new one waits its turn); a stage banner goes first (the one it stopped shows after it), stays 2.8 s on a dark backing; a banner hides any line on screen and rival lines wait until it is gone. Sam's line: "We start side by side. Race you to the finish!"; mission line "Side by side with Sam!" at 0 m.
+- **Test:** `v2/tests/focus-run.js` adds a fair-Sam and banner check (level start, one pace ahead or behind, never above 25, a banner is not covered); the three-stage check reads the stage edges from the course. The wrong-gate step now waits for gate 2's card to be on screen before steering. Why: with `openNext` the card correctly waits 1.3 s for the last answer's line, and a steer before it does not count (part 5 rule). The old 190 m layout only passed because gate 2 opened in the same frame as gate 1's result. Measured: 390 calm failed 3 of 4 before this fix and passed 5 of 5 after it.
+**Evidence** (emulated Chromium, software GL; no Chromebook). Scratch driver: holds the gas, fires a saved turbo when the next gate is over 80 m away, jumps rocks.
+- Fluent, all right: T4 1366 typed 1st, 15/15, all 3 medals, 118.5 s (Sam about 9 m back near the line); T1 390 taps 1st, 15/15, 110.7 s, about 93 m clear. Earlier runs on the same Sam: T4 1366 +51 m, T1 390 +57 m, T4 390 +95 m, T3 1366 lost by 16 m (one rock). One summit miss: T1 390 won by 31 m; T4 1366 (2 misses) won by 1 m. **Facts a minute: 15 in 110.7-118.5 s = 7.6-8.1 (part 6: 6.3).**
+- Struggling: T3 390, 3 misses, 2.5 s thinking: 2nd, 144.4 s, 1 medal, about 26 m behind Sam; T2 1366, 3 misses, 3 s thinking: 1st, beat Sam by about 29 m.
+- Thinking time from card to gate (no answer, never touching anything): gas released 13.5-16.6 s (part 6: 12.2-21.4 s); gas held 5.5-6.4 s (part 6: 7.1-8.2 s). A boy holding full gas has less time than before; letting go gives more.
+- The driver's own 2.2 s screenshot wait at a stage start made it miss the first gate of a stage (bot only; with the wait off, every gate right and idle 0 in 3 of 3 runs).
+- Kits at this SHA: focus-run fails [], focus-cart fails [], game-mistakes focus-cart clean. Screens: stage banners read at 1366 and 390 (summit, canyon).
+**Open / waiting:** a fresh cold review of this SHA by a session that is not session_01RanvkmNQ; Chromebook FPS (Dot); the open reviews of `eeeb9c9dd` and `7034b6362` are untouched by this.
+
+## Part 7b: FIX-G-CART-6 (REV-G-CART-4 MUST + SHOULD 2), 2026-12-25, on top of part 7 `88364e1ff` (which stays as it is for REV-G-CART-5)
+- **MUST, real cause fixed:** the canyon's LAST gate had no rockslide left before the canyon edge (it sat 40 m from the edge, and rocks never stand within 50 m before a gate), so its right answer cleared nothing and counted nothing. Measured on part 7: last canyon gate bare on all 5 courses (`RRRR-`). Now build() puts a rockslide 34 m past any canyon gate that has none ahead of it inside the canyon: all 5 courses `RRRRR`. A right answer at any canyon gate now clears a real rockslide; nothing is counted without a rock. (The review's CANYON.patch would have counted a 'Rockslide cleared!' with no rock; not used.)
+- **SHOULD 2:** a gate he never answered (idle, or passed by) comes back as a first try, not as "You fixed ...".
+- Test: the three-stage check also fails when a canyon gate has no rockslide ahead (fails on part 7's layout, passes now).
+- Evidence (emulated): T3 1366 typed on Canyon Drop, miss at canyon gate 2, last canyon gate right: 'Rockslide Canyon: 4 rockslides cleared.' medal, "You fixed 8 × 7"; T4 390 on The Summit Sprint, gate 3 left untouched: it came back, answered right, no "You fixed" line, "14 of 15 gates right". focus-run fails [].
+- **Run 6 flake 'a tap on the old answer chose the next gate' (1366), the cause:** the TEST read the state too late. It tapped the green answer and checked "no card open" after several round trips; on a slow machine the next card had already opened properly (it waits about 1.4 s after an answer: measured 1310-1475 ms, 4 of 4 races). Reproduced with the CPU slowed 20x: old check FAILS with the run-6 message `{"acted":true,"open":true}`; new check passes. The new check taps the old green answer inside the page on the first frame it shows, then checks the tap changed nothing and no card was open. Same check, made exact; nothing skipped. Kit focus-run fails [] (normal speed).
+
+## Part 7c: FIX-CUP (REV-G-CART-5 MUST-C1), 2026-12-25, on top of `d75ddf1ee` (which stays as it is)
+The MUST: a no-tap T2 boy won the Mountain Cup while a 15-of-15 T4 boy lost; jumps and ice decided the summit, not answers.
+Cause found in real play (emulated Chromium, swiftshader): on the summit a boy with 15 of 15 right spent 386 of 621 samples (about 60%) off the road
+at 9 m/s, because nothing held his line between gates (the tapped lane is let go at its gate) and the bends carried him off. Average 19.2 m/s against Sam's 25.
+What changed (no trophy hidden, nothing faked; the race is the race):
+- A bend does not push him while he is not steering (no tapped lane, no arrow, no finger); the same frame time as the engine (dt up to 0.25 s), so a slow computer is the same. The same for every boy, right or wrong.
+- `pushCap: 25`: at turbo speed (37 m/s) a summit bend pushed 11 m/s, more than his 9 m/s steering.
+- A wrong portal costs ground (speed x0.75 after the engine skid, skid 0.9 s) and one saved turbo. The draft no longer saves a turbo (feel.js): every turbo is a right answer.
+- Sam on the summit: always 25 (his full speed, never more), his own fixed turbos (SAMT, unchanged), never bumps a rock.
+- End card: a boy with fewer than a third right gets "Fly through the portal with the answer at every gate. Right answers save turbos." (no praise); no old Sam line behind the end card (SHOULDs).
+- Test (focus-run, both sizes): a wrong portal costs a turbo and ground, Sam rides 25, a bend does not move him while he is not steering (with the hold 0.01 m; with it turned off 2.29 m at 1366 and 1.14 m at 390, so the check fails).
+Results (actual engine and inputs; my scratch drivers, not kept in the project):
+| who | runs | result |
+|---|---|---|
+| no tap at all (reviewer driver, every gate idle) | T1-T4 x 1366 and 390 (8) | 0 right, 2nd, no win, no Cup, no summit medal |
+| every first try wrong | T1 390, T2 390, T3 1366, T4 1366 | 4th / 2nd / 2nd / 2nd, no win, no Cup |
+| fluent (taps the answer 1.5 s after the card) | T1 390 15/15, T2 390 14/15, T3 390 c1 14/15, T4 390 c2 14/15, T2 1366 c1 11/15, T3 1366 12/15, T4 1366 13/15 | all won (1st), Sam 16-125 m behind |
+| fluent, driver late | T1 1366 c2 12/15 (3 taps landed after the gate on this slow machine) | 2nd by 12 m |
+The 1366 misses are the driver's taps arriving after the gate on this slow container (swiftshader), not the game: the same driver missed on the old build too.
+Next: a fresh reviewer (REV-G-CART-6), not this session.
+
+## Part 7d: FIX-CUP 2 (REV-G-CART-6 MUST-C2 + SHOULD), 2026-12-25, on top of `270aebc12`
+The MUST: riding the road edge (off +-5.4, beside the portals) and never answering won 3 of 3 with the Cup and the Summit medal.
+Cause (measured, line held at 5.4 vs 0, no answers): the edge hits no rocks (0 vs 6) and rides the inside ice on about a third of the summit
+(+7 m/s), while a gate ridden past cost only the engine's 0.5 s skid. (My first try at a bigger skip cost did nothing: the engine sets its skid
+after `pick` returns, so the cost now lives in `onResult`.)
+What changed:
+- A gate he rides past or never chooses costs more than a wrong one: speed x0.48 (engine 0.8, then 0.6), a 1.3 s skid, one saved turbo
+  (`pickGate` returns `{ skip: true }`, `onResult` adds it; `onNone` the same at once). The line: "You went past the gate. Steer or tap to choose."
+- The Summit medal and the Cup need 4 of the 5 summit gates right AND first place (`topOK`); the mission line shows "Right n of 4". First place
+  without it: "You finished 1st!" and "The Cup needs 4 summit gates right. Fly through the answers!" (no Cup, no fanfare).
+- Fewer than a third right: no stars, no praise line from the stage (its cheer line is taken out), headline ends with a full stop.
+- Test (focus-run, both sizes): a gate ridden past costs a turbo and at least as much speed as a wrong one; the Cup needs 4 summit gates right.
+Results (actual game; the reviewer's driver `rev-g-cart-5-driver.js` with EDGE, and an in-page fluent driver that sends the game's own DOM
+pointer/key events, because Playwright round trips at 1366 on this container land taps after the gate):
+| who | races | result |
+|---|---|---|
+| edge rider +-5.4, never taps | T1-T4 x 1366 and 390 (8) | all 2nd, no Cup, no medal |
+| no tap (center) | T1 1366, T2 390, T3 1366, T4 390 | all 2nd, no Cup |
+| every answer wrong (retries too) | T1 390, T2 1366, T3 390, T4 1366 | all 2nd, no Cup |
+| every first try wrong | T2 390, T3 1366 | 2nd, no Cup |
+| fluent, 1.5 s a card | T1-T4 x 1366 and 390, courses 0-2 (8) | all 1st with the Cup and 3 medals, Sam 44-136 m behind |
+| about 4 of 5 right | T4 1366, T1 390 | 1st with the Cup |
+| about 2 of 3 right | T2 390, T3 1366 | 1st, no Cup (3 summit gates right) |
+| slow, 3.5-5 s a card, gas off while choosing | T1/T2 1366, T3/T4 390 | 15/15 first try, 2 medals, 2nd by 12-41 m |
+| slow, 3.5 s, gas held | T2 1366, T4 390 | taps too late for the lane: 9-10 right |
+No praise line on any race with few right. Next: a fresh reviewer (REV-G-CART-7).
+
+## Part 7e: REV-G-CART-7 SHOULD-1, 2026-12-25, on top of `2728c6c76` (PASSED by REV-G-CART-7, 32 races)
+"That is real speed!" only for a first place; a boy with every gate right on the first try who did not win reads "Every gate right on the first try. You know these facts!".
+Test (focus-run, both sizes): a 3rd-place 15/15 end card has the facts line and not the speed line (with the old line put back, it fails at both sizes).
+Run 8 shard 15 (candidate fb7df0609) and run 9 (f850da76a): both candidates carry the Downhill from before part 7 (no in-page stale tap, no wait for gate 2's card); see `docs/v2-all/handoffs/g-cart-run8/HANDOFF.md`.
+
+## Part 8: G-CART DEPTH, two new things to do (2026-12-25, session_01RanvkmNQFv2F4bBDimMPvS, the builder; lock `claude/claim-g-cart-3`)
+Built on `22f005708` (PASSED by REV-G-CART-8). HoS game-depth directive (GAME-FEATURE-CATALOG + GAME-DEPTH-AUDIT Downhill row, L2 "supply sled, rockslide jump, summit sprint").
+```
+GAME / skill IDs / grade: The Downhill Run, g3-math times1-4 (MATH.OPS.L04.04/05/06/01), Grade 3.
+Owner + exact private SHA + baseline: G-CART session_01RanvkmNQ; this part's exact SHA is on the MONDAY line; baseline 22f005708.
+Lesson button -> game -> receipt: unchanged here. Route note for COORD: half.js maps times1-4 to focus-cart, but the lesson files
+  g3-math/times1-4.js still pass game 'sky-bridges' (not my files; route ownership open).
+First 30 s / 5 min / full mission: 30 s first gates of the Supply Run; ~40 s THE DEPOT (brake, load rows of crates); ~65-75 s THE DITCH
+  (stop at the edge, hold Jump, let go at a × b); then the Summit Sprint against Sam. One race is about 2 minutes.
+Three different interactions (place | tool | goal):
+  1 Supply Run / forest: steer through answer portals + LOAD THE SLED at the depot (Brake to stop, rows of crates) | pack 4 crates.
+  2 Rockslide Canyon: portals clear rockslides + JUMP THE DITCH (hold, the number counts by the factor, let go) | clear 4.
+  3 Summit Sprint / snow: portals + saved turbo he fires, fair Sam | 4 right and beat Sam.
+Skill does what in the world: the depot asks "Load 24 crates. Each row holds 8." He adds rows (8 crates each, no running total) and taps
+  Done: 3 × 8 is the load; the ditch is marked 3 × 8 and the number counts 8, 16, 24 while he holds: he lets go at 24 and lands on the
+  wooden landing; 16 lands short in the ditch (he climbs out), 32 lands hard past it. Novice: rows of crates stay on screen to count;
+  a second wrong load shows the way ("3 × 8 = 24. Load 3 rows."); the same fact missed twice opens How to do it (existing).
+  Fresh equivalent: a missed fact comes back 3 gates later as a portal gate.
+Catalog IDs: 001 physical number building (rows of crates), 002 world-linked correctness (the load packs the crate, the count is the
+  jump), 017 terrain traversal (ditch, ledge, landing), 019 precision (brake to stop on the depot), 032 three different stage states,
+  047 safe recovery (short landing climbs out, nothing lost), 053 turbo he saves and fires (kept), 051 progress only for unaided right.
+  Rejected as noise: cosmetic racers (needs new art), weather, multiplayer, a third task at the summit (the race there is the point).
+Fluent / struggling runs (emulated headless Chromium, software GL, real taps and keys; not a person, not a Chromebook):
+  fluent T3 1366 keys: 1st, 15/15 first try, all 3 medals, 3 stars, race 115.6 s (126 s with the depot and ditch waits), idle 0.
+  struggling T3 390 touch (3 gate misses, a load one row too many then fixed, a jump one step short, 2.5-3 s thinking): 4th, 1 star,
+  10 right (7 first try), 5 misses, idle 0, Canyon medal only.
+Wrong, helped, skip, pause, idle -> no false credit: a wrong load is scored once (the fix is not scored again); riding past the depot or
+  Skip at the depot/ditch = no answer, no crate, ground lost (0.6 x speed and a 1.3 s skid, the same as an unanswered gate) and the fact
+  comes back; a short or long jump is a miss with the line on the card for 3.6 s; the race and rivals wait while he loads or holds (no
+  clock on thinking); Pause then Go on keeps it waiting (bug found and fixed: P used to un-wait the race at the depot); a calm reminder
+  every 16 s of waiting, never credit.
+Answer spread: the load is any number of rows (0 to the answer + 4); the jump is any count up to 3 groups past; no lanes to guess.
+Keyboard / touch / 150% / calm: depot + / L / arrows add, − / Backspace take off, Enter Done; ditch J or Space held; touch buttons 56-72
+  px; while a task is open only the task shows (stage bar, pads and turbo meter hidden). Calm at 390 tested. 150% not yet looked at.
+Screens (looked at, scale 1, not stored): depot panel 1366 and 390 (rows of crates, the plain wrong line), ditch edge and the hold
+  panel at 390 (big counting number), the depot deck and the ditch from the road. Art: library only (models game-crate-chute-2 with the
+  chute hidden, game-plank-2; pictures g1y-crate, game-tex-planks tinted, game-tex-cliffrock dark); sounds already in art/sounds
+  (gate, click, step, wind, crystal, soft-miss, stone-1, whoosh-2). Pending art (not ordered; no new art this pass): natural skier
+  racers Meir asked for.
+Chromebook: PENDING (Dot). Headless software-GL fps here is 9-24 and says nothing about hardware.
+Review: needs a fresh reviewer (REV-G-CART-9), five minutes and a full race at 1366 and 390, fluent and struggling.
+```
+Checks: `node v2/tests/focus-run.js` 5 ok (two new depth checks: 1366 keys docking, waiting through Pause, wrong load scored once and
+fixed, right jump lands and counts, next gate opens; 390 touch calm riding past = no credit and the fact back, one step too far = miss
+past the landing). Mutations: with the race not waiting, or a long jump counted right, the depth checks fail. `node v2/tests/focus-cart.js`
+7 ok. Test setup in the depth checks moves the craft ahead to just before each task (gates before it marked done); all after is played.
+**Next step (exact):** fresh review REV-G-CART-9 at the exact SHA; then 150% look; then COORD route question (times1-4 lesson files).
+
+## Part 8b: FIX-G-CART-9 (REV-G-CART-9 MUST-1 + SHOULDs), 2026-12-25, same seat, on top of `ab70afbe5`
+- **MUST-1, the ditch gave fact credit for counting clicks:** the counter is gone. At the edge the panel asks "Jump the ditch: 4 × 8 = ?"
+  ("Type the answer. Then tap Jump."); he types (digits / number pad keys, or the on-screen pad: 0-9 and ⌫, 53×48 px at 390) and taps
+  Jump (Enter, J or Space). HIS number sets the jump: 32 lands on the wooden landing, less lands in the ditch, more lands hard past it.
+  Only a typed number is scored; Jump with no number says "Type a number first." and nothing happens. After a miss the card shows
+  the model: "Too far. You jumped 40. Count by 8: 8, 16, 24, 32." The real jump stays (0.9 s flight, landing by his number).
+- SHOULD-1: no stage banner shows over an open task (it was "Steer to the open lane" while he is stopped). SHOULD-3: the teacher's record
+  names the slip (`jump: short`, `jump: too far`, `load: too many rows`, `load: too few rows`; gates now `<kind> gate` instead of
+  `undefined`). NIT: no keyboard hints on the task buttons on a phone. SHOULD-2 (depot asks the missing factor, 24 = ? × 8): kept on
+  purpose, as the related-facts form like the "Which number is missing?" gate; the lessons' product form is the ditch and the gates.
+- Test (`v2/tests/focus-run.js` depth checks): 1366 a robot that holds J 3 s and lets go without a number gets no jump and no answer
+  (shown "?", "Type a number first."), then the typed product lands and counts; 390 touch the on-screen pad typing a × b + b and Jump is a
+  miss past the landing, the fact comes back, the record says `jump: too far` and has no `undefined`. Mutation: with an empty number
+  auto-filled to the answer, the 1366 depth check fails ("holding Jump without a number jumped"). Kit: focus-run 5 ok.
+- Whole races (emulated headless Chromium, software GL; not a person, not a Chromebook): fluent T3 1366 keys 1st, 15/15 first try, 3
+  medals, 3 stars, 113.8 s; struggling T3 390 touch (3 gate misses, a load one row too many then fixed, the ditch typed one group short)
+  2nd, 1 star, 10 right (6 first try), 5 misses, idle 0; record caught {near gate 2, fact gate 1, load: too many rows 1, jump: short 1}.
+**Next step:** a fresh reviewer (REV-G-CART-10) at this exact SHA. Routing (times1-4 lesson files vs half.js) is COORD's.
+
+## Part 8c: FIX-G-CART-10 (REV-G-CART-10 MUST-1 + SHOULDs), 2026-12-25, same seat, on top of `daf0ea54a`
+- **MUST-1 (mouse, then Enter):** the reviewer's patch `docs/v2-all/handoffs/rev-g-cart-10/CART10-ENTER.patch`, as given: Enter while a button INSIDE the task panel has focus is Done (sled) / Jump (ditch); it never clicks that focused button again (18 became 188; 8 rows became 9). The reviewer's `mixprobe.cjs` on the fix: sled 4 rows by mouse + Enter = Done, right, 36; jump 28 by mouse + Enter = jump, right, 28. `focus-run.js` 1366 depth now does exactly this (Take a row off by mouse, then Enter; the digits by mouse, then Enter). Mutation: with the patch reversed that check fails (5 → 4 ok).
+- **Cut-off feedback:** everything Downhill says goes through `talk()` (run.js). A correction ("5 times 7 is 35.", "You loaded 40. The hut needs 35.") speaks at once and holds about its own length; any other line (the depot ahead, the next gate, the reminder) waits until what is being said is finished (stage praise too), at most 4.5 s, and the newest waiting line wins. How to do it speaks at once.
+- **× and = are said as words** ("5 times 9 is what"), in every line Downhill says, gate cards included.
+- **Touch hints:** the pads' B / T / Space letters are hidden on a phone or a touch screen (`(pointer: coarse)`), like the task buttons' Enter; the final-stretch banner says "Hold Gas" on touch, "Hold Space" with keys.
+- **150% (short screen, about 911 x 512):** the ditch panel moves under the top bar and stays small (keypad on one row, 44 px keys), so the ditch stays in view below it. Phones and full-size screens are unchanged.
+- **How to do it** waits for a correction to finish, then speaks (a cold race had it cut '4 times 4 is 16.').
+- **Slow-frame racing:** Downhill's own frame loop (steering, the depot brake, the feel) used the raw frame time while the race loop caps its step at 0.25 s; on slow frames (150% zoom in software GL, a weak Chromebook) his steering ran ahead of the sled and wove across the road. It now uses the race loop's own step (0 after a 1.5 s stall, at most 0.25 s).
+- **Racing after a stop (found while racing):** a pause (the depot, the ditch, How to do it, Pause) lets go of every held key in the race loop; a key still physically down came back only with the keyboard's auto-repeat (a stall) or never (a driver, or a boy who pressed another key meanwhile). Downhill now remembers the keys that are down and gives gas or brake back as soon as the race runs again (never while a task or Pause is open).
+- **Why the reviewer's fluent player finished 4th:** the reviewer's driver (`c10play.cjs`) presses ↑ to add rows at the depot, which releases its held gas key, and never holds gas again: it cruised at 15 instead of 25 for the rest of the race (trace: v 15 from the depot on, at 1366 and at 150%, 180 s). With the same driver changed only to hold gas again after a stop, like a boy: **1366 keys fluent 15/15, won (all 3 medals, beat Sam), 134 s; 150% (911 x 512 at 1.5) keys fluent 15/15, 2nd, 129.7 s** (Sam's one fixed summit pace took the sprint; rank comes only from racing).
+- **Races (emulated, real clicks/keys/taps, the reviewer's driver with the How-to cover found by getClientRects):** 150% keys fluent + mouse-then-Enter: 15/15, 0 page errors, 0 cut lines, no × or = spoken (twice). 390 touch struggling (2 wrong gates, 1 too-many load, 1 short jump): to the end card, 11/15 (2 on the second try), How to do it froze the race (0.0 moved in 3 s), the short jump shows "Count by 9: 9, 18, ... 54. Climb out!", 0 page errors; 2 cut lines, both after he acted (he left How to do it; he jumped). 1366 keys fluent: 15/15, 0 errors, 0 cuts. Tests: `focus-run.js` 5 ok, `focus-cart.js` 7 ok. Screens: 150% ditch panel top 62-318 of 512 with the ditch and landing in view below; 390 touch pads Brake / Turbo / Gas without letters.
+- Emulated headless Chromium (software GL) only; Chromebook frame rate still pending (Dot). Next: a fresh reviewer (REV-G-CART-11), not this seat and not 3CC.
+
+## Part 8d: REV-G-CART-11 SHOULDs, 2026-12-25, same seat, on top of `87a7420c2` (which passed)
+- **Getting going again after a stop:** when a depot or the How to do it panel closes and he holds neither gas nor brake for 2 s, the toast and voice say "Hold Space to go." ("Hold Gas to go." on touch) and the Gas pad pulses (`G.regas`, end of `reheld()`, `#gas.nudge`). Holding gas or brake clears it.
+- **390 ditch:** at phone width the jump panel sits at the top (top 112 to 393 of 844), so the ditch and the landing stay in sight below it.
+- Nothing else changed: routes, gates, facts and money as passed. Checked (emulated Chromium only): `v2/tests/focus-run.js` 5 ok; regain prompt at 2.4 s at 1366, 0 page errors; 390 ditch picture in the scratchpad only.

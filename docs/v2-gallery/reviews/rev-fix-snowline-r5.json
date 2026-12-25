@@ -1,0 +1,18 @@
+{
+  "id": "REV-FIX-SNOWLINE-R5: fresh check of FIX-SNOWLINE-R5 (test only, v2/tests/snowline.js) at exact a2dea1ca9 (claude/gifted-franklin-3i71t7)",
+  "reviewer": "independent (built, fixed and reviewed none of Snowline or this fix): session_01T4M7XogVSThs6dthWizYv6, lock claude/claim-rev-fix-snowline-r5",
+  "date": "2026-12-25",
+  "kind": "test",
+  "how": "Read the diff (clickCard, missCard, the two miss branches). Ran the test on the exact commit: 3 normal runs; then my own copy with the miss card's move-on forced from 3500 ms to 40 ms (game.js line 431, copy only), once with the old test (a2dea1ca9~1) and twice with the new one. Emulated Chromium.",
+  "verdict": "PASSES (test-only; no MUST)",
+  "evidence": {
+    "forced_40ms_old_test": "28 ok, 2 FAIL: 'page.click: Timeout 30000ms exceeded' (1366) and 'Timeout 4000ms exceeded' (390): the run 5 shard 19 failure reproduced",
+    "forced_40ms_new_test": "no click timeouts in 2 runs; the miss card ('You skied') still required and seen",
+    "normal_runs_new_test": "run 1: 40 ok 0 fails; runs 2 and 3: steering fails only (see should 2), no miss-card fails",
+    "game_change": "none (1 file, v2/tests/snowline.js)"
+  },
+  "should": [
+    "When the card skis on before the How to do it click lands, the test now does 'howNext = true; continue' and the G6 check 'How to do it over the miss card never freezes the slope' (and the 'Remember' check, guarded by openedHow) are skipped with no line at all: with the 40 ms copy that ok line is missing and nothing fails. On a slow runner (where shard 19 failed) the check can vanish unseen. Make it visible: try the How click on the next planned miss, and fail (or print an explicit 'skipped: the card moved on before the click') if it never landed.",
+    "A separate flake, not from this fix (the builder saw it with the old test too): 'gate 1: steered to gate 2 but crossed another' at 1366 in 2 of my 3 normal runs (one alone on the machine), with knock-on fails ('paid 18/20 first-try gates, want 20/21', 'a marked slope shows no payoff scene'). This keeps the Snowline shard red; new seat FIX-SNOWLINE-STEER."
+  ]
+}

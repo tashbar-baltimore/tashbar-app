@@ -1,0 +1,13 @@
+{
+  "seat": "REV-FIX-FRAC3E-LOOK-2",
+  "reviewer": "session_01T4M7XogVSThs6dthWizYv6 (found MUST-W1 in REV-FIX-FRAC3E-LOOK; built and fixed none of frac3e)",
+  "builder": "session_0185JPkz9NQxTgRGsGV4c2vT",
+  "commit": "3e69de261 (frac3e.js vs 11b65242c: only the serve line, its comment and the level name)",
+  "date": "2026-12-25T12:41:00Z",
+  "verdict": "PASSED (0 MUST)",
+  "checks": [
+    "g2-math-pv G2ONLY=g3-math/frac3e: Done at 1366 (3 stars) and 390 with misses (2 stars), 2 ok, 0 fails.",
+    "Seen at 390 and 1366: 'Cut the cake into 5 equal slices. 2 boys each eat 1 slice. Shade the slices they ate.' (also 8 / 3 and 8 / 7). Every number is true; the why line ('a eaten: the top is a') matches. Level name 'Serve the boys'."
+  ],
+  "must_w1": "FIXED"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "REV-FIX-WS1-R2: fresh review of FIX-WS1-MOSTOFTEN r2 (57e2ef2db: Word Study pages turn ligatures off; 'But the word if has one f.') on g3-words/ws1",
+  "reviewer": "independent (built none of WS1 or its fixes, did not do REV-FIX-WS1-MOSTOFTEN): session_01T4M7XogVSThs6dthWizYv6, lock claude/claim-rev-fix-ws1-r2",
+  "date": "2026-12-24",
+  "kind": "lesson",
+  "how": "Board build after 57e2ef2db. Lesson robot (v2/tests/g2-math-pv.js, G2ONLY): g3-words/ws1 Done at 1366 (all right, 3 stars) and 390 (with misses, 2 stars); g2-words/ws1 and g8-words/ws1 (the shared ws-unit.js style) the same: 6 ok, 0 fails. spelling-rules.js: 6 doubled-ending lines in 183 files, each says 'most often'. Looked at all 85 screens' pictures of g3-words/ws1 (G2SHOTS) and read every line a boy sees (the lesson data, stripped of tags).",
+  "wrong_answers": 0,
+  "musts_rechecked": {
+    "ff_joined_into_one_letter": "PASS. In the page body.st has font-variant-ligatures none and 'liga' 0, 'clig' 0. Measured in Andika at 120 px: 'ff' with ligatures on is 77.5 px (one joined glyph); on the lesson page it is 87.9 px = two f's of 44 px. The two f's still touch at the crossbar at 1366 and 390: that is how Andika draws two f's, not a ligature.",
+    "if_line": "PASS. Teach step 3 'f at the end. Write two f's. But the word if has one f.' and the oops why 'Short i, then f: most often ff. cl-i-ff. But the word if has one f.' The oops right choice is 'Short vowel, then f at the end: most often ff.'"
+  },
+  "scores": { "skill_clear": 4, "builds_on": 4, "order": 4, "every_answer_right": 5, "plain_words": 4, "picture": 3, "every_tap_thinks": 3, "how_to_do_it": 4, "phone": 4 },
+  "verdict": "PASS: both MUSTs fixed, no score under 3, no wrong answer.",
+  "should": [
+    "Teach screen for cliff: step 3 ('Write two f's') and the bold rule line ('most often ff') say nearly the same thing; the rule could come first, then 'But the word if has one f.'"
+  ]
+}

@@ -1,0 +1,13 @@
+const { chromium } = require('playwright'); const path = require('path'), fs = require('fs'), http = require('http'); const DIST = path.join(__dirname, 'dist6');
+(async () => { const srv = http.createServer((q, r) => { const f = path.join(DIST, decodeURIComponent(q.url.split('?')[0])); if (fs.existsSync(f) && fs.statSync(f).isFile()) { r.writeHead(200, { 'content-type': f.endsWith('.js') ? 'text/javascript' : f.endsWith('.css') ? 'text/css' : f.endsWith('.html') ? 'text/html' : 'application/octet-stream' }); fs.createReadStream(f).pipe(r); } else { r.writeHead(404); r.end(); } }).listen(0);
+  const br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  for (const [w, h] of [[390, 844], [360, 740], [412, 915]]) {
+  const ctx = await br.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true }), pg = await ctx.newPage();
+  await pg.goto(`http://127.0.0.1:${srv.address().port}/games/heist/index.html?st=1`); await pg.waitForFunction(() => window.__heist && window.__heist.state().R, null, { timeout: 90000 });
+  await pg.waitForFunction(() => !window.__heist.state().busy, null, { timeout: 60000 });
+  await pg.evaluate(() => { const H = window.__heist, W = H.W(), s = H.state(); const p = W.spotPos(s.a, 0); W.put(p.x, p.z - 1.2); });
+  for (const L of ['This is the clue', 'Go in: Harbour office', 'Go in: Net shed', 'I think: Berel took it']) { await pg.evaluate(l => { window.__LBL = l; }, L);
+  await pg.evaluate(() => { const b = document.querySelector('#act'); b.hidden = false; b.innerHTML = '' + (window.__LBL || 'This is the clue') + ' <kbd>Space</kbd>'; }); await new Promise(r => setTimeout(r, 300));
+  const r = await pg.evaluate(() => { const a = document.querySelector('#act').getBoundingClientRect(), b = document.querySelector('#pad button[data-d="1,0"]').getBoundingClientRect(); const cx = b.right - 6, cy = b.top + b.height / 2; const hit = document.elementFromPoint(cx, cy), hit2 = document.elementFromPoint(b.left + 6, cy); return { act: [a.left, a.top, a.right, a.bottom].map(Math.round), right: [b.left, b.top, b.right, b.bottom].map(Math.round), overlapX: Math.round(b.right - a.left), hitRightEdge: hit && (hit.id || hit.textContent.slice(0, 20)), hitLeftEdge: hit2 && (hit2.id || hit2.textContent.slice(0, 20)), hitC: (e => e && (e.id || e.textContent.slice(0, 12)))(document.elementFromPoint((a.left + a.right) / 2, (a.top + a.bottom) / 2)), text: document.querySelector('#act').innerText }; });
+  console.log(w, L, JSON.stringify({ act: r.act, padRight: r.right, hitCentre: r.hitC })); } await ctx.close(); }
+  await br.close(); srv.close(); })();

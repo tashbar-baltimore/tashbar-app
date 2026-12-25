@@ -25,13 +25,15 @@ html, body.dr { margin: 0; height: 100%; overflow: hidden; background: #cfe2ea; 
   color: #1d2433; box-shadow: 0 3px 10px rgba(0,0,0,.25); cursor: pointer; touch-action: none; user-select: none; }
 #lanes span.fact { font-size: 32px; white-space: nowrap; }
 #lanes .l0 { border-color: #2fd3ff; } #lanes .l1 { border-color: #ff4fd8; } #lanes .l2 { border-color: #ffb21f; }
+#lanes span.typed { box-shadow: 0 0 0 5px #fff, 0 0 18px 6px rgba(255,255,255,.85); }
 #lanes span.right { background: #1f9d55; color: #fff; border-color: #fff; } #lanes span.miss { background: #7b7b7b; color: #fff; border-color: #fff; }
 #help { position: fixed; left: 50%; top: 200px; transform: translateX(-50%); background: rgba(31,42,68,.85); color: #fff; border-radius: 14px; padding: 8px 18px; font-size: 20px; z-index: 5; opacity: 0; transition: opacity .5s; pointer-events: none; }
 #toast { position: fixed; left: 50%; top: 44%; transform: translateX(-50%); max-width: 86vw; text-align: center; font-size: 28px; font-weight: 700; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.7);
   opacity: 0; transition: opacity .3s; z-index: 6; pointer-events: none; }
 #toast b { color: #ffe27a; }
 #banner { position: fixed; left: 50%; top: 30%; transform: translate(-50%, 0) scale(.8); font-size: 36px; color: #fff; text-shadow: 0 3px 10px rgba(0,0,0,.6); opacity: 0; z-index: 6; pointer-events: none; text-align: center; white-space: nowrap; }
-#banner.on { animation: dr-ban 1.7s ease-out; }
+#banner.on { animation: dr-ban var(--ban, 1.7s) ease-out; }
+#banner.stage { background: rgba(31,42,68,.86); border-radius: 16px; padding: 10px 20px; }   /* part 7: a stage banner reads on the bright canyon and snow */
 @keyframes dr-ban { 0% { opacity: 0; transform: translate(-50%, 0) scale(.6); } 15% { opacity: 1; transform: translate(-50%, 0) scale(1.08); } 25% { transform: translate(-50%, 0) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; } }
 .gk-still #banner.on { animation: none; opacity: 1; transform: translate(-50%, 0); }
 .dr-count { position: fixed; left: 50%; top: 40%; transform: translate(-50%, -50%); font-size: 120px; font-weight: 900; color: #fff; text-shadow: 0 6px 18px rgba(0,0,0,.5); z-index: 8; }
@@ -55,6 +57,7 @@ html, body.dr { margin: 0; height: 100%; overflow: hidden; background: #cfe2ea; 
 .dr-unlock { color: #5b6478; } .dr-cups { margin: 0 0 6px; font-weight: 700; }
 .dr-dots { display: inline-flex; flex-direction: column; gap: 3px; margin: 4px 0 8px; } .dr-dots div { display: flex; gap: 3px; }
 .dr-dots i { width: 13px; height: 13px; border-radius: 50%; background: #2f7fd8; } .dr-dots i.g { background: #e0a21c; }
+@media (max-height: 820px) { .dr-end { padding: 12px 26px; font-size: 19px; } .dr-end p { margin: 6px 0; } .dr-end h2 { font-size: 24px; margin: 2px 0 4px; } }
 .dr-panel ol { text-align: left; margin: 6px auto 12px; max-width: 360px; font-size: 22px; } .dr-panel li { margin: 4px 0; }
 @media (max-width: 600px) {
   #top { flex-direction: column; align-items: stretch; } #race { justify-content: flex-end; } #race span { font-size: 18px; padding: 4px 10px; }
@@ -91,3 +94,53 @@ body.dr-off #pads, body.dr-off #tb, body.dr-off #mission { display: none; }
 .ftag{position:absolute;left:0;top:0;background:rgba(31,42,68,.88);color:#fff;font:800 15px/1 system-ui,sans-serif;padding:4px 9px;border-radius:10px;white-space:nowrap}
 .ftag.champ{background:#e0a400;color:#2b1d00}
 .fpop{position:absolute;left:0;top:0;font:900 34px/1 system-ui,sans-serif;color:#ffe27a;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+
+/* part 6: the three stages on the start card and the three medals at the end */
+.dr-stages { text-align: left; margin: 6px auto 8px; max-width: 420px; font-size: 19px; } .dr-stages li { margin: 3px 0; }
+.dr-medals { display: flex; flex-direction: column; gap: 4px; margin: 6px auto; max-width: 440px; }
+.dr-medals span { border-radius: 10px; padding: 3px 10px; background: #eef0f5; color: #5a6275; font-size: 17px; } .dr-medals span.on { background: #fff4c7; color: #6b4b00; font-weight: 700; }
+@media (max-width: 600px) { .dr-stages { font-size: 16px; } .dr-medals span { font-size: 15px; } }
+/* G-CART DEPTH: the depot (load the sled) and the ditch (hold Jump, let go at the product); the race waits under it */
+#task { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 9; width: min(620px, 94vw); background: rgba(255,253,246,.96); border-radius: 20px; padding: 12px 18px 14px; text-align: center; color: #1f2a44; font: 20px Andika, system-ui, sans-serif; box-shadow: 0 6px 22px rgba(0,0,0,.35); }
+#task.hide { display: none; } #task.ok { outline: 4px solid #3fae5a; }
+#task .tk-q { margin: 0 0 6px; font-size: 26px; line-height: 1.2; } #task .tk-q b { font-size: 32px; color: #8a4b12; white-space: nowrap; }
+#task .tk-sub { margin: 0 0 4px; font-size: 20px; }
+#task .tk-sled { display: flex; flex-direction: column-reverse; align-items: center; gap: 2px; min-height: 64px; max-height: 34vh; overflow: hidden; margin: 4px auto 6px; padding: 6px 10px; border-radius: 12px; background: #e9dcc4; border-bottom: 6px solid #7a4b24; }
+#task .tk-row { display: flex; gap: 2px; } #task .tk-row img { width: clamp(22px, 5.4vw, 38px); height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
+#task .tk-empty { margin: 14px 0; color: #6b5a44; font-size: 18px; }
+#task .tk-n { margin: 2px 0 4px; } #task .tk-n b { display: inline-block; min-width: 2.2em; font-size: 64px; line-height: 1; color: #1f4f8a; }
+#task .tk-n b.pop { animation: tkpop .3s ease-out; } @keyframes tkpop { 0% { transform: scale(1.35); } 100% { transform: scale(1); } }
+#task .tk-why { min-height: 1.2em; margin: 2px 0 8px; font-size: 19px; color: #7a2e12; }
+#task .tk-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+#task .tk-btns button { min-width: 120px; min-height: 56px; border-radius: 14px; border: 0; background: #2f4f7a; color: #fff; font: 700 20px Andika, system-ui, sans-serif; cursor: pointer; touch-action: none; padding: 6px 14px; }
+#task .tk-btns button small { display: block; font-size: 12px; font-weight: 400; opacity: .85; }
+#task .tk-btns button.st-go { background: linear-gradient(#ffd54a, #f2a91c); color: #3a2400; }
+#task.jump .tk-btns button.st-go { min-width: 220px; min-height: 72px; font-size: 24px; } #task.held .tk-btns button.st-go { transform: scale(.95); filter: brightness(1.1); }
+@media (max-width: 600px) { #task { bottom: 8px; padding: 8px 10px 10px; } #task .tk-q { font-size: 21px; } #task .tk-q b { font-size: 26px; } #task .tk-btns button { min-width: 96px; font-size: 17px; } }
+body.tk #mission, body.tk #pads, body.tk #tb, body.tk #lanes { visibility: hidden; }   /* while he loads or holds Jump, only the task shows */
+#task .tk-pad { display: grid; grid-template-columns: repeat(6, minmax(44px, 64px)); gap: 6px; justify-content: center; margin: 0 auto 8px; }
+#task .tk-pad button { min-height: 48px; border-radius: 12px; border: 0; background: #e3d6bd; color: #1f2a44; font: 700 24px Andika, system-ui, sans-serif; cursor: pointer; touch-action: manipulation; }
+body.tk #banner { visibility: hidden; }   /* REV-G-CART-9 SHOULD-1: no "steer" banner over a task he does stopped */
+@media (max-width: 600px), (pointer: coarse) { #task .tk-btns button small { display: none; } }   /* REV-G-CART-9 NIT: no keyboard hints on a phone */
+@media (max-width: 600px), (pointer: coarse) { #pads button small { display: none; } }   /* REV-G-CART-10 SHOULD: no B / T / Space on touch pads */
+/* REV-G-CART-10 SHOULD: on a short screen (150% zoom on a Chromebook: about 911 x 512) the ditch panel sits under the top bar and stays
+   small (keypad on one row), so the ditch itself stays in view below it */
+@media (max-height: 620px) and (min-width: 601px) {
+  #task.jump { top: 62px; bottom: auto; padding: 6px 14px 8px; width: min(760px, 94vw); }
+  #task.jump .tk-q { font-size: 21px; margin: 0 0 2px; } #task.jump .tk-q b { font-size: 26px; }
+  #task.jump .tk-sub { font-size: 16px; margin: 0; } #task.jump .tk-n { margin: 0; } #task.jump .tk-n b { font-size: 40px; }
+  #task.jump .tk-why { margin: 0 0 4px; font-size: 16px; }
+  #task.jump .tk-pad { grid-template-columns: repeat(11, minmax(44px, 56px)); gap: 4px; margin-bottom: 6px; } #task.jump .tk-pad button { min-height: 44px; font-size: 21px; }
+  #task.jump .tk-btns button.st-go { min-height: 52px; font-size: 21px; min-width: 180px; }
+}
+/* REV-G-CART-11 SHOULD-2: on a phone the ditch panel sits at the top (over the empty sky), compact, so the ditch in front of the kart stays in view */
+@media (max-width: 600px) {
+  #task.jump { top: 112px; bottom: auto; padding: 6px 10px 8px; }
+  #task.jump .tk-q { font-size: 20px; margin: 0; } #task.jump .tk-q b { font-size: 24px; }
+  #task.jump .tk-sub { font-size: 16px; margin: 0; } #task.jump .tk-n { margin: 0; } #task.jump .tk-n b { font-size: 38px; }
+  #task.jump .tk-why { margin: 0 0 2px; font-size: 16px; min-height: 1em; }
+  #task.jump .tk-pad { gap: 4px; margin-bottom: 6px; } #task.jump .tk-pad button { min-height: 44px; font-size: 21px; }
+  #task.jump .tk-btns button.st-go { min-height: 54px; font-size: 21px; min-width: 180px; }
+}
+@keyframes drnudge { 0%, 100% { transform: scale(1); box-shadow: 0 4px 12px rgba(0,0,0,.3); } 50% { transform: scale(1.12); box-shadow: 0 0 0 10px rgba(255,214,74,.55); } }
+#gas.nudge { animation: drnudge .8s ease-in-out 3; }   /* REV-G-CART-11 SHOULD-1: after a stop, Gas asks to be held */
