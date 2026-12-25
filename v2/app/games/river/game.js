@@ -379,7 +379,8 @@ function next() {
   if (fresh && !R.teach) { R.teach = 1; it.watch = true; }
   else if (fresh && R.teach === 1 && R.asked === 0) { R.teach = 2; it.together = true; it.helped = true; S.paid = true; }   /* a rope that comes back does not pay twice */
   stageCheck();
-  if (R.stg === 2 && !R.lockDone && !again && !more && !it.watch && !it.together && W.lock) { const lt = lockItem(it); if (lt) { R.lockDone = 1; return lockTurn(lt); } }   /* proof 8: the lock, once a run, where the river climbs into the flood */
+  if (R.stg === 2 && R.lk0 == null) R.lk0 = R.asked;   /* the lock comes on stage 2's second rope or later: the stage's own line is said first, never over the lock's */
+  if (R.stg === 2 && !R.lockDone && R.asked > R.lk0 && !again && !more && !it.watch && !it.together && W.lock) { const lt = lockItem(it); if (lt) { R.lockDone = 1; return lockTurn(lt); } }   /* proof 8: the lock, once a run, where the river climbs into the flood */
   it.rescue = R.stg === 3 && !P.calm && it.kind === 'spot' && !it.watch && !it.together;
   if (it.rescue) gorgeMarks(it);
   const wave = R.stg === 2 && !it.watch && !it.together && it.gates.length >= 2;
@@ -552,7 +553,7 @@ function lockTurn(it) { const run = R, L = it.line, tk = L.tick, need = Math.rou
   const p0 = HP.prompt(it), sw = x => x.replace(/^Steer to the answer:|^Steer to/, 'Fill the lock to'), html = sw(p0.html), sayL = sw(p0.say);
   const tog = first ? ['Each mark is ' + stepWord(tk) + '.', 'Pour ' + need + (need === 1 ? ' mark.' : ' marks.') + ' Count them on the gauge.'] : null;
   card('<div class="rv-q"><div class="rv-qt"><small>' + (first ? 'Together: the lock' : 'The lock') + '</small><h2>' + html + '</h2>' +
-    (tog ? '<ol class="rv-tog">' + tog.map(x => '<li>' + HP.nums(x) + '</li>').join('') + '</ol>' : '<p class="rv-from">Pour one mark at a time. The far gate opens at the right level.</p>') + '</div>' +
+    (tog ? '<ol class="rv-tog">' + tog.map(x => '<li>' + HP.nums(x) + '</li>').join('') + '</ol>' : '<p class="rv-from rv-lktip">Pour one mark at a time. The far gate opens at the right level.</p>') + '</div>' +
     '<button class="rv-hear" id="hear" aria-label="Hear it again">🔊</button><button class="rv-how" id="how">How to do it</button></div>');
   $('#hear').onclick = () => SP(sayL + (tog ? ' ' + tog.join(' ') : ''));
   $('#how').onclick = () => howTo(it);
@@ -703,12 +704,12 @@ function harbourPlan(gl) { const got = gl || (R && R.got) || [], seen = new Set(
   const tall = innerWidth / innerHeight < 0.8; let best = null;
   for (let s = 0; s < c.length; s++) { const pick = [c[s]];
     for (let j = 0; j < c.length && pick.length < 3; j++) { if (j === s) continue; const t = pick.concat([c[j]]), L = t.reduce((m, x) => lcm(m, x.d), 1), hi = Math.max(1, Math.ceil(Math.max(...t.map(x => x.v)) - 1e-9)), n = hi * L;
-      const gap = Math.max(2, Math.ceil(n * (tall ? 0.24 : 0.1))), ks = t.map(x => Math.round(x.v * L)).sort((a, b) => a - b);
+      const gap = Math.max(2, Math.ceil(n * (tall ? 0.24 : 0.11))), ks = t.map(x => Math.round(x.v * L)).sort((a, b) => a - b);
       if (L <= 12 && n <= 24 && ks.every((k, q) => !q || k - ks[q - 1] >= gap)) pick.push(c[j]); }
     if (pick.length >= 2 && (!best || pick.length > best.length)) best = pick; }
   if (!best) return null; const L = best.reduce((m, x) => lcm(m, x.d), 1), hi = Math.max(1, Math.ceil(Math.max(...best.map(x => x.v)) - 1e-9));
   return { L, n: hi * L, line: { lo: 0, hi, tick: 1 / L }, crates: best.map(x => ({ label: x.label, k: Math.round(x.v * L) })) }; }
-function harbourTurn(pl) { const run = R; R.hb = { pl, i: 0, first: 0, run, busy: false, missed: false };
+function harbourTurn(pl) { const run = R; R.hb = { pl, i: 0, first: 0, run, busy: false, missed: false }; if (W.rival) W.rival(false);
   W.harbour(pl.line, pl.n); card('<div class="rv-q"><div class="rv-qt"><small>The harbour</small><h2 id="hbq"></h2></div></div>'); const c = $('#card'); if (c) c.style.visibility = '';
   const pad = document.createElement('div'); pad.id = 'hbpad'; pad.className = 'rv-lk';
   pad.innerHTML = '<button class="rv-lkb" id="hbl" type="button" aria-label="Move the crate back one mark">◀ Back</button><button class="rv-lkb" id="hbr" type="button" aria-label="Move the crate on one mark">On ▶</button><button class="st-go rv-lko" id="hbgo" type="button">Put it here</button>';
