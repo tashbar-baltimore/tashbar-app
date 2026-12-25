@@ -131,9 +131,9 @@ export function makeGame(host, o) {
   const srvAnswer = ok => { const now = Date.now(); let ms = now - srvT; srvT = now; if (!window.TLS || !TLS.gameAuto) return; if (!srvOn) { srvOn = true; TLS.gameAuto('k-abc'); ms = Math.min(ms, 2000); } if (ok) srvOk++; TLS.gameAnswer(!!ok, ms, 0); };
   G.srvRound = ok => srvAnswer(!!ok);   /* REV-FIX-KABC-RECEIPT MUST-1: a round a unit counts itself (the train cars, a drum round missed twice) is sent too, right or not */
   const srvEnd = (level, score) => { if (window.TLS && TLS.gameEnd && srvOn) TLS.gameEnd(level, score); };
-  G.newRound = () => { miss = 0; A.round = (A.round || 0) + 1; G.hintFn = null; };
+  G.newRound = () => { miss = 0; G.noSrv = false; A.round = (A.round || 0) + 1; G.hintFn = null; };
   G.right = async (at, line) => { audio.chime([784, 988, 1319]); if (at) G.P.burst(at, 0.12);   /* a small reward burst near the answer, not a storm over the screen (K clarity 10) */ G.mendy.set('happy', 1.1); G.mendy.hopNow();
-    A.rounds++; if (miss === 0) { A.firstTry++; A.run = (A.run || 0) + 1; } else A.run = 0; if (!G.noSrv) srvAnswer(miss === 0);   /* MUST-2: a round where the right move is to wait (G.noSrv) is not a game answer: no pay for no touch */ const d = pips.children[G.ri++]; if (d) d.className = miss === 0 ? 'star' : 'done';
+    A.rounds++; if (miss === 0) { A.firstTry++; A.run = (A.run || 0) + 1; } else A.run = 0; const waited = G.noSrv; G.noSrv = false; if (!waited) srvAnswer(miss === 0);   /* MUST-2: a round where the right move is to wait (G.noSrv) is not a game answer: no pay for no touch */ const d = pips.children[G.ri++]; if (d) d.className = miss === 0 ? 'star' : 'done';
     /* a bigger cheer he can see at 3 and 5 in a row: Mendy jumps twice and the sky sparkles (between rounds, never over a question) */
     const big = A.run === 3 || A.run === 5;
     if (big) { A.cheers = (A.cheers || 0) + 1; audio.party(); G.P.burst(V(-3.2, 4.4, 1), 0.3); G.P.burst(V(3.2, 4.4, 1), 0.3);   /* out at the sides, off the tiles he just read (review 1) */ setTimeout(() => { G.mendy.set('happy', 1.4); G.mendy.hopNow(); }, 380); }

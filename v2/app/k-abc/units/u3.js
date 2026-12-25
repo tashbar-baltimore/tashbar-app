@@ -161,6 +161,7 @@ const hunt = {
         break; }
         await it.remove();
       }
+      G.noSrv = false;   /* the reading step after the drum is an answer like any other */
       await todayWord(G, 'dad'); await G.done('Drum, drum! Great listening!');
     }
   }
