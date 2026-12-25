@@ -48,8 +48,10 @@ export function flightLook(o = {}) {
   function land(s, off) {
     const th = zoneAt(s), z = zones.find((q) => q.th === th) || zones[0], f = shapeOf(th);
     let h = f(s, off);
-    const i = zones.indexOf(z), B = i > 0 && o.coastBlend && (base(zones[i - 1].th) === 'coast' || base(th) === 'coast') ? (Math.abs(off) < 17 ? 60 : o.coastBlend) : 50;   /* the gorge floor meets the water quickly (no rock floor with a puddle); the walls still lower slowly */   /* beside the sea the walls rise slowly, like a headland, never a block standing in the water */
-    if (z && i > 0 && s - z.s0 < B) { const g = shapeOf(zones[i - 1].th), k = (s - z.s0) / B; h = lerp(g(s, off), h, k * k * (3 - 2 * k)); }
+    const i = zones.indexOf(z), cb = i > 0 && o.coastBlend && (base(zones[i - 1].th) === 'coast' || base(th) === 'coast'), B = cb ? lerp(60, o.coastBlend, clamp((Math.abs(off) - 12) / 14, 0, 1) ** 2) : 50;   /* REV-SKY-COMMAND-P5 MUST 2: no step where the floor meets the walls (was 60 or 240 on one line) */   /* the gorge floor meets the water quickly (no rock floor with a puddle); the walls still lower slowly */   /* beside the sea the walls rise slowly, like a headland, never a block standing in the water */
+    const wob = cb ? 10 + n1(off * 0.11 + z.s0) * 12 + n1(off * 0.31) * 5 : 0;   /* an uneven shore: the land comes out of the water in coves and points, never along one straight line */
+    if (z && i > 0 && s - z.s0 < B + wob) { const g = shapeOf(zones[i - 1].th), k = clamp((s - z.s0 - wob) / B, 0, 1);
+      h = lerp(g(s, off), h, k * k * (3 - 2 * k)); if (cb) h += Math.sin(k * Math.PI) * (1.4 + n1(s * 0.21 + off * 0.17) * 1.8) * Math.min(1, Math.max(0, n1(s * 0.09 - off * 0.13) + 0.25)); }   /* rocks and humps on the way up out of the sea */
     return h; }
   /* the floor the loop asks for: the land, the treetops and the sea rocks near this point */
   L.floor = (s, off) => { let h = land(s, off); const b = Math.floor(s / 8);

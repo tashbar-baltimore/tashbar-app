@@ -1558,6 +1558,53 @@
      }
     ]
    }
-  ]
+  ],
+  "merged_patch5_and_P5_musts": {
+   "merged": "ef5462147 (G-HOVER-FLIGHT-3 patch 5)",
+   "fixed": [
+    "REV-P5 MUST 1: coast haze blue-grey 0x9fb9cc 90-430: far land no longer a white sheet (seashot strips 390 and 1366)",
+    "REV-P5 MUST 2: coast height blend eases 60->240 across the lane edge (no step), wavy shore, rock humps on the way out of the water"
+   ],
+   "runs": [
+    {
+     "run": "after merge: slow reader keys 1366 L1 Rescue Run, waits 6 s every question",
+     "secs": 569,
+     "stars": 3,
+     "firstTry": "28/28",
+     "place": 1,
+     "answers": 28,
+     "wrongOnPurpose": 0,
+     "splash": 0,
+     "boostsUsed": 0,
+     "fpsMed": 26,
+     "pageErrors": 0,
+     "newPlanes": [
+      "Silver Storm Wing",
+      "Blue Sea Hawk"
+     ],
+     "holds": {
+      "n": 28,
+      "allHeld": true
+     }
+    },
+    {
+     "run": "after merge: fast touch 390 L2 Canyon Post, boost and Faster/Slower, 2 misses on purpose",
+     "secs": 380,
+     "stars": 3,
+     "firstTry": "22/24",
+     "place": 1,
+     "answers": 27,
+     "wrongOnPurpose": 3,
+     "splash": 0,
+     "boostsUsed": 21,
+     "fpsMed": 42,
+     "pageErrors": 0,
+     "newPlanes": [
+      "Silver Storm Wing"
+     ]
+    }
+   ],
+   "endScreen": "F run (touch 390 L1, boost): New planes: Silver Storm Wing and Blue Sea Hawk. Pick one on the start screen."
+  }
  }
 }

@@ -207,9 +207,10 @@ const LK = flightLook({ cheap: CHEAP, alias: { storm: 'pass', canyon: 'pass', sn
   skies: { pass: '/pics/game-race-pano-peak.webp', canyon: '/pics/game-race-pano-canyon.webp', snowpass: '/pics/game-race-pano-peak.webp', coast: '/pics/game-race-pano-coast.webp',
     bay: '/pics/game-sky-dusk-2.webp', storm: '/pics/game-rescue-pano-storm.webp', dusk: '/pics/game-sky-dusk-1.webp' } });
 const LOOKS = { pass: { fog: 0xdbe6ee, near: 70, far: 330, sun: 0xfff4e0, si: 2.2, hemi: 1.0 }, canyon: { fog: 0xe8cfb4, near: 70, far: 330, sun: 0xffe6c4, si: 2.3, hemi: 1.0 },
-  snowpass: { fog: 0xe4ecf4, near: 60, far: 300, sun: 0xffffff, si: 2.0, hemi: 1.1 }, coast: { fog: 0xd8e8f2, near: 80, far: 360, sun: 0xfff6e8, si: 2.3, hemi: 1.05 },
+  snowpass: { fog: 0xe4ecf4, near: 60, far: 300, sun: 0xffffff, si: 2.0, hemi: 1.1 }, coast: { fog: 0x9fb9cc, near: 90, far: 430, sun: 0xfff6e8, si: 2.3, hemi: 1.05 },
   bay: { fog: 0xc9b2c8, near: 70, far: 330, sun: 0xffc28a, si: 1.8, hemi: 0.85 }, storm: { fog: 0x5e6878, near: 38, far: 220, sun: 0xb9c6dc, si: 1.0, hemi: 0.6 },
   dusk: { fog: 0xb9a7c4, near: 90, far: 620, sun: 0xffc28a, si: 1.6, hemi: 0.8 } };   /* the landing: haze only far off (the tall hillsides were washed lavender with a sharp edge) */
+/* REV-SKY-COMMAND-P5 MUST 1: at sea the haze is the painted far hills' blue-grey (land far ahead was washed white and read as an ice sheet) */
 const LOOK = STAGES.map((g) => LOOKS[g.th]).concat([LOOKS.dusk]);   /* by part */
 
 /* ---------- three.js ---------- */
