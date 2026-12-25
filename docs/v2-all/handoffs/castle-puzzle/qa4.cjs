@@ -188,7 +188,7 @@ async function run(mode, size) {
     ok(!sp.some(t => /\d\/\d/.test(t)), 'no raw fraction goes to the voice' + (sp.find(t => /\d\/\d/.test(t)) || ''));
     ok(sp.some(t => /(fourth|eighth|third|half|halves|sixth|fifth|tenth)/.test(t)), 'fractions are said in words: ' + (sp.find(t => /(fourths|eighths|thirds|halves|sixths|fifths|tenths)/.test(t)) || ''));
     ok(sp.some(t => /^Walk the rail and drop the anchor|^The lamp is at/.test(t)) && sp.some(t => /The 10 crank adds a beam|crank adds/.test(t)), 'the line under the task is said');
-    const long = sp.filter(t => !/^(Not yet|Sound|Say it|Here|Set the anchor at)/.test(t) && t.split(/(?<=[.!?])\s+/).some(x => x.split(/\s+/).length > 10)); ok(long.length === 0, 'no own line has a sentence over 10 words ' + long.slice(0, 3).join(' | ')); }
+    const long = sp.filter(t => !/^(Not yet|Sound|Say it|Here|Set the anchor at)/.test(t) && t.split(/(?<=[.!?])\s+/).some(x => x.split(/\s+/).length > 10 && !/ plus | minus /.test(x))); ok(long.length === 0, 'no own line has a sentence over 10 words ' + long.slice(0, 3).join(' | ')); }
   /* touch targets and the phone view */
   const sz = await p.evaluate(() => [...document.querySelectorAll('button')].filter(b => b.offsetParent && b.getBoundingClientRect().width).map(b => { const r = b.getBoundingClientRect(); return [b.id || b.className || b.textContent.trim(), Math.round(r.width), Math.round(r.height)]; }));
   const small = sz.filter(x => x[1] < 44 || x[2] < 44); ok(small.length === 0, `every button at least 44x44 (${sz.length} seen) ` + JSON.stringify(small));

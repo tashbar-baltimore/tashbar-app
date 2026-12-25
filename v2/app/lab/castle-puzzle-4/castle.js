@@ -115,7 +115,7 @@ var WINGS = {};
 var GA = {
   hint: 'The 10 crank adds a beam. The 1 crank adds a stone. Then step on the gold plate.',
   pick: function (which) {
-    if (/[?&]a1cross\b/.test(location.search)) { var c = pool('A1x', yardPool('A1', function (d) { return d[1] === 1 && d[0] % 10 === 9 && d[0] >= 12; })); return { lv: 'A1', i: c, d: YARDBANK.item('A1', c).d }; }   /* lab QA switch: only ten-crossing items (19+1 ... 99+1) */
+    if (/[?&]a1cross\b/.test(location.search)) { var c = pool('A1x', yardPool('A1', function (d) { return d[1] === 1 && d[0] % 10 === 9 && d[0] >= 12 && d[0] <= 99; })); return { lv: 'A1', i: c, d: YARDBANK.item('A1', c).d }; }   /* lab QA switch: only ten-crossing items (19+1 ... 99+1) */
     if (which === 'm') { var i = pool('A2', yardPool('A2', function (d) { return d.length === 1 && d[0] >= 21; })); return { lv: 'A2', i: i, d: YARDBANK.item('A2', i).d }; }
     if (rnd(2)) { var k = pool('K2', yardPool('K2', function (d) { return d.length === 1; })); return { lv: 'K2', i: k, d: YARDBANK.item('K2', k).d }; }
     var j = pool('A1', yardPool('A1', function (d) { return d[0] >= 12 && d[0] <= 99 && (d[1] === 1 || d[1] === 10); })); return { lv: 'A1', i: j, d: YARDBANK.item('A1', j).d };
