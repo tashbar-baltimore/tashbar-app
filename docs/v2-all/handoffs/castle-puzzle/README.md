@@ -213,7 +213,7 @@ Not claimed yet. The builder does not self-pass.
 
 ---
 
-# Proof 5 (in progress): `v2/app/lab/castle-puzzle-5/`, game depth (HoS game-depth directive, GAME-FEATURE-CATALOG.md)
+# Proof 5: `v2/app/lab/castle-puzzle-5/` at code `763011beb`, game depth (HoS game-depth directive, GAME-FEATURE-CATALOG.md)
 
 Proof 4 (`253dd1f73`) stays frozen for REV-G-CASTLE-PUZZLE-4. Proof 5 is a copy of it that adds the next layer named for Castle in GAME-DEPTH-AUDIT.md: varied new puzzles and real construction.
 
@@ -248,3 +248,34 @@ Proof 4 (`253dd1f73`) stays frozen for REV-G-CASTLE-PUZZLE-4. Proof 5 is a copy 
 5. replay, best and revisit
 6. QA at 1366, 390 and 150%, keys, touch and number pad, fluent and struggling, with CPU-slowed frame times
 7. handoff and the seat REV-G-CASTLE-PUZZLE-5
+
+## Proof 5 result (code `763011beb984c0f03d0f7d2d7ede56781b712c3a`, QA `qa5.cjs`)
+
+**What a boy now does (two new actions, both judged by the bank):**
+- **Sorting Library (Wing B, rooms 3 and 4).** He hears the word. The scroll shows it with a gap ("p _ k"). He picks it up, walks it to the shelf with the letters that fill the gap, and sets it down. A wrong shelf gives the scroll back and says what he spelled ("hurd is not how herd is spelled.") plus the unit's rule. 3 right scrolls fill the wall and the bookcase door slides up. Items: the 40 SNOWBANK `sort` words of WS17, WS18, WS20 and WS24; the shelves are that unit's own spellings in a shuffled order. Every scroll has its gap (checked for all 40). With no computer voice the whole word shows (the same fallback as the Rune Bridge).
+- **Water Lock (Wing C, rooms 3 and 4).** "Fill the lock to 1/3." The lock is cut into the parts of the item's keys (fourths ... twelfths). The wheel lets in one part (Take back lets one out), the lever sends the fill, e.g. 4/12. Right: the boat rises and becomes the bridge to the door. A miss says only more or less ("You filled 3/4. That is more than 1/2. Let some out."), never the answer. Items: the 27 RIVERBANK W1 `spot` items, from the same pool as the rail rooms, so no item repeats until the pool is used up.
+- **Three different mission states per wing:** Wing B is bridge, bridge, library, library, Chazara; Wing C is rail, rail, lock, lock, Chazara. The first library and the first lock open with Zeidy working one.
+- **Revisit (063):** the Chazara Hall becomes the kind of room he missed most in that wing (and, for the library, the unit he missed most). Fluent: the wing's first machine. Struggling runs at every size: B became the library, C the lock.
+- **Sound:** approved library sounds only (catalog rows exist): page (scroll), water (wheel), lever, gate, rise, crystal (key), soft-miss, click, stone-1, sparkle (new equipment), jingle-chapter (wing fixed), jingle-summit (Great Hall), and the kingdom music, started after the first tap, quiet under speech. Each effect is fetched once and played from a decoded buffer. A **Sound on/off** button (and the M key).
+- **Replay and best:** a second visit deals fresh bank items (checked: both first B items were new). The wing card shows "New best!" or "Your best today" on a replay. Nothing is saved (localStorage stays empty).
+
+**QA (real Chromium, real input; `qa5.cjs`, 8 runs, all 0 FAILS):**
+
+| Run | Checks | Result |
+|---|---|---|
+| fluent 1366 / 390 / 150% | 43 / 44 / 43 | pass; A 9, B 13, C 11 first tries; 3 stars each; library and lock rooms played; Sound button; fresh replay items |
+| struggle 1366 / 390 / 150% | 98 each | pass; 2 guided items per wing, never mastered; a wrong shelf in the guided step keeps the scroll and says why; one part too many in the lock says "Too much"; the fill step ticks off; Zeidy works a different item on the second help; Chazara revisits library (B) and lock (C); idle 27 s earns nothing; all lines said by the stand-in voice, none over 10 words |
+| fluent 1366 and 390, CPU slowed 4x | 43 / 44 | pass; 57.1-60.0 fps per wing over the last 3000 frames, p95 16.8 ms, worst frame 67 ms |
+
+The 4x runs are **Chromium CPU throttling, emulation, not a Chromebook**. A real Chromebook measurement is still pending. Headless Chromium caps at 60 fps.
+
+**Pictures I looked at:** library at 1366 (voice: "p _ k", the shelves, the bookcase door), library guided ("board": steps, gold shelf frame), library at 390 (all four shelves on the phone screen), lock at 1366 and 390 (12 parts, wheel, lever, boat), lock guided (8 parts, "1/2 is the same as 4/8"), the Chazara revisit screen. Changed after looking: the shelves and the lock moved up out of Zeidy's speech box, a lamp now lights each shelf and the wheel and lever, and the room labels moved into the phone view.
+
+**Not exercised by the QA script:** the "New best!" line (it needs a full second run of a wing). It was checked only by reading the code.
+
+**Open for the reviewer:**
+- Is the gap word too easy where a unit's spellings differ in length? The gap is always one "_" whatever the length.
+- The lock's "is the same as" guided line states the answer. That is teaching, after two misses, and is logged as helped.
+- Proof 4 stays frozen. Seat **REV-G-CASTLE-PUZZLE-5** is free; the builder does not pass it.
+
+Run: `python3 -m http.server 8875` at the repo root, then `node docs/v2-all/handoffs/castle-puzzle/qa5.cjs [fluent|struggle] [1366|390|150]`; `PERF=4` slows the CPU 4x.
