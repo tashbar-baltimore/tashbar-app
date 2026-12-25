@@ -68,6 +68,11 @@
     two: function (u) { u = u || pick(['ft', 'yd', 'lb', 'hr', 'min', 'm']); var x = U[u], k = R(1, Math.min(x[5], 5)), r = R(1, x[4] - 1); if (x[4] === 100) r = R(5, 95); if (x[4] === 60) r = R(1, 11) * 5;
       var n = k * x[4] + r, amt = fmt(k) + ' ' + x[6] + ' ' + fmt(r) + ' ' + x[7];
       return { kind: 'two', u: u, k: k, r: r, n: n, ask: amt + ' = ? ' + x[3] + '.', say: line(u, full(u, k, r)) + ' How many ' + x[3] + '?', show: { units: [u, k, r] }, ans: String(n), unit: x[3] }; },
+    /* G-CABLE-2 (depth, GAME-DEPTH-AUDIT L2): load the cable car. The top station needs n small units. On the dock: big ones (each holds
+       x[4] small ones) and fewer than x[4] small ones, so the only right load is k big and r small: he changes the amount himself. */
+    load: function (u) { u = u || pick(['gal', 'qt', 'yd']); var x = U[u], k = R(1, 4), r = R(1, x[4] - 1), n = k * x[4] + r;
+      return { kind: 'load', u: u, k: k, r: r, n: n, bigs: k + R(2, 3), smalls: x[4] - 1, ask: 'Send ' + nm(u, n, true) + '.',
+        say: 'The top station needs ' + nm(u, n, true) + ' of ' + ({ gal: 'juice', qt: 'milk', yd: 'rope' })[u] + '. Load the car.', ans: String(n), unit: x[3] }; },
     /* compare: two amounts in different units of the same kind; he taps <, = or > */
     cmp: function (us, parts) { var u = pick(us || L3), x = U[u], k = R(2, Math.min(x[5], 6)), r = parts ? (x[4] === 60 ? R(1, 11) * 5 : R(1, x[4] - 1)) : 0, a = k * x[4] + r, way = R(0, 2), b;
       if (way === 1) b = a; else { var off = Math.max(1, Math.round(x[4] * (Math.random() < 0.5 ? 0.25 : 0.5))); b = way === 0 ? a + off : a - off; }
@@ -92,16 +97,19 @@
     { id: 'U1', name: 'The Farm', does: 'Big units to small: multiply', place: 'farm', skill: 'MATH.MEAS.L05.01', lesson: 'g3-math/unit3',
       make: function (k) { return [J.down('lb'), J.down('gal'), J.down('yd'), J.cmp(['ft', 'lb', 'gal']), J.down('qt'), J.down()][k % 6]; } },   /* rev4: a compare (big to small first) breaks the run */
     { id: 'U2', name: 'The Fair', does: 'Small units to big: divide. Compare.', place: 'fair', skill: 'MATH.MEAS.L05.01', lesson: 'g3-math/unit3',
-      make: function (k) { return [J.up('ft'), J.cmp(), J.up('gal'), J.down(), J.cmp(), J.up()][k % 6]; } },
+      make: function (k) { return [J.up('ft'), J.cmp(), J.up('gal'), J.load(), J.cmp(), J.up()][k % 6]; } },   /* G-CABLE-2: job 4 loads the car */
     { id: 'U3', name: 'The Beach', does: 'Change units: multiply, then add', place: 'beach', skill: 'MATH.MEAS.L05.01', lesson: 'g4-math/unit5',
       make: function (k) { return [J.down('m'), J.two('ft'), J.down('kg'), J.two('hr'), J.down(pick(['L', 'km', 'min'])), J.two('lb')][k % 6]; } },
     { id: 'U4', name: 'The Lighthouse', does: 'Two parts: multiply, then add', place: 'light', skill: 'MATH.MEAS.L05.01', lesson: 'g4-math/unit5',
-      make: function (k) { return [J.two('ft'), J.two('hr'), J.two('lb'), J.down(pick(MET)), J.two('m'), J.two('min')][k % 6]; } },
+      make: function (k) { return [J.two('ft'), J.two('hr'), J.two('lb'), J.load(), J.two('m'), J.two('min')][k % 6]; } },   /* G-CABLE-2: job 4 loads the car */
     { id: 'U5', name: 'The Dock', does: 'Compare: change to the small unit first', place: 'dock', skill: 'MATH.MEAS.L05.01', lesson: 'g4-math/unit5',
       make: function (k) { return [J.cmp(['ft', 'lb', 'hr', 'm'], true), J.cmp(['m', 'kg', 'L', 'km']), J.two(), J.cmp(['ft', 'yd', 'min'], true), J.cmp(MET), J.cmp(['hr', 'lb', 'm'], true)][k % 6]; } },
     { id: 'FN', name: 'The Last Cable Car', does: 'Everything, before the last car home', place: 'dusk', skill: 'MATH.MEAS.L04.07', also: [], lesson: 'g3-math/time3', boss: true,
       /* G-CABLE 12-22: the evening runs in order (snack, watch, walk, line up, doors), each time later than the one before, all before 6:45 */
-      make: function (k) { var w = FWIN[k % 8]; return inWin(function () { return [J.later('The last snack starts at', 5, 5), J.read(5, 5), J.down(), J.later('The walk to the car starts at', 5, 5), J.up(), J.long('We line up at', 6, 6), J.cmp(), J.set(6, 6, 'The car doors open at')][k % 8]; }, w); } }
+      make: function (k) { var w = FWIN[k % 8]; var f = [function () { return J.later('The last snack starts at', 5, 5); }, function () { return J.read(5, 5); }, function () { return J.down(); },
+        function () { return J.later('The walk to the car starts at', 5, 5); }, function () { return J.load(); }, function () { return J.long('We line up at', 6, 6); },
+        function () { return J.cmp(); }, function () { return J.set(6, 6, 'The car doors open at'); }][k % 8];   /* G-CABLE-2: make only the job asked for */
+      return inWin(f, w); } }
   ];
   LV.forEach(function (l, n) { l.n = n; l.jobs = l.boss ? 8 : 6; });
 
@@ -121,6 +129,10 @@
       if (!ok) { if (m === e.m) slip = 'hour'; else if (h === e.h && Math.abs(m - e.m) <= 4) slip = 'ones'; else if (h === e.h && m === Math.floor(e.m / 5)) slip = 'number'; else if (h === e.h && Math.abs(m - e.m) % 5 === 0) slip = 'five'; else slip = 'count'; }
     } else if (e.kind === 'cmp') {
       ok = a === e.ans; if (!ok) slip = 'cmp';
+    } else if (e.kind === 'load') {   /* a = { b, s }: the big and small ones he loaded (or a number of small units) */
+      var x0 = U[e.u], ob = a && typeof a === 'object', lb = ob ? +a.b || 0 : 0, ls = ob ? +a.s || 0 : +String(a == null ? '' : a).replace(/[^0-9]/g, '') || 0, sent = lb * x0[4] + ls;
+      ok = sent === e.n; e.sent = sent;
+      if (!ok) slip = lb && lb + ls === e.n ? 'pieces' : sent < e.n ? 'short' : 'over';
     } else {   /* a number */
       var v = +String(a == null ? '' : a).replace(/[^0-9]/g, ''), want = +e.ans; ok = v === want && String(a).replace(/[^0-9]/g, '') !== '';
       if (!ok) {
@@ -140,7 +152,9 @@
       count: e.kind === 'read' || e.kind === 'set' ? 'Short hand: the hour. Long hand: the minutes.' : (e.kind === 'later' ? e.sm + e.d : e.sm + e.n) >= 60 ? 'Count to the next hour. Then count to the end.' : 'Count on from the start to the end.',   /* rev2: only a job that crosses the hour hears 'next hour' */   /* read and set: no 'how long' line (C-MEAS 2026-12-21) */
       ten: '1 ' + x[0] + ' is ' + fmt(x[4]) + ' ' + x[3] + ', not 10.', plus: 'Big to small: multiply, do not add.', same: 'You wrote the same number. Change it to ' + x[3] + '.',
       fact: fact(e.u) + '.', times: 'Small to big: divide.', side: 'Multiply by ' + fmt(x[4]) + ', then add.', part: 'Add the ' + fmt(e.r) + ' ' + x[3] + ' too.',
-      cmp: 'Change both to ' + x[3] + ' first.', other: 'Read the job again. Check each number.' };
+      cmp: 'Change both to ' + x[3] + ' first.',
+      pieces: '1 ' + x[0] + ' holds ' + fmt(x[4]) + ' ' + x[3] + ', not 1.', short: 'You sent ' + fmt(e.sent) + ' ' + x[3] + '. They need ' + fmt(e.n) + '.',
+      over: 'You sent ' + fmt(e.sent) + ' ' + x[3] + '. They need ' + fmt(e.n) + '.', other: 'Read the job again. Check each number.' };
     return W[slip] || W.other;
   }
   function steps(e) {
@@ -151,6 +165,8 @@
     if (e.kind === 'down') return [fact(e.u) + '.', e.k + ' ' + x[1] + ': ' + e.k + ' × ' + fmt(x[4]) + '.', '= ' + fmt(e.n) + ' ' + x[3] + '.'];
     if (e.kind === 'up') return [fact(e.u) + '.', fmt(e.small) + ' ÷ ' + fmt(x[4]) + '.', '= ' + e.k + ' ' + (e.k === 1 ? x[0] : x[1]) + '.'];
     if (e.kind === 'two') return [fact(e.u) + '.', e.k + ' × ' + fmt(x[4]) + ' = ' + fmt(e.k * x[4]) + '.', fmt(e.k * x[4]) + ' + ' + fmt(e.r) + ' = ' + fmt(e.n) + ' ' + x[3] + '.'];
+    if (e.kind === 'load') { var by = []; for (var b = 1; b <= e.k; b++) by.push(fmt(b * x[4]));
+      return [fact(e.u) + '.', 'Count by ' + fmt(x[4]) + 's: ' + by.join(', ') + '. That is ' + nm(e.u, e.k) + '.', by[by.length - 1] + ' + ' + e.r + ' = ' + fmt(e.n) + '. Load ' + nm(e.u, e.k) + ' and ' + nm(e.u, e.r, true) + '.']; }
     if (e.kind === 'cmp') return [fact(e.u) + '.', e.left + ' = ' + nm(e.u, e.a, true) + '.', fmt(e.a) + ' ' + e.ans + ' ' + fmt(e.b) + '.'];
     return [];
   }

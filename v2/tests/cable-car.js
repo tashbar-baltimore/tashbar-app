@@ -40,6 +40,12 @@ module.exports = async function (browser) {
         const a = e.left.match(/[\d,]+/g).map(x => +x.replace(/,/g, '')), left = a.length > 1 ? a[0] * F[e.u] + a[1] : a[0] * F[e.u], right = +e.right.match(/[\d,]+/)[0].replace(/,/g, '');
         const s = left < right ? '<' : left > right ? '>' : '='; if (s !== e.ans) bad.push(t + ': ' + e.ans + ', worked again ' + s);
         if (e.opts.filter(o => B.judge(e, o).ok).length !== 1) bad.push(t + ': not exactly one sign right');
+      } else if (e.kind === 'load') {   /* G-CABLE-2: load the car: of every load the dock allows, exactly one sends the right amount, k big and r small */
+        if (e.k * F[e.u] + e.r !== e.n || String(e.n) !== e.ans || e.r < 1 || e.r >= F[e.u] || e.smalls !== F[e.u] - 1 || e.bigs < e.k + 1) bad.push(t + ': the load does not add up');
+        let yes = []; for (let b = 0; b <= e.bigs; b++) for (let s2 = 0; s2 <= e.smalls; s2++) if (B.judge(e, { b, s: s2 }).ok) yes.push(b + '+' + s2);
+        if (yes.join() !== e.k + '+' + e.r) bad.push(t + ': right loads ' + yes.join());
+        const w1 = B.judge(e, { b: e.k, s: e.r - 1 }), w2 = B.judge(e, { b: e.k + 1, s: e.r });
+        if (!/They need|, not 1\./.test(w1.why) || !/They need|, not 1\./.test(w2.why) || !new RegExp('Load ' + e.k + ' ').test(B.steps(e).slice(-1)[0])) bad.push(t + ': the why lines');
       } else {
         const want = e.kind === 'up' ? e.small / F[e.u] : e.kind === 'two' ? e.k * F[e.u] + e.r : e.k * F[e.u];
         if (String(want) !== e.ans) bad.push(t + ': ' + e.ans + ', worked again ' + want);
@@ -125,6 +131,9 @@ module.exports = async function (browser) {
   try {
     const { ctx, pg, errs } = await page(390, 844, 'games/cable-car/index.html?skill=MATH.MEAS.L05.01&lv=U1,U2&from=lesson');
     await pg.click('#go'); let s = await ready(pg); const f0 = [];
+    { const said = s.cur.say; await pg.evaluate(() => window.__cable.send('1')); await pg.waitForSelector('.gk-miss .gk-how', { timeout: 5000 }); await pg.click('.gk-miss .gk-how');   /* G-CABLE-2: How to do it teaches the job he missed */
+      await pg.waitForSelector('.cc-teach', { timeout: 5000 }); const after = (await st(pg)).cur.say, tt = await pg.textContent('.cc-teach');
+      if (after !== said || !tt.includes(said.match(/\d+/)[0])) f0.push('How to do it moved on to another job (' + said + ' / ' + after + ')'); await pg.click('.cc-teach .st-go'); }
     for (let n = 0; n < 3; n++) { s = await ready(pg); const seq = s.seq; await pg.evaluate(() => window.__cable.send(window.__cable.right())); await pg.waitForFunction(q => window.__cable.state().seq !== q, seq, { timeout: 10000 }); }
     s = await ready(pg); await pg.evaluate(() => window.__cable.send('1')); await pg.waitForSelector('.gk-miss', { timeout: 5000 }); await pg.waitForTimeout(700);
     const box = await pg.evaluate(() => { const h = document.querySelector('.cc-card h1').getBoundingClientRect(), b = document.querySelector('.gk-miss').getBoundingClientRect(), g = document.querySelector('.gk-gotit').getBoundingClientRect();

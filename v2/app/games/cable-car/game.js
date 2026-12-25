@@ -149,6 +149,7 @@
      (3 gallons: 4, 8, 12 quarts); on a compare, the bigger amount grows. */
   function proof(e) {
     var card = $('.cc-card'); if (!card) return false;
+    if (e.kind === 'load') return true;   /* G-CABLE-2: the station already counted the load */
     if (e.kind === 'cmp') { var c = card.querySelector('.cc-cmp'); if (!c) return false; c.classList.add(e.ans === '<' ? 'big-r' : e.ans === '>' ? 'big-l' : 'same'); c.querySelector('.cc-q').textContent = e.ans;
       var bl = card.querySelector('.cc-bal'); if (bl) bl.classList.add(e.ans === '<' ? 'tip-r' : e.ans === '>' ? 'tip-l' : 'tip-0'); return true; }
     if (!/^(down|up|two)$/.test(e.kind) || !(e.k >= 1 && e.k <= 12)) return false;
@@ -186,11 +187,60 @@
       '<div class="cc-nudge"><button type="button" class="cc-n" data-n="-1" aria-label="Back one minute">−1</button><span>minute</span><button type="button" class="cc-n" data-n="1" aria-label="On one minute">+1</button></div></div>';
     else if (e.kind === 'read') tool = '<div class="cc-tool"><figure class="cc-wfig">' + face({ label: 'Rebbe\'s watch' }) + '</figure></div>';
     else if (e.kind === 'long') tool = '<div class="cc-tool cc-twotool">' + [['Start', e.sh, e.sm], ['End', e.h, e.m]].map(function (x) { return '<figure class="cc-wfig sm"><figcaption><b>' + x[0] + '</b> ' + B.T(x[1], x[2]) + '</figcaption>' + face({ small: true, label: x[0] + ' ' + B.T(x[1], x[2]) }) + '</figure>'; }).join('') + '</div>';
+    else if (e.kind === 'load') tool = loadHtml(e);
     else tool = '<div class="cc-tool">' + amountHtml(e) + (e.kind === 'cmp' ? '' : fill(e)) + '</div>';
     var act = e.kind === 'set' || e.kind === 'later' ? '<button type="button" class="st-go cc-go" id="cc-go">Set</button>' :
+      e.kind === 'load' ? '<button type="button" class="st-go cc-go" id="cc-go" disabled>Send the car</button>' :
       e.kind === 'cmp' ? '<div class="cc-signs">' + e.opts.map(function (o) { return '<button type="button" class="cc-sign" data-s="' + o + '" aria-label="' + ({ '<': 'less than', '=': 'the same as', '>': 'more than' })[o] + '">' + o + '</button>'; }).join('') + '</div>' :
       padHtml(e) + '<button type="button" class="st-go cc-go" id="cc-go">Go</button>';
     return '<section class="cc-card k-' + e.kind + '">' + S.say(esc(e.say)) + '<div class="cc-work">' + tool + '<div class="cc-act">' + act + '</div></div></section>';
+  }
+  /* ---------- G-CABLE-2 (GAME-DEPTH-AUDIT L2; GAME-FEATURE-CATALOG 005 038 002 027 084): LOAD THE CAR ----------
+     The top station needs an amount in small units. On the dock: big ones and a few small ones (fewer than one big holds), so he must
+     change the amount himself (count by 4s: 2 gallons, then 1 quart). Tap a jug to load it; tap it in the car to take it out. Send the car:
+     it rides up the cable, and at the top the station counts what came, in small units (4, 8, 9 quarts). Too few or too many: it comes back. */
+  var PIECE = { gal: ['/pics/cc-jug-gallon.webp', '/pics/cc-jug-quart.webp'], qt: ['/pics/cc-jug-quart.webp', '/pics/g3-unit-pint.webp'], yd: ['/pics/cc-rope.webp', '/pics/wood-board-grain-lines.webp'] };
+  var LD = { b: 0, s: 0 };
+  function loadHtml(e) {
+    var x = B.U[e.u], p = PIECE[e.u];
+    return '<div class="cc-tool cc-load u-' + e.u + '"><div class="cc-line"><svg class="cc-cable" aria-hidden="true"><line stroke="#3b3b3b" stroke-width="3" stroke-linecap="round"/></svg><b class="cc-top-st">Top station</b>' +
+      '<div class="cc-cab"><img class="cc-cabcar" src="' + CAR + '" alt="The cable car waits at the station"></div></div>' +
+      '<div class="cc-hold" aria-label="In the car"></div><p class="cc-inside" aria-live="polite">The car is empty.</p>' +
+      '<div class="cc-dock">' + [['b', p[0], x[0], e.bigs], ['s', p[1], x[2], e.smalls]].map(function (d) {
+        return '<button type="button" class="cc-pile" data-p="' + d[0] + '" aria-label="Load 1 ' + d[2] + '"><img src="' + d[1] + '" alt=""><b>1 ' + d[2] + '</b><i>' + d[3] + ' left</i></button>'; }).join('') + '</div></div>';
+  }
+  /* the cable runs from the car's hanger up to the top station; the car rides exactly along it (--dx, --dy) */
+  function placeCable() { var ln = $('.cc-line'), cab = $('.cc-cab'), l = $('.cc-cable line'); if (!ln || !cab || !l) return;
+    var W = ln.clientWidth, cw = cab.offsetWidth, x1 = cw * 0.72, y1 = cab.offsetTop + cw * 0.04, x2 = W - 12, y2 = 26, dx = x2 - 34 - x1, dy = (y2 - y1) * dx / (x2 - x1);
+    l.setAttribute('x1', x1); l.setAttribute('y1', y1); l.setAttribute('x2', x2); l.setAttribute('y2', y2);
+    ln.style.setProperty('--dx', dx.toFixed(0) + 'px'); ln.style.setProperty('--dy', dy.toFixed(0) + 'px'); }
+  addEventListener('resize', placeCable);
+  function wireLoad() { placeCable(); LD = { b: 0, s: 0 }; document.querySelectorAll('.cc-pile').forEach(function (b) { b.onclick = function () { loadOne(b.dataset.p, 1); }; }); drawLoad(); }
+  function loadOne(p, d) {
+    if (!armed || !cur || cur.kind !== 'load') return; var v = LD[p] + d, max = p === 'b' ? cur.bigs : cur.smalls;
+    if (v < 0 || v > max) { K.sound('game-sfx-soft-miss', 0.3); var pl = $('.cc-pile[data-p="' + p + '"]'); if (pl) { pl.classList.remove('none'); void pl.offsetWidth; pl.classList.add('none'); } return; }
+    LD[p] = v; K.sound(d > 0 ? 'game-sfx-step' : 'game-sfx-click', 0.35); drawLoad(d > 0 ? p : '');
+  }
+  function loadWords(b, s) { var x = B.U[cur.u], w = []; if (b) w.push(b + ' ' + (b === 1 ? x[0] : x[1])); if (s) w.push(s + ' ' + (s === 1 ? x[2] : x[3])); return w.join(' and '); }
+  function drawLoad(added) {
+    var x = B.U[cur.u], pc = PIECE[cur.u], h = '', hold = $('.cc-hold'); if (!hold) return;
+    for (var i = 0; i < LD.b; i++) h += '<button type="button" class="cc-in b' + (added === 'b' && i === LD.b - 1 ? ' new' : '') + '" data-p="b" aria-label="Take out 1 ' + x[0] + '"><img src="' + pc[0] + '" alt=""></button>';
+    for (i = 0; i < LD.s; i++) h += '<button type="button" class="cc-in s' + (added === 's' && i === LD.s - 1 ? ' new' : '') + '" data-p="s" aria-label="Take out 1 ' + x[2] + '"><img src="' + pc[1] + '" alt=""></button>';
+    hold.innerHTML = h; hold.querySelectorAll('.cc-in').forEach(function (b) { b.onclick = function () { loadOne(b.dataset.p, -1); }; });
+    document.querySelectorAll('.cc-pile').forEach(function (b) { var p = b.dataset.p, left = (p === 'b' ? cur.bigs : cur.smalls) - LD[p]; b.querySelector('i').textContent = left + ' left'; b.classList.toggle('out', !left); });
+    $('.cc-inside').textContent = LD.b || LD.s ? 'In the car: ' + loadWords(LD.b, LD.s) + '.' : 'The car is empty.';
+    var g = $('#cc-go'); if (g) g.disabled = !(LD.b || LD.s);
+  }
+  function sendLoad(v) {
+    if (!armed || !cur || cur.kind !== 'load') return; armed = false; if (v) { LD = { b: +v.b || 0, s: +v.s || 0 }; drawLoad(); } var a = { b: LD.b, s: LD.s }, x = B.U[cur.u], calm = K.still();
+    var tool = $('.cc-load'), gb = $('#cc-go'); if (gb) gb.style.visibility = 'hidden'; tool.classList.add('sending'); K.sound('game-sfx-glide', 0.5); $('.cc-inside').textContent = 'The car rides up.';
+    later(function () {   /* at the top: the station counts what came, in small units */
+      var c = [], t = 0, i; for (i = 0; i < a.b; i++) { t += x[4]; c.push(t); } for (i = 0; i < a.s; i++) { t += 1; c.push(t); }
+      var u = document.createElement('div'); u.className = 'cc-unpack'; u.setAttribute('aria-hidden', 'true');
+      u.innerHTML = c.map(function (n, j) { return '<b style="animation-delay:' + (calm ? 0 : j * 0.22).toFixed(2) + 's">' + B.fmt(n) + '</b>'; }).join('') + '<em style="animation-delay:' + (calm ? 0 : c.length * 0.22).toFixed(2) + 's">' + x[3] + '</em>';
+      tool.appendChild(u); tool.classList.add('arrived'); $('.cc-inside').textContent = 'The station counts: ' + B.fmt(t) + ' ' + x[3] + '.';
+      later(function () { answer(a, $('#cc-go')); }, calm ? 300 : 400 + c.length * 220);
+    }, calm ? 200 : 1200);
   }
   function screen() {
     var l = R.lv;
@@ -233,9 +283,10 @@
     } else if (cur.kind === 'read') { hands(svg, tot(cur.h, cur.m)); watch = null; }
     else if (cur.kind === 'long') { var ws = document.querySelectorAll('.cc-twotool .cc-watch'); hands(ws[0], tot(cur.sh, cur.sm)); hands(ws[1], tot(cur.h, cur.m)); watch = null; }
     else watch = null;
+    if (cur.kind === 'load') wireLoad();
     document.querySelectorAll('.cc-key').forEach(function (b) { b.onclick = function () { key(b.dataset.k); }; });
     wireSigns();
-    var go = $('#cc-go'); if (go) go.onclick = function () { if (!armed) return; if (cur.kind === 'set' || cur.kind === 'later') { var t = watch.total, h = Math.floor(t / 60) || 12; answer({ h: h, m: t % 60 }, go); } else if (typed) answer(typed, go); };
+    var go = $('#cc-go'); if (go) go.onclick = function () { if (!armed) return; if (cur.kind === 'load') return sendLoad(); if (cur.kind === 'set' || cur.kind === 'later') { var t = watch.total, h = Math.floor(t / 60) || 12; answer({ h: h, m: t % 60 }, go); } else if (typed) answer(typed, go); };
     showTyped(); armed = true; S.speak((cur.lead ? cur.lead + ' ' : '') + job().say);
   }
   function key(k) { if (!armed) return; if (k === 'del') typed = typed.slice(0, -1); else if (typed.length < 5) typed += k; K.sound('game-sfx-click', 0.3); showTyped(); }
@@ -249,6 +300,7 @@
   addEventListener('keydown', function (ev) { if (!armed || !cur) return; var e = job(), go0 = $('#cc-go');
     if (e.kind === 'set' || e.kind === 'later') { var d = /^Arrow(Up|Right)$/.test(ev.key) ? 1 : /^Arrow(Down|Left)$/.test(ev.key) ? -1 : 0;
       if (d && watch) { ev.preventDefault(); watch.nudge(d * (ev.shiftKey ? 5 : 1)); } else if (ev.key === 'Enter' && go0) { ev.preventDefault(); go0.click(); } return; }
+    if (e.kind === 'load') { if (ev.key === 'Enter' && !(document.activeElement && document.activeElement.tagName === 'BUTTON') && go0 && !go0.disabled) { ev.preventDefault(); go0.click(); } return; }   /* G-CABLE-2: Tab to a jug, Enter loads it; Enter elsewhere sends */
     if (e.kind === 'cmp') { var sg = { '<': '<', ',': '<', '>': '>', '.': '>', '=': '=' }[ev.key], sb = sg && document.querySelector('.cc-sign[data-s="' + sg + '"]'); if (sb) { ev.preventDefault(); sb.click(); } return; }
     if (/^[0-9]$/.test(ev.key)) key(ev.key); else if (ev.key === 'Backspace' || ev.key === 'Delete') key('del'); else if (ev.key === 'Enter') { ev.preventDefault(); if (go0 && !go0.disabled) go0.click(); } });
 
@@ -281,7 +333,7 @@
       var twice = (R.slips[j.slip] = (R.slips[j.slip] || 0) + 1) >= 2 && j.slip !== 'other';   /* rev2: every repeat of a mistake goes back to the teaching */
       var go = $('#cc-go'); if (go) go.style.visibility = 'hidden';
       later(function () {
-        K.miss({ line: j.why, at: matchMedia('(max-width:700px)').matches ? 'top' : 'bottom', howTo: function () { K.miss.close(true); teach(job(), false); },
+        K.miss({ line: j.why, at: matchMedia('(max-width:700px)').matches ? 'top' : 'bottom', howTo: function (h) { h.close(true); teach(job(), false); },   /* G-CABLE-2: close quietly (GKIT.miss.close() always goes on, which taught the NEXT job) */
           onGo: function () { if (twice) teach(job(), true); else goOn(); } });
       }, 650);
     }
@@ -290,6 +342,7 @@
   function showRight(j) {
     var e = job();
     var svg = $('.cc-card .cc-watch'), c = $('.cc-card'); c.classList.add('miss');
+    if (e.kind === 'load') { var tl = $('.cc-load'); if (tl) { tl.classList.remove('sending', 'arrived'); tl.classList.add('back'); tl.insertAdjacentHTML('beforeend', '<b class="cc-step">' + esc(B.steps(e).slice(-1)[0].replace(/^.*\. (Load )/, '$1')) + '</b>'); } return; }
     if (e.kind === 'set' || e.kind === 'later') { var g = $('.cc-ghost', svg); g.setAttribute('opacity', '1'); hands(svg, tot(e.h, e.m), 'ghost'); svg.classList.add('show'); }
     else if (e.kind === 'read') { var o = $('.cc-out'); if (o) o.insertAdjacentHTML('beforeend', '<em class="cc-was">' + esc(e.ans) + '</em>'); }
     else if ($('.cc-fill')) { var cl = $('.cc-cell'), f = $('.cc-fill'); if (cl) { cl.textContent = e.kind === 'two' ? B.fmt(e.k * B.U[e.u][4]) : e.ans; cl.className = 'cc-cell ok'; }   /* the table shows the right number */
@@ -301,7 +354,7 @@
     if (e.kind === 'long') { var up = 60 - e.sm, cross = e.sm + e.n >= 60;
       return '<div class="cc-hops">' + (cross ? '<span>' + B.T(e.sh, e.sm) + '</span><i>+' + up + '</i><span>' + B.T(e.h, 0) + '</span><i>+' + e.m + '</i><span>' + B.T(e.h, e.m) + '</span><b>= ' + e.n + ' minutes</b>' :
         '<span>' + B.T(e.sh, e.sm) + '</span><i>+' + e.n + '</i><span>' + B.T(e.h, e.m) + '</span><b>= ' + e.n + ' minutes</b>') + '</div>'; }
-    if (e.kind === 'cmp' || e.kind === 'down' || e.kind === 'up' || e.kind === 'two') { var x = B.U[e.u], k = e.kind === 'cmp' ? Math.max(1, Math.floor(e.a / x[4])) : e.k || 3, cols = k <= 4 ? [] : [1, 2, 0, k], td = '', tb = '';   /* rev5: the table ends at the real amount */
+    if (e.kind === 'cmp' || e.kind === 'down' || e.kind === 'up' || e.kind === 'two' || e.kind === 'load') { var x = B.U[e.u], k = e.kind === 'cmp' ? Math.max(1, Math.floor(e.a / x[4])) : e.k || 3, cols = k <= 4 ? [] : [1, 2, 0, k], td = '', tb = '';   /* rev5: the table ends at the real amount */
       if (!cols.length) for (var i = 1; i <= k; i++) cols.push(i);
       cols.forEach(function (c) { td += '<td>' + (c || '\u2026') + '</td>'; tb += '<td>' + (c ? B.fmt(c * x[4]) : '\u2026') + '</td>'; });
       return '<div class="cc-table"><table><tr><th>' + x[6] + '</th>' + td + '</tr><tr><th>' + x[7] + '</th>' + tb + '</tr></table><b>' + esc(B.steps(e).slice(-1)[0]) + '</b></div>'; }
@@ -481,9 +534,10 @@
     /* a test plays like a boy: the watch is turned to { h, m }, a number is typed, a sign is tapped */
     send: function (v) { if (!armed) return false;
       if (cur.kind === 'set' || cur.kind === 'later') { watch.total = tot(v.h, v.m); hands(watch.svg, watch.total); $('#cc-go').click(); }
+      else if (cur.kind === 'load') sendLoad(v && typeof v === 'object' ? v : { b: 0, s: +String(v).replace(/[^0-9]/g, '') || 0 });
       else if (cur.kind === 'cmp' && cur.step !== 1) { var b = document.querySelector('.cc-sign[data-s="' + v + '"]'); if (b) b.click(); }
       else { typed = String(v).replace(/[^0-9]/g, ''); showTyped(); $('#cc-go').click(); } return true; },
-    right: function () { var e = job(); return e && (e.kind === 'set' || e.kind === 'later' ? { h: e.h, m: e.m } : e.kind === 'read' ? e.ans.replace(':', '') : e.ans); },
+    right: function () { var e = job(); return e && (e.kind === 'set' || e.kind === 'later' ? { h: e.h, m: e.m } : e.kind === 'read' ? e.ans.replace(':', '') : e.kind === 'load' ? { b: e.k, s: e.r } : e.ans); },
     B: B
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

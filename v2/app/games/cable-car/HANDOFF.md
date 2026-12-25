@@ -3,6 +3,27 @@
 Seat: session_018i8rBuPTtxk7ezJUKMibRk, 2026-12-20; taken over 2026-12-21 04:05 UTC by session_018i8rBufPMNMpzCDEAbRbME. Card: `docs/v2-all/pieces/cable-car.md`.
 
 
+## G-CABLE-2: depth layer, LOAD THE CAR (2026-12-25, session_01CJTs1dqhHAdFw7VBeF1pj8; lock claude/claim-g-cable-2; branch claude/g-cable-depth)
+Taken over (quiet since 12-24 06:34 UTC). GAME-DEPTH-AUDIT row, L2: "load correct supply ... movement should match calculation".
+- **New job kind `load` (bank.js J.load; GAME-FEATURE-CATALOG 005, 038, 002, 027, 084):** "The top station needs 9 quarts of juice. Load the car."
+  On the dock: big ones (gallon jugs, quart jars, a yard of rope) and FEWER small ones than one big holds, so the only right load is k big and
+  r small (the test checks every load the dock allows: exactly one is right). Tap a jug: it drops into the car; tap it in the car: it comes
+  out (undo). "In the car: 2 gallons and 1 quart." (in his units, never the total). Send the car: the jugs go in, the car rides the cable to
+  the top station (the cable is measured, the car moves exactly along it), and the station counts what came in small units (4, 8, 9 quarts).
+  Right: the car stays up, green. Wrong: the count turns red, the car comes back, "Load 2 gallons and 1 quart.", the miss line "You sent 8
+  quarts. They need 9." or "1 gallon holds 4 quarts, not 1." (counted each jug as 1). How to do it: "Count by 4s: 4, 8. That is 2 gallons." /
+  "8 + 1 = 9. Load 2 gallons and 1 quart." Keyboard: Tab to a jug, Enter loads; Enter elsewhere sends. Units: gal/qt, qt/pt, yd/ft only
+  (at most 3 small ones to tap: no busy tapping). Where: U2 job 4, U4 job 4, the finale job 5 (FN builds only the job asked for now).
+- **Bug fixed (was live):** after a miss, "How to do it" went on to the NEXT job and taught its numbers (GKIT.miss.close() ignores "quiet"
+  and runs onGo). Now the handle closes quietly; teaching shows the job he missed. Test line in the 390 part (fails on the old code: "How to do
+  it moved on to another job (3 pounds ... / 5 pounds ...)").
+- **Also:** `.cc-root` overflow clip (a focus could scroll the whole scene 120 px sideways: the zoomed picture and the incoming car stick out).
+- **Proof:** `cable-car.js` 6 ok 0 fails; game-mistakes cable-car clean; half.js 0 fails. Played with real input: 1366 mouse (19 quarts: 4
+  gallons + 3 quarts, one extra jug taken out, sent, counted 4..19, right), 390 touch (a short load: counted 4, 5, red, car back), keyboard only.
+- **Next (in order):** 1) a fresh reviewer plays U2 and U4 at 1366 and 390 (feel, words, the load job). 2) An unpack job for U1 (big to small)
+  that is not busy tapping (e.g. the car arrives with gallon jugs; he fills the quart shelf by typing). 3) Rev2's still-open: idle motion,
+  Rebbe voice lines. COORD: integrate the branch into claude/v2-all (v2 only; needs its 2.0 look and approval like every v2 change).
+
 ## G-CABLE: Games 2.0 pass (2026-12-24, session_01T5wrcioM3B3xQJACpttZ34)
 - **Baseline:** `v2/app/lab/cable-car-base/` (bank.js, game.js, cable.css, index.html as they were on claude/v2-all before this pass).
 - **Pause / Take a break:** a Pause button on every job screen and on the ride (`.cc-pz`, phones top right under the header), P or Escape, and leaving the tab. Time stops: every game timer goes through `later()` and is held with its time left (`PZ`), the voice and music stop, CSS motion stops (`.cc-paused`), keys do not reach the job; "Keep going" (or Enter, Space, P, Escape) goes on from exactly there. No points for a break. `window.__cable.pause(on)` / `paused()` for tests.
