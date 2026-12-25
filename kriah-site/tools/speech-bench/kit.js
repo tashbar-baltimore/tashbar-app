@@ -139,13 +139,20 @@ function verdict(r, h, hv){ if (h === 'UNCLEAR' || h === 'NO_SPEECH' || h === 'O
 const ACTUAL = {RIGHT:'RIGHT', NOT_YET:'NOT_YET', AMBIGUOUS:'AMBIGUOUS', NO_SPEECH:'NO_EVIDENCE', OTHER_SPEECH:'NO_EVIDENCE', UNCLEAR:'UNRESOLVED'};
 function speakerCode(sp, mock){ if (typeof sp !== 'string' || !(mock ? /^MOCK-V\d{1,2}$/ : /^V\d{1,2}$/).test(sp)) throw new Refused('--speaker must be a volunteer code (' + (mock ? 'MOCK-V1' : 'V1') + ', ...), never a name'); return sp; }
 function resolve(dir, adjText, hv, speaker, mock){ if (!HVS.includes(hv)) throw new Refused('unknown havara ' + hv); speakerCode(speaker, !!mock);
+  ['truth.csv', 'truth-corrections.csv', 'actual-truth.csv'].forEach(f => { const q = path.join(dir, f); if (fs.existsSync(q)) fs.unlinkSync(q); });   /* a refused resolve leaves no old truth behind */
   const rows = load(), heard = {}, unresolved = [];
-  parseCSV(fs.readFileSync(path.join(dir, 'AGREED.csv'), 'utf8')).forEach(r => { heard[r.id] = heardValue(r.heard, 'AGREED ' + r.id); });
-  const kadj = new Map(parseCSV(fs.readFileSync(path.join(dir, 'KEY-ADJ.csv'), 'utf8')).map(r => [r.code, r.id]));
+  const known = new Set(rows.map(r => r.id));   /* REV-SPEECH-TRUTH MUST: a clip twice, or not a clip, refuses (never last-one-wins) */
+  parseCSV(fs.readFileSync(path.join(dir, 'AGREED.csv'), 'utf8')).forEach(r => { if (!known.has(r.id)) throw new Refused('AGREED ' + r.id + ' is not a clip of the benchmark');
+    if (r.id in heard) throw new Refused('AGREED ' + r.id + ' appears twice'); heard[r.id] = heardValue(r.heard, 'AGREED ' + r.id); });
+  const kadj = new Map(), kids = new Set();   /* KEY-ADJ: a code twice, a clip twice, or a clip that does not exist refuses (never last-one-wins) */
+  parseCSV(fs.readFileSync(path.join(dir, 'KEY-ADJ.csv'), 'utf8')).forEach(r => { if (kadj.has(r.code)) throw new Refused('KEY-ADJ code ' + r.code + ' appears twice');
+    if (!known.has(r.id)) throw new Refused('KEY-ADJ ' + r.id + ' is not a clip of the benchmark'); if (kids.has(r.id)) throw new Refused('KEY-ADJ ' + r.id + ' appears twice');
+    kids.add(r.id); kadj.set(r.code, r.id); });
   const adj = parseCSV(adjText); if (adj.length !== kadj.size) throw new Refused('ADJUDICATE has ' + adj.length + ' rows, the key ' + kadj.size);
   if (adj.length && Object.keys(adj[0]).join() !== 'code,heard_a,heard_b,decision') throw new Refused('ADJUDICATE must keep exactly code,heard_a,heard_b,decision');
   const seen = new Set();
   for (const r of adj){ const id = kadj.get(r.code); if (!id || seen.has(r.code)) throw new Refused('adjudication code ' + r.code + ' unknown or twice'); seen.add(r.code);
+    if (id in heard) throw new Refused('adjudication ' + r.code + ': this clip is already in AGREED');
     const d = String(r.decision).trim(); if (!d) throw new Refused('adjudication ' + r.code + ': no decision (A, B, UNCLEAR or what was heard)');
     const v = d.toUpperCase() === 'A' ? heardValue(r.heard_a, r.code) : d.toUpperCase() === 'B' ? heardValue(r.heard_b, r.code) : heardValue(d, 'adjudication ' + r.code);
     if (v === 'UNCLEAR') { unresolved.push(id); continue; } heard[id] = v; }
@@ -234,6 +241,19 @@ function selfTest(){ const rows = load(), byId = Object.fromEntries(rows.map(r =
   refuses('resolve with a real code on a mock session is refused', () => { const d = tmp(); makeBlind(d, {seed:2}); merge(R(path.join(d, 'KEY.csv')), fill(d, 'L1'), fill(d, 'L2'), 'yeshivish', d, {seed:2}); return resolve(d, R(path.join(d, 'ADJUDICATE.csv')), 'yeshivish', 'V1', true); }, /volunteer code/);
   refuses('resolve with a cut AGREED sheet is refused', () => { const d = tmp(); makeBlind(d, {seed:2}); merge(R(path.join(d, 'KEY.csv')), fill(d, 'L1'), fill(d, 'L2'), 'yeshivish', d, {seed:2});
     const f = path.join(d, 'AGREED.csv'); fs.writeFileSync(f, R(f).split('\n').slice(0, -3).join('\n') + '\n'); return resolve(d, R(path.join(d, 'ADJUDICATE.csv')), 'yeshivish', 'MOCK-V1', true); }, /in neither AGREED/);
+  /* REV-SPEECH-TRUTH MUST 2 (3CC, Royal board): a tampered or doubled sheet refuses; it never collapses to the last row */
+  { const tam = (what, edit, re) => refuses(what, () => { const {d} = session({'P02-A':'מַ'}); edit(d); return resolve(d, R(path.join(d, 'ADJUDICATE.csv')).replace(/,""\n/g, ',"A"\n'), 'yeshivish', 'MOCK-V1', true); }, re);
+    const add = (d, f, line) => fs.appendFileSync(path.join(d, f), line + '\n');
+    t('a session with one adjudicated clip still resolves (control)', () => { const {d, m} = session({'P02-A':'מַ'}); return m.adjudicate === 1 && fs.existsSync(path.join(d, 'actual-truth.csv')) ? true : 'adjudicate ' + m.adjudicate; });
+    tam('AGREED with the same clip twice is refused (not last-one-wins)', d => add(d, 'AGREED.csv', '"P01-A","NO_SPEECH"'), /AGREED P01-A appears twice/);
+    tam('AGREED with a clip that is not in the benchmark is refused (not dropped)', d => add(d, 'AGREED.csv', '"Q01-A","בָּ"'), /AGREED Q01-A is not a clip/);
+    tam('an adjudicated clip that is also in AGREED is refused (not overwritten)', d => add(d, 'AGREED.csv', '"P02-A","NO_SPEECH"'), /already in AGREED/);
+    tam('KEY-ADJ naming a clip that is not in the benchmark is refused', d => fs.writeFileSync(path.join(d, 'KEY-ADJ.csv'), R(path.join(d, 'KEY-ADJ.csv')).replace('"P02-A"', '"Q99-A"')), /KEY-ADJ Q99-A is not a clip/);
+    tam('KEY-ADJ with the same code twice is refused', d => { const k = parseCSV(R(path.join(d, 'KEY-ADJ.csv')))[0].code; add(d, 'KEY-ADJ.csv', '"' + k + '","P03-A"'); }, /KEY-ADJ code .* appears twice/);
+    tam('KEY-ADJ with the same clip under two codes is refused', d => add(d, 'KEY-ADJ.csv', '"JZZZZZ","P02-A"'), /KEY-ADJ P02-A appears twice/);
+    t('a refused resolve leaves no old truth file behind', () => { const {d} = session({'P02-A':'מַ'}); add(d, 'AGREED.csv', '"P01-A","NO_SPEECH"');
+      try { resolve(d, R(path.join(d, 'ADJUDICATE.csv')).replace(/,""\n/g, ',"A"\n'), 'yeshivish', 'MOCK-V1', true); return 'not refused'; } catch (e) { if (!(e instanceof Refused)) throw e; }
+      return ['truth.csv', 'truth-corrections.csv', 'actual-truth.csv'].every(f => !fs.existsSync(path.join(d, f))) ? true : 'an old truth file is still there'; }); }
   t('the recording order keeps each pair apart and is the same every time', () => { const a = order(rows).map(r => r.id).join(); return a === order(rows).map(r => r.id).join() && !/(P\d\d)-.,\1-/.test(a) ? true : 'order changed or pair adjacent'; });
   t('SPLIT: 25 calibration and 25 held-out pairs, at least 2 of each in every group of 5, no overlap', () => { const s = split(rows), c = new Set(s.pairs.calibration);
     if (c.size !== 25 || s.pairs.heldout.length !== 25 || s.pairs.heldout.some(p => c.has(p))) return 'sizes ' + c.size + '/' + s.pairs.heldout.length;
