@@ -114,3 +114,12 @@ body.st{background:#cfe0f2;overflow:hidden;height:100vh}
 .sl-skigo:active{transform:translateY(4px);box-shadow:0 2px 0 #a86f00}
 @media (max-width:600px){.sl-skigo{right:12px;bottom:18px;min-width:116px;min-height:58px;font-size:26px}}
 @media (max-width:600px){.sl-hint.sl-free{top:186px;font-size:20px;padding:8px 14px}}
+/* K1-SNOW: the pre-reader slope (game.js "K1-SNOW"): the hand that shows, the Watch me / Together tag, the big Start, the arrow keys */
+.sl-hand{position:fixed;z-index:45;width:56px;height:56px;margin:-6px 0 0 -14px;pointer-events:none;transition:left .45s ease,top .45s ease;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 2.5c.8 0 1.5.7 1.5 1.5v6.2l.6-.1c.8 0 1.5.6 1.6 1.3l.5-.1c.8 0 1.4.5 1.6 1.2l.4-.1c.9 0 1.6.7 1.6 1.6v3.5c0 2.8-2.3 5-5 5h-1.7c-1.7 0-3.2-.9-4.1-2.3L3.4 15c-.4-.7-.2-1.6.5-2 .6-.4 1.4-.3 1.9.2L7.5 15V4c0-.8.7-1.5 1.5-1.5z' fill='%23fde3c2' stroke='%235a3d0a' stroke-width='1.3'/%3E%3C/svg%3E");filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
+.sl-hand.tap{animation:sltap .9s ease-in-out infinite}
+@keyframes sltap{0%,100%{transform:translateY(0)}50%{transform:translateY(8px) scale(.94)}}
+.sl-premode{flex:none;align-self:center;background:#1f6f43;color:#fff;font-weight:900;font-size:20px;border-radius:999px;padding:8px 14px}
+.sl-pretap{display:flex;align-items:center;justify-content:center;gap:18px}
+.sl-prego{display:inline-flex;align-items:center;gap:10px;font-size:34px;min-height:80px;padding:0 34px}
+.sl-hint.sl-prekeys{font-size:40px;letter-spacing:4px}.sl-hint.sl-prekeys kbd{display:inline-block;min-width:54px;padding:4px 10px;border-radius:10px;background:#fff;color:#1b2b4b;font:900 34px/1.1 system-ui;box-shadow:0 3px 0 #9aa9c4}
+@media (prefers-reduced-motion:reduce){.sl-hand.tap{animation:none}}
