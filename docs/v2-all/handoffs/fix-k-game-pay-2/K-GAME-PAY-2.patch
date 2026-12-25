@@ -1,0 +1,313 @@
+From 98407545085a6178218e4e3737963d0134e00765 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 25 Dec 2026 21:34:29 +0000
+Subject: [PATCH 1/2] FIX-K-GAME-PAY-2: K Numbers / K Shapes game round and
+ clock start at Play, so the server's time rule accepts every save; server-pay
+ stand-in plays the real rule
+
+REV-FIX-K-GAME-PAY MUST-1: kit.js started the clock at page load and opened the round at the first answer, so every
+v2GameSave was refused 'time' (src/V2Money.js v2GameSave). Now NK.play() / payPlay() open the round and start the clock
+when he presses Play/Start (and again at Play again); an answer that opens the round itself claims at most 1 s.
+server-pay 5b-5d: 8 s on the start screen, stand-in plays the real time rule; old code fails 3 of 3 by name.
+SHOULD-2: K Shapes comment says the first-try score counts picks.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01T5wrco47A5hZZ6LhGnpp1T
+---
+ v2/app/k-numbers/frame.js  |  2 +-
+ v2/app/k-numbers/kit.js    | 20 +++++++++++++++-----
+ v2/app/k-numbers/peek.html |  4 ++--
+ v2/app/k-shapes/kit.js     | 20 ++++++++++++++------
+ v2/tests/server-pay.js     | 34 +++++++++++++++++++++++++---------
+ 5 files changed, 57 insertions(+), 23 deletions(-)
+
+diff --git a/v2/app/k-numbers/frame.js b/v2/app/k-numbers/frame.js
+index 61f7fe1..7ef963b 100644
+--- a/v2/app/k-numbers/frame.js
++++ b/v2/app/k-numbers/frame.js
+@@ -199,7 +199,7 @@
+ 
+   /* ---------- the flow ---------- */
+   async function run(first) {
+-    S.round = 0; S.results = []; S.first = 0; S.rounds = cfg.rounds; S.playing = true; F.dots();
++    S.round = 0; S.results = []; S.first = 0; S.rounds = cfg.rounds; S.playing = true; F.dots(); NK.play();   /* the school server's round and clock start now (kit.js) */
+     if (cfg.reset) cfg.reset(F, !first, !first && S.stars < 2);
+     if (first && cfg.chant) await F.chant(cfg.chant);
+     if (first && cfg.demo) { GAME.phase = 'demo'; F.lock(true); await cfg.demo(F); F.handHide(); await F.say('Now you!'); }
+diff --git a/v2/app/k-numbers/kit.js b/v2/app/k-numbers/kit.js
+index 1f67897..163b618 100644
+--- a/v2/app/k-numbers/kit.js
++++ b/v2/app/k-numbers/kit.js
+@@ -127,13 +127,23 @@
+   /* ---------- the school server (FIX-K-GAME-PAY, 2026-12-24; HoS 2026-12-20: every game pays, a little): the shared stage/server.js
+      (src/V2Money.js sets every amount). Each round's real first-try result is one game answer (ok, ms since the last), the end of a run
+      its score; only a signed-in 2.0 boy is paid (a preview or a test sends nothing). Game id: 'k-numbers' (V2M.GAMES). ---------- */
+-  NK.gameId = 'k-numbers'; var srvT = Date.now(), srvOn = false;
++  NK.gameId = 'k-numbers'; var srvT = 0, srvOn = false, srvN = 0;
+   (function () { if (window.TLS) return; var s = document.createElement('script'); s.src = '../stage/server.js'; s.async = true; document.head.appendChild(s); })();
++  /* FIX-K-GAME-PAY-2 (REV-FIX-K-GAME-PAY MUST-1): the server refuses a batch whose answers claim more time than the round has been open
++     (src/V2Money.js v2GameSave, + 5 s). So the round opens when he presses Play (NK.play, from frame.js run() and Peek's Play) and the
++     clock starts then, never at page load: time on the start screen is not play. When the round has just gone live, the clock starts again
++     there. An answer that opens the round itself (no Play seen, or server.js came late) claims at most 1 s. */
++  function srvOpen() {
++    if (srvOn || !window.TLS || !TLS.gameAuto) return false;
++    srvOn = true; TLS.gameAuto(NK.gameId, function () { if (!srvN) srvT = Date.now(); }); return true;
++  }
++  NK.play = function () { srvT = Date.now(); srvOpen(); };
+   NK.answer = function (ok) {
+-    var now = Date.now(), ms = now - srvT; srvT = now;
+-    if (!window.TLS || !TLS.gameAuto) return;
+-    if (!srvOn) { srvOn = true; TLS.gameAuto(NK.gameId); }
+-    TLS.gameAnswer(!!ok, ms, 0);
++    var now = Date.now(), ms = now - (srvT || now);
++    if (srvOpen()) ms = Math.min(ms, 1000);
++    srvT = now;
++    if (!srvOn) return;
++    srvN++; TLS.gameAnswer(!!ok, ms, 0);
+   };
+   NK.runEnd = function (level, score) { if (window.TLS && TLS.gameEnd && srvOn) TLS.gameEnd(level, score); };
+   /* ---------- the game half of a 2.0 lesson (K1M 2026-12-18, docs/v2-all/K1-MOVE.md): opened by games/half.js with ?from=lesson
+diff --git a/v2/app/k-numbers/peek.html b/v2/app/k-numbers/peek.html
+index 522552a..80c32b7 100644
+--- a/v2/app/k-numbers/peek.html
++++ b/v2/app/k-numbers/peek.html
+@@ -508,7 +508,7 @@ svg{ display:block; }
+     for (var i = 0; i < 28; i++) { var c = document.createElement('i'); c.style.cssText = 'left:50%;top:40%;background:' + cols[i % 6] + ';--dx:' + Math.round(Math.random() * 700 - 350) + 'px;--dy:' + Math.round(Math.random() * 500 - 150) + 'px';
+       var w = document.createElement('div'); w.className = 'burst'; w.appendChild(c); document.body.appendChild(w); setTimeout(function (x) { x.remove(); }.bind(null, w), 1700); }
+   }
+-  $('replay').addEventListener('click', function () { NK.unlock(); $('end').hidden = true; var slow = S.stars < 2, adj = S.flashAdj; reset(); if (slow) { S.easy = 8; S.flashAdj = Math.max(250, adj); } S.round = 0; drawDots(); round(); });
++  $('replay').addEventListener('click', function () { NK.unlock(); $('end').hidden = true; var slow = S.stars < 2, adj = S.flashAdj; reset(); if (slow) { S.easy = 8; S.flashAdj = Math.max(250, adj); } S.round = 0; drawDots(); NK.play(); round(); });
+   $('next').addEventListener('click', function () { NK.hush(); location.href = './' + (/[?&]look=1/.test(location.search) ? '?look=1' : ''); });   /* on to the Numbers map: the next stop shines */
+   function reset() { S.firstTry = 0; S.bonusRight = 0; S.results = []; S.flashAdj = 0; S.missStreak = S.hitStreak = S.easy = 0; S.easyJust = false; S.bonus = false; S.prev = 0; }
+ 
+@@ -517,7 +517,7 @@ svg{ display:block; }
+   if (NK.fast) document.body.classList.add('fast');
+   fillCrate(); draw();
+   $('play').addEventListener('click', async function () {
+-    NK.unlock(); $('start').hidden = true; reset(); S.round = 0;
++    NK.unlock(); $('start').hidden = true; reset(); S.round = 0; NK.play();   /* the school server's round and clock start now (kit.js) */
+     await chant(true); await demo(); await round();
+   });
+ })();
+diff --git a/v2/app/k-shapes/kit.js b/v2/app/k-shapes/kit.js
+index d65e73a..af9136e 100644
+--- a/v2/app/k-shapes/kit.js
++++ b/v2/app/k-shapes/kit.js
+@@ -112,13 +112,21 @@ export function startGame(cfg) {
+   const facers = [], _fq = new THREE.Quaternion(), solidLabels = [];   /* solidLabels: on a phone they float over their own box, never between two rows */   /* box labels that always face the camera (a circle label never looks like an oval, K-CLARITY-RULES 9) */
+   const W = window.__shp = { hasBonus: !!(cfg.bonus || cfg.bonusRounds), hasChant: false /* Esti 2026-12-02: no clap-along chant in Shapes */, nb: cfg.boxes.length, game: cfg.id, name: 'start', misses: 0, stars: 0, said: [], done: false, again: 0, found: 0, ready: false };
+   /* FIX-KSHAPE-PAY: every game pays a little (HoS). Each answer goes to the school server (stage/server.js), which sets every amount:
+-     the first answer opens one 'k-shapes' round, a right or wrong pick sends { ok, ms }, the stars screen sends the first-try score. */
++     a right or wrong pick sends { ok, ms }, the stars screen sends the first-try score. Every pick is sent (bonus picks and a repeated wrong
++     tap on the friend's mistake too; well under GAME_MAX_ANS 80), so the first-try score counts PICKS that were right after a right one,
++     not rounds (REV-FIX-K-GAME-PAY SHOULD-2).
++     FIX-K-GAME-PAY-2 (MUST-1): the server refuses a batch whose answers claim more time than the round has been open (src/V2Money.js
++     v2GameSave, + 5 s). So the 'k-shapes' round opens when he presses Start (payPlay) and the clock starts then, never at page load; when
++     the round goes live the clock starts again there. A pick that opens the round itself (server.js came late) claims at most 1 s. */
+   if (!window.TLS) { const sv = document.createElement('script'); sv.src = '../stage/server.js'; sv.async = true; document.head.appendChild(sv); }
+-  let payT = Date.now(), payOn = false, payLast = true;
++  let payT = 0, payOn = false, payLast = true, payN = 0;
+   W.paid = { right: 0, wrong: 0, first: 0 };
+-  const pay = ok => { const now = Date.now(), ms = now - payT; payT = now; ok = !!ok;
++  const payOpen = () => { if (payOn || !window.TLS || !TLS.gameAuto) return false; payOn = true; TLS.gameAuto('k-shapes', () => { if (!payN) payT = Date.now(); }); return true; };
++  const payPlay = () => { payT = Date.now(); payOpen(); };
++  const pay = ok => { const now = Date.now(); let ms = now - (payT || now); ok = !!ok;
+     W.paid[ok ? 'right' : 'wrong']++; if (ok && payLast) W.paid.first++; payLast = ok;
+-    if (!window.TLS || !TLS.gameAuto) return; if (!payOn) { payOn = true; TLS.gameAuto('k-shapes'); } TLS.gameAnswer(ok, ms, 0); };
++    if (payOpen()) ms = Math.min(ms, 1000); payT = now;
++    if (!payOn) return; payN++; TLS.gameAnswer(ok, ms, 0); };
+   const wait = ms => new Promise(r => setTimeout(r, FAST ? 0 : ms));
+   const NB = cfg.boxes.length;
+   const sortBox = (color, scale) => cfg.boxes.findIndex(b => cfg.sortBy === 'color' ? b.acceptColor === color : (scale >= 0.85) === (b.acceptSize === 'big'));
+@@ -1873,7 +1881,7 @@ export function startGame(cfg) {
+       + '<path d="M470 180 L454 208 L422 208 L406 180 L422 152 L454 152Z" fill="#F2A900"/></svg>';
+     [0, 1, 2, 3].forEach(i => setTimeout(() => { burst(new THREE.Vector3((i % 2 ? 1 : -1) * (1 + i * 0.6), 1.6 + i * 0.3, 0), 30); chime(true); }, FAST ? 0 : 400 + i * 650));
+   }
+-  $('#replay').onclick = () => { hush(); W.done = false; if (cfg.certificate) boxes.forEach(b => { b.g.visible = true; }); learn(); };
++  $('#replay').onclick = () => { hush(); W.done = false; payPlay(); if (cfg.certificate) boxes.forEach(b => { b.g.visible = true; }); learn(); };
+ 
+   /* Tatty and Mommy (new look): they are there to welcome him, and they come back to clap at the end */
+   function placeFamily(atEnd) { const f = LK.family(false), z = tall ? (atEnd ? -1.6 : -5.2) : -5.6, x = tall ? (atEnd ? 1.75 : 1.3) : 3.0;   /* phone end: below the stars */
+@@ -1891,7 +1899,7 @@ export function startGame(cfg) {
+   /* Esti, 2026-11-26: no Mommy and Tatty on the play screens */
+   dots(0); frame(); W.ready = true;
+   preload([...cfg.intro, cfg.ask, cfg.yourTurn, 'Count the sides with me.', 'Now count the corners.', 'Your turn! Tap each corner and count.', 'One!', 'Two!', 'Three!', 'Four!', 'One.', 'Two.', 'Three.', 'Four.', 'Clap it with me! Tap the hands.']);
+-  $('#start').onclick = () => { ac(); $('#start').style.display = 'none'; againBtn.style.visibility = 'visible'; learn(); };
++  $('#start').onclick = () => { ac(); payPlay(); $('#start').style.display = 'none'; againBtn.style.visibility = 'visible'; learn(); };
+ }
+ 
+ /* ================= why a piece is NOT the shape (said when he puts it in the wrong box) ================= */
+diff --git a/v2/tests/server-pay.js b/v2/tests/server-pay.js
+index 210934c..f63072c 100644
+--- a/v2/tests/server-pay.js
++++ b/v2/tests/server-pay.js
+@@ -96,11 +96,24 @@ module.exports = async function (browser) {
+     await ctx.close();
+   }
+ 
++  /* FIX-K-GAME-PAY-2: a stand-in server that plays the REAL time rule (src/V2Money.js v2GameSave): the answers' time may not add up to
++     more than the round has been open + 5 s; refused saves are counted (REV-FIX-K-GAME-PAY MUST-1: K Numbers / K Shapes started the clock
++     at page load, so every save was refused 'time' and server-pay could not see it). */
++  const timeRule = id => { const T = { start: 0, used: 0, times: 0, okSaves: 0 };
++    T.answer = (fn, a) => {
++      if (fn === 'v2GameStart') { T.start = Date.now(); T.used = 0; return { ok: true, id }; }
++      if (fn !== 'v2GameSave') return { ok: false };
++      const ms = (a[3].answers || []).reduce((t, x) => t + (x.ms || 0), 0);
++      if (!T.start || T.used + ms > Date.now() - T.start + 5000) { T.times++; return { ok: false, why: 'time' }; }
++      T.used += ms; T.okSaves++; return { ok: true, cents: 0, paid: [] }; };
++    return T; };
++  const START_LOOK = 8000;   /* a boy looks at the start screen first: that time is not play */
++
+   /* 5b (FIX-K-GAME-PAY): the K Numbers games pay too (HoS: every game pays a little). giveme.html (the game half of g0-math/count10) played
+      with its own test moves (window.GAME), one wrong on purpose: one round 'k-numbers', one answer per round (only the slip is not ok),
+      the end of the run sends { level: 'giveme', score: first tries }. */
+   { const calls = [];
+-    const { ctx, pg, errs } = await page(1366, 768, calls, (fn, a) => fn === 'v2GameStart' ? { ok: true, id: 'gmadeup0003' } : fn === 'v2GameSave' ? { ok: true, cents: 0, paid: [] } : { ok: false }, BOY);
++    const TR = timeRule('gmadeup0003'), { ctx, pg, errs } = await page(1366, 768, calls, TR.answer, BOY);
+     try {
+       await pg.goto('http://v2.test/k-numbers/giveme.html?fast=1'); await pg.waitForSelector('#play', { timeout: 30000 });
+       const until = (f, t) => pg.waitForFunction(f, null, { timeout: t || 25000, polling: 30 });
+@@ -108,7 +121,7 @@ module.exports = async function (browser) {
+         if (x.tap) { await pg.click(x.tap, { force: true }); await pg.waitForTimeout(40); }
+         if (x.drag) { const s = await pg.locator(x.drag[0]).boundingBox(), t = await pg.locator(x.drag[1]).boundingBox(); await pg.mouse.move(s.x + s.width / 2, s.y + s.height / 2); await pg.mouse.down();
+           await pg.mouse.move(t.x + t.width / 2, t.y + t.height / 2, { steps: 6 }); await pg.mouse.up(); await pg.waitForTimeout(40); } } };
+-      await pg.click('#play', { force: true }); let wrong = false, rounds = 0;
++      await pg.waitForTimeout(START_LOOK); await pg.click('#play', { force: true }); let wrong = false, rounds = 0;
+       for (let k = 0; k < 60; k++) {
+         await until(() => (GAME.phase === 'answer' && GAME.right) || GAME.phase === 'done' || GAME.phase === 'end', 40000);
+         if (await pg.evaluate(() => GAME.phase !== 'answer')) break;
+@@ -120,21 +133,22 @@ module.exports = async function (browser) {
+       const sent = calls.filter(c => c.fn === 'v2GameSave').reduce((a, c) => a.concat(c.args[3].answers || []), []);
+       const end = calls.filter(c => c.fn === 'v2GameSave' && c.args[3].score != null).map(c => c.args[3]);
+       if (!calls.some(c => c.fn === 'v2GameStart' && c.args[2] === 'k-numbers')) out.fails.push('2.0 server pay (K Numbers): giveme opens a k-numbers round (' + JSON.stringify(calls.map(c => c.fn)) + ')');
++      else if (TR.times || !TR.okSaves) out.fails.push('2.0 server pay (K Numbers): the server refused ' + TR.times + ' saves for time, accepted ' + TR.okSaves + ' (the answers claim more time than the round was open)');
+       else if (sent.length < 4 || sent.filter(x => !x.ok).length !== 1 || sent.some((x, i) => x.n !== i)) out.fails.push('2.0 server pay (K Numbers): one answer a round, only the slip not ok (got ' + JSON.stringify(sent) + ')');
+       else if (end.length !== 1 || end[0].level !== 'u3-give' || end[0].score !== sent.filter(x => x.ok).length) out.fails.push('2.0 server pay (K Numbers): the end of the run sends { level: u3-give, score } once (got ' + JSON.stringify(end) + ')');
+-      else out.oks.push('2.0 server pay (K Numbers): giveme, ' + sent.length + ' rounds sent to one k-numbers round (1 slip), end score ' + end[0].score);
++      else out.oks.push('2.0 server pay (K Numbers): giveme, ' + sent.length + ' rounds sent to one k-numbers round (1 slip), end score ' + end[0].score + ', ' + TR.okSaves + ' saves accepted under the real time rule');
+       if (errs.length) out.fails.push('2.0 server pay (K Numbers): page errors ' + errs.join(' | '));
+     } catch (e) { out.fails.push('2.0 server pay (K Numbers): ' + String(e).split('\n')[0].slice(0, 200)); }
+     await ctx.close();
+   }
+   /* 5c (FIX-K-GAME-PAY): Peek (its own page) pays the same way: 8 rounds and the bonus round(s), one wrong on purpose; the end sends { level: 'peek', score: first tries of the 8 } = 7. */
+   { const calls = [];
+-    const { ctx, pg, errs } = await page(1366, 768, calls, (fn, a) => fn === 'v2GameStart' ? { ok: true, id: 'gmadeup0004' } : fn === 'v2GameSave' ? { ok: true, cents: 0, paid: [] } : { ok: false }, BOY);
++    const TR = timeRule('gmadeup0004'), { ctx, pg, errs } = await page(1366, 768, calls, TR.answer, BOY);
+     try {
+       await pg.goto('http://v2.test/k-numbers/peek.html?fast=1'); await pg.waitForSelector('#play', { timeout: 30000 });
+       const until = (f, t) => pg.waitForFunction(f, null, { timeout: t || 25000, polling: 30 });
+       const tap = async () => { await pg.click('#crate .pa >> nth=0', { force: true }); await pg.waitForTimeout(40); };
+-      await pg.click('#play', { force: true });
++      await pg.waitForTimeout(START_LOOK); await pg.click('#play', { force: true });
+       for (let r = 0; r < 12; r++) {
+         await until(() => PEEK.phase === 'answer' || PEEK.phase === 'end' || PEEK.phase === 'done', 40000);
+         if (await pg.evaluate(() => PEEK.phase !== 'answer')) break;
+@@ -147,9 +161,10 @@ module.exports = async function (browser) {
+       const sent = calls.filter(c => c.fn === 'v2GameSave').reduce((a, c) => a.concat(c.args[3].answers || []), []);
+       const end = calls.filter(c => c.fn === 'v2GameSave' && c.args[3].score != null).map(c => c.args[3]);
+       if (!calls.some(c => c.fn === 'v2GameStart' && c.args[2] === 'k-numbers')) out.fails.push('2.0 server pay (K Peek): peek opens a k-numbers round');
++      else if (TR.times || !TR.okSaves) out.fails.push('2.0 server pay (K Peek): the server refused ' + TR.times + ' saves for time, accepted ' + TR.okSaves);
+       else if (sent.length < 8 || sent.filter(x => !x.ok).length !== 1) out.fails.push('2.0 server pay (K Peek): one answer a round, only the slip not ok (got ' + JSON.stringify(sent) + ')');
+       else if (end.length !== 1 || end[0].level !== 'peek' || end[0].score !== 7) out.fails.push('2.0 server pay (K Peek): end sends { level: peek, score } once (got ' + JSON.stringify(end.map(e => ({ level: e.level, score: e.score }))) + ' sent ' + sent.length + ' bad ' + sent.filter(x => !x.ok).length + ')');
+-      else out.oks.push('2.0 server pay (K Peek): ' + sent.length + ' rounds sent (1 slip), end score ' + end[0].score);
++      else out.oks.push('2.0 server pay (K Peek): ' + sent.length + ' rounds sent (1 slip), end score ' + end[0].score + ', ' + TR.okSaves + ' saves accepted under the real time rule');
+       if (errs.length) out.fails.push('2.0 server pay (K Peek): page errors ' + errs.join(' | '));
+     } catch (e) { out.fails.push('2.0 server pay (K Peek): ' + String(e).split('\n')[0].slice(0, 200)); }
+     await ctx.close();
+@@ -158,14 +173,14 @@ module.exports = async function (browser) {
+   /* 5d (FIX-KSHAPE-PAY): the K Shapes games pay too. find-triangles played at a boy's pace through its lesson, 2 wrong pieces, the rest
+      right, then the friend's mistake with one wrong answer: one 'k-shapes' round, 3 answers not ok, the end sends { level: 'triangles', score }. */
+   { const calls = [];
+-    const { ctx, pg, errs } = await page(1366, 768, calls, (fn, a) => fn === 'v2GameStart' ? { ok: true, id: 'gmadeup0005' } : fn === 'v2GameSave' ? { ok: true, cents: 0, paid: [] } : { ok: false }, BOY);
++    const TR = timeRule('gmadeup0005'), { ctx, pg, errs } = await page(1366, 768, calls, TR.answer, BOY);
+     const S = () => pg.evaluate(() => window.__shp);
+     const drag = async (id, box) => { const a = await pg.evaluate(i => window.__shp.shapePt(i), id), b = await pg.evaluate(i => window.__shp.boxPt(i), box);
+       await pg.mouse.move(a.x, a.y); await pg.mouse.down(); await pg.mouse.move(a.x + 15, a.y + 15, { steps: 3 }); await pg.mouse.move(b.x, b.y, { steps: 8 }); await pg.mouse.up(); await pg.waitForTimeout(500); };
+     const onRug = id => pg.evaluate(i => window.__shp.list().some(x => x.id === i), id);
+     try {
+       await pg.goto('http://v2.test/k-shapes/find-triangles.html?fast=1');
+-      await pg.waitForFunction(() => window.__shp && window.__shp.ready, null, { timeout: 30000 }); await pg.click('#start', { force: true });
++      await pg.waitForFunction(() => window.__shp && window.__shp.ready, null, { timeout: 30000 }); await pg.waitForTimeout(START_LOOK); await pg.click('#start', { force: true });
+       for (let g = 0; g < 20; g++) {
+         await pg.waitForFunction(() => ['tap', 'find'].includes(window.__shp.name), null, { timeout: 30000 });
+         if ((await S()).name === 'find') break;
+@@ -187,9 +202,10 @@ module.exports = async function (browser) {
+       const sent = calls.filter(c => c.fn === 'v2GameSave').reduce((a, c) => a.concat(c.args[3].answers || []), []);
+       const end = calls.filter(c => c.fn === 'v2GameSave' && c.args[3].score != null).map(c => ({ level: c.args[3].level, score: c.args[3].score }));
+       if (!calls.some(c => c.fn === 'v2GameStart' && c.args[2] === 'k-shapes')) out.fails.push('2.0 server pay (K Shapes): find-triangles opens a k-shapes round (' + JSON.stringify(calls.map(c => c.fn)) + ')');
++      else if (TR.times || !TR.okSaves) out.fails.push('2.0 server pay (K Shapes): the server refused ' + TR.times + ' saves for time, accepted ' + TR.okSaves);
+       else if (sent.length !== st.right + st.wrong || sent.filter(x => !x.ok).length !== 3 || st.right < 4) out.fails.push('2.0 server pay (K Shapes): every pick sent, 3 not ok (got ' + sent.length + ' sent, ' + sent.filter(x => !x.ok).length + ' not ok; page ' + JSON.stringify(st) + ')');
+       else if (end.length !== 1 || end[0].level !== 'triangles' || end[0].score !== st.first) out.fails.push('2.0 server pay (K Shapes): the end sends { level: triangles, score } once (got ' + JSON.stringify(end) + ', first ' + st.first + ')');
+-      else out.oks.push('2.0 server pay (K Shapes): find-triangles, ' + sent.length + ' picks sent to one k-shapes round (3 not ok), end score ' + end[0].score);
++      else out.oks.push('2.0 server pay (K Shapes): find-triangles, ' + sent.length + ' picks sent to one k-shapes round (3 not ok), end score ' + end[0].score + ', ' + TR.okSaves + ' saves accepted under the real time rule');
+       if (errs.length) out.fails.push('2.0 server pay (K Shapes): page errors ' + errs.join(' | '));
+     } catch (e) { let at = ''; try { at = await pg.evaluate(() => window.__shp.name); } catch (x) {} out.fails.push('2.0 server pay (K Shapes) (at ' + at + '): ' + String(e).split('\n')[0].slice(0, 200)); }
+     await ctx.close();
+-- 
+2.43.0
+
+
+From 41d8249dd5608c9388d516a0845d894b4943ab35 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 25 Dec 2026 21:52:00 +0000
+Subject: [PATCH 2/2] FIX-K-GAME-PAY-2: play-k1 checks the server ACCEPTED his
+ game round (REV-FIX-K-GAME-PAY SHOULD-1), stale K NOTE gone
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01T5wrco47A5hZZ6LhGnpp1T
+---
+ v2/tests/play-k1.js | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/v2/tests/play-k1.js b/v2/tests/play-k1.js
+index 8884d38..c6a1081 100644
+--- a/v2/tests/play-k1.js
++++ b/v2/tests/play-k1.js
+@@ -48,7 +48,7 @@ module.exports = async function (browser) {
+     MS_Parents: [['parent_id', 'name', 'code_salt', 'code_hash', 'sids', 'school_id', 'active', 'email', 'phone', 'created', 'last_in', 'title']],
+     MS_Classes: [['id', 'staff_id', 'staff_name', 'name', 'subject', 'sids', 'created', 'active']],
+     MS_State: [['student_id', 'state_json', 'updated_at', 'version']] });
+-  const run = (fn, ...a) => srv.run(fn, a), calls = []; let pace = Promise.resolve(), paceAt = 0;
++  const run = (fn, ...a) => srv.run(fn, a), calls = [], gsaves = []; let pace = Promise.resolve(), paceAt = 0;   /* gsaves: the server's answer to each v2GameSave (FIX-K-GAME-PAY-2) */
+   const T = (await run('msSignInCode', '4321')).result;
+   if (!T || !T.token) { bad('the made-up teacher could not sign in'); return out; }
+   for (const b of KIDS) { const r = await run('v2bSignUp', T.token, { first: b.first, lastInitial: 'M', grade: b.grade, code: b.code, levels: b.levels });
+@@ -74,7 +74,7 @@ module.exports = async function (browser) {
+           /* a boy's pace at the server: the server pays only answers at least 1.5 s apart in a lesson (0.65 s in a game; src/V2Money.js), so his
+              answers reach it in order and spaced like a real boy's (the robot itself waits before each move, so each answer takes him 0.45 s or more) */
+           const gap = { v2LessonSave: 1600, v2GameSave: 700 }[b.fn]; if (gap) { const go = pace.then(() => new Promise(ok => setTimeout(ok, Math.max(0, gap - (Date.now() - paceAt))))); pace = go.then(() => { paceAt = Date.now(); }); await go; paceAt = Date.now(); }
+-          const x = await run(b.fn, ...(b.args || [])); res = x.error ? { ok: false, error: x.error } : { ok: true, result: x.result }; if (process.env.PK1DBG && /^v2(Lesson|Game)/.test(b.fn)) console.log('DBG', b.fn, JSON.stringify(b.args).slice(0, 300), '=>', JSON.stringify(res).slice(0, 300)); } catch (e) { res = { ok: false, error: String(e.message || e) }; }
++          const x = await run(b.fn, ...(b.args || [])); res = x.error ? { ok: false, error: x.error } : { ok: true, result: x.result }; if (b.fn === 'v2GameSave') gsaves.push(x.error ? { ok: false, why: 'error' } : x.result || {}); if (process.env.PK1DBG && /^v2(Lesson|Game)/.test(b.fn)) console.log('DBG', b.fn, JSON.stringify(b.args).slice(0, 300), '=>', JSON.stringify(res).slice(0, 300)); } catch (e) { res = { ok: false, error: String(e.message || e) }; }
+         return r.fulfill({ contentType: 'application/json', body: JSON.stringify(res) }); }
+       if (u.host === 'v2.test') { let p = decodeURIComponent(u.pathname); if (p.endsWith('/')) p += 'index.html'; const f = path.join(dist, p.slice(1));
+         if (f.startsWith(dist) && fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.fulfill({ status: 404, body: '' }); }
+@@ -135,7 +135,7 @@ module.exports = async function (browser) {
+       ok(tag + ': lesson answered with taps; its game opened: ' + gfr.url().replace(/^.*v2\.test/, ''));
+       await pg.waitForTimeout(2500); await pg.screenshot({ path: shot('4-game') });
+       /* the game, played to its end card with right answers; then back to the lesson */
+-      const c0 = calls.length, t0 = Date.now(), endOk = await (b.game === 'k-numbers' ? playPeek(gfr) : playSky(gfr, pg)).catch(e => 'crashed: ' + String(e.message).split('\n')[0]);
++      gsaves.length = 0; const c0 = calls.length, t0 = Date.now(), endOk = await (b.game === 'k-numbers' ? playPeek(gfr) : playSky(gfr, pg)).catch(e => 'crashed: ' + String(e.message).split('\n')[0]);
+       if (endOk !== true) { bad(tag + ': the game did not play to its end: ' + endOk); await pg.screenshot({ path: shot('stuck-game') }); continue; }
+       ok(tag + ': ' + b.gameName + ' played to its end card in ' + Math.round((Date.now() - t0) / 1000) + ' s');
+       const back = await pg.waitForFunction(() => !document.querySelector('.half-game'), null, { timeout: 20000 }).then(() => true, () => false);
+@@ -152,9 +152,14 @@ module.exports = async function (browser) {
+         const jar = await fr.evaluate(() => { const j = document.querySelector('#st-jar'); return !!(j && j.offsetParent); }).catch(() => 'gone'); if (jar === true) bad(tag + ': money off, but the jar shows in his lesson'); else ok(tag + ': money off: no jar in his lesson'); }
+       else if (!money || !(money.balance > 0)) bad(tag + ': the server paid him nothing for the lesson (balance ' + JSON.stringify(money && money.balance) + ')');
+       else ok(tag + ': the server paid him: $' + (money.balance / 100).toFixed(2) + ' in his 2.0 jar');
+-      const gs = calls.slice(c0).includes('v2GameSave');
+-      if (b.game === 'k-numbers') ok(tag + ': NOTE (gap, not a fail here): the K Numbers games keep his stars only on this computer and pay nothing (no v2GameStart/v2GameSave; k-numbers/kit.js does not load stage/server.js)' + (gs ? ' (but a save was seen)' : ''));
+-      else if (!gs) bad(tag + ': ' + b.gameName + ' never sent his round to the server (no v2GameSave)'); else ok(tag + ': ' + b.gameName + ' sent his round to the server (v2GameSave)');
++      /* REV-FIX-K-GAME-PAY SHOULD-1 / FIX-K-GAME-PAY-2: a save counts only when the server ACCEPTED it (ok: true); a save refused for time
++         (the answers claim more time than the round was open, src/V2Money.js) is never kept, so his round and its end score are lost */
++      for (let i = 0; i < 16 && gsaves.length && !gsaves.some(r => r.ok === true); i++) await pg.waitForTimeout(500);
++      const gs = calls.slice(c0).includes('v2GameSave'), gAcc = gsaves.filter(r => r.ok === true).length, gNo = gsaves.filter(r => r.ok !== true).map(r => r.why || 'no');
++      if (!gs) bad(tag + ': ' + b.gameName + ' never sent his round to the server (no v2GameSave)');
++      else if (!gAcc || gNo.includes('time')) bad(tag + ': ' + b.gameName + ' sent his round but the server accepted ' + gAcc + ' of ' + gsaves.length + ' saves (refused: ' + gNo.join(', ') + ')');
++      else ok(tag + ': ' + b.gameName + ' sent his round to the server; the server accepted ' + gAcc + ' of ' + gsaves.length + ' saves');
++      gsaves.length = 0;
+       /* close the lesson, the desk says Done; Home; Bye returns to the Royal Gate */
+       const bk = pg.locator('button:visible', { hasText: /^\s*Back to Math\s*$/ }).first();   /* the player's "You did it!" card over the lesson */
+       if (await bk.count()) await bk.click({ timeout: 5000 }); else { bad(tag + ': no "Back to Math" after the lesson'); await pg.locator('.lplay .lclose').first().click({ timeout: 5000, force: true }).catch(() => {}); }
+-- 
+2.43.0
+
