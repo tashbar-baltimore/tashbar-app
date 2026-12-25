@@ -112,7 +112,7 @@ const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0xb4c8d8, 260, 1250);
 const camera = new THREE.PerspectiveCamera(60, 1, 0.5, 3000);
 const resize = () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.fov = port() ? 72 : 58; camera.updateProjectionMatrix(); }; addEventListener('resize', resize); resize();
 scene.add(new THREE.HemisphereLight(0xe4f0ff, 0x56664a, 1.15)); const sun = new THREE.DirectionalLight(0xfff1d8, 2.3); sun.position.set(-320, 420, 180); scene.add(sun);
-const TL = new THREE.TextureLoader(), tex = (u, rx, ry) => { const t = TL.load(u); t.colorSpace = THREE.SRGBColorSpace; if (rx) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry || rx); } t.anisotropy = 4; return t; };
+const TL = new THREE.TextureLoader(), tex = (u, rx, ry) => { const t = TL.load(u); t.colorSpace = THREE.SRGBColorSpace; if (rx) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry || rx); } if (!weak) t.anisotropy = 4; return t; };
 
 /* ---------- the land: a ring valley (fixed noise, the same valley every flight) ---------- */
 const RV = 320, WATER = -13, SNOW = 92;
@@ -145,12 +145,17 @@ function H(x, z) {
 /* the ground mesh: meadow on the floor, cliff rock on the steep walls, snow up high (blended by slope and height) */
 const SZ = 1560, SEG = weak ? 130 : 230; const gg = new THREE.PlaneGeometry(SZ, SZ, SEG, SEG).rotateX(-Math.PI / 2); { const pa = gg.attributes.position; for (let i = 0; i < pa.count; i++) pa.setY(i, H(pa.getX(i), pa.getZ(i))); gg.computeVertexNormals(); }
 const tG = tex('/pics/game-tex-meadow.webp', 1), tR = tex('/pics/game-tex-cliffrock.webp', 1), tS = tex('/pics/game-tex-snow.webp', 1);
-const gm = new THREE.MeshLambertMaterial({ color: 0xffffff });
+/* a weak computer: the sun is worked out once per corner of the ground (no lighting per pixel), the same look for much less work */
+if (weak) { const nn = gg.attributes.normal, sd = new THREE.Vector3(-320, 420, 180).normalize(), col = new Float32Array(nn.count * 3);
+  for (let i = 0; i < nn.count; i++) { const d = Math.max(0, nn.getX(i) * sd.x + nn.getY(i) * sd.y + nn.getZ(i) * sd.z), l = 0.5 + 0.62 * d + 0.12 * nn.getY(i); col[i * 3] = l * 1.02; col[i * 3 + 1] = l; col[i * 3 + 2] = l * 0.96; }
+  gg.setAttribute('color', new THREE.BufferAttribute(col, 3)); }
+const gm = weak ? new THREE.MeshBasicMaterial({ color: 0xffffff, vertexColors: true }) : new THREE.MeshLambertMaterial({ color: 0xffffff });
 gm.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, { tG: { value: tG }, tR: { value: tR }, tS: { value: tS } });
   sh.vertexShader = 'varying vec3 vWP; varying vec3 vN;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vWP = (modelMatrix * vec4(position, 1.0)).xyz; vN = normal;');
   sh.fragmentShader = 'uniform sampler2D tG; uniform sampler2D tR; uniform sampler2D tS; varying vec3 vWP; varying vec3 vN;\n' + sh.fragmentShader.replace('#include <map_fragment>',
     'float vNY = normalize(vN).y; vec3 an = abs(normalize(vN)); an = an / (an.x + an.y + an.z);\n' +
-    'vec3 cg = texture2D(tG, vWP.xz * 0.028).rgb; vec3 cr = texture2D(tR, vWP.zy * 0.042).rgb * an.x + texture2D(tR, vWP.xy * 0.042).rgb * an.z + texture2D(tR, vWP.xz * 0.042).rgb * an.y; vec3 cs = texture2D(tS, vWP.xz * 0.02).rgb;\n' +   /* rock seen from three sides: never stretched on a wall */
+    (weak ? 'vec3 cg = texture2D(tG, vWP.xz * 0.028).rgb; vec3 cr = texture2D(tR, (an.x > an.z ? vWP.zy : vWP.xy) * 0.042).rgb; vec3 cs = vec3(0.93, 0.95, 1.0) * (0.85 + cg.g * 0.25);\n'   /* a weak computer: two reads, not five */
+      : 'vec3 cg = texture2D(tG, vWP.xz * 0.028).rgb; vec3 cr = texture2D(tR, vWP.zy * 0.042).rgb * an.x + texture2D(tR, vWP.xy * 0.042).rgb * an.z + texture2D(tR, vWP.xz * 0.042).rgb * an.y; vec3 cs = texture2D(tS, vWP.xz * 0.02).rgb;\n') +   /* rock seen from three sides: never stretched on a wall */
     'float st = smoothstep(0.8, 0.58, vNY); float sn = smoothstep(' + (SNOW - 14).toFixed(1) + ', ' + (SNOW + 12).toFixed(1) + ', vWP.y + (cg.g - 0.4) * 20.0) * smoothstep(0.42, 0.7, vNY);\n' +
     'float sh2 = smoothstep(' + (WATER + 1.5).toFixed(1) + ', ' + (WATER - 0.5).toFixed(1) + ', vWP.y);\n' +
     'vec3 c = mix(cg, cr, st); c = mix(c, cs, sn); c = mix(c, cr * 0.8, sh2 * 0.6); diffuseColor.rgb *= c;'); };
@@ -175,12 +180,13 @@ const ready = Promise.all(['plane-2', 'house-2', 'shul-2', 'boat-2', 'crate-chut
   Object.assign(M, { pl, house, shul, boat, crate, lantern, pine, peak, rock });
   if (pl) { const s = size(pl), k = 6.5 / Math.max(s.x, s.z), g = new THREE.Group(); pl.scale.setScalar(k); pl.position.y = -box(pl).getCenter(new THREE.Vector3()).y; g.add(pl); g.rotation.order = 'YXZ'; scene.add(g); M.plane = g;
     M.wheel = box(pl).min.y; pl.traverse((o) => { if (o.name === 'prop') M.prop = o; }); if (VCUR.tint) paintPlane(pl, VCUR.tint); }
+  const LAMPS = [];
   /* each airstrip: lamps down both edges, a house or two, the shul at Home Field */
   POSTS.forEach((p) => {
-    if (lantern) for (let i = -4; i <= 4; i++) for (const sd of [-1, 1]) { const l = lantern.clone(), k = 2.6 / size(lantern).y; l.scale.setScalar(k); const a = i * 11, b = sd * 9.5;
-      l.position.set(p.cx + p.dx * a - p.dz * b, p.h - box(l).min.y, p.cz + p.dz * a + p.dx * b); scene.add(l); }
+    if (lantern) for (let i = -4; i <= 4; i++) for (const sd of [-1, 1]) { const a = i * 11, b = sd * 9.5; LAMPS.push({ x: p.cx + p.dx * a - p.dz * b, z: p.cz + p.dz * a + p.dx * b, h: p.h }); }
     const put = (src, hgt, a, b) => { if (!src) return; const m = src.clone(), k = hgt / size(src).y; m.scale.setScalar(k); const x = p.cx + p.dx * a - p.dz * b, z = p.cz + p.dz * a + p.dx * b; m.position.set(x, H(x, z) - box(m).min.y - 0.2, z); m.rotation.y = Math.atan2(p.dx, p.dz) + (b > 0 ? -Math.PI / 2 : Math.PI / 2); scene.add(m); };
     put(house, 7, 18, 24); if (p.k === 0) put(shul, 11, -14, -26); else put(house, 6, -22, -25); });
+  if (lantern && LAMPS.length) { const k = 2.6 / size(lantern).y, mn = box(lantern).min.y; instanced(lantern, LAMPS, (q, mt) => mt.compose(new THREE.Vector3(q.x, q.h - mn * k, q.z), new THREE.Quaternion(), new THREE.Vector3(k, k, k))); }   /* the strip lamps: one draw per part, not 72 copies */
   /* pine woods on the lower slopes and the edges of the floor */
   if (pine) { const L = []; for (let i = 0; i < (weak ? 320 : 700); i++) { const t = rnd() * Math.PI * 2, w = halfW(t), r = RV + (rnd() < 0.5 ? -1 : 1) * (w * (0.75 + rnd() * 1.4)), x = Math.cos(t) * r, z = Math.sin(t) * r, h = H(x, z);
       if (h < WATER + 1 || h > SNOW - 22 || POSTS.some((p) => Math.hypot(x - p.cx, z - p.cz) < 70)) continue; L.push({ x, z, h, s: 7 + rnd() * 6, ry: rnd() * 6 }); }
@@ -357,7 +363,8 @@ function step(dt) {
     s = flag && gd < 34 && Math.abs(d) > 1.1 ? 0 : clamp(d * 2.2, -1, 1); P.near = flag && gd < 45; }
   /* the valley walls: if he heads into the mountain, the plane turns him back down the valley (never a crash, never a loss) */
   const t0 = angOf(P.x, P.z), dv = Math.hypot(P.x, P.z) - RV, w = halfW(t0);
-  if (Math.abs(dv) > w * 0.95 && !s) { const f = fwd(P.h), tang = -Math.sin(t0) * f.x + Math.cos(t0) * f.z, dir = tang >= 0 ? 1 : -1, [qx, qz] = ringPt(t0 + dir * 0.25, RV); s = clamp(wrapA(headOf(qx - P.x, qz - P.z) - P.h) * 2, -1, 1); toast('Stay in the valley.'); }
+  if (!s && !P.goal) { const f = fwd(P.h), dir = -Math.sin(t0) * f.x + Math.cos(t0) * f.z >= 0 ? 1 : -1, [qx, qz] = ringPt(t0 + dir * 0.22, RV + dv * 0.55); s = clamp(wrapA(headOf(qx - P.x, qz - P.z) - P.h) * 1.3, -0.55, 0.55); }   /* hands off: the plane follows the valley round (it never flies into the mountain by itself) */
+  if (Math.abs(dv) > w * 0.8 && !s) { const f = fwd(P.h), tang = -Math.sin(t0) * f.x + Math.cos(t0) * f.z, dir = tang >= 0 ? 1 : -1, [qx, qz] = ringPt(t0 + dir * 0.25, RV); s = clamp(wrapA(headOf(qx - P.x, qz - P.z) - P.h) * 2, -1, 1); toast('Stay in the valley.'); }
   if (Math.abs(dv) > w * 1.35) { const f = fwd(P.h), tang = -Math.sin(t0) * f.x + Math.cos(t0) * f.z, dir = tang >= 0 ? 1 : -1, [qx, qz] = ringPt(t0 + dir * 0.25, RV); s = clamp(wrapA(headOf(qx - P.x, qz - P.z) - P.h) * 2.5, -1, 1); }
   const thr = (keys.KeyW || keys.ArrowUp || keys.Numpad8 || keys.Fast ? 1 : 0) - (keys.KeyS || keys.ArrowDown || keys.Numpad2 || keys.Slow ? 1 : 0);
   P.steer = lerp(P.steer, s, ease(6, dt)); P.h += P.steer * (P.slow ? 1.4 : 1.9) * dt;
@@ -419,7 +426,7 @@ function endFlight() { if (P.done) return; P.done = true; snd('win', 0.8);
   $('endX').textContent = firstTry + ' of ' + askedFirst + ' right the first time. ' + landings + ' landings.'; $('endKit').innerHTML = kitHtml(); $('end').style.display = 'flex';
   window.__end = { stars, firstTry, askedFirst, delivered, misses, landings, kit: HG.kit.slice(), t: +P.t.toFixed(1) }; }
 ready.then(() => requestAnimationFrame(frame));
-window.__valley = { P, TG, HOLD, POSTS, log, M, camera, H, state: () => ({ x: +P.x.toFixed(1), z: +P.z.toFixed(1), y: +P.y.toFixed(1), h: +P.h.toFixed(3), v: +P.v.toFixed(1), land: P.land ? P.land.ph : null, delivered, firstTry, askedFirst, misses, landings, done: P.done, fps: meter.fps, aim: window.__aim, kit: HG.kit.slice(), started,
+window.__valley = { P, TG, HOLD, POSTS, log, M, camera, H, scene, ground, renderer, state: () => ({ x: +P.x.toFixed(1), z: +P.z.toFixed(1), y: +P.y.toFixed(1), h: +P.h.toFixed(3), v: +P.v.toFixed(1), land: P.land ? P.land.ph : null, delivered, firstTry, askedFirst, misses, landings, done: P.done, fps: meter.fps, aim: window.__aim, kit: HG.kit.slice(), started,
   ground: +H(P.x, P.z).toFixed(1), ap: apNow ? { k: apNow.p.k, a: +apNow.a.toFixed(1), b: +apNow.b.toFixed(1), dh: +apNow.dh.toFixed(2) } : null, landV: LANDV(), lane: LANE(), align: ALIGN(),
   hold: HOLD.map((c) => ({ fi: c.fi, a: c.it.a, b: c.it.b, v: c.v, re: c.re })), targets: TG.filter((t) => !t.done).map((t) => ({ v: t.v, x: +t.x.toFixed(1), z: +t.z.toFixed(1), right: t.right, kind: t.kind, ok: HOLD.some((c) => B.judge(LV.id, c.fi, t.v).ok) })),
   posts: POSTS.map((p) => ({ k: p.k, cx: +p.cx.toFixed(1), cz: +p.cz.toFixed(1), dx: +p.dx.toFixed(4), dz: +p.dz.toFixed(4), h: +p.h.toFixed(1) })) }) };
