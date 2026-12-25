@@ -508,7 +508,7 @@ svg{ display:block; }
     for (var i = 0; i < 28; i++) { var c = document.createElement('i'); c.style.cssText = 'left:50%;top:40%;background:' + cols[i % 6] + ';--dx:' + Math.round(Math.random() * 700 - 350) + 'px;--dy:' + Math.round(Math.random() * 500 - 150) + 'px';
       var w = document.createElement('div'); w.className = 'burst'; w.appendChild(c); document.body.appendChild(w); setTimeout(function (x) { x.remove(); }.bind(null, w), 1700); }
   }
-  $('replay').addEventListener('click', function () { NK.unlock(); $('end').hidden = true; var slow = S.stars < 2, adj = S.flashAdj; reset(); if (slow) { S.easy = 8; S.flashAdj = Math.max(250, adj); } S.round = 0; drawDots(); round(); });
+  $('replay').addEventListener('click', function () { NK.unlock(); $('end').hidden = true; var slow = S.stars < 2, adj = S.flashAdj; reset(); if (slow) { S.easy = 8; S.flashAdj = Math.max(250, adj); } S.round = 0; drawDots(); NK.play(); round(); });
   $('next').addEventListener('click', function () { NK.hush(); location.href = './' + (/[?&]look=1/.test(location.search) ? '?look=1' : ''); });   /* on to the Numbers map: the next stop shines */
   function reset() { S.firstTry = 0; S.bonusRight = 0; S.results = []; S.flashAdj = 0; S.missStreak = S.hitStreak = S.easy = 0; S.easyJust = false; S.bonus = false; S.prev = 0; }
 
@@ -517,7 +517,7 @@ svg{ display:block; }
   if (NK.fast) document.body.classList.add('fast');
   fillCrate(); draw();
   $('play').addEventListener('click', async function () {
-    NK.unlock(); $('start').hidden = true; reset(); S.round = 0;
+    NK.unlock(); $('start').hidden = true; reset(); S.round = 0; NK.play();   /* the school server's round and clock start now (kit.js) */
     await chant(true); await demo(); await round();
   });
 })();

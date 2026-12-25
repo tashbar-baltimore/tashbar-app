@@ -199,7 +199,7 @@
 
   /* ---------- the flow ---------- */
   async function run(first) {
-    S.round = 0; S.results = []; S.first = 0; S.rounds = cfg.rounds; S.playing = true; F.dots();
+    S.round = 0; S.results = []; S.first = 0; S.rounds = cfg.rounds; S.playing = true; F.dots(); NK.play();   /* the school server's round and clock start now (kit.js) */
     if (cfg.reset) cfg.reset(F, !first, !first && S.stars < 2);
     if (first && cfg.chant) await F.chant(cfg.chant);
     if (first && cfg.demo) { GAME.phase = 'demo'; F.lock(true); await cfg.demo(F); F.handHide(); await F.say('Now you!'); }
