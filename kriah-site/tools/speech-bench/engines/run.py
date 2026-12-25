@@ -61,6 +61,24 @@ def sha(path):
     return infer.sha256(path)
 
 
+TEACH_REG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "docs", "kriah", "royal", "teaching-sounds", "register.json")
+
+
+def teaching_shas(reg=TEACH_REG):
+    """sha256 of every teaching clip (pending or approved). A teaching clip is never test evidence."""
+    try:
+        R = json.load(open(reg, encoding="utf-8"))
+    except FileNotFoundError:
+        return set()
+    return {str(c.get("sha256", "")).lower() for c in R.get("clips", []) if c.get("sha256")}
+
+
+def check_not_teaching(files, shas):
+    for iid, f in files:
+        if sha(f).lower() in shas:
+            raise Refused("%s is a teaching clip (it is in the teaching register): teaching clips are never scored" % iid)
+
+
 @contextlib.contextmanager
 def pinned_load():
     """torch.load with weights_only=False ONLY for a PINNED sha256 (these files predate the safe format)."""
@@ -308,6 +326,13 @@ def self_test():
     expect("licensed without refs", lambda: check_source(dict(base, source="licensed-adult-recording")))
     expect("licensed with refs", lambda: check_source(dict(base, source="licensed-adult-recording", licence_ref="L", consent_terms_ref="C")), False)
     expect("clean volunteer manifest", lambda: check_source(base), False)
+    td = tempfile.mkdtemp(prefix="se-tc-")
+    tf = os.path.join(td, "t.bin")
+    open(tf, "wb").write(b"a teaching clip stand-in (bytes only, no audio)")
+    expect("a teaching clip in a test manifest", lambda: check_not_teaching([("P01-A", tf)], {sha(tf)}))
+    expect("a volunteer clip not in the register", lambda: check_not_teaching([("P01-A", tf)], set()), False)
+    os.unlink(tf)
+    os.rmdir(td)
     d = tempfile.mkdtemp(prefix="se-t-")
     w = os.path.join(d, "x.pt")
     open(w, "wb").write(b"not pinned")
@@ -357,6 +382,7 @@ def main(a):
     m = json.load(open(mpath, encoding="utf-8"))
     check_source(m)
     m, its = infer.load_manifest(mpath)
+    check_not_teaching(its, teaching_shas())
     if hyps and hyps.get("havara") != m["havara"]:
         raise Refused("hyps.json is for %r, the manifest for %r" % (hyps.get("havara"), m["havara"]))
     items = [(i, infer.read_wav(f), f, i) for i, f in its]

@@ -1,0 +1,113 @@
+{
+ "chapter": 1,
+ "title": "Meet Alef and Beis",
+ "from": "candidate ladder chapter(0) + pegs.js + quest.js line templates",
+ "need": [
+  {
+   "status": "waiting-for-reader",
+   "now": "the grown-up says it",
+   "id": "c1-hook",
+   "kind": "line",
+   "where": "the land card and the first meet screen",
+   "line": "Alef and Beis. Look at them!",
+   "heb_words": [
+    "Alef",
+    "Beis"
+   ]
+  },
+  {
+   "status": "waiting-for-reader",
+   "now": "the grown-up says it",
+   "id": "c1-meet-alef",
+   "kind": "line",
+   "where": "meet card: Alef (I do)",
+   "line": "Alef. Avatiach. Quiet! Say it 3 times!",
+   "heb_words": [
+    "Alef",
+    "Avatiach"
+   ]
+  },
+  {
+   "status": "waiting-for-reader",
+   "now": "the grown-up says it",
+   "id": "name-alef",
+   "kind": "name",
+   "where": "the Alef card, \"hear it again\"",
+   "letter": "א",
+   "say_as": "Alef"
+  },
+  {
+   "status": "waiting-for-reader",
+   "now": "the grown-up says it",
+   "id": "word-avatiach",
+   "kind": "word",
+   "where": "the Alef poster picture",
+   "say_as": "Avatiach",
+   "text": "",
+   "reader_note": "pointed text to be written in by the havara expert (not guessed here)"
+  },
+  {
+   "status": "waiting-for-reader",
+   "now": "the grown-up says it",
+   "id": "c1-meet-beis",
+   "kind": "line",
+   "where": "meet card: Beis (I do)",
+   "line": "Beis. Balonim. b! Say it 3 times!",
+   "heb_words": [
+    "Beis",
+    "Balonim"
+   ]
+  },
+  {
+   "status": "waiting-for-reader",
+   "now": "the grown-up says it",
+   "id": "name-beis",
+   "kind": "name",
+   "where": "the Beis card, \"hear it again\"",
+   "letter": "בּ",
+   "say_as": "Beis"
+  },
+  {
+   "status": "waiting-for-reader",
+   "now": "the grown-up says it",
+   "id": "sound-beis",
+   "kind": "sound",
+   "where": "the Beis card, \"hear the sound\"",
+   "text": "בּ",
+   "say_as": "b",
+   "reader_note": "the sound alone, as a rebbe teaches it to a boy; the havara expert decides how a lone stop sound is said"
+  },
+  {
+   "status": "waiting-for-reader",
+   "now": "the grown-up says it",
+   "id": "word-balonim",
+   "kind": "word",
+   "where": "the Beis poster picture",
+   "say_as": "Balonim",
+   "text": "",
+   "reader_note": "pointed text to be written in by the havara expert (not guessed here)"
+  },
+  {
+   "status": "waiting-for-reader",
+   "now": "the grown-up says it",
+   "id": "c1-listen-alef",
+   "kind": "line",
+   "where": "watch me: Alef",
+   "line": "Listen: Alef!",
+   "heb_words": [
+    "Alef"
+   ]
+  },
+  {
+   "status": "waiting-for-reader",
+   "now": "the grown-up says it",
+   "id": "c1-listen-beis",
+   "kind": "line",
+   "where": "watch me: Beis",
+   "line": "Listen: Beis!",
+   "heb_words": [
+    "Beis"
+   ]
+  }
+ ]
+}

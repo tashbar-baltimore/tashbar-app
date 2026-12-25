@@ -6,7 +6,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const REG = path.join(__dirname, '../../../../docs/kriah/royal/teaching-sounds/register.json');
-const HAV = ['yeshivish', 'litvish', 'chassidish', 'yekkish'], SRC = ['permission-requested', 'permission-granted', 'not-a-source', 'not-started'];
+const HAV = ['yeshivish', 'litvish', 'chassidish', 'yekkish'], KINDS = ['sound', 'name', 'word', 'line'], SRC = ['permission-requested', 'permission-granted', 'not-a-source', 'not-started'];
 function check(R){ const errs = [], src = {};
   (R.sources || []).forEach(s => { if (!s.id || src[s.id]) errs.push('source id missing or twice: ' + s.id); src[s.id] = s;
     if (!SRC.includes(s.status)) errs.push(s.id + ': status ' + s.status);
@@ -20,7 +20,11 @@ function check(R){ const errs = [], src = {};
     if (c.status === 'approved') {
       if (!s || s.status !== 'permission-granted') errs.push(w + ': approved, but its source has no granted permission');
       if (!HAV.includes(c.havara)) errs.push(w + ': havara');
-      if (!/[\u05B0-\u05C7]/.test(c.text || '')) errs.push(w + ': text must be pointed Hebrew');
+      const k = c.kind || 'sound';
+      if (!KINDS.includes(k)) errs.push(w + ': kind ' + k);
+      if ((k === 'sound' || k === 'word') && !/[\u05B0-\u05C7]/.test(c.text || '')) errs.push(w + ': text must be pointed Hebrew');
+      if (k === 'name' && !(/[\u05D0-\u05EA]/.test(c.letter || '') && c.say_as)) errs.push(w + ': a letter name needs the letter and say_as');
+      if (k === 'line' && !(c.line && Array.isArray(c.heb_words) && c.heb_words.length)) errs.push(w + ': a line needs its exact words (line) and the Hebrew words in it (heb_words)');
       if (!c.expert_havara_check) errs.push(w + ': no expert havara check');
       if (!(c.teacher_approval && c.teacher_approval.role && c.teacher_approval.ref)) errs.push(w + ': no teacher approval (role and board ref)');
       if (!/^[0-9a-f]{64}$/.test(c.sha256 || '')) errs.push(w + ': no sha256 of the approved file'); }
@@ -36,7 +40,10 @@ if (require.main === module){
     t('source only requested: approval refused', m(r => r.sources[0].status = 'permission-requested'));
     t('granted without ref refused', m(r => r.sources[0].permission_ref = ''));
     t('no teacher approval refused', m(r => delete r.clips[0].teacher_approval)); t('no expert check refused', m(r => delete r.clips[0].expert_havara_check));
-    t('unpointed text refused', m(r => r.clips[0].text = 'ב')); t('no sha refused', m(r => r.clips[0].sha256 = ''));
+    t('unpointed text refused', m(r => r.clips[0].text = 'ב'));
+    t('a line clip without heb_words refused', m(r => Object.assign(r.clips[0], {kind: 'line', line: 'Listen: Alef!', heb_words: []})));
+    t('a complete line clip passes', !m(r => Object.assign(r.clips[0], {kind: 'line', line: 'Listen: Alef!', heb_words: ['Alef']})));
+    t('a name clip without say_as refused', m(r => Object.assign(r.clips[0], {kind: 'name', letter: 'א'}))); t('no sha refused', m(r => r.clips[0].sha256 = ''));
     t('the committed register is valid', check(JSON.parse(fs.readFileSync(REG, 'utf8'))).length === 0);
     console.log(`clips self-test: ${ok} ok, ${bad} fails`); process.exit(bad ? 1 : 0); }
   const R = JSON.parse(fs.readFileSync(process.argv[2] || REG, 'utf8')), e = check(R);
