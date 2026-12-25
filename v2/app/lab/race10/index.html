@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Hover Run (proof 10)</title>
+<link rel="stylesheet" href="../../stage/stage.css"><link rel="stylesheet" href="../../stage/game-kit.css"><link rel="stylesheet" href="../../stage/gfx-kit.css">
+<!-- PROOF 10 (seat G-HOVER-FLIGHT, session_015qUdtmpGrUMuMvnC96qe7r, 2026-12-24): race9 + LEVEL 4 Mountain Rescue (T4, every fact mixed: missing factors and
+     orange RESCUE CALLS that bring back his missed facts and the 7, 8, 9 facts), a START SCREEN (the level path with stars, what this level teaches, how the next
+     opens; nothing moves until Start), and the SHORT CHECK he does alone after a good race (4 fresh facts of the level, 3 answers, no rings, no clock, no help;
+     3 of 4 opens the next level; Level 4's check makes him a Times Master). Stars come from first-try accuracy only, never from speed or place.
+-->
+<!-- PROOF 9 (seat G-HOVER-FLIGHT, session_015qUdtmpGrUMuMvnC96qe7r, 2026-12-24; Meir 6:40-6:41 PM ET, GAMES-2-REBUILD.md 8dcfb5cca last section):
+     THREE LEVELS that change the play, from data (LEVELS below), on race8's controls (banked turbo he fires, Space gas, B brake, Pause, rank by racing):
+       1 Village Delivery (T1, new learner): road only, calm rivals; the question shows a rows of b crystals and each right answer loads them; turbo only.
+       2 Sea Cliff Run (T2, growing): road, take-off over the sea, the pass; a fact crystal before each gate gives the fact he knows (2 × or 5 ×), or he skips it for a bonus turbo; side winds; Gust.
+       3 Storm Canyon (T3, fluent): red canyon, a storm pass with ridges, the village at evening; every other gate hides a factor (7 × ? = 56); rings high, low and between; storm winds and an earned Shield; fast rivals; fireworks at the end.
+     A level opens when he gets 3 of every 4 right the first time in the level before (?level=N opens any for a test).
+-->
+<!-- PROOF 8 (seat G-HOVER-FLIGHT, session_015qUdtmpGrUMuMvnC96qe7r, 2026-12-23; Meir played race7 2:46-2:53 PM ET + Dot QA; acceptance list in MONDAY / GAMES-2-REBUILD):
+     - NO AUTOMATIC TURBO: a right answer he got on his own (first try) BANKS a turbo (meter, at most 2, 3 with the earned tank); he fires it (T, Enter,
+       number pad +, or the Turbo button); fired again while it burns = double turbo. A turbo burns only while the next ring is over 70 m away: near a
+       ring it waits, so it never eats his time to read and steer. A right answer no longer pushes his speed at all.
+     - PEDALS: Space HELD = gas (number pad 0), let go = cruise; B = brake (number pad .); Gas and Brake buttons on the screen. Braking to read is free.
+     - RINGS AT CRUISING HEIGHT: all three at the height he flies; with no up/down held he eases back to it (never a forced dive). A smaller rider,
+       a higher camera: the rings show above him, never behind him. One picture per craft, banked by tilting (no picture swapping).
+     - FAIR PLACE: the rivals cruise faster than he does (idle = last); gas alone races the strongest rival evenly; turbos he earned win it.
+     - PAUSE (P, Esc or the button): everything stops and the voice stops; Go on resumes exactly; Skip leaves the question unattempted (it comes back).
+     - WIND GUST (3 right in a row, G or the button, one at a time): the rival just ahead slows for a moment. Never touches an answer.
+     - A MISSION each race (shown at the start); missions earn upgrades (a third turbo tank, a longer gust). Solo only: an Arena race is equal.
+     - Rolling road hills; gates open at most 180 m ahead (no long wait after the practice ring).
+-->
+<!-- PROOF 7, ROAD AND SKY (seat G-HOVER-FLIGHT, session_015qUdtmpGrUMuMvnC96qe7r, 2026-12-23; Meir's race6 playtest 10:12 ET). Proof 6 with:
+     - NO PASSIVE ANSWERS (a tester saw race6's right count go 1 -> 4 with no key pressed: the loop scored the ring nearest him).
+       Now he answers only by steering INTO a ring (o.ringHit: the ring's opening is the hit, measured middle to middle) after he moved
+       while that question was up (o.deliberate). Passing beside every ring, or never touching a key, answers nothing: the same question
+       stays on the card and comes back at the next gate, nothing is scored, and the help shows the keys again.
+     - ROAD, THEN SKY, THEN ROAD: he starts on the forest road (Dot's track and kerbs, gentle banked bends, a low ceiling: he can hop, not fly off);
+       at the cliffs the road ends and he TAKES OFF over the sea and the pass; at the village he glides down onto the cobbled road to the shul.
+     - BIG RINGS around the rider (radius 2.6, was 1.5), the answer big inside each, never two rings close together; on the road they stand side by side.
+     - easier climb and dive (rate 6.5), gentle help into the ring he is already almost in (never a choice; ?assist=0 turns it off)
+     - more pick-up (accel 3.2, cruise 20) and an earlier, stronger turbo (chosen 0.8 s before the ring: +22 for 2 s), sparks on a turbo
+     - a CONTROLS TUTORIAL on the road before the first question (steer, up, down; each step ends when he does it; shorter after his first race)
+     - FIVE CRAFT from Dot's art, the same speed: Rescue Racer, Red Racer, Falcon (every gate right first time), Skybolt (3 races),
+       the Rescue Helicopter (HOVER-ART-3 game-rescue-heli-back: 3 turbos in one race), each unlocked with its own reveal
+     Art: library only, nothing new made. -->
+<!-- PROOF 6, FREE FLIGHT (seat G-HOVER-FLIGHT, 2026-12-23; Meir 2026-12-22 9:46 PM P2 and 11:32 PM fix 3). Proof 5 (lab/race5) with:
+     - he FLIES: ← → steer, ↑ climbs, ↓ dives (on a phone: hold a side to steer; the top of the screen climbs, the bottom dives)
+     - real flight: a dive trades height for speed, a climb costs speed (stage/race-loop.js o.flight.trade); the turbo for an early right answer stays
+     - the three answer rings stand at different SIDES AND HEIGHTS at every gate: he steers in two directions to his answer
+     - ONE ROUTE, three lands (flight-look.js): a pine FOREST (skim the treetops), the OCEAN CLIFFS (sea spray when he flies low, sea rocks in his path),
+       the MOUNTAIN PASS (walls close in, ridges to climb over, an eagle), then the village and the shul at the finish
+     - SAFE NEAR MISSES: a treetop, a sea rock or the ridge lifts him on a cushion of air ("Close one!"); never a crash, never a lost answer
+     - some rings are FIERY (the turbo rings after two early right answers in a row)
+     - kept from proof 5: the facts and look-alikes (CARTBANK, the judge is the only rule), the fluent lane (now: early right answers),
+       a miss comes back 3 questions later with the why line, the card, the voice once with a speaker button, the hangar, Race again
+     Art: Dot's library art only (RACE-ART-1 skies, GAME-TEX-1 textures, the HOVER-ART-3 craft). New art wanted: docs/art-orders/HOVER-ART-5.md. -->
+<!-- PROOF 5 (2026-12-23, Meir's playtest 2026-12-22 9:46 PM ET, priority 1). Proof 4 with:
+     - almost no dead flight: 14 gates 160 m apart, and the next question opens the moment he passes a gate (o.openNext)
+     - the question stays big in the card until he answers it; the answer line shows for a moment, then the next question replaces it (never an empty card)
+     - the question is spoken (once; a new line stops the last one, never two at once); the speaker button says it again; ?voice=0 starts quiet
+     - turbo: a right answer he chose early (in that lane 1.2 s or more before the ring) gives a 1.6 s turbo: much faster, a wider view, a sound, "Turbo!" on the card (the blue and gold boost look waits for Dot's boost poses); he passes racers and reaches the next question sooner
+     - a plain right answer is still a boost; holding Up is faster than before (30)
+     - a wrong ring: a harmless wobble, the boost is lost, the right answer and why show, and the fact comes back 3 gates later; after two misses close together the course cruises slower (no rush)
+     - the three rings stand in a different place at every gate (moved and spread), so he steers every time
+     - FLUENT LANE (Dot 2026-12-23: a 7-9 s gate is only 7-8 facts a minute): gate spots every 55 m; the next question is 165 m on (normal) or
+       120 m on when he answered right, chose early AND is flying fast by his own choice (Up held or a turbo). A miss or slowing down goes back to
+       165 m at once, with the full why line and the fact again 3 questions later. Nothing is skipped and nothing is timed: a slower boy has the normal race.
+     - The pylons are off in proof 5: gate spots every 55 m leave no safe place for them before a ring (they come back with free flight).
+     - THE HANGAR (Meir 9:52 and 9:56 PM): the Rescue Racer to start (Dot's grounded rescue style, game-hover-rescue-back-r2); the Red Racer kept; the Falcon (Dot's visual test, game-hover-falcon-back-r2) is earned by getting every gate right
+       on the first try, with no time limit. Earned craft are chosen on the end screen and kept for the next race. Craft are looks only: the same speed.
+       Saved on this device under 'hover-hangar' until the player profile has a place for it on the server (a server change, with Meir). Red stays the fallback.
+     -->
+<!-- PROOF 4 (2026-12-22, Meir's playtest 14:36 ET): proof 3 as a HOVER race with clear CHECKPOINTS. Same loop, steering, route, scenery and math.
+     - hover craft float above the road (no wheels), their shadows on the road: all of Dot's RACE-ART-2 pictures (his craft level, banking left and right, boosting after a right answer; Max, Eli, Sam)
+     - Dot's portal ring (#8) at each answer; obstacles are tall glowing pylons (the same places and hit rule as the rocks)
+     - three portals per gate at the true gate places, one fixed colour per lane, a big answer panel above each ring (never on a racer), a lit path into each
+     - the question and the three answers, in the same lane colours, stay still in the HUD: left, middle, right
+     - no name tags (passing shows a message)
+     PROOF 3 (2026-12-22): with all 14 RACE-ART-1 pictures from Dot (karts, rivals, track, kerb, four skies, answer gate, finish arch).
+     PROOF 3 (first version): proof 2 plus the look layer (stage/race-look.js): a valley, a banked track with kerbs, lanterns, trees, far mountains, clouds,
+     the village and the shul at the finish, boost trails. Same play, keys, gates and scoring as proof 2.
+     PROOF 2 (2026-12-22): the same race as lab/race, with Dot's kart from behind (pics/game-race-kart-red-back.webp, ChatGPT) and a ground shadow.
+     The rivals use the same kart picture until their own karts come (order RACE-ART-1). PROOF, NOT LINKED FROM THE ROYAL ROAD (COORD for seat GFX-KIT, 2026-12-22, Meir 12:02 ET). The shared race loop (stage/race-loop.js, on
+     gfx-kit.js) with THE DOWNHILL RUN's own times facts: CARTBANK (games/focus-cart/bank.js) gives the facts and look-alikes, and
+     CARTBANK.judge is the only rule for right or wrong. ?skill=MATH.OPS.L04.04 (or ?lv=T1..T4) picks the lesson's level. ?calm=1 = Calm.
+     G-CART's own game (games/focus-cart) is not changed. -->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #cfe2ea; font-family: Andika, system-ui, sans-serif; }
+  #play { position: fixed; inset: 0; }
+  #world { width: 100%; height: 100%; display: block; }
+  #card { position: fixed; left: 50%; top: 74px; transform: translateX(-50%); background: #fffdf6; border-radius: 18px; padding: 8px 26px 10px; text-align: center;
+    color: #1f2a44; box-shadow: 0 4px 14px rgba(0,0,0,.25); z-index: 5; min-width: 220px; transition: opacity .25s; }
+  #card b { display: block; font-size: 46px; line-height: 1.1; }
+  #card small { display: block; font-size: 19px; color: #5b4630; }
+  #card.why { background: #fff3c4; }
+  #card.hide { opacity: 0; }
+  #hud { position: fixed; right: 12px; top: 74px; z-index: 5; display: flex; gap: 8px; }
+  #hud span { background: rgba(255,253,246,.92); border-radius: 12px; padding: 6px 12px; font-weight: 700; font-size: 20px; color: #1f2a44; }
+  #help { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: rgba(31,42,68,.85); color: #fff; border-radius: 14px; padding: 8px 18px; font-size: 20px; z-index: 5; transition: opacity .5s; }
+  .rl-tag { z-index: 2 !important; opacity: .85; font: 700 13px Andika, system-ui, sans-serif; color: #fff; background: rgba(31,42,68,.75); border-radius: 8px; padding: 1px 8px; }
+  .rl-plaque { z-index: 4 !important; font-size: 40px; transition: box-shadow .15s, transform .15s; }
+  .rl-plaque.rl-near { box-shadow: 0 0 0 6px #ffffff, 0 3px 10px rgba(0,0,0,.35); }
+  .rl-plaque.rl-miss { opacity: .45; }
+  #lanes { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; gap: 14px; z-index: 5; transition: opacity .25s; pointer-events: none; }
+  #lanes.hide { opacity: 0; }
+  #lanes span[data-dir=up]::before { content: '▲ '; font-size: .6em; vertical-align: middle; } #lanes span[data-dir=down]::before { content: '▼ '; font-size: .6em; vertical-align: middle; }
+  #lanes span { min-width: 110px; margin: 0 26px; padding: 4px 14px; border-radius: 16px; background: #fffdf6; border: 6px solid; font-size: 40px; font-weight: 800; text-align: center; color: #1d2433; box-shadow: 0 3px 10px rgba(0,0,0,.25); }
+  #lanes .l0 { border-color: #2fd3ff; } #lanes .l1 { border-color: #ff4fd8; } #lanes .l2 { border-color: #ffb21f; }
+  #lanes span.right { background: #1f9d55; color: #fff; border-color: #fff; } #lanes span.miss { background: #7b7b7b; color: #fff; border-color: #fff; }
+  @media (max-width: 600px) { #lanes { bottom: 118px; gap: 8px; } #lanes span { min-width: 76px; margin: 0; font-size: 32px; padding: 2px 8px; } }
+  #card b { white-space: nowrap; }
+  #help { bottom: auto; top: 186px; }   /* proof 4: the bottom holds the answers */
+  @media (max-width: 600px) { #help { top: 196px; } }
+  #toast { position: fixed; left: 50%; top: 46%; transform: translateX(-50%); font-size: 30px; font-weight: 700; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.55); opacity: 0; transition: opacity .3s; z-index: 6; pointer-events: none; }
+  #card { background: rgba(255,253,246,.94); }
+  #end { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(15,25,45,.45); z-index: 9; }
+  #end > div { background: #fffdf6; border-radius: 22px; padding: 22px 34px; text-align: center; color: #1f2a44; font-size: 22px; max-width: 86vw; }
+  #end h2 { margin: 0 0 8px; font-size: 38px; }
+  @media (max-width: 600px) { #card { top: 64px; } #card b { font-size: 38px; } #hud { top: auto; bottom: 64px; right: 8px; } #help { font-size: 16px; } }
+  #say { position: fixed; top: 82px; left: calc(50% + 150px); z-index: 6; width: 52px; height: 52px; border-radius: 50%; border: 0; background: #fffdf6; font-size: 26px; box-shadow: 0 3px 10px rgba(0,0,0,.25); cursor: pointer; }
+  #say.off { opacity: .45; }
+  @media (max-width: 600px) { #say { top: 72px; left: auto; right: 8px; width: 46px; height: 46px; } }
+  #hangar { display: flex; gap: 14px; justify-content: center; margin: 4px 0 14px; }
+  #hangar button { width: 150px; border: 4px solid #d9d2c0; border-radius: 16px; background: #fff; padding: 6px; font: 700 18px Andika, system-ui, sans-serif; color: #1f2a44; cursor: pointer; }
+  #hangar button img { width: 96px; height: 128px; object-fit: contain; display: block; margin: 0 auto 4px; }
+  #hangar button.on { border-color: #1f9d55; box-shadow: 0 0 0 3px #bfe8cf; }
+  #hangar button.locked img { filter: grayscale(1) brightness(.45); }
+  #medals { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 2px 0 10px; }
+  #medals span { border: 3px dashed #d9d2c0; border-radius: 12px; padding: 3px 10px; font-size: 14px; color: #7a6a52; min-width: 120px; }
+  #medals span b { display: block; font-size: 16px; color: #9a8f7c; }
+  #medals span.has { border: 3px solid #e2b13c; background: #fff6da; color: #5b4630; } #medals span.has b { color: #1f2a44; }
+  #medals span.new { box-shadow: 0 0 0 4px #ffd76a; }
+  #hangar button small { display: block; font-weight: 400; font-size: 15px; color: #5b4630; }
+  @media (max-width: 600px) { #end > div { padding: 12px 12px; max-height: 94vh; overflow-y: auto; box-sizing: border-box; font-size: 18px; } #end h2 { font-size: 26px; } #medals { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } #medals span { min-width: 0; font-size: 12px; padding: 2px 6px; } #medals span b { font-size: 14px; } #hangar { flex-wrap: wrap; gap: 8px; } #hangar button { width: 46%; font-size: 16px; } #hangar button img { width: 64px; height: 84px; } }   /* phone: two by two, nothing cut off */
+  #lanes span { white-space: nowrap; }
+  #toast { top: 31%; }
+  #toast.turbo { color: #6fe8ff; font-size: 44px; }
+  /* proof 7: the answer tiles are buttons: a tap (or 1 2 3) CHOOSES that ring and the craft flies to it; arrows or a finger on the game take over */
+  #lanes { pointer-events: auto; } #lanes button { min-width: 110px; margin: 0 26px; padding: 4px 14px; border-radius: 16px; background: #fffdf6; border: 6px solid; font: 800 40px Andika, system-ui, sans-serif; text-align: center; color: #1d2433; box-shadow: 0 3px 10px rgba(0,0,0,.25); cursor: pointer; white-space: nowrap; }
+  #lanes .l0 { border-color: #2fd3ff; } #lanes .l1 { border-color: #ff4fd8; } #lanes .l2 { border-color: #ffb21f; }
+  #lanes button.aim { transform: translateY(-8px); box-shadow: 0 0 0 5px #fff, 0 6px 14px rgba(0,0,0,.35); }
+  #lanes button.right { background: #1f9d55; color: #fff; border-color: #fff; } #lanes button.miss { background: #7b7b7b; color: #fff; border-color: #fff; }
+  #lanes button[data-dir=up]::before { content: '▲ '; font-size: .6em; vertical-align: middle; } #lanes button[data-dir=down]::before { content: '▼ '; font-size: .6em; vertical-align: middle; }
+  #lanes button i { display: block; font: 700 13px Andika, system-ui, sans-serif; color: #5b4630; margin-top: -4px; } #lanes button.right i, #lanes button.miss i { color: #fff; }
+  @media (max-width: 600px) { #lanes button { min-width: 62px; margin: 0; font-size: 28px; padding: 2px 6px; } }
+  #tb { position: fixed; left: 12px; top: 74px; z-index: 5; display: flex; gap: 5px; align-items: center; background: rgba(255,253,246,.92); border-radius: 12px; padding: 6px 10px; font-weight: 700; color: #1f2a44; }
+  #tb i { width: 22px; height: 22px; border-radius: 6px; border: 3px solid #e2b13c; background: #fff; } #tb i.on { background: linear-gradient(#ffd76a, #ff8a1f); box-shadow: 0 0 8px #ffb21f; } #tb i.t3 { display: none; } #tb.tank3 i.t3 { display: block; }
+  #tb.go { box-shadow: 0 0 0 4px #6fe8ff; } #tb.wait { box-shadow: 0 0 0 4px #ffd76a; }
+  #mission { position: fixed; left: 12px; top: 118px; z-index: 5; max-width: 260px; background: rgba(31,42,68,.85); color: #fff; border-radius: 12px; padding: 5px 10px; font-size: 15px; }
+  #mission.done { background: #1f9d55; } #mission:empty { display: none; }
+  #pause { position: fixed; left: 12px; top: 12px; z-index: 8; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #fffdf6; font-size: 22px; box-shadow: 0 3px 10px rgba(0,0,0,.25); cursor: pointer; }
+  #vol { position: fixed; left: 68px; top: 12px; z-index: 8; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #fffdf6; font-size: 20px; box-shadow: 0 3px 10px rgba(0,0,0,.25); cursor: pointer; }
+  #pads { position: fixed; inset: 0; z-index: 6; pointer-events: none; }
+  #pads button { position: absolute; } #brake { left: 14px; bottom: 14px; } #gust { left: 24px; bottom: 124px; } #gas { right: 14px; bottom: 14px; } #turbo { right: 24px; bottom: 124px; }
+  #pads button { pointer-events: auto; width: 92px; height: 92px; border-radius: 50%; border: 5px solid #fff; font: 800 18px Andika, system-ui, sans-serif; color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.35); touch-action: none; cursor: pointer; }
+  #pads button small { display: block; font-size: 12px; font-weight: 400; opacity: .85; } #brake { background: #c0392b; } #gas { background: #1f9d55; } #turbo { background: #ff8a1f; } #gust { background: #4a90d9; }
+  #pads button.off { opacity: .35; } #pads button.held { transform: scale(.92); filter: brightness(1.15); }
+  #pads #turbo, #pads #gust { width: 72px; height: 72px; font-size: 15px; }
+  @media (min-width: 601px) { #pads { padding: 0 24px; } #pads button { width: 80px; height: 80px; } }
+  @media (max-width: 600px) { #pads { bottom: 8px; padding: 0 6px; } #pads button { width: 74px; height: 74px; font-size: 15px; } #pads #turbo, #pads #gust { width: 60px; height: 60px; font-size: 13px; } #gust { left: 14px; bottom: 94px; } #turbo { right: 14px; bottom: 94px; } #lanes { bottom: 18px; } #tb { top: auto; bottom: 92px; left: 50%; transform: translateX(-50%); padding: 4px 8px; } #mission { top: 150px; max-width: 200px; font-size: 13px; transition: opacity .6s; } #mission.brief { opacity: 0; } #hud { bottom: auto; top: 12px; right: 64px; } }
+  #paused { position: fixed; inset: 0; z-index: 11; display: none; align-items: center; justify-content: center; background: rgba(15,25,45,.55); }
+  #paused.on { display: flex; } #paused > div { background: #fffdf6; border-radius: 22px; padding: 22px 34px; text-align: center; color: #1f2a44; font-size: 20px; max-width: 86vw; }
+  #paused h2 { margin: 0 0 6px; font-size: 36px; } button.plain { border: 0; background: none; color: #5b4630; text-decoration: underline; font: 18px Andika, system-ui, sans-serif; cursor: pointer; margin-top: 8px; }
+  #help.mini { opacity: .9 !important; font-size: 15px; padding: 4px 12px; background: rgba(31,42,68,.7); }
+  #help.tut { font-size: 30px; font-weight: 700; padding: 12px 26px; background: rgba(31,42,68,.92); box-shadow: 0 0 0 4px #ffd76a; }
+  @media (max-width: 600px) { #help.tut { font-size: 22px; width: 86vw; text-align: center; } }
+  #reveal { position: fixed; inset: 0; z-index: 12; display: none; align-items: center; justify-content: center; background: radial-gradient(circle, rgba(255,215,106,.55), rgba(15,25,45,.7)); }
+  #reveal.on { display: flex; }
+  #reveal > div { text-align: center; color: #fff; text-shadow: 0 3px 10px rgba(0,0,0,.6); animation: rv 0.9s cubic-bezier(.2,1.4,.4,1) both; }
+  #reveal small { display: block; font-size: 30px; font-weight: 700; color: #ffd76a; } #reveal b { display: block; font-size: 44px; }
+  #reveal img { width: min(60vw, 380px); height: min(46vh, 380px); object-fit: contain; filter: drop-shadow(0 0 24px #ffd76a); }
+  @keyframes rv { from { transform: scale(.2) translateY(40vh) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  .gk-still #reveal > div { animation: none; }
+  /* proof 10: the start screen (the level path with stars) and the check */
+  #end > div { max-height: 92vh; overflow-y: auto; }
+  #check, #start { position: fixed; inset: 0; z-index: 13; display: none; align-items: center; justify-content: center; background: rgba(15,25,45,.6); }
+  #start { display: flex; } #check > div, #start > div { background: #fffdf6; border-radius: 22px; padding: 20px 30px; text-align: center; color: #1f2a44; font-size: 20px; max-width: 90vw; }
+  #ckQ { font-size: 54px; margin: 6px 0; } #stT { font-size: 32px; margin: 6px 0; } #stK { display: block; margin-top: 8px; color: #5b4630; font-size: 15px; }
+  #ckA { display: flex; gap: 18px; justify-content: center; margin: 10px 0; } #ckA button { min-width: 110px; padding: 6px 14px; border-radius: 16px; background: #fffdf6; border: 6px solid #2bb3e8; font: 800 40px Andika, system-ui, sans-serif; color: #1d2433; cursor: pointer; }
+  #ckA button:nth-child(2) { border-color: #e84fb3; } #ckA button:nth-child(3) { border-color: #f5a524; }
+  #stPath { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 0 0 6px; } #stPath button { width: 132px; border: 4px solid #d9d2c0; border-radius: 14px; background: #fff; padding: 4px; font: 700 15px Andika, system-ui, sans-serif; color: #1f2a44; cursor: pointer; }
+  #stPath button.on { border-color: #e2b13c; background: #fff6da; } #stPath button.locked { opacity: .5; cursor: default; } #stPath small, #levels small { display: block; font-weight: 400; font-size: 12px; } #stPath b, #levels b { color: #e2a100; font-size: 16px; } #stPath i, #levels i { color: #d6d0c2; font-style: normal; font-size: 16px; }
+  @media (max-width: 600px) { #start > div { padding: 16px 12px; } #stPath { gap: 4px; flex-wrap: nowrap; } #stPath button { width: 72px; font-size: 12px; padding: 3px; } #ckA button { min-width: 80px; font-size: 32px; } #ckQ { font-size: 40px; } }
+  /* proof 9: the level's tools and rewards */
+  .gx { display: flex; flex-direction: column; align-items: center; gap: 1px; margin: 2px 0; } .gx span { display: flex; gap: 1px; }
+  .gx i { width: 20px; height: 20px; background: url(/pics/game-sky-crystal.webp) 0 0 / 200% 100% no-repeat; }
+  #card.rescue { box-shadow: 0 0 0 5px #ff8a1f, 0 6px 18px rgba(0,0,0,.25); } #card em { display: block; font-style: normal; font-weight: 800; color: #c2410c; font-size: 18px; }
+  #card.hint small { color: #1f6f3d; font-weight: 700; font-size: 22px; }
+  #sh { display: none; margin-left: 6px; padding: 2px 8px; border-radius: 8px; background: #4a90d9; color: #fff; font-size: 14px; } #sh.on { display: inline-block; }
+  #lvname { position: fixed; right: 12px; top: 12px; z-index: 5; background: rgba(31,42,68,.85); color: #fff; border-radius: 12px; padding: 5px 12px; font-size: 16px; font-weight: 700; }
+  #levels { display: flex; gap: 8px; justify-content: center; margin: 8px 0; } #levels button { width: 150px; border: 4px solid #d9d2c0; border-radius: 16px; background: #fff; padding: 6px; font: 700 17px Andika, system-ui, sans-serif; color: #1f2a44; cursor: pointer; }
+  #levels button.on { border-color: #e2b13c; background: #fff6da; } #levels button.locked { opacity: .55; cursor: default; } #levels small { display: block; font-weight: 400; font-size: 13px; }
+  @media (max-width: 600px) { .gx i { width: 13px; height: 13px; } #lvname { top: auto; bottom: 170px; right: 8px; font-size: 13px; } #levels button { width: 100px; font-size: 14px; } }
+</style>
+</head><body>
+<div id="play"><canvas id="world" aria-label="A flying race: steer, climb and dive through the right answer ring"></canvas></div>
+<div id="card" class="hide" aria-live="polite"></div><button id="say" type="button" aria-label="Say the question again">🔊</button>
+<div id="toast" aria-live="polite"></div>
+<div id="lanes" class="hide"><button type="button" class="l0" data-k="0"></button><button type="button" class="l1" data-k="1"></button><button type="button" class="l2" data-k="2"></button></div>
+<div id="hud"><span id="place">4th</span><span id="gates">0 right</span></div>
+<div id="help">← → steer.  Space: faster.  B: brake.</div>
+<div id="tb" aria-label="Turbos saved"><b>Turbo</b><i></i><i></i><i class="t3"></i><span id="sh">Shield</span></div><div id="lvname"></div>
+<div id="mission"></div>
+<button id="pause" type="button" aria-label="Pause">⏸</button><button id="vol" type="button" aria-label="Sound: loud, soft or off">🔊</button>
+<div id="pads"><button id="brake" type="button">Brake<small>B</small></button><button id="gust" type="button" class="off">Gust<small>G</small></button><button id="turbo" type="button" class="off">Turbo<small>T</small></button><button id="gas" type="button">Gas<small>Space</small></button></div>
+<div id="paused"><div><h2>Paused</h2><p>Take a break. Nothing moves until you go on.</p><button class="st-go" type="button" id="goon">Go on</button><p><button type="button" id="skipq" class="plain">Skip this question</button></p></div></div>
+<div id="reveal"><div><small>New craft!</small><img alt=""><b></b></div></div>
+<div id="end"><div><h2 id="endT"></h2><p id="endL"></p><button class="st-go" type="button" id="checkgo" style="display:none"></button> <button class="st-go" type="button" id="again">Race again</button><div id="levels"></div><div id="medals"></div><div id="hangar"></div></div></div>
+<div id="check"><div><p id="ckN"></p><h2 id="ckQ"></h2><div id="ckA"><button type="button" data-j="0"></button><button type="button" data-j="1"></button><button type="button" data-j="2"></button></div><p id="ckMsg"></p><button class="st-go" type="button" id="ckGo" style="display:none">Go on</button></div></div>
+<div id="start"><div><p id="stPath"></p><h2 id="stT"></h2><p id="stL"></p><button class="st-go" type="button" id="stGo">Start</button><small id="stK"></small></div></div>
+<script src="../../stage/stage.js"></script><script src="../../stage/game-kit.js"></script><script src="../../stage/focus.js"></script>
+<script src="../../games/sky-bridges/bank.js"></script><script src="../../games/focus-cart/bank.js"></script>
+<script type="module">
+import RL from '../../stage/race-loop.js';
+import { flightLook } from './flight-look.js';
+import GFX from '../../stage/gfx-kit.js';
+const Qs = new URLSearchParams(location.search), B = window.CARTBANK, S = window.STAGE, FO = window.FOCUS;
+if (Qs.get('calm') === '1') document.documentElement.classList.add('gk-still');
+/* PROOF 9 (Meir 6:40-6:41 PM, GAMES-2-REBUILD.md 8dcfb5cca last section: "the level is not merely a different question bank"):
+   THREE LEVELS, one per Grade 3 times lesson; each changes the PLAY (route, a tool that uses the skill, obstacles, rivals, ability, reward), not only the facts.
+   Data only: a new level is one more row here (its bank level, course, look, rivals, the skill tool, missions). */
+const LEVELS = [
+  { n: 1, name: 'Village Delivery', lv: 'T1', skill: 'MATH.OPS.L04.04', goal: 'Carry the crystals to the village on the road.',
+    tool: 'groups',     /* the skill: a × b is a rows of b. The question shows the crystals in rows; each right answer loads them on his craft */
+    segs: [{ len: 140, theme: 'forest' }, { len: 220, curve: 0.0032, hill: 0.03, theme: 'forest' }, { len: 200, curve: -0.0042, hill: -0.035, theme: 'forest' }, { len: 160, theme: 'lane' },
+      { len: 240, curve: 0.0036, theme: 'lane' }, { len: 220, curve: -0.0030, hill: 0.025, theme: 'forest' }, { len: 260, curve: 0.0028, hill: -0.03, theme: 'forest' }, { len: 240, curve: -0.0035, theme: 'lane' },
+      { len: 280, curve: 0.0022, theme: 'village' }, { len: 300, curve: -0.002, theme: 'village' }, { len: 160, theme: 'village' }],
+    ridges: [], paces: [0.86, 0.95, 1.05], abilities: ['turbo'], wind: 0, varied: 0,
+    missions: ['row5', 'deliver', 'top2', 'clean'] },
+  { n: 2, name: 'Sea Cliff Run', lv: 'T2', skill: 'MATH.OPS.L04.05', goal: 'Take off over the sea. Use a fact you know.',
+    tool: 'known',      /* the skill (times 3, 4, 6 from a fact he knows): a fact crystal floats before each gate; fly through it for the known fact, or skip it for a bonus */
+    segs: null, ridges: null, paces: [0.94, 1.04, 1.16], abilities: ['turbo', 'gust'], wind: 0.6, varied: 0,
+    missions: ['nohint', 'double', 'gust', 'beatSam', 'top2'] },
+  { n: 3, name: 'Storm Canyon', lv: 'T3', skill: 'MATH.OPS.L04.06', goal: 'Fly the canyon and the storm. Find the missing number.',
+    tool: 'missing',    /* the skill (times 7, 8, 9, fluent): every other gate hides a factor: 7 × ? = 56. Rings at many heights; storm wind; a shield he earns */
+    segs: [{ len: 160, theme: 'canyon' }, { len: 220, curve: 0.0040, theme: 'canyon' }, { len: 240, curve: -0.0045, theme: 'canyon' }, { len: 200, curve: 0.0030, theme: 'canyon' },
+      { len: 240, curve: -0.0035, theme: 'storm' }, { len: 260, curve: 0.0040, theme: 'storm' }, { len: 260, curve: -0.0030, theme: 'storm' }, { len: 200, curve: 0.0025, theme: 'storm' },
+      { len: 280, curve: -0.0020, hill: -0.02, theme: 'dusk' }, { len: 160, theme: 'dusk' }],
+    ridges: [{ s: 1180, h: 1.6, w: 30 }, { s: 1520, h: 3.0, w: 34 }], paces: [1.0, 1.1, 1.22], abilities: ['turbo', 'gust', 'shield'], wind: 1, varied: 1,
+    missions: ['shield', 'missing4', 'top2', 'clean'] },
+  { n: 4, name: 'Mountain Rescue', lv: 'T4', skill: 'MATH.OPS.L04.01', goal: 'Every times fact. Answer the rescue calls.',
+    tool: 'rescue',     /* mastery (every fact to 10 × 10, mixed): every other gate a missing factor; every 3rd gate a RESCUE CALL (orange rings): a fact he missed
+                           earlier, or a 7, 8 or 9 fact. Right the first time: the climber is safe. A missed rescue comes back. Road and sky, all the lands. */
+    segs: [{ len: 140, theme: 'forest' }, { len: 200, curve: 0.0032, hill: 0.03, theme: 'forest' }, { len: 220, curve: -0.0030, theme: 'coast' }, { len: 220, curve: 0.0025, theme: 'coast' },
+      { len: 220, curve: -0.0040, theme: 'canyon' }, { len: 220, curve: 0.0035, theme: 'canyon' }, { len: 240, curve: -0.0035, theme: 'storm' }, { len: 260, curve: 0.0040, theme: 'storm' },
+      { len: 280, curve: -0.0020, hill: -0.02, theme: 'dusk' }, { len: 160, theme: 'dusk' }],
+    ridges: [{ s: 1520, h: 2.2, w: 32 }, { s: 1800, h: 3.2, w: 34 }], paces: [1.04, 1.13, 1.24], abilities: ['turbo', 'gust', 'shield'], wind: 1, varied: 1,
+    missions: ['rescue4', 'missing4', 'clean', 'top2'] } ];
+/* WHAT EACH LEVEL TEACHES (the start screen and the check say it in plain words) */
+const SKILLWORDS = { T1: 'Times 0, 1, 2, 5 and 10', T2: 'Times 3, 4 and 6', T3: 'Times 7, 8 and 9', T4: 'Every times fact' };
+const HKEY0 = 'hover-hangar'; let HG0 = null; try { HG0 = JSON.parse(localStorage.getItem(HKEY0) || 'null'); } catch (e) {}
+const lvOpen = Math.max(1, (HG0 && HG0.lvlOpen) || 1), lvAsk = +Qs.get('level') || 0;   /* ?level=N: a test opens any level (a boy earns them) */
+const LVL = LEVELS[Math.min(LEVELS.length, Math.max(1, lvAsk || Math.min(lvOpen, (HG0 && HG0.lvlPick) || lvOpen))) - 1];
+const LV = (Qs.get('skill') && B.bySkill(Qs.get('skill'))) || B.level(Qs.get('lv') || LVL.lv);
+const N = 14, SPOT = 55, GAP = 165, FAST_GAP = 165, RING = 2.6, RY = 2.8, $ = (id) => document.getElementById(id), card = $('card');
+const phone = innerWidth < 600;
+if (S && S.mount) try { S.mount({ grower: { label: 'Gates', slots: N }, key: 'race-proof', lesson: false }); } catch (e) {}
+/* the facts: every fact of the level once, shuffled; a missed fact comes back 3 gates later with new look-alikes (never the same row) */
+const rnd = Math.random, order = []; for (let i = 0; i < LV.count; i++) order.push(i);
+for (let i = order.length - 1; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; [order[i], order[j]] = [order[j], order[i]]; }
+const queue = order.slice(), back = [], asked = [], log = [];
+let right = 0, firstTry = 0, lastMiss = 0, misses = 0;
+const ord = (n) => n + (n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th');
+/* the course: about 2,400 units, 2 to 3 minutes; it changes as he goes down the mountain */
+const segs = LVL.segs || [
+  { len: 120, theme: 'forest' }, { len: 180, curve: 0.0030, hill: 0.035, theme: 'forest' }, { len: 160, curve: -0.0040, hill: -0.04, theme: 'forest' }, { len: 160, curve: 0.0020, hill: 0.012, theme: 'forest' },
+  { len: 200, curve: -0.0030, theme: 'coast' }, { len: 220, curve: 0.0025, theme: 'coast' }, { len: 200, curve: -0.0020, theme: 'coast' }, { len: 140, theme: 'coast' },
+  { len: 180, curve: 0.0035, theme: 'pass' }, { len: 260, curve: -0.0040, theme: 'pass' }, { len: 260, curve: 0.0030, theme: 'pass' },
+  { len: 260, curve: -0.0020, hill: -0.02, theme: 'village' }, { len: 140, theme: 'village' } ];
+/* the pass's ridges (s, crest height over the flight line, width): he climbs over them; a ring never stands inside one */
+const RIDGES = LVL.ridges || [{ s: 1600, h: 1.5, w: 30 }, { s: 1900, h: 3.2, w: 34 }];
+const gates = []; for (let s = 150; s < segs.reduce((a, g) => a + g.len, 0) - 40; s += SPOT) gates.push(s);   /* gate spots; the page opens one every GAP (or FAST_GAP) */
+let lastGateS = -1e9, wantGap = GAP, fluent = 0, MIDR = 1.3;   /* proof 5: about 9 s at cruise, 5 s on turbo; the next card opens as he passes a gate */
+/* the rings move: each gate stands its three rings in a new place, shifted and spread (never off the road) */
+/* proof 7: big rings need room: at least 6.4 apart (2 x 2.6 + a gap); on the road they stand side by side across it */
+const themeAt = (s) => { let a = 0; for (const g of segs) { if (s < a + g.len) return g.theme; a += g.len; } return segs[segs.length - 1].theme; };
+const ROADS = { forest: 1, village: 1, lane: 1, dusk: 1 }, isRoad = (s) => !!ROADS[themeAt(s)];
+const spans = (i) => { const s = gates[i] || 0, sh = [0, -1.6, 1.5, -0.7, 1.8, 0.5, -1.8, 1.2, -1.1, 1.6, 0, -1.5, 0.8, -0.4][i % 14], w = [6.6, 7.0, 7.4, 6.8, 6.4, 7.2, 6.9, 7.0, 7.4, 6.6, 7.1, 6.8, 6.5, 7.3][i % 14];
+  return isRoad(s) ? [-7.2, 0, 7.2] : [sh - w, sh, sh + w]; };
+/* the rings' heights: a new shape at every gate (one high, one low, one between, in a new order), always at least 1.8 over the land there */
+const SHAPES = [[0, 3.2, 1.4], [2.8, 0, 4], [1.2, 3.8, 0], [3.6, 1.6, 0.2], [0.4, 2, 4], [2.2, 4.2, 0.6], [4, 0.6, 2.4]];
+/* proof 7: a ring's middle is RY over its base; the rider's middle is MIDR over his line. Over a road every ring is at his hover height.
+   NEVER ON HIS LINE: if a ring would stand where he already is, all three move aside, so he must steer to answer (a still boy answers nothing). */
+const heights = (i, s, sp) => { const P = R.P, road = LK.roadAt(s), hi = LK.hiAt(s);
+  let hy; if (road) { const f = LK.floor(s, 0) + FLY.clear; hy = sp.map(() => f + MIDR - RY); }
+  else { const fl = sp.map((o) => Math.max(LK.floor(s, o), LK.floor(s - 8, o), LK.floor(s + 4, o)));   /* proof 8: all three at his cruising height (0), lifted only over high land */
+    const c = Math.min(hi, Math.max(0, ...fl.map((f) => f + FLY.clear + 0.4))); hy = sp.map(() => c + MIDR - RY);
+    if (LVL.varied) { const sh = SHAPES[i % SHAPES.length]; hy = sp.map((o, k) => Math.min(hi - 0.6, Math.max(fl[k] + FLY.clear + 0.4, c - 1.2 + sh[k] * 0.8)) + MIDR - RY); } }   /* level 3: one high, one low, one between */
+  const wide = road ? 11 : FLY.wide - 1.5, inMe = (d) => sp.some((x, k) => Math.hypot(x + d - P.off, hy[k] + RY - (P.y + MIDR)) < RING * 1.2);
+  if (inMe(0)) { let best = null; for (let d = 0.5; d < 9 && best == null; d += 0.5) [d, -d].forEach((x) => { if (best == null && !inMe(x) && Math.max(...sp) + x <= wide && Math.min(...sp) + x >= -wide) best = x; }); if (best != null) sp.forEach((x, k) => { sp[k] = x + best; }); }
+  return hy; };
+const FLY = { lo: -5, hi: 7.5, rate: 6.5, wide: 13, clear: 0.9, trade: 1.4 };
+const PRACTICE = { items: [{ v: '2' }, { v: '5', right: true }, { v: '9' }] }; let practiced = Qs.get('practice') === '0' ? 1 : 0;
+let fire = 0, again = null, nones = 0, noneRow = 0, turbos = 0, tut = 0, row = 0, bestRow = 0, gusts = 0, gustUsed = 0, dbl = 0;   /* two early right answers in a row: the next rings are fiery (turbo rings) */
+const CRAFTS = {
+  /* proof 8 (Dot: "the rider is HUGE and covers the labels"; HoS 2:35 PM: no visible sprite swapping): one forward-facing picture per craft, smaller, banked by a smooth tilt */
+  rescue: { name: 'Rescue Racer', sound: 'drone', racer: { back: '/pics/game-hover-rescue-back-r3.webp', w: 1.42, h: 1.9, shadow: 1.6, roll: 0.2 } },
+  red: { name: 'Red Racer', sound: 'car', racer: { back: '/pics/game-hover-red-back.webp', w: 1.42, h: 1.9, shadow: 1.6, roll: 0.2 } },
+  falcon: { name: 'Falcon', sound: 'jet', goal: 'Get every gate right the first time.', racer: { back: '/pics/game-hover-falcon-back-r3.webp', w: 1.42, h: 1.9, shadow: 1.6, roll: 0.2 } },
+  skybolt: { name: 'Skybolt', sound: 'jet', goal: 'Finish 3 races.', racer: { back: '/pics/game-hover-skybolt-back-r2.webp', w: 1.42, h: 1.9, shadow: 1.6, roll: 0.22 } },
+  heli: { name: 'Rescue Helicopter', sound: 'rotor', goal: 'Get 10 right in a row.', racer: { back: '/pics/game-rescue-heli-back.webp', w: 2.4, h: 1.8, shadow: 2.0, roll: 0.14 } } };
+const ARENA = Qs.get('arena') === '1';   /* an Arena race: everyone equal (no upgrades), the same craft speed */
+const HKEY = 'hover-hangar'; let HG; try { HG = JSON.parse(localStorage.getItem(HKEY) || 'null'); } catch (e) {} if (!HG || !Array.isArray(HG.has)) HG = { has: ['rescue', 'red'], pick: 'rescue', log: [], races: 0 };
+['rescue', 'red'].forEach((id) => { if (!HG.has.includes(id)) HG.has.unshift(id); });
+if (Qs.get('craft') && HG.has.includes(Qs.get('craft'))) HG.pick = Qs.get('craft'); if (!CRAFTS[HG.pick] || !HG.has.includes(HG.pick)) HG.pick = 'rescue';
+MIDR = 0.3 + CRAFTS[HG.pick].racer.h / 2;
+const saveHG = () => { try { localStorage.setItem(HKEY, JSON.stringify(HG)); } catch (e) {} }; window.__hangar = HG;
+const VOICE = { on: Qs.get('voice') !== '0' }, R5 = { shows: [], crosses: [], nones: [], t0: performance.now() }; window.__r5 = R5; window.__r7 = R5;
+let fbUntil = 0, pending = null, cardQ = null;
+/* SOUND (proof 8, HoS 2:49 and 2:53 PM): a motor and the rush of air that follow his speed (pitch and loudness), a distinct brake, bump, landing,
+   turbo and right-answer sound; everything drops low while the question is spoken; volume button (loud, soft, off), kept on this device.
+   Library recordings only (art/sounds): the craft motors wait for real recordings (rotor, drone, car); until then every craft uses the small engine. */
+const audio = (() => { let ac = null, master = null; const buf = {}, L = {}; let vol = +(localStorage.getItem('hover-vol') || 0.8), duckP = false, last = {};
+  const FILES = { wind: '/sounds/game-sfx-wind.mp3', motor: '/sounds/sfx-launch.mp3', whoosh: '/sounds/sfx-whoosh-2.mp3', bump: '/sounds/sfx-bump-1.mp3', land: '/sounds/sfx-land.mp3',
+    right: '/sounds/sfx-right-5.mp3', miss: '/sounds/game-sfx-soft-miss.mp3', win: '/sounds/sfx-fanfare-1.mp3', brake: '/sounds/sfx-whoosh.mp3', boost: '/sounds/sfx-launch.mp3', ready: '/sounds/sfx-combo-1.mp3' };
+  const load = (k) => fetch(FILES[k]).then((r) => r.arrayBuffer()).then((a) => ac.decodeAudioData(a)).then((b) => { buf[k] = b; }).catch(() => {});
+  const loop = (k, g0) => { if (!buf[k] || L[k]) return; const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = buf[k]; src.loop = true; g.gain.value = g0; src.connect(g).connect(master); src.start(); L[k] = { src, g }; };
+  const A = { stats: { plays: 0, loops: 0 }, on: () => !!ac,
+    start() { if (ac) return; try { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = vol; master.connect(ac.destination);
+      Promise.all(Object.keys(FILES).map(load)).then(() => { loop('wind', 0); loop('motor', 0); A.stats.loops = Object.keys(L).length; }); } catch (e) {} },
+    play(k, g = 1, rate = 1) { if (!ac || !buf[k] || vol === 0) return; const now = performance.now(); if (last[k] && now - last[k] < 120) return; last[k] = now;
+      const src = ac.createBufferSource(), gn = ac.createGain(); src.buffer = buf[k]; src.playbackRate.value = rate; gn.gain.value = g * (speaking() ? 0.35 : 1); src.connect(gn).connect(master); src.start(); A.stats.plays++; },
+    tick(v, P) { if (!ac || !L.wind) return; const q = duckP || P.done ? 0 : speaking() ? 0.3 : 1, sp = Math.min(1.6, v / 30);
+      L.wind.src.playbackRate.value = 0.55 + sp * 0.7; L.wind.g.gain.value = (0.05 + sp * 0.22) * q;
+      L.motor.src.playbackRate.value = 0.45 + sp * 0.55 + (P.turbo > 0 ? 0.25 : 0); L.motor.g.gain.value = (0.07 + sp * 0.1 + (P.turbo > 0 ? 0.08 : 0)) * q; A.stats.rate = +L.motor.src.playbackRate.value.toFixed(2); },
+    duck(on) { duckP = on; if (ac) { if (on) ac.suspend(); else ac.resume(); } },
+    setVol(x) { vol = x; localStorage.setItem('hover-vol', x); if (master) master.gain.value = x; }, vol: () => vol };
+  return A; })();
+const speaking = () => { try { return speechSynthesis.speaking; } catch (e) { return false; } };
+const snd = (k, g, r) => audio.play(k, g, r); window.__audio = audio;
+addEventListener('pointerdown', () => audio.start(), true); addEventListener('keydown', () => audio.start(), true);
+const sayQ = () => { if (VOICE.on && cardQ && S && S.speak) S.speak(cardQ.practice ? 'Fly into ' + cardQ.items.find((x) => x.right).v : cardQ.miss ? cardQ.card.replace('× ? =', 'times what is') : cardQ.card.replace('×', 'times')); };
+const showQ = (q) => { cardQ = q; pending = null; card.className = q.rescue ? 'rescue' : ''; card.innerHTML = (q.rescue ? '<em>Rescue call!</em>' : '') + (q.practice ? '<b>Practice: fly into ' + q.items.find((x) => x.right).v + '</b><small>Steer, or tap ' + q.items.find((x) => x.right).v + ' below.</small>' : q.miss ? '<b>' + q.card + '</b><small>Find the missing number. Fly through it.</small>'
+    : '<b>' + q.card + ' = ?</b>' + (LVL.tool === 'groups' && q.it ? groupsPic(q.it) : '') + '<small>' + (LVL.tool === 'known' && q.it && known(q.it) ? 'Need help? Fly through the crystal. No help: a bonus turbo.' : 'Fly through the answer.') + '</small>');
+  const ls = $('lanes'); q.items.forEach((it, k) => { const el = ls.children[k]; el.innerHTML = it.v + (phone ? '' : '<i>key ' + (k + 1) + '</i>'); el.className = 'l' + k; }); ls.className = ''; R5.shows.push({ t: +((performance.now() - R5.t0) / 1000).toFixed(2), q: q.card }); sayQ(); };
+setInterval(() => { if (pending && performance.now() >= fbUntil) showQ(pending); }, 100);
+/* LEVEL 1's tool: a × b as a rows of b crystals (Dot's Sky Bridges crystal), so the picture IS the fact; at most 5 rows */
+function groupsPic(it) { if (!(it.a >= 1 && it.a <= 5 && it.b >= 1 && it.b <= 10)) return ''; let h = '<span class="gx">';
+  for (let r = 0; r < it.a; r++) h += '<span>' + '<i></i>'.repeat(it.b) + '</span>'; return h + '</span>'; }
+/* LEVEL 2's tool: the fact he knows that builds this one (the times-3, 4 and 6 lesson's way): ×3 = ×2 and one more group, ×4 = ×2 doubled, ×6 = ×5 and one more group */
+function known(it) { const f = [3, 4, 6].includes(it.a) ? it.a : [3, 4, 6].includes(it.b) ? it.b : 0; if (!f) return null; const g = f === it.a ? it.b : it.a;
+  if (f === 3) return { t: '2 × ' + g + ' = ' + 2 * g + '. One more ' + g + '.', k: '2 × ' + g }; if (f === 4) return { t: '2 × ' + g + ' = ' + 2 * g + '. Double it.', k: '2 × ' + g };
+  return { t: '5 × ' + g + ' = ' + 5 * g + '. One more ' + g + '.', k: '5 × ' + g }; }
+const CRY = []; window.__cry = CRY; let rescues = 0, bonusGot = 0, hintsTaken = 0, bonusRight = 0, cargo = 0, missRight = 0, shields = 0, shieldUsed = 0;
+function placeCrystal(i, s) { const X = R.ctx, T3 = GFX.THREE, t = new T3.TextureLoader().load('/pics/game-sky-crystal.webp'); t.repeat.set(0.5, 1); t.offset.set(0.5, 0);
+  const sp = new T3.Sprite(new T3.SpriteMaterial({ map: t, transparent: true, alphaTest: 0.05, depthWrite: false })), s0 = s - 42, off = (i % 2 ? 1 : -1) * 3; sp.scale.set(3.0, 3.0, 1);   /* to one side: he steers to it only if he wants the help */
+  const y0 = 0.3 + MIDR + 2.3;   /* up high: he climbs to it only if he wants the help (letting go, he eases back to the rings' height) */ sp.position.copy(X.pt(s0, off, y0)); X.scene.add(sp); CRY.push({ i, s: s0, off, y: 2.3, sp, done: 0 }); }
+setInterval(() => { const P = R.P; CRY.forEach((c) => { if (c.done || P.s < c.s) return; c.done = 1; const d = Math.hypot(P.off - c.off, P.y - c.y), q = cur[c.i];
+    if (d < 1.7 && q && q.hint && !q.done) { q.took = 1; hintsTaken++; snd('ready', 0.6); if (cardQ && cardQ.it === q.it) { card.querySelector('small').textContent = q.hint.t; card.classList.add('hint'); } toast('Help: ' + q.hint.t); }
+    setTimeout(() => { R.ctx.scene.remove(c.sp); }, 300); });
+  CRY.forEach((c) => { if (!c.done) c.sp.material.rotation = Math.sin(R.P.t * 2 + c.s) * 0.15; }); }, 60);
+$('say').onclick = (e) => { e.preventDefault(); if (!VOICE.on) { VOICE.on = true; $('say').classList.remove('off'); } sayQ(); $('say').blur(); };
+if (!VOICE.on) $('say').classList.add('off');
+/* proof 7: the speaker sits just right of the card (or under its right end on a phone), never over the question */
+setInterval(() => { const r = card.getBoundingClientRect(), b = $('say'); if (!r.width) return; $('help').style.top = Math.max(phone ? 196 : 186, r.bottom + 10) + 'px'; if (r.right + 64 < innerWidth) { b.style.left = (r.right + 8) + 'px'; b.style.top = (r.top + r.height / 2 - 26) + 'px'; b.style.right = 'auto'; }
+  else { b.style.left = (r.right - 50) + 'px'; b.style.top = (r.bottom + 4) + 'px'; b.style.right = 'auto'; } }, 150);
+const themes = {
+  forest: { pano: '/pics/game-race-pano-forest.webp', fog: 0xc9dbe6, sky: 0x5d8fce },
+  coast: { pano: '/pics/game-race-pano-coast.webp', fog: 0xd8e8f2, sky: 0x6fa3e0 },
+  pass: { pano: '/pics/game-race-pano-peak.webp', fog: 0xdbe6ee, sky: 0x6a9ad8 },
+  village: { pano: '/pics/game-race-pano-meadow.webp', fog: 0xe3e6d6, sky: 0x6fa3e0 },
+  lane: { pano: '/pics/game-race-pano-meadow.webp', fog: 0xe6e3cf, sky: 0x74a6dc },
+  canyon: { pano: '/pics/game-race-pano-canyon.webp', fog: 0xe8cfb4, sky: 0x7fa6d6 },
+  storm: { pano: '/pics/game-rescue-pano-storm.webp', fog: 0x8d97a6, sky: 0x4d5a6e },
+  dusk: { pano: '/pics/game-sky-dusk-1.webp', fog: 0xb9a7c4, sky: 0x5a5d92 } };
+const LK = flightLook({ alias: { lane: 'village', canyon: 'pass', storm: 'pass', dusk: 'village' }, bare: { canyon: 1 }, ridges: RIDGES, sea: -7.5, hi: 7.5, treeSheets: Qs.get('trees') === 'models' ? {} : { tree: { url: '/pics/game-sky-pines.webp', frames: 3, fill: 0.89, foot: 0.06 }, snow: { url: '/pics/mx-pines.webp', frames: 4, fill: 0.93, foot: 0.04 } }, roads: { forest: { road: '/pics/game-race-tex-track.webp', kerb: '/pics/game-race-tex-kerb.webp' }, village: { road: '/pics/game-tex-cobble.webp' }, lane: { road: '/pics/game-tex-trail.webp' }, dusk: { road: '/pics/game-tex-cobble.webp' } },
+  ground: { forest: '/pics/game-tex-meadow.webp', coast: '/pics/game-tex-seacliff.webp', pass: '/pics/game-tex-granite.webp', village: '/pics/game-tex-meadow.webp', lane: '/pics/game-tex-meadow.webp', canyon: '/pics/game-tex-canyon.webp', storm: '/pics/mx-tex-snow.webp', dusk: '/pics/game-tex-meadow.webp' },
+  water: '/pics/game-tex-water.webp', stackPic: '/pics/game-sea-stack.webp', groundTurn: { coast: true }, /* farCoast (game-harbour-backdrop-1/2) stays a fallback: Dot's coast sky paints its own far headlands */
+  skies: { forest: '/pics/game-race-pano-forest.webp', coast: '/pics/game-race-pano-coast.webp', pass: '/pics/game-race-pano-peak.webp', village: '/pics/game-race-pano-meadow.webp', lane: '/pics/game-race-pano-meadow.webp', canyon: '/pics/game-race-pano-canyon.webp', storm: '/pics/game-rescue-pano-storm.webp', dusk: '/pics/game-sky-dusk-1.webp' },
+  onEagle: () => toast(EAGLE[(eagles++) % EAGLE.length]) });
+const NEAR = ['Close one!', 'Whoosh! Nice save.', 'Treetop shave!', 'That was close!', 'Good pull-up!'], EAGLE = ['An eagle! It wants to race you.', 'The eagle is back!', 'Eagle on your left!'];
+let eagles = 0, nears = 0, ridgeSaid = {}, ridgeOver = {};
+const TURBO = ['Turbo! You chose early.', 'Turbo! You knew it fast.', 'Turbo! Sharp flying.', 'Turbo! Straight to it.'], BOOST = ['Boost!', 'Boost! Right on.', 'Boost! Good thinking.'];
+/* MEDALS (earned by how he flies, never bought; kept with the hangar): each one once, shown on the end screen */
+const MEDALS = { skim: { name: 'Wave Skimmer', how: 'Fly low over the sea for 4 seconds.' }, near: { name: 'Treetop Ace', how: '10 close calls in one race.' },
+  ridge: { name: 'Ridge Climber', how: 'Fly over both ridges without a bump.' }, sharp: { name: 'Sharp Eye', how: '5 turbos in a row.' }, master: { name: 'Times Master', how: 'Pass the Level 4 mastery check.' } };
+let cur = {};
+const toast = (t) => { const el = $('toast'); el.textContent = t; el.style.opacity = 1; clearTimeout(toast.t); toast.t = setTimeout(() => { el.style.opacity = 0; }, 1400); };
+const R = RL.race({ look: LK, flight: Object.assign(FLY, { floor: (s, off) => LK.floor(s, off), hiAt: (s) => LK.hiAt(s) }), heights, portals: { pic: '/pics/game-race-portal.webp', labelsOnTop: true, labelInRing: true, r: RING, y: RY, labelScale: 1.3, fiery: (i) => fire >= 2 || !!(cur[i] && cur[i].rescue) },
+  onNear: () => { nears++; snd('bump', 0.6); if (performance.now() - (window.__nearT || 0) > 5000) { window.__nearT = performance.now(); toast(NEAR[(nears - 1) % NEAR.length]); } if (S && S.tone) S.tone([[300, 0.05], [520, 0.09]]); },
+  onTheme: (th) => { const T = { coast: 'Take off! The road ends. Fly!', pass: 'The mountain pass. Watch for ridges!', village: LVL.n === 1 ? 'The village! Bring the crystals home.' : 'The village road. Glide down!', lane: 'The farm lane. Keep on the road.', storm: 'The storm! The wind will push you.', dusk: 'The village at evening. Glide down!' }; if (T[th]) toast(T[th]); if (th === 'coast') snd('whoosh', 0.9, 0.8); if (th === 'village') setTimeout(() => snd('land', 0.8), 2500); },
+  onNone: (i, why) => { const c = cur[i]; if (!c) return; if (why === 'skip') { if (!c.practice) { back.push({ fi: c.fi, at: asked.length + 2 }); R5.skips = (R5.skips || 0) + 1; } else practiced = 1; toast('Skipped. It comes back later.'); return; } again = c; nones++; noneRow++; R5.nones.push({ t: +((performance.now() - R5.t0) / 1000).toFixed(2), i, why, q: c.it.a + 'x' + c.it.b });
+    toast(why === 'still' ? 'Steer to a ring to answer!' : 'No ring! Fly into your answer.'); if (S && S.tone) S.tone([[260, 0.08], [220, 0.12]]); wantGap = FAST_GAP;
+    if (noneRow >= 2) { $('help').textContent = LVL.n === 1 ? (phone ? 'Hold a side to steer to your answer.' : '← → steer. Fly into your answer.') : phone ? 'Hold a side to steer. Top: up. Bottom: down.' : '← → steer. ↑ up. ↓ down. Fly into your answer.'; $('help').style.opacity = 1; helpT = performance.now() + 6000; } }, noTags: true, ahead: 190, onPlace: (now, was, who) => { if (now < was && who.length) toast('You passed ' + who.join(' and ') + '!'); }, box: $('play'), canvas: $('world'), segs, themes, gates, key: 'race-flight7',
+  racer: CRAFTS[HG.pick].racer, hover: 0.3, cam: { back: 7.6, up: 3.5, aimUp: 2.6, roll: 0.09, pitch: 0.12 },
+  rivals: [{ name: 'Max', pic: '/pics/game-hover-green-back.webp', pace: LVL.paces[0] }, { name: 'Eli', pic: '/pics/game-hover-yellow-back.webp', pace: LVL.paces[1] }, { name: 'Sam', pic: '/pics/game-hover-blue-back.webp', pace: LVL.paces[2] }],   /* 22.6, 25, 27.8 m/s: idle (20) is last; gas (28) races Sam evenly; his turbos win */
+  /* after two misses close together the course cruises slower: more time to think, never a rush */
+  cruiseNow: () => 20,
+  ask(i) { lastGateS = gates[i]; if (!practiced) { practiced = 1; const t = PRACTICE; cur[i] = { practice: 1, it: { a: 0, b: 0 }, items: t.items, fi: -1 }; return { card: 'Practice', items: t.items, practice: 1 }; }
+    if (again) { const c = again; again = null; cur[i] = c; if (c.hint && !c.took) placeCrystal(i, gates[i]); return c.practice ? { card: 'Practice', items: c.items, practice: 1 } : c.miss ? { card: c.it.a + ' × ? = ' + c.it.a * c.it.b, items: c.items, miss: 1, rescue: c.rescue } : { card: c.it.a + ' × ' + c.it.b, items: c.items, it: c.it, rescue: c.rescue }; }   /* the same question, new rings */
+    const qn = asked.length; const due = back.findIndex((b) => b.at <= qn); let fi, re = false; if (due >= 0) { fi = back.splice(due, 1)[0].fi; re = true; } else if (LVL.tool === 'rescue' && qn % 3 === 2) { const h = queue.findIndex((x) => { const t = B.item(LV.id, x); return t && (t.a >= 7 || t.b >= 7); }); fi = h >= 0 ? queue.splice(h, 1)[0] : queue.shift(); }   /* a rescue call: a hard fact (7, 8 or 9) */
+    else fi = queue.shift(); if (fi == null) fi = order[(qn * 5) % order.length];
+    const it = B.item(LV.id, fi), row = B.row(LV.id, fi, 2, 1, rnd).slice(0, 3);
+    const items = row.map((x) => ({ v: x.v, why: x.why, right: B.judge(LV.id, fi, x.v).ok }));
+    cur[i] = { fi, it, re, items }; asked.push(fi);
+    if (LVL.tool === 'rescue' && (qn % 3 === 2 || re)) cur[i].rescue = 1;
+    if ((LVL.tool === 'missing' || LVL.tool === 'rescue') && qn % 2 === 1 && it.a > 0 && it.b > 0) { const p = it.a * it.b, f = new Set(); row.forEach((x) => { const q = +x.v / it.a; if (Number.isInteger(q) && q !== it.b && q >= 1 && q <= 10) f.add(q); });
+      [it.b + 1, it.b - 1, it.b + 2, it.b - 2].forEach((q) => { if (q >= 1 && q <= 10 && q !== it.b) f.add(q); }); const lures = [...f].slice(0, 2), vs = [it.b, ...lures].sort(() => rnd() - 0.5);
+      cur[i].items = vs.map((q) => ({ v: String(q), right: B.judge(LV.id, fi, String(it.a * q)).ok, why: it.a + ' × ' + q + ' = ' + it.a * q + ', not ' + p + '.' })); cur[i].miss = 1;   /* the judge still decides: a × his choice must be the fact's answer */
+      return { card: it.a + ' × ? = ' + p, items: cur[i].items, miss: 1, rescue: cur[i].rescue }; }
+    if (LVL.tool === 'known') cur[i].hint = known(it);
+    if (LVL.tool === 'known' && cur[i].hint) placeCrystal(i, gates[i]);
+    return { card: it.a + ' × ' + it.b, items, it, rescue: cur[i].rescue }; },
+  skipGate: (i, s) => tut < TUT.length || s - lastGateS < wantGap, pushCap: 24, bank: 14, pedals: true, noAutoBoost: true, slow: 7, rivalBase: 24, rivalY: [4.8, 6.6], level: { y: 0, k: 1.2, max: 2.6 },
+  onTurbo: (lvl) => onTurbo(lvl),
+  spans, openNext: true, ahead: 180, fast: 28, turbo: { bank: true, sec: 2.2, add: 20, cap: ARENA ? 2 : HG.tank || 2, safe: 70 }, wobble: true, accel: 3.2, ringGone: 1, ringHit: 1.0, deliberate: true, assist: Qs.get('assist') === '0' ? 0 : 1.4,
+  onCard(q) { if (performance.now() < fbUntil) pending = q; else showQ(q); },
+  pick(i, item, k, el, info) { const c = cur[i];
+    if (c.practice) { const ok = !!item.right; fbUntil = performance.now() + 1200; card.className = ok ? '' : 'why'; const tgt = PRACTICE.items.find((x) => x.right).v;
+      card.innerHTML = ok ? '<b>Great flying!</b><small>Now the real race.</small>' : '<b>That was ' + item.v + '.</b><small>Fly into ' + tgt + '. Try again.</small>';
+      if (!ok) { again = c; R5.practiceMiss = (R5.practiceMiss || 0) + 1; }   /* QA 21:55: a wrong practice ring does not move him on; the practice comes again */
+      $('lanes').className = 'hide'; if (S && S.tone) S.tone(ok ? [[660, 0.08], [990, 0.16]] : [[300, 0.1]]); return { ok }; }   /* practice: no score, no log, no fact */
+    const j = B.judge(LV.id, c.fi, c.miss ? String(c.it.a * +item.v) : item.v), ok = !!j.ok;   /* CARTBANK.judge is the only rule (a missing number: a × his number must be the answer) */
+    c.done = 1; const P0 = c.it.a * c.it.b;
+    noneRow = 0; row = ok ? row + 1 : 0; bestRow = Math.max(bestRow, row); const turbo = false, banked = ok && !c.re; if (ok && LVL.abilities.includes('shield') && row > 0 && row % 4 === 0 && shields < 1) { shields = 1; setTimeout(() => toast('Shield ready! The storm wind cannot push you.'), 1000); }
+    if (ok && c.miss) missRight++; if (c.rescue) { if (ok && !c.re && !c.tried) { rescues++; setTimeout(() => toast('Rescue! The climber is safe.'), 600); } else if (!ok) { c.tried = 1; setTimeout(() => toast('The climber still needs you. This call comes back.'), 900); } } if (ok && LVL.tool === 'groups') cargo += P0; if (ok && !c.re && c.hint && !c.took) { bonusRight++; setTimeout(() => { if (R.P.bank < (ARENA ? 2 : HG.tank || 2)) { R.P.bank++; bonusGot++; toast('No help needed: bonus turbo!'); } else toast('No help needed! Your turbos are full.'); }, 700); }
+    if (LVL.abilities.includes('gust') && row > 0 && row % 3 === 0 && gusts < 1) { gusts = 1; setTimeout(() => toast('Wind gust ready! Press G.'), 1000); } fluent = ok && turbo ? fluent + 1 : 0; fire = fluent; wantGap = fluent ? FAST_GAP : GAP;
+    const cx = { fluent: !!fluent, t: +((performance.now() - R5.t0) / 1000).toFixed(2), i, ok, turbo, held: info ? +info.held.toFixed(2) : null, v: +R.P.v.toFixed(1), place: R.P.place }; R5.crosses.push(cx); setTimeout(() => { cx.v1 = +R.P.v.toFixed(1); cx.wob = +R.P.wob.toFixed(2); cx.place1 = R.P.place; }, 1000);
+    log.push({ gate: i, fact: c.it.a + 'x' + c.it.b, chose: item.v, lane: k, ok, retry: c.re });
+    if (FO && FO.note) try { FO.note(c.it, ok, ok ? null : item); } catch (e) {}
+    snd(ok ? 'right' : 'miss', 0.8); if (banked) setTimeout(() => snd('ready', 0.5), 350);
+    if (ok) { right++; if (!c.re) firstTry++; if (S && S.right) try { S.right(el); } catch (e) {} card.className = ''; card.innerHTML = '<b>' + c.it.a + ' × ' + c.it.b + ' = ' + P0 + '</b><small>' + (LVL.tool === 'groups' ? P0 + ' crystals loaded! ' : '') + (banked ? (phone ? 'Turbo saved!' : 'Turbo saved! Press T when you want it.') : 'Right!') + '</small>';
+      if (turbo) { turbos++; if (S && S.tone) S.tone([[440, 0.08], [660, 0.08], [990, 0.22]]); const X = R.ctx, F = X.F, q = X.pt(R.P.s + 2, R.P.off, R.P.y + 1.4); if (F && F.sparks && !document.documentElement.classList.contains('gk-still')) { F.sparks(q, 40, 0xffc23a); F.sparks(q, 24, 0x4fb8ff); } } }
+    else { misses++; lastMiss = performance.now(); back.push({ fi: c.fi, at: asked.length + 2 }); if (S && S.wrong) try { S.wrong(el); } catch (e) {}
+      const r = c.items.find((x) => x.right), a = c.it.a, b = c.it.b;
+      card.className = 'why'; card.innerHTML = '<b>' + a + ' × ' + b + ' = ' + P0 + '</b><small>' + (c.hint ? c.hint.t + ' ' : a + ' rows of ' + b + '. ') + (item.why ? String(item.why).replace(/<[^>]+>/g, '') : 'Count ' + b + ' ' + a + ' times.') + ' It comes back soon.</small>'; if (VOICE.on && S && S.speak) S.speak(a + ' times ' + b + ' is ' + P0); }
+    { const ls = $('lanes').children, rk = c.items.findIndex((x) => x.right); [...ls].forEach((e) => e.classList.remove('aim')); if (rk >= 0) ls[rk].className = 'l' + rk + ' right'; if (!ok) ls[k].className = 'l' + k + ' miss'; }
+    fbUntil = performance.now() + (ok ? 900 : 2600);   /* the answer line shows, then the next question replaces it (never an empty card) */
+    $('gates').textContent = right + ' right'; if (LVL.tool === 'groups') $('lvname').textContent = (phone ? '' : 'Level 1: ') + cargo + ' crystals loaded';
+    return { ok, turbo: false, bank: banked }; },
+  onFinish(r) { checkMission(); audio.tick(0, R.P); $('endT').textContent = 'You finished ' + ord(r.place) + '!'; $('endL').textContent = right + ' of ' + log.length + ' answers right' + (firstTry < right ? ' (' + (right - firstTry) + ' on the second try)' : '') + '. ' + (R.stats.turbo ? R.stats.turbo + ' turbo' + (R.stats.turbo > 1 ? 's' : '') + '. ' : '') + 'Time ' + r.time.toFixed(1) + ' s.';
+    HG.races = (HG.races || 0) + 1; let won = null; if (firstTry === asked.length && asked.length >= 12 && !HG.has.includes('falcon')) { won = 'falcon'; HG.has.push('falcon'); HG.pick = 'falcon'; HG.log.push({ got: 'falcon', day: new Date().toISOString().slice(0, 10) }); saveHG(); }
+    else if (bestRow >= 10 && !HG.has.includes('heli')) { won = 'heli'; HG.has.push('heli'); HG.pick = 'heli'; HG.log.push({ got: 'heli', day: new Date().toISOString().slice(0, 10) }); }
+    else if (HG.races >= 3 && !HG.has.includes('skybolt')) { won = 'skybolt'; HG.has.push('skybolt'); HG.pick = 'skybolt'; HG.log.push({ got: 'skybolt', day: new Date().toISOString().slice(0, 10) }); }
+    saveHG();
+    if (won) { $('endT').textContent = 'You earned the ' + CRAFTS[won].name + '!'; toast('New craft: ' + CRAFTS[won].name); reveal(won); }
+    /* medals earned in this race (each once) */
+    HG.medals = HG.medals || []; const got = [], st = LK.stats, run = (() => { let m = 0, c = 0; R5.crosses.forEach((x) => { c = x.turbo ? c + 1 : 0; m = Math.max(m, c); }); return m; })();
+    [['skim', (st.skim || 0) > 4], ['near', nears >= 10], ['ridge', RIDGES.length > 0 && RIDGES.every((q, i) => ridgeOver[i] === 1)], ['sharp', run >= 5]].forEach(([id, ok]) => { if (ok && !HG.medals.includes(id)) { HG.medals.push(id); got.push(id); } });
+    if (got.length) { HG.log.push({ medals: got, day: new Date().toISOString().slice(0, 10) }); saveHG(); }
+    $('medals').innerHTML = Object.keys(MEDALS).map((id) => '<span class="' + (HG.medals.includes(id) ? 'has' : '') + (got.includes(id) ? ' new' : '') + '"><b>' + MEDALS[id].name + '</b>' + (got.includes(id) ? 'New!' : HG.medals.includes(id) ? 'Earned' : MEDALS[id].how) + '</span>').join('');
+    if (nears) $('endL').textContent += ' ' + nears + ' close call' + (nears > 1 ? 's' : '') + '.';
+    $('endL').textContent += msDone ? ' Mission done: ' + MS.t : ' Mission: ' + MS.t + ' Try again next race.';
+    drawHangar(); onDone(); $('end').style.display = 'flex'; window.__raceLog = { asked: asked.length, log, right, firstTry, place: r.place, time: r.time, hits: r.hits, asked }; }
+});
+setInterval(() => { $('place').textContent = ord(R.P.place);
+  RIDGES.forEach((r, i) => { const d = r.s - R.P.s; if (d > 0 && d < 150 && !ridgeSaid[i]) { ridgeSaid[i] = 1; ridgeOver[i] = 1; toast('Ridge ahead: climb!'); }
+    if (Math.abs(d) < r.w && R.P.nearT && R.P.t - R.P.nearT < 0.3) ridgeOver[i] = 2; });   /* a bump on the ridge: no Ridge Climber medal this time */
+  /* the answer bar shows which way each ring is from him: up or down (side is its place in the bar) */
+  const g = R.G.cur; if (g && !g.done && g.hy) { const ls = $('lanes').children; g.hy.forEach((h, k) => { const d = h + RY - MIDR - R.P.y, el = ls[k]; if (!el || !el.textContent) return; el.dataset.dir = d > 1.2 ? 'up' : d < -1.2 ? 'down' : ''; }); } }, 200);
+let helpT = performance.now() + 9000;   /* the help stays while the page cannot hear the keys (opened inside a viewer): one tap on the game fixes it */
+setInterval(() => { if (tut < TUT.length) return; const deaf = !document.hasFocus(); if (deaf) { $('help').textContent = 'Tap the game once, then fly with the arrows.'; $('help').style.opacity = 1; helpT = performance.now() + 4000; }
+  else if (performance.now() > helpT && typeof MINI !== 'undefined') { $('help').textContent = MINI; $('help').classList.add('mini'); }
+  if (performance.now() < helpT) $('help').classList.remove('mini'); }, 400);
+function drawHangar() { const h = $('hangar'); h.innerHTML = '';
+  Object.keys(CRAFTS).forEach((id) => { const c = CRAFTS[id], has = HG.has.includes(id), b = document.createElement('button'); b.type = 'button'; b.dataset.craft = id;
+    b.className = (HG.pick === id ? 'on' : '') + (has ? '' : ' locked'); b.innerHTML = '<img alt="" src="' + c.racer.back + '">' + c.name + '<small>' + (!has ? c.goal : HG.pick === id ? 'You fly this one.' : 'Tap to fly it.') + '</small>';
+    if (has) b.onclick = () => { HG.pick = id; saveHG(); drawHangar(); }; h.appendChild(b); }); }
+$('again').onclick = () => location.reload();
+/* a new craft: it flies in big, with sparks and a fanfare, before the end card (Calm: no motion) */
+function reveal(id) { const el = $('reveal'); el.querySelector('img').src = CRAFTS[id].racer.back; el.querySelector('b').textContent = CRAFTS[id].name; el.className = 'on';
+  if (S && S.tone) S.tone([[523, 0.1], [659, 0.1], [784, 0.1], [1047, 0.35]]); try { const F = R.ctx.F; if (F.fireworks && !document.documentElement.classList.contains('gk-still')) F.fireworks(R.ctx.pt(R.P.s + 20, 0, 6), 3); } catch (e) {}
+  $('reveal').onclick = () => { el.className = ''; }; setTimeout(() => { el.className = ''; }, 3600); }
+/* THE CONTROLS TUTORIAL (on the road, before the first question): each step ends when he does it */
+const TUT = HG.races ? [] : phone ? [['Hold the right side or the left side to steer.', () => Math.abs(R.steerU()) > 0.3], ['Hold Gas to go faster.', () => R.ctx.held.gas], ['Hold Brake to slow down.', () => R.ctx.held.brake]]
+  : [['Hold → or ← to steer.', () => Math.abs(R.steerU()) > 0.3], ['Hold Space to go faster.', () => R.ctx.held.gas], ['Press B to brake.', () => R.ctx.held.brake]];
+if (Qs.get('tut') === '0') TUT.length = 0;
+if (phone && !TUT.length) $('help').textContent = 'Hold a side to steer. Or tap an answer.';
+if (TUT.length) { const h = $('help'); h.classList.add('tut'); h.textContent = TUT[0][0]; h.style.opacity = 1; helpT = performance.now() + 1e9;
+  const tick = setInterval(() => { if (tut >= TUT.length) return; if (TUT[tut][1]()) { tut++; if (S && S.tone) S.tone([[660, 0.06], [880, 0.1]]);
+    if (tut < TUT.length) h.textContent = 'Good! ' + TUT[tut][0]; else { h.textContent = 'Now fly into the ring with the answer!'; h.classList.remove('tut'); helpT = performance.now() + 4000; clearInterval(tick); } } }, 100); }
+/* a short control line stays on the screen (QA 17:50: "a control help line stays on screen") */
+const MINI = phone ? 'Hold a side to steer. Or tap an answer.' : '← → steer.  Space: faster.  B: brake.  T: turbo.  1 2 3: pick.  P: pause.';
+/* the answer tiles CHOOSE: a tap, or keys 1 2 3 (and the number pad's 1 2 3? no: 2 is down there), fly the craft to that ring */
+const aimAt = (k) => { if (R.aim(k)) { [...$('lanes').children].forEach((e, j) => e.classList.toggle('aim', j === k)); R5.aims = (R5.aims || 0) + 1; } };
+[...$('lanes').children].forEach((b) => { b.addEventListener('pointerdown', (e) => { e.preventDefault(); aimAt(+b.dataset.k); }); b.addEventListener('click', (e) => { if (e.detail === 0) aimAt(+b.dataset.k); }); });
+addEventListener('keydown', (e) => { const k = { Digit1: 0, Digit2: 1, Digit3: 2 }[e.code]; if (k != null && !e.repeat) { aimAt(k); e.preventDefault(); } });
+setInterval(() => { const g = R.G.cur; if (!g || g.done || g.aimK == null) [...$('lanes').children].forEach((e) => e.classList.remove('aim')); }, 150);
+const volIcon = () => { $('vol').textContent = audio.vol() >= 0.7 ? '🔊' : audio.vol() > 0 ? '🔉' : '🔇'; }; volIcon();
+$('vol').onclick = () => { audio.start(); const v = audio.vol(); audio.setVol(v >= 0.7 ? 0.35 : v > 0 ? 0 : 0.8); volIcon(); $('vol').blur(); };
+let brakeWas = 0; setInterval(() => { const P = R.P; audio.tick(P.v, P); const b = R.ctx.held.brake; if (b && !brakeWas && P.v > 12) snd('brake', 0.7, 0.6); brakeWas = b; }, 60);
+/* PROOF 8: the turbo meter, the pedals, Gust, Pause, the mission */
+const tbEl = $('tb'); if (!ARENA && (HG.tank || 2) >= 3) tbEl.classList.add('tank3');
+const hold = (id, k) => { const b = $(id); const on = (e) => { e.preventDefault(); R.pedal(k, 1); b.classList.add('held'); }, off = () => { R.pedal(k, 0); b.classList.remove('held'); };
+  b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('pointerleave', off); };
+hold('gas', 'gas'); hold('brake', 'brake');
+const fireT = () => { if (R.fireTurbo()) $('turbo').blur(); else if (!(R.P.bank > 0)) toast('Get a right answer to save a turbo.'); };
+$('turbo').addEventListener('pointerdown', (e) => { e.preventDefault(); fireT(); });
+const useGust = () => { if (!gusts) { toast('3 right in a row gives a wind gust.'); return; } const who = R.gust(); if (who) { gusts = 0; gustUsed++; if (!ARENA && HG.longGust) { const r = R.rivals().find((x) => x.name === who); if (r) r.slow = 2.6; } toast('Whoosh! The wind slows ' + who + '.'); snd('whoosh', 0.8); checkMission(); } else toast('No racer just ahead of you.'); };
+$('gust').addEventListener('pointerdown', (e) => { e.preventDefault(); useGust(); });
+function onTurbo(lvl) { turbos++; if (lvl === 2) { dbl++; toast('DOUBLE TURBO!'); } else toast('Turbo!'); $('toast').classList.add('turbo'); setTimeout(() => $('toast').classList.remove('turbo'), 1500); snd('boost', 1);
+  const X = R.ctx, F = X.F, q = X.pt(R.P.s + 2, R.P.off, R.P.y + 1.2); if (F && F.sparks && !document.documentElement.classList.contains('gk-still')) { F.sparks(q, 40 * lvl, 0xffc23a); F.sparks(q, 24 * lvl, 0x4fb8ff); } checkMission(); }
+setInterval(() => { const P = R.P, b = P.bank || 0; [...tbEl.querySelectorAll('i')].forEach((e, j) => e.classList.toggle('on', j < b)); tbEl.classList.toggle('go', P.turbo > 0 && !P.turboHeld); tbEl.classList.toggle('wait', !!P.turboHeld);
+  $('turbo').classList.toggle('off', !b); $('gust').classList.toggle('off', !gusts); }, 120);
+/* PAUSE: everything stops (the race clock, the rivals, the voice); Go on resumes from exactly here; Skip leaves the question unattempted */
+let pausedAt = 0; const setPause = (on) => { if (R.P.done || $('start').style.display !== 'none') return; R.pause(on); $('paused').className = on ? 'on' : ''; R5.pauses = (R5.pauses || 0) + (on ? 1 : 0);
+  if (on) { pausedAt = performance.now(); try { speechSynthesis.cancel(); } catch (e) {} audio.duck(true); $('goon').focus(); } else { fbUntil += performance.now() - pausedAt; audio.duck(false); $('goon').blur(); try { $('world').focus(); } catch (e) {} } };
+$('pause').onclick = () => setPause(!R.paused); $('goon').onclick = () => setPause(false); $('skipq').onclick = () => { setPause(false); R.skip(); };
+addEventListener('keydown', (e) => { if (e.code === 'KeyP' || e.code === 'Escape') { e.preventDefault(); if (!e.repeat) setPause(!R.paused); } else if (e.code === 'KeyG' && !e.repeat && !R.paused) { e.preventDefault(); useGust(); } }, true);
+/* THE MISSION: one a race, shown at the start; missions earn solo upgrades (Arena races stay equal) */
+const MISSIONS = [{ id: 'row5', t: 'Get 5 right in a row.', ok: () => bestRow >= 5 }, { id: 'double', t: 'Save 2 turbos, then fire a DOUBLE turbo.', ok: () => dbl > 0 },
+  { id: 'gust', t: 'Earn a wind gust and use it on a racer.', ok: () => gustUsed > 0 }, { id: 'top2', t: 'Finish 1st or 2nd.', ok: () => R.P.done && R.P.place <= 2 },
+  { id: 'clean', t: 'Get every gate right the first time.', ok: () => R.P.done && firstTry === asked.length && asked.length >= 10 }, { id: 'beatSam', t: 'Pass Sam before the ocean cliffs.', ok: () => samPassed },
+  { id: 'deliver', t: 'Bring 150 crystals to the village.', ok: () => cargo >= 150 }, { id: 'nohint', t: 'Get 4 gates right with no crystal help.', ok: () => bonusRight >= 4 },
+  { id: 'shield', t: 'Earn a shield and stop the storm wind with it.', ok: () => shieldUsed > 0 }, { id: 'missing4', t: 'Find 4 missing numbers.', ok: () => missRight >= 4 }, { id: 'rescue4', t: 'Answer 4 rescue calls right the first time.', ok: () => rescues >= 4 } ].filter((m) => LVL.missions.includes(m.id));
+HG.done = HG.done || []; const MS = MISSIONS.find((m) => !HG.done.includes(m.id + LVL.n)) || MISSIONS[(HG.races || 0) % MISSIONS.length]; let msDone = 0, samPassed = 0;
+$('mission').textContent = 'Mission: ' + MS.t; toast('Mission: ' + MS.t); if (phone) setTimeout(() => { if (!msDone) $('mission').classList.add('brief'); }, 7000);
+function checkMission() { if (msDone || !MS.ok()) return; msDone = 1; $('mission').className = 'done'; $('mission').textContent = 'Mission done! ' + MS.t; toast('Mission done!'); snd('win', 1);
+  if (!HG.done.includes(MS.id + LVL.n)) { HG.done.push(MS.id + LVL.n); const n = HG.done.length; if (n >= 2 && (HG.tank || 2) < 3) { HG.tank = 3; HG.log.push({ got: 'tank3' }); setTimeout(() => toast('Upgrade: a third turbo tank!'), 1600); } if (n >= 4 && !HG.longGust) { HG.longGust = 1; setTimeout(() => toast('Upgrade: a longer wind gust!'), 1600); } saveHG(); } }
+setInterval(() => { const sam = (R.rivals() || []).find((r) => r.name === 'Sam'); if (sam && !samPassed && R.P.s > sam.s && R.P.s < 620) samPassed = 1; if (!msDone) checkMission(); }, 300);
+/* rivalry: a rival right behind him sometimes pushes hard for a moment (suspense; it never touches his answers) */
+setInterval(() => { if (R.paused || R.P.done) return; (R.rivals() || []).forEach((r) => { const d = R.P.s - r.s; if (d > 2 && d < 22 && !(r.kick > 0) && Math.random() < 0.18) { r.kick = 1.6; toast(r.name + ' is pushing hard!'); } }); }, 3000);
+/* suspense: near the finish, a rival right behind him */
+let behindSaid = 0; setInterval(() => { if (behindSaid || R.P.s < R.C.len - 700 || R.P.done) return; const rv = (R.ctx.rivals || []).find((r) => r.s < R.P.s && R.P.s - r.s < 14); if (rv) { behindSaid = 1; toast(rv.name + ' is right behind you!'); } }, 500);
+/* PROOF 9: the level on screen; Gust only where the level has it */
+$('lvname').textContent = 'Level ' + LVL.n + ': ' + LVL.name; if (!LVL.abilities.includes('gust')) $('gust').style.display = 'none';
+setTimeout(() => toast('Level ' + LVL.n + ': ' + LVL.goal), 2600);
+/* STORM WIND (levels 2 and 3): now and then a side gust pushes him (safe; never inside a ring's last 45 m, so it never chooses or spoils an answer). A shield stops it. */
+let windNext = 12, windT = 0, windDir = 1; R5.winds = 0; R5.blocked = 0;
+setInterval(() => { const P = R.P; if (!LVL.wind || R.paused || P.done || tut < TUT.length) return; const dt = 0.1, g = R.G.cur, near = g && g.q && !g.done && g.s - P.s < 45 && g.s - P.s > -5;
+  if (windT > 0) { windT -= dt; if (!near) P.off = Math.max(-FLY.wide + 1, Math.min(FLY.wide - 1, P.off + windDir * 3.4 * LVL.wind * dt)); return; }
+  if (P.t < windNext || near || (R.C && P.s > R.C.len - 120)) return; windNext = P.t + 11 + Math.random() * 6; windDir = Math.random() < 0.5 ? -1 : 1;
+  if (shields > 0) { shields = 0; shieldUsed++; R5.blocked++; toast('Shield! The wind cannot push you.'); snd('ready', 0.7); checkMission(); return; }
+  windT = 1.1; R5.winds++; try { R.ctx.cam.shake(0.22); } catch (e) {} snd('whoosh', 0.9, 0.8); toast(windDir < 0 ? 'Wind from the right! Steer back.' : 'Wind from the left! Steer back.'); }, 100);
+setInterval(() => { $('sh').classList.toggle('on', shields > 0); }, 200);
+/* the finish: the level's payoff, and the next level opens when he earns it (3 of 4 right the first time, 8 or more questions) */
+const finishX = () => { const F = R.ctx.F; if (!F || !F.fireworks || document.documentElement.classList.contains('gk-still')) return; const n = LVL.n === 3 ? 6 : 2;
+  for (let k = 0; k < n; k++) setTimeout(() => { try { F.fireworks(R.ctx.pt(R.P.s + 30 + k * 6, (k % 3 - 1) * 8, 9 + (k % 2) * 3), 3); } catch (e) {} }, k * 450); };
+const stars = (pct, n) => (n < 8 ? 0 : pct >= 1 ? 3 : pct >= 0.75 ? 2 : pct >= 0.5 ? 1 : 0), starTxt = (k) => '★'.repeat(k) + '☆'.repeat(3 - k);
+const onDone = () => { if (onDone.d) return; onDone.d = 1; finishX(); const pct = asked.length ? firstTry / asked.length : 0, ok = asked.length >= 8 && pct >= 0.75, st = stars(pct, asked.length);
+  HG.best = HG.best || {}; if (st > (HG.best[LVL.n] || 0)) HG.best[LVL.n] = st; saveHG();
+  if (LVL.tool === 'groups') $('endL').textContent += ' You brought ' + cargo + ' crystals to the village!';
+  if (LVL.tool === 'known') $('endL').textContent += bonusRight ? ' ' + bonusRight + ' right with no help (' + bonusGot + ' bonus turbo' + (bonusGot === 1 ? '' : 's') + ').' : ' You used the crystal help. Next time, try without it for a bonus turbo.';
+  if (LVL.tool === 'missing' || LVL.tool === 'rescue') $('endL').textContent += ' ' + missRight + ' missing numbers found.';
+  if (LVL.tool === 'rescue') $('endL').textContent += ' ' + rescues + ' climber' + (rescues === 1 ? '' : 's') + ' rescued.';
+  $('endL').textContent += ' Stars: ' + starTxt(st) + '.';
+  /* the next level opens only after a SHORT CHECK he does alone (4 facts, no rings, no clock, no help): the race shows he can do it fast; the check shows he knows it */
+  const last = LVL.n === LEVELS.length, need = last ? !(HG.medals || []).includes('master') : (HG.lvlOpen || 1) <= LVL.n;
+  if (ok && need) { $('checkgo').textContent = last ? 'Take the mastery check' : 'Take the check to open Level ' + (LVL.n + 1); $('checkgo').style.display = ''; $('again').className = 'plain'; }
+  else if (!ok && need) $('endL').textContent += ' Get 3 of every 4 right the first time, then take the check' + (last ? '.' : ' to open ' + LEVELS[LVL.n].name + '.');
+  drawLevels(); window.__lvl = { n: LVL.n, cargo, bonusRight, hintsTaken, missRight, rescues, winds: R5.winds, blocked: R5.blocked, open: HG.lvlOpen || 1, stars: st, checkOffered: ok && need }; };
+/* THE CHECK: 4 facts of this level picked fresh (not the race's last ones), 3 answers each, tap or keys 1 2 3; no clock, nothing moves; he sees his result at the end */
+const CK = { q: [], k: 0, right: 0, miss: [] }; window.__check = CK;
+function startCheck() { $('end').style.display = 'none'; $('check').style.display = 'flex'; CK.k = 0; CK.right = 0; CK.miss = []; CK.done = 0; const seen = new Set(asked.slice(-4)), pool = order.filter((f) => !seen.has(f));
+  CK.q = []; while (CK.q.length < 4 && pool.length) { const f = pool.splice((rnd() * pool.length) | 0, 1)[0], it = B.item(LV.id, f), row = B.row(LV.id, f, 2, 1, rnd); if (!it || !row) continue; CK.q.push({ f, it, items: row.slice(0, 3).map((x) => ({ v: x.v, right: B.judge(LV.id, f, x.v).ok })) }); }
+  showCheck(); }
+function showCheck() { const q = CK.q[CK.k]; $('ckN').textContent = 'Check: ' + (CK.k + 1) + ' of ' + CK.q.length; $('ckQ').textContent = q.it.a + ' × ' + q.it.b + ' = ?';
+  const bs = $('ckA').children; q.items.forEach((x, j) => { bs[j].textContent = x.v; bs[j].disabled = false; }); $('ckMsg').textContent = phone ? 'Take your time.' : 'Take your time. Tap, or press 1, 2 or 3.';
+  if (VOICE.on && S && S.speak) S.speak(q.it.a + ' times ' + q.it.b); }
+function answerCheck(j) { if (CK.done || !CK.q.length) return; const q = CK.q[CK.k], x = q.items[j], ok = B.judge(LV.id, q.f, x.v).ok; if (ok) CK.right++; else CK.miss.push(q.it.a + ' × ' + q.it.b + ' = ' + q.it.a * q.it.b);
+  CK.k++; if (CK.k < CK.q.length) { showCheck(); return; } CK.done = 1; const pass = CK.right >= 3, last = LVL.n === LEVELS.length; $('ckA').style.display = 'none';
+  $('ckN').textContent = CK.right + ' of ' + CK.q.length + ' right'; HG.checks = HG.checks || []; HG.checks.push({ lv: LVL.n, right: CK.right, of: CK.q.length, day: new Date().toISOString().slice(0, 10) });
+  if (pass) { if (last) { HG.medals = HG.medals || []; if (!HG.medals.includes('master')) HG.medals.push('master'); $('ckQ').textContent = 'Times Master!'; $('ckMsg').textContent = 'You know every times fact. Keep your stars shining: play any level.'; }
+    else { HG.lvlOpen = Math.max(HG.lvlOpen || 1, LVL.n + 1); HG.lvlPick = LVL.n + 1; $('ckQ').textContent = 'Level ' + (LVL.n + 1) + ' is open!'; $('ckMsg').textContent = LEVELS[LVL.n].name + ': ' + LEVELS[LVL.n].goal; }
+    snd('win', 1); finishX(); }
+  else { $('ckQ').textContent = 'Not yet.'; $('ckMsg').textContent = (CK.miss.length ? 'Learn these: ' + CK.miss.join('   ') + '. ' : '') + 'Play Level ' + LVL.n + ' again, then try the check.'; }
+  saveHG(); $('ckGo').style.display = ''; window.__lvl && (window.__lvl.open = HG.lvlOpen || 1, window.__lvl.check = { right: CK.right, pass }); }
+setInterval(() => { if (R.P.done) onDone(); }, 250);
+function levelPath(h) { h.innerHTML = ''; const open = HG.lvlOpen || 1, best = HG.best || {};
+  LEVELS.forEach((L) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.lv = L.n; b.className = (L.n === LVL.n ? 'on' : '') + (L.n > open ? ' locked' : '');
+    b.innerHTML = 'Level ' + L.n + '<small>' + L.name + '</small>' + (L.n > open ? '<small>Locked</small>' : '<b>' + '★'.repeat(best[L.n] || 0) + '</b><i>' + '★'.repeat(3 - (best[L.n] || 0)) + '</i>');
+    if (L.n <= open) b.onclick = () => { HG.lvlPick = L.n; saveHG(); const u = new URL(location.href); u.searchParams.delete('level'); location.href = u.href; }; h.appendChild(b); }); }
+function drawLevels() { levelPath($('levels')); }
+/* THE START SCREEN: where he is on the path, what this level teaches, how the next one opens; nothing moves until Start (Enter) */
+const startOn = Qs.get('start') !== '0';
+if (startOn) { levelPath($('stPath')); $('stT').textContent = 'Level ' + LVL.n + ': ' + LVL.name; $('stL').textContent = SKILLWORDS[LV.id] + '. ' + LVL.goal;
+  $('stK').textContent = LVL.n < LEVELS.length ? 'Get 3 of every 4 right the first time, then pass a short check, to open Level ' + (LVL.n + 1) + '.' : 'Pass the mastery check to become a Times Master.';
+  setTimeout(() => R.pause(true), 0); $('stGo').focus(); } else $('start').style.display = 'none';
+const go = () => { if ($('start').style.display === 'none') return; $('start').style.display = 'none'; R.pause(false); audio.start(); try { $('world').focus(); } catch (e) {} };
+$('stGo').onclick = go; addEventListener('keydown', (e) => { if ($('start').style.display !== 'none' && (e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Space')) { e.preventDefault(); e.stopPropagation(); go(); } }, true);
+$('checkgo').onclick = startCheck; [...$('ckA').children].forEach((b) => { b.onclick = () => answerCheck(+b.dataset.j); });
+addEventListener('keydown', (e) => { if ($('check').style.display !== 'flex' || CK.done) return; const j = { Digit1: 0, Digit2: 1, Digit3: 2, Numpad1: 0, Numpad2: 1, Numpad3: 2 }[e.code]; if (j != null && !e.repeat) { e.preventDefault(); e.stopPropagation(); answerCheck(j); } }, true);
+$('ckGo').onclick = () => { const u = new URL(location.href); u.searchParams.delete('level'); location.href = u.href; };
+window.__r6 = { LK, FLY, rings: () => R.G.list.filter((g) => g.q).map((g) => ({ i: g.i, s: g.s, sp: g.sp, hy: g.hy, done: !!g.done })) };   /* a short run: replay is one tap */
+</script>
+</body></html>

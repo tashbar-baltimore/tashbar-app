@@ -206,7 +206,7 @@
     for (S.round = 0; S.round < cfg.rounds; S.round++) {
       F.dots(); if (cfg.half && S.round === Math.floor(cfg.rounds / 2)) await cfg.half(F);
       var right = await cfg.round(F, S.round);
-      S.results[S.round] = right ? 'ok' : 'fix'; if (right) S.first++; F.dots();
+      S.results[S.round] = right ? 'ok' : 'fix'; if (right) S.first++; F.dots(); NK.answer(right);   /* to the school server (kit.js) */
     }
     S.playing = false;
     if (cfg.bonus && S.first >= cfg.rounds - 1) { GAME.phase = 'bonus'; var bs = cfg.bonusSay != null ? cfg.bonusSay : 'Bonus! Super quick!'; if (bs) await F.say(bs); await cfg.bonus(F); }
@@ -214,7 +214,7 @@
   }
   async function finish() {
     GAME.phase = 'end'; F.lock(true);
-    var stars = S.stars = cfg.stars ? cfg.stars(S) : NK.starsFor(S.first, cfg.rounds); S.saved = NK.save(cfg.id, stars);
+    var stars = S.stars = cfg.stars ? cfg.stars(S) : NK.starsFor(S.first, cfg.rounds); S.saved = NK.save(cfg.id, stars); NK.runEnd(cfg.id, S.first);
     var h = ''; for (var i = 0; i < 3; i++) h += '<svg class="' + (i < stars ? '' : 'off') + '" viewBox="0 0 100 100"><use href="#nkStar"/></svg>';
     $('stars').innerHTML = h; $('next').hidden = stars < 2 && !cfg.practice; $('end').hidden = false; NK.sound.win(); burst();
     $('stars').querySelectorAll('svg').forEach(function (s, i) { setTimeout(function () { s.classList.add('on'); }, 150 + i * 250); });

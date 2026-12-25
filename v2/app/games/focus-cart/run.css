@@ -25,6 +25,7 @@ html, body.dr { margin: 0; height: 100%; overflow: hidden; background: #cfe2ea; 
   color: #1d2433; box-shadow: 0 3px 10px rgba(0,0,0,.25); cursor: pointer; touch-action: none; user-select: none; }
 #lanes span.fact { font-size: 32px; white-space: nowrap; }
 #lanes .l0 { border-color: #2fd3ff; } #lanes .l1 { border-color: #ff4fd8; } #lanes .l2 { border-color: #ffb21f; }
+#lanes span.typed { box-shadow: 0 0 0 5px #fff, 0 0 18px 6px rgba(255,255,255,.85); }
 #lanes span.right { background: #1f9d55; color: #fff; border-color: #fff; } #lanes span.miss { background: #7b7b7b; color: #fff; border-color: #fff; }
 #help { position: fixed; left: 50%; top: 200px; transform: translateX(-50%); background: rgba(31,42,68,.85); color: #fff; border-radius: 14px; padding: 8px 18px; font-size: 20px; z-index: 5; opacity: 0; transition: opacity .5s; pointer-events: none; }
 #toast { position: fixed; left: 50%; top: 44%; transform: translateX(-50%); max-width: 86vw; text-align: center; font-size: 28px; font-weight: 700; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.7);
@@ -55,11 +56,40 @@ html, body.dr { margin: 0; height: 100%; overflow: hidden; background: #cfe2ea; 
 .dr-unlock { color: #5b6478; } .dr-cups { margin: 0 0 6px; font-weight: 700; }
 .dr-dots { display: inline-flex; flex-direction: column; gap: 3px; margin: 4px 0 8px; } .dr-dots div { display: flex; gap: 3px; }
 .dr-dots i { width: 13px; height: 13px; border-radius: 50%; background: #2f7fd8; } .dr-dots i.g { background: #e0a21c; }
+@media (max-height: 820px) { .dr-end { padding: 12px 26px; font-size: 19px; } .dr-end p { margin: 6px 0; } .dr-end h2 { font-size: 24px; margin: 2px 0 4px; } }
 .dr-panel ol { text-align: left; margin: 6px auto 12px; max-width: 360px; font-size: 22px; } .dr-panel li { margin: 4px 0; }
 @media (max-width: 600px) {
   #top { flex-direction: column; align-items: stretch; } #race { justify-content: flex-end; } #race span { font-size: 18px; padding: 4px 10px; }
   #card { top: 118px; padding: 6px 14px 8px; min-width: 0; } #card b { font-size: 36px; } #card.story b { font-size: 24px; } #card .dr-story { font-size: 21px; } #card small { font-size: 17px; }
   #lanes { bottom: 18px; gap: 8px; } #lanes span { min-width: 76px; margin: 0; font-size: 32px; padding: 2px 8px; } #lanes span.fact { font-size: 22px; }
-  #banner { font-size: 26px; } #toast { font-size: 21px; } .dr-panel { padding: 16px 18px; font-size: 18px; } .dr-panel h1 { font-size: 32px; }
+  #banner { font-size: 22px; white-space: normal; width: 88vw; top: 36%; } #toast { font-size: 21px; } .dr-panel { padding: 16px 18px; font-size: 18px; } .dr-panel h1 { font-size: 32px; }
 }
 #card.why small.dr-way { color: #17834f; }
+
+/* YEAR-LONG LEVELS, part 2 (G-CART 2026-12-24, after lab/race9's proof 8): Pause, the pedals, the turbo he saves and fires, the mission */
+#pause { height: 40px; padding: 0 12px; border-radius: 12px; border: 0; background: rgba(255,253,246,.94); font: 800 18px Andika, system-ui, sans-serif; color: #1f2a44; box-shadow: 0 2px 8px rgba(0,0,0,.2); cursor: pointer; }
+#mission { position: fixed; left: 12px; top: 100px; z-index: 6; background: rgba(31,42,68,.86); color: #fff; border-radius: 12px; padding: 6px 12px; font-size: 18px; font-weight: 700; max-width: 300px; pointer-events: none; }
+#mission:empty { display: none; } #mission.done { background: #1f9d55; }
+#tb { position: fixed; right: 12px; top: 64px; z-index: 6; display: flex; align-items: center; gap: 5px; background: rgba(255,253,246,.94); border-radius: 12px; padding: 5px 10px; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+#tb b { font-size: 15px; color: #1f2a44; } #tb i { width: 16px; height: 22px; border-radius: 5px; background: #d9d4c7; } #tb i.on { background: #ff8a1f; box-shadow: 0 0 8px #ffb23a; }
+#tb i.t3 { display: none; } #tb.tank3 i.t3 { display: block; } #tb.go { outline: 3px solid #ff8a1f; } #tb.wait b::after { content: ' (after the gate)'; font-weight: 400; }
+#pads button { position: fixed; z-index: 6; width: 88px; height: 88px; border-radius: 50%; border: 0; color: #fff; font: 700 18px Andika, system-ui, sans-serif; box-shadow: 0 4px 12px rgba(0,0,0,.3); cursor: pointer; touch-action: none; }
+#pads button small { display: block; font-size: 12px; font-weight: 400; opacity: .85; } #pads button.held { transform: scale(.94); filter: brightness(1.15); }
+#brake { left: 14px; bottom: 14px; background: #c0392b; } #gas { right: 14px; bottom: 14px; background: #1f9d55; } #turbo { right: 24px; bottom: 116px; width: 70px !important; height: 70px !important; font-size: 15px !important; background: #ff8a1f; }
+#turbo.off { opacity: .45; }
+#paused { position: fixed; inset: 0; z-index: 11; display: none; align-items: center; justify-content: center; background: rgba(15,25,45,.55); }
+#paused.on { display: flex; } #paused > div { background: #fffdf6; border-radius: 22px; padding: 22px 34px; text-align: center; color: #1f2a44; font-size: 20px; max-width: 86vw; }
+#paused h2 { margin: 0 0 6px; font-size: 36px; } button.plain { border: 0; background: none; color: #5b4630; text-decoration: underline; font: 18px Andika, system-ui, sans-serif; cursor: pointer; margin-top: 8px; }
+body.dr-off #pads, body.dr-off #tb, body.dr-off #mission { display: none; }
+@media (max-width: 600px) {
+  #pads button { width: 64px; height: 64px; font-size: 14px; bottom: 10px; } #brake { left: 10px; } #gas { right: 10px; }
+  #turbo { left: 50%; right: auto; bottom: 14px; transform: translateX(-50%); width: 56px !important; height: 56px !important; font-size: 12px !important; } #turbo.held { transform: translateX(-50%) scale(.94); }
+  #lanes { bottom: 86px !important; }   /* the answers sit above the pedals: a tap on an answer never lands on Gas or Brake */
+  #mission { top: auto; bottom: 166px; left: 8px; right: 8px; max-width: none; font-size: 15px; text-align: center; } #tb { top: 112px; right: 8px; padding: 3px 7px; } #tb b { font-size: 12px; }
+}
+
+/* G-CART part 3 (feel.js): name tags over the named rivals, the count that pops up over a crystal */
+#feel{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.ftag{position:absolute;left:0;top:0;background:rgba(31,42,68,.88);color:#fff;font:800 15px/1 system-ui,sans-serif;padding:4px 9px;border-radius:10px;white-space:nowrap}
+.ftag.champ{background:#e0a400;color:#2b1d00}
+.fpop{position:absolute;left:0;top:0;font:900 34px/1 system-ui,sans-serif;color:#ffe27a;text-shadow:0 2px 6px rgba(0,0,0,.7)}

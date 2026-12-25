@@ -1,0 +1,39 @@
+{
+ "seat": "REV-WATER-G2",
+ "reviewer": "session_011zsETKtNL2BzQzdSm2JrYd (fresh; built and fixed none of River)",
+ "date": "2026-12-24",
+ "page": "v2/app/games/river/ (pass 4, as merged in claude/v2-all on 2026-12-24 ~08:00 UTC)",
+ "how": "node v2/build.js, served v2/dist locally, my own Playwright driver (reviews/river-pass4-rev1-driver.js; not the builder's). It steers by the boat's and the channels' screen places (W.screenOf/boatScreen), rows with Space / number pad 5 / the Row button, taps Got it / Next rope; every rope's question, boards and the game's right board were logged and I checked them by hand. New player each run (fresh storage). Chromium + SwiftShader in a cloud container: River ran at 3 fps at full 1366 resolution, and its frame step is capped at 0.05 s, so play ran at about 15% speed; the long runs used deviceScaleFactor 0.35 (1366) / 0.5 (390): same CSS layout, lower canvas resolution, 13-19 fps. Full-resolution screenshots were taken separately. NOT a Chromebook, NOT a person, sound not heard.",
+ "runs": {
+  "W1 1366 keys, new player, 600 s": "Watch me (rope picture, steps, Got it) -> Together (the steps stay on the card) -> alone; 21 ropes, level PASSED 3 stars (P.lv.W1 pass, best 12, 173 s), 0 page errors. Missed ropes come back as 'AGAIN:'; a 'ONE MORE LIKE IT' follows a miss.",
+  "W12 1366 keys, new player, 520 s": "41 ropes. My parser could not read the repeating-decimal boards (0.3̅), so on 15 ropes the driver steered to the middle: a natural wrong-answer test. Miss bar + 'Show me how' + How to do it every time; 7 of 12 first try, did not pass (correct). Sea fog: only 0 and the end boards show.",
+  "W4 390 touch": "Watch me with the lit start buoy ('Start at the light on 1/5'), Together 'Start at the light on 1/6. Count 3 marks on.'; the Row button shows once he is lined up and rows on a tap; a wrong channel -> 'Count again: 1 + 3 = 4.' with How to do it / Next rope; the boat waits with no clock. My long touch run stalled on my driver (it looked for Row before it shows), so W4 touch was checked by a shorter scripted run plus full-resolution shots.",
+  "idle": "The boat waits before each rope until he rows; nothing judged (matches the builder).",
+  "number pad": "not run separately by me (time); keys path used Space; the builder's number-pad run stands, unchecked by me."
+ },
+ "measured": {
+  "answer keys": "all 21 W1 ropes checked by hand, the game's right board is right (equivalent fractions, biggest, tenths/hundredths); the W4 and W12 ropes I read were right (1/5+1/5=2/5, 1 2/4+3/4=2 1/4, 7/20=0.35, 1.6x3=4.8, 1/9=0.1̅).",
+  "right channel spread, W1 (21 ropes)": "left 8, middle 7, right 6: no position pattern",
+  "money": "small, per rope ($0.26 for a 12-rope run, 'preview'), set by the game kit, not changed by me"
+ },
+ "must": [
+  "MUST 1 (W12, the skill itself): the repeating-decimal board '0.1̅' is drawn as canvas text with a combining overline (bank.js line 28, world.js fillText); the bar is a hair-thin line set to the right of the digit, so on a far rope board it disappears and the boy sees two boards reading '0.1' (seen on 'Steer to 1/9 as a decimal': boards 0.1 and 0.1̅ look the same, and 0.3 / 0.3̅ on 'Steer to 1/3'). Draw the bar yourself as a thick filled bar over the repeating digit(s), like the fraction bar in world.js line 278, and check it at the distance the question first shows, at 1366 and 390.",
+  "MUST 2 (words, the end card): a run that did NOT pass says 'Good run! ★★★ ... 12 ropes right. A hard one, and you did it! 7 of 12 ropes right on the first try ... Get 10 of 12 right to pass.' Three stars and 'you did it' with a fail is a mixed message; stars and the praise line should follow first-try (the pass rule), and the line should say plainly that he has not passed yet.",
+  "MUST 3 (How to do it, W12 1/9): the steps begin with another rope's slip: '1. 3/5 is not 0.35. 2. Divide the top by the bottom: 3 ÷ 5 = 0.6. 3. This one: 1 ÷ 9 = 0.111... = 0.1̅.' Step 1 talks about a mistake he did not make on this rope; keep the worked example (3/5 = 0.6) but drop 'is not 0.35' or name his own slip."
+ ],
+ "should": [
+  "Answer boards on the rope are small and far when the question first shows (about 20 px at 1366); he reads them only as he gets close. The floating answer tags above the channels are semi-transparent and at 1366 one sat partly under the question card (W12 '0.45').",
+  "'Well done!' / toast text is big white text over the rope and the boat at 390.",
+  "'Start at the light on 1 2/4.' wraps with the number alone on the next line at 390.",
+  "A new player at 1366 sees 'WATCH ME Steer to 5/6.' with no rope yet and no line saying Space rows; the 12 s nudge comes later."
+ ],
+ "good": [
+  "Real teaching in the game: Watch me (a rope picture, numbered steps), Together (steps on the card), then alone, and neither counts; a miss gives a short reason, 'Show me how' and a fresh rope of the same kind later.",
+  "The three levels really differ: plain ropes (W1), a lit start buoy for adding (W4), sea fog where he counts the marks (W12).",
+  "No clock pressure: the boat waits before the rope; a slow thinker loses nothing.",
+  "Race with Reb Mendel, crates, fast water and the harbour shul give a goal he can see."
+ ],
+ "scores": { "feel": 3, "words": 3, "teaching": 4 },
+ "scores_why": "feel 3: a calm, clear river with a real goal, but slow far-off boards and toasts over the play; words 3: MUST 2 and MUST 3; teaching 4: Watch me / Together / alone is the right order and the misses teach, held back only by MUST 1 (the 0.1 vs 0.1̅ choice cannot be seen).",
+ "verdict": "NOT PASSED yet: fix MUST 1-3, then a fresh look by a session that did not build or fix it; Chromebook fps and a person still open."
+}

@@ -123,7 +123,9 @@ RDR(Object.assign({ code: 'RDG.RR0027.L06', game: { game: 'word-tower', skill: '
       "I think we all know the truth: he can't stand losing.",
       "Some boys just quit when it gets hard."
      ],
-     "hint": "Split what Akiva says from what the narrator decides. Find the narrator's judging words."
+     "hint": "Split what Akiva says from what the narrator decides. Find the narrator's judging words.",
+     "pic": "/pics/bake-shabbos-street.webp",
+     "alt": "Fathers and boys carry white boxes and braided challahs past a glowing bakery window toward a lit shul at sunset."
     }
    }
   },
@@ -159,7 +161,9 @@ RDR(Object.assign({ code: 'RDG.RR0027.L06', game: { game: 'word-tower', skill: '
      "proof": [
       "He shook his hand and helped him carry his prize to the car."
      ],
-     "hint": "First find the narrator's idea about Meir. Then find what Meir does after the bee that does not fit it."
+     "hint": "First find the narrator's idea about Meir. Then find what Meir does after the bee that does not fit it.",
+     "pic": "/pics/core-c45-p-spell.webp",
+     "alt": "Two boys at microphones on a stage as the school watches"
     }
    },
    "picAfter": true
@@ -205,7 +209,7 @@ RDR(Object.assign({ code: 'RDG.RR0027.L06', game: { game: 'word-tower', skill: '
    "type": "page",
    "pic": "/pics/t2c-bus-seats-rainy-window.webp",
    "alt": "Rows of empty red bus seats beside a foggy window.",
-   "text": "The next morning I got on the bus and walked to the last row. I sat down next to Reuven. He looked at me the way you look at a dog that might growl.\n\n\"Good morning,\" I said.\n\n\"Good morning,\" he said, carefully.\n\nI wanted to tell him I knew. I wanted to tell him I was sorry for a hundred things he had never heard me say. Instead I said, \"Did your father hear the Orioles lost again?\"\n\nReuven stared at me. Then, for the first time since Cheshvan, he laughed. \"He said it was the best news he'd had all week,\" he said. \"He's a Yankees fan.\"",
+   "text": "The next morning I got on the bus and walked to the last row. I sat down next to Reuven. He looked at me the way you look at a dog that might snap at you.\n\n\"Good morning,\" I said.\n\n\"Good morning,\" he said, carefully.\n\nI wanted to tell him I knew. I wanted to tell him I was sorry for a hundred things he had never heard me say. Instead I said, \"Did your father hear the Orioles lost again?\"\n\nReuven stared at me. Then, for the first time since Cheshvan, he laughed. \"He said it was the best news he'd had all week,\" he said. \"He's a Yankees fan.\"",
    "ask": {
     "q": "How does the author show that Chaim's view of Reuven has changed?",
     "choices": [
@@ -357,7 +361,9 @@ RDR(Object.assign({ code: 'RDG.RR0027.L06', game: { game: 'word-tower', skill: '
       "proof": [
        "Everybody knows our bus driver, Mr. Fine, is the grumpiest man in Baltimore."
       ],
-      "hint": "Split facts from judging words. Find how the narrator judges Mr. Fine."
+      "hint": "Split facts from judging words. Find how the narrator judges Mr. Fine.",
+      "pic": "/pics/row-of-yellow-buses.webp",
+      "alt": "A long row of yellow buses parked under trees"
      }
     },
     {

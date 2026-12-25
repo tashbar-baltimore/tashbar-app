@@ -1,0 +1,1447 @@
+{
+ "what": "Sky Command proof 1 (lab/sky1). Claude in emulated Chromium (SwiftShader) with real key, number-pad, arrow and touch events. NOT a person, NOT a Chromebook, no sound heard. Emulated fps at 1366: 15-20 (two browsers at once), at 390: 34-39.",
+ "mission": "one flight: part 1 the mountain pass (canyon choice, 10 choices), part 2 the sea run (crate drop on moving boats, 10), part 3 the storm race (rising wind, 3 eagles, 10), then the landing at the village. The first choice of each part is Watch me (not counted).",
+ "runs": [
+  {
+   "run": "Level 1, number row 1-2-3, 1366",
+   "result": "whole mission 27 of 27 first try, 3 stars, 1st place, 276 s of flight, no page errors"
+  },
+  {
+   "run": "Level 2, touch tiles, 390x844",
+   "result": "whole mission 27 of 27, 1st place, 284 s, no page errors, no splash (after the fix below)"
+  },
+  {
+   "run": "Level 3, steering with the arrow keys into canyons and winds (boats by keys), misses on purpose (questions 2, 3, 9), 1366",
+   "result": "whole mission, 23 of 25 first askings right, the missed fact came back at once, the same fact missed twice opened the lesson panel, 3 stars, 1st place, no page errors"
+  },
+  {
+   "run": "Level 1, number pad 1-2-3, misses on purpose (3, 15), 1366",
+   "result": "whole mission, 23 of 25 first try, 3 stars, 1st place, 284.5 s, no page errors"
+  },
+  {
+   "run": "Level 2 from part 2 (?part=2), touch 390, miss on purpose (2)",
+   "result": "sea run and into the storm race, 13 answers, 1 wrong, no splash, no page errors (boat lanes moved left of the cliff)"
+  },
+  {
+   "run": "Level 4, slow thinker: Slow mode on, answers only after time has slowed in front of each choice, misses on purpose (4, 12), 1366",
+   "result": "600 s driver cap reached in part 3 (18 answers, 2 wrong, no page errors): 8 to 13 s of thinking time at every choice, nothing chosen for him, no penalty; the mission is longer for him"
+  },
+  {
+   "run": "Pause (P), parts 1 and 3, 1366",
+   "result": "exact: distance 251.9 = 251.9 and clock 12.59 = 12.59 over 4 s (part 3: 3606.6 = 3606.6, 9.33 = 9.33), overlay on, moves after Go on"
+  },
+  {
+   "run": "Idle (no input 48 s), parts 1 and 3, 1366",
+   "result": "time stops 9 units before the choice; 0 answers; eagles 26, 52, 78 unchanged; place 4 of 4; card: Take your time. Press 1, 2 or 3, or steer."
+  }
+ ],
+ "found_and_fixed": [
+  "a crate that missed every boat left the boats beside him with time stopped: stuck. Now the boats come round ahead again.",
+  "a late tap could end in the wrong canyon (the plane had no time to slide over). Now time stays slow until the plane lines up.",
+  "a plane already in the right canyon gave a steering boy nothing to do. Now no choice stands on his line: 4 openings, his own closed by fog.",
+  "Watch me in part 3 moved him past an eagle with no answer. Now it shows the lift only.",
+  "the race12 banks (sky-bridges/bank.js, stage/focus.js) were missing from the first draft; added."
+ ],
+ "not_done": [
+  "independent cold play at 1366 and 390 (required before done)",
+  "a person",
+  "a real Chromebook",
+  "sound heard",
+  "the Boost button pressed by a driver (boosts were earned in every run; none spent)"
+ ],
+ "proof2": {
+  "note": "Emulated Chromium (SwiftShader) only. Not a person, not a Chromebook.",
+  "fps_1366_single_browser": {
+   "before (proof 1, q0 MSAA)": 19,
+   "no MSAA": 23,
+   "cheap materials": 27,
+   "render scale 0.6": 33,
+   "auto (shipped)": {
+    "L3 part1": [
+     33,
+     25
+    ],
+    "L3 part3 storm": [
+     32,
+     29
+    ],
+    "L4 part2 bay": [
+     33,
+     28
+    ]
+   },
+   "note": "[median, p10]; tone mapping not the cost"
+  },
+  "b1_keys_L1_1366_boost_throttle_WRONG5": {
+   "mode": "keys",
+   "W": "1366",
+   "H": "768",
+   "secs": 364,
+   "end": {
+    "stars": 3,
+    "firstTry": 25,
+    "askedFirst": 26,
+    "right": 26,
+    "misses": 1,
+    "place": 1,
+    "ok": true,
+    "news": [
+     "Big boost tank: 4 boosts.",
+     "Gold boost trail.",
+     "Storm Racer: 1st at the summit.",
+     "Storm wings: a right wind lifts you farther.",
+     "Supply Ace: every boat right the first time.",
+     "Long parachutes: crates glide onto the boat."
+    ],
+    "t": 361.7
+   },
+   "answers": 27,
+   "splash": 0,
+   "wrong": 1,
+   "twice": 0,
+   "fpsMed": 27,
+   "errs": [],
+   "boostLog": [
+    {
+     "q": 2,
+     "before": 1,
+     "after": 0,
+     "surge": 2.65,
+     "nextChoice": 2,
+     "part": 0
+    },
+    {
+     "q": 3,
+     "before": 1,
+     "after": 0,
+     "surge": 2.85,
+     "nextChoice": 3,
+     "part": 0
+    },
+    {
+     "q": 4,
+     "before": 1,
+     "after": 0,
+     "surge": 3,
+     "nextChoice": 4,
+     "part": 0
+    },
+    {
+     "q": 5,
+     "before": 1,
+     "after": 1,
+     "surge": 0.39,
+     "nextChoice": 5,
+     "part": 0
+    },
+    {
+     "q": 6,
+     "before": 1,
+     "after": 0,
+     "surge": 2.99,
+     "nextChoice": 6,
+     "part": 0
+    },
+    {
+     "q": 8,
+     "before": 1,
+     "after": 0,
+     "surge": 2.65,
+     "nextChoice": 8,
+     "part": 0
+    },
+    {
+     "q": 9,
+     "before": 1,
+     "after": 0,
+     "surge": 2.65,
+     "nextChoice": 9,
+     "part": 0
+    },
+    {
+     "q": 10,
+     "before": 1,
+     "after": 0,
+     "surge": 2.65,
+     "nextChoice": 11,
+     "part": 1
+    },
+    {
+     "q": 11,
+     "before": 1,
+     "after": 0,
+     "surge": 2.65,
+     "nextChoice": 12,
+     "part": 1
+    },
+    {
+     "q": 12,
+     "before": 1,
+     "after": 0,
+     "surge": 2.65,
+     "nextChoice": 13,
+     "part": 1
+    },
+    {
+     "q": 13,
+     "before": 1,
+     "after": 0,
+     "surge": 2.63,
+     "nextChoice": 14,
+     "part": 1
+    },
+    {
+     "q": 14,
+     "before": 1,
+     "after": 0,
+     "surge": 2.62,
+     "nextChoice": 15,
+     "part": 1
+    },
+    {
+     "q": 15,
+     "before": 1,
+     "after": 0,
+     "surge": 2.62,
+     "nextChoice": 16,
+     "part": 1
+    },
+    {
+     "q": 16,
+     "before": 1,
+     "after": 0,
+     "surge": 2.62,
+     "nextChoice": 17,
+     "part": 1
+    },
+    {
+     "q": 17,
+     "before": 1,
+     "after": 0,
+     "surge": 2.63,
+     "nextChoice": 18,
+     "part": 1
+    },
+    {
+     "q": 18,
+     "before": 1,
+     "after": 0,
+     "surge": 2.65,
+     "nextChoice": 19,
+     "part": 1
+    },
+    {
+     "q": 19,
+     "before": 1,
+     "after": 0,
+     "surge": 2.65,
+     "nextChoice": 21,
+     "part": 2
+    },
+    {
+     "q": 20,
+     "before": 1,
+     "after": 0,
+     "surge": 2.65,
+     "nextChoice": 22,
+     "part": 2
+    },
+    {
+     "q": 21,
+     "before": 1,
+     "after": 0,
+     "surge": 2.63,
+     "nextChoice": 23,
+     "part": 2
+    },
+    {
+     "q": 22,
+     "before": 1,
+     "after": 0,
+     "surge": 2.65,
+     "nextChoice": 24,
+     "part": 2
+    },
+    {
+     "q": 23,
+     "before": 1,
+     "after": 0,
+     "surge": 2.65,
+     "nextChoice": 25,
+     "part": 2
+    },
+    {
+     "q": 24,
+     "before": 1,
+     "after": 0,
+     "surge": 2.67,
+     "nextChoice": 26,
+     "part": 2
+    },
+    {
+     "q": 25,
+     "before": 1,
+     "after": 0,
+     "surge": 2.65,
+     "nextChoice": 27,
+     "part": 2
+    },
+    {
+     "q": 26,
+     "before": 1,
+     "after": 0,
+     "surge": 2.65,
+     "nextChoice": 28,
+     "part": 2
+    },
+    {
+     "q": 27,
+     "before": 1,
+     "after": 0,
+     "surge": 2.63,
+     "nextChoice": 29,
+     "part": 2
+    }
+   ],
+   "thrLog": [
+    {
+     "q": 3,
+     "fast": true,
+     "key": "KeyE",
+     "before": {
+      "thr": 1,
+      "v": 31.1
+     },
+     "after": {
+      "thr": 1.35,
+      "v": 53.9,
+      "ts": 1
+     }
+    },
+    {
+     "q": 6,
+     "fast": false,
+     "key": "KeyQ",
+     "before": {
+      "thr": 1.35,
+      "v": 37.1
+     },
+     "after": {
+      "thr": 0.5,
+      "v": 18.2,
+      "ts": 1
+     }
+    }
+   ]
+  },
+  "b2_touch_L2_390_first_try": "FOUND: a tile-picked crate could splash beside the right boat at high speed; driver then waited (520 s cap). FIXED: a crate for the chosen boat lands on it.",
+  "b3_touch_L2_390_after_fix": {
+   "mode": "touch",
+   "W": "390",
+   "H": "844",
+   "secs": 353,
+   "end": {
+    "stars": 3,
+    "firstTry": 28,
+    "askedFirst": 28,
+    "right": 28,
+    "misses": 0,
+    "place": 1,
+    "ok": true,
+    "news": [
+     "Big boost tank: 4 boosts.",
+     "Gold boost trail.",
+     "Storm Racer: 1st at the summit.",
+     "Storm wings: a right wind lifts you farther.",
+     "Pass Pilot: every canyon right the first time.",
+     "Quick rudder: sharper turns.",
+     "Supply Ace: every boat right the first time.",
+     "Long parachutes: crates glide onto the boat."
+    ],
+    "t": 352.3
+   },
+   "answers": 28,
+   "splash": 0,
+   "wrong": 0,
+   "twice": 0,
+   "fpsMed": 44,
+   "errs": [],
+   "boostLog": [
+    {
+     "q": 2,
+     "before": 1,
+     "after": 0,
+     "surge": 2.65,
+     "nextChoice": 2,
+     "part": 1
+    },
+    {
+     "q": 3,
+     "before": 1,
+     "after": 1,
+     "surge": 2.68,
+     "nextChoice": 3,
+     "part": 1
+    },
+    {
+     "q": 4,
+     "before": 2,
+     "after": 1,
+     "surge": 2.67,
+     "nextChoice": 5,
+     "part": 1
+    },
+    {
+     "q": 5,
+     "before": 1,
+     "after": 1,
+     "surge": 2.04,
+     "nextChoice": 5,
+     "part": 1
+    },
+    {
+     "q": 6,
+     "before": 2,
+     "after": 1,
+     "surge": 3,
+     "nextChoice": 6,
+     "part": 1
+    },
+    {
+     "q": 7,
+     "before": 2,
+     "after": 1,
+     "surge": 2.67,
+     "nextChoice": 7,
+     "part": 1
+    },
+    {
+     "q": 8,
+     "before": 2,
+     "after": 1,
+     "surge": 2.65,
+     "nextChoice": 8,
+     "part": 1
+    },
+    {
+     "q": 9,
+     "before": 2,
+     "after": 1,
+     "surge": 2.67,
+     "nextChoice": 9,
+     "part": 1
+    },
+    {
+     "q": 10,
+     "before": 2,
+     "after": 1,
+     "surge": 2.67,
+     "nextChoice": 11,
+     "part": 0
+    },
+    {
+     "q": 11,
+     "before": 2,
+     "after": 1,
+     "surge": 2.67,
+     "nextChoice": 12,
+     "part": 0
+    },
+    {
+     "q": 12,
+     "before": 2,
+     "after": 1,
+     "surge": 2.63,
+     "nextChoice": 13,
+     "part": 0
+    },
+    {
+     "q": 13,
+     "before": 2,
+     "after": 1,
+     "surge": 2.65,
+     "nextChoice": 14,
+     "part": 0
+    },
+    {
+     "q": 14,
+     "before": 2,
+     "after": 1,
+     "surge": 2.67,
+     "nextChoice": 15,
+     "part": 0
+    },
+    {
+     "q": 15,
+     "before": 2,
+     "after": 1,
+     "surge": 2.67,
+     "nextChoice": 16,
+     "part": 0
+    },
+    {
+     "q": 16,
+     "before": 2,
+     "after": 1,
+     "surge": 2.67,
+     "nextChoice": 17,
+     "part": 0
+    },
+    {
+     "q": 17,
+     "before": 2,
+     "after": 1,
+     "surge": 2.65,
+     "nextChoice": 18,
+     "part": 0
+    },
+    {
+     "q": 18,
+     "before": 2,
+     "after": 1,
+     "surge": 2.65,
+     "nextChoice": 19,
+     "part": 0
+    },
+    {
+     "q": 19,
+     "before": 2,
+     "after": 1,
+     "surge": 2.67,
+     "nextChoice": 20,
+     "part": 0
+    },
+    {
+     "q": 20,
+     "before": 2,
+     "after": 1,
+     "surge": 2.65,
+     "nextChoice": 22,
+     "part": 2
+    },
+    {
+     "q": 21,
+     "before": 2,
+     "after": 1,
+     "surge": 2.67,
+     "nextChoice": 23,
+     "part": 2
+    },
+    {
+     "q": 22,
+     "before": 2,
+     "after": 1,
+     "surge": 2.68,
+     "nextChoice": 24,
+     "part": 2
+    },
+    {
+     "q": 23,
+     "before": 2,
+     "after": 1,
+     "surge": 2.65,
+     "nextChoice": 25,
+     "part": 2
+    },
+    {
+     "q": 24,
+     "before": 2,
+     "after": 1,
+     "surge": 2.65,
+     "nextChoice": 26,
+     "part": 2
+    },
+    {
+     "q": 25,
+     "before": 2,
+     "after": 1,
+     "surge": 2.65,
+     "nextChoice": 27,
+     "part": 2
+    },
+    {
+     "q": 26,
+     "before": 2,
+     "after": 1,
+     "surge": 2.63,
+     "nextChoice": 28,
+     "part": 2
+    },
+    {
+     "q": 27,
+     "before": 2,
+     "after": 1,
+     "surge": 2.67,
+     "nextChoice": 29,
+     "part": 2
+    },
+    {
+     "q": 28,
+     "before": 2,
+     "after": 1,
+     "surge": 2.65,
+     "nextChoice": 30,
+     "part": 2
+    }
+   ],
+   "thrLog": [
+    {
+     "q": 3,
+     "fast": true,
+     "key": "button",
+     "before": {
+      "thr": 1,
+      "v": 30.5
+     },
+     "after": {
+      "thr": 1.35,
+      "v": 54.1,
+      "ts": 0.05
+     }
+    },
+    {
+     "q": 6,
+     "fast": false,
+     "key": "button",
+     "before": {
+      "thr": 1.35,
+      "v": 47.9
+     },
+     "after": {
+      "thr": 0.5,
+      "v": 22.4,
+      "ts": 1
+     }
+    }
+   ]
+  },
+  "n2_numpad_L4_1366_boost_throttle": {
+   "mode": "numpad",
+   "W": "1366",
+   "H": "768",
+   "secs": 373,
+   "end": {
+    "stars": 3,
+    "firstTry": 28,
+    "askedFirst": 28,
+    "right": 28,
+    "misses": 0,
+    "place": 1,
+    "ok": true,
+    "news": [
+     "Big boost tank: 4 boosts.",
+     "Gold boost trail.",
+     "Storm Racer: 1st at the summit.",
+     "Storm wings: a right wind lifts you farther.",
+     "Pass Pilot: every canyon right the first time.",
+     "Quick rudder: sharper turns.",
+     "Supply Ace: every boat right the first time.",
+     "Long parachutes: crates glide onto the boat."
+    ],
+    "t": 361.4
+   },
+   "answers": 28,
+   "splash": 0,
+   "wrong": 0,
+   "twice": 0,
+   "fpsMed": 26,
+   "errs": [],
+   "boostLog": [
+    {
+     "q": 2,
+     "before": 2,
+     "after": 1,
+     "surge": 2.6,
+     "nextChoice": 2,
+     "part": 1
+    },
+    {
+     "q": 3,
+     "before": 1,
+     "after": 0,
+     "surge": 2.92,
+     "nextChoice": 3,
+     "part": 1
+    },
+    {
+     "q": 4,
+     "before": 1,
+     "after": 0,
+     "surge": 3,
+     "nextChoice": 4,
+     "part": 1
+    },
+    {
+     "q": 5,
+     "before": 2,
+     "after": 1,
+     "surge": 2.63,
+     "nextChoice": 6,
+     "part": 1
+    },
+    {
+     "q": 6,
+     "before": 1,
+     "after": 1,
+     "surge": 1.88,
+     "nextChoice": 6,
+     "part": 1
+    },
+    {
+     "q": 7,
+     "before": 2,
+     "after": 1,
+     "surge": 2.63,
+     "nextChoice": 7,
+     "part": 1
+    },
+    {
+     "q": 8,
+     "before": 2,
+     "after": 1,
+     "surge": 2.78,
+     "nextChoice": 8,
+     "part": 1
+    },
+    {
+     "q": 9,
+     "before": 2,
+     "after": 1,
+     "surge": 2.67,
+     "nextChoice": 9,
+     "part": 1
+    },
+    {
+     "q": 10,
+     "before": 2,
+     "after": 1,
+     "surge": 2.63,
+     "nextChoice": 11,
+     "part": 0
+    },
+    {
+     "q": 11,
+     "before": 2,
+     "after": 1,
+     "surge": 2.67,
+     "nextChoice": 12,
+     "part": 0
+    },
+    {
+     "q": 12,
+     "before": 2,
+     "after": 1,
+     "surge": 2.65,
+     "nextChoice": 13,
+     "part": 0
+    },
+    {
+     "q": 13,
+     "before": 2,
+     "after": 1,
+     "surge": 2.63,
+     "nextChoice": 14,
+     "part": 0
+    },
+    {
+     "q": 14,
+     "before": 2,
+     "after": 1,
+     "surge": 2.63,
+     "nextChoice": 15,
+     "part": 0
+    },
+    {
+     "q": 15,
+     "before": 2,
+     "after": 1,
+     "surge": 2.67,
+     "nextChoice": 16,
+     "part": 0
+    },
+    {
+     "q": 16,
+     "before": 2,
+     "after": 1,
+     "surge": 2.63,
+     "nextChoice": 17,
+     "part": 0
+    },
+    {
+     "q": 17,
+     "before": 2,
+     "after": 1,
+     "surge": 2.67,
+     "nextChoice": 18,
+     "part": 0
+    },
+    {
+     "q": 18,
+     "before": 2,
+     "after": 1,
+     "surge": 2.67,
+     "nextChoice": 19,
+     "part": 0
+    },
+    {
+     "q": 19,
+     "before": 2,
+     "after": 1,
+     "surge": 2.65,
+     "nextChoice": 20,
+     "part": 0
+    },
+    {
+     "q": 20,
+     "before": 2,
+     "after": 1,
+     "surge": 2.63,
+     "nextChoice": 22,
+     "part": 2
+    },
+    {
+     "q": 21,
+     "before": 2,
+     "after": 1,
+     "surge": 2.63,
+     "nextChoice": 23,
+     "part": 2
+    },
+    {
+     "q": 22,
+     "before": 2,
+     "after": 1,
+     "surge": 2.65,
+     "nextChoice": 24,
+     "part": 2
+    },
+    {
+     "q": 23,
+     "before": 2,
+     "after": 1,
+     "surge": 2.63,
+     "nextChoice": 25,
+     "part": 2
+    },
+    {
+     "q": 24,
+     "before": 2,
+     "after": 1,
+     "surge": 2.62,
+     "nextChoice": 26,
+     "part": 2
+    },
+    {
+     "q": 25,
+     "before": 2,
+     "after": 1,
+     "surge": 2.65,
+     "nextChoice": 27,
+     "part": 2
+    },
+    {
+     "q": 26,
+     "before": 2,
+     "after": 1,
+     "surge": 2.65,
+     "nextChoice": 28,
+     "part": 2
+    },
+    {
+     "q": 27,
+     "before": 2,
+     "after": 1,
+     "surge": 2.67,
+     "nextChoice": 29,
+     "part": 2
+    },
+    {
+     "q": 28,
+     "before": 2,
+     "after": 1,
+     "surge": 2.63,
+     "nextChoice": 30,
+     "part": 2
+    }
+   ],
+   "thrLog": [
+    {
+     "q": 3,
+     "fast": true,
+     "key": "NumpadAdd",
+     "before": {
+      "thr": 1,
+      "v": 32.1
+     },
+     "after": {
+      "thr": 1.35,
+      "v": 51.3,
+      "ts": 0.98
+     }
+    },
+    {
+     "q": 6,
+     "fast": false,
+     "key": "NumpadSubtract",
+     "before": {
+      "thr": 1.35,
+      "v": 59.7
+     },
+     "after": {
+      "thr": 0.5,
+      "v": 22.6,
+      "ts": 1
+     }
+    }
+   ]
+  },
+  "w3_slow_thinker_L3_1366_slowmode_WRONG4_12_no_cap": {
+   "mode": "slow",
+   "W": "1366",
+   "H": "768",
+   "secs": 787,
+   "end": {
+    "stars": 3,
+    "firstTry": 23,
+    "askedFirst": 25,
+    "right": 25,
+    "misses": 2,
+    "place": 1,
+    "ok": true,
+    "news": [
+     "Big boost tank: 4 boosts.",
+     "Gold boost trail.",
+     "Storm Racer: 1st at the summit.",
+     "Storm wings: a right wind lifts you farther."
+    ],
+    "t": 774.2
+   },
+   "answers": 27,
+   "splash": 0,
+   "wrong": 2,
+   "twice": 0,
+   "fpsMed": 28,
+   "errs": [],
+   "boostLog": [],
+   "thrLog": []
+  }
+ },
+ "proof2_coldplay_fixes": {
+  "review": "independent subagent cold play of d8e3acfce (did not build it): feel 3, math 4, fairness 5, words 3, visibility 2; MUSTs: no rows picture past 5 rows; eagles over answers; phone shows one answer",
+  "fixed": [
+   "rows picture for every fact to 10x10 (small crystals past 5 rows, a gap after 5)",
+   "eagles climb above the answers while a storm choice is open",
+   "near a choice the camera rises, steps back and centres (phone fully), so all 3 answers are on screen",
+   "first frame step could be negative: plane started 10 million high (blank sky); now clamped",
+   "his pick shows at once on the card (You chose X.)",
+   "wrong line: You chose X. a rows of b is P. (no extra sentence)",
+   "wrong canyon: lighter fog, right canyon sparkles",
+   "wind columns: bright, 9 puffs, rise in real time while he thinks (look only)",
+   "phone: card below the readouts, part banner low",
+   "big tank needs 2 stars, not just finishing"
+  ],
+  "r1_keys_L1_1366_WRONG3_9_10_boost_thr": {
+   "mode": "keys",
+   "W": "1366",
+   "H": "768",
+   "secs": 393,
+   "end": {
+    "stars": 2,
+    "firstTry": 21,
+    "askedFirst": 24,
+    "right": 23,
+    "misses": 4,
+    "place": 1,
+    "ok": true,
+    "news": [
+     "Big boost tank: 4 boosts.",
+     "Storm Racer: 1st at the summit.",
+     "Storm wings: a right wind lifts you farther."
+    ],
+    "t": 389
+   },
+   "answers": 27,
+   "splash": 0,
+   "wrong": 4,
+   "twice": 1,
+   "fpsMed": 26,
+   "errs": [],
+   "thrLog": [
+    {
+     "q": 3,
+     "fast": true,
+     "key": "KeyE",
+     "before": {
+      "thr": 1,
+      "v": 30.8
+     },
+     "after": {
+      "thr": 1.35,
+      "v": 43.5,
+      "ts": 1
+     }
+    },
+    {
+     "q": 6,
+     "fast": false,
+     "key": "KeyQ",
+     "before": {
+      "thr": 1.35,
+      "v": 28.6
+     },
+     "after": {
+      "thr": 0.5,
+      "v": 11.4,
+      "ts": 1
+     }
+    }
+   ]
+  },
+  "r4_touch_L4_390_WRONG5_boost_thr": {
+   "mode": "touch",
+   "W": "390",
+   "H": "844",
+   "secs": 369,
+   "end": {
+    "stars": 3,
+    "firstTry": 26,
+    "askedFirst": 27,
+    "right": 27,
+    "misses": 1,
+    "place": 1,
+    "ok": true,
+    "news": [
+     "Big boost tank: 4 boosts.",
+     "Gold boost trail.",
+     "Storm Racer: 1st at the summit.",
+     "Storm wings: a right wind lifts you farther.",
+     "Pass Pilot: every canyon right the first time.",
+     "Quick rudder: sharper turns."
+    ],
+    "t": 368.1
+   },
+   "answers": 28,
+   "splash": 0,
+   "wrong": 1,
+   "twice": 0,
+   "fpsMed": 49,
+   "errs": [],
+   "thrLog": [
+    {
+     "q": 3,
+     "fast": true,
+     "key": "button",
+     "before": {
+      "thr": 1,
+      "v": 32.2
+     },
+     "after": {
+      "thr": 1.35,
+      "v": 54,
+      "ts": 0.44
+     }
+    },
+    {
+     "q": 6,
+     "fast": false,
+     "key": "button",
+     "before": {
+      "thr": 1.35,
+      "v": 36.8
+     },
+     "after": {
+      "thr": 0.5,
+      "v": 18.3,
+      "ts": 0
+     }
+    }
+   ]
+  },
+  "pause_idle_1366": "part1+part3: pause exact (s,t unchanged), idle ts 0 at dist 9, 0 answers, eagles unchanged, no errors"
+ },
+ "proof2_recheck_fixes": {
+  "review": "second independent subagent on 9b271cd20: items 1,4,5 fixed; 2,3,6,7,8,9 partly; new MUST: phone plane off-screen while choosing. Scores feel 3, math 4, fairness 4, words 3, visibility 2.",
+  "fixed": [
+   "phone camera moves only part way to the middle: his plane stays on screen (steered to off -14.5: visible)",
+   "between canyon towers the camera follows straight behind him (no rock pass)",
+   "wrong canyon: fog lifts him over, plane and rows picture in view",
+   "numbers hide once he flies through (no giant label over buttons)",
+   "desktop part banner high (27%)",
+   "the fact again: the number he chose becomes a near fact and the right answer moves",
+   "storm: a retry gains 8 not 28, a miss costs 22, a boost 16; Storm Racer needs half the winds right the first time",
+   "end screen 2 short lines; start line one sentence",
+   "village houses seated on the lowest corner, nearer the road"
+  ],
+  "x1_keys_L3_1366_5wrong": {
+   "mode": "keys",
+   "W": "1366",
+   "H": "768",
+   "secs": 423,
+   "end": {
+    "stars": 2,
+    "firstTry": 19,
+    "askedFirst": 23,
+    "right": 22,
+    "misses": 5,
+    "place": 1,
+    "ok": true,
+    "news": [
+     "Big boost tank: 4 boosts.",
+     "Storm Racer: 1st at the summit.",
+     "Storm wings: a right wind lifts you farther."
+    ],
+    "t": 417.6
+   },
+   "answers": 27,
+   "splash": 0,
+   "wrong": 5,
+   "twice": 1,
+   "fpsMed": 25,
+   "errs": []
+  },
+  "x2_touch_L1_390_3wrong": {
+   "mode": "touch",
+   "W": "390",
+   "H": "844",
+   "secs": 236,
+   "end": {
+    "stars": 2,
+    "firstTry": 21,
+    "askedFirst": 24,
+    "right": 24,
+    "misses": 3,
+    "place": 1,
+    "ok": true,
+    "news": [
+     "Big boost tank: 4 boosts.",
+     "Storm Racer: 1st at the summit.",
+     "Storm wings: a right wind lifts you farther."
+    ],
+    "t": 235.1
+   },
+   "answers": 27,
+   "splash": 0,
+   "wrong": 3,
+   "twice": 0,
+   "fpsMed": 47,
+   "errs": []
+  },
+  "x4_touch_L2_390_all_right": {
+   "mode": "touch",
+   "W": "390",
+   "H": "844",
+   "secs": 240,
+   "end": {
+    "stars": 3,
+    "firstTry": 28,
+    "askedFirst": 28,
+    "right": 28,
+    "misses": 0,
+    "place": 1,
+    "ok": true,
+    "news": [
+     "Big boost tank: 4 boosts.",
+     "Gold boost trail.",
+     "Storm Racer: 1st at the summit.",
+     "Storm wings: a right wind lifts you farther.",
+     "Pass Pilot: every canyon right the first time.",
+     "Quick rudder: sharper turns.",
+     "Supply Ace: every boat right the first time.",
+     "Long parachutes: crates glide onto the boat."
+    ],
+    "t": 239.9
+   },
+   "answers": 28,
+   "splash": 0,
+   "wrong": 0,
+   "twice": 0,
+   "fpsMed": 46,
+   "errs": []
+  },
+  "x5_keys_L1_1366_every_storm_first_try_wrong": {
+   "mode": "keys",
+   "W": "1366",
+   "H": "768",
+   "secs": 261,
+   "end": {
+    "stars": 2,
+    "firstTry": 18,
+    "askedFirst": 23,
+    "right": 22,
+    "misses": 5,
+    "place": 4,
+    "ok": true,
+    "news": [
+     "Big boost tank: 4 boosts.",
+     "Pass Pilot: every canyon right the first time.",
+     "Quick rudder: sharper turns.",
+     "Supply Ace: every boat right the first time.",
+     "Long parachutes: crates glide onto the boat."
+    ],
+    "t": 259.3
+   },
+   "answers": 27,
+   "splash": 0,
+   "wrong": 5,
+   "twice": 0,
+   "fpsMed": 30,
+   "errs": []
+  },
+  "pause_idle": "part1+part3 exact, idle frozen at dist 9, eagles unchanged, no errors"
+ },
+ "proof3_landing_boulder_wind": {
+  "note": "emulated Chromium only",
+  "built": [
+   "landing decision: three gateways (summit gateway model) on the dusk valley floor; he lands through the gate with the answer; a miss closes it with fog, lifts him over, and the fact comes back at a second gate row (opened only after a miss); after the summit no eagles and no auto-centering while a gate choice is open; ?part=4 starts at the landing",
+   "sea boulders: near edge kept outside the flying lane (laneClear 19)",
+   "wind columns: 14 smaller puffs per column, soft at both ends, fade when the camera is near"
+  ],
+  "L1_landing_miss_keys_1366": {
+   "mode": "keys",
+   "W": "1366",
+   "H": "768",
+   "secs": 36,
+   "end": {
+    "stars": 1,
+    "firstTry": 0,
+    "askedFirst": 1,
+    "right": 1,
+    "misses": 1,
+    "place": 4,
+    "ok": false,
+    "news": [],
+    "t": 31.6
+   },
+   "answers": 2,
+   "splash": 0,
+   "wrong": 1,
+   "twice": 0,
+   "fpsMed": 21,
+   "errs": []
+  },
+  "L2_landing_right_touch_390": {
+   "mode": "touch",
+   "W": "390",
+   "H": "844",
+   "secs": 31,
+   "end": {
+    "stars": 3,
+    "firstTry": 1,
+    "askedFirst": 1,
+    "right": 1,
+    "misses": 0,
+    "place": 4,
+    "ok": false,
+    "news": [
+     "Big boost tank: 4 boosts.",
+     "Gold boost trail."
+    ],
+    "t": 31.2
+   },
+   "answers": 1,
+   "splash": 0,
+   "wrong": 0,
+   "twice": 0,
+   "fpsMed": 39,
+   "errs": []
+  },
+  "y1_keys_L3_1366_WRONG4_11_26": {
+   "mode": "keys",
+   "W": "1366",
+   "H": "768",
+   "secs": 406,
+   "end": {
+    "stars": 2,
+    "firstTry": 21,
+    "askedFirst": 24,
+    "right": 24,
+    "misses": 3,
+    "place": 1,
+    "ok": true,
+    "news": [
+     "Big boost tank: 4 boosts.",
+     "Storm Racer: 1st at the summit.",
+     "Storm wings: a right wind lifts you farther."
+    ],
+    "t": 400.5
+   },
+   "answers": 27,
+   "splash": 0,
+   "wrong": 3,
+   "twice": 0,
+   "fpsMed": 23,
+   "errs": []
+  },
+  "y2_touch_L4_390_WRONG7": {
+   "mode": "touch",
+   "W": "390",
+   "H": "844",
+   "secs": 235,
+   "end": {
+    "stars": 3,
+    "firstTry": 26,
+    "askedFirst": 27,
+    "right": 27,
+    "misses": 1,
+    "place": 1,
+    "ok": true,
+    "news": [
+     "Big boost tank: 4 boosts.",
+     "Gold boost trail.",
+     "Storm Racer: 1st at the summit.",
+     "Storm wings: a right wind lifts you farther.",
+     "Pass Pilot: every canyon right the first time.",
+     "Quick rudder: sharper turns."
+    ],
+    "t": 234.5
+   },
+   "answers": 28,
+   "splash": 0,
+   "wrong": 1,
+   "twice": 0,
+   "fpsMed": 41,
+   "errs": []
+  },
+  "pause_idle": "part1+part3 exact, idle 0 answers, eagles unchanged, no errors"
+ },
+ "proof3_review_fixes": {
+  "review": "independent subagent on 6b88175c5: landing decision real and fair, but MUST: plane flew 1.5-4 above the gates; SHOULD: plane looked on boulders at left edge, pressed on the cliff at right; wind columns read as snow; passed eagles huge on the phone. Scores feel 3, math 4, fairness 5, words 4, visibility 3.",
+  "fixed": [
+   "plane flies down into the gate opening (y 0.9 at the gate, shotland.js)",
+   "sea: lane clear 22 and 0.65 of the boulder width; never past 12 toward the cliff",
+   "an eagle he has passed is hidden, not drawn huge",
+   "wind columns tighter (radius 0.6-1.5, 14 high) and bigger puffs"
+  ],
+  "z1_numpad_L1_1366_WRONG3_20": {
+   "mode": "numpad",
+   "W": "1366",
+   "H": "768",
+   "secs": 381,
+   "end": {
+    "stars": 3,
+    "firstTry": 22,
+    "askedFirst": 24,
+    "right": 24,
+    "misses": 3,
+    "place": 1,
+    "ok": true,
+    "news": [
+     "Big boost tank: 4 boosts.",
+     "Gold boost trail.",
+     "Storm Racer: 1st at the summit.",
+     "Storm wings: a right wind lifts you farther.",
+     "Supply Ace: every boat right the first time.",
+     "Long parachutes: crates glide onto the boat."
+    ],
+    "t": 376.2
+   },
+   "answers": 27,
+   "splash": 0,
+   "wrong": 3,
+   "fpsMed": 28,
+   "errs": []
+  },
+  "z2_touch_L3_390_WRONG6_27": {
+   "mode": "touch",
+   "W": "390",
+   "H": "844",
+   "secs": 247,
+   "end": {
+    "stars": 3,
+    "firstTry": 24,
+    "askedFirst": 26,
+    "right": 25,
+    "misses": 2,
+    "place": 1,
+    "ok": true,
+    "news": [
+     "Big boost tank: 4 boosts.",
+     "Gold boost trail.",
+     "Storm Racer: 1st at the summit.",
+     "Storm wings: a right wind lifts you farther.",
+     "Supply Ace: every boat right the first time.",
+     "Long parachutes: crates glide onto the boat."
+    ],
+    "t": 245.9
+   },
+   "answers": 27,
+   "splash": 0,
+   "wrong": 2,
+   "fpsMed": 44,
+   "errs": []
+  }
+ },
+ "patch4_scene_words": {
+  "base": "on top of reviewed d274c28dc (kept as the exact proof)",
+  "asked": "13:53 ET: distant storm blocks, blurry end art (approved assets only), landing instruction persistent, short actionable flow",
+  "fixed": [
+   "where the coast meets the next land, its walls rise over 240 units (was 50): no grey block standing in the sea (shotfix.js seaahead)",
+   "end shot: in front of the plane on the village road, looking back down the valley to the dusk sky; the road runs on under the stopping place (was a blurry grass close-up)",
+   "while he thinks the card keeps what to do: Take your time. + the part instruction (landing: Land through the gate with the answer.)",
+   "end screen: flight buttons, tiles, card and readouts hidden; one gold next step; reward names without a stray full stop"
+  ],
+  "card_while_thinking": {
+   "1366": "4 \u00d7 9 = ? | Take your time. Land through the gate with the answer.",
+   "390": "8 \u00d7 5 = ? | Take your time. Land through the gate with the answer.",
+   "part1": "Take your time. Fly into the canyon with the answer.",
+   "part3": "Take your time. Fly into the rising wind with the answer."
+  },
+  "q1_keys_L1_1366_WRONG4_18": {
+   "mode": "keys",
+   "W": "1366",
+   "H": "768",
+   "secs": 391,
+   "end": {
+    "stars": 3,
+    "firstTry": 23,
+    "askedFirst": 25,
+    "right": 24,
+    "misses": 3,
+    "place": 1,
+    "ok": true,
+    "news": [
+     "Big boost tank: 4 boosts.",
+     "Gold boost trail.",
+     "Storm Racer: 1st at the summit.",
+     "Storm wings: a right wind lifts you farther."
+    ],
+    "t": 386.1
+   },
+   "answers": 27,
+   "splash": 0,
+   "wrong": 3,
+   "fpsMed": 27,
+   "errs": []
+  },
+  "q2_touch_L2_390_WRONG9_25": {
+   "mode": "touch",
+   "W": "390",
+   "H": "844",
+   "secs": 243,
+   "end": {
+    "stars": 3,
+    "firstTry": 25,
+    "askedFirst": 27,
+    "right": 26,
+    "misses": 2,
+    "place": 1,
+    "ok": true,
+    "news": [
+     "Big boost tank: 4 boosts.",
+     "Gold boost trail.",
+     "Storm Racer: 1st at the summit.",
+     "Storm wings: a right wind lifts you farther.",
+     "Pass Pilot: every canyon right the first time.",
+     "Quick rudder: sharper turns."
+    ],
+    "t": 242.7
+   },
+   "answers": 28,
+   "splash": 0,
+   "wrong": 2,
+   "fpsMed": 44,
+   "errs": []
+  },
+  "pause_idle": "part1+part3 exact, idle 0 answers, eagles unchanged, no errors"
+ }
+}

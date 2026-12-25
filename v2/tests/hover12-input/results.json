@@ -1,0 +1,36 @@
+{
+  "what": "Hover Run proof 12 (lab/race12) = race11 + REV-G-HOVER fixes (docs/v2-gallery/reviews/hover-race10-rev1.json). Claude in emulated Chromium (SwiftShader), real key, number-pad and touch events. NOT a person, NOT a Chromebook, no sound heard. Emulated fps 14-17 at 1366 (two browsers at once), 38-39 at 390.",
+  "musts": {
+    "1_comeback_not_counted_twice": "Stars and the check count first askings he answered. 390 touch L3, the same fact missed twice: 8 of 10 first askings right -> 2 stars (race10 rule would give 8 of 11 = 73%, 1 star). Slow thinker L3: a question the race ended on before he answered no longer counts: 8 of 8 -> 3 stars (it was 2 stars before this change).",
+    "2_check_covers_level": {
+      "L1_1366": "2x0 5x7 8x10 9x1", "L2_1366": "6x3 3x4 7x6 6x9", "L3_1366": "3x8 7x7 6x8 9x3", "L4_1366_mastery_6": "7x7 6x7 7x9 3x6 8x3 2x3 (6 of 6)",
+      "L1_390": "6x1 7x10 5x8 0x10", "L2_390": "7x3 6x7 4x6 4x3", "L3_390": "9x3 8x7 3x8 7x8", "L4_390_mastery_6": "8x6 9x9 6x3 9x7 6x7 7x9",
+      "rule": "own facts only (no review), one with each of the level's numbers first (L2 3,4,6; L3 7,8,9; L4 6,7,8,9); pass 3 of 4, mastery 5 of 6",
+      "also_fixed": "Go on after a check and the level buttons kept the ?lv= link he came in by, so Level 2 asked Level 1 facts (seen in my first run: L2 check 1x0 7x2 3x5 10x1). Now the level and its facts always match; a lesson's ?lv=/?skill= link opens that lesson's level."
+    },
+    "3_no_empty_race": "Steering lesson steps move on after 10 s each (tutAuto 3). A new boy who ignores the lesson then plays: 390 touch 8 of 8, 3 stars, check offered. An idle new boy (390): no answers, end card 'No answers this race. Fly through a ring to answer. Race again.', no stars, no race counted, no money. The crystal-help line shows only when he took help."
+  },
+  "small_fixes": {
+    "4_phone": "tiles between the pedals: tile/pedal overlap 0 px2 over every 390 run; no key letters on touch buttons or tiles; the stage cheer bubble is off in the race (one message: the card).",
+    "5_help_line": "1366 L1: card bottom 197, help line top 207; the control line is also hidden while crystal rows show. 390: card bottom 229, help top 239.",
+    "6_not_yet": "each missed fact on its own line with its rows, 'Open the lesson' (gold, /g3-math/timesN.html) and 'Race again' (plain). The same fact missed twice in a race pauses it: 'You missed this one twice. 9 x 3 = 27. 9 rows of 3 is 27.' Open the lesson / Go on racing (Enter).",
+    "7_why_lines": "race11 line kept: 'You chose 12. 9 rows of 3 is 27.' ('1 row of 3' for one row).",
+    "8_numpad_answer": "decision: in the race the number pad steers (flying into the ring is the answer); number row 1 2 3 and the tiles pick; the check takes Numpad 1 2 3.",
+    "9_stale_card": "while the last answer line shows, the new tiles wait (hidden) and appear with the new question."
+  },
+  "runs": [
+    { "run": "whole path, number keys 1-2-3 + gas, 1366, fresh boy", "result": "L1 12/12, L2 13/13, L3 12/12, L4 11/11, all checks passed, Times Master, no page errors" },
+    { "run": "whole path, touch, 390, fresh boy", "result": "L1 12/12, L2 13/13, L3 12/12, L4 11/11, all checks passed, Times Master, no page errors" },
+    { "run": "two misses, touch 390, L3", "result": "9 of 11 (1 on the second try), 2 stars, twice panel shown once" },
+    { "run": "pause, keys 1366, L4", "result": "distance 702.28 = 702.28 and clock 27.03 = 27.03 over 4 s, same card, overlay on" },
+    { "run": "number pad steering, 1366, L2", "result": "6 right 0 wrong; 6 rings passed by my steering bot (bot at 15 fps), no page errors" },
+    { "run": "slow thinker (brake held, no turbo), 1366, L3", "result": "8 of 8, answer window about 22.5 s, 312 s race, 3 stars" },
+    { "run": "check failed on purpose (2 of 4), 1366, L1", "result": "Not yet, facts one per line with rows, Open the lesson + Race again, Level 2 stays locked" },
+    { "run": "skip the practice (Pause, Skip), number keys 1366", "result": "12 of 12, 3 stars, check offered" },
+    { "run": "ignore the steering lesson, touch 390", "result": "lesson moved on by itself, 8 of 8, 3 stars" },
+    { "run": "idle new boy, 390", "result": "empty end card, no gain" },
+    { "run": "touch 390, L4 after the last change", "result": "10 of 10, 3 stars, no page errors" }
+  ],
+  "lesson_link": "the lesson pages exist in the build: g3-math/times1.html .. times4.html (LV.lesson from CARTBANK)",
+  "not_done": ["a person play", "a real Chromebook (fps, sound, touch)", "independent re-review of race12 (required)"]
+}

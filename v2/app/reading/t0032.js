@@ -139,7 +139,9 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
       "But in a hot, dry summer, the water dries up.",
       "Then the frogs hop away to find a wetter home."
      ],
-     "hint": "Find what changes the pond. What happens because of it?"
+     "hint": "Find what changes the pond. What happens because of it?",
+     "pic": "/pics/bullfrog.webp",
+     "alt": "A green bullfrog sitting at the edge of a pond"
     }
    }
   },
@@ -182,7 +184,9 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
       "Never swat at it.",
       "Walk away slowly once it flies off."
      ],
-     "hint": "Find the danger first. What does the rest of the part tell you to do?"
+     "hint": "Find the danger first. What does the rest of the part tell you to do?",
+     "pic": "/pics/bees-on-flower-pollen.webp",
+     "alt": "Two honey bees on a white flower with a yellow middle"
     }
    }
   },
@@ -228,7 +232,9 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
      ],
      "proofAll": true,
      "partNote": "Yes, one part of the plan. Now find the other part.",
-     "hint": "Find what was hard at first. Then find what fixed it."
+     "hint": "Find what was hard at first. Then find what fixed it.",
+     "pic": "/pics/t2c-handrail-concrete-steps.webp",
+     "alt": "A metal handrail curves along a few concrete steps."
     }
    }
   },
@@ -395,7 +401,9 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
      "proof": [
       "Its neck has extra bones that let it twist so far."
      ],
-     "hint": "Skip the but sentence. What do the other sentences tell about?"
+     "hint": "Skip the but sentence. What do the other sentences tell about?",
+     "pic": "/pics/barn-owl.webp",
+     "alt": "A barn owl with a round white face"
     }
    }
   },
@@ -531,7 +539,9 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
       "proof": [
        "When the duck pushes back, the skin opens wide, like a fan."
       ],
-      "hint": "Which part of the foot changes shape as the duck paddles?"
+      "hint": "Which part of the foot changes shape as the duck paddles?",
+      "pic": "/pics/mallard-duck-on-pond.webp",
+      "alt": "A mallard duck with a green head on a pond"
      }
     }
    ],
@@ -601,7 +611,7 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
    "alt": "A round cactus covered with long, sharp spines, up close.",
    "picAfter": true,
    "unseen": true,
-   "text": "A cactus has spines instead of leaves. Big, flat leaves lose a lot of water into the air. Thin, sharp spines lose very little. The spines also keep hungry and thirsty animals from biting into the juicy stem. When many spines grow close together, they even make a bit of shade for the cactus. Since the cactus has no regular leaves, its green stem does the job of making food from sunlight.",
+   "text": "A cactus has spines instead of leaves. Big, flat leaves lose a lot of water into the air. Thin, sharp spines lose very little. The spines also keep hungry and thirsty animals from eating the juicy stem. When many spines grow close together, they even make a bit of shade for the cactus. Since the cactus has no regular leaves, its green stem does the job of making food from sunlight.",
    "asks": [
     {
      "q": "How are the first three sentences built?",
@@ -638,7 +648,7 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
      ],
      "answer": "They protect it from being eaten.",
      "proof": [
-      "The spines also keep hungry and thirsty animals from biting into the juicy stem."
+      "The spines also keep hungry and thirsty animals from eating the juicy stem."
      ],
      "slot": "also",
      "label": "Also:",

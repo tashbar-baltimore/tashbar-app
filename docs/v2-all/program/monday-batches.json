@@ -1,39 +1,11 @@
 [
  {
-  "id": "M2-VERIFY-L23-VER",
-  "sn": "Math",
-  "g": "2",
-  "m": "VERIFY (look)",
-  "n": 1,
-  "ids": [
-   "g2-math/pv1"
-  ],
-  "owner": "L23-VER",
-  "rev": "L-45",
-  "due": "2026-12-27"
- },
- {
-  "id": "M5-VERIFY-L68-REST",
-  "sn": "Math",
-  "g": "5",
-  "m": "VERIFY (look)",
-  "n": 1,
-  "ids": [
-   "g5-math/ord6"
-  ],
-  "owner": "L68-REST",
-  "rev": "L-45-MEAS",
-  "due": "2026-12-27"
- },
- {
   "id": "M8-VERIFY-L68-REST",
   "sn": "Math",
   "g": "8",
   "m": "VERIFY (look)",
-  "n": 4,
+  "n": 2,
   "ids": [
-   "g8-math/fn9",
-   "g8-math/solve9",
    "g8-math/sys9",
    "g8-math/est9"
   ],

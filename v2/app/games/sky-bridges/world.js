@@ -100,7 +100,7 @@ export async function createSky(canvas) {
   const skyBack = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.ShaderMaterial({ uniforms: backU, depthWrite: false, depthTest: false, fog: false,
     vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
     fragmentShader: 'uniform sampler2D a; uniform sampler2D b; uniform sampler2D c; uniform sampler2D d; uniform sampler2D e; uniform float bolt; uniform float k; uniform float storm; uniform float night; varying vec2 vU; void main(){ vec3 x = texture2D(a, vU).rgb, y = texture2D(b, vU).rgb, z = texture2D(c, vU).rgb; vec3 col = k < 0.5 ? mix(x, y, k * 2.0) : mix(y, z, k * 2.0 - 1.0); col = mix(col, texture2D(d, vU).rgb, night); col = mix(col, texture2D(e, vU).rgb * 1.3, bolt); col = mix(col, col * vec3(0.55, 0.58, 0.68), storm); gl_FragColor = vec4(pow(col, vec3(1.0 / 2.2)), 1.0); }' }));
-  skyBack.renderOrder = -9; skyBack.frustumCulled = false; scene.add(skyBack);
+  skyBack.renderOrder = -9; skyBack.frustumCulled = false; scene.add(skyBack); const _skyDir = new THREE.Vector3();
   scene.fog = new THREE.Fog(DAY.fog.clone(), 70, 520);
   const hemi = new THREE.HemisphereLight(DAY.hemi.clone(), 0x9a8a70, 1.2); scene.add(hemi);
   const sun = new THREE.DirectionalLight(DAY.sun.clone(), 2.7); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
@@ -402,7 +402,7 @@ export async function createSky(canvas) {
   let job = null, countSpeed = 1, ticker = null;
   /* ZOOM AND TRICKS (HoS 2026-12-18: "if you know the answer, you can zoom through ... do flips and tricks"): a quick right answer
      counts the planks and walks him over faster, and he does a trick on the way, never the same one twice in a row */
-  let zoom = false, trick = null, lastTrick = -1, combo = 0, onTrickF = null, trailT = 0;
+  let zoom = false, paused = false, trick = null, lastTrick = -1, combo = 0, onTrickF = null, trailT = 0;
   const TRICKS = [{ n: 'Spin!', y: 1, hi: 0.7 }, { n: 'Flip!', z: 1, hi: 1.1 }, { n: 'Cartwheel!', z: -1, hi: 0.5 }, { n: 'Twist!', tw: 1, hi: 0.9 }, { n: 'High jump!', hi: 1.8, tuck: 1 }];
   const BIG = { n: 'Double flip!', z: 2, hi: 1.9 };
   function startTrick() { combo++; let T;
@@ -522,7 +522,7 @@ export async function createSky(canvas) {
      right 2, a beam he had to fix none. On some crossings the wind rolls a stone at him: jump it (Hup!) or it bumps him (a comic stumble,
      nothing lost). On a zoom crossing his jump IS the trick. Nothing here runs while he thinks: the dash is only between facts, and doing
      nothing still walks him over (never blocks). */
-  const dash = { items: [], jy: 0, jv: 0, sprint: 0, plan: null, jumps: 0, caught: 0, cleared: 0, bumps: 0, runs: 0, offered: 0, heat: 0, pairs: 0 };
+  const dash = { items: [], jy: 0, jv: 0, sprint: 0, plan: null, pairs2: true, jumps: 0, caught: 0, cleared: 0, bumps: 0, runs: 0, offered: 0, heat: 0, pairs: 0 };
   /* G-SKY 3 (sky-dash-rev1 suspense 3): the stones answer his jumping. Each stone he clears heats the wind (heat 0-3): the next stone rolls
      faster, and at full heat (and every other stone at heat 2) two stones roll at him together (one big jump clears both). A bump cools it by one. Only between facts, never
      while he thinks, nothing lost; Calm keeps one slow stone. */
@@ -536,7 +536,7 @@ export async function createSky(canvas) {
     const n = Math.min(3, P.crystals || 0), mid = x0 + L * 0.33, sp = 1.3;   /* review sky-dash-rev1: a fixed 1.3 m apart, so short bridges still make a real arc */
     Array.from({ length: n }, (_, i) => mid + (i - (n - 1) / 2) * sp).forEach((x, i) => { const g = dashCry[i], h = n === 3 && i === 1 ? 2.4 : 2.0; g.position.set(x, deckY(x) + h, 0.25); g.visible = true; g.scale.setScalar(1); dash.items.push({ kind: 'cry', g, x, h, k: 0 }); dash.offered++; });
     if (P.rock) { const x = x0 + L * (n ? 0.62 : 0.45); dashRock.position.set(x, deckY(x) + 0.33, 0.3); dashRock.rotation.z = 0; dashRock.visible = true; dash.items.push({ kind: 'rock', g: dashRock, x, vx: 0, vy: 0, k: 0, go: false });
-      if (!calm() && (dash.heat >= 3 || (dash.heat === 2 && dash.runs % 2)) && x + 1.1 < x1 - 0.5) { const x2 = x + 1.1; dashRock2.position.set(x2, deckY(x2) + 0.3, 0.3); dashRock2.rotation.z = 0; dashRock2.visible = true; dash.pairs++; dash.items.push({ kind: 'rock', g: dashRock2, x: x2, vx: 0, vy: 0, k: 0, go: false, two: true }); } }
+      if (!calm() && dash.pairs2 && (dash.heat >= 3 || (dash.heat === 2 && dash.runs % 2)) && x + 1.1 < x1 - 0.5) { const x2 = x + 1.1; dashRock2.position.set(x2, deckY(x2) + 0.3, 0.3); dashRock2.rotation.z = 0; dashRock2.visible = true; dash.pairs++; dash.items.push({ kind: 'rock', g: dashRock2, x: x2, vx: 0, vy: 0, k: 0, go: false, two: true }); } }
   }
   function dashJump() { if (!walk || drop) return false; if (dash.jy > 0.05) return false; dash.jv = calm() ? 5.4 : 6.4; dash.jumps++; SND.step();
     if (walk.z && !trick && !walk.tricked) { walk.tricked = true; startTrick(); } return true; }
@@ -564,6 +564,7 @@ export async function createSky(canvas) {
   function loop(now) {
     requestAnimationFrame(loop);
     const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now;
+    if (paused) { renderer.render(scene, camera); return; }   /* GAMES 2.0 Pause / Take a break: the world stands still, exactly where it was */
     if (hitStop > 0) { hitStop -= raw; renderer.render(scene, camera); return; }   /* the landing freezes for a beat: you feel it hit */
     t += dt; stepSpans(dt);
     /* the far landing slides out of the haze into place */
@@ -599,7 +600,7 @@ export async function createSky(canvas) {
     if (drop) stepDrop(raw); if (tip) stepTip(raw); stepNet(dt);
     if (hollow.children.length) { hollow.userData.t += dt; const pulse = 0.65 + 0.35 * Math.sin(hollow.userData.t * 5); hollow.children.forEach(c => { const o = c.userData.o; if (c.isSprite) c.material.opacity = (o || 0.75) * pulse; else if (c.material && c.material.opacity < 1 && !c.isLineSegments) c.material.opacity = o ? o * (0.8 + 0.2 * pulse) : 0.2 + 0.18 * pulse; }); }
     /* the walk across */
-    if (walk) { walk.k += raw / (Math.max(0.85, (walk.x1 - walk.x0) / (walk.dash ? 4.6 : 7.5))) * (walk.z ? (walk.dash ? 1.35 : 1.8) : walk.creak ? 1.15 : 1) * (dash.sprint > 0 ? 1.5 : dash.sprint < 0 ? 0.55 : 1) * (stumble > 0 ? 0.3 : 1);
+    if (walk) { walk.k += raw / (Math.max(0.85, (walk.x1 - walk.x0) / (walk.dash ? 4.6 : 7.5))) * (walk.z ? (walk.dash ? 1.35 : 1.8) * (walk.z2 ? 1.35 : 1) : walk.creak ? 1.15 : 1) * (dash.sprint > 0 ? 1.5 : dash.sprint < 0 ? 0.55 : 1) * (stumble > 0 ? 0.3 : 1);
       if (walk.dash && walk.z && !walk.tricked && walk.k > 0.5 && !trick) { walk.tricked = true; startTrick(); }   /* a zoom crossing still gets its trick if he never jumped */
       if (walk.creak && walk.k >= 0.72 && !walk.leapt) { walk.leapt = true; leapT = 0.0001; SND.boing(); }   /* the leap over the last planks */
       if (walk.creak && walk.k >= 0.97 && !walk.landed) { walk.landed = true; emit(DU, walk.x1, 0.1, 0.4, 26, 2.6, 1.4); if (!calm()) { shake = 0.42; hitStop = 0.08; } SND.thunk(); }   /* GDIR feel (3): a quicker walk, about 1.5 s from landing to the next fact */ const e = walk.dash ? Math.min(1, walk.k) : ease(walk.k);   /* the Sky Dash: an even run he can time his jumps on */ boyX = walk.x0 + (walk.x1 - walk.x0) * e; guideX = walk.g0 + (walk.x1 - gOff() - walk.g0) * ease(walk.k - 0.15);
@@ -675,7 +676,10 @@ export async function createSky(canvas) {
     camera.position.copy(cam.pos); camera.lookAt(cam.look);
     if (shake > 0.002) { camera.position.x += (Math.random() - 0.5) * shake; camera.position.y += (Math.random() - 0.5) * shake; shake *= Math.exp(-dt * 9); }
     sky.position.copy(camera.position);
-    skyBack.position.set(camera.position.x, camera.position.y + 250, camera.position.z - 1800); backU.k.value = duskT; backU.storm.value = near; backU.night.value = nightT; backU.bolt.value = nightT * Math.max(0, flashT) * 3.2;
+    /* FIX-SKY-LEVELS (MONDAY FIX-PLAY-K1 gap e): the painted sky turns with the way the camera looks (yaw only). It stood straight ahead
+       along -z, so a camera looking sideways (the end card) saw its edge and the orange dome glow beyond it. In play the camera looks along -z: no change. */
+    camera.getWorldDirection(_skyDir); const skyYaw = Math.atan2(-_skyDir.x, -_skyDir.z);
+    skyBack.rotation.set(0, skyYaw, 0); skyBack.position.set(camera.position.x - Math.sin(skyYaw) * 1800, camera.position.y + 250, camera.position.z - Math.cos(skyYaw) * 1800); backU.k.value = duskT; backU.storm.value = near; backU.night.value = nightT; backU.bolt.value = nightT * Math.max(0, flashT) * 3.2;
     seaG.position.x = camera.position.x * 0.9;
     back.position.x = camera.position.x * 0.6;
     peaks.position.x = camera.position.x * 0.92;
@@ -722,14 +726,20 @@ export async function createSky(canvas) {
     lose() { if (!crystal.visible) return; crystal.userData.lose = true; crystal.userData.k = 0; },
     creak() { creakNext = true; },
     /* G-SKY 2, the Sky Dash: the game lays out the next crossing from his answer; the player jumps and sprints */
-    dashNext(plan) { dash.plan = plan || null; }, jump: dashJump, sprint(d) { dash.sprint = d; }, onDash(f) { onDashF = f; },
+    dashNext(plan) { dash.plan = plan || null; }, dashPairs(on) { dash.pairs2 = !!on; },   /* GAMES 2.0 stages: two stones at once only in the last stage */
+ jump: dashJump, sprint(d) { dash.sprint = d; }, onDash(f) { onDashF = f; },
     crossing() { return !!(walk && !drop); },
     dashStats() { return { heat: dash.heat, pairs: dash.pairs, jumps: dash.jumps, caught: dash.caught, cleared: dash.cleared, bumps: dash.bumps, runs: dash.runs, offered: dash.offered, live: dash.items.map(o => ({ kind: o.kind, x: +o.x.toFixed(2), done: o.done || false, vis: o.g.visible })), jy: dash.jy }; },   /* G-SKY: the next crossing is the creaking bridge */
     perch(on) { perch.on = !!on; }, perched() { return perch.on; },
     burst(big) {   /* G-SKY: a milestone firework over the far island (gold and crystal light; Calm: one small one) */
       const fx = (far ? far.position.x : boyX + 6), n = calm() ? 1 : big ? 4 : 2;
       for (let i = 0; i < n; i++) setTimeout(() => { emit(i % 2 ? CR : GL, fx + (i % 2 ? 3 : -3) + Math.random() * 2, 6 + Math.random() * 2.5, -5, big ? 44 : 30, 6, 2); SND.chime(); }, i * 230); },
-    zoom(on) { zoom = !!on; }, zooming() { return zoom; }, onTrick(f) { onTrickF = f; },
+    zoom(on) { zoom = !!on; }, zooming() { return zoom; },
+    /* GAMES 2.0, the banked Sky Boost (HoS 2026-12-23: a speed reward is saved up and fired by him, never automatic, never in his answer time):
+       fired on a crossing, he speeds over with a trick; fired again on the same crossing (a second charge), a Double boost. 0: nothing to boost now. */
+    boost() { if (!walk || drop || walk.creak || walk.k >= 0.92) return 0; if (walk.z2) return 0; if (walk.z) { walk.z2 = true; if (!trick) startTrick(); return 2; }
+      walk.z = true; zoom = true; if (!trick && !walk.tricked) { walk.tricked = true; startTrick(); } return 1; },
+    pause(on) { paused = !!on; }, isPaused() { return paused; }, onTrick(f) { onTrickF = f; },
     cheer() { cheer = 1.4; }, talk() { talk = 2.2; }, wait(on) { waiting = !!on; },
     upgrades(u) { railsOn = !!u.rails; lampsOn = !!u.lamps; starsOn = !!u.stars; beaconOn = !!u.beacon; fireworksOn = !!u.fireworks; cometOn = !!u.comet; countSpeed = u.fast ? 1.7 : 1; eagleGear = !!u.eagle; eagle.visible = eagleGear; goldBeams = !!u.gold; },
     /* the finale: the market's lamps light, one for each crystal; the villagers cross his road; a rainbow over the Great Gap */

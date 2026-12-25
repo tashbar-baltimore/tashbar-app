@@ -1,0 +1,47 @@
+diff --git a/v2/app/g3-math/frac3e.js b/v2/app/g3-math/frac3e.js
+index 91935fe43..fcf693d42 100644
+--- a/v2/app/g3-math/frac3e.js
++++ b/v2/app/g3-math/frac3e.js
+@@ -21,13 +21,25 @@
+       first.then = { kind: 'pad', n: a, say: 'How many parts are shaded? That is the top: ?/' + d + '.', show: strip(w, a), short: 'name ' + right,
+         why: d + ' equal parts in all, ' + a + ' shaded: <b>' + right + '</b>.' }; return first; }
+   };
++  /* FIX-FRAC3E-S1 (12-24): the practice and the check act on the cake strip on the scene's board, not a row of choices or a keypad alone.
++     fix: Avi's cut (unequal, on the board) is not fair; he cuts the cake fair himself and shades Avi's piece.
++     copy: Zeidy's cake (on the board) is cut and shaded; he makes the same on his strip (count the parts, count the shaded), then writes the top. */
++  I.fix = function () { var n = PV.pick([3, 4, 5, 6]), w = []; for (var i = 0; i < n; i++) w.push(PV.pick([1, 2, 3])); var lo = Math.min.apply(null, w); if (Math.max.apply(null, w) < 2 * lo) w[R(0, n - 1)] = 2 * lo + 1;
++    /* REV-FIX-FRAC3E-S1: the number is not said; he counts Avi's parts on the board (blind: the help line does not name it) */
++    var it = I.cut(n, 1); it.show = strip(w); it.blind = true; it.say = 'Avi cut his cake. Not fair! Cut as many parts as Avi. Make them equal. Shade 1 for Avi.'; it.short = 'fix ' + n;
++    it.why = 'Avi has ' + n + ' parts. Fair parts are the same size. Avi gets <b>1/' + n + '</b>.'; return it; };
++  I.copy = function () { var d = PV.pick([3, 4, 5, 6, 8]), a = R(1, d - 1), w = []; for (var i = 0; i < d; i++) w.push(1);
++    var it = I.cut(d, a); it.show = strip(w, a); it.blind = true; it.say = 'Make your cake like Zeidy\'s. Cut and shade it the same.'; it.short = 'copy ' + a + '/' + d;
++    it.why = 'Zeidy\'s cake has ' + d + ' equal parts. ' + a + ' are shaded: <b>' + a + '/' + d + '</b>.';
++    it.then = { kind: 'pad', n: a, say: 'How many parts are shaded? That is the top: ?/' + d + '.', show: strip(w, a), short: 'name ' + a + '/' + d,
++      why: d + ' equal parts in all, ' + a + ' shaded: <b>' + a + '/' + d + '</b>.' }; return it; };
+   var KEPT = PV.keep(I, function (it) { var k = it.kind; return k === 'fline' || k === 'fcut' ? it.a + '/' + it.d : k === 'fbar' ? it.n + '/' + it.d : k === 'trays' ? it.n + '/' + it.b : k === 'fcmp' ? it.a1 + '/' + it.b1 + it.n + it.a2 + '/' + it.b2 : null; });   /* the grower shows the fractions he made (review l23g3-s1-fresh3) */
+   var LEVELS = [   /* F6: a short try of 6; The Bakery does the rest */
+-    { name: 'Cut it fair', n: 2, gen: function (k) { return k ? I.fair() : I.cut([4, 3, 6][turn++ % 3], 1); } },
+-    { name: 'Top and bottom', n: 2, gen: function (k) { return k ? I.name() : I.cut(); } },
++    { name: 'Cut it fair', n: 2, gen: function (k) { return k ? I.fix() : I.cut([4, 3, 6][turn++ % 3], 1); } },
++    { name: 'Top and bottom', n: 2, gen: function (k) { return k ? I.copy() : I.cut(); } },
+     { name: 'More parts', n: 2, gen: function (k) { return k ? I.cut(PV.pick([5, 6])) : I.cut(8); } }
+   ];
+-  var checkSet = function () { return [I.cut(4), I.name(), I.fair(), I.name(), I.cut(8), I.cut(3)]; };   /* review 6: two items where he names the fraction himself */
++  var checkSet = function () { return [I.cut(4), I.copy(), I.fair(), I.name(), I.fix(), I.cut(3)]; };   /* review 6: two items where he names the fraction himself (copy names the top, name both); FIX-FRAC3E-S1: 4 of 6 on the strip, the fair-or-not choice and naming from a picture stay */
+ 
+   var S = [];
+   S.push({ id: 'hook', sec: 'warm', label: 'Zeidy\'s honey cake', run: function (sc) {
+diff --git a/v2/app/stage/pv.js b/v2/app/stage/pv.js
+index 5f816147b..93f8e3c3f 100644
+--- a/v2/app/stage/pv.js
++++ b/v2/app/stage/pv.js
+@@ -1055,7 +1055,8 @@
+         '<div style="text-align:right"><button class="trade" id="fck" style="font-size:22px;padding:12px 26px">Check</button></div>');
+       var drawCu = function () { var h = ''; for (var k = 1; k <= cp; k++) h += '<button class="fbp' + (cs[k] ? ' on' : '') + '" data-cs="' + k + '" aria-label="piece ' + k + '"></button>';
+         $('#fcs').innerHTML = h; $('#fcl').textContent = quiet ? '?' : (csn() ? csn() + '/' + cp : String(cp));
+-        if (!quiet) $('#rl').innerHTML = cp === it.d ? (csn() ? csn() + ' of ' + cp + ' equal parts' : 'Now shade ' + it.a + '.') : (cp === 1 ? 'One whole piece' : cp + ' equal parts') + '. We need ' + it.d + '.';
++        if (!quiet && it.blind) $('#rl').innerHTML = csn() ? csn() + ' of ' + cp + ' parts shaded' : (cp === 1 ? 'One whole piece' : cp + ' parts');   /* FRAC3E 12-24 it.blind: he finds the count on the picture (Avi's or Zeidy's strip), so the line never names it */
++        else if (!quiet) $('#rl').innerHTML = cp === it.d ? (csn() ? csn() + ' of ' + cp + ' equal parts' : 'Now shade ' + it.a + '.') : (cp === 1 ? 'One whole piece' : cp + ' equal parts') + '. We need ' + it.d + '.';
+         $$('#fcs [data-cs]').forEach(function (b) { b.onclick = function () { var k = +b.dataset.cs; cs[k] = !cs[k]; STAGE.tone([[480 + k * 35, .03, .05, 'sine']]); drawCu(); }; }); };
+       $$('[data-cu]').forEach(function (b) { b.onclick = function () { cp = Math.max(1, Math.min(12, cp + +b.dataset.cu)); cs = {}; STAGE.tone([[400 + cp * 30, .04, .06, 'sine']]); drawCu(); }; });
+       drawCu();

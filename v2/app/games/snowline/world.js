@@ -36,6 +36,7 @@ export async function createWorld(canvas, opt) {
   /* SKI (The Cedar Peak Cup, seat G-SKI, MONDAY 2026-12-22 section 2): the course bends, mogul rows to jump, a pull to steer against.
      Only with opt.ski (Cedar Peak, and Snowline since G-SNOW 2026-12-22). */
   const FREE = !!opt.free;   /* G-SNOW GAME LOOP FIRST (2026-12-22): he steers across the gate line himself; the gate he skis through is his answer */
+  const CLEAR = !!opt.clear;   /* CEDAR-PEAK-2 (opt-in; Snowline does not set it): the pines and rocks stand further from the trail, so none stands in front of the gates he reads, the coach or the finish */
   const SKI = !!opt.ski, CALM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const bend = { cur: 0, tgt: 0 }, bendU = { value: 0 }, BL = 60;
   function bx(z) { if (!SKI || !bend.cur) return 0; const d = Math.max(0, -z); return d < BL ? bend.cur * (d / BL) * (d / BL) : bend.cur * (1 + 2 * (d - BL) / BL); }   /* how far the course has curved sideways at z (metres ahead) */
@@ -144,8 +145,8 @@ export async function createWorld(canvas, opt) {
   const props = [];
   function seedProps() {
     props.length = 0; const r = rnd(1234 + (M.seed || 0));
-    for (let i = 0; i < NP; i++) { const side = r() < 0.5 ? -1 : 1; const x = side * (7.5 + Math.pow(r(), 0.8) * 46); props.push({ kind: 'pine', i, x, s: Tr - 15 + r() * 260, sc: 1.6 + r() * 2.4, rot: r() * 6.28, on: r() < M.trees * (Math.abs(x) < 14 ? 0.9 : 1) }); }
-    for (let i = 0; i < NR; i++) { const side = r() < 0.5 ? -1 : 1; props.push({ kind: 'rock', i, x: side * (6.6 + r() * 30), s: Tr - 15 + r() * 260, sc: 1 + r() * 2.8, rot: r() * 6.28, on: r() < M.rocks + 0.05 }); }
+    for (let i = 0; i < NP; i++) { const side = r() < 0.5 ? -1 : 1; const x = side * (CLEAR ? 12.5 + Math.pow(r(), 0.8) * 41 : 7.5 + Math.pow(r(), 0.8) * 46); props.push({ kind: 'pine', i, x, s: Tr - 15 + r() * 260, sc: 1.6 + r() * 2.4, rot: r() * 6.28, on: r() < M.trees * (Math.abs(x) < 14 ? 0.9 : 1) }); }
+    for (let i = 0; i < NR; i++) { const side = r() < 0.5 ? -1 : 1; props.push({ kind: 'rock', i, x: side * (CLEAR ? 11.5 + r() * 25 : 6.6 + r() * 30), s: Tr - 15 + r() * 260, sc: 1 + r() * 2.8, rot: r() * 6.28, on: r() < M.rocks + 0.05 }); }
     for (let i = 0; i < NL; i++) props.push({ kind: 'lan', i, x: (i % 2 ? 1 : -1) * 6.2, s: Tr + 8 + Math.floor(i / 2) * 32, sc: 1.25, rot: 0, on: !!M.lan || lanternsOn });
   }
   /* the painted slope (order SNOW2-PICS-2, review 2 "two styles"): when the painted pines and rocks are in art/, they stand as boards that face
@@ -311,7 +312,7 @@ export async function createWorld(canvas, opt) {
     [-1.35, 1.35].forEach((dx, k) => { const p = new THREE.Mesh(poleGeo, poleMats[k]); p.position.x = dx; p.scale.y = 0.9; g.add(p); });
     scene.add(g); const o = { m: g, x, s, done: false, ramp: true }; mounds.push(o); return o; }
   /* ---------- the run: speed, steering, the camera ---------- */
-  const st = { x: 0, tx: 0, vx: 0, speed: 0, want: 13, tuck: false, hold: false, last: performance.now(), t: 0, lean: 0, frames: 0, slowT: 0, paused: false, ride: false, stumble: 0, cf: 0.6, air: 0, zoom: 0, combo: 0, trick: null, hold: 0, go: false, clip: 0 };
+  const st = { thr: 1, x: 0, tx: 0, vx: 0, speed: 0, want: 13, tuck: false, hold: false, last: performance.now(), t: 0, lean: 0, frames: 0, slowT: 0, paused: false, ride: false, stumble: 0, cf: 0.6, air: 0, zoom: 0, combo: 0, trick: null, hold: 0, go: false, clip: 0 };
   let onPass = null, onNear = null, onTrick = null, onCross = null;
   /* ZOOM AND TRICKS (HoS 2026-12-18: "if you know the answer, you can zoom through ... do flips and tricks ... so the repetition isn't so great"):
      a quick right gate (the game says fast) tucks him to the gate at speed and brings the next gate up sooner; through the gate he jumps and
@@ -346,9 +347,9 @@ export async function createWorld(canvas, opt) {
     let dt = Math.min((now - st.last) / 1000, 0.05); st.last = now; if (st.paused) dt = 0; st.t += dt;
     /* speed: glide; while the gates are up and he has not chosen, a steady cruise (7 m/s) so he can read; only in the last few metres,
        if he still has not chosen, slow and stop in front of them and wait (review 1, point 4: he used to brake almost to a stop at every gate) */
-    let want = st.ride ? st.want * (st.tuck ? 1.3 : 1) : 4;
+    let want = st.ride ? st.want * (st.tuck ? 1.3 : 1) * st.thr : 4;   /* thr: his own throttle (CEDAR-PEAK-2, opt-in: 1 unless the game sets it) */
     if (st.zoom && G && G.chosen >= 0 && !G.passed) want = Math.max(want, st.want * 1.9);   /* he knew it: he zooms to the gate */
-    if (FREE && st.go && G && G.chosen < 0) { want = Math.max(want, st.want);   /* he pushed on: no slowing, he skis the line he is on */
+    if (FREE && st.go && G && G.chosen < 0) { want = Math.max(want, st.want * st.thr);   /* thr is 1 unless the game sets it (CEDAR-PEAK-2) */   /* he pushed on: no slowing, he skis the line he is on */
       if (G.s - Tr < 12 && Math.abs(st.tx - st.x) > 0.6) want = Math.min(want, 2.5); }   /* still carving across to his gate near the line: he slows, so he gets there */
     else if (G && G.chosen < 0) { const d = G.s - Tr; if (d < 40) want = Math.min(want, 7); if (d < 14) want = Math.min(want, 2.2 + (d - 9.5) * 1.1); if (d < 9.5) want = 0; }
     st.speed += (want - st.speed) * Math.min(1, dt * 2.2); Tr += st.speed * dt;
@@ -508,6 +509,10 @@ export async function createWorld(canvas, opt) {
     setMood, spawnGates,
     ride(on) { st.ride = !!on; },
     tuck(on) { st.tuck = !!on; },
+    /* CEDAR-PEAK-2 (opt-in, inert unless called): his throttle (speed up, slow down, a turbo he fires), the gates taken away unanswered (a skip),
+       and where he is on the screen (a finger steers toward itself) */
+    throttle(m) { st.thr = Math.max(0.3, Math.min(2, +m || 1)); }, dropGates() { clearGates(); },
+    meScreen() { const p = new THREE.Vector3(); skier.getWorldPosition(p); p.project(camera); const r = canvas.getBoundingClientRect(); return { x: r.left + (p.x + 1) / 2 * r.width, y: r.top + (1 - p.y) / 2 * r.height }; },
     pause(on) { st.paused = !!on; }, isPaused() { return st.paused; },
     speed(v) { st.want = v; }, want() { return st.want; },
     gold(on) { goldPoles = !!on; },
@@ -557,6 +562,6 @@ export async function createWorld(canvas, opt) {
     bendNow() { return bend.cur; }, fps() { return GM ? GM.fps : Math.round(st.fpsE || 0); }, meter() { return GM ? Object.assign(GM.report(), { q: GQ.q }) : null; },
     /* a reward he earned (a streak milestone, a section, a race): fireworks over the slope ahead; never on a miss, never over the gates */
     cheer(big) { if (!GF) return; const y = H(st.x, Tr + 18); GF.fireworks({ x: st.x, y: y + 2, z: -18 }, big ? 4 : 2); }, moguls() { return moguls.filter(r => !r.done).map(r => r.s - Tr); },
-    stats() { return { frames: st.frames, pr, speed: st.speed, Tr, sled: sledM.visible, gates: G ? G.gates.map(g => g.w) : [], chosen: G ? G.chosen : -1 }; }
+    stats() { return { x: st.x, tx: st.tx, thr: st.thr, frames: st.frames, pr, speed: st.speed, Tr, sled: sledM.visible, gates: G ? G.gates.map(g => g.w) : [], chosen: G ? G.chosen : -1 }; }
   };
 }

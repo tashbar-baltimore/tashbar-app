@@ -18076,6 +18076,46 @@
    "teaching": "pass",
    "date": "2026-12-24T01:30Z",
    "note": "Claude look, not a person's (CORE29-LOOK-X): robot 2 plays FAILS 0 at 1366 and 390 (emulated Chromium, not hardware or a child); every screen viewed. Dot's 5 defects hold fixed: the hook is a guess, teach5 shows 5, 8, 11 (+3) against 1, 2, 4, 8 (not arithmetic), 4 jars = 3 gaps so 20 jars = 19 gaps, 5 + 19 x 3 = 62 and his guess; teach3 says the step; the grower is 21 answers. He plots each jar's point on the chart and his points stay as tags on the table. Notes for the owner, not blocking: at 1366 the chart is a see-through panel over the boys (faces show through; make it opaque); on we1 and we2 Next lands at 832-852 px once the hint and the praise line show (before he answers every button is above 768)."
+  },
+  {
+   "lesson": "g8-math/solve9",
+   "commit": "8c40645d3",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS6fHAK3NWaT6FKnWgp",
+   "builder": "Math builders; fixes by COORD 50ad327be/93c11b1c1 (solve9) and session_01RanvkmNQFv2F4bBDimMPvS 518d08984 (ord6), restored file-exact by 8c40645d3 after 1b400a918 reverted them",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-24T02:39Z",
+   "note": "CORE29-LOOK-AFTER. Local build of 8c40645d3 in emulated Chromium (board host not reachable from this seat). Robot 1366 all right + 390 with misses: FAILS 0; mistakes.js 0. solve9: 'challah' for one, bakery counter model, every screen inside 768. ord6: 1b shape (today, warm-ups, watch me, together, your turn L1-3, on your own, done), no big moment/mixed review, every screen inside 768. 390: long expressions (4x[29-(2+4)], 3(x+5)=3x+15) readable, keypad and choices fit. The reviewer only restored others' exact files (no authoring)."
+  },
+  {
+   "lesson": "g5-math/ord6",
+   "commit": "8c40645d3",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS6fHAK3NWaT6FKnWgp",
+   "builder": "Math builders; fixes by COORD 50ad327be/93c11b1c1 (solve9) and session_01RanvkmNQFv2F4bBDimMPvS 518d08984 (ord6), restored file-exact by 8c40645d3 after 1b400a918 reverted them",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-24T02:39Z",
+   "note": "CORE29-LOOK-AFTER. Local build of 8c40645d3 in emulated Chromium (board host not reachable from this seat). Robot 1366 all right + 390 with misses: FAILS 0; mistakes.js 0. solve9: 'challah' for one, bakery counter model, every screen inside 768. ord6: 1b shape (today, warm-ups, watch me, together, your turn L1-3, on your own, done), no big moment/mixed review, every screen inside 768. 390: long expressions (4x[29-(2+4)], 3(x+5)=3x+15) readable, keypad and choices fit. The reviewer only restored others' exact files (no authoring)."
   }
  ]
 }

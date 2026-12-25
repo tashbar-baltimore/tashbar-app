@@ -277,3 +277,41 @@ a fresh review (another seat) of this version.
 - **Found while playing and fixed (game.js, river.css):** Tab left the miss bar / How to do it for the HUD buttons: focus now stays in the open box and How to do it takes it. **Pause** (none before): button, P, or leaving the tab; boat, barge, clock and steering stop; a cover hides the rope; Escape / Keep going resumes the same rope; a How to do it that was open stays paused until Got it.
 - **Checks:** game-mistakes.js FAILS 0, river-monkey.js FAILS 0, word-tower.js FAILS 0; plays W3 and W7 at 1366 (keyboard), W4 at 390 (touch) with misses, idle, pause, help: 0 page errors; pictures looked at (rope, miss, idle, paused, How to do it, end).
 - **Next (exact):** another session re-checks the focus and Pause fixes (play any level at both sizes: miss, Tab, P, Escape); then the SHOULDs (more slips on W10 W12 W14; W0 review label); Chromebook FPS.
+
+## PASS 4: YEAR-LONG LEVELS (2026-12-24 05:00 UTC on, session_01JPKZXDSYPw7HZBdZUg2t7c; work branch `claude/festive-wright-71rmhk-river`, before = v2-all d0a3a7429)
+Asked (Meir 6:40 PM ET, GAMES-2-REBUILD last section + the Enterprise lane message): 3 levels that truly differ (new learner, growing,
+fluent/older), each with one real change that uses the skill; strong teaching before he plays alone; W10/W12/W14 middle bias; exact
+labels; a visible goal; no idle credit; 1366 keys + number pad and 390 touch.
+
+**Skill → level → what changes (data, no new system):**
+| River | Levels (skill, half.js) | What he does | The change that uses the skill |
+|---|---|---|---|
+| 1 The Upper River, new learner | W0-W3 (dec3, efr5, mix5, dec5) | finds the place on a rope with every board | the first run of a level: **Watch me** (the rope picture, the right place, the steps) then **Together** (the counting steps on the card, he finds it), then alone. Neither pays or counts; a fresh rope replaces each. Set once he gets Together right (`P.lvT`). |
+| 2 Adding, growing | W4 (afr5; 59 add / take-away ropes) | sails the jump | a **lit start buoy** bobs at the first number ("Start at the light on 3/8."); Together and How to do it say "Start at the light on 3/8. Count 4 marks on." |
+| 3 The River Mouth + Open Sea, fluent/older | W11-W16 (fdp7, dec8, int7a/b, rat8a/b; 41 spot ropes) | counts the marks himself | **sea fog**: only the end boards and 0 show ("Sea fog! Only the end boards show. Count the marks."); How to do it still shows every board. |
+The goal stays in view: the harbour shul on the horizon comes nearer rope by rope (since 12-22), the race with Reb Mendel, fast water, the gull.
+
+**Measured (exact SHAs):**
+- Right place lowest/middle/highest on spot ropes over 20 deals (`rdist`): before d0a3a7429 W10 16/58/26, W12 14/57/29, W14 43/57/0;
+  after 87748fca7 W10 15/45/40, W12 36/36/29, W14 29/36/36. Other levels unchanged. How: real slips on both sides (W10 halves r+1/r+2,
+  tenths miscounts 0.2/0.3 since 0.1 sits too close to be its own channel; W12 a second count slip each way, the four 1/3-type ropes in a
+  window where the tenths fall below, above or around; W14 products with room below, a second miscount on division).
+- Idle: the boat waits before the rope until he rows (Row, Space, ▲, number pad 5/8); 10 s idle at W1, W4, W12: nothing judged, no pay.
+- Pause: clock 44.94 → 44.99 (W1), 61.74 → 61.79 (W4 phone), 39.66 → 39.71 (W12) over 2.5 s.
+- Plays (scripted player, held keys or held touch): W1 1366 keys, W4 390 touch, W12 1366 keys: Watch me → Together → counted ropes
+  ("3 of 12" counts only from the third rope), misses with the miss box and Tab trapped, 0 page errors.
+
+**Number pad:** 4/6 steer, 8 rows hard, 2 slows, 5 / Enter row.
+
+**Next step (exact):** a fresh reviewer (not this session) plays W1, W4, W12 at 1366 (keys and number pad) and 390 (touch), new player
+each (clear localStorage `riverrun1`), and scores feel/words; then extend the year from data: the start buoy (`from`) on the jump ropes of W5 and W8 (add with
+different bottoms, add decimals); fog already covers W11-W16; then Chromebook FPS and a person look. Art: none missing for these three (buoy
+is a lit float + a plank board, same as the rope's own).
+
+**Open:** W2 the right place is highest on 57% (pre-existing, under the 60% line); W16 has only 5 spot ropes.
+
+## 2026-12-25 01:50 UTC — G-WATER-9, River flagship candidate (session_01JPKZXDSYPw7HZBdZUg2t7c, lock `claude/claim-g-water-9`)
+- **Done:** `671c558f4` on `claude/festive-wright-71rmhk-river2` (from `fc16892f9`, which stays for REV-GORGE-4): the fork between stages (earned fast water, rocks, boost, race lead; calm water), channel boards kept whole on a phone, gorge boards one even rule (≤7 on a phone, decimal ropes keep decimals). Evidence: MONDAY note DEC25 01:50 UTC.
+- **Next step:** wait for REV-RIVER-FLAG-1 (fresh cold review); meanwhile, if useful, Stage 1 as a cargo run with a dock at each stage end. Fix what the review sends back on the same branch.
+- **Why:** Meir 19:43 ET asked for distinct stages, rewarded route choice and visible progression; the fork is the route choice, earned by skill, never by time.
+- **Checks:** build `V2_OUT=<dir> node v2/build.js`; scratch driver river8.js (`JUMP`, `NP`, `Q`, `MISSRES=all`, `FAR`, `SLOW`, `FORK=calm`, `SHUTTRY`); gorge boards: `window.__river.gm(lv, i)` returns the boards for any rope.

@@ -144,7 +144,9 @@ RDR(Object.assign({ code: 'RDG.RR0043.L08', game: { game: 'word-tower', skill: '
      "proof": [
       "But I think we lost because we stopped practicing."
      ],
-     "hint": "Some say one thing. What does Mendy think?"
+     "hint": "Some say one thing. What does Mendy think?",
+     "pic": "/pics/read-lit-cheering-the-winners.webp",
+     "alt": "A boy in a red jersey claps for the cheering team in blue while his own teammates look down"
     }
    }
   },
@@ -241,7 +243,9 @@ RDR(Object.assign({ code: 'RDG.RR0043.L08', game: { game: 'word-tower', skill: '
      ],
      "proofAll": true,
      "partNote": "Now find the part that is only a guess.",
-     "hint": "What really happened? What is only imagined?"
+     "hint": "What really happened? What is only imagined?",
+     "pic": "/pics/row-of-yellow-buses.webp",
+     "alt": "A long row of yellow buses parked under trees"
     }
    }
   },
@@ -445,7 +449,9 @@ RDR(Object.assign({ code: 'RDG.RR0043.L08', game: { game: 'word-tower', skill: '
        "Most people who are struck by lightning live through it.",
        "Many have burns or trouble hearing for a while, and then they heal."
       ],
-      "hint": "Watch the big word “always.” Does the article say that everyone dies?"
+      "hint": "Watch the big word “always.” Does the article say that everyone dies?",
+      "pic": "/pics/lightning.webp",
+      "alt": "Bright lightning bolts flashing from a dark cloud at night"
      }
     },
     {
@@ -480,7 +486,9 @@ RDR(Object.assign({ code: 'RDG.RR0043.L08', game: { game: 'word-tower', skill: '
        "But they cannot say which street it will hit.",
        "One may lose its roof, while the other loses only a few leaves."
       ],
-      "hint": "Knowing a storm may come is not knowing where it lands. Read what the experts cannot do."
+      "hint": "Knowing a storm may come is not knowing where it lands. Read what the experts cannot do.",
+      "pic": "/pics/storm-clouds-over-america-from-space.webp",
+      "alt": "Satellite photo of North America with a big curl of storm clouds over the middle of the country"
      }
     },
     {
@@ -513,7 +521,9 @@ RDR(Object.assign({ code: 'RDG.RR0043.L08', game: { game: 'word-tower', skill: '
       "proof": [
        "Most of the damage was to homes near the water."
       ],
-      "hint": "Read the 1972 part to the end. Where did the worst damage happen?"
+      "hint": "Read the 1972 part to the end. Where did the worst damage happen?",
+      "pic": "/pics/game-river-open-2.webp",
+      "alt": "A brown flooded river at dawn with floating branches and a red and white buoy washed loose, a harbour town behind."
      }
     }
    ]

@@ -1,0 +1,19 @@
+{
+ "seat": "G-TOWER re-check of pass 4 (M1-M4 of word-tower-pass4-rev1 + the R5-3 bank fix)",
+ "reviewer": "session_011zsETKtNL2BzQzdSm2JrYd (built and fixed none of Word Tower)",
+ "date": "2026-12-24",
+ "page": "v2/app/games/word-tower/ as in claude/v2-all 2026-12-24 ~10:00 UTC (fixes of c96ff4c68)",
+ "how": "Code read of game.js/bank.js at the fix lines; the game's own example() rule (game.js 349-361) run in the page against the live bank (word-tower-pass4-rev2-example-check.js); keyboard-only Playwright plays (word-tower-pass4-rev2-driver.js: Enter on Start, 1-9 picks, Enter/Tab in boxes, ArrowUp sails) of R3-4, R5-3, RR-0030 at 1366 (deviceScaleFactor 0.5, same layout). Emulated Chromium, not a person or a Chromebook. PARTIAL: my driver did not reach the end-of-trip screen or a coached lantern message in play, so M3 and M4 are checked in code only.",
+ "results": {
+  "M1 '^' in the example's reason": "FIXED (code): game.js 369 strips tags, '^' and '*' from the why line.",
+  "M2 example of another skill": "PARTLY FIXED. R5-3 'Follow it back. How did Yossi help make the minyan?' now gets the plain steps in play (no off-skill example). R5-3 'Why could he not get out? Tap the cause.' got 'Why does the wallet matter so much? Tap the reason.' (a why/reason example: close enough). STILL FAILS on Review Room floors, which mix question types in one floor: the rule treats 'same floor' as 'same skill', so RR-0030 'What do the birds with long legs eat?' (find the fact) gets 'What will happen if you do these two jobs?' (predict) as its worked example (score 4, top of 5; example-check output). Fix idea: on RR- floors require the same question kind too, or give the plain steps.",
+  "M3 focus on the end-of-trip screen": "FIXED in code, not seen in play: game.js 492 focuses Next 400 ms after the payoff; boxNow() includes .gk-pay so Tab stays in it; P / 1-9 are ignored while .gk-pay is up (line 328, 335).",
+  "M4 phase line after coaching a lantern message": "FIXED in code (coachPick 'Find the sentence that shows it. Then tap the lantern that says the same.', line 315-316; coached miss 'That lantern does not say what the message shows.', line 442), not seen in play: the lantern messages I missed got the plain steps, whose line after Got it is 'Tap the lantern with the answer. Or steer to it and press ▲.' (fine). After a worked example on a sentence message the line was 'Check each sentence. Does this one show it?' with sentences tappable: right.",
+  "R5-3 bank item (A big snow fell / steps buried)": "FIXED: bank.js 303 now 'It was a cold night. Reb Mendel could not get out. Snow buried his steps.' key 'Snow buried his steps.'; seen in play."
+ },
+ "new_notes": [
+  "Keyboard: after 'My turn' the focus goes to the first sentence, so a boy who presses Enter twice in a row (once for My turn, once by habit) picks the first sentence at once. Consider focusing the message's question or ignoring Enter for ~0.5 s after the box closes.",
+  "The worked example 'Watch me find it' uses the pre-claimed rows (Abba knows the rule for rain...) and asks 'Does this one show it? Yes!/No' step by step: it teaches the move. Good."
+ ],
+ "verdict": "M1 and the bank fix pass; M2 still open for Review Room floors (MUST for the next owner); M3/M4 pass in code and still need one play-through look by a session that did not fix them (end-of-trip Enter/Tab/P, and a coached lantern message's phase line). Chromebook fps still owed."
+}

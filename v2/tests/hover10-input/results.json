@@ -1,0 +1,576 @@
+{
+ "page": "v2/app/lab/race10/",
+ "how": "Playwright Chromium with SwiftShader (software graphics) in a cloud container; real key, number-pad and touch (CDP) events; the driver presses Start and answers the check like a player (with 1.2-2.4 s pauses); sound counted, not listened to. NOT a Chromebook, NOT a person.",
+ "runs": {
+  "level4 keys 1366 + mastery check": {
+   "secs": 85,
+   "startSeen": [
+    "Level 4: Mountain Rescue"
+   ],
+   "checks": [
+    {
+     "head": "4 of 4 right",
+     "q": "Times Master!",
+     "msg": "You know every times fact. Keep your stars shining: play any level.",
+     "medals": [
+      "master"
+     ]
+    }
+   ],
+   "lvl": {
+    "n": 4,
+    "cargo": 0,
+    "bonusRight": 0,
+    "hintsTaken": 0,
+    "missRight": 4,
+    "rescues": 3,
+    "winds": 2,
+    "blocked": 2,
+    "open": 1,
+    "stars": 3,
+    "checkOffered": true,
+    "check": {
+     "right": 4,
+     "pass": true
+    }
+   },
+   "place": 2,
+   "right": 9,
+   "wrong": 0,
+   "nones": 2,
+   "skips": 0,
+   "turbosFired": 8,
+   "answerWindowS": {
+    "min": 3.8,
+    "median": 4
+   },
+   "paused": null,
+   "fps": 15,
+   "errs": [],
+   "ended": "9 of 9 answers right. 8 turbos. Time 73.0 s. 5 close calls. Mission done: Finish 1st or 2nd. 4 missing numbers found. 3 climbers rescued. Stars: \u2605\u2605\u2605."
+  },
+  "level4 touch 390 + mastery check": {
+   "secs": 94,
+   "startSeen": [
+    "Level 4: Mountain Rescue"
+   ],
+   "checks": [
+    {
+     "head": "4 of 4 right",
+     "q": "Times Master!",
+     "msg": "You know every times fact. Keep your stars shining: play any level.",
+     "medals": [
+      "master"
+     ]
+    }
+   ],
+   "lvl": {
+    "n": 4,
+    "cargo": 0,
+    "bonusRight": 0,
+    "hintsTaken": 0,
+    "missRight": 5,
+    "rescues": 3,
+    "winds": 3,
+    "blocked": 2,
+    "open": 1,
+    "stars": 3,
+    "checkOffered": true,
+    "check": {
+     "right": 4,
+     "pass": true
+    }
+   },
+   "place": 2,
+   "right": 11,
+   "wrong": 0,
+   "nones": 0,
+   "skips": 0,
+   "turbosFired": 10,
+   "answerWindowS": {
+    "min": 4.1,
+    "median": 4.9
+   },
+   "paused": null,
+   "fps": 36,
+   "errs": [],
+   "ended": "11 of 11 answers right. 10 turbos. Time 79.2 s. 1 close call. Mission done: Finish 1st or 2nd. 5 missing numbers found. 3 climbers rescued. Stars: \u2605\u2605\u2605."
+  },
+  "level4 numpad 1366": {
+   "secs": 85,
+   "startSeen": [
+    "Level 4: Mountain Rescue"
+   ],
+   "checks": [
+    {
+     "head": "4 of 4 right",
+     "q": "Times Master!",
+     "msg": "You know every times fact. Keep your stars shining: play any level.",
+     "medals": [
+      "master"
+     ]
+    }
+   ],
+   "lvl": {
+    "n": 4,
+    "cargo": 0,
+    "bonusRight": 0,
+    "hintsTaken": 0,
+    "missRight": 5,
+    "rescues": 3,
+    "winds": 2,
+    "blocked": 2,
+    "open": 1,
+    "stars": 3,
+    "checkOffered": true,
+    "check": {
+     "right": 4,
+     "pass": true
+    }
+   },
+   "place": 1,
+   "right": 11,
+   "wrong": 0,
+   "nones": 0,
+   "skips": 0,
+   "turbosFired": 10,
+   "answerWindowS": {
+    "min": 3.7,
+    "median": 3.9
+   },
+   "paused": null,
+   "fps": 15,
+   "errs": [],
+   "ended": "11 of 11 answers right. 10 turbos. Time 69.9 s. 2 close calls. Mission done: Finish 1st or 2nd. 5 missing numbers found. 3 climbers rescued. Stars: \u2605\u2605\u2605."
+  },
+  "level4 two wrong 1366": {
+   "secs": 99,
+   "startSeen": [
+    "Level 4: Mountain Rescue"
+   ],
+   "checks": [],
+   "lvl": {
+    "n": 4,
+    "cargo": 0,
+    "bonusRight": 0,
+    "hintsTaken": 0,
+    "missRight": 4,
+    "rescues": 3,
+    "winds": 5,
+    "blocked": 1,
+    "open": 1,
+    "stars": 1,
+    "checkOffered": false
+   },
+   "place": 4,
+   "right": 9,
+   "wrong": 2,
+   "nones": 0,
+   "skips": 0,
+   "turbosFired": 7,
+   "answerWindowS": {
+    "min": 4.8,
+    "median": 5
+   },
+   "paused": null,
+   "fps": 13,
+   "errs": [],
+   "ended": "9 of 11 answers right (1 on the second try). 7 turbos. Time 93.8 s. 3 close calls. Mission: Finish 1st or 2nd. Try again next race. 4 missing numbers found. 3 climbers rescued. Stars: \u2605\u2606\u2606. Get 3 of every 4 right the first time, then take the check."
+  },
+  "level4 pause 4 s + skip 1366": {
+   "secs": 95,
+   "startSeen": [
+    "Level 4: Mountain Rescue"
+   ],
+   "checks": [
+    {
+     "head": "4 of 4 right",
+     "q": "Times Master!",
+     "msg": "You know every times fact. Keep your stars shining: play any level.",
+     "medals": [
+      "master"
+     ]
+    }
+   ],
+   "lvl": {
+    "n": 4,
+    "cargo": 0,
+    "bonusRight": 0,
+    "hintsTaken": 0,
+    "missRight": 5,
+    "rescues": 3,
+    "winds": 2,
+    "blocked": 2,
+    "open": 1,
+    "stars": 2,
+    "checkOffered": true,
+    "check": {
+     "right": 4,
+     "pass": true
+    }
+   },
+   "place": 2,
+   "right": 10,
+   "wrong": 0,
+   "nones": 0,
+   "skips": 1,
+   "turbosFired": 8,
+   "answerWindowS": {
+    "min": 3.8,
+    "median": 4
+   },
+   "paused": {
+    "sBefore": 532.35,
+    "sAfter4s": 532.35,
+    "clockBefore": 19.08,
+    "clockAfter4s": 19.08,
+    "sameCard": true,
+    "overlay": "on",
+    "movedAfterGoOn": 30.2
+   },
+   "fps": 15,
+   "errs": [],
+   "ended": "10 of 10 answers right (1 on the second try). 8 turbos. Time 75.5 s. 6 close calls. Mission done: Finish 1st or 2nd. 5 missing numbers found. 3 climbers rescued. Stars: \u2605\u2605\u2606."
+  },
+  "level4 idle 390 (Start pressed, then nothing)": {
+   "secs": 109,
+   "startSeen": [
+    "Level 4: Mountain Rescue"
+   ],
+   "checks": [],
+   "lvl": {
+    "n": 4,
+    "cargo": 0,
+    "bonusRight": 0,
+    "hintsTaken": 0,
+    "missRight": 0,
+    "rescues": 0,
+    "winds": 7,
+    "blocked": 0,
+    "open": 1,
+    "stars": 0,
+    "checkOffered": false
+   },
+   "place": 4,
+   "right": 0,
+   "wrong": 0,
+   "nones": 12,
+   "skips": 0,
+   "turbosFired": 0,
+   "answerWindowS": {
+    "min": null
+   },
+   "paused": null,
+   "fps": 32,
+   "errs": [],
+   "ended": "0 of 0 answers right. Time 108.1 s. Mission: Finish 1st or 2nd. Try again next race. 0 missing numbers found. 0 climbers rescued. Stars: \u2606\u2606\u2606. Get 3 of every 4 right the first time, then take the check."
+  },
+  "level2 touch 390": {
+   "secs": 96,
+   "startSeen": [
+    "Level 2: Sea Cliff Run"
+   ],
+   "checks": [
+    {
+     "head": "",
+     "q": "",
+     "msg": "",
+     "medals": []
+    }
+   ],
+   "lvl": {
+    "n": 2,
+    "cargo": 0,
+    "bonusRight": 9,
+    "hintsTaken": 0,
+    "missRight": 0,
+    "rescues": 0,
+    "winds": 5,
+    "blocked": 0,
+    "open": 1,
+    "stars": 3,
+    "checkOffered": true
+   },
+   "place": 2,
+   "right": 13,
+   "wrong": 0,
+   "nones": 0,
+   "skips": 0,
+   "turbosFired": 12,
+   "answerWindowS": {
+    "min": 4.2,
+    "median": 4.8
+   },
+   "paused": null,
+   "fps": 37,
+   "errs": [],
+   "ended": "13 of 13 answers right. 12 turbos. Time 90.6 s. 2 close calls. Mission: Save 2 turbos, then fire a DOUBLE turbo. Try again next race. 9 right with no help (1 bonus turbo). Stars: \u2605\u2605\u2605."
+  },
+  "level1 1366, check answered with 2 wrong (twice)": {
+   "secs": 200,
+   "startSeen": [
+    "Level 1: Village Delivery",
+    "Level 1: Village Delivery",
+    "Level 1: Village Delivery"
+   ],
+   "checks": [
+    {
+     "head": "2 of 4 right",
+     "q": "Not yet.",
+     "msg": "Learn these: 1 \u00d7 0 = 0   10 \u00d7 1 = 10. Play Level 1 again, then try the check.",
+     "medals": [
+      "near"
+     ]
+    },
+    {
+     "head": "2 of 4 right",
+     "q": "Not yet.",
+     "msg": "Learn these: 1 \u00d7 9 = 9   0 \u00d7 2 = 0. Play Level 1 again, then try the check.",
+     "medals": [
+      "near"
+     ]
+    }
+   ],
+   "lvl": null,
+   "place": 2,
+   "right": 0,
+   "wrong": 0,
+   "nones": 0,
+   "skips": 0,
+   "turbosFired": 0,
+   "answerWindowS": {
+    "min": null
+   },
+   "paused": null,
+   "fps": 13,
+   "errs": [],
+   "ended": ""
+  },
+  "level1 1366 slow thinker (brake held all race, no turbo)": {
+   "secs": 358,
+   "startSeen": [
+    "Level 1: Village Delivery"
+   ],
+   "checks": [
+    {
+     "head": "4 of 4 right",
+     "q": "Level 2 is open!",
+     "msg": "Sea Cliff Run: Take off over the sea. Use a fact you know.",
+     "lvlOpen": 2,
+     "medals": [
+      "near"
+     ]
+    }
+   ],
+   "lvl": {
+    "n": 1,
+    "cargo": 198,
+    "bonusRight": 0,
+    "hintsTaken": 0,
+    "missRight": 0,
+    "rescues": 0,
+    "winds": 0,
+    "blocked": 0,
+    "open": 2,
+    "stars": 3,
+    "checkOffered": true,
+    "check": {
+     "right": 4,
+     "pass": true
+    }
+   },
+   "place": 4,
+   "right": 13,
+   "wrong": 0,
+   "nones": 0,
+   "skips": 0,
+   "turbosFired": 0,
+   "answerWindowS": {
+    "min": 22.4,
+    "median": 22.5
+   },
+   "paused": null,
+   "fps": 18,
+   "errs": [],
+   "ended": "13 of 13 answers right. Time 343.7 s. 21 close calls. Mission done: Get 5 right in a row. You brought 198 crystals to the village! Stars: \u2605\u2605\u2605."
+  },
+  "level3 390 slow thinker": {
+   "secs": 329,
+   "startSeen": [
+    "Level 3: Storm Canyon"
+   ],
+   "checks": [
+    {
+     "head": "4 of 4 right",
+     "q": "Level 4 is open!",
+     "msg": "Mountain Rescue: Every times fact. Answer the rescue calls.",
+     "lvlOpen": 4,
+     "medals": []
+    }
+   ],
+   "lvl": {
+    "n": 3,
+    "cargo": 0,
+    "bonusRight": 0,
+    "hintsTaken": 0,
+    "missRight": 6,
+    "rescues": 0,
+    "winds": 18,
+    "blocked": 2,
+    "open": 4,
+    "stars": 3,
+    "checkOffered": true,
+    "check": {
+     "right": 4,
+     "pass": true
+    }
+   },
+   "place": 4,
+   "right": 12,
+   "wrong": 0,
+   "nones": 0,
+   "skips": 0,
+   "turbosFired": 0,
+   "answerWindowS": {
+    "min": 22.3,
+    "median": 22.6
+   },
+   "paused": null,
+   "fps": 41,
+   "errs": [],
+   "ended": "12 of 12 answers right. Time 315.7 s. 4 close calls. Mission: Finish 1st or 2nd. Try again next race. 6 missing numbers found. Stars: \u2605\u2605\u2605."
+  },
+  "sustained 1366 from a new player: L1, check, L2, check, L3, check, L4, mastery check": {
+   "secs": 364,
+   "errs": [],
+   "startSeen": [
+    "Level 1: Village Delivery",
+    "Level 2: Sea Cliff Run",
+    "Level 3: Storm Canyon",
+    "Level 4: Mountain Rescue"
+   ],
+   "checks": [
+    {
+     "head": "4 of 4 right",
+     "q": "Level 2 is open!",
+     "msg": "Sea Cliff Run: Take off over the sea. Use a fact you know.",
+     "lvlOpen": 2,
+     "medals": []
+    },
+    {
+     "head": "4 of 4 right",
+     "q": "Level 3 is open!",
+     "msg": "Storm Canyon: Fly the canyon and the storm. Find the missing number.",
+     "lvlOpen": 3,
+     "medals": []
+    },
+    {
+     "head": "4 of 4 right",
+     "q": "Level 4 is open!",
+     "msg": "Mountain Rescue: Every times fact. Answer the rescue calls.",
+     "lvlOpen": 4,
+     "medals": []
+    },
+    {
+     "head": "4 of 4 right",
+     "q": "Times Master!",
+     "msg": "You know every times fact. Keep your stars shining: play any level.",
+     "lvlOpen": 4,
+     "medals": [
+      "master"
+     ]
+    }
+   ],
+   "races": [
+    {
+     "log": {
+      "right": 12,
+      "asked": [
+       36,
+       72,
+       37,
+       12,
+       48,
+       83,
+       68,
+       44,
+       59,
+       34,
+       65,
+       54
+      ],
+      "place": 1,
+      "time": 79
+     },
+     "end": "You earned the Falcon! 12 of 12 answers right. 11 turbos. Time 79.0 s. 9 close calls. Mission done: Get 5 right in a row. You brought 284 crystals to the village! Stars: \u2605\u2605\u2605."
+    },
+    {
+     "log": {
+      "right": 13,
+      "asked": [
+       8,
+       30,
+       21,
+       2,
+       34,
+       9,
+       29,
+       22,
+       13,
+       7,
+       1,
+       16,
+       25
+      ],
+      "place": 1,
+      "time": 79.1
+     },
+     "end": "You earned the Rescue Helicopter! 13 of 13 answers right. 12 turbos. Time 79.1 s. 6 close calls. Mission: Save 2 turbos, then fire a DOUBLE turbo. Try again next race. 12 right with no help (6 bonus turbos). Stars: \u2605\u2605\u2605."
+    },
+    {
+     "log": {
+      "right": 12,
+      "asked": [
+       6,
+       40,
+       12,
+       43,
+       30,
+       3,
+       37,
+       36,
+       7,
+       41,
+       45,
+       38
+      ],
+      "place": 1,
+      "time": 69.1
+     },
+     "end": "You earned the Skybolt! 12 of 12 answers right. 11 turbos. Time 69.1 s. 4 close calls. Mission done: Finish 1st or 2nd. 6 missing numbers found. Stars: \u2605\u2605\u2605."
+    },
+    {
+     "log": {
+      "right": 11,
+      "asked": [
+       21,
+       65,
+       52,
+       2,
+       70,
+       50,
+       7,
+       31,
+       76,
+       75,
+       58
+      ],
+      "place": 1,
+      "time": 70.2
+     },
+     "end": "You finished 1st! 11 of 11 answers right. 10 turbos. Time 70.2 s. 3 close calls. Mission done: Finish 1st or 2nd. 5 missing numbers found. 3 climbers rescued. Stars: \u2605\u2605\u2605."
+    }
+   ]
+  }
+ }
+}

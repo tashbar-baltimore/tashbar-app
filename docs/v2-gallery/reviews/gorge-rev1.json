@@ -1,0 +1,26 @@
+{
+  "game": "River Rapids gorge progression (G-WATER)",
+  "chapter": "W9 (c3 Dark Gorge, decimals) and W13 (c5 Storm Cliffs, below zero)",
+  "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS (independent; built none of the River; also did REV-RAPIDS)",
+  "date": "2026-12-24",
+  "commit": "63972d33e",
+  "how": "Emulated only: local build of the exact SHA, headless Chromium with software GL, my own drivers; two runs at once on one machine. No hardware, no real data, nothing recorded or published.",
+  "results": {
+    "keys_1366_W9": "Full run, 4:13 wall, 26 items, 0 page errors. Pause in the gorge (rope 11): boat did not move (Tr 1278.93 before and after 4 s). My bot missed gorge ropes 16 and 18 by steering, and I forced a wrong answer at 20, so the fast water ended early ('too hard this time'). End card: 'Men you found in the spray on the first try: 1 of 3', stage 3 star withheld; that matches what happened. Retry ropes after the gorge ended were picks, not rescues (by design: again/more ropes are not rescues).",
+    "touch_390_W13": "Full run, 3:09 wall, 21 items, 0 page errors, passed with 3 stars ('You passed below zero! The sea is calm.'). All 9 stage-3 ropes were find-the-place ropes on an integer line (-10, 0, 10 boards only). Right places came at left, middle and right.",
+    "man_hidden": "In the code the man and raft are hidden until the boat commits (world.js commit()), and in my pictures before a commit no raft is shown. My driver did not catch a picture after a commit, so I did not see him jump aboard or wave.",
+    "gorges_differ": "Seen two: The Dark Gorge (black rocks, W9) and The Storm Cliffs (blue-grey rocks, W13); names show in the stage tag, banner and end card. c1 and c2 not seen.",
+    "waits": "About 9-10 s a rope in both runs, the same as the Rapids baseline; I did not time each wait.",
+    "frame_rate": "Frames per second while playing (software GL, two runs sharing the machine): about 17.5 at 1366 and about 32 at 390. Not a Chromebook number."
+  },
+  "scores": { "fun": 4, "pace": 4, "depth": 4, "visual_motion": 4, "honesty": 5, "words": 4 },
+  "verdict": "NOT PASSED: 1 MUST.",
+  "fixes": [
+    "MUST 1: the question says 'A man is stuck in the spray at this place', but Reb Mendel's boat is in view just behind the spray at another place (W13 390: at the left lane while the answer is also left, by chance; W9 1366: in the middle while the answer is at the right, t13-st3rope / k9-st3rope). He keeps to the side of the river away from the boy (world.js:249), so he gives nothing away, but a boy who looks for 'the man' steers to the wrong place. In the gorge hold the rival behind the boy or out of view until the rope is passed.",
+    "SHOULD 1: in W9 the three choices sit close together on one side of a 0 to 2 line (1.4, 1.6, 1.8; 0.6, 0.8, 1.2), so the three gates almost touch at 1366, and 'Count the marks' asks him to count about 16 small ticks from far away. Zoom the rope to the part that holds the choices, or keep at least one board near them, so he counts marks he can see.",
+    "SHOULD 2 (carried from REV-RAPIDS, still open): at 390 the stage banner runs off the screen ('Stage 2 star! 4 of 4 right on the first tr...').",
+    "NICE 1: I could not catch the rescue itself on screen; the owner's own look should show the man jumping aboard on a right rope and waving at the right place after a wrong one."
+  ],
+  "pictures": "Kept in my scratch folder only (not in the project): k9-st1rope, k9-st2crate, k9-st3rope, k9-miss, k9-why, k9-paused, k9-end (1366); t13-st1rope, t13-st2crate, t13-st3rope, t13-miss, t13-why, t13-end (390).",
+  "route": "G-WATER owner (session_01JPKZXDSYPw7HZBdZUg2t7c, branch claude/festive-wright-71rmhk-gorge). I do not clear the row."
+}
