@@ -119,6 +119,9 @@
     /* GAMES 2.0 MISSIONS: one small street goal a stretch, his choice to try (never needed, never about the errands): pick up 3 apples,
        no bumps, or pass Dovi when he is ahead. Five missions done earn SPRING WHEELS (he can hop even the goat). */
     var behind = (o.rival || 0) > (o.at || 0) + 0.05, MS = [{ id: 'apples', t: 'Pick up 3 apples' }, { id: 'clean', t: 'No bumps on this street' }].concat(behind ? [{ id: 'pass', t: 'Pass Dovi' }] : []);
+    /* G-MARKET-5 (2026-12-25; REV-G-MARKET-G2 SHOULD 'missions can be done without skill'): on a corner stretch the mission IS the skill:
+       read Zeidy's sign and pick the right way before the wagon has to stop and wait for him. */
+    if (C) MS = [{ id: 'sure', t: 'Pick the right way before the wagon stops' }];
     var mis = o.k >= 1 && !o.short ? MS[(Math.random() * MS.length) | 0] : null, misDone = false, passedHere = 0;
     var cs = C ? { x: o.cx, shown: false, chose: false, passed: false, wait: false, settle: 0, glow: 0, banner: '', bannerT: 0, lane: -1, ok: null } : null;
     D.corner = cs ? { kind: C.kind, right: C.right, ask: C.ask, shown: false, waiting: false, passed: false, ok: null } : null;
@@ -156,7 +159,7 @@
     function key(e) { if (finished || e.ctrlKey || e.metaKey || e.altKey || D.paused) return; var k = e.key;
       if (k === 'ArrowUp' || k === 'w' || k === 'W') { up(); chose(); e.preventDefault(); }
       else if (k === 'ArrowDown' || k === 's' || k === 'S') { down(); chose(); e.preventDefault(); }
-      else if (k === 'ArrowRight' || k === 'd' || k === 'D') { held.fast = 1; held.slow = 0; if (cs && cs.wait && !e.repeat) { chose(); cs.settle = 0; } e.preventDefault(); }   /* at the corner a fresh press of Go takes the way he is in */
+      else if (k === 'ArrowRight' || k === 'd' || k === 'D') { held.fast = 1; held.slow = 0; if (cs && cs.shown && !cs.passed && !e.repeat) { chose(); if (cs.wait) cs.settle = 0; } e.preventDefault(); }   /* once the signs show, a fresh press of Go takes the way he is in (G-MARKET-5: before, only after the wagon stopped, so a boy already in the right way could not go on without stopping) */
       else if (k === 'ArrowLeft' || k === 'a' || k === 'A') { held.slow = 1; held.fast = 0; e.preventDefault(); }
       else if (k === 't' || k === 'T' || k === 'Shift') { fire(); e.preventDefault(); }
       else if (k === 'b' || k === 'B') { bell(); e.preventDefault(); }
@@ -164,7 +167,7 @@
     function keyUp(e) { var k = e.key; if (k === 'ArrowRight' || k === 'd' || k === 'D') held.fast = 0; if (k === 'ArrowLeft' || k === 'a' || k === 'A') held.slow = 0; }
     function blur() { held.fast = 0; held.slow = 0; }
     var pFast = ctl.querySelector('.mk-fast'), pSlow = ctl.querySelector('.mk-slow');
-    function pedal(b, on) { return function (e) { if (D.paused) return; if (e && e.preventDefault) e.preventDefault(); if (on) { held[b] = 1; held[b === 'fast' ? 'slow' : 'fast'] = 0; if (b === 'fast' && cs && cs.wait) { chose(); cs.settle = 0; } } else held[b] = 0; }; }
+    function pedal(b, on) { return function (e) { if (D.paused) return; if (e && e.preventDefault) e.preventDefault(); if (on) { held[b] = 1; held[b === 'fast' ? 'slow' : 'fast'] = 0; if (b === 'fast' && cs && cs.shown && !cs.passed) { chose(); if (cs.wait) cs.settle = 0; } } else held[b] = 0; }; }
     pFast.onpointerdown = pedal('fast', 1); pFast.onpointerup = pFast.onpointerleave = pFast.onpointercancel = pedal('fast', 0);
     pSlow.onpointerdown = pedal('slow', 1); pSlow.onpointerup = pSlow.onpointerleave = pSlow.onpointercancel = pedal('slow', 0);
     tBtn.onclick = function () { fire(); }; bBtn.onclick = function () { bell(); };
@@ -239,7 +242,7 @@
         if (cs.chose && cs.settle > 0) cs.settle = Math.max(0, cs.settle - dt);
         var waitHere = !cs.chose || cs.settle > 0;
         if (waitHere && cDist < 14) cEase = Math.max(0.12, (cDist - STOP) / 10) * (held.fast && cs.chose ? 2 : 1);
-        if (!cs.chose && cDist <= STOP + 0.1) { if (!cs.wait) { cs.wait = true; D.stats.cornerWaits++; note('corner-wait'); D.corner.waiting = true; } me = Math.min(me, cs.x - STOP); spd = 0; cEase = 0; }
+        if (!cs.chose && cDist <= STOP + 0.1) { if (!cs.wait) { cs.wait = true; cs.waited = true; D.stats.cornerWaits++; note('corner-wait'); D.corner.waiting = true; } me = Math.min(me, cs.x - STOP); spd = 0; cEase = 0; }
         else if (cs.wait && !waitHere) { cs.wait = false; D.corner.waiting = false; }
         else if (cs.wait && cs.chose && cDist <= STOP + 0.1) { me = Math.min(me, cs.x - STOP); spd = 0; cEase = 0; }
       }
@@ -248,6 +251,7 @@
       spd += (target * endEase - spd) * (1 - Math.exp(-4 * dt)); if (cEase === 0) spd = 0; me += spd * dt;
       if (cs && cs.shown && !cs.passed && me >= cs.x) { cs.passed = true; var ln = Math.round(S.x); cs.lane = ln; cs.ok = ln === C.right; D.corner.passed = true; D.corner.ok = cs.ok; D.corner.waiting = false; D.corner.lane = ln;
         var bx = g.px, by = laneY(g, C.right);
+        if (mis && mis.id === 'sure' && !misDone && cs.ok && !cs.waited) missionDone(g);
         if (cs.ok) { D.stats.cornerRight++; note('corner-right'); L = Math.max(me + 9, L - 12); cs.banner = C.yes; cs.bannerT = 2.2; say('Shortcut!', bx + g.ppm * 3, g.h * 0.5, true); spark(bx, by - g.hS * 0.5, 22); snd('sfx-bell-1', 0.5); snd('sfx-whoosh', 0.4); }
         else { D.stats.cornerWrong++; note('corner-wrong'); L += 8; cs.banner = C.why(ln); cs.bannerT = 3.6; cs.glow = 3.6; cs.look = 2.8; say('The long way round!', bx + g.ppm * 3, g.h * 0.5); snd('sfx-boing-1', 0.3);
           if (window.STAGE && STAGE.speak) STAGE.speak(C.why(ln)); } }
@@ -327,7 +331,7 @@
         cx.lineWidth = 6; cx.strokeStyle = 'rgba(60,30,10,0.85)'; cx.strokeText(w.text, x, y); cx.fillStyle = w.big ? '#ffd65a' : '#fff'; cx.fillText(w.text, x, y); cx.restore(); return true; });
       /* the mission chip (top left) and its payoff */
       if (mis && !misDone && (mis.id === 'apples' ? stats.apples >= 3 : mis.id === 'pass' ? passedHere > 0 : false)) missionDone(g);
-      if (mis && (!cs || !cs.shown || cs.passed) && !hint.classList.contains('on')) {   /* the start line says the mission first; then the chip keeps it */ var mt = misDone ? 'Mission done! ✓' : mis.id === 'apples' ? 'Mission: 3 apples (' + Math.min(3, stats.apples) + '/3)' : mis.id === 'clean' ? (stats.bumps ? 'Mission: no bumps ✗' : 'Mission: no bumps') : 'Mission: pass Dovi';
+      if (mis && (!cs || !cs.shown || cs.passed) && !hint.classList.contains('on')) {   /* the start line says the mission first; then the chip keeps it */ var mt = misDone ? 'Mission done! ✓' : mis.id === 'apples' ? 'Mission: 3 apples (' + Math.min(3, stats.apples) + '/3)' : mis.id === 'clean' ? (stats.bumps ? 'Mission: no bumps ✗' : 'Mission: no bumps') : mis.id === 'sure' ? (cs && cs.passed ? 'Mission: right way, no stop ✗' : 'Mission: right way, no stop') : 'Mission: pass Dovi';
         cx.save(); var mf = Math.round(Math.max(15, Math.min(20, g.w / 60))); cx.font = '800 ' + mf + 'px system-ui, sans-serif'; var mw = cx.measureText(mt).width + 24, my = g.h > g.w * 1.1 ? g.h * 0.215 : g.h * 0.215;
         cx.fillStyle = misDone ? 'rgba(20,110,50,0.9)' : 'rgba(40,24,8,0.82)'; cx.beginPath(); cx.roundRect ? cx.roundRect(10, my, mw, mf + 16, 10) : cx.rect(10, my, mw, mf + 16); cx.fill();
         cx.fillStyle = misDone ? '#fff' : '#ffd65a'; cx.textBaseline = 'top'; cx.fillText(mt, 22, my + 8); cx.restore(); }
