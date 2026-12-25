@@ -1,0 +1,22 @@
+{
+ "seat": "REV-ADV-ANCIENT",
+ "reviewer": "session_01T4M7XogVSThs6dthWizYv6 (built, fixed and reviewed none of Ancient Expedition)",
+ "builder": "session_01MRZDZKboirjkST1PMyDqfu",
+ "commit": "f6e6c2f3b",
+ "branch": "claude/sweet-hopper-nqrac6",
+ "date": "2026-12-25",
+ "verdict": "NOT PASSED (1 MUST)",
+ "how": "Exact f6e6c2f3b in its own worktree. Read bank.js (plates, tunnel, tablet, the meaning families) and listed every root the g6-words ws1-ws7 lessons teach. Ran v2/tests/ancient.js. Probe rev-adv-ancient-probe.js (copy into v2/tests/): the dig at 1366 and 390 with the test robot stopped at a find; screenshots of the walk, a plate find and the end, looked at.",
+ "kits": "ancient.js 13 ok, 0 fails. Probe 8 ok, 0 page errors.",
+ "good": [
+  "Review 1's academic MUST is fixed: the meaning families cover every root the lessons teach (scope \"look at\" with vis/vid \"see\", aud \"hear\" with phon \"sound\", scribe/script/graph \"write\", duct/duce, vert/vers), and the test checks no doorway has two right answers (37,800 finds).",
+  "The words, splits and sentences are the lessons' own; building the word from root plates in order, picking the doorway by the root's meaning and spelling the word on the tablet are each the skill; wrong plate, doorway and spelling are named; Watch me / Together / Again pay nothing; idle pays nothing."
+ ],
+ "must": [
+  "MUST-V1 (art rule and the 00:52 directive): the explorer, the sand map, the boulders, the root plates and the doorways are drawn in code on a 2D canvas (world.js drawMe and the tile map); library pictures appear only on the opening and end screens. The explorer is a small top-down shape (hat about 22 px across at 1366), so the \"walking dig\" reads as dots on sand. Fix: library art for the explorer (cast boy as an explorer), the chamber floor and walls, the plates and the doorways (order what is missing)."
+ ],
+ "should": [
+  "The banner of the find before (\"The door opens! e + mot + ion = emotion\") stays up over the next find's sentence (\"The ___ pulled the long train.\"); at 390 it covers the Together line. Clear it when the next find starts.",
+  "Still open from review 1: no difficulty that adjusts every few answers; doorway decoys are random roots, not look-alikes."
+ ]
+}
