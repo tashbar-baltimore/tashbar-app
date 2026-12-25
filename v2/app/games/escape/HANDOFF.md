@@ -22,6 +22,9 @@ Money: STAGE.right / STAGE.wrong only; server list src/V2Money.js 'escape'.
 - Phone 390x844: every gap, key, switch and button on screen, nothing wider. No page errors, no missing files.
 - Looked at as a boy at 1366 and 390 (each room, Together, a miss).
 
+## Open gap (said plainly)
+Meir's 00:52 visual directive (GAMES-2-REBUILD.md) asks for a moving world, not a still picture with sliding parts. The rooms today are still library pictures (dimmed) with animated mechanisms (wheel, bolts, door swing, lamps, doors parting between rooms). The punctuation play is complete; the room look is not yet at that bar. Next visual step: a layered lab (parallax shelves, swinging lamp, light through the door as it opens, Zeidy walking ahead between rooms).
+
 ## Next
 1. REV-ADV-ESCAPE: a fresh cold play by a seat that did not build it.
 2. COORD: wire into HALF.map as the game half of g4-36 / g4-11 / g4-38 (?r=comma / apos / title&from=lesson).
