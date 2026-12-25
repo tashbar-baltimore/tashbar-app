@@ -8,6 +8,30 @@
 @media(min-width:651px){.shell{height:100dvh;min-height:0;grid-template-rows:auto auto minmax(260px,1fr) auto}.world{height:100%;min-height:0}.dpad{grid-template-columns:repeat(4,45px)}.dpad .empty{display:none}}
 @media(max-width:650px){.shell{height:100dvh;min-height:0;grid-template-rows:auto auto minmax(250px,1fr) auto}.world{height:100%;min-height:0}.panel{grid-template-columns:1fr}.dpad{grid-template-columns:repeat(4,minmax(44px,1fr));justify-content:stretch}.dpad .empty{display:none}.control-center small{margin-top:3px}.aux{grid-column:1}.topright{flex-shrink:0}.head h1{overflow-wrap:anywhere}.legend span{font-size:10px}.dialog{padding:10px}.dialog small{margin:5px 0}}
 @media(max-height:620px){.shell{height:auto;min-height:100dvh;grid-template-rows:auto auto minmax(260px,1fr) auto}.world{min-height:260px;height:100%}.head{flex-wrap:wrap}.topright{flex-wrap:wrap;max-width:100%}.task{overflow-wrap:anywhere}.panel{min-width:0}}@media(max-width:450px){.head{flex-wrap:wrap}.topright{flex-wrap:wrap;max-width:100%}.task{overflow-wrap:anywhere}}
+/* Proof 7: short, wide zoomed viewports keep instructions beside the live grid.
+   No document scrolling is needed for gameplay on 911x512 / 1024x576. */
+@media(min-width:651px) and (max-height:620px){
+ .shell{height:100dvh;min-height:0;padding:6px;gap:6px;grid-template-columns:minmax(244px,32%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+ .head{grid-column:1/-1;grid-row:1;flex-wrap:nowrap;gap:6px;min-width:0}
+ .head h1{font-size:1.1rem}.head .eyebrow{font-size:.65rem}.topright{flex-wrap:nowrap;max-width:none}
+ .task{grid-column:1;grid-row:2;min-height:0;padding:9px 11px;overflow-wrap:anywhere}
+ .task h2{font-size:.88rem}.ask{font-size:1.12rem;line-height:1.25}.sub{font-size:.84rem;line-height:1.35}.status{margin-top:6px;line-height:1.35}
+ .world{grid-column:2;grid-row:2/4;height:100%;min-height:0;min-width:0}
+ .panel{grid-column:1;grid-row:3;grid-template-columns:minmax(0,1fr);align-content:start;gap:5px;padding:7px}
+ .dpad{grid-template-columns:repeat(4,minmax(44px,1fr));justify-content:stretch}.dpad button{min-width:44px;padding:4px}
+ .control-center button{min-width:0;width:100%;padding:6px}
+ .control-center small{font-size:.73rem;line-height:1.25;margin-top:3px}
+ .aux{justify-content:stretch}.aux button{width:100%;padding:5px}.aux:has(button[hidden]){display:none}
+ .legend span{font-size:10px;padding:3px 5px}.dialog{padding:12px;max-height:100%}
+ .dialog h2{font-size:1.4rem}.dialog p{font-size:.88rem;line-height:1.4}.teach-grid{width:135px}
+}
+@media(max-width:650px) and (max-height:620px){
+ .shell{height:auto;min-height:100dvh;grid-template-rows:auto auto minmax(230px,1fr) auto}
+ .task{min-height:0;padding:5px 8px}.task h2{margin-bottom:2px}.ask{font-size:1rem;line-height:1.2}
+ .sub,.status{margin-top:2px;line-height:1.2}.world{height:230px;min-height:230px}
+ .head h1{font-size:1rem}.head .eyebrow{display:none}.head{gap:2px}.topright button{padding:4px}
+ .control-center small{margin-top:1px}.panel{gap:3px;padding:4px}
+}
 </style></head><body><main class="shell"><header class="head"><div><div class="eyebrow">Space rescue</div><h1>Orbital Expedition</h1></div><div class="topright"><div id="progress" class="progress" aria-label="Mission progress"></div><button id="pause">Pause</button><button id="help">Help</button></div></header>
 <section class="task"><div><h2 id="stage">Your mission</h2><p class="ask" id="ask">Explore space, repair the station, rescue cargo.</p><p class="sub" id="sub">Explore at your own speed.</p></div><p id="status" class="status" role="status"></p></section>
 <div class="world" id="world"><canvas id="scene" tabindex="0" aria-label="Open space navigation grid, spacecraft, station and cargo"></canvas><div class="legend"><span id="zone">ORBITAL SECTOR</span></div><div id="hud" hidden></div><div class="overlay" id="overlay"><div class="dialog" id="dialog" role="dialog" aria-modal="true"></div></div></div>
@@ -94,7 +118,7 @@ function missHint(slip){
 function example(){
  let a=[0,0],b=phase==='tow'?[4,1]:[2,3],corners=null,steps;
  if(stage===0||phase==='tow'){if(same(phase==='tow'?returnDock:item.d.at,b))b=[3,2];steps=[`Look at (${b.join(', ')}).`,`From (0, 0), count ${b[0]} across. Then count ${b[1]} up.`,`That takes us to (${b.join(', ')}).`];}
- else if(stage===1){corners=[[1,1],[4,1],[1,3]];b=[4,3];steps=['Look at the three blue corners.','Follow the bottom corner straight up. Follow the top corner straight across.','Both lines meet at (4, 3). That is the missing corner.'];}
+ else if(stage===1){const examples=[{corners:[[1,1],[4,1],[1,3]],at:[4,3]},{corners:[[1,1],[3,1],[1,4]],at:[3,4]}];const e=examples.find(v=>!same(item.d.at,v.at));corners=e.corners;b=e.at;steps=['Look at the three blue corners.','Follow the bottom corner straight up. Follow the top corner straight across.',`Both lines meet at (${b.join(', ')}). That is the missing corner.`];}
  else {a=[1,1];b=[4,3];if(same(item.d.at,b)){a=[1,2];b=[3,4];}steps=[`Start at the green dot (${a.join(', ')}).`,`Count ${b[0]-a[0]} spaces across, then ${b[1]-a[1]} spaces up. Do not start at zero.`,`We land at (${b.join(', ')}).`];}
  const X=x=>23+x*26,Y=y=>154-y*26,pt=p=>X(p[0])+','+Y(p[1]);let grid='';
  for(let n=0;n<=5;n++)grid+=`<path d="M ${X(n)} ${Y(0)} V ${Y(5)} M ${X(0)} ${Y(n)} H ${X(5)}" stroke="#42617a" fill="none"/><text x="${X(n)}" y="169" text-anchor="middle" fill="#d5e5f2" font-size="9">${n}</text><text x="13" y="${Y(n)+3}" text-anchor="middle" fill="#d5e5f2" font-size="9">${n}</text>`;
