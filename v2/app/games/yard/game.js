@@ -271,9 +271,9 @@ function next() {
   $('#why').hidden = true; $('#panel').style.visibility = $('#card').style.visibility = '';
   let it = null, again = false;
   const due = R.again.findIndex(a => a.at <= R.k);
-  if (due >= 0) { it = R.again.splice(due, 1)[0].it; again = true; }
+  if (due >= 0) { const a = R.again.splice(due, 1)[0]; it = a.it; again = a.like ? 'like' : true; }
   else if (R.k < R.q.length) { const x = R.q[R.k]; it = B.item(x.lv, x.i); it.review = x.review; it.own = x.own; R.k++; }
-  else if (R.again.length) { it = R.again.shift().it; again = true; }
+  else if (R.again.length) { const a = R.again.shift(); it = a.it; again = a.like ? 'like' : true; }
   else return finish();
   if (R.race && R.race !== 'c1') { W.dusk(Math.min(0.95, 0.15 + 0.8 * (R.k - 1) / BOSS[R.race].n)); if (R.k === BOSS[R.race].n - 2 && !R.last) { R.last = true; S.banner('<b>The sun is going down!</b> Two more loads.'); W.talk(); } }   /* the sun sets with every order: the finale's rising tension (M3 review) */
   it.again = again; cur = it; seq++; S.item(); if (again) S.paid = true;
@@ -282,7 +282,7 @@ function next() {
   const sh = H.show(it), op = it.op, d = it.d; if (sh.ear && (S.mute || !('speechSynthesis' in window) || !speechSynthesis.getVoices().length)) {   /* no voice to hear it: show 'Build 624' (YARD-PV-J2) */
   sh.html = sh.quiet; sh.tag = 'Order'; }
   sh.html = commas(sh.html);   /* M3 review 2: 5443 reads 5,443 on every card */
-  const tag = it.pick ? 'Check the wagons' : it.fix != null ? 'Fix it! The crew loaded ' + fmt(it.fix) : again ? 'Again: ' + (sh.tag || '') : it.own ? 'On your own: ' + (sh.tag || '') : it.review ? 'Review: ' + (sh.tag || '') : sh.tag || '';
+  const tag = it.pick ? 'Check the wagons' : it.fix != null ? 'Fix it! The crew loaded ' + fmt(it.fix) : again ? (again === 'like' ? 'One more like it: ' : 'Again: ') + (sh.tag || '') : it.own ? 'On your own: ' + (sh.tag || '') : it.review ? 'Review: ' + (sh.tag || '') : sh.tag || '';
   $('#card').innerHTML = (it.rush ? '<div class="yd-rush"><b>Rush order!</b><span><i style="animation-duration:' + RUSH_MS + 'ms"></i></span></div>' : '') + '<div class="yd-q"><div class="yd-qt"><small>' + esc(tag) + '</small><h2>' + sh.html.replace('{in}', KEYPAD(it.lv) ? '<span class="yd-slot" id="slot">\u2003</span>' : it.lv === 'K3' || it.lv === 'D5' ? '<span class="yd-slot">?</span>' : op === 'part' || op === 'big' ? '<span class="yd-slot" id="slot">?</span>' : op === 'place' || op === 'join' || op === 'jump' || op === 'est' || op === 'near' || op === 'sum' ? '<span class="yd-slot">?</span>' : '') + '</h2></div>' +
     '<button class="yd-hear" id="hear" aria-label="Hear it again">🔊</button><button class="yd-how" id="how">How to do it</button></div>';
   $('#card').classList.toggle('yd-muted', !!S.mute);
@@ -487,7 +487,7 @@ function cabTouch() { if (R) R.touched = true; document.querySelectorAll('.yd-nu
 function cabSync() {   /* the buttons say what the crane will do next; Send waits until the sling is empty */
   const h = CABS.held, b = $('#cact'), u = $('#cundo'), s = $('#send'); if (!b) return; const ov = W.cab.over();
   b.textContent = h.n ? (h.from === 'wagon' ? 'Put back' : 'Drop in wagon') : ov === 'wagon' ? 'Lift off' : 'Grab';
-  if (u) u.disabled = !(CABS.hist.length || h.n); if (s && h.n) s.disabled = true;
+  if (u) u.disabled = !(CABS.hist.length || h.n); if (s) s.disabled = h.n ? true : loadShut();   /* REV-G-YARD-5 M1: an empty sling opens Send again by the load (put back never calls tally) */
   document.querySelectorAll('.yd-cget').forEach(x => x.classList.toggle('on', W.cab.over() === KN[x.dataset.k])); }
 function cabJob(f) { CABS.q.push(f); if (!CABS.busy) cabRun(); }
 function cabRun() { clearTimeout(CABS.upT); const f = CABS.q.shift(); if (!f) { CABS.busy = false; CABS.upT = later(() => { if (!CABS.q.length && !CABS.busy && CABS.on) W.cab.up(() => cabSync()); }, 380); cabSync(); return; }
@@ -551,9 +551,10 @@ function change(k, d) {
   SFX.block(d > 0); tally(); if (tr && W.trade) { W.trade(0, tr); later(() => SFX.clank(), 1350); } else if (dn && W.breakUp) { W.breakUp(0, dn); SFX.clank(); }   /* the ten click into one */
 }
 function tradeSay(t, say, big) { S.speak(say || t); const c = $('#trade'); if (c && inp && inp.cols && innerWidth < 600) return;   /* phone: the column board shows the trade itself; the bubble would cover its answer row (M3 review) */ if (c) { c.textContent = t; c.classList.toggle('yd-sign', !!big); c.hidden = false; clearTimeout(c._t); c._t = later(() => { c.hidden = true; }, 2200); } }
+function loadShut() { const n = inp.m * 1000 + inp.h * 100 + inp.t * 10 + inp.o; return inp.start !== undefined ? n === inp.start && inp.op !== 'part' : !n; }
 function tally() {
   ['m', 'h', 't', 'o'].forEach(k => { const n = inp[k], el = $('#tal-' + k); if (el) el.innerHTML = n ? ('<i class="yd-ico yd-' + k + '"></i>').repeat(n) : '<em>none</em>'; });
-  const n = inp.m * 1000 + inp.h * 100 + inp.t * 10 + inp.o; W.setLoad(0, n); if (inp.op === 'hop' || (cur && /^K/.test(cur.lv) && inp.start !== undefined)) W.relabel(0, String(n));   /* Level K (YARD-K review): the sign says what is on the wagon now */   /* J4: his sign shows the load he has now (YARD-1-FIX) */ const s = $('#send'); if (s) s.disabled = inp.start !== undefined ? n === inp.start && inp.op !== 'part' : !n; if (CABS.on) cabSync();   /* E2: a missing part can be 0 (101 = 100 + ? + 1): he sends the load as it is */
+  const n = inp.m * 1000 + inp.h * 100 + inp.t * 10 + inp.o; W.setLoad(0, n); if (inp.op === 'hop' || (cur && /^K/.test(cur.lv) && inp.start !== undefined)) W.relabel(0, String(n));   /* Level K (YARD-K review): the sign says what is on the wagon now */   /* J4: his sign shows the load he has now (YARD-1-FIX) */ const s = $('#send'); if (s) s.disabled = loadShut(); if (CABS.on) cabSync();   /* E2: a missing part can be 0 (101 = 100 + ? + 1): he sends the load as it is */
 }
 function pileAt(i) { inp.at = i; document.querySelectorAll('.yd-pile').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); }
 function key(k) {
@@ -757,7 +758,7 @@ function miss(it, el) {
   if (!it.again && !R.race && W.stones() > R.base) { W.unlay(); if (S.filled > 0) { S.filled--; S.fresh = false; } }   /* RULES 20 (HoS 2026-12-18): a miss costs the last stone he laid this run; the order comes back and he earns it again. Never a stone from an earlier day. The Gate Raising keeps its arch: there one miss already costs the keystone (9 of 10). */
   later(hud, 160);
   if (!it.again) { const n = B.level(it.lv).count, taken = new Set(R.q.map(x => x.lv + ':' + x.i).concat(R.again.map(x => x.it.lv + ':' + x.it.i))); let j = it.i; for (let t = 0; t < 40 && (j === it.i || taken.has(it.lv + ':' + j)); t++) j = Math.floor(Math.random() * n);   /* never an order already in this run */   /* at most two more: the same order soon, then a new order of the same job */
-    R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) }); }
+    R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j), like: true }); }   /* REV-G-YARD-5 SHOULD: the sibling is a new order, labelled 'One more like it' */
   let loadLine = '';
   /* his own load, the wrong places lit */
   if (it.pick) { const r = it.pick.map(String), k = r.indexOf(String(it.sent)), rk = r.indexOf(String(a)); r.forEach((x, j) => W.relabel(j, fmt(x), j === k ? 'wrong' : j === rk ? true : undefined)); if (k >= 0) W.rock(k); W.shot('wide');   /* part 2: every wagon shows its number now; his crossed out, the right one lit */

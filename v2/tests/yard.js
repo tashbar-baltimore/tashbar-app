@@ -271,6 +271,13 @@ module.exports = async function (browser) {
         await pg.tap('.yd-cget[data-k="o"]'); await wf(() => window.__yard.W.cab.state().held.k === 'block');
         await pg.tap('#cact'); await wf(() => window.__yard.W.cab.state().held.n === 0 && !window.__yard.W.cab.state().moving); await pg.waitForTimeout(600);
         if (await I() !== n0 + 1) out.fails.push('Yard ' + tag + ': a tapped block did not land in the wagon (' + n0 + ' then ' + await I() + ')');
+        /* REV-G-YARD-5 M1: lift twice and put each back on its stack; with a load that is not the start, Send must open again */
+        for (let r = 0; r < 2; r++) { const wq = await pg.evaluate(() => window.__yard.W.cab.screenOf('wagon')); await pg.touchscreen.tap(wq.x, wq.y + 10);
+          await wf(() => window.__yard.W.cab.state().held.n === 1);
+          await pg.tap('#cact'); await wf(() => window.__yard.W.cab.state().held.n === 0 && !window.__yard.W.cab.state().moving, null, 20000); await pg.waitForTimeout(500); }
+        const nb = await I(), sendShut = await pg.evaluate(() => document.getElementById('send').disabled);
+        if (nb === n0 + 1) out.fails.push('Yard ' + tag + ': two lifts and put backs did not change the load');
+        else if (nb !== n0 && sendShut) out.fails.push('Yard ' + tag + ': after Put back Send stays shut with a load of ' + nb + ' (start ' + n0 + ')');
         if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) out.fails.push('Yard ' + tag + ': wider than the screen');
         const cov = await pg.evaluate(() => { const r = document.querySelector('.yd-panel').getBoundingClientRect(); return [...document.querySelectorAll('.yd-cget,#cact,#cundo,#send')].filter(b => { const q = b.getBoundingClientRect(); return q.right > innerWidth + 1 || q.bottom > innerHeight + 1 || q.left < -1; }).length; });
         if (cov) out.fails.push('Yard ' + tag + ': ' + cov + ' crane buttons off the screen');

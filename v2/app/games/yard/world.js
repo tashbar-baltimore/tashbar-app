@@ -680,7 +680,11 @@ export async function createYard(canvas) {
       boy.position.set(-5.4, 0, CZW + 1.2); },
     off() { CAB.on = false; rig.visible = false; CAB.tgt = CAB.onArr = CAB.hk = null; CAB.held = { k: null, n: 0 }; slingShow(); boy.position.set(-1.4, 0, -1.7); },
     isOn: () => CAB.on,
-    drive(ix, iz) { CAB.ix = ix || 0; CAB.iz = iz || 0; if (CAB.ix || CAB.iz) { CAB.tgt = null; CAB.onArr = null; } },
+    drive(ix, iz) { const was = CAB.ix || CAB.iz; CAB.ix = ix || 0; CAB.iz = iz || 0; if (CAB.ix || CAB.iz) { CAB.tgt = null; CAB.onArr = null; return; }
+      /* REV-G-YARD-5 SHOULD: keys let go: glide onto the stop just ahead (no overshoot at a low frame rate, a short tap still reaches the next stack) */
+      if (!was || CAB.tgt) return; const v = Math.hypot(CAB.vx, CAB.vz), px = CAB.x + (v ? CAB.vx / v : 0) * 0.6, pz = CAB.z + (v ? CAB.vz / v : 0) * 0.6;
+      let best = null, bd = 1.9; CAB.kinds.map(k => cabSpot(k)).concat([cabSpot('wagon')]).forEach(c => { if (!c) return; const d = Math.hypot(c.x - px, c.z - pz); if (d < bd) { bd = d; best = c; } });
+      if (best) { CAB.tgt = { x: best.x, z: best.z }; CAB.onArr = null; } },
     goXZ(x, z, cb) { CAB.tgt = { x: Math.max(-4, Math.min(4, x)), z: Math.max(CZS, Math.min(CZW, z)) }; CAB.onArr = cb || null; CAB.ix = CAB.iz = 0; },
     goTo(tg, cb) { if (!cabSpot(tg)) return false; CAB.tgt = tg; CAB.onArr = cb || null; CAB.ix = CAB.iz = 0; return true; },
     down(cb) { CAB.hyT = 1; CAB.hk = cb || null; }, up(cb) { CAB.hyT = 0; CAB.hk = cb || null; },

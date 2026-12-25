@@ -141,3 +141,11 @@ Base: G-YARD-4 `6d5bd7b43` merged onto board `eb848802c` (focus-cart kept from t
 1. Fresh review (REV-G-YARD-5, not me) at the exact SHA on the board row: cold play B1 (all three parts), D1 (take away), K1 at 1366 keys and 390 taps; does he choose the crane over the old panel feel; is it slower for a fluent boy (target: a 3-digit build in about 6 s by taps).
 2. SHOULDs I know: on a phone the bridge beam crosses the stack row while over the wagon; the wagon's start sign stays (by design, it names the given number); the crane's own swing could matter more (a precise drop bonus) once a person has played it.
 3. COORD: integrate this seat's Yard commits with G-YARD-4's (same branch); person look at 1366 and 390 on `/games/yard/index.html?lv=B1`, `?lv=D1`, `?lv=K1` (before: add `&cab=0`); Chromebook FPS.
+
+## 2026-12-25 G-YARD-5 fix after REV-G-YARD-5 (NOT PASSED, 1 MUST) — same owner session_012aQwm2dTR6Hmws2oujQJwv
+- **M1 fixed:** Send stayed shut after a piece lifted off the wagon was put back on its stack (the put-back path never ran `tally()`). `cabSync()` now sets Send from the load (`loadShut()`, the same rule `tally()` uses) whenever the sling is empty.
+  Test: `v2/tests/yard.js` cab 390 now lifts twice and puts each back, then needs Send open on a load that is not the start.
+- **SHOULD done:** keys let go glide the crane onto the stop just ahead (`W.cab.drive(0,0)` picks the nearest stack or wagon within 1.9 of a point 0.6 ahead), so a low frame rate no longer overshoots and a short tap reaches the next stack.
+- **SHOULD done:** the k+7 sibling after a miss is a new order: its tag reads "One more like it:" (the k+2 re-ask stays "Again:"); both still pay nothing.
+- Open SHOULD: fluent tap builds 4-15 s vs a 6 s aim (multi-grab idea); not changed here.
+- Checks: `YARD_ONLY=cab node v2/tests/yard.js` all ok (1366 keys, 390 taps with put back).
