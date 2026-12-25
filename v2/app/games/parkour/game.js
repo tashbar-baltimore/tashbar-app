@@ -24,7 +24,7 @@
   const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
   const N = B.N, SKILL = 'MATH.NUM.L07.01';
-  const PIC = { open: '/pics/game-harbour-title.webp', end: '/pics/game-harbour-title-storm.webp' };
+  const PIC = { open: '/pics/game-harbour-title.webp', end: '/pics/baltimore-skyline.webp' };
   const SND = { step: 'game-sfx-step', bump: 'sfx-bump-1', vault: 'sfx-swish-1', leap: 'sfx-whoosh', zip: 'sfx-whoosh-2', lift: 'game-sfx-lever',
     door: 'royal-door-open', right: 'sfx-right-5', job: 'sfx-fanfare-1', click: 'game-sfx-click', rise: 'game-sfx-rise', splash: 'game-sfx-water',
     wind: 'game-sfx-wind', spark: 'game-sfx-sparkle', pop: 'sfx-pop-1', boing: 'sfx-boing-1', cat: 'sfx-animal-cat' };
@@ -39,7 +39,9 @@
     { id: 'zip', name: 'Job 3 · The Zip Line', goal: 'Type the change. Your number flies you.', sky: 'dusk' }
   ];
   const snd = (n, v) => K.sound(SND[n] || n, v == null ? 0.55 : v);
-  const say = (t) => S.speak(t);
+  /* spoken the way a teacher reads it: "1 + (−2)" is "1 plus negative 2" (REV2) */
+  const spoken = (t) => String(t).replace(/\(([\u2212-])(\d+)\)/g, 'negative $2').replace(/\s[\u2212-]\s/g, ' minus ').replace(/\s\+\s/g, ' plus ').replace(/\s=\s/g, ' equals ').replace(/[\u2212-](\d)/g, 'negative $1');
+  const say = (t) => S.speak(spoken(t));
 
   /* ---------------- saved on this device (never money) ---------------- */
   const store = {
@@ -193,7 +195,7 @@
   const keys = {};
   const P = { mission: Q.get('m') || null, from: Q.get('from') || '' };
 
-  function title() {
+  function title() { delete document.documentElement.dataset.pkMiss;
     K.hush(); R = null; paused = false; mode = 'title';
     const rec = P.mission || (best('R') >= 2 ? (best('U') >= 2 ? 'F' : 'U') : 'R');
     const n = lit(), next = GEAR.find((g) => n < g.at);
@@ -266,6 +268,7 @@
     const it = R.cur = R.items[R.k]; it.tries = it.tries || 0;
     if (!it.model) { S.item(); if (it.tries || it.coach) { S.miss = true; S.prevMiss = !!it.tries; } }   /* a call that came back, or done together: practice, not a first try */
     R.tq = R.gt; R.state = it.model ? 'model' : 'ask';
+    delete document.documentElement.dataset.pkMiss;
     const J = JOBS[R.job].id, tag = it.model ? '<span class="pk-tag">Watch me</span>' : it.coach ? '<span class="pk-tag pk-we">Together</span>' : it.tries ? '<span class="pk-tag pk-again">Try again</span>' : '';
     const ask = J === 'lift' ? 'Ride from ' + N(it.a) + '. Stop on the answer floor.' : J === 'run' ? 'Leap into the door on the answer level.' : 'Type the change: end \u2212 start. Down is \u2212.';
     const sum = J === 'zip' && (R.M.id === 'R' || it.model || it.coach || it.tries);   /* the end − start sum is shown to a Rookie and on a guided call; a Runner works it out */
@@ -283,14 +286,14 @@
       const first = !it.tries && !it.coach && !it.model;
       if (first) { R.first++; if (R.flow < 3) { R.flow++; snd('spark', 0.4); } }
       if (!it.model) S.right(el || $('#card'), { what: ['the floor', 'the door', 'the change'][R.job] });
-      if (!it.model) { R.lit++; store.set('lit', lit() + 1); }
+      if (first) { R.lit++; store.set('lit', lit() + 1); }   /* only real first-try deliveries light the city (REV2) */
       R.k++; hud(); return true;
     }
     it.tries++; R.misses++; R.slips[j.slip] = (R.slips[j.slip] || 0) + 1;
     S.wrong(el || $('#card'));
     if (!it.again) { it.again = true; R.retry.push(it); }
-    R.state = 'miss'; const pd = $('#pad'); if (pd) pd.hidden = true;   /* the miss bar and How to do it are never under the pad */
-    const back = () => { if (!R || R.state !== 'miss') return; const pd2 = $('#pad'); if (pd2) pd2.hidden = false; R.state = 'between'; R.k++; later(0.4, next); };
+    R.state = 'miss'; document.documentElement.dataset.pkMiss = '1'; band.mt = 0; const pd = $('#pad'); if (pd) pd.hidden = true;   /* the miss bar and How to do it are never under the pad */
+    const back = () => { if (!R || R.state !== 'miss') return; delete document.documentElement.dataset.pkMiss; band.mt = 0; const pd2 = $('#pad'); if (pd2) pd2.hidden = false; R.state = 'between'; R.k++; later(0.4, next); };
     const sent = it.model || it.coach ? false : K.sameTwice(j.slip, { skill: SKILL, line: j.why, onBack: back, fallback: (done) => howTo(it, { close: done }) });
     if (!sent) K.miss({ line: j.why, host: $('.pk-run') || document.body, howTo: (h) => howTo(it, h), onGo: back });
     hud(); return false;
@@ -364,7 +367,7 @@
     L.y = lerp(L.y, L.f, Math.min(1, dt * 12)); if (Math.abs(L.y - L.f) < 0.01) L.y = L.f;
     if (L.door) L.door.t += dt;
     /* the camera keeps the lift a little above the middle */
-    const want = floorY(L.y) - VH * 0.52; camY = lerp(camY, want, Math.min(1, dt * 5)); camX = 0;
+    const want = L.path ? (floorY(L.path.from) + floorY(L.path.to)) / 2 - (band.top + (band.bot || VH)) / 2 : floorY(L.y) - VH * 0.52; camY = lerp(camY, want, Math.min(1, dt * 5)); camX = 0;
   }
   function liftDraw() {
     const it = R.cur, L = lift, tx = towerX(), tw = phone ? 120 : 210, fh = L.fh, top = floorY(L.hi) - fh, bot = floorY(L.lo);
@@ -436,7 +439,9 @@
       '<button class="pk-b pk-wall" id="bwall">Wall-run<small>F</small></button><button class="pk-b pk-deliver" id="rj">Vault / Leap<small>Space</small></button>');
     $('#ru').onclick = () => runClimb(-1); $('#rd').onclick = () => runClimb(1); hold($('#rs'), 'l'); hold($('#rf'), 'r'); $('#rj').onclick = () => runJump(); $('#bwall').onclick = () => wallRun();
   }
-  const tierY = (i) => VH * (phone ? [0.5, 0.63, 0.76] : [0.45, 0.62, 0.79])[i];
+  const tierY = (i) => { const d = phone ? [0.5, 0.76] : [0.45, 0.79];
+    let t0 = Math.max(VH * d[0], band.top + 78), t2 = Math.min(VH * d[1], (band.bot || VH) - 28); if (t2 - t0 < 120) t2 = Math.min(VH - 30, t0 + 120);
+    return t0 + (t2 - t0) * i / 2; };
   function runAsk(it) {
     const r = rng((it.ans + 50) * 131 + run.seg * 7);
     run.doors = it.doors.slice(); run.segX = run.x + 140; run.edgeX = run.segX + SEG; run.doorX = run.edgeX + GAP; run.state = it.model ? 'model' : 'go'; run.seg++;
@@ -563,7 +568,8 @@
     if (R.wall > 0 && !K.still()) { cx.fillStyle = 'rgba(255,213,74,.35)'; cx.beginPath(); cx.ellipse(rn.x - camX - 24, y - 40 + jy, 44, 24, 0, 0, 7); cx.fill(); }
     courier(rn.x - camX, y + jy, sc, pose, rn.ph, 1);
     if (rn.state === 'edge' && R.state === 'ask') { const t = 'Space: leap!'; cx.font = '800 16px system-ui'; cx.textAlign = 'center'; const tw = cx.measureText(t).width + 16;
-      cx.fillStyle = 'rgba(20,28,60,.85)'; cx.fillRect(rn.x - camX - tw / 2, y - 100 * sc / 1.15 - 14, tw, 26); cx.fillStyle = '#ffd65a'; cx.fillText(t, rn.x - camX, y - 100 * sc / 1.15); }
+      let lx = rn.x - camX, ly = y - 100 * sc / 1.15; if (ly - 14 < band.top + 4) { ly = y - 40; lx -= tw / 2 + 24; }   /* never under the card: beside him instead */
+      cx.fillStyle = 'rgba(20,28,60,.85)'; cx.fillRect(lx - tw / 2, ly - 14, tw, 26); cx.fillStyle = '#ffd65a'; cx.fillText(t, lx, ly); }
   }
   function levelSign(x, y, v, big, glow) {
     const t = N(v), s = big ? 22 : 16; cx.font = '900 ' + s + 'px system-ui, sans-serif'; const w = Math.max(cx.measureText(t).width + 18, big ? 54 : 40);
@@ -615,7 +621,7 @@
   }
   function zipSpin() { if (!zip || !zip.fire || R.flow <= 0 || zip.spin > 0) return; R.flow--; R.spins++; zip.spin = 1; snd('boing', 0.4); hud(); }
   function zipRange() { const lo = Math.min(zip.s, zip.e, 0, zip.end == null ? 0 : zip.end) - 2, hi = Math.max(zip.s, zip.e, 0, zip.end == null ? 0 : zip.end) + 2; return [lo, hi]; }
-  function zipY(v) { const [lo, hi] = zipRange(), pd = $('#pad'), ph = pd && !phone ? 0 : 0, top = VH * (phone ? 0.4 : 0.44), bot = VH * (phone ? 0.66 : 0.9) - ph; return top + (hi - v) / (hi - lo) * (bot - top); }
+  function zipY(v) { const [lo, hi] = zipRange(), pd = $('#pad'), ph = pd && !phone ? 0 : 0, top0 = Math.max(VH * (phone ? 0.4 : 0.44), band.top + 46), bot = Math.max(top0 + 110, Math.min(VH * (phone ? 0.66 : 0.9) - ph, (band.bot || VH) - 34)), top = Math.min(top0, bot - 110); return top + (hi - v) / (hi - lo) * (bot - top); }
   function zipStep(dt) {
     zip.wind = Math.sin(T * 0.7) * 1.5 + Math.sin(T * 2.3) * 0.5;
     if (!K.still() && Math.random() < dt * 0.08) { zip.flash = 1; }
@@ -675,7 +681,7 @@
     if (stars > best(R.M.id)) store.set('best-' + R.M.id, stars);
     const mins = R.gt / 60, dpm = R.log.length / Math.max(0.5, mins);
     window.__pkEnd = { stars, first: R.first, total: R.total, walls: R.walls, spins: R.spins, decisionsPerMin: +dpm.toFixed(1), log: R.log.slice(), slips: Object.assign({}, R.slips) };
-    K.payoff({ bg: PIC.end, alt: 'The harbour town at dusk in the rain, every lamp lit', line: 'Every parcel delivered! The city lights up.', stars, go: 'Next', onDone: () => endCard(stars) });
+    K.payoff({ bg: PIC.end, alt: 'Tall city buildings lit up in the evening, reflected in the harbour water', line: 'Every parcel delivered! The city lights up.', stars, go: 'Next', onDone: () => endCard(stars) });
   }
   function endCard(stars) {
     mode = 'title-end';
@@ -732,7 +738,17 @@
 
   /* ---------------- the loop ---------------- */
   let frames = [], fps = 0;
+  /* the clear band of the screen: below the card and coach, above the pad or the miss bar (REV2 MUSTs 6, A, B: nothing he must see is drawn under them) */
+  const band = { top: 0, bot: 0, mt: 0 };
+  function measure(dt) {
+    band.mt -= dt; if (band.mt > 0 && band.bot) return; band.mt = 0.2;
+    let top = 0, bot = VH;
+    for (const e of [$('#card'), $('#coach')]) if (e && !e.hidden) { const r = e.getBoundingClientRect(); if (r.height && r.top < VH * 0.5) top = Math.max(top, r.bottom); }
+    for (const e of [document.querySelector('.gk-miss'), $('#pad')]) if (e && !e.hidden) { const r = e.getBoundingClientRect(); if (r.height && r.top > VH * 0.45) bot = Math.min(bot, r.top); }
+    const k = band.bot ? 0.5 : 1; band.top = lerp(band.top, top, k); band.bot = lerp(band.bot || bot, bot, k);
+  }
   function step(dt) {
+    measure(dt);
     T += dt;
     if (!R || mode !== 'run' || paused || R.howOpen) return;
     R.gt += dt;

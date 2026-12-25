@@ -99,3 +99,6 @@ body.st,body{background:#1c2b57;overflow:hidden;height:100vh;margin:0;font-famil
   .pk-keypad{grid-template-columns:repeat(3,46px);gap:4px;padding:6px}.pk-k{height:34px;font-size:19px}.pk-out{font-size:26px;min-width:100px}
   .pk-pad{padding:6px 8px 8px}.pk-lbtns{gap:4px}
 }
+
+/* during a miss the card keeps only the question, so the world under it (the wrong ledge, the courier, the plates) stays in view (REV2) */
+html[data-pk-miss] .pk-coach,html[data-pk-miss] .pk-card .pk-q,html[data-pk-miss] .pk-card .pk-tag,html[data-pk-miss] .pk-card .pk-say{display:none}

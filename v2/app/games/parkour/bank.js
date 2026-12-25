@@ -33,7 +33,7 @@
     do {
       t++;
       switch (kind) {
-        case 'pn': a = rnd(1, lim, r); b = -rnd(1, lim, r); if (r() < 0.75 && -b <= a) b = -rnd(a + 1, Math.min(lim, a + lim), r); break;   /* 4 + (−7): mostly crosses 0 */
+        case 'pn': a = rnd(1, lim, r); b = -rnd(1, lim, r); if (r() < 0.75 && -b <= a && a < lim) b = -rnd(a + 1, Math.min(lim, a + lim), r); break;   /* 4 + (−7): mostly crosses 0 */
         case 'np': a = -rnd(1, lim, r); b = rnd(1, lim, r); break;                                                      /* −6 + 9 */
         case 'nn': a = -rnd(1, lim - 1, r); b = -rnd(1, lim - 1, r); break;                                             /* −6 + (−3) */
         case 'ps': op = '-'; a = rnd(0, lim - 1, r); b = rnd(a + 1, lim, r); break;                                     /* 3 − 8 */
@@ -41,7 +41,7 @@
         case 'mnn': op = '-'; a = -rnd(2, lim, r); b = -rnd(1, lim, r); break;                                          /* −9 − (−4) */
         case 'ns': op = '-'; a = -rnd(1, lim - 1, r); b = rnd(1, lim - 1, r); break;                                    /* −6 − 4 */
       }
-    } while ((Math.abs(op === '+' ? a + b : a - b) > lim || (op === '+' ? a + b : a - b) === 0 || Math.abs(a) === Math.abs(b)) && t < 200);
+    } while ((Math.abs(op === '+' ? a + b : a - b) > lim || Math.abs(a) > lim || Math.abs(b) > lim || (op === '+' ? a + b : a - b) === 0 || Math.abs(a) === Math.abs(b)) && t < 200);
     const ans = op === '+' ? a + b : a - b;
     const q = N(a) + ' ' + (op === '+' ? '+' : M_) + ' ' + P(b);
     const say = SAY(a) + (op === '+' ? ' plus ' : ' minus ') + SAY(b);
@@ -63,11 +63,12 @@
       const s = it.s, e = it.e;
       add(s - e, ans < 0 ? 'downneg' : 'upplus');   /* 7 to −5 typed 12: the size without its sign (it is also start − end) */
       if ((s > 0) !== (e > 0)) { const c = Math.abs(Math.abs(s) - Math.abs(e)); if (c) { add(Math.sign(ans) * c, 'cross'); add(-Math.sign(ans) * c, 'cross'); } }   /* 7 to −5: found 7 − 5 */
+      add(s + e, 'order');   /* −3 to −9 typed −12: added the two numbers */
       add(ans + 1, 'count'); add(ans - 1, 'count');
       return out;
     }
+    if (op === '-' && b < 0) add(a + b, 'twominus');                       /* 4 − (−3): took 3 away (named before 'sign' and 'sizes': 0 − (−5) -> −5 and −2 − (−4) -> −6 are this slip) */
     add(-ans, 'sign');
-    if (op === '-' && b < 0) add(a + b, 'twominus');                       /* 4 − (−3): took 3 away (named before 'sizes': −2 − (−4) -> −6 is this slip) */
     if (op === '+' && a < 0 && b < 0) add(-Math.abs(a - b), 'both');       /* −6 + (−3): took the sizes apart */
     if (op === '-' && a < 0 && b > 0) add(a + b, 'both');                  /* −6 − 4 went up */
     const mv = op === '+' ? b : -b, sa = Math.abs(a), sm = Math.abs(mv);   /* the move he really makes */
@@ -128,7 +129,7 @@
     const ok = [0, 1, 2].filter((k) => by[k].length);
     if (!ok.length) return [it.ans + 4, it.ans, it.ans - 3];
     /* the middle is the easiest place to make, so when all three places are possible the middle is picked less (measured in v2/tests/parkour.js) */
-    const k = ok.length === 3 ? pick([0, 0, 2, 2, 2, 1], r) : pick(ok, r);
+    const k = ok.length === 3 ? pick([0, 0, 0, 1, 1, 2, 2, 2], r) : pick(ok, r);
     return pick(by[k], r);
   }
 

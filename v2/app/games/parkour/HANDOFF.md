@@ -40,8 +40,14 @@ Scores: fun 3, movement 3, art 3, skill-driven 3, progression 3, teaching 3, pla
 - SHOULD done: the Together hint stays at the edge; windows and "New gear" count only real deliveries; lift hold is slower (Rookie at most 5 floors/s); the move counter shows only on guided calls; How-to number line labels bigger; no key hints on touch screens; zip changes at most 1.5 x the mission's numbers; payoff painting is the dusk-in-rain harbour (game-harbour-title-storm).
 - SHOULD left (next layer): make the run's climb itself the move (climb/drop by the number, doors unnumbered except the start); run levels to scale; painted art (order ADV-PARKOUR PK-1..5).
 
+## Review rev2 (fresh subagent, ~12 min real time + 12,000 deals, on 5a84747) and what was fixed
+Scores: fun 3, movement 3, art 3, skill-driven 3, progression 3, teaching 4, plain words 4, phone/zoom 2, academics 4 (no wrong math). rev1 MUSTs 1-4 confirmed fixed.
+- MUST 6 (zip miss bar hid the wrong ledge sign at 1366/911), MUST A (run card and coach hid the courier on the top level at the edge), MUST B (plates under the miss bar at 911): FIXED. The game measures the clear band (below the card and coach, above the pad or miss bar) and draws the run levels and the zip scale inside it; during a miss the card keeps only the question (coach, tag and instruction hidden) so the ledge, courier and plates stay above the bar; "Space: leap!" moves beside him if the card is above. Looked at at 911x512, 1366 and 390: −14 ledge and courier in view over the bar; courier and his level in view at the edge.
+- SHOULDs done: Rookie never deals 10 + (−11) (pn range bug; every number now within the mission's limit, checked over 12,000 deals); doors now top 28 / middle 35 / bottom 37 % (was 25/30/45); 0 − (−5) answered −5 is named take-away-a-negative; zip "From −3 to −9" typed −12 is named "Change is end minus start."; the lift miss frames both the floor he chose and the right one; spoken steps say "1 plus negative 2"; only first-try deliveries light windows; payoff is the lit harbour city (`baltimore-skyline.webp`, library).
+- Not done (next layer): each run call still about 11 s and is a 3-door pick (the lift and the zip are the real skill moves); "Street 0" tag can touch the 18 plate at 911.
+
 ## Next (exact)
-1. Fresh independent review (REV-ADV-PARKOUR seat, not this session): cold play at 1366 keys + 390 touch + 150%, the three jobs, a struggling run and a fluent run, "would you play again?".
+1. Fresh independent review of the rev2 fixes (REV-ADV-PARKOUR seat, not this session): cold play at 1366 keys + 390 touch + 150%, the three jobs, a struggling run and a fluent run, "would you play again?".
 2. Fix what it finds; then COORD: V2Money id + HALF.map line above.
 3. Art order PK-1..PK-5 when the art desk is open.
 
