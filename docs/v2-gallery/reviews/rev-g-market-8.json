@@ -1,0 +1,30 @@
+{
+ "id": "REV-G-MARKET-8",
+ "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ (fresh: built, fixed and reviewed none of Market Street)",
+ "date": "2026-12-25",
+ "exact": "c4d27681baf08f9149ae773aacf6d975214d4e2b (claude/quirky-fermi-pp5z0f) = bc4551e02 (PASSED by REV-G-MARKET-7) + market/drive.js",
+ "verdict": "PASSED, 0 MUST (no release blocker). The three SHOULD changes are in the code, but measured play shows none fully reached its aim; all three stay open as SHOULDs.",
+ "how": "Cold play at real speed with real input, using REV-G-MARKET-7's driver extended as mk-snd.js. It reads where things are through a one-line hook in a COPY of the built drive.js; the copy equals the source except the hook. 1366x768: held ArrowRight (Go), ArrowUp/Down to steer, mouse for errands. 390x844: CDP touch, one finger holds Fast and the other taps lanes and signs. Runs: k-long 1366 steer x2, k-long 390 touch x2, k-long 1366 never pressing Go, c-clock 1366, k-long 390 with ?calm=1, and k-long 1366 pressing the stage mute button at errand 5. Sound: every HTMLMediaElement.play() call and every speechSynthesis line was logged. Nothing was heard; this is an event log only.",
+ "should_rechecked": [
+  "SHOULD 1 (race too easy without Go): NOT met. On mission 3, never pressing Go (1366, 4 bumps): 'You beat Dovi to Zeidy's door!' and the Race Home star, as before. Dovi's 0.86 to 0.97 change is not enough for Go to matter.",
+  "SHOULD 2 (apples free): partly. Rows are now in the thing's own lane, every other thing, but the street is longer, so a run still picks up 30-45 apples (was 40-63). The 'Pick up 3 apples' goal is still done without trying. In Calm, 0 apples were dealt in the whole run (the goal list there showed 5 goals).",
+  "SHOULD 3 (run under a minute): partly. A whole 8-errand run took 1.0 min at 1366 and 1.0-1.3 min at 390, where it was 0.7-0.8. Each street leg is 4-6 s (Calm 6-9 s). A run is still short for real replay."
+ ],
+ "should_new": [
+  "1366 top of screen: a mission tag ('Mission 2: The Clock-Tower Lanes') sits over the Errands and money HUD. The 'Hop!'/'Flip!' word sits on the progress rail. A long pale line over the sky ('You have a turbo. Fire one when the street is clear!' / the mission line) is white on light sky and hard to read. It may have been caught mid-fade (2 of 5 street shots). Check at real size."
+ ],
+ "checks_passed": {
+  "whole runs": "6 cold runs, every one finished all 8 errands, 3 of 3 corners right, the end card with all three mission stars; 0 page errors, 0 failed file loads (all sounds 200).",
+  "movement": "Street driving is real: he steers lanes past goats, pumpkins and ducks; bumps 1-5 per run when steering, more when not. Painted 2D street (canvas), not 3D.",
+  "sound events": "About 150-230 play() calls a run: city music loop, start jingle, footsteps on gravel each step, bump, goat, pop on landing, bell at corners, sparkle and crystal on right answers. Voice lines spoken: the opening, each errand ask, corner asks ('Zeidy needs the LONGEST ribbon. Steer to it!'), praise, 'Every errand is done. Good Shabbos!'. All short and plain.",
+  "mute": "Stage mute at errand 5 (1366): no play() and no speech after it (147 sounds and 9 lines at mute, the same at the end). The music fades out on mute by code (game-kit sync).",
+  "calm": "?calm=1 at 390: every leg reports calm, slower legs (6-9 s), no apples, fewer things, the run still completes with stars."
+ },
+ "not_checked": [
+  "Audio heard by a person (event log only)",
+  "Chromebook frame rate",
+  "Level 2 shops other than c-clock",
+  "a boy who misses errands (REV-G-MARKET-7 covered misses)"
+ ],
+ "scripts": "docs/v2-all/handoffs/rev-g-market-8/mk-snd.js (node mk-snd.js <w> <h> <lv> <steer|nogo|touch|none> [shots]; env MUTE_AT=n, CALM=1, STREETSHOTS=1; expects a built dist with the reviewer hook in a dist5i folder beside it, see REV-G-MARKET-7's mk-drv.js)."
+}
