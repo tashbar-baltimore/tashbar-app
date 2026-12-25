@@ -8,6 +8,17 @@
    Run alone: node v2/tests/snowline.js  (or require it with a Playwright browser, like the other v2/tests). Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..');
+/* FIX-SNOWLINE-R5 (run 5 shard 19): the miss card skis on by itself after 3.5 s (game.js). On a slow runner that can happen
+   between seeing the card and the click; a click on the hidden button then waited 30 s. Click it for real while the card is up;
+   if the card has already moved on by itself that is the game's own way on, not a fail. A card still up that cannot be clicked fails. */
+async function clickCard(pg, sel) {
+  try { await pg.click(sel, { timeout: 4000 }); return true; }
+  catch (e) { if (await pg.evaluate(() => { const w = document.querySelector('#why'); return !!(w && !w.hidden && w.querySelector('#skion')); })) throw e; return false; }
+}
+/* the miss card is up, or it was up and has moved on by itself (the next gate has started: seq moved on, the card's own markup is still in #why) */
+async function missCard(pg, seq0) {
+  await pg.waitForFunction(q => { const w = document.querySelector('#why'); return !!(w && w.querySelector('#skion') && (!w.hidden || window.__snow.state().seq !== q)); }, seq0, { timeout: 30000 }).catch(async e => { const st = await pg.evaluate(q => { const w = document.querySelector('#why'), s = window.__snow.state(); return { why: w ? (w.hidden ? 'hidden: ' : 'up: ') + w.textContent.slice(0, 80) : 'none', seqMoved: s.seq !== q, armed: s.armed, run: !!s.R }; }, seq0).catch(() => ({})); throw new Error('no miss card after a planned miss in 30 s: ' + JSON.stringify(st)); });
+}
 module.exports = async function (browser) {
   const out = { fails: [], oks: [] }, D = path.join(R, 'v2', 'app', 'games', 'snowline');
   /* ---------- 1. the bank ---------- */
@@ -187,11 +198,11 @@ module.exports = async function (browser) {
           else out.oks.push('Snowline ' + tag + ': snow mound at gate ' + g + ' ' + (g === 3 ? 'steered around' : 'bumped (costs speed, not money)'));
         }
         if (m && wait) {   /* G6 found it: "How to do it" opened over the miss card, then the card moved on by itself: the slope stayed paused with no button */
-          await pg.waitForSelector('#skion', { timeout: 30000 }); sawWhy = sawWhy || /You skied/.test(await pg.textContent('#why')); await pg.click('#mhow', { timeout: 4000 }); openedHow = true;   /* the miss card's own button: on a phone the question's button is under the card */ await pg.waitForTimeout(400); sawRem = sawRem || /Remember/.test(await pg.textContent('#why')); await pg.waitForTimeout(6100);
+          await missCard(pg, seq0); sawWhy = sawWhy || /You skied/.test(await pg.textContent('#why')); if (!(await clickCard(pg, '#mhow'))) { howNext = true; continue; } openedHow = true;   /* the miss card's own button: on a phone the question's button is under the card */ await pg.waitForTimeout(400); sawRem = sawRem || /Remember/.test(await pg.textContent('#why')); await pg.waitForTimeout(6100);
           const st = await pg.evaluate(() => ({ p: window.__snow.W.isPaused(), h: document.querySelector('#why').hidden }));
           if (st.p && st.h) out.fails.push('Snowline ' + tag + ': How to do it over the miss card leaves the slope frozen with no button');
           else { out.oks.push('Snowline ' + tag + ': How to do it over the miss card never freezes the slope'); if (!st.h) await pg.click('#gotit').catch(() => {}); }
-        } else if (m) { await pg.waitForSelector('#skion', { timeout: 30000 }); sawWhy = sawWhy || /You skied/.test(await pg.textContent('#why')); await pg.click('#skion'); howNext = true; }
+        } else if (m) { await missCard(pg, seq0); sawWhy = sawWhy || /You skied/.test(await pg.textContent('#why')); await clickCard(pg, '#skion'); howNext = true; }
         else await pg.waitForFunction(q => !window.__snow.state().R || window.__snow.state().seq !== q, seq0, { timeout: 30000 });
       }
       const wide = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
