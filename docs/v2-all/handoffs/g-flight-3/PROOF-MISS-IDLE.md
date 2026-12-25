@@ -49,3 +49,22 @@ The review target `8d95bebbf` is untouched. `FLIGHT-3-R2.patch` holds both later
 - **Also fixed:** the tap sound `sfx-tap-1.mp3` was not in the build (the build copies only sounds named by path). It is now named.
 - **Not fixed (SHOULDs for the next pass):** Pause and a clock that keeps counting time away; the flood level not gold when new; Enter on the title; one count on the end card; naming the swap on the miss card; phone tap size.
 - **Emulated pace:** a tap to its drop took 1-18 s (SwiftShader, low frame rate). Check on a Chromebook.
+
+## Round 3 (REV-G-FLIGHT-3-R2 MUST-F3): exact `094d2efcb`, on top of `74782a4e0`, `affe3c520`, `8d95bebbf` (all kept)
+
+`FLIGHT-3-R3.patch` holds the 3 commits after `8d95bebbf`. It touches only `v2/app/games/flight/{game,world}.js`, `flight.css` and `v2/tests/flight.js`.
+
+- **MUST-F3 fixed.** From the moment he taps a roof (or any crossing), the Drop button is hidden, and Drop or Space does nothing until the plane reaches the tapped spot. There it drops by itself. If he steers away with keys or a finger, the tap is cancelled and Drop works as before.
+- **Pause added** (as in Sky Bridges).
+  - How: P, Esc, the Pause button (top-left on a Chromebook, bottom-left on a phone), or a hidden tab.
+  - The world stops, taps and keys do nothing, and the same turn waits. "Keep going", P, Enter or Space brings it back.
+  - The time away is not flight time (end card) and not thinking time (the quick-drop trick).
+- **Phone up numbers:** the far boards grow as far as their rows allow, to 12.8-14.7 px at 390 (were 9-10 px). The rows there are about 14-16 px apart, so larger boards would overlap. A bigger phone grid is still a SHOULD.
+- **New `flight.js` block, 1366 by mouse and 390 by touch:**
+  - It taps a wrong roof, then a right one, and presses Space and Drop again and again while the plane flies.
+  - Each drop must be judged at the tapped roof, and Drop must never show on the way.
+  - It also pauses (P at 1366, the button at 390), taps and presses a key while paused, and resumes. The clock must move by the time away.
+- **The check catches the old problem.** On the old `74782a4e0` game it fails at both sizes: "wrong roof tapped at 5,6 but the drop was judged at 10,8", "right roof tapped at 7,3 but the drop was judged at 2,4", "Drop showed 1 times while flying". On the fix: **0 fails, 11 ok**.
+- **Real touch taps at 390** (R1, R3, every 3rd step wrong): all 40 judged at the crossing tapped. 30 s idle shows the reminder; no false star.
+- **Screens looked at:** the Pause button at both sizes is clear of the card, the numbers and Drop; the pause screen is shown at 390.
+- **Still SHOULD:** one count on the end card; name the swap on the miss card; a bigger phone grid; the flood level gold when new; Enter on the title.
