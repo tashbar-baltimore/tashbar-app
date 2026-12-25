@@ -1,0 +1,5 @@
+{ "seat": "REV-FIX-KABC-PATHS-SPLIT", "reviewer": "COORD session_01JPKZXHCAZ6Jw2Y2MzeX8iG (built none of c15808f95)", "exact": "c15808f95 + V2SHARD-KPATH.patch", "verdict": "PASSED",
+  "read": "PARTS = 103 door ids (lesson#turn) + 'returning'; KPATHONLY share plays only its doors; the unit checks and the new-then-returning walk run only in the share holding 'returning'; the full plays stay on their doors. With no KPATHONLY everything runs as before. 24 shards: 16 x 4 + 8 x 5 = 104 of 104, each once.",
+  "evidence": { "candidate, shard 1 share": "1 ok, 0 fails, 132 s", "candidate, shard 8 share (holds returning)": "1 ok, 0 fails, 97 s", "V2SHARD=list V2N=24": "every shard gets 4 or 5 of 104" },
+  "musts": [],
+  "shoulds": ["KPATHONLY set but empty runs every door (falsy); cannot happen at 24 shards, but treat '' as an empty share like SWONLY", "an unknown name in KPATHONLY is silently ignored; fail it like SWONLY does"] }
