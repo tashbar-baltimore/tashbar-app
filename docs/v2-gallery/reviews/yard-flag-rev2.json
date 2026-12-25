@@ -1,0 +1,33 @@
+{
+  "game": "Builders' Yard flagship (G-YARD-4 fixes of REV-FLAG-BUILD rev1)",
+  "reviewer": "fresh subagent of session_011zsETKcnCbpNDTD9c64vte (wrote none of the code; given the code and the old MUSTs, not the builder's conclusions)",
+  "date": "2026-12-24",
+  "commits": [
+    "9a3dafffd",
+    "02a3cde1c"
+  ],
+  "how": "Emulated only: local build, headless Chromium with software GL, real taps on + / - and Send, help on one order, one miss in part 2 and one in part 3. B1 at 1366 to the end card (25 orders), B1 at 390 into part 3. 0 page errors at both sizes.",
+  "old_musts": {
+    "1_crane": "FIXED at 1366: his load sits on the wagon with the hook above it, rises, swings to the tower and is set; the next wagon comes only afterwards (first 3 loads). Not frame-checked at 390 by this reviewer (the builder's frames at 390 show the same).",
+    "2_help": "FIXED: after How to do it R.right did not rise; 'On your own: Order' came 2 later; capped at 8 swaps.",
+    "3_stages": "FIXED: parts 1-3 at orders 1-7, 8-14, 15-20 with banners; load it, pick a wagon, fix the crew's load."
+  },
+  "code_checks": "Judging right in parts 2 and 3 (B.judge on the number); no duplicate wagons, the answer always among them; no part-3 wrong load equals the answer; a helped order never reaches R.right; the run ended at 21 orders with a help and 2 misses.",
+  "new_must": "Part 2 at 390: the wagons are missing or cropped when the order comes up (still rolling in, camera moving). FIXED in fdebb9ea2 (buttons, keys and taps wait for W.settled()); re-check below.",
+  "should": [
+    "A part 2 or part 3 order opened with How to do it shows the generic build example, not a check-the-wagons or fix-the-load one.",
+    "Part 3 miss line names his load's error, never the crew's load.",
+    "Digit-swap near misses like 880 for 808 look odd on small orders."
+  ],
+  "scores": {
+    "fun": 4,
+    "pace": 4,
+    "depth": 4,
+    "visual_motion": 4,
+    "honesty": 5,
+    "words": 4
+  },
+  "verdict": "3 old MUSTs FIXED; 1 new MUST (fixed in fdebb9ea2, re-check pending).",
+  "recheck_fdebb9ea2": "PASS (second fresh subagent): B1 at 390 and 1366, 4 part-2 orders each: buttons start disabled and open after about 1.7-2.2 s; key 1 before that does nothing; all three wagons fully on screen and countable when they open; no order stuck; 0 page errors. SHOULD (cap opened the buttons but the handlers still waited for settled) fixed in the next commit (it.ready).",
+  "after": "SHOULD 1 (help in parts 2 and 3) fixed: their own steps with an example number that is not the answer, e.g. 'For example, 533 is 5 slabs, 3 beams, 3 blocks. Count each wagon: slabs, then beams, then blocks. Send the wagon that matches.'"
+}

@@ -6,7 +6,7 @@
       (nothing moves for 3 seconds with no input); a wrong site is crossed out and he goes round; the right site delivers; the yard's next
       order comes; no page errors; the frame rate is reported.
    3. A phone (390x844, A3, the robot drives): all three signs are on the screen at the fork and the load card covers none of them.
-   4. ?haul=0: no haul. ?calm=1: the haul runs calm.
+   4. no haul unless ?haul=1 (Meir 00:44). ?calm=1: the haul runs calm.
    Run alone: node v2/tests/yard-haul.js. Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..');
@@ -51,7 +51,7 @@ module.exports = async function (browser) {
       if (k < 2) await pg.waitForFunction(q => window.__yard.state().seq !== q && window.__yard.state().armed, q, { timeout: 60000 }); }
   }
   /* 2. the boy drives */
-  try { const { ctx, pg, errs } = await open(1366, 768, 'lv=K1');
+  try { const { ctx, pg, errs } = await open(1366, 768, 'lv=K1&haul=1');
     await three(pg);
     await pg.waitForFunction(() => window.YDHAUL && window.YDHAUL.running && window.YDHAUL.state, null, { timeout: 30000 });
     const l0 = await pg.evaluate(() => window.YDHAUL.state.lane);
@@ -84,7 +84,7 @@ module.exports = async function (browser) {
     await ctx.close();
   } catch (e) { out.fails.push('Yard haul 1366: ' + String(e).slice(0, 200)); }
   /* 3. a phone: every sign on the screen, none under the load card */
-  try { const { ctx, pg, errs } = await open(390, 844, 'lv=A3', { fork: 'right', speed: 1 });
+  try { const { ctx, pg, errs } = await open(390, 844, 'lv=A3&haul=1', { fork: 'right', speed: 1 });
     await three(pg);
     await pg.waitForFunction(() => window.YDHAUL && window.YDHAUL.state && window.YDHAUL.state.phase === 'fork', null, { timeout: 60000 });
     const st = await pg.evaluate(() => window.YDHAUL.state), card = await pg.evaluate(() => { const r = document.querySelector('.yh-load').getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; });
@@ -97,15 +97,39 @@ module.exports = async function (browser) {
     await ctx.close();
   } catch (e) { out.fails.push('Yard haul 390: ' + String(e).slice(0, 200)); }
   /* 4. off, and calm */
-  try { const { ctx, pg } = await open(1366, 768, 'lv=K1&haul=0');
+  try { const { ctx, pg } = await open(1366, 768, 'lv=K1');
     await three(pg); await pg.waitForFunction(() => window.__yard.state().armed && window.__yard.state().R.right === 3, null, { timeout: 30000 }).catch(() => {});
-    if (await pg.evaluate(() => !!(window.YDHAUL && window.YDHAUL.stats.hauls))) out.fails.push('Yard haul: ?haul=0 still sent him out'); else out.oks.push('Yard haul: ?haul=0 turns it off');
+    if (await pg.evaluate(() => !!(window.YDHAUL && window.YDHAUL.stats.hauls))) out.fails.push('Yard haul: with no ?haul=1 it still sent him out'); else out.oks.push('Yard haul: off unless ?haul=1');
     await ctx.close();
-    const c2 = await open(1366, 768, 'lv=K1&calm=1', { fork: 'right', speed: 4 });
+    const c2 = await open(1366, 768, 'lv=K1&haul=1&calm=1', { fork: 'right', speed: 4 });
     await three(c2.pg); await c2.pg.waitForFunction(() => window.YDHAUL && window.YDHAUL.legs.length === 1, null, { timeout: 60000 });
     const leg = await c2.pg.evaluate(() => window.YDHAUL.legs[0]); if (!leg.calm) out.fails.push('Yard haul: ?calm=1 did not make the haul calm'); else out.oks.push('Yard haul: calm haul ran (' + leg.secs + ' s)');
     await c2.ctx.close();
   } catch (e) { out.fails.push('Yard haul off/calm: ' + String(e).slice(0, 200)); }
+  try {   /* Pause / Take a break (HoS 2026-12-23): on an order, mid-load and on the quarry road nothing moves; Keep building goes on from the same place */
+    const { ctx, pg, errs } = await open(1366, 768, 'lv=K1&haul=1');
+    const seq = () => pg.evaluate(() => window.__yard.state().seq);
+    await pg.keyboard.press('p'); const a0 = await seq(); await pg.waitForTimeout(3000);
+    if (!(await pg.$('.yd-pause')) || await seq() !== a0) out.fails.push('Yard pause: P did not hold the order');
+    await pg.keyboard.press('Escape'); if (await pg.$('.yd-pause')) out.fails.push('Yard pause: Escape did not resume');
+    const s = await pg.evaluate(() => window.__yard.state()), v = String(B.judge(s.cur.lv, s.cur.i, '__').right);
+    await pg.evaluate(v => { window.__yard.send(v); document.getElementById('ydpz').click(); }, v); await pg.waitForTimeout(4000);
+    if (await seq() !== s.seq) out.fails.push('Yard pause: the next order came during a break (mid-load)');
+    await pg.click('#pzgo'); await pg.waitForFunction(q => window.__yard.state().seq !== q && window.__yard.state().armed, s.seq, { timeout: 30000 });
+    for (let k = 0; k < 2; k++) { const t = await pg.evaluate(() => window.__yard.state()); await pg.evaluate(v => window.__yard.send(v), String(B.judge(t.cur.lv, t.cur.i, '__').right));
+      await pg.waitForFunction(q => (window.__yard.state().seq !== q && window.__yard.state().armed) || (window.YDHAUL && window.YDHAUL.running), t.seq, { timeout: 60000 }); }
+    await pg.waitForFunction(() => window.YDHAUL && window.YDHAUL.running && window.YDHAUL.state.phase === 'drive', null, { timeout: 30000 }); await pg.waitForTimeout(800);
+    await pg.click('#ydpz'); const m0 = await pg.evaluate(() => window.YDHAUL.state.me); await pg.keyboard.press('ArrowDown'); await pg.waitForTimeout(2500);
+    const m1 = await pg.evaluate(() => window.YDHAUL.state.me); await pg.keyboard.press('p'); await pg.waitForTimeout(1200); const m2 = await pg.evaluate(() => window.YDHAUL.state.me);
+    { const b0 = await pg.evaluate(() => window.YDHAUL.state);   /* Games 2.0 (HoS Dec 23): the trot is banked and fired by him, never automatic */
+      if (!(b0.trots >= 1) || b0.trot !== 0) out.fails.push('Yard trot: 3 first tries should bank a trot he has not fired yet (trots ' + b0.trots + ', trotting ' + b0.trot + ')');
+      else if (b0.phase === 'drive') { await pg.keyboard.press('ArrowRight'); await pg.waitForTimeout(150); const b1 = await pg.evaluate(() => window.YDHAUL.state);
+        if (!(b1.trot > 0) || b1.trots !== b0.trots - 1) out.fails.push('Yard trot: → did not fire a trot from his bag'); else out.oks.push('Yard trot: banked (' + b0.trots + ' in his bag, not trotting) until he presses →; then it fires and the bag goes down'); } }
+    if (m1 !== m0 || !(m2 > m0)) out.fails.push('Yard pause: the haul did not hold and resume (' + [m0, m1, m2].map(x => (+x).toFixed(1)).join(' -> ') + ')');
+    if (errs.length) out.fails.push('Yard pause: page errors ' + errs.join(' | '));
+    if (!out.fails.some(f => /Yard pause/.test(f))) out.oks.push('Yard pause: P / the Pause button hold an order, a load in the air and the quarry road; Escape, P and Keep building go on from the same place');
+    await ctx.close();
+  } catch (e) { out.fails.push('Yard pause: ' + String(e).slice(0, 200)); }
   return out;
 };
 if (require.main === module) (async () => { const { chromium } = require('playwright'); const b = await chromium.launch(); const r = await module.exports(b); await b.close(); console.log(JSON.stringify(r, null, 1)); process.exit(r.fails.length ? 1 : 0); })();
