@@ -1,0 +1,63 @@
+diff --git a/tests/lib/gametower.js b/tests/lib/gametower.js
+--- a/tests/lib/gametower.js
++++ b/tests/lib/gametower.js
+@@ -168,10 +168,38 @@
+         if (golds() !== 1) bad('the opening has exactly one gold button (got ' + golds() + ')');
+         if (!Q('#tlg canvas')) bad('the world (a canvas) is missing');
+         /* 2. placement: L1 right twice, then T1 wrong twice -> his tower starts at T1 */
+-        tap('[data-tlg="go"]'); await waitFor(() => TLGAME.state() && TLGAME.state().round);
+-        for (let i = 0; i < 4; i++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play'); const R = TLGAME.state().round; if (!R) break; await sleep(480); pickKey(R.item.lv === 'L1' ? R.item.a : wrongOf(R)); await sleep(R.item.lv === 'L1' ? 400 : 2400); }
+-        if (!(await waitFor(() => Q('#tlg [data-tlg="play"]'), 6000))) bad('after placement the map with its Open button must show');
+-        const pl = out.saves.find(x => x.mode === 'place'); if (!pl || pl.answers.length !== 4) bad('placement must save its 4 answers (got ' + JSON.stringify(pl && pl.answers.length) + ')');
++        tap('[data-tlg="go"]');
++        const placementPlan = ['L1', 'L1', 'T1', 'T1'];
++        for (let i = 0; i < placementPlan.length; i++) {
++          const ready = await waitFor(() => {
++            const S = TLGAME.state(), R = S && S.round;
++            return S && S.screen === 'play' && R && R.answers.length === i && TLGAME.isLive() && Q('#tlg [data-tlg="c"]');
++          }, 10000);
++          if (!ready) { bad('placement answer ' + (i + 1) + ' did not become live'); break; }
++          const R = TLGAME.state().round, item = R.item, lv = placementPlan[i];
++          if (item.lv !== lv) { bad('placement answer ' + (i + 1) + ' expected ' + lv + ', got ' + item.lv); break; }
++          /* GameCoreUI.nextItem resets t0 after TWO animation frames: on a slow phone,
++             a fixed 480 ms sleep from before that paint can be a <400 ms response.
++             Wait behind the core's own two frame callbacks, then read its actual clock.
++             The test still enters answers via the real key tiles, never changes t0. */
++          let painted = false;
++          requestAnimationFrame(() => requestAnimationFrame(() => { painted = true; }));
++          const timed = await waitFor(() => painted && TLGAME.state() && TLGAME.state().round === R &&
++            R.item === item && TLGAME.isLive() && performance.now() - R.t0 >= 520, 10000);
++          if (!timed) { bad('placement answer ' + (i + 1) + ' never became ready after paint'); break; }
++          const key = lv === 'L1' ? item.a : wrongOf(R);
++          if (!pickKey(key) || R.answers.length !== i + 1) { bad('placement answer ' + (i + 1) + ' was not accepted from its key tile'); break; }
++          const a = R.answers[i];
++          if (a.lv !== lv || a.g !== String(key) || a.ok !== (lv === 'L1')) { bad('placement answer ' + (i + 1) + ' recorded the wrong key'); break; }
++          if (lv === 'L1' && !(a.ms >= 400 && a.ms <= (V.levels.find(l => l.id === lv).target || V.target))) {
++            bad('placement answer ' + (i + 1) + ' was not at the level speed (' + a.ms + ' ms)'); break;
++          }
++        }
++        const mapReady = await waitFor(() => Q('#tlg [data-tlg="play"]'), 10000);
++        if (!mapReady) bad('after placement the map with its Open button must show');
++        const pl = out.saves.find(x => x.mode === 'place'); if (!pl || pl.answers.length !== 4) bad('placement must save its 4 answers (got ' + JSON.stringify(pl && pl.answers.length) + ')');
++        const mapPanel = Q('#tlg .tlg-panel'); if (mapReady && !mapPanel) bad('placement map panel is missing');
++        if (!mapReady || !pl || pl.answers.length !== 4 || !mapPanel) return out;
+         /* 3. the map: the Tower, Reb Shimon's moment, the goal, the keys on his ring, one gold button, no bridge words */
+         const mapTxt = Q('#tlg .tlg-panel').innerText;
+         if (!Q('#tlg svg.tw-tower')) bad('the map must show the Tower');
+@@ -232,10 +260,12 @@
+           if (!Q('#tlg canvas') || !TLGAME.state() || TLGAME.state().round.answers.length !== 1) bad('the flat door must draw and take a key');
+           TLGAME.close(); await sleep(150); document.body.classList.remove('tl-reduce');
+         }
+-      } catch (e) { bad('crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+-      try { TLGAME.close(); } catch (e) {}
+-      A.st = KEEP.st; A.view = KEEP.view; SRV.token = KEEP.tok; window.google.script.run = KEEP.run;
+-      return out;
++      } catch (e) { bad('crashed: ' + String(e && e.stack || e).slice(0, 300)); }
++      finally {
++        try { TLGAME.close(); if (!(await waitFor(() => !TLGAME.state(), 10000))) bad('the tower did not close after the page check'); } catch (e) { bad('could not close the tower: ' + String(e)); }
++        A.st = KEEP.st; A.view = KEEP.view; SRV.token = KEEP.tok; window.google.script.run = KEEP.run;
++      }
++      return out;
+     }, view);
+     r.bad.forEach(m => fails.push(at + m));
+     const g = r.gaps.slice().sort((a, b) => a - b), med = g.length ? g[Math.floor(g.length / 2)] : 0;
