@@ -45,6 +45,11 @@
   #pads button.on { filter: brightness(1.3); }
   #glide { position: fixed; right: 14px; top: 74px; z-index: 5; background: rgba(20,30,50,.72); color: #fff; border-radius: 16px; padding: 8px 12px; font-size: 17px; font-weight: 700; display: none; width: 150px; }
   #glide div { display: flex; justify-content: space-between; margin: 3px 0; } #glide b.ok { color: #7ee787; } #glide b.no { color: #ffb4a8; }
+  #alt { position: fixed; right: 14px; top: 50%; transform: translateY(-50%); z-index: 6; display: none; background: rgba(15,25,45,.8); color: #fff; border-radius: 16px; padding: 8px 10px 10px; width: 96px; text-align: center; font-weight: 800; }
+  #alt .lab { font-size: 15px; } #alt .now { font-size: 30px; line-height: 1.1; } #alt .gauge { position: relative; height: 260px; margin: 6px auto 0; width: 64px; border-left: 4px solid #e8eef7; }
+  #alt .gauge i { position: absolute; left: -4px; width: 14px; border-top: 3px solid #e8eef7; font-style: normal; } #alt .gauge i span { position: absolute; left: 18px; top: -12px; font-size: 15px; }
+  #alt .gauge b { position: absolute; left: -16px; width: 76px; height: 0; border-top: 4px solid #ffd24a; transition: none; } #alt .gauge b::before { content: '▶'; position: absolute; left: -2px; top: -15px; color: #ffd24a; font-size: 18px; }
+  @media (max-width: 600px) { #alt { right: 6px; width: 74px; padding: 6px; top: auto; bottom: 170px; transform: none; } #alt .gauge { height: 170px; width: 48px; } #alt .now { font-size: 24px; } #alt .gauge i span { font-size: 13px; } }
   #banner { position: fixed; left: 50%; top: 70%; transform: translate(-50%,-50%); z-index: 7; background: rgba(15,25,45,.78); color: #fff; padding: 10px 24px; border-radius: 18px; text-align: center; pointer-events: none; opacity: 0; transition: opacity .4s; max-width: 86vw; }
   #banner.on { opacity: 1; } #banner b { display: block; font-size: 30px; } #banner span { font-size: 18px; }
   #toast { position: fixed; left: 50%; top: 116px; transform: translateX(-50%); z-index: 6; background: rgba(20,30,50,.8); color: #fff; padding: 6px 16px; border-radius: 14px; font-size: 20px; opacity: 0; transition: opacity .3s; pointer-events: none; }
@@ -77,7 +82,7 @@
 <button id="pause" type="button" aria-label="Pause">⏸</button>
 <div id="pads"><button id="fastB" type="button">Faster<small>W</small></button><button id="slowB" type="button">Slower<small>S</small></button><button id="leftB" type="button">◀<small>Left</small></button><button id="rightB" type="button">▶<small>Right</small></button>
   <button id="dropB" type="button">Drop<small>Space</small></button></div>
-<div id="banner"><b></b><span></span></div><div id="toast"></div>
+<div id="alt" aria-live="polite"><div class="lab">Height</div><div class="now" id="altN">0</div><div class="gauge" id="altG"></div></div><div id="banner"><b></b><span></span></div><div id="toast"></div>
 <div id="start" class="ov" style="display:flex"><div><h2 id="stT">Valley Post</h2><p id="stL"></p><p>Each sack is a times fact. Find the house with its answer, fly over it, and drop. When the sacks are gone, land on an airstrip: line up with the lamps and slow down.</p>
   <div class="kit" id="stKit"></div><p id="stP"></p>
   <button class="st-go" type="button" id="stGo">Start</button><p><small id="stK"></small></p><p><a class="st-go plain" href="./">The race</a> <a class="st-go plain" href="relief.html">Island Relief</a></p></div></div>
@@ -145,6 +150,17 @@ function H(x, z) {
   let t = k * Math.PI / 2 + 0.25, best = t; for (let d = 0; d <= 0.5; d += 0.02) { if (floorAt(t + d) >= WATER + 7) { best = t + d; break; } if (floorAt(t - d) >= WATER + 7) { best = t - d; break; } }
   const [cx, cz] = ringPt(best, RV); POSTS.push({ k, name, t: best, cx, cz, dx: -Math.sin(best), dz: Math.cos(best), h: Math.max(floorAt(best), WATER + 6) + 0.4 }); });
 
+/* ---------- proof 10: THE CLOUD PASS. Between Pine Post and Lake Post the valley is full of cloud. The tower gives the safe height as a times fact;
+   he waits in a circle in front of the cloud (no clock), climbs or goes down himself on the height gauge, then flies in. At the right height he comes out
+   into the sun; too low he meets the ridge rocks, too high the cloud roof (both safe): he is told his height and the fact, and comes round. ---------- */
+const PASS_T0 = (POSTS[1].t + POSTS[2].t) / 2, PASS_HALF = 46, PASS_HOLD = 96; let PASS_T = PASS_T0;   /* metres along the valley: the cloud is 92 long; he waits 96 before its middle. It is built once at PASS_T0 and turned round the valley to where it comes down */
+const passArc = (x, z) => wrapA(Math.atan2(z, x) - PASS_T) * RV;
+const AK = 0.6, baseAt = (T) => { let m = -1e9; for (let d = -120; d <= 120; d += 6) for (let o = -40; o <= 40; o += 20) { const t = T + d / RV, [x, z] = ringPt(t, RV + o); m = Math.max(m, H(x, z)); } return Math.max(m, WATER) + 1; }; let PBASE = baseAt(PASS_T0); const PBASE0 = PBASE;   /* height 0 on his gauge: just over the highest ground near the pass; 1 on the gauge is 0.6 here */
+const yOfAlt = (a) => PBASE + a * AK, altOfY = (y) => (y - PBASE) / AK;
+const PG = new THREE.Group(); scene.add(PG); PG.visible = false;   /* the cloud wall and the ridge */
+const PS = { pending: false, armed: false, ph: null, fi: -1, it: null, v: 0, re: 0, alt: 0, side: 0, turn: 1, goal: null, n: 0, ok: 0, miss: {}, typed: '', held: 0, meshes: [], ridge: null, bump: 0 };
+const REV = [];   /* a fact he missed comes back at the next cloud pass (in a new place) */
+
 /* the ground mesh: meadow on the floor, cliff rock on the steep walls, snow up high (blended by slope and height) */
 const SZ = 1560, SEG = weak ? 130 : 230; const gg = new THREE.PlaneGeometry(SZ, SZ, SEG, SEG).rotateX(-Math.PI / 2); { const pa = gg.attributes.position; for (let i = 0; i < pa.count; i++) pa.setY(i, H(pa.getX(i), pa.getZ(i))); gg.computeVertexNormals(); }
 const tG = tex('/pics/game-tex-meadow.webp', 1), tR = tex('/pics/game-tex-cliffrock.webp', 1), tS = tex('/pics/game-tex-snow.webp', 1);
@@ -175,9 +191,9 @@ const box = (m) => new THREE.Box3().setFromObject(m), size = (m) => box(m).getSi
 const M = {};
 function instanced(src, list, mk) {   /* one InstancedMesh per part of a library model: many trees for the cost of a few */
   src.updateMatrixWorld(true); const parts = []; src.traverse((o) => { if (o.isMesh) parts.push(o); }); const mt = new THREE.Matrix4();
-  parts.forEach((o) => { const im = new THREE.InstancedMesh(o.geometry, o.material, list.length); list.forEach((q, i) => { mk(q, mt); im.setMatrixAt(i, mt.clone().multiply(o.matrixWorld)); }); im.frustumCulled = false; scene.add(im); }); }
-const ready = Promise.all([PLANE_FILE[VCUR.id].slice(5), 'house-2', 'shul-2', 'boat-2', 'crate-chute-2', 'lantern-2', 'pine-2', 'peak-snow-2', 'rock-2', 'airstrip'].map((k) => load('/models/game-' + k + '.glb'))).then(([pl, house, shul, boat, crate, lantern, pine, peak, rock, strip]) => {
-  Object.assign(M, { pl, house, shul, boat, crate, lantern, pine, peak, rock, strip });
+  return parts.map((o) => { const im = new THREE.InstancedMesh(o.geometry, o.material, list.length); list.forEach((q, i) => { mk(q, mt); im.setMatrixAt(i, mt.clone().multiply(o.matrixWorld)); }); im.frustumCulled = false; scene.add(im); return im; }); }
+const ready = Promise.all([PLANE_FILE[VCUR.id].slice(5), 'house-2', 'shul-2', 'boat-2', 'crate-chute-2', 'lantern-2', 'pine-2', 'peak-snow-2', 'rock-2', 'airstrip', 'cloud'].map((k) => load('/models/game-' + k + '.glb'))).then(([pl, house, shul, boat, crate, lantern, pine, peak, rock, strip, cloud]) => {
+  Object.assign(M, { pl, house, shul, boat, crate, lantern, pine, peak, rock, strip, cloud });
   if (pl) { const w = mountPlane(THREE, pl); scene.add(w.g); M.plane = w.g; M.prop = w.prop; M.wheel = w.wheel; M.planeFile = PLANE_FILE[VCUR.id]; }   /* the plane he earned, its own model */
   const LAMPS = [];
   /* each airstrip: lamps down both edges, a house or two, the shul at Home Field */
@@ -196,6 +212,11 @@ const ready = Promise.all([PLANE_FILE[VCUR.id].slice(5), 'house-2', 'shul-2', 'b
   /* boulders on the valley floor */
   if (rock) { const L = []; for (let i = 0; i < 60; i++) { const t = rnd() * Math.PI * 2, r = RV + (rnd() - 0.5) * halfW(t) * 1.6, x = Math.cos(t) * r, z = Math.sin(t) * r; if (H(x, z) < WATER + 0.5 || POSTS.some((p) => Math.hypot(x - p.cx, z - p.cz) < 60)) continue; L.push({ x, z, h: H(x, z), s: 2 + rnd() * 3, ry: rnd() * 6 }); }
     const k0 = 1 / Math.max(size(rock).x, size(rock).z); instanced(rock, L, (q, mt) => mt.compose(new THREE.Vector3(q.x, q.h - 0.6, q.z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), q.ry), new THREE.Vector3(1, 0.7, 1).multiplyScalar(q.s * k0 * 3))); }
+  /* the cloud pass: a wall of library clouds across the valley (instanced, hidden until the tower closes the pass), and the ridge rocks inside it */
+  if (cloud) { const L = [], sz = size(cloud), k0 = 1 / Math.max(sz.x, sz.z); for (let d = -PASS_HALF + 8; d <= PASS_HALF - 8; d += 19) for (let o = -1.5; o <= 1.5; o += 0.25) for (let hy = -4; hy <= 72; hy += 13) { const t = PASS_T0 + d / RV, w = 82, [x, z] = ringPt(t, RV + o * w); L.push({ x, z, y: PBASE + hy + (rnd() - 0.5) * 5, s: 26 + rnd() * 10, ry: rnd() * 6 }); }
+    cloud.traverse((o) => { if (o.isMesh) o.material = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xcfd8e4, emissiveIntensity: 0.62, roughness: 1, metalness: 0, transparent: true, opacity: 0.94 }); });   /* the library cloud, lit soft and white (not grey stone) */
+    PS.meshes = instanced(cloud, L, (q, mt) => mt.compose(new THREE.Vector3(q.x, q.y, q.z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), q.ry), new THREE.Vector3(q.s * k0, q.s * k0 * 0.7, q.s * k0))); PS.meshes.forEach((m) => { scene.remove(m); PG.add(m); }); }
+  if (rock) { const g = new THREE.Group(), k0 = 1 / Math.max(size(rock).x, size(rock).z); for (let o = -1.5; o <= 1.5; o += 0.3) { const t = PASS_T0, w = 82, [x, z] = ringPt(t, RV + o * w), m = rock.clone(); m.scale.set(30 * k0, 60 * k0, 30 * k0); m.position.set(x, 0, z); m.rotation.y = o * 3; g.add(m); } g.visible = false; g.userData.top = box(g).max.y; PG.add(g); PS.ridge = g; }
   /* far snow peaks all round, past the valley walls */
   if (peak) for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2 + rnd() * 0.2, r = 820 + rnd() * 160, m = peak.clone(), k = (220 + rnd() * 140) / size(peak).y; m.scale.setScalar(k); m.position.set(Math.cos(a) * r, -40 - box(m).min.y, Math.sin(a) * r); m.rotation.y = rnd() * 6; scene.add(m); }
   wearKit(); window.__models = Object.keys(M).filter((k) => M[k]);
@@ -229,12 +250,12 @@ function loadUp() {
     const it = B.item(LV.id, fi), v = it.a * it.b; used.add(v); HOLD.push({ fi, it, v, re: 0 }); }
   HOLD.forEach((c) => { if (TG.some((t) => !t.done && t.fi === c.fi && t.right)) return; addTarget(c.fi, c.v, true);
     const r = (B.row(LV.id, c.fi, 3, 1, rnd) || []).map((x) => +x.v).filter((v) => !used.has(v) && !B.judge(LV.id, c.fi, v).ok); const w = r.length ? r[0] : c.v + (rnd() < 0.5 ? -1 : 1) * (1 + ((rnd() * 3) | 0)); used.add(w); addTarget(c.fi, w, false); });
-  drawHold(); }
+  drawHold(); armPass(); }
 const angOf = (x, z) => Math.atan2(z, x);
 function spot() {   /* a free place on the valley floor ahead of him (whichever way round he flies), within a short flight */
   const t0 = angOf(P.x, P.z), f = fwd(P.h), tang = -Math.sin(t0) * f.x + Math.cos(t0) * f.z, dir = tang >= 0 ? 1 : -1;
   for (let n = 0; n < 120; n++) { const t = t0 + dir * (0.14 + rnd() * (0.75 + n * 0.01)) + (n > 60 ? (rnd() - 0.5) * 2 : 0), w = halfW(t), r = RV + (rnd() * 2 - 1) * w * 0.72, x = Math.cos(t) * r, z = Math.sin(t) * r, h = H(x, z);
-    if (POSTS.some((p) => Math.hypot(x - p.cx, z - p.cz) < 62) || TG.some((g) => !g.done && Math.hypot(g.x - x, g.z - z) < 34) || Math.hypot(x - P.x, z - P.z) < 40 || h > floorAt(t) + 12) continue;
+    if (POSTS.some((p) => Math.hypot(x - p.cx, z - p.cz) < 62) || Math.abs(passArc(x, z)) < PASS_HOLD + 24 || TG.some((g) => !g.done && Math.hypot(g.x - x, g.z - z) < 34) || Math.hypot(x - P.x, z - P.z) < 40 || h > floorAt(t) + 12) continue;
     return [x, z, h]; }
   const t = t0 + dir * 0.5, [x, z] = ringPt(t, RV); return [x, z, H(x, z)]; }
 function addTarget(fi, v, right) {
@@ -267,14 +288,14 @@ let banT = 0; const banner = (b, s) => { const el = $('banner'); el.querySelecto
 const ASK = () => ['Find a house with an answer.', 'Fly over it and drop.'];
 
 /* ---------- sounds: library recordings only ---------- */
-const SND = { right: '/sounds/sfx-right-5.mp3', miss: '/sounds/game-sfx-soft-miss.mp3', horn: '/sounds/game-sfx-horn.mp3', land: '/sounds/sfx-land.mp3', up: '/sounds/sfx-launch.mp3', win: '/sounds/game-jingle-summit.mp3', load: '/sounds/game-sfx-sparkle.mp3', wind: '/sounds/game-sfx-wind.mp3', kit: '/sounds/game-jingle-chapter.mp3' };
+const SND = { right: '/sounds/sfx-right-5.mp3', miss: '/sounds/game-sfx-soft-miss.mp3', horn: '/sounds/game-sfx-horn.mp3', land: '/sounds/sfx-land.mp3', up: '/sounds/sfx-launch.mp3', win: '/sounds/game-jingle-summit.mp3', load: '/sounds/game-sfx-sparkle.mp3', wind: '/sounds/game-sfx-wind.mp3', rain: '/sounds/sfx-rain.mp3', thunder: '/sounds/sfx-thunder-1.mp3', whoosh: '/sounds/sfx-whoosh.mp3', kit: '/sounds/game-jingle-chapter.mp3' };
 const snd = (k, g = 0.8) => { if (Qs.get('snd') === '0') return; try { const a = new Audio(SND[k]); a.volume = g; a.play().catch(() => {}); } catch (e) {} };
 
 /* ---------- sacks in the air ---------- */
 const CR = [];
 const dropR = () => (P.slow ? 13 : 11) + (has('glass') ? 4 : 0);
 function drop(how) {
-  if (P.done || P.land || paused || !started) return;
+  if (P.done || P.land || paused || !started) return; if (PS.ph === 'hold') { flyIn(how); return; } if (PS.ph) return;
   if (!HOLD.length) { toast('The hold is empty. Land on an airstrip.'); return; }
   const near = TG.filter((t) => !t.done).map((t) => ({ t, d: Math.hypot(t.x - P.x, t.z - P.z) })).sort((a, b) => a.d - b.d)[0];
   if (!near || near.d > dropR()) { toast('Fly over a house, then drop.'); return; }   /* nothing below: nothing counts, nothing is lost */
@@ -292,7 +313,7 @@ function judge(c, T, ok, how) {
     setCard(c.it.a + ' × ' + c.it.b + ' = ' + c.v, 'The ' + who + ' has its mail!', 'good');
     const twin = TG.find((t) => !t.done && t.fi === c.fi && !t.right); if (twin) leave(twin, 0.4);
     leave(T, 1.6); if (row % 3 === 0) toast(row + ' in a row!'); }
-  else { misses++; loadMiss++; row = 0; c.re = 1; T.el.className = 'tg bad'; snd('miss', 0.8);
+  else { misses++; loadMiss++; row = 0; c.re = 1; if (!REV.includes(c.fi)) REV.push(c.fi); T.el.className = 'tg bad'; snd('miss', 0.8);
     setCard(c.it.a + ' × ' + c.it.b + ' = ' + c.v + '.', 'This ' + who + ' needs ' + T.v + '. ' + c.it.a + (+c.it.a === 1 ? ' row of ' : ' rows of ') + c.it.b + ' is ' + c.v + '.', 'bad'); leave(T, 1.8); drawHold(); }
   loadN++; cardUntil = P.t + (ok ? 2 : 4.5); hudN(); }
 function leave(T, after) { T.done = 2; setTimeout(() => { T.done = 1; T.el.remove(); if (T.m) { scene.remove(T.m); T.m = null; } }, after * 1000); }
@@ -300,6 +321,7 @@ function leave(T, after) { T.done = 2; setTimeout(() => { T.done = 1; T.el.remov
 /* ---------- input ---------- */
 const keys = {}; let started = false, paused = false, cardUntil = 0;
 addEventListener('keydown', (e) => { if ($('start').style.display === 'flex') { if (['Enter', 'NumpadEnter', 'Space'].includes(e.code)) { e.preventDefault(); go(); } return; }
+  if (PS.ph === 'hold' && /^(Digit|Numpad)[0-9]$/.test(e.code) && !(e.code === 'Numpad0' && !PS.typed)) { PS.typed = (PS.typed + e.code.slice(-1)).slice(-3); PS.alt = clamp(+PS.typed, 0, 100); drawAlt(); return; }   /* he can type the height */
   keys[e.code] = 1; if (['Space', 'Numpad0', 'NumpadEnter', 'Enter'].includes(e.code)) { e.preventDefault(); drop('key'); } if (e.code === 'KeyP' || e.code === 'Escape') pause(!paused);
   if (e.code.startsWith('Arrow')) e.preventDefault(); if (['ArrowLeft', 'ArrowRight', 'KeyA', 'KeyD', 'Numpad4', 'Numpad6'].includes(e.code)) P.goal = null; });
 addEventListener('keyup', (e) => { keys[e.code] = 0; });
@@ -357,6 +379,79 @@ function arrived(p) {   /* stopped on the strip: load, and maybe the next piece 
   else banner(p.name, 'New sacks are on.');
   loadUp(); snd('load', 0.6); setCard(...ASK()); }
 
+
+/* ---------- the cloud pass ---------- */
+const TAUGHT = { T1: [0, 1, 2, 5, 10], T2: [0, 1, 2, 3, 4, 5, 6, 10], T3: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], T4: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] };
+function twoParts(a, b) {   /* the lesson's own way (times1-3: two parts I know), only for a table his level has taught; else "a rows of b" */
+  const t = TAUGHT[LVL.lv] || [], k = [a, b].filter((x) => t.includes(x) && [3, 4, 6, 7, 8, 9].includes(x)).sort((x, y) => y - x)[0], r = a * b;
+  if (k == null) return [a + (+a === 1 ? ' row of ' : ' rows of ') + b + ' is ' + r + '.'];
+  const c = k === a ? b : a;
+  return { 3: ['Double ' + c + ' is ' + 2 * c + '.', 'One more ' + c + ': ' + r + '.'], 4: ['Double ' + c + ' is ' + 2 * c + '.', 'Double ' + 2 * c + ' is ' + r + '.'],
+    6: ['3 × ' + c + ' is ' + 3 * c + '.', 'Double ' + 3 * c + ' is ' + r + '.'], 7: ['5 × ' + c + ' is ' + 5 * c + '. 2 × ' + c + ' is ' + 2 * c + '.', 5 * c + ' + ' + 2 * c + ' = ' + r + '.'],
+    8: ['4 × ' + c + ' is ' + 4 * c + '.', 'Double ' + 4 * c + ' is ' + r + '.'], 9: ['10 × ' + c + ' is ' + 10 * c + '.', 'Take away one ' + c + ': ' + r + '.'] }[k]; }
+const passAsk = () => setCard('Fly at height ' + PS.it.a + ' × ' + PS.it.b + '.', touch ? 'Hold ▲ Climb or ▼ Down. Then tap Fly in.' : 'Up and down arrows, or type the height. Then Space.');
+function armPass() {   /* after each load the cloud comes down over the pass, with one fact: a missed one first */
+  if (!PS.meshes.length || !HOLD.length || PS.armed) return;
+  let fi = -1; while (REV.length && fi < 0) { const f = REV.shift(), v = prod(f); if (v >= 12 && v <= 100 && !HOLD.some((c) => c.fi === f)) fi = f; }
+  for (let n = 0; fi < 0 && n < 40; n++) { const f = nextFi(), v = prod(f); if (v >= 12 && v <= 100 && !HOLD.some((c) => c.fi === f)) fi = f; }
+  if (fi < 0) return;
+  const it = B.item(LV.id, fi); Object.assign(PS, { pending: true, armed: false, ph: null, fi, it, v: it.a * it.b, re: 0 }); }
+function moveTarget(T, t, off) {   /* a house (or boat) moves to a new place on the floor: its model and its flag */
+  const w = halfW(t), r = RV + off * w, x = Math.cos(t) * r, z = Math.sin(t) * r, h = H(x, z); T.x = x; T.z = z;
+  if (T.m) { T.m.position.x = x; T.m.position.z = z; T.m.position.y += Math.max(h, WATER) - T.gy + (T.kind === 'boat' ? -1 : 1.5); const b = box(T.m); T.top = b.max.y + 2; T.gy = T.kind === 'boat' ? WATER + 1 : b.max.y - 1.5; } }
+function placePass() {   /* after his first sack of the load, the cloud comes down across the valley ahead of him, and one sack's house is beyond it */
+  const t0 = angOf(P.x, P.z), f = fwd(P.h), dir = -Math.sin(t0) * f.x + Math.cos(t0) * f.z >= 0 ? 1 : -1;
+  for (let k = 0; k < 40; k++) { const T = t0 + dir * (0.42 + k * 0.04), arcT = (x, z) => wrapA(Math.atan2(z, x) - T) * RV;
+    if (!POSTS.every((p) => Math.abs(arcT(p.cx, p.cz)) > PASS_HOLD + 40) || Math.abs(arcT(P.x, P.z)) < PASS_HOLD + 20) continue;
+    PASS_T = T; PBASE = baseAt(T); PG.rotation.y = PASS_T0 - T; PG.position.y = PBASE - PBASE0; PG.visible = true; PS.pending = false; PS.armed = true;
+    if (PS.ridge) PS.ridge.position.y = PBASE0 + (PS.v - 4) * AK - PS.ridge.userData.top;   /* its top just under the safe height */
+    const live = TG.filter((g) => !g.done), far = (n) => T + dir * (PASS_HALF + 40 + n * 22) / RV; let n = 0;
+    const c = HOLD.find((q) => live.some((g) => g.fi === q.fi && g.right && Math.abs(arcT(g.x, g.z)) > PASS_HOLD + 24)) || HOLD[0];   /* one sack goes over the pass */
+    live.forEach((g) => { if ((c && g.fi === c.fi) || Math.abs(arcT(g.x, g.z)) < PASS_HOLD + 24) moveTarget(g, far(n++), (n % 2 ? 0.35 : -0.35)); });
+    toast('Cloud ahead! One house is past it.'); return; } }
+function passWatch() {   /* he reaches the cloud (either way round): the plane waits in a slow circle in front of it */
+  const arc = passArc(P.x, P.z), f = fwd(P.h), t0 = angOf(P.x, P.z), tang = -Math.sin(t0) * f.x + Math.cos(t0) * f.z;
+  if (Math.abs(arc) > PASS_HOLD || Math.abs(arc) < PASS_HALF || Math.sign(tang) === Math.sign(arc)) return false;
+  PS.ph = 'hold'; PS.side = Math.sign(arc); PS.turn = rnd() < 0.5 ? 1 : -1; PS.goal = P.goal; P.goal = null; PS.alt = clamp(Math.round(altOfY(P.y)), 0, 100); PS.typed = '';
+  for (const k in keys) keys[k] = 0; passUI(true); snd('wind', 0.5); passAsk();
+  return true; }
+function flyIn(how) { if (PS.ph !== 'hold') return; PS.alt = Math.round(PS.alt); PS.ph = 'in'; PS.how = how; snd('whoosh', 0.6); setCard('Into the cloud at ' + PS.alt + '…', ''); }
+function passUI(on) { $('alt').style.display = on ? 'block' : 'none'; $('fastB').innerHTML = on ? '▲ Climb<small>W</small>' : 'Faster<small>W</small>'; $('slowB').innerHTML = on ? '▼ Down<small>S</small>' : 'Slower<small>S</small>'; $('dropB').innerHTML = on ? 'Fly in<small>Space</small>' : 'Drop<small>Space</small>'; drawAlt(); }
+function drawAlt() { $('altN').textContent = Math.round(PS.alt); const g = $('altG'); if (!g.dataset.ok) { g.dataset.ok = 1; let h = ''; for (let a = 0; a <= 100; a += 10) h += '<i style="bottom:' + a + '%"><span>' + a + '</span></i>'; g.innerHTML = h + '<b id="altP"></b>'; }
+  $('altP').style.bottom = clamp(PS.alt, 0, 100) + '%'; }
+let shakeT = 0;
+function passJudge() {   /* in the middle of the cloud: the right height, or the ridge / the storm roof */
+  const ok = Math.abs(PS.alt - PS.v) < 0.5;
+  if (!PS.re) askedFirst++; loadN++;
+  log.push({ a: PS.it.a, b: PS.it.b, v: PS.alt, ok, re: PS.re, how: PS.how, t: +P.t.toFixed(1), kind: 'pass' });
+  if (ok) { PS.ok++; row++; if (!PS.re) firstTry++; snd('right', 0.8); setCard(PS.it.a + ' × ' + PS.it.b + ' = ' + PS.v, 'Through the cloud!', 'good'); PS.ph = 'out'; return; }
+  misses++; loadMiss++; row = 0; PS.re = 1; PS.miss[PS.fi] = (PS.miss[PS.fi] || 0) + 1; if (!REV.includes(PS.fi)) REV.push(PS.fi); snd('miss', 0.8); snd('thunder', 0.5); shakeT = 0.6;
+  const low = PS.alt < PS.v, steps = PS.miss[PS.fi] >= 2 ? twoParts(PS.it.a, PS.it.b) : [PS.it.a + (+PS.it.a === 1 ? ' row of ' : ' rows of ') + PS.it.b + ' is ' + PS.v + '.'];   /* a second miss: the lesson's two parts */
+  if (PS.ridge && low) PS.ridge.visible = true;
+  setCard((low ? 'Too low: rocks! ' : 'Too high: storm! ') + 'You flew at ' + PS.alt + '.', PS.it.a + ' × ' + PS.it.b + ' = ' + PS.v + '. ' + steps.join(' ') + ' Come round.', 'bad');
+  PS.ph = 'back'; }
+function passStep(dt) {
+  const up = keys.KeyW || keys.ArrowUp || keys.Numpad8 || keys.Fast, dn = keys.KeyS || keys.ArrowDown || keys.Numpad2 || keys.Slow, arc = passArc(P.x, P.z), t0 = angOf(P.x, P.z);
+  if (PS.ph === 'hold') {   /* a slow circle in front of the cloud; his height is his own (no clock: he can think as long as he needs) */
+    if (up || dn) { if (!PS.held) PS.alt0 = Math.round(PS.alt); PS.held += dt; PS.dir = up ? 1 : -1; PS.typed = ''; PS.alt = clamp(PS.alt + PS.dir * (PS.held < 0.6 ? 4 : PS.held < 1.6 ? 9 : 18) * dt, 0, 100); }
+    else if (PS.held) { PS.alt = clamp(PS.dir > 0 ? Math.max(PS.alt0 + 1, Math.ceil(PS.alt - 1e-6)) : Math.min(PS.alt0 - 1, Math.floor(PS.alt + 1e-6)), 0, 100); PS.held = 0; }   /* a short tap is one step; let go and the height stays on a whole number */
+    P.v = lerp(P.v, VMIN(), ease(1.5, dt));
+    const [cx, cz] = ringPt(PASS_T + PS.side * PASS_HOLD / RV, RV), dc = Math.hypot(P.x - cx, P.z - cz), toC = wrapA(headOf(cx - P.x, cz - P.z) - P.h);
+    P.steer = lerp(P.steer, dc > 16 ? clamp(toC * 2, -1, 1) : PS.turn * 0.9, ease(3, dt)); P.h += P.steer * 1.9 * dt;   /* the circle stays in front of the cloud */
+  } else {   /* in (toward the far side), out (on past), or back (round to the waiting circle) */
+    const dir = PS.ph === 'back' ? PS.side : -PS.side, [qx, qz] = ringPt(t0 + dir * 0.12, RV); P.steer = lerp(P.steer, clamp(wrapA(headOf(qx - P.x, qz - P.z) - P.h) * 2, -1, 1), ease(PS.ph === 'back' ? 2 : 4, dt)); P.h += P.steer * 1.9 * dt;
+    P.v = lerp(P.v, PS.ph === 'out' ? CRUISE() : 20, ease(1.2, dt));
+    if (PS.ph === 'in' && Math.sign(arc) !== PS.side) passJudge();
+    else if (PS.ph === 'out' && Math.abs(arc) > PASS_HALF + 12) passDone();
+    else if (PS.ph === 'back' && Math.abs(arc) > PASS_HOLD - 6 && Math.sign(arc) === PS.side) { PS.ph = 'hold'; if (PS.ridge) PS.ridge.visible = false; passAsk(); } }
+  const f = fwd(P.h); P.x += f.x * P.v * dt; P.z += f.z * P.v * dt;
+  const py = P.y, wy = PS.ph === 'out' ? Math.max(H(P.x, P.z) + 13, yOfAlt(PS.alt)) : yOfAlt(PS.alt); P.y = lerp(P.y, wy, ease(PS.ph === 'hold' ? 3 : 1.5, dt)); P.y = Math.max(P.y, H(P.x, P.z) + 2.5);
+  P.pitch = lerp(P.pitch, clamp((P.y - py) / Math.max(dt, 1e-3) / 40, -0.25, 0.25), ease(3, dt)); P.bank = lerp(P.bank, P.steer * 0.6, ease(4, dt));
+  const inC = Math.abs(arc) < PASS_HALF + 4 && PS.ph !== 'out' && PS.ph !== 'hold'; scene.fog.near = lerp(scene.fog.near, inC ? 2 : 260, ease(2, dt)); scene.fog.far = lerp(scene.fog.far, inC ? 48 : 1250, ease(2, dt));   /* inside the cloud he sees only a little way */
+  if (shakeT > 0) shakeT -= dt;
+  drawAlt(); hudN(); }
+function passDone() { PS.ph = null; PS.armed = false; passUI(false); PG.visible = false; if (PS.ridge) PS.ridge.visible = false; scene.fog.near = 260; scene.fog.far = 1250; P.goal = PS.goal && !PS.goal.done ? PS.goal : null; PS.goal = null; setCard(...(HOLD.length ? ASK() : ['Land on an airstrip.', 'New sacks are waiting.'])); }
+
 /* ---------- the world moves ---------- */
 let last = performance.now(); const meter = GFX.meter(); const tmp = new THREE.Vector3(), camPos = new THREE.Vector3(), camLook = new THREE.Vector3(); let camInit = false;
 function frame(now) {
@@ -375,6 +470,8 @@ function goalPoint(G) {   /* a flag: fly to it. An airstrip: first to a point on
 function step(dt) {
   P.t += dt;
   if (P.land) return landStep(dt);
+  if (PS.pending && !PS.armed && HOLD.length && HOLD.length < CAP() && !P.land) placePass();   /* one cloud pass in every load */
+  if (PS.ph || (PS.armed && passWatch())) return passStep(dt);   /* the cloud pass flies its own way */
   let s = (keys.ArrowRight || keys.KeyD || keys.Numpad6 || keys.Right ? 1 : 0) - (keys.ArrowLeft || keys.KeyA || keys.Numpad4 || keys.Left ? 1 : 0);
   P.near = false;
   if (!s && P.goal && !P.goal.done) { const [gx, gz, flag] = goalPoint(P.goal), d = wrapA(headOf(gx - P.x, gz - P.z) - P.h), gd = Math.hypot(gx - P.x, gz - P.z);
@@ -410,6 +507,7 @@ function render(dt) {
   const want = tmp.set(P.x, P.y, P.z).addScaledVector(f, -back).add(new THREE.Vector3(0, up, 0)); want.x += Math.cos(P.h) * P.steer * 2.5; want.z += Math.sin(P.h) * P.steer * 2.5;
   want.y = Math.max(want.y, H(want.x, want.z) + 3);
   if (!camInit) { camPos.copy(want); camInit = true; } camPos.lerp(want, ease(3, dt)); camPos.y = Math.max(camPos.y, H(camPos.x, camPos.z) + 2.5); camera.position.copy(camPos);
+  if (shakeT > 0) { camPos.x += (rnd() - 0.5) * shakeT * 2; camPos.y += (rnd() - 0.5) * shakeT; camera.position.copy(camPos); }
   camLook.set(P.x, P.y + (ph ? 1 : 2), P.z).addScaledVector(f, ph ? 18 : 26); camera.lookAt(camLook); camera.rotateZ(-P.bank * 0.15);
   if (Qs.get('cam') === 'side') { const sd = +Qs.get('camd') || 11; camera.position.set(P.x + Math.cos(P.h) * sd - Math.sin(P.h) * 3, P.y + 2.2, P.z + Math.sin(P.h) * sd + Math.cos(P.h) * 3); camera.lookAt(P.x, P.y + 0.3, P.z); }   /* test only: a close look at the plane from its side */
   sky.position.x = camera.position.x; sky.position.z = camera.position.z;
@@ -430,6 +528,7 @@ function place(el, x, y, z, txt) {
   return false; }
 let GR = null;   /* the Lined up / Slow panel: edge arrows keep off it */
 function labelsDraw() {
+  $('labels').style.visibility = PS.ph && PS.ph !== 'out' ? 'hidden' : '';   /* at the cloud: only the cloud, the fact and his height */
   edges.length = 0; ons.length = 0; GR = $('glide').style.display === 'block' ? $('glide').getBoundingClientRect() : null; const R = dropR(); let aimT = null, ad = 1e9;
   const near1st = TG.filter((T) => T.done !== 1).sort((p1, p2) => Math.hypot(p1.x - P.x, p1.z - P.z) - Math.hypot(p2.x - P.x, p2.z - P.z));   /* the nearest flag keeps its place */
   for (const T of near1st) { if (T.done === 1) continue; const was = T.el.classList.contains('edge'); const on = place(T.el, T.x, T.top + 1, T.z, T.v);
@@ -449,7 +548,7 @@ function endFlight() { if (P.done) return; P.done = true; snd('win', 0.8);
   $('endX').textContent = firstTry + ' of ' + askedFirst + ' right the first time. ' + landings + ' landings.'; $('endKit').innerHTML = kitHtml(); $('end').style.display = 'flex';
   window.__end = { stars, firstTry, askedFirst, delivered, misses, landings, kit: HG.kit.slice(), t: +P.t.toFixed(1) }; }
 ready.then(() => requestAnimationFrame(frame));
-window.__valley = { P, TG, HOLD, POSTS, log, M, camera, H, scene, ground, renderer, state: () => ({ x: +P.x.toFixed(1), z: +P.z.toFixed(1), y: +P.y.toFixed(1), h: +P.h.toFixed(3), v: +P.v.toFixed(1), land: P.land ? P.land.ph : null, delivered, firstTry, askedFirst, misses, landings, done: P.done, fps: meter.fps, aim: window.__aim, kit: HG.kit.slice(), started,
+window.__valley = { P, TG, HOLD, POSTS, PS, REV, log, M, camera, H, scene, ground, renderer, state: () => ({ pass: PS.armed ? { ph: PS.ph, a: PS.it.a, b: PS.it.b, alt: Math.round(PS.alt), arc: Math.round(passArc(P.x, P.z)), re: PS.re } : null, passOk: PS.ok, x: +P.x.toFixed(1), z: +P.z.toFixed(1), y: +P.y.toFixed(1), h: +P.h.toFixed(3), v: +P.v.toFixed(1), land: P.land ? P.land.ph : null, delivered, firstTry, askedFirst, misses, landings, done: P.done, fps: meter.fps, aim: window.__aim, kit: HG.kit.slice(), started,
   ground: +H(P.x, P.z).toFixed(1), ap: apNow ? { k: apNow.p.k, a: +apNow.a.toFixed(1), b: +apNow.b.toFixed(1), dh: +apNow.dh.toFixed(2) } : null, landV: LANDV(), lane: LANE(), align: ALIGN(),
   hold: HOLD.map((c) => ({ fi: c.fi, a: c.it.a, b: c.it.b, v: c.v, re: c.re })), targets: TG.filter((t) => !t.done).map((t) => ({ v: t.v, x: +t.x.toFixed(1), z: +t.z.toFixed(1), right: t.right, kind: t.kind, ok: HOLD.some((c) => B.judge(LV.id, c.fi, t.v).ok) })),
   posts: POSTS.map((p) => ({ k: p.k, cx: +p.cx.toFixed(1), cz: +p.cz.toFixed(1), dx: +p.dx.toFixed(4), dz: +p.dz.toFixed(4), h: +p.h.toFixed(1) })) }) };
