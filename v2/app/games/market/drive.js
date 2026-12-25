@@ -50,7 +50,7 @@
     return M; }
 
   var D = window.MKDRIVE = { log: [], stats: { stretches: 0, steers: 0, hops: 0, bumps: 0, near: 0, apples: 0, passed: 0, passedBy: 0, shortcuts: 0, boosts: 0,
-      turbos: 0, bells: 0, missions: 0, corners: 0, cornerRight: 0, cornerWrong: 0, cornerWaits: 0, fastSecs: 0, slowSecs: 0 },
+      turbos: 0, bells: 0, missions: 0, corners: 0, cornerRight: 0, cornerWrong: 0, picks: 0, pickRight: 0, pickWrong: 0, cornerWaits: 0, fastSecs: 0, slowSecs: 0 },
     running: false, paused: false, fps: [], legs: [], race: null, corner: null, kit: function () { return !!GFX; } };
   /* GAMES 2.0 (2026-12-24): PAUSE. game.js calls D.pause(true/false); while paused the street, Dovi, the corner and every timer stand
      still and no key or tap does anything; Keep going resumes the very same frame (nothing is earned or lost by pausing). */
@@ -71,9 +71,10 @@
         if (kind === 'goat') T.push({ kind: 'goat', x: x, lane: lane, w: 1.4, tall: true });
         else if (kind === 'pumpkin') T.push({ kind: 'pumpkin', x: x + 4, lane: lane, w: 1.0, roll: 3 + Math.min(4, k * 0.5) });   /* rolls toward him */
         else { var from = lane === 1 ? (Math.random() < 0.5 ? 0 : 2) : lane; T.push({ kind: 'ducks', x: x, lane: from, ly: from, dir: from === 0 ? 1 : -1, w: 2.0, waddle: 0.55 + k * 0.03 }); }
-        /* apples: a short row in another lane, close by, so picking them up is a real choice */
-        var al = (lane + 1 + ((Math.random() * 2) | 0)) % 3, ax = x - 2 + Math.random() * 3;
-        for (var a = 0; a < 3; a++) T.push({ kind: 'apple', x: ax + a * 1.3, lane: al, w: 0.8, low: true });
+        /* apples (REV-G-MARKET-7 SHOULD 2): at every other thing only, a short row in the thing's OWN lane just before it,
+           so picking them up means staying in that lane a little longer and then steering away in time: a real choice */
+        if (n % 2 === 1) { var al = kind === 'ducks' ? from : lane, ax = x - 9 + Math.random();
+          for (var a = 0; a < 3; a++) T.push({ kind: 'apple', x: ax + a * 1.3, lane: al, w: 0.8, low: true }); }
       }
       n++; x += gap + Math.random() * 4;
     }
@@ -107,25 +108,26 @@
     mount(play); var calm = still(); o.calm = calm;
     var bg = new Image(); bg.src = o.bg;
     var pr = play.getBoundingClientRect(), phone = pr.height > pr.width * 1.1;   /* REV-G-MARKET: a phone street runs a little slower */
-    var C = o.corner || null, L = o.short ? 34 : 60, v0 = (phone ? 0.85 : 1) * (o.lvl2 ? 14 : 11.5) * (1 + 0.035 * o.k) * (o.final ? 1.08 : 1) * (calm ? 0.8 : 1);
-    var boost = o.boost === 2 ? 1.42 : o.boost === 1 ? 1.3 : 1, T0 = 60 / ((o.lvl2 ? 14 : 11.5) * (1 + 0.035 * o.k) * (calm ? 0.8 : 1));   /* seconds a plain clean stretch takes */
-    if (C) o.cx = Math.round(L * 0.55);
+    var C = o.corner || null, L = o.short ? 46 : 84, v0 = (phone ? 0.85 : 1) * (o.lvl2 ? 14 : 11.5) * (1 + 0.035 * o.k) * (o.final ? 1.08 : 1) * (calm ? 0.8 : 1);
+    var boost = o.boost === 2 ? 1.42 : o.boost === 1 ? 1.3 : 1, T0 = 84 / ((o.lvl2 ? 14 : 11.5) * (1 + 0.035 * o.k) * (calm ? 0.8 : 1));   /* seconds a plain clean stretch takes */
+    var CM = C ? (o.cmode || 'corner') : null;   /* G-MARKET DEPTH: 'corner' (mission 2, the way), 'stall' (mission 1, Zeidy's parcel), 'gate' (mission 3, a turbo) */
+    if (C) o.cx = Math.round(L * (CM === 'corner' ? 0.55 : 0.5));
     var things = deal(o, L), me = 0, spd = v0 * boost, slow = 0, burst = 0, t = 0, SPEED = o.speed || 1, shake = 0;
-    var rival = o.rival, rvBase = 0.86 / T0;   /* Dovi rides a steady bike: about 0.86 of a shop in the time a plain stretch takes */
+    var rival = o.rival, rvBase = (o.mission === 3 ? 1.15 : 0.95) / T0;   /* G-MARKET DEPTH: measured so a boy who never holds Go loses, and Go with right gates wins */   /* Dovi rides a steady bike: about 0.86 of a shop in the time a plain stretch takes; on the race home (mission 3) he pedals harder, so holding Go and dodging both matter (REV-G-MARKET-7 SHOULD 1) */
     var S = (GFX && GFX.steer ? GFX.steer : steer0)({ lanes: [0, 1, 2], lane: o.lane == null ? 1 : o.lane, slide: 12, jumpV: o.springs ? 8.6 : 7.2, gravity: 26, onLand: function () { snd('sfx-pop-2', 0.25); } });
     var M = (GFX && GFX.meter ? GFX.meter : meter0)();
     /* GAMES 2.0: the gas and brake he holds, the turbo he banked (first-try errands) and fires himself, the bell he earned (races won) */
     var held = D._held = { fast: 0, slow: 0 }, turbo = Math.max(0, o.turbo | 0), tb = 0, bellOk = !!o.bell, bellUsed = false, springs = !!o.springs;
     /* GAMES 2.0 MISSIONS: one small street goal a stretch, his choice to try (never needed, never about the errands): pick up 3 apples,
        no bumps, or pass Dovi when he is ahead. Five missions done earn SPRING WHEELS (he can hop even the goat). */
-    var behind = (o.rival || 0) > (o.at || 0) + 0.05, MS = [{ id: 'apples', t: 'Pick up 3 apples' }, { id: 'clean', t: 'No bumps on this street' }].concat(behind ? [{ id: 'pass', t: 'Pass Dovi' }] : []);
+    var behind = (o.rival || 0) > (o.at || 0) + 0.05, MS = [{ id: 'clean', t: 'No bumps on this street' }].concat(behind ? [{ id: 'pass', t: 'Pass Dovi' }] : []);
     /* G-MARKET-5 (2026-12-25; REV-G-MARKET-G2 SHOULD 'missions can be done without skill'): on a corner stretch the mission IS the skill:
        read Zeidy's sign and pick the right way before the wagon has to stop and wait for him. */
     if (o.ms) { MS = MS.filter(function (x) { return o.ms.indexOf(x.id) >= 0; }); if (!MS.length) MS = [{ id: 'clean', t: 'No bumps on this street' }]; }   /* ADOPTED 19:43: each mission keeps its own kind of street goal */
-    if (C) MS = [{ id: 'sure', t: 'Pick the right way before the wagon stops' }];
+    if (C && CM === 'corner') MS = [{ id: 'sure', t: 'Pick the right way before the wagon stops' }];
     var mis = o.k >= 1 && !o.short ? MS[(Math.random() * MS.length) | 0] : null, misDone = false, passedHere = 0;
     var cs = C ? { x: o.cx, shown: false, chose: false, passed: false, wait: false, settle: 0, glow: 0, banner: '', bannerT: 0, lane: -1, ok: null } : null;
-    D.corner = cs ? { kind: C.kind, right: C.right, ask: C.ask, shown: false, waiting: false, passed: false, ok: null } : null;
+    D.corner = cs ? { mode: CM, kind: C.kind, right: C.right, ask: C.ask, shown: false, waiting: false, passed: false, ok: null } : null;
     var stepT = 0, stepN = 0;
     var sparks = [], words = [], stats = { bumps: 0, apples: 0, near: 0 }, rivalLane = 0, rivalWob = 0, rivalGo = 0, wasAhead = null, finished = false, homeSaid = false, tightSaid = false;
     D.running = true; D.paused = false; D.stats.stretches++; if (o.short) { D.stats.shortcuts++; note('shortcut'); } if (o.boost) { D.stats.boosts++; note('boost' + o.boost); }
@@ -134,6 +136,7 @@
     var touch = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
     if (!line && turbo) line = 'You have ' + (turbo === 1 ? 'a turbo' : '2 turbos') + '. Fire one when the street is clear!';
     if (o.newSprings) line = 'Spring wheels! Now you can hop right over a goat.';
+    if (!line && o.again && C) line = 'Once more: new numbers.';
     if (!line && mis) line = 'Goal: ' + mis.t + '!';
     hint.innerHTML = o.first ? (touch ? '<b>Steer:</b> tap a lane. <b>Hop:</b> Hop. <b>Hold</b> Fast or Slow.' : '<b>Steer:</b> ↑ ↓ <b>Hop:</b> Space. <b>Hold</b> → faster, ← slower. <b>T</b> turbo.') : line ? '<b>' + line + '</b>' : '';
     hint.classList.toggle('on', !!hint.innerHTML); clearTimeout(hint._t); hint._t = setTimeout(function () { hint.classList.remove('on'); }, o.first ? 5500 / SPEED : (o.mline ? 4200 : 2400) / SPEED);
@@ -236,7 +239,7 @@
       var pedalK = held.fast ? 1.3 : held.slow ? 0.5 : 1;
       /* THE CORNER: the signs come into view, Zeidy's list says which way; the wagon slows, and stops at the corner until HE picks a way */
       var cEase = 1, cDist = cs ? cs.x - me : 99, STOP = 3.4;   /* he stops a few steps before the signs, so he sees all three clear of the wagon */
-      if (cs && !cs.shown && cDist < (g.w - g.px) / g.ppm - 1.5) { cs.shown = true; D.stats.corners++; note('corner'); cs.banner = C.ask; cs.bannerT = 99; D.corner.shown = true;
+      if (cs && !cs.shown && cDist < (g.w - g.px) / g.ppm - 1.5) { cs.shown = true; if (CM === 'corner') D.stats.corners++; else D.stats.picks = (D.stats.picks || 0) + 1; note(CM); cs.banner = C.ask; cs.bannerT = 99; D.corner.shown = true; clearTimeout(hint._t); hint.classList.remove('on');   /* the ask banner and the steer hint never sit on top of each other */
         if (window.STAGE && STAGE.speak) STAGE.speak(C.ask); snd('sfx-bell-1', 0.3); }
       if (cs && cs.shown && !cs.passed) {
         if (!bBtn.hidden) tools();
@@ -253,8 +256,14 @@
       if (cs && cs.shown && !cs.passed && me >= cs.x) { cs.passed = true; var ln = Math.round(S.x); cs.lane = ln; cs.ok = ln === C.right; D.corner.passed = true; D.corner.ok = cs.ok; D.corner.waiting = false; D.corner.lane = ln;
         var bx = g.px, by = laneY(g, C.right);
         if (mis && mis.id === 'sure' && !misDone && cs.ok && !cs.waited) missionDone(g);
-        if (cs.ok) { D.stats.cornerRight++; note('corner-right'); L = Math.max(me + 9, L - 12); cs.banner = C.yes; cs.bannerT = 2.2; say('Shortcut!', bx + g.ppm * 3, g.h * 0.5, true); spark(bx, by - g.hS * 0.5, 22); snd('sfx-bell-1', 0.5); snd('sfx-whoosh', 0.4); }
-        else { D.stats.cornerWrong++; note('corner-wrong'); L += 8; cs.banner = C.why(ln); cs.bannerT = 3.6; cs.glow = 3.6; cs.look = 2.8; say('The long way round!', bx + g.ppm * 3, g.h * 0.5); snd('sfx-boing-1', 0.3);
+        if (CM !== 'corner') { D.stats[cs.ok ? 'pickRight' : 'pickWrong'] = (D.stats[cs.ok ? 'pickRight' : 'pickWrong'] || 0) + 1; note(CM + (cs.ok ? '-right' : '-wrong'));
+          if (cs.ok) { cs.banner = C.yes; cs.bannerT = 2.2; burst = 1.2; spark(bx, by - g.hS * 0.5, 22, CM === 'gate' ? '120,200,255' : '255,214,90');
+            if (CM === 'gate') { turbo++; tools(); say('Turbo charged!', bx + g.ppm * 3, g.h * 0.5, true); snd('game-sfx-crystal', 0.55); }
+            else { say('Into the wagon!', bx + g.ppm * 3, g.h * 0.5, true); snd('sfx-pop-2', 0.5); snd('game-sfx-sparkle', 0.4); } }
+          else { cs.banner = C.why(ln); cs.bannerT = 3.6; cs.glow = 3.6; cs.look = 2.4; say(CM === 'gate' ? 'No turbo this time.' : 'Not on Zeidy\'s list!', bx + g.ppm * 3, g.h * 0.5); snd('sfx-boing-1', 0.3);
+            if (window.STAGE && STAGE.speak) STAGE.speak(C.why(ln)); } }
+        else if (cs.ok) { D.stats.cornerRight++; note('corner-right'); L = Math.max(me + 9, L - 12); cs.banner = C.yes; cs.bannerT = 2.2; say('Shortcut!', bx + g.ppm * 3, g.h * 0.5, true); spark(bx, by - g.hS * 0.5, 22); snd('sfx-bell-1', 0.5); snd('sfx-whoosh', 0.4); }
+        else if (CM === 'corner') { D.stats.cornerWrong++; note('corner-wrong'); L += 8; cs.banner = C.why(ln); cs.bannerT = 3.6; cs.glow = 3.6; cs.look = 2.8; say('The long way round!', bx + g.ppm * 3, g.h * 0.5); snd('sfx-boing-1', 0.3);
           if (window.STAGE && STAGE.speak) STAGE.speak(C.why(ln)); } }
       if (cs && cs.passed && bellOk && bBtn.hidden && cs.bannerT < 0.5) tools();
       if (cs && cs.passed) { cs.bannerT = Math.max(0, cs.bannerT - dt); cs.glow = Math.max(0, cs.glow - dt); }
@@ -263,6 +272,7 @@
          he is still beaten by a clean run and first-try errands (the test plays both) */
       var gap = rival - (o.at + me / L), rv = rvBase * (gap < -1.5 ? 1.2 : gap > 1.5 ? 0.8 : gap < 0 && gap > -0.6 ? 1.15 : 1) * (rivalWob > 0 ? 0.5 : 1) * (rivalGo > 0 ? 2.2 : 1);
       if (cs && ((cs.shown && !cs.passed) || cs.look > 0)) rv *= Math.min(1, cEase);   /* no clock while he thinks at the corner: Dovi waits too */
+      if (cs && CM !== 'corner' && cs.shown && !cs.passed && cs.wait && !cs.chose) rv = 0;   /* no clock while he thinks: Dovi waits at the gate too */
       rival += rv * dt; rivalGo = Math.max(0, rivalGo - dt); rivalWob = Math.max(0, rivalWob - dt);
       var mine = o.at + me / L, ahead = rival > mine; if (wasAhead !== null && ahead !== wasAhead && Math.abs(rival - mine) < 0.3) {
         if (!ahead) { D.stats.passed++; passedHere++; note('pass'); say('You passed Dovi!', g.px + g.ppm * 2, g.h * 0.55, true); snd('sfx-bell-1', 0.4); spark(g.px + g.ppm * 2, g.h * 0.6, 14); }
@@ -356,7 +366,7 @@
     function stop(gone) { if (finished) return; if (mis && mis.id === 'clean' && !misDone && !stats.bumps && !gone && gLast) missionDone(gLast); finished = true; cancelAnimationFrame(raf); D.running = false;
       removeEventListener('keydown', key); removeEventListener('keyup', keyUp); removeEventListener('blur', blur); held.fast = held.slow = 0; ctl.hidden = true; cv.removeEventListener('pointerdown', pdown); cv.removeEventListener('pointerup', pup); hopBtn.onclick = null; hopBtn.hidden = true;
       var rep = M.report(); D.fps.push(rep); note('arrive');
-      var res = { rival: rival, secs: t, bumps: stats.bumps, apples: stats.apples, near: stats.near, lane: S.lane, fps: rep, turbo: turbo, corner: cs ? { ok: cs.ok, lane: cs.lane } : null, mission: mis ? { id: mis.id, done: misDone } : null };
+      var res = { rival: rival, secs: t, bumps: stats.bumps, apples: stats.apples, near: stats.near, lane: S.lane, fps: rep, turbo: turbo, corner: cs ? { ok: cs.ok, lane: cs.lane, mode: CM } : null, mission: mis ? { id: mis.id, done: misDone } : null };
       D.legs.push({ boost: o.boost || 0, turbo: D.stats.turbos, corner: cs ? cs.ok : null, short: !!o.short, secs: +t.toFixed(2), bumps: stats.bumps, apples: stats.apples, calm: calm });
       if (gone) return;
       cv.classList.add('out'); hint.classList.remove('on');

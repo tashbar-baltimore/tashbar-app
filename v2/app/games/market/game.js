@@ -26,7 +26,10 @@
     fronts: '/pics/mkt-shopfronts.webp', ribbon: '/pics/mkt-ribbon.webp', cube: '/pics/mkt-cube.webp', wood: '/pics/game-tex-planks.webp',
     evening: '/pics/mkt-street-evening.webp', dovi: '/pics/bake-bike.webp', door: '/pics/mkt-zeidy-door.webp',
     apple: '/pics/kabc-pic-apple.webp', pear: '/pics/kabc-pic-pear.webp', banana: '/pics/kabc-pic-banana.webp', grape: '/pics/kabc-pic-grapes.webp',
-    coin: { p: '/pics/g2m-coin-penny.webp', n: '/pics/g2m-coin-nickel.webp', d: '/pics/g2m-coin-dime.webp', q: '/pics/g2m-coin-quarter.webp' } };
+    coin: { p: '/pics/g2m-coin-penny.webp', n: '/pics/g2m-coin-nickel.webp', d: '/pics/g2m-coin-dime.webp', q: '/pics/g2m-coin-quarter.webp' },
+    /* THE COUNTER: what he buys sits on the counter with its price tag (library cut-outs) */
+    fruit: { 'an apple': ['/pics/kabc-pic-apple.webp'], 'a pear': ['/pics/kabc-pic-pear.webp'], 'a peach': ['/pics/px-peach.webp'], 'a bag of grapes': ['/pics/kabc-pic-grapes.webp'],
+      'a plum': ['/pics/px-plum.webp'], 'a banana': ['/pics/kabc-pic-banana.webp'], 'two apples': ['/pics/kabc-pic-apple.webp', '/pics/kabc-pic-apple.webp'] } };
   var SHOP = { ribbon: { bg: PIC.street, alt: 'A stone street with a shop window and a shul' }, clock: { bg: PIC.tower, alt: 'A town square with a tall clock tower' },
     stall: { bg: PIC.square, alt: 'A market square with fruit stalls under striped awnings' }, signs: { bg: PIC.street, alt: 'A stone street with a shop window and a shul' }, final: { bg: PIC.tower, alt: 'The clock tower at dusk: Shabbos is near' }, shelf: { bg: PIC.square, alt: 'A market square with fruit stalls under striped awnings' } };
   var FRONT = { stall: [0, 'The fruit shop'], shelf: [0, 'The fruit shop'], ribbon: [1, 'The ribbon shop'], signs: [2, 'The sign-maker\'s shop'] };
@@ -40,11 +43,13 @@
      race to Zeidy's door. A mission star each for the skill (at most one miss in the errands asked in it, counted by the mission he is in, so a re-asked
      errand after the wagon rolls back counts where he is; at the corners at most one wrong way), never for time. */
   var MISSION = [null,
-    { name: 'The Shop Run', bg: '/pics/g1-market-square-bg.webp', go: 'Mission 1: The Shop Run. Load 3 parcels for Zeidy.', ms: ['apples', 'clean'] },
+    { name: 'The Shop Run', bg: '/pics/g1-market-square-bg.webp', go: 'Mission 1: The Shop Run. Load 3 parcels for Zeidy.', ms: ['clean'] },
     { name: 'The Clock-Tower Lanes', bg: '/pics/g1-clock-tower-town-bg.webp', go: 'Mission 2: The Clock-Tower Lanes. Pick the right way at every corner.', ms: ['sure'] },
-    { name: 'The Race Home', bg: '/pics/mkt-street-evening.webp', go: 'Mission 3: The Race Home. Beat Dovi to Zeidy\'s door!', ms: ['pass', 'clean'] }];
+    { name: 'The Race Home', bg: '/pics/mkt-street-evening.webp', go: 'Mission 3: The Race Home. Steer to the right gate for turbo. Beat Dovi home!', ms: ['pass', 'clean'] }];
   function mOf(at) { return at <= 1 ? 1 : at <= 4 ? 2 : 3; }   /* the stretch after errand at+1 (at -1 = from Zeidy's house to the first shop) */
-  function mStar(m) { return m === 2 ? R.mCorner[1] > 0 && R.mCorner[1] - R.mCorner[0] <= 1 && R.mMiss[2] <= 1 : R.mMiss[m] <= 1; }
+  /* REV-G-MARKET-6: a star means the words came true. Mission 2 = every corner right; Mission 3 = beat Dovi home. */
+  function raceWon() { return !!(R.race && R.race.rival < RUN); }
+  function mStar(m) { if (m === 1 && R.picks && R.picks.stall[1] - R.picks.stall[0] > 1) return false; if (m === 3 && R.picks && R.picks.gate[1] && R.picks.gate[0] * 2 < R.picks.gate[1]) return false;   /* G-MARKET DEPTH: the Race Home star needs at least half the turbo gates right, not only speed */ return m === 2 ? R.mCorner[1] > 0 && R.mCorner[1] === R.mCorner[0] && R.mMiss[2] <= 1 : m === 3 ? raceWon() && R.mMiss[3] <= 1 : R.mMiss[m] <= 1; }
   var Q = new URLSearchParams(location.search), FROM = Q.get('from') === 'lesson';
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var STARS = {}; try { STARS = JSON.parse(localStorage.getItem('mk-stars') || '{}'); } catch (e) {}
@@ -186,7 +191,7 @@
     S.mount({ grower: { label: 'Errands', slots: RUN }, key: 'market' });
     lastDone = 0;
     R = { lv: lv, l: l, done: 0, firsts: 0, misses: 0, final: false, k: 0, quick: 0, trick: -1, tricks: 0, gold: [], rushed: false,
-      race: { rival: -0.65, secs: 0, apples: 0, bumps: 0 }, boost: 0, short: false, lane: 1, drove: false, turbo: 0, corners: 0, cornersRight: 0, missions: 0, paused: false, mNow: 0, mMiss: [0, 0, 0, 0], mCorner: [0, 0] };   /* G-MARKET: the race to Zeidy's door (drive.js) */
+      race: { rival: -0.65, secs: 0, apples: 0, bumps: 0 }, boost: 0, short: false, lane: 1, drove: false, turbo: 0, corners: 0, cornersRight: 0, missions: 0, paused: false, mNow: 0, mMiss: [0, 0, 0, 0], mCorner: [0, 0], picks: { stall: [0, 0], gate: [0, 0] }, pickMissed: false };   /* G-MARKET: the race to Zeidy's door (drive.js) */
     if (window.MKDRIVE) window.MKDRIVE.reset();
     var sh = SHOP[l.shop];
     $('#ui').innerHTML = '<div class="mk-play mk-s-' + l.shop + '" id="play">' +
@@ -198,6 +203,7 @@
       '<img class="mk-walker" id="walker" src="' + PIC.pull + '" alt="">' +
       '<div class="mk-card" id="card"></div>' +
       '<button type="button" class="mk-pz" id="pz" aria-label="Pause: take a break">Pause</button></div>';
+    (function (pl) { if (pl) pl.addEventListener('scroll', function () { if (pl.scrollLeft || pl.scrollTop) { pl.scrollLeft = 0; pl.scrollTop = 0; } }); })($('#play'));   /* G-MARKET DEPTH: the play box never scrolls (old browsers without overflow: clip) */
     if (ST) { ST.reset(); ST.pile(0, RUN); }
     $('#pz').onclick = function () { pause(true); };
     place(); road(); hud();
@@ -280,6 +286,7 @@
     if (e.kind === 'tset') return '<div class="mk-clockwrap">' + clock() + '</div><div class="mk-hands"><button class="mk-hand on" data-h="min">Long hand</button><button class="mk-hand" data-h="hour">Short hand</button></div>' +
       '<button class="mk-gold" id="ring">Ring the bell</button>';
     if (e.kind === 'tread') return '<div class="mk-clockwrap">' + clock() + '</div><div class="mk-picks">' + e.opts.map(function (o) { return '<button class="mk-pick" data-v="' + esc(o) + '">' + esc(o) + '</button>'; }).join('') + '</div>';
+    if (e.kind === 'pay' && e.purse) return counter(e);
     if (e.kind === 'pay') return '<div class="mk-tray" id="tray" aria-label="The tray"><span class="mk-traynote">Tap a coin to put it in.</span></div>' +
       '<div class="mk-bank">' + (e.coinset || ['d', 'n', 'p']).map(function (c) { return '<button class="mk-coin c-' + c + '" data-c="' + c + '" aria-label="' + B.CN[c] + '"><img src="' + PIC.coin[c] + '" alt=""><span>' + B.CV[c] + '¢</span></button>'; }).join('') + '</div>' +
       '<button class="mk-gold" id="paybtn">Pay</button>';
@@ -390,11 +397,56 @@
       $('#more').onclick = function () { if (busy || cur.n >= 12) return; cur.n++; draw(); if (K) K.sound('game-sfx-click', 0.4); };
       $('#less').onclick = function () { if (busy || !cur.n) return; cur.n--; draw(); };
       $('#done').onclick = function () { if (!cur.n) { say('Lay some cubes first.'); return; } answer(cur.n, $('#done')); }; }
-    if (e.kind === 'pay') {
+    if (e.kind === 'pay' && e.purse) { cur.tray = []; cur.t0c = 0;
+      [].forEach.call(card.querySelectorAll('.mk-pc'), function (b) { b.onclick = function () { if (busy || cur.tallying || b.classList.contains('gone')) return; cur.tray.push(+b.dataset.i); flyCoin(b, true); trayDraw2(); if (K) K.sound('sfx-coin-1', 0.45); }; });
+      $('#paybtn').onclick = function () { if (busy || cur.tallying) return; if (!cur.tray.length) { say('Put coins on the counter first.'); return; } tally(e, $('#paybtn')); };
+    } else if (e.kind === 'pay') {
       cur.tray = [];
       [].forEach.call(card.querySelectorAll('.mk-coin'), function (b) { b.onclick = function () { if (busy || cur.tray.length >= 12) return; cur.tray.push(b.dataset.c); trayDraw(); if (K) K.sound('sfx-coin-1', 0.45); }; });
       $('#paybtn').onclick = function () { if (!cur.tray.length) { say('Put coins in the tray first.'); return; } answer(cur.tray.slice(), $('#paybtn')); };
     }
+  }
+  /* ---------- THE COUNTER (G-MARKET-5, 2026-12-25; GAME-DEPTH-AUDIT Market L1 'shop hands place real coins'; catalog 001 002 038 029 044 047 084 085) ----------
+     The fruit and its price tag sit on the counter; under it, Eli's own coins (e.purse, from the bank: one way to make the price and two more).
+     He moves coins onto the counter and back (a tap). Pay: the shopkeeper counts them on, biggest first, a number over each coin; then the judge.
+     Right: the fruit goes into the wagon. Too much or not enough: the total stays on the counter in red and the miss card says why. */
+  function counter(e) {
+    var tag = e.change ? '<span class="mk-ptag big">It costs ' + e.price + '¢</span><span class="mk-ptag big">Eli gave $1</span>' : '<span class="mk-ptag">' + e.n + '¢</span>',
+      goods = e.change ? '' : (PIC.fruit[e.what] || []).map(function (u) { return '<img class="mk-good" src="' + u + '" alt="' + esc(e.what) + '">'; }).join('');
+    return '<div class="mk-counter"><div class="mk-goods" id="goods">' + goods + tag + '</div>' +
+      '<div class="mk-tray mk-ctop" id="tray" aria-label="The counter"><span class="mk-traynote">Tap Eli\'s coins to put them here.</span></div><div class="mk-sum" id="mksum" aria-live="polite"></div></div>' +
+      '<div class="mk-purse" id="purse" aria-label="Eli\'s coins">' + e.purse.map(function (c, i) {
+        return '<button class="mk-coin mk-pc c-' + c + '" data-c="' + c + '" data-i="' + i + '" aria-label="' + B.CN[c] + ', ' + B.CV[c] + ' cents"><img src="' + PIC.coin[c] + '" alt=""><span>' + B.CV[c] + '¢</span></button>'; }).join('') + '</div>' +
+      '<button class="mk-gold" id="paybtn">Pay</button>';
+  }
+  function still() { return !!(K && K.still && K.still()); }
+  /* a coin slides from where it was to where it goes (no slide in Calm) */
+  function flyCoin(from, toCounter) { if (still()) return; var t = toCounter ? $('#tray') : null, r = from.getBoundingClientRect(); if (!t) return;
+    var q = t.getBoundingClientRect(), g = document.createElement('img'); g.src = from.querySelector('img').src; g.className = 'mk-flycoin'; g.alt = '';
+    g.style.left = r.left + 'px'; g.style.top = r.top + 'px'; g.style.width = r.width * 0.8 + 'px'; document.body.appendChild(g);
+    requestAnimationFrame(function () { g.style.transform = 'translate(' + (q.left + q.width / 2 - r.left - r.width / 2) + 'px,' + (q.top + q.height / 2 - r.top - r.height / 2) + 'px) scale(.8)'; g.style.opacity = '0.2'; });
+    setTimeout(function () { g.remove(); }, 380); }
+  function trayDraw2() {
+    var e = cur.e, t = $('#tray'); if (!t) return;
+    [].forEach.call(document.querySelectorAll('.mk-pc'), function (b) { b.classList.toggle('gone', cur.tray.indexOf(+b.dataset.i) >= 0); b.disabled = cur.tray.indexOf(+b.dataset.i) >= 0; });
+    t.innerHTML = cur.tray.length ? cur.tray.map(function (i, k) { var c = e.purse[i]; return '<button class="mk-tc c-' + c + '" data-k="' + k + '" aria-label="Take back a ' + B.CN[c] + '"><img src="' + PIC.coin[c] + '" alt=""><em></em></button>'; }).join('')
+      : '<span class="mk-traynote">Tap Eli\'s coins to put them here.</span>';
+    [].forEach.call(t.querySelectorAll('.mk-tc'), function (b) { b.onclick = function () { if (busy || cur.tallying) return; cur.tray.splice(+b.dataset.k, 1); trayDraw2(); }; });   /* catalog 084: a coin goes back with one tap */
+    var s = $('#mksum'); if (s) { s.textContent = ''; s.className = 'mk-sum'; }
+  }
+  /* Pay: the shopkeeper counts on, biggest coin first (the way the lesson teaches), one number over each coin; then the judge decides */
+  function tally(e, btn) {
+    cur.tallying = true; var t0 = Date.now();
+    cur.tray.sort(function (a, b) { return B.CV[e.purse[b]] - B.CV[e.purse[a]]; }); trayDraw2();
+    var coins = cur.tray.map(function (i) { return e.purse[i]; }), els = document.querySelectorAll('#tray .mk-tc'), run = 0, k = 0, gap = still() ? 0 : Math.round(330 / (window.GKIT_SPEED || 1));
+    var step = function () {
+      if (k < coins.length) { run += B.CV[coins[k]]; var x = els[k]; if (x) { x.querySelector('em').textContent = run; x.classList.add('on'); } if (K && gap) K.sound('sfx-coin-1', 0.35); k++; return gap ? setTimeout(step, gap) : step(); }
+      var s = $('#mksum'), ok = run === e.n; if (s) { s.textContent = run + '¢' + (ok ? '' : run > e.n ? ': too much' : ': not enough'); s.className = 'mk-sum ' + (ok ? 'ok' : 'no'); }
+      cur.tallying = false; if (cur.t0) cur.t0 += Date.now() - t0;   /* the count is the shopkeeper's time, not his */
+      if (ok && !still()) { [].forEach.call(document.querySelectorAll('#goods .mk-good'), function (g) { g.classList.add('mk-bought'); }); if (K) K.sound('sfx-coin-stack-1', 0.5); }
+      answer(coins, btn);
+    };
+    step();
   }
   function trayDraw() {
     var t = $('#tray'); var order = cur.tray.map(function (c, i) { return { c: c, i: i }; });
@@ -414,11 +466,14 @@
     /* G-MARKET-5 (2026-12-25; REV-G-MARKET-G2 SHOULD '6 of 8 stretches have no skill'): a corner every other stretch (4 of the 8, not 2);
        the home stretch stays a plain race to Zeidy's door */
     var m = mOf(at), M = MISSION[m], fresh = m !== R.mNow; R.mNow = m;
-    var corner = !short && m === 2 && window.MKCORNER ? window.MKCORNER.make(R.lv) : null;   /* ADOPTED 19:43: a corner on every stretch of mission 2 */
+    var corner = !short && window.MKCORNER ? window.MKCORNER.make(R.lv) : null;   /* ADOPTED 19:43: a corner on every stretch of mission 2 */
+    /* G-MARKET DEPTH: the skill drives every mission: mission 1 a stall of Zeidy's parcels (pick the one on his list), mission 3 a turbo gate (the right post charges a turbo) */
+    var cmode = m === 1 ? 'stall' : m === 3 ? 'gate' : 'corner', again = !!(R.pickMissed && corner); R.pickMissed = false;
     if (fresh) { S.banner('<b>Mission ' + m + ':</b> ' + esc(M.name)); if (K) K.sound('sfx-bell-1', 0.4); }
-    DR.run({ k: Math.max(0, at + 1), run: RUN, bg: M.bg, mission: m, mline: fresh ? M.go : '', ms: M.ms, boost: 0, short: short, turbo: R.turbo, corner: corner, bell: raceWins() > 0, springs: missionsAll() >= 5, newSprings: missionsAll() >= 5 && !seenSprings(), final: R.final || at >= RUN - FINAL - 1, rival: R.race.rival, at: at, home: at >= RUN - 1,
+    DR.run({ k: Math.max(0, at + 1), run: RUN, bg: M.bg, mission: m, mline: fresh ? M.go : '', ms: M.ms, boost: 0, short: short, turbo: R.turbo, corner: corner, cmode: cmode, again: again, bell: raceWins() > 0, springs: missionsAll() >= 5, newSprings: missionsAll() >= 5 && !seenSprings(), final: R.final || at >= RUN - FINAL - 1, rival: R.race.rival, at: at, home: at >= RUN - 1,
       speed: window.GKIT_SPEED || 1, first: !R.drove && !seenDrive(), lvl2: /^m2-/.test(R.lv), lane: R.lane, onTick: function (r) { dovi(r.rival); } },
-      function (res) { if (R !== run) return; R.turbo = res.turbo || 0; if (res.corner) { R.corners++; if (res.corner.ok) R.cornersRight++; R.mCorner[1]++; if (res.corner.ok) R.mCorner[0]++; }
+      function (res) { if (R !== run) return; R.turbo = res.turbo || 0; if (res.corner && res.corner.mode !== 'corner') { var pk = R.picks[res.corner.mode]; pk[1]++; if (res.corner.ok) pk[0]++; else R.pickMissed = true; }
+        else if (res.corner) { R.corners++; if (res.corner.ok) R.cornersRight++; R.mCorner[1]++; if (res.corner.ok) R.mCorner[0]++; }
         if (missionsAll() >= 5) try { localStorage.setItem('mk-springs', '1'); } catch (x) {}
         if (res.mission && res.mission.done) { R.missions++; try { localStorage.setItem('mk-missions', String(missionsAll() + 1)); } catch (x) {} }
         R.race.rival = res.rival; R.race.secs += res.secs; R.race.apples += res.apples; R.race.bumps += res.bumps; R.lane = res.lane;
@@ -531,7 +586,7 @@
       [].forEach.call(document.querySelectorAll('.st-banner, .mk-trick'), function (x) { x.remove(); });
       var l = R.l, nx = B.levels[l.n + 1];
       $('#ui').innerHTML = '<div class="mk-end" style="background-image:url(' + PIC.door + ')"><div class="mk-end-in"><h1>' + (stars === 3 ? 'Every errand done!' : 'The wagon is home!') + '</h1>' + S.finish(stars) +
-        '<p class="mk-sub">' + (R.misses ? R.misses + (R.misses === 1 ? ' miss' : ' misses') + ' on the way.' : 'No misses at all!') + '</p>' + missionLine() + race() +
+        '<p class="mk-sub">' + (function () { var pm = (R.picks.stall[1] - R.picks.stall[0]) + (R.picks.gate[1] - R.picks.gate[0]), n = R.misses + pm; return n ? n + (n === 1 ? ' miss' : ' misses') + ' on the way.' : 'No misses at all!'; })() + '</p>' + missionLine() + race() +
         (FROM ? '<button class="mk-gold" id="back">Back to the lesson</button>' :
           (nx ? '<button class="mk-gold" id="nx">Next shop: ' + esc(nx.name) + '</button>' : '') + '<button class="mk-plain" id="street">The street</button><button class="mk-plain" id="redo">' + (R.race.rival < RUN ? 'Play this shop again' : 'Race Dovi again') + '</button>') + '</div></div>';
       if (FROM) $('#back').onclick = backToLesson;
@@ -548,11 +603,11 @@
   }
   function missionLine() { return '<p class="mk-mstars">' + [1, 2, 3].map(function (m) { return (mStar(m) ? '⭐ ' : '☆ ') + esc(MISSION[m].name); }).join(' · ') + '</p>'; }
   /* the race result: a line of its own, never instead of the stars (MONDAY: medals never stand in for getting the math right) */
-  function race() { var won = R.race.rival < RUN, best = {}; try { best = JSON.parse(localStorage.getItem('mk-race') || '{}') || {}; } catch (x) {}
+  function race() { var won = raceWon(), best = {}; try { best = JSON.parse(localStorage.getItem('mk-race') || '{}') || {}; } catch (x) {}
     var b = best[R.lv] || { wins: 0, apples: 0 }, had = !!best[R.lv], rec = R.race.apples > b.apples; if (won) b.wins++; if (rec) b.apples = R.race.apples; best[R.lv] = b;
     try { localStorage.setItem('mk-race', JSON.stringify(best)); } catch (x) {}
     return '<p class="mk-race' + (won ? ' won' : '') + '"><img src="' + PIC.dovi + '" alt="">' + (won ? 'You beat Dovi to Zeidy\'s door!' : 'Dovi got there first with the challos. Race him again!') +
-      '<span>' + (R.corners ? 'Corners the right way: ' + R.cornersRight + ' of ' + R.corners + ' · ' : '') + (R.missions ? 'Street goals: ' + R.missions + ' · ' : '') + R.race.apples + (R.race.apples === 1 ? ' apple' : ' apples') + ' picked up' + (had && rec && R.race.apples ? ' · a new best!' : '') + (b.wins ? ' · races won here: ' + b.wins : '') + '</span></p>'; }
+      '<span>' + (R.picks && R.picks.stall[1] ? 'Parcels for Zeidy: ' + R.picks.stall[0] + ' of ' + R.picks.stall[1] + ' · ' : '') + (R.corners ? 'Corners the right way: ' + R.cornersRight + ' of ' + R.corners + ' · ' : '') + (R.picks && R.picks.gate[1] ? 'Turbo gates: ' + R.picks.gate[0] + ' of ' + R.picks.gate[1] + ' · ' : '') + (R.missions ? 'Street goals: ' + R.missions + ' · ' : '') + R.race.apples + (R.race.apples === 1 ? ' apple' : ' apples') + ' picked up' + (had && rec && R.race.apples ? ' · a new best!' : '') + (b.wins ? ' · races won here: ' + b.wins : '') + '</span></p>'; }
   function backToLesson() { hush(); window.parent.postMessage('half-done', location.origin); }
 
   /* ---------- GAMES 2.0: PAUSE / TAKE A BREAK (HoS 2:33 PM: one obvious control; time stops; resume the very same state; nothing earned) ----------
@@ -576,7 +631,7 @@
   document.addEventListener('visibilitychange', function () { if (document.hidden && R && $('#play') && !R.paused) pause(true); });
 
   window.addEventListener('resize', place);
-  window.__market = { B: B, pause: function (on) { pause(on); }, state: function () { return { paused: !!(R && R.paused), turbo: R && R.turbo, corners: R && R.corners, cornersRight: R && R.cornersRight, mission: R && { now: R.mNow, miss: R.mMiss.slice(), corner: R.mCorner.slice(), stars: R ? [1, 2, 3].map(mStar) : null }, corner: window.MKDRIVE && window.MKDRIVE.corner, race: R && R.race, drive: window.MKDRIVE && { stats: window.MKDRIVE.stats, running: window.MKDRIVE.running, fps: window.MKDRIVE.fps, kit: window.MKDRIVE.kit() }, lv: R && R.lv, taught: R && R.taught || 0, done: R && R.done, firsts: R && R.firsts, cur: cur && { e: cur.e, rev: cur.rev, missed: cur.missed, seq: cur.seq, a: cur.a, tray: cur.tray, rush: cur.rush }, gold: R && R.gold.length, rushed: R && R.rushed, quick: R && R.quick, tricks: R && R.tricks, stage: { firstTry: S.firstTry, cents: S.cents } }; }, map: function () { map(); } };
+  window.__market = { B: B, pause: function (on) { pause(on); }, state: function () { return { paused: !!(R && R.paused), turbo: R && R.turbo, picks: R && R.picks, corners: R && R.corners, cornersRight: R && R.cornersRight, mission: R && { now: R.mNow, miss: R.mMiss.slice(), corner: R.mCorner.slice(), stars: R ? [1, 2, 3].map(mStar) : null }, corner: window.MKDRIVE && window.MKDRIVE.corner, race: R && R.race, drive: window.MKDRIVE && { stats: window.MKDRIVE.stats, running: window.MKDRIVE.running, fps: window.MKDRIVE.fps, kit: window.MKDRIVE.kit() }, lv: R && R.lv, taught: R && R.taught || 0, done: R && R.done, firsts: R && R.firsts, cur: cur && { e: cur.e, rev: cur.rev, missed: cur.missed, seq: cur.seq, a: cur.a, tray: cur.tray, rush: cur.rush }, gold: R && R.gold.length, rushed: R && R.rushed, quick: R && R.quick, tricks: R && R.tricks, stage: { firstTry: S.firstTry, cents: S.cents } }; }, map: function () { map(); } };
   /* the handoff: a 2.0 lesson opens its shop by itself (?lv=<id> or ?skill=<code>) */
   var want = Q.get('lv') || '', sk = Q.get('skill') || '';
   var lv = B.by[want] ? want : (B.levels.filter(function (l) { return l.skill === sk; })[0] || {}).id;

@@ -142,3 +142,27 @@ Meir 19:43 ET reset; row in `docs/v2-all/GAMES-2-REBUILD.md` ADOPTION GATE. Ever
 - Looked at (scale 1, emulated): each mission's street at 1366 and 390, the corner, the end card. Seen once at 1366 on the race home: the whole page looked shifted (white strip right and bottom); not seen again in the next run, and the page was not scrolled on any stretch. Watch for it.
 - Next: a fresh cold play (fluent and struggling) by another seat; then the art-free polish: the floating street words ("Whoa!") can sit on the mission line for a moment.
 - Full `node v2/tests/market.js` on 37230f1e8 (before the miss-count fix): 56 ok, 0 fails.
+
+---
+# THE COUNTER (G-MARKET-5, session_01T4M7XogVSThs6dthWizYv6, 2026-12-25; lock `claude/claim-g-market-5`)
+HoS ask (kickoff 08:20 ET): "rich, immersive, skill-driven games ... not flat quiz reskins"; GAME-DEPTH-AUDIT Market L1: "Shop hands place real coins ... teach first and show what mismatch means".
+
+## Before / after
+- **Before:** a pay errand was a card: "Pay 17¢." over three coin chips (10¢, 5¢, 1¢) with an endless supply; tap chips into a dashed tray; Pay.
+- **After (pay, qpay and change errands; c-coins, m2-coins, m2-change and both final streets):**
+  - the fruit he buys stands on the counter (library cut-out: apple, pear, peach, grapes, plum, banana, two apples) with its price tag; for change, "It costs 25¢" and "Eli gave $1";
+  - **Eli's own handful (catalog 038):** the bank deals the fewest coins for the price plus two more (the biggest coin that fits the price, and a nickel or a penny), shuffled. It always holds more than the price, so he must choose which coins make it; no endless supply;
+  - a tap slides a coin from his hand onto the wooden counter; a tap on the counter gives it back (084); a coin on the counter fades in his hand;
+  - **Pay:** the shopkeeper sorts the coins biggest first and counts on, a number over each coin with a clink (the lesson's way: 25, 50, 75, 85, 90, 91, 92); the total stays on the counter: green when right, red "80¢: too much" or "12¢: not enough" (the mismatch is shown, 047). Right: the fruit flies off to the wagon with a coin-stack sound (002, 029, 044); then the judge, as before. The count happens only after he pays, so it never does his counting for him;
+  - Calm or reduced motion: no slides, the numbers show at once.
+- Kept: the judge (sum = price), every other errand kind, misses, teaching, stars, the run, the race, corners, street life. "An orange" left the fruit list (no picture in the library).
+
+## Checks (local; GitHub's test check is the gate)
+- `v2/tests/market.js` whole: **FAILS 0, OKS 59** (1023 s).
+- New in it: THE COUNTER dealt: 7,194 pay errands over every shop with one: his handful always holds the fewest coins for the price, more than the price, at most 11 coins, every fruit has its picture. THE COUNTER played (every pay errand in the full runs, 1366 and 390): his coins on screen are his handful; a coin goes on and back with a tap; the count-on numbers equal the running total, biggest coin first; the total says the price, or "too much" for one coin too many.
+- Looked at as a boy at 1366 and 390: plum/peach/banana on the counter, the handful in one or two rows, change errand, the red "too much" after a miss. Simulated browser only; no Chromebook FPS.
+
+## Next (owner)
+1. Fresh review REV-G-MARKET-COUNTER (not this session).
+2. The count errand ("How much does Eli have?") could use the same counter: he slides coins in the order he counts (biggest first) before typing the total.
+3. A receipt on the counter that fills with what he bought (catalog 051), and the next stall opens when a shop is mastered (057).

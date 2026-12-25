@@ -74,6 +74,7 @@ module.exports = async function (browser) {
   const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
   const SHOTS = process.env.MK_SHOTS; if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
   /* what a boy who knows the answer does, for each kind; wrong = a wrong one on purpose */
+  const counterOk = [];   /* THE COUNTER: what each pay errand at the counter showed */
   async function act(pg, e, wrong) {
     /* the keypad (M5-REV1): he types the number, or the time as digits */
     const pad = e.kind === 'count' || e.kind === 'diff' || e.kind === 'rread' || e.kind === 'rdiff' || e.kind === 'tread' || e.kind === 'jug' || ((e.kind === 'graph' || e.kind === 'bar') && e.q !== 'most' && e.q !== 'fewest' && e.q !== 'set');
@@ -93,6 +94,27 @@ module.exports = async function (browser) {
     else if (e.kind === 'tread' || e.kind === 'count' || e.kind === 'diff' || e.kind === 'graph' || e.kind === 'rread' || e.kind === 'rdiff' || e.kind === 'bar') { const right = e.kind === 'tread' ? T(e.h, e.m) : String(e.n); const o = e.opts.map(String).find(x => wrong ? x !== right : x === right); await pg.click('.mk-pick[data-v="' + o + '"]'); }
     else if (e.kind === 'tset') { await pg.click('.mk-hand[data-h="min"]'); await pg.click('.mk-num[data-n="' + B.MP(e.m) + '"]');
       await pg.click('.mk-hand[data-h="hour"]'); await pg.click('.mk-num[data-n="' + (wrong ? e.h % 12 + 1 : e.h) + '"]'); await pg.click('#ring'); }
+    else if (e.kind === 'pay' && e.purse) {   /* THE COUNTER (G-MARKET-5): he pays from Eli's own handful of coins */
+      const q = (e.coinset || []).indexOf('q') >= 0, cs = B.fewest(e.n, q), tag = 'Market Street THE COUNTER (' + e.n + '¢): ', f = m => out.fails.push(tag + m);
+      const pv = e.purse.reduce((t, c) => t + B.CV[c], 0), hand = await pg.$$eval('.mk-pc', b => b.map(x => x.dataset.c));
+      if (hand.join() !== e.purse.join()) f('the coins on the screen are not his handful (' + hand.join() + ' / ' + e.purse.join() + ')');
+      if (!(pv > e.n)) f('his handful (' + pv + '¢) holds no more than the price: no choice to make');
+      if (!e.change && !(await pg.$('#goods .mk-good'))) f('no fruit on the counter for ' + e.what);
+      /* one coin on and back (catalog 084): the counter empties and the coin is his again */
+      await pg.click('.mk-pc:not(.gone)'); const on1 = await pg.$$eval('#tray .mk-tc', x => x.length); await pg.click('#tray .mk-tc');
+      const back = await pg.evaluate(() => ({ tray: document.querySelectorAll('#tray .mk-tc').length, gone: document.querySelectorAll('.mk-pc.gone').length }));
+      if (on1 !== 1 || back.tray || back.gone) f('a coin did not go onto the counter and back with a tap (' + on1 + ', ' + JSON.stringify(back) + ')');
+      for (const c of cs) await pg.click('.mk-pc:not(.gone)[data-c="' + c + '"]');
+      if (wrong) await pg.click('.mk-pc:not(.gone)');   /* one coin too many */
+      await pg.click('#paybtn');
+      await pg.waitForFunction(() => /¢/.test((document.querySelector('#mksum') || {}).textContent || ''), null, { timeout: 8000 }).catch(() => {});
+      const t = await pg.evaluate(() => ({ lab: [...document.querySelectorAll('#tray .mk-tc em')].map(x => +x.textContent), cv: [...document.querySelectorAll('#tray .mk-tc')].map(x => x.className.match(/c-(\w)/)[1]), sum: (document.querySelector('#mksum') || {}).textContent || '' }));
+      let run = 0; const want = t.cv.map(c => (run += B.CV[c]));
+      if (t.lab.join() !== want.join()) f('the count-on numbers ' + t.lab.join(',') + ' are not the running total ' + want.join(','));
+      if (t.cv.some((c, i) => i && B.CV[c] > B.CV[t.cv[i - 1]])) f('the shopkeeper did not count biggest coin first: ' + t.cv.join(''));
+      if (wrong ? !/too much/.test(t.sum) : t.sum !== e.n + '¢') f('the counter total says "' + t.sum + '"');
+      counterOk.push(e.n + '¢ ' + (wrong ? 'one too many: "' + t.sum + '"' : t.cv.join('') + ' counted ' + t.lab.join(',')));
+      return; }
     else if (e.kind === 'pay') { const cs = B.fewest(e.n, (e.coinset || []).indexOf('q') >= 0); if (wrong) cs.push('p'); for (const c of cs) await pg.click('.mk-coin[data-c="' + c + '"]'); await pg.click('#paybtn'); }
   }
   async function play(w, h, all, misses, lv) {
@@ -288,7 +310,7 @@ module.exports = async function (browser) {
   /* G-MARKET-5 (2026-12-25): a whole run as a boy who knows the skill. Every errand right; at each corner he steers to the right sign as
      soon as the signs show (before the wagon has to stop). Want: a corner on every other stretch (4 of the 8), all 4 the right way, the
      wagon never waits, and each corner stretch's mission ('Pick the right way before the wagon stops') done. */
-  async function g2run(w, h, lvId, missFirst) {   /* missFirst: the first n errand cards answered wrong once each (a boy who struggles at the start) */
+  async function g2run(w, h, lvId, missFirst, forceWin) {   /* forceWin: Dovi is put back at the start before the end card, so the won card (and its star) is checked too */   /* missFirst: the first n errand cards answered wrong once each (a boy who struggles at the start) */
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], tag = 'GAMES 2.0 run ' + lvId + ' ' + w + 'x' + h;
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
     await pg.addInitScript(() => { window.GKIT_SPEED = 2; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; window.parent.postMessage = function () {}; try { localStorage.setItem('mk-drove', '1'); } catch (e) {} });
@@ -297,7 +319,7 @@ module.exports = async function (browser) {
       return r.abort(); });
     const D = () => pg.evaluate(() => ({ s: window.MKDRIVE.stats, c: window.MKDRIVE.corner, r: window.MKDRIVE.race, run: window.MKDRIVE.running }));
     const bad = m => out.fails.push('Market Street ' + tag + ': ' + m);
-    let corners = 0, sure = 0, shotChip = 0, lastSeq = null, bgs = [], runSeen = false, cards = 0;
+    let corners = 0, sure = 0, picks = { stall: 0, gate: 0 }, shotChip = 0, lastSeq = null, bgs = [], runSeen = false, cards = 0;
     try {
       await pg.goto('http://v2.test/games/market/index.html?lv=' + lvId + '&from=lesson'); await pg.waitForSelector('#go', { timeout: 20000 }); await pg.click('#go');
       await pg.waitForTimeout(800); const skip = await pg.$('.gk-skip'); if (skip) await skip.click();
@@ -315,31 +337,96 @@ module.exports = async function (browser) {
           while (l !== want) { await pg.keyboard.press(l > want ? 'ArrowUp' : 'ArrowDown'); l += l > want ? -1 : 1; await pg.waitForTimeout(60); }
           if (d.r.lane === want) await pg.keyboard.press('ArrowRight');
           await pg.waitForFunction(() => window.MKDRIVE.corner && window.MKDRIVE.corner.passed, null, { timeout: 15000 });
-          const e = await D(); corners++; if (!e.c.ok) bad('corner ' + corners + ' judged wrong (right ' + want + ', lane ' + e.c.lane + ')');
+          const e = await D(); if (e.c.mode && e.c.mode !== 'corner') { picks[e.c.mode]++; if (!e.c.ok) bad(e.c.mode + ' ' + picks[e.c.mode] + ' judged wrong (right ' + want + ', lane ' + e.c.lane + ')'); await pg.waitForTimeout(300); continue; }   /* G-MARKET DEPTH: Zeidy's list stall (mission 1) and the turbo gate (mission 3) are picked the same way */
+          corners++; if (!e.c.ok) bad('corner ' + corners + ' judged wrong (right ' + want + ', lane ' + e.c.lane + ')');
           if (e.s.missions > m0) sure++; if (SHOTS && corners === 2) await pg.screenshot({ path: path.join(SHOTS, 'g2run-' + lvId + '-' + w + '-done.png') }); await pg.waitForTimeout(300); continue; }
         await pg.waitForTimeout(150);
       }
       const z = await D();
       /* ADOPTED 19:43: three missions; the end card gives a mission star each (all right here, so 3 of 3) */
+      const rc = await pg.evaluate(() => Object.assign({}, window.__market.state().race));
+      if (forceWin) await pg.evaluate(() => { window.__market.state().race.rival = 0; });
       const pay = await pg.$('.gk-pay button, .gk-payoff button'); if (pay) { await pay.click().catch(() => {}); await pg.waitForSelector('.mk-end', { timeout: 10000 }).catch(() => {}); }
-      const ms = await pg.evaluate(() => (document.querySelector('.mk-mstars') || {}).textContent || '');
+      const ms = await pg.evaluate(() => (document.querySelector('.mk-mstars') || {}).textContent || ''), endTxt = await pg.evaluate(() => (document.querySelector('.mk-end') || {}).textContent || '');
+      /* REV-G-MARKET-6 MUST 1: "Beat Dovi to Zeidy's door!" -- the Race Home star only when the end card says he won */
+      const won = await pg.evaluate(() => !!document.querySelector('.mk-end .mk-race.won')), rs = won ? '⭐' : '☆';
       if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, 'g2run-' + lvId + '-' + w + '-end.png') });
-      if (corners !== 3) bad('want a corner on each of the 3 stretches of mission 2, got ' + corners);
+      if (forceWin && !won) bad('Dovi was put behind, yet the end card does not say he won the race');
+      else if (corners !== 3) bad('want a corner on each of the 3 stretches of mission 2, got ' + corners);
+      else if (picks.stall !== 3 || picks.gate !== 2) bad('want 3 list stalls in mission 1 and 2 turbo gates in mission 3, got ' + JSON.stringify(picks));
+      else if (!/Parcels for Zeidy: 3 of 3/.test(endTxt) || !/Turbo gates: 2 of 2/.test(endTxt)) bad('the end card does not count the stalls and gates ("' + endTxt.slice(0, 200) + '")');
       else if (bgs.join(',') !== '1,1,1,2,2,2,3,3,3') bad('the 9 stretches are not missions 1,1,1,2,2,2,3,3,3 (' + bgs.join(',') + ')');
       else if (z.s.cornerWaits) bad('the wagon waited at a corner ' + z.s.cornerWaits + ' times though he picked as soon as the signs showed');
       else if (sure !== 3) bad('the corner mission (right way before the wagon stops) was done on ' + sure + ' of 3 corner stretches');
-      else if (missFirst ? !/^☆ The Shop Run · ⭐ The Clock-Tower Lanes · ⭐ The Race Home/.test(ms.trim()) : ((ms.match(/⭐/g) || []).length !== 3 || !/Shop Run/.test(ms) || !/Clock-Tower Lanes/.test(ms) || !/Race Home/.test(ms))) bad('the end card mission stars are wrong for ' + (missFirst ? missFirst + ' misses in mission 1' : 'a run with no misses') + ' ("' + ms + '")');
-      else out.oks.push('Market Street ' + tag + ': a whole run of 3 missions' + (missFirst ? ' with ' + missFirst + ' misses in mission 1' : '') + ' (stretches ' + bgs.join(',') + '), a corner on each stretch of mission 2, all the right way with no wait, each corner mission done, end card "' + ms + '"');
+      else if (ms.trim() !== (missFirst ? '☆' : '⭐') + ' The Shop Run · ⭐ The Clock-Tower Lanes · ' + rs + ' The Race Home') bad('(race ' + (won ? 'won' : 'lost') + ') '+'the end card mission stars are wrong for ' + (missFirst ? missFirst + ' misses in mission 1' : 'a run with no misses') + ' ("' + ms + '")');
+      else out.oks.push('Market Street ' + tag + ': a whole run of 3 missions' + (missFirst ? ' with ' + missFirst + ' misses in mission 1' : '') + ' (stretches ' + bgs.join(',') + '), a corner on each stretch of mission 2, 3 list stalls and 2 turbo gates picked right, all the right way with no wait, each corner mission done, race ' + (won ? 'won' : 'lost') + ' (Dovi at ' + (+rc.rival).toFixed(2) + ' of 8, ' + rc.bumps + ' bumps, ' + Math.round(rc.secs) + ' s on the road), end card "' + ms + '"');
     } catch (e) { bad('after ' + corners + ' corners: ' + String(e).split('\n')[0].slice(0, 220)); if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, 'g2run-' + lvId + '-' + w + '-stop.png') }).catch(() => {}); }
     if (errs.length) bad('page errors: ' + errs.slice(0, 3).join(' | '));
     await ctx.close();
   }
-  await g2run(1366, 768, 'k-long'); await g2run(390, 844, 'm2-coins'); await g2run(1366, 768, 'c-clock', 2);
+  /* G-MARKET DEPTH: at Zeidy's list stall he waits, then picks wrong on purpose. While he thinks, the wagon waits and Dovi waits too (no time lost to thinking);
+     a wrong pick puts nothing in the wagon, the stall counts 0 of 1, and the why line is on the street. The next stall is picked right. */
+  async function g2pick(w, h, lvId) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], tag = 'GAMES 2.0 stall ' + lvId + ' ' + w + 'x' + h;
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { window.GKIT_SPEED = 2; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; window.parent.postMessage = function () {}; try { localStorage.setItem('mk-drove', '1'); } catch (e) {} });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
+      return r.abort(); });
+    const D = () => pg.evaluate(() => ({ s: window.MKDRIVE.stats, c: window.MKDRIVE.corner, r: window.MKDRIVE.race, run: window.MKDRIVE.running }));
+    const bad = m => out.fails.push('Market Street ' + tag + ': ' + m);
+    let lastSeq = null, stalls = 0, idleOk = '', whyOk = false;
+    try {
+      await pg.goto('http://v2.test/games/market/index.html?lv=' + lvId + '&from=lesson'); await pg.waitForSelector('#go', { timeout: 20000 }); await pg.click('#go');
+      await pg.waitForTimeout(800); const skip = await pg.$('.gk-skip'); if (skip) await skip.click();
+      for (let guard = 0; guard < 300 && stalls < 2; guard++) {
+        const s = await pg.evaluate(() => window.__market.state());
+        if (!(await pg.evaluate(() => window.MKDRIVE && window.MKDRIVE.running)) && s.cur && s.cur.e && s.cur.seq !== lastSeq && await pg.isVisible('.mk-card .mk-ask').catch(() => false)) { lastSeq = s.cur.seq; await act(pg, s.cur.e, false); continue; }
+        const d = await D();
+        if (d.run && d.c && d.c.mode === 'stall' && d.c.shown && !d.c.passed) {
+          if (stalls === 0) {   /* the first stall: hands off until the wagon has waited 3 s */
+            await pg.waitForFunction(() => window.MKDRIVE.corner.waiting, null, { timeout: 15000 });
+            const a = (await D()).r.rival; await pg.waitForTimeout(3000); const b = await D();
+            idleOk = (!b.c.passed && b.c.waiting && Math.abs(b.r.rival - a) < 0.01) ? 'ok' : 'wagon ' + (b.c.waiting ? 'waits' : 'moved') + ', Dovi ' + a.toFixed(2) + ' -> ' + b.r.rival.toFixed(2);
+          }
+          const want = stalls === 0 ? (d.c.right + 1) % 3 : d.c.right; let l = (await D()).r.lane;
+          while (l !== want) { await pg.keyboard.press(l > want ? 'ArrowUp' : 'ArrowDown'); l += l > want ? -1 : 1; await pg.waitForTimeout(60); }
+          await pg.keyboard.press('ArrowRight');
+          await pg.waitForFunction(() => window.MKDRIVE.corner && window.MKDRIVE.corner.passed, null, { timeout: 15000 });
+          const e = await D(); stalls++;
+          if (stalls === 1) { if (e.c.ok) bad('a wrong pick at the stall was judged right'); whyOk = e.s.pickWrong === 1; if (SHOTS) { await pg.waitForTimeout(500); await pg.screenshot({ path: path.join(SHOTS, 'g2pick-' + lvId + '-' + w + '-why.png') }); } }
+          else if (!e.c.ok) bad('the right pick at the second stall was judged wrong');
+          await pg.waitForTimeout(300); continue; }
+        await pg.waitForTimeout(150);
+      }
+      await pg.waitForFunction(() => window.__market.state().picks.stall[1] >= 2, null, { timeout: 25000 }).catch(() => {});   /* the stall counts when the stretch ends */
+      const P = await pg.evaluate(() => window.__market.state().picks);
+      if (stalls < 2) bad('reached only ' + stalls + ' stalls');
+      else if (idleOk !== 'ok') bad('while he did nothing at the stall: ' + idleOk + ' (want: the wagon waits, Dovi waits)');
+      else if (!whyOk) bad('the wrong pick was not counted as wrong');
+      else if (!P || P.stall[0] !== 1 || P.stall[1] !== 2) bad('after one wrong and one right stall the game counts ' + JSON.stringify(P && P.stall) + ' (want [1,2])');
+      else out.oks.push('Market Street ' + tag + ': 3 s with hands off at the list stall: the wagon waited, Dovi did not move; a wrong pick counted wrong (parcels 0 of 1), the next one right (1 of 2)');
+    } catch (e) { bad('after ' + stalls + ' stalls: ' + String(e).split('\n')[0].slice(0, 220)); }
+    if (errs.length) bad('page errors: ' + errs.slice(0, 3).join(' | '));
+    await ctx.close();
+  }
+  await g2pick(1366, 768, 'k-long'); await g2pick(390, 844, 'c-clock');
+  await g2run(1366, 768, 'k-long'); await g2run(390, 844, 'm2-coins', 0, true); await g2run(1366, 768, 'c-clock', 2);
   if (!process.env.MK_RUNONLY) { await g2(1366, 768, 'k-where', true); await g2(390, 844, 'm2-cap', false); await g2(1366, 768, 'm2-graph', false); await g2(390, 844, 'c-graph', true); }
   if (process.env.MK_ONLY === 'g2') return out;   /* a quick run of section 4 alone */
   await drive(1366, 768, false); await drive(390, 844, false); await drive(1366, 768, true);
   for (const l of B.levels) await play(1366, 768, true, 2, l);
   for (const l of B.levels) await play(390, 844, false, 1, l);
+  /* THE COUNTER, dealt runs: every pay errand of every shop that has one, 3000 times each: his handful always holds the fewest coins for the
+     price and more than the price (a real choice), at most 11 coins, every fruit has its picture */
+  { const bad = [], kinds = {}; let n = 0;
+    for (const l of B.levels) for (let r = 0; r < 3000; r++) { const k = r % 8, e = l.make(k); if (!e || e.kind !== 'pay') continue; n++; kinds[l.id] = (kinds[l.id] || 0) + 1;
+      const pool = (e.purse || []).slice(), q = (e.coinset || []).indexOf('q') >= 0, need = B.fewest(e.n, q), pv = pool.reduce((t, c) => t + B.CV[c], 0);
+      const has = need.every(c => { const i = pool.indexOf(c); if (i < 0) return false; pool.splice(i, 1); return true; });
+      if (!e.purse || !has || !(pv > e.n) || e.purse.length > 11 || (!e.change && !/^(an apple|a pear|a peach|a bag of grapes|a plum|a banana|two apples)$/.test(e.what))) { bad.push(l.id + ' ' + JSON.stringify(e).slice(0, 140)); if (bad.length > 3) break; } }
+    if (bad.length) out.fails.push('Market Street THE COUNTER dealt: ' + bad.join(' | '));
+    else out.oks.push('Market Street THE COUNTER dealt: ' + n + ' pay errands (' + Object.keys(kinds).map(k => k + ' ' + kinds[k]).join(', ') + '): his handful always holds the fewest coins for the price, more than the price, at most 11 coins; every fruit has its picture'); }
+  if (counterOk.length) out.oks.push('Market Street THE COUNTER played: ' + counterOk.length + ' pay errands at the counter (a coin on and back, count-on biggest first, total on the counter): ' + counterOk.slice(0, 6).join(' | '));
   return out;
 };
 if (require.main === module) {
