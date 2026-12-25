@@ -1,0 +1,9 @@
+{
+  "_read_me": "TEMPLATE ONLY. infer.py refuses it as it is (placeholders, no items). Fill it on the offline session laptop only, never in the repository. No names: roles and codes only.",
+  "approved_by": "<role of the person who approved, e.g. Head of School>",
+  "approval_ref": "<Royal board commit or line with the written approval>",
+  "consent_ref": "<consent form code, e.g. V1>",
+  "havara": "<yeshivish|litvish|chassidish|yekkish>",
+  "delete_by": "<YYYY-MM-DD, at most 30 days after the session>",
+  "items": []
+}
