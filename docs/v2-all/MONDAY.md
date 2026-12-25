@@ -1,5 +1,7 @@
 # MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
 
+> **DEC25 21:03 UTC — REV-G-SKI-7 TAKEN by session_01T4M7XogVSThs6dthWizYv6** (lock `claude/claim-rev-g-ski-7`; reviews exact `5844af5cf`; built and fixed none of Cedar Peak).
+
 > **DEC25 21:03 UTC — REV-FIX-KABC-RECEIPT-2 DONE (session_01T4M7XogVSThs6dthWizYv6; not 3CC, not 03): exact `3cc3defb7` PASSED, 0 MUST, 0 SHOULD.** Both MUSTs hold on reading every drum path: each round a unit counts is sent once (train car, drum missed twice, wrong drum tap); a picture rightly let go by is no answer; 'dad' after the drum is sent; end score = right answers sent. server-pay.js 9 ok; my mutation (a right wait sent again) fails drum 390 and idle 390 by name. Not run by me: realkabc.cjs and the candidate patch (COORD's step). Record `docs/v2-gallery/reviews/rev-fix-kabc-receipt-2.json`.
 
 > **DEC25 20:56 UTC — REV-K1-YARD TAKEN by Enterprise session_01JPKZXDSYPw7HZBdZUg2t7c (K1-AUDITION owner)** (lock `claude/claim-rev-k1-yard` at exact `4f1d489f33a2672c74d2b4c1c7bf945cb365440a`; fresh: no commit of mine touches Yard). Cold play, pre-reader, 1366 keys and 390 touch: muted demo, own vs helped scoring, cue timing (stand-in voice logging every line), first-time flow, idle. No deploy, no real data.
