@@ -36,8 +36,22 @@
   /* ---------- sounds and music: recorded files only (GREAT-GAMES 9). Name each file as /sounds/<name>.mp3 in your game's code so
      v2/build.js copies it (pictures the same: /pics/<name>.webp); the kit’s own: /sounds/game-jingle-start.mp3 /sounds/game-jingle-summit.mp3 /sounds/game-sfx-soft-miss.mp3
      /sounds/game-sfx-page.mp3 /sounds/game-music-play.mp3 */
-  var C = {};
-  K.sound = function (n, v) { if (S.mute || !n) return; try { var a = (C[n] = C[n] || new Audio('/sounds/' + n + '.mp3')).cloneNode(); a.volume = v == null ? 0.7 : v; var p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} };
+  /* SOUND ON TIME (Meir 885d17ab, 03): a sound plays at the moment of its event. A fresh Audio element per sound took 0.7-1.1 s to start on a
+     slow Chromebook-like screen (2-3 ms on an idle page), so the right-answer and landing sounds came about a second late. Now each named file is
+     fetched and decoded once into Web Audio and started as a buffer (no new media pipeline each time). The first play of a name, a browser with
+     no Web Audio, a file that fails to decode, or a context the browser has not let start yet (no tap so far) still use the element, as before. */
+  var C = {}, AC = null, BUF = {}, LOAD = {};
+  function ac() { if (AC === null) { try { var X = window.AudioContext || window.webkitAudioContext; AC = X ? new X() : false; } catch (e) { AC = false; } }
+    if (AC && AC.state === 'suspended') { try { var r = AC.resume(); if (r && r.catch) r.catch(function () {}); } catch (e) {} } return AC; }
+  function load(n) { var c = AC; if (!c || LOAD[n]) return; LOAD[n] = 1;
+    try { fetch('/sounds/' + n + '.mp3').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
+      .then(function (b) { return new Promise(function (res, rej) { c.decodeAudioData(b, res, rej); }); })
+      .then(function (buf) { BUF[n] = buf; }, function () { BUF[n] = false; }); } catch (e) { BUF[n] = false; } }
+  ['pointerdown', 'keydown', 'touchend'].forEach(function (t) { addEventListener(t, function () { if (AC && AC.state === 'suspended') ac(); }, true); });   /* the browser lets sound start on his first tap or key */
+  K.sound = function (n, v) { if (S.mute || !n) return; var vol = v == null ? 0.7 : v;
+    try { var c = ac(); if (c && BUF[n] && c.state === 'running') { var src = c.createBufferSource(), g = c.createGain(); g.gain.value = vol; src.buffer = BUF[n]; src.connect(g); g.connect(c.destination); src.start(0); return; }
+      if (c) load(n);
+      var a = (C[n] = C[n] || new Audio('/sounds/' + n + '.mp3')).cloneNode(); a.volume = vol; var p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} };
   K.music = (function () {
     var T = {}, want = { n: null, v: 0.22 }, on = null;
     function el(n) { if (!T[n]) { var a = new Audio('/sounds/' + n + '.mp3'); a.loop = true; a.volume = 0; T[n] = a; } return T[n]; }
