@@ -321,3 +321,8 @@ is a lit float + a plank board, same as the rope's own).
 - Kept exact for review: fc16892f9, 671c558f4, f72e9dd6e, 8e053a7ad (REV-RIVER-FLAG-3). Review seat for this one: REV-RIVER-FLAG-4.
 - Next step: cut fork + flood-surge overhead (about 34 s a mission) and add a second real math choice per ride, without a clock; target 15+ choices a minute fluent (now about 9-11). Then the REV-RIVER-FLAG-2 SHOULDs: 'Whoosh!' banner over the rope bar at 1366; a rock clipping the camera (white wedge).
 - Checks: build with V2_OUT=<dir> node v2/build.js; play a full mission with a driver at 1366 and 390 (keys, number pad, touch), idle 10 s at a fork, a planned miss, Pause.
+
+## 2026-12-25 07:54 UTC — proof 4b844148b (branch claude/festive-wright-71rmhk-river6, on e3de862e7)
+- Done: the old-rope crate check comes with the fork ride (game.js fork(): early()); on the rocky way it fires after the second rock, its crates past both rocks.
+- Frozen for review: e3de862e7 (REV-RIVER-FLAG-4). This one: REV-RIVER-FLAG-5.
+- Measured: fork gap gone, mission rate about 10.5 a minute (both builds within noise). Next step: steady play costs about 3 s a choice; try two answers on one stretch or a second question on the same rope. Never a clock, never credit for waiting.
