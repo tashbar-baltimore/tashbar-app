@@ -146,7 +146,7 @@ function start(id) {
 function speedNow() { return (P.calm ? 6 : 7 + (R ? R.pressure : 0) * 1.3) + (has('tires') || has('lamp') ? 1.2 : 0) - (R && R.heavy ? 1.8 : 0); }   /* too much on the trailer or in the tank: a heavy bike */
 function creepNow() { return P.calm || !R ? 0 : [0, 0.45, 0.8, 1.2][R.pressure] || 0; }
 function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="tr-tag" id="tag"></div>'; S.wire(); tag(); }
-function tag() { const t = $('#tag'), n = innerWidth < 700; if (t && R) t.textContent = 'Jump ' + Math.min(RUN, R.asked + 1) + (n ? '/' : ' of ') + RUN + (R.boxes ? (n ? ' · boxes ' : ' · boxes home: ') + R.boxes : '') + (R.flags ? (n ? ' · flags ' : ' · flags: ') + R.flags : '');   /* on a phone, one short line (G-MOTO look 12-24) */   /* the streak is the stage's own (one count on the screen) */ }
+function tag() { const t = $('#tag'), n = innerWidth < 700; if (t && R) t.textContent = (cur && cur.stop && !cur.done ? 'Stop ' : 'Jump ') + Math.min(RUN, R.asked + 1) + (n ? '/' : ' of ') + RUN + (R.boxes ? (n ? ' · boxes ' : ' · boxes home: ') + R.boxes : '') + (R.flags ? (n ? ' · flags ' : ' · flags: ') + R.flags : '');   /* on a phone, one short line (G-MOTO look 12-24) */   /* the streak is the stage's own (one count on the screen) */ }
 function card(html) { const c = $('#card'); if (c) { c.innerHTML = html; c.style.visibility = ''; } }
 
 /* the three ramp boards, hung on the gate over the trail (on a narrow screen, in a row under the card) */
@@ -305,7 +305,7 @@ function landed(ok, land) {
 function stopRun(it) {
   if (!R) return;
   const load = it.stop === 'load', u = it.unit, run = R;
-  cur = it; armed = false; it.n = 0; it.t0 = performance.now(); it.done = false; S.item(); if (it.again) S.paid = true;
+  cur = it; armed = false; it.n = 0; it.t0 = performance.now(); it.done = false; S.item(); if (it.again) S.paid = true; tag();   /* the pill says Stop, not Jump (REV-G-MOTO-DEPTH SHOULD-2) */
   boards(null); W.halt(); W.gas(false); document.body.classList.add('tr-stopping');
   if (load) W.trailer(0); else W.hut(true);
   card('<div class="tr-q tr-stop"><div class="tr-qt"><small>' + esc((it.again ? 'Again: ' : '') + (load ? 'Load the trailer' : 'Fuel up at the hut')) + '</small><p class="tr-qline">' + HP.nums(it.t) + '</p></div>' +

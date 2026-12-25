@@ -184,7 +184,7 @@ function howTo(it, stuck) {
     '<ol>' + w.steps.map((s) => '<li>' + nb(esc(s)) + '</li>').join('') + '</ol><button class="st-go" type="button">Back to the race</button></div>';
   ui.appendChild(cover); talk(w.steps.join(' '), 'how');
   const go = cover.querySelector('.st-go'); go.focus();
-  go.onclick = () => { K.hush && K.hush(); cover.remove(); if (stuck) P.step = 0; R.pause(false); session.go(); try { R.ctx.renderer.domElement.focus(); } catch (e) {} };
+  go.onclick = () => { K.hush && K.hush(); cover.remove(); if (stuck) P.step = 0; R.pause(false); G.regas = performance.now(); session.go(); try { R.ctx.renderer.domElement.focus(); } catch (e) {} };
 }
 
 function pickGate(i, item, k, el) {
@@ -369,7 +369,10 @@ function begin() {
   const PHYS = new Set(), GAS = ['Space', 'ArrowUp', 'KeyW', 'Numpad8', 'Numpad0'], BRK = ['KeyB', 'ArrowDown', 'KeyS', 'Numpad2', 'NumpadDecimal'];
   addEventListener('keydown', (e) => PHYS.add(e.code), true); addEventListener('keyup', (e) => PHYS.delete(e.code), true); addEventListener('blur', () => PHYS.clear());
   const reheld = () => { if (!R || R.paused || R.P.done || TK.cur || $('paused').className === 'on') return; const h = R.ctx.held;
-    if (!h.up && !h.dn && GAS.some((c) => PHYS.has(c))) h.up = 1; else if (!h.dn && !h.up && BRK.some((c) => PHYS.has(c))) h.dn = 1; };
+    if (!h.up && !h.dn && GAS.some((c) => PHYS.has(c))) h.up = 1; else if (!h.dn && !h.up && BRK.some((c) => PHYS.has(c))) h.dn = 1;
+    /* REV-G-CART-11 SHOULD-1: 2 s after a stop with no gas held, one plain line and the Gas button pulses (once per stop) */
+    if (G.regas) { if (h.up || h.dn) G.regas = 0; else if (performance.now() - G.regas > 2000) { G.regas = 0; const touch = matchMedia('(pointer: coarse)').matches || innerWidth < 600, line = touch ? 'Hold Gas to go.' : 'Hold Space to go.';
+      say(line); talk(line); const g = $('gas'); if (g) { g.classList.remove('nudge'); void g.offsetWidth; g.classList.add('nudge'); setTimeout(() => g.classList.remove('nudge'), 2600); } } } };
   let tf = performance.now(); (function tick() { reheld(); const now = performance.now(), ms = now - tf, dt = ms > 1500 ? 0 : Math.min(0.25, ms / 1000); tf = now;   /* REV-G-CART-10 (slow frames): the same step as the race loop, so on a slow Chromebook steering and the depot brake never run ahead of the sled */ steerTick(dt); taskTick(dt); goatTick(); if (G.feel && !R.paused) G.feel.frame(dt); requestAnimationFrame(tick); })();
   countdown(() => { R.pause(false); session.go(); G.started = true; const c0 = COURSES[G.ci]; setTimeout(() => { banner('<b>' + esc(c0.say) + '</b>'); }, 300); });
 }
@@ -470,7 +473,7 @@ function taskOpen(T) { R.pause(true); R.P.v = 0; document.body.classList.add('tk
     box.querySelectorAll('.tk-pad button').forEach((b) => { b.onclick = () => jumpType(T, b.dataset.d); }); $('tkJump').onclick = () => jumpGo(T);
     talk('Jump the ditch. ' + T.groups + ' times ' + T.size + '. Type the answer. Then tap Jump.'); }
 }
-function taskShut(T) { document.body.classList.remove('tk'); $('task').className = 'hide'; $('task').innerHTML = ''; TK.cur = null; if ($('paused').className !== 'on') R.pause(false); }
+function taskShut(T) { document.body.classList.remove('tk'); $('task').className = 'hide'; $('task').innerHTML = ''; TK.cur = null; if ($('paused').className !== 'on') R.pause(false); G.regas = performance.now(); }
 function sledAdd(T, d) { if (T.state !== 'load') return; T.n = Math.max(0, Math.min(T.groups + 4, T.n + d)); $('tkSled').innerHTML = crates(T.n, T.size); K.sound(d > 0 ? 'game-sfx-step' : 'game-sfx-click', 0.4); }
 function sledDone(T) { if (T.state !== 'load') return; const why = $('tkWhy');
   if (!T.n) { why.textContent = 'Add a row first.'; return; }

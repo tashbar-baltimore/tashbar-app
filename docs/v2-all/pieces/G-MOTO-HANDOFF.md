@@ -172,3 +172,10 @@ I held G-MOTO from 14:20 UTC; my session stalled, and the seat passed on (17:10,
 - **Wobbly cargo:** the library crate on the basket wobbles with the ride and under pressure, tumbles out on a miss, bounces or splashes, and hops back (`cargoFrame`, `cargoTumble`, `cargoBack`).
 - **Sunset over the big jumps:** the sky goes toward sunset with each big jump; it moves only on a jump, never on a clock (`W.dusk`, `duskFrame`).
 Checked there (SwiftShader only): `v2/tests/trail.js` 6 ok, 0 fail; no page errors at R1 1366, R3 390, R5 1366.
+
+### REV-G-MOTO-DEPTH SHOULDs (on top of `0af934848`, which passed)
+- SHOULD-1: on H3 the trailer and the tank hold exactly the stated size (`cap: x.n[0]`), so filling to the top is never the answer; the test checks it.
+- SHOULD-2: the pill reads "Stop n of 10" at a stop and "Jump n of 10" otherwise.
+- SHOULD-3: the H4 flags carry their sign ("up 18 of 60" / "down 6 of 40").
+- Sounds stay placeholders until the cues in `docs/art-orders/SOUND-TRAIL-1.md` are approved.
+- Checked (emulated Chromium only): trail bank, fork, stops all ok; H4 390 and H2 1366 stop plays ok, 0 page errors; game-mistakes trail clean.

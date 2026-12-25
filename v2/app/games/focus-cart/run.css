@@ -133,3 +133,14 @@ body.tk #banner { visibility: hidden; }   /* REV-G-CART-9 SHOULD-1: no "steer" b
   #task.jump .tk-pad { grid-template-columns: repeat(11, minmax(44px, 56px)); gap: 4px; margin-bottom: 6px; } #task.jump .tk-pad button { min-height: 44px; font-size: 21px; }
   #task.jump .tk-btns button.st-go { min-height: 52px; font-size: 21px; min-width: 180px; }
 }
+/* REV-G-CART-11 SHOULD-2: on a phone the ditch panel sits at the top (over the empty sky), compact, so the ditch in front of the kart stays in view */
+@media (max-width: 600px) {
+  #task.jump { top: 112px; bottom: auto; padding: 6px 10px 8px; }
+  #task.jump .tk-q { font-size: 20px; margin: 0; } #task.jump .tk-q b { font-size: 24px; }
+  #task.jump .tk-sub { font-size: 16px; margin: 0; } #task.jump .tk-n { margin: 0; } #task.jump .tk-n b { font-size: 38px; }
+  #task.jump .tk-why { margin: 0 0 2px; font-size: 16px; min-height: 1em; }
+  #task.jump .tk-pad { gap: 4px; margin-bottom: 6px; } #task.jump .tk-pad button { min-height: 44px; font-size: 21px; }
+  #task.jump .tk-btns button.st-go { min-height: 54px; font-size: 21px; min-width: 180px; }
+}
+@keyframes drnudge { 0%, 100% { transform: scale(1); box-shadow: 0 4px 12px rgba(0,0,0,.3); } 50% { transform: scale(1.12); box-shadow: 0 0 0 10px rgba(255,214,74,.55); } }
+#gas.nudge { animation: drnudge .8s ease-in-out 3; }   /* REV-G-CART-11 SHOULD-1: after a stop, Gas asks to be held */
