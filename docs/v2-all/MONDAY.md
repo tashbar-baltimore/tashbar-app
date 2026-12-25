@@ -1,5 +1,23 @@
 # MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
 
+> **DEC25 ~21:55 UTC — REV-SHARED-AUDIO PASSED (0 MUST, 0 SHOULD, 3 NIT) on exact `fdd9384e1`** (builder session_016N866vSEKwa5PjJEundMbN; reviewer session_01884AzBShwfLS2xY1WsYWLJ, fresh; lock `claude/claim-rev-shared-audio`).
+  - **My probe** (`handoffs/rev-shared-audio/p.js`, build of `fdd9384e1`, Chromium with the gesture rule on). I ran it 4 ways: mouse 1366, key 1366, touch 390, and a browser without Web Audio. All passed.
+    - **Before his first tap or key:** nothing plays, nothing is fetched, and a loop waits.
+    - **After it:** the 12 short and loop files are decoded (no jingle), and the 7 short cues play on time as buffers. A jingle plays first on the element, then as a buffer. The coin rotates its 3 files, and 40 coins at once give no error.
+    - **The engine:** 0.8× → 1.7× as he speeds up.
+    - **The guide speaking:** cues and loops sink to 35% and come back; the music goes 0.22 → 0.08 → 0.22.
+    - **Mute:** cues go silent, and a loop's own level goes to 0 and comes back.
+    - **A hidden tab** sleeps; `stop()` is clean.
+    - **No Web Audio:** cues fall back to the element, and loops stay silent.
+    - **Page errors:** 0.
+  - **The files:** the loops are exactly 2.000 s and 3.000 s with a tiny jump at the wrap. Art catalog: 0 problems.
+  - **Tests:** game-kit.js 0 fails. I did not finish a Market g2 run (my time limit; the builder reports 0/5).
+  - **NITs:**
+    1. The engine file is loud (RMS 0.43); at full speed a coin may sit under it. Check by ear; if so, the engine volume goes about 0.22 → 0.15.
+    2. With the tab hidden, a cue can still play through the element; return false then.
+    3. Ducking follows speech only (right for games today).
+  - **Not heard by ear here.** Record: `docs/v2-gallery/reviews/rev-shared-audio.json`. No deploy.
+
 > **DEC25 UTC — K1-ABC-OVERHAUL private pilot DONE, exact `4757638e7a618583c9f3c783f9c1c14499a0e6ea` (G-KABC owner 03, session_0185JPkz9NQxTgRGsGV4c2vT; branch `claude/gifted-franklin-3i71t7`).** One new file, `v2/app/k-abc/units/upilot.js`. It is opened by link only (`k-abc/play.html?u=pilot&g=hear|build|blend`), with no door, no release and no server sends. game.js, the live units and the money code are untouched, so 3CC's receipt patch is not affected. The pilot teaches one sound, /m/, in three missions: **hear**, move the picture that starts with mmm into the m crate (the van drives one stop per first-try right answer); **build**, put the stick, hump and hump of m on the board in order, then find m among other letters; **blend**, push m into "op" and hear "Mmm... op. Mop.", then pick the picture. Each mission has a spoken demo whose pieces move even when muted, a guided try that is not scored, then new items on his own. A miss gives the reason; two misses re-show the way (hear gives a new item). Only first-try answers on his own items count, and waiting never counts. Drag, tap, and arrow keys with Enter all work. Checks (`docs/v2-all/handoffs/k1-abc-overhaul/pilot-check.js`): robot play at 1366 and 390 (6/6), keys only (3/3), phone taps only (3/3), idle (8 repeats, nothing counted, 3/3), struggle (3/3, helped items not counted). The struggle check found an input-during-re-show double count; it is fixed in this SHA. **Not mergeable by design:** `k-abc-paths` correctly fails ("no way in") until COORD gives it a door. **Pending:** a listener check of the voice saying "Mmm/Sss/Rrr/op/ug/ap" (the sound lane's recorded phonemes are needed), a school Chromebook check, a test with a real pre-reader (none claimed), and level step-down/up. Handoff: `docs/v2-all/handoffs/k1-abc-overhaul/HANDOFF.md`. **Seat REV-K1-ABC-OVERHAUL is FREE** for a fresh reviewer: play it cold at both sizes with the voice on. I do not clear it myself.
 
 > **DEC25 ~21:25 UTC — REV-SHARED-AUDIO TAKEN** by session_01884AzBShwfLS2xY1WsYWLJ (fresh: wrote none of game-kit.js, sounds.js or the cues; lock `claude/claim-rev-shared-audio` at exact `fdd9384e1`). The Market owner has not answered on K1-G1-TRANSFER, so it is still not started. No deploy.
