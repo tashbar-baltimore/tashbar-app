@@ -15,7 +15,9 @@ const SPLIT = { 'g2-math-pv.js': { env: 'G2ONLY', items: (() => { try { const s 
   return m ? [...m[1].matchAll(/page: '([^']+)'/g)].map(x => x[1]) : []; } catch (e) { return []; } })() },
   /* FIX-SWITCH-YARD-TEST 969834b6f: its 50 browser parts (1366 line, G6 tapping, each 390 line) shared out, one at a time in a share */
   'switch-yard.js': { env: 'SWONLY', items: (() => { try { return require(path.join(V2T, 'switch-yard.js')).PARTS; } catch (e) { return []; } })() },
-  'k-abc-paths.js': { env: 'KPATHONLY', items: (() => { try { return require(path.join(V2T, 'k-abc-paths.js')).PARTS; } catch (e) { return []; } })() } };   /* run 7: 70+ min whole; its doors shared out (FIX-KABC-PATHS-SPLIT) */
+  'k-abc-paths.js': { env: 'KPATHONLY', items: (() => { try { return require(path.join(V2T, 'k-abc-paths.js')).PARTS; } catch (e) { return []; } })() },
+  /* k-numbers-games.js: its 106 games shared out (run 8: did not end in 70 min whole; run 7 took 56). KNUM_ONLY is the test's own game list filter. */
+  'k-numbers-games.js': { env: 'KNUM_ONLY', items: (() => { try { const w = {}; new Function('window', fs.readFileSync(path.join(V2T, '..', 'app', 'k-numbers', 'units.js'), 'utf8'))(w); return [].concat(...w.NK_UNITS.map(u => u.stops)).filter(s => s[1] !== 'peek.html').map(s => s[1]); } catch (e) { return []; } })() }};   /* run 7: 70+ min whole; its doors shared out (FIX-KABC-PATHS-SPLIT) */
 /* NOT A TEST (named, with the reason; COORD 2026-12-24): a file here runs as a script when loaded and exports no test, so it can never pass or fail.
    It is left out only while it really has no module.exports; once it exports a test it runs like every other file. Every shard prints this list. */
 const NOTEST = { 'math-status.js': 'a status writer, not a test: it rewrites docs/v2-math/STATUS.json and STATUS.md and never reports a pass or a fail (run by hand: node v2/tests/math-status.js); its lesson plays are g2-math-pv.js, which every shard runs' };
