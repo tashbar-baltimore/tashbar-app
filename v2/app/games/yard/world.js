@@ -284,7 +284,7 @@ export async function createYard(canvas) {
       if (want != null && r[p] > d[p]) {   /* missing: a bright marker over the outlines, the piece and +n (RULES 15: what is missing is seen) */
         const gx = kind === 'cube' ? span[p][1] - 5 * U : kind === 'slab' ? span[p][1] - 0.3 : span[p][0] + (d[p] + (r[p] - d[p]) / 2) * (U + 0.05);
         const m = tag(kind, '+' + (r[p] - d[p]), true); m.position.set(BIG && kind === 'beam' ? mid : gx, kind === 'block' ? 0.3 : BIG && kind === 'beam' ? U / 2 + d[p] * (U + 0.03) : 5 * U, 0.35);   /* on the outline itself, in front */ m.userData.y0 = m.position.y; g.add(m); tags.push(m); fx.push({ o: m, k: 'mark' }); } });
-    g.userData.w = x; g.userData.fx = fx; g.userData.tags = tags; return g;
+    g.userData.w = x; g.userData.fx = fx; g.userData.tags = tags; g.userData.span = span; return g;
   }
 
   /* ---------- the wagons ---------- */
@@ -400,6 +400,7 @@ export async function createYard(canvas) {
     const tall = camera.aspect < 0.8;
     /* YARD-GDIR-5 (REV3: "at 1366 the growing arch is out of the picture while he plays"): in the Gate Raising a wide screen frames the
        whole arch under the order card while he loads (camera lower and further back), and the gate shot shows piers, arch and keystone */
+    if (kind === 'cab') { if (tall) { cam.tp.set(0, 12.6, 8.6); cam.tl.set(0, 0, -1.7); } else { cam.tp.set(0.3, 10.2, 8.4); cam.tl.set(0.3, 0.2, -1.6); } return; }   /* THE CRANE CAB (G-YARD-5): the stacks behind, his wagon in front, the hook between */
     if (ARCHON && !tall && (kind === 'wagon' || kind === 'wide')) { if (kind === 'wide' || wagons.length > 1) { cam.tp.set(0, 3, 17); cam.tl.set(0, 3.6, -4); } else { cam.tp.set(0.3, 3, 16); cam.tl.set(0.3, 3.6, -4); } return; }
     if (ARCHON && tall && kind === 'wagon' && wagons.length === 1) { cam.tp.set(0.3, 4, 17); cam.tl.set(0.3, 3.2, -4); return; }   /* YARD-GDIR-5-FIX note: on a phone the arch stays below the order card while he loads */
     if (ARCHON && kind === 'gate') { if (tall) { cam.tp.set(-1, 6.2, 9); cam.tl.set(0, 4.6, -9); } else { cam.tp.set(-1.5, 5.6, 7.5); cam.tl.set(0, 4.6, -9); } return; }
@@ -501,6 +502,7 @@ export async function createYard(canvas) {
       else { pay.o.position.x = pay.x0 + (pay.x1 - pay.x0) * k; pay.o.position.y = Math.abs(Math.sin(pay.t * 9)) * 0.06; }
       if (e >= 1 && (!pay.stone || pay.t > pay.dur + 8)) { scene.remove(pay.o); pay = null; } }
     wagons.forEach(w => { const dx = w.tx - w.x; w.x += dx * Math.min(1, raw * 2.4); w.g.position.x = w.x; if (w.tz != null) { w.z += (w.tz - w.z) * Math.min(1, raw * 2.4); w.g.position.z = w.z; } (w.g.userData.wheels || []).forEach(wh => { wh.rotation.y += 0; wh.rotation.z = -w.x / 0.5; }); });
+    cabStep(raw);   /* THE CRANE CAB (G-YARD-5) */
     /* RULES 15: a wrong load shows itself. Ghosts pulse; extra pieces slide off the wagon and tumble to the ground; the wagon rocks. */
     wagons.forEach(w => { const L = w.load; if (!L || !L.userData.fx || !L.userData.fx.length) { if (w.tip) { w.tip = Math.max(0, w.tip - raw); w.g.rotation.x = Math.sin(t * 14) * 0.06 * w.tip; } return; }
       const sy = L.scale.y || 1, floor = -0.92 / sy;   /* the ground, from the cargo's floor */
@@ -584,6 +586,115 @@ export async function createYard(canvas) {
     if (dt > 1 / 22) slowT += dt; else slowT = Math.max(0, slowT - dt * 0.5);
     if (slowT > 2.5 && pr > 0.6) { pr = Math.max(0.6, pr - 0.3); renderer.setPixelRatio(pr); if (pr <= 0.9) renderer.shadowMap.enabled = false; resize(); renderer.render(scene, camera); slowT = 0; }   /* draw again at once: a resize clears the canvas, and on a slow machine the next frame is long (M3 review: a flat beige screen at 390) */
   }
+  /* ---------- THE CRANE CAB (G-YARD-5, GAME-DEPTH-AUDIT Yard L1-L2: "actual physical crane grab, carry and snap of same labelled block") ----------
+     HE runs the yard's gantry crane: the trolley rides the bridge left and right, the bridge rolls between the supply stacks (behind) and his
+     wagon (in front), the hook swings on its rope, comes down, and the pieces he grabs hang under it in the sling, with their running value
+     over them (10, 20, 30). The world only moves and shows; game.js decides what each grab and drop means (change() on his load, as before). */
+  const CAB = { on: false, kinds: [], stk: {}, x: 0, z: 0.6, vx: 0, vz: 0, ix: 0, iz: 0, tgt: null, onArr: null, hy: 0, hyT: 0, hk: null, sw: { x: 0, z: 0, vx: 0, vz: 0 }, held: { k: null, n: 0 }, big: 1, near: 0.35 };
+  const CTOP = 4.9, CZS = -3.3, CZW = 0.6, CUP = 2.2;   /* the bridge's height; the stacks' row and the wagon's line (z); the hook's carry height */
+  const rig = new THREE.Group(); rig.visible = false; scene.add(rig);
+  const bark = mat('bark', 1, 2);
+  [[-4.6, CZS - 0.9], [4.6, CZS - 0.9], [-4.6, CZW + 0.9], [4.6, CZW + 0.9]].forEach(([x, z]) => { const p = box(0.32, CTOP + 0.3, 0.32, bark); p.position.set(x, (CTOP + 0.3) / 2, z); rig.add(p); });   /* four timber posts */
+  [-4.6, 4.6].forEach(x => { const r = box(0.3, 0.3, CZW - CZS + 2.1, plank); r.position.set(x, CTOP + 0.3, (CZS + CZW) / 2); rig.add(r); });   /* the two runway rails */
+  const bridgeG = new THREE.Group(); bridgeG.position.y = CTOP + 0.15; rig.add(bridgeG);
+  const brB = box(9.6, 0.34, 0.42, plank); bridgeG.add(brB);   /* the bridge he rolls */
+  const trolley = new THREE.Group(); bridgeG.add(trolley);
+  const trB = box(0.7, 0.36, 0.8, mat('brass', 1, 1, { metalness: 0.5, roughness: 0.45 })); trB.position.y = -0.3; trolley.add(trB);
+  const cRope = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1, 6), ropeM); cRope.geometry.translate(0, -0.5, 0); rig.add(cRope);
+  const cHook = new THREE.Group(); rig.add(cHook);
+  { const hb = box(0.5, 0.22, 0.32, mat('brass', 1, 1, { metalness: 0.6, roughness: 0.4 })); cHook.add(hb); const hk2 = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.055, 8, 16, Math.PI * 1.4), brass); hk2.rotation.z = Math.PI * 0.8; hk2.position.y = -0.3; cHook.add(hk2); }
+  const cSling = new THREE.Group(); cSling.position.y = -0.55; cHook.add(cSling);   /* the pieces he grabbed hang here */
+  const cRopes = new THREE.Group(); cHook.add(cRopes);
+  const cnt = (function () { const c = document.createElement('canvas'); c.width = 256; c.height = 112; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false })); sp.renderOrder = 14; sp.scale.set(1.2, 0.52, 1); sp.visible = false; cHook.add(sp);
+    return { sp, set(kind, text) { const x = c.getContext('2d'); x.clearRect(0, 0, 256, 112); if (!text) { sp.visible = false; return; } x.fillStyle = KC[kind].fill; x.strokeStyle = '#fff'; x.lineWidth = 8; x.beginPath(); x.roundRect(6, 6, 244, 100, 30); x.fill(); x.stroke();
+      x.fillStyle = KC[kind].ink; x.font = '900 76px Andika, "Trebuchet MS", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 128, 60, 230); t.needsUpdate = true; sp.visible = true; } }; })();
+  const palletM = mat('planks', 1, 1);
+  function stackMake(kind, x) {   /* a supply stack on a pallet: real pieces, its value tag over it; the pile never runs out */
+    const g = new THREE.Group(), s = CAB.big * 1.3, pal = box(1.9, 0.5, 1.5, palletM); pal.position.y = 0.25; g.add(pal);
+    const pile = new THREE.Group(); pile.position.y = 0.5; pile.scale.setScalar(s); g.add(pile); let top = 0;
+    if (kind === 'slab') { for (let i = 0; i < 6; i++) { const p = piece('slab'); p.rotation.x = -Math.PI / 2; p.position.set(0, U / 2 + i * (U + 0.01), 0); pile.add(p); } top = 6 * (U + 0.01); }
+    else if (kind === 'beam') { for (let r = 0; r < 4; r++) for (let i = 0; i < 6 - r; i++) { const p = piece('beam'); p.rotation.z = -Math.PI / 2; p.position.set(0, U / 2 + r * U, (i - (5 - r) / 2) * (U + 0.03)); pile.add(p); } top = 4 * U; }
+    else if (kind === 'cube') { for (let i = 0; i < 2; i++) { const p = piece('cube'); p.position.set((i - 0.5) * 0.66 / s, 5 * U, 0); pile.add(p); } top = 10 * U; }
+    else { for (let r = 0; r < 3; r++) for (let i = 0; i < 5; i++) for (let j = 0; j < 4 - r; j++) { const p = piece('block'); p.position.set((i - 2) * (U + 0.02), U / 2 + r * U, (j - (3 - r) / 2) * (U + 0.02)); pile.add(p); } top = 3 * U; }
+    const tg = tag(kind, VAL[kind]); tg.scale.set(0.9, 0.54, 1); tg.position.set(0, 0.5 + top * s + 0.75, 0); g.add(tg);
+    g.position.set(x, 0, CZS); rig.add(g); return { g, x, z: CZS, top: 0.5 + top * s, kind };
+  }
+  function slingShow() { while (cSling.children.length) cSling.remove(cSling.children[0]); while (cRopes.children.length) cRopes.remove(cRopes.children[0]);
+    const k = CAB.held.k, n = CAB.held.n; if (!k || !n) { cnt.set(null); return; }
+    const s = CAB.big * 1.25, g = new THREE.Group(); g.scale.setScalar(s); cSling.add(g);
+    for (let i = 0; i < n; i++) { const p = piece(k);
+      if (k === 'slab') { p.rotation.x = -Math.PI / 2; p.position.set(0, -U / 2 - i * (U + 0.01), 0); }
+      else if (k === 'beam') { p.rotation.z = -Math.PI / 2; p.position.set(0, -U / 2 - Math.floor(i / 5) * (U + 0.01), ((i % 5) - 2) * (U + 0.02)); }
+      else if (k === 'cube') { p.position.set(0, -5 * U - i * 10 * U, 0); }
+      else { p.position.set(((i % 5) - 2) * (U + 0.02), -U / 2 - Math.floor(i / 5) * (U + 0.01), 0); }
+      g.add(p); }
+    const yb = k === 'slab' ? -n * (U + 0.01) : k === 'beam' ? -Math.ceil(n / 5) * (U + 0.01) : k === 'cube' ? -n * 10 * U : -Math.ceil(n / 5) * (U + 0.01), hw = (k === 'slab' || k === 'beam' || k === 'cube' ? 5 * U : 2.5 * (U + 0.02)) * s;
+    [[-hw, -0.2], [hw, -0.2], [-hw, 0.2], [hw, 0.2]].forEach(([x, z]) => { const v = new THREE.Vector3(x, -0.55, z * s), len = v.length(), r = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, len, 5), ropeM); r.position.copy(v).multiplyScalar(0.5); r.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.clone().normalize()); cRopes.add(r); });
+    cnt.sp.position.set(1.05, -0.55 + yb * s * 0.5, 0); cnt.set(k, String(n * Number(VAL[k])).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+  }
+  function cabSpot(tg) { if (tg && typeof tg === 'object') return tg; if (tg === 'wagon') { const w = wagons[0]; return { x: w ? w.tx : 0, z: CZW }; } const st = CAB.stk[tg]; return st ? { x: st.x, z: st.z } : null; }
+  function cabOver() {   /* what is under the hook: a stack's kind, 'wagon', or null */
+    if (Math.abs(CAB.z - CZW) < 0.6) { const w = wagons[0]; if (w && Math.abs(CAB.x - w.tx) < (w.g.userData.len || 4.6) / 2 + 0.2) return 'wagon'; }
+    if (Math.abs(CAB.z - CZS) < 0.6) for (const k of CAB.kinds) if (Math.abs(CAB.x - CAB.stk[k].x) < 0.85) return k;
+    return null; }
+  function cabFloor() { const o = cabOver(); if (o === 'wagon') { const w = wagons[0]; if (w && w.load) { bb.setFromObject(w.load); return Math.max(1.0, bb.max.y); } return 1.0; } if (o && CAB.stk[o]) return CAB.stk[o].top; return 0.2; }
+  function cabWagonKind() {   /* the kind of piece on his wagon right under the hook (the nearest kind there if the hook is between piles) */
+    const w = wagons[0], L = w && w.load; if (!L || !L.userData.span) return null; const v = new THREE.Vector3(CAB.x, 1, CAB.z); L.worldToLocal(v);
+    const sp = L.userData.span, d = dig(w.n || 0); d[3] = Math.floor((w.n || 0) / 1000); const names = ['slab', 'beam', 'block', 'cube'];
+    let best = null, bd = 1e9; [0, 1, 2, 3].forEach(p => { if (!d[p] || !sp[p]) return; const a = sp[p][0], b = sp[p][1], dd = v.x < a ? a - v.x : v.x > b ? v.x - b : 0; if (dd < bd) { bd = dd; best = names[p]; } }); return best; }
+  function cabStep(raw) {
+    if (!CAB.on) return;
+    const sp = hoistSpeed, X0 = -4.0, X1 = 4.0;
+    if (CAB.tgt) { const to = cabSpot(CAB.tgt); if (to) { const dx = to.x - CAB.x, dz = to.z - CAB.z, d = Math.hypot(dx, dz);
+        const stepL = Math.hypot(CAB.vx, CAB.vz) * raw; if (d < 0.06 || (stepL >= d && d < 0.6)) { CAB.x = to.x; CAB.z = to.z; CAB.vx = CAB.vz = 0; const f = CAB.onArr, tg = CAB.tgt; CAB.tgt = null; CAB.onArr = null; if (f) f(tg); }
+        else { const vmax = 9 * sp, want = Math.min(vmax, Math.sqrt(2 * 26 * sp * d) * 0.9); const wx = dx / (d || 1) * want, wz = dz / (d || 1) * want, a = 40 * sp * raw;
+          CAB.vx += Math.max(-a, Math.min(a, wx - CAB.vx)); CAB.vz += Math.max(-a, Math.min(a, wz - CAB.vz)); } } }
+    else { const vmax = 7 * sp, a = 30 * sp * raw; CAB.vx += Math.max(-a, Math.min(a, CAB.ix * vmax - CAB.vx)); CAB.vz += Math.max(-a, Math.min(a, CAB.iz * vmax - CAB.vz)); }
+    const ox = CAB.vx, oz = CAB.vz; CAB.x = Math.max(X0, Math.min(X1, CAB.x + CAB.vx * raw)); CAB.z = Math.max(CZS, Math.min(CZW, CAB.z + CAB.vz * raw));
+    if (CAB.x <= X0 || CAB.x >= X1) CAB.vx = 0; if (CAB.z <= CZS || CAB.z >= CZW) CAB.vz = 0;
+    if (!CAB.tgt && !CAB.ix && !CAB.iz && !CAB.hk) {   /* let go of the keys near a stop: the bridge settles on it (no fiddly last centimetre) */
+      const cand = CAB.kinds.map(k => cabSpot(k)).concat([cabSpot('wagon')]); cand.forEach(c => { if (c && Math.hypot(c.x - CAB.x, c.z - CAB.z) < 0.9 && Math.hypot(CAB.vx, CAB.vz) < 2.5) { CAB.x += (c.x - CAB.x) * Math.min(1, raw * 6); CAB.z += (c.z - CAB.z) * Math.min(1, raw * 6); } }); }
+    /* the hook swings on its rope: the trolley's push, a spring back, a little damping (STAGE calm: barely) */
+    const S = CAB.sw, ax = (CAB.vx - ox) / Math.max(raw, 1e-3), az = (CAB.vz - oz) / Math.max(raw, 1e-3), calm = document.documentElement.classList.contains('gk-still') ? 0.2 : 1;
+    for (let left = raw; left > 1e-4; left -= 0.02) { const h = Math.min(0.02, left); S.vx += (-S.x * 9 - S.vx * 2.6 - ax * 0.012 * calm) * h; S.vz += (-S.z * 9 - S.vz * 2.6 - az * 0.012 * calm) * h; S.x += S.vx * h; S.z += S.vz * h; }
+    S.x = Math.max(-0.5, Math.min(0.5, S.x)); S.z = Math.max(-0.5, Math.min(0.5, S.z));
+    /* the hook goes down to what is under it, and up again */
+    const floor = cabFloor() + 0.62 + (CAB.held.n ? (CAB.held.k === 'slab' ? CAB.held.n * U : CAB.held.k === 'cube' ? CAB.held.n * 10 * U : Math.ceil(CAB.held.n / 5) * U) * CAB.big * 1.25 : 0), want = CAB.hyT ? floor : Math.max(CUP, floor + 0.3);
+    const hs = 14 * sp; CAB.hy += Math.max(-hs * raw, Math.min(hs * raw, want - CAB.hy));
+    if (CAB.hk && Math.abs(CAB.hy - want) < 0.04) { const f = CAB.hk; CAB.hk = null; f(); }
+    bridgeG.position.z = CAB.z; trolley.position.x = CAB.x;
+    const len = CTOP - CAB.hy; cHook.position.set(CAB.x + S.x * len * 0.35, CAB.hy, CAB.z + S.z * len * 0.35); cHook.rotation.set(S.z * 0.6, 0, -S.x * 0.6);
+    cRope.position.set(CAB.x, CTOP - 0.2, CAB.z); const rv = new THREE.Vector3(cHook.position.x - CAB.x, cHook.position.y + 0.12 - (CTOP - 0.2), cHook.position.z - CAB.z);
+    cRope.scale.y = rv.length(); cRope.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), rv.clone().normalize());
+    if (CAB.ring) { CAB.ring.position.set(CAB.x, 0.03, CAB.z); CAB.ring.material.opacity = 0.35 + 0.25 * Math.sin(t * 6); }
+  }
+  CAB.ring = new THREE.Mesh(new THREE.RingGeometry(0.45, 0.6, 32), new THREE.MeshBasicMaterial({ color: 0xffe14a, transparent: true, opacity: 0.5, depthWrite: false })); CAB.ring.rotation.x = -Math.PI / 2; rig.add(CAB.ring);   /* where the hook will come down */
+  const cabApi = {
+    on(o) { o = o || {}; const kinds = (o.kinds || ['slab', 'beam', 'block']).slice(), key = kinds.join() + '/' + (o.big || 1);
+      if (CAB.key !== key) { CAB.big = o.big || 1; CAB.kinds = kinds; Object.values(CAB.stk).forEach(s => rig.remove(s.g)); CAB.stk = {};
+      const n = CAB.kinds.length, xs = n === 4 ? [-3.3, -1.1, 1.1, 3.3] : n === 3 ? [-2.4, 0, 2.4] : n === 2 ? [-1.4, 1.4] : [0];
+      CAB.kinds.forEach((k, i) => { CAB.stk[k] = stackMake(k, xs[i]); }); CAB.key = key; }
+      if (!CAB.on) { CAB.x = CAB.stk[CAB.kinds[0]].x; CAB.z = CZS; CAB.hy = CUP; } CAB.on = true; rig.visible = true; CAB.held = { k: null, n: 0 }; slingShow(); CAB.tgt = null; CAB.hk = null; CAB.hyT = 0; CAB.ix = CAB.iz = 0;
+      boy.position.set(-5.4, 0, CZW + 1.2); },
+    off() { CAB.on = false; rig.visible = false; CAB.tgt = CAB.onArr = CAB.hk = null; CAB.held = { k: null, n: 0 }; slingShow(); boy.position.set(-1.4, 0, -1.7); },
+    isOn: () => CAB.on,
+    drive(ix, iz) { CAB.ix = ix || 0; CAB.iz = iz || 0; if (CAB.ix || CAB.iz) { CAB.tgt = null; CAB.onArr = null; } },
+    goXZ(x, z, cb) { CAB.tgt = { x: Math.max(-4, Math.min(4, x)), z: Math.max(CZS, Math.min(CZW, z)) }; CAB.onArr = cb || null; CAB.ix = CAB.iz = 0; },
+    goTo(tg, cb) { if (!cabSpot(tg)) return false; CAB.tgt = tg; CAB.onArr = cb || null; CAB.ix = CAB.iz = 0; return true; },
+    down(cb) { CAB.hyT = 1; CAB.hk = cb || null; }, up(cb) { CAB.hyT = 0; CAB.hk = cb || null; },
+    hold(k, n) { CAB.held = { k: n ? k : null, n: n || 0 }; slingShow(); },
+    over: cabOver, wagonKind: cabWagonKind,
+    moving: () => !!CAB.tgt || Math.hypot(CAB.vx, CAB.vz) > 0.3,
+    dust(tg) { const s = cabSpot(tg); if (s) dust(s.x, tg === 'wagon' ? 1.0 : 0.6, s.z, 10); },
+    screenOf(tg) { const s = cabSpot(tg); if (!s) return null; proj.set(s.x, tg === 'wagon' ? 1.2 : (CAB.stk[tg] ? CAB.stk[tg].top : 1), s.z); proj.project(camera); const r = canvas.getBoundingClientRect(); return { x: r.left + (proj.x + 1) / 2 * r.width, y: r.top + (1 - proj.y) / 2 * r.height }; },
+    pickAt(cx, cy) {   /* a tap in the yard: the stack or the wagon nearest the tap, if it is close */
+      let best = null, bd = 1e9; CAB.kinds.concat(['wagon']).forEach(tg => { const p = cabApi.screenOf(tg); if (!p) return; const d = Math.hypot(p.x - cx, p.y - cy); if (d < bd) { bd = d; best = tg; } });
+      return bd < Math.max(90, (canvas.clientWidth || innerWidth) * 0.12) ? best : null; },
+    groundAt(cx, cy) { const r = canvas.getBoundingClientRect(), v = new THREE.Vector3(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1, 0.5).unproject(camera).sub(camera.position).normalize(); const k = (1.0 - camera.position.y) / v.y; return k > 0 ? { x: camera.position.x + v.x * k, z: camera.position.z + v.z * k } : null; },
+    aim(x, z) { CAB.tgt = null; CAB.onArr = null; const dx = x - CAB.x, dz = z - CAB.z; CAB.ix = Math.abs(dx) > 0.15 ? Math.max(-1, Math.min(1, dx * 0.8)) : 0; CAB.iz = Math.abs(dz) > 0.15 ? Math.max(-1, Math.min(1, dz * 0.8)) : 0; },
+    state: () => ({ on: CAB.on, x: +CAB.x.toFixed(2), z: +CAB.z.toFixed(2), hy: +CAB.hy.toFixed(2), down: !!CAB.hyT, over: cabOver(), held: Object.assign({}, CAB.held), swing: +Math.hypot(CAB.sw.x, CAB.sw.z).toFixed(3), kinds: CAB.kinds.slice(), moving: !!CAB.tgt || Math.hypot(CAB.vx, CAB.vz) > 0.3 })
+  };
   let cheerK = 0, walk = null, oops = 0, gearLan = false, duskK = 0, wind = 1, find = null, DAY = DAYS.B, cheer = 0, talk = 0, kick = 0, SFX_FALL = () => {};
   requestAnimationFrame(loop);
 
@@ -593,6 +704,7 @@ export async function createYard(canvas) {
     /* GREAT-GAMES 7: each chapter is a different day in the yard (A early morning, B golden afternoon, E bright noon, C a windy day, J late afternoon),
        and the Gate Raising is Erev Pesach at sunset: dusk(k), k = 0..1 how far the gate is raised */
     day(name) { DAY = DAYS[name] || DAYS.B; this.dusk(duskK); },
+    cab: cabApi,
     rest(on) { REST = !!on; }, freeze(on) { FREEZE = !!on; },
     big(k) { BIG = k || 0; },
     noTags(on) { NOTAG = !!on; },

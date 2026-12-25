@@ -134,7 +134,7 @@ function bubble(lines) { return '<div class="yd-say"><img class="yd-guide" src="
 
 /* ---------- 1. the opening ---------- */
 function title() {
-  W.shot('title'); W.clearWagons(); if (W.mission) W.mission(null); W.gateTo(Math.min(18, P.loads)); W.upgrades(gear());
+  W.shot('title'); W.clearWagons(); if (W.cab) W.cab.off(); if (W.mission) W.mission(null); W.gateTo(Math.min(18, P.loads)); W.upgrades(gear());
   const first = !P.seen;
   const lines = first ? ['I am Reb Avraham, the master builder.'] : ['Welcome back to your yard!', 'The sites are waiting for their loads.'];   /* the story itself is shown (story()), not read here */
   ui.innerHTML = '<div class="yd-title"><img class="yd-titlepic" src="/pics/game-e5-title.webp" alt="A stone yard at golden hour: a timber crane lifts a slab over wagons of stone"><h1>The Builders’ Yard</h1><p class="yd-sub">Build every load just right.</p>' + bubble(lines) +
@@ -166,7 +166,7 @@ function pic(h, t, o) { return H.loadSvg(h * 100 + t * 10 + o).replace(/<text[^>
 function label(t, x, y) { const w = t.split(' '); let a = t, b = ''; if (t.length > 14) { const m = Math.ceil(w.length / 2); a = w.slice(0, m).join(' '); b = w.slice(m).join(' '); }
   return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="15" font-weight="800" fill="#4a3318">' + esc(a) + (b ? '<tspan x="' + x + '" dy="17">' + esc(b) + '</tspan>' : '') + '</text>'; }
 function plan() {
-  W.shot('wide'); W.clearWagons(); if (W.mission) W.mission(null); W.gateTo(Math.min(18, P.loads)); W.upgrades(gear()); S.speak('');
+  W.shot('wide'); W.clearWagons(); if (W.cab) W.cab.off(); if (W.mission) W.mission(null); W.gateTo(Math.min(18, P.loads)); W.upgrades(gear()); S.speak('');
   const nx = nextLevel(), race = bossDue(), BS = race && BOSS[race];
   const LD = ladder(), rows = Math.ceil(LD.length / 5), PH = 180 + (rows - 1) * 190;
   const pts = LD.map((l, i) => ({ x: 90 + (i % 5) * 160, y: 110 + Math.floor(i / 5) * 190 }));
@@ -230,7 +230,7 @@ function start(id, race) {
   S.mount({ grower: { label: race ? BS.name.replace(/^The /, '') : MISSION[missionOf(id)].stones, slots: race ? BS.n : RUN }, key: 'yard', lesson: false });
   if (window.TLS) { const run = R; TLS.gameStart('yard').then(h => { if (!h) return; run.srv = h; S.rates.preview = false; if (R === run) hud(); }); }   /* a boy signed in: this run is a server round */
   W.archMode(race === 'c1'); if (race === 'c1') W.gateTo(18); else W.mission(missionOf(id)); R.base = W.stones();   /* the Gate Raising: the piers stand; each right load sets an arch stone, the 9th the keystone */
-  W.quarterTo(0); W.upgrades(gear()); W.shot('wagon'); W.clearWagons();
+  W.quarterTo(0); W.upgrades(gear()); W.shot('wagon'); W.clearWagons(); if (W.cab) W.cab.off();
   ui.innerHTML = '<div class="yd-run"><div id="hud"></div><div class="yd-card" id="card"></div><div class="yd-panel" id="panel"></div><div class="yd-trade" id="trade" hidden></div><div class="yd-why" id="why" hidden></div></div>';
   hud();
   const L = id && B.level(id), lines = race ? BS.open.slice() : ['Today: build ' + jobOf(id) + '.', L.name.split(': ')[1] ? 'The job: ' + L.name.split(': ')[1] + '.' : ''];
@@ -350,6 +350,7 @@ const KEYPAD = lv => lv === 'U1' || lv === 'U4';
 function panel(it) {
   const op = it.op, p = $('#panel');
   p.classList.remove('yd-pmiss'); inp = { op, v: '', m: 0, h: 0, t: 0, o: 0, picks: [] };
+  CABS.on = false; CABS.held = { k: null, n: 0, from: null }; CABS.q = []; CABS.hist = []; CABS.busy = false; if (W.cab && !cabFor(it)) W.cab.off();
   if (it.pick) { p.innerHTML = '<div class="yd-tapw">Which wagon has the order? Count its pieces.</div><div class="yd-tiles">' + it.pick.map((x, j) => '<button class="yd-tile yd-wpick" data-i="' + j + '">Wagon ' + (j + 1) + '</button>').join('') + '</div>';
     p.querySelectorAll('.yd-wpick').forEach(b => { b.disabled = true; b.onclick = () => { if (armed && it.ready) send(String(it.pick[+b.dataset.i]), b); }; });
     const t0 = performance.now(), wake = () => { if (cur !== it) return; if (W.settled() || performance.now() - t0 > 4000) { it.ready = true; p.querySelectorAll('.yd-wpick').forEach(b => { b.disabled = false; }); } else later(wake, 120); }; later(wake, 120); return; }   /* REV-FLAG-BUILD fix review: the wagons roll in first; he answers only when the loads stand still to count */   /* part 2 */
@@ -359,6 +360,7 @@ function panel(it) {
   if (KEYPAD(it.lv)) { inp.kp = true;
     p.innerHTML = '<div class="yd-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="yd-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>' + go('Send the slip', 'send', true);
     p.querySelectorAll('.yd-key').forEach(b => b.onclick = () => key(b.dataset.k));
+  } else if (cabFor(it)) { cabPanel(it, p);
   } else if (op === 'build' || op === 'est' || op === 'near' || op === 'sum' || op === 'place' || op === 'join' || op === 'jump' || op === 'hop' || op === 'part') {
     p.innerHTML = '<div class="yd-pegs' + (QUARRY(it.lv) ? ' yd-four' : '') + '">' + (QUARRY(it.lv) ? [['Cubes', 'thousands', 'm']] : []).concat([['Slabs', 'hundreds', 'h'], ['Beams', 'tens', 't'], ['Blocks', 'ones', 'o']]).filter(r => !(SMALL(it.lv) && r[2] === 'h') && !(it.lv === 'K3' && r[2] === 't'))   /* K3 (YARD-K review): no beam row: the beam comes only from ten blocks */.map(r =>
       '<div class="yd-peg yd-k' + r[2] + '" data-k="' + r[2] + '"><button class="yd-pname" data-k="' + r[2] + '" aria-label="' + r[0] + ': ' + VALSAY[r[2]] + ' each"><i class="yd-ico yd-' + r[2] + '"></i><small>' + r[0].toLowerCase().slice(0, -1) + '</small><b>' + VALN[r[2]] + '</b></button><button class="yd-pm" data-k="' + r[2] + '" data-d="-1" aria-label="One less ' + r[0] + '">−</button><span class="yd-tally" id="tal-' + r[2] + '"></span><button class="yd-pm" data-k="' + r[2] + '" data-d="1" aria-label="One more ' + r[0] + '">+</button></div>').join('') + '</div>' + go('Send the load', 'send', true);
@@ -458,6 +460,72 @@ function panel(it) {
   const s = $('#send'); if (s) s.onclick = () => sendNow();
 }
 /* one piece on or off the wagon. Past 9 or below 0 the pieces trade, in front of him: that trade is the skill */
+/* ---------- THE CRANE CAB (G-YARD-5; GAME-DEPTH-AUDIT Yard L1 "actual physical crane grab, carry and snap", L2 "one coherent build adventure") ----------
+   On a load order HE runs the gantry crane: drive it over a stack (arrows, drag in the yard, or tap the stack or its button), grab pieces
+   (Space / Grab; hold to keep grabbing: the value over the sling counts on, 10, 20, 30), carry them to his wagon and drop them in; on his
+   wagon the hook lifts pieces off again (taking one when he has none breaks a bigger piece, as before). Each piece that lands or leaves is one
+   change() on his load, so the judge, the trades, the server check and the pay are exactly as before. Undo puts back his last drop or lift.
+   ?cab=0: the old + / - panel (kept for comparison). Not in the finales, the keypad levels, The Quarry, K3 or D5. */
+const CAB_OFF = /[?&]cab=0(&|$)/.test(location.search);
+const CABS = { on: false, held: { k: null, n: 0, from: null }, q: [], hist: [], busy: false, upT: null, rep: 0, told: false };
+const KN = { m: 'cube', h: 'slab', t: 'beam', o: 'block' }, NK = { cube: 'm', slab: 'h', beam: 't', block: 'o' };
+function cabFor(it) { if (CAB_OFF || !W || !W.cab || !it || !R || R.race || it.pick || KEYPAD(it.lv) || QUARRY(it.lv) || /^(K3|D5|U\d)$/.test(it.lv)) return false;
+  return /^(build|est|near|sum|place|join|jump|part)$/.test(it.op); }
+function cabKinds(it) { return ['h', 't', 'o'].filter(k => !(SMALL(it.lv) && k === 'h')); }
+function cabPanel(it, p) {
+  CABS.on = true; const ks = cabKinds(it), phone = innerWidth < 700;
+  W.cab.on({ kinds: ks.map(k => KN[k]), big: /^K/.test(it.lv) ? 1.5 : 1 }); W.shot('cab');
+  p.innerHTML = '<div class="yd-cab"><div class="yd-cabk">' + ks.map(k => '<div class="yd-ck yd-k' + k + '"><button class="yd-cget" data-k="' + k + '" aria-label="Crane a ' + KN[k] + ': ' + VALSAY[k] + '"><i class="yd-ico yd-' + k + '"></i><small>' + KN[k] + '</small><b>' + VALN[k] + '</b></button><span class="yd-tally" id="tal-' + k + '"></span></div>').join('') + '</div>' +
+    '<div class="yd-cabb"><button class="yd-cact" id="cact" type="button">Grab</button><button class="yd-cundo" id="cundo" type="button" disabled aria-label="Undo">↶ Undo</button></div></div>' + go('Send the load', 'send', true) +
+    '<div class="yd-chelp" id="chelp">' + (phone ? 'Tap a stack to grab. Tap the wagon to drop.' : 'Drive: ← → ↑ ↓ or drag · Space: grab / drop · tap a stack or the wagon') + '</div>';
+  p.querySelectorAll('.yd-cget').forEach(b => b.onclick = () => { if (!armed) return; cabTouch(); cabGet(b.dataset.k); });
+  $('#cact').onclick = () => { if (armed) { cabTouch(); cabAct(); } }; $('#cundo').onclick = () => { if (armed) cabUndo(); };
+  tally();
+  if (!CABS.told) { CABS.told = true; later(() => { if (CABS.on) tradeSay('You run the crane! Grab pieces from a stack. Drop them in your wagon.'); }, 900); }
+}
+function cabTouch() { if (R) R.touched = true; document.querySelectorAll('.yd-nudge').forEach(x => x.classList.remove('yd-nudge')); }
+function cabSync() {   /* the buttons say what the crane will do next; Send waits until the sling is empty */
+  const h = CABS.held, b = $('#cact'), u = $('#cundo'), s = $('#send'); if (!b) return; const ov = W.cab.over();
+  b.textContent = h.n ? (h.from === 'wagon' && ov !== 'wagon' ? 'Put back' : 'Drop in wagon') : ov === 'wagon' ? 'Lift off' : 'Grab';
+  if (u) u.disabled = !(CABS.hist.length || h.n); if (s && h.n) s.disabled = true;
+  document.querySelectorAll('.yd-cget').forEach(x => x.classList.toggle('on', W.cab.over() === KN[x.dataset.k])); }
+function cabJob(f) { CABS.q.push(f); if (!CABS.busy) cabRun(); }
+function cabRun() { clearTimeout(CABS.upT); const f = CABS.q.shift(); if (!f) { CABS.busy = false; CABS.upT = later(() => { if (!CABS.q.length && !CABS.busy && CABS.on) W.cab.up(() => cabSync()); }, 380); cabSync(); return; }
+  CABS.busy = true; const seqAt = seq; f(() => { if (seq !== seqAt || !CABS.on) { CABS.busy = false; CABS.q = []; return; } cabSync(); cabRun(); }); }
+function cabAt(tg, then) {   /* the crane goes to tg (a stack name or 'wagon') if it is not there, then the hook goes down */
+  const st = W.cab.state(); if (st.over === tg && st.down && !st.moving) return then();
+  W.cab.up(() => W.cab.goTo(tg, () => W.cab.down(then))); }
+function cabGet(k) {   /* grab one piece of kind k from its stack */
+  const h = CABS.held;
+  if (h.n && (h.k !== k || h.from === 'wagon')) cabDrop();   /* the other pieces go first: into the wagon (or back where they came from) */
+  cabJob(done => { const hh = CABS.held; if (hh.n && (hh.k !== k || hh.from === 'wagon')) return done();
+    if (hh.n >= 10) { tradeSay('The sling holds ten.'); return done(); }
+    cabAt(KN[k], () => { CABS.held = { k, n: (CABS.held.k === k ? CABS.held.n : 0) + 1, from: 'stack' }; W.cab.hold(KN[k], CABS.held.n); SFX.block(true); later(done, 140); }); }); }
+function cabDrop() {   /* the sling's pieces into his wagon, one by one; pieces he lifted off go back to their stack unless he is over the wagon */
+  cabJob(done => { const h = CABS.held; if (!h.n) return done();
+    if (h.from === 'wagon' && W.cab.over() !== 'wagon') return cabAt(KN[h.k], () => { const lh = CABS.hist[CABS.hist.length - 1]; if (lh && lh.d < 0) lh.closed = true; CABS.held = { k: null, n: 0, from: null }; W.cab.hold(null, 0); W.cab.dust(KN[h.k]); SFX.block(false); later(done, 160); });
+    cabAt('wagon', () => { const k = h.k, n = h.n, back = h.from === 'wagon'; CABS.held = { k: null, n: 0, from: null }; W.cab.hold(null, 0);
+      let i = 0; (function one() { if (!CABS.on) return done(); change(k, 1); i++; if (i < n) later(one, 90); else { W.cab.dust('wagon'); if (back) { const last = CABS.hist[CABS.hist.length - 1]; if (last && last.k === k && last.d < 0) { last.n -= n; if (last.n <= 0) CABS.hist.pop(); } } else CABS.hist.push({ k, n, d: 1 }); later(done, 120); } })(); }); }); }
+function cabLift(k) {   /* the hook takes one piece off his wagon: the kind under the hook (or k) */
+  cabJob(done => { const h = CABS.held; if (h.n && h.from !== 'wagon') return done();
+    const go = () => { const kn = k ? KN[k] : W.cab.wagonKind(); if (!kn) { tradeSay('Your wagon is empty.'); return done(); } const kk = NK[kn];
+      if (CABS.held.n >= 10) return done(); const tot = inp.m * 1000 + inp.h * 100 + inp.t * 10 + inp.o; if (!tot) return done();
+      const before = [inp.m, inp.h, inp.t, inp.o].join(); change(kk, -1); if ([inp.m, inp.h, inp.t, inp.o].join() === before) return done();   /* a lock (K3, D5) or nothing to take */
+      CABS.held = { k: kk, n: (CABS.held.k === kk ? CABS.held.n : 0) + 1, from: 'wagon' }; W.cab.hold(kn, CABS.held.n);
+      const last = CABS.hist[CABS.hist.length - 1]; if (last && last.k === kk && last.d < 0 && !last.closed) last.n++; else CABS.hist.push({ k: kk, n: 1, d: -1 }); later(done, 160); };
+    const st = W.cab.state(); if (st.over === 'wagon' && st.down && !st.moving) go(); else W.cab.up(() => (st.over === 'wagon' ? W.cab.down(go) : W.cab.goTo('wagon', () => W.cab.down(go)))); }); }
+function cabAct() {   /* Space / the big button: grab over a stack, drop or lift over the wagon */
+  const ov = W.cab.over(), h = CABS.held;
+  if (h.n && h.from !== 'wagon') return cabDrop();   /* the button says what it does: with pieces in the sling it is always Drop in wagon */
+  if (ov && ov !== 'wagon') { if (h.n && h.from === 'wagon') return cabDrop(); return cabGet(NK[ov]); }
+  if (ov === 'wagon') { if (h.n && h.from !== 'wagon') return cabDrop(); return cabLift(h.n ? h.k : null); }
+  if (h.n) return cabDrop();
+  tradeSay(innerWidth < 700 ? 'Tap a stack to grab a piece.' : 'Drive the crane over a stack first.'); }
+function cabUndo() {   /* the sling empties back to its stack; or his last drop / lift is put back as it was */
+  if (CABS.busy) return; const h = CABS.held;
+  if (h.n && h.from === 'stack') { CABS.held = { k: null, n: 0, from: null }; W.cab.hold(null, 0); return cabSync(); }
+  if (h.n && h.from === 'wagon') { for (let i = 0; i < h.n; i++) change(h.k, 1); CABS.held = { k: null, n: 0, from: null }; W.cab.hold(null, 0); const last = CABS.hist[CABS.hist.length - 1]; if (last && last.d < 0) { last.n -= h.n; if (last.n <= 0) CABS.hist.pop(); } return cabSync(); }
+  const last = CABS.hist.pop(); if (!last) return; for (let i = 0; i < last.n; i++) change(last.k, -last.d); cabSync(); }
 const VALN = { m: '1000', h: '100', t: '10', o: '1' }, VALSAY = { m: 'one thousand', h: 'one hundred', t: 'ten', o: 'one' };
 const UP = { o: 't', t: 'h', h: 'm' }, DOWN = { t: 'o', h: 't', m: 'h' }, NAME = { m: 'cube', h: 'slab', t: 'beam', o: 'block' };   /* h to m only in The Quarry */
 function change(k, d) {
@@ -483,7 +551,7 @@ function change(k, d) {
 function tradeSay(t, say, big) { S.speak(say || t); const c = $('#trade'); if (c && inp && inp.cols && innerWidth < 600) return;   /* phone: the column board shows the trade itself; the bubble would cover its answer row (M3 review) */ if (c) { c.textContent = t; c.classList.toggle('yd-sign', !!big); c.hidden = false; clearTimeout(c._t); c._t = later(() => { c.hidden = true; }, 2200); } }
 function tally() {
   ['m', 'h', 't', 'o'].forEach(k => { const n = inp[k], el = $('#tal-' + k); if (el) el.innerHTML = n ? ('<i class="yd-ico yd-' + k + '"></i>').repeat(n) : '<em>none</em>'; });
-  const n = inp.m * 1000 + inp.h * 100 + inp.t * 10 + inp.o; W.setLoad(0, n); if (inp.op === 'hop' || (cur && /^K/.test(cur.lv) && inp.start !== undefined)) W.relabel(0, String(n));   /* Level K (YARD-K review): the sign says what is on the wagon now */   /* J4: his sign shows the load he has now (YARD-1-FIX) */ const s = $('#send'); if (s) s.disabled = inp.start !== undefined ? n === inp.start && inp.op !== 'part' : !n;   /* E2: a missing part can be 0 (101 = 100 + ? + 1): he sends the load as it is */
+  const n = inp.m * 1000 + inp.h * 100 + inp.t * 10 + inp.o; W.setLoad(0, n); if (inp.op === 'hop' || (cur && /^K/.test(cur.lv) && inp.start !== undefined)) W.relabel(0, String(n));   /* Level K (YARD-K review): the sign says what is on the wagon now */   /* J4: his sign shows the load he has now (YARD-1-FIX) */ const s = $('#send'); if (s) s.disabled = inp.start !== undefined ? n === inp.start && inp.op !== 'part' : !n; if (CABS.on) cabSync();   /* E2: a missing part can be 0 (101 = 100 + ? + 1): he sends the load as it is */
 }
 function pileAt(i) { inp.at = i; document.querySelectorAll('.yd-pile').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); }
 function key(k) {
@@ -811,14 +879,14 @@ function finish() {
   /* the payoff is shown, not told (GDIR): the keystone is in, the camera pulls back, the family walks in through the new gate; then the card */
   if (r.race === 'c1' && win) { let shown = false; const show = () => { if (shown) return; shown = true; endCard(r, html, say, win); };
     ui.innerHTML = '<div class="yd-walk"><button class="yd-plain" id="skip">Skip</button></div>'; $('#skip').onclick = show;
-    W.clearWagons(); W.shot('arch'); W.walkIn(); W.cheer(); if (W.party) W.party(); S.speak('The keystone is in! Here comes the family.'); later(show, 6500); return; }
+    W.clearWagons(); if (W.cab) W.cab.off(); W.shot('arch'); W.walkIn(); W.cheer(); if (W.party) W.party(); S.speak('The keystone is in! Here comes the family.'); later(show, 6500); return; }
   if (r.race && r.race !== 'c1' && win) { let shown = false; const show = () => { if (shown) return; shown = true; endCard(r, html, say, win); };   /* M3 review 3 (story): the payoff happens in the yard before the card */
     ui.innerHTML = '<div class="yd-walk"><button class="yd-plain" id="skip">Skip</button></div>'; $('#skip').onclick = show;
-    W.clearWagons(); W.shot('gate'); W.payoff(FK[r.race]); W.cheer(); if (W.party) W.party();
+    W.clearWagons(); if (W.cab) W.cab.off(); W.shot('gate'); W.payoff(FK[r.race]); W.cheer(); if (W.party) W.party();
     S.speak(r.race === 'c00' ? 'The little cart is full! Off it goes.' : r.race === 'c0' ? 'The mule is ready! Off to work.' : 'The cornerstone is set!'); later(show, 5200); return; }
   if (!r.race && win && W.missionNow && W.missionNow()) { let shown = false; const show = () => { if (shown) return; shown = true; endCard(r, html, say, win); };   /* the project stands finished before the card: the crew sets any stone still missing */
     const was = W.full(); ui.innerHTML = '<div class="yd-walk"><button class="yd-plain" id="skip">Skip</button></div>'; $('#skip').onclick = show;
-    W.clearWagons(); W.shot('gate'); if (!was) { W.gateTo(20); W.finish(); S.speak(MISSION[W.missionNow()].done); SFX.stone(true); } const walk = W.recross && W.recross(); if (walk) { SFX.step(); S.speak(MISSION[W.missionNow()].done); } W.cheer(); later(show, walk ? 5000 : was ? 2600 : 4200); return; }
+    W.clearWagons(); if (W.cab) W.cab.off(); W.shot('gate'); if (!was) { W.gateTo(20); W.finish(); S.speak(MISSION[W.missionNow()].done); SFX.stone(true); } const walk = W.recross && W.recross(); if (walk) { SFX.step(); S.speak(MISSION[W.missionNow()].done); } W.cheer(); later(show, walk ? 5000 : was ? 2600 : 4200); return; }
   endCard(r, html, say, win);
 }
 function endCard(r, html, say, win) {
@@ -851,6 +919,10 @@ addEventListener('keydown', e => {
   else if (e.key === 'Backspace' && $('.yd-pad')) { key('⌫'); e.preventDefault(); }
   else if (/^[1-4]$/.test(e.key) && (cur.pick || cur.op === 'has' || cur.op === 'order' || cur.op === 'cmp') && +e.key <= W.count()) { const i = +e.key - 1;
     if (cur.pick) { if (cur.ready) send(String(cur.pick[i]), null); } else if (cur.op === 'has') send(String(cur.d[2 + i]), null); else if (cur.op === 'order') orderTap(i); else cmpTap(i); }
+  else if (CABS.on && /^(ArrowLeft|ArrowRight|ArrowUp|ArrowDown|a|d|w|s|A|D|W|S)$/.test(e.key)) { CKEY[e.key.length > 1 ? e.key : e.key.toLowerCase()] = 1; cabKeys(); cabTouch(); e.preventDefault(); }   /* THE CRANE CAB: arrows (and WASD) drive it */
+  else if (CABS.on && e.key === ' ') { e.preventDefault(); const now = performance.now(); if (e.repeat && now - CABS.rep < 230) return; CABS.rep = now; cabTouch();
+    if (e.repeat) { const ov = W.cab.over(), h = CABS.held; if (ov && ov !== 'wagon' && (!h.n || h.from === 'stack')) cabGet(NK[ov]); else if (ov === 'wagon' && (!h.n || h.from === 'wagon')) cabLift(h.n ? h.k : null); } else cabAct(); }   /* hold Space: keep grabbing (or lifting) */
+  else if (CABS.on && (e.key === 'Backspace' || e.key === 'z' || e.key === 'Z')) { cabUndo(); e.preventDefault(); }
   else if (e.key === 'Enter') { const s = $('#send'); if (s && !s.disabled) sendNow(); }
   else if ($('.yd-peg') && /^(ArrowLeft|ArrowRight|ArrowUp|ArrowDown|\+|-|=)$/.test(e.key)) {   /* keyboard and number pad (Meir 00:44): left and right pick the pieces, up and + put one on, down and - take one off */
     const pegs = [...document.querySelectorAll('.yd-peg')]; if (!pegs.length) return; let at = pegs.findIndex(g => g.classList.contains('yd-kon')); if (at < 0) at = pegs.length - 1;
@@ -859,6 +931,19 @@ addEventListener('keydown', e => {
     pegs.forEach((g, i) => g.classList.toggle('yd-kon', i === at)); e.preventDefault(); }
 });
 
+const CKEY = {};
+function cabKeys() { if (!W || !W.cab) return; const x = (CKEY.ArrowRight || CKEY.d ? 1 : 0) - (CKEY.ArrowLeft || CKEY.a ? 1 : 0), z = (CKEY.ArrowDown || CKEY.s ? 1 : 0) - (CKEY.ArrowUp || CKEY.w ? 1 : 0); W.cab.drive(x, z); later(cabSync, 50); }
+addEventListener('keyup', e => { const k = e.key.length > 1 ? e.key : e.key.toLowerCase(); if (CKEY[k]) { delete CKEY[k]; cabKeys(); } });
+addEventListener('blur', () => { Object.keys(CKEY).forEach(k => delete CKEY[k]); if (W && W.cab) W.cab.drive(0, 0); });
+/* THE CRANE CAB by touch and mouse: drag in the yard and the crane follows; a tap on a stack grabs from it, a tap on the wagon drops there (or lifts the piece he tapped) */
+const CDRAG = { id: null, x: 0, y: 0, moved: false };
+$('#world').addEventListener('pointerdown', e => { if (!CABS.on || !armed || PZ.on) return; CDRAG.id = e.pointerId; CDRAG.x = e.clientX; CDRAG.y = e.clientY; CDRAG.moved = false; });
+addEventListener('pointermove', e => { if (CDRAG.id !== e.pointerId || !CABS.on) return; if (!CDRAG.moved && Math.hypot(e.clientX - CDRAG.x, e.clientY - CDRAG.y) < 12) return; CDRAG.moved = true; cabTouch(); const g = W.cab.groundAt(e.clientX, e.clientY); if (g) W.cab.aim(g.x, g.z); });
+addEventListener('pointerup', e => { if (CDRAG.id !== e.pointerId) return; CDRAG.id = null; if (!CABS.on || !armed) return; W.cab.drive(0, 0);
+  if (CDRAG.moved) return cabSync(); const tg = W.cab.pickAt(e.clientX, e.clientY); if (!tg) return; cabTouch();
+  if (tg !== 'wagon') return cabGet(NK[tg]);
+  if (CABS.held.n && CABS.held.from !== 'wagon') return cabDrop();
+  const g = W.cab.groundAt(e.clientX, e.clientY); if (CABS.held.n) return cabDrop(); if (g) { W.cab.up(() => W.cab.goXZ(g.x, 0.6, () => { cabLift(null); })); } else cabLift(null); });
 (async function () {
   ONLY = await launchRungs();
   W = await createYard($('#world')); W.onFall(() => SFX.fall()); W.onTrick((n, big) => { if (!quietPop) trickPop(n); if (big) W.talk(); });

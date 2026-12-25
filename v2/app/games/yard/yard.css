@@ -302,3 +302,21 @@ body.yd-paused .yd-pause *{animation-play-state:running!important}
 .yd-pm.yd-nudge{animation:yd-nudge 1.1s ease-in-out infinite}@keyframes yd-nudge{50%{transform:scale(1.12);box-shadow:0 0 0 6px rgba(255,200,60,.75)}}
 @media (prefers-reduced-motion:reduce){.yd-pm.yd-nudge{animation:none;box-shadow:0 0 0 5px rgba(255,200,60,.85)}}
 .yd-peg.yd-kon{outline:4px solid #4ab3ff;outline-offset:3px;border-radius:14px}
+/* THE CRANE CAB (G-YARD-5): his crane's controls: a button per stack (tap: the crane grabs one), what is on the wagon under each, Grab / Drop, Undo */
+.yd-cab{display:flex;gap:12px;align-items:center}
+.yd-cabk{display:flex;gap:8px}
+.yd-ck{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fbefd5;border-radius:16px;padding:6px 8px}
+.yd-cget{display:flex;align-items:center;gap:6px;min-width:104px;min-height:56px;border:0;border-radius:14px;background:#fff;box-shadow:0 4px 0 #d8bf86;font:inherit;font-weight:900;color:#2b1d10;cursor:pointer;padding:4px 10px;justify-content:center}
+.yd-cget small{font-size:15px;color:#5a3a18}.yd-cget b{font-size:24px}
+.yd-kh .yd-cget{box-shadow:0 4px 0 #c8432f}.yd-kt .yd-cget{box-shadow:0 4px 0 #2f6ea8}.yd-ko .yd-cget{box-shadow:0 4px 0 #e0a72a}
+.yd-cget.on{outline:4px solid #4ab3ff;outline-offset:2px}
+.yd-cget:active{transform:translateY(3px)}
+.yd-ck .yd-tally{min-height:26px;display:flex;flex-wrap:wrap;gap:3px;justify-content:center;max-width:150px}
+.yd-cabb{display:flex;flex-direction:column;gap:8px}
+.yd-cact{min-width:150px;min-height:60px;border:0;border-radius:16px;background:linear-gradient(#5fa8e8,#2f6ea8);color:#fff;box-shadow:0 5px 0 #1d4670;font:inherit;font-size:22px;font-weight:900;cursor:pointer;touch-action:manipulation}
+.yd-cact:active{transform:translateY(3px);box-shadow:0 2px 0 #1d4670}
+.yd-cundo{min-height:40px;border:0;border-radius:12px;background:#fbefd5;color:#7a3e10;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.yd-cundo:disabled{opacity:.45;cursor:default}
+.yd-chelp{flex-basis:100%;text-align:center;font-size:14px;color:#7a5a30;margin-top:-4px}
+@media (max-width:700px){.yd-cab{flex-wrap:wrap;justify-content:center;gap:6px}.yd-cabk{gap:4px}.yd-ck{padding:4px}.yd-cget{min-width:84px;min-height:50px;padding:2px 6px}.yd-cget b{font-size:20px}.yd-ck .yd-tally{max-width:96px;min-height:18px}
+  .yd-cabb{flex-direction:row}.yd-cact{min-width:150px;min-height:52px;font-size:20px}.yd-cundo{min-height:52px;padding:0 12px}}
