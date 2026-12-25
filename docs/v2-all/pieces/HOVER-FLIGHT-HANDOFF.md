@@ -1,5 +1,36 @@
 # G-HOVER-FLIGHT: the Hover Run: race6 free flight, race7 road + sky, race8 (current)
 
+## SKY COMMAND proof 11: sound and picture pass (2026-12-25, game exact SHA ae93bc9542cdf88b62ed16de47d91fd6f3567d9f)
+Asked: realistic terrain, a flight camera and plane that react, rings he can read, meaningful missions, the existing light models, and engine, turbo, ring and landing sounds driven by game events. Original sounds are coordinated with the art desk.
+
+Everything below is emulated Chromium with headless audio and a scripted player using real keys and touch, with sound ON. No person listened, and no Chromebook was used.
+
+- **Sound (`v2/app/lab/sky1/sky-audio.js`, Valley and Relief):**
+  - Two loops (motor and air) follow speed, throttle, turbo and the runway every frame.
+  - The game names each event: turbo, ring, drop, touchdown, takeoff, right, miss, storm, cloud, splash, load, kit, win. The file picks the library recordings, and each event is logged with its game time.
+  - The loops go quieter while the voice speaks. Sound on/off is on the pause screen, and pause stops everything. Nothing plays before his first tap or key.
+  - The race keeps its own engine (motor and wind already follow speed) and now logs every sound the same way.
+- **Original sounds:** `docs/art-orders/SKY-AUDIO-1.md` orders 8 original recordings for the art desk: propeller loop, air loop, turbo, ring, touchdown, takeoff, drop and cloud-in. Each has its hook and a library stand-in until it arrives. No sound was made in code.
+- **Ring he can read:** a ring lies on the ground round the boat or house he is heading for. It is white, and turns gold with a short chime when he is inside the drop circle. It shows for right and wrong targets alike, so it gives no hint.
+- **Camera:** the view widens with speed (+5°) and turbo (+8°) and closes in to land (-3°). It swings with the turn, as before.
+- **Terrain:** the valley rock is greyer, with big patches of light and shade. On low-power computers, gentle slopes no longer stretch into stripes.
+- **Labels:** flags and edge arrows move up above the on-screen buttons.
+- **Full missions, final SHA, sound on, 2 wrong answers each:**
+  - Valley, 1366 keys: 322 s, 217 sounds.
+  - Valley, 390 touch: 391 s, 217 sounds.
+  - Relief, 390 touch: 337 s, 278 sounds.
+  - Relief, 1366 keys: 378 s, 282 sounds.
+  - Race, 1366 and 390: 260 s each, 86 sounds.
+  - In Valley and Relief, every judged drop had its sound in the same frame (41 of 41), with 3 loops running. All runs: 3 stars, 0 page errors.
+- **Regression:** layout at 18 sizes, 0 covered; edge arrows 30 and 30, 0 cut.
+- **Open:**
+  - The real flight sounds wait on SKY-AUDIO-1.
+  - Chromebook sound and frame rate are not measured.
+  - The race's camera and rings were not changed in this pass.
+  - On the phone, a house number touched an edge arrow once.
+  - The valley walls still show repeating rock layers up close.
+- **Next:** fresh seat REV-SKY-AV, a cold play with sound on, at 1366 and 390.
+
 ## SKY COMMAND proof 10b: REV-SKY-DEPTH fixes (2026-12-25, game exact SHA be4e8684bb8153bc3683b59de6ec5f4c191e55c6; 95323d494 stays as reviewed)
 Everything below is emulated Chromium with a scripted player using real keys and touch. No person and no Chromebook.
 - **MUST-A1 fixed:** the net says its fact the lessons' way: "3 × 5 is 3 rows of 5." When the crate shows the turned-round fact, the next line says once "5 × 3 is the same as 3 × 5." The part labels and the "Loaded!" card use the same order.

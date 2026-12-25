@@ -4777,5 +4777,124 @@
    },
    "netsplits": "8/8"
   }
+ },
+ "proof11_audiovisual": {
+  "game_sha": "ae93bc9542cdf88b62ed16de47d91fd6f3567d9f",
+  "how": "Emulated Chromium (SwiftShader, headless audio device), scripted player with real key and touch events, sound ON, served locally. Not a person, not a Chromebook, no speakers listened to.",
+  "sound": {
+   "engine": "v2/app/lab/sky1/sky-audio.js: motor + air loops follow speed/throttle/turbo/runway each frame; game events -> library recordings; events logged with game time; loops quieter while the voice speaks; Sound on/off on pause; pause suspends; nothing before the first tap/key",
+   "valley_1366_keys": {
+    "plays": 217,
+    "loops": 3,
+    "judgedWithSoundSameFrame": "41 of 41",
+    "events": {
+     "takeoff": 7,
+     "ring": 42,
+     "drop": 41,
+     "touchdown": 7,
+     "cloud": 8,
+     "miss": 2
+    }
+   },
+   "valley_390_touch": {
+    "plays": 217,
+    "loops": 3,
+    "judgedWithSoundSameFrame": "41 of 41"
+   },
+   "relief_390_touch": {
+    "plays": 278,
+    "loops": 3,
+    "judgedWithSoundSameFrame": "41 of 41",
+    "events": {
+     "turbo": 30,
+     "ring": 44,
+     "touchdown": 7,
+     "takeoff": 7,
+     "splash": 1
+    }
+   },
+   "relief_1366_keys": {
+    "plays": 282,
+    "loops": 3,
+    "judgedWithSoundSameFrame": "41 of 41"
+   },
+   "race_1366_and_390": {
+    "plays": 86,
+    "events": {
+     "gate": 11,
+     "right": 28,
+     "thunder": 13,
+     "land": 1
+    },
+    "note": "race keeps its own engine; now logs every sound"
+   },
+   "original_assets": "docs/art-orders/SKY-AUDIO-1.md: 8 original sounds ordered for the art desk (prop loop, air loop, turbo, ring, touchdown, takeoff, drop, cloud-in); stand-ins until then; none made in code"
+  },
+  "visual": {
+   "drop_ring": "white ring on the ground round the boat/house he heads for, gold + chime when inside the drop circle; shown for right and wrong targets alike (no hint)",
+   "camera": "FOV widens with speed (+5) and turbo (+8), closes in to land (-3)",
+   "terrain": "valley rock greyer with large light/shade patches; low-power path no longer stripes gentle slopes",
+   "labels": "flags and edge arrows move above the on-screen buttons"
+  },
+  "full_missions_final_sha": {
+   "valley_1366_keys_T3": {
+    "secs": 322,
+    "stars": 3,
+    "wrong": 2,
+    "gapMax_s": 28,
+    "errs": 0
+   },
+   "valley_390_touch_T3": {
+    "secs": 391,
+    "stars": 3,
+    "wrong": 2,
+    "gapMax_s": 29,
+    "errs": 0
+   },
+   "relief_390_touch_T2": {
+    "secs": 337,
+    "stars": 3,
+    "wrong": 2,
+    "nets": 7,
+    "errs": 0
+   },
+   "relief_1366_keys_T3": {
+    "secs": 378,
+    "stars": 3,
+    "wrong": 2,
+    "nets": 7,
+    "errs": 0
+   },
+   "race_1366_keys_T2": {
+    "secs": 260,
+    "stars": 3,
+    "errs": 0
+   },
+   "race_390_touch_T2": {
+    "secs": 261,
+    "stars": 3,
+    "errs": 0
+   }
+  },
+  "regression": {
+   "layout_18_sizes": "0 hidden, 0 off",
+   "edge_arrows": {
+    "390": {
+     "edge": 30,
+     "cut": 0
+    },
+    "1366": {
+     "edge": 30,
+     "cut": 0
+    }
+   }
+  },
+  "open": [
+   "Real propeller/air/turbo/touchdown sounds wait on SKY-AUDIO-1",
+   "Chromebook sound and frame rate not measured",
+   "Race visuals (camera, rings) not changed in this pass",
+   "On the phone an on-screen house number can touch an edge arrow at the top right (seen once)",
+   "Valley walls still show repeating strata up close"
+  ]
  }
 }
