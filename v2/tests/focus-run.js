@@ -66,15 +66,19 @@ module.exports = async function (browser) {
         if (!/\?/.test(box.text)) out.fails.push(`Downhill Run ${tag}: the card asks nothing ("${box.text}")`);
         /* gate 1 right by a TAP on its answer (the craft steers itself), gate 2 wrong by the keys */
         const g1 = await pg.evaluate(() => { const g = window.__run.R.G.list.find((x) => x.q && !x.done); return { i: g.i, rk: g.q.items.findIndex((x) => x.right) }; });
+        /* run 6 flake (FIX-G-CART-6): the stale tap is made in the page on the first frame the green answer shows, so a slow machine cannot let the next card open first */
+        await pg.evaluate((n) => { window.__stale = null; const G = window.__run.G; const f = () => { if (G.log.length > n) { const sp = document.querySelector('#lanes span.right');
+            if (sp && !G.open) { const a0 = G.acted; sp.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })); window.__stale = { tapped: true, acted: G.acted !== a0, open: G.open }; return; }   /* acted: did this tap change anything */
+            if (G.open) { window.__stale = { tapped: false, late: true }; return; } } requestAnimationFrame(f); }; f(); }, g1.i);
         await pg.click(`#lanes span[data-k="${g1.rk}"]`);
         const c0 = await pg.evaluate(() => window.STAGE.cents);
         await pg.waitForFunction((i) => window.__run.G.log.length > i, g1.i, { timeout: 30000 });
         const r1 = await pg.evaluate(() => ({ log: window.__run.G.log.slice(-1)[0], cents: window.STAGE.cents, boost: window.__run.R.P.boost, card: document.getElementById('card').className }));
         if (!r1.log.ok || r1.cents <= c0 || r1.boost > 0.5 || r1.card !== 'ok')   /* G-CART part 2 (Meir 2:46 PM): a right answer no longer surges him forward; turbo is saved and fired by him */ out.fails.push(`Downhill Run ${tag}: a tap on the right answer: ${JSON.stringify(r1)}`);
         /* cold play 12-25: a tap on the last gate's green answer (still on screen while "Right!" shows) must not choose the next gate, whose numbers he has not seen */
-        await pg.click('#lanes span.right', { force: true }).catch(() => {});
-        const stale = await pg.evaluate(() => ({ acted: window.__run.G.acted, open: window.__run.G.open }));
-        if (stale.acted || stale.open) out.fails.push(`Downhill Run ${tag}: a tap on the old answer chose the next gate ${JSON.stringify(stale)}`);
+        await pg.waitForFunction(() => window.__stale, null, { timeout: 10000 }).catch(() => {});
+        const stale = await pg.evaluate(() => window.__stale || {});
+        if (!stale.tapped || stale.acted || stale.open) out.fails.push(`Downhill Run ${tag}: a tap on the old answer chose the next gate ${JSON.stringify(stale)}`);
         await pg.waitForFunction(() => { const g = window.__run.R.G.list.find((x) => x.q && !x.done); return g && g.i === 1 && window.__run.G.open && document.getElementById('card').dataset.gate === '1'; }, null, { timeout: 30000 });   /* part 7: he steers once gate 2's card is on screen (it waits for the last answer's line; a choice before that does not count) */
         const g2 = await pg.evaluate(() => { const g = window.__run.R.G.list.find((x) => x.q && !x.done); return { rk: g.q.items.findIndex((x) => x.right), fi: window.__run.G.cur[1].fi }; });
         /* the skid starts at the miss and runs down in about a second, but the log line can come seconds later (COORD 2026-12-24: read 4-8 s after on
