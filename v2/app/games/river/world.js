@@ -515,7 +515,8 @@ export async function createWorld(canvas) {
       for (const L of logs) { if (!L.live) continue; const d = L.s - Tr; L.m.position.set(L.x + Math.sin(st.clock * 0.7 + L.s) * 0.2, -0.05 + Math.sin(st.clock * 2 + L.s) * 0.06, -d); L.m.rotation.z = Math.sin(st.clock * 1.4 + L.s) * 0.05;
         if (L.wave) { if (!L.hit && !L.wave.done && d < 1.2 && d > -1.2 && Math.abs(L.x - st.x) < 2.1) { L.hit = true; L.wave.done = true; L.m.visible = false; foam(L.x, -1, 34, 1.8, 1.8);
             logs.forEach(o => { if (o.wave === L.wave && o !== L) o.gone = true; }); if (waveS() != null && !st.hard) st.go = false; if (onWave) onWave(L.key); }   /* G-WATER-12: another row waits: the boat eases up to it again unless he is rowing hard */
-          else if (!L.wave.done && d < -1.6 && logs.filter(o => o.wave === L.wave).every(o => o.s - Tr < -1.6)) { L.wave.done = true; if (waveS() != null && !st.hard) st.go = false; if (onWave) onWave(null); }   /* he caught none: no answer */
+          else if (!L.wave.done && d < -1.6 && logs.filter(o => o.wave === L.wave).every(o => o.s - Tr < -1.6)) { L.wave.done = true; logs.forEach(o => { if (o.wave === L.wave) o.gone = true; });   /* the row he let go by sinks, as the other crate does after a hit, so row 2 stays clear */
+            if (waveS() != null && !st.hard) st.go = false; if (onWave) onWave(null); }   /* he caught none: no answer */
           if (L.gone) { L.m.position.y -= 0.6; L.m.visible = d > -3 && L.m.position.y > -2; }
           if (d < -12) { L.live = false; L.m.visible = false; L.wave = null; L.gone = false; } continue; }
         if (!L.hit && d < 1.2 && d > -1.2 && Math.abs(L.x - st.x) < 1.9) { L.hit = true; L.m.visible = false; if (!L.good) { st.slow = 0.9; st.bump = 0.5; } foam(L.x, -1, 30, 1.6, 1.6); onBump(true, L.good, L.label); }
@@ -593,6 +594,7 @@ export async function createWorld(canvas) {
         if (L.bd.material.map) L.bd.material.map.dispose(); L.bd.material.map = boardTex(c.label, 300, 210, false, c.glow ? '#e0a400' : null); L.bd.material.needsUpdate = true; L.bd.scale.setScalar(1.5 * BS()); L.bd.position.y = 1.4 + 0.7 * BS(); L.m.visible = true; });
       return true; },
     waveLanes: () => logs.filter(l => l.live && l.wave && !l.wave.done).map(l => ({ key: l.key, x: l.x, d: l.s - Tr })),
+    waveSeen: () => logs.filter(l => l.live && l.wave).map(l => ({ key: l.key, d: +(l.s - Tr).toFixed(1), shown: l.m.visible, done: !!l.wave.done })),   /* test read: crates still on the water, done rows included */
     onWave(f) { onWave = f; },
     crate(label, good) { if (st.calm) return false; const L = logs.find(l => !l.live); if (!L) return false; L.live = true; L.hit = false; L.told = false; L.good = !!good; L.label = label; L.s = Tr + 40;
       L.x = Math.max(-RW + 2.5, Math.min(RW - 2.5, st.x + (Math.random() < 0.5 ? -1 : 1) * (Math.random() < 0.5 ? 0 : 3)));

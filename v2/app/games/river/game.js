@@ -313,12 +313,14 @@ function echo(it, back, dist) { const plan = echoPlan(it); if (!plan || !R) retu
   SP((rows ? 'Catch the 2 crates that are ' : 'Catch the crate that is ') + p.right + '.');
   if (first) hint('Watch me: ' + p.right + ' = ' + p.good + '. The gold crate. Steer to it, then row.'); }
 function echoCaught(key) { const e = R.echo, run = R, p = e.rows ? e.rows[e.row] : e.p; const more = e.rows && e.row === 0; if (more) e.row = 1; else R.echo = null;
-  if (key == null) hint(more ? 'It floated by. One more crate is coming.' : 'It floated by. The next rope is coming.');
+  let said = '';   /* REV-RIVER-FLAG-6 SHOULD 2: the miss and floated-by lines are said aloud, then the next prompt (never over each other) */
+  if (key == null) { said = more ? 'It floated by.' : 'It floated by. The next rope is coming.'; hint(more ? 'It floated by. One more crate is coming.' : said); }
   else { R.decs = (R.decs || 0) + 1; if (!e.first) { R.echoN = (R.echoN || 0) + 1; } else { P.echoT = 1; save(); }
     if (key === p.good) { if (!e.first) R.echoR = (R.echoR || 0) + 1; K.sound('game-sfx-sparkle', 0.5); R.saved = (R.saved || 0) + 1; if (W.deck) W.deck(Math.min(4, R.saved)); S.banner('<b>Cargo in!</b> ' + HP.nums(p.right + ' = ' + p.good), true); }
-    else { K.sound(SOUND.miss, 0.35); R.echoX = (R.echoX || 0) + 1; hint(p.bad + (p.badOf ? ' is ' + p.badOf + ', not ' : ' is not ') + p.right + '. ' + p.right + ' = ' + p.good + '.'); } }
-  if (more) { const q = e.rows[1]; card('<div class="rv-q"><div class="rv-qt"><small>Cargo check</small><h2>1 more crate that is ' + HP.nums(esc(q.right)) + '.</h2></div></div>'); tag(); return; }   /* G-WATER-12: row 2 is already on the water; no new prompt is spoken over the banner */
-  tag(); R.quick = 1; setTimeout(() => { if (R === run) next(); }, key == null ? 900 : 150); }   /* straight on: the next rope rises right away (close, already in reading range) */
+    else { K.sound(SOUND.miss, 0.35); R.echoX = (R.echoX || 0) + 1; said = p.bad + (p.badOf ? ' is ' + p.badOf + ', not ' : ' is not ') + p.right + '. ' + p.right + ' = ' + p.good + '.'; hint(said); } }
+  if (more) { const q = e.rows[1]; card('<div class="rv-q"><div class="rv-qt"><small>Cargo check</small><h2>1 more crate that is ' + HP.nums(esc(q.right)) + '.</h2></div></div>'); tag(); SP((said ? said + ' ' : '') + '1 more crate that is ' + q.right + '.'); return; }   /* G-WATER-12: row 2 is already on the water; no new prompt is spoken over the banner */
+  tag(); R.quick = 1; const go = () => { if (R === run) next(); };
+  if (said) S.speakThen(HP.spoken(said), go, { min: key == null ? 900 : 150 }); else setTimeout(go, 150); }   /* straight on: the next rope rises right away (close, already in reading range) */
 function stageStar(s) { const sc = R.st[s] || [0, 0]; if (sc[1] && sc[0] >= Math.min(3, sc[1])) { R.stars.push(s); P.stageStars = (P.stageStars || 0) + 1; save();
     setTimeout(() => { if (R) S.banner('<b>⭐ Stage ' + s + ' star!</b> ' + sc[0] + ' of ' + sc[1] + ' right on the first try.', true); }, 1200); } }
 function spawnWave(it) {
