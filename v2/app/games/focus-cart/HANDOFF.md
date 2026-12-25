@@ -268,3 +268,24 @@ Built on part 6 `eeeb9c9dd` (which stays as it is for REV-G-CART-4); this is a s
 - Test: the three-stage check also fails when a canyon gate has no rockslide ahead (fails on part 7's layout, passes now).
 - Evidence (emulated): T3 1366 typed on Canyon Drop, miss at canyon gate 2, last canyon gate right: 'Rockslide Canyon: 4 rockslides cleared.' medal, "You fixed 8 × 7"; T4 390 on The Summit Sprint, gate 3 left untouched: it came back, answered right, no "You fixed" line, "14 of 15 gates right". focus-run fails [].
 - **Run 6 flake 'a tap on the old answer chose the next gate' (1366), the cause:** the TEST read the state too late. It tapped the green answer and checked "no card open" after several round trips; on a slow machine the next card had already opened properly (it waits about 1.4 s after an answer: measured 1310-1475 ms, 4 of 4 races). Reproduced with the CPU slowed 20x: old check FAILS with the run-6 message `{"acted":true,"open":true}`; new check passes. The new check taps the old green answer inside the page on the first frame it shows, then checks the tap changed nothing and no card was open. Same check, made exact; nothing skipped. Kit focus-run fails [] (normal speed).
+
+## Part 7c: FIX-CUP (REV-G-CART-5 MUST-C1), 2026-12-25, on top of `d75ddf1ee` (which stays as it is)
+The MUST: a no-tap T2 boy won the Mountain Cup while a 15-of-15 T4 boy lost; jumps and ice decided the summit, not answers.
+Cause found in real play (emulated Chromium, swiftshader): on the summit a boy with 15 of 15 right spent 386 of 621 samples (about 60%) off the road
+at 9 m/s, because nothing held his line between gates (the tapped lane is let go at its gate) and the bends carried him off. Average 19.2 m/s against Sam's 25.
+What changed (no trophy hidden, nothing faked; the race is the race):
+- A bend does not push him while he is not steering (no tapped lane, no arrow, no finger); the same frame time as the engine (dt up to 0.25 s), so a slow computer is the same. The same for every boy, right or wrong.
+- `pushCap: 25`: at turbo speed (37 m/s) a summit bend pushed 11 m/s, more than his 9 m/s steering.
+- A wrong portal costs ground (speed x0.75 after the engine skid, skid 0.9 s) and one saved turbo. The draft no longer saves a turbo (feel.js): every turbo is a right answer.
+- Sam on the summit: always 25 (his full speed, never more), his own fixed turbos (SAMT, unchanged), never bumps a rock.
+- End card: a boy with fewer than a third right gets "Fly through the portal with the answer at every gate. Right answers save turbos." (no praise); no old Sam line behind the end card (SHOULDs).
+- Test (focus-run, both sizes): a wrong portal costs a turbo and ground, Sam rides 25, a bend does not move him while he is not steering (with the hold 0.01 m; with it turned off 2.29 m at 1366 and 1.14 m at 390, so the check fails).
+Results (actual engine and inputs; my scratch drivers, not kept in the project):
+| who | runs | result |
+|---|---|---|
+| no tap at all (reviewer driver, every gate idle) | T1-T4 x 1366 and 390 (8) | 0 right, 2nd, no win, no Cup, no summit medal |
+| every first try wrong | T1 390, T2 390, T3 1366, T4 1366 | 4th / 2nd / 2nd / 2nd, no win, no Cup |
+| fluent (taps the answer 1.5 s after the card) | T1 390 15/15, T2 390 14/15, T3 390 c1 14/15, T4 390 c2 14/15, T2 1366 c1 11/15, T3 1366 12/15, T4 1366 13/15 | all won (1st), Sam 16-125 m behind |
+| fluent, driver late | T1 1366 c2 12/15 (3 taps landed after the gate on this slow machine) | 2nd by 12 m |
+The 1366 misses are the driver's taps arriving after the gate on this slow container (swiftshader), not the game: the same driver missed on the old build too.
+Next: a fresh reviewer (REV-G-CART-6), not this session.

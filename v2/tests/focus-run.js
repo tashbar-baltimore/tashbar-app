@@ -127,8 +127,16 @@ module.exports = async function (browser) {
           F.banner('<b>A</b>', 2000); F.banner('<b>B</b>'); const shown = document.getElementById('banner').textContent;
           return { d0, ahead, behind, v: +(ahead * 17).toFixed(2), shown }; });
         if (fair.d0 < 0 || fair.d0 > 6 || fair.ahead !== fair.behind || fair.v > 25.01 || fair.shown === 'B') out.fails.push(`Downhill Run ${tag}: a fair Sam and whole banners ${JSON.stringify(fair)}`);
+        /* FIX-CUP (REV-G-CART-5 MUST-C1): only right answers win. A wrong portal costs ground and a saved turbo; Sam rides the same full speed (25);
+           with no finger, arrow or tapped lane a bend does not carry him off the road (a boy with 15 of 15 right lost the Cup to the bends between gates) */
+        const cup = await pg.evaluate(async () => { const W = window.__run, R = W.R, F = W.fair, P = R.P;
+          P.bank = 1; P.v = 20; F.onResult(0, { ok: false }); const wrong = { bank: P.bank, v: +P.v.toFixed(1) };
+          let s = F.edge[1] + 20, best = s; for (let x = s; x < s + 400; x += 2) if (Math.abs(R.ctx.C.at(x).curve || 0) > Math.abs(R.ctx.C.at(best).curve || 0)) best = x;
+          W.steerTo(null); R.ctx.held.l = R.ctx.held.r = 0; P.s = best - 10; P.off = 0; P.vo = 0; P.v = 25; P.skid = 0; const curve = R.ctx.C.at(best).curve;
+          await new Promise((ok) => setTimeout(ok, 1500)); return { wrong, samv: F.samv(), curve: +curve.toFixed(4), off: +Math.abs(P.off).toFixed(2) }; });
+        if (cup.wrong.bank !== 0 || !(cup.wrong.v < 16) || cup.samv !== 25 || !(Math.abs(cup.curve) > 0.002) || cup.off > 0.5) out.fails.push(`Downhill Run ${tag}: only right answers win ${JSON.stringify(cup)}`);
         if (errs.length) out.fails.push(`Downhill Run ${tag}: page errors ${errs.slice(0, 3).join(' | ')}`);
-        else out.oks.push(`Downhill Run ${tag}: keys steer, a tap flies to its answer, right pays (no surge), Space gas, B brake, T fires a saved turbo, P pauses exactly, wrong skids and shows the way, the fact comes back, answers clear of the top bar, Sam starts level on the summit and keeps one pace (never above full speed), banners never cover each other, three stages (forest, canyon, peak), a tap on the old answer chooses nothing${W > 900 ? ', typing a number steers to its gate' : ''}`);
+        else out.oks.push(`Downhill Run ${tag}: keys steer, a tap flies to its answer, right pays (no surge), Space gas, B brake, T fires a saved turbo, P pauses exactly, wrong skids and shows the way, the fact comes back, answers clear of the top bar, Sam starts level on the summit and keeps one pace (never above full speed), banners never cover each other, a wrong portal costs ground and a saved turbo, a bend never carries him off the road while he is not steering, three stages (forest, canyon, peak), a tap on the old answer chooses nothing${W > 900 ? ', typing a number steers to its gate' : ''}`);
       } catch (e) { out.fails.push(`Downhill Run ${tag}: ${String(e).slice(0, 200)}`); }
       await ctx.close();
     }

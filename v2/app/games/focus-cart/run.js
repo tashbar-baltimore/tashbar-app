@@ -116,7 +116,7 @@ const QUIP = {
 const BONK = ['Bonk! The rock is fine. So are you!', 'Bump! Jump next time: J, or tap the road.', 'Oof! Steer round the next one.', 'A rock! Keep going!'];
 const STREAK = ['NITRO! 3 in a row!', 'NITRO again! You are flying!', 'Super NITRO!'];
 let lastQuip = 0, lastLine = '';
-function say(t, who) { const el = $('toast'); if (!el) return; if (performance.now() < banUntil) { clearTimeout(say.w); say.w = setTimeout(() => say(t, who), banUntil - performance.now() + 120); return; } const line = who ? '<b>' + esc(who) + ':</b> ' + esc(t) : esc(t); if (line === lastLine) return; lastLine = line;
+function say(t, who) { const el = $('toast'); if (!el || G.fin) return; if (performance.now() < banUntil) { clearTimeout(say.w); say.w = setTimeout(() => say(t, who), banUntil - performance.now() + 120); return; } const line = who ? '<b>' + esc(who) + ':</b> ' + esc(t) : esc(t); if (line === lastLine) return; lastLine = line;
   el.innerHTML = line; el.style.opacity = 1; clearTimeout(say.t); say.t = setTimeout(() => { el.style.opacity = 0; }, 1900); }
 /* part 7: one banner at a time. A banner never covers another (a new one waits its turn) and a rival's line waits until it is gone, so every stage banner is seen whole */
 const BQ = []; let banUntil = 0;
@@ -208,6 +208,8 @@ function pickGate(i, item, k, el) {
   return { ok, bank: ok && !c.re && G.run > 0 && G.run % 2 === 0 };
 }
 function onResult(i, r) {
+  /* FIX-CUP (REV-G-CART-5 MUST-C1): a wrong portal costs real ground, about as much as a rock (the engine's skid, then 0.75 more), and a saved turbo; no answer gets the engine's small skid only */
+  if (r.ok === false) { R.P.v *= 0.75; R.P.skid = Math.max(R.P.skid || 0, 0.9); if ((R.P.bank || 0) > 0) R.P.bank--; return; }
   if (!r.ok) return;
   if (r.bank) {   /* TURBO he saves: 2 first-try gates in a row put one in the tank (Meir 2:46 PM: never an automatic surge); he fires it with T */
     banner('<b>Turbo saved!</b> ' + (innerWidth < 600 ? 'Tap Turbo' : 'Press T') + ' on a straight.'); K.sound('game-sfx-crystal', 0.55); }
@@ -229,10 +231,10 @@ function goatTick() { if (!G.goat || G.goatSaid) return; if (R.P.s > G.goat.s - 
   setTimeout(() => { const near = R.ctx.rivals.filter((r) => Math.abs(r.s - R.P.s) < 40); if (near.length) say(pick(['Did that goat just cheer for you?', 'Hi, goat! Bye, goat!', 'That goat wants a ride!']), near[0].name); }, 2300); } }
 
 /* the race stays close (suspense): a rival far ahead eases off a little, one far behind pushes; only right answers make HIM fast */
-function rubber() { if (!R || R.P.done) return; const k = rivalK(); R.ctx.rivals.forEach((r) => { const d = r.s - R.P.s; r.pace = r.summit ? r.summit : r.base * k * (d < -70 ? 1.06 : 1); });   /* on the summit Sam keeps one fixed pace: never faster because he is behind, never slower because he is ahead */   /* rank by racing: a rival far AHEAD no longer eases off for him (it was a passive gain); one far behind still pushes */ }
+function rubber() { if (!R || R.P.done) return; const k = rivalK(); R.ctx.rivals.forEach((r) => { const d = r.s - R.P.s; r.pace = r.summit ? SAMV() / 17 : r.base * k * (d < -70 ? 1.06 : 1); });   /* on the summit Sam keeps one fixed pace: never faster because he is behind, never slower because he is ahead */   /* rank by racing: a rival far AHEAD no longer eases off for him (it was a passive gain); one far behind still pushes */ }
 
 function finish(r) {
-  if (G.fin) return; G.fin = true; session.pause(); K.music.stop();
+  if (G.fin) return; G.fin = true; session.pause(); K.music.stop(); clearTimeout(say.w); clearTimeout(say.t); BQ.length = 0; { const tz = $('toast'); if (tz) tz.style.opacity = 0; }   /* REV-G-CART-5 SHOULD: no old rival line behind the end card */
   const close = R.ctx.rivals.some((x) => Math.abs(x.s - R.P.s) < 7), won = r.place === 1;
   if (close && !still()) { document.body.classList.add('dr-flash'); setTimeout(() => document.body.classList.remove('dr-flash'), 450); banner('<b>Photo finish!</b>'); }
   setRivalK(rivalK() * (won ? 1.05 : r.place === 4 ? 0.94 : 1));
@@ -254,7 +256,8 @@ function endCard(r, won, close) {
   lines.push('<p>' + G.right + ' of ' + N + ' gates right' + (G.first < G.right ? ' (' + (G.right - G.first) + ' on the second try)' : '') + '. Time ' + r.time.toFixed(1) + ' s.</p>');
   if (G.fixed.length) lines.push('<p class="dr-chizuk">You fixed ' + nb(esc(G.fixed[0])) + ' and got it right the next time!</p>');
   else if (G.first === N) lines.push('<p class="dr-chizuk">Every gate on the first try. That is real speed!</p>');
-  else if (close && !won) lines.push('<p class="dr-chizuk">So close! One more boost and you win.</p>');
+  else if (G.right * 3 < N) lines.push('<p class="dr-chizuk">Fly through the portal with the answer at every gate. Right answers save turbos.</p>');   /* REV-G-CART-5 SHOULD: no praise for a race he did not answer */
+  else if (close && !won) lines.push('<p class="dr-chizuk">So close! One more turbo and you win.</p>');
   if (won) lines.push('<div class="dr-cup"><img src="/pics/game-race-trophy.webp" alt="The Mountain Cup"><span>Your name is on the Cup!' + (cupN > 1 ? ' (' + cupN + ' Cups)' : '') + '</span></div>');
   const nextC = Math.min(COURSES.length - 1, G.ci + 1), unlocked = G.right >= 9 && nextC > G.ci;
   if (unlocked) lines.push('<p class="dr-unlock">Next course: <b>' + esc(COURSES[nextC].name) + '</b></p>');
@@ -270,8 +273,14 @@ function back() { K.hush && K.hush(); if (FROM_LESSON) window.parent.postMessage
 
 /* ---------- tap an answer at the bottom: the craft steers itself into that lane (touch, and boys who prefer it) ---------- */
 let target = null;
-function steerTick() {
+function steerTick(dt) {
   if (!R || R.P.done) return; const h = R.ctx.held;
+  /* FIX-CUP (fair slow thinking): when he is not steering (no tapped lane, no arrow, no finger), a bend does not push him toward the edge: reading, or the
+     answer line after a gate, never costs him the road (cold play REV-G-CART-5: a boy with 15 of 15 right spent 60% of the summit off the road at 9 m/s
+     because nothing held his line between gates, and lost to Sam; at turbo speed a bend also carried him to the edge before his tap could get back).
+     The same for every boy, right or wrong; his steering is still his own the moment he touches it. */
+  const own = R.steerU ? R.steerU() : (h.r || 0) - (h.l || 0);
+  if (target == null && !own && !R.paused && dt > 0 && dt <= 1.5) { const a = R.ctx.C.at(R.P.s), v = Math.min(R.P.v, 25); R.P.off += (a.curve || 0) * v * v * 0.55 * Math.min(0.25, dt); }   /* the same frame time as the engine (at most 0.25 s), so a slow computer is treated the same */
   if (target == null) return; const want = SPANS[target], d = want - R.P.off;
   /* hold that lane until the gate (a bend pushes outward): steer while more than 0.6 off, coast inside it */
   if (Math.abs(d) < 0.6) { h.l = h.r = 0; return; } h.l = d < 0 ? 1 : 0; h.r = d > 0 ? 1 : 0;
@@ -333,12 +342,12 @@ function begin() {
     ask, onCard(q, i) { const c2 = G.cur[i], show = () => { S.item(); const card = $('card'); card.dataset.gate = String(i); card.className = c2.q.kind === 'story' || c2.q.q ? 'story' : ''; card.innerHTML = cardHTML(c2.q); lanesShow(c2.q); G.open = true; target = null; G.acted = false; S.speak(c2.q.say); };   /* he chooses only once he sees this gate's numbers (cold play 12-25: a tap on the last gate's green answer used to steer the next, unseen gate) */
       /* the last gate's answer (and on a miss, its way) stays up long enough to read; the next card waits for it (its portals are far ahead) */
       const wait = G.feedUntil - performance.now(); if (wait > 0) setTimeout(show, wait); else show(); },
-    turbo: { bank: true, cap: LP.cap || 2, sec: 1.6, add: 12, safe: 70 }, noAutoBoost: true, onTurbo, onNone,
+    turbo: { bank: true, cap: LP.cap || 2, sec: 1.6, add: 12, safe: 70 }, pushCap: 25, noAutoBoost: true,   /* FIX-CUP: a bend pushes him no harder at turbo speed than at full speed (at 37 m/s the summit bends pushed 11 m/s, more than his 9 m/s steering, so a turbo threw him off the answer he tapped) */ onTurbo, onNone,
     pick: pickGate, onResult, onPlace, onBump() { say(pick(BONK)); K.sound('game-sfx-stone-1', 0.4); }, onFinish: finish });
   R.pause(true); window.__run.R = R; addGoat();
   G.feel = feel({ R, THREE, LP, LVS, gates: c.gates, spans: SPANS, crystals: SG - 1, fields: [EDGE[0] - 20, EDGE[1]], stageNow: () => LVS.stage, cap: () => LP.cap, load: R.ctx.load, say, banner, sound: (n, v) => K.sound(n, v), missionShow }); window.__run.feel = G.feel.F;
   setInterval(() => { if (!R) return; $('place').textContent = ord(R.P.place); $('place').className = 'p' + R.P.place; rubber(); }, 300);
-  let tf = performance.now(); (function tick() { const now = performance.now(), dt = (now - tf) / 1000; tf = now; steerTick(); goatTick(); if (G.feel && !R.paused) G.feel.frame(dt); requestAnimationFrame(tick); })();
+  let tf = performance.now(); (function tick() { const now = performance.now(), dt = (now - tf) / 1000; tf = now; steerTick(dt); goatTick(); if (G.feel && !R.paused) G.feel.frame(dt); requestAnimationFrame(tick); })();
   countdown(() => { R.pause(false); session.go(); G.started = true; const c0 = COURSES[G.ci]; setTimeout(() => { banner('<b>' + esc(c0.say) + '</b>'); }, 300); });
 }
 
@@ -381,7 +390,7 @@ function stageTick() { if (!R || !G.started) return; const st = stageAt(R.P.s);
   if (!LVS.said[st]) { LVS.said[st] = true; setTimeout(() => banner('<b>' + esc(STAGES[st].intro) + '</b>', 2800, 'stage'), st ? 300 : 1800); }
   missionShow(); }
 /* part 7: Sam has turbos of his own, 1.6 s each like his, fired at fixed places on the course, never because of where he is */
-const SAMV = () => (LP.champ ? 25 : 24.4),   /* never above his full speed (25): the same craft; T4 Sam the Champ races at full speed */ SAMT = () => (LP.champ ? [gateS(N - 5) - 60, gateS(N - 2) - 60] : [gateS(N - 3) - 60]);
+const SAMV = () => 25,   /* FIX-CUP: Sam rides the same craft as he does: full speed (25) and his own turbos; he never bumps a rock, so only turbos earned by right answers beat him */ SAMT = () => (LP.champ ? [gateS(N - 5) - 60, gateS(N - 2) - 60] : [gateS(N - 3) - 60]);
 function samTurbo() { const sam = samOf(); if (!sam || !sam.summit) return; sam.fired = sam.fired || 0; const at = SAMT()[sam.fired];
   if (at != null && sam.s >= at) { sam.fired++; sam.kick = 1.6; if (Math.abs(sam.s - R.P.s) < 120) say('Sam fires his turbo!', 'Sam'); } }
 function twinsAhead() { return R ? R.ctx.rivals.filter((x) => (x.name === 'Max' || x.name === 'Eli') && x.s > R.P.s).length : 2; }
@@ -426,7 +435,7 @@ setInterval(() => { if (!R) return; const b = R.P.bank || 0; [...$('tb').querySe
 /* ---------- go ---------- */
 S.mount({ grower: { label: 'Gates', slots: N }, key: 'focus-cart', lesson: false });
 $('hud').innerHTML = S.hud(); S.wire && S.wire();
-window.__run = { G, STEPS, P: () => P, R: null, session, steerTo: (k) => { target = k; }, courses: COURSES, build, LP, LVS, setPause, fair: { rubber, stageTick, banner, edge: EDGE, samv: () => SAMV() } };
+window.__run = { G, STEPS, P: () => P, R: null, session, steerTo: (k) => { target = k; }, courses: COURSES, build, LP, LVS, setPause, fair: { rubber, stageTick, banner, edge: EDGE, samv: () => SAMV(), onResult } };
 if (!LV) chooser();
 else if (prefs.steer === false && Q.get('go') !== '1') location.replace('classic.html' + location.search);
 else { G.ci = courseNow(); if (Q.get('go') === '1') { K.music.play('game-music-play'); begin(); } else startCard(); }
