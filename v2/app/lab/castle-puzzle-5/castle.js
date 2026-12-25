@@ -358,7 +358,7 @@ var GC = {
     var kR = Math.round((g.v - L.lo) / L.tick), k0 = it.it.from ? Math.round((it.it.from.v - L.lo) / L.tick) : Math.round((Math.max(L.lo, 0) - L.lo) / L.tick), dir = kR >= k0 ? 1 : -1;
     st.push({ act: function () { r.anchor = null; } }, { say: '<b>Watch me.</b> Each step on the rail is <b>' + fracLabel(L.tick) + '</b>. I start at ' + (it.it.from ? 'the lamp, ' + it.it.from.label : fracLabel(Math.max(L.lo, 0))) + '.' }, { walk: [GC.tx(r, k0), RY] }, { wait: 0.5 });
     for (var k = k0 + dir, c = 1; dir > 0 ? k <= kR : k >= kR; k += dir, c++) (function (k, c) { st.push({ walk: [GC.tx(r, k), RY] }, { act: function () { say('Step ' + c + (it.it.from ? (dir > 0 ? ' on' : ' back') : '') + '.', 'demo', 0, 'point'); } }, { wait: 0.16 }); })(k, c);
-    st.push({ act: function () { GC.setAnchor(r, kR); say('Here: <b>' + esc(g.label) + '</b>. ' + esc(j.rule || ''), 'good'); } }, { wait: 1.0 }, { walk: [x0 + 10.5, RY] }, { walk: [x0 + 10.5, 2.5] }, { act: function () { r.anim = { k: 'show', t: 0 }; } }, { wait: 1.6 }, { act: function () { r.anim = null; } });
+    st.push({ act: function () { GC.setAnchor(r, kR); say('Here: <b>' + esc(g.label) + '</b>. ' + esc(String(j.rule || '').replace(/^(.+?) = (.+) = ([^=]+?)\.?$/, '$1 = $2. That is $3.')), 'good');   /* REV-G-CASTLE-PUZZLE-4 nit: a two-step rule is said as two short sentences */ } }, { wait: 1.0 }, { walk: [x0 + 10.5, RY] }, { walk: [x0 + 10.5, 2.5] }, { act: function () { r.anim = { k: 'show', t: 0 }; } }, { wait: 1.6 }, { act: function () { r.anim = null; } });
     return st; },
   draw: function (r, P, Q, S) { var x0 = r.x0, it = r.item && r.item.it;
     ctx.fillStyle = '#3a312b'; ctx.fillRect(P(x0 + RX0 - 0.35), Q(RY - 0.22), (RX1 - RX0 + 0.7) * S, 0.44 * S);
