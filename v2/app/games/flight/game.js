@@ -156,7 +156,7 @@ function start(id) {
   const run = R; setTimeout(() => { if (R === run) next(); }, 2100);
 }
 function speedNow() { return (P.calm ? 0.8 : 1 + (R ? R.pressure : 0) * 0.25) + (has('engine') ? 0.2 : 0); }
-function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="fl-tag" id="tag"></div>' + (R && B.level(R.lv).boss ? '<div class="fl-storm' + (MOOD[R.lv] === 'night' ? ' dark' : '') + '" id="storm"><span>' + (B.level(R.lv).ch === 'c4' ? 'The water' : MOOD[R.lv] === 'night' ? 'The dark' : 'The storm') + '</span><i><b></b></i><span>The farm</span></div>' : ''); S.wire(); tag(); stormBar(); }
+function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<button class="fl-pz" id="pz" aria-label="Pause, take a break">❚❚ Pause' + (TOUCHY ? '' : ' (P)') + '</button><div class="fl-tag" id="tag"></div>' + (R && B.level(R.lv).boss ? '<div class="fl-storm' + (MOOD[R.lv] === 'night' ? ' dark' : '') + '" id="storm"><span>' + (B.level(R.lv).ch === 'c4' ? 'The water' : MOOD[R.lv] === 'night' ? 'The dark' : 'The storm') + '</span><i><b></b></i><span>The farm</span></div>' : ''); S.wire(); tag(); stormBar(); const pz = $('#pz'); if (pz) pz.onclick = () => pause(true); }
 function stormBar() { const b = document.querySelector('#storm b'); if (b && R) b.style.width = Math.round(R.storm * 100) + '%'; }
 function tag() { const t = $('#tag'); if (t && R) t.textContent = (B.level(R.lv).ch === 'c4' ? 'Family ' : B.level(R.lv).ch === 'c1' ? 'Crate ' : 'Field ') + Math.min(RUN, Math.max(1, R.asked + (cur && cur.ok != null && !cur.again && !cur.more ? 0 : 1))) + ' of ' + RUN + (R.streak >= 3 ? ' · ' + R.streak + ' in a row' : ''); }
 function card(html) { const c = $('#card'); if (c) { c.innerHTML = html; c.style.visibility = ''; } fitCam(); }
@@ -239,6 +239,8 @@ const DROPK = { drop: 1, corner: 1, walk: 1, roof: 1, roofwalk: 1, wall: 1, isla
 let graceT = 0;
 function overNow(o) {
   clearTimeout(graceT);
+  if (PZ) { aimAt = null; return dropBar(false); }
+  if (W.goal && W.goal()) { aimAt = null; return dropBar(false); }   /* REV-G-FLIGHT-3-R2 MUST-F3: flying to the spot he tapped, the crossings it passes are not his answer: no Drop until it gets there (it drops there by itself) */
   if (!o && aimAt && R && cur && armed && cur.ok == null) { const was = aimAt; graceT = setTimeout(() => { if (aimAt === was) { aimAt = null; dropBar(false); } }, 400); return; }   /* a short grace: he just passed it, Space still drops there */
   aimAt = null; if (!R || !cur || !armed || cur.ok != null) return dropBar(false);
   if (DROPK[cur.kind] && o && o.type === 'cross') { aimAt = o; dropLabel('Drop'); return dropBar(true); }
@@ -248,8 +250,25 @@ function overNow(o) {
 function dropLabel(t) { const b = $('#dropgo'); if (b && b.textContent !== t) b.textContent = t; }
 let steered = false;   /* a gate counts only once he has steered or tapped for this question: drifting through one is not his answer */
 function gatePassed(i) { if (!R || !cur || !armed || cur.ok != null || !GATEK[cur.kind] || !W.gatesShown() || !steered) return; P.flew = 1; choose(cur.keys[i], { gate: i }); }
+/* PAUSE (REV-G-FLIGHT-3 SHOULD, as in Sky Bridges): P, Esc or the Pause button; the world stops, keys and taps do nothing, the same
+   turn waits; the time away is not flight time (end card) and not thinking time (a quick drop). A hidden tab pauses by itself. */
+let PZ = null;
+const TOUCHY = matchMedia('(pointer: coarse)').matches;
+function pause(on) {
+  if (!R || !$('.fl-run') || !!PZ === !!on) return;
+  if (on) { PZ = { at: performance.now() }; W.pause(true); Object.keys(held).forEach(k => { held[k] = 0; }); W.keys(0, 0); W.touch(null); dropBar(false);
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    const d = document.createElement('div'); d.className = 'fl-pause'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Paused');
+    d.innerHTML = '<div><h3>Paused</h3><p>Take a break. Your plane waits right here.</p>' + go('Keep going', 'pzgo') + '</div>';
+    document.body.appendChild(d); $('#pzgo').onclick = () => pause(false); try { $('#pzgo').focus({ preventScroll: true }); } catch (e) {} return; }
+  const gap = performance.now() - PZ.at; PZ = null; if (R) R.t0 += gap; if (cur && cur.t0) cur.t0 += gap;
+  const d = document.querySelector('.fl-pause'); if (d) d.remove();
+  const w = $('#why'); if (!(w && !w.hidden)) W.pause(false); overNow(W.over());
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden && R && !PZ) pause(true); });
 function act() {
-  if (!R || !cur || !armed || cur.ok != null || !aimAt) return;
+  if (PZ || !R || !cur || !armed || cur.ok != null || !aimAt) return;
+  if (W.goal && W.goal()) { aimAt = null; return dropBar(false); }   /* MUST-F3: Space or Drop on the way to a tapped spot does nothing */
   P.flew = 1;
   if (aimAt.type === 'field') return choose(cur.keys[aimAt.i], { field: aimAt.i });
   if ((cur.kind === 'corner' || cur.kind === 'wall') && cur.d.lit.some(p => p[0] === aimAt.x && p[1] === aimAt.y)) return hint(cur.kind === 'wall' ? 'A sandbag is there. Fly to the empty corner.' : 'A lantern is there. Fly to the empty corner.');
@@ -422,6 +441,8 @@ function keyVec() { W.keys((held.r ? 1 : 0) - (held.l ? 1 : 0), (held.d ? 1 : 0)
 const KMAP = { ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r', ArrowUp: 'u', w: 'u', W: 'u', ArrowDown: 'd', s: 'd', S: 'd' };
 addEventListener('keydown', e => {
   if (!R) return;
+  if (PZ) { if (e.key === 'p' || e.key === 'P' || e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pause(false); } else if (e.key !== 'Tab') e.preventDefault(); return; }
+  if ((e.key === 'p' || e.key === 'P' || e.key === 'Escape') && $('.fl-run') && !document.querySelector('.gk-miss') && $('#why').hidden) { e.preventDefault(); pause(true); return; }
   const k = KMAP[e.key]; if (k) { e.preventDefault(); held[k] = 1; steered = true; keyVec(); P.flew = 1; return; }
   if ((e.key === ' ' || e.key === 'Enter') && !(document.activeElement && document.activeElement.tagName === 'BUTTON')) { e.preventDefault(); act(); }
 });
@@ -438,8 +459,8 @@ function tapTarget(x, y) { if (!R || !cur || !armed || cur.ok != null) return nu
   if (cur.kind === 'land' && pk.type === 'field') return pk;
   if (GATEK[cur.kind] && pk.type === 'gate' && W.gatesShown()) return pk;
   return null; }
-cv.addEventListener('pointerdown', e => { if (!R) return; P.flew = 1; steered = true; const pk = tapTarget(e.clientX, e.clientY);
-  if (pk && W.goTo(pk)) { tapAt = { id: e.pointerId, x: e.clientX, y: e.clientY }; W.touch(null); finger = null; P.tapped = 1; K.sound('sfx-tap-1', 0.3); return; }
+cv.addEventListener('pointerdown', e => { if (!R || PZ) return; P.flew = 1; steered = true; const pk = tapTarget(e.clientX, e.clientY);
+  if (pk && W.goTo(pk)) { aimAt = null; clearTimeout(graceT); dropBar(false);   /* MUST-F3: from the tap on, only the tapped spot */ tapAt = { id: e.pointerId, x: e.clientX, y: e.clientY }; W.touch(null); finger = null; P.tapped = 1; K.sound('sfx-tap-1', 0.3); return; }
   W.goTo(null); finger = e.pointerId; W.touch(e.clientX, e.clientY); });
 addEventListener('pointermove', e => { if (finger === e.pointerId) return W.touch(e.clientX, e.clientY);
   if (tapAt && tapAt.id === e.pointerId && Math.hypot(e.clientX - tapAt.x, e.clientY - tapAt.y) > 18) { tapAt = null; W.goTo(null); finger = e.pointerId; W.touch(e.clientX, e.clientY); } });

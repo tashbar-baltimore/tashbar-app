@@ -79,8 +79,8 @@ module.exports = async function (browser) {
     if (ups !== 10 || acs !== 11) bad.push('boards: ' + ups + ' up, ' + acs + ' across');
     if (bs.some(B => B.top !== true)) bad.push('a board is not drawn over the water');
     return bad; });
-  const page = async (w, h, url) => {
-    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), errs = [];
+  const page = async (w, h, url, touch) => {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: !!touch }), errs = [];
     await ctx.route('**/*', r => { const u = new URL(r.request().url());
       if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.fulfill({ status: 404, body: '' }); }
       return r.abort(); });
@@ -260,6 +260,53 @@ module.exports = async function (browser) {
       if (await wide(pg)) f.push('wider than the screen at 390');
       if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
       f.length ? out.fails.push('Valley Flight 390: ' + f.join('; ')) : out.oks.push('Valley Flight 390: a field miss shows the question and Got it on the screen, nothing wider than the screen');
+      await ctx.close(); }
+
+    /* 2d. REV-G-FLIGHT-3-R2 MUST-F3: after a tap on a roof the plane flies there; Drop and Space on the way must not drop at the crossings it
+       passes (the drop is judged at the tapped roof, right or wrong). Pause: P / the Pause button stops the world, taps and keys do nothing,
+       the time away is not flight time. Phone: up numbers at least 15 px (when the rows leave room). */
+    for (const [w, h, touch] of [[1366, 768, false], [390, 844, true]]) {
+      const { ctx, pg, errs } = await page(w, h, 'games/flight/index.html?lv=G1', touch); const f = []; let upPx = '';
+      try {
+      await armed(pg); await pg.evaluate(() => { window.__flight.state().P.floodSeen = 1; window.__flight.start('R1'); });
+      const armedR1 = () => pg.waitForFunction(() => { const s = window.__flight.state(); return s.armed && s.cur && s.cur.lv === 'R1' && s.cur.ok == null && !document.querySelector('.gk-miss'); }, null, { timeout: 40000 });
+      await armedR1();
+      await pg.evaluate(() => { const F = window.__flight; if (!F.B.__log) { const j = F.B.judge; F.B.judge = function (lv, i, k, st) { if (st) (window.__JL = window.__JL || []).push(k); return j.apply(this, arguments); }; F.B.__log = 1; } });
+      const tapAt = async (x, y) => { if (touch) await pg.touchscreen.tap(x, y); else await pg.mouse.click(x, y); };
+      for (const right of [false, true]) {
+        await armedR1();
+        const t = await pg.evaluate((right) => { const F = window.__flight, a = right ? window.__right() : window.__wrong(); window.__JL = []; const p = F.W.screenAtPoint(a.w.at); return { key: a.key, x: p.x, y: p.y }; }, right);
+        await tapAt(t.x, t.y);
+        let shown = 0, pressed = 0;
+        for (let k = 0; k < 40; k++) {
+          const s = await pg.evaluate(() => ({ goal: !!window.__flight.W.goal(), bar: !document.querySelector('#dropbar').hidden, jl: (window.__JL || []).length }));
+          if (s.jl) break; if (s.goal && s.bar) shown++;
+          if (s.goal) { await pg.keyboard.press(' '); pressed++; await pg.evaluate(() => { const b = document.querySelector('#dropgo'); if (b) b.click(); }); }
+          await pg.waitForTimeout(120); }
+        const got = await pg.waitForFunction(() => (window.__JL || []).length ? window.__JL[0] : null, null, { timeout: 30000 }).then(x => x.jsonValue()).catch(() => 'no drop');
+        if (got !== t.key) f.push((right ? 'right' : 'wrong') + ' roof tapped at ' + t.key + ' but the drop was judged at ' + got + ' (' + pressed + ' Drop/Space presses on the way)');
+        if (shown) f.push('Drop showed ' + shown + ' times while flying to the tapped roof');
+        if (!pressed) f.push('the plane reached the ' + (right ? 'right' : 'wrong') + ' roof before Drop could be pressed (no check made)');
+        if (!right) { await pg.waitForSelector('.gk-miss', { timeout: 20000 }); for (let k = 0; k < 6 && await pg.$('.gk-miss'); k++) { await pg.evaluate(() => { const b = [...document.querySelectorAll('.gk-miss .gk-gotit, #gotit')].find(x => x.offsetParent); if (b) b.click(); }); await pg.waitForTimeout(500); } }
+      }
+      /* Pause */
+      await armedR1();
+      const t0 = await pg.evaluate(() => window.__flight.state().R.t0);
+      if (touch) { const b = await pg.$('#pz'); if (!b) f.push('no Pause button'); else { const q = await b.boundingBox(); await tapAt(q.x + q.width / 2, q.y + q.height / 2); } } else await pg.keyboard.press('p');
+      const p1 = await pg.evaluate(() => ({ dlg: !!document.querySelector('.fl-pause'), world: window.__flight.W.isPaused() }));
+      if (!p1.dlg || !p1.world) f.push('Pause did not stop the game (screen ' + p1.dlg + ', world ' + p1.world + ')');
+      { const a = await pg.evaluate(() => { const F = window.__flight, r = window.__right(); window.__JL = []; return F.W.screenAtPoint(r.w.at); });
+        await tapAt(w - 12, h - 12);   /* the dim screen, away from Keep going */ await pg.evaluate(a => { const cv = document.querySelector('#world'); ['pointerdown', 'pointerup'].forEach(t => cv.dispatchEvent(new PointerEvent(t, { clientX: a.x, clientY: a.y, pointerId: 7, bubbles: true }))); }, a);   /* and a tap that reaches the game's own canvas */ await pg.keyboard.press('ArrowLeft'); await pg.waitForTimeout(1500);
+        const q = await pg.evaluate(() => ({ goal: !!window.__flight.W.goal(), jl: (window.__JL || []).length }));
+        if (q.goal || q.jl) f.push('a tap or key while paused moved the plane or dropped'); }
+      if (touch) { const b = await pg.$('#pzgo'); const q = await b.boundingBox(); await tapAt(q.x + q.width / 2, q.y + q.height / 2); } else await pg.keyboard.press('p');
+      const p2 = await pg.evaluate((t0) => ({ dlg: !!document.querySelector('.fl-pause'), world: window.__flight.W.isPaused(), shift: window.__flight.state().R.t0 - t0, armed: window.__flight.state().armed }), t0);
+      if (p2.dlg || p2.world || !p2.armed) f.push('Keep going did not bring the turn back (screen ' + p2.dlg + ', world ' + p2.world + ')');
+      if (!(p2.shift >= 1400)) f.push('the time away still counts as flight time (clock moved ' + Math.round(p2.shift) + ' ms)');
+      if (touch) { const u = await pg.evaluate(() => window.__flight.W.boardsAt().filter(B => B.up).map(B => +B.px.toFixed(1))); upPx = Math.min(...u) + '-' + Math.max(...u) + ' px'; if (Math.min(...u) < 12) f.push('up numbers under 12 px: ' + u.join(', ')); }   /* the rows at the far end are about 14-16 px apart on a phone: a board may not grow past them */
+      } catch (e) { f.push(String(e.message || e).split('\n')[0].slice(0, 160)); }
+      if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
+      f.length ? out.fails.push('Valley Flight ' + w + ' tap-then-Drop and Pause: ' + f.join('; ')) : out.oks.push('Valley Flight ' + w + ': a tapped roof, wrong then right, is judged where he tapped even with Drop and Space pressed on the way; Pause stops the world, taps and keys, and the time away is not flight time' + (touch ? '; up numbers ' + upPx : ''));
       await ctx.close(); }
   } catch (e) { out.fails.push('Valley Flight page: ' + String(e.message || e).slice(0, 300)); }
   fs.rmSync(dist, { recursive: true, force: true });

@@ -97,7 +97,11 @@ export async function createWorld(canvas) {
   function placeBoards() {   /* Q = P + (C - P) * (h / C.y): the point at height h on the line from the camera to P projects onto P */
     camera.getWorldPosition(camW); camUp.set(0, 1, 0).applyQuaternion(camera.quaternion);
     for (const B of BOARDS) { const P = posts.localToWorld(tmpV.copy(B.p)), k = BOARD_H / Math.max(1, camW.y);
-      P.lerp(camW, k); if (B.drop) P.addScaledVector(camUp, -B.drop * (1 - k)); B.s.position.copy(posts.worldToLocal(P)); B.s.scale.setScalar(1).multiply(new THREE.Vector3(B.s.userData.w, B.s.userData.h, 1)).multiplyScalar(1 - k); } }
+      P.lerp(camW, k); if (B.drop) P.addScaledVector(camUp, -B.drop * (1 - k)); B.s.position.copy(posts.worldToLocal(P)); B.s.scale.setScalar(1).multiply(new THREE.Vector3(B.s.userData.w, B.s.userData.h, 1)).multiplyScalar(1 - k);
+      if (B.s.center.x === 1 && B.s.center.y === 0.5) {   /* REV-G-FLIGHT-3-R2 SHOULD: far up numbers were 9-10 px on a phone; grow each to at least 17 px when its rows leave room (never past 0.92 of the gap to the next row) */
+        const k0 = +B.s.userData.label, a = screenOf(new THREE.Vector3(gx(0), 0, gz(k0 - 1))), c = screenOf(new THREE.Vector3(gx(0), 0, gz(Math.min(N, k0 + 1)))), gap = Math.abs(a.y - c.y) / (k0 < N ? 2 : 1);
+        const p1 = screenOf(B.s.getWorldPosition(tmpV)), p2 = screenOf(tmpV.addScaledVector(camUp, B.s.scale.y)), px = Math.abs(p1.y - p2.y), want = Math.min(gap * 0.92, Math.max(px, 17));
+        if (px > 0 && want > px) B.s.scale.multiplyScalar(want / px); } } }
 
   /* ---------- the shared painted models ---------- */
   const gl = new GLTFLoader();
@@ -548,7 +552,7 @@ export async function createWorld(canvas) {
       flock = { pilot: true, t: 0, secs: 5.5, dir, x0: dir > 0 ? B.x0 - 14 : B.x1 + 14, x1: dir > 0 ? B.x1 + 14 : B.x0 - 14, z, hit: false, near: 99 };
       return new Promise(res => { flock.res = res; }); },
     birds: sendBirds, climb, flying: () => !!flight || !!flock, flockLive: () => !!flock,
-    boardsAt: () => BOARDS.map((B, i) => ({ i, label: B.s.userData.label, up: B.s.center.x === 1 && B.s.center.y === 0.5, across: B.s.center.x === 0.5 && B.s.center.y === 1 && !B.drop, top: B.s.material.depthTest === false && B.s.material.fog === false, at: screenOf(B.s.getWorldPosition(new THREE.Vector3())), ground: screenOf(posts.localToWorld(B.p.clone())) })),   /* REV-G-FLIGHT-3: tests check each board against its line */
+    boardsAt: () => BOARDS.map((B, i) => ({ i, label: B.s.userData.label, up: B.s.center.x === 1 && B.s.center.y === 0.5, across: B.s.center.x === 0.5 && B.s.center.y === 1 && !B.drop, top: B.s.material.depthTest === false && B.s.material.fog === false, at: screenOf(B.s.getWorldPosition(new THREE.Vector3())), px: Math.abs(screenOf(B.s.getWorldPosition(new THREE.Vector3())).y - screenOf(B.s.getWorldPosition(new THREE.Vector3()).addScaledVector(new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion), B.s.scale.y)).y), ground: screenOf(posts.localToWorld(B.p.clone())) })),   /* REV-G-FLIGHT-3: tests check each board against its line */
     pickAt, planeScreen, screenAtPoint(p) { return screenOf(new THREE.Vector3(gx(p[0]), 0, gz(p[1]))); },
     screenOfGate(i) { const g = G[i]; return g ? screenOf(g.g.position.clone()) : null; }, screenOfField(i) { const f = F[i]; return f ? screenOf(new THREE.Vector3(f.cx, 1, f.cz)) : null; }
   };
