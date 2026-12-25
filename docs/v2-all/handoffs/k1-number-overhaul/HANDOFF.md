@@ -46,5 +46,12 @@
 - **Keyboard:** on the 12 coached pages, arrows reach every choice the game offers (found from GAME.right/GAME.wrong and their look-alike neighbours, so nothing marks the right one) and the check; Enter/Space = one tap. Peek: arrows over crate fruit, basket fruit and the check. `kb.js`: all 12 pages played to the end by keys only, with a wrong answer on purpose: FAILS 0. `peek-kb.js`: FAILS 0 (wrong basket fixed by keys).
 - play-k1.js PK1ONLY=K (real server code, made-up K boy): FAILS 0, 14 ok. k-numbers-levels.js: FAILS 0. k-numbers-games (14 pages incl. a check and an opener) after the keyboard change: FAILS 0. k-numbers-peek.js: FAILS 0.
 
+## Proof 2 (after REV-K1-NUMBER-OVERHAUL NOT PASSED, MUST-1 + SHOULD-1)
+- **MUST-1 a miss stays a miss:** the reviewer's `KN-MISS-STAYS.patch` applied as given (frame.js + peek.html): only the together item, and a RIGHT answer made after the hand showed it, are not his own. A wrong first answer followed by idle and the hand is 'fix' and `false` is sent.
+- **SHOULD-1:** the bonus needs one slip among HIS items (`rounds - helpedN - 1`).
+- `miss-stays.js` (new; real input: wrong answer, hands off until the hand comes, then right): jump, more7, giveme @1366 and more7, giveme, match4 @390: 'fix', sent [false]: FAILS 0.
+- peek-coach.js FAILS 0; k-numbers-peek.js FAILS 0; k-numbers-games on the 12 coached pages: see the board row.
+- Patches refreshed: `KN-COACH.patch` (k-numbers files, v2-all unchanged there since c2599b1) and `KN-COACH-on-fix-k-game-pay-2.patch` (both apply clean).
+
 ## Next
 - Fresh review seat REV-K1-NUMBER-OVERHAUL (not me), on the newest exact commit in the seat row.

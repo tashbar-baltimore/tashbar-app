@@ -27,8 +27,9 @@ const handAt = pg => pg.evaluate(() => { const r = document.getElementById('hand
     try {
       await pg.goto('http://v2.test/k-numbers/' + file); await pg.waitForSelector('#play'); await pg.waitForTimeout(800); await pg.click('#play', { force: true });
       const turn = async () => { await pg.waitForFunction(() => GAME.phase === 'answer' && GAME.right && !document.getElementById('game').classList.contains('locked'), null, { timeout: 120000, polling: 50 }); await pg.waitForTimeout(300); };
-      await turn(); await act(pg, await pg.evaluate(() => GAME.right()));   /* the together item */
-      await pg.waitForFunction(() => FR.S.round >= 1, null, { timeout: 30000 }).catch(() => {});
+      for (let k = 0; k < 8 && (await pg.evaluate(() => FR.S.round)) < 1; k++) {   /* the together item (some pages have several moves in it) */
+        await pg.waitForFunction(() => FR.S.round >= 1 || (GAME.phase === 'answer' && typeof GAME.right === 'function' && !document.getElementById('game').classList.contains('locked')), null, { timeout: 60000, polling: 50 });
+        if ((await pg.evaluate(() => FR.S.round)) < 1) { await pg.waitForTimeout(300); await act(pg, await pg.evaluate(() => GAME.right())); await pg.waitForTimeout(700); } }
       await turn(); const r1 = await pg.evaluate(() => FR.S.round);
       const w = await pg.evaluate(() => GAME.wrong && GAME.wrong()); if (!w || !w.length) { bad(tag + ' no wrong move'); continue; }
       await act(pg, w); await pg.waitForTimeout(1500); console.log('afterwrong', JSON.stringify(w), JSON.stringify(await pg.evaluate(() => [GAME.phase, window.__said.slice(-4).map(x => x.s)])));
@@ -36,7 +37,7 @@ const handAt = pg => pg.evaluate(() => { const r = document.getElementById('hand
         .then(() => ok(tag + ' after the wrong answer, idle: the hand came')).catch(() => bad(tag + ' the hand never came after idle'));
       await turn(); await act(pg, await pg.evaluate(() => GAME.right()));
       for (let k = 0; k < 4 && !(await pg.evaluate(r => FR.S.results[r], r1)); k++) {   /* a page may add a short easy item after a missed one (jump): play it */
-        await pg.waitForFunction(r => FR.S.results[r] || (GAME.phase === 'answer' && !document.getElementById('game').classList.contains('locked')), r1, { timeout: 30000, polling: 50 });
+        await pg.waitForFunction(r => FR.S.results[r] || (GAME.phase === 'answer' && typeof GAME.right === 'function' && !document.getElementById('game').classList.contains('locked')), r1, { timeout: 30000, polling: 50 });
         if (!(await pg.evaluate(r => FR.S.results[r], r1))) { await pg.waitForTimeout(300); await act(pg, await pg.evaluate(() => GAME.right())); await pg.waitForTimeout(800); } }
       const s = await pg.evaluate(r => ({ res: FR.S.results[r], sent: window.__sent.slice() }), r1);
       s.res === 'fix' && s.sent[0] === false ? ok(tag + ' the miss stays: ' + s.res + ', sent ' + JSON.stringify(s.sent)) : bad(tag + ' miss wiped: ' + s.res + ', sent ' + JSON.stringify(s.sent));

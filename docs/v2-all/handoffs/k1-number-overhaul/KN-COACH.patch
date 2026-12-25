@@ -58,7 +58,7 @@ index 5c81b2d..bcee5f8 100644
 +/* K1-NUMBER-OVERHAUL keyboard: a thick, clear ring on what the keys reach */
 +.kkey:focus-visible, #game button:focus-visible{ outline:6px solid #FFC93D; outline-offset:4px; border-radius:18px; }
 diff --git a/v2/app/k-numbers/frame.js b/v2/app/k-numbers/frame.js
-index 61f7fe1..83c4114 100644
+index 61f7fe1..704452f 100644
 --- a/v2/app/k-numbers/frame.js
 +++ b/v2/app/k-numbers/frame.js
 @@ -52,10 +52,11 @@
@@ -75,7 +75,7 @@ index 61f7fe1..83c4114 100644
      $('dots').innerHTML = h;
    };
  
-@@ -197,16 +198,91 @@
+@@ -197,24 +198,102 @@
    };
    F.fingerMoves = function (h, n) { var out = [], c = h.count(); for (var i = 0; i < 5; i++) { var up = !h.finger(i).classList.contains('down'), want = i < n; if (up !== want) out.push(i); } return out; };
  
@@ -164,15 +164,19 @@ index 61f7fe1..83c4114 100644
        F.dots(); if (cfg.half && S.round === Math.floor(cfg.rounds / 2)) await cfg.half(F);
 -      var right = await cfg.round(F, S.round);
 -      S.results[S.round] = right ? 'ok' : 'fix'; if (right) S.first++; F.dots(); NK.answer(right);   /* to the school server (kit.js) */
-+      var right = await cfg.round(F, S.round), helped = !!S.helped[S.round];
++      var right = await cfg.round(F, S.round), helped = !!S.helped[S.round], tog = S.together;
 +      if (S.together) { S.together = false; F.handHide(); await F.say('Now you!'); }
-+      S.results[S.round] = helped ? 'help' : right ? 'ok' : 'fix';
-+      if (helped) S.helpedN++; else { if (right) S.first++; NK.answer(right); }   /* to the school server (kit.js): his own answers only */
++      /* REV-K1-NUMBER-OVERHAUL MUST-1: a miss stays a miss. Only the together item, and a right answer made after the hand showed it,
++         are not his own; the hand coming after his wrong first answer (idle in the retry) never wipes that miss out */
++      var mine = !tog && !(helped && right);
++      S.results[S.round] = !mine ? 'help' : right ? 'ok' : 'fix';
++      if (!mine) S.helpedN++; else { if (right) S.first++; NK.answer(right); }   /* to the school server (kit.js): his own answers only */
 +      F.dots();
      }
      S.playing = false;
-     if (cfg.bonus && S.first >= cfg.rounds - 1) { GAME.phase = 'bonus'; var bs = cfg.bonusSay != null ? cfg.bonusSay : 'Bonus! Super quick!'; if (bs) await F.say(bs); await cfg.bonus(F); }
-@@ -214,7 +290,7 @@
+-    if (cfg.bonus && S.first >= cfg.rounds - 1) { GAME.phase = 'bonus'; var bs = cfg.bonusSay != null ? cfg.bonusSay : 'Bonus! Super quick!'; if (bs) await F.say(bs); await cfg.bonus(F); }
++    if (cfg.bonus && S.first >= cfg.rounds - (S.helpedN || 0) - 1)   /* REV-K1-NUMBER-OVERHAUL SHOULD-1: one slip among HIS items, as before the together item */ { GAME.phase = 'bonus'; var bs = cfg.bonusSay != null ? cfg.bonusSay : 'Bonus! Super quick!'; if (bs) await F.say(bs); await cfg.bonus(F); }
+     finish();
    }
    async function finish() {
      GAME.phase = 'end'; F.lock(true);
@@ -350,7 +354,7 @@ index 04c2def..56818f8 100644
    reset() { PLAN = deal(); },
    hero: '<div class="hero6"><img src="art/shmuel-happy.png" alt=""></div>',
 diff --git a/v2/app/k-numbers/peek.html b/v2/app/k-numbers/peek.html
-index 522552a..32cce56 100644
+index 522552a..e93504f 100644
 --- a/v2/app/k-numbers/peek.html
 +++ b/v2/app/k-numbers/peek.html
 @@ -46,6 +46,8 @@ svg{ display:block; }
@@ -428,7 +432,7 @@ index 522552a..32cce56 100644
      if (!S.bonus) { S.target = nextTarget(); S.fruit = FRUIT[S.round % FRUIT.length]; } else S.fruit = FRUIT[0];
      if (!S.bonus && S.round === 4) { towel(false); $('peek').classList.remove('look'); S.basket = 0; fillCrate(); draw(); await NK.wait(420); await chant(false); await bigTeach(); }   /* halfway: stand up, clap, then bigger numbers */
 -    S.missed = false; S.misses = 0; S.showHint = false; S.basket = 0; fillCrate(); S.phase = 'flash'; lock(true);
-+    S.missed = false; S.misses = 0; S.helped = false; S.showHint = false; S.basket = 0; fillCrate(); S.phase = 'flash'; lock(true);
++    S.missed = false; S.misses = 0; S.helped = false; S.tog = false; S.showHint = false; S.basket = 0; fillCrate(); S.phase = 'flash'; lock(true);
      if ($('peek').classList.contains('open')) { towel(false); await NK.wait(420); }   /* cover first: new fruit are never seen before the peek */
      $('peek').classList.remove('look'); draw();
      if (S.bonus) { var b = BONUS[S.bonusAt]; S.parts = b; S.target = b[0] + b[1];
@@ -437,7 +441,7 @@ index 522552a..32cce56 100644
      await say(S.round === 0 && !S.bonus ? 'Ready? Peek!' : 'Peek!', { repeat: ask() });
      towel(true); await NK.wait(S.bonus ? 900 : flashFor(S.target)); towel(false); await NK.wait(380);
 +    if (S.together && S.round === 0 && !S.bonus) {   /* together: before he answers, we look at the shape again */
-+      S.together = false; S.helped = true; drawDots(); await say('Let\'s look again together.', { noRepeat: true });
++      S.together = false; S.helped = true; S.tog = true; drawDots(); await say('Let\'s look again together.', { noRepeat: true });
 +      towel(true); $('peek').classList.add('look'); await showShape(true); towel(false); $('peek').classList.remove('look'); await NK.wait(350);
 +      S.phase = 'answer'; lock(false); draw(); await say(ask()); return; }
      S.phase = 'answer'; lock(false); draw();
@@ -450,7 +454,7 @@ index 522552a..32cce56 100644
 -      if (!S.missed) { S.hitStreak++; S.missStreak = 0; if (S.bonus) S.bonusRight++; else S.firstTry++; if (S.hitStreak >= 2) S.flashAdj = Math.max(-300, S.flashAdj - 100); }
 -      if (!S.bonus) S.results[S.round] = S.missed ? 'fix' : 'ok';
 -      NK.answer(!S.missed);   /* to the school server (kit.js) */
-+      if (S.helped && !S.bonus) { S.results[S.round] = 'help'; S.helpN++; }   /* looked at together: not his own, nothing sent */
++      if (!S.bonus && (S.tog || (S.helped && !S.missed))) { S.results[S.round] = 'help'; S.helpN++; }   /* REV-K1-NUMBER-OVERHAUL MUST-1: a miss stays a miss; the shape shown after his wrong basket never wipes it out */   /* looked at together: not his own, nothing sent */
 +      else {
 +        if (!S.missed) { S.hitStreak++; S.missStreak = 0; if (S.bonus) S.bonusRight++; else S.firstTry++; if (S.hitStreak >= 2) S.flashAdj = Math.max(-300, S.flashAdj - 100); }
 +        if (!S.bonus) S.results[S.round] = S.missed ? 'fix' : 'ok';
