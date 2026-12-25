@@ -416,3 +416,32 @@ button.mk-tk { cursor: pointer; border-radius: 6px; } button.mk-tk:hover { backg
   .mk-tool { right: 100px; height: 58px; font-size: 16px; padding: 0 10px; } .mk-turbo { bottom: 14px; } .mk-bell { bottom: 80px; } .mk-pz { top: 154px; right: 8px; padding: 7px 10px; font-size: 15px; min-height: 44px; } .mk-driving .mk-dhint { top: 206px; } }
 /* Pause stops every moving picture too (the shop front's glint, the street's pan, Shmuli's bob): only the break screen moves */
 body.mk-paused > :not(.mk-pause), body.mk-paused > :not(.mk-pause) * { animation-play-state: paused !important; transition: none !important; }
+
+/* THE COUNTER (G-MARKET-5, 2026-12-25): the fruit and its price tag on the counter, Eli's own coins below, the shopkeeper's count-on */
+.mk-counter { position: relative; margin: 2px 0 6px; }
+.mk-goods { display: flex; align-items: flex-end; justify-content: center; gap: 4px; min-height: 64px; margin-bottom: 4px; }
+.mk-good { height: 64px; width: auto; filter: drop-shadow(0 3px 3px rgba(0,0,0,.3)); transition: transform .55s cubic-bezier(.5,-0.4,.6,1), opacity .55s; }
+.mk-good.mk-bought { transform: translate(-46vw, -40vh) scale(.35) rotate(-30deg); opacity: 0; }
+.mk-ptag { align-self: center; margin-left: 10px; font: 700 22px 'Andika', sans-serif; color: #5a2d0c; background: #fff7e0; border: 2px solid #b8862f; border-radius: 10px 4px 4px 10px; padding: 2px 10px 2px 14px; box-shadow: 0 2px 4px rgba(0,0,0,.2); position: relative; }
+.mk-ptag::before { content: ''; position: absolute; left: 4px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #b8862f; }
+.mk-ptag.big { font-size: 20px; margin-left: 0; }
+.mk-tray.mk-ctop { border-style: solid; border-color: #a7783c; background: linear-gradient(#e9c98f, #d9ad68); min-height: 72px; }
+.mk-tray.mk-ctop .mk-traynote { color: #5c3f16; }
+.mk-tc { position: relative; }
+.mk-tc em { position: absolute; left: 50%; top: -20px; transform: translateX(-50%); font: 700 17px 'Andika', sans-serif; font-style: normal; color: #1f5a2e; background: #fff; border-radius: 8px; padding: 0 5px; opacity: 0; white-space: nowrap; }
+.mk-tc.on em { opacity: 1; transition: opacity .15s; }
+.mk-tc img { width: 50px; } .mk-tc.c-d img { width: 42px; } .mk-tc.c-p img { width: 46px; } .mk-tc.c-q img { width: 54px; }
+.mk-sum { min-height: 26px; text-align: center; font: 700 21px 'Andika', sans-serif; color: #3d2a10; margin-top: 2px; }
+.mk-sum.ok { color: #1f7a35; } .mk-sum.no { color: #b3261e; }
+.mk-purse { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 6px 0 10px; padding: 8px; border-radius: 16px; background: rgba(90,60,20,.08); }
+.mk-purse .mk-coin { padding: 4px 6px 1px; border-radius: 14px; transition: opacity .2s, transform .2s; }
+.mk-purse .mk-coin img { width: 48px; } .mk-purse .mk-coin.c-d img { width: 40px; } .mk-purse .mk-coin.c-p img { width: 44px; } .mk-purse .mk-coin.c-q img { width: 52px; }
+.mk-purse .mk-coin span { font-size: 16px; }
+.mk-purse .mk-coin.gone { opacity: .18; transform: scale(.85); cursor: default; box-shadow: none; }
+.mk-flycoin { position: fixed; z-index: 50; pointer-events: none; transition: transform .34s ease-in, opacity .34s ease-in; filter: drop-shadow(0 3px 3px rgba(0,0,0,.35)); }
+@media (max-width: 500px) {
+  .mk-good { height: 52px; } .mk-goods { min-height: 52px; } .mk-ptag { font-size: 19px; }
+  .mk-purse { gap: 5px; padding: 6px 4px; } .mk-purse .mk-coin img { width: 40px; } .mk-purse .mk-coin.c-d img { width: 34px; } .mk-purse .mk-coin.c-p img { width: 37px; } .mk-purse .mk-coin.c-q img { width: 44px; }
+  .mk-tc img { width: 40px; } .mk-tc.c-d img { width: 34px; } .mk-tc.c-p img { width: 37px; } .mk-tc.c-q img { width: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .mk-good, .mk-flycoin, .mk-purse .mk-coin { transition: none; } }

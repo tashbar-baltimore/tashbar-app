@@ -74,6 +74,7 @@ module.exports = async function (browser) {
   const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
   const SHOTS = process.env.MK_SHOTS; if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
   /* what a boy who knows the answer does, for each kind; wrong = a wrong one on purpose */
+  const counterOk = [];   /* THE COUNTER: what each pay errand at the counter showed */
   async function act(pg, e, wrong) {
     /* the keypad (M5-REV1): he types the number, or the time as digits */
     const pad = e.kind === 'count' || e.kind === 'diff' || e.kind === 'rread' || e.kind === 'rdiff' || e.kind === 'tread' || e.kind === 'jug' || ((e.kind === 'graph' || e.kind === 'bar') && e.q !== 'most' && e.q !== 'fewest' && e.q !== 'set');
@@ -93,6 +94,27 @@ module.exports = async function (browser) {
     else if (e.kind === 'tread' || e.kind === 'count' || e.kind === 'diff' || e.kind === 'graph' || e.kind === 'rread' || e.kind === 'rdiff' || e.kind === 'bar') { const right = e.kind === 'tread' ? T(e.h, e.m) : String(e.n); const o = e.opts.map(String).find(x => wrong ? x !== right : x === right); await pg.click('.mk-pick[data-v="' + o + '"]'); }
     else if (e.kind === 'tset') { await pg.click('.mk-hand[data-h="min"]'); await pg.click('.mk-num[data-n="' + B.MP(e.m) + '"]');
       await pg.click('.mk-hand[data-h="hour"]'); await pg.click('.mk-num[data-n="' + (wrong ? e.h % 12 + 1 : e.h) + '"]'); await pg.click('#ring'); }
+    else if (e.kind === 'pay' && e.purse) {   /* THE COUNTER (G-MARKET-5): he pays from Eli's own handful of coins */
+      const q = (e.coinset || []).indexOf('q') >= 0, cs = B.fewest(e.n, q), tag = 'Market Street THE COUNTER (' + e.n + '¢): ', f = m => out.fails.push(tag + m);
+      const pv = e.purse.reduce((t, c) => t + B.CV[c], 0), hand = await pg.$$eval('.mk-pc', b => b.map(x => x.dataset.c));
+      if (hand.join() !== e.purse.join()) f('the coins on the screen are not his handful (' + hand.join() + ' / ' + e.purse.join() + ')');
+      if (!(pv > e.n)) f('his handful (' + pv + '¢) holds no more than the price: no choice to make');
+      if (!e.change && !(await pg.$('#goods .mk-good'))) f('no fruit on the counter for ' + e.what);
+      /* one coin on and back (catalog 084): the counter empties and the coin is his again */
+      await pg.click('.mk-pc:not(.gone)'); const on1 = await pg.$$eval('#tray .mk-tc', x => x.length); await pg.click('#tray .mk-tc');
+      const back = await pg.evaluate(() => ({ tray: document.querySelectorAll('#tray .mk-tc').length, gone: document.querySelectorAll('.mk-pc.gone').length }));
+      if (on1 !== 1 || back.tray || back.gone) f('a coin did not go onto the counter and back with a tap (' + on1 + ', ' + JSON.stringify(back) + ')');
+      for (const c of cs) await pg.click('.mk-pc:not(.gone)[data-c="' + c + '"]');
+      if (wrong) await pg.click('.mk-pc:not(.gone)');   /* one coin too many */
+      await pg.click('#paybtn');
+      await pg.waitForFunction(() => /¢/.test((document.querySelector('#mksum') || {}).textContent || ''), null, { timeout: 8000 }).catch(() => {});
+      const t = await pg.evaluate(() => ({ lab: [...document.querySelectorAll('#tray .mk-tc em')].map(x => +x.textContent), cv: [...document.querySelectorAll('#tray .mk-tc')].map(x => x.className.match(/c-(\w)/)[1]), sum: (document.querySelector('#mksum') || {}).textContent || '' }));
+      let run = 0; const want = t.cv.map(c => (run += B.CV[c]));
+      if (t.lab.join() !== want.join()) f('the count-on numbers ' + t.lab.join(',') + ' are not the running total ' + want.join(','));
+      if (t.cv.some((c, i) => i && B.CV[c] > B.CV[t.cv[i - 1]])) f('the shopkeeper did not count biggest coin first: ' + t.cv.join(''));
+      if (wrong ? !/too much/.test(t.sum) : t.sum !== e.n + '¢') f('the counter total says "' + t.sum + '"');
+      counterOk.push(e.n + '¢ ' + (wrong ? 'one too many: "' + t.sum + '"' : t.cv.join('') + ' counted ' + t.lab.join(',')));
+      return; }
     else if (e.kind === 'pay') { const cs = B.fewest(e.n, (e.coinset || []).indexOf('q') >= 0); if (wrong) cs.push('p'); for (const c of cs) await pg.click('.mk-coin[data-c="' + c + '"]'); await pg.click('#paybtn'); }
   }
   async function play(w, h, all, misses, lv) {
@@ -340,6 +362,16 @@ module.exports = async function (browser) {
   await drive(1366, 768, false); await drive(390, 844, false); await drive(1366, 768, true);
   for (const l of B.levels) await play(1366, 768, true, 2, l);
   for (const l of B.levels) await play(390, 844, false, 1, l);
+  /* THE COUNTER, dealt runs: every pay errand of every shop that has one, 3000 times each: his handful always holds the fewest coins for the
+     price and more than the price (a real choice), at most 11 coins, every fruit has its picture */
+  { const bad = [], kinds = {}; let n = 0;
+    for (const l of B.levels) for (let r = 0; r < 3000; r++) { const k = r % 8, e = l.make(k); if (!e || e.kind !== 'pay') continue; n++; kinds[l.id] = (kinds[l.id] || 0) + 1;
+      const pool = (e.purse || []).slice(), q = (e.coinset || []).indexOf('q') >= 0, need = B.fewest(e.n, q), pv = pool.reduce((t, c) => t + B.CV[c], 0);
+      const has = need.every(c => { const i = pool.indexOf(c); if (i < 0) return false; pool.splice(i, 1); return true; });
+      if (!e.purse || !has || !(pv > e.n) || e.purse.length > 11 || (!e.change && !/^(an apple|a pear|a peach|a bag of grapes|a plum|a banana|two apples)$/.test(e.what))) { bad.push(l.id + ' ' + JSON.stringify(e).slice(0, 140)); if (bad.length > 3) break; } }
+    if (bad.length) out.fails.push('Market Street THE COUNTER dealt: ' + bad.join(' | '));
+    else out.oks.push('Market Street THE COUNTER dealt: ' + n + ' pay errands (' + Object.keys(kinds).map(k => k + ' ' + kinds[k]).join(', ') + '): his handful always holds the fewest coins for the price, more than the price, at most 11 coins; every fruit has its picture'); }
+  if (counterOk.length) out.oks.push('Market Street THE COUNTER played: ' + counterOk.length + ' pay errands at the counter (a coin on and back, count-on biggest first, total on the counter): ' + counterOk.slice(0, 6).join(' | '));
   return out;
 };
 if (require.main === module) {

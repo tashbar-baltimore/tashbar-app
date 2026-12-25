@@ -50,8 +50,13 @@
     for (;;) { var cs = hand(maxD), t = sum(cs), o = [t, cs.length, t + (rnd(0, 1) ? 5 : -5)];
       if (o[2] > 0 && o[1] !== t && o[2] !== o[1]) return { kind: 'count', coins: cs, n: t, opts: shuf(o), ask: 'How much does Eli have?' }; }
   }
-  var FRUIT = ['an apple', 'a pear', 'a peach', 'a bag of grapes', 'an orange', 'a plum', 'a banana', 'two apples'];
-  function pay(lo, hi) { var n = rnd(lo, hi); return { kind: 'pay', n: n, what: FRUIT[rnd(0, FRUIT.length - 1)], ask: 'Pay ' + n + '¢.' }; }
+  var FRUIT = ['an apple', 'a pear', 'a peach', 'a bag of grapes', 'a plum', 'a banana', 'two apples'];   /* THE COUNTER: each has its library picture on the counter (no orange: none in the library) */
+  /* THE COUNTER (G-MARKET-5, 2026-12-25; GAME-DEPTH-AUDIT Market L1, catalog 038): Eli pays from his OWN handful of coins, not an endless
+     supply. It always holds one way to make the price (the fewest coins) and two more coins, so it holds more than the price: he must choose
+     which coins make it. One extra is the biggest coin that fits the price (paying it too is too much), one a nickel or a penny. */
+  function purse(n, q) { var set = q ? ['q', 'd', 'n', 'p'] : ['d', 'n', 'p'], big = set.filter(function (c) { return CV[c] <= n; })[0] || 'p';
+    return shuf(fewest(n, q).concat([big, rnd(0, 1) ? 'n' : 'p'])); }
+  function pay(lo, hi) { var n = rnd(lo, hi); return { kind: 'pay', n: n, purse: purse(n, false), what: FRUIT[rnd(0, FRUIT.length - 1)], ask: 'Pay ' + n + '¢.' }; }
   /* REV2: change is counted UP from the price: pennies to a 5, a nickel to a 10, dimes to 50, then quarters to 100 */
   function countUp(pr) { var c = pr, st = [];
     while (c % 5) { c++; st.push(c); } if (c % 10 && c < 100) { c += 5; st.push(c); }
@@ -129,7 +134,7 @@
       var t = sum(cs), o = [t, t - 15 * q, t + (rnd(0, 1) ? 5 : -5)];   /* the trap: a quarter counted as a dime */
       if (o[1] > 0 && o[2] > 0 && o[1] !== o[2] && t <= 99) return { kind: 'count', coins: cs, n: t, opts: shuf(o), ask: 'How much does Eli have?' }; }
   }
-  function qpay(lo, hi) { var n = rnd(lo, hi); return { kind: 'pay', n: n, coinset: ['q', 'd', 'n', 'p'], what: FRUIT[rnd(0, FRUIT.length - 1)], ask: 'Pay ' + n + '¢.' }; }
+  function qpay(lo, hi) { var n = rnd(lo, hi); return { kind: 'pay', n: n, coinset: ['q', 'd', 'n', 'p'], purse: purse(n, true), what: FRUIT[rnd(0, FRUIT.length - 1)], ask: 'Pay ' + n + '¢.' }; }
   /* cups, pints, quarts (g2-math/cap1, seat M1 asked): the lesson's own glass (1 cup), bottle (1 pint) and pitcher (1 quart) */
   var JV = { cup: 1, pint: 2, quart: 4 }, JS = { cup: 'cups', pint: 'pints', quart: 'quarts' }, J1 = { cup: 'cup', pint: 'pint', quart: 'quart' };
   function jug(from, to) { var k = from === 'quart' && to === 'pint' ? rnd(1, 4) : rnd(2, from === 'quart' && to === 'cup' ? 3 : 5), n = k * JV[from] / JV[to];
@@ -152,7 +157,7 @@
     return { kind: 'heavy', h: h, unit: unit, items: items, right: items.indexOf(yes), ask: 'Which one do we weigh in ' + unit + '?' }; }
   /* change from a dollar (g2-math/money2): count up from the price to 100 */
   function change(by5) { var pr = by5 ? m5(3, 18) : rnd(21, 94); if (pr % 5 === 0 && !by5) pr++;
-    return { kind: 'pay', n: 100 - pr, price: pr, coinset: ['q', 'd', 'n', 'p'], change: true, what: 'his change', ask: 'Eli paid $1 for ' + pr + '¢. Give his change.' }; }
+    return { kind: 'pay', n: 100 - pr, price: pr, coinset: ['q', 'd', 'n', 'p'], purse: purse(100 - pr, true), change: true, what: 'his change', ask: 'Eli paid $1 for ' + pr + '¢. Give his change.' }; }
   /* the ruler counter (g2-math/len1 inches, len2 centimeters): a ruler is a number line */
   function rread(u, max, trap) { for (;;) { var n = rnd(2, max - 3), s0 = trap ? rnd(1, Math.min(4, max - n)) : 0, o = [n];
       [s0 + n, n + 1, n - 1, n + 2].forEach(function (x) { if (o.length < 3 && x > 0 && x <= max && o.indexOf(x) < 0) o.push(x); });

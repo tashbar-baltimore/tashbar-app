@@ -26,7 +26,10 @@
     fronts: '/pics/mkt-shopfronts.webp', ribbon: '/pics/mkt-ribbon.webp', cube: '/pics/mkt-cube.webp', wood: '/pics/game-tex-planks.webp',
     evening: '/pics/mkt-street-evening.webp', dovi: '/pics/bake-bike.webp', door: '/pics/mkt-zeidy-door.webp',
     apple: '/pics/kabc-pic-apple.webp', pear: '/pics/kabc-pic-pear.webp', banana: '/pics/kabc-pic-banana.webp', grape: '/pics/kabc-pic-grapes.webp',
-    coin: { p: '/pics/g2m-coin-penny.webp', n: '/pics/g2m-coin-nickel.webp', d: '/pics/g2m-coin-dime.webp', q: '/pics/g2m-coin-quarter.webp' } };
+    coin: { p: '/pics/g2m-coin-penny.webp', n: '/pics/g2m-coin-nickel.webp', d: '/pics/g2m-coin-dime.webp', q: '/pics/g2m-coin-quarter.webp' },
+    /* THE COUNTER: what he buys sits on the counter with its price tag (library cut-outs) */
+    fruit: { 'an apple': ['/pics/kabc-pic-apple.webp'], 'a pear': ['/pics/kabc-pic-pear.webp'], 'a peach': ['/pics/px-peach.webp'], 'a bag of grapes': ['/pics/kabc-pic-grapes.webp'],
+      'a plum': ['/pics/px-plum.webp'], 'a banana': ['/pics/kabc-pic-banana.webp'], 'two apples': ['/pics/kabc-pic-apple.webp', '/pics/kabc-pic-apple.webp'] } };
   var SHOP = { ribbon: { bg: PIC.street, alt: 'A stone street with a shop window and a shul' }, clock: { bg: PIC.tower, alt: 'A town square with a tall clock tower' },
     stall: { bg: PIC.square, alt: 'A market square with fruit stalls under striped awnings' }, signs: { bg: PIC.street, alt: 'A stone street with a shop window and a shul' }, final: { bg: PIC.tower, alt: 'The clock tower at dusk: Shabbos is near' }, shelf: { bg: PIC.square, alt: 'A market square with fruit stalls under striped awnings' } };
   var FRONT = { stall: [0, 'The fruit shop'], shelf: [0, 'The fruit shop'], ribbon: [1, 'The ribbon shop'], signs: [2, 'The sign-maker\'s shop'] };
@@ -280,6 +283,7 @@
     if (e.kind === 'tset') return '<div class="mk-clockwrap">' + clock() + '</div><div class="mk-hands"><button class="mk-hand on" data-h="min">Long hand</button><button class="mk-hand" data-h="hour">Short hand</button></div>' +
       '<button class="mk-gold" id="ring">Ring the bell</button>';
     if (e.kind === 'tread') return '<div class="mk-clockwrap">' + clock() + '</div><div class="mk-picks">' + e.opts.map(function (o) { return '<button class="mk-pick" data-v="' + esc(o) + '">' + esc(o) + '</button>'; }).join('') + '</div>';
+    if (e.kind === 'pay' && e.purse) return counter(e);
     if (e.kind === 'pay') return '<div class="mk-tray" id="tray" aria-label="The tray"><span class="mk-traynote">Tap a coin to put it in.</span></div>' +
       '<div class="mk-bank">' + (e.coinset || ['d', 'n', 'p']).map(function (c) { return '<button class="mk-coin c-' + c + '" data-c="' + c + '" aria-label="' + B.CN[c] + '"><img src="' + PIC.coin[c] + '" alt=""><span>' + B.CV[c] + '¢</span></button>'; }).join('') + '</div>' +
       '<button class="mk-gold" id="paybtn">Pay</button>';
@@ -390,11 +394,56 @@
       $('#more').onclick = function () { if (busy || cur.n >= 12) return; cur.n++; draw(); if (K) K.sound('game-sfx-click', 0.4); };
       $('#less').onclick = function () { if (busy || !cur.n) return; cur.n--; draw(); };
       $('#done').onclick = function () { if (!cur.n) { say('Lay some cubes first.'); return; } answer(cur.n, $('#done')); }; }
-    if (e.kind === 'pay') {
+    if (e.kind === 'pay' && e.purse) { cur.tray = []; cur.t0c = 0;
+      [].forEach.call(card.querySelectorAll('.mk-pc'), function (b) { b.onclick = function () { if (busy || cur.tallying || b.classList.contains('gone')) return; cur.tray.push(+b.dataset.i); flyCoin(b, true); trayDraw2(); if (K) K.sound('sfx-coin-1', 0.45); }; });
+      $('#paybtn').onclick = function () { if (busy || cur.tallying) return; if (!cur.tray.length) { say('Put coins on the counter first.'); return; } tally(e, $('#paybtn')); };
+    } else if (e.kind === 'pay') {
       cur.tray = [];
       [].forEach.call(card.querySelectorAll('.mk-coin'), function (b) { b.onclick = function () { if (busy || cur.tray.length >= 12) return; cur.tray.push(b.dataset.c); trayDraw(); if (K) K.sound('sfx-coin-1', 0.45); }; });
       $('#paybtn').onclick = function () { if (!cur.tray.length) { say('Put coins in the tray first.'); return; } answer(cur.tray.slice(), $('#paybtn')); };
     }
+  }
+  /* ---------- THE COUNTER (G-MARKET-5, 2026-12-25; GAME-DEPTH-AUDIT Market L1 'shop hands place real coins'; catalog 001 002 038 029 044 047 084 085) ----------
+     The fruit and its price tag sit on the counter; under it, Eli's own coins (e.purse, from the bank: one way to make the price and two more).
+     He moves coins onto the counter and back (a tap). Pay: the shopkeeper counts them on, biggest first, a number over each coin; then the judge.
+     Right: the fruit goes into the wagon. Too much or not enough: the total stays on the counter in red and the miss card says why. */
+  function counter(e) {
+    var tag = e.change ? '<span class="mk-ptag big">It costs ' + e.price + '¢</span><span class="mk-ptag big">Eli gave $1</span>' : '<span class="mk-ptag">' + e.n + '¢</span>',
+      goods = e.change ? '' : (PIC.fruit[e.what] || []).map(function (u) { return '<img class="mk-good" src="' + u + '" alt="' + esc(e.what) + '">'; }).join('');
+    return '<div class="mk-counter"><div class="mk-goods" id="goods">' + goods + tag + '</div>' +
+      '<div class="mk-tray mk-ctop" id="tray" aria-label="The counter"><span class="mk-traynote">Tap Eli\'s coins to put them here.</span></div><div class="mk-sum" id="mksum" aria-live="polite"></div></div>' +
+      '<div class="mk-purse" id="purse" aria-label="Eli\'s coins">' + e.purse.map(function (c, i) {
+        return '<button class="mk-coin mk-pc c-' + c + '" data-c="' + c + '" data-i="' + i + '" aria-label="' + B.CN[c] + ', ' + B.CV[c] + ' cents"><img src="' + PIC.coin[c] + '" alt=""><span>' + B.CV[c] + '¢</span></button>'; }).join('') + '</div>' +
+      '<button class="mk-gold" id="paybtn">Pay</button>';
+  }
+  function still() { return !!(K && K.still && K.still()); }
+  /* a coin slides from where it was to where it goes (no slide in Calm) */
+  function flyCoin(from, toCounter) { if (still()) return; var t = toCounter ? $('#tray') : null, r = from.getBoundingClientRect(); if (!t) return;
+    var q = t.getBoundingClientRect(), g = document.createElement('img'); g.src = from.querySelector('img').src; g.className = 'mk-flycoin'; g.alt = '';
+    g.style.left = r.left + 'px'; g.style.top = r.top + 'px'; g.style.width = r.width * 0.8 + 'px'; document.body.appendChild(g);
+    requestAnimationFrame(function () { g.style.transform = 'translate(' + (q.left + q.width / 2 - r.left - r.width / 2) + 'px,' + (q.top + q.height / 2 - r.top - r.height / 2) + 'px) scale(.8)'; g.style.opacity = '0.2'; });
+    setTimeout(function () { g.remove(); }, 380); }
+  function trayDraw2() {
+    var e = cur.e, t = $('#tray'); if (!t) return;
+    [].forEach.call(document.querySelectorAll('.mk-pc'), function (b) { b.classList.toggle('gone', cur.tray.indexOf(+b.dataset.i) >= 0); b.disabled = cur.tray.indexOf(+b.dataset.i) >= 0; });
+    t.innerHTML = cur.tray.length ? cur.tray.map(function (i, k) { var c = e.purse[i]; return '<button class="mk-tc c-' + c + '" data-k="' + k + '" aria-label="Take back a ' + B.CN[c] + '"><img src="' + PIC.coin[c] + '" alt=""><em></em></button>'; }).join('')
+      : '<span class="mk-traynote">Tap Eli\'s coins to put them here.</span>';
+    [].forEach.call(t.querySelectorAll('.mk-tc'), function (b) { b.onclick = function () { if (busy || cur.tallying) return; cur.tray.splice(+b.dataset.k, 1); trayDraw2(); }; });   /* catalog 084: a coin goes back with one tap */
+    var s = $('#mksum'); if (s) { s.textContent = ''; s.className = 'mk-sum'; }
+  }
+  /* Pay: the shopkeeper counts on, biggest coin first (the way the lesson teaches), one number over each coin; then the judge decides */
+  function tally(e, btn) {
+    cur.tallying = true; var t0 = Date.now();
+    cur.tray.sort(function (a, b) { return B.CV[e.purse[b]] - B.CV[e.purse[a]]; }); trayDraw2();
+    var coins = cur.tray.map(function (i) { return e.purse[i]; }), els = document.querySelectorAll('#tray .mk-tc'), run = 0, k = 0, gap = still() ? 0 : Math.round(330 / (window.GKIT_SPEED || 1));
+    var step = function () {
+      if (k < coins.length) { run += B.CV[coins[k]]; var x = els[k]; if (x) { x.querySelector('em').textContent = run; x.classList.add('on'); } if (K && gap) K.sound('sfx-coin-1', 0.35); k++; return gap ? setTimeout(step, gap) : step(); }
+      var s = $('#mksum'), ok = run === e.n; if (s) { s.textContent = run + '¢' + (ok ? '' : run > e.n ? ': too much' : ': not enough'); s.className = 'mk-sum ' + (ok ? 'ok' : 'no'); }
+      cur.tallying = false; if (cur.t0) cur.t0 += Date.now() - t0;   /* the count is the shopkeeper's time, not his */
+      if (ok && !still()) { [].forEach.call(document.querySelectorAll('#goods .mk-good'), function (g) { g.classList.add('mk-bought'); }); if (K) K.sound('sfx-coin-stack-1', 0.5); }
+      answer(coins, btn);
+    };
+    step();
   }
   function trayDraw() {
     var t = $('#tray'); var order = cur.tray.map(function (c, i) { return { c: c, i: i }; });
