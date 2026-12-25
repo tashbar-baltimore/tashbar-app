@@ -29,6 +29,7 @@ const wrapA = (d) => { while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI
     kitSeen = s.kit;
     if (shots && Date.now() - lastShot > 15000 && shotN < 8) { lastShot = Date.now(); await p.screenshot({ path: shots + '-' + (shotN++) + '.png' }); }
     if (s.land) { goal = null; await key('l', 0); await key('r', 0); await key('s', 0); continue; }
+    if (process.env.DBG && !s.hold.length) console.error(JSON.stringify(await p.evaluate(() => { const v = window.__valley, s = v.state(), G = v.P.goal; return { t: +v.P.t.toFixed(1), ap: s.ap, v: s.v, land: s.land, gk: G && G.post ? G.post.k : G ? 'flag' : null, leg: G && G.leg, e: G && G.e, slowKey: !!0 }; })) + ' held.s=' + held.s);
     if (!s.hold.length) {   // land: nearest airstrip, onto its line, slow down
       if (!goal || !goal.post) { const P = s.posts.slice().sort((a, c) => Math.hypot(a.cx - s.x, a.cz - s.z) - Math.hypot(c.cx - s.x, c.cz - s.z))[0]; const f = [Math.sin(s.h), -Math.cos(s.h)]; goal = { post: P, e: f[0] * P.dx + f[1] * P.dz >= 0 ? 1 : -1, leg: 1 };
         if (touch) { await key('l', 0); await key('r', 0); await key('s', 0); await tapEl((k) => { const e = window.__valley.POSTS[k].el; if (!e || e.style.display === 'none') return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }, P.k); } }

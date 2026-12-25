@@ -352,9 +352,10 @@ function frame(now) {
 function goalPoint(G) {   /* a flag: fly to it. An airstrip: first to a point on its line, well back, then down the line */
   if (!G.post) return [G.x, G.z, true];
   const p = G.post, f = fwd(P.h), e = G.e || (f.x * p.dx + f.z * p.dz >= 0 ? 1 : -1); G.e = e; const ux = p.dx * e, uz = p.dz * e, ax = P.x - p.cx, az = P.z - p.cz, a = ax * ux + az * uz, b = -ax * uz + az * ux;
-  if (G.leg !== 2 && (a > -60 || Math.abs(b) > 10 || Math.abs(wrapA(P.h - headOf(ux, uz))) > 0.5)) { const qx = p.cx - ux * 135, qz = p.cz - uz * 135; if (Math.hypot(qx - P.x, qz - P.z) < 26) G.leg = 2; else return [qx, qz, false]; }
-  G.leg = 2; if (a > -16) { G.leg = 0; G.e = -e; }
-  const ca = Math.min(a + Math.max(38, P.v * 2.4), -10); return [p.cx + ux * ca, p.cz + uz * ca, false]; }   /* on the line: chase a point on the centre line just ahead, so he comes in straight down the lamps */
+  const dh = Math.abs(wrapA(P.h - headOf(ux, uz)));
+  if (G.leg === 2 && (a > -16 || (a > -70 && (Math.abs(b) > 14 || dh > 0.55)))) { G.leg = 1; if (a > -16) { G.e = -e; return [p.cx + ux * 175, p.cz + uz * 175, false]; } }   /* past it: come round from the other end */   /* not lined up close in (or past it): go back out and come round */
+  if (G.leg !== 2) { if (a < -110 && Math.abs(b) < 45) G.leg = 2; else return [p.cx - ux * 175, p.cz - uz * 175, false]; }   /* out to a point well down the line */
+  const ca = Math.min(a + Math.max(40, P.v * 2.5), -10); return [p.cx + ux * ca, p.cz + uz * ca, false]; }   /* on the line: chase a point on the centre line just ahead, so he comes in straight down the lamps */
 function step(dt) {
   P.t += dt;
   if (P.land) return landStep(dt);
@@ -399,7 +400,7 @@ function render(dt) {
 /* flags over each house; off the screen, an arrow at the edge with the number; airstrip chips when the hold is empty */
 const edges = [], ons = [];
 POSTS.forEach((p) => { const el = document.createElement('div'); el.className = 'tg post'; el.style.display = 'none'; $('labels').appendChild(el); p.el = el; p.G = { post: p, done: 0 };
-  el.addEventListener('pointerdown', (e) => { e.stopPropagation(); p.G.leg = 0; p.G.e = 0; P.goal = p.G; }); });   /* tap an airstrip: the plane flies round onto its line */
+  el.addEventListener('pointerdown', (e) => { e.stopPropagation(); if (P.goal !== p.G) { p.G.leg = 0; p.G.e = 0; } P.goal = p.G; }); });   /* a second tap on the same airstrip keeps the approach he is on */   /* tap an airstrip: the plane flies round onto its line */
 function place(el, x, y, z, txt) {
   const v = tmp.set(x, y, z).project(camera), W = innerWidth, Hh = innerHeight; let sx = (v.x + 1) / 2 * W, sy = (1 - v.y) / 2 * Hh; const behind = v.z > 1;
   const pad = 40, top = W < 600 ? 168 : 110, bot = Hh - (W < 600 ? 160 : 120), on = !behind && sx > pad && sx < W - pad && sy > top && sy < bot;
