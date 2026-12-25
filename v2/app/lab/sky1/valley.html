@@ -354,7 +354,7 @@ function goalPoint(G) {   /* a flag: fly to it. An airstrip: first to a point on
   const p = G.post, f = fwd(P.h), e = G.e || (f.x * p.dx + f.z * p.dz >= 0 ? 1 : -1); G.e = e; const ux = p.dx * e, uz = p.dz * e, ax = P.x - p.cx, az = P.z - p.cz, a = ax * ux + az * uz, b = -ax * uz + az * ux;
   if (G.leg !== 2 && (a > -60 || Math.abs(b) > 10 || Math.abs(wrapA(P.h - headOf(ux, uz))) > 0.5)) { const qx = p.cx - ux * 135, qz = p.cz - uz * 135; if (Math.hypot(qx - P.x, qz - P.z) < 26) G.leg = 2; else return [qx, qz, false]; }
   G.leg = 2; if (a > -16) { G.leg = 0; G.e = -e; }
-  const ca = Math.min(a + 38, -10); return [p.cx + ux * ca, p.cz + uz * ca, false]; }   /* on the line: chase a point on the centre line just ahead, so he comes in straight down the lamps */
+  const ca = Math.min(a + Math.max(38, P.v * 2.4), -10); return [p.cx + ux * ca, p.cz + uz * ca, false]; }   /* on the line: chase a point on the centre line just ahead, so he comes in straight down the lamps */
 function step(dt) {
   P.t += dt;
   if (P.land) return landStep(dt);
