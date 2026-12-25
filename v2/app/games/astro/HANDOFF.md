@@ -1,6 +1,6 @@
 # Astro Mission (ADV-ASTRO): HANDOFF
 
-Adventure #13 of Meir's 20 (docs/v2-all/GAMES-2-REBUILD.md): "Astro Mission: fly through space; powers and big numbers steer the ship."
+Adventure #8 of Meir's 20 (docs/v2-all/GAMES-2-REBUILD.md): "Astro Mission: fly through space; powers and big numbers steer the ship."
 Skill: g8-math/exp9 (MATH.ALG.L09.02), "I can use the power rules, and write big and small numbers with powers of 10."
 
 ## What a boy does
