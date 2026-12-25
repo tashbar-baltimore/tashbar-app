@@ -1,0 +1,24 @@
+{
+ "seat": "REV-ADV-ROYAL-QUEST",
+ "reviewer": "session_01T4M7XogVSThs6dthWizYv6 (built, fixed and reviewed none of Royal Quest)",
+ "builder": "session_01GJ5WbCc9qXsQuKPZe1z4ev",
+ "commit": "57e88c0f7",
+ "branch": "claude/blissful-cerf-5glgf2",
+ "date": "2026-12-25",
+ "verdict": "NOT PASSED (2 MUST)",
+ "how": "Exact 57e88c0f7 in its own worktree. Read all 36 stories, every claim, proof, road and why line, and every before/after order in bank.js as a reading teacher. Ran v2/tests/royal-quest.js. Probe rev-adv-royal-quest-probe.js (copy into v2/tests/): each realm at 1366 and 390: the walk, the first scored stop, a wrong choice and its line; screenshots looked at.",
+ "kits": "royal-quest.js 11 ok, 0 fails. Probe 14 ok, 0 page errors.",
+ "good": [
+  "The reading is right and teaches the r4 skills: every gate proof is the one sentence that shows the claim (look-alikes true but not proof), every wrong road has its own line back to the clue (\"The story never says his hands were cold. Find the clue about the oven.\"), every before/after mill story is ordered right in time (m7-m12 checked), and the step named first in the words is called out by name.",
+  "Stories are short (at most 45 words), kind, our own; How to do it gives the method, the lantern gives the first step only and pays nothing; wrong choices are crossed out."
+ ],
+ "must": [
+  "MUST-W1 (plain words): story g11 asks \"Which sentence proves that Eli went out of his way to help?\". \"Went out of his way\" is a figure of speech (and here a pun on walking him home). Say it plainly, e.g. \"Eli did more than his job to help the boy\" or \"Eli made sure the boy got home\".",
+  "MUST-V1 (art rule and the 00:52 directive): the messenger, the castle wall, the banners, the arches (plain green blocks), the brambles and the fences are drawn in code on a 2D canvas; only the far panoramas are library pictures. A stick-figure hero walking past flat shapes is the \"cheap\" look the directive rules out, and the art rule says the scene and the pieces he moves come from the library. Fix: library art for the messenger (cast boy), the wall, the gate, the arches and the mill cart and crates (order what is missing)."
+ ],
+ "should": [
+  "At 1366 the 4th banner of the gate sits behind the question card, so he cannot see or walk to it (the number key and the card still work).",
+  "The first scored stop shows \"Together, right!\" from the step before, and the header says \"stop 3\" while the card says \"Scroll 1 of 5\"; use one count.",
+  "At 390 the mill card covers the scene: the cart and crates are not seen while he loads them (the choice list does the loading)."
+ ]
+}
