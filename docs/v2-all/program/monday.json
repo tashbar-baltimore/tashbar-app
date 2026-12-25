@@ -202,7 +202,7 @@
   "REV-ADV-ANCIENT": "FREE: a fresh session that built none of Ancient Expedition; cold play of f6e6c2f3b at 1366 and 390, a whole dig, a wrong plate, doorway and spelling; lock claude/claim-rev-adv-ancient",
   "ADV-MARKET-EMPIRE": "session_01MRZDZKboirjkST1PMyDqfu (claimed 2026-12-25 UTC; Market Empire, adventure #17; v2/app/games/empire/ only; lock claude/claim-adv-market-empire, work branch claude/sweet-hopper-nqrac6): Level 7 percents (g7-math/pct8): BUILT, review 1 fixed at 427917c (empire.js 14 ok); REV-ADV-MARKET-EMPIRE FREE",
   "REV-ADV-MARKET-EMPIRE": "FREE: a fresh session that built none of Market Empire; cold play of 427917c at 1366x768, 1366x650 and 390, a whole day with misses; lock claude/claim-rev-adv-market-empire",
-  "REV-ADV-PARKOUR": "session_01MRZDZKboirjkST1PMyDqfu (taken 2026-12-25 UTC; fresh, built none of Skyline Parkour; lock claude/claim-rev-adv-parkour at 1863ceb)",
+  "REV-ADV-PARKOUR": "DONE by session_01MRZDZKboirjkST1PMyDqfu (fresh): Skyline Parkour 1863ceb PASSED, 0 MUST, 4 SHOULD (parkour.js 13 ok; 264,000-job fuzz clean; played at 1366, 911x512, 390)",
   "ADV-CITY": "session_01MRZDZKboirjkST1PMyDqfu (claimed 2026-12-25 UTC; City Rescue, adventure #11; v2/app/games/city/ only; lock claude/claim-adv-city, work branch claude/sweet-hopper-nqrac6): new game, Grade 6 ratios, unit rates and map scale (g6-math/ratio7) as city rescue logistics; DUPLICATE of seat 01GJ5 (its row came first): stopped at 17009dc for COORD's pick",
   "ADV-HEIST": "session_01T5wrckFSCrPUyjnVgCnvHP (claimed 2026-12-24 06:15 UTC; The Great Heist Mystery, adventure #9; v2/app/games/heist/ only)"
  },
