@@ -219,7 +219,7 @@
   "REV-FIX-G3-67-SETB": "FREE: a fresh session (not session_01T4M7XnZTz6DF62uWZKaGGp) reads the diff of cc895ec72 and runs G2ONLY=grammar/g3-67 g2-math-pv.js several times (390 with misses); lock claude/claim-rev-fix-g3-67-setb",
   "FIX-KIT-FLAKES": "session_01T4M7XnZTz6DF62uWZKaGGp: DONE 2026-12-25 ~23:40 UTC, patches for the candidate in docs/v2-all/handoffs/fix-kit-flakes/ (bd05edb on claude/confident-cray-hcs8o2): ALL-3.patch (src/BonusOffer.html 1 line, tests/lib/k1fast.js, tests/lib/shell-city.js), each cause reproduced before and gone after",
   "K1-SKY": "session_01GJ5WbBinfdatYX1gBAU2uy (claimed 2026-12-25 22:45 UTC; lock claude/claim-k1-sky; work branch claude/sleepy-faraday-ohtytz; G-SKY owner session_01CJTs1e6W2GzodvonyEiUTT quiet since 12-24 06:14, two-hour rule; layers on SKY-LABEL.patch d903d0e65 (bank.js only), touches game.js/sky.css only): K1-GAME-OVERHAUL lane 4 on Sky Bridges, the 8 G1 math rungs (add1 addsub dbl cback): cold pre-reader look first, then the pre-reader layer (spoken ask, muted Watch me, Together, no reading needed to do the math); private proof, fresh review after",
-  "REV-FIX-G3-67-ALTS": "session_01T5wrco47A5hZZ6LhGnpp1T (claimed 2026-12-25 ~22:25 UTC; fresh): review exact 83a8975f9 (g3-67 alt orders); lock claude/claim-rev-fix-g3-67-alts",
+  "REV-FIX-G3-67-ALTS": "PASSED by session_01T5wrco47A5hZZ6LhGnpp1T (fresh) on exact 83a8975f9: 0 MUST, SHOULD-1 is shared pv.js (FIX-WBUILD-FIRST-CAP); record docs/v2-gallery/reviews/rev-fix-g3-67-alts.json",
   "REV-FIX-KIT-FLAKES": "FREE: a fresh session (not session_01T4M7XnZTz6DF62uWZKaGGp) reads ALL-3.patch against 4bf441eb4, runs the three probes in the handoff folder before/after; lock claude/claim-rev-fix-kit-flakes"
  },
  "owner": {
