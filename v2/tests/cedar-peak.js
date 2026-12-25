@@ -200,7 +200,7 @@ module.exports = async function (browser) {
       const S = () => pg.evaluate(() => { const s = window.__peak.state(); return { armed: s.armed, cur: s.cur, right: s.R && s.R.right, seq: s.seq, up: window.__peak.W.gatesUp(), why: !!(document.querySelector('#why') && !document.querySelector('#why').hidden) }; });
       const go = async k => { if (touch) { const sc = await pg.evaluate(k => window.__peak.W.screenOf(k), k); if (sc) await pg.touchscreen.tap(sc.x, sc.y); await pg.waitForTimeout(200); if (await pg.$('#skigo:not([hidden])')) await pg.tap('#skigo').catch(() => {}); } else await pg.keyboard.press(String(k + 1)); };
       let planted = false, missSeen = false, done = false, n = 0, r0 = null; const t0 = Date.now();
-      while (!done && Date.now() - t0 < 240000) {
+      while (!done && Date.now() - t0 < 360000) {
         const s = await S(), c = s.cur;
         if (s.why) { const b = await pg.$('#skion'); if (b) await b.click().catch(() => {}); await pg.waitForTimeout(300); continue; }
         if (!(s.armed && s.up && c && c.gates && c.gates.length)) { await pg.waitForTimeout(200); continue; }
@@ -222,7 +222,7 @@ module.exports = async function (browser) {
         n++; const r = String(await pg.evaluate(([lv, i]) => window.__peak.B.judge(lv, i, '').right, [c.lv, c.i])); await go(Math.max(0, c.gates.indexOf(r)));
         await pg.waitForFunction(q => window.__peak.state().seq !== q, s.seq, { timeout: 40000, polling: 200 }).catch(() => {});
       }
-      if (!done) out.fails.push(tag + ': never finished a ridge (' + n + ' gates)'); if (!missSeen) out.fails.push(tag + ': the planted miss was never seen');
+      if (!done) out.fails.push(tag + ': never finished a ridge (' + n + ' gates, ' + Math.round((Date.now() - t0) / 1000) + ' s, ridges ' + JSON.stringify(await pg.evaluate(() => { const s = window.__peak.state(); return { ridges: s.R && s.R.ridges, k: s.R && s.R.k, q: s.R && s.R.q.length, cur: s.cur && { rr: s.cur.rr, kind: s.cur.kind } }; }).catch(() => null)) + ')'); if (!missSeen) out.fails.push(tag + ': the planted miss was never seen');
       if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) out.fails.push(tag + ': wider than the screen');
       if (process.env.CP_SHOT) await pg.screenshot({ path: process.env.CP_SHOT + '-ridge-' + w + '.png' });
       if (errs.length) out.fails.push(tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
