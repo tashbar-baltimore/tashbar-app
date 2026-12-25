@@ -40,7 +40,7 @@ Lock `claude/claim-g-market-depth` (at `c4d27681b`). Built on exact `c4d27681b` 
 | c-clock, after the scroll fix | 390 touch | scrollLeft 0 for the whole run |
 
 - Sounds are logged in order (bell as the row comes into view, pop on a right crate, boing on a wrong one). Mute was checked in REV-G-MARKET-8 on the same `GKIT.sound` path; the new sounds use that path.
-- Full `node v2/tests/market.js`: see the commit after this one (it was run with the code before the gate-star rule).
+- Full `node v2/tests/market.js`: **0 fails** (all sections). The older checks (THE RUN, the corner plays) now get a small picker that picks the right crate or gate for them, the way a boy who knows it would, so they test what they tested before. THE RUN's first stretch may take up to 16 s, not 12, because it now has the stall (12-13 s measured at 390 and in Calm).
 
 ## Open (for the reviewer, not me)
 - Is three picks per mission too many for K? The street of mission 1 used to be free driving.

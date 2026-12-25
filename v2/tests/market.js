@@ -201,6 +201,12 @@ module.exports = async function (browser) {
     await ctx.close();
   }
   /* ---------- 3. THE RUN (drive.js, G-MARKET "GAME LOOP FIRST"): he steers, it does not drive for him, nothing moves while he thinks ---------- */
+  /* G-MARKET DEPTH: the checks below test other parts of the street; at Zeidy's list stall (mission 1) and the turbo gate (mission 3) this picks the right one for them,
+     the way a boy who knows it would (the stall and gate themselves are checked in g2run and g2pick). */
+  function picker(pg) { let on = true; (async () => { while (on) { try {
+      const c = await pg.evaluate(() => { const C = window.MKDRIVE && window.MKDRIVE.corner, r = window.MKDRIVE && window.MKDRIVE.race; return C && C.mode && C.mode !== 'corner' && C.shown && !C.passed && r ? { right: C.right, lane: r.lane } : null; });
+      if (c && on) { let l = c.lane; while (l !== c.right) { await pg.keyboard.press(l > c.right ? 'ArrowUp' : 'ArrowDown'); l += l > c.right ? -1 : 1; } await pg.keyboard.press('ArrowRight'); await pg.waitForTimeout(700); }
+    } catch (e) {} await new Promise(r => setTimeout(r, 200)); } })(); return () => { on = false; }; }
   async function drive(w, h, calm) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], tag = 'THE RUN ' + w + 'x' + h + (calm ? ' Calm' : '');
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
@@ -225,12 +231,13 @@ module.exports = async function (browser) {
       else if (!st.hops) out.fails.push('Market Street ' + tag + ': Space did not hop');
       else out.oks.push('Market Street ' + tag + ': he steers (keys ' + [l0, l1, l2].join('>') + ', a tap on the near lane > ' + l3 + ') and hops');
       /* at the shop: nothing moves while he thinks (Dovi waits too) */
-      await pg.waitForFunction(() => !window.MKDRIVE.running && document.querySelector('.mk-card .mk-ask'), null, { timeout: 20000 });
+      const stopPick = picker(pg);
+      await pg.waitForFunction(() => !window.MKDRIVE.running && document.querySelector('.mk-card .mk-ask'), null, { timeout: 20000 }); stopPick();
       const a = await pg.evaluate(() => window.__market.state().race.rival); await pg.waitForTimeout(1500); const b2 = await pg.evaluate(() => window.__market.state().race.rival);
       if (a !== b2) out.fails.push('Market Street ' + tag + ': Dovi moved while he was thinking (' + a + ' > ' + b2 + ')');
       const leg = await pg.evaluate(() => window.MKDRIVE.legs[0]), fps = await pg.evaluate(() => window.MKDRIVE.fps[0]);
       out.oks.push('Market Street ' + tag + ': first stretch ' + leg.secs + ' s, ' + leg.bumps + ' bumps, ' + leg.apples + ' apples; frames (simulated, SwiftShader) ' + JSON.stringify(fps) + '; Dovi waits while he thinks');
-      if (leg.secs < 2.5 || leg.secs > 12) out.fails.push('Market Street ' + tag + ': the first stretch took ' + leg.secs + ' s (want about 4 to 8)');
+      if (leg.secs < 2.5 || leg.secs > 16) out.fails.push('Market Street ' + tag + ': the first stretch took ' + leg.secs + ' s (want about 4 to 8, and up to 16 with Zeidy\'s list stall on it)');   /* G-MARKET DEPTH: the first stretch now has the stall (12-13 s measured at 390 and in Calm) */
     } catch (e) { out.fails.push('Market Street ' + tag + ': ' + String(e).slice(0, 220)); }
     if (errs.length) out.fails.push('Market Street ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
     await ctx.close();
@@ -258,6 +265,7 @@ module.exports = async function (browser) {
       if (a.r.me !== b.r.me || a.r.rival !== b.r.rival || a.r.lane !== b.r.lane) bad('the street moved while paused (' + a.r.me + ' > ' + b.r.me + ', lane ' + a.r.lane + ' > ' + b.r.lane + ')');
       await pg.click('#pzgo'); await pg.waitForTimeout(500); const c = await D(); if (c.run && c.r.me === b.r.me) bad('Keep going did not go on');
       /* the first errand: Pause mid-question keeps the card; then right the first time banks a turbo */
+      const stopPick = picker(pg);   /* G-MARKET DEPTH: the list stall on the way */
       await pg.waitForFunction(() => !window.MKDRIVE.running && document.querySelector('.mk-card .mk-ask'), null, { timeout: 30000 });
       await pg.click('#pz'); const card = await pg.evaluate(() => !!document.querySelector('.mk-card .mk-ask') && !!document.querySelector('.mk-pause')); await pg.keyboard.press('Escape');
       if (!card) bad('Pause during an errand lost the card or showed no break screen');
@@ -269,11 +277,12 @@ module.exports = async function (browser) {
       await pg.keyboard.down('ArrowRight'); await pg.waitForTimeout(700); await pg.keyboard.up('ArrowRight'); d = await D();
       if (!(d.s.fastSecs > 0.3)) bad('holding the right arrow did not run faster (' + d.s.fastSecs + ' s)');
       /* ADOPTED 19:43: errands 1-3 are mission 1 (the Shop Run, no corners); the first corner is on the stretch after errand 3 (mission 2) */
-      if (d.c) bad('a corner in mission 1 (the stretch after errand 1)');
-      for (let n = 0; n < 3 && !d.c; n++) { await pg.waitForFunction(() => !window.MKDRIVE.running && document.querySelector('.mk-card .mk-ask'), null, { timeout: 40000 });
+      if (d.c && d.c.mode === 'corner') bad('a corner in mission 1 (the stretch after errand 1)');
+      const isCorner = x => !!(x.c && x.c.mode === 'corner');
+      for (let n = 0; n < 3 && !isCorner(d); n++) { await pg.waitForFunction(() => !window.MKDRIVE.running && document.querySelector('.mk-card .mk-ask'), null, { timeout: 40000 });
         await act(pg, (await st()).cur.e, false); await pg.waitForFunction(() => window.MKDRIVE.running, null, { timeout: 15000 }); await pg.waitForTimeout(300); d = await D(); }
-      const ms = (await st()).mission; if (!ms || ms.now !== 2) bad('the corner stretch is not mission 2 (' + JSON.stringify(ms) + ')');
-      if (!d.c) { bad('no corner on the stretch after errand 3 (mission 2)'); throw new Error('stop'); }
+      stopPick(); const ms = (await st()).mission; if (!ms || ms.now !== 2) bad('the corner stretch is not mission 2 (' + JSON.stringify(ms) + ')');
+      if (!isCorner(d)) { bad('no corner on the stretch after errand 3 (mission 2)'); throw new Error('stop'); }
       await pg.waitForFunction(() => window.MKDRIVE.corner && window.MKDRIVE.corner.waiting, null, { timeout: 25000 });
       const w0 = await D(); await pg.waitForTimeout(2500); const w1 = await D();
       if (w0.r.me !== w1.r.me || w0.r.rival !== w1.r.rival || w1.c.passed) bad('the idle wagon (or Dovi) moved at the corner');
