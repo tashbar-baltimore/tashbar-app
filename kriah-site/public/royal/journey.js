@@ -246,7 +246,8 @@ function newChapter(i){ const L = lessonOf(i), all = [].concat(L.wedo || [], L.y
     steps.push({t:'row', it:letterRow(news, oldLetters(i, 2))});                       // alone: today's letters mixed with ones he knows, right to left
     fresh.filter(x => x.kind === 'name').slice(0, 2).forEach(it => steps.push({t:'read', it})); }
   else if(shape === 'blend'){
-    (L.wedo || []).filter(x => x.kind === 'beat').slice(0, 2).forEach(it => steps.push({t:'together', it}));
+    const beats = (L.wedo || []).filter(x => x.kind === 'beat').slice(0, 2);
+    (beats.length ? beats : take(ofK(L.wedo, WORDK), 1)).forEach(it => steps.push({t:'together', it}));   // no beat (Meet Sheva): one word read together first
     rows.slice(0, 1).forEach(it => steps.push({t:'row', it})); fly();
     words.slice(0, 1).forEach(it => steps.push({t:'row', it}));                         // a made-up word, beat by beat
     fresh.filter(x => x.kind === 'beat').slice(-2).forEach(it => steps.push({t:'read', it})); }
@@ -254,6 +255,8 @@ function newChapter(i){ const L = lessonOf(i), all = [].concat(L.wedo || [], L.y
     (L.wedo || []).filter(x => x.kind === 'beat').slice(0, 2).forEach(it => steps.push({t:'together', it}));
     pk();
     rows.slice(0, 2).forEach(it => steps.push({t:'row', it})); fly();
+    const pair = [...new Set(picks.flatMap(x => String(x.show || '').split(/\s+/).filter(Boolean)))];   // every look-alike of the day, read aloud alone (not only tapped)
+    for(let k = 0; k < pair.length && k < 8; k += 4) steps.push({t:'row', it:letterRow(pair.slice(k, k + 4), pair.length - k < 3 ? pair.slice(0, k).reverse() : [])});   // a short last row mixes back in look-alikes from the first, never one letter three times
     words.slice(0, 1).forEach(it => steps.push({t:'row', it})); }
   else if(shape === 'rule'){   // a reading rule: taught on its example, read with him, then words read alone
     take(ofK(L.wedo, WORDK), 2).forEach(it => steps.push({t:'together', it}));
@@ -263,7 +266,8 @@ function newChapter(i){ const L = lessonOf(i), all = [].concat(L.wedo || [], L.y
     (L.wedo || []).filter(x => x.ear).slice(0, 2).forEach(it => steps.push({t:'ear', it, demo:true}));
     (L.youdo || []).filter(x => x.ear).slice(0, 4).forEach(it => steps.push({t:'ear', it})); }
   else if(shape === 'words'){   // a practice set: one read together, then rows and words (or a tefillah's parts) read alone
-    take(ofK(L.wedo, WORDK), 1).forEach(it => steps.push({t:'together', it}));
+    const tg = take(ofK(L.wedo, WORDK), 1); if(!tg.length && rows.length > 1) tg.push(rows.shift());   // no word to read together (a set of rows): its first row is read with him
+    tg.forEach(it => steps.push({t:'together', it}));
     const lets = [...new Set(all.filter(x => x.kind === 'name').map(x => x.show))];
     for(let k = 0; k < lets.length && k < 8; k += 4) steps.push({t:'row', it:letterRow(lets.slice(k, k + 4), [])});
     rows.slice(0, 2).forEach(it => steps.push({t:'row', it})); pk(); fly();
@@ -290,7 +294,7 @@ function gateOf(L){ const n = (L.meet || []).map(m => m.kind === 'let' ? m.glyph
   if(tw && /^[\u05D0-\u05EA]/.test(tw[0][0]) && /^[\u05D0-\u05EA]/.test(tw[0][1])){ const [x, y] = tw[0]; return {show:x + ' ' + y, say:letterIt(x).say + ', ' + letterIt(y).say, kind:'name', skills:['L:' + x, 'L:' + y]}; }   // lane B: a look-alike lesson's lamp is earned by reading its pair alone, both signs in one go
   if(tw){ const [a, b] = String(twm.glyph || '').split(/\s+/); if(a && b) return {show:a + ' ' + b, say:sayIn(L, a) + ', ' + sayIn(L, b), kind:'beat', skills:['N:' + tw[0][0], 'N:' + tw[0][1]]}; }   // two nekudos that look alike (Kometz and Pasach): the pair in Hebrew, never their names
   const pool = [].concat(L.check || [], L.youdo || []), line = pool.filter(x => x && x.kind === 'line' && x.show && x.say && nW(x.show) >= 2).sort((a, b) => nW(a.show) - nW(b.show))[0];   // the shortest whole line of the tefillah or pasuk
-  if(line && (sh === 'words' || sh === 'review')) return line;   // a tefillah or a pasuk: the lamp is a whole line of it, read alone
+  if(line && (sh === 'words' || sh === 'review' || sh === 'rule')) return line;   // a pasuk lesson (rule) too: its shortest line, not its longest   // a tefillah or a pasuk: the lamp is a whole line of it, read alone
   const word = sh === 'rule' || sh === 'words' ? (ofK(L.check, ['real']).find(x => x.mean) || ofK(L.check, ['real', 'made'])[0]) : null;
   if(word) return word;   // a rule or a word set: one of its own words (with its meaning when the course gives one)   // lane B: a look-alike lesson's lamp is earned by reading its pair alone, both signs in one go
   const G = sh === 'review' && ((window.KKJourney || {}).GATES || [])[L.u];   // a checkpoint only: the land's real gate word (1.0 journey.js, rebbe review), only when all of it is taught by now

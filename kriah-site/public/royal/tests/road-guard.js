@@ -112,7 +112,18 @@ async function play(b, phone){ const how = phone ? 'touch' : 'keys', who = phone
   e0 = w.ev; await score(q, how, true); await q.waitForTimeout(500); const w2 = await S(q); E = await evs(q, e0);
   ok(w.rid && s.rid && w.rid !== s.rid && w.st && w.st.presses === 0 && w2.n === 1 && w2.st.presses === 1 && E.every(e => e.run === w.rid), `${who}: the next day, the road again: a new run (${w.rid}), nothing carried over, one Right = one step`);
   ok(!q.errs.length && !p.errs.length, `${who}: no page errors ${[...p.errs, ...q.errs].join(' | ')}`); await ctx.close(); }
+// lane B's audit (MUST-A1, A2): every look-alike of a twins day is read aloud alone in a row, not only tapped; Meet Sheva has a read-together step
+async function plans(b){ const p = await page(b, false); await begin(p, 'keys', 'Plan', {url});
+  const P = await J(p, () => [11, 12, 18, 45].map(i => { const RJ = window.RoyalJourney; RJ.startAt(i); const c = RJ.reader().ch;
+    const pair = [...new Set(c.steps.filter(s => s.t === 'pick' || s.t === 'fly').flatMap(s => s.its).flatMap(x => String(x.show).split(/\s+/).filter(Boolean)))];
+    const read = new Set(c.steps.filter(s => s.t === 'row' || s.t === 'read').flatMap(s => String(s.it.show).split(/\s+/).filter(Boolean)));
+    const tri = c.steps.some(s => s.t === 'row' && /^(\S+)\s+\1\s+\1$/.test(String(s.it.show).trim()));
+    return {i, shape:c.shape, pair, miss:pair.filter(g => !read.has(g)), tri, tog:c.steps.filter(s => s.t === 'together').length}; }));
+  P.filter(x => x.shape === 'twins').forEach(x => ok(x.pair.length >= 2 && !x.miss.length && !x.tri, `stage ${x.i} (B's audit numbering; look-alikes ${x.pair.join(' ')}): every one is read aloud alone in a row, none only tapped${x.miss.length ? ' (missing ' + x.miss.join(' ') + ')' : ''}`));
+  const sh = P.find(x => x.i === 45); ok(sh && sh.shape === 'blend' && sh.tog >= 1, `stage 45 Meet Sheva: ${sh && sh.tog} step(s) read together before he reads alone`);
+  ok(P.filter(x => x.shape === 'twins').length === 3, 'stages 11, 12, 18 are look-alike days');
+  await p.context().close(); }
 (async () => { await new Promise(r => srv.listen(0, r)); url = `http://localhost:${srv.address().port}/royal/`;
   const b = await chromium.launch({args:['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--autoplay-policy=no-user-gesture-required']});
-  try{ LESSON = LESSONS[0]; await play(b, false); LESSON = LESSONS[1] != null ? LESSONS[1] : LESSONS[0]; await play(b, true); }catch(e){ ok(false, 'crashed: ' + (e.stack || e).toString().slice(0, 600)); }
+  try{ await plans(b); LESSON = LESSONS[0]; await play(b, false); LESSON = LESSONS[1] != null ? LESSONS[1] : LESSONS[0]; await play(b, true); }catch(e){ ok(false, 'crashed: ' + (e.stack || e).toString().slice(0, 600)); }
   await b.close(); srv.close(); console.log(fails ? `${fails} FAIL` : 'ALL OK'); process.exit(fails ? 1 : 0); })();
