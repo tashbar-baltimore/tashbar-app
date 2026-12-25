@@ -152,6 +152,26 @@ export async function createWorld(canvas) {
     const pg = new THREE.CylinderGeometry(0.22, 0.26, 2.4, 8), lm = new THREE.MeshStandardMaterial({ map: T.bark, roughness: 0.9 });
     for (let k = 0; k < 4; k++) [3.3, 7.9].forEach(x => { const p = new THREE.Mesh(pg, lm); p.position.set(x, 0.3, -5.4 + k * 3.6); dock.g.add(p); });
     dock.g.visible = false; scene.add(dock.g); }
+  /* G-WATER-9 the fork (Meir 19:43 ET: a route choice he earns): a rock island splits the river. Left: Fast water (rocks to steer past,
+     open only when he earned the stage star; a log jam shuts it otherwise). Right: Calm water. The boat eases up and waits until he
+     steers to one side: no clock on a thinking boy. Library models and textures only (game-rock-2.glb, planks, the plank board). */
+  const fk = { g: new THREE.Group(), on: false, s: 0, side: 0, open: false, cb: null, told: false, jam: null, signs: [] };
+  { const isl = (rockS && fit(rockS.clone(), 9)) || new THREE.Group(); isl.position.set(0, -0.9, 0); isl.scale.z *= 3; isl.scale.x *= 0.62; fk.g.add(isl);
+    for (let i = 0; i < 2; i++) { const r = (rockS && fit(rockS.clone(), 3.2)) || new THREE.Group(); r.position.set(i ? 1.4 : -1.3, -0.3, i ? -7 : 6.5); fk.g.add(r); }
+    const pm = new THREE.MeshStandardMaterial({ map: T.planks, roughness: 0.9 }); fk.jam = new THREE.Group();
+    for (let k = 0; k < 4; k++) { const lg = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 6.6, 10), pm); lg.rotation.z = Math.PI / 2 + (k - 1.5) * 0.12; lg.position.set(-5.6, 0.1 + (k % 2) * 0.35, 4.5 - k * 0.7); fk.jam.add(lg); }
+    fk.g.add(fk.jam); fk.g.visible = false; scene.add(fk.g); }
+  function forkSigns() { fk.signs.forEach(m => { fk.g.remove(m); if (m.material.map) m.material.map.dispose(); }); fk.signs = [];
+    [['Fast water', -5.4, fk.open ? '#2e9b47' : '#c8452f'], ['Calm water', 5.4, null]].forEach(([t, x, e]) => { const b = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.2), new THREE.MeshBasicMaterial({ map: boardTex(t, 420, 150, false, e), transparent: true, depthTest: false, fog: false }));
+      b.renderOrder = 5; b.position.set(x * 0.85, 4.2, 9); b.scale.setScalar(1.7 * BS()); fk.g.add(b); fk.signs.push(b); }); }
+  function placeFork() { if (!fk.on) return; const d = fk.s - Tr; fk.g.position.z = -d;
+    if (!fk.side && st.auto <= 0 && d < 34) { const want = st.x < -2.4 ? -1 : st.x > 2.4 ? 1 : 0;   /* he chooses: the boat starts in the middle, and the island is in plain view */
+      if (want === -1 && !fk.open) { if (!fk.told) { fk.told = true; if (fk.cb) fk.cb('shut'); } }
+      else if (want) { fk.side = want; if (want < 0) { st.zoom = 1.6; st.kick = 0.3; foam(st.x, -1, 40, 2.4, 2.4); } if (fk.cb) fk.cb(want < 0 ? 'fast' : 'calm'); }
+      }
+    if (!fk.side && d < 16) { Tr = fk.s - 16; st.speed = 0; }   /* he waits at the island until he picks a side */
+    else if (fk.side) { const lim = fk.side < 0 ? [-RW + 1.6, -2.6] : [2.6, RW - 1.6]; if (d < 12 && d > -10) st.x = Math.max(lim[0], Math.min(lim[1], st.x)); }   /* the island keeps him in his channel */
+    if (fk.side && d < -14) { fk.on = false; fk.g.visible = false; if (fk.cb) fk.cb('past'); } }
   function placeDock() { if (!dock.on) return; const d = dock.s - Tr; dock.g.position.z = -d;
     if (d < 7 && st.ride) { st.ride = false; st.speed = 0; foam(st.x + 1.5, -1, 30, 2, 1.6); const f = dock.done; dock.done = null; if (f) setTimeout(f, 1100); } }
   function placeGoal() { goalSt.now += (goalSt.p - goalSt.now) * 0.03; const k = goalSt.now, d = 330 - 190 * k, h = 26 + 40 * k;
@@ -490,7 +510,7 @@ export async function createWorld(canvas) {
         if (!L.hit && d < -1.2 && !L.told) { L.told = true; onBump(false, L.good, L.label); }
         if (d < -12) { L.live = false; L.m.visible = false; } }
       placeRival(dt); placeFast(dt);
-      placeChunks(false); placeProps(); placeDock();
+      placeChunks(false); placeProps(); placeDock(); placeFork();
       /* water flows toward him and swells */
       T.water.offset.y = -Tr / 340 * 30 * 1;
       const wp = water.geometry.attributes.position; for (let i = 0; i < wp.count; i++) { const x = wBase[i * 3], y = wBase[i * 3 + 1]; wp.setZ(i, (Math.sin(x * 0.6 + st.clock * 1.6 + y * 0.2) * 0.07 + Math.sin(y * 0.35 - st.clock * 2.2) * 0.06) * (1 + st.rapids * 3.5)); }
@@ -512,6 +532,11 @@ export async function createWorld(canvas) {
     st.kick = Math.max(0, (st.kick || 0) - dt);
     { const fw = G && !G.done && G.near && st.rapids < 0.5 ? 1 : 0; cam.f += (fw - cam.f) * Math.min(1, dt * 1.5); }
     camera.position.set(st.x * cam.fx, 4.4 * cam.k - 0.4 * cam.f + Math.sin(st.kick * 30) * st.kick * 0.25, 9.5 * cam.k - cam.push * cam.f - st.kick * 1.2); camera.lookAt(st.x * cam.fx * 0.7, 1.2 - 0.2 * cam.f, -16);
+    /* REV-GORGE-4 MUST (phone): a channel's number board is never cut by the screen edge ('−4.5' read as '4.5'): slide it in, whole */
+    if (G && !G.done && G.tags.length) { camera.updateMatrixWorld(); const w = canvas.clientWidth || innerWidth, v = new THREE.Vector3(), pad = 6;
+      G.tags.forEach(t => { if (!t.visible) return; t.getWorldPosition(v); const hw = 0.95 * t.scale.x, a = v.clone(), b = v.clone(); a.x -= hw; b.x += hw; a.project(camera); b.project(camera);
+        if (a.z > 1 || b.z > 1) return; const L = (a.x + 1) / 2 * w, Rt = (b.x + 1) / 2 * w, ppu = (Rt - L) / (2 * hw); if (!(ppu > 0)) return;
+        if (L < pad) t.position.x += (pad - L) / ppu; else if (Rt > w - pad) t.position.x -= (Rt - w + pad) / ppu; }); }
     const r0 = performance.now(); renderer.render(scene, camera); st.rMs = (st.rMs || 0) * 0.9 + (performance.now() - r0) * 0.1; st.jMs = (st.jMs || 0) * 0.9 + (r0 - now) * 0.1;
     requestAnimationFrame(frame);
   }
@@ -584,6 +609,10 @@ export async function createWorld(canvas) {
     /* review 5: each rope passed in the gorge, its walls close in a little more */
     gorgeStep() { gorge.kTo = Math.min(1, gorge.kTo + 0.2); },
     cargo(k) { if (cargoSt.torah) cargoSt.torah.visible = k === 'torah'; if (cargoSt.wood) cargoSt.wood.visible = k === 'wood'; if (cargoSt.oil) cargoSt.oil.visible = k === 'oil'; if (cargoSt.books) cargoSt.books.visible = k === 'books'; },
+    fork(open, cb) { fk.open = !!open; fk.cb = cb; fk.side = 0; fk.told = false; fk.on = true; fk.s = Tr + 70; fk.jam.visible = !fk.open; forkSigns(); fk.g.visible = true; st.ride = true; st.xTo = 0; st.auto = 1.4; },
+    forkState: () => (fk.on ? { d: fk.s - Tr, side: fk.side, open: fk.open } : null),
+    tagBoxes() { if (!G || G.done) return []; const w = canvas.clientWidth || innerWidth, v = new THREE.Vector3(); return G.tags.filter(t => t.visible && t.material.opacity > 0.3).map(t => { t.getWorldPosition(v); const hw = 0.95 * t.scale.x, a = v.clone(), b = v.clone(); a.x -= hw; b.x += hw; a.project(camera); b.project(camera); return [Math.round((a.x + 1) / 2 * w), Math.round((b.x + 1) / 2 * w)]; }); },
+    rivalBack(d) { if (rv.on) rv.s -= d; },
     dockOff() { dock.on = false; dock.g.visible = false; },
     goal(p) { goalSt.p = Math.max(0, Math.min(1.1, p)); },
     /* MONDAY 2026-12-22 (G-WATER): the end of a run: the shul looms close and the boat glides in to the dock, then the payoff */

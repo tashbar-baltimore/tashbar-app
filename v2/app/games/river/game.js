@@ -199,6 +199,33 @@ function stageCheck() { const s = stageNow(); if (s === R.stg) return; const was
   if (s === 3 && was === 2 && W.rival && !P.calm) { W.rival(true, speedNow() * RIVAL); setTimeout(() => { if (R) say(PIC.mendel, 'I got my logs back! Race you to the harbour!'); }, 1600); }
   if (W.flood) W.flood(s === 2 && !P.calm);   /* the flood: brown water, rain, a stronger current */
   if (s === 2) { setTimeout(() => { if (R && R.stg === 2) { S.banner('<b>Stage 2: Flood rescue!</b> Crates in the water. Catch the one with the answer.', true); SP('Stage 2. Flood rescue! Steer to the crate with the answer, then row.'); } }, 300); } }
+/* G-WATER-9 the fork (Meir 19:43 ET: a route choice he earns, with a real reward). Between stages an island splits the river.
+   Fast water is open only when he got the stage star he just played for (skill, never time); it has two rocks to steer past, and
+   if he gets by both without a bump he banks a boost (and, before the gorge, pulls ahead of Reb Mendel). Calm water is safe and
+   gives nothing. No answer is judged here and nothing pays: money stays with the ropes and the server. */
+function forkDue() { if (!R || P.calm || !W.fork || !R.stg || R.forking) return 0;
+  const dueA = R.again.some(a => a.at <= R.k);
+  if (R.stg === 1 && R.asked >= SURGE_AT && !R.fk2) return 2;
+  if (R.stg === 2 && !dueA && R.k === RUN - rapidsN() && !R.rapids && !R.fk3) return 3;
+  return 0; }
+function fork(to) { const run = R, was = to - 1, sc = R.st[was] || [0, 0], open = !!(sc[1] && sc[0] >= Math.min(3, sc[1])), c = $('#card');
+  R['fk' + to] = 1; R.forking = 1; cur = null; armed = false; if (c) c.style.visibility = 'hidden';
+  const f = R.fork = R.fork || []; const rec = { to, open, side: null, hits: 0 }; f.push(rec);
+  S.banner('<b>A fork in the river!</b> ' + (open ? 'Fast water is open. You got the star.' : 'Fast water is shut. Get the star to open it.'), true);
+  SP(open ? 'A fork! Steer left for fast water, or right for calm water.' : 'A fork! Fast water is shut. Steer right.');
+  hint(open ? '⬅ Fast water: rocks, and a boost.   Calm water: safe ➡' : 'Steer right, to calm water ➡');
+  const b0 = R.bumps;
+  W.fork(open, k => { if (R !== run) return;
+    if (k === 'shut') { hint('The logs block fast water. Steer right ➡'); K.sound(SOUND.miss, 0.2); }
+    else if (k === 'fast') { rec.side = 'fast'; K.sound('sfx-whoosh-2', 0.6); S.banner('<b>Fast water!</b> Steer past the rocks.', true);
+      setTimeout(() => { if (R === run) W.snag(); }, 900); setTimeout(() => { if (R === run) W.snag(); }, 2600); }
+    else if (k === 'calm') { rec.side = 'calm'; hint('Calm water. Safe and slow.'); if (to === 3 && W.rival) W.rivalBack(-8); }
+    else if (k === 'past') { const t0 = Date.now(); (function wait() { if (R !== run) return; if (rec.side === 'fast' && W.stats().rocks.length && Date.now() - t0 < 9000) return setTimeout(wait, 150); done(); })(); } });
+  function done() { rec.hits = R.bumps - b0; R.forking = 0;
+      if (rec.side === 'fast' && !rec.hits && R.bank < 3) { R.bank++; boostBtn(); if (to === 3 && W.rival) W.rivalBack(16); S.banner('<b>🚀 You got past the rocks!</b> A boost for you' + (to === 3 ? ', and you pulled ahead.' : '.'), true); K.sound('game-sfx-sparkle', 0.5); }
+      else if (rec.side === 'fast' && !rec.hits) { if (to === 3 && W.rival) W.rivalBack(16); S.banner('<b>You got past the rocks!</b>' + (to === 3 ? ' You pulled ahead.' : ''), true); }   /* three boosts is the most he can hold */
+      else if (rec.side === 'fast') S.banner('<b>Bump!</b> No boost this time.', true);
+      const c2 = $('#card'); if (c2) c2.style.visibility = ''; setTimeout(() => { if (R === run) whenClear(next); }, 700); } }
 function stageStar(s) { const sc = R.st[s] || [0, 0]; if (sc[1] && sc[0] >= Math.min(3, sc[1])) { R.stars.push(s); P.stageStars = (P.stageStars || 0) + 1; save();
     setTimeout(() => { if (R) S.banner('<b>⭐ Stage ' + s + ' star!</b> ' + sc[0] + ' of ' + sc[1] + ' right on the first try.', true); }, 1200); } }
 function spawnWave(it) {
@@ -228,6 +255,7 @@ function caught(key) {
 function next() {
   if (!R || !$('#why')) return;
   $('#why').hidden = true; W.pause(false);
+  { const f = forkDue(); if (f) return fork(f); }
   let it = null, again = false, more = false;
   const due = R.again.findIndex(a => a.at <= R.k);
   if (due >= 0 && !(cur && R.again[due].it.lv === cur.lv && R.again[due].it.i === cur.i && R.k < R.q.length)) { const a = R.again.splice(due, 1)[0]; it = a.it; again = !a.more && !a.sub; more = !!a.more; }
