@@ -58,6 +58,7 @@
   #netK button { width: 54px; height: 50px; font: 800 26px Andika, system-ui, sans-serif; border-radius: 12px; border: 3px solid #2b5f8a; background: #fff; }
   #netK button.go { width: 120px; background: #ffc531; border-color: #a77800; }
   @media (max-width: 600px) { #net { top: 56%; padding: 6px 8px 8px; } #netG { margin-right: 112px; } #netG .lab { font-size: 17px; } #netT { font-size: 26px; min-height: 32px; } #netK button { width: 46px; height: 44px; font-size: 22px; } #netK { max-width: 290px; } }
+  body.touch #pads button small, body.touch #pads button kbd { display: none; }   /* a phone has no keys: no key names under the buttons */
   .ov { position: fixed; inset: 0; z-index: 9; display: none; align-items: center; justify-content: center; background: rgba(15,25,45,.45); }
   .ov > div { background: #fffdf6; border-radius: 24px; padding: 20px 26px; max-width: 560px; width: 88vw; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); max-height: 92vh; overflow: auto; }
   .ov h2 { margin: 4px 0 8px; font-size: 30px; } .ov p { font-size: 19px; margin: 6px 0; }
@@ -95,7 +96,7 @@ import { GLTFLoader } from '../../lib/GLTFLoader.js';
 import { PLANE_FILE, mountPlane } from './plane-model.js';
 const THREE = GFX.THREE, { clamp, lerp, ease } = GFX;
 const Qs = new URLSearchParams(location.search), B = window.CARTBANK, $ = (id) => document.getElementById(id), rnd = Math.random;
-const touch = matchMedia('(hover: none) and (pointer: coarse)').matches || Qs.get('touch') === '1';
+const touch = matchMedia('(hover: none) and (pointer: coarse)').matches || Qs.get('touch') === '1'; if (touch) document.body.classList.add('touch');
 const port = () => innerHeight > innerWidth;
 const wrapA = (d) => { while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; }, headOf = (dx, dz) => Math.atan2(dx, -dz);
 
@@ -153,6 +154,7 @@ const ready = Promise.all([PLANE_FILE[VCUR.id].slice(5), 'boat-2', 'boat-3', 'cr
   const stT = tex('/pics/game-sea-stack.webp'); const sm = new THREE.SpriteMaterial({ map: stT, transparent: true, alphaTest: 0.05 });
   for (let i = 0; i < 12; i++) { const a = rnd() * Math.PI * 2, r = 300 + rnd() * 380, sp = new THREE.Sprite(sm), h = 24 + rnd() * 22; sp.scale.set(h * 0.42, h, 1); sp.position.set(Math.sin(a) * r, h / 2 - 1.5, Math.cos(a) * r); scene.add(sp); ROCKS.push({ x: sp.position.x, z: sp.position.z, r: h * 0.16, top: h }); }
   P.y = RW.h + 0.12 - (M.wheel || -0.7);
+  window.__netRule = { KNOWN, LESSON_SPLITS, ok: (lv, a, k) => k > 0 && k < a && KNOWN[lv].includes(k) && KNOWN[lv].includes(a - k) };
   window.__models = Object.keys(M).filter((k) => M[k]);
 });
 
@@ -248,10 +250,11 @@ function leave(T, after) { T.done = 2; setTimeout(() => { T.done = 1; T.el.remov
 
 /* ---------- SPLIT THE NET (proof 10): one fact of each load, laid out as rows of crates; times2-3's way, two parts he knows ---------- */
 const TAUGHT = { T1: [0, 1, 2, 5, 10], T2: [0, 1, 2, 3, 4, 5, 6, 10], T3: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], T4: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] };
-const KNOWN = { T1: [1, 2, 5, 10], T2: [1, 2, 5, 10], T3: [1, 2, 3, 4, 5, 6, 10], T4: [1, 2, 3, 4, 5, 6, 10] };   /* parts he knew before this level's new tables */
+const KNOWN = { T1: [1, 2, 5, 10], T2: [1, 2, 3, 4, 5, 6, 10], T3: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], T4: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] };   /* parts he can use: what he knew before, and (review fix REV-SKY-DEPTH A2) the level's own smaller tables, so every split the lessons show is right: times2 3 = 2 + 1, 4 = 2 + 2, 6 = 3 + 3; times3 7 = 5 + 2, 8 = 4 + 4, 9 = 5 + 4 */
+const LESSON_SPLITS = [[3, 2], [4, 2], [6, 3], [7, 5], [8, 4], [9, 5]];
 const NET = { open: false, ph: null, c: null, a: 0, b: 0, k: 0, typed: '', tries: 0, t0: 0, n: 0, ok: 0 };
 function armNet() {   /* after a landing: a crate of this load whose fact has a new table (3, 4, 6 at Sea Wind; 7, 8, 9 after) */
-  const t = TAUGHT[LVL.lv] || [], hard = (x) => t.includes(x) && [3, 4, 6, 7, 8, 9].includes(x) && !(KNOWN[LVL.lv] || []).includes(x);
+  const t = TAUGHT[LVL.lv] || [], hard = (x) => t.includes(x) && ({ T2: [3, 4, 6], T3: [7, 8, 9], T4: [3, 4, 6, 7, 8, 9] }[LVL.lv] || []).includes(x);   /* the level's new tables */
   const fits = (q) => (hard(+q.it.a) || hard(+q.it.b)) && Math.min(q.it.a, q.it.b) >= 2, c = HOLD.find((q) => q.re && fits(q)) || HOLD.find(fits);   /* a crate he missed comes first */
   if (!c) return false;
   const A = +c.it.a, Bb = +c.it.b, rows = hard(A) ? A : Bb, cols = rows === A ? Bb : A;   /* rows = the new table */
@@ -263,7 +266,8 @@ function armNet() {   /* after a landing: a crate of this load whose fact has a 
   const K = $('netK'); K.innerHTML = ''; [1, 2, 3, 4, 5, 6, 7, 8, 9, 0, '⌫'].forEach((x) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = x; b.addEventListener('pointerdown', (e) => { e.stopPropagation(); netKey(String(x)); }); K.appendChild(b); });
   const g = document.createElement('button'); g.type = 'button'; g.className = 'go'; g.textContent = 'Load it'; g.addEventListener('pointerdown', (e) => { e.stopPropagation(); netKey('go'); }); K.appendChild(g);
   $('net').style.display = 'block'; $('netK').style.display = 'none'; $('labels').style.visibility = 'hidden'; $('banner').classList.remove('on'); netDraw();   /* only the net: no flags to read the answer from */
-  setCard(A + ' × ' + Bb + ' is ' + rows + ' rows of ' + cols + '. Cut it in two parts you know.', touch ? 'Tap a line between two rows. Then tap Load it.' : 'Up and down arrows move the cut. Then Space.'); snd('load', 0.5); return true; }
+  /* review fix (REV-SKY-DEPTH A1): the net's fact in the lessons' order, a × c is a rows of c; a turned-round crate says so once */
+  setCard(rows + ' × ' + cols + ' is ' + rows + ' rows of ' + cols + '. Cut it in two parts you know.', (rows !== A ? A + ' × ' + Bb + ' is the same as ' + rows + ' × ' + cols + '. ' : '') + (touch ? 'Tap a line between two rows.' : 'Up and down arrows move the cut. Then Space.')); snd('load', 0.5); return true; }
 function netCut(k) { if (NET.ph !== 'split') return; NET.k = clamp(k, 1, NET.a - 1); netDraw(); if (touch) netSplit(); }
 function netDraw() { const G = $('netG'), k = NET.k, ph = NET.ph;
   G.querySelectorAll('.cut').forEach((c) => c.classList.toggle('on', +c.dataset.k === k));
@@ -274,14 +278,14 @@ function netDraw() { const G = $('netG'), k = NET.k, ph = NET.ph;
 function netSplit() {   /* both parts must be facts he knows */
   const k = NET.k, kn = KNOWN[LVL.lv] || [], ok = k && kn.includes(k) && kn.includes(NET.a - k);
   if (!k) return setCard('Pick where to cut.', touch ? 'Tap a line between two rows.' : 'Up or down arrow. Then Space.');
-  if (!ok) { snd('miss', 0.5); NET.log = (NET.log || 0) + 1; const s = kn.filter((x) => x < NET.a && kn.includes(NET.a - x)).sort((x, y) => y - x)[0];
+  if (!ok) { snd('miss', 0.5); NET.log = (NET.log || 0) + 1; const ls = LESSON_SPLITS.find((q) => q[0] === NET.a), s = ls ? ls[1] : kn.filter((x) => x < NET.a && kn.includes(NET.a - x)).sort((x, y) => y - x)[0];   /* the lesson's own cut as the example */
     return setCard(k + ' rows and ' + (NET.a - k) + ' rows: you do not know one of these yet.', 'Cut so both parts are facts you know, like ' + s + ' rows and ' + (NET.a - s) + ' rows.', 'bad'); }
   NET.ph = 'total'; netDraw(); snd('right', 0.5);
   setCard(k * NET.b + ' and ' + (NET.a - k) * NET.b + '. How many crates in all?', touch ? 'Tap the number. Then tap Load it.' : 'Type the number. Then Enter.'); }
 function netKey(x) { if (NET.ph === 'split') return; if (x === 'go') return netTotal(); if (x === '⌫') NET.typed = NET.typed.slice(0, -1); else if (NET.typed.length < 3) NET.typed += x; netDraw(); }
 function netTotal() { if (!NET.typed) return; const v = +NET.typed, c = NET.c, ok = B.judge(LV.id, c.fi, v).ok, p1 = NET.k * NET.b, p2 = (NET.a - NET.k) * NET.b;
   if (!NET.tries && !c.re) askedFirst++; log.push({ a: c.it.a, b: c.it.b, v, ok, re: c.re || NET.tries, how: 'net', t: +P.t.toFixed(1), kind: 'net', cut: NET.k, waitS: +(P.t - NET.t0).toFixed(1) });
-  if (ok) { if (!NET.tries && !c.re) { firstTry++; NET.ok++; } snd('right', 0.8); c.net = 1; drawHold(); setCard(c.it.a + ' × ' + c.it.b + ' = ' + c.v + '. Loaded!', p1 + ' + ' + p2 + ' = ' + c.v + '.', 'good'); NET.ph = 'done'; setTimeout(netClose, 1400); return; }
+  if (ok) { if (!NET.tries && !c.re) { firstTry++; NET.ok++; } snd('right', 0.8); c.net = 1; drawHold(); setCard(NET.a + ' × ' + NET.b + ' = ' + c.v + '. Loaded!', p1 + ' + ' + p2 + ' = ' + c.v + '.', 'good'); NET.ph = 'done'; setTimeout(netClose, 1400); return; }
   NET.tries++; misses++; row = 0; c.re = 1; missN[c.fi] = (missN[c.fi] || 0) + 1; snd('miss', 0.8); NET.typed = ''; netDraw(); drawHold();
   setCard('Not ' + v + '. ' + p1 + ' + ' + p2 + ' = ?', NET.tries > 1 ? NET.k + ' rows of ' + NET.b + ' is ' + p1 + '. ' + (NET.a - NET.k) + ' rows of ' + NET.b + ' is ' + p2 + '. ' + p1 + ' + ' + p2 + ' = ' + c.v + '.' : 'Add the two parts.', 'bad'); }
 function netClose() { NET.open = false; NET.ph = null; $('net').style.display = 'none'; $('labels').style.visibility = ''; setCard(...ASK()); }

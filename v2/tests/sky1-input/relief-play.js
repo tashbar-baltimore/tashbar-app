@@ -33,7 +33,7 @@ const WRONG = (process.env.WRONG || '').split(',').filter(Boolean).map(Number), 
       if (process.env.NETSHOTS && (NETX.lastPh !== n.ph + s.netN) && (NETX.shots = (NETX.shots || 0) + 1) <= 8) { NETX.lastPh = n.ph + s.netN; await p.waitForTimeout(300); await p.screenshot({ path: process.env.NETSHOTS + '-' + NETX.shots + '-' + n.ph + '.png' }); }
       if (!NETX.t0 && n.ph === 'split') NETX.t0 = Date.now();
       if (WAIT && NETX.waited !== s.netN) { NETX.waited = s.netN; const a = await st(); await p.waitForTimeout(WAIT); const z = await st(); NETX.waits.push({ ms: WAIT, counted: z.askedFirst - a.askedFirst + z.firstTry - a.firstTry, sameNet: JSON.stringify(z.net) === JSON.stringify(a.net) }); continue; }
-      if (n.ph === 'split') { const good = kn.filter((x) => x < n.a && kn.includes(n.a - x)).sort((x, y) => y - x)[0], bad = [...Array(n.a - 1).keys()].map((x) => x + 1).find((x) => !(kn.includes(x) && kn.includes(n.a - x)));
+      if (n.ph === 'split') { const LS = { 3: 2, 4: 2, 6: 3, 7: 5, 8: 4, 9: 5 }, good = LS[n.a] || kn.filter((x) => x < n.a && kn.includes(n.a - x)).sort((x, y) => y - x)[0]   /* he cuts the way the lesson showed (times2 6 = 3 + 3, times3 7 = 5 + 2 ...) */, bad = [...Array(n.a - 1).keys()].map((x) => x + 1).find((x) => !(kn.includes(x) && kn.includes(n.a - x)));
         const want = NW && bad && !NETX.badCut ? (NETX.badCut = bad) : good;
         if (touch) await p.locator('#netG .cut[data-k="' + want + '"]').tap(); else { if (n.k !== want) { await p.keyboard.press(n.k > want ? 'ArrowUp' : 'ArrowDown'); continue; } await p.keyboard.press('Space'); }
         await p.waitForTimeout(250); continue; }

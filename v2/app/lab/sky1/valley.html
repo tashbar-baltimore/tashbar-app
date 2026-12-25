@@ -54,6 +54,7 @@
   #banner.on { opacity: 1; } #banner b { display: block; font-size: 30px; } #banner span { font-size: 18px; }
   #toast { position: fixed; left: 50%; top: 116px; transform: translateX(-50%); z-index: 6; background: rgba(20,30,50,.8); color: #fff; padding: 6px 16px; border-radius: 14px; font-size: 20px; opacity: 0; transition: opacity .3s; pointer-events: none; }
   #toast.on { opacity: 1; }
+  body.touch #pads button small, body.touch #pads button kbd { display: none; }   /* a phone has no keys: no key names under the buttons */
   .ov { position: fixed; inset: 0; z-index: 9; display: none; align-items: center; justify-content: center; background: rgba(15,25,45,.45); }
   .ov > div { background: #fffdf6; border-radius: 24px; padding: 18px 24px; max-width: 580px; width: 88vw; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); max-height: 92vh; overflow: auto; }
   .ov h2 { margin: 4px 0 8px; font-size: 28px; } .ov p { font-size: 18px; margin: 6px 0; }
@@ -95,7 +96,7 @@ import { GLTFLoader } from '../../lib/GLTFLoader.js';
 import { PLANE_FILE, mountPlane } from './plane-model.js';
 const THREE = GFX.THREE, { clamp, lerp, ease } = GFX;
 const Qs = new URLSearchParams(location.search), B = window.CARTBANK, $ = (id) => document.getElementById(id), rnd = Math.random;
-const touch = matchMedia('(hover: none) and (pointer: coarse)').matches || Qs.get('touch') === '1';
+const touch = matchMedia('(hover: none) and (pointer: coarse)').matches || Qs.get('touch') === '1'; if (touch) document.body.classList.add('touch');
 const port = () => innerHeight > innerWidth;
 const wrapA = (d) => { while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; };
 
@@ -158,7 +159,7 @@ const passArc = (x, z) => wrapA(Math.atan2(z, x) - PASS_T) * RV;
 const AK = 0.6, baseAt = (T) => { let m = -1e9; for (let d = -120; d <= 120; d += 6) for (let o = -40; o <= 40; o += 20) { const t = T + d / RV, [x, z] = ringPt(t, RV + o); m = Math.max(m, H(x, z)); } return Math.max(m, WATER) + 1; }; let PBASE = baseAt(PASS_T0); const PBASE0 = PBASE;   /* height 0 on his gauge: just over the highest ground near the pass; 1 on the gauge is 0.6 here */
 const yOfAlt = (a) => PBASE + a * AK, altOfY = (y) => (y - PBASE) / AK;
 const PG = new THREE.Group(); scene.add(PG); PG.visible = false;   /* the cloud wall and the ridge */
-const PS = { pending: false, armed: false, ph: null, fi: -1, it: null, v: 0, re: 0, alt: 0, side: 0, turn: 1, goal: null, n: 0, ok: 0, miss: {}, typed: '', held: 0, meshes: [], ridge: null, bump: 0 };
+const PS = { pending: false, armed: false, ph: null, fi: -1, it: null, v: 0, re: 0, alt: 0, side: 0, turn: 1, goal: null, n: 0, ok: 0, miss: {}, typed: '', held: 0, meshes: [], ridge: null, bump: 0, recent: [] };
 const REV = [];   /* a fact he missed comes back at the next cloud pass (in a new place) */
 
 /* the ground mesh: meadow on the floor, cliff rock on the steep walls, snow up high (blended by slope and height) */
@@ -393,8 +394,11 @@ const passAsk = () => setCard('Fly at height ' + PS.it.a + ' × ' + PS.it.b + '.
 function armPass() {   /* after each load the cloud comes down over the pass, with one fact: a missed one first */
   if (!PS.meshes.length || !HOLD.length || PS.armed) return;
   let fi = -1; while (REV.length && fi < 0) { const f = REV.shift(), v = prod(f); if (v >= 12 && v <= 100 && !HOLD.some((c) => c.fi === f)) fi = f; }
-  for (let n = 0; fi < 0 && n < 40; n++) { const f = nextFi(), v = prod(f); if (v >= 12 && v <= 100 && !HOLD.some((c) => c.fi === f)) fi = f; }
+  /* review fix (REV-SKY-DEPTH): the pass is the level's big moment, so its fact is from the level's new tables, and never one of the last two passes */
+  const NEWT = { T2: [3, 4, 6], T3: [7, 8, 9] }[LVL.lv], fits = (f, strict) => { const v = prod(f), it = B.item(LV.id, f); return v >= 12 && v <= 100 && !HOLD.some((c) => c.fi === f) && !PS.recent.includes(f) && (!strict || !NEWT || NEWT.includes(+it.a) || NEWT.includes(+it.b)); };
+  if (fi < 0) { const pool = [...new Set(order)], a = pool.filter((f) => fits(f, true)), b = a.length ? a : pool.filter((f) => fits(f, false)); if (b.length) fi = b[(rnd() * b.length) | 0]; }   /* from the level's facts, without using up the sacks' queue */
   if (fi < 0) return;
+  PS.recent = [fi].concat(PS.recent).slice(0, 2);
   const it = B.item(LV.id, fi); Object.assign(PS, { pending: true, armed: false, ph: null, fi, it, v: it.a * it.b, re: 0 }); }
 function moveTarget(T, t, off) {   /* a house (or boat) moves to a new place on the floor: its model and its flag */
   const w = halfW(t), r = RV + off * w, x = Math.cos(t) * r, z = Math.sin(t) * r, h = H(x, z); T.x = x; T.z = z;
@@ -428,6 +432,9 @@ function passJudge() {   /* in the middle of the cloud: the right height, or the
   const low = PS.alt < PS.v, steps = PS.miss[PS.fi] >= 2 ? twoParts(PS.it.a, PS.it.b) : [PS.it.a + (+PS.it.a === 1 ? ' row of ' : ' rows of ') + PS.it.b + ' is ' + PS.v + '.'];   /* a second miss: the lesson's two parts */
   if (PS.ridge && low) PS.ridge.visible = true;
   setCard((low ? 'Too low: rocks! ' : 'Too high: storm! ') + 'You flew at ' + PS.alt + '.', PS.it.a + ' × ' + PS.it.b + ' = ' + PS.v + '. ' + steps.join(' ') + ' Come round.', 'bad');
+  /* the storm throws him back out of the cloud at once (no white screen); the camera turns to show the cloud he came out of */
+  const r = Math.hypot(P.x, P.z), tb = PASS_T + PS.side * (PASS_HALF + 10) / RV, [bx, bz] = ringPt(tb, r), [nx, nz] = ringPt(tb + PS.side * 0.05, r);
+  P.x = bx; P.z = bz; P.h = headOf(nx - bx, nz - bz); P.steer = 0; P.bank = 0; scene.fog.near = 260; scene.fog.far = 1250; camInit = false;
   PS.ph = 'back'; }
 function passStep(dt) {
   const up = keys.KeyW || keys.ArrowUp || keys.Numpad8 || keys.Fast, dn = keys.KeyS || keys.ArrowDown || keys.Numpad2 || keys.Slow, arc = passArc(P.x, P.z), t0 = angOf(P.x, P.z);
@@ -442,7 +449,7 @@ function passStep(dt) {
     P.v = lerp(P.v, PS.ph === 'out' ? CRUISE() : 20, ease(1.2, dt));
     if (PS.ph === 'in' && Math.sign(arc) !== PS.side) passJudge();
     else if (PS.ph === 'out' && Math.abs(arc) > PASS_HALF + 12) passDone();
-    else if (PS.ph === 'back' && Math.abs(arc) > PASS_HOLD - 6 && Math.sign(arc) === PS.side) { PS.ph = 'hold'; if (PS.ridge) PS.ridge.visible = false; passAsk(); } }
+    else if (PS.ph === 'back' && Math.abs(arc) > PASS_HOLD - 6 && Math.sign(arc) === PS.side) { PS.ph = 'hold'; camInit = false; if (PS.ridge) PS.ridge.visible = false; passAsk(); } }
   const f = fwd(P.h); P.x += f.x * P.v * dt; P.z += f.z * P.v * dt;
   const py = P.y, wy = PS.ph === 'out' ? Math.max(H(P.x, P.z) + 13, yOfAlt(PS.alt)) : yOfAlt(PS.alt); P.y = lerp(P.y, wy, ease(PS.ph === 'hold' ? 3 : 1.5, dt)); P.y = Math.max(P.y, H(P.x, P.z) + 2.5);
   P.pitch = lerp(P.pitch, clamp((P.y - py) / Math.max(dt, 1e-3) / 40, -0.25, 0.25), ease(3, dt)); P.bank = lerp(P.bank, P.steer * 0.6, ease(4, dt));
@@ -503,11 +510,12 @@ function render(dt) {
   if (M.plane) { M.plane.position.set(P.x, P.y, P.z); M.plane.rotation.set(-P.pitch, -P.h + Math.PI, -P.bank); if (M.prop) M.prop.rotation.z += dt * (P.v > 1 || !P.land ? 40 : 8); }
   /* the chase camera: behind and above, swinging with the turn; it never goes into the hillside; lower and wider on a landing */
   const f = fwd(P.h), ph = port(), lo = P.land ? 0.55 : 1, back = (ph ? 24 : 17) * (P.land ? 1.25 : 1), up = (ph ? 13 : 7.5) * lo;
-  const want = tmp.set(P.x, P.y, P.z).addScaledVector(f, -back).add(new THREE.Vector3(0, up, 0)); want.x += Math.cos(P.h) * P.steer * 2.5; want.z += Math.sin(P.h) * P.steer * 2.5;
+  const rev = PS.ph === 'back';   /* thrown back by the storm: the camera is ahead of him, looking back at the plane and the cloud */
+  const want = tmp.set(P.x, P.y, P.z).addScaledVector(f, rev ? back * 0.9 : -back).add(new THREE.Vector3(0, up, 0)); want.x += Math.cos(P.h) * P.steer * 2.5; want.z += Math.sin(P.h) * P.steer * 2.5;
   want.y = Math.max(want.y, H(want.x, want.z) + 3);
   if (!camInit) { camPos.copy(want); camInit = true; } camPos.lerp(want, ease(3, dt)); camPos.y = Math.max(camPos.y, H(camPos.x, camPos.z) + 2.5); camera.position.copy(camPos);
   if (shakeT > 0) { camPos.x += (rnd() - 0.5) * shakeT * 2; camPos.y += (rnd() - 0.5) * shakeT; camera.position.copy(camPos); }
-  camLook.set(P.x, P.y + (ph ? 1 : 2), P.z).addScaledVector(f, ph ? 18 : 26); camera.lookAt(camLook); camera.rotateZ(-P.bank * 0.15);
+  camLook.set(P.x, P.y + (ph ? 1 : 2), P.z).addScaledVector(f, rev ? -30 : ph ? 18 : 26); camera.lookAt(camLook); camera.rotateZ(-P.bank * 0.15);
   if (Qs.get('cam') === 'side') { const sd = +Qs.get('camd') || 11; camera.position.set(P.x + Math.cos(P.h) * sd - Math.sin(P.h) * 3, P.y + 2.2, P.z + Math.sin(P.h) * sd + Math.cos(P.h) * 3); camera.lookAt(P.x, P.y + 0.3, P.z); }   /* test only: a close look at the plane from its side */
   sky.position.x = camera.position.x; sky.position.z = camera.position.z;
   renderer.render(scene, camera);
