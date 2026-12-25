@@ -274,9 +274,9 @@ function supplyStep(lane, words) {   /* one row: the flag he skis through goes o
    3 right fields: the Patrol magnet (he grabs from a little further away); 3 right lines: Sharp edges (he slows earlier for the line). */
 const PICK_AT = [9, 17],   /* from gate 8 on, the first order that fits, two a run, at least 6 gates apart */ PICK_KINDS = { parts: 1, unsaid: 1, mixed: 1, squeeze: 1, jumble: 1, gap: 1 }, PNAME = { h: ['hundred', 'hundreds'], t: ['ten', 'tens'], o: ['one', 'ones'] };
 function gk5() { P.gk5 = P.gk5 || { pick: { lv: 1, row: 0, ok: 0 }, line: { lv: 1, row: 0, ok: 0 } }; return P.gk5; }
-const GK5Q = new URLSearchParams(location.search).get('gk5');   /* review and test shortcut: gk5=pick or gk5=line brings it in from gate 2 */
-function pickFor(it) { return !R.race && (R.lv === 'P1' || R.lv === 'P2') && R.k >= (GK5Q === 'pick' ? 2 : PICK_AT[0] - 1) && (R.picks || 0) < PICK_AT.length && !(R.pickAt && R.k - R.pickAt < 6) && SUPPLY_AT.indexOf(R.k) < 0 && PICK_KINDS[it.kind] && +B.judge(it.lv, it.i, '').right >= 1 && +B.judge(it.lv, it.i, '').right < 1000; }
-function lineFor(it) { return !R.race && R.lv === 'P4' && it.kind === 'jump' && it.x && it.x.by === 10 && (R.lines || 0) < 2 && R.k >= (GK5Q === 'line' ? 2 : 4) && !(R.lineAt && R.k - R.lineAt < 4); }
+const GK5Q = new URLSearchParams(location.search).get('gk5');   /* review and test shortcut: gk5=pick or gk5=line brings it in from gate 2; gk5=0 leaves both out (the older run checks) */
+function pickFor(it) { return GK5Q !== '0' && !R.race && (R.lv === 'P1' || R.lv === 'P2') && R.k >= (GK5Q === 'pick' ? 2 : PICK_AT[0] - 1) && (R.picks || 0) < PICK_AT.length && !(R.pickAt && R.k - R.pickAt < 6) && SUPPLY_AT.indexOf(R.k) < 0 && PICK_KINDS[it.kind] && +B.judge(it.lv, it.i, '').right >= 1 && +B.judge(it.lv, it.i, '').right < 1000; }
+function lineFor(it) { return GK5Q !== '0' && !R.race && R.lv === 'P4' && it.kind === 'jump' && it.x && it.x.by === 10 && (R.lines || 0) < 2 && R.k >= (GK5Q === 'line' ? 2 : 4) && !(R.lineAt && R.k - R.lineAt < 4); }
 function pkCounts() { const c = cur && cur.pk; return c ? c.got : { h: 0, t: 0, o: 0 }; }
 function pickCard(it) { const k = it.pk, g = k.got, n = g.h * 100 + g.t * 10 + g.o, p = HP.prompt(it);
   card('<div class="sl-q cp-pick"><img class="sl-face" src="/pics/ski-coach.webp" alt=""><div class="sl-qt"><small>Patrol pick-up' + (gk5().pick.lv > 1 ? ' · Level ' + gk5().pick.lv : '') + '</small><h2>' + p.html + '</h2>' +

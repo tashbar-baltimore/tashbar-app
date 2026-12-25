@@ -31,12 +31,14 @@ export function runHump(o) {
   const zAt = (x, k) => x <= XP ? 0 : OFF[k] * sm((x - XP) / (XF - XP));
   function rails(k, x0, x1, glow) { const g = new THREE.Group(); for (let x = x0; x < x1; x += 0.9) { const xa = x, xb = Math.min(x1, x + 0.9), za = k == null ? 0 : zAt(xa, k), zb = k == null ? 0 : zAt(xb, k), ya = yAt(xa), yb = yAt(xb);
       const len = Math.hypot(xb - xa, zb - za, yb - ya), ang = Math.atan2(-(zb - za), xb - xa), mx = (xa + xb) / 2, mz = (za + zb) / 2, my = (ya + yb) / 2;
-      const tie = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.1, 2.2), tieM); tie.position.set(mx, my + 0.05, mz); tie.rotation.y = ang; g.add(tie);
-      [-0.72, 0.72].forEach((d) => { const r = new THREE.Mesh(new THREE.BoxGeometry(len + 0.02, 0.12, 0.1), railM); r.position.set(mx - Math.sin(ang) * d * 0, my + 0.16, mz + d * Math.cos(ang)); r.rotation.y = ang; r.rotation.z = Math.atan2(yb - ya, xb - xa); g.add(r); });
+      TIES.push(new THREE.Object3D()); { const o = TIES[TIES.length - 1]; o.position.set(mx, my + 0.05, mz); o.rotation.y = ang; o.updateMatrix(); }
+      [-0.72, 0.72].forEach((d) => { const o = new THREE.Object3D(); o.position.set(mx, my + 0.16, mz + d * Math.cos(ang)); o.rotation.set(0, ang, Math.atan2(yb - ya, xb - xa)); o.scale.set(len + 0.02, 1, 1); o.updateMatrix(); RAILS.push(o); });
       if (glow) { const gl = new THREE.Mesh(new THREE.BoxGeometry(len + 0.05, 0.04, 1.9), glow); gl.position.set(mx, my + 0.12, mz); gl.rotation.y = ang; g.add(gl); } }
     scene.add(g); return g; }
+  const TIES = [], RAILS = [];   /* REV-G-SWITCH-7 SHOULD: every tie and rail piece goes into one instanced mesh each (two draw calls, not hundreds) */
   rails(null, -34, XP);   /* the lead and the hump */
   OFF.forEach((_, k) => rails(k, XP, XB + 0.6, glowM[k]));
+  [[TIES, new THREE.BoxGeometry(0.22, 0.1, 2.2), tieM], [RAILS, new THREE.BoxGeometry(1, 0.12, 0.1), railM]].forEach(([L, geo, mat]) => { const im = new THREE.InstancedMesh(geo, mat, L.length); L.forEach((o, i) => im.setMatrixAt(i, o.matrix)); im.instanceMatrix.needsUpdate = true; scene.add(im); });
   const lever = new THREE.Group(); lever.position.set(XP - 1.2, 0, 2.2); scene.add(lever);
   { const base = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.4, 0.6), M(0x3a3530)); base.position.y = 0.2; lever.add(base); }
   const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.6, 8), M(0xc8432f)); arm.geometry.translate(0, 0.8, 0); arm.position.y = 0.4; lever.add(arm);
@@ -79,7 +81,7 @@ export function runHump(o) {
     if (jd.ok) { if (first && cur > 0) firstOk++; if (it0.pair || PLACE_MAIN(pick)) main++;
       $('#hxcard').insertAdjacentHTML('beforeend', '<div class="rx-why ok"><b>' + esc(S.cheerLine || 'Coupled!') + '</b> ' + esc(rv.why) + '</div>');
       setTimeout(nextCar, calm() ? 900 : 1300); }
-    else { tries++; bad.push(c.k); const right = jd.right;
+    else { tries++; if (N > 2) bad.push(c.k);   /* REV-G-SWITCH-7: with two tracks both stay open, so the retry is still his choice */ const right = jd.right;
       $('#hxcard').insertAdjacentHTML('beforeend', '<div class="rx-why no"><p><b>Wrong track!</b> ' + esc(rv.why) + '</p><p>It goes to <b>' + esc(B.PAIR[B.level(lv).op] ? right : B.label(right)) + '</b>.</p></div>');
       $('#hxbtns').innerHTML = '<button class="st-go hx-roll" id="hxback">Pull it back</button>'; $('#hxback').onclick = pullBack; S.speak(rv.why); }
   }
@@ -111,7 +113,8 @@ export function runHump(o) {
     /* the waiting cut creeps up to the crest behind the car on it; the engine stays behind the last car */
     cars.forEach((q, i) => { if (i >= cur && q.state === 'wait') { const want = XC - 1.8 - 3.5 * (i - cur); q.x += (want - q.x) * Math.min(1, dt * 3); } pos(q); });
     const tail = cars[cars.length - 1]; engine.position.set(Math.min(tail.state === 'wait' ? tail.x - 3.5 : XC - 5.3, XC - 5.3), HUMP, 0);
-    cars.forEach((q, i) => { const pl = q.g.userData.plate; if (!pl) return; if (i < cur || q.state === 'stop') { pl.style.display = 'none'; return; } label(pl, new THREE.Vector3(q.g.position.x, q.g.position.y + 2.9, q.g.position.z)); });   /* parked cars need no number */
+    const bt = ($('#hxbtns') && $('#hxbtns').getBoundingClientRect().top) || innerHeight;
+    cars.forEach((q, i) => { const pl = q.g.userData.plate; if (!pl) return; if (i < cur || q.state === 'stop') { pl.style.display = 'none'; return; } label(pl, new THREE.Vector3(q.g.position.x, q.g.position.y + 2.9, q.g.position.z)); if (proj.y < 1 && (1 - proj.y) / 2 * innerHeight > bt - 22) pl.style.display = 'none'; });   /* REV-G-SWITCH-7: a car number never sits on the switch buttons */   /* parked cars need no number */
     signs.forEach((s) => label(s.el, s.p));
     if (renderer) renderer.render(scene, camera); }
   card(); raf = requestAnimationFrame(frame);

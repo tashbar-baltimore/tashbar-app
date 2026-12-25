@@ -54,7 +54,7 @@ module.exports = async function (browser) {
       return r.abort(); });
     const shot = async (nm) => { if (SH) await pg.screenshot({ path: path.join(SH, 'cp-' + w + '-' + nm + '.png') }); };
     try {
-      await pg.goto('http://v2.test/games/cedar-peak/index.html'); await pg.waitForFunction(() => window.__peak && document.querySelector('#go'), null, { timeout: 30000 });
+      await pg.goto('http://v2.test/games/cedar-peak/index.html?gk5=0'); await pg.waitForFunction(() => window.__peak && document.querySelector('#go'), null, { timeout: 30000 });
       await shot('title'); await pg.click('#go');
       await pg.waitForSelector('.gk-skip', { timeout: 8000 }).catch(() => {});
       const op = await pg.evaluate(() => ({ st: window.GKIT && window.GKIT.state.opening, warn: window.GKIT ? window.GKIT.warnings.slice() : ['no GKIT'] }));

@@ -394,3 +394,10 @@ No new art needed (cars, tracks, signs and engine are built from the existing ki
 1. A fresh review (REV-G-SWITCH-7, not me): fun, clarity, never blocks, Calm, at 1366 and 390.
 2. SHOULD: a second pass of the yard mid-run (after stage 2) with 3-track lines; cars bump and roll back if he lets two roll onto a full track.
 3. Waits on a person: real Chromebook FPS of the hump scene (its own small THREE scene; disposed on close).
+
+## 2026-12-25 REV-G-SWITCH-7 SHOULDs done (it PASSED, 0 MUST) — session_012aQwm2dTR6Hmws2oujQJwv
+- Ties and rail pieces in the Sorting Yard are two instanced meshes (were one mesh each: hundreds of draw calls).
+- A car's number is hidden when it would sit on the switch buttons (390).
+- After the yard (which has its own worked first car), the run's first junction is not a second "Watch me first".
+- With two tracks, a wrong track no longer closes its lever, so the retry is still his choice (3+ tracks: as before). Test updated to match.
+- `node v2/tests/switch-yard-express.js`: 4 ok, 0 FAIL.

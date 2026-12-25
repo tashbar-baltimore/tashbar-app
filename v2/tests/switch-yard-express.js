@@ -175,7 +175,7 @@ module.exports = async function (browser) {
         if (k === 1) { await pg.waitForSelector('#hxback', { timeout: 30000 }); backed++;
           if (tap) await pg.tap('#hxback'); else await pg.click('#hxback');
           await pg.waitForFunction(() => { const t = window.__hump.state(); return !t.rolling && t.set == null; }, null, { timeout: 30000, polling: 200 });
-          if (await pg.isEnabled('.hx-sws .rx-sw[data-k="' + pick + '"]')) out.fails.push(tag + ': the wrong lever stays open after Pull it back');
+          if (s.levers.length > 2 && await pg.isEnabled('.hx-sws .rx-sw[data-k="' + pick + '"]')) out.fails.push(tag + ': with 3+ tracks the wrong lever stays open after Pull it back');
           if (tap) await pg.tap('.hx-sws .rx-sw[data-k="' + ok + '"]'); else await pg.keyboard.press(String(ok + 1));
           await pg.waitForTimeout(150); if (tap) await pg.tap('#hxroll'); else await pg.keyboard.press('Space'); }
         await pg.waitForFunction((c) => { const t = window.__hump.state(); return t.cur > c || t.done; }, k, { timeout: 40000, polling: 200 });

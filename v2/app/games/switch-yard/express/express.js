@@ -547,7 +547,7 @@ function sortingYard(then) {
   window.__hump = runHump({ THREE, B, S, lv: LINES[0], n: 6, items, placeName, esc, lit, sfx, calm, F: null,
     rec(ok, first, ms, btn, pick) { if (ok) { if (first) { R.first++; R.asked++; tally(true); S.right(btn, { what: B.label(pick) }); } else { R.fix++; S.right(btn); } }
       else if (first) { R.asked++; tally(false); S.wrong(btn); } R.decisions.push({ ok, first, ms }); R.sorted = (R.sorted || 0) + (ok ? 1 : 0); },
-    onDone(r) { window.__hump = null; for (let k = 0; k < Math.min(4, r.main); k++) addCar(false); R.made = r.main; then(); } });
+    onDone(r) { window.__hump = null; if (JUNCS[0]) JUNCS[0].worked = false;   /* REV-G-SWITCH-7: the yard already showed him; no second Watch me first */ for (let k = 0; k < Math.min(4, r.main); k++) addCar(false); R.made = r.main; then(); } });
 }
 function start() {
   if (HUMP_ON() && !R.humped) { R.humped = true; return sortingYard(start); }
