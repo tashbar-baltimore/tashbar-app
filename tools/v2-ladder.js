@@ -55,10 +55,13 @@ function build() {
   for (const l of LJ.lessons || []) {
     if (!l || !l.id || !l.page || !l.approvedBy) continue;
     const key = (SUBJ.find(s => s[1].toLowerCase() === String(l.subject).toLowerCase() || s[0] === String(l.subject).toUpperCase() || s[2] === l.subject) || [])[0];
-    const sub = subjects.find(s => s.key === key), rung = sub && sub.rungs.find(r => r.p === '/' + l.page);
-    if (!rung) { console.log('note: ' + l.id + ' (' + l.page + ') is on no 2.0 ladder; left out'); continue; }
-    lessons.push({ id: l.id, title: decode(l.title), subject: key, page: l.page, rung: rung.k, game: l.game || '', gameRung: l.rung || '', approvedBy: l.approvedBy, approvedAt: l.approvedAt || '' });
+    const sub = subjects.find(s => s.key === key), rungs = sub ? sub.rungs.filter(r => r.p === '/' + l.page) : [];
+    if (!rungs.length) { console.log('note: ' + l.id + ' (' + l.page + ') is on no 2.0 ladder; left out'); continue; }
+    rungs.forEach(rung => lessons.push({ id: l.id, title: decode(l.title), subject: key, page: l.page, rung: rung.k, game: l.game || '', gameRung: l.rung || '', approvedBy: l.approvedBy, approvedAt: l.approvedAt || '' }));
   }
+  /* FIX-SLICE-GAPS: a page that sits on two rungs (the program repeats it, its key ends '#2': g5-math/div6b G4 and G5, reading/t0044) gets one row
+     per rung with the SAME id, so a boy who finished it on the first rung passes over the second (done[id]), a boy who starts past the first
+     rung still gets it, and a cut by rung grade (V2B_TEST_GRADES) keeps the rung in that grade. Its pay and its pass stay one per page (V2Money). */
   /* the release candidate (tools/v2-candidate.js, COORD 2026-12-24): its ready rows (ledger DONE, not approved) as V2_CANDIDATE, given only to the
      made-up test accounts the school server names (V2B_TEST_BOYS, src/V2Boys.js). No CANDIDATE.json = none. */
   const CF = path.join(ROOT, 'v2/app/lessons/CANDIDATE.json'), candidate = [];
@@ -66,9 +69,9 @@ function build() {
   for (const l of CJ.lessons || []) {
     if (!l || l.status !== 'ready' || lessons.some(x => x.id === l.id)) continue;
     const key = (SUBJ.find(s => s[1].toLowerCase() === String(l.subject).toLowerCase() || s[0] === String(l.subject).toUpperCase() || s[2] === l.subject) || [])[0];
-    const sub = subjects.find(s => s.key === key), rung = sub && sub.rungs.find(r => r.p === '/' + l.page);
-    if (!rung) { console.log('note: candidate ' + l.id + ' (' + l.page + ') is on no 2.0 ladder; left out'); continue; }
-    candidate.push({ id: l.id, title: decode(l.title), subject: key, page: l.page, rung: rung.k, game: l.game || '', gameRung: l.rung || '', approvedBy: 'TEST ONLY', approvedAt: '' });
+    const sub = subjects.find(s => s.key === key), rungs = sub ? sub.rungs.filter(r => r.p === '/' + l.page) : [];
+    if (!rungs.length) { console.log('note: candidate ' + l.id + ' (' + l.page + ') is on no 2.0 ladder; left out'); continue; }
+    rungs.forEach(rung => candidate.push({ id: l.id, title: decode(l.title), subject: key, page: l.page, rung: rung.k, game: l.game || '', gameRung: l.rung || '', approvedBy: 'TEST ONLY', approvedAt: '' }));
   }
   return { subjects, lessons, candidate, src: CJ.src || '' };
 }

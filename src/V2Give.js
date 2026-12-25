@@ -49,7 +49,8 @@ function v2bGiveSetup(token) {
     classes: Object.keys(cls).map(function (k) { return cls[k]; }).sort(function (a, b) { return a.name.localeCompare(b.name); }),
     lessons: v2bApproved_().map(function (L) { return { id: L.id, title: String(L.title || L.id), subject: L.subject, subjectName: subj[L.subject] || L.subject, level: v2bLevelWords_(L.subject, L.rung) }; })
       /* the release candidate's lessons, only while a test account exists, marked plainly; they can be given only to the test accounts (v2bGive) */
-      .concat(v2bTestIds_().length ? v2bCandidate_().map(function (L) { return { id: L.id, title: 'Test only: ' + String(L.title || L.id), subject: L.subject, subjectName: subj[L.subject] || L.subject, level: v2bLevelWords_(L.subject, L.rung), test: true }; }) : []) };
+      .concat(v2bTestIds_().length ? v2bCandidate_().map(function (L) { return { id: L.id, title: 'Test only: ' + String(L.title || L.id), subject: L.subject, subjectName: subj[L.subject] || L.subject, level: v2bLevelWords_(L.subject, L.rung), test: true }; }) : [])
+      .filter(function (x) { return !this[x.id] && (this[x.id] = 1); }, {}) };   /* a page on two rungs has two rows with one id (tools/v2-ladder.js, FIX-SLICE-GAPS): list it once */
 }
 function v2bGive(token, f) {
   var w = v2bStaff_(token); f = f && typeof f === 'object' ? f : {};
