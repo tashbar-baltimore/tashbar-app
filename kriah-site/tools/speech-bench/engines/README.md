@@ -12,3 +12,5 @@ Not for use on any recording until the HoS approves `SPEECH-BENCH-VOLUNTEER-PROT
 The order of a real run (only after approval): record per the protocol -> `kit.js blind` / `merge` / `resolve --speaker` (truth) -> `hyps.js` -> `run.py` per speaker -> `adapter.js` for meta-free and `score.js` for the others. Evidence so far: `docs/kriah/royal/speech-kit/RECEIPT-ENGINES-CONTROL.md` (non-speech controls only; no accuracy).
 
 Manifest = infer.py's, plus `"adult_only": true` and `"source": "consented-adult-volunteer"` (or `"licensed-adult-recording"` with `licence_ref` and `consent_terms_ref`).
+
+Allosaurus is scored only when Meta's speech share is at least 0.2, because it writes phones on a pure tone (`run.py --control-probes` has CTRL-TONE). The operator kit for a school laptop is `../pilot/OPERATOR-KIT.md`.

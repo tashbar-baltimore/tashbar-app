@@ -148,11 +148,19 @@ class Allo:
     name = "allosaurus uni2005"
 
     def __init__(self, root):
-        from allosaurus.app import read_recognizer
+        from pathlib import Path
+        import allosaurus.app as A
+        base = Path(root) / "allosaurus"
+        if not (base / "uni2005" / "model.pt").is_file():
+            raise Refused("no local Allosaurus uni2005 in %s (it is never downloaded by this script)" % base)
+
+        def no_download(*a, **k):
+            raise Refused("Allosaurus tried to download a model: refused (offline, pinned models only)")
+        A.download_model = no_download          # the package downloads on its own when its folder is empty: never here
+        A.get_all_models = lambda *a, **k: [base / "uni2005"]
         with pinned_load():
-            self.r = read_recognizer("uni2005")
-        import allosaurus
-        self.sha = sha(os.path.join(os.path.dirname(allosaurus.__file__), "pretrained", "uni2005", "model.pt"))[:16]
+            self.r = A.read_recognizer("uni2005", base)
+        self.sha = sha(str(base / "uni2005" / "model.pt"))[:16]
 
     def free(self, wav):
         with pinned_load():
@@ -189,10 +197,11 @@ def write_wav(path, x):
 
 
 def controls():
-    """NOT speech: digital silence, low white noise and a 120 Hz hum, 1.0 s each. They test the no-speech path only."""
+    """NOT speech: digital silence, low white noise, a 120 Hz hum and a 1 kHz beep, 1.0 s each. They test the no-speech path only."""
     rnd = random.Random(7)
     return [("CTRL-SILENCE", [0.0] * 16000), ("CTRL-NOISE", [rnd.gauss(0, 0.01) for _ in range(16000)]),
-            ("CTRL-HUM", [0.05 * math.sin(2 * math.pi * 120 * i / 16000) for i in range(16000)])]
+            ("CTRL-HUM", [0.05 * math.sin(2 * math.pi * 120 * i / 16000) for i in range(16000)]),
+            ("CTRL-TONE", [(0.5 if (i // 4000) % 2 == 0 else 0.0) * math.sin(2 * math.pi * 1000 * i / 16000) for i in range(16000)])]
 
 
 def run(items, hyps, root, engines, out, meta_info, control):

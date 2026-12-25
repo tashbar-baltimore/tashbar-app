@@ -1,0 +1,22 @@
+{
+  "_read_me": "Pinned public models for the adult pilot. fetch-models downloads exactly these (no account, no payment) and keeps a file only if its sha256 matches. verify checks them offline before every step. Hashes taken 2026-12-25 from the files as served.",
+  "meta": {"repo": "facebook/wav2vec2-xlsr-53-espeak-cv-ft", "revision": "2c733782da5604684829819a5eb744c193fe9398", "licence": "Apache-2.0",
+    "files": {
+      "config.json": "4609fb49b7e1d28aecb2840da1926c40bd915bc6f1120a940afacf7159bbfb13",
+      "preprocessor_config.json": "a2254a5b58f72cd4de3632f8eee64f3f098b7c1402128d2f419e7d00ae13e335",
+      "special_tokens_map.json": "bb7068de1150661a10b55f9e4b12a0e77af8bf91f5e45e1b58afaf1d0e17f675",
+      "tokenizer_config.json": "d663833dacef7d29f563e23029d448fe41415dbe5e8e6d5a98b598a5258c18d8",
+      "vocab.json": "d732ab2456c0c017930001dc9af0b41b3b93d25b2eb9740bf9d925508d7d87d0",
+      "pytorch_model.bin": "04366b6c8d24099ef313cf02f0e58d26f5dddfda16edbfc8eb2c713d94a9f551"}},
+  "whisper": {"name": "small", "licence": "MIT", "url": "https://openaipublic.azureedge.net/main/whisper/models/9ecf779972d90ba49c06d968637d720dd632c55bbf19d441fb42bf17a411e794/small.pt",
+    "sha256": "9ecf779972d90ba49c06d968637d720dd632c55bbf19d441fb42bf17a411e794"},
+  "allosaurus": {"name": "uni2005", "licence": "GPL-3.0 (research comparison only, never shipped)", "url": "https://github.com/xinjli/allosaurus/releases/download/v1.0/uni2005.tar.gz",
+    "tar_sha256": "7dc4f20802012f64ac07deb04ade263f199c839521e58eae83c99d79028fc4de",
+    "files": {
+      "model.pt": "552751ac877abcba22481a9d022c82b22f97b0254b72bd4e312cd744ed291cbe",
+      "phone.txt": "bfe6cd8566c2c3a158da6134ba0d067d179123f6adfcac8ea9c7e44671423848",
+      "am_config.json": "4f776e426ace2eae55b451d501fd261e8b88d6ab6d8f358ee426f09c19b5eb39",
+      "pm_config.json": "283e3b2851ae38337177867d1107eab546e2952afc3915cde10c8c117949a114",
+      "lm_config.json": "239cf62e9c7374457de8df5ad06e517c3357e6a4ba443d473bbe4a47272e159b"}},
+  "kit_files": ["engines/run.py", "engines/score.js", "engines/hyps.js", "infer.py", "adapter.js", "kit.js", "hebrew.js", "pilot/pilot.py", "pilot/recorder.html", "pilot/cards.json"]
+}

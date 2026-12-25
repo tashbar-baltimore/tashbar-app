@@ -1,0 +1,705 @@
+{
+ "source": "docs/kriah/royal/speech-kit/RECORDING-SCRIPT.md (seed 1225)",
+ "cards": [
+  {
+   "n": 1,
+   "id": "P48-B",
+   "show": "נִ",
+   "action": "Start the card's first sound and stop halfway.",
+   "read": false
+  },
+  {
+   "n": 2,
+   "id": "P19-A",
+   "show": "קֹ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 3,
+   "id": "P43-B",
+   "show": "כָּתָ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 4,
+   "id": "P12-B",
+   "show": "מֵ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 5,
+   "id": "P50-B",
+   "show": "שָׁלוֹם",
+   "action": "Only if a second consenting volunteer is present: both read the card at once. Otherwise skip.",
+   "read": false
+  },
+  {
+   "n": 6,
+   "id": "P02-B",
+   "show": "מַ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 7,
+   "id": "P15-A",
+   "show": "נֶ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 8,
+   "id": "P29-B",
+   "show": "נַ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 9,
+   "id": "P10-B",
+   "show": "נֻ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 10,
+   "id": "P41-B",
+   "show": "מַכָּה",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 11,
+   "id": "P42-B",
+   "show": "שִׁירָה",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 12,
+   "id": "P25-A",
+   "show": "שַׁ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 13,
+   "id": "P35-A",
+   "show": "לֶחֶם",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 14,
+   "id": "P20-A",
+   "show": "נֹ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 15,
+   "id": "P26-A",
+   "show": "דַ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 16,
+   "id": "P08-A",
+   "show": "לִ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 17,
+   "id": "P31-B",
+   "show": "מַלֶךְ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 18,
+   "id": "P39-B",
+   "show": "שָׁרוֹם",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 19,
+   "id": "P47-B",
+   "show": "",
+   "action": "Say nothing; let 3 seconds of ordinary room noise record (a chair moving is fine).",
+   "read": false
+  },
+  {
+   "n": 20,
+   "id": "P28-B",
+   "show": "זַ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 21,
+   "id": "P46-A",
+   "show": "בָּ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 22,
+   "id": "P18-B",
+   "show": "לֻ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 23,
+   "id": "P46-B",
+   "show": "",
+   "action": "Stay silent for 3 seconds.",
+   "read": false
+  },
+  {
+   "n": 24,
+   "id": "P27-B",
+   "show": "חַ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 25,
+   "id": "P36-B",
+   "show": "מֶרֶךְ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 26,
+   "id": "P06-B",
+   "show": "בַּ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 27,
+   "id": "P03-B",
+   "show": "קַ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 28,
+   "id": "P38-A",
+   "show": "בַּיִת",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 29,
+   "id": "P31-A",
+   "show": "מֶלֶךְ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 30,
+   "id": "P42-A",
+   "show": "שְׁמִירָה",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 31,
+   "id": "P39-A",
+   "show": "שָׁלוֹם",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 32,
+   "id": "P14-B",
+   "show": "קֵ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 33,
+   "id": "P49-A",
+   "show": "סֵפֶר",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 34,
+   "id": "P11-A",
+   "show": "בֶּ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 35,
+   "id": "P05-A",
+   "show": "שָׁ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 36,
+   "id": "P08-B",
+   "show": "לַ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 37,
+   "id": "P18-A",
+   "show": "לֹ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 38,
+   "id": "P23-B",
+   "show": "פַ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 39,
+   "id": "P47-A",
+   "show": "מֶלֶךְ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 40,
+   "id": "P01-B",
+   "show": "בַּ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 41,
+   "id": "P16-B",
+   "show": "בֻּ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 42,
+   "id": "P03-A",
+   "show": "קָ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 43,
+   "id": "P23-A",
+   "show": "פַּ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 44,
+   "id": "P09-B",
+   "show": "קָ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 45,
+   "id": "P34-A",
+   "show": "בַּיִת",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 46,
+   "id": "P10-A",
+   "show": "נִ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 47,
+   "id": "P44-B",
+   "show": "פֶּרַ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 48,
+   "id": "P21-A",
+   "show": "בַּ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 49,
+   "id": "P50-A",
+   "show": "שָׁלוֹם",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 50,
+   "id": "P09-A",
+   "show": "קִ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 51,
+   "id": "P07-B",
+   "show": "מֶ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 52,
+   "id": "P38-B",
+   "show": "בַּיִשׁ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 53,
+   "id": "P06-A",
+   "show": "בִּ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 54,
+   "id": "P45-B",
+   "show": "מִשְׁפָּטָ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 55,
+   "id": "P13-A",
+   "show": "לֶ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 56,
+   "id": "P33-A",
+   "show": "שָׁלוֹם",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 57,
+   "id": "P40-A",
+   "show": "לֶחֶם",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 58,
+   "id": "P04-A",
+   "show": "לָ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 59,
+   "id": "P21-B",
+   "show": "בַ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 60,
+   "id": "P20-B",
+   "show": "נֻ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 61,
+   "id": "P02-A",
+   "show": "מָ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 62,
+   "id": "P05-B",
+   "show": "שַׁ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 63,
+   "id": "P16-A",
+   "show": "בֹּ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 64,
+   "id": "P28-A",
+   "show": "וַ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 65,
+   "id": "P22-A",
+   "show": "כַּ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 66,
+   "id": "P49-B",
+   "show": "",
+   "action": "Say one short Hebrew word of your own that is not on the card (no names).",
+   "read": false
+  },
+  {
+   "n": 67,
+   "id": "P30-B",
+   "show": "דַ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 68,
+   "id": "P41-A",
+   "show": "מַלְכָּה",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 69,
+   "id": "P37-B",
+   "show": "סֵבֶר",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 70,
+   "id": "P15-B",
+   "show": "נֵ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 71,
+   "id": "P35-B",
+   "show": "לִחֶם",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 72,
+   "id": "P29-A",
+   "show": "מַ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 73,
+   "id": "P12-A",
+   "show": "מֶ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 74,
+   "id": "P11-B",
+   "show": "בֵּ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 75,
+   "id": "P07-A",
+   "show": "מִ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 76,
+   "id": "P43-A",
+   "show": "כָּתַב",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 77,
+   "id": "P44-A",
+   "show": "פֶּרַח",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 78,
+   "id": "P24-A",
+   "show": "תַּ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 79,
+   "id": "P33-B",
+   "show": "שַׁלוֹם",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 80,
+   "id": "P24-B",
+   "show": "תַ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 81,
+   "id": "P34-B",
+   "show": "בָּיִת",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 82,
+   "id": "P17-A",
+   "show": "מֹ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 83,
+   "id": "P25-B",
+   "show": "שַׂ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 84,
+   "id": "P45-A",
+   "show": "מִשְׁפָּט",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 85,
+   "id": "P32-A",
+   "show": "סֵפֶר",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 86,
+   "id": "P17-B",
+   "show": "מֻ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 87,
+   "id": "P19-B",
+   "show": "קֻ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 88,
+   "id": "P27-A",
+   "show": "הַ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 89,
+   "id": "P30-A",
+   "show": "גַ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 90,
+   "id": "P32-B",
+   "show": "סִפֶר",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 91,
+   "id": "P40-B",
+   "show": "לֶכֶם",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 92,
+   "id": "P36-A",
+   "show": "מֶלֶךְ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 93,
+   "id": "P22-B",
+   "show": "כַ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 94,
+   "id": "P48-A",
+   "show": "נִ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 95,
+   "id": "P26-B",
+   "show": "רַ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 96,
+   "id": "P01-A",
+   "show": "בָּ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 97,
+   "id": "P14-A",
+   "show": "קֶ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 98,
+   "id": "P13-B",
+   "show": "לֵ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 99,
+   "id": "P04-B",
+   "show": "לַ",
+   "action": "Read the card.",
+   "read": true
+  },
+  {
+   "n": 100,
+   "id": "P37-A",
+   "show": "סֵפֶר",
+   "action": "Read the card.",
+   "read": true
+  }
+ ]
+}

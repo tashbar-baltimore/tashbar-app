@@ -8,7 +8,7 @@
                choice still "picks" a card's reading with margins up to 11.9 nats: CONTROL-RECEIPT.md). Then margin = target score minus
                the best other choice: >= tau RIGHT, <= -tau NOT_YET, between UNCERTAIN. tau = the smallest value on a fixed grid whose
                calibration false green (actually NOT_YET, said RIGHT) is <= 2%; no such tau -> no operating point, every row UNCERTAIN.
-     allo      heard phones (canon) against each choice by edit distance: the target closer than every other by >= 1 -> RIGHT, a wrong
+     allo      speech gate first (Meta's speech share for the same clip; Allosaurus alone invents phones on a plain tone), then heard phones (canon) against each choice by edit distance: the target closer than every other by >= 1 -> RIGHT, a wrong
                reading closer than the target by >= 1 -> NOT_YET, else (or nothing heard) UNCERTAIN. Nothing tuned.
      whisper   NEGATIVE CONTROL: Hebrew text with every mark removed equal to the target's letters -> RIGHT; no text or no_speech_prob
                > 0.6 -> UNCERTAIN; else NOT_YET. It cannot hear nekudos; its false greens on vowel mistakes are the point of it.
@@ -61,7 +61,7 @@ const speakerHalf = sp => (+sp.replace(/^(MOCK-)?V/, '')) % 2 ? 'calibration' : 
 const ed = (a, b) => { const D = Array.from({length: a.length + 1}, (_, i) => [i, ...Array(b.length).fill(0)]); for (let j = 0; j <= b.length; j++) D[0][j] = j;
   for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) D[i][j] = Math.min(D[i - 1][j] + 1, D[i][j - 1] + 1, D[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return D[a.length][b.length]; };
 
-function decide(eng, r, tau){
+function decide(eng, r, tau, gate){
   if (!r) return {p: 'UNCERTAIN', why: 'not heard'};
   if (eng === 'meta-fc') {
     if (!(r.speech >= GATE)) return {p: 'UNCERTAIN', why: 'speech gate'};
@@ -70,6 +70,7 @@ function decide(eng, r, tau){
     const ti = r.choices.findIndex(c => c.is_target), other = Math.max(...r.scores.filter((_, k) => k !== ti)), m = r.scores[ti] - other;
     return m >= tau ? {p: 'RIGHT', m} : m <= -tau ? {p: 'NOT_YET', m} : {p: 'UNCERTAIN', why: 'small margin', m}; }
   if (eng === 'allo') {
+    if (!(gate >= GATE)) return {p: 'UNCERTAIN', why: 'speech gate (Allosaurus invents phones on a plain tone: CONTROL receipt)'};
     const h = canon((r.tokens || []).filter(t => t !== '|')); if (!h.length || !r.choices || !r.choices.length) return {p: 'UNCERTAIN', why: 'nothing heard or no choices'};
     const sp = a => a.flatMap(x => [...x]);   /* Allosaurus has no single eɪ / oɪ / aɪ / ɔɪ / oʊ: both sides are compared letter by letter */
     const d = r.choices.map(c => ed(sp(h), sp(canon(c.phones.filter(t => t !== '|'))))), ti = r.choices.findIndex(c => c.is_target), dt = d[ti], dmin = Math.min(...d.filter((_, k) => k !== ti));
@@ -111,7 +112,8 @@ function score(o){
     '| engine | N scored | right kept (95% CI) | false red | false green (wrong said RIGHT) | wrong caught | to grown-up (UNCERTAIN) | no-evidence to grown-up | apart (ambiguous/unresolved) | latency ms median / p95 |', '|---|---|---|---|---|---|---|---|---|---|'];
   const res = {};
   for (const e of ENG) { const list = [];
-    test.forEach(({h, t}) => Object.values(h.by).filter(r => r.engine === e && split.held.has(pair(r.id))).forEach(r => list.push({id: r.id, t: t.label[r.id], p: decide(e, r, e === 'meta-fc' ? tau : null).p, lat: r.latency_ms})));
+    test.forEach(({h, t}) => Object.values(h.by).filter(r => r.engine === e && split.held.has(pair(r.id))).forEach(r => { const m = h.by['meta-fc ' + r.id] || h.by['meta-free ' + r.id];
+      list.push({id: r.id, t: t.label[r.id], p: decide(e, r, e === 'meta-fc' ? tau : null, m ? m.speech : undefined).p, lat: r.latency_ms}); }));
     if (!list.length) { L.push(`| ${e} | not run | | | | | | | | |`); continue; }
     const c = tally(list), R = c.right_ok + c.right_red + c.right_unc, W = c.wrong_ok + c.wrong_green + c.wrong_unc; res[e] = c;
     L.push(`| ${e}${e === 'whisper' ? ' (negative control)' : ''} | ${c.n} | ${wilson(c.right_ok, R)} | ${wilson(c.right_red, R)} | ${wilson(c.wrong_green, W)} | ${wilson(c.wrong_ok, W)} | ${c.right_unc + c.wrong_unc} | ${c.noev_ok}/${c.noev} | ${c.apart} | ${pct(c.lat)} |`);
@@ -150,6 +152,7 @@ function selfTest(){ let ok = 0, bad = 0; const t = (w, v) => { if (v === true) 
   const vt = mk('MOCK-V8', {truth: {'P02-A': 'NOT_YET'}}), r8 = run({heard: [vt], calFrom: [v1, v3]});
   const W = x => x.res['meta-fc'].wrong_ok + x.res['meta-fc'].wrong_green + x.res['meta-fc'].wrong_unc;
   t('truth is what was heard, not the plan (P02-A planned RIGHT, heard wrong: one more wrong trial)', W(r8) === W(r) + 1 || [W(r8), W(r)]);
+  t('allo behind the speech gate: phones on a non-speech clip are never scored', decide('allo', {tokens: ['b', 'ɔ'], choices: H.items['P01-B'].choices}, null, 0.0).p === 'UNCERTAIN' && decide('allo', {tokens: ['b', 'ɔ'], choices: H.items['P01-B'].choices}, null, 0.7).p === 'RIGHT' || 'no');
   t('speaker given twice refused', /twice/.test(run({heard: [v2], calFrom: [v1, v2]}).refused || ''));
   fs.appendFileSync(v2, JSON.stringify({id: 'CTRL-SILENCE', engine: 'meta-fc', speaker: 'MOCK-V2', havara: 'yeshivish', mock: true, control: 'not speech'}) + '\n');
   t('control probe in a trial file refused', /control/.test(run({heard: [v2], calFrom: [v1, v3]}).refused || ''));

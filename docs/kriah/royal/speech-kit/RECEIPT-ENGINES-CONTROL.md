@@ -54,3 +54,6 @@ Allosaurus has no single symbol for the vowels that carry tzere and cholam, so `
 
 ## What this does NOT show
 Nothing about accuracy on any human voice, on Ashkenazi nekudos, or on children. No engine has heard a single syllable of Hebrew here. Accuracy waits on consented adult audio under the approved protocol, scored against the blind listeners' truth with the frozen split.
+
+## Added 2026-12-25
+CTRL-TONE (a 1 kHz beep): Meta speech share was 0.0 and Whisper was empty, but Allosaurus wrote `ɒ`. Allosaurus is now gated by Meta's speech share (at least 0.2), like forced choice. See `RECEIPT-PILOT-KIT.md`.

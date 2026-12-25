@@ -1,0 +1,25 @@
+# Kriyah adult pronunciation pilot: the operator's kit (Windows school laptop)
+
+**What is approved (Royal board `fbcc61694`):** PREPARATION of an ADULT-ONLY pilot. Not children. Nobody is contacted and nobody's voice is recorded until steps D and E are done on paper. The printed forms are Dot's: `docs/kriah/royal/PRINTABLE-ADULT-PILOT-FORMS.md` (`88b504e31`), Page 1 (each adult's consent) and Page 2 (the coordinator's checklist). Signed paper stays with the Head of School: never photographed, scanned, uploaded or typed into any file.
+
+**The rule for data:** recordings, listener sheets, phone lists and per-person results live only in `C:\KriyahPilot` on the pilot laptop and are deleted by the date on the consent page (at most 30 days). Only the aggregate report leaves the laptop. Nothing goes to GitHub, email, a cloud drive or any service. `pilot.py` refuses a data folder inside OneDrive, Dropbox, Google Drive, iCloud or a git folder, and refuses to record or score while the laptop is online.
+
+| step | where | who | what you type | what you should see |
+|---|---|---|---|---|
+| **A. Bundle** (once) | any connected computer | the person setting up | `python pilot.py prepare pilot-bundle` then `python pilot.py fetch-models` | "bundle ready ... every file hash-checked"; "models fetched and verified". Copy `pilot-bundle`, this `pilot` kit folder and `C:\KriyahPilot\models` to a USB stick |
+| **B. Laptop** (once) | pilot laptop | same | install `installers\python-3.13.17-amd64.exe` (tick "Add to PATH") and `installers\node-v22.24.0-x64.msi`; copy `models` to `C:\KriyahPilot\models`; double-click `SETUP-LAPTOP.bat` | "pilot self-test: 26 ok, 0 fails" |
+| **C. Check** | pilot laptop, **airplane mode** | coordinator | `START-PILOT verify` then `START-PILOT dry-run` | "all pinned files match", then "DRY RUN PASS" with "network during dry run: offline". The dry run uses silence, noise, a hum and a beep only: no microphone, no voice |
+| **D. People** (paper) | | Head of School | Page 2 "Before": designate the coordinator (not anyone's supervisor), listener 1, listener 2, a separate adjudicator, and a qualified Ashkenazi havara expert who approves the readings; each listener and the adjudicator signs the confidentiality line. Then `START-PILOT team` and answer yes/no | "team ready". Any "no" stops everything. No names are typed |
+| **E. One adult** | quiet room, airplane mode | coordinator + that adult | the adult reads Page 1 and signs it **individually** (with a code V1, V2 ...; odd codes calibrate, even codes are held out). Then `START-PILOT session V1 --havara yeshivish --delete-by 2027-01-20` | "session V1 ready" (after three yes answers about consent) |
+| **F. Record** | same | coordinator presses, the adult reads | `START-PILOT record V1`: the card screen opens. Say once: "Read what you see, the way you always read. Once. Then stop. Some cards are written wrong on purpose: read them exactly as written." For each card: **R** record, **R** stop, then **K** keep or **A** again (once only). **S** skips a card (the two-readers card when there is no second consenting adult). About 10 minutes | "card 100 of 100", then close the window. The adult may stop at any time; then `START-PILOT delete V1` |
+| **G. Close** | same | coordinator | `START-PILOT finish V1` | "manifest for V1: N kept" |
+| **H. Listen** | pilot laptop only | listeners, then adjudicator | `START-PILOT listeners` prints the exact `kit.js blind / merge / resolve` commands. The listeners never see the cards, the key or any engine output | each volunteer's `actual-truth.csv` in `C:\KriyahPilot\truth\V1\` |
+| **I. Score** | airplane mode | coordinator | `START-PILOT score` (needs at least one odd and one even volunteer) | the engines' report, against the listeners' truth only |
+| **J. Out** | | coordinator | `START-PILOT export` | `C:\KriyahPilot\export\ENGINES-REPORT-aggregate.md`: the only file that may leave the laptop. It refuses if any single card or Hebrew answer is in it |
+| **K. Delete** | | coordinator | `START-PILOT delete --all`, empty the Recycle Bin, then sign the deletion line on each Page 1 **before** turning the network back on | "DELETED ..." |
+
+**What the result can say:** whether these open engines hear these adults' nekudos well enough to be worth a larger, separately approved study. **What it can never say:** anything about children, or that a boy can be scored by a machine. The game keeps the grown-up's Right / Not yet.
+
+**Never:** a child's voice; a computer voice (text-to-speech) as a reading; recordings from MyRabbi, Partners in Torah or any website; any paid or online service; training a model on anyone's voice.
+
+Kit files: `pilot.py` (every step), `recorder.html` (the card screen, served on 127.0.0.1 only), `cards.json` (the paper script's 100 cards, seed 1225), `models.lock.json` (pinned models), `requirements-windows.txt` (60 packages, hash-pinned), `SETUP-LAPTOP.bat`, `START-PILOT.bat`. Evidence: `docs/kriah/royal/speech-kit/RECEIPT-PILOT-KIT.md`.
