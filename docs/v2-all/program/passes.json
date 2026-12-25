@@ -6009,18 +6009,22 @@
 "at": "f9e10f191558a4823bd8585e3d18f9a66363902e",
 "ok": true,
 "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
-"stale": [],
+"stale": [
+"v2/app/g5-words/ws4.js"
+],
 "why": ""
 },
 "play": {
-"at": "7fa456e34",
+"at": "3e2115378",
 "both": true,
 "stale": []
 },
 "rules": {
 "at": "510627f3a",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g5-words/ws4.js"
+]
 }
 },
 "g5-words/ws5": {
@@ -6676,18 +6680,22 @@
 "at": "f9e10f191558a4823bd8585e3d18f9a66363902e",
 "ok": true,
 "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
-"stale": [],
+"stale": [
+"v2/app/g6-words/ws15.js"
+],
 "why": ""
 },
 "play": {
-"at": "8cfde0b91",
+"at": "3e2115378",
 "both": true,
 "stale": []
 },
 "rules": {
 "at": "06581497f",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g6-words/ws15.js"
+]
 }
 },
 "g6-words/ws16": {
@@ -6883,18 +6891,22 @@
 "at": "f9e10f191558a4823bd8585e3d18f9a66363902e",
 "ok": true,
 "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
-"stale": [],
+"stale": [
+"v2/app/g6-words/ws9.js"
+],
 "why": ""
 },
 "play": {
-"at": "8cfde0b91",
+"at": "3e2115378",
 "both": true,
 "stale": []
 },
 "rules": {
 "at": "06581497f",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g6-words/ws9.js"
+]
 }
 },
 "g7-math/circ8": {
