@@ -1,0 +1,35 @@
+Kriyah Kingdom preview package: receipt
+candidate: 7, exact tree 0b6cfd93e (tashbar-baltimore/tashbar-app, lane branch claude/kriyah-2-royal-journey)
+independent passes on that tree: B full run 34/34 steps source and bundle (Royal board 739b00c54); B-layer review (ba55fada8); COORD exact private artifact (7dcb89a0e)
+game/ folder: 86 files; 86 of 86 match docs/kriah/CANDIDATE7-MANIFEST.txt byte for byte (sha256 and size); nothing added inside game/
+built with: git checkout 0b6cfd93e && BUILD=0b6cfd93e node kriah-site/public/royal/tests/bundle.js game
+
+added beside game/ (the preview pages; not part of candidate 7):
+  3bcd92fcf6a14fd54c61e48113642f55fd46fd441c48a4ad902bf43b4cc7ec7f 783 HOW-TO-OPEN.txt
+  cfeee12a2d23b18973cc5ad2635dafebc5bef5563747f5305e355192249f52a4 7561 MAP.html
+  49876e4b432fdff4cf5d8c378d96f9b446bd998059ee52002567c3a912d0c91d 5327 START-HERE.html
+  acda44ac7e35bde610a3c7a344f33d045f9061ccd35f7b1dd2b2dc9626ce9600 77142 preview/pics/1-place.jpg
+  5df0ed078d3febb923f36adecaeb42540f33fd20c74150cc52e60611e345439a 72220 preview/pics/10-review.jpg
+  49dd3d98e03487eb1d55da33e94a876e417368d1277797df82697d74f6f63fa2 58304 preview/pics/11-grownups.jpg
+  4b2dec631c00dd5374d04192aab1e57a16530d825b10a128fe21462c47db8c75 76460 preview/pics/1b-placed.jpg
+  1c52ec9b151f42803f9d64231ae3ef48d24d8de4ee0b1585969e2d569cd22d85 74555 preview/pics/2-teach.jpg
+  d132d69e104da5feaa0cf01c264ab57001d78c10d180327b78e1648af19b0350 72262 preview/pics/3-together.jpg
+  0e021b2a4bf0e946e402b4270d766c26a8117c6357321bb50a01353f7aaafd9f 72802 preview/pics/4-alone.jpg
+  7a37f2c374c5ad7126ef4cf5fd355c6157cd03b72a684f823141498d9261b71c 74460 preview/pics/5-notyet.jpg
+  8699a1cd08bd7ac8795cc8057ae6c0a6b668e36b8acd6abd918494f3ad4137dc 98007 preview/pics/6-flight.jpg
+  c2fc43b0c8f95d64b2f5473328b46a53d84edbc6dd747965c98aaa0bc22a7d66 82204 preview/pics/7-gate.jpg
+  4fca1ce9be539502ee5966ad4b3a4275be4f7c815d768b8569551c72a7fb16ef 81109 preview/pics/8-road.jpg
+  3812e32b8b24a8ff494311b2787fd6e0f708adc2e880c3b27fdc2d9ea89cadb3 71995 preview/pics/9-end.jpg
+  a81a4d5732ce21b8637b851a8d636ef902eefd9c109eb1af8070313f1c5cc152 27098 preview/seed-eli.js
+
+preview/seed-eli.js: one made-up returning reader, made by the test kit playing the exact package: placement then one full chapter (lesson 3, road included), dated the day before. No real child.
+preview/pics: pictures of the real candidate 7 screens, from the test runs on the exact tree (t26) and from this package's own test.
+
+tested (Chromium, file:// from the folder, network blocked): START page (3 journeys + map link); MAP (12 pictures load);
+  new reader: Not yet on each sign -> lesson 1, the lesson begins and Right moves it on;
+  older reader: Right on letters, Not yet on nekudos -> Meet Kometz and Pasach;
+  Eli at 1366 keys and 390 touch: one CONTINUE, review first, Right saved, For grown-ups shows 'Exactly where he is', the voice says no Hebrew;
+  no page errors; no request leaves the computer except the font request below.
+known: when the computer is online, candidate 7's page asks Google Fonts for its Hebrew font (a font file only, no reader data).
+  Offline that request fails and the computer's own Hebrew font is used. Candidate 7 is not changed to remove it.
+limits: emulation only; not yet opened on a real Chromebook; no real child; nothing recorded; no voice service; no release.

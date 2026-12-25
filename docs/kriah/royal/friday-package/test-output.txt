@@ -1,0 +1,22 @@
+ok   START page: three journeys and the learning map link
+ok   MAP page opens; all 12 pictures load from the folder
+ok   new reader: the game opens from the file with one START
+ok   new reader: Not yet on each sign -> starts at the first lesson ("Your journey starts hereMeet Alef and Beis Begin")
+ok   new reader: the first lesson begins (teach) and Right moves it on (teach)
+ok   new reader: no page errors, no request leaves the computer 
+ok   older reader: the game opens from the file with one START
+ok   older reader: Right on letters, Not yet on nekudos -> starts at the nekudos ("Your journey starts hereMeet Kometz and Pasach Begin")
+ok   older reader: no page errors, no request leaves the computer 
+ok   Eli 1366 keys: one CONTINUE for the saved made-up reader
+ok   Eli 1366 keys: yesterday's signs come back first, read alone (review: "repair"); grown-up line "He reads it alone. He should say: Beis"
+ok   Eli 1366 keys: Right on the review sign is saved as his read (42 -> 43 events)
+ok   Eli 1366 keys: For grown-ups shows Eli and lane B's "Exactly where he is"
+ok   Eli 1366 keys: the voice says no Hebrew
+ok   Eli 1366 keys: no page errors, no request leaves the computer 
+ok   Eli 390 touch: one CONTINUE for the saved made-up reader
+ok   Eli 390 touch: yesterday's signs come back first, read alone (review: "repair"); grown-up line "He reads it alone. He should say: Beis"
+ok   Eli 390 touch: Right on the review sign is saved as his read (42 -> 43 events)
+ok   Eli 390 touch: For grown-ups shows Eli and lane B's "Exactly where he is"
+ok   Eli 390 touch: the voice says no Hebrew
+ok   Eli 390 touch: no page errors, no request leaves the computer 
+ALL OK

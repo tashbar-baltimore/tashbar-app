@@ -1,0 +1,13 @@
+Kriyah Kingdom preview (candidate 7), on this computer only
+
+On a Chromebook:
+1. Open the Files app and find the downloaded zip "Kriyah-Kingdom-preview.zip".
+2. Right-click it (two-finger tap) and choose "Extract all". A folder "Kriyah-Kingdom-preview" appears.
+   (No "Extract all"? Double-click the zip to open it, then copy the folder "Kriyah-Kingdom-preview" into My files.)
+3. Open that folder and double-click START-HERE.html. It opens in Chrome.
+4. Choose one of the three readers. MAP.html is the one-page learning map.
+
+On a Windows or Mac computer: unzip it, then open START-HERE.html in Chrome.
+
+Nothing is installed, nothing is recorded, no account is used, and no reader information leaves the computer.
+The readers are made up. To remove everything: delete the folder.

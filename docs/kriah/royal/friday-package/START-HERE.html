@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kriyah Kingdom: preview on this computer</title>
+<style>
+  body{margin:0;font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#2b2112;background:#f7efdc url('game/art/kk-kingdom-map.webp') center/cover fixed}
+  .wrap{max-width:1080px;margin:0 auto;padding:22px 18px 40px}
+  .top{background:rgba(255,250,238,.96);border-radius:18px;padding:18px 22px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+  h1{margin:0 0 6px;font-size:30px}
+  .note{margin:4px 0;color:#5a4a2a}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:16px}
+  .card{background:rgba(255,250,238,.97);border-radius:18px;padding:18px 20px;box-shadow:0 6px 24px rgba(0,0,0,.18);display:flex;flex-direction:column}
+  .card h2{margin:0 0 2px;font-size:22px}
+  .who{margin:0 0 10px;color:#6b5a35}
+  .what{margin:8px 0 0;font-weight:700;color:#5a4a2a}
+  ol{margin:4px 0 6px;padding-left:22px} li{margin:4px 0}
+  .go{margin:2px 0 6px;border:0;border-radius:999px;padding:14px 18px;font:700 19px system-ui,sans-serif;color:#3a2a06;background:linear-gradient(#ffe08a,#f2b53a);box-shadow:0 3px 0 #b98318;cursor:pointer}
+  .go:focus-visible{outline:4px solid #3b82f6;outline-offset:3px}
+  .keys{background:rgba(255,250,238,.96);border-radius:18px;padding:14px 22px;margin-top:16px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+  kbd{border:1px solid #b8a77f;border-bottom-width:2px;border-radius:6px;padding:0 6px;background:#fff;font:600 15px system-ui}
+  a{color:#7a4b00;font-weight:700}
+  .done{color:#1b6b2a;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Kriyah Kingdom: preview on this computer</h1>
+    <p class="note">This is candidate 7, exactly as it passed its tests. It runs from this folder, with no internet and no account.</p>
+    <p class="note">The readers are made up. Nothing is recorded and nothing is sent anywhere. The boy reads aloud; <b>the grown-up decides</b> with two buttons.</p>
+    <p class="note"><a href="MAP.html">The learning map: what he learns, step by step (one page)</a></p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h2>1. A new reader</h2>
+      <p class="who">A 5-year-old who knows no letters yet.</p>
+      <button class="go" type="button" data-j="new">Start a new reader</button>
+      <p class="what">What to press:</p>
+      <ol>
+        <li>Press START. Type any made-up name.</li>
+        <li>Who is setting up: press <b>A teacher</b>.</li>
+        <li>Microphone: press <b>No microphone today: the grown-up listens</b>.</li>
+        <li>Finding his place: press <b>Not yet</b> for each sign. He starts at the first lesson.</li>
+        <li>Then the lesson: the guide shows a letter, you read it together, then he reads it alone. At the end, each sign he reads alone walks him one step to the gate.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>2. A reader coming back</h2>
+      <p class="who">"Eli", made up: he played his first chapter yesterday.</p>
+      <button class="go" type="button" data-j="eli">Continue with Eli</button>
+      <p class="what">What to press:</p>
+      <ol>
+        <li>Press <b>CONTINUE</b>.</li>
+        <li>Yesterday's letters come back first. He reads each one alone (review).</li>
+        <li>Then the next lesson begins, in the same way.</li>
+        <li>Press <b>For grown-ups</b> (bottom left) to see exactly which signs he reads alone, which he read with help, and what to practise next.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>3. An older boy who needs catching up</h2>
+      <p class="who">A 12-year-old who knows every letter but no nekudos.</p>
+      <button class="go" type="button" data-j="new">Start an older reader</button>
+      <p class="what">What to press:</p>
+      <ol>
+        <li>Start as in 1, with a made-up name.</li>
+        <li>Finding his place: press <b>Right</b> for every letter (or tap the right letter), and <b>Not yet</b> when nekudos appear.</li>
+        <li>He starts at the nekudos (Meet Kometz and Pasach), not at the beginning.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="keys">
+    <p><b>The grown-up's two buttons</b> (always at the bottom): <b>✓ Right</b> or <kbd>R</kbd> when he read it alone. <b>Not yet</b> or <kbd>N</kbd> when he did not: then you read it with him, and it comes back later. Help never counts as reading alone.</p>
+    <p><b>For grown-ups</b> (bottom left): his skill map. Press and hold its grey button to change readers. "Road" sets how many signs are on the road.</p>
+    <p>Each button above starts over: the readers saved in this preview are replaced. <span id="msg"></span></p>
+  </div>
+</div>
+<script src="preview/seed-eli.js"></script>
+<script>
+  var KEY = 'royal-journey-v1';
+  document.querySelectorAll('[data-j]').forEach(function(b){ b.onclick = function(){
+    try{
+      if(b.dataset.j === 'eli') localStorage.setItem(KEY, JSON.stringify(window.SEED_ELI));
+      else localStorage.removeItem(KEY);
+    }catch(e){ document.getElementById('msg').textContent = 'This browser does not keep saved readers here: the game still works, without "Eli".'; }
+    location.href = 'game/index.html';
+  }; });
+</script>
+</body>
+</html>
