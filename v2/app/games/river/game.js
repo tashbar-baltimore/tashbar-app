@@ -225,7 +225,10 @@ function fork(to) { const run = R, was = to - 1, sc = R.st[was] || [0, 0], open 
       if (rec.side === 'fast' && !rec.hits && R.bank < 3) { R.bank++; boostBtn(); if (to === 3 && W.rival) W.rivalBack(16); S.banner('<b>🚀 You got past the rocks!</b> A boost for you' + (to === 3 ? ', and you pulled ahead.' : '.'), true); K.sound('game-sfx-sparkle', 0.5); }
       else if (rec.side === 'fast' && !rec.hits) { if (to === 3 && W.rival) W.rivalBack(16); S.banner('<b>You got past the rocks!</b>' + (to === 3 ? ' You pulled ahead.' : ''), true); }   /* three boosts is the most he can hold */
       else if (rec.side === 'fast') S.banner('<b>Bump!</b> No boost this time.', true);
-      const c2 = $('#card'); if (c2) c2.style.visibility = ''; setTimeout(() => { if (R === run) whenClear(next); }, 700); } }
+      const c2 = $('#card'); if (c2) c2.style.visibility = '';
+      /* G-WATER-10 pace with real math: the ride past the fork brings a crate check on a rope he got right earlier (spaced recall), then the next rope rises close */
+      const old = (R.got || []).slice(0, -1).filter(x => !x.recalled && echoPair(x))[0];
+      setTimeout(() => { if (R !== run) return; if (old && R.asked < RUN) { old.recalled = 1; whenClear(() => { if (R === run) echo(old, true); }); } else whenClear(next); }, 700); } }
 /* G-WATER-9 THE CARGO CHECK (Meir 19:43 ET + 12-25: several real choices a ride, much faster practice). After a right rope two crates float
    in: the same number as his answer written another way, and the same kind of number made from one of the rope's wrong answers
    (0.7: '7/10' and '6/10'; 3/4: '0.75' and '0.5'; 2 1/4: '9/4' and '7/4'). The boat eases up and waits until he rows (no clock); the
@@ -251,8 +254,8 @@ function echoPair(it) { if (!it || !it.v || !it.v.right) return null; const righ
   if (!good || !isFinite(rv) || Math.abs(numOf(good) - rv) > 1e-9) return null;
   const bad = shuffle((it.keys || []).filter(k => k !== right)).map(k => ({ k, f: otherForm(k) })).find(o => o.f && o.f !== good && shapeOf(o.f) === shapeOf(good) && denOf(o.f) === denOf(good) && isFinite(numOf(o.f)) && Math.abs(numOf(o.f) - rv) > 1e-9 && Math.abs(numOf(o.f) - numOf(o.k)) < 1e-9);
   return bad ? { right, good, bad: bad.f, badOf: bad.k } : null; }
-function echo(it) { const p = echoPair(it); if (!p || !R) return whenClear(next); const first = !P.echoT;
-  R.echo = { it, p, first }; cur.echo = true;
+function echo(it, back) { const p = echoPair(it); if (!p || !R) return whenClear(next); const first = !P.echoT;
+  R.echo = { it, p, first }; if (cur) cur.echo = true;
   card('<div class="rv-q"><div class="rv-qt"><small>' + (first ? 'Watch me' : 'Cargo check') + '</small><h2>Catch the crate that is ' + HP.nums(esc(p.right)) + '.</h2></div></div>');
   SP('Catch the crate that is ' + p.right + '.');
   if (!W.crateWave(shuffle([{ key: p.good, label: p.good, glow: first }, { key: p.bad, label: p.bad }]), 22)) { R.echo = null; return whenClear(next); }
@@ -489,6 +492,7 @@ function passedRope(ok) {
   if (ok && it.together) { P.lvT = P.lvT || {}; P.lvT[it.lv] = 1; save(); setTimeout(() => { if (R) { S.banner('<b>Now you!</b> No help this time.', true); SP('Now you! No help this time.'); } }, 500); }
   if (ok) {
     if (counts) R.right++;
+    if (counts && !it.watch) (R.got = R.got || []).push(it);   /* right ropes, for the old-rope cargo check after a fork */
     R.streak++; R.best = Math.max(R.best, R.streak); P.ropes++;
     S.right(spot()); K.sound(SOUND.right, 0.6); K.music.level(R.streak); setTimeout(hud, 460);
     if (R.streak === 5 && has('bell')) { K.sound(SOUND.bell, 0.5); S.banner('<b>Ding!</b> 5 in a row', true); }
@@ -559,8 +563,9 @@ function bankLine() { const b = pick(FUN.bank); say(b[0], b[1]); }
 function surge(then) {   /* the sudden rapids: about 5 seconds of white water between ropes, then calm */
   R.surged = 1; R.surges = (R.surges || 0) + 1; const run = R, it = cur;
   K.sound('sfx-splash-2', 0.7); W.rapids(true, false); S.banner('<b>' + pick(FUN.surge) + '</b>', true);
-  setTimeout(() => { if (R === run) { const f = pick(FUN.splash); say(f[0], f[1]); } }, 2600);   /* a laugh in the white water (rev2 SHOULD 3) */
-  setTimeout(() => { if (R !== run) return; if (!R.rapids) W.rapids(false); K.sound('sfx-splash-1', 0.5); if (!forkDue()) say(PIC.keeper, pick(FUN.surgeOut)); then(); }, 5200); }   /* REV-RIVER-FLAG-1 SHOULD: no rapids line on top of the fork */
+  setTimeout(() => { if (R === run && !R.forking) { const f = pick(FUN.splash); say(f[0], f[1]); } }, 2600);   /* a laugh in the white water (rev2 SHOULD 3) */
+  setTimeout(() => { if (R === run) then(); }, 1800);   /* G-WATER-10 pace: the white water carries him on to the fork (no 5 s wait first) */
+  setTimeout(() => { if (R !== run) return; if (!R.rapids) W.rapids(false); K.sound('sfx-splash-1', 0.5); if (!forkDue() && !R.forking) say(PIC.keeper, pick(FUN.surgeOut)); }, 5200); }   /* REV-RIVER-FLAG-1 SHOULD: no rapids line on top of the fork */
 function whenClear(fn) { const t0 = Date.now(); (function wait() { if (!R) return; if (((W.crateAhead ? W.crateAhead() : W.logAhead()) && Date.now() - t0 < 9000) || (document.querySelector('.st-banner') && Date.now() - t0 < 700)) return setTimeout(wait, 150); fn(); })(); }   /* G-WATER-9 flow: rocks never hold the next rope back (it rises behind them); a banner holds it at most 0.7 s */
 /* THE SECOND JOB (FOCUS-TRAINING 2.1, review 1: it must be an academic answer): after a right rope, a crate floats down with a number.
    He catches it only if it equals the answer he just steered to (6/8 for 3/4, 0.70 for 0.7, 9/4 for 2 1/4), and steers around a
