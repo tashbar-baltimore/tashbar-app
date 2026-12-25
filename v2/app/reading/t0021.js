@@ -774,8 +774,6 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
     "slot": "what",
     "twin": {
      "text": "Yitzy wanted to bake challah alone for the first time. He did not wait for the dough to rise. The challah came out flat and hard as a brick. The next week he waited the whole hour.",
-     "pic": "/pics/core-math-meas0404-today.webp",
-     "alt": "A boy kneads challah dough in a kitchen under a wall clock while his grandfather smiles",
      "q": "What is the test?",
      "choices": [
       "He skips a step, and the bread fails",
