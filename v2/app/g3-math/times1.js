@@ -80,6 +80,6 @@
         PV.ask(sc, { kind: 'count', coins: rep('n', k), n: k * 5, say: k + ' nickels. How much?', short: k + ' nickels', why: k + ' × 5: ' + by(k, 5) + '. <b>' + k * 5 + '¢</b>.' }, 'learn', back); });
     });
   };
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: T3.SCENE, reteach: reteach, grower: { label: 'Rolls', slots: 20 }, id: 'g3-times1', game: { game: 'focus-cart', skill: 'MATH.OPS.L04.04' },
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: T3.SCENE, reteach: reteach, grower: { label: 'Rolls', slots: 20 }, id: 'g3-times1', game: { game: 'sky-bridges', skill: 'MATH.OPS.L04.04' },
     skill: 'I can multiply by 0, 1, 2, 5 and 10.', builds: 'g2 times0: equal groups', screens: S }); });
 })();

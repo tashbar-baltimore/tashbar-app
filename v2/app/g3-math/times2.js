@@ -76,6 +76,6 @@
         PV.ask(sc, { kind: 'pad', act: 'split', top: 3, n: 6 * d, say: '6 × ' + d + '. Cut it in two.', show: A(6, d), short: 'cut 6 × ' + d, why: why(6, d) }, 'learn', back); });
     });
   };
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: T3.SCENE, reteach: reteach, grower: { label: 'Rolls', slots: 20 }, id: 'g3-times2', game: { game: 'focus-cart', skill: 'MATH.OPS.L04.05' },
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: T3.SCENE, reteach: reteach, grower: { label: 'Rolls', slots: 20 }, id: 'g3-times2', game: { game: 'sky-bridges', skill: 'MATH.OPS.L04.05' },
     skill: 'I can multiply by 3, 4 and 6 from facts I know.', builds: 'times1: times 2 is a double', screens: S }); });
 })();

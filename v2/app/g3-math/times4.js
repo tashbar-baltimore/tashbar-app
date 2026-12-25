@@ -65,6 +65,6 @@
       PV.ask(sc, { kind: 'pad', act: 'split', top: 5, n: p[0] * p[1], say: p[0] + ' × ' + p[1] + '. Cut it in two.', show: A(p[0], p[1]), short: 'cut ' + p[0] + ' × ' + p[1], why: whyB(p[0], p[1]) }, 'learn', back);
     });
   };
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: T3.SCENE, reteach: reteach, grower: { label: 'Rolls', slots: 20 }, id: 'g3-times4', game: { game: 'focus-cart', skill: 'MATH.OPS.L04.01' },
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: T3.SCENE, reteach: reteach, grower: { label: 'Rolls', slots: 20 }, id: 'g3-times4', game: { game: 'sky-bridges', skill: 'MATH.OPS.L04.01' },
     skill: 'I can find every times fact to 10 × 10.', builds: 'times3: facts from facts I know', screens: S }); });
 })();
