@@ -7,8 +7,11 @@ Owner: G-KABC 03 (session_0185JPkz9NQxTgRGsGV4c2vT). Patch: `KABC-RECEIPT.patch`
 - `src/V2Money.js`: `'k-abc'` in `V2M.GAMES`; name "Kindergarten ABC". `src/V2Boys.js`: staff see "Kindergarten ABC".
 - `v2/tests/server-pay.js` 5e: u1 rhyme played by the K ABC robot with one slip, signed in and not.
 
+## The server's time rule (found reviewing FIX-K-GAME-PAY, fixed here)
+src/V2Money.js:211 refuses a save (`why: 'time'`) when his answers' time adds up to more than the round has been open + 5 s. A page that starts its clock at load but opens the round at the first answer claims the intro as play time, and every later save is refused too (seen on the real server code in play-k1 for K Numbers). K ABC now opens the round when he taps Play and starts the clock then. If server.js loads late, the round opens at the first answer and that answer counts at most 2 s. server-pay.js 5e plays the real rule in its stand-in server and waits 8 s on the start screen first. The first version of this fix fails it ("refused … for time"), and this one passes.
+
 ## Proof (local, my branch = board + this)
-- server-pay.js: FAILS 0, OK 6. "K ABC: rhyme, 6 rounds sent to one k-abc round (1 slipped), end score 5". "K ABC, no sign-in: nothing sent". K Numbers, Peek and K Shapes are unchanged.
+- server-pay.js (with the time rule and the 8 s wait): FAILS 0, OK 6. "K ABC: rhyme, 6 rounds sent to one k-abc round (1 slipped), end score 5". "K ABC, no sign-in: nothing sent". K Numbers, Peek and K Shapes are unchanged.
 - Mutation (every round sent as right): fails by name ("one answer a round, only the slipped round not ok … got [all ok]").
 - tests/lib/v2money.js: FAILS 0, OK 18. K ABC door `k-read/r25#1` (both sizes): FAILS 0.
 - Not covered: play-k1's whole signed-in K path through a K ABC lesson (its K path is a K Numbers lesson). The server side is the same v2GameStart/v2GameSave as K Numbers.

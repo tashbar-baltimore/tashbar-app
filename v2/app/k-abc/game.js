@@ -124,7 +124,11 @@ export function makeGame(host, o) {
      signed-in 2.0 boy is sent (a preview, a test or the look pages send nothing). src/V2Money.js sets every amount. Game id: 'k-abc'. */
   let srvT = Date.now(), srvOn = false;
   if (!window.TLS) { const sc = document.createElement('script'); sc.src = '../stage/server.js'; sc.async = true; document.head.appendChild(sc); }
-  const srvAnswer = ok => { const now = Date.now(), ms = now - srvT; srvT = now; if (!window.TLS || !TLS.gameAuto) return; if (!srvOn) { srvOn = true; TLS.gameAuto('k-abc'); } TLS.gameAnswer(!!ok, ms, 0); };
+  /* the round opens when he taps Play and the clock starts then: the server refuses answers whose time adds up to more than the round has
+     been open (src/V2Money.js, 'time'), so time before the round never counts. If server.js came late, the round opens at his first answer
+     and that answer counts at most 2 s. */
+  const srvOpen = () => { srvT = Date.now(); if (!srvOn && window.TLS && TLS.gameAuto) { srvOn = true; TLS.gameAuto('k-abc'); } };
+  const srvAnswer = ok => { const now = Date.now(); let ms = now - srvT; srvT = now; if (!window.TLS || !TLS.gameAuto) return; if (!srvOn) { srvOn = true; TLS.gameAuto('k-abc'); ms = Math.min(ms, 2000); } TLS.gameAnswer(!!ok, ms, 0); };
   const srvEnd = (level, score) => { if (window.TLS && TLS.gameEnd && srvOn) TLS.gameEnd(level, score); };
   G.newRound = () => { miss = 0; A.round = (A.round || 0) + 1; G.hintFn = null; };
   G.right = async (at, line) => { audio.chime([784, 988, 1319]); if (at) G.P.burst(at, 0.12);   /* a small reward burst near the answer, not a storm over the screen (K clarity 10) */ G.mendy.set('happy', 1.1); G.mendy.hopNow();
@@ -173,7 +177,7 @@ export function makeGame(host, o) {
     G.W = world(G); G.P = G.W.P; placeMendy(); applyView();
     addEventListener('resize', () => { applyView(); placeMendy(); G.items.forEach(it => { if (it.live && !it.placed && drag.it !== it) { it.home = it.at(); it.obj.position.copy(it.home); } }); if (G.W.layout) G.W.layout(); });
     S.start(); A.ready = true; A.name = 'start';
-    const go = async () => { $('play').classList.add('gone'); $('again').classList.add('on'); audio.ctx();
+    const go = async () => { $('play').classList.add('gone'); $('again').classList.add('on'); audio.ctx(); srvOpen();
       if (!FAST) await S.tween(1800, e => camK = e, t => t); camK = 1;
       await G.mendy.appear(); audio.boing(240);
       A.name = 'play'; await play(G); };

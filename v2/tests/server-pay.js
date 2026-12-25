@@ -198,23 +198,28 @@ module.exports = async function (browser) {
      slip on purpose, a boy signed in: one 'k-abc' round, one answer a round (only the slipped round not ok, n in order), the end sends
      { level: 'u1-rhyme', score: first tries } once. With no sign-in nothing is sent. */
   for (const signed of [true, false]) {
-    const calls = [], tag = signed ? 'signed in' : 'no sign-in', KA = require('./k-abc-unit1.js');
+    const calls = [], tag = signed ? 'signed in' : 'no sign-in', KA = require('./k-abc-unit1.js'); let gStart = 0, gUsed = 0, times = 0;
     const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
     if (signed) await pg.addInitScript(s => sessionStorage.setItem('tl2-session', JSON.stringify(s)), BOY);
     await pg.route('**/*', async r => { const u = new URL(r.request().url());
       if (u.host === 'api.v2.test') { const b = JSON.parse(r.request().postData() || '{}'); calls.push(b);
-        return r.fulfill({ body: JSON.stringify({ ok: true, result: b.fn === 'v2GameStart' ? { ok: true, id: 'gmadeup0006' } : b.fn === 'v2GameSave' ? { ok: true, cents: 0, paid: [] } : { ok: false } }), contentType: 'application/json' }); }
+        /* the real server's time rule (src/V2Money.js v2GameSave): the answers' time may not add up to more than the round has been open + 5 s */
+        if (b.fn === 'v2GameStart') { gStart = Date.now(); gUsed = 0; }
+        let res = b.fn === 'v2GameStart' ? { ok: true, id: 'gmadeup0006' } : { ok: false };
+        if (b.fn === 'v2GameSave') { const ms = (b.args[3].answers || []).reduce((t, x) => t + (x.ms || 0), 0); if (gUsed + ms > Date.now() - gStart + 5000) { res = { ok: false, why: 'time' }; times++; } else { gUsed += ms; res = { ok: true, cents: 0, paid: [] }; } }
+        return r.fulfill({ body: JSON.stringify({ ok: true, result: res }), contentType: 'application/json' }); }
       if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({ path: f }); return r.fulfill({ status: 404, body: '' }); }
       return r.abort(); });
     try {
-      await pg.goto('http://v2.test/k-abc/play.html?u=1&g=rhyme&fast=1');
+      await pg.goto('http://v2.test/k-abc/play.html?u=1&g=rhyme&fast=1'); await pg.waitForFunction(() => window.__abc && window.__abc.ready, null, { timeout: 60000 }); await pg.waitForTimeout(8000);   /* a boy looks at the start screen first: that time is not play */
       const res = await KA.play(pg, { wrong: true, limit: 180000 }); await pg.waitForTimeout(5000);
       const sent = calls.filter(c => c.fn === 'v2GameSave').reduce((a, c) => a.concat(c.args[3].answers || []), []);
       const end = calls.filter(c => c.fn === 'v2GameSave' && c.args[3].score != null).map(c => c.args[3]);
       const first = await pg.evaluate(() => window.__abc.firstTry), rounds = await pg.evaluate(() => window.__abc.rounds);
       if (!signed) { if (calls.length) out.fails.push('2.0 server pay (K ABC, ' + tag + '): sent ' + calls.map(c => c.fn).join(', ') + ' with no boy signed in'); else out.oks.push('2.0 server pay (K ABC, no sign-in): nothing sent'); }
       else if (!calls.some(c => c.fn === 'v2GameStart' && c.args[2] === 'k-abc' && c.args[0] === BOY.token)) out.fails.push('2.0 server pay (K ABC): rhyme opens a k-abc round (' + JSON.stringify(calls.map(c => c.fn)) + ')');
+      else if (times) out.fails.push('2.0 server pay (K ABC): the server refused ' + times + ' saves for time (the answers claim more time than the round was open)');
       else if (sent.length !== rounds || sent.filter(x => !x.ok).length !== rounds - first || !(res.wrongs >= 1) || rounds - first < 1 || sent.some((x, i) => x.n !== i)) out.fails.push('2.0 server pay (K ABC): one answer a round, only the slipped round not ok (rounds ' + rounds + ', first tries ' + first + ', got ' + JSON.stringify(sent) + ')');
       else if (end.length !== 1 || end[0].level !== 'u1-rhyme' || end[0].score !== first) out.fails.push('2.0 server pay (K ABC): the end sends { level: u1-rhyme, score: ' + first + ' } once (got ' + JSON.stringify(end.map(e => ({ level: e.level, score: e.score }))) + ')');
       else out.oks.push('2.0 server pay (K ABC): rhyme, ' + sent.length + ' rounds sent to one k-abc round (' + (rounds - first) + ' slipped), end score ' + end[0].score);
