@@ -644,6 +644,12 @@ export async function createYard(canvas) {
     const w = wagons[0], L = w && w.load; if (!L || !L.userData.span) return null; const v = new THREE.Vector3(CAB.x, 1, CAB.z); L.worldToLocal(v);
     const sp = L.userData.span, d = dig(w.n || 0); d[3] = Math.floor((w.n || 0) / 1000); const names = ['slab', 'beam', 'block', 'cube'];
     let best = null, bd = 1e9; [0, 1, 2, 3].forEach(p => { if (!d[p] || !sp[p]) return; const a = sp[p][0], b = sp[p][1], dd = v.x < a ? a - v.x : v.x > b ? v.x - b : 0; if (dd < bd) { bd = dd; best = names[p]; } }); return best; }
+  function cabStops() {   /* REV-G-YARD-5B SHOULD-1: every stack, and each pile on his wagon (or the wagon's middle when it is empty), is a stop the keys settle on */
+    const out = CAB.kinds.map(k => cabSpot(k)).filter(Boolean), w = wagons[0], L = w && w.load;
+    if (L && L.userData.span && w.n) { const sp = L.userData.span, d = dig(w.n || 0); d[3] = Math.floor((w.n || 0) / 1000); L.updateMatrixWorld(true);
+      [0, 1, 2, 3].forEach(p => { if (!d[p] || !sp[p]) return; const v = new THREE.Vector3((sp[p][0] + sp[p][1]) / 2, 1, 0); L.localToWorld(v); out.push({ x: Math.max(-4, Math.min(4, v.x)), z: CZW }); }); }
+    if (out.length === CAB.kinds.length) { const c = cabSpot('wagon'); if (c) out.push(c); }
+    return out; }
   function cabStep(raw) {
     if (!CAB.on) return;
     const sp = hoistSpeed, X0 = -4.0, X1 = 4.0;
@@ -655,7 +661,7 @@ export async function createYard(canvas) {
     const ox = CAB.vx, oz = CAB.vz; CAB.x = Math.max(X0, Math.min(X1, CAB.x + CAB.vx * raw)); CAB.z = Math.max(CZS, Math.min(CZW, CAB.z + CAB.vz * raw));
     if (CAB.x <= X0 || CAB.x >= X1) CAB.vx = 0; if (CAB.z <= CZS || CAB.z >= CZW) CAB.vz = 0;
     if (!CAB.tgt && !CAB.ix && !CAB.iz && !CAB.hk) {   /* let go of the keys near a stop: the bridge settles on it (no fiddly last centimetre) */
-      const cand = CAB.kinds.map(k => cabSpot(k)).concat([cabSpot('wagon')]); cand.forEach(c => { if (c && Math.hypot(c.x - CAB.x, c.z - CAB.z) < 0.9 && Math.hypot(CAB.vx, CAB.vz) < 2.5) { CAB.x += (c.x - CAB.x) * Math.min(1, raw * 6); CAB.z += (c.z - CAB.z) * Math.min(1, raw * 6); } }); }
+      let c = null, cd = 0.9; cabStops().forEach(k => { const d = Math.hypot(k.x - CAB.x, k.z - CAB.z); if (d < cd) { cd = d; c = k; } }); if (c && Math.hypot(CAB.vx, CAB.vz) < 2.5) { CAB.x += (c.x - CAB.x) * Math.min(1, raw * 6); CAB.z += (c.z - CAB.z) * Math.min(1, raw * 6); } }
     /* the hook swings on its rope: the trolley's push, a spring back, a little damping (STAGE calm: barely) */
     const S = CAB.sw, ax = (CAB.vx - ox) / Math.max(raw, 1e-3), az = (CAB.vz - oz) / Math.max(raw, 1e-3), calm = document.documentElement.classList.contains('gk-still') ? 0.2 : 1;
     for (let left = raw; left > 1e-4; left -= 0.02) { const h = Math.min(0.02, left); S.vx += (-S.x * 9 - S.vx * 2.6 - ax * 0.012 * calm) * h; S.vz += (-S.z * 9 - S.vz * 2.6 - az * 0.012 * calm) * h; S.x += S.vx * h; S.z += S.vz * h; }
@@ -683,7 +689,8 @@ export async function createYard(canvas) {
     drive(ix, iz) { const was = CAB.ix || CAB.iz; CAB.ix = ix || 0; CAB.iz = iz || 0; if (CAB.ix || CAB.iz) { CAB.tgt = null; CAB.onArr = null; return; }
       /* REV-G-YARD-5 SHOULD: keys let go: glide onto the stop just ahead (no overshoot at a low frame rate, a short tap still reaches the next stack) */
       if (!was || CAB.tgt) return; const v = Math.hypot(CAB.vx, CAB.vz), px = CAB.x + (v ? CAB.vx / v : 0) * 0.6, pz = CAB.z + (v ? CAB.vz / v : 0) * 0.6;
-      let best = null, bd = 1.9; CAB.kinds.map(k => cabSpot(k)).concat([cabSpot('wagon')]).forEach(c => { if (!c) return; const d = Math.hypot(c.x - px, c.z - pz); if (d < bd) { bd = d; best = c; } });
+      let best = null, bd = 1.9; cabStops().forEach(c => { if (!c) return; const d = Math.hypot(c.x - px, c.z - pz); if (d < bd) { bd = d; best = c; } });
+      if (!best && Math.abs(CAB.z - CZW) < 0.6) cabStops().forEach(c => { if (Math.abs(c.z - CZW) > 0.1) return; const d = Math.abs(c.x - px); if (!best || d < bd) { bd = d; best = c; } });   /* past the wagon's last pile: back onto it, never off into nowhere */
       if (best) { CAB.tgt = { x: best.x, z: best.z }; CAB.onArr = null; } },
     goXZ(x, z, cb) { CAB.tgt = { x: Math.max(-4, Math.min(4, x)), z: Math.max(CZS, Math.min(CZW, z)) }; CAB.onArr = cb || null; CAB.ix = CAB.iz = 0; },
     goTo(tg, cb) { if (!cabSpot(tg)) return false; CAB.tgt = tg; CAB.onArr = cb || null; CAB.ix = CAB.iz = 0; return true; },

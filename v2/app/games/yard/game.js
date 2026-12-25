@@ -778,7 +778,9 @@ function miss(it, el) {
       let step = '';
       if (it.d[1] < 0) { const bo = o1 < o2, bt = t1 - (bo ? 1 : 0) < t2; step = bt && bo ? 'Break a slab, then a beam' : bt ? 'Break a slab into 10 beams first' : bo ? 'Break a beam into 10 blocks first' : ''; }
       else { const co = o1 + o2 >= 10, ct = t1 + t2 + (co ? 1 : 0) >= 10; step = co && ct ? 'Trade blocks for a beam, beams for a slab' : co ? 'Trade 10 blocks for a beam' : ct ? 'Trade 10 beams for a slab' : ''; }
-      if (step) loadLine = step + ': ' + want + '.'; }   /* one short line, 10 words or fewer (YARD-PV-J2: the step and the equation together were 11); the order card keeps the sum */
+      /* REV-G-YARD-5B SHOULD-2: name the trade only when his load is the skipped trade (off by 10, 100 or 110 the trade's way); any other miss keeps its pieces line */
+      const off = mine - want, skipped = it.d[1] < 0 ? [10, 100, 110, 90].includes(off) : [-10, -100, -110, -90].includes(off);
+      if (step && (skipped || !loadLine)) loadLine = step + ': ' + want + '.'; }   /* one short line, 10 words or fewer (YARD-PV-J2: the step and the equation together were 11); the order card keeps the sum */
     if (op === 'est' || op === 'near' || op === 'sum' || it.lv === 'D5') loadLine = H.missSay(it, a);   /* an estimate miss says the rounding: 48 is about 50. 31 is about 30. 50 + 30 = 80. */
   }
   /* RULES 15 for the wagon taps and the read-it kinds: the world shows it, the line stays one sentence */

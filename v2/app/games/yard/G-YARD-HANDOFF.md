@@ -149,3 +149,7 @@ Base: G-YARD-4 `6d5bd7b43` merged onto board `eb848802c` (focus-cart kept from t
 - **SHOULD done:** the k+7 sibling after a miss is a new order: its tag reads "One more like it:" (the k+2 re-ask stays "Again:"); both still pay nothing.
 - Open SHOULD: fluent tap builds 4-15 s vs a 6 s aim (multi-grab idea); not changed here.
 - Checks: `YARD_ONLY=cab node v2/tests/yard.js` all ok (1366 keys, 390 taps with put back).
+
+## REV-G-YARD-5B SHOULDs fixed (DEC25, session_012aQwm2dTR6Hmws2oujQJwv)
+- **SHOULD-1 (keys over the wagon):** each pile on his wagon is now its own stop (`cabStops()` in world.js: every stack, plus the middle of each place's pile from the load's `span`; the wagon's middle only when it is empty). Letting go of ← → over the wagon settles on the next pile; past the last pile it goes back onto it, never off the wagon. The settle pulls to the nearest stop only. Proof (own play, 1366, keys only): A8 37 + 10, from the blocks one ← tap → beams (−2.05), → → blocks (−0.49), stays there; A9 30 − 10: Space over the beams lifts a beam (load 30 → 20). 0 page errors.
+- **SHOULD-2 (jump miss line):** the trade line ("Trade 10 blocks for a beam: 170.") now shows only when his load is the skipped trade (off by 10, 100, 110 or 90 the trade's way); any other miss keeps its pieces line. Proof (J3): 169 + 1 sent 160 → "Trade 10 blocks for a beam: 170."; 119 + 1 sent 130 → "1 beam too many."; 190 − 1 sent 89 → "1 slab missing."
