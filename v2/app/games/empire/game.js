@@ -131,13 +131,15 @@
   function closePanel() { var p = $('#panel'); if (p) { p.hidden = true; p.innerHTML = ''; } if (R) { R.panelOpen = false; R.panelKey = null; R.panelApi = null; } }
   function openBar(it) {
     R.panelOpen = true; if (R.state !== 'fix' && R.state !== 'model') R.state = 'panel'; actBtn(''); coach('');
-    var KS = [1, 2, 4, 5, 10], k = 1, on = {}, typed = '', neg = false, pn = $('#panel');
+    var KS = [1, 2, 4, 5, 10], k = 1, on = {}, typed = '', neg = false, pn = $('#panel'), lvl0 = 1;
     var whole = it.kind === 'price' ? it.W : it.kind === 'sale' ? it.C : it.O;
     var draw = function () {
       var cells = '', i; for (i = 0; i < k; i++) cells += '<button class="me-cell' + (on[i] ? (it.kind === 'sale' ? ' off' : ' on') : '') + '" data-pt="' + i + '" style="width:' + (100 / k) + '%">' + (k > 1 ? (Math.round(1000 / k) / 10) + '%' : '100%') + '</button>';
       var shaded = Object.keys(on).filter(function (x) { return on[x]; }).length * 100 / k;
       var newBar = it.kind === 'chg' ? '<div class="me-bar2" style="width:' + Math.min(100, it.N / it.O * 100) * 0.62 + '%"><span>this week $' + it.N + '</span></div>' + (it.N > it.O ? '<div class="me-over" style="left:62%;width:' + ((it.N / it.O - 1) * 62) + '%"></div>' : '') : '';
-      pn.innerHTML = '<div class="me-ptitle">' + ({ price: 'Your price', sale: 'The sale price', chg: 'Your book' })[it.kind] + '</div><p class="me-pq">' + esc(it.q) + '</p>' +
+      var hs = B.howTo(it), lvl = 1 + (k === it.k ? 1 : 0) + (k === it.k && (it.kind === 'chg' || Math.abs(shaded - Math.abs(it.p)) < 0.01) ? 1 : 0) + (typed && lvl0 >= 3 ? 1 : 0); lvl0 = lvl;
+      var help = it.together ? '<div class="me-help"><b>Together</b><ol>' + hs.map(function (h, i) { return '<li class="' + (i < lvl ? 'on' : 'off') + '">' + (i < lvl ? esc(h) : '…') + '</li>'; }).join('') + '</ol></div>' : '';
+      pn.innerHTML = '<div class="me-ptitle">' + ({ price: 'Your price', sale: 'The sale price', chg: 'Your book' })[it.kind] + '</div><p class="me-pq">' + esc(it.q) + '</p>' + help +
         '<div class="me-barbox"><div class="me-barlabel">' + (it.kind === 'chg' ? 'last week $' + it.O + ' = 100%' : '$' + whole + ' = 100%') + '</div><div class="me-bar" style="width:' + (it.kind === 'chg' ? 62 : 100) + '%">' + cells + '</div>' + newBar + '</div>' +
         '<div class="me-cut"><span>Cut into</span>' + KS.slice(1).map(function (x) { return '<button class="me-k' + (x === k ? ' on' : '') + '" data-cut="' + x + '">' + x + '</button>'; }).join('') + (it.kind !== 'chg' ? '<em>' + (it.kind === 'sale' ? 'Off: ' : 'Shaded: ') + Math.round(shaded * 10) / 10 + '%</em>' : '') + '</div>' +
         '<div class="me-keypad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, it.kind === 'chg' ? '−' : '', 0, '⌫'].map(function (x) { return x === '' ? '<span></span>' : '<button class="me-key" data-k="' + x + '">' + x + '</button>'; }).join('') +
@@ -333,7 +335,7 @@
     if (R.stall) label(g, R.stall.x, R.stall.y - 44 - R.stall.lvl * 6, store.get('kept', {}).sign ? 'YOUR SHOP ★' : 'YOUR STALL', 'rgba(120,60,10,.9)');
     if (R.rival) label(g, R.rival.x, R.rival.y - 44, 'THE OTHER SHOP', 'rgba(60,70,80,.85)');
     if (f && f.kind === 'deal' && !f.done) f.wagons.forEach(function (w, k) { var x = it.wagons[k], hint = f.hint === k, pulse = 0.5 + 0.5 * Math.sin(W.t * 5);
-      label(g, w.x, w.y - 44, f.shut === k ? 'Not this one' : '$' + x.list + ', ' + x.pct + '% off', hint ? 'rgba(230,170,20,' + (0.8 + 0.2 * pulse) + ')' : f.shut === k ? 'rgba(90,90,90,.85)' : 'rgba(40,28,18,.9)', hint ? '#2a1a00' : '#fff6d8'); });
+      label(g, w.x, w.y + 46, f.shut === k ? 'Not this one' : '$' + x.list + ', ' + x.pct + '% off', hint ? 'rgba(230,170,20,' + (0.8 + 0.2 * pulse) + ')' : f.shut === k ? 'rgba(90,90,90,.85)' : 'rgba(40,28,18,.9)', hint ? '#2a1a00' : '#fff6d8'); });
     if (f && f.kind === 'price' && f.step === 'buy' && !f.done) label(g, f.x, f.y - 44, 'Crate: $' + it.W);
     if (me.carry) { g.fillStyle = '#b4702c'; g.fillRect(me.x - 9, me.y - 26, 18, 13); g.strokeStyle = '#6b4219'; g.lineWidth = 2; g.strokeRect(me.x - 9, me.y - 26, 18, 13); }
     if (R.target) { var t = R.target, k = 0.5 + 0.5 * Math.sin(W.t * 4); g.strokeStyle = 'rgba(255,214,70,' + (0.35 + 0.4 * k) + ')'; g.lineWidth = 3; g.setLineDash([10, 8]); g.beginPath(); g.arc(t.x, t.y, t.r * (0.9 + 0.1 * k), 0, 7); g.stroke(); g.setLineDash([]); }

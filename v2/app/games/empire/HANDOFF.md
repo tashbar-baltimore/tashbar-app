@@ -2,7 +2,11 @@
 
 - **Seat:** session_01MRZDZKboirjkST1PMyDqfu (claimed 2026-12-25 UTC; lock `claude/claim-adv-market-empire`; work branch `claude/sweet-hopper-nqrac6`). Board row: `docs/v2-all/MONDAY.md` ADV-MARKET-EMPIRE.
 - **What Meir asked (GAMES-2-REBUILD.md, adventure #17):** "Construction/business simulation: buying, selling, budgeting and change; expand from stand to marketplace." Matched to Level 7 percents, `g7-math/pct8` (MATH.ALG.L08.02: percent of, a sale, percent of change), today Sky Bridges.
-- **State:** DESIGN ONLY (nothing built yet). Next step: build `bank.js` from the rules below, then the world and play, then `v2/tests/empire.js`, as Ancient Expedition (`v2/app/games/ancient/`) did.
+- **State (2026-12-25): BUILT AND PLAYABLE, waiting for its fresh review.** Files: `bank.js` (jobs from the pct8 rules), `world.js` (the market town: roofs, cobbles, wheel ruts, fountain, lamps, stalls, wagons, a crowd that walks to whichever stall is cheaper), `game.js` (play), `empire.css`, `index.html`; test `v2/tests/empire.js` (12 checks, FAILS 0 three runs in a row); `'empire'` added to `src/V2Money.js` (GAMES and names). Not in `games/half.js` (the lesson's game slot is the owner's call).
+- **Next step:** fresh review (seat REV-ADV-MARKET-EMPIRE), fix every MUST, then post `RULES KEPT` only if every rule is kept.
+- **How to check:** `node docs/v2-all/program/run-test.js $PWD/v2/tests/empire.js` from the repo root.
+- **What was found and fixed while building:** Watch me walked into the solid wagon in some towns (now aims at a free spot beside it, gives up after 20 s); "the lower price" won 74% of deals, so guessing paid (now each shortcut wins about half); "1 parts" in the How to do it lines; Together had no steps inside the price bar (now it shows the steps one by one as he cuts and shades); the book's two bars did not line up; the evening was not dark; phone till/sprint covered the map.
+- **Open (SHOULD, not done):** the stall is small on screen; shoppers are drawn as heads from above; adaptive pace beyond "the rush" (FOCUS-TRAINING rule 3) is light.
 
 ## Design (decided)
 - **The lesson's tool is the game's tool:** the price bar. The whole START price is 100%; he cuts it into 2, 4, 5 or 10 equal parts (each part shows its percent, never its dollars), shades or marks parts, and types the dollars. Percent of change: the new amount's bar lies under the start bar; he cuts the START bar (the lesson's head-on mistake: dividing by the new amount).

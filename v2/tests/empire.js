@@ -31,6 +31,11 @@ const BOT = async function (opts) {
     key('ArrowRight', dx > 5); key('ArrowLeft', dx < -5); key('ArrowDown', dy > 5); key('ArrowUp', dy < -5);
     return Math.hypot(x - s.x, y - s.y);
   };
+  let apFor = null, apAt = null;   /* a free spot beside a wagon, stall or book, as a boy would walk up to it from the open side */
+  const approach = (s, o) => { if (apFor === o) return apAt; const rr = (o.r || 16) + 22; let best = null;
+    [[0, 1], [0, -1], [1, 0], [-1, 0], [0.7, 0.7], [-0.7, 0.7], [0.7, -0.7], [-0.7, -0.7]].forEach((d) => { const ax = o.x + d[0] * rr, ay = o.y + d[1] * rr;
+      const p = W.free(Math.floor(ax / T), Math.floor(ay / T)) && W.path(s.x, s.y, ax, ay); if (p && (!best || p.length < best.n)) best = { x: ax, y: ay, n: p.length }; });
+    apFor = o; apAt = best || { x: o.x, y: o.y + rr }; return apAt; };
   const wrongVal = (it) => it.kind === 'price' ? it.part : it.kind === 'sale' ? it.C + it.part : -it.p;
   { const s0 = C.state(); out.m0 = s0 ? s0.misses : 0; }
   const until = opts.untilSrc ? new Function('s', 'return (' + opts.untilSrc + ')(s)') : null;
@@ -59,7 +64,7 @@ const BOT = async function (opts) {
         for (const ch of String(Math.abs(v))) tap('Digit' + ch, ch); tap('Enter', 'Enter'); }
     } else {
       const tgt = f.kind === 'price' && f.step === 'buy' ? f.goal : f.kind === 'price' || f.kind === 'sale' ? s.stall : f.goal;
-      const d = walkTo(s, tgt.x, tgt.y + (tgt.r ? tgt.r + 14 : 30));
+      const ap = approach(s, tgt), d = walkTo(s, ap.x, ap.y);
       if (d < 20 || s.act) { stop(); if (s.act && s.speed < 25 && g - lastAct > 6) { tap('Space'); lastAct = g; } }
     }
     if (s.misses > (out.m0 || 0)) { const l = s.log[s.log.length - 1]; out.misses.push(l ? l.kind + ':' + l.slip : '?'); out.m0 = s.misses; }

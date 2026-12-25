@@ -9,7 +9,7 @@
   var CH = [
     { name: 'The Stand', sand: ['#cdbb98', '#c4b08a', '#d6c6a4'], rock: '#9a5b3c', roof: ['#b5523b', '#8e6b4a', '#a0603e'], floor: '#bfb4a2', tint: 'rgba(255,230,170,.06)', dark: 0, storm: 0 },
     { name: 'The Shop', sand: ['#c9b48e', '#bfa983', '#d3c09c'], rock: '#7d4f39', roof: ['#5d7a8c', '#a5503a', '#6f6a5a'], floor: '#b8ab95', tint: null, dark: 0, storm: 0 },
-    { name: 'The Marketplace', sand: ['#a89676', '#9c8a6b', '#b3a283'], rock: '#5b3a2a', roof: ['#6b3a2e', '#3f5566', '#5a4c3c'], floor: '#a3967f', tint: 'rgba(255,150,70,.10)', dark: 0.5, storm: 0 }
+    { name: 'The Marketplace', sand: ['#a89676', '#9c8a6b', '#b3a283'], rock: '#5b3a2a', roof: ['#6b3a2e', '#3f5566', '#5a4c3c'], floor: '#a3967f', tint: 'rgba(255,150,70,.10)', dark: 0.64, storm: 0 }
   ];
   function create(cv) {
     var g = cv.getContext('2d'), W = { T: T, NX: NX, NY: NY, t: 0, calm: false, ch: 0, grid: [], objs: [], cam: { x: 0, y: 0, z: 1, snap: true }, extraLights: [] };

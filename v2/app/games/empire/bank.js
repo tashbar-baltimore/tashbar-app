@@ -75,10 +75,11 @@
     if (Math.abs(v) === Math.abs(it.N - it.O)) return { ok: false, slip: 'dollars', why: 'That is dollars. How many percent of $' + it.O + '?' };
     return { ok: false, slip: 'cut', why: 'Change $' + Math.abs(it.N - it.O) + ' out of $' + it.O + '. Cut $' + it.O + '.' };
   }
+  function pl(n) { return n + (n === 1 ? ' part' : ' parts'); }
   function howTo(it) {
-    if (it.kind === 'price') return ['The whole $' + it.W + ' is 100%.', 'Cut it into ' + it.k + ' parts: each is ' + (100 / it.k) + '%, $' + (it.W / it.k) + '.', it.p + '% is ' + (it.p * it.k / 100) + ' parts: $' + it.part + '.', '$' + it.W + ' + $' + it.part + ' = $' + it.ans + '.'];
-    if (it.kind === 'sale') return ['The whole $' + it.C + ' is 100%.', 'Cut it into ' + it.k + ' parts: each is ' + (100 / it.k) + '%, $' + (it.C / it.k) + '.', it.p + '% off is ' + (it.p * it.k / 100) + ' parts: $' + it.part + '.', '$' + it.C + ' − $' + it.part + ' = $' + it.ans + '.'];
-    if (it.kind === 'chg') { var d = it.N - it.O, one = it.O / it.k; return ['Start at last week: $' + it.O + ' is 100%.', 'The change is $' + Math.abs(d) + (d > 0 ? ' up.' : ' down.'), 'Cut $' + it.O + ' into ' + it.k + ' parts of $' + one + ' (each ' + (100 / it.k) + '%).', '$' + Math.abs(d) + ' is ' + Math.abs(d) / one + ' parts: ' + (d > 0 ? '' : '−') + Math.abs(it.p) + '%.']; }
+    if (it.kind === 'price') return ['The whole $' + it.W + ' is 100%.', 'Cut it into ' + it.k + ' parts: each is ' + (100 / it.k) + '%, $' + (it.W / it.k) + '.', it.p + '% is ' + pl(it.p * it.k / 100) + ': $' + it.part + '.', '$' + it.W + ' + $' + it.part + ' = $' + it.ans + '.'];
+    if (it.kind === 'sale') return ['The whole $' + it.C + ' is 100%.', 'Cut it into ' + it.k + ' parts: each is ' + (100 / it.k) + '%, $' + (it.C / it.k) + '.', it.p + '% off is ' + pl(it.p * it.k / 100) + ': $' + it.part + '.', '$' + it.C + ' − $' + it.part + ' = $' + it.ans + '.'];
+    if (it.kind === 'chg') { var d = it.N - it.O, one = it.O / it.k; return ['Start at last week: $' + it.O + ' is 100%.', 'The change is $' + Math.abs(d) + (d > 0 ? ' up.' : ' down.'), 'Cut $' + it.O + ' into ' + it.k + ' parts of $' + one + ' (each ' + (100 / it.k) + '%).', '$' + Math.abs(d) + ' is ' + pl(Math.abs(d) / one) + ': ' + (d > 0 ? '' : '−') + Math.abs(it.p) + '%.']; }
     var w = it.wagons; return w.map(function (x, i) { return (i ? 'Right' : 'Left') + ' wagon: ' + x.pct + '% of $' + x.list + ' is $' + (x.list - x.net) + '. $' + x.list + ' − $' + (x.list - x.net) + ' = $' + x.net + '.'; }).concat(['$' + Math.min(w[0].net, w[1].net) + ' is cheaper.']);
   }
   function watch(it) { return howTo(it).slice(0, 3); }
