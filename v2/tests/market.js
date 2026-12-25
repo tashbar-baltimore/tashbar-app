@@ -356,13 +356,14 @@ module.exports = async function (browser) {
       const rc = await pg.evaluate(() => Object.assign({}, window.__market.state().race));
       if (forceWin) await pg.evaluate(() => { window.__market.state().race.rival = 0; });
       const pay = await pg.$('.gk-pay button, .gk-payoff button'); if (pay) { await pay.click().catch(() => {}); await pg.waitForSelector('.mk-end', { timeout: 10000 }).catch(() => {}); }
-      const ms = await pg.evaluate(() => (document.querySelector('.mk-mstars') || {}).textContent || ''), endTxt = await pg.evaluate(() => (document.querySelector('.mk-end') || {}).textContent || '');
+      const ms = (await pg.evaluate(() => (document.querySelector('.mk-mstars') || {}).textContent || '')).replace(/^\s*Mission stars:\s*/, ''), endTxt = await pg.evaluate(() => (document.querySelector('.mk-end') || {}).textContent || '');
       /* REV-G-MARKET-6 MUST 1: "Beat Dovi to Zeidy's door!" -- the Race Home star only when the end card says he won */
       const won = await pg.evaluate(() => !!document.querySelector('.mk-end .mk-race.won')), rs = won ? '⭐' : '☆';
       if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, 'g2run-' + lvId + '-' + w + '-end.png') });
       if (forceWin && !won) bad('Dovi was put behind, yet the end card does not say he won the race');
       else if (corners !== 3) bad('want a corner on each of the 3 stretches of mission 2, got ' + corners);
       else if (picks.stall !== 3 || picks.gate !== 2) bad('want 3 list stalls in mission 1 and 2 turbo gates in mission 3, got ' + JSON.stringify(picks));
+      else if (!/Errand stars/.test(endTxt) || !/Mission stars:/.test(endTxt)) bad('the end card does not say which stars are the errands\' and which the missions\' ("' + endTxt.slice(0, 200) + '")');   /* REV-G-MARKET-DEPTH SHOULD-2 */
       else if (!/Parcels for Zeidy: 3 of 3/.test(endTxt) || !/Turbo gates: 2 of 2/.test(endTxt)) bad('the end card does not count the stalls and gates ("' + endTxt.slice(0, 200) + '")');
       else if (bgs.join(',') !== '1,1,1,2,2,2,3,3,3') bad('the 9 stretches are not missions 1,1,1,2,2,2,3,3,3 (' + bgs.join(',') + ')');
       else if (z.s.cornerWaits) bad('the wagon waited at a corner ' + z.s.cornerWaits + ' times though he picked as soon as the signs showed');

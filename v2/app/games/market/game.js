@@ -585,7 +585,7 @@
     var card = function () {
       [].forEach.call(document.querySelectorAll('.st-banner, .mk-trick'), function (x) { x.remove(); });
       var l = R.l, nx = B.levels[l.n + 1];
-      $('#ui').innerHTML = '<div class="mk-end" style="background-image:url(' + PIC.door + ')"><div class="mk-end-in"><h1>' + (stars === 3 ? 'Every errand done!' : 'The wagon is home!') + '</h1>' + S.finish(stars) +
+      $('#ui').innerHTML = '<div class="mk-end" style="background-image:url(' + PIC.door + ')"><div class="mk-end-in"><h1>' + (stars === 3 ? 'Every errand done!' : 'The wagon is home!') + '</h1><p class="mk-lab">Errand stars</p>' + S.finish(stars) +
         '<p class="mk-sub">' + (function () { var pm = (R.picks.stall[1] - R.picks.stall[0]) + (R.picks.gate[1] - R.picks.gate[0]), n = R.misses + pm; return n ? n + (n === 1 ? ' miss' : ' misses') + ' on the way.' : 'No misses at all!'; })() + '</p>' + missionLine() + race() +
         (FROM ? '<button class="mk-gold" id="back">Back to the lesson</button>' :
           (nx ? '<button class="mk-gold" id="nx">Next shop: ' + esc(nx.name) + '</button>' : '') + '<button class="mk-plain" id="street">The street</button><button class="mk-plain" id="redo">' + (R.race.rival < RUN ? 'Play this shop again' : 'Race Dovi again') + '</button>') + '</div></div>';
@@ -595,13 +595,13 @@
     var fin = function () {
     if (K) K.payoff({ bg: PIC.evening, alt: 'Market Street at sunset, every lamp lit, before Shabbos',
       who: [{ pic: PIC.pull, alt: 'Shmuli pulls the full wagon home', side: 'left', h: 44 }, { pic: PIC.pose.happy, alt: 'Shmuli cheers', side: 'right', h: 50 }],
-      line: stars === 3 ? 'Every errand is done. Good Shabbos!' : 'The wagon made it home. Good Shabbos!', stars: stars, go: 'Next', onDone: card });
+      line: (stars === 3 ? 'Every errand is right.' : 'The wagon made it home.') + ' Mission stars: ' + [1, 2, 3].filter(mStar).length + ' of 3.', stars: stars,   /* REV-G-MARKET-DEPTH SHOULD-2: these big stars are the errands'; the line says so and gives the mission stars too */ go: 'Next', onDone: card });
     else card();
     };
     /* G-MKT: every lamp on the street flares with sparks first (about a second; none in Calm) */
     if (ST && !(K && K.still && K.still())) { ST.finale(); setTimeout(fin, 1100); } else fin();
   }
-  function missionLine() { return '<p class="mk-mstars">' + [1, 2, 3].map(function (m) { return (mStar(m) ? '⭐ ' : '☆ ') + esc(MISSION[m].name); }).join(' · ') + '</p>'; }
+  function missionLine() { return '<p class="mk-mstars"><b class="mk-lab">Mission stars:</b> ' + [1, 2, 3].map(function (m) { return (mStar(m) ? '⭐ ' : '☆ ') + esc(MISSION[m].name); }).join(' · ') + '</p>'; }
   /* the race result: a line of its own, never instead of the stars (MONDAY: medals never stand in for getting the math right) */
   function race() { var won = raceWon(), best = {}; try { best = JSON.parse(localStorage.getItem('mk-race') || '{}') || {}; } catch (x) {}
     var b = best[R.lv] || { wins: 0, apples: 0 }, had = !!best[R.lv], rec = R.race.apples > b.apples; if (won) b.wins++; if (rec) b.apples = R.race.apples; best[R.lv] = b;

@@ -445,3 +445,6 @@ body.mk-paused > :not(.mk-pause), body.mk-paused > :not(.mk-pause) * { animation
   .mk-tc img { width: 40px; } .mk-tc.c-d img { width: 34px; } .mk-tc.c-p img { width: 37px; } .mk-tc.c-q img { width: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { .mk-good, .mk-flycoin, .mk-purse .mk-coin { transition: none; } }
+/* REV-G-MARKET-DEPTH SHOULD-2: the end card names its two kinds of stars */
+.mk-lab { font-weight: 800; }
+p.mk-lab { font-size: 16px; margin: 6px 0 0; }

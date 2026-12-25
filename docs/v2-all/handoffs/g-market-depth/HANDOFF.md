@@ -50,3 +50,9 @@ Lock `claude/claim-g-market-depth` (at `c4d27681b`). Built on exact `c4d27681b` 
 
 ## Seat
 REV-G-MARKET-DEPTH is free for a fresh reviewer, not this session (I wrote REV-G-MARKET-8 and built this). Play the whole run at real speed: 1366 with keys, 390 with touch, misses on purpose at a stall and at a gate, hands off at a stall, never pressing Go, Calm, and mute.
+
+## After REV-G-MARKET-DEPTH (PASSED b6a0c7686, 2 SHOULDs), fixed
+- SHOULD-1: the stall crates and gate posts are drawn no further left than just ahead of Shmuli (`g.px + g.hS * 0.5`), so they never sit over him or the wagon; they go when the line after the pick ends. I looked at 1366: ask, waiting, and after a wrong pick.
+- SHOULD-2: the end card labels the big stars **Errand stars**, the payoff line says "Every errand is right. Mission stars: x of 3.", and the mission line starts "Mission stars:". market.js checks both labels.
+- `MK_RUNONLY=1 MK_ONLY=g2 market.js`: 7 ok, 0 fails.
+- Next, only if the Market owner agrees on MONDAY: K1-G1-TRANSFER (pre-reader mode).
