@@ -483,6 +483,8 @@ RDR(Object.assign({ code: 'RDG.RR0041.L06', game: { game: 'word-tower', skill: '
      "kind": "find the evidence (trap: the other writer's evidence)",
      "twin": {
       "text": "Our class wants a fish tank. Ari says a tank costs too much. Dovi answers: “My uncle keeps fish. He thinks a small tank might cost about forty dollars. I asked our rebbe to call the pet store for a real price.”",
+      "pic": "/pics/aquarium-with-plants.webp",
+      "alt": "A fish tank with green water plants and small fish",
       "q": "What evidence does Dovi give that a tank costs less?",
       "choices": [
        "A guess from a relative who keeps fish",

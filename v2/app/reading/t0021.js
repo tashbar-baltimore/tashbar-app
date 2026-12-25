@@ -150,6 +150,8 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
     "fill": "no one in or out",
     "twin": {
      "text": "Snow fell all night on the shul's back steps. At 6:30, the shammes looked out the window. The snow on the steps was smooth. There was no footprint and no boot mark.",
+     "pic": "/pics/mx-shul-dark.webp",
+     "alt": "A small plain wooden shul with dark windows and snow on its flat roof, a lamp glowing by the door.",
      "q": "What does the smooth snow tell the shammes?",
      "choices": [
       "No one has used the back door since the snow fell.",
@@ -461,6 +463,8 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
     "hint": "Compare how he felt at the start of the story with how he feels now.",
     "twin": {
      "text": "Before camp, Dovid dreaded the long bus ride and the cold lake. By the last day, he had learned to swim and made three friends. On the ride home he asked, \"Can we go back next summer?\"",
+     "pic": "/pics/ws-u13-float.webp",
+     "alt": "Zaidy helps Dovid float in a lake",
      "q": "How did camp change Dovid?",
      "choices": [
       "He went from dreading camp to wanting to return.",
@@ -546,6 +550,8 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
      "label": "Setting?",
      "twin": {
       "text": "The heat wave hit on the first day of camp. By noon, the water fountain by the ball field had run dry. Two hundred thirsty boys lined up at the kitchen door.",
+      "pic": "/pics/wpara-hot-yeshiva-yard.webp",
+      "alt": "Boys on a sunny, shadeless blacktop fan their faces and line up at a water fountain on a very hot day.",
       "q": "Which part of the setting creates the problem?",
       "choices": [
        "Very hot weather that empties the fountain",
@@ -577,6 +583,8 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
      "label": "Effect?",
      "twin": {
       "text": "The flood closed the bridge into town on Erev Pesach. The matzah order was stuck on the other side of the river. So Fishel rowed his uncle's small boat across and brought the boxes back.",
+      "pic": "/pics/game-flight-bridge.webp",
+      "alt": "A flooded river has broken a wooden bridge and a loaded truck cannot cross.",
       "q": "What does the setting force Fishel to do?",
       "choices": [
        "Cross the water by boat to get the matzah",
@@ -766,6 +774,8 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
     "slot": "what",
     "twin": {
      "text": "Yitzy wanted to bake challah alone for the first time. He did not wait for the dough to rise. The challah came out flat and hard as a brick. The next week he waited the whole hour.",
+     "pic": "/pics/core-math-meas0404-today.webp",
+     "alt": "A boy kneads challah dough in a kitchen under a wall clock while his grandfather smiles",
      "q": "What is the test?",
      "choices": [
       "He skips a step, and the bread fails",

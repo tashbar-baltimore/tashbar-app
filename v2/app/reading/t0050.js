@@ -120,6 +120,8 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
     "fill": "paper and problem",
     "twin": {
      "text": "Our class worked hard on the bake sale. Every cake sold, and we raised four hundred dollars. Rabbi Stern said, “That was a sweet success.”",
+     "pic": "/pics/lang-mech7-chesed-sale.webp",
+     "alt": "Boys set out blankets, scarves, hats and boxes of rugelach while a boy tapes up a hand-drawn sign and their rebbe smiles.",
      "q": "Sweet success. Sweet can mean full of sugar, or very nice. Which meaning fits?",
      "choices": [
       "Both: there were sugary treats, and it went very well.",
@@ -229,6 +231,8 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
     "hint": "Tap the line that takes the promise further.",
     "twin": {
      "text": "Zeidy fixed old clocks. He would say, “A clock must be wound every day, or it stops.” Then he winked. “Same with a good habit.”",
+     "pic": "/pics/g3-clock-c2.webp",
+     "alt": "An old clockmaker oils big brass gears and listens. Boys watch. By a round window, a boy holds up a black feather.",
      "q": "Zeidy starts with winding a clock. Where does he take that idea in the end?",
      "choices": [
       "From clocks to the habits people keep.",
@@ -334,6 +338,8 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
     "hint": "Tap what Eli wrote on the board first.",
     "twin": {
      "text": "“Who leaves a whole pizza on the bus?” Mendy laughed. “Somebody wanted it gone. That pizza was dropped on purpose.”",
+     "pic": "/pics/cheese-pizza-basil.webp",
+     "alt": "A round pizza with tomato sauce, cheese and green basil leaves",
      "q": "Mendy asks, Who leaves a whole pizza on the bus? What does he really mean?",
      "choices": [
       "Nobody forgets that much. He is sure it was meant.",
@@ -430,6 +436,8 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
      "label": "Noach:",
      "twin": {
       "text": "Shimmy gave his last candy to the new boy, then his snack, then his spot in line. “He’s a real Avraham Avinu,” Rebbi said with a smile.",
+      "pic": "/pics/g7-lit-new-boy-seat.webp",
+      "alt": "In a sunny classroom, a boy keeps his hand on the empty chair beside him and smiles at a shy new boy in the doorway.",
       "q": "A real Avraham Avinu. What does that tell you about Shimmy?",
       "choices": [
        "He is kind and loves to give to others.",

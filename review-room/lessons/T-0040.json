@@ -247,6 +247,8 @@
     "kind": "point of view (trap: numbers mean he was there)",
     "twin": {
      "text": "From the school newsletter: On Sunday, 140 boys ran in the Chesed Run. They raised $4,200 for families in need. The fastest boy finished in 9 minutes.",
+     "pic": "read-lit-relay-race",
+     "alt": "A boy runs toward the finish ribbon in a park relay race while his teammates cheer",
      "q": "What is the newsletter's point of view?",
      "choices": [
       "A writer telling the whole school the facts",
@@ -332,6 +334,8 @@
     "kind": "shared fact across accounts (proofAll)",
     "twin": {
      "text": "Yaakov: “The lights blinked and went out.” The electric company: “A fallen tree cut power to 3,000 homes.” The gabbai: “Twelve men came.”",
+     "pic": "g7-essay-storm-branch",
+     "alt": "A father and his son look from their porch at a big branch lying across a power line and the wet sidewalk after a storm",
      "q": "Which fact do two of the accounts share?",
      "choices": [
       "Houses lost electricity.",
@@ -505,6 +509,8 @@
      "kind": "focus from point of view",
      "twin": {
       "text": "Account A, a boy's diary: The flood came up to our porch. Abba carried my baby brother out on his shoulders. We slept at Zeidy's house that night.\n\nAccount B, a town report: The river rose six feet in two hours. About 200 homes were flooded. The water went down by Thursday.",
+      "pic": "game-river-open-2",
+      "alt": "A brown flooded river at dawn with floating branches and a red and white buoy washed loose, a harbour town behind.",
       "q": "What does the boy's diary care about most?",
       "choices": [
        "How fast the river rose that day",
@@ -579,6 +585,8 @@
      "kind": "which account to trust (trap: being there)",
      "twin": {
       "text": "Account A, a boy's letter: The lights in our shul went out during Maariv. We finished davening by flashlight.\n\nAccount B, the power company: A tree branch fell on a wire on Elm Street. It cut the power to 400 homes for two hours.",
+      "pic": "g7-essay-storm-branch",
+      "alt": "A father and his son look from their porch at a big branch lying across a power line and the wet sidewalk after a storm",
       "q": "Which account would you trust for why the lights went out?",
       "choices": [
        "The boy: he was right there in the shul.",

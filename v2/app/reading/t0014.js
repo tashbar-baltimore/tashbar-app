@@ -277,6 +277,8 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
     "partNote": "That is the result. Now find what he stopped doing while he hurried.",
     "twin": {
      "text": "Naftali had one hour to paint the sign for the Chanukah sale. He skipped the pencil outline to save time. The letters ran crooked, and he had to paint the whole sign again.",
+     "pic": "/pics/lang-mech7-chesed-sale.webp",
+     "alt": "Boys set out blankets, scarves, hats and boxes of rugelach while a boy tapes up a hand-drawn sign and their rebbe smiles.",
      "q": "Naftali slips. How does this test the lesson about patience?",
      "choices": [
       "Skipping a step made the job take longer",
@@ -345,6 +347,8 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
     "pickHint": "Is Zeidy choosing fast, or right?",
     "twin": {
      "text": "The baker on Park Heights saw that his new oven baked unevenly. He closed the shop for a week to fix it. He would rather sell no challah than sell bad challah.",
+     "pic": "/pics/bake-abba-poses-1.webp",
+     "alt": "A bearded man in a black kippah and green apron is sliding a tray of challahs out of the oven.",
      "q": "How does the baker's choice fit the lesson of doing it right?",
      "choices": [
       "Waiting is better than baking it wrong",
@@ -469,6 +473,8 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
      "slot": "what",
      "twin": {
       "text": "Yitzy wanted to bake challah alone for the first time. He did not wait for the dough to rise. The challah came out flat and hard as a brick. The next week he waited the whole hour.",
+      "pic": "/pics/core-math-meas0404-today.webp",
+      "alt": "A boy kneads challah dough in a kitchen under a wall clock while his grandfather smiles",
       "q": "What is the test?",
       "choices": [
        "He skips a step, and the bread fails",
@@ -503,6 +509,8 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
      "slot": "glass",
      "twin": {
       "text": "Shmuli wanted to read a whole Mishnah on his first day. Rebbi had him read one line, slowly, again and again. By Pesach, Shmuli could read a whole perek out loud with no mistakes.",
+      "pic": "/pics/core-w13-readaloud-today.webp",
+      "alt": "A small boy reads his page out loud, pointing, while his friend listens",
       "q": "Which theme does the whole story build?",
       "choices": [
        "Going slowly at the start builds real skill",

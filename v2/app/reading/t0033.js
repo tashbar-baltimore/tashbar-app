@@ -78,6 +78,8 @@ RDR(Object.assign({ code: 'RDG.RR0033.L05', game: { game: 'word-tower', skill: '
     "kind": "review: Grade 4 structure (problem and solution)",
     "twin": {
      "text": "Every Friday, the challah burned on the bottom. This week, Ima put a second tray under the pan. The challah came out golden.",
+     "pic": "/pics/challah-on-shabbos-tray.webp",
+     "alt": "A big braided challah with sesame seeds on a silver challah tray, on a dining table",
      "q": "How is this little text built?",
      "choices": [
       "Problem and solution: a trouble, and a fix that worked",
@@ -490,6 +492,8 @@ RDR(Object.assign({ code: 'RDG.RR0033.L05', game: { game: 'word-tower', skill: '
      "kind": "what a stanza adds",
      "twin": {
       "text": "I built a tower out of blocks,\nas tall as I could reach.\n\nMy brother bumped it with his arm,\nand down came every piece.",
+      "pic": "/pics/core-math-ops0405-today.webp",
+      "alt": "Boys watch a friend build a tower of colored blocks in matching groups",
       "q": "What does stanza 2 add to stanza 1?",
       "choices": [
        "How the tower fell",

@@ -151,6 +151,8 @@ RDR(Object.assign({ code: 'RDG.RR0005.L07', game: { game: 'word-tower', skill: '
     "kind": "evidence for an inference",
     "twin": {
      "text": "Last winter, Zeidy slipped on the ice by the shul steps. He broke his hip and spent two months in bed. He still walks with a cane today. This morning, Yisroel spread salt on every step before anyone came out.",
+     "pic": "/pics/g7-res-salt-truck.webp",
+     "alt": "A salt truck spreads salt on a snowy Baltimore street while a father and boy watch from their steps",
      "q": "Which claim does this text give evidence for?",
      "choices": [
       "Yisroel knows how dangerous ice can be",

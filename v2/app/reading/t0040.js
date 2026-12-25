@@ -172,6 +172,8 @@ RDR(Object.assign({ code: 'RDG.RR0040.L05', game: { game: 'word-tower', skill: '
     "kind": "point of view (trap: numbers mean he was there)",
     "twin": {
      "text": "From the school newsletter: On Sunday, 140 boys ran in the Chesed Run. They raised $4,200 for families in need. The fastest boy finished in 9 minutes.",
+     "pic": "/pics/read-lit-relay-race.webp",
+     "alt": "A boy runs toward the finish ribbon in a park relay race while his teammates cheer",
      "q": "What is the newsletter's point of view?",
      "choices": [
       "A writer telling the whole school the facts",
@@ -257,6 +259,8 @@ RDR(Object.assign({ code: 'RDG.RR0040.L05', game: { game: 'word-tower', skill: '
     "kind": "shared fact across accounts (proofAll)",
     "twin": {
      "text": "Yaakov: “The lights blinked and went out.” The electric company: “A fallen tree cut power to 3,000 homes.” The gabbai: “Twelve men came.”",
+     "pic": "/pics/g7-essay-storm-branch.webp",
+     "alt": "A father and his son look from their porch at a big branch lying across a power line and the wet sidewalk after a storm",
      "q": "Which fact do two of the accounts share?",
      "choices": [
       "Houses lost electricity.",
@@ -430,6 +434,8 @@ RDR(Object.assign({ code: 'RDG.RR0040.L05', game: { game: 'word-tower', skill: '
      "kind": "focus from point of view",
      "twin": {
       "text": "Account A, a boy's diary: The flood came up to our porch. Abba carried my baby brother out on his shoulders. We slept at Zeidy's house that night.\n\nAccount B, a town report: The river rose six feet in two hours. About 200 homes were flooded. The water went down by Thursday.",
+      "pic": "/pics/game-river-open-2.webp",
+      "alt": "A brown flooded river at dawn with floating branches and a red and white buoy washed loose, a harbour town behind.",
       "q": "What does the boy's diary care about most?",
       "choices": [
        "How fast the river rose that day",
@@ -504,6 +510,8 @@ RDR(Object.assign({ code: 'RDG.RR0040.L05', game: { game: 'word-tower', skill: '
      "kind": "which account to trust (trap: being there)",
      "twin": {
       "text": "Account A, a boy's letter: The lights in our shul went out during Maariv. We finished davening by flashlight.\n\nAccount B, the power company: A tree branch fell on a wire on Elm Street. It cut the power to 400 homes for two hours.",
+      "pic": "/pics/g7-essay-storm-branch.webp",
+      "alt": "A father and his son look from their porch at a big branch lying across a power line and the wet sidewalk after a storm",
       "q": "Which account would you trust for why the lights went out?",
       "choices": [
        "The boy: he was right there in the shul.",
@@ -653,6 +661,8 @@ RDR(Object.assign({ code: 'RDG.RR0040.L05', game: { game: 'word-tower', skill: '
     "kind": "what a stanza adds",
     "twin": {
      "text": "I built a tower out of blocks,\nas tall as I could reach.\n\nMy brother bumped it with his arm,\nand down came every piece.",
+     "pic": "/pics/core-math-ops0405-today.webp",
+     "alt": "Boys watch a friend build a tower of colored blocks in matching groups",
      "q": "What does stanza 2 add to stanza 1?",
      "choices": [
       "How the tower fell",
