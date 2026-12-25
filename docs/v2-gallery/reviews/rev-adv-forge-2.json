@@ -1,0 +1,43 @@
+{
+  "seat": "REV-ADV-FORGE-2",
+  "reviewer": "session_01AAtYymA1PAu7mozDtKdmwc",
+  "builder": "session_013cXNjcWtSdwoUcTKJdD8a4",
+  "commit": "4f13be4f52ed3cb5d618f61a3455611c1b0753f2",
+  "branch": "claude/relaxed-gates-aphju9",
+  "date": "2026-12-25",
+  "independence": "Built none of Wordsmith's Forge, did not do REV-ADV-FORGE. My own driver and probes, written cold.",
+  "verdict": "NOT PASSED (1 new MUST; both earlier MUSTs fixed)",
+  "how": "Exact 4f13be4f5 in its own worktree, built with V2_OUT. v2/tests/forge.js. Bank probe over every chapter, every build order and every wrong front part on its rack (seeds 1-59). Cold play, emulated Chromium (swiftshader, NOT a Chromebook): 1366x768 Chapter 2 through the lesson link (?skill=WS.G5.U21) with real arrow keys to walk, real letter keys + Enter to stamp; 390x844 Chapter 1 with the touch walk pad and taps (racks, Join, chisel, Cut, Done), one wrong cut on purpose. Sound: stand-in speechSynthesis (no audio, 90 ms a letter) and a log of music volume every second.",
+  "kits": "v2/tests/forge.js 11 ok, 0 fails.",
+  "earlier_musts": {
+    "MUST-A1": "FIXED. inspect/inspector take in = into; no Chapter 3 or 4 part, How to do it or wrong-part line says 'not' (probe: 0). Wrong picks read e.g. 'trans means across. You need into: in.'",
+    "MUST-A2": "FIXED. Live at 1366 with real keys: the bar shows 0 letters before typing, then exactly what he typed (safety: 1/1 ... 6/6; usually: 1/1 ... 7/7), no empty slots ahead; bar length fixed at 14; no stamp word longer than 14."
+  },
+  "earlier_shoulds": "All 5 done: split panel no longer says the cut count (seen at 390: 'Cut discourage into its parts.'); the un/in/dis 'Say each' line is in How to do it; sub = under or away; stage praise no longer 'You saw ...'; Chapter 4 without stamp is by design.",
+  "results": [
+    "390 Chapter 1 by touch: Watch me (refreeze), then unsafe and misguide built from the racks and fitted to the bridge (2 of 6 planks), Watch me split (disconnect), then discourage; my wrong cut gave 'The base word is courage. Cut around it.' with How to do it and Got it. 0 page errors, ~12 fps emulated.",
+    "1366 Chapter 2 by keys: two orders walked, stamped (safety, usually) and a paddle fitted to the mill wheel; 0 page errors; ~4 fps under swiftshader at 1366 (frame rate not judged; needs a Chromebook).",
+    "Movement: he walks and turns with arrows or the pad, arms swing and he bobs while walking, step sound every 1.6 m, he holds the parts up while carrying them; houses, the forge walls and the stream block him. The compass points straight at the target, through houses (my driver got stuck behind a house twice; a boy steers round, but see SHOULD-2).",
+    "Sound timing: the order line is spoken as the chapter opens (music starts 3 ms earlier); the music stays at 0.20 the whole time a line is spoken (sampled every 1 s through a 5 s line): no ducking.",
+    "Not done by me: pause/hide while walking and at the anvil (my driver's pause step did not run), a whole chapter to its end card, and Chapters 3-4 by play (bank probe only)."
+  ],
+  "must": [
+    "MUST-B1 (wrong teaching line, plain words): Watch me says '<part> means the base word.' for every part with no meaning (game.js:403): heard at 390 'freeze means the base word.' A base word does not mean 'the base word'. 26 build parts in the bank have no meaning (24 base words, and the ending ion in subtraction and attraction, which would read 'ion means the base word.'). Fix: 'freeze is the base word.' for a base, and a plain line (or a meaning) for an ending; add a test that no Watch me line says 'means the base word'."
+  ],
+  "should": [
+    "SHOULD-1 (shared kit, not Forge alone; route to the GKIT owner): GKIT.music never ducks under the spoken line (game-kit.js K.music: volume 0.20-0.38 fixed while speechSynthesis speaks). Lower it while a line is spoken and bring it back after.",
+    "SHOULD-2: the compass points straight through houses; from the anvil to the mill wheel the straight way is into the forge's side wall. Point to the next clear way (as Kingdom now does).",
+    "SHOULD-3: at 390 the rack label 'Take safe' was tapped while partly off the screen once.",
+    "SHOULD-4: 'im means in. You need into: in.' and 'in means into. You need in: im.' (Chapter 3 wrong picks) say in/into back to front and read as a riddle; give im and in one meaning ('in, into') or say 'Use in.' only."
+  ],
+  "depth": {
+    "skill_actions": "2: build from meaning at the racks, stamp the spelling at the join, cut at the joins with the chisel",
+    "mission_states": "2: three different jobs, each with its own hands-on action; repairs grow in the world",
+    "replay_progression": "2 by design (Big tongs, Quick boots, chapters by stars, new words each run); not played to the end by me",
+    "movement": "1: walking is real but the compass leads into walls",
+    "scenery_sound": "1: courtyard, forge, stream, real art; music under the voice not ducked",
+    "performance": "not judged: swiftshader only"
+  },
+  "would_continue": "Yes: making the word and seeing a plank go on the bridge is satisfying; walking long ways round the houses between jobs drags at low frame rates.",
+  "fun_pass": "Not given: MUST-B1 first; pause, a whole chapter and Chromebook frame rate still to be seen."
+}
