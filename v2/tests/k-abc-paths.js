@@ -6,6 +6,11 @@
       button is on the screen, and Next brings him back to the lesson (the game closes; the lesson is still there).
    2. Every game a unit keeps (its ORDER) has a way in: a lesson door, or it is listed in RETIRED with who approved it. A game with
       no way in fails here, so the unit tests never count a game no student can reach.
+   3. (G-KABC 12-25) THE REAL BUTTON: every door opens the way the lesson's gold button does (HALF.open(HALF.pick(lesson, the lesson's own
+      game))), not the map line alone, so a door that only works in the test fails here. Each lesson's MORE games (the returning route:
+      first time his lesson's own game, then each time he comes back the next one for the same skill) are doors too, each opened on its
+      turn; the first door and the first more-door of each unit are played to the end, and Next brings him back. One lesson is walked new
+      then returning (own game, each more game in order, own game again), with Next by keyboard (Enter) and by touch (a tap on a phone).
    Returns { fails, oks }. */
 const path = require('path'), fs = require('fs');
 const { open, build, play } = require('./k-abc-unit1.js');
@@ -15,7 +20,8 @@ const RETIRED = {};
 function doorsAndOrders() {
   const win = { location: { pathname: '/', search: '' } }; new Function('window', 'location', fs.readFileSync(path.join(APP, 'games', 'half.js'), 'utf8'))(win, win.location);
   const doors = [];
-  Object.keys(win.HALF.map).forEach(lesson => { const h = win.HALF.map[lesson], m = h && h.page && h.page.match(/\/k-abc\/play\.html\?u=([a-z0-9]+)&g=([a-z0-9-]+)/); if (m) doors.push({ lesson, u: m[1], g: m[2] }); });
+  Object.keys(win.HALF.map).forEach(lesson => { const h = win.HALF.map[lesson], m = h && h.page && h.page.match(/\/k-abc\/play\.html\?u=([a-z0-9]+)&g=([a-z0-9-]+)/); if (m) doors.push({ lesson, u: m[1], g: m[2], turn: 0 });
+    if (m) (h.more || []).forEach((pg, i) => { const x = pg.match(/\/k-abc\/play\.html\?u=([a-z0-9]+)&g=([a-z0-9-]+)/); if (x) doors.push({ lesson, u: x[1], g: x[2], turn: i + 1 }); }); });
   const orders = {};
   fs.readdirSync(path.join(APP, 'k-abc', 'units')).forEach(f => { const m = f.match(/^u([a-z0-9]+)\.js$/); if (!m) return;
     const om = fs.readFileSync(path.join(APP, 'k-abc', 'units', f), 'utf8').match(/ORDER\s*=\s*\[([^\]]*)\]/);
@@ -31,7 +37,7 @@ module.exports = async function (browser) {
   if (noWay.length) bad(noWay.length + ' unit games have no way in (no lesson door, not approved as retired), so no student can reach them: ' + noWay.join(', '));
   doors.forEach(d => { if (!orders[d.u] || orders[d.u].indexOf(d.g) < 0) bad(d.lesson + ' opens K ABC unit ' + d.u + ' game ' + d.g + ', which the unit does not have'); });
   /* 1. every lesson door, both sizes, on the real lesson page */
-  const full = new Set(); Object.keys(orders).forEach(u => { const d = doors.find(x => x.u === u); if (d) full.add(d); });
+  const full = new Set(); Object.keys(orders).forEach(u => { const d = doors.find(x => x.u === u && !x.turn), e = doors.find(x => x.u === u && x.turn); if (d) full.add(d); if (e) full.add(e); });
   const dist = build(); let walked = 0;
   try {
     const only = process.env.KPATH_N ? doors.slice(0, +process.env.KPATH_N) : doors;
@@ -41,13 +47,15 @@ module.exports = async function (browser) {
       const { ctx, pg, errs } = await open(browser, dist, w, h, page + '?nomoney=1');
       try {
         await pg.waitForFunction(() => window.HALF && typeof window.HALF.open === 'function', null, { timeout: 20000 });
-        const shut = await pg.evaluate(k => new Promise(res => { window.__shut = 0; const ok = window.HALF.open(k, () => { window.__shut = 1; }); res(ok); }), d.lesson);
+        await pg.waitForFunction(() => window.PV && window.PV.L, null, { timeout: 20000 });
+        const shut = await pg.evaluate(([k, t]) => new Promise(res => { window.__shut = 0; if (t) localStorage.setItem('tl2-more', JSON.stringify({ [k]: t }));
+          const ok = window.HALF.open(window.HALF.pick(k, window.PV.L.game), () => { window.__shut = 1; }); res(ok); }), [d.lesson, d.turn]);   /* the lesson's own button (pv.js PV.half) */
         if (!shut) { bad(d.lesson + ' at ' + w + ': the lesson has no game to open'); continue; }
         const fr = await (await pg.waitForSelector('.half-game iframe', { timeout: 15000 })).contentFrame();
         await fr.waitForFunction(() => window.__abc && (window.__abc.ready || /nogl|nounit|nogame/.test(window.__abc.name)), null, { timeout: 60000, polling: 100 });
         const st = await fr.evaluate(() => ({ name: window.__abc.name, url: location.search }));
         if (/nogl|nounit|nogame/.test(st.name)) { bad(d.lesson + ' at ' + w + ': the game did not start (' + st.name + ')'); continue; }
-        if (!new RegExp('[?&]u=' + d.u + '&g=' + d.g + '(&|$)').test(st.url)) bad(d.lesson + ' at ' + w + ': opened ' + st.url + ' (should be unit ' + d.u + ' game ' + d.g + ')');
+        if (!new RegExp('[?&]u=' + d.u + '&g=' + d.g + '(&|$)').test(st.url)) bad(d.lesson + (d.turn ? ' (coming back, turn ' + d.turn + ')' : '') + ' at ' + w + ': opened ' + st.url + ' (should be unit ' + d.u + ' game ' + d.g + ')');
         if (!full.has(d)) { walked++; continue; }   /* the other doors: the right game opens over the lesson and starts */
         /* the first door of each unit: he plays the game to its end (the same player the unit tests use), and Next on the end screen takes him back */
         const fpg = new Proxy(fr, { get: (t, k) => (k === 'mouse' ? pg.mouse : k === 'keyboard' ? pg.keyboard : typeof t[k] === 'function' ? t[k].bind(t) : t[k]) });
@@ -60,8 +68,29 @@ module.exports = async function (browser) {
         walked++; if (process.env.KPATH_N) console.log('walk', d.lesson, w, Date.now() - t0, 'ms');
       } catch (e) { bad(d.lesson + ' at ' + w + ': ' + String(e).slice(0, 160)); } finally { await ctx.close(); }
     }
+    /* 3. new, then returning: one lesson with more games, in one browser, opened again and again by its own button */
+    const rl = Object.keys(doors.reduce((a, d) => (d.turn && (a[d.lesson] = 1), a), {}))[0], seq = doors.filter(d => d.lesson === rl).sort((a, b) => a.turn - b.turn);
+    if (rl) for (const [w, h, how] of [[1366, 768, 'key'], [390, 844, 'touch']]) {
+      const { ctx, pg, errs } = await open(browser, dist, w, h, '/' + rl + '.html?nomoney=1', how === 'touch' ? { hasTouch: true, isMobile: true } : undefined);
+      try {
+        await pg.waitForFunction(() => window.HALF && window.PV && window.PV.L, null, { timeout: 20000 });
+        for (const d of seq.concat([seq[0]])) {
+          await pg.evaluate(k => { window.__shut = 0; window.HALF.open(window.HALF.pick(k, window.PV.L.game), () => { window.__shut = 1; }); }, rl);
+          const fr = await (await pg.waitForSelector('.half-game iframe', { timeout: 15000 })).contentFrame();
+          await fr.waitForFunction(() => window.__abc && (window.__abc.ready || /nogl|nounit|nogame/.test(window.__abc.name)), null, { timeout: 60000, polling: 100 });
+          const url = await fr.evaluate(() => location.search);
+          if (!new RegExp('[?&]u=' + d.u + '&g=' + d.g + '(&|$)').test(url)) bad(rl + ' at ' + w + ': visit ' + (d.turn + 1) + ' opened ' + url + ' (should be unit ' + d.u + ' game ' + d.g + ')');
+          /* Next as a boy reaches it: Enter on the focused button (Chromebook), a finger tap (phone); the end button is the one he uses */
+          await fr.evaluate(() => { const e = document.getElementById('end'); if (e) e.classList.add('on'); });
+          if (how === 'key') { await fr.focus('#next'); await pg.keyboard.press('Enter'); }
+          else { const b = await (await fr.$('#next')).boundingBox(); await pg.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); }
+          await pg.waitForFunction(() => window.__shut === 1 && !document.querySelector('.half-game'), null, { timeout: 10000 }).catch(() => bad(rl + ' at ' + w + ': Next (' + how + ') did not bring him back to the lesson'));
+        }
+        errs.forEach(e => bad(rl + ' returning at ' + w + ': page error: ' + e));
+      } catch (e) { bad(rl + ' returning at ' + w + ': ' + String(e).slice(0, 160)); } finally { await ctx.close(); }
+    }
   } finally { fs.rmSync(dist, { recursive: true, force: true }); }
-  if (!out.fails.length) out.oks.push('2.0 K ABC way in: ' + doors.length + ' lesson doors open the right game over the lesson at 1366 and 390 (' + walked + ' walks); the first door of each unit (' + full.size + ') played to its end at both sizes, and Next on the end screen brings him back to the lesson; every unit game has a way in');
+  if (!out.fails.length) out.oks.push('2.0 K ABC way in: ' + doors.length + ' lesson doors (each lesson\'s own game and its more games for coming back) open the right game over the lesson by the lesson\'s own button at 1366 and 390 (' + walked + ' walks); the first door of each unit (' + full.size + ') played to its end at both sizes, and Next on the end screen brings him back to the lesson; every unit game has a way in');
   else out.oks.push('2.0 K ABC way in: ' + walked + ' of ' + doors.length * 2 + ' lesson walks done');
   return out;
 };
