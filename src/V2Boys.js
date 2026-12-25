@@ -175,8 +175,15 @@ function v2bApproved_(b) {
 function v2bTestIds_() { var v = ''; try { v = String(PropertiesService.getScriptProperties().getProperty('V2B_TEST_BOYS') || ''); } catch (e) {} return v.split(/[\s,]+/).filter(function (x) { return x; }); }
 function v2bIsTest_(b) { return !!b && v2bTestIds_().indexOf(String(b.id)) >= 0; }
 function v2bCandidate_() {
-  if (/^SELFTEST_/.test(String(TL.sheet))) { var t = PropertiesService.getScriptProperties().getProperty('V2B_TEST_CANDIDATE'); if (t) return JSON.parse(t); }
-  return typeof V2_CANDIDATE === 'undefined' ? [] : V2_CANDIDATE;
+  var C = null;
+  if (/^SELFTEST_/.test(String(TL.sheet))) { var t = PropertiesService.getScriptProperties().getProperty('V2B_TEST_CANDIDATE'); if (t) C = JSON.parse(t); }
+  if (!C) C = typeof V2_CANDIDATE === 'undefined' ? [] : V2_CANDIDATE;
+  /* SLICE (COORD 2026-12-25; Meir: "a separate grade5-7 ready-lesson release slice"): the server setting V2B_TEST_GRADES (e.g. "5,6,7") gives the
+     test boys only the candidate lessons on rungs of those grades; empty = every candidate lesson. Rollback: empty V2B_TEST_BOYS (nobody gets any). */
+  var gs = ''; try { gs = String(PropertiesService.getScriptProperties().getProperty('V2B_TEST_GRADES') || ''); } catch (e) {}
+  var want = gs.split(/[\s,]+/).filter(function (x) { return x !== ''; }); if (!want.length) return C;
+  var gOf = {}; V2_LADDER.forEach(function (S) { S.rungs.forEach(function (r) { gOf[S.key + ' ' + r.k] = String(r.g); }); });
+  return C.filter(function (L) { return want.indexOf(gOf[L.subject + ' ' + L.rung]) >= 0; });
 }
 /* any lesson the school knows, approved or candidate (staff lists; who may get it is checked where it is given) */
 function v2bAnyLesson_(id) { id = String(id || ''); return V2_APPROVED.concat(v2bCandidate_()).filter(function (x) { return x.id === id; })[0] ||

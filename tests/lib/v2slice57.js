@@ -33,7 +33,7 @@ module.exports = async function v2slice57(grades) {
   }));
 
   const db = fake(0), MAIN = 'SELFTEST_900571', boys = plan.map((p, n) => 'V2B' + String(9000 + n));
-  const props = { SCHOOL_STAGING_DATABASE_ID: MAIN, V2B_TEST_APPROVED: '[]', V2B_TEST_CANDIDATE: JSON.stringify(SLICE) };
+  const props = { SCHOOL_STAGING_DATABASE_ID: MAIN, V2B_TEST_APPROVED: '[]', V2B_TEST_GRADES: grades.join(',') };   /* the real V2_CANDIDATE, cut to the slice by the server's own switch */
   const srv = new FsServer(db, { ns: MAIN, props, preload: true });
   const seed = async (book, tabs) => { await srv.bookRef(book).set({ tabs: Object.keys(tabs) });
     for (const [n, rows] of Object.entries(tabs)) { const p = /Log/i.test(n) ? 400 : 20; await srv.tabRef(book, n).set({ ver: 1, nRows: rows.length, per: p, shift: 0, incFrom: 1, text: {} });
@@ -83,6 +83,13 @@ module.exports = async function v2slice57(grades) {
     else if (p.at === 'last') saved++;   /* the last rung: nothing after it in his grade is right */
     else f(tag + ': after ' + L.id + ' his day gives nothing more in Grade ' + p.g + ' (' + sub2.note + ')');
   }
+  /* the switch cuts: a test boy on a Grade 4 Math rung that has a candidate lesson gets nothing (only the slice's grades are given) */
+  { const S = LADDER.find(x => x.key === 'MATH'), r4 = S.rungs.find(r => Number(r.g) === 4 && CAND.some(L => L.subject === 'MATH' && L.rung === r.k));
+    if (r4) { const lv = { MATH: r4.k, WORDS: 'none', GRAMMAR: 'none', READING: 'none' };
+      const up = await run('v2bSignUp', T.token, { first: 'Madeup', lastInitial: 'Z', grade: 4, code: '7193', levels: lv });
+      if (err(up)) f('Grade 4 control boy: sign-up refused: ' + err(up));
+      else { props.V2B_TEST_BOYS += ',' + (res(up).boy || res(up)).id; const K = res(await run('msSignInCode', '7193', 'v2')), d = res(await run('v2bMyDay', K.token)), m = d.subjects.find(s => s.key === 'MATH');
+        if (m.lesson) f('the slice switch did not cut: a Grade 4 test boy on ' + r4.k + ' was given ' + m.lesson.id); else ok('the slice switch cuts: a Grade 4 test boy on ' + r4.k + ' is given nothing'); } } }
   ok('Grade ' + grades.join('/') + ' slice: ' + SLICE.length + ' ready lessons; ' + plan.length + ' made-up boys at the first, middle and last rung of every ladder: ' + received + ' receipts, ' + moved + ' moved up, ' + saved + ' saw the next lesson after a fresh sign-in');
   return { fails, oks, gaps };
 };
