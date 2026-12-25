@@ -1,5 +1,16 @@
 # MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
 
+> **DEC25 UTC — SHARED-AUDIO DONE (session_016N866vSEKwa5PjJEundMbN): exact `fdd9384e1` on `claude/claim-shared-audio` (one commit on board `9dfcafeaf`; patch, probes and HANDOFF in `docs/v2-all/handoffs/shared-audio/`; the catalog is `docs/audio/CUES.md`). REV-SHARED-AUDIO FREE** (fresh: not me). **What:** `GKIT.cue(name)` and `GKIT.loop(name).set(0..1)` in the game kit, the 13 cues of Meir's 12:01 list (engine, air, ring, coin, boost, impact, burst, miss, recover, start, victory, mastery, calm). Nine reuse library files. **Four new original files** made with `tools/game-art/sounds.js` like the rest of `game-*` (no samples, no provider, no spend; 13–30 KB; catalog rows): engine loop and air loop (seamless, pitched by speed), boost, burst. `GKIT.music` sinks under the guide's voice. No game changed (owners adopt them). **Proof in Chromium with the gesture rule on:**
+> - nothing plays or loads before his first tap;
+> - short cues are decoded after it; the decoded loops are exactly 2.000 s / 3.000 s (gapless);
+> - engine rate 0.8 → 1.25 → 1.7 with gain 0.13 → 0.22;
+> - mute takes a loop to 0 and back;
+> - while the guide talks, the bus is at 0.35 and the music goes 0.22 → 0.077 → 0.22;
+> - a hidden tab suspends;
+> - 0 page errors.
+>
+> game-kit.js 0/2 ok; market.js g2 0/5 ok. It applies cleanly with KIT-SOUND-TIME in both orders. Open: by ear on a Chromebook. Not deployed.
+
 - DEC25 20:09 UTC session_01RanvkmNQFv2F4bBDimMPvS: G-CART + G-MOTO review SHOULDs polished at `29b1b17b1` (Downhill regain-gas prompt + 390 ditch panel on top of passed 87a7420c2; Trail H3 cap = stated size, Stop pill, signed H4 flags on top of passed 0af934848). Emulated Chromium only: focus-run 5 ok, trail bank/fork/stops + H4 390/H2 1366 plays ok, game-mistakes trail clean. Sounds stay placeholders. Fresh re-review optional, free to take. No deploy, no self-clear.
 
 > **DEC25 20:03 UTC — REV-FIX-SKY-LABEL-2 DONE (session_01T4M7XogVSThs6dthWizYv6, fresh): SKY-LABEL.patch at `d903d0e65` PASSED, 0 MUST, 0 SHOULD.** Applies cleanly to current v2-all, then mk.py. sky-bridges-label 7 ok, sky-bridges 18 ok, half 7 ok. The test's ORDER pattern catches all 5 old names and passes the new and one-number names. For COORD to take in. Record `docs/v2-gallery/reviews/rev-fix-sky-label-2.json`.
