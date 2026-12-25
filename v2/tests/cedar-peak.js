@@ -155,7 +155,8 @@ module.exports = async function (browser) {
               let tx; if (got[nx.kind] < dig[nx.kind]) tx = nx.x; else { const nn = up.slice(1).find(o => got[o.kind] < dig[o.kind]); const cs = [-4.2, -1.4, 1.4, 4.2].filter(x => Math.abs(x - nx.x) > 2).sort((a, b) => Math.abs(a - (nn ? nn.x : st.x)) - Math.abs(b - (nn ? nn.x : st.x))); tx = cs[0]; }
               press(st.x < tx - 0.25 ? 'ArrowRight' : st.x > tx + 0.25 ? 'ArrowLeft' : null); }, 40); });
           await pg.waitForFunction(() => { const c = window.__peak.state().cur; return !c || !c.pk || c.pk.judged; }, null, { timeout: 120000, polling: 200 });
-          const e = await pg.evaluate(() => { const s = window.__peak.state(); return { ok: s.cur && s.cur.ok, got: s.cur && s.cur.pk && s.cur.pk.got, dig: s.cur && s.cur.pk && s.cur.pk.dig, right: s.R.right, dropped: !!window.__dropped, P: s.P.gk5 }; });
+          await pg.waitForFunction(() => window.__pkLast, null, { timeout: 10000 }).catch(() => {});
+          const e = await pg.evaluate(() => { const L = window.__pkLast || {}; window.__pkLast = null; return { ok: L.ok, got: L.got, dig: L.dig, right: L.right, dropped: !!window.__dropped }; });
           /* REV-G-SKI-6 SHOULD-1: the test's own steering can miss a grab at a low frame rate; a short load on the first field gets one more field (the game's second Pick-up), a wrong judge on a full load never does */
           const short = e.got && e.dig && ['h', 't', 'o'].some(y => e.got[y] < e.dig[y]) && !['h', 't', 'o'].some(y => e.got[y] > e.dig[y]);
           if (!e.ok && short && !pg.__retried) { pg.__retried = true; r0 = null; await pg.evaluate(() => { window.__dropped = false; }); out.oks.push(tag + ': (note) the test drive missed a grab (' + JSON.stringify(e.got) + ' for ' + JSON.stringify(e.dig) + '), judged a miss as it should be; trying the next field'); continue; }

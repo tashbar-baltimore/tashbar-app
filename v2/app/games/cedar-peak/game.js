@@ -307,7 +307,7 @@ function pickGrab(o) { const it = cur; if (!it || !it.pk || it.pk.judged) return
 function pickJudge(it) {
   const k = it.pk; if (k.judged || cur !== it) return; k.judged = true; W.clearField(); if (R.base != null) W.speed(R.base);
   const g = k.got, load = g.h * 100 + g.t * 10 + g.o, v = B.judge(it.lv, it.i, String(load)), dig = k.lay.dig; if (it.t0) R.pace.push(Math.round(performance.now() - it.t0));
-  it.ok = !!v.ok; it.right = v.right; it.chosen = String(load);
+  it.ok = !!v.ok; it.right = v.right; it.chosen = String(load); window.__pkLast = { ok: it.ok, got: Object.assign({}, g), dig: Object.assign({}, dig), right: R.right + (it.ok && !it.again && !it.more ? 1 : 0) };   /* for the checks: the field as judged, before the next order comes */
   if (!v.ok) { const bad = ['h', 't', 'o'].filter(x => g[x] !== dig[x]), x = bad[0], df = g[x] - dig[x], zero = bad.find(y => dig[y] === 0 && g[y] > 0);
     it.mistake = zero ? 'zero' : df > 0 ? 'over' : 'under';
     const part = y => { const e = g[y] - dig[y], a = Math.abs(e); return a + ' ' + PNAME[y][a === 1 ? 0 : 1] + (e > 0 ? ' too many' : ' missing'); };
