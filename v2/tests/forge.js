@@ -10,6 +10,8 @@
         the game's own line, How to do it opens; each done again unpaid; both kinds come back at the end with new words; six planks on the
         bridge; the payoff; the end card's gold button; pay (preview) = the game rate per first try;
       - Chapter 2 whole with every answer right (stamping the spelling changes): 3 stars, the mill wheel turns;
+      - Chapters 3 and 4 whole with every answer right: six stones on the village gate, six lamps on the road;
+      - stamping a word with a p in it (P is also the pause key): the p is typed, the game does not pause;
       - a lesson link (?skill=WS.G5.U26, as HALF makes it) opens Chapter 3 on the title even with no stars.
    3. At 390x844 (touch): the walk pad, the rack parts and the anvil's letter keys are on the screen, nothing wider than it.
    No page errors and no missing files anywhere. Run alone: node v2/tests/forge.js (SHOTS=<dir> saves looks). Returns { fails, oks }. */
@@ -171,6 +173,16 @@ module.exports = async function (browser) {
     const stamps = t.jobs.filter((j) => j.kind === 'stamp').length;
     if (!t.payoff || stars !== 3 || t.lines.length || stamps < 3 || !t.spin || t.state.cap !== 3) out.fails.push('Wordsmith’s Forge Chapter 2: ' + JSON.stringify({ payoff: t.payoff, stars, lines: t.lines, stamps, spin: t.spin, cap: t.state.cap, stuck: t.stuck }));
     else out.oks.push('Wordsmith’s Forge Chapter 2 all right: ' + stamps + ' words stamped with their spelling change, no miss, 3 stars, the mill wheel turns; Big tongs (earned in Chapter 1) carry 3');
+    /* Chapters 3 and 4, every answer right: the roots build the village gate, uni / bi / tri light the road lamps */
+    await pg.click('.gk-payok'); await pg.evaluate(() => window.__forge.step(0.2));
+    const pWords = t.jobs.filter((j) => j.kind === 'stamp' && /p/.test(j.word)).map((j) => j.word);
+    for (const [ch, mach] of [[3, 'arch'], [4, 'lamps']]) {
+      await pg.evaluate((c) => window.__forge.begin(c), ch); const u = await runBot(pg, {}, 'c' + ch);
+      if (ch === 3) pWords.push(...u.jobs.filter((j) => j.kind === 'stamp' && /p/.test(j.word)).map((j) => j.word));
+      if (!u.payoff || u.lines.length || u.fits !== 6 || u.woke !== mach) out.fails.push('Wordsmith’s Forge Chapter ' + ch + ': ' + JSON.stringify({ payoff: u.payoff, lines: u.lines, fits: u.fits, woke: u.woke, stuck: u.stuck }));
+      else out.oks.push('Wordsmith’s Forge Chapter ' + ch + ' all right: ' + u.jobs.length + ' words (' + u.jobs.map((j) => j.word).join(', ') + '), 6 pieces on ' + (mach === 'arch' ? 'the village gate' : 'the road lamps') + ', it comes alive');
+      await pg.click('.gk-payok'); await pg.evaluate(() => window.__forge.step(0.2)); }
+    if (!pWords.length) out.fails.push('Wordsmith’s Forge: no word with a p was stamped (P is also the pause key; seed 5 should deal one)'); else out.oks.push('Wordsmith’s Forge: P is a letter while stamping: ' + pWords.join(', ') + ' stamped right, no pause');
     errs.forEach((x) => out.fails.push('Wordsmith’s Forge 1366: ' + x));
     await ctx.close();
   } catch (x) { out.fails.push('Wordsmith’s Forge 1366 crashed: ' + String(x).slice(0, 300)); }

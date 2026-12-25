@@ -12,7 +12,7 @@
    same job again (practice, unpaid); the same slip twice opens the steps; a kind he missed comes back at the end with a new word.
    Earned gear changes play: Big tongs (after Chapter 1: carry three parts, not two) and Quick boots (after Chapter 2: he walks faster).
    Controls: arrows / WASD walk; at a rack, 1-6 take a part (Backspace puts the last one back); at the anvil Enter joins; stamping: type the
-   letters, Backspace, Enter; splitting: left / right move the chisel, Space cuts, Enter checks. P / Esc pause. Touch: the buttons.
+   letters, Backspace, Enter; splitting: left / right move the chisel, Space cuts, Enter checks. P / Esc pause (Esc only, while stamping: P is a letter). Touch: the buttons.
    Money: STAGE.right / STAGE.wrong only; the server sets every amount. */
 import GFX from '../../stage/gfx-kit.js';
 import { makeWorld, ANVIL, RACKS, FOLK, MACHINE, START, BOUND } from './world.js';
@@ -191,7 +191,7 @@ function camera(dt) {
     if (rk) { const r = RACKS[rk], nx = Math.sin(r.ry), nz = Math.cos(r.ry); wantP.set(r.x + nx * (port ? 10 : 5.4), port ? 5.6 : 3.4, r.z + nz * (port ? 10 : 5.4)); wantA.set(r.x, port ? 0.9 : 1.4, r.z); }
     else { const back = port ? 8.5 : 6.5, up = port ? 5.6 : 4.0; wantP.set(me.x - fw.x * back, up, me.z - fw.z * back); wantA.set(me.x + fw.x * 3, 1.1, me.z + fw.z * 3); } }
   else if (camMode === 'anvil') { if (port) { wantP.set(ANVIL.x, 5.8, ANVIL.z + 5.6); wantA.set(ANVIL.x, W.ANVIL_TOP - 1.3, ANVIL.z + 0.4); } else { wantP.set(ANVIL.x - 0.9, 3.2, ANVIL.z + 3.9); wantA.set(ANVIL.x + 1.1, W.ANVIL_TOP, ANVIL.z); } }   /* the anvil sits left of the panel (above it on a phone) */
-  else if (camMode === 'machine') { const m = MACHINE[R.ch.machine], c = W.mach[R.ch.machine].g.position; wantP.set(m.x - 6, 7, m.z + 12); wantA.set(c.x, 1.5, c.z); if (R.ch.machine === 'lamps') { wantP.set(-10, 8, 36); wantA.set(0, 1.5, 16); } }
+  else if (camMode === 'machine') { const m = MACHINE[R.ch.machine], c = W.mach[R.ch.machine].g.position; wantP.set(m.x - 6, 7, m.z + 12); wantA.set(c.x, 1.5, c.z); if (R.ch.machine === 'lamps') { wantP.set(1, 9, 40); wantA.set(0, 1.5, 16); } }
   else if (camMode === 'title') { const a = tAll * 0.06; wantP.set(Math.sin(a) * 26, 14, 4 + Math.cos(a) * 26); wantA.set(0, 1, -2); }
   const k = camSnap ? 1 : 1 - Math.exp(-(camMode === 'title' ? 2 : 4.5) * dt); camSnap = false;
   camPos.lerp(wantP, k); camAim.lerp(wantA, k); W.camera.position.copy(camPos); W.camera.lookAt(camAim);
@@ -425,7 +425,7 @@ function tickTimers(dt) { for (let i = timers.length - 1; i >= 0; i--) { timers[
 
 /* ---------------- input ---------------- */
 addEventListener('keydown', (e) => {
-  if (e.code === 'KeyP' || e.code === 'Escape') { if (R && R.mode !== 'done') { pause(!paused); e.preventDefault(); } return; }
+  if ((e.code === 'KeyP' && !(R && R.mode === 'stamp' && !paused)) || e.code === 'Escape') { if (R && R.mode !== 'done') { pause(!paused); e.preventDefault(); } return; }   /* while stamping, P is a letter (Esc still pauses) */
   if (paused || !R || document.querySelector('.gk-miss:not([hidden])') || R.howOpen) return;
   if (R.mode === 'stamp') { if (/^Key[A-Z]$/.test(e.code)) { stampKey(e.code.slice(3).toLowerCase()); e.preventDefault(); return; }
     if (e.code === 'Backspace') { stampKey('del'); e.preventDefault(); return; } if ((e.code === 'Enter' || e.code === 'NumpadEnter') && R.typed) { checkStamp(); e.preventDefault(); } return; }

@@ -42,14 +42,16 @@ Rejected as noise: timers, lives, a shop, random loot. Nothing runs on a clock.
 - Test: `v2/tests/forge.js` (runs in the kit by itself).
 
 ## Checks (how to run)
-`node v2/tests/forge.js` (SHOTS=<dir> saves the looks). Last run: **7 ok, 0 fails**:
+`node v2/tests/forge.js` (SHOTS=<dir> saves the looks). Last run: **10 ok, 0 fails**:
 - bank: 9,600 dealt orders: every word its parts, every right part on its rack, every cut between parts, every slip in 10 words or fewer;
 - idle 90 s: no pay, no order, nothing made; pause stops him while the arrow is held;
 - Chapter 1 by a robot with the real keys: 2 Watch me unpaid; a wrong prefix and a wrong cut, each named with the game's line, How to do it, done again unpaid; both kinds came back; 6 planks; pay = first tries; payoff; end card;
 - Chapter 2 all right: 4 stamped words with their spelling change, 3 stars, the wheel turns, Big tongs carry 3;
+- Chapters 3 and 4 all right: six stones on the village gate (and its beam), six lamps lit on the road at evening;
+- P is a letter while stamping (found by the robot: 'respect' could not be typed because P paused the game; now Esc pauses while stamping);
 - the lesson link HALF makes (?skill=WS.G5.U26) opens Chapter 3;
 - 390 x 844 touch: the walk pad and the rack's parts on the screen.
-Screens looked at (1366 and 390): title, Watch me, rack, join, miss, How to do it, split, stamp, bridge fit, mill wheel, payoff, end card, phone walk and rack.
+Screens looked at (1366 and 390): title, the finished gate, lamps and bridge, Watch me, rack, join, miss, How to do it, split, stamp, bridge fit, mill wheel, payoff, end card, phone walk and rack.
 
 ## Next (exact)
 1. A fresh independent reviewer (not this session): REV-ADV-FORGE: cold play 5+ minutes and one whole chapter at 1366 and 390, keys and touch, a deliberate miss of each kind, pause; score with GAMES-2-REBUILD / the depth audit.
