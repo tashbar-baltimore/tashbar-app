@@ -500,7 +500,10 @@ export async function createWorld(canvas, opt) {
       for (let i = 0; i < 7 && n < MOGN; i++) { const x = -6 + i * 2 + ((Math.floor(r.s) % 2) ? 0.5 : -0.5); q.identity(); v3.set(x + bx(z), H(x, r.s) - 0.12, z); sc3.set(1.0, 0.85, 0.8); m4.compose(v3, q, sc3); mogIM.setMatrixAt(n++, m4); } }
     for (let i = n; i < MOGN; i++) { m4.makeScale(0, 0, 0); mogIM.setMatrixAt(i, m4); } mogIM.instanceMatrix.needsUpdate = true;
   }
-  function this_lineLane() { if (!G) return -1; const ax = FREE && G.chosen < 0 && !G.passed ? st.tx : st.x; let li = 0; G.gates.forEach((g, i) => { if (Math.abs(g.x - ax) < Math.abs(G.gates[li].x - ax)) li = i; }); return li; }
+  function this_lineLane(dir) { if (!G) return -1; const up = FREE && G.chosen < 0 && !G.passed, ax = up ? st.tx : st.x; let li = 0; G.gates.forEach((g, i) => { if (Math.abs(g.x - ax) < Math.abs(G.gates[li].x - ax)) li = i; });
+    /* FIX-SNOWLINE-R7: steered past the edge of a board toward the next gate, the next gate is his (it grows, and he settles there when he lets go).
+       Before, letting go put him back on the board's edge, so on a slow screen (a few frames in a short tap) every tap was undone and he never got across. */
+    const d = dir == null ? st.hold : dir; if (up && d && G.gates[li + d] && (ax - G.gates[li].x) * d > BW / 2 - 0.3) li += d; return li; }
   /* FIX-SNOWLINE-STEER: while the gates wait, the gate that grows is the one his skis are heading to (st.tx), not the one they are passing:
      held, his target runs up to 2.5 ahead of his skis, so he let go on the middle gate and slid on through the next one */
   function jump() { if (!SKI || st.paused || !st.ride || st.air > 0 || st.tumble > 0 || st.trick) return false; st.air = 1; st.airDur = 0.75; st.airH = 1.05; puff(st.x, H(st.x, Tr), 0, 14, 1.1, 0); return true; }
@@ -525,7 +528,7 @@ export async function createWorld(canvas, opt) {
        is not an answer: only the gate line is); go() pushes on through the gates once he can read them; onCross(lane, clipped) at the line */
     hold(d) { const was = st.hold; st.hold = st.paused ? 0 : d > 0 ? 1 : d < 0 ? -1 : 0;
       /* FIX-SNOWLINE-STEER: he lets go, and his skis settle on the board of the gate that grew, never on the line between two gates */
-      if (FREE && was && !st.hold && G && !G.passed && G.chosen < 0) { const g = G.gates[this_lineLane()]; if (g) st.tx = Math.max(g.x - BW / 2 + 0.3, Math.min(g.x + BW / 2 - 0.3, st.tx)); } }, aim(i) { if (st.paused || !G || G.chosen >= 0 || !G.gates[i]) return false; st.tx = G.gates[i].x; return true; },
+      if (FREE && was && !st.hold && G && !G.passed && G.chosen < 0) { const g = G.gates[this_lineLane(was)]; if (g) st.tx = Math.max(g.x - BW / 2 + 0.3, Math.min(g.x + BW / 2 - 0.3, st.tx)); } }, aim(i) { if (st.paused || !G || G.chosen >= 0 || !G.gates[i]) return false; st.tx = G.gates[i].x; return true; },
     go() { if (!FREE || !G || G.chosen >= 0 || !G.near || st.paused) return false; st.go = true; st.ride = true; return true; }, going() { return !!st.go; },
     onCross(f) { onCross = f; }, free: FREE, lineLane() { return this_lineLane(); },
     onPass(f) { onPass = f; }, onNear(f) { onNear = f; }, onTrick(f) { onTrick = f; }, zooming() { return !!st.zoom; },
