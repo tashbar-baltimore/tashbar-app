@@ -425,7 +425,7 @@ export async function createWorld(canvas) {
     onDelivered(f) { cb.delivered = f; },
     onNear(f) { cb.near = f; }, onLanded(f) { cb.landed = f; }, onFlag(f) { cb.flag = f; },
     /* G-MOTO DEPTH: the trailer (n crates on it, 0 = unhitched), a crate off the back, the fuel hut beside him, stop and go on, out of fuel */
-    trailer(n) { TR.on = n != null && n >= 0; TR.n = Math.max(0, Math.min(20, n || 0)); if (TR.on && !TR.g.visible) { TR.y = H(st.x - 2.95); TR.vy = 0; } trailerBuild(); },
+    trailer(n) { TR.on = n != null && n >= 0; TR.n = Math.max(0, Math.min(24, n || 0)); if (TR.on && !TR.g.visible) { TR.y = H(st.x - 2.95); TR.vy = 0; } trailerBuild(); },
     trailerN: () => TR.n, trailerDrop, trailerOn: () => TR.on && TR.g.visible, trailerScreen() { return screenOf(st.x - 2.95, TR.y + 1.2, 0.35); },
     hut: hutAt, halt() { st.mode = 'idle'; st.speed = 0; st.ride = false; st.turbo = 0; }, rollOn() { st.mode = 'roll'; st.ride = true; },
     sputter(sec) { st.sputter = sec || 4; }, sputtering: () => st.sputter > 0,

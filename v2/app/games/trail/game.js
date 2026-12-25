@@ -271,7 +271,7 @@ function landed(ok, land) {
     if (counts) { pressure(); bossStep(true); }
     setTimeout(() => boards(null), innerWidth < 700 ? 380 : 700);   /* on a phone the boards sit over the trail: clear them sooner (G-MOTO look 12-24) */
     const sur = counts && !R.surprised && !R.boss && R.asked >= R.surAt && R.asked < RUN - BOSS_N && (() => surprise())();
-    if (!sur && R.asked < RUN && !R.boss && FK.make(R.lv) && R.asked % 2 === 1) setTimeout(fork, 800);   /* after the boards are gone; year-long levels: the fork, every other right jump */
+    if (!sur && R.asked < RUN && !R.boss && FK.make(R.lv) && (R.asked - (R.stopsN || 0)) % 2 === 1) setTimeout(fork, 800);   /* after the boards are gone; year-long levels: the fork, every other right jump */
     else if (!sur && !P.calm && it.eq && R.asked < RUN && Math.random() < 0.7) setTimeout(() => flag(it), 500);
     const run = R; save(); tag(); setTimeout(() => { if (R === run) whenClear(next); }, 1500);
     return;
@@ -318,9 +318,9 @@ function stopRun(it) {
   $('#hear').onclick = () => SP(say);
   $('#how').onclick = () => stopHow(it, null, false);
   let hold = null, held = 0;
-  const show = () => { const n = $('#stopn'); if (n) n.textContent = it.n; const g = $('#gauge'); if (g) g.style.width = (it.n / ST.MAX * 100) + '%'; };
+  const show = () => { const n = $('#stopn'); if (n) n.textContent = it.n; const g = $('#gauge'); if (g) g.style.width = (it.n / ST.CAP * 100) + '%'; };
   const add = (d) => { if (!R || R !== run || R.paused || cur !== it || it.done || W.isPaused()) return false;
-    const n = Math.max(0, Math.min(ST.MAX, it.n + d)); if (n === it.n) { if (d > 0) hint(load ? 'The trailer is full.' : 'The tank is full.'); return false; }
+    const n = Math.max(0, Math.min(ST.CAP, it.n + d)); if (n === it.n) { if (d > 0) hint(load ? 'The trailer is full.' : 'The tank is full.'); return false; }
     it.n = n; show(); if (load) W.trailer(n);
     K.sound(load ? (d > 0 ? 'game-sfx-step' : 'game-sfx-click') : (d > 0 ? 'game-sfx-water' : 'game-sfx-click'), load ? 0.55 : 0.3); return true; };
   const up = () => { if (hold) clearTimeout(hold); hold = null; held = 0; const b = $('#stopadd'); if (b) b.classList.remove('on'); };
@@ -345,7 +345,7 @@ function stopDone(it) {
   if (!it.n) { hint(load ? 'Load some ' + u + ' first.' : 'Pump some liters first.'); return; }   /* no answer, no credit */
   it.done = true; if (it.ctl) it.ctl.up(); document.querySelectorAll('#stopm,#stopadd,#stopgo').forEach(b => { b.disabled = true; });
   const v = ST.judge(it, it.n), ok = v.ok, counts = !it.again, run = R; it.ok = ok; it.v = v;
-  if (counts) { R.asked++; R.answers.push(ok ? 1 : 0); }
+  if (counts) { R.asked++; R.stopsN = (R.stopsN || 0) + 1; R.answers.push(ok ? 1 : 0); }
   W.progress(R.asked / RUN); K.sound('game-sfx-lever', 0.55);
   const on = () => { if (R !== run) return; document.body.classList.remove('tr-stopping'); W.hut(false); W.rollOn(); setTimeout(() => { if (R === run) whenClear(next); }, 800); };
   if (ok) {

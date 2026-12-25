@@ -7,7 +7,7 @@
    Every item here is listed in full (all()) so the test checks every one; the numbers are whole and at most MAX.
    The page never holds the answer: judge() works it out again from the item's own numbers. */
 (function () {
-  const MAX = 20;
+  const MAX = 20, CAP = 24;   /* answers are at most 20; the trailer and the pump go to 24, so "full" never gives the answer away */
   const gcd = (a, b) => b ? gcd(b, a % b) : a;
   /* one item: the words he reads, what he loads, the right number, the steps in "How to do it" */
   function list(lv, kind) {
@@ -72,5 +72,5 @@
   const has = (lv) => list(lv, 'load').length > 0 && list(lv, 'fuel').length > 0;
   /* How to do it: before he answers, every step but the last (he works out the last himself); after a miss, every step */
   const steps = (it, all) => all ? it._x.steps : it._x.steps.slice(0, -1).concat(['Now you work out the last step.']);
-  window.TRAILSTOPS = { MAX, has, make, steps, judge: (it, got) => judge(it._x, got), all, answer };
+  window.TRAILSTOPS = { MAX, CAP, has, make, steps, judge: (it, got) => judge(it._x, got), all, answer };
 })();
