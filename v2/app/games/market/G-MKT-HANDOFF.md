@@ -175,7 +175,7 @@ HoS ask (kickoff 08:20 ET): "rich, immersive, skill-driven games ... not flat qu
 
 ## K1-MARKET pre-reader layer (DEC25, session_01MRZDZK5uNvLy5RR9sDuhUZ, takeover under the two-hour rule)
 - Base: the owner's MARKET-COUNTER-FIX applied as given (commit 30b6ad4) on 7fbe51251.
-- K (default for level K, `?pre=1|0` to force): each errand kind (len, put) opens with 👀 Watch me (the hand does it, the ribbons line up / the pear is carried, it is said once; muted it still finishes), then 🤝 Together (the hand shows the right one; a wrong tap costs nothing and is not a miss), then his own turns, scored as before. Seen kinds are kept in localStorage `mk-pre-<kind>`.
+- K (default for level K, `?pre=1|0` to force): each errand kind (len, put, units = lay cubes) opens with 👀 Watch me (the hand does it, the ribbons line up / the pear is carried, it is said once; muted it still finishes), then 🤝 Together (the hand shows the right one; a wrong tap costs nothing and is not a miss), then his own turns, scored as before. Seen kinds are kept in localStorage `mk-pre-<kind>`.
 - The same mistake twice on a pre kind: Watch me + Together again (half-teach), not the teach-again list.
 - Idle: the ask is said again every 12 s (up to 6) and every choice pulses. Idle never earns.
 - Corners: the first corner is a Watch me (input locked, the car steers itself, not counted); then "Now you pick the way at the next one." A waiting corner says its ask again after 10 s of idle and pulses the signs. The steer how-to is spoken.

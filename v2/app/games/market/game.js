@@ -592,7 +592,7 @@
      - his own errands as for every boy; 12 s with no tap: the ask again and every choice pulses (never only the right one).
      - the corners (drive.js, o.pre): the how-to is said with the ask; 10 s waiting: the ask again and every sign pulses; the first corner on
        this device is a Watch me (the hand, then the wagon steers itself), not counted. No mission banner over the corner ask. */
-  var PREQ = new URLSearchParams(location.search).get('pre'), PREK = { len: 1, put: 1 };
+  var PREQ = new URLSearchParams(location.search).get('pre'), PREK = { len: 1, put: 1, units: 1 };
   function preOn() { return PREQ === '1' || (PREQ !== '0' && !!(R && R.l && R.l.level === 'K')); }
   function preSeen(k) { try { return localStorage.getItem('mk-pre-' + k) === '1'; } catch (x) { return true; } }
   function preMark(k) { try { localStorage.setItem('mk-pre-' + k, '1'); } catch (x) {} }
@@ -601,23 +601,33 @@
     if (!h) { h = document.createElement('div'); h.id = 'mkphand'; h.className = 'mk-phand tap'; h.setAttribute('aria-hidden', 'true'); document.body.appendChild(h); }
     var r = el.getBoundingClientRect(); h.style.left = Math.round(r.left + r.width / 2) + 'px'; h.style.top = Math.round(r.top + r.height * 0.55) + 'px'; }
   function preRight(e) { var v = B.judge(e, -12345); return v.right; }
-  function preEl(e) { var rt = preRight(e); return e.kind === 'len' ? document.querySelector('#card [data-v="' + rt + '"]') : document.querySelector('#card .mk-cell[data-v="' + [].concat(rt)[0] + '"]'); }
-  function preSaid(e) { return e.kind === 'len' ? (e.trap ? 'I line up the ends. ' : 'I look at the ends. ') + (e.most ? 'This one is the longest.' : 'This one is the shortest.')
+  function preEl(e) { if (e.kind === 'units') { var n = cur.n | 0; return $(n < e.n ? '#more' : n > e.n ? '#less' : '#done'); }   /* the cubes: + until the end, then Done */
+    var rt = preRight(e); return e.kind === 'len' ? document.querySelector('#card [data-v="' + rt + '"]') : document.querySelector('#card .mk-cell[data-v="' + [].concat(rt)[0] + '"]'); }
+  function preSaid(e) { if (e.kind === 'units') return 'Cubes end to end, right to the end. ' + e.n + ' cubes.';
+    return e.kind === 'len' ? (e.trap ? 'I line up the ends. ' : 'I look at the ends. ') + (e.most ? 'This one is the longest.' : 'This one is the shortest.')
     : 'The pear goes ' + e.w + (e.w === 'between' ? ' the apples.' : ' the apple.'); }
   function preLater(ms, fn) { var seq = cur && cur.seq; setTimeout(function () { if (cur && cur.seq === seq && R) fn(); }, ms); }
   function preWatch(e) {
     busy = true; R.preRan = R.preRan || {}; R.preRan[e.kind] = 1; var again = R.preAgain === e.kind; R.preAgain = null; say(again ? 'Let me show you.' : 'Watch me!', 'think');
     S.speakThen((again ? 'Let me show you. ' : 'Watch me. ') + e.ask, function () {
       var card = $('#card'); if (e.kind === 'len' && card) card.classList.add('mk-lined');   /* the ribbons slide to the start line */
+      if (e.kind === 'units') return preCubes(e);
       var pear = document.getElementById('pear'); if (e.kind === 'put' && pear) preHand(pear);
       preLater(1100, function () { var t = preEl(e); preHand(t);
         preLater(1100, function () { if (!t) return; if (e.kind === 'put') { t.innerHTML = '<img src="' + PIC.pear + '" alt="The pear">'; if (pear) pear.style.visibility = 'hidden'; }
           t.classList.add('mk-glow'); if (K) K.sound('game-sfx-crystal', 0.5);
           S.speakThen(preSaid(e), function () { preHand(null); preMark(e.kind); preLater(500, function () { next(preSame(e), 'together'); }); }, { min: 1600 }); }); }); }, { min: 1200 });
   }
+  function preCubes(e) {   /* Watch me lay the cubes: the hand taps + once a cube, end to end, then Done */
+    preHand($('#more')); cur.n = 0;
+    (function one() { preLater(cur.n ? 520 : 900, function () { if (cur.n < e.n) { cur.n++; var c = $('#cubes'); if (c) c.innerHTML = cubes(cur.n); if (K) K.sound('game-sfx-click', 0.4); return one(); }
+      preHand($('#done')); var c2 = $('#cubes'); if (c2) c2.classList.add('mk-glow'); if (K) K.sound('game-sfx-crystal', 0.5);
+      S.speakThen(preSaid(e), function () { preHand(null); preMark(e.kind); preLater(500, function () { next(preSame(e), 'together'); }); }, { min: 1600 }); }); })();
+  }
   function preSame(e) { for (var t = 0; t < 30; t++) { var x = B.make(R.lv, R.done); if (x.kind === e.kind && x.ask !== e.ask) return x; } return B.make(R.lv, R.done); }
   function preTogether(e) {
     busy = true; say('Now you, with my help.', 'think');
+    if (e.kind === 'units') { var card = $('#card'); if (card) card.addEventListener('click', function () { setTimeout(function () { if (cur && cur.e === e && cur.pre === 'together' && !busy) preHand(preEl(e)); }, 0); }); }   /* the hand moves on as he lays each cube */
     S.speakThen('Now you, with my help. ' + e.ask, function () { busy = false; preHand(preEl(e)); }, { min: 900 });
   }
   function preAnswer(a, el) {
@@ -626,15 +636,16 @@
       S.speakThen('Yes! Now you do it.', function () { next(); }, { min: 900 }); return; }
     if (e.kind === 'put' && el) { el.innerHTML = ''; var pr = document.getElementById('pear'); if (pr) pr.style.visibility = ''; }
     if (el && el.classList) { el.classList.remove('mk-no'); void el.offsetWidth; el.classList.add('mk-no'); }
+    var no = e.kind === 'units' ? (v.have < e.n ? 'Not to the end yet.' : 'Past the end.') + ' Find the hand.' : 'That is not it. Find the hand.';
     say('Find the hand.', 'think');
-    S.speakThen('That is not it. Find the hand.', function () { busy = false; preHand(preEl(e)); }, { min: 900 });
+    S.speakThen(no, function () { busy = false; preHand(preEl(e)); }, { min: 900 });
   }
   function preIdle() {   /* his own errand: 12 s with no tap, the ask again and every choice pulses */
     if (!preOn()) return; var seq = cur.seq, n = 0;
     (function tick() { setTimeout(function () { if (!R || !cur || cur.seq !== seq || busy || document.querySelector('.mk-why')) return;
       if (R.paused || (window.speechSynthesis && speechSynthesis.speaking)) return tick();
       if (++n > 6) return; S.speak(cur.e.ask); R.preAsks = (R.preAsks || 0) + 1;
-      [].forEach.call(document.querySelectorAll('#card [data-v], #card .mk-cell.sl'), function (b) { b.classList.remove('mk-ppulse'); void b.offsetWidth; b.classList.add('mk-ppulse'); });
+      [].forEach.call(document.querySelectorAll('#card [data-v], #card .mk-cell.sl, #card #more'), function (b) { b.classList.remove('mk-ppulse'); void b.offsetWidth; b.classList.add('mk-ppulse'); });
       tick(); }, 12000); })();
   }
   window.__mkpre = { on: function () { return preOn(); }, cur: function () { return cur && { pre: cur.pre, kind: cur.e.kind, ask: cur.e.ask, right: preRight(cur.e) }; }, R: function () { return R; } };
