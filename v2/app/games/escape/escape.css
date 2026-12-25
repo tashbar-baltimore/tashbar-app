@@ -102,3 +102,5 @@ html.gk-still .ex-panel,html.gk-still .ex-wheel,html.gk-still .ex-doors i,html.g
   .ex-banner{top:18%;width:calc(100% - 40px);box-sizing:border-box;padding:8px 14px}.ex-banner b{font-size:22px}.ex-banner span{font-size:16px}
 }
 .ex-panel .ex-plain{color:#f4d58d}
+
+.ex-rightword{color:#1f7a3a;margin-left:6px;white-space:nowrap}

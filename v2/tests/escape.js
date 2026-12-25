@@ -22,7 +22,7 @@ const BOT = async function (opts) {
   for (let g = 0; g < 6000; g++) {
     if (document.querySelector('.gk-pay')) { out.payoff = true; break; }
     const how = document.querySelector('#howok'); if (how) { how.click(); out.how++; }
-    const gm = document.querySelector('.gk-miss .gk-gotit'); if (gm) { if (document.querySelector('.ex-badspot')) out.glow++; if (document.querySelector('.ex-wrongword')) out.wrongword++; gm.click(); out.gotit++; }
+    const gm = document.querySelector('.gk-miss .gk-gotit'); if (gm) { if (document.querySelector('.ex-badspot')) out.glow++; if (document.querySelector('.ex-wrongword') && document.querySelector('.ex-rightword')) out.wrongword++; gm.click(); out.gotit++; }
     const go = document.querySelector('#gotit'); if (go && !go.disabled) go.click();
     const s = E.state();
     if (s && s.cur && !s.cur.model && !s.cur.shown && !document.querySelector('.gk-miss') && JSON.stringify(s.cur) !== last) {
@@ -33,7 +33,9 @@ const BOT = async function (opts) {
         tap('Digit' + (c.keyOrder.indexOf(want) + 1));
       } else {
         let on = c.room === 'comma' ? c.need.slice() : c.ans.map((x, i) => (x ? i : -1)).filter((i) => i >= 0);
-        if (bad) { out.missed.push(c.room + ':' + c.k); on = c.room === 'comma' ? on.slice(1) : on.slice(1); }
+        if (bad) { out.missed.push(c.room + ':' + c.k);
+          /* the planned mistake: drop a needed comma; a "doer" lock needs none, so put one where it does not belong (REV-ADV-ESCAPE MUST-T1) */
+          if (c.room === 'comma' && !on.length) { const okk = c.ok || []; let gx = 0; while (okk.indexOf(gx) >= 0) gx++; on = [gx]; } else on = on.slice(1); }
         const n = c.room === 'comma' ? c.words.length - 1 : c.words.length;
         for (let i = 0; i < n; i++) { if (on.indexOf(i) >= 0) tap('Space'); tap('ArrowRight'); }
         tap('Enter');

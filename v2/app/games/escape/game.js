@@ -186,6 +186,7 @@
     /* the world shows the mistake: the gap or word that is wrong glows */
     if (j.at != null) { var q = it.room === 'comma' ? '.ex-sock[data-i="' + j.at + '"]' : '.ex-sw[data-i="' + j.at + '"]', el = document.querySelector(q); if (el) el.classList.add('ex-badspot'); }
     if (it.room === 'apos') { var h = $('#hole'); if (h) h.insertAdjacentHTML('afterend', '<s class="ex-wrongword">' + esc((it.base + (a === "'s" ? "'s" : a === "s'" ? "s'" : 's')).replace("'", '\u2019')) + '</s>'); }
+    if (it.room === 'apos') { var w0 = document.querySelector('.ex-wrongword:last-of-type'); if (w0) w0.insertAdjacentHTML('afterend', ' <b class="ex-rightword">' + esc((it.base + (it.ans === "'s" ? "'s" : it.ans === "s'" ? "s'" : 's')).replace("'", '\u2019') + (it.after ? ' ' + it.after : '')) + '</b>'); }   /* the right spelling beside the crossed-out one while the miss card is open (REV-ADV-ESCAPE SHOULD) */
     var hh = K.miss({ line: j.why, host: $('.ex-run') || document.body, howTo: function (x) { howTo(it, x); }, onGo: function () { afterMiss(it); } });
     if (R.slips[j.slip] === 2 && hh) howTo(it, hh);
     hud();

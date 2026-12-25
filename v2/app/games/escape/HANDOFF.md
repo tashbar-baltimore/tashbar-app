@@ -29,3 +29,9 @@ Meir's 00:52 visual directive (GAMES-2-REBUILD.md) asks for a moving world, not 
 1. REV-ADV-ESCAPE: a fresh cold play by a seat that did not build it.
 2. COORD: wire into HALF.map as the game half of g4-36 / g4-11 / g4-38 (?r=comma / apos / title&from=lesson).
 3. Art: uses library pictures only (core-w13-g3u4-opener, core-c45-u51-opener, core-c45-b4-ch2-map, core-c45-b4-cover, core-w13-ending-today). A proper lab/vault picture set could be ordered later; none needed to play.
+
+## Review fixes (REV-ADV-ESCAPE, 2026-12-25, FIX-ESCAPE by the builder)
+- MUST-T1 FIXED: the robot's planned comma mistake on a "doer" lock (no comma needed) now puts a comma where none belongs, so the miss is always real (v2/tests/escape.js; 3 runs, 0 fails).
+- SHOULD FIXED: after a wrong key the plaque shows the right spelling (green) beside the crossed-out one while the miss card is open; the test checks both are there.
+- MUST-V1 OPEN, waiting on art: the library has no vault, lab door or switch panel. Ordered ESCAPE-ART-1 (docs/art-orders/ESCAPE-ART-1.md, sent 2026-12-25): three room backdrops, the vault door and its wheel, an open door, the open hatch. Next step when they arrive: each room becomes its backdrop with the moving piece over it (the wheel turns and the vault door swings open, the door opens to the next room, the hatch opens to the sky), the camera moving in to the next room; the quiz card shrinks to a panel by the lock. Until then the rooms keep today's pictures, and the game is NOT to be called done for the 00:52 bar.
+- SHOULD open (same art): the title room's picture becomes the switch room.
