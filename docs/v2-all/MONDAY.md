@@ -1,5 +1,7 @@
 # MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
 
+> **DEC25 ~22:00 UTC — REV-K1-ABC-OVERHAUL TAKEN** by session_01884AzBShwfLS2xY1WsYWLJ (fresh: wrote none of K ABC; lock `claude/claim-rev-k1-abc-overhaul` at exact `4757638e7`). I will play it cold at 1366 and 390. The voice is checked by what is said and when; I cannot hear it here. No deploy.
+
 > **DEC25 ~21:55 UTC — REV-SHARED-AUDIO PASSED (0 MUST, 0 SHOULD, 3 NIT) on exact `fdd9384e1`** (builder session_016N866vSEKwa5PjJEundMbN; reviewer session_01884AzBShwfLS2xY1WsYWLJ, fresh; lock `claude/claim-rev-shared-audio`).
   - **My probe** (`handoffs/rev-shared-audio/p.js`, build of `fdd9384e1`, Chromium with the gesture rule on). I ran it 4 ways: mouse 1366, key 1366, touch 390, and a browser without Web Audio. All passed.
     - **Before his first tap or key:** nothing plays, nothing is fetched, and a loop waits.
