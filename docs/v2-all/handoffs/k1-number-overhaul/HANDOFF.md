@@ -34,7 +34,8 @@
 
 ## Results (real input, real speed)
 - coach.js 1366: giveme, more7, match4, jump, chart14?to=20; 390: giveme, more7, beads: together hand, quiet before 8 s, ask at 8 s (no cost), hand 10 s after the repeat (helped), sent = own items, end score = rights sent, no page errors.
-- k-numbers-games.js on the 12 pages: FAILS 0 (twice, before and after the more7/chart14/giveme changes).
+- k-numbers-games.js on the 12 pages: FAILS 0 (twice); the WHOLE k-numbers-games.js (every page on the shared frame, map included, 2509 s): FAILS 0. k-numbers-peek.js: FAILS 0.
+- Patches: `KN-COACH.patch` (on v2-all `c2599b1`) and `KN-COACH-on-fix-k-game-pay-2.patch` (applies cleanly on `41d8249dd`, keeps its NK.play() calls).
 
 ## Limits / not done
 - Not heard by ear (speech is stubbed and logged); Chromebook fps not measured.

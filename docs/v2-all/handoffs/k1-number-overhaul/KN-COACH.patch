@@ -1,0 +1,538 @@
+diff --git a/v2/app/k-numbers/beads.html b/v2/app/k-numbers/beads.html
+index 932770b..b366634 100644
+--- a/v2/app/k-numbers/beads.html
++++ b/v2/app/k-numbers/beads.html
+@@ -53,7 +53,7 @@
+       GAME.phase = 'answer'; F.lock(false); K.lock(false); ready(); hooks();
+     });
+   }
+-  FR.game({
++  FR.game({ coach: true,   /* K1-NUMBER-OVERHAUL: together first, idle ask, helped items not his own (frame.js) */
+     id: 'u5-beads', title: 'Bead Push', rounds: 6,
+     hero: '<div id="herorack"></div>',
+     init: function (F) {
+diff --git a/v2/app/k-numbers/chart14.html b/v2/app/k-numbers/chart14.html
+index 997eab2..98c3e8c 100644
+--- a/v2/app/k-numbers/chart14.html
++++ b/v2/app/k-numbers/chart14.html
+@@ -71,7 +71,12 @@ async function pick(n, el) {
+   const i = R.nums.indexOf(g), from = Math.max(0, i - 2);
+   await FR.say(R.col ? "Let's look down. Each one is ten more." : "Let's look. Count on with me.");
+   await lightRun(R.nums.slice(from, i)); cell(g).classList.add('lit'); await FR.wait(500);
+-  await FR.say('Next is ' + FR.word(g) + '. Find ' + FR.word(g) + '.'); unlight(); open();
++  /* K1-NUMBER-OVERHAUL: the voice just told the answer, so tapping it proves nothing: the told number goes in by itself (this row stays a miss)
++     and he counts on to the NEXT shining box on his own */
++  await FR.say('Next is ' + FR.word(g) + '.'); unlight();
++  const card = document.querySelector('#cards .numcard[data-n="' + g + '"]'); if (card) card.classList.add('used'); NK.sound.pop(); fillCell(g); R.k++;
++  if (R.k >= R.gaps.length) return finish();
++  open(); await FR.say('Now you. Count on to the shining box.', { repeat: 'Count on to the shining box. Tap that number.' });
+ }
+ async function finish() {
+   mark(); await FR.say(R.col ? 'Read it down with me.' : R.i === 0 ? 'Read the row with me.' : 'Read the end with me.', { noRepeat: true });
+@@ -106,7 +111,7 @@ function play(F, i) {
+     open(); await F.say('Tap the number for the shining box.', { repeat: 'Count on to the shining box. Tap that number.' });
+   });
+ }
+-FR.game({
++FR.game({ coach: true,   /* K1-NUMBER-OVERHAUL: together first, idle ask, helped items not his own (frame.js) */
+   id: TO20 ? 'u14-chart20' : 'u14-chart', title: TO20 ? 'Number Chart to 20' : 'Hundred Chart', rounds: 6,
+   reset() { PLAN.splice(0, PLAN.length, ...deal()); },
+   hero: '<div class="hero6"><img src="art/mendy-happy.png" alt=""></div>',
+diff --git a/v2/app/k-numbers/frame.css b/v2/app/k-numbers/frame.css
+index 5c81b2d..b7849b9 100644
+--- a/v2/app/k-numbers/frame.css
++++ b/v2/app/k-numbers/frame.css
+@@ -36,6 +36,7 @@ svg{ display:block; }
+ .dots i{ width:clamp(18px,2.4vw,28px); height:clamp(18px,2.4vw,28px); border-radius:50%; background:radial-gradient(circle at 40% 35%,#fff,#DDEBFA); border:3px solid #fff; box-shadow:0 3px 0 rgba(30,60,120,.18); transition:all .3s; }
+ .dots i.now{ background:radial-gradient(circle at 40% 35%,var(--sun-l),var(--sun) 65%); box-shadow:0 3px 0 var(--sun-d),0 0 0 5px rgba(255,201,61,.35); transform:scale(1.25); }
+ .dots i.ok{ background:radial-gradient(circle at 40% 35%,var(--green-l),var(--green) 65%); box-shadow:0 3px 0 var(--green-d); }
++.dots i.help{ background:radial-gradient(circle at 40% 35%,#DDF2FF,#8FC9F0 65%); box-shadow:0 3px 0 #5A9CCB; }   /* done together or with the hand: not his own */
+ .dots i.fix{ background:radial-gradient(circle at 40% 35%,#D6F5E0,#8FD3A8 65%); box-shadow:0 3px 0 #5FAE7E; }
+ 
+ .card{ position:relative; border-radius:36px; border:6px solid #fff; box-shadow:0 10px 0 rgba(40,70,140,.14), 0 18px 30px rgba(40,70,140,.18); overflow:hidden; }
+diff --git a/v2/app/k-numbers/frame.js b/v2/app/k-numbers/frame.js
+index 61f7fe1..ce37df7 100644
+--- a/v2/app/k-numbers/frame.js
++++ b/v2/app/k-numbers/frame.js
+@@ -52,10 +52,11 @@
+   }
+ 
+   /* ---------- talking ---------- */
+-  F.say = function (t, o) { $('again').classList.add('talk'); return NK.say(t, o).then(function () { $('again').classList.remove('talk'); }); };
++  var talking = 0;   /* lines being spoken now (the coach never talks over the game) */
++  F.say = function (t, o) { talking++; $('again').classList.add('talk'); return NK.say(t, o).then(function () { talking = Math.max(0, talking - 1); if (!talking) $('again').classList.remove('talk'); }); };
+   F.lock = function (on) { $('game').classList.toggle('locked', on); };
+   F.dots = function () {
+-    var h = ''; for (var i = 0; i < S.rounds; i++) h += '<i class="' + (S.results[i] === 'ok' ? 'ok' : S.results[i] === 'fix' ? 'fix' : (i === S.round && S.playing ? 'now' : '')) + '"></i>';
++    var h = ''; for (var i = 0; i < S.rounds; i++) h += '<i class="' + (S.results[i] === 'ok' ? 'ok' : S.results[i] === 'fix' ? 'fix' : S.results[i] === 'help' ? 'help' : (i === S.round && S.playing ? (S.helped && S.helped[i] ? 'now help' : 'now') : '')) + '"></i>';
+     $('dots').innerHTML = h;
+   };
+ 
+@@ -197,16 +198,64 @@
+   };
+   F.fingerMoves = function (h, n) { var out = [], c = h.count(); for (var i = 0; i < 5; i++) { var up = !h.finger(i).classList.contains('down'), want = i < n; if (up !== want) out.push(i); } return out; };
+ 
++  /* ---------- PRE-READER COACH (K1-NUMBER-OVERHAUL, docs/v2-all/K1-GAME-OVERHAUL.md; a page opts in with coach: true) ----------
++     A boy who cannot read yet must never be left with a silent screen, and a helped answer is never his own:
++     - TOGETHER: on a fresh play (and on a replay after fewer than 2 stars), the first item after the demo is done together:
++       the hand shows each next move (from GAME.right()) until he makes it. Not scored, not sent, its dot is blue.
++     - IDLE: in an answer, 8 s with no touch or key: the ask is said again (no cost). 10 s more: the hand shows the first move,
++       and that item becomes a helped one (blue dot, not his own, not sent). It never talks over a line being spoken.
++     - Stars come from his own items only (NK.starsFor(own right, own items)). */
++  var C = F.coach = { last: Date.now(), phase: '', idle: 0, timer: null, pointing: false };
++  function coachOn() { return cfg && cfg.coach && S.playing && GAME.phase === 'answer'; }
++  function firstMove() { try { var m = GAME.right && GAME.right(); return m && m.length ? m[0] : null; } catch (e) { return null; } }
++  F.point = async function (a) {   /* the hand shows a move; it never makes it */
++    if (!a || C.pointing) return; C.pointing = true; C.mine = true;
++    try {
++      var q = function (s) { return typeof s === 'string' ? document.querySelector(s) : null; };
++      if (a.drag && q(a.drag[0]) && q(a.drag[1])) await F.handDrag(q(a.drag[0]), q(a.drag[1]));
++      else if (a.tap && q(a.tap)) { await F.handTo(q(a.tap)); await F.handTap(); await F.handTap(); }
++      else if (a.path || a.trace) { var P = a.path || a.trace; hand.style.left = (P[0][0] - 20) + 'px'; hand.style.top = (P[0][1] - 8) + 'px'; await F.wait(700);
++        for (var i = 1; i < P.length; i += Math.max(1, Math.floor(P.length / 6))) { hand.style.left = (P[i][0] - 20) + 'px'; hand.style.top = (P[i][1] - 8) + 'px'; await F.wait(260); } }
++    } finally { C.pointing = false; }
++  };
++  function touched() { C.last = Date.now(); C.idle = 0; }
++  function tick() {
++    if (GAME.phase !== C.phase) { C.phase = GAME.phase; touched(); if (C.mine && !C.pointing) { C.mine = false; F.handHide(); } }   /* only a hand the coach moved */
++    if (talking || C.pointing) { C.last = Date.now(); return; }   /* quiet is counted from the end of the last spoken line */
++    if (!coachOn()) return;
++    var quiet = Date.now() - C.last;
++    if (S.together) {   /* together: the hand shows the next move as soon as the game is waiting for it */
++      if (quiet > 700 && !C.shown) { C.shown = true; F.point(firstMove()); }
++      return;
++    }
++    if (C.idle === 0 && quiet > 8000) { C.idle = 1; C.last = Date.now(); if (NK.last) F.say(NK.last, { noRepeat: true }); }
++    else if (C.idle >= 1 && quiet > 10000) { C.idle++; C.last = Date.now(); var m = firstMove();
++      if (NK.last) F.say(NK.last, { noRepeat: true }); if (m) { S.helped[S.round] = true; F.dots(); F.point(m); } }
++  }
++  function coachStart() {
++    if (C.timer || !cfg.coach) return;
++    ['pointerdown', 'keydown'].forEach(function (ev) { document.addEventListener(ev, touched, true); });
++    document.addEventListener('pointerup', function () { if (S.together) { C.shown = false; C.last = Date.now(); } }, true);
++    C.timer = setInterval(tick, 250);
++  }
++
+   /* ---------- the flow ---------- */
+   async function run(first) {
+-    S.round = 0; S.results = []; S.first = 0; S.rounds = cfg.rounds; S.playing = true; F.dots();
+-    if (cfg.reset) cfg.reset(F, !first, !first && S.stars < 2);
++    var slow = !first && S.stars < 2;
++    S.round = 0; S.results = []; S.first = 0; S.rounds = cfg.rounds; S.playing = true; S.helped = []; S.helpedN = 0; S.together = false; F.dots();
++    if (cfg.reset) cfg.reset(F, !first, slow);
+     if (first && cfg.chant) await F.chant(cfg.chant);
+-    if (first && cfg.demo) { GAME.phase = 'demo'; F.lock(true); await cfg.demo(F); F.handHide(); await F.say('Now you!'); }
++    if (first && cfg.demo) { GAME.phase = 'demo'; F.lock(true); await cfg.demo(F); F.handHide(); await F.say(cfg.coach ? 'Now you! I will help you this time.' : 'Now you!'); }
++    else if (cfg.coach && slow) await F.say('I will help you this time.');
++    coachStart();
+     for (S.round = 0; S.round < cfg.rounds; S.round++) {
++      S.together = !!cfg.coach && S.round === 0 && (first || slow); if (S.together) { S.helped[0] = true; C.shown = false; }
+       F.dots(); if (cfg.half && S.round === Math.floor(cfg.rounds / 2)) await cfg.half(F);
+-      var right = await cfg.round(F, S.round);
+-      S.results[S.round] = right ? 'ok' : 'fix'; if (right) S.first++; F.dots(); NK.answer(right);   /* to the school server (kit.js) */
++      var right = await cfg.round(F, S.round), helped = !!S.helped[S.round];
++      if (S.together) { S.together = false; F.handHide(); await F.say('Now you!'); }
++      S.results[S.round] = helped ? 'help' : right ? 'ok' : 'fix';
++      if (helped) S.helpedN++; else { if (right) S.first++; NK.answer(right); }   /* to the school server (kit.js): his own answers only */
++      F.dots();
+     }
+     S.playing = false;
+     if (cfg.bonus && S.first >= cfg.rounds - 1) { GAME.phase = 'bonus'; var bs = cfg.bonusSay != null ? cfg.bonusSay : 'Bonus! Super quick!'; if (bs) await F.say(bs); await cfg.bonus(F); }
+@@ -214,7 +263,7 @@
+   }
+   async function finish() {
+     GAME.phase = 'end'; F.lock(true);
+-    var stars = S.stars = cfg.stars ? cfg.stars(S) : NK.starsFor(S.first, cfg.rounds); S.saved = NK.save(cfg.id, stars); NK.runEnd(cfg.id, S.first);
++    var stars = S.stars = cfg.stars ? cfg.stars(S) : NK.starsFor(S.first, Math.max(1, cfg.rounds - (S.helpedN || 0)));   /* his own items only */ S.saved = NK.save(cfg.id, stars); NK.runEnd(cfg.id, S.first);
+     var h = ''; for (var i = 0; i < 3; i++) h += '<svg class="' + (i < stars ? '' : 'off') + '" viewBox="0 0 100 100"><use href="#nkStar"/></svg>';
+     $('stars').innerHTML = h; $('next').hidden = stars < 2 && !cfg.practice; $('end').hidden = false; NK.sound.win(); burst();
+     $('stars').querySelectorAll('svg').forEach(function (s, i) { setTimeout(function () { s.classList.add('on'); }, 150 + i * 250); });
+diff --git a/v2/app/k-numbers/giveme.html b/v2/app/k-numbers/giveme.html
+index bbc67b7..5bb31f3 100644
+--- a/v2/app/k-numbers/giveme.html
++++ b/v2/app/k-numbers/giveme.html
+@@ -27,7 +27,7 @@
+ (function () {
+   var $ = function (id) { return document.getElementById(id); }, U = U3, easy = 0, misses = 0;
+   var PLAN = [2, 3, 4, 5, 6];
+-  FR.game({
++  FR.game({ coach: true,   /* K1-NUMBER-OVERHAUL: together first, idle ask, helped items not his own (frame.js) */
+     id: 'u3-give', title: 'Give me!', rounds: 5,
+     hero: '<svg viewBox="0 0 100 100"><use href="#u3Roll"/></svg><svg viewBox="0 0 100 100"><use href="#u3Roll"/></svg>',
+     init: function () { U.addArt(); },
+@@ -53,11 +53,11 @@
+       var help = easy > 0, n = help ? F.pick([2, 3, 4]) : PLAN[i]; if (easy > 0) easy--;
+       if (i === 2 && !help) { await U.silentDemo(F, 'roll'); await F.say('Now you count by yourself!'); }
+       /* the voice counts with him only in rounds 1-2, or as help after two misses */
+-      var first = await U.giveRound(F, { n: n, silent: !(i < 2 || help) });
++      var first = await U.giveRound(F, { n: n, silent: !(i < 2 || help), order: true });
+       if (!first) { misses++; if (misses >= 2) { easy = 2; misses = 0; } } else misses = 0;
+       return first;
+     },
+-    bonus: async function (F) { await U.giveRound(F, { n: 7, silent: true }); }   /* one step past round 5's six */
++    bonus: async function (F) { await U.giveRound(F, { n: 7, silent: true, order: true }); }   /* one step past round 5's six */
+   });
+ })();
+ </script>
+diff --git a/v2/app/k-numbers/grad-mixed.html b/v2/app/k-numbers/grad-mixed.html
+index 07c659d..a65271b 100644
+--- a/v2/app/k-numbers/grad-mixed.html
++++ b/v2/app/k-numbers/grad-mixed.html
+@@ -47,7 +47,9 @@ start({
+     await F.handTo(document.getElementById('check')); await F.handTap(); F.handHide(); await F.say('Four!'); H.set(0);
+   },
+   plan: draw(), fresh: draw,
+-  stars: S => NK.starsFor(S.first - 1, 6), practice: 'grad-parade1.html',   /* the certificate round is not a question: stars come from the six */
++  coach: true,   /* K1-NUMBER-OVERHAUL: together first, idle ask, helped items not his own (frame.js) */
++  stars: S => { const q = S.results.slice(0, -1).filter(r => r !== 'help'); return NK.starsFor(q.filter(r => r === 'ok').length, Math.max(1, q.length)); },
++  practice: 'grad-parade1.html',   /* the certificate round is not a question: stars come from the six, his own ones only (not the one done together) */
+   endSay: () => 'Mazel tov, graduate! Play again any time.'
+ });
+ </script>
+diff --git a/v2/app/k-numbers/grad.js b/v2/app/k-numbers/grad.js
+index 703982b..438753d 100644
+--- a/v2/app/k-numbers/grad.js
++++ b/v2/app/k-numbers/grad.js
+@@ -135,7 +135,7 @@ async function certificate(F) {
+ export function start(c) {
+   cfg = c;
+   FR.game({
+-    id: c.id, title: c.title, rounds: c.plan.length, stars: c.stars, hero: c.hero, practice: c.practice,
++    id: c.id, title: c.title, rounds: c.plan.length, stars: c.stars, hero: c.hero, practice: c.practice, coach: c.coach,
+     reset: c.fresh ? () => { c.plan.splice(0, c.plan.length, ...c.fresh()); } : undefined,   /* the mixed page: new rounds each time he plays */
+     init() {
+       K = mount($('world'), { kids: c.kids || ['mendy', 'avi'], band: () => [innerWidth < 760 ? 80 : 92, $('panel').getBoundingClientRect().top - 8] });
+diff --git a/v2/app/k-numbers/jump.html b/v2/app/k-numbers/jump.html
+index 36121e2..07b65a7 100644
+--- a/v2/app/k-numbers/jump.html
++++ b/v2/app/k-numbers/jump.html
+@@ -76,7 +76,7 @@
+       queued = 0; done = res; GAME.phase = 'answer'; F.lock(false); ready(); hooks();   /* he taps only after the instructions */
+     });
+   }
+-  FR.game({
++  FR.game({ coach: true,   /* K1-NUMBER-OVERHAUL: together first, idle ask, helped items not his own (frame.js) */
+     id: 'u2-jump', title: 'Count and Jump', rounds: 5, bonusSay: 'Bonus! Hop past ten!',
+     hero: '<div style="width:60%">' + U2.DRUM + '</div>',
+     init: function () { $('drum').innerHTML = U2.DRUM; $('drum').addEventListener('pointerdown', function (e) { e.preventDefault(); drum(); }); $('check').addEventListener('click', check); },
+diff --git a/v2/app/k-numbers/match4.html b/v2/app/k-numbers/match4.html
+index 4b5a492..3583ac2 100644
+--- a/v2/app/k-numbers/match4.html
++++ b/v2/app/k-numbers/match4.html
+@@ -68,7 +68,7 @@
+     FR.lock(false); GAME.phase = 'answer'; hooks();
+     if (R.left === 0 && done) { if (R.misses >= 2) A.miss(); else if (!R.misses) A.hit(); var d = done; done = null; d(R.misses === 0); }
+   }
+-  FR.game({
++  FR.game({ coach: true,   /* K1-NUMBER-OVERHAUL: together first, idle ask, helped items not his own (frame.js) */
+     id: 'u4-match', title: 'Match the Number', rounds: 5,
+     hero: U4.num(3).replace('<svg', '<div class="numcard"><svg') + '</div><div class="qcard dice"><i class="dot" style="left:50%;top:28%"></i><i class="dot" style="left:28%;top:70%"></i><i class="dot" style="left:72%;top:70%"></i></div>',
+     init: function (F) { F.dragTap({ sources: '#src .numcard', targets: '#tgt .qcard', drop: drop }); },
+diff --git a/v2/app/k-numbers/more7.html b/v2/app/k-numbers/more7.html
+index 04c2def..56818f8 100644
+--- a/v2/app/k-numbers/more7.html
++++ b/v2/app/k-numbers/more7.html
+@@ -46,7 +46,11 @@ async function pick(k) {
+   for (let k = 0; k < lo; k++) { await O.bump(O.sides[short].apples[k]); await FR.say(FR.Word(k + 1) + (k === lo - 1 ? '.' : ','), { noRepeat: true }); }
+   O.glowSide(m, true); for (let k = lo; k < R.n[m]; k++) await O.bump(O.sides[m].apples[k]);
+   await FR.say(NAME[m] + ' has more. ' + FR.Word(R.n[m]) + ' is more!'); O.glowSide(m, false);
+-  hide(); open(); await FR.say('Tap the number that is more.');
++  /* K1-NUMBER-OVERHAUL: the answer was just shown, so tapping it again proves nothing. He gets NEW numbers (this item stays a miss) */
++  R.n = fresh(R.n); hide(); $('c0').innerHTML = U5.num(R.n[0]); $('c1').innerHTML = U5.num(R.n[1]);
++  await FR.say('New apples!'); O.glowSide(0, true); await FR.say('Dovid has ' + FR.word(R.n[0]) + '.'); O.glowSide(0, false);
++  O.glowSide(1, true); await FR.say('Shmuel has ' + FR.word(R.n[1]) + '.'); O.glowSide(1, false);
++  open(); await FR.say('Tap the number that is more.', { repeat: FR.Word(R.n[0]) + ' or ' + FR.word(R.n[1]) + '. Which is more?' });
+ }
+ /* a fresh deal each game (G-KNUM: the old fixed six put the bigger number right, left, right, left... so the pattern could win):
+    numbers 1 to 10, two close pairs (one apart) and the rest wider, the bigger side mixed (3 or more each side), never 3 the same side running, never strictly alternating */
+@@ -64,6 +68,11 @@ function deal() {
+   }
+   return PLAN;
+ }
++/* a new pair after a shown answer: 1-10, 2-4 apart (easier than a close pair), neither number used just now, the bigger side picked at random */
++function fresh(old) {
++  for (let t = 0; t < 200; t++) { const a = 1 + Math.floor(Math.random() * 8), b = a + 2 + Math.floor(Math.random() * 3); if (b > 10 || old.includes(a) || old.includes(b)) continue; return Math.random() < 0.5 ? [a, b] : [b, a]; }
++  return old[0] > old[1] ? [2, 6] : [6, 2];
++}
+ function play(F, i) {
+   return new Promise(async res => {
+     R = { n: PLAN[i], misses: 0 }; done = res; GAME.phase = 'busy'; F.lock(true);
+@@ -73,7 +82,7 @@ function play(F, i) {
+     open(); await F.say('Which number is more? Tap it.', { repeat: F.Word(R.n[0]) + ' or ' + F.word(R.n[1]) + '. Which is more?' });
+   });
+ }
+-FR.game({
++FR.game({ coach: true,   /* K1-NUMBER-OVERHAUL: together first, idle ask, helped items not his own (frame.js) */
+   id: 'u7-more', title: 'Which Is More?', rounds: 6,
+   reset() { PLAN = deal(); },
+   hero: '<div class="hero6"><img src="art/shmuel-happy.png" alt=""></div>',
+diff --git a/v2/app/k-numbers/peek.html b/v2/app/k-numbers/peek.html
+index 522552a..54d4274 100644
+--- a/v2/app/k-numbers/peek.html
++++ b/v2/app/k-numbers/peek.html
+@@ -46,6 +46,7 @@ svg{ display:block; }
+ .dots i{ width:clamp(18px,2.4vw,28px); height:clamp(18px,2.4vw,28px); border-radius:50%; background:radial-gradient(circle at 40% 35%,#fff,#DDEBFA); border:3px solid #fff; box-shadow:0 3px 0 rgba(30,60,120,.18); transition:all .3s; }
+ .dots i.now{ background:radial-gradient(circle at 40% 35%,var(--sun-l),var(--sun) 65%); box-shadow:0 3px 0 var(--sun-d),0 0 0 5px rgba(255,201,61,.35); transform:scale(1.25); }
+ .dots i.ok{ background:radial-gradient(circle at 40% 35%,var(--green-l),var(--green) 65%); box-shadow:0 3px 0 var(--green-d); }
++.dots i.help{ background:radial-gradient(circle at 40% 35%,#DDF2FF,#8FC9F0 65%); box-shadow:0 3px 0 #5A9CCB; }   /* looked at together: not his own */
+ .dots i.fix{ background:radial-gradient(circle at 40% 35%,#D6F5E0,#8FD3A8 65%); box-shadow:0 3px 0 #5FAE7E; }
+ 
+ /* the play area */
+@@ -271,7 +272,7 @@ svg{ display:block; }
+   function flashFor(n) { return (n <= 3 ? 1100 : 1300) + S.flashAdj; }   /* short: he must SEE, not count */
+ 
+   var S = window.PEEK = { phase: 'start', round: 0, target: 0, basket: 0, holes: [], firstTry: 0, missed: false, flashAdj: 0, missStreak: 0, hitStreak: 0, easy: 0, easyJust: false,
+-    bonus: false, bonusRight: 0, prev: 0, results: [], fruit: FRUIT[0], layout: null };
++    bonus: false, bonusRight: 0, prev: 0, results: [], fruit: FRUIT[0], layout: null, helped: false, helpN: 0, together: false };
+   function fruitSvg(cls, extra) { return '<svg class="' + cls + '"' + (extra || '') + ' viewBox="0 0 100 100"><use href="#' + S.fruit.id + '"/></svg>'; }
+   function many(n) { return n === 1 ? S.fruit.one : S.fruit.many; }
+ 
+@@ -284,7 +285,7 @@ svg{ display:block; }
+ 
+   /* ---------- drawing ---------- */
+   function drawDots() {
+-    var h = ''; for (var i = 0; i < ROUNDS; i++) h += '<i class="' + (S.results[i] === 'ok' ? 'ok' : S.results[i] === 'fix' ? 'fix' : (i === S.round && S.phase !== 'start' && !S.bonus ? 'now' : '')) + '"></i>';
++    var h = ''; for (var i = 0; i < ROUNDS; i++) h += '<i class="' + (S.results[i] === 'ok' ? 'ok' : S.results[i] === 'fix' ? 'fix' : S.results[i] === 'help' ? 'help' : (i === S.round && S.phase !== 'start' && !S.bonus ? (S.helped ? 'now help' : 'now') : '')) + '"></i>';
+     $('dots').innerHTML = h;
+   }
+   function drawPlate(spots) {
+@@ -363,7 +364,28 @@ svg{ display:block; }
+   document.addEventListener('pointerup', endDrag); document.addEventListener('pointercancel', function () { if (drag && drag.ghost) { drag.ghost.remove(); drag.el.classList.remove('ghosted'); } drag = null; });
+ 
+   /* ---------- talking ---------- */
+-  function say(t, o) { $('again').classList.add('talk'); return NK.say(t, o).then(function () { $('again').classList.remove('talk'); }); }
++  var talking = 0;
++  function say(t, o) { talking++; $('again').classList.add('talk'); return NK.say(t, o).then(function () { talking = Math.max(0, talking - 1); if (!talking) $('again').classList.remove('talk'); }); }
++  /* ---------- PRE-READER COACH (K1-NUMBER-OVERHAUL, docs/v2-all/K1-GAME-OVERHAUL.md) ----------
++     TOGETHER: the first item of a fresh play (or of a replay after < 2 stars): after the peek, the towel lifts again and we look at the
++     shape together; that item is not his own (blue dot, not sent, not in the stars). IDLE: 8 s with no touch after the last spoken line:
++     the ask again (no cost); 10 s more: the towel lifts and the shape is shown and said, and the item is helped (not his own). */
++  var idle = { last: Date.now(), n: 0, busy: false, ph: '' };
++  function lookTogether() {
++    idle.busy = true; S.helped = true; drawDots(); var ph = S.phase; S.phase = 'checking'; lock(true);
++    towel(true); $('peek').classList.add('look');
++    return showShape(true).then(function () { towel(false); $('peek').classList.remove('look'); return NK.wait(350); })
++      .then(function () { S.phase = ph; lock(false); draw(); idle.busy = false; idle.last = Date.now(); return say(ask()); });
++  }
++  ['pointerdown', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function () { idle.last = Date.now(); idle.n = 0; }, true); });
++  setInterval(function () {
++    if (S.phase !== idle.ph) { idle.ph = S.phase; idle.last = Date.now(); idle.n = 0; }
++    if (talking || idle.busy || drag) { idle.last = Date.now(); return; }
++    if (!(S.phase === 'answer' || S.phase === 'fix') || S.bonus) return;
++    var q = Date.now() - idle.last;
++    if (idle.n === 0 && q > 8000) { idle.n = 1; idle.last = Date.now(); say(NK.last || ask(), { noRepeat: true }); }
++    else if (idle.n >= 1 && q > 10000) { idle.n++; idle.last = Date.now(); lookTogether(); }
++  }, 250);
+   $('again').addEventListener('click', function () { NK.unlock(); $('again').classList.add('talk'); NK.again(); setTimeout(function () { $('again').classList.remove('talk'); }, 1800); });
+   $('home').addEventListener('click', function () { NK.hush(); location.href = './' + (/[?&]look=1/.test(location.search) ? '?look=1' : ''); });   /* back to the Numbers map */
+   function ask() { return 'How many ' + S.fruit.many + '? Put them in the basket.'; }
+@@ -411,7 +433,7 @@ svg{ display:block; }
+   async function round() {
+     if (!S.bonus) { S.target = nextTarget(); S.fruit = FRUIT[S.round % FRUIT.length]; } else S.fruit = FRUIT[0];
+     if (!S.bonus && S.round === 4) { towel(false); $('peek').classList.remove('look'); S.basket = 0; fillCrate(); draw(); await NK.wait(420); await chant(false); await bigTeach(); }   /* halfway: stand up, clap, then bigger numbers */
+-    S.missed = false; S.misses = 0; S.showHint = false; S.basket = 0; fillCrate(); S.phase = 'flash'; lock(true);
++    S.missed = false; S.misses = 0; S.helped = false; S.showHint = false; S.basket = 0; fillCrate(); S.phase = 'flash'; lock(true);
+     if ($('peek').classList.contains('open')) { towel(false); await NK.wait(420); }   /* cover first: new fruit are never seen before the peek */
+     $('peek').classList.remove('look'); draw();
+     if (S.bonus) { var b = BONUS[S.bonusAt]; S.parts = b; S.target = b[0] + b[1];
+@@ -422,6 +444,10 @@ svg{ display:block; }
+     drawPlate(S.layout.p);
+     await say(S.round === 0 && !S.bonus ? 'Ready? Peek!' : 'Peek!', { repeat: ask() });
+     towel(true); await NK.wait(S.bonus ? 900 : flashFor(S.target)); towel(false); await NK.wait(380);
++    if (S.together && S.round === 0 && !S.bonus) {   /* together: before he answers, we look at the shape again */
++      S.together = false; S.helped = true; drawDots(); await say('Let\'s look again together.', { noRepeat: true });
++      towel(true); $('peek').classList.add('look'); await showShape(true); towel(false); $('peek').classList.remove('look'); await NK.wait(350);
++      S.phase = 'answer'; lock(false); draw(); await say(ask()); return; }
+     S.phase = 'answer'; lock(false); draw();
+     if (S.round < 3 && !S.bonus) await say(ask());
+     else if (!S.bonus) await say('How many ' + S.fruit.many + '?', { repeat: ask() });
+@@ -457,9 +483,12 @@ svg{ display:block; }
+     if (S.basket === S.target) {
+       towel(true); $('basket').classList.add('good'); $('yes').classList.add('on'); NK.sound.yes();
+       if (S.bonus) { var ta = $('plate').querySelectorAll('.ta'); S.layout.g[0].forEach(function (i) { ta[i].classList.add('hi'); }); S.layout.g[1].forEach(function (i) { ta[i].classList.add('hi2'); }); }
+-      if (!S.missed) { S.hitStreak++; S.missStreak = 0; if (S.bonus) S.bonusRight++; else S.firstTry++; if (S.hitStreak >= 2) S.flashAdj = Math.max(-300, S.flashAdj - 100); }
+-      if (!S.bonus) S.results[S.round] = S.missed ? 'fix' : 'ok';
+-      NK.answer(!S.missed);   /* to the school server (kit.js) */
++      if (S.helped && !S.bonus) { S.results[S.round] = 'help'; S.helpN++; }   /* looked at together: not his own, nothing sent */
++      else {
++        if (!S.missed) { S.hitStreak++; S.missStreak = 0; if (S.bonus) S.bonusRight++; else S.firstTry++; if (S.hitStreak >= 2) S.flashAdj = Math.max(-300, S.flashAdj - 100); }
++        if (!S.bonus) S.results[S.round] = S.missed ? 'fix' : 'ok';
++        NK.answer(!S.missed);   /* to the school server (kit.js): his own answers only */
++      }
+       drawDots();
+       var n = NK.word(S.target);
+       await Promise.all([NK.wait(1000), say(S.bonus ? NK.Word(S.parts[0]) + ' and ' + NK.word(S.parts[1]) + ' make ' + n + '!' : wasFix ? 'Yes! Now you have ' + n + '.' : pick(['Yes! ' + NK.Word(S.target) + ' ' + many(S.target) + '!', 'Right! You saw ' + n + '!', 'Good eyes! ' + NK.Word(S.target) + '!']))]);
+@@ -489,14 +518,14 @@ svg{ display:block; }
+     if (S.bonus) { S.bonusAt++; if (S.bonusAt < 2) return round(); return finish(); }
+     S.round++; drawDots();
+     if (S.round < ROUNDS) return round();
+-    if (S.firstTry >= ROUNDS - 1) { S.bonus = true; S.bonusAt = 0; S.hitStreak = 0; var rest = [[2, 2], [2, 3], [1, 3]]; BONUS = [[3, 2], rest[Math.floor(Math.random() * 3)]]; await say('Bonus! Super quick peek!'); return round(); }
++    if (S.firstTry >= ROUNDS - S.helpN - 1) { S.bonus = true; S.bonusAt = 0; S.hitStreak = 0; var rest = [[2, 2], [2, 3], [1, 3]]; BONUS = [[3, 2], rest[Math.floor(Math.random() * 3)]]; await say('Bonus! Super quick peek!'); return round(); }
+     return finish();
+   }
+ 
+   /* ---------- the end: 2 seconds of joy, then on ---------- */
+   async function finish() {
+     S.phase = 'end'; lock(true);
+-    var stars = S.stars = NK.starsFor(S.firstTry, ROUNDS), g = NK.save('peek', stars); S.saved = g; NK.runEnd('peek', S.firstTry);
++    var stars = S.stars = NK.starsFor(S.firstTry, Math.max(1, ROUNDS - S.helpN)), g = NK.save('peek', stars);   /* his own items only */ S.saved = g; NK.runEnd('peek', S.firstTry);
+     var h = ''; for (var i = 0; i < 3; i++) h += i < stars ? STAR : STAR_OFF; $('stars').innerHTML = h;
+     $('next').hidden = stars < 2; $('end').hidden = false; NK.sound.win(); burst();
+     $('stars').querySelectorAll('svg').forEach(function (s, i) { setTimeout(function () { s.classList.add('on'); }, 150 + i * 250); });
+@@ -508,16 +537,16 @@ svg{ display:block; }
+     for (var i = 0; i < 28; i++) { var c = document.createElement('i'); c.style.cssText = 'left:50%;top:40%;background:' + cols[i % 6] + ';--dx:' + Math.round(Math.random() * 700 - 350) + 'px;--dy:' + Math.round(Math.random() * 500 - 150) + 'px';
+       var w = document.createElement('div'); w.className = 'burst'; w.appendChild(c); document.body.appendChild(w); setTimeout(function (x) { x.remove(); }.bind(null, w), 1700); }
+   }
+-  $('replay').addEventListener('click', function () { NK.unlock(); $('end').hidden = true; var slow = S.stars < 2, adj = S.flashAdj; reset(); if (slow) { S.easy = 8; S.flashAdj = Math.max(250, adj); } S.round = 0; drawDots(); round(); });
++  $('replay').addEventListener('click', function () { NK.unlock(); $('end').hidden = true; var slow = S.stars < 2, adj = S.flashAdj; reset(); if (slow) { S.easy = 8; S.flashAdj = Math.max(250, adj); S.together = true; } S.round = 0; drawDots(); round(); });
+   $('next').addEventListener('click', function () { NK.hush(); location.href = './' + (/[?&]look=1/.test(location.search) ? '?look=1' : ''); });   /* on to the Numbers map: the next stop shines */
+-  function reset() { S.firstTry = 0; S.bonusRight = 0; S.results = []; S.flashAdj = 0; S.missStreak = S.hitStreak = S.easy = 0; S.easyJust = false; S.bonus = false; S.prev = 0; }
++  function reset() { S.helpN = 0; S.helped = false; S.together = false; S.firstTry = 0; S.bonusRight = 0; S.results = []; S.flashAdj = 0; S.missStreak = S.hitStreak = S.easy = 0; S.easyJust = false; S.bonus = false; S.prev = 0; }
+ 
+   /* ---------- start ---------- */
+   (function hero() { var h = '<div class="dish"></div>'; [[30, 52], [52, 66], [42, 38]].forEach(function (p) { h += '<svg class="ta" viewBox="0 0 100 100" style="left:' + p[0] + '%;top:' + p[1] + '%"><use href="#nkApple"/></svg>'; }); $('hero').innerHTML = h + '<div class="corner"></div>'; })();
+   if (NK.fast) document.body.classList.add('fast');
+   fillCrate(); draw();
+   $('play').addEventListener('click', async function () {
+-    NK.unlock(); $('start').hidden = true; reset(); S.round = 0;
++    NK.unlock(); $('start').hidden = true; reset(); S.round = 0; S.together = true;
+     await chant(true); await demo(); await round();
+   });
+ })();
+diff --git a/v2/app/k-numbers/race13.html b/v2/app/k-numbers/race13.html
+index e258fd6..8f489ea 100644
+--- a/v2/app/k-numbers/race13.html
++++ b/v2/app/k-numbers/race13.html
+@@ -67,7 +67,7 @@ function play(F, i) {
+     SP.glow(true); open();
+   });
+ }
+-FR.game({
++FR.game({ coach: true,   /* K1-NUMBER-OVERHAUL: together first, idle ask, helped items not his own (frame.js) */
+   id: 'u13-race', title: 'Path Race to 20', rounds: 6,
+   hero: '<div class="hero6"><img src="art/mendy-happy.png" alt=""><img src="art/avi-happy.png" alt="" style="height:80%"></div>',
+   init() {
+diff --git a/v2/app/k-numbers/race6.html b/v2/app/k-numbers/race6.html
+index d663443..698b233 100644
+--- a/v2/app/k-numbers/race6.html
++++ b/v2/app/k-numbers/race6.html
+@@ -66,7 +66,7 @@ function play(F, i) {
+     SP.glow(true); open();
+   });
+ }
+-FR.game({
++FR.game({ coach: true,   /* K1-NUMBER-OVERHAUL: together first, idle ask, helped items not his own (frame.js) */
+   id: 'u6-race', title: 'Path Race', rounds: 6,
+   hero: '<div class="hero6"><img src="art/mendy-happy.png" alt=""><img src="art/avi-happy.png" alt="" style="height:80%"></div>',
+   init() {
+diff --git a/v2/app/k-numbers/shake8.html b/v2/app/k-numbers/shake8.html
+index de0c18b..c6a8514 100644
+--- a/v2/app/k-numbers/shake8.html
++++ b/v2/app/k-numbers/shake8.html
+@@ -68,7 +68,7 @@ function play(F, i) {
+     open(); await F.say(i === 0 ? 'Tap the cup to shake and spill!' : F.pick(['Shake and spill!', 'Shake it!']), { repeat: 'Tap the cup.' });
+   });
+ }
+-FR.game({
++FR.game({ coach: true,   /* K1-NUMBER-OVERHAUL: together first, idle ask, helped items not his own (frame.js) */
+   id: 'u8-shake', title: 'Shake and Spill', rounds: 6,
+   reset() { PLAN = deal(); },
+   hero: '<div class="hero6"><img src="art/dovid-happy.png" alt=""></div>',
+diff --git a/v2/app/k-numbers/shake9.html b/v2/app/k-numbers/shake9.html
+index 25c439e..857cf67 100644
+--- a/v2/app/k-numbers/shake9.html
++++ b/v2/app/k-numbers/shake9.html
+@@ -65,7 +65,7 @@ function play(F, i) {
+     open(); await F.say(i === 0 ? 'Tap the basket to shake and spill!' : F.pick(['Shake and spill!', 'Shake it!']), { repeat: 'Tap the basket.' });
+   });
+ }
+-FR.game({
++FR.game({ coach: true,   /* K1-NUMBER-OVERHAUL: together first, idle ask, helped items not his own (frame.js) */
+   id: 'u9-shake', title: 'Shake and Spill to Ten', rounds: 6,
+   reset() { PLAN = deal(); },
+   hero: '<div class="hero6"><img src="art/dovid-happy.png" alt=""></div>',
+diff --git a/v2/app/k-numbers/story12.html b/v2/app/k-numbers/story12.html
+index 998e5ff..1d93794 100644
+--- a/v2/app/k-numbers/story12.html
++++ b/v2/app/k-numbers/story12.html
+@@ -95,7 +95,7 @@ function play(F, i) {
+     else { K.setCandies(R.a); await F.say(F.Word(R.a) + ' candies on the table.'); K.candySpots(true); open(); await F.say(F.Word(R.b) + ' are eaten. Tap them!', { repeat: 'Tap a candy. It goes in the bowl.' }); }
+   });
+ }
+-FR.game({
++FR.game({ coach: true,   /* K1-NUMBER-OVERHAUL: together first, idle ask, helped items not his own (frame.js) */
+   id: 'u12-story', title: 'Story Builder', rounds: 6,
+   reset() { PLAN = deal(); },
+   hero: '<div class="hero6"><img src="art/shmuli-happy.png" alt=""><img src="art/mendy-happy.png" alt=""></div>',
+diff --git a/v2/app/k-numbers/unit3.css b/v2/app/k-numbers/unit3.css
+index 603b928..46b1c5e 100644
+--- a/v2/app/k-numbers/unit3.css
++++ b/v2/app/k-numbers/unit3.css
+@@ -28,3 +28,8 @@
+   #hands .fhand{ width:min(44vw,22vh); }
+   .panel #check{ width:84px; }
+ }
++/* K1-NUMBER-OVERHAUL: Bubby's order note (the number she needs, beside the plate) */
++.order3{ position:absolute; left:2.5%; top:6%; z-index:4; display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px 12px 6px; border-radius:22px; min-width:88px; }
++.order3 .on{ font:800 clamp(44px,8vh,72px)/1 "Andika",system-ui,sans-serif; color:#2B2350; }
++.order3 svg{ width:clamp(40px,7vh,60px); height:auto; }
++.order3.nar{ position:fixed; left:14px; top:auto; bottom:calc(env(safe-area-inset-bottom,0px) + 34px); min-width:70px; padding:6px 10px 4px; z-index:30; }
+diff --git a/v2/app/k-numbers/unit3.js b/v2/app/k-numbers/unit3.js
+index 241408e..422b964 100644
+--- a/v2/app/k-numbers/unit3.js
++++ b/v2/app/k-numbers/unit3.js
+@@ -162,7 +162,7 @@
+   function place(el, p) { el.style.left = p[0] + '%'; el.style.top = p[1] + '%'; }
+   U.place = place;
+   U.size = function (n) { return Math.max(8, Math.min(18, 86 / Math.max(1, n) - 1.5)); };
+-  U.clear = function () { [].slice.call($('scene').querySelectorAll('.it, .plate3, .shelf')).forEach(function (e) { e.remove(); }); };
++  U.clear = function () { [].slice.call($('scene').querySelectorAll('.it, .plate3, .shelf')).forEach(function (e) { e.remove(); }); [].slice.call(document.querySelectorAll('.order3')).forEach(function (e) { e.remove(); }); };
+   U.put = function (kind, p, w, i, cls) {
+     var d = document.createElement('div'); d.className = 'it ' + (cls || ''); d.dataset.i = i; d.innerHTML = U.svg(kind);
+     d.style.width = w + '%'; d.style.aspectRatio = '1'; place(d, p); $('scene').appendChild(d); return d;
+@@ -241,7 +241,7 @@
+         if (!d.moved) { if (onIt) back(d.r); else add(d.r); return; }
+         var p = pl.getBoundingClientRect(), inPlate = e.clientX > p.left && e.clientX < p.right && e.clientY > p.top && e.clientY < p.bottom + 20;
+         if (inPlate && !onIt) add(d.r); else if (!inPlate && onIt) back(d.r); else layout(); }
+-      function stop() { $('scene').removeEventListener('pointerdown', down); document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); btn.onclick = null; }
++      function stop() { $('scene').removeEventListener('pointerdown', down); document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); btn.onclick = null; [].slice.call(document.querySelectorAll('.order3')).forEach(function (e) { e.remove(); }); }
+       async function press() {
+         NK.unlock(); if (GAME.phase !== 'answer') return; if (!onPlate.length) { F.say('Put rolls on the plate first.'); return; }
+         GAME.phase = 'busy'; F.lock(true);
+@@ -255,6 +255,13 @@
+         GAME.phase = 'answer'; F.lock(false); ready(); hooks();
+       }
+       $('scene').addEventListener('pointerdown', down); document.addEventListener('pointermove', move); document.addEventListener('pointerup', up); btn.onclick = press;
++      if (o.order) {   /* K1-NUMBER-OVERHAUL: Bubby's order as a picture too (her note with the number), so a boy who missed the voice
++                          (or plays with the sound off) still knows how many; tapping the note says it again. Not the answer: he still counts them out. */
++        var note = document.createElement('button'); note.className = 'order3 btn3d b-white'; note.setAttribute('aria-label', 'Bubby needs ' + o.n);
++        note.innerHTML = '<span class="on">' + o.n + '</span><svg viewBox="0 0 100 100"><use href="#u3Roll"/></svg>';
++        note.addEventListener('pointerdown', function (e) { e.stopPropagation(); NK.unlock(); NK.again(); });
++        if (nar) { note.classList.add('nar'); document.body.appendChild(note); } else $('scene').appendChild(note);   /* phone: beside the check button, clear of the plate's slots */
++      }
+       GAME.phase = 'answer'; F.lock(false); ready(); hooks();
+       if (o.intro !== false) await F.say('Bubby needs ' + F.word(o.n) + ' challah ' + (o.n === 1 ? 'roll.' : 'rolls.'), { repeat: 'Bubby needs ' + F.word(o.n) + ' challah rolls. Put them on the plate.' });
+     });
+diff --git a/v2/tests/k-numbers-peek.js b/v2/tests/k-numbers-peek.js
+index a1a7a85..14b2ff5 100644
+--- a/v2/tests/k-numbers-peek.js
++++ b/v2/tests/k-numbers-peek.js
+@@ -84,10 +84,15 @@ module.exports = async function (browser) {
+     await until(pg, () => PEEK.phase === 'done');
+     const opens = await pg.evaluate(() => __peekOpen); if (opens.length < 8 || opens.some(Boolean)) bad('the new fruit were showing before "Peek!" (the towel must be down): ' + JSON.stringify(opens));
+     const end = await pg.evaluate(() => ({ stars: PEEK.stars, first: PEEK.firstTry, saved: JSON.parse(localStorage.getItem('tl2.kNumbers') || '{}'), next: !document.getElementById('next').hidden, said: NK.said }));
+-    if (end.stars !== 2 || end.first !== 7) bad('7 of 8 right first time should give 2 stars (got ' + end.stars + ')');
++    /* K1-NUMBER-OVERHAUL (K1-GAME-OVERHAUL.md): the first item of a fresh play is looked at TOGETHER, so it is not his own (blue dot, not in
++       the stars). Here his misses were in that item, then 7 own items right first time: 3 stars. One slip in 7 own items is still 2 stars. */
++    const res0 = await pg.evaluate(() => PEEK.results[0]);
++    if (res0 !== 'help') bad('the together item should be marked as done together (got ' + res0 + ')');
++    if (end.stars !== 3 || end.first !== 7) bad('7 own items right first time (after the together item) should give 3 stars (got ' + end.stars + ', ' + end.first + ')');
++    if (await pg.evaluate(() => NK.starsFor(6, 7)) !== 2) bad('one slip in 7 own items should give 2 stars');
+     const g = end.saved.games && end.saved.games.peek;
+-    if (!g || g.best !== 2 || !g.passed) bad('the stars were not saved, or 2 stars did not open the next game');
+-    if (!end.next) bad('with 2 stars the "go on" button is missing');
++    if (!g || g.best !== 3 || !g.passed) bad('the stars were not saved, or 3 stars did not open the next game');
++    if (!end.next) bad('with 3 stars the "go on" button is missing');
+     const long = end.said.filter(s => s.split(/\s+/).length > 12); if (long.length) bad('spoken lines longer than 12 words: ' + long.join(' | '));
+     if (end.said.some(s => /\bbites?\b/i.test(s))) bad('a spoken line has a word boys must never see');
+     await pg.screenshot({ path: path.join(shots, 'k-numbers-peek-end-chromebook.png') });
