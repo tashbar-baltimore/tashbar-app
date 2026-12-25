@@ -43,3 +43,34 @@ opens the desk with the next lessons.
 - Snowline shows its plain "Snowline" title for a few seconds at 390 while it loads (G5, G6); not a failure.
 
 Next step for whoever continues: none for this seat. Optional: re-run after COORD's next candidate; add JRUNG=2 (second rung) if wanted.
+
+---
+# JOURNEY-G57-GAMES — DONE (session_01T5wrco47A5hZZ6LhGnpp1T, DEC26 ~03:45 UTC; lock `claude/claim-journey-g57-games`)
+The DOT 18:00 ET next QA priority: "first-rung real linked game play / accepted server receipt / mastery/next and return, both widths and money configs, on G5-7".
+**On** candidate `4bf441eb4`, same made-up boys and harness as JOURNEY-G57. Probe `journey-games.js`: the lesson by real taps (stage robot), then its
+linked game PLAYED to its own end (its own "Back to the lesson", 'half-done') with right answers given through each game's own test hook
+(the hook its kit test uses), at least 1.2 s apart; the device voice is a stand-in that ends each line. No day-round.
+Runs: `JW=1366 node docs/v2-all/handoffs/journey-g57/journey-games.js` (money off), `JW=390 JMONEY=on node ...` (money on). ~45 min each.
+Logs: `games-run-1366-money-off.txt`, `games-run-390-money-on.txt`.
+
+## Result: FAILS 0 at both (53 checks each). Every game played to its end; 0 server saves refused (no 'time' refusals); every lesson saved
+(v2LessonStart, v2LessonSave, v2bFinished); desk shows the next lesson; v2bMyDay moved every subject on; a fresh sign-in shows the next lessons.
+
+| Boy | game: seconds, server saves accepted (1366 off / 390 on), paid at 390 (server) |
+|---|---|
+| G5 | yard 61/51 s, 1/1 save (whole round in one save), 28c; snowline 220/109 s, 20/18, 80c; switch-yard 271/97 s, 13/13, 44c; word-tower 59/61 s, 9/9, 8c |
+| G6 | sky-bridges 101/96 s, 15/16, 58c; snowline 208/106 s, 20/16, 80c; switch-yard 311/104 s, 13/13, 44c; word-tower 56/51 s, 9/7, 6c |
+| G7 | sky-bridges 88/71 s, 16/8, 54c; snowline 213/115 s, 20/19, 80c; word-tower 60/58 s, 9/9, 8c (no grammar: F1) |
+
+Game money for a whole day (390, server): G5 $1.60, G6 $1.88, G7 $1.42.
+
+## Honest limits
+- Answers through each game's test hook, not real keys/taps (each game's own kit test covers its real input); always right first time
+  (misses, reteach and the 'time' rule under fast play are other tests' job). Stand-in voice. Emulated Chromium, not a Chromebook. First rung only.
+- Lesson pay not measured (only game saves); so "games pay far less than lessons" (HoS rule 7) is not checked here.
+
+## New findings (owners)
+- G1 (NIT, Yard): each Yard play opens TWO server rounds (2 x v2GameStart; the lesson's and Yard's own TLS.gameStart); one is never saved.
+- G2 (question, money/COORD): per-game pay differs ~10x for a similar whole game: word-tower 6-8c, snowline 80c, switch-yard 44c, sky 54-58c, yard 28c.
+- G3 (note): at 1366 snowline (~210 s) and switch-yard (~270-310 s) take about twice as long as at 390 (~105 s) for the same 20/12 answers.
+- Earlier F1-F5 stand (above); F2 (desk: no round end) means a boy must finish the game, which these runs show is possible in 1-5 minutes.
