@@ -20,7 +20,7 @@ const S = window.STAGE, K = window.GKIT, B = window.KINGDOMBANK;
 const $ = (q) => document.querySelector(q);
 const Q = new URLSearchParams(location.search);
 const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const PIC = { open1: '/pics/game-flight-title.webp', open2: '/pics/dash-w6-sky-1.webp', open3: '/pics/game-race-pano-meadow.webp', end: '/pics/game-flight-title.webp' };
+const PIC = { open2: '/pics/dash-w6-sky-1.webp', open3: '/pics/game-race-pano-meadow.webp' };   /* scene 1 and the payoff are the village itself (villageShot) */
 const SND = { click: 'game-sfx-click', board: 'sfx-place-1', board2: 'sfx-place-2', bag: 'sfx-drop-1', bag2: 'sfx-drop-2', bump: 'sfx-bump-1', rain: 'sfx-rain', thunder: 'sfx-thunder-1',
   water: 'game-sfx-water', wind: 'game-sfx-wind', lamp: 'game-sfx-sparkle', done: 'sfx-done-3', load: 'sfx-slide-1', post: 'game-sfx-stone-1', gear: 'sfx-level-2' };
 /* (sound files named so v2/build.js copies them: /sounds/game-sfx-click.mp3 /sounds/sfx-place-1.mp3 /sounds/sfx-place-2.mp3 /sounds/sfx-drop-1.mp3 /sounds/sfx-drop-2.mp3
@@ -63,9 +63,15 @@ function title() {
   $('#start').onclick = () => { const n = +(ui.querySelector('.kd-night.on') || {}).dataset.n || 1; begin(n); };
 }
 let opened = false;
+/* REV-ADV-KINGDOM SHOULD 4: the opening and the payoff show THIS village (its stream, houses and hills), drawn from the game's own 3D world, not a painting of somewhere else */
+function villageShot(fallback) {
+  try { const c = W.camera, p0 = c.position.clone(), q0 = c.quaternion.clone();
+    c.position.set(-6, 24, 44); c.lookAt(2, 0, -14); W.renderer.render(W.scene, c);
+    const url = W.renderer.domElement.toDataURL('image/jpeg', 0.86); c.position.copy(p0); c.quaternion.copy(q0); return url.length > 5000 ? url : fallback; }
+  catch (e) { return fallback; } }
 function begin(n) {
   if (!opened && !Q.get('skip')) { opened = true; K.opening({ title: 'Kingdom Defense', music: 'game-music-kingdom', scenes: [
-    { bg: PIC.open1, alt: 'The green valley village in the morning', line: 'Our village sits by the stream, under the hills.' },
+    { bg: villageShot(PIC.open3), alt: 'Our village by the stream, under the hills', line: 'Our village sits by the stream, under the hills.' },
     { bg: PIC.open2, alt: 'A dark purple sky at dusk', line: 'Tonight a big storm comes. The stream will rise.' },
     { bg: PIC.open3, alt: 'Green hills and the town on the far hill', line: 'Measure each job. Build it exactly. Keep everyone dry!' }], onDone: () => run(n) }); }
   else run(n);
@@ -169,7 +175,11 @@ function compass() {
   const c = $('#compass'); if (!c || !R) return; const jobs = jobsNow(); let best = null, bd = 1e9;
   jobs.forEach((j, i) => { if (!j || R.done[i]) return; const s = siteOf(i), d = Math.hypot(s.x - car.x, s.az - car.z); if (d < bd) { bd = d; best = s; } });
   const show = R.mode === 'drive' && best && bd > 9; c.hidden = !show; if (!show) return;
-  const want = Math.atan2(best.x - car.x, best.az - car.z), rel = want - car.h;
+  /* REV-ADV-KINGDOM SHOULD 1: the arrow never points through a house: if the straight way is blocked within 24 m, it turns to the nearest clear way */
+  const direct = Math.atan2(best.x - car.x, best.az - car.z), reach = Math.min(bd - 3, 24);
+  const clear = (a) => { for (let d = 2; d <= reach; d += 1.5) { const x = car.x + Math.sin(a) * d, z = car.z + Math.cos(a) * d; if (W.solids.some((q) => q.r > 3 && Math.hypot(q.x - x, q.z - z) < q.r + 1.6)) return false; } return true; };
+  let want = direct; if (!clear(direct)) for (let o = 0.17; o < 1.6; o += 0.17) { if (clear(direct + o)) { want = direct + o; break; } if (clear(direct - o)) { want = direct - o; break; } }
+  const rel = want - car.h;
   c.querySelector('i').style.transform = `rotate(${(-rel * 180 / Math.PI - 90).toFixed(1)}deg)`; $('#cdist').textContent = best.name;
 }
 function arrive() {
@@ -212,7 +222,7 @@ function grid(s, j) {   /* Night 1: the board lines drawn faintly on the open ro
   g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), m)); g.position.set(s.x, 0, s.z); W.scene.add(g); return g;
 }
 function panel(j, model) {
-  const p = $('#panel'); p.hidden = false;
+  const p = $('#panel'); p.hidden = false; p.classList.remove('kd-mini');
   const verb = j.kind === 'gate' ? 'Set the plank' : 'Load', unit = UNIT[j.kind];
   p.innerHTML = `<div class="kd-ask"><b>${esc(siteOf(R.curI).name)}</b><p>${esc(j.ask)}</p><button class="kd-hear" aria-label="Hear it again">🔊</button></div>
     <div class="kd-dial" role="group" aria-label="${j.kind === 'gate' ? 'Plank width in feet' : 'How many to load'}">
@@ -251,7 +261,7 @@ function go() {
 function build(v, model) {
   const j = R.cur, i = R.curI, parts = R.parts[i]; R.mode = 'anim'; R.anim = { v, model, t: 0, k: 0 };
   if (j.kind === 'roof') { W.cartLoad('roof', v); R.anim.left = v; R.anim.cells = parts.cells.slice(); R.anim.placed = []; coach(''); }
-  else if (j.kind === 'wall') { W.cartLoad('wall', v); R.anim.left = v; lab.list.forEach((it) => { it.hide = true; }); if (model) { R.anim.auto = true; R.mode = 'lay'; camMode = 'lay'; autoPath(j, i); } else { R.mode = 'lay'; camMode = 'lay'; coach('Drive round the edge. A bag drops on each foot.'); say('Drive round the edge. A bag drops on each foot.'); } }
+  else if (j.kind === 'wall') { W.cartLoad('wall', v); R.anim.left = v; lab.list.forEach((it) => { it.hide = true; }); if (model) { R.anim.auto = true; R.mode = 'lay'; camMode = 'lay'; const pn = $('#panel'); if (pn) pn.classList.add('kd-mini'); autoPath(j, i); }   /* REV-ADV-KINGDOM SHOULD 3: one line while his cart drives, so the bags show */ else { R.mode = 'lay'; camMode = 'lay'; coach('Drive round the edge. A bag drops on each foot.'); say('Drive round the edge. A bag drops on each foot.'); } }
   else { W.setGate(parts, v, j.H); snd('post', 0.6); R.anim.left = j.A; R.anim.need = v * j.H; R.anim.cells = []; for (let r = 0; r < j.H; r++) for (let c = 0; c < v; c++) R.anim.cells.push({ r, c, x: -v / 2 + c + 0.5, y: r + 0.55 }); R.anim.placed = []; }
   lab.list.forEach((it) => { if (it.el.classList.contains('kd-big') && j.kind === 'gate') it.hide = false; });
 }
@@ -299,7 +309,7 @@ function followPath(dt) {
 /* the build is done: right (it holds), or the world shows the slip */
 function finishBuild(ok, what, a) {
   const j = R.cur; R.anim = null; coach(''); car.v = 0; R.mode = 'result'; camMode = 'look'; R.camAt = siteOf(R.curI);
-  if (j.model) { snd('done', 0.6); say('Now you!'); later(1.6, () => closeJob(true)); return; }
+  if (j.model) { snd('done', 0.6); say('Now you!'); later(1.6, () => youNow(R.curI)); return; }
   if (ok) {
     j.ok = true; R.jobs++; if (!S.miss) R.first++;
     S.right($('#hud') || document.body, { what: WHAT[j.kind] }); snd('done', 0.7);
@@ -328,6 +338,17 @@ function howTo(j, h) {
   const bar = document.querySelector('.gk-miss'); if (bar) bar.hidden = true;   /* one gold button on the screen */
   ui.appendChild(d); say(j.how.join(' ')); R.howOpen = true;
   d.querySelector('#howok').onclick = () => { d.remove(); R.howOpen = false; h.close(false); };
+}
+/* REV-ADV-KINGDOM SHOULD 2: right after Reb Yona shows a job, he does one of the same kind at the same place (new numbers), so his first own number comes in the first minute */
+function youNow(i) {
+  const old = R.cur; if (!old) return; let nj, t = 0;
+  do { nj = B.make[old.kind](R.n, false); } while (++t < 40 && nj.ans === old.ans);
+  nj.slips = nj.slips.filter((s, k, a) => s.v > 0 && s.v !== nj.ans && a.findIndex((q) => q.v === s.v) === k);
+  jobsNow()[i] = nj; R.cur = nj; lab.clear(); W.cartLoad(old.kind, 0);
+  if (R.guide) { W.scene.remove(R.guide); R.guide = null; }
+  if (R.parts[i] && R.parts[i].grid) W.scene.remove(R.parts[i].grid); R.parts[i] = W.buildSite(R.wave < 2 ? R.wave : 0, i, nj);
+  const s = siteOf(i); car.x = s.x; car.z = s.az; car.h = Math.PI; car.v = 0;
+  openJob(i);
 }
 /* the same job again: clear what he built, the cart back by the job; practice now (unpaid) */
 function retry() {
@@ -374,7 +395,7 @@ function nightDone() {
   const was = store.get('best' + R.n, 0); if (stars > was) store.set('best' + R.n, stars);
   const g0 = R.n === 1 && was < 2 && stars >= 2 ? 'Fast wheels' : R.n === 2 && was < 2 && stars >= 2 ? 'Cart lantern' : '';
   R.earned = g0; if (g0) snd('gear', 0.6);
-  K.payoff({ bg: PIC.end, alt: 'The village safe after the storm', line: stars === 3 ? 'Every job right the first time. The village is dry!' : 'The village is dry. You kept everyone safe!', stars, go: 'Next', onDone: () => endCard(stars) });
+  K.payoff({ bg: villageShot(PIC.open3), alt: 'Our village, safe and dry after the storm', line: stars === 3 ? 'Every job right the first time. The village is dry!' : 'The village is dry. You kept everyone safe!', stars, go: 'Next', onDone: () => endCard(stars) });
 }
 function endCard(stars) {
   const back = Q.get('from') === 'lesson' || window.parent !== window;

@@ -60,3 +60,7 @@ body.st,body{background:#8fa7b8;overflow:hidden;height:100vh;margin:0;font-famil
 body.kd-building .kd-touch{display:none!important}
 @media (max-width:600px){.kd-tcard h1{font-size:38px}.kd-nights{grid-template-columns:1fr}.kd-panel{right:8px;left:8px;width:auto;bottom:8px}.kd-ask p{font-size:19px}
   .kd-num{font-size:36px;min-width:70px}.kd-step{min-width:46px;height:46px;font-size:18px}.kd-compass{top:126px}.kd-coach{top:172px;font-size:19px}}
+/* REV-ADV-KINGDOM MUST (390): on a phone the jobs line goes under the night name, full width, so it never wraps into a narrow column over the compass */
+@media (max-width:600px){.kd-compass{top:150px}.kd-coach{top:196px}.kd-top{flex-wrap:wrap;row-gap:0}.kd-top b{flex:1;font-size:18px}.kd-top span{order:3;flex-basis:100%;font-size:15px}.kd-pausebtn{order:2}}
+/* REV-ADV-KINGDOM SHOULD 3: while Reb Yona's cart drives round the garden, the phone panel is one line (the Watch me name) so the bags show */
+@media (max-width:600px){.kd-panel.kd-mini>*:not(.kd-watch){display:none}.kd-panel.kd-mini{padding:8px 14px}}

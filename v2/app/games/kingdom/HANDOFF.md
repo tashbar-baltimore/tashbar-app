@@ -59,10 +59,18 @@ Rejected as noise for this genre: rival racers, turbo, combat or "defense" tower
 ## Status
 Proof 1 at `442dbea35` (posted on MONDAY DEC25; seat REV-ADV-KINGDOM FREE). That commit added: shed walls laid from the shed kit along the outline (L-sheds match the L-roof), the gate plank stretching live as he sets the dial, and the storm opening on a sky-wide shot (rain streaks, the stream rising inland) before it visits each build.
 
+## REV-ADV-KINGDOM fixes (review of 442dbea35: PASSED with 1 MUST, 5 SHOULD)
+- MUST (390) fixed: on a phone the jobs line sits under the night name, full width; it no longer wraps into a narrow column over the compass label.
+- SHOULD 1 fixed: the compass never points through a house: when the straight way is blocked within 24 m it turns to the nearest clear way.
+- SHOULD 2 fixed: on Night 1 each Watch me is followed at once by his own job of the same kind at the same place (new numbers), so his first own number comes in the first minute, not after the storm.
+- SHOULD 3 fixed: on a phone the Watch me panel is one line while Reb Yona's cart drives round the garden, so the bags show.
+- SHOULD 4 fixed: the first opening scene and the payoff show this village itself (a picture taken from the game's own 3D world: the stream, the houses, the hills), not the farm painting with an airplane.
+- SHOULD 5 fixed: the top of the sky picture fades into the sky colour; no hard line on the title.
+
 ## Next (exact)
-1. A fresh independent reviewer (not this session): REV-ADV-KINGDOM, cold play 5+ minutes and one whole night at 1366 and 390, real keys and touch, a deliberate miss, pause; score with GAMES-2-REBUILD / the depth audit standard.
+1. A NEW fresh independent reviewer (not this session, not the REV-ADV-KINGDOM reviewer): REV-ADV-KINGDOM-2 at the new exact SHA: check the 6 fixes at 1366 and 390.
 2. COORD: add `kingdom` to `src/V2Money.js` (see above) and decide the HALF.map line for meas3a / per3 (suggested: `'g3-math/meas3a': { game: 'kingdom', name: 'Kingdom Defense', skill: 'MATH.MEAS.L05.02', does: 'load the boards a roof needs, and stretch the gate to the missing side' }`, and per3 'ring the garden with sandbags').
-3. Art order (not blocking; written, not yet sent): 3 paintings for the opening and payoff (the village before the storm, the storm over the stream, the village safe at dawn with lanterns), and a recorded cart-wheels-on-cobbles loop. Until then library landscapes stand in.
+3. Art order (not blocking; written, not yet sent): 2 paintings for the opening (the storm over the stream; scene 1 and the payoff now show the game's own village), and a recorded cart-wheels-on-cobbles loop. Until then library landscapes stand in.
 
 ## Open problems
 - Real Chromebook frame rate not measured (emulator only). About 90 pines, 30 rocks, 60 ferns instanced; houses and sites are plain meshes.

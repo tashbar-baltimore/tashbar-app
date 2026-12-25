@@ -37,7 +37,7 @@ const BOT = async function (o) {
     if (s.mode === 'drive') { if (s.extra && s.wave === 2) out.comeback = s.sites.filter(Boolean).map((x) => x.kind).filter((k, i, a) => a.indexOf(k) === i);
       const next = s.sites.find((x) => x && !x.done); if (!next) { await tick(0.3); continue; }
       const r = await route(next); if (r === 'timeout') { out.stuck = { at: [s.x, s.z], to: next }; break; } continue; }
-    if (s.mode === 'build' && s.cur && s.cur.model) { const c0 = window.STAGE.state ? window.STAGE.state().cents : window.STAGE.cents; while (['build', 'anim', 'lay', 'result'].indexOf(C.state().mode) >= 0) await tick(0.3);
+    if (s.mode === 'build' && s.cur && s.cur.model) { const c0 = window.STAGE.state ? window.STAGE.state().cents : window.STAGE.cents; while (C.state().cur && C.state().cur.model && ['build', 'anim', 'lay', 'result'].indexOf(C.state().mode) >= 0) await tick(0.3);   /* his own job of that kind opens right after (REV-ADV-KINGDOM SHOULD 2) */
       out.watchCents = (out.watchCents || 0) + ((window.STAGE.state ? window.STAGE.state().cents : window.STAGE.cents) - c0); continue; }
     if (s.mode === 'build' && s.cur) {
       const j = s.cur; let v = j.ans; const plan = o.miss && o.miss[j.kind];

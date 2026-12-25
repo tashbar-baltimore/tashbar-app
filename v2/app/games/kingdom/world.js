@@ -26,7 +26,9 @@ export async function makeWorld(o) {
 
   /* ---------- sky and light: each night darker and wetter ---------- */
   const skyT = tex('/pics/game-race-pano-meadow.webp'); skyT.wrapS = THREE.MirroredRepeatWrapping; skyT.repeat.set(3, 1);
-  const skyM = new THREE.MeshBasicMaterial({ map: skyT, side: THREE.BackSide, fog: false, depthWrite: false, color: 0xffffff });
+  const skyM = new THREE.MeshBasicMaterial({ map: skyT, side: THREE.BackSide, fog: false, depthWrite: false, color: 0xffffff, transparent: true });
+  /* REV-ADV-KINGDOM SHOULD 5: the top of the sky picture fades into the sky colour (light only), so there is no hard line on the title */
+  skyM.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.a *= 1.0 - smoothstep(0.62, 0.97, vMapUv.y);'); };
   const sky = new THREE.Mesh(new THREE.CylinderGeometry(600, 600, 420, 40, 1, true), skyM); sky.position.y = 150; sky.renderOrder = -2; scene.add(sky);
   const MOOD = [   /* bg, fog, hemi sky, hemi ground, sun colour, sun power, sky tint */
     { bg: 0xbfd2e4, fog: 0xb4c6a6, hs: 0xffffff, hg: 0x6b8a4a, sun: 0xfff2dc, sp: 2.1, tint: 0xffffff },
