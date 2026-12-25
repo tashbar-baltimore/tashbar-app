@@ -123,8 +123,8 @@
       var k = Number(String(ans).replace('len:', '')), d = it.n, u = it.parts[0], w = it.parts[1];
       if (k === d) return { ok: true };
       var z = { ok: false, slip: k < d ? 'short' : 'long', len: k };
-      if (it.cross && k === Math.abs(u - w)) { z.slip = 'addsub'; z.why = 'Two sides of 0: add. ' + u + ' + ' + w + ' = ' + d + '.'; return z; }
-      if (!it.cross && k === u + w) { z.slip = 'addsub'; z.why = 'Same side: take away. ' + Math.max(u, w) + ' \u2212 ' + Math.min(u, w) + ' = ' + d + '.'; return z; }
+      if (it.cross && k === Math.abs(u - w)) { z.slip = 'addsub'; z.why = 'Two sides of 0: add the two parts.'; return z; }
+      if (!it.cross && k === u + w) { z.slip = 'addsub'; z.why = 'Same side of 0: take the smaller part away.'; return z; }
       if (k === d + 1) { z.slip = 'posts'; z.why = 'Count the jumps between buoys, not the buoys.'; return z; }
       z.why = k < d ? 'Too short. Count every step between the trees.' : 'Too long. Count every step between the trees.'; return z;
     }
@@ -132,11 +132,11 @@
     if (x === a && y === b) return { ok: true };
     var v = { ok: false, slip: 'far' };
     if (it.kind === 'raft' && it.corners.some(function (q) { return q[0] === x && q[1] === y; })) { v.slip = 'start'; v.why = 'A barrel is there. Find the empty corner.'; return v; }
-    if (x === b && y === a) { v.slip = 'swap'; v.why = 'That is ' + P(x, y) + '. Across ' + neg(a) + ' first, then up ' + neg(b) + '.'; return v; }
+    if (x === b && y === a) { v.slip = 'swap'; v.why = 'That is ' + P(x, y) + '. Across comes first, then up.'; return v; }
     if (it.rule && it.rule.t === 'times' && x === a && y === a + it.rule.a) { v.slip = 'addtimes'; v.why = 'Times ' + it.rule.a + ', not add. ' + it.rule.a + ' \u00d7 ' + a + ' = ' + b + '.'; return v; }
     if (it.kind === 'raft') {
-      if (x === a || y === b) { v.slip = x === a ? 'up' : 'across'; v.why = 'Across like ' + P(it.sameX[0], it.sameX[1]) + ', up like ' + P(it.sameY[0], it.sameY[1]) + '.'; return v; }
-      v.slip = 'corner'; v.why = 'Empty corner: across like ' + P(it.sameX[0], it.sameX[1]) + ', up like ' + P(it.sameY[0], it.sameY[1]) + '.'; return v;
+      if (x === a || y === b) { v.slip = x === a ? 'up' : 'across'; v.why = x === a ? 'Across is right. Up: match a barrel beside it.' : 'Up is right. Across: match a barrel above or below.'; return v; }
+      v.slip = 'corner'; v.why = 'Empty corner: across like one barrel, up like another.'; return v;
     }
     if (it.kind === 'mirror') {
       var wx = -a, wy = -b;   /* flipped over the other line: both signs change from the target (reviewer REV 12-24 MUST 1) */
