@@ -78,3 +78,10 @@ The review target `8d95bebbf` is untouched. `FLIGHT-3-R2.patch` holds both later
 - Mutation: with the house hit-test taken out, the test fails by name at both sizes with the reviewer's own misses (390: right roof 6,9 judged 6,10; wrong 4,8 judged 4,9. 1366: 8,7 judged 8,9; 4,5 judged 4,7).
 - Looked at as a boy: the miss card at 1366 and 390 shows "You dropped it at (3, 4)..." / "(5, 7)..." and the orange ring on that crossing (pictures not stored).
 - Patch: FLIGHT-3-R4.patch (diff 094d2efcb..e841ca8fd, 4 files). Seat REV-G-FLIGHT-3-R4 is free; I do not self-clear.
+
+## Round 5 (2026-12-25): REV-G-FLIGHT-3-R4 (exact 634b0f745, PASSED) SHOULD-1 and SHOULD-2, exact e2c699954
+634b0f745 stays frozen as the accepted R4 proof. R5 sits on top of it; patch FLIGHT-3-R5.patch = diff 634b0f745..e2c699954 (bank.js, flight.js).
+- **SHOULD-1 (his house small behind another at 390):** bank.js offOf put the house "one post off" one row nearer, in front of his house, at (6,8) in front of (6,9). Now that house stands beside his house or one row behind it, never in front. 200 fresh banks: before, 200 roof turns had a house in front of the right one; after, 0. The bank check in flight.js now fails any roof turn with a house one row in front of the right house.
+- **SHOULD-2 (bare 40 s waits):** every waitForFunction and waitForSelector on a test page now says, when it runs out, its line and what the game was doing (level, turn, miss card, why, pause, end). No wait is longer or shorter. armed() keeps its own message.
+- Checks: full flight.js FAILS 0, OK 11. Mutation (old offOf + one wait made impossible): FAILS 2, both by name: "R1#10 roof: a house stands in front of the right house (one row nearer) and hides its roof" and "waitForFunction ran out (line 249): ... {"lv":"R2", ... "cur":{"kind":"drop","lv":"G1"} ...}".
+Review seat REV-G-FLIGHT-3-R5 free. I do not self-clear.
