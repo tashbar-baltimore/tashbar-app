@@ -4292,7 +4292,7 @@
   }
  },
  "proof9c_hand_flight": {
-  "game_sha": "40f39117ee4be000856479bf65530e3ba0c2aaf7",
+  "game_sha": "4bd3d7251dece4b5fcc86e8afc80a15e3ee13b65",
   "frozen_for_review": "c0eba22725b8831fb89f4b0c4de44ab137cc0de7",
   "how": "Emulated Chromium (SwiftShader, no GPU), scripted player with real key and one-finger on-screen button events, served locally. Not a person, not hardware. Mutant = the c0eba2272 copy of the same page, served next to it.",
   "race_models": {
@@ -4532,6 +4532,56 @@
   },
   "not_rerun": [
    "slow thinker waits and idle (proof 9b)"
-  ]
+  ],
+  "logic_runs_sha": "40f39117ee4be000856479bf65530e3ba0c2aaf7",
+  "review_fixes": {
+   "from": "REV-SKY-CIVILIAN (3CC) on c0eba2272: MUST-1 hold row over buttons at 150% and tablet, MUST-2 '1 rows of'",
+   "patch": "docs/v2-all/handoffs/rev-sky-civilian/SKY-CIVILIAN-REVIEW.patch applied as is, plus phone hold wrap and <=340 px buttons",
+   "lay_cjs_18_sizes": {
+    "covered": 0,
+    "offScreen": 0
+   },
+   "plays_260x563": {
+    "valley_hand": {
+     "stars": 3,
+     "factsPerMin": 9.6,
+     "overlapHits": 15,
+     "samples": 246
+    },
+    "relief_autopilot_taps": {
+     "stars": 3,
+     "factsPerMin": 12.4,
+     "overlapHits": 12,
+     "samples": 189
+    }
+   }
+  },
+  "rerun_on_exact_sha": {
+   "edgechips_390": {
+    "edgeChips": 30,
+    "cut": 0
+   },
+   "valley_keys_1366": {
+    "secs": 128,
+    "factsPerMin": 9.3,
+    "stars": 3,
+    "kit": 3,
+    "autopilotLoops": 0
+   },
+   "valley_390_hand_hawk": {
+    "secs": 139,
+    "factsPerMin": 8.7,
+    "comeRounds": 0,
+    "autopilotLoops": 0,
+    "taps": 0
+   },
+   "relief_390_hand_storm": {
+    "secs": 122,
+    "factsPerMin": 4.9,
+    "comeRounds": 3,
+    "why": "Line up with the runway (9 m lane), reload landing",
+    "earlier_run_secs": 60
+   }
+  }
  }
 }
