@@ -7,7 +7,7 @@
    /pics/game-tex-planks.webp /pics/game-tex-brass.webp /pics/game-tex-cloth-white.webp /pics/game-tex-trail.webp /pics/game-tex-sand.webp
    /pics/game-tex-bark.webp /models/game-plane-2.glb /models/game-crate-chute-2.glb /models/game-pine-2.glb /models/game-rock-2.glb /models/game-peak-2.glb
    /models/game-house-2.glb /models/game-shul-2.glb /models/game-lantern-2.glb /models/game-cloud.glb /models/game-guide.glb
-   /models/game-boy.glb /models/game-eagle.glb */
+   /models/game-boy.glb /models/game-eagle.glb /models/game-boat-3.glb /pics/game-tex-water.webp (chapter 4, the flood) */
 if (document.fonts && document.fonts.load) document.fonts.load('900 40px Andika');
 import * as THREE from '../../lib/three.module.min.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
@@ -77,23 +77,36 @@ export async function createWorld(canvas) {
     let size = h * (o.size || 0.62); g.font = '900 ' + size + 'px Andika, system-ui, sans-serif'; while (g.measureText(label).width > w * 0.86 && size > 10) { size -= 2; g.font = '900 ' + size + 'px Andika, system-ui, sans-serif'; }
     g.fillText(label, w / 2, h / 2 + size * 0.04);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
-  function sprite(label, w, h, o) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: boardTex(label, 256 * w / h | 0, 256, o), depthWrite: false, fog: false })); s.scale.set(w, h, 1); return s; }
+  function sprite(label, w, h, o) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: boardTex(label, 256 * w / h | 0, 256, o), depthWrite: false, fog: false })); s.scale.set(w, h, 1); s.userData.w = w; s.userData.h = h; s.userData.label = label; return s; }
   const posts = new THREE.Group(); gridG.add(posts);
   const postMat = new THREE.MeshStandardMaterial({ map: T.bark, color: 0x8a6a48 });
+  /* REV-G-FLIGHT-3 MUST-F1/F2: every board is placed each frame on the camera's line of sight to its own spot on the ground, so on screen
+     the up board k sits exactly level with row k and the across board k exactly under column k (a raised board no longer looks like the next
+     row), the across boards hang below row 0 so (0, 0) and row 0 show, and the boards draw over the flood water (never hidden). */
+  const BOARD_H = 2.6, BOARDS = [];
+  const onTop = s => { s.material.depthTest = false; s.renderOrder = 20; return s; };
+  function board(s, ground, cx, cy, drop) { s.center.set(cx, cy); onTop(s); posts.add(s); BOARDS.push({ s, p: new THREE.Vector3(...ground), drop: drop || 0 }); return s; }
+  const stub = (x, z) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.7, 6), postMat); m.position.set(x, 0.35, z); posts.add(m); };
   for (let k = 0; k <= N; k++) {
-    const sx = sprite(String(k), 3, 3, { size: 0.74 }); sx.position.set(gx(k), 2.8, gz(0) + 2.8); posts.add(sx);
-    const px = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.4, 6), postMat); px.position.set(gx(k), 0.7, gz(0) + 2.6); posts.add(px);
-    if (k) { const sy = sprite(String(k), 2.3, 2.3, { size: 0.74 }); sy.position.set(gx(0) - 2.8, 2.4, gz(k));   /* REV-G-FLIGHT: on the slant the rows are closer than 3 m on screen; smaller boards keep 8, 9, 10 apart */ posts.add(sy);
-      const py = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.4, 6), postMat); py.position.set(gx(0) - 2.6, 0.7, gz(k)); posts.add(py); } }
-  const acrossSign = sprite('across →', 7.6, 2.4, { bg: '#fff6dc', size: 0.56 }); acrossSign.position.set(gx(N) + 7, 2.2, gz(0) + 1); posts.add(acrossSign);
-  /* REV-G-FLIGHT (12-22): on a phone the camera cuts the sign off past 10, so there it sits under the middle of the across numbers */
-  if (innerWidth < 700) { acrossSign.position.set(gx(N / 2), 1.2, gz(0) + 5.4); }
-  const upSign = sprite('up ↑', 4.4, 2.4, { bg: '#fff6dc', size: 0.56 }); upSign.position.set(gx(0) - 3, 4.6, gz(N) - 3); posts.add(upSign);
+    board(sprite(String(k), 2.6, 2.6, { size: 0.74 }), [gx(k), 0, gz(0) + 1.2], 0.5, 1); stub(gx(k), gz(0) + 1.2);   /* top edge just below row 0, under its column */
+    if (k) { board(sprite(String(k), 2.1, 2.1, { size: 0.74 }), [gx(0) - 1.2, 0, gz(k)], 1, 0.5); stub(gx(0) - 1.2, gz(k)); } }   /* right edge just left of column 0, level with its row */
+  const acrossSign = innerWidth < 700 ? board(sprite('across →', 7.6, 2.4, { bg: '#fff6dc', size: 0.56 }), [gx(N / 2), 0, gz(0) + 1.2], 0.5, 1, 2.6 + 0.3)   /* phone: under the middle of the across numbers */
+    : board(sprite('across →', 7.6, 2.4, { bg: '#fff6dc', size: 0.56 }), [gx(N) + 1.8, 0, gz(0) + 1.2], 0, 1);
+  const upSign = board(sprite('up ↑', 4.4, 2.4, { bg: '#fff6dc', size: 0.56 }), [gx(0) - 1.2, 0, gz(N) - U * 0.8], 1, 0);
+  const camUp = new THREE.Vector3(), camW = new THREE.Vector3(), tmpV = new THREE.Vector3();
+  function placeBoards() {   /* Q = P + (C - P) * (h / C.y): the point at height h on the line from the camera to P projects onto P */
+    camera.getWorldPosition(camW); camUp.set(0, 1, 0).applyQuaternion(camera.quaternion);
+    for (const B of BOARDS) { const P = posts.localToWorld(tmpV.copy(B.p)), k = BOARD_H / Math.max(1, camW.y);
+      P.lerp(camW, k); if (B.drop) P.addScaledVector(camUp, -B.drop * (1 - k)); B.s.position.copy(posts.worldToLocal(P)); B.s.scale.setScalar(1).multiply(new THREE.Vector3(B.s.userData.w, B.s.userData.h, 1)).multiplyScalar(1 - k);
+      if (B.s.center.x === 1 && B.s.center.y === 0.5) {   /* REV-G-FLIGHT-3-R2 SHOULD: far up numbers were 9-10 px on a phone; grow each to at least 17 px when its rows leave room (never past 0.92 of the gap to the next row) */
+        const k0 = +B.s.userData.label, a = screenOf(new THREE.Vector3(gx(0), 0, gz(k0 - 1))), c = screenOf(new THREE.Vector3(gx(0), 0, gz(Math.min(N, k0 + 1)))), gap = Math.abs(a.y - c.y) / (k0 < N ? 2 : 1);
+        const p1 = screenOf(B.s.getWorldPosition(tmpV)), p2 = screenOf(tmpV.addScaledVector(camUp, B.s.scale.y)), px = Math.abs(p1.y - p2.y), want = Math.min(gap * 0.92, Math.max(px, 17));
+        if (px > 0 && want > px) B.s.scale.multiplyScalar(want / px); } } }
 
   /* ---------- the shared painted models ---------- */
   const gl = new GLTFLoader();
   const loadGLB = u => new Promise(res => gl.load(u, g => res(g.scene), undefined, () => res(null)));
-  const names = ['plane-2', 'crate-chute-2', 'pine-2', 'rock-2', 'peak-2', 'house-2', 'shul-2', 'lantern-2', 'cloud', 'guide', 'boy', 'eagle'];
+  const names = ['plane-2', 'crate-chute-2', 'pine-2', 'rock-2', 'peak-2', 'house-2', 'shul-2', 'lantern-2', 'cloud', 'guide', 'boy', 'eagle', 'boat-3'];
   const MD = {}; (await Promise.all(names.map(n => loadGLB('/models/game-' + n + '.glb')))).forEach((s, i) => { MD[names[i]] = s; });
   function fit(o, size) { if (!o) return new THREE.Group(); const b = new THREE.Box3().setFromObject(o), sz = b.getSize(new THREE.Vector3()), k = size / Math.max(sz.x, sz.y, sz.z, 1e-3); o.scale.multiplyScalar(k); o.updateMatrixWorld(true);
     const b2 = new THREE.Box3().setFromObject(o); o.position.y -= b2.min.y; o.position.x -= (b2.min.x + b2.max.x) / 2; o.position.z -= (b2.min.z + b2.max.z) / 2; const g = new THREE.Group(); g.add(o); return g; }
@@ -389,7 +402,7 @@ export async function createWorld(canvas) {
     camera.position.copy(camBase); if (kick > 0 && !still) { camera.position.x += (Math.random() - 0.5) * kick; camera.position.y += (Math.random() - 0.5) * kick; kick = Math.max(0, kick - dt0 * 3); } else kick = 0;
     camera.position.x += Math.sin(t * 0.15) * 0.8;
     if (trick && !still) { const k = Math.sin(trick.t * Math.PI) * 0.22; camera.position.lerp(planeRoot.position, k); }   /* the camera swoops in for the trick */
-    camera.lookAt(look);
+    camera.lookAt(look); camera.updateMatrixWorld(true); placeBoards();
     renderer.render(scene, camera);
     requestAnimationFrame(frame);
   }
@@ -400,10 +413,15 @@ export async function createWorld(canvas) {
   function toNdc(x, y) { const r = canvas.getBoundingClientRect(); ndc.set((x - r.left) / r.width * 2 - 1, -((y - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera); }
   function screenOf(v) { const p = v.clone().project(camera), r = canvas.getBoundingClientRect(); return { x: r.left + (p.x + 1) / 2 * r.width, y: r.top + (1 - p.y) / 2 * r.height }; }
   function inPoly(x, z, xy) { let c = false; for (let i = 0, j = xy.length - 1; i < xy.length; j = i++) { const a = xy[i], b = xy[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
-  function pickAt(x, y) {
+  function pickAt(x, y, houses) {   /* houses: a roof turn, where a tap on a drawn house is that house (MUST-F4); other turns pick the ground */
     for (const g of G) { const s = screenOf(g.g.position.clone()), e = screenOf(g.g.position.clone().add(new THREE.Vector3(3.6, 0, 0))), r = Math.max(36, Math.abs(e.x - s.x) * 1.15), b = screenOf(g.g.position.clone().add(new THREE.Vector3(0, 5.1, 0)));
       if (Math.hypot(x - s.x, y - s.y) < r ) return { type: 'gate', i: g.key }; }
-    toNdc(x, y); const hit = new THREE.Vector3(); if (!ray.ray.intersectPlane(floorPlane, hit)) return null;
+    toNdc(x, y);
+    /* MUST-F4: a house on a flood turn is drawn standing up, its red roof 1 to 1.5 rows above its crossing on the screen: a tap on the drawn
+       house (roof, walls or the boy on it) is that house's crossing, tested before the ground under the finger */
+    const RV = houses ? R4.filter(g => g.parent && g.visible) : [];
+    if (RV.length) { const rh = ray.intersectObjects(RV, true)[0]; let o = rh && rh.object; while (o && !(o.userData && o.userData.p && o.userData.boy)) o = o.parent; if (o) return { type: 'cross', x: o.userData.p[0], y: o.userData.p[1], roof: 1 }; }
+    const hit = new THREE.Vector3(); if (!ray.ray.intersectPlane(floorPlane, hit)) return null;
     for (const f of F) if (inPoly(hit.x, hit.z, f.xy)) return { type: 'field', i: f.key };
     const gxv = hit.x / U + 5, gyv = -hit.z / U + 5, cx = Math.round(gxv), cy = Math.round(gyv);
     if (cx < 0 || cx > N || cy < 0 || cy > N) return null;
@@ -412,7 +430,79 @@ export async function createWorld(canvas) {
   }
   function planeScreen() { return screenOf(planeRoot.position.clone()); }
 
+
+  /* ---------- chapter 4, THE FLOOD (G-FLIGHT rescue 12-24): the river is over the valley. A lake round the farm that rises with
+     the stage, water on some fields inside (never on a point he needs, never on the two number roads), roofs with a boy waving on
+     top, and the rescue boat that comes to a raft and takes him in. Library art only: game-tex-water, game-house-2, game-boy, game-boat-3. */
+  const waterTex = tex('/pics/game-tex-water.webp', 1, 1);
+  const waterMat = new THREE.MeshStandardMaterial({ map: waterTex, color: 0x9cc6d2, roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.9, polygonOffset: true, polygonOffsetFactor: -3 });
+  const lake = (() => { const sh = new THREE.Shape([new THREE.Vector2(-150, -150), new THREE.Vector2(150, -150), new THREE.Vector2(150, 150), new THREE.Vector2(-150, 150)]), e = N * U / 2 + 1.2;
+    sh.holes.push(new THREE.Path([new THREE.Vector2(-e, -e), new THREE.Vector2(-e, e), new THREE.Vector2(e, e), new THREE.Vector2(e, -e)]));
+    const geo = new THREE.ShapeGeometry(sh); geo.rotateX(-Math.PI / 2); { const p = geo.attributes.position, uv = geo.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / 14, p.getZ(i) / 14); }
+    const m = new THREE.Mesh(geo, waterMat); m.visible = false; scene.add(m); return m; })();
+  let floodK = 0, floodWant = 0;
+  live.push({ obj: lake, tick(dt, t) { if (!lake.visible) return; floodK += (floodWant - floodK) * Math.min(1, dt * 1.5); lake.position.y = 0.04 + floodK * 1.1; waterTex.offset.set(Math.sin(t * 0.13) * 0.4, t * 0.025); } });
+  function flood(on, k) { lake.visible = !!on; floodWant = on ? Math.max(0, Math.min(1, k || 0)) : 0; if (!on) floodK = 0; }
+  /* water on fields inside the farm: about k of the squares, never near a point he needs (keep), never under a field, never on the roads */
+  function wet(k, keep) { keep = keep || []; const r = rnd(Math.floor(Math.random() * 1e9)), out = [];
+    for (let i = 1; i < N; i++) for (let j = 1; j < N; j++) {
+      if (r() > k + ((i >= 8 || j >= 8) ? floodWant * 0.6 : 0)) continue; const cx = i + 0.5, cy = j + 0.5;   /* the far edge goes under first: the lake creeps in as it rises */
+      if (keep.some(p => Math.abs(p[0] - cx) < 1.6 && Math.abs(p[1] - cy) < 1.6)) continue;
+      if (F.some(f => [[0, 0], [-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]].some(d => inPoly(gx(cx + d[0]), gz(cy + d[1]), f.xy)))) continue;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(U - 0.2, U - 0.2), waterMat); m.rotation.x = -Math.PI / 2; m.position.set(gx(cx), 0.09, gz(cy)); turn.add(m); out.push([i, j]); }
+    return out; }
+  /* a roof in the water at a point, a boy on it who waves; the house stands on the crossing, so the crossing IS the roof */
+  function roofs(list) { return list.map((p, i) => { const g = new THREE.Group(), h = copy('house-2', 3.7); g.add(h);
+      const ring = new THREE.Mesh(new THREE.CircleGeometry(2.3, 24), waterMat); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.1; g.add(ring);
+      const b = new THREE.Box3().setFromObject(h), top = b.max.y, boy = copy('boy', 1.8); boy.position.set(0, top - 0.35, 0); g.add(boy);
+      let armR = null; boy.traverse(o => { if (/armR/.test(o.name)) armR = o; });
+      g.position.set(gx(p[0]), 0, gz(p[1])); g.rotation.y = (i - 1) * 0.5; g.userData = { boy, top, p }; turn.add(g);
+      live.push({ obj: g, tick(dt, t) { if (!g.parent) return false; if (armR && !g.userData.saved) armR.rotation.z = -2.4 + Math.sin(t * 7 + i) * 0.5; } });
+      return g; }); }
+  let R4 = [];
+  /* where his drop went on a miss: an orange ring on that crossing, until the next turn (SHOULD, REV-G-FLIGHT-3-R3) */
+  function missMark(p) { const m = new THREE.Mesh(new THREE.RingGeometry(1.1, 1.6, 32), new THREE.MeshBasicMaterial({ color: 0xff7a1a, transparent: true, opacity: 0.95, depthTest: false }));
+    m.rotation.x = -Math.PI / 2; m.position.set(gx(p[0]), 0.25, gz(p[1])); m.renderOrder = 21; m.userData.miss = p.slice(); turn.add(m);
+    live.push({ obj: m, tick(dt, t) { if (!m.parent) return false; const k = 1 + Math.sin(t * 6) * 0.12; m.scale.set(k, k, k); } }); return m; }
+  /* the boat comes in to the raft; the boy on that roof climbs down into it; it sails off to the barn */
+  function rescue(p) { const X = gx(p[0]), Z = gz(p[1]), roof = R4.find(g => g.userData.p[0] === p[0] && g.userData.p[1] === p[1]);
+    const boat = copy('boat-3', 4.4); boat.position.set(X + 18, 0.1, Z + 6); turn.add(boat);
+    let t = 0; return new Promise(res => { live.push({ obj: boat, tick(dt, tt) { if (!boat.parent) { res(); return false; } t += dt / (still ? 0.3 : 1.6); const k = Math.min(1, t);
+      boat.position.set(X + 2.6 + 15.4 * (1 - ease(k)), 0.1 + Math.sin(tt * 3) * 0.08, Z + 1.4 + 4.6 * (1 - ease(k))); boat.rotation.y = -Math.PI / 2 + Math.sin(tt * 2) * 0.05;
+      if (roof && k > 0.6) { const u = Math.min(1, (k - 0.6) / 0.4), by = roof.userData.boy; roof.userData.saved = 1; by.position.set(2.2 * u, (roof.userData.top - 0.35) * (1 - u) + 0.9 * u + Math.sin(u * Math.PI) * 1.2, 1.2 * u); }
+      if (k >= 1) { burst(X + 2.6, 0.4, Z + 1.4, 26, 0xcfe8f0, 2, 6); res(); return false; } } }); }); }
+  /* a boat waiting at a point (stage 3: how far must it go?) */
+  function boatAt(p) { const b = copy('boat-3', 4.4), bg = glow('blue', 6); bg.position.y = 3; b.add(bg); b.position.set(gx(p[0]), 0.1, gz(p[1])); b.rotation.y = -Math.PI / 2; turn.add(b);
+    const ring = new THREE.Mesh(new THREE.CircleGeometry(2.4, 24), waterMat); ring.rotation.x = -Math.PI / 2; ring.position.set(gx(p[0]), 0.1, gz(p[1])); turn.add(ring);
+    live.push({ obj: b, tick(dt, t) { if (!b.parent) return false; b.position.y = 0.1 + Math.sin(t * 2.6) * 0.08; } }); return b; }
+  /* sandbag corners for the wall (a crate with no chute, on the crossing) and the wall between them */
+  function sandbag(p) { const g = crate('crate'); g.userData.chute.forEach(c => { c.visible = false; }); const gw = glow('gold', 5); gw.position.y = 2.2; g.add(gw); g.position.set(gx(p[0]), 0, gz(p[1])); turn.add(g); return g; }
+  /* THREE MISSIONS (G-FLIGHT 12-25). PLAN: a fallen pine across one turn (library pine-2, laid down), the boat that sails his way, leg by
+     leg along the lines (the jumps glow as it passes, so he can count them). BUILD: the wall between his sandbags rises when the island is
+     closed, and a boy steps onto the dry island. */
+  let boat3 = null;
+  function fallen(p) { const g = new THREE.Group(), t = copy('pine-2', 5.2); t.rotation.z = Math.PI / 2 - 0.15; t.position.set(-1.6, 0.6, 0); g.add(t);
+    const r = copy('rock-2', 1.2); r.position.set(1.2, 0, 0.8); g.add(r); const w = glow('red', 9); w.position.y = 2.2; g.add(w);   /* a red light: no way through here (seen at night) */
+    const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 1, 12, 12, 1, true), new THREE.MeshBasicMaterial({ color: 0xff3a22, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide })); beam.position.y = 6; g.add(beam);   /* REV look 12-25: a red beam over the tree, readable on a phone at night */
+    live.push({ obj: g, tick(dt, t) { if (!g.parent) return false; w.material.opacity = 0.6 + Math.sin(t * 4) * 0.35; } });
+    g.position.set(gx(p[0]), 0, gz(p[1])); g.rotation.y = 0.7; turn.add(g); return g; }
+  function sail(pts) { const b = boat3; if (!b) return Promise.resolve();
+    const legs = []; for (let i = 1; i < pts.length; i++) legs.push([pts[i - 1], pts[i]]);
+    return legs.reduce((pr, L) => pr.then(() => new Promise(res => { const a = L[0], z = L[1], n = Math.abs(z[0] - a[0]) + Math.abs(z[1] - a[1]); let t = 0, lit = 0;
+      b.rotation.y = Math.atan2(gx(z[0]) - gx(a[0]), gz(z[1]) - gz(a[1]));   /* faces where it sails (the rescue boat: -x is -PI/2) */
+      live.push({ obj: b, tick(dt) { if (!b.parent) { res(); return false; } t += dt / (still ? 0.05 : 0.45 * n); const k = Math.min(1, t), u = k * n;
+        b.position.x = gx(a[0] + (z[0] - a[0]) * k); b.position.z = gz(a[1] + (z[1] - a[1]) * k);
+        while (lit < Math.floor(u + 1e-6) && lit < n) { lit++; const q = [a[0] + Math.sign(z[0] - a[0]) * lit, a[1] + Math.sign(z[1] - a[1]) * lit], gw = glow('blue', 4.5); gw.position.set(gx(q[0]), 0.5, gz(q[1])); turn.add(gw);
+          const p0 = [q[0] - Math.sign(z[0] - a[0]), q[1] - Math.sign(z[1] - a[1])], x0 = gx(p0[0]), z0 = gz(p0[1]), x1 = gx(q[0]), z1 = gz(q[1]), L = Math.hypot(x1 - x0, z1 - z0);   /* one bright piece of wake per jump: he counts them (lit the same day or night) */
+          const wk = new THREE.Mesh(new THREE.BoxGeometry(Math.max(0.5, L - 0.7), 0.3, 1), new THREE.MeshBasicMaterial({ color: 0x8fd0ff, transparent: true, opacity: 0.95 })); wk.position.set((x0 + x1) / 2, 1, (z0 + z1) / 2); wk.rotation.y = -Math.atan2(z1 - z0, x1 - x0); turn.add(wk); }
+        if (k >= 1) { res(); return false; } } }); })), Promise.resolve()); }
+  function wallUp(C) { for (let i = 0; i < 4; i++) { const a = C[i], z = C[(i + 1) % 4], n = Math.abs(z[0] - a[0]) + Math.abs(z[1] - a[1]);
+      for (let j = 1; j < n; j++) { const q = [a[0] + Math.sign(z[0] - a[0]) * j, a[1] + Math.sign(z[1] - a[1]) * j], g = crate('crate'); g.userData.chute.forEach(c => { c.visible = false; }); g.scale.setScalar(0.7); g.position.set(gx(q[0]), 0, gz(q[1])); turn.add(g); } }
+    const cx = (C[0][0] + C[2][0]) / 2, cy = (C[0][1] + C[2][1]) / 2, boy = copy('boy', 1.8); boy.position.set(gx(cx), 0.2, gz(cy)); turn.add(boy);
+    burst(gx(cx), 0.6, gz(cy), 40, 0xe8d29a, 3, 8); }
   return {
+    fallen, sail, wallUp,
+    flood, wet, roofs(l) { R4 = roofs(l); return R4; }, rescue, boatAt(p) { boat3 = boatAt(p); return boat3; }, sandbag, floodNow: () => lake.visible ? floodWant : 0, roofsShown: () => R4.filter(g => g.parent).length,
     setMood, setStorm, resize, frameFor(top) { topFree = top; frameCam(); },
     pause(p) { paused = !!p; }, isPaused: () => paused, still(s) { still = !!s; }, speed(k) { speedK = k; }, lamps(on) { lampOn = on ? 1 : 0; applyMood(); },
     grid(on) { gridG.visible = on; farm.visible = true; if (topDown === !on) return; topDown = !on; frameCam(); },
@@ -425,7 +515,7 @@ export async function createWorld(canvas) {
     /* a drop over a crossing; the crate lands there (his answer), dust, a short freeze, a camera kick */
     async drop(p, what, ok) {
       const X = gx(p[0]), Z = gz(p[1]); let fell = null;
-      if (pilot) { await fall(crate(what), planeRoot.position.clone().add(new THREE.Vector3(0, -1.2, 0)), new THREE.Vector3(X, 0, Z)); if (!ok) pilot.bump = 0.5; else pilot.boost = Math.max(pilot.boost, 0.7); return { x: X, z: Z }; }   /* he flew there himself: the crate falls from where he is */
+      if (pilot) { await fall(crate(what), planeRoot.position.clone().add(new THREE.Vector3(0, -1.2, 0)), new THREE.Vector3(X, 0, Z)); if (pilot) { if (!ok) pilot.bump = 0.5; else pilot.boost = Math.max(pilot.boost, 0.7); } return { x: X, z: Z }; }   /* the run can end while the crate falls */   /* he flew there himself: the crate falls from where he is */
       await fly([[X - 2, 12, Z + 26], [X, 9, Z + 3], [X + 1, 9.5, Z - 10], [X + 6, 15, Z - 28]], ok === false ? 2.6 : 2.1, { at: [{ u: 0.5, fn: () => { fell = fall(crate(what), planeRoot.position.clone().add(new THREE.Vector3(0, -1.2, 0)), new THREE.Vector3(X, 0, Z)); } }] });
       if (fell) await fell; return { x: X, z: Z };
     },
@@ -471,6 +561,11 @@ export async function createWorld(canvas) {
       flock = { pilot: true, t: 0, secs: 5.5, dir, x0: dir > 0 ? B.x0 - 14 : B.x1 + 14, x1: dir > 0 ? B.x1 + 14 : B.x0 - 14, z, hit: false, near: 99 };
       return new Promise(res => { flock.res = res; }); },
     birds: sendBirds, climb, flying: () => !!flight || !!flock, flockLive: () => !!flock,
+    boardsAt: () => BOARDS.map((B, i) => ({ i, label: B.s.userData.label, up: B.s.center.x === 1 && B.s.center.y === 0.5, across: B.s.center.x === 0.5 && B.s.center.y === 1 && !B.drop, top: B.s.material.depthTest === false && B.s.material.fog === false, at: screenOf(B.s.getWorldPosition(new THREE.Vector3())), px: Math.abs(screenOf(B.s.getWorldPosition(new THREE.Vector3())).y - screenOf(B.s.getWorldPosition(new THREE.Vector3()).addScaledVector(new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion), B.s.scale.y)).y), ground: screenOf(posts.localToWorld(B.p.clone())) })),   /* REV-G-FLIGHT-3: tests check each board against its line */
+    missMark, missMarks: () => turn.children.filter(o => o.userData && o.userData.miss).map(o => o.userData.miss),
+    roofScreen: () => R4.filter(g => g.parent && g.visible).map(g => { g.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(g.children[0]), top = screenOf(new THREE.Vector3((b.min.x + b.max.x) / 2, b.max.y - (b.max.y - b.min.y) * 0.18, (b.min.z + b.max.z) / 2));
+      const cs = []; for (const X of [b.min.x, b.max.x]) for (const Y of [b.min.y, b.max.y]) for (const Z of [b.min.z, b.max.z]) cs.push(screenOf(new THREE.Vector3(X, Y, Z)));   /* the house's box on the screen, for a test that looks for the part of its roof he can see */
+      return { p: g.userData.p.slice(), roof: top, ground: screenOf(new THREE.Vector3(g.position.x, 0, g.position.z)), box: { x0: Math.min(...cs.map(c => c.x)), x1: Math.max(...cs.map(c => c.x)), y0: Math.min(...cs.map(c => c.y)), y1: Math.max(...cs.map(c => c.y)) } }; }),
     pickAt, planeScreen, screenAtPoint(p) { return screenOf(new THREE.Vector3(gx(p[0]), 0, gz(p[1]))); },
     screenOfGate(i) { const g = G[i]; return g ? screenOf(g.g.position.clone()) : null; }, screenOfField(i) { const f = F[i]; return f ? screenOf(new THREE.Vector3(f.cx, 1, f.cz)) : null; }
   };

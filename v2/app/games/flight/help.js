@@ -14,11 +14,14 @@
     F2: ['Find the biggest corner.', 'One square corner: a right triangle.', 'Wider than a square corner: obtuse. All smaller: acute.', 'Rectangle: 4 square corners. Rhombus: 4 equal sides.', 'Parallelogram: 2 pairs of parallel sides. Trapezoid: just 1 pair.', 'Kite: two short sides meet, two long sides meet.'],
     F3: ['A line of symmetry folds the field into two halves that match.', 'Try each fold: up and down, side to side, corner to corner.', 'A rectangle folds 2 ways. Not on the slant.', 'A square folds 4 ways.'],
     F4: ['Read the sides and the corners first.', 'Count the pairs of parallel sides.', 'Fold it in your mind. Do the halves match?'],
+    R1: ['Start where the two roads meet. That is 0.', 'Count the posts across. That is the first number.', 'Then count the posts up. That is the second number.', 'From the flare: go across first, then up.'],
+    R2: ['Start at a sandbag.', 'Count the jumps across for the side across.', 'Count the jumps up for the side up.', 'A square: all 4 sides the same.', 'A rectangle: 4 square corners. Each corner lines up with two others.'],
+    R3: ['The boat goes along the lines only.', 'It turns once, at a corner on both lines.', 'A tree blocks one corner. Turn at the other one.', 'How far? Count the jumps across. Count the jumps up. Add them.'],
     E1: ['Put your finger on one side. Count it.', 'Go around. Count each side once.', '3 sides: triangle. 4 sides: quadrilateral.', '5 sides: pentagon. 6 sides: hexagon.'],
     E2: ['A square corner is a right angle.', 'Hold the carpenter square in each corner.', 'It fits just right? That is a square corner.', 'Count only the corners that fit.', 'Rectangle: 4 square corners. Rhombus: 4 equal sides, no square corners.'],
     E3: ['Count the sides first. Then name the shape.', 'Check each corner with the square.', 'Count only the corners that fit.']
   };
-  var TAG = { gate: 'Name the point', what: 'Which house?', drop: 'Drop the crate', far: 'How far?', corner: 'The 4th lantern', walk: 'Fly the path', land: 'Land', count: 'Count', roads: 'Two roads' };
+  var TAG = { roof: 'Drop the raft', roofwalk: 'Fly to the roof', wall: 'Close the wall', island: 'Build the island', route: 'Find the open way', routefar: 'How far?', boatfar: 'How far?', gate: 'Name the point', what: 'Which house?', drop: 'Drop the crate', far: 'How far?', corner: 'The 4th lantern', walk: 'Fly the path', land: 'Land', count: 'Count', roads: 'Two roads' };
   window.FLIGHTHELP = {
     esc: esc, nums: nums,
     prompt: function (it) { return { html: nums(it.t), say: it.say, tag: TAG[it.kind] || '' }; },

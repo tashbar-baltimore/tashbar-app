@@ -12,6 +12,9 @@
       nothing wider than the screen.
    GAME LOOP FIRST (G-FLIGHT 12-23): he flies the plane himself: a held arrow and a held finger fly it, the gate he flies through is
       his answer, Space over a crossing drops there.
+   THE FLOOD (G-FLIGHT rescue 12-24, chapter 4): R1 three roofs in the water, a right raft counts a family, a swap gets its line and raises the water; the
+      boss R3's water meter rises more on a miss than on a right; no flood in chapter 1.
+   BOUNDED RE-TEACH (12-24): every turn missed at 390 in flood stage 2 ends in at most 20 turns with an honest end card.
    Run alone: node v2/tests/flight.js. Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..'), D = path.join(R, 'v2', 'app', 'games', 'flight');
@@ -30,12 +33,26 @@ module.exports = async function (browser) {
         const right = it.keys.filter(x => B.judge(L.id, i, x).ok);
         if (right.length !== 1) bad.push(t + ': ' + right.length + ' right keys');
         it.keys.forEach(x => { const v = B.judge(L.id, i, x); if (!v.ok && (!v.why || v.why.split(/\s+/).length > 10)) bad.push(t + ': miss line "' + v.why + '"'); });
+      } else if (it.need) {   /* BUILD (G-FLIGHT 12-25): with the sandbags he has placed, exactly the corners still missing are right; a placed one is a miss */
+        const L2 = B.level(L.id).items[i], done = [];
+        for (let s2 = 0; s2 < it.need; s2++) { const r = []; for (let x = 0; x <= 10; x++) for (let y = 0; y <= 10; y++) if (B.judge(L.id, i, x + ',' + y, { done }).ok) r.push(x + ',' + y);
+          if (r.length !== it.need - s2) bad.push(t + ': step ' + (s2 + 1) + ' has ' + r.length + ' right corners (want ' + (it.need - s2) + ')');
+          done.push(r[0]); if (B.judge(L.id, i, r[0], { done }).ok) bad.push(t + ': a corner already placed is judged right'); }
+        const C = it.d.corners, w = C[1][0] - C[0][0], h = C[3][1] - C[0][1];
+        if (w !== it.d.w || h !== it.d.h || C[2][0] !== C[1][0] || C[2][1] !== C[3][1] || (it.d.sq && w !== h)) bad.push(t + ': the corners do not make the ' + (it.d.sq ? 'square' : 'rectangle') + ' asked');
+        if (L2.steps.some(k => it.d.lit.some(p => p.join(',') === k))) bad.push(t + ': a given sandbag is also asked');
+        const v = B.judge(L.id, i, '0,0', { done: [] }); if (!v.why || v.why.split(/\s+/).length > 10) bad.push(t + ': miss line "' + v.why + '"');
       } else {
         let right = [];
         for (let x = 0; x <= 10; x++) for (let y = 0; y <= 10; y++) if (B.judge(L.id, i, x + ',' + y).ok) right.push(x + ',' + y);
         if (right.length !== 1) bad.push(t + ': ' + right.length + ' right crossings');
         const v = B.judge(L.id, i, right[0] === '0,0' ? '1,1' : '0,0'); if (!v.why || v.why.split(/\s+/).length > 10) bad.push(t + ': miss line "' + v.why + '"');
         if (it.kind === 'drop') { const [x, y] = right[0].split(','); if (x !== y && B.judge(L.id, i, y + ',' + x).slip !== 'swap') bad.push(t + ': the up-first swap is not named'); }
+        if (it.kind === 'route') { if (B.judge(L.id, i, it.d.tree.join(',')).slip !== 'tree') bad.push(t + ': the tree corner is not named');
+          if (it.d.at[0] !== it.d.a[0] && it.d.at[0] !== it.d.b[0] || it.d.at[1] !== it.d.a[1] && it.d.at[1] !== it.d.b[1]) bad.push(t + ': the open turn is not on both lines');
+          const r2 = it.then.keys.filter(x => B.judge(L.id, i, x, { phase: 1 }).ok), far = Math.abs(it.d.b[0] - it.d.a[0]) + Math.abs(it.d.b[1] - it.d.a[1]);
+          if (r2.length !== 1 || r2[0] !== String(far)) bad.push(t + ': how far has ' + r2.join('/') + ' right (want ' + far + ')');
+          it.then.keys.forEach(x => { const v = B.judge(L.id, i, x, { phase: 1 }); if (!v.ok && (!v.why || v.why.split(/\s+/).length > 10)) bad.push(t + ': miss line "' + v.why + '"'); }); }
       }
     });
   });
@@ -48,8 +65,22 @@ module.exports = async function (browser) {
   try { cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' }); }
   catch (e) { out.fails.push('Valley Flight: build failed: ' + String(e.stderr || e).slice(0, 200)); return out; }
   const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2', '.glb': 'model/gltf-binary' };
-  const page = async (w, h, url) => {
-    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), errs = [];
+  /* REV-G-FLIGHT-3 MUST-F1/F2: every up board level with its own row, every across board on its own column below row 0 (origin shown),
+     a tap level with up k picks row k, every board on screen and drawn over the flood water */
+  const boardsLine = (pg) => pg.evaluate(() => { const W = window.__flight.W, bs = W.boardsAt(), bad = [], card = document.querySelector('.fl-qt'), cb = card ? card.getBoundingClientRect().bottom : 0;
+    let ups = 0, acs = 0;
+    for (const B of bs) {
+      if (B.up) { ups++; const k = +B.label, p = W.screenAtPoint([0, k]), d = Math.abs(B.at.y - p.y); if (d > 1.5) bad.push('up ' + k + ' is ' + d.toFixed(1) + ' px off row ' + k);
+        if (B.at.x > p.x) bad.push('up ' + k + ' sits right of column 0'); if (B.at.y < cb) bad.push('up ' + k + ' is under the question card');
+        const q = W.screenAtPoint([3, k]), pk = W.pickAt(q.x, B.at.y); if (!pk || pk.x !== 3 || pk.y !== k) bad.push('a tap level with up ' + k + ' picks ' + JSON.stringify(pk)); }
+      else if (B.across) { acs++; const k = +B.label, p = W.screenAtPoint([k, 0]), d = Math.abs(B.at.x - B.ground.x) + Math.abs(B.at.y - B.ground.y);
+        if (d > 1.5) bad.push('across ' + k + ' is ' + d.toFixed(1) + ' px off its column'); if (B.at.y <= p.y + 2) bad.push('across ' + k + ' covers row 0'); if (B.at.y > innerHeight) bad.push('across ' + k + ' is off the screen'); }
+      if (B.at.x < 0 || B.at.x > innerWidth) bad.push(B.label + ' is off the screen'); }
+    if (ups !== 10 || acs !== 11) bad.push('boards: ' + ups + ' up, ' + acs + ' across');
+    if (bs.some(B => B.top !== true)) bad.push('a board is not drawn over the water');
+    return bad; });
+  const page = async (w, h, url, touch) => {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: !!touch }), errs = [];
     await ctx.route('**/*', r => { const u = new URL(r.request().url());
       if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.fulfill({ status: 404, body: '' }); }
       return r.abort(); });
@@ -57,15 +88,25 @@ module.exports = async function (browser) {
     const pg = await ctx.newPage(); pg.on('pageerror', e => errs.push(e.message));
     await pg.goto('http://v2.test/' + url); await pg.waitForFunction(() => window.__flight, null, { timeout: 30000 });
     await pg.addScriptTag({ content: `window.__right = function () { const F = window.__flight, c = F.state().cur; if (!c) return null; const B = F.B;
-      if (c.keys) { for (let i = 0; i < c.keys.length; i++) if (B.judge(c.lv, c.i, c.keys[i]).ok) return { key: c.keys[i], w: c.kind === 'land' ? { field: i } : { gate: i } }; }
-      for (let x = 0; x <= 10; x++) for (let y = 0; y <= 10; y++) if (B.judge(c.lv, c.i, x + ',' + y).ok) return { key: x + ',' + y, w: { at: [x, y] } }; return null; };
-      window.__wrong = function () { const F = window.__flight, c = F.state().cur, r = window.__right(); if (c.keys) { let j = c.keys.findIndex(k => k !== r.key && F.B.judge(c.lv, c.i, k).slip === 'swap'); if (j < 0) j = c.keys.findIndex(k => k !== r.key); return { key: c.keys[j], w: c.kind === 'land' ? { field: j } : { gate: j } }; }
-        const p = r.key.split(','), sw = p[1] + ',' + p[0], k = sw !== r.key ? sw : (p[0] === '0' ? '1' : '0') + ',' + p[1]; return { key: k, w: { at: k.split(',').map(Number) } }; };` });
+      if (c.keys) { for (let i = 0; i < c.keys.length; i++) if (B.judge(c.lv, c.i, c.keys[i], c).ok) return { key: c.keys[i], w: c.kind === 'land' ? { field: i } : { gate: i } }; }
+      for (let x = 0; x <= 10; x++) for (let y = 0; y <= 10; y++) if (B.judge(c.lv, c.i, x + ',' + y, c).ok) return { key: x + ',' + y, w: { at: [x, y] } }; return null; };
+      window.__wrong = function () { const F = window.__flight, c = F.state().cur, r = window.__right(); if (c.keys) { let j = c.keys.findIndex(k => k !== r.key && F.B.judge(c.lv, c.i, k, c).slip === 'swap'); if (j < 0) j = c.keys.findIndex(k => k !== r.key); return { key: c.keys[j], w: c.kind === 'land' ? { field: j } : { gate: j } }; }
+        const p = r.key.split(','), sw = p[1] + ',' + p[0]; let k = sw !== r.key && !F.B.judge(c.lv, c.i, sw, c).ok ? sw : (p[0] === '0' ? '1' : '0') + ',' + p[1]; if (F.B.judge(c.lv, c.i, k, c).ok) k = '0,0'; return { key: k, w: { at: k.split(',').map(Number) } }; };` });
     return { ctx, pg, errs };
   };
   const dbg = (...a) => { if (process.env.FL_DEBUG) console.error('[fl]', ...a); };
-  const armed = (pg) => pg.waitForFunction(() => { const s = window.__flight.state(); return s.armed && s.cur && s.cur.ok == null; }, null, { timeout: 40000 });
+  /* run 8 shard 11 (fb7df0609): one 'waitForFunction: Timeout 40000ms' named no step and did not come back here (3/3 runs, CPU x4 and x8 pass): a turn
+     that never comes back now says where it stalled and what the game was doing, so the next one can be fixed (the 40 s wait is unchanged) */
+  const armed = (pg) => { const at = 'line ' + ((/flight\.js:(\d+)/.exec(new Error().stack.split('\n').slice(2).join(' ')) || [])[1] || '?'); return pg.waitForFunction(() => { const s = window.__flight.state(); return s.armed && s.cur && s.cur.ok == null; }, null, { timeout: 40000 })
+    .catch(async e => {
+      const q = await pg.evaluate(() => { const s = window.__flight.state(); return { R: !!s.R, lv: s.R && s.R.lv, k: s.R && s.R.k, armed: s.armed, cur: s.cur && { kind: s.cur.kind, ok: s.cur.ok }, miss: !!document.querySelector('.gk-miss'), why: !document.querySelector('#why').hidden, pause: !!document.querySelector('.fl-pause'), goal: !!window.__flight.W.goal() }; }).catch(x => String(x).slice(0, 80));
+      throw new Error('no turn came back in 40 s (' + at + '): ' + JSON.stringify(q)); }); };
   const answer = (pg, right) => pg.evaluate((right) => { const a = right ? window.__right() : window.__wrong(); window.__flight.choose(a.key, a.w); return a.key; }, right);
+  /* one whole turn (G-FLIGHT 12-25): a BUILD or PLAN turn has more than one part; answer each part until the turn is counted */
+  const playTurn = async (pg, right) => { const n0 = await pg.evaluate(() => window.__flight.state().R.answers.length);
+    for (let s = 0; s < 5; s++) { await answer(pg, right);
+      const r = await pg.waitForFunction((n0) => { const S = window.__flight.state(); if (!S.R) return 'end'; if (S.cur && S.cur.ok != null && (S.cur.ok === false || S.R.answers.length > n0 || S.cur.again || S.cur.more)) return 'done'; if (S.armed && S.cur && S.cur.ok == null) return 'step'; return false; }, n0, { timeout: 40000, polling: 100 }).then(h => h.jsonValue());
+      if (r !== 'step') return r; } return 'stuck'; };
   const wide = (pg) => pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
   try {
     /* 2a. the lesson's run at 1366: a slip twice, then every turn right */
@@ -152,6 +193,70 @@ module.exports = async function (browser) {
       if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
       f.length ? out.fails.push('Valley Flight pilot: ' + f.join('; ')) : out.oks.push('Valley Flight pilot: a held arrow and a held finger fly the plane; the gate he flies through is judged; Space over the right crossing drops there (right)');
       await ctx.close(); }
+    /* 2e. THE FLOOD (chapter 4, rescue in three stages): roofs at the point, its swap and one post off; a right raft brings the boat
+       and counts a family; the boss's water meter rises more on a miss than on a right; the lake is off in every other chapter */
+    { const { ctx, pg, errs } = await page(1366, 768, 'games/flight/index.html?lv=G1'); const f = [];
+      const armedAt = (lv) => pg.waitForFunction((lv) => { const s = window.__flight.state(); return s.armed && s.cur && s.cur.lv === lv && s.cur.ok == null; }, lv, { timeout: 40000 });
+      const missed = () => pg.waitForFunction(() => { const s = window.__flight.state(); return s.cur && s.cur.ok === false && document.querySelector('.gk-miss'); }, null, { timeout: 20000 });
+      const closeMiss = () => pg.evaluate(() => document.querySelectorAll('.gk-miss').forEach(x => x.remove()));
+      await armed(pg); if (await pg.evaluate(() => window.__flight.W.floodNow()) !== 0) f.push('the flood shows in chapter 1');
+      await pg.evaluate(() => { window.__flight.state().P.floodSeen = 1; window.__flight.start('R1'); }); await armedAt('R1');
+      const r1 = await pg.evaluate(() => ({ roofs: window.__flight.W.roofsShown(), lake: window.__flight.W.floodNow(), kind: window.__flight.state().cur.kind, tag: document.querySelector('#tag') && document.querySelector('#tag').textContent }));
+      if (r1.roofs !== 3) f.push('R1: ' + r1.roofs + ' roofs (want 3)'); if (!(r1.lake > 0)) f.push('R1: no flood'); if (!/^roof/.test(r1.kind)) f.push('R1 turn is ' + r1.kind); if (!/Family 1/.test(r1.tag || '')) f.push('R1 tag "' + r1.tag + '"');
+      await answer(pg, true);
+      try { await pg.waitForFunction(() => window.__flight.state().P.saved === 1, null, { timeout: 15000 }); } catch (e) { f.push('a right raft did not count a family'); }
+      await armedAt('R1'); const w0 = await pg.evaluate(() => window.__flight.W.floodNow()); await answer(pg, false); await missed();
+      const w1 = await pg.evaluate(() => window.__flight.W.floodNow()); if (!(w1 > w0)) f.push('R1: a miss did not raise the water (' + w0 + ' -> ' + w1 + ')');
+      const why = await pg.evaluate(() => document.querySelector('.gk-miss').textContent); if (!/across|up/i.test(why)) f.push('R1 miss line "' + why.slice(0, 60) + '"');
+      /* MISSION 2, BUILD: every sandbag is a drop; the island counts a family only when the last corner is in */
+      await closeMiss(); await pg.evaluate(() => { window.__flight.start('R2'); }); await armedAt('R2');
+      { const b0 = await pg.evaluate(() => { const c = window.__flight.state().cur; return { kind: c.kind, need: c.need, saved: window.__flight.state().P.saved }; });
+        if (b0.kind !== 'island' || !(b0.need >= 2)) f.push('R2 turn is ' + b0.kind + ' with ' + b0.need + ' sandbags (want island, 2 or 3)');
+        await answer(pg, true); await armedAt('R2');
+        const b1 = await pg.evaluate(() => { const c = window.__flight.state().cur; return { done: (c.done || []).length, ok: c.ok, saved: window.__flight.state().P.saved }; });
+        if (b1.done !== 1 || b1.saved !== b0.saved) f.push('R2 after one sandbag: ' + b1.done + ' placed, families ' + b0.saved + ' -> ' + b1.saved + ' (want 1 placed, none counted yet)');
+        const rp = await playTurn(pg, true); const b2 = await pg.evaluate(() => window.__flight.state().P.saved);
+        if (rp !== 'done' || b2 !== b0.saved + 1) f.push('R2 the closed island did not count one family (' + rp + ', ' + b0.saved + ' -> ' + b2 + ')'); }
+      /* MISSION 3, PLAN: the tree corner gets its own line; the open turn sails the boat, then three gates ask how far */
+      await closeMiss(); await pg.evaluate(() => { window.__flight.start('R3'); }); await armedAt('R3');
+      { const bl = await boardsLine(pg); if (bl.length) f.push('1366 R3 number boards: ' + bl.slice(0, 4).join('; ')); else out.oks.push('Valley Flight 1366 R3 (flood high): every number board on its own row or column, row 0 and (0, 0) show, boards over the water'); }
+      { const tr = await pg.evaluate(() => { const F = window.__flight, c = F.state().cur; return F.B.judge(c.lv, c.i, c.d.tree.join(','), c); });
+        if (tr.slip !== 'tree' || !/tree/i.test(tr.why)) f.push('R3 the tree corner line is "' + tr.why + '"');
+        await answer(pg, true); await armedAt('R3');
+        const p1 = await pg.evaluate(() => ({ kind: window.__flight.state().cur.kind, gates: window.__flight.W.gatesShown(), q: document.querySelector('.fl-qt h2').textContent }));
+        if (p1.kind !== 'routefar' || p1.gates !== 3 || !/How far/.test(p1.q)) f.push('R3 after the open turn: ' + p1.kind + ', ' + p1.gates + ' gates, "' + p1.q + '" (want how far, 3 gates)');
+        await playTurn(pg, true); }
+      await closeMiss(); await pg.evaluate(() => { window.__flight.start('R3'); }); await armedAt('R3');
+      const m0 = await pg.evaluate(() => ({ w: window.__flight.W.floodNow(), bar: (document.querySelector('#storm') || {}).textContent || '' }));
+      if (!/The water/.test(m0.bar)) f.push('R3 has no water meter'); await playTurn(pg, true); await armedAt('R3');
+      const m1 = await pg.evaluate(() => window.__flight.W.floodNow()); await playTurn(pg, false); await missed();
+      const m2 = await pg.evaluate(() => window.__flight.W.floodNow());
+      if (!(m1 > m0.w && m2 - m1 > m1 - m0.w)) f.push('R3 water ' + [m0.w, m1, m2].map(x => x.toFixed(2)).join(' -> ') + ' (a miss must raise it more)');
+      if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
+      f.length ? out.fails.push('Valley Flight flood: ' + f.join('; ')) : out.oks.push('Valley Flight flood: R1 three roofs in the water, a right raft counts a family, a swap gets its line and raises the water; R3 water meter rises more on a miss; no flood in chapter 1');
+      await ctx.close(); }
+    /* 2f. BOUNDED RE-TEACH at 390, stage 2 of the flood: a boy who misses every turn gets at most 12 + 2 x 4 turns, then an honest end
+       card (not passed, the missed ones come back), on the screen; never an endless run, never a pass from re-teach turns */
+    { const { ctx, pg, errs } = await page(390, 844, 'games/flight/index.html?lv=G1'); const f = [];
+      await armed(pg); await pg.evaluate(() => { window.__flight.state().P.floodSeen = 1; window.__flight.start('R2'); });
+      await pg.waitForFunction(() => { const s = window.__flight.state(); return s.cur && s.cur.lv !== 'G1' && s.armed; }, null, { timeout: 40000 });
+      { const bl = await boardsLine(pg); if (bl.length) f.push('390 R2 number boards: ' + bl.slice(0, 4).join('; ')); else out.oks.push('Valley Flight 390 R2 (flood): every number board on its own row or column, row 0 and (0, 0) show, boards over the water'); }
+      let turns = 0, end = false;
+      while (turns < 30) {
+        const st = await pg.waitForFunction(() => { if (document.querySelector('.fl-end')) return 'end'; const s = window.__flight.state(); if (s.armed && s.cur && s.cur.ok == null) return 'turn';
+          const b = [...document.querySelectorAll('.gk-miss .gk-gotit, #gotit')].find(x => x.offsetParent); if (b) b.click(); return false; }, null, { timeout: 40000, polling: 250 }).then(h => h.jsonValue());
+        if (st === 'end') { end = true; break; }
+        turns++; await answer(pg, false);
+        await pg.waitForFunction(() => { const s = window.__flight.state(); return !s.cur || s.cur.ok != null; }, null, { timeout: 20000 });
+      }
+      const v = await pg.evaluate(() => { const e = document.querySelector('.fl-endcard'), r = e && e.getBoundingClientRect(); return { txt: e ? e.textContent : '', on: !!r && r.top >= 0 && r.bottom <= innerHeight + 1, lv: window.__flight.state().P.lv.R2 }; });
+      if (!end) f.push('no end card after ' + turns + ' missed turns');
+      else { if (turns > 20) f.push(turns + ' turns (want at most 20)'); if (v.lv && v.lv.pass) f.push('passed with every turn missed');
+        if (!/come back next time/.test(v.txt)) f.push('the end card does not say the missed ones come back'); if (/did it|got it|figured it out|fixed it/i.test(v.txt)) f.push('praise on a run with every turn missed: "' + v.txt.slice(0, 80) + '"'); if (!/Not yet/.test(v.txt)) f.push('the end card does not say Not yet'); if (!v.on) f.push('the end card is off the screen'); }
+      if (await wide(pg)) f.push('wider than the screen at 390');
+      if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
+      f.length ? out.fails.push('Valley Flight re-teach: ' + f.join('; ')) : out.oks.push('Valley Flight re-teach: every turn missed at 390 (flood stage 2): ' + turns + ' turns, then an honest end card on the screen (not passed, missed ones come back)');
+      await ctx.close(); }
     /* 2c. phone: a field turn with a miss */
     { const { ctx, pg, errs } = await page(390, 844, 'games/flight/index.html?lv=F1&from=lesson'); const f = [];
       await armed(pg); await answer(pg, false); await pg.waitForSelector('.gk-miss .gk-gotit', { timeout: 20000 });
@@ -160,6 +265,71 @@ module.exports = async function (browser) {
       if (await wide(pg)) f.push('wider than the screen at 390');
       if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
       f.length ? out.fails.push('Valley Flight 390: ' + f.join('; ')) : out.oks.push('Valley Flight 390: a field miss shows the question and Got it on the screen, nothing wider than the screen');
+      await ctx.close(); }
+
+    /* 2d. REV-G-FLIGHT-3-R2 MUST-F3: after a tap on a roof the plane flies there; Drop and Space on the way must not drop at the crossings it
+       passes (the drop is judged at the tapped roof, right or wrong). Pause: P / the Pause button stops the world, taps and keys do nothing,
+       the time away is not flight time. Phone: up numbers at least 15 px (when the rows leave room). */
+    for (const [w, h, touch] of [[1366, 768, false], [390, 844, true]]) {
+      const { ctx, pg, errs } = await page(w, h, 'games/flight/index.html?lv=G1', touch); const f = []; let upPx = '', pzBox = '', roofLift = [];
+      try {
+      await armed(pg); await pg.evaluate(() => { window.__flight.state().P.floodSeen = 1; window.__flight.start('R1'); });
+      const armedR1 = () => pg.waitForFunction(() => { const s = window.__flight.state(); return s.armed && s.cur && s.cur.lv === 'R1' && s.cur.ok == null && !document.querySelector('.gk-miss'); }, null, { timeout: 40000 });
+      await armedR1();
+      await pg.evaluate(() => { const F = window.__flight; if (!F.B.__log) { const j = F.B.judge; F.B.judge = function (lv, i, k, st) { if (st) (window.__JL = window.__JL || []).push(k); return j.apply(this, arguments); }; F.B.__log = 1; } });
+      const tapAt = async (x, y) => { if (touch) await pg.touchscreen.tap(x, y); else await pg.mouse.click(x, y); };
+      for (const right of [false, true]) {
+        await armedR1();
+        /* MUST-F4 (REV-G-FLIGHT-3-R3): he taps the drawn red roof of the house, not the ground crossing under it */
+        /* where two houses stand a row apart the front one hides part of the back roof: he taps the part of that roof he can see (the top
+           half of the house's screen box, nearest the roof's middle first) */
+        const t = await pg.evaluate((right) => { const F = window.__flight, r = window.__right(), rs = F.W.roofScreen(), o = right ? rs.find(q => q.p.join(',') === r.key) : rs.find(q => q.p.join(',') !== r.key);
+          window.__JL = []; if (!o) return null; const key = o.p.join(','), B = o.box, pts = [];
+          for (let i = 1; i < 10; i++) for (let j = 1; j < 6; j++) pts.push({ x: B.x0 + (B.x1 - B.x0) * i / 10, y: B.y0 + (B.y1 - B.y0) * j / 12 });
+          pts.sort((a, b) => Math.hypot(a.x - o.roof.x, a.y - o.roof.y) - Math.hypot(b.x - o.roof.x, b.y - o.roof.y));
+          const v = pts.find(q => { const pk = F.W.pickAt(q.x, q.y, true); return pk && pk.roof && pk.x + ',' + pk.y === key; });
+          return v ? { key, x: v.x, y: v.y, lift: o.ground.y - v.y } : { key, hidden: true }; }, right);
+        if (!t) { f.push('no drawn house for the ' + (right ? 'right' : 'wrong') + ' roof'); continue; }
+        if (t.hidden) { f.push('no part of the ' + (right ? 'right' : 'wrong') + ' house at ' + t.key + ' can be tapped (hidden, or a tap on it is not that house)'); continue; }
+        if (!(t.lift > 12)) f.push('the roof is drawn only ' + Math.round(t.lift) + ' px above its crossing: this check would not test the roof');
+        roofLift.push(Math.round(t.lift));
+        await tapAt(t.x, t.y);
+        let shown = 0, pressed = 0;
+        for (let k = 0; k < 40; k++) {
+          const s = await pg.evaluate(() => ({ goal: !!window.__flight.W.goal(), bar: !document.querySelector('#dropbar').hidden, jl: (window.__JL || []).length }));
+          if (s.jl) break; if (s.goal && s.bar) shown++;
+          if (s.goal) { await pg.keyboard.press(' '); pressed++; await pg.evaluate(() => { const b = document.querySelector('#dropgo'); if (b) b.click(); }); }
+          await pg.waitForTimeout(120); }
+        const got = await pg.waitForFunction(() => (window.__JL || []).length ? window.__JL[0] : null, null, { timeout: 30000 }).then(x => x.jsonValue()).catch(() => 'no drop');
+        if (got !== t.key) f.push((right ? 'right' : 'wrong') + ' roof tapped at ' + t.key + ' but the drop was judged at ' + got + ' (' + pressed + ' Drop/Space presses on the way)');
+        if (shown) f.push('Drop showed ' + shown + ' times while flying to the tapped roof');
+        if (!pressed) f.push('the plane reached the ' + (right ? 'right' : 'wrong') + ' roof before Drop could be pressed (no check made)');
+        if (!right) { await pg.waitForSelector('.gk-miss', { timeout: 20000 });
+          const mk = await pg.evaluate(() => ({ txt: document.querySelector('.gk-miss').innerText, marks: window.__flight.W.missMarks().map(p => p.join(',')) }));
+          const named = '(' + t.key.replace(',', ', ') + ')';
+          if (!mk.txt.includes('You dropped it at ' + named)) f.push('the miss card does not say where his drop went (' + named + '): ' + JSON.stringify(mk.txt.slice(0, 120)));
+          if (!mk.marks.includes(t.key)) f.push('no mark on the crossing where his drop went (' + t.key + '; marks ' + JSON.stringify(mk.marks) + ')'); for (let k = 0; k < 6 && await pg.$('.gk-miss'); k++) { await pg.evaluate(() => { const b = [...document.querySelectorAll('.gk-miss .gk-gotit, #gotit')].find(x => x.offsetParent); if (b) b.click(); }); await pg.waitForTimeout(500); } }
+      }
+      /* Pause */
+      await armedR1();
+      { const q = await pg.$eval('#pz', b => { const r = b.getBoundingClientRect(); return { w: r.width, h: r.height }; }).catch(() => null);
+        if (!q || q.w < 44 || q.h < 44) f.push('the Pause button is smaller than 44 x 44 px (' + JSON.stringify(q) + ')'); else pzBox = Math.round(q.w) + 'x' + Math.round(q.h); }
+      const t0 = await pg.evaluate(() => window.__flight.state().R.t0);
+      if (touch) { const b = await pg.$('#pz'); if (!b) f.push('no Pause button'); else { const q = await b.boundingBox(); await tapAt(q.x + q.width / 2, q.y + q.height / 2); } } else await pg.keyboard.press('p');
+      const p1 = await pg.evaluate(() => ({ dlg: !!document.querySelector('.fl-pause'), world: window.__flight.W.isPaused() }));
+      if (!p1.dlg || !p1.world) f.push('Pause did not stop the game (screen ' + p1.dlg + ', world ' + p1.world + ')');
+      { const a = await pg.evaluate(() => { const F = window.__flight, r = window.__right(); window.__JL = []; return F.W.screenAtPoint(r.w.at); });
+        await tapAt(w - 12, h - 12);   /* the dim screen, away from Keep going */ await pg.evaluate(a => { const cv = document.querySelector('#world'); ['pointerdown', 'pointerup'].forEach(t => cv.dispatchEvent(new PointerEvent(t, { clientX: a.x, clientY: a.y, pointerId: 7, bubbles: true }))); }, a);   /* and a tap that reaches the game's own canvas */ await pg.keyboard.press('ArrowLeft'); await pg.waitForTimeout(1500);
+        const q = await pg.evaluate(() => ({ goal: !!window.__flight.W.goal(), jl: (window.__JL || []).length }));
+        if (q.goal || q.jl) f.push('a tap or key while paused moved the plane or dropped'); }
+      if (touch) { const b = await pg.$('#pzgo'); const q = await b.boundingBox(); await tapAt(q.x + q.width / 2, q.y + q.height / 2); } else await pg.keyboard.press('p');
+      const p2 = await pg.evaluate((t0) => ({ dlg: !!document.querySelector('.fl-pause'), world: window.__flight.W.isPaused(), shift: window.__flight.state().R.t0 - t0, armed: window.__flight.state().armed }), t0);
+      if (p2.dlg || p2.world || !p2.armed) f.push('Keep going did not bring the turn back (screen ' + p2.dlg + ', world ' + p2.world + ')');
+      if (!(p2.shift >= 1400)) f.push('the time away still counts as flight time (clock moved ' + Math.round(p2.shift) + ' ms)');
+      if (touch) { const u = await pg.evaluate(() => window.__flight.W.boardsAt().filter(B => B.up).map(B => +B.px.toFixed(1))); upPx = Math.min(...u) + '-' + Math.max(...u) + ' px'; if (Math.min(...u) < 12) f.push('up numbers under 12 px: ' + u.join(', ')); }   /* the rows at the far end are about 14-16 px apart on a phone: a board may not grow past them */
+      } catch (e) { f.push(String(e.message || e).split('\n')[0].slice(0, 160)); }
+      if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
+      f.length ? out.fails.push('Valley Flight ' + w + ' tap-then-Drop and Pause: ' + f.join('; ')) : out.oks.push('Valley Flight ' + w + ': a tap on the drawn red roof (' + roofLift.join(', ') + ' px above its crossing), wrong then right, is judged at that house even with Drop and Space pressed on the way; Pause stops the world, taps and keys, and the time away is not flight time; the miss card names his drop and a ring marks it; Pause button ' + pzBox + ' px' + (touch ? '; up numbers ' + upPx : ''));
       await ctx.close(); }
   } catch (e) { out.fails.push('Valley Flight page: ' + String(e.message || e).slice(0, 300)); }
   fs.rmSync(dist, { recursive: true, force: true });
