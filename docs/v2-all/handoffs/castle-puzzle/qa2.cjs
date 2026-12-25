@@ -81,7 +81,7 @@ async function run(mode, size) {
   /* follow the guided steps, with one wrong step on purpose to see the correction */
   async function guided(s) {
     await shot(s.wing + '-5-guided');
-    ok(await p.evaluate(() => document.getElementById('guide').className.indexOf('on') >= 0), `${s.wing}: the guided step list shows`);
+    ok(await p.evaluate(() => document.getElementById('guide').className.indexOf('on') >= 0), `${s.wing}: the guided step list shows`); ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${s.wing}: nothing wider than the screen during the guided steps`);
     const x0 = s.x0;
     if (s.wing === 'A') { const n = await answer(s), B = Math.floor(n / 10), O = n % 10;
       if (s.item.lv === 'A2' || s.item.lv === 'K2') { await crankTo(x0, 'beams', B + 1, 2); await p.waitForTimeout(200); ok(/Take one back/.test(await sayText()), 'A guided: one beam too many gets an instant correction'); }
@@ -98,7 +98,7 @@ async function run(mode, size) {
       if (z.anchor !== null) await backBtn();
       const over = k + d >= 0 && k + d <= z.railN;
       for (let c = k0; c !== k; c += d) { await tapSel(d > 0 ? '#rNext' : '#rPrev'); await until(u => u.heroK === c + d, 9000, 'step'); }
-      if (over) { await tapSel(d > 0 ? '#rNext' : '#rPrev'); await until(u => u.heroK === k + d, 9000, 'overshoot'); await p.waitForTimeout(150); ok(/Past it/.test(await sayText()), 'C guided: one step too far gets an instant correction'); await tapSel(d > 0 ? '#rPrev' : '#rNext'); await until(u => u.heroK === k, 9000, 'back'); }
+      if (over) { await tapSel(d > 0 ? '#rNext' : '#rPrev'); await until(u => u.heroK === k + d, 9000, 'overshoot'); await p.waitForTimeout(150); { const st = await sayText(); ok(/Past it/.test(st), 'C guided: one step too far gets an instant correction: ' + st.slice(0, 80)); }; await tapSel(d > 0 ? '#rPrev' : '#rNext'); await until(u => u.heroK === k, 9000, 'back'); }
       const cnt = await p.evaluate(() => [...document.querySelectorAll('#ticks .c')].filter(e => e.textContent).length); ok(cnt === Math.abs(k - k0), `C guided: the rail pad counts the ${Math.abs(k - k0)} steps with him (${cnt})`);
       await tapSel('#rDrop'); await until(u => u.anchor === k, 9000, 'drop'); await tapSel('#rPull'); }
     const after = await until(z => !z.guide || z.open, 15000, 'guided done');

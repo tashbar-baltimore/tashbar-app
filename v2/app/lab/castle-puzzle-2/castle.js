@@ -311,7 +311,7 @@ var GC = {
     walkTo([[Math.floor(x), 6]], function () { guideCheck(r); railPad(); if (then) then(); }, [x, RY]); },
   tap: function (r, tx, ty, px) { var lx = tx - r.x0;
     if (lx === 11 && ty === 2) { walkTo(nextTo(tx, ty), function () { GC.pull(r); }); return true; }
-    if (ty === 6 && lx >= 1 && lx <= 11 && !r.open) { var k = GC.snap(r, px); GC.goK(r, k, function () { if (!r.open) GC.setAnchor(r, k); }); return true; }
+    if (ty === 6 && lx >= 1 && lx <= 11 && !r.open) { var k = GC.snap(r, px); GC.goK(r, k, function () { if (!r.open && !r.guide) GC.setAnchor(r, k); }); return true; }
     return false; },
   judge: function (it, s) { return RIVERBANK.judge(it.lv, it.i, s); },
   good: function (r) { r.anim = { k: 'lower', t: 0 }; },
@@ -324,9 +324,9 @@ var GC = {
     r.count = { k0: k0, kR: kR };
     return [{ t: 'Each step on the rail is <b>' + step + '</b>. Go to ' + (it.from ? 'the lamp, <b>' + esc(it.from.label) + '</b>' : '<b>' + fracLabel(Math.max(L.lo, 0)) + '</b>') + '.', ok: function () { var h = GC.heroK(r); return h === k0 || h === kR; } },
       { t: esc(j.rule || '') + ' Count <b>' + m + ' step' + (m === 1 ? '' : 's') + ' ' + dir + '</b> (the numbers on the rail count with you).', ok: function () { return GC.heroK(r) === kR || r.anchor === kR; },
-        warn: function () { var h = GC.heroK(r); if (h == null) return null; return (kR >= k0 ? h > kR : h < kR) ? 'Past it: that is more than ' + m + ' steps. Go back one.' : null; } },
+        warn: function () { var h = GC.heroK(r); if (h == null) return null; return (kR >= k0 ? h > kR : h < kR) ? 'Past it: that is more than ' + m + (m === 1 ? ' step' : ' steps') + '. Go back one.' : null; } },
       { t: 'Drop the anchor here.', ok: function () { return r.anchor === kR; }, warn: function () { var h = GC.heroK(r); if (r.anchor != null && r.anchor !== kR) return 'The anchor is not on step ' + m + '. Pick it up (X) and drop it on step ' + m + '.';
-          if (h != null && h !== kR) return (kR >= k0 ? h > kR : h < kR) ? 'Past it: that is more than ' + m + ' steps. Go back one.' : 'Not there yet: go on to step ' + m + '.'; return null; } },
+          if (h != null && h !== kR) return (kR >= k0 ? h > kR : h < kR) ? 'Past it: that is more than ' + m + (m === 1 ? ' step' : ' steps') + '. Go back one.' : 'Not there yet: go on to step ' + m + '.'; return null; } },
       { t: 'Pull the lever.', ok: function () { return false; } }]; },
   demo: function (r, it) { var j = RIVERBANK.judge(it.lv, it.i, ''), g = it.it.gates.filter(function (x) { return x.key === j.right; })[0], L = it.it.line, x0 = r.x0, st = [];
     var kR = Math.round((g.v - L.lo) / L.tick), k0 = it.it.from ? Math.round((it.it.from.v - L.lo) / L.tick) : Math.round((Math.max(L.lo, 0) - L.lo) / L.tick), dir = kR >= k0 ? 1 : -1;
@@ -361,7 +361,7 @@ var GC = {
 var G = { A: GA, B: GB, C: GC };
 
 /* ---------------- drawing helpers ---------------- */
-function label(t, x, y, size, color, align) { ctx.font = '700 ' + Math.max(11, size) + 'px system-ui,sans-serif'; ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = color || '#fff'; ctx.fillText(t, x, y); }
+function label(t, x, y, size, color, align, maxW) { ctx.font = '700 ' + Math.max(11, size) + 'px system-ui,sans-serif'; ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = color || '#fff'; if (maxW) ctx.fillText(t, x, y, maxW); else ctx.fillText(t, x, y); }
 function plaque(x, y, w, h, t) { ctx.fillStyle = '#2b221d'; ctx.fillRect(x, y, w, h); ctx.strokeStyle = '#c9a45a'; ctx.lineWidth = 2; ctx.strokeRect(x + 2, y + 2, w - 4, h - 4); ctx.font = '800 ' + Math.max(12, h * 0.56) + 'px system-ui,sans-serif'; var s = Math.min(1, (w - 12) / Math.max(1, ctx.measureText(t).width)); label(t, x + w / 2, y + h / 2, Math.max(12, h * 0.56 * s), '#f3c95a'); }
 function banner(x, y, S, c) { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 0.7 * S, y); ctx.lineTo(x + 0.7 * S, y + 0.85 * S); ctx.lineTo(x + 0.35 * S, y + 0.65 * S); ctx.lineTo(x, y + 0.85 * S); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#f3c95a'; ctx.lineWidth = 1.5; ctx.stroke(); }
 function drawGate(r, x, y, S) { var up = r.open ? 1 : 0; if (r.anim && r.anim.k === 'rise') up = Math.min(1, r.anim.t / 0.8); if (r.anim && r.anim.k === 'show') up = r.anim.t < 0.6 ? r.anim.t / 0.6 : r.anim.t < 1 ? 1 : Math.max(0, 1 - (r.anim.t - 1) / 0.3); if (r.anim && r.anim.k === 'jam') up = Math.sin(Math.min(1, r.anim.t / 0.9) * Math.PI) * 0.3;
@@ -505,7 +505,7 @@ function railPad() { var el = $('rail'), r = scene === 'wing' && wing.id === 'C'
   $('rTitle').textContent = 'Measuring rail: ' + (n) + ' steps of ' + fracLabel(it.line.tick) + (have.sled ? ' · Rail Sled on' : '');
   if (h != null) { var hb = t.querySelector('[data-k="' + h + '"]'); if (hb) t.scrollLeft = Math.max(0, hb.offsetLeft - t.clientWidth / 2 + bw / 2); } }
 $('ticks').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || paused || overlay || demo) return; var r = curRoom(); if (!r || r.open || r.busy) return; lastInput = now; var k = +b.getAttribute('data-k');
-  GC.goK(r, k, function () { if (!r.open) GC.setAnchor(r, k); }); });
+  GC.goK(r, k, function () { if (!r.open && !r.guide) GC.setAnchor(r, k); }); });
 function railStep(d) { if (paused || overlay || demo) return; var r = curRoom(); if (!r || r.open || !r.item) return; lastInput = now; var h = GC.heroK(r), k = h == null ? GC.snap(r, hero.x) : Math.max(0, Math.min(GC.n(r.item), h + d)); GC.goK(r, k); }
 $('rPrev').addEventListener('click', function () { railStep(-1); }); $('rNext').addEventListener('click', function () { railStep(1); });
 $('rDrop').addEventListener('click', function () { var r = curRoom(); if (!r || paused || overlay || demo || r.open) return; lastInput = now; var h = GC.heroK(r); if (h == null) { say('Step onto the rail first: tap a step.', '', 2000); return; } GC.setAnchor(r, h); });
@@ -648,7 +648,7 @@ function darkness(P, Q, S, x0, x1) { var dim = map.rooms.filter(function (r) { r
   dctx.globalCompositeOperation = 'source-over'; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(dk, 0, 0); ctx.restore(); }
 function drawCourt(P, Q, S) {
   ['A', 'B', 'C'].forEach(function (id) { var d = DEFS[id], x = P(d.col + 0.5), w = WINGS[id], lit = w ? w.rooms ? w.rooms.filter(function (r) { return r.kind !== 'crest' && r.open; }).length : 0 : 0;
-    label(d.name, x, Q(1.3), S * 0.3, '#f4efe3'); label(d.grade + ' · ' + d.skill, x, Q(1.68), S * 0.22, '#c9bfa8');
+    label(d.name, x, Q(1.3), S * 0.3, '#f4efe3', 'center', S * 3.8); label(S < 34 ? d.grade : d.grade + ' · ' + d.skill, x, Q(1.68), S * 0.22, '#c9bfa8', 'center', S * 3.8);
     for (var i = 0; i < 6; i++) { ctx.fillStyle = stats.done[id] || i < lit ? '#ffd36b' : '#3a312b'; ctx.beginPath(); ctx.arc(x + (i - 2.5) * 0.22 * S, Q(2.05), 0.07 * S, 0, 7); ctx.fill(); }
     drawTorch(x - 0.75 * S, Q(0.6), S, true, !!stats.done[id]); drawTorch(x + 0.75 * S, Q(0.6), S, true, !!stats.done[id]); });
   /* the fountain: dry until the Drawbridge Tower brings the water back */
