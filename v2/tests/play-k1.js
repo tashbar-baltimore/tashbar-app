@@ -48,7 +48,7 @@ module.exports = async function (browser) {
     MS_Parents: [['parent_id', 'name', 'code_salt', 'code_hash', 'sids', 'school_id', 'active', 'email', 'phone', 'created', 'last_in', 'title']],
     MS_Classes: [['id', 'staff_id', 'staff_name', 'name', 'subject', 'sids', 'created', 'active']],
     MS_State: [['student_id', 'state_json', 'updated_at', 'version']] });
-  const run = (fn, ...a) => srv.run(fn, a), calls = []; let pace = Promise.resolve(), paceAt = 0;
+  const run = (fn, ...a) => srv.run(fn, a), calls = [], gsaves = []; let pace = Promise.resolve(), paceAt = 0;   /* gsaves: the server's answer to each v2GameSave (FIX-K-GAME-PAY-2) */
   const T = (await run('msSignInCode', '4321')).result;
   if (!T || !T.token) { bad('the made-up teacher could not sign in'); return out; }
   for (const b of KIDS) { const r = await run('v2bSignUp', T.token, { first: b.first, lastInitial: 'M', grade: b.grade, code: b.code, levels: b.levels });
@@ -74,7 +74,7 @@ module.exports = async function (browser) {
           /* a boy's pace at the server: the server pays only answers at least 1.5 s apart in a lesson (0.65 s in a game; src/V2Money.js), so his
              answers reach it in order and spaced like a real boy's (the robot itself waits before each move, so each answer takes him 0.45 s or more) */
           const gap = { v2LessonSave: 1600, v2GameSave: 700 }[b.fn]; if (gap) { const go = pace.then(() => new Promise(ok => setTimeout(ok, Math.max(0, gap - (Date.now() - paceAt))))); pace = go.then(() => { paceAt = Date.now(); }); await go; paceAt = Date.now(); }
-          const x = await run(b.fn, ...(b.args || [])); res = x.error ? { ok: false, error: x.error } : { ok: true, result: x.result }; if (process.env.PK1DBG && /^v2(Lesson|Game)/.test(b.fn)) console.log('DBG', b.fn, JSON.stringify(b.args).slice(0, 300), '=>', JSON.stringify(res).slice(0, 300)); } catch (e) { res = { ok: false, error: String(e.message || e) }; }
+          const x = await run(b.fn, ...(b.args || [])); res = x.error ? { ok: false, error: x.error } : { ok: true, result: x.result }; if (b.fn === 'v2GameSave') gsaves.push(x.error ? { ok: false, why: 'error' } : x.result || {}); if (process.env.PK1DBG && /^v2(Lesson|Game)/.test(b.fn)) console.log('DBG', b.fn, JSON.stringify(b.args).slice(0, 300), '=>', JSON.stringify(res).slice(0, 300)); } catch (e) { res = { ok: false, error: String(e.message || e) }; }
         return r.fulfill({ contentType: 'application/json', body: JSON.stringify(res) }); }
       if (u.host === 'v2.test') { let p = decodeURIComponent(u.pathname); if (p.endsWith('/')) p += 'index.html'; const f = path.join(dist, p.slice(1));
         if (f.startsWith(dist) && fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.fulfill({ status: 404, body: '' }); }
@@ -135,7 +135,7 @@ module.exports = async function (browser) {
       ok(tag + ': lesson answered with taps; its game opened: ' + gfr.url().replace(/^.*v2\.test/, ''));
       await pg.waitForTimeout(2500); await pg.screenshot({ path: shot('4-game') });
       /* the game, played to its end card with right answers; then back to the lesson */
-      const c0 = calls.length, t0 = Date.now(), endOk = await (b.game === 'k-numbers' ? playPeek(gfr) : playSky(gfr, pg)).catch(e => 'crashed: ' + String(e.message).split('\n')[0]);
+      gsaves.length = 0; const c0 = calls.length, t0 = Date.now(), endOk = await (b.game === 'k-numbers' ? playPeek(gfr) : playSky(gfr, pg)).catch(e => 'crashed: ' + String(e.message).split('\n')[0]);
       if (endOk !== true) { bad(tag + ': the game did not play to its end: ' + endOk); await pg.screenshot({ path: shot('stuck-game') }); continue; }
       ok(tag + ': ' + b.gameName + ' played to its end card in ' + Math.round((Date.now() - t0) / 1000) + ' s');
       const back = await pg.waitForFunction(() => !document.querySelector('.half-game'), null, { timeout: 20000 }).then(() => true, () => false);
@@ -152,9 +152,14 @@ module.exports = async function (browser) {
         const jar = await fr.evaluate(() => { const j = document.querySelector('#st-jar'); return !!(j && j.offsetParent); }).catch(() => 'gone'); if (jar === true) bad(tag + ': money off, but the jar shows in his lesson'); else ok(tag + ': money off: no jar in his lesson'); }
       else if (!money || !(money.balance > 0)) bad(tag + ': the server paid him nothing for the lesson (balance ' + JSON.stringify(money && money.balance) + ')');
       else ok(tag + ': the server paid him: $' + (money.balance / 100).toFixed(2) + ' in his 2.0 jar');
-      const gs = calls.slice(c0).includes('v2GameSave');
-      if (b.game === 'k-numbers') ok(tag + ': NOTE (gap, not a fail here): the K Numbers games keep his stars only on this computer and pay nothing (no v2GameStart/v2GameSave; k-numbers/kit.js does not load stage/server.js)' + (gs ? ' (but a save was seen)' : ''));
-      else if (!gs) bad(tag + ': ' + b.gameName + ' never sent his round to the server (no v2GameSave)'); else ok(tag + ': ' + b.gameName + ' sent his round to the server (v2GameSave)');
+      /* REV-FIX-K-GAME-PAY SHOULD-1 / FIX-K-GAME-PAY-2: a save counts only when the server ACCEPTED it (ok: true); a save refused for time
+         (the answers claim more time than the round was open, src/V2Money.js) is never kept, so his round and its end score are lost */
+      for (let i = 0; i < 16 && gsaves.length && !gsaves.some(r => r.ok === true); i++) await pg.waitForTimeout(500);
+      const gs = calls.slice(c0).includes('v2GameSave'), gAcc = gsaves.filter(r => r.ok === true).length, gNo = gsaves.filter(r => r.ok !== true).map(r => r.why || 'no');
+      if (!gs) bad(tag + ': ' + b.gameName + ' never sent his round to the server (no v2GameSave)');
+      else if (!gAcc || gNo.includes('time')) bad(tag + ': ' + b.gameName + ' sent his round but the server accepted ' + gAcc + ' of ' + gsaves.length + ' saves (refused: ' + gNo.join(', ') + ')');
+      else ok(tag + ': ' + b.gameName + ' sent his round to the server; the server accepted ' + gAcc + ' of ' + gsaves.length + ' saves');
+      gsaves.length = 0;
       /* close the lesson, the desk says Done; Home; Bye returns to the Royal Gate */
       const bk = pg.locator('button:visible', { hasText: /^\s*Back to Math\s*$/ }).first();   /* the player's "You did it!" card over the lesson */
       if (await bk.count()) await bk.click({ timeout: 5000 }); else { bad(tag + ': no "Back to Math" after the lesson'); await pg.locator('.lplay .lclose').first().click({ timeout: 5000, force: true }).catch(() => {}); }
