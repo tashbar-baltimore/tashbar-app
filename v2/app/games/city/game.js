@@ -231,7 +231,7 @@
     var shown = function () { return cols.map(function (c) { return c.p; }); };
     var draw = function () {
       var target = { p: '?', a: it.want === 'b' ? it.needA : '', b: it.want === 'a' ? it.needB : '' };
-      pn.innerHTML = '<div class="cr-ptitle">Loading bay · ' + esc(it.place) + '</div>' +
+      pn.innerHTML = '<div class="cr-ptitle">Loading bay · ' + esc(it.place) + '</div><p class="cr-pq">' + esc(it.q) + '</p>' +
         '<table class="cr-table"><tr><th>pallets</th>' + cols.map(function (c) { return '<td>' + c.p + '</td>'; }).join('') + '<td class="need">?</td></tr>' +
         '<tr><th>' + esc(unitA) + '</th>' + cols.map(function (c) { return '<td>' + c.a + '</td>'; }).join('') + '<td class="need">' + (target.a === '' ? '<b>' + (it.want === 'a' ? esc(typed || '?') : '') + '</b>' : target.a) + '</td></tr>' +
         '<tr><th>' + esc(unitB) + '</th>' + cols.map(function (c) { return '<td>' + c.b + '</td>'; }).join('') + '<td class="need">' + (target.b === '' ? '<b>' + esc(typed || '?') + '</b>' : target.b) + '</td></tr></table>' +
@@ -264,7 +264,7 @@
   function loaded(it, practice) {
     var pn = $('#panel'); pn.hidden = true; R.panelOpen = false; R.panelKey = null; R.state = 'drive';
     if (!practice) right(it); else if (!it.model) S.right($('#card'));
-    snd('crane', 0.5); var T = W.truck; T.cargo = 0; var n = it.k; R.crane = { t: 0, n: n };
+    snd('crane', 0.5); var T = W.truck; T.cargo = 0; var n = it.k; R.crane = { t: 0, n: n }; R.loaded = 'loading'; R.target = null;
     for (var i = 0; i < n; i++) later(0.25 * i, function () { T.cargo++; snd('drop', 0.35); W.fx('dust', T.x, T.y, 3); });
     later(0.25 * n + 0.2, function () { R.loaded = true; R.crane = null; R.target = { x: R.shelter.x, y: R.shelter.y, r: 46, label: it.place.replace(/^the /, 'The ') };
       coach('Loaded! Drive to <b>' + esc(it.place) + '</b> (follow the arrow).'); });
@@ -376,13 +376,14 @@
 
   /* ---------- right and wrong (the server pays; the jar only shows what it paid) ---------- */
   function right(it) {
+    if (it.paidOnce) return; it.paidOnce = true;   /* one answer per call counts and pays, whatever he presses after */
     S.right($('#card'), { what: it.kind === 'scale' ? 'the hydrant' : it.kind === 'ratio' ? 'the load' : it.kind === 'road' ? 'the road' : 'the pump' });
     var first = !it.tries && !it.model && !it.together;
     if (first) { R.first++; R.legFirst[R.leg]++; if (R.charges < 3) { R.charges++; } }
     if (!it.model && !it.together) R.alone++;
     hud(); K.music.level(S.streak);
   }
-  function log(it, v, j) { R.log.push({ kind: it.kind, ans: it.ans, v: v, ok: j.ok, slip: j.slip || '', first: !it.tries, model: !!it.model, together: !!it.together, t: Math.round((R.gt - R.tq) * 10) / 10 }); }
+  function log(it, v, j) { if (it.logged && j.ok) return; if (j.ok) it.logged = true; R.log.push({ kind: it.kind, ans: it.ans, v: v, ok: j.ok, slip: j.slip || '', first: !it.tries, model: !!it.model, together: !!it.together, t: Math.round((R.gt - R.tq) * 10) / 10 }); }
   function miss(it, j, onGo) {
     R.misses++; it.tries++; R.slips[j.slip] = (R.slips[j.slip] || 0) + 1; R.state = 'miss'; actBtn('');
     if (!it.model && !it.together) { S.wrong($('#card')); if (it.tries === 1) R.retry.push(Object.assign({}, it, { tries: 1, again: true })); }
@@ -428,7 +429,7 @@
     if (!R || paused || R.panelOpen || R.state === 'miss' || R.state === 'model' || R.state === 'done' || R.state === 'legdone' || R.state === 'hose' || R.state === 'unload' || R.state === 'pumping') return '';
     var it = R.cur, T = W.truck; if (!it) return '';
     if (it.kind === 'scale') { var rd = rulerRead(); return rd && rd.on ? 'Hook up' : ''; }
-    if (it.kind === 'ratio') { if (!R.loaded && Math.hypot(T.x - R.depot.x, T.y - R.depot.y) < 52) return 'Load'; if (R.loaded && Math.hypot(T.x - R.shelter.x, T.y - R.shelter.y) < 52) return 'Unload'; return ''; }
+    if (it.kind === 'ratio') { if (R.crane) return ''; if (!R.loaded && Math.hypot(T.x - R.depot.x, T.y - R.depot.y) < 52) return 'Load'; if (R.loaded && Math.hypot(T.x - R.shelter.x, T.y - R.shelter.y) < 52) return 'Unload'; return ''; }
     if (it.kind === 'pump' && R.site && Math.hypot(T.x - R.site.x, T.y - R.site.y) < 56) return 'Pump';
     return '';
   }

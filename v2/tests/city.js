@@ -159,6 +159,8 @@ module.exports = async function (browser) {
     if (!(bot.deep > 5)) out.fails.push('City Rescue: the wrong road did not slow the truck (deep frames ' + bot.deep + ')'); else out.oks.push('City Rescue: the wrong road is deep water: the truck crawls (' + bot.deep + ' frames)');
     const alone = (bot.log || []).filter((l) => !l.model && !l.together && l.first);
     const firstOK = alone.filter((l) => l.ok).length;
+    const rights = (bot.log || []).filter((l) => l.ok).length;
+    if (bot.first > 12 || rights > 18) out.fails.push('City Rescue: a call was judged twice (' + rights + ' right answers logged, ' + bot.first + ' first-try, for 18 calls)'); else out.oks.push('City Rescue: each call is judged once (' + rights + ' right answers logged for 18 calls)');
     if (bot.first !== firstOK) out.fails.push('City Rescue: first-try count ' + bot.first + ' is not the calls right alone (' + firstOK + ')'); else out.oks.push('City Rescue: first-try rights ' + bot.first + ' = the calls he got right alone on the first try (Watch me, Together and calls that came back pay nothing)');
     if (!bot.boostNear || bot.boostNear.after !== bot.boostNear.charges || bot.boostNear.boost > 0) out.fails.push('City Rescue: the siren boost was not refused on the ruler (' + JSON.stringify(bot.boostNear) + ')'); else out.oks.push('City Rescue: the siren boost is refused on the ruler (a place to think)');
     const end = await pg.evaluate(async () => { const b = document.querySelector('.gk-payok'); if (b) b.click(); await new Promise((r) => setTimeout(r, 300)); return { back: !!document.querySelector('#back'), again: !!document.querySelector('#again') }; });
