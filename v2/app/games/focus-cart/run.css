@@ -32,7 +32,8 @@ html, body.dr { margin: 0; height: 100%; overflow: hidden; background: #cfe2ea; 
   opacity: 0; transition: opacity .3s; z-index: 6; pointer-events: none; }
 #toast b { color: #ffe27a; }
 #banner { position: fixed; left: 50%; top: 30%; transform: translate(-50%, 0) scale(.8); font-size: 36px; color: #fff; text-shadow: 0 3px 10px rgba(0,0,0,.6); opacity: 0; z-index: 6; pointer-events: none; text-align: center; white-space: nowrap; }
-#banner.on { animation: dr-ban 1.7s ease-out; }
+#banner.on { animation: dr-ban var(--ban, 1.7s) ease-out; }
+#banner.stage { background: rgba(31,42,68,.86); border-radius: 16px; padding: 10px 20px; }   /* part 7: a stage banner reads on the bright canyon and snow */
 @keyframes dr-ban { 0% { opacity: 0; transform: translate(-50%, 0) scale(.6); } 15% { opacity: 1; transform: translate(-50%, 0) scale(1.08); } 25% { transform: translate(-50%, 0) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; } }
 .gk-still #banner.on { animation: none; opacity: 1; transform: translate(-50%, 0); }
 .dr-count { position: fixed; left: 50%; top: 40%; transform: translate(-50%, -50%); font-size: 120px; font-weight: 900; color: #fff; text-shadow: 0 6px 18px rgba(0,0,0,.5); z-index: 8; }

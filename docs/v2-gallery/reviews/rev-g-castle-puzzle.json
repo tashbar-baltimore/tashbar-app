@@ -1,0 +1,38 @@
+{
+  "id": "REV-G-CASTLE-PUZZLE: fresh cold play of The Castle of Keys (v2/app/lab/castle-puzzle) at exact c4727ebcf6d204417c2af8ee222391a1b50f6c84 (handoff 3b2fc6025)",
+  "reviewer": "independent (built, fixed and reviewed none of the Castle of Keys before): session_01AAtYymA1PAu7mozDtKdmwc, lock claude/claim-rev-g-castle-puzzle",
+  "date": "2026-12-25",
+  "kind": "game",
+  "how": "Served exact c4727ebcf locally (no hosting). My own Playwright driver, not the owner's qa.cjs: real mouse clicks at 1366x768 and real touch taps at 390x844 (on-canvas taps, the Take back / Use / Show me buttons, P for pause). All three wings end to end at each size (title, courtyard, Steward example, 4 puzzle rooms, Chazara Hall, crest). The right answer for each item came from the same bank's judge (YARDBANK / SNOWBANK / RIVERBANK); the driver read window.CASTLE.snap() and never changed the game. Planned: a swapped number in the lift, a wrong bridge order, a decoy vowel-team block twice (Steward), an off-by-one anchor twice (Steward), Show me once, 8 tens + 15 ones for 95 and 3 tens + 17 ones for 47, pause 3 s, idle 27 s. Emulated Chromium only: NOT a Chromebook, no sound (this browser has no speech voice, so the spelling word showed on the stone).",
+  "verdict": "NOT PASSED (2 MUST)",
+  "evidence": {
+    "finished": "1366: 3 wings, 27 items + 3 Steward examples, 569 s. 390: same, 492 s. 0 page errors, 0 failed files, 0 outside requests, localStorage empty, nothing wider than the screen at either size.",
+    "answers": "Every right answer from the bank was accepted on the first try; every planned wrong answer was refused and the door stayed shut. Wing A 21/94 swapped (12/49): 'Your lift holds 1 ten and 2 ones. That is 12. In 21, the first digit says how many beams of ten...'. Wing B: 'You built m-aw-n-d. The red block does not spell that sound. ou and ow can say the same sound...'. Wing C: 'The anchor is too far along. Each step on the rail is 1/8. Count the steps again.'",
+    "teach_again": "A second miss on one item runs the Steward on THAT item, logs it as helped, then 'Now you try a new one.'; the new one done right earns a key. Seen in A (1366), B and C (both sizes). Show me in C room 3: 'Watch me. Each step on the rail is 1/3. I start at the lamp, 2/3.' then a new item.",
+    "credit": "Keys only for a first try with no help. End cards: A 9 of 9 + 'The Steward showed you 1' = 2 stars; B 8 of 9 + 1 shown = 2 stars; C 9 of 9 + 2 shown = 2 stars (1366). 390: A 8 of 9, no help = 3 stars.",
+    "pause_idle": "Pause 3 s: moved 0, log 3 -> 3, keys 19 -> 19 (both sizes). Idle 27 s: moved 0, no credit, door shut, 'Take your time. Walk along the rail and press Use to drop the anchor. Then pull the lever.'",
+    "regroup_probe": "95 loaded as 8 tens + 15 ones and 47 as 3 tens + 17 ones: both 'Right, first try' (the lift sends beams x 10 + stones; stones go to 19).",
+    "layout": "1366: Show me 87x32, Pause 66x32, Take back 107x52, Use 88x52. 390: same top buttons 32 px tall; pad arrows 48x42; the castle view is about 370x225 px with about 330 px empty under the controls.",
+    "screens": "my scratchpad castle/1366 and castle/390: title, courtyard, each wing's example, task, misses, help, Show me, pause, idle, crest cards."
+  },
+  "good": [
+    "Each wing's move IS the skill: cranking beams of ten and single stones to load the lift (place value), carrying one block per sound onto the bridge in order (oi/oy, ou/ow spelling), counting steps along a rail from a lamp (adding and taking away fractions). Nothing is answered by looks alone; the decoys are the misspellings' own vowel teams.",
+    "The Steward's worked example opens every wing, step by step, then 'Your turn. A new one.'",
+    "Wrong answers say what he built and why ('Your lift holds 4 tens and 9 ones. That is 49. In 94, the first digit...'), the machine shows it (gate jams, red planks fall, the drawbridge falls short), and two misses send him back to the teaching on that item, then a new one.",
+    "Honest credit: helped or missed items never earn a key; three stars need 80% first try and no help. No race clock; idle and pause give nothing."
+  ],
+  "must": [
+    "MUST 1 (phone 390x844): the castle view is about 370x225 px with about 330 px of empty screen under the controls; the courtyard gate captions run into each other ('Grade 1 · Tens and Grade 2 · Spell oi Grade 4 ...' unreadable); cranks, plate, sound blocks and rail steps are about 22-26 px to tap; the task line tells a phone user 'Walk with the arrow keys or WASD'. Make the room fill the free height, give the captions room, and say 'tap where to go' on touch.",
+    "MUST 2 (words read aloud, CLAUDE.md 'One short line per screen, read aloud' and 'the youngest boy ... who does not read well yet'): in the Grade 1 and Grade 2 wings nothing is spoken except the spelling word (and that only where the computer has a voice): the task ('Load the lift with 21.'), the Steward's teaching ('Watch me ...'), and every miss line are text only. The second lines are 2-3 sentences (Wing B: 'Look at it well: it hides when you lift a block. Carry one block for each sound to the bridge, first sound first. Use picks up and puts down.'). Speak the task and the Steward (the page already uses the browser voice), and cut each screen to one short line. Words to rewrite for a Grade 1-2 boy: 'Look at it well', 'first sound first', 'Use picks up and puts down', 'restored', 'the crest room', 'Those do not count as mastered'."
+  ],
+  "should": [
+    "Stones go up to 19, so 95 as 8 tens + 15 ones and 47 as 3 tens + 17 ones open the gate first try (played). By the same code, 'Make it 10 more' can be done with ten more stones instead of one beam (code read; no +10 item came up in my 6 draws, though 79 of the 167 A1 items in range are +10). Cap the stones at 9, or let a 10th stone trade for a beam with the Steward saying '10 stones make 1 beam'.",
+    "The end card says '9 of 9 right on the first try' after an item he missed twice (that item is left out of the count, shown as 'The Steward showed you 2'). Count it: '9 of 10'.",
+    "The last room's praise bubble ('Right, first try. You earned a key. The way is open.') is still showing when the next room's task starts; clear it on entering a room.",
+    "Without a computer voice, Wing B shows the word and the boy copies it (look, cover, build). Check a school Chromebook's voice before calling it spelling from dictation.",
+    "Show me and Pause are 32 px tall at both sizes; use the button kit sizes."
+  ],
+  "art_gap": "The whole world is drawn in code (castle walls, courtyard, cranks, lift, beams and stones, plate, portcullis, sound blocks, bridge planks, bell, rail, anchor, lever, drawbridge, water, torches, crest, the boy and the Steward); the owner's handoff says so. Exact gaps, nothing made or ordered here: castle courtyard backdrop with 3 wing gates; stone room floor and wall set; tens crank and ones crank; lift with beam-of-ten and single-stone pieces; gate plate and portcullis (closed / open); sound block (blank, for a letter label); bridge plank (empty / placed / cracked); bell; measuring rail with anchor; lever (up / pulled); drawbridge (raised / lowered) over water; wall torch (unlit / lit / gold); wing crest x3; the boy (top view, walking, carrying) and the Steward (cast notes in docs/CORE-GROWTH-LANES.md). Search art/CATALOG.md first.",
+  "not_checked": "A real Chromebook (frame rate, voice), sound, a real boy's speed, the owner's qa.cjs, any later commit than c4727ebcf.",
+  "owner_fixes": "The owner fixes; the reviewer changed nothing in the game."
+}

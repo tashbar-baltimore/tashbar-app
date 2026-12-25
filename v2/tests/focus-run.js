@@ -75,7 +75,7 @@ module.exports = async function (browser) {
         await pg.click('#lanes span.right', { force: true }).catch(() => {});
         const stale = await pg.evaluate(() => ({ acted: window.__run.G.acted, open: window.__run.G.open }));
         if (stale.acted || stale.open) out.fails.push(`Downhill Run ${tag}: a tap on the old answer chose the next gate ${JSON.stringify(stale)}`);
-        await pg.waitForFunction(() => { const g = window.__run.R.G.list.find((x) => x.q && !x.done); return g && g.i === 1; }, null, { timeout: 30000 });
+        await pg.waitForFunction(() => { const g = window.__run.R.G.list.find((x) => x.q && !x.done); return g && g.i === 1 && window.__run.G.open && document.getElementById('card').dataset.gate === '1'; }, null, { timeout: 30000 });   /* part 7: he steers once gate 2's card is on screen (it waits for the last answer's line; a choice before that does not count) */
         const g2 = await pg.evaluate(() => { const g = window.__run.R.G.list.find((x) => x.q && !x.done); return { rk: g.q.items.findIndex((x) => x.right), fi: window.__run.G.cur[1].fi }; });
         /* the skid starts at the miss and runs down in about a second, but the log line can come seconds later (COORD 2026-12-24: read 4-8 s after on
            both the board and the candidate): note the biggest skid on every frame from here, and judge that */
@@ -97,8 +97,8 @@ module.exports = async function (browser) {
         /* ADOPTED 19:43 (part 6): three stages, each its own place, in order (forest or meadow, canyon, snow peak), the canyon the rockiest, a stage line on screen */
         const sg = await pg.evaluate(() => { const out = []; for (let ci = 0; ci < window.__run.courses.length; ci++) { const c = window.__run.build(ci); let at = 0; const th = [];
             c.segs.forEach((g) => { if (th[th.length - 1] !== g.theme) th.push(g.theme); at += g.len; });
-            const e0 = c.gates[3] + 40, e1 = c.gates[7] + 40, per = (a, b) => c.rocks.filter((r) => r[0] >= a && r[0] < b).length / ((b - a) / 100);
-            out.push({ th: th.join('>'), r0: per(140, e0), r1: per(e0, e1), r2: per(e1, c.gates[11] + 150) }); }
+            const n3 = c.gates.length / 3, e0 = c.gates[n3 - 1] + 40, e1 = c.gates[2 * n3 - 1] + 40, per = (a, b) => c.rocks.filter((r) => r[0] >= a && r[0] < b).length / ((b - a) / 100);
+            out.push({ th: th.join('>'), r0: per(140, e0), r1: per(e0, e1), r2: per(e1, c.gates[c.gates.length - 1] + 150) }); }
           return { out, line: document.getElementById('mission').textContent }; });
         if (sg.out.some((o) => !/^(forest|meadow)>canyon>peak$/.test(o.th) || !(o.r1 > o.r0 && o.r1 > o.r2)) || !/^Stage [123] of 3: /.test(sg.line)) out.fails.push(`Downhill Run ${tag}: three stages ${JSON.stringify(sg)}`);
         /* G-CART part 2: Space = gas, B = brake, T fires a saved turbo, P pauses exactly where he is */
@@ -114,8 +114,16 @@ module.exports = async function (browser) {
           out.fails.push(`Downhill Run ${tag}: pedals, turbo, pause: ${JSON.stringify({ gas, brk, tb, s1, ps, s2 })}`);
         const q = await pg.evaluate(() => ({ q: !!window.__run.R.Q, fps: window.__run.R.M ? Math.round(window.__run.R.M.fps) : null }));
         if (!q.q) out.fails.push(`Downhill Run ${tag}: no adaptive quality`);
+        /* part 7: a fair Sam. At the summit line he starts level (no head start) and keeps one pace however far ahead or behind he is, never above full speed (25);
+           a banner is never covered by the next one */
+        const fair = await pg.evaluate(() => { const W = window.__run, R = W.R, F = W.fair, sam = R.ctx.rivals.find((x) => x.name === 'Sam');
+          R.P.s = F.edge[1] + 5; F.stageTick(); const d0 = Math.round(sam.s - R.P.s);
+          sam.s = R.P.s + 150; F.rubber(); const ahead = sam.pace; sam.s = R.P.s - 150; F.rubber(); const behind = sam.pace;
+          F.banner('<b>A</b>', 2000); F.banner('<b>B</b>'); const shown = document.getElementById('banner').textContent;
+          return { d0, ahead, behind, v: +(ahead * 17).toFixed(2), shown }; });
+        if (fair.d0 < 0 || fair.d0 > 6 || fair.ahead !== fair.behind || fair.v > 25.01 || fair.shown === 'B') out.fails.push(`Downhill Run ${tag}: a fair Sam and whole banners ${JSON.stringify(fair)}`);
         if (errs.length) out.fails.push(`Downhill Run ${tag}: page errors ${errs.slice(0, 3).join(' | ')}`);
-        else out.oks.push(`Downhill Run ${tag}: keys steer, a tap flies to its answer, right pays (no surge), Space gas, B brake, T fires a saved turbo, P pauses exactly, wrong skids and shows the way, the fact comes back, answers clear of the top bar, three stages (forest, canyon, peak), a tap on the old answer chooses nothing${W > 900 ? ', typing a number steers to its gate' : ''}`);
+        else out.oks.push(`Downhill Run ${tag}: keys steer, a tap flies to its answer, right pays (no surge), Space gas, B brake, T fires a saved turbo, P pauses exactly, wrong skids and shows the way, the fact comes back, answers clear of the top bar, Sam starts level on the summit and keeps one pace (never above full speed), banners never cover each other, three stages (forest, canyon, peak), a tap on the old answer chooses nothing${W > 900 ? ', typing a number steers to its gate' : ''}`);
       } catch (e) { out.fails.push(`Downhill Run ${tag}: ${String(e).slice(0, 200)}`); }
       await ctx.close();
     }

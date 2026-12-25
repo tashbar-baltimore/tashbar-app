@@ -1877,7 +1877,15 @@
       do { set = mk0(); t++;
         var n = set.some(function (x, i) { return i && J(x) === J(set[i - 1]) || last.indexOf(K(x)) >= 0; }) ? 1e6 : set.filter(function (x) { return sh[PV.qkey(x)]; }).length;
         if (n < bestN) { best = set; bestN = n; } } while (t < 12 && bestN > 0);
-      set = best; last = set.map(K); return set; };
+      set = best;
+      /* FIX-FRAC3B-PHONE 2026-12-25: a lesson whose check set is fixed (frac3b opens with 1/4 in 8) draws the same set every time, so when practice
+         ended on that very question, the check opened with it straight back (he had just been shown its answer). Then put another question of
+         the set first, one that is not the question just asked and makes no two the same in a row. */
+      if (set.length > 1 && last.indexOf(K(set[0])) >= 0) for (var j = 1; j < set.length; j++) {
+        if (last.indexOf(K(set[j])) >= 0) continue;
+        var sw = set.slice(); sw[0] = set[j]; sw[j] = set[0];
+        if (!sw.some(function (x, i) { return i && J(x) === J(sw[i - 1]); })) { set = sw; break; } }
+      last = set.map(K); return set; };
     var K = function (x) { return (x && (x.short || '') + '|' + (x.say || x.q || '')) || ''; }, last = []; try { if (window.__ai) last = [K(window.__ai)]; } catch (e) {}   /* nor the question asked just before the check (div3: practice 25 ÷ 5, then check 25 ÷ 5) */
     var run = function (set, which) {
       var i = 0, res = [];

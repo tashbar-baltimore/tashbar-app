@@ -1,0 +1,48 @@
+diff --git a/v2/app/g3-math/times1.js b/v2/app/g3-math/times1.js
+index bfeef967d..29151b7b9 100644
+--- a/v2/app/g3-math/times1.js
++++ b/v2/app/g3-math/times1.js
+@@ -80,6 +80,6 @@
+         PV.ask(sc, { kind: 'count', coins: rep('n', k), n: k * 5, say: k + ' nickels. How much?', short: k + ' nickels', why: k + ' × 5: ' + by(k, 5) + '. <b>' + k * 5 + '¢</b>.' }, 'learn', back); });
+     });
+   };
+-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: T3.SCENE, reteach: reteach, grower: { label: 'Rolls', slots: 20 }, id: 'g3-times1', game: { game: 'sky-bridges', skill: 'MATH.OPS.L04.04' },
++  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: T3.SCENE, reteach: reteach, grower: { label: 'Rolls', slots: 20 }, id: 'g3-times1', game: { game: 'focus-cart', skill: 'MATH.OPS.L04.04' },
+     skill: 'I can multiply by 0, 1, 2, 5 and 10.', builds: 'g2 times0: equal groups', screens: S }); });
+ })();
+diff --git a/v2/app/g3-math/times2.js b/v2/app/g3-math/times2.js
+index e8ddf7700..c1325bf36 100644
+--- a/v2/app/g3-math/times2.js
++++ b/v2/app/g3-math/times2.js
+@@ -76,6 +76,6 @@
+         PV.ask(sc, { kind: 'pad', act: 'split', top: 3, n: 6 * d, say: '6 × ' + d + '. Cut it in two.', show: A(6, d), short: 'cut 6 × ' + d, why: why(6, d) }, 'learn', back); });
+     });
+   };
+-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: T3.SCENE, reteach: reteach, grower: { label: 'Rolls', slots: 20 }, id: 'g3-times2', game: { game: 'sky-bridges', skill: 'MATH.OPS.L04.05' },
++  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: T3.SCENE, reteach: reteach, grower: { label: 'Rolls', slots: 20 }, id: 'g3-times2', game: { game: 'focus-cart', skill: 'MATH.OPS.L04.05' },
+     skill: 'I can multiply by 3, 4 and 6 from facts I know.', builds: 'times1: times 2 is a double', screens: S }); });
+ })();
+diff --git a/v2/app/g3-math/times3.js b/v2/app/g3-math/times3.js
+index f3edd4c68..be04fba4f 100644
+--- a/v2/app/g3-math/times3.js
++++ b/v2/app/g3-math/times3.js
+@@ -74,6 +74,6 @@
+         PV.ask(sc, { kind: 'pad', act: 'split', top: 5, n: 9 * d, say: '9 × ' + d + '. Cut it in two.', show: A(9, d), short: 'cut 9 × ' + d, why: '5 rows of ' + d + ': ' + 5 * d + '. 4 rows of ' + d + ': ' + 4 * d + '. ' + 5 * d + ' + ' + 4 * d + ' = <b>' + 9 * d + '</b>.' }, 'learn', back); });
+     });
+   };
+-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: T3.SCENE, reteach: reteach, grower: { label: 'Rolls', slots: 20 }, id: 'g3-times3', game: { game: 'sky-bridges', skill: 'MATH.OPS.L04.06' },
++  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: T3.SCENE, reteach: reteach, grower: { label: 'Rolls', slots: 20 }, id: 'g3-times3', game: { game: 'focus-cart', skill: 'MATH.OPS.L04.06' },
+     skill: 'I can multiply by 7, 8 and 9 from facts I know.', builds: 'times2: two parts, the same again', screens: S }); });
+ })();
+diff --git a/v2/app/g3-math/times4.js b/v2/app/g3-math/times4.js
+index 1d9ab8540..3c1ccdaf7 100644
+--- a/v2/app/g3-math/times4.js
++++ b/v2/app/g3-math/times4.js
+@@ -65,6 +65,6 @@
+       PV.ask(sc, { kind: 'pad', act: 'split', top: 5, n: p[0] * p[1], say: p[0] + ' × ' + p[1] + '. Cut it in two.', show: A(p[0], p[1]), short: 'cut ' + p[0] + ' × ' + p[1], why: whyB(p[0], p[1]) }, 'learn', back);
+     });
+   };
+-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: T3.SCENE, reteach: reteach, grower: { label: 'Rolls', slots: 20 }, id: 'g3-times4', game: { game: 'sky-bridges', skill: 'MATH.OPS.L04.01' },
++  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: T3.SCENE, reteach: reteach, grower: { label: 'Rolls', slots: 20 }, id: 'g3-times4', game: { game: 'focus-cart', skill: 'MATH.OPS.L04.01' },
+     skill: 'I can find every times fact to 10 × 10.', builds: 'times3: facts from facts I know', screens: S }); });
+ })();

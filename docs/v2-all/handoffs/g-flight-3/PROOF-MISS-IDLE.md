@@ -28,3 +28,24 @@ With 1 step in 3 wrong, no run passes (stars 0 or 1). A miss in a many-part turn
 
 - At 1366 the grid sits low on the screen with empty field above it. On the island, the miss card covers the bottom row and the across numbers.
 - The rescue at the end of each turn is short (the crate wall with the boy, the boat). No new art was used (FLIGHT-ART-2 is still held).
+
+## Round 2 (REV-G-FLIGHT-3 MUST-F1, MUST-F2): exact `74782a4e0` on top of `affe3c520` (the night fix) on top of `8d95bebbf`
+
+The review target `8d95bebbf` is untouched. `FLIGHT-3-R2.patch` holds both later commits (only `v2/app/games/flight/{game,world}.js` and `v2/tests/flight.js`).
+
+- **MUST-F1 fixed.** Every number board is placed each frame on the line from the camera to its own spot on the ground. Up board k sits level with row k, just left of column 0. Across board k hangs under its column, just below row 0, so row 0 and (0, 0) now show.
+- **MUST-F2 fixed.** The boards draw over the water and are never fogged.
+- **Measured** (`boardsAt()` against `screenAtPoint`): R1, R3 and C1 at 1366 and at 390, worst gap 0.1 px. A tap level with up k picks row k (3, k) on all 10 rows. Every board is on screen and below the question card.
+- **New checks in `flight.js`:** 1366 R3 (water high) and 390 R2. Total 0 fails, 9 ok on `74782a4e0`.
+- **The check catches the old problem.** On a copy with raised boards and normal depth: boards up to 239 px off, "covers row 0", "not drawn over the water", and a tap level with "1" giving row 5. On the real build, nothing is wrong.
+- **Real input, exact recognition.** The robot taps the screen where the crossing it wants is drawn, and the game's own judge records what it received:
+  - 390 touch: R2 36 taps (12 wrong on purpose), R3 20, R1 20.
+  - 1366 mouse: R2 fluent, 23 taps, **pass, 3 stars, 12 of 12**.
+  - Every tap was judged at exactly the intended crossing.
+  - Fluent R3 at 1366 (earlier run): 3 stars and the rescue scene.
+  - Struggling runs (every 3rd step wrong) never pass and give no false star.
+  - 30 s idle: nothing counted or lost; the reminder line shows.
+- **Night fix `affe3c520`, checked against the evidence.** REV-G-FLIGHT-3 SHOULD "R3 fallen tree" (0 red pixels) found the same problem independently. The red beam and the wake pieces show at 390 in these runs, with no regression (flight.js 9 ok).
+- **Also fixed:** the tap sound `sfx-tap-1.mp3` was not in the build (the build copies only sounds named by path). It is now named.
+- **Not fixed (SHOULDs for the next pass):** Pause and a clock that keeps counting time away; the flood level not gold when new; Enter on the title; one count on the end card; naming the swap on the miss card; phone tap size.
+- **Emulated pace:** a tap to its drop took 1-18 s (SwiftShader, low frame rate). Check on a Chromebook.

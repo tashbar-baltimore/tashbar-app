@@ -1,0 +1,14 @@
+diff --git a/v2/app/games/focus-cart/run.js b/v2/app/games/focus-cart/run.js
+index 9f49fefb5..62cc75708 100644
+--- a/v2/app/games/focus-cart/run.js
++++ b/v2/app/games/focus-cart/run.js
+@@ -351,7 +351,8 @@ function levelRight(q, i) {
+ function clearRocks() {   /* the next rock field ahead is cleared (a puff where each rock stood, then it is gone) */
+   const X = R.ctx, RK = X.ROCKS || [], s0 = R.P.s, idx = []; const nx = RK.filter((r) => !r.hit && r.s > s0 + 25 && r.s < EDGE[1]).reduce((m, r) => Math.min(m, r.s), Infinity);   /* the next rockslide in the canyon */
+   RK.forEach((r, i) => { if (!r.hit && r.s >= nx && r.s < nx + 60) idx.push(i); });
+-  if (!idx.length) return;   idx.forEach((i) => { const r = RK[i]; r.hit = true; if (X.F && X.F.spray) X.F.spray(X.pt(r.s, r.off, 0.4), 1, 14); });
++  /* REV-G-CART-4 MUST: the canyon's last gate has no rock field left ahead on most courses; its right answer still counts (no rock to puff) */
++  idx.forEach((i) => { const r = RK[i]; r.hit = true; if (X.F && X.F.spray) X.F.spray(X.pt(r.s, r.off, 0.4), 1, 14); });
+   X.scene.traverse((m) => { if (m.isInstancedMesh && m.instanceMatrix.count === RK.length) { const z = m.matrixWorld.clone().makeScale(0, 0, 0); idx.forEach((i) => m.setMatrixAt(i, z)); m.instanceMatrix.needsUpdate = true; } });
+   LVS.cleared++; missionShow(); setTimeout(() => say('Rockslide cleared! ' + Math.min(LVS.cleared, 3) + ' of 3.'), 700); if (LVS.cleared === 3) medal(1);
+ }

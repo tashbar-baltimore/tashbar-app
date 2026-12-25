@@ -15,8 +15,8 @@ const NOWRONG = ['opener', 'paths'];   /* games with nothing a boy can do wrong 
 
 function build() { const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2abc-'));
   cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' }); return dist; }
-async function open(browser, dist, w, h, url) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: false }), pg = await ctx.newPage(), errs = [], outside = [];
+async function open(browser, dist, w, h, url, opt) {   /* opt (G-KABC 12-25): e.g. { hasTouch: true, isMobile: true } for a phone finger */
+  const ctx = await browser.newContext(Object.assign({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: false }, opt || {})), pg = await ctx.newPage(), errs = [], outside = [];
   pg.on('pageerror', e => errs.push(String(e).slice(0, 200)));
   await pg.route('**/*', r => { const u = new URL(r.request().url());
     if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({ path: f });
