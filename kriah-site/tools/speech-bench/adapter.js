@@ -221,7 +221,26 @@ function selfTest(){   /* fixed MOCK token sequences with known answers (no audi
       chk('real format, an even code calibrates (V2): refused', real(w('ev.json', fz, ['V2', 'V3'], ['V1']), 'V1', ['V2', 'V3']), /REFUSED: SPLIT speakers break the enrollment rule/, 2);
       chk('real format, an odd code held out (V3): refused', real(w('od.json', fz, ['V1'], ['V2', 'V3']), 'V2', ['V1']), /REFUSED: SPLIT speakers break the enrollment rule/, 2);
       chk('a MOCK run with swapped pairs is refused too (pairs frozen for every run)', ['--phones', F('MOCK-V3.jsonl'), '--out', F('p.csv'), '--split', w('ms.json', {calibration:fz.heldout, heldout:fz.calibration}, ['MOCK-V1', 'MOCK-V2'], ['MOCK-V3']), '--calibrate-from', F('MOCK-V1.jsonl') + ',' + F('MOCK-V2.jsonl'), '--truth', T3], /REFUSED: SPLIT pairs differ from the frozen/, 2);
-      chk('a MOCK run on the frozen pairs keeps its own MOCK speaker codes (receipt unchanged)', ['--phones', F('MOCK-V3.jsonl'), '--out', F('p.csv'), '--split', w('mf.json', fz, ['MOCK-V1', 'MOCK-V2'], ['MOCK-V3']), '--calibrate-from', F('MOCK-V1.jsonl') + ',' + F('MOCK-V2.jsonl'), '--truth', T3], /tau 0.3 from calibration speakers MOCK-V1 MOCK-V2[\s\S]*HEADLINE held-out speaker MOCK-V3/, 0); }
+      chk('a MOCK run on the frozen pairs keeps its own MOCK speaker codes (receipt unchanged)', ['--phones', F('MOCK-V3.jsonl'), '--out', F('p.csv'), '--split', w('mf.json', fz, ['MOCK-V1', 'MOCK-V2'], ['MOCK-V3']), '--calibrate-from', F('MOCK-V1.jsonl') + ',' + F('MOCK-V2.jsonl'), '--truth', T3], /tau 0.3 from calibration speakers MOCK-V1 MOCK-V2[\s\S]*HEADLINE held-out speaker MOCK-V3/, 0);
+      /* REV-SPEECH-TRUTH-2 MUST 2: a real-format run without the frozen speaker split is refused (hand-picked --tau, or one speaker calibrating on itself) */
+      chk('real format, hand-picked --tau 0.4 without the split: refused', ['--phones', F('V2.jsonl'), '--out', F('p.csv'), '--tau', '0.4', '--truth', F('TV2.csv')], /REFUSED: a real run is scored only on the frozen speaker split/, 2);
+      chk('real format, --calibrate on its own speaker without the split: refused', ['--phones', F('V2.jsonl'), '--out', F('p.csv'), '--calibrate', '--truth', F('TV2.csv')], /REFUSED: a real run is scored only on the frozen speaker split/, 2);
+      /* invalid SPLIT shapes and tokens refuse with a reason, never a crash and never passed over */
+      const raw = (n, txt) => { fs.writeFileSync(F(n), txt); return F(n); };
+      chk('SPLIT pairs as one string: refused, no crash', real(raw('s1.json', JSON.stringify({pairs:{calibration:fz.calibration.join(','), heldout:fz.heldout}, speakers:{calibration:['V1', 'V3'], heldout:['V2']}})), 'V2', ['V1', 'V3']), /REFUSED: SPLIT pairs and speakers must be lists of codes/, 2);
+      chk('SPLIT that is null: refused, no crash', real(raw('s2.json', 'null'), 'V2', ['V1', 'V3']), /REFUSED: SPLIT must be an object/, 2);
+      chk('SPLIT with an unknown key in pairs: refused', real(raw('s3.json', JSON.stringify({pairs:Object.assign({extra:['P51']}, fz), speakers:{calibration:['V1', 'V3'], heldout:['V2']}})), 'V2', ['V1', 'V3']), /REFUSED: SPLIT pairs may hold only calibration and heldout/, 2);
+      chk('SPLIT speaker code with a leading 0 (V03): refused', real(w('s4.json', fz, ['V1', 'V03'], ['V2']), 'V2', ['V1', 'V3']), /REFUSED: SPLIT speakers must be codes like V1/, 2);
+      chk('SPLIT speaker code "V" with no number: refused', real(w('s5.json', fz, ['V1', 'V3'], ['V2', 'V']), 'V2', ['V1', 'V3']), /REFUSED: SPLIT speakers must be codes like V1/, 2);
+      { const whole = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/kriah/royal/speech-kit/SPLIT.json'), 'utf8')); whole.speakers.calibration = ['V1', 'V3']; whole.speakers.heldout = ['V2'];
+        chk('the committed SPLIT.json as it is (read-me and rule text kept), V1 V3 calibrate, V2 held out: runs', real(raw('s7.json', JSON.stringify(whole)), 'V2', ['V1', 'V3']), /HEADLINE held-out speaker V2/, 0);
+        chk('SPLIT speakers with a rule that is not text: refused', real(raw('s8.json', JSON.stringify(Object.assign({}, whole, {speakers:Object.assign({}, whole.speakers, {rule:['V9']})}))), 'V2', ['V1', 'V3']), /REFUSED: SPLIT speakers may hold only/, 2); }
+      chk('SPLIT speaker listed twice: refused', real(w('s6.json', fz, ['V1', 'V3', 'V1'], ['V2']), 'V2', ['V1', 'V3']), /REFUSED: SPLIT lists a code twice/, 2);
+      /* REV-SPEECH-TRUTH-2 MUST 1: a refused run leaves no predictions behind */
+      { const good = real(w('fz2.json', fz, ['V1', 'V3'], ['V2']), 'V2', ['V1', 'V3']); run(good); const was = fs.existsSync(F('p.csv'));
+        const r = run(real(w('sw2.json', {calibration:fz.heldout, heldout:fz.calibration}, ['V1', 'V3'], ['V2']), 'V2', ['V1', 'V3'])), ok = was && r.status === 2 && !fs.existsSync(F('p.csv')); if (!ok) bad++;
+        console.log((ok ? 'ok   ' : 'FAIL ') + 'a refused run after a good one leaves no old --out predictions behind'); }
+      chk('--out naming an input file is refused (never overwrites it)', ['--phones', F('V2.jsonl'), '--out', F('TV2.csv'), '--split', w('fz3.json', fz, ['V1', 'V3'], ['V2']), '--calibrate-from', F('V1.jsonl') + ',' + F('V3.jsonl'), '--truth', TR], /REFUSED: --out is one of the input files/, 2); }
     fs.rmSync(d, {recursive:true}); }
   console.log(bad ? bad + ' FAIL' : 'all ok'); process.exit(bad ? 1 : 0); }
 
@@ -259,6 +278,10 @@ function calibrate(list, hv){ const grid = []; for (let t = .3; t <= .951; t += 
   const best = okT.sort((a, b) => a.cost - b.cost || b.t - a.t)[0]; return best ? {tau:best.t, cal:best.c} : {tau:null, cal:null, why:'no threshold is safe and useful on the calibration half'}; }
 if (process.argv.includes('--self-test')) selfTest();
 const src = arg('--phones'), out = arg('--out'); if (!src || !out) { console.log('usage: see the top of adapter.js'); process.exit(2); }
+/* REV-SPEECH-TRUTH-2 MUST: a refused run leaves no predictions behind: the old --out goes first (never an input file) */
+{ const ins = [src, arg('--split'), arg('--calibrate-from'), arg('--truth')].filter(Boolean).join(',').split(',').map(f => path.resolve(f));
+  if (ins.includes(path.resolve(out))) { console.log('REFUSED: --out is one of the input files'); process.exit(2); }
+  if (fs.existsSync(out)) fs.unlinkSync(out); }
 const refuse = m => { console.log('REFUSED: ' + m); process.exit(2); };
 let heard, meta; try { ({heard, meta} = loadPhones(fs.readFileSync(src, 'utf8'))); } catch(e) { refuse(e.message); }
 const hv = arg('--havara', meta.havara);
@@ -281,7 +304,16 @@ const writePred = (res, tau, splitOf) => fs.writeFileSync(out, ['id,prediction,c
 const calFrom = arg('--calibrate-from');
 if (calFrom && !arg('--split')) refuse('--calibrate-from needs --split SPLIT.json (which pairs and speakers calibrate is fixed before recording)');
 if (arg('--split')) { let sp; try { sp = JSON.parse(fs.readFileSync(arg('--split'), 'utf8')); } catch(e) { refuse('--split is not readable JSON'); }
+  /* REV-SPEECH-TRUTH-2: the SPLIT file has one shape; anything else refuses (never a crash, never an unknown key or token passed over) */
+  const isObj = o => o !== null && typeof o === 'object' && !Array.isArray(o);
+  if (!isObj(sp) || Object.keys(sp).some(k => !['_read_me', 'pairs', 'speakers'].includes(k))) refuse('SPLIT must be an object with only pairs and speakers');
+  for (const k of ['pairs', 'speakers']) if (sp[k] !== undefined && (!isObj(sp[k]) || Object.keys(sp[k]).some(x => !['calibration', 'heldout'].includes(x) && !(k === 'speakers' && x === 'rule' && typeof sp[k][x] === 'string')))) refuse('SPLIT ' + k + ' may hold only calibration and heldout' + (k === 'speakers' ? ' (and the rule text)' : ''));
   const all = [...new Set(rows.map(r => r.id.slice(0, 3)))], c = (sp.pairs || {}).calibration || [], h = (sp.pairs || {}).heldout || [];
+  if (![c, h, (sp.speakers || {}).calibration || [], (sp.speakers || {}).heldout || []].every(x => Array.isArray(x) && x.every(y => typeof y === 'string'))) refuse('SPLIT pairs and speakers must be lists of codes');   /* REV-SPEECH-TRUTH-2: never a crash */
+  { const spk = meta.mock ? /^MOCK-V[1-9][0-9]?$/ : /^V[1-9][0-9]?$/, lists = [c, h, (sp.speakers || {}).calibration || [], (sp.speakers || {}).heldout || []];
+    if ([...c, ...h].some(x => !/^P[0-9]{2}$/.test(x))) refuse('SPLIT pairs must be codes like P01');
+    if ([...lists[2], ...lists[3]].some(x => !spk.test(x))) refuse('SPLIT speakers must be codes like ' + (meta.mock ? 'MOCK-V1' : 'V1') + ' (no spaces, no leading 0, no names)');
+    if (lists.some(l => new Set(l).size !== l.length)) refuse('SPLIT lists a code twice'); }
   if (c.some(p => h.includes(p)) || [...c, ...h].sort().join() !== all.sort().join()) refuse('SPLIT pairs must cover every pair once: calibration or held out');
   const sc = (sp.speakers || {}).calibration || [], sh = (sp.speakers || {}).heldout || [];
   if (sc.some(x => sh.includes(x))) refuse('a speaker is both calibration and held out in SPLIT');
@@ -312,6 +344,7 @@ if (calFrom) {
   HEADLINE held-out speaker ${meta.speaker} x held-out pairs: ${f(cell([{heard, truth:hoTruth}], 'test'))}
 -> ${out}`);
   process.exit(0); }
+if (!meta.mock && !planned) refuse('a real run is scored only on the frozen speaker split: --split SPLIT.json --calibrate-from <calibration speakers>; never a hand-picked --tau or one speaker calibrating on itself');   /* REV-SPEECH-TRUTH-2 MUST */
 const truth = truthFor(meta, '--phones');
 if (!planned && truths.length !== 1) refuse('without --split, give exactly one truth file (the --phones speaker)');
 if (process.argv.includes('--calibrate')) ({tau, cal, why:noWhy} = calibrate([{heard, truth}], hv));

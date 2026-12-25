@@ -2,12 +2,15 @@
    Used by bench.js (the scorer) and adapter.js (phone-model decisions), so both read a sign the same way. No network, no audio. */
 'use strict';
 /* ---------- CSV (RFC 4180: quotes, doubled quotes, commas and newlines inside quotes) ---------- */
-function parseCSV(text){ const rows = []; let row = [], f = '', q = false;
+function parseCSV(text, strict){ const rows = []; let row = [], f = '', q = false;
   for (let i = 0; i < text.length; i++){ const c = text[i];
     if (q){ if (c === '"'){ if (text[i + 1] === '"'){ f += '"'; i++; } else q = false; } else f += c; continue; }
     if (c === '"') q = true; else if (c === ',') { row.push(f); f = ''; } else if (c === '\n' || c === '\r'){ if (c === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; } else f += c; }
   if (f !== '' || row.length) { row.push(f); rows.push(row); }
-  const head = rows.shift(); return rows.filter(r => r.some(x => x !== '')).map(r => Object.fromEntries(head.map((h, i) => [h, r[i] === undefined ? '' : r[i]]))); }
+  const head = rows.shift();
+  if (strict){ if (!head || head.join() !== strict.join()) throw new Error('must have exactly the columns ' + strict.join(',') + ' (it has ' + (head || []).join(',') + ')');   /* REV-SPEECH-TRUTH-2: no extra column (a note can carry a name) */
+    rows.forEach((r, i) => { if (r.some(x => x !== '') && r.length !== head.length) throw new Error('row ' + (i + 2) + ' has ' + r.length + ' cells, not ' + head.length); }); }
+  return rows.filter(r => r.some(x => x !== '')).map(r => Object.fromEntries(head.map((h, i) => [h, r[i] === undefined ? '' : r[i]]))); }
 
 /* ---------- Hebrew ---------- */
 const NFD = s => String(s).normalize('NFD');

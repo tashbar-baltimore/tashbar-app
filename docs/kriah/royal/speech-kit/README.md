@@ -56,7 +56,7 @@
 | UNCLEAR (both listeners), not readable as sounds | UNCERTAIN | UNRESOLVED |
 | adjudicator UNCLEAR | left out, counted as unresolved | UNRESOLVED |
 
-A clip in neither AGREED nor the adjudication (a cut sheet), a clip twice, a clip that is not in the benchmark, or an adjudicated clip that is also agreed is refused; nothing collapses to the last row, and a refused run leaves no old truth file.
+A sheet with an extra column or a row with an extra cell (a note can carry a name), a clip in neither AGREED nor the adjudication (a cut sheet), a clip twice, a clip that is not in the benchmark, or an adjudicated clip that is also agreed is refused; nothing collapses to the last row, and a refused run leaves no old truth file.
 
 ## 5. Calibration vs held-out (no tuning on the held-out data)
 **Before the session:**
@@ -72,6 +72,7 @@ adapter.js --phones <held-out V>.jsonl --split SPLIT.json --calibrate-from <cal 
 - **UNRESOLVED** (the listeners could not tell) and **AMBIGUOUS** are counted apart and scored in no cell. Only **NO_EVIDENCE** rows count as no-evidence.
 - **The split is frozen** (REV-SPEECH-TRUTH): the pairs must equal the committed `SPLIT.json` on every run; in a real run the speaker codes must follow the enrollment rule (odd calibrate, even held out). A split written after the results is refused.
 - The held-out speaker's truth is never passed to calibration: changing it changes only the headline, never tau or the fit (self-test).
+- **A real run uses only the frozen speaker split** (REV-SPEECH-TRUTH-2): without `--split` and `--calibrate-from` it is refused, so no hand-picked `--tau` and no speaker calibrating on itself. A refused run leaves no old `--out` file behind. A SPLIT file of any other shape, or with a code like ` V1`, `V03` or a code twice, is refused.
 - `--planned-labels` uses the plan instead of truth, only as a dry run of the pipe, and is refused for a speaker hold-out.
 - tau is chosen **only** from calibration speakers on calibration pairs.
 - **Refused:** a held-out speaker used to calibrate; a calibration speaker used as the held-out file; a speaker on both sides; a pair on both sides; files with different havara, model or mock status.
@@ -122,7 +123,7 @@ node kriah-site/tools/speech-bench/bench.js --csv <laptop>/s1/truth.csv --correc
 One blind session is per volunteer: the truth for each volunteer comes from that volunteer's own audio.
 
 **Checks with no audio (all mock):**
-- `node kit.js --self-test`: 43 ok
-- `node adapter.js --self-test`: 92 ok, all ok
+- `node kit.js --self-test`: 47 ok
+- `node adapter.js --self-test`: 104 ok, all ok
 - `python3 infer.py --self-test`: 12 ok
 - `node bench.js`: the fixture report, unchanged

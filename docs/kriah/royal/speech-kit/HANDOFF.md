@@ -9,7 +9,8 @@
 | `37f570c52` | first kit: recording script, scorer sheet, manifest template, rubric, sources shortlist, handoff (kept as the proof Dot reviewed) |
 | `f2e9e04ed` | Dot's 22:00 review: blind two-listener first pass with crypto-random codes (`kit.js blind/merge`), separate blind adjudication, truth against the target only at the end (`kit.js resolve`); ANSWER-KEY replaces the scorer sheet (never shown to listeners); SPLIT.json + `adapter.js --split --calibrate-from` (held-out speakers and pairs, headline = held-out x held-out, refusals for any leak); speaker codes in infer.py and phones files (names refused); free text limited to short pointed Hebrew or fixed words, real sheets refused inside a git worktree; corrected sources wording; protocol steps updated |
 | `2238f616c` (head `77c756dc3`) | Royal board MUST (DEC25) on f2e9e04ed: the adapter's tally, calibration and report now count against each speaker's ADJUDICATED actual truth (`kit.js resolve --speaker` writes `actual-truth.csv`; `adapter.js --truth`), never the planned `proposed_label`; strict speaker/clip/havara/mock matching with refusals for missing, repeated, extra or mismatched truth; UNRESOLVED and AMBIGUOUS counted apart from NO_EVIDENCE; held-out truth never reaches calibration; `kit.js mock-session` for made-up sessions; receipt `speech-kit/RECEIPT-ACTUAL-TRUTH.md` |
-| this commit | REV-SPEECH-TRUTH (3CC) 2 MUSTs: SPEECH-TRUTH-STRICT patch applied; pairs frozen to the committed SPLIT.json for every run, speakers by the enrollment rule (odd calibrate, even held out) for real runs; kit.js resolve refuses doubled or unknown AGREED / KEY-ADJ rows and an adjudicated clip already agreed, and leaves no stale truth; receipt `speech-kit/RECEIPT-STRICT.md`, `strict/repro.sh` |
+| `6f8ee1feb` | REV-SPEECH-TRUTH (3CC) 2 MUSTs: SPEECH-TRUTH-STRICT patch applied; pairs frozen to the committed SPLIT.json for every run, speakers by the enrollment rule (odd calibrate, even held out) for real runs; kit.js resolve refuses doubled or unknown AGREED / KEY-ADJ rows and an adjudicated clip already agreed, and leaves no stale truth; receipt `speech-kit/RECEIPT-STRICT.md`, `strict/repro.sh` |
+| this commit | REV-SPEECH-TRUTH-2 (3CC) 2 MUSTs and 2 SHOULDs: SPEECH-TRUTH-2 patch applied; a refused adapter run leaves no old `--out` (and `--out` may not name an input); a real-format run without `--split` + `--calibrate-from` is refused (no hand-picked `--tau`, no speaker calibrating on itself); SPLIT shape and tokens are strict (an object with pairs and speakers only, the rule text allowed; codes P01 / V1 or MOCK-V1, no leading 0, no code twice; never a crash); AGREED, KEY-ADJ and ADJUDICATE refuse an extra column or a row with an extra cell. Every earlier assertion kept (kit 43 -> 47, adapter 92 -> 104). Receipt `RECEIPT-STRICT-2.md`, `strict2/repro2.sh`. |
 
 **What the tests are:** mock only (made-up phone tokens and made-up listener sheets). **This is not a voice test.** No audio was recorded or used, no model was run, no provider was used, nobody was contacted, nothing was released.
 
@@ -33,8 +34,8 @@
 ## How to run the checks (no audio, about 5 seconds)
 ```
 cd kriah-site/tools/speech-bench
-node kit.js --self-test        # 43 ok (MOCK sheets)
-node adapter.js --self-test    # all ok (92, MOCK tokens; split and truth refusals, planned-right/actual-wrong and converse)
+node kit.js --self-test        # 47 ok (MOCK sheets)
+node adapter.js --self-test    # all ok (104, MOCK tokens; split and truth refusals, planned-right/actual-wrong and converse)
 python3 infer.py --self-test   # all ok (12)
 node bench.js                  # rewrites docs/kriah/royal/SPEECH-BENCH-REPORT.md (same input, same file)
 node kit.js                    # rewrites speech-kit/ RECORDING-SCRIPT.md, ANSWER-KEY.csv, SPLIT.json, MANIFEST-TEMPLATE.json (same input, same files)
