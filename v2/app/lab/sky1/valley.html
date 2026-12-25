@@ -49,6 +49,7 @@
   #alt .lab { font-size: 15px; } #alt .now { font-size: 30px; line-height: 1.1; } #alt .gauge { position: relative; height: 260px; margin: 6px auto 0; width: 64px; border-left: 4px solid #e8eef7; }
   #alt .gauge i { position: absolute; left: -4px; width: 14px; border-top: 3px solid #e8eef7; font-style: normal; } #alt .gauge i span { position: absolute; left: 18px; top: -12px; font-size: 15px; }
   #alt .gauge b { position: absolute; left: -16px; width: 76px; height: 0; border-top: 4px solid #ffd24a; transition: none; } #alt .gauge b::before { content: '▶'; position: absolute; left: -2px; top: -15px; color: #ffd24a; font-size: 18px; }
+  #alt .gauge u { position: absolute; left: -10px; width: 30px; height: 0; border-top: 4px dashed #7fe3ff; text-decoration: none; } #alt .gauge u span { position: absolute; right: 34px; top: -13px; white-space: nowrap; background: #7fe3ff; color: #12304a; border-radius: 8px; padding: 0 5px; font-size: 14px; }   /* proof 12: the part he knows, marked on the height */
   @media (max-width: 600px) { #alt { right: 6px; width: 74px; padding: 6px; top: auto; bottom: 170px; transform: none; } #alt .gauge { height: 170px; width: 48px; } #alt .now { font-size: 24px; } #alt .gauge i span { font-size: 13px; } }
   #banner { position: fixed; left: 50%; top: 70%; transform: translate(-50%,-50%); z-index: 7; background: rgba(15,25,45,.78); color: #fff; padding: 10px 24px; border-radius: 18px; text-align: center; pointer-events: none; opacity: 0; transition: opacity .4s; max-width: 86vw; }
   #banner.on { opacity: 1; } #banner b { display: block; font-size: 30px; } #banner span { font-size: 18px; }
@@ -139,6 +140,7 @@ function rawH(x, z) {
   let h = f + (n2(x * 0.03, z * 0.03) - 0.5) * 3 + (dv / w) ** 2 * 5;
   h += Math.min(e ** 1.22 * 0.55 + Math.max(0, e - 70) ** 1.35 * 0.6, 170 + e * 0.3) + (fbm(x * 0.009, z * 0.009) - 0.3) * Math.min(1, e / 25) * 46;   /* wooded slopes first, then rock walls, snow on top */
   if (r < RV - w) h += Math.min(1, (RV - w - r) / 140) * 70;   /* the middle of the ring is one big snowy mountain */
+  { const rg = 1 - Math.abs(2 * n2(x * 0.0085 + 7.3, z * 0.0085 - 3.9) - 1), wall = Math.min(1, e / 45); h += (rg * rg - 0.35) * 30 * wall; }   /* proof 12: spurs and gullies run down the walls, so the sides of the valley are not one smooth curve */
   return h; }
 function H(x, z) {
   let h = rawH(x, z);
@@ -209,11 +211,11 @@ const ready = Promise.all([PLANE_FILE[VCUR.id].slice(5), 'house-2', 'shul-2', 'b
     put(house, 7, 18, 24); if (p.k === 0) put(shul, 11, -14, -26); else put(house, 6, -22, -25); });
   if (lantern && LAMPS.length) { const k = 2.6 / size(lantern).y, mn = box(lantern).min.y; instanced(lantern, LAMPS, (q, mt) => mt.compose(new THREE.Vector3(q.x, q.h - mn * k, q.z), new THREE.Quaternion(), new THREE.Vector3(k, k, k))); }   /* the strip lamps: one draw per part, not 72 copies */
   /* pine woods on the lower slopes and the edges of the floor */
-  if (pine) { const L = []; for (let i = 0; i < (weak ? 320 : 700); i++) { const t = rnd() * Math.PI * 2, w = halfW(t), r = RV + (rnd() < 0.5 ? -1 : 1) * (w * (0.75 + rnd() * 1.4)), x = Math.cos(t) * r, z = Math.sin(t) * r, h = H(x, z);
+  if (pine) { const L = []; for (let i = 0; i < (weak ? 520 : 1000); i++) { const t = rnd() * Math.PI * 2, w = halfW(t), r = RV + (rnd() < 0.5 ? -1 : 1) * (w * (0.75 + rnd() * 1.4)), x = Math.cos(t) * r, z = Math.sin(t) * r, h = H(x, z);
       if (h < WATER + 1 || h > SNOW - 22 || POSTS.some((p) => Math.hypot(x - p.cx, z - p.cz) < 70)) continue; L.push({ x, z, h, s: 7 + rnd() * 6, ry: rnd() * 6 }); }
     const k0 = 1 / size(pine).y, mn = box(pine).min.y; instanced(pine, L, (q, mt) => mt.compose(new THREE.Vector3(q.x, q.h - mn * q.s * k0 - 0.3, q.z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), q.ry), new THREE.Vector3(1, 1, 1).multiplyScalar(q.s * k0))); M.pines = L.length; }
   /* boulders on the valley floor */
-  if (rock) { const L = []; for (let i = 0; i < 60; i++) { const t = rnd() * Math.PI * 2, r = RV + (rnd() - 0.5) * halfW(t) * 1.6, x = Math.cos(t) * r, z = Math.sin(t) * r; if (H(x, z) < WATER + 0.5 || POSTS.some((p) => Math.hypot(x - p.cx, z - p.cz) < 60)) continue; L.push({ x, z, h: H(x, z), s: 2 + rnd() * 3, ry: rnd() * 6 }); }
+  if (rock) { const L = []; for (let i = 0; i < 120; i++) { const t = rnd() * Math.PI * 2, r = RV + (rnd() < 0.5 ? (rnd() - 0.5) * halfW(t) * 1.6 : (rnd() < 0.5 ? -1 : 1) * halfW(t) * (1 + rnd() * 0.35)),   /* proof 12: half on the floor, half as scree at the foot of the walls */ x = Math.cos(t) * r, z = Math.sin(t) * r; if (H(x, z) < WATER + 0.5 || POSTS.some((p) => Math.hypot(x - p.cx, z - p.cz) < 60) || Math.hypot(H(x + 4, z) - H(x - 4, z), H(x, z + 4) - H(x, z - 4)) > 4.5) continue; L.push({ x, z, h: H(x, z), s: 2 + rnd() * 3, ry: rnd() * 6 }); }
     const k0 = 1 / Math.max(size(rock).x, size(rock).z); instanced(rock, L, (q, mt) => mt.compose(new THREE.Vector3(q.x, q.h - 0.6, q.z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), q.ry), new THREE.Vector3(1, 0.7, 1).multiplyScalar(q.s * k0 * 3))); }
   /* the cloud pass: a wall of library clouds across the valley (instanced, hidden until the tower closes the pass), and the ridge rocks inside it */
   if (cloud) { const L = [], sz = size(cloud), k0 = 1 / Math.max(sz.x, sz.z); for (let d = -PASS_HALF + 8; d <= PASS_HALF - 8; d += 19) for (let o = -1.5; o <= 1.5; o += 0.25) for (let hy = -4; hy <= 72; hy += 13) { const t = PASS_T0 + d / RV, w = 82, [x, z] = ringPt(t, RV + o * w); L.push({ x, z, y: PBASE + hy + (rnd() - 0.5) * 5, s: 26 + rnd() * 10, ry: rnd() * 6 }); }
@@ -395,6 +397,13 @@ function arrived(p) {   /* stopped on the strip: load, and maybe the next piece 
 
 /* ---------- the cloud pass ---------- */
 const TAUGHT = { T1: [0, 1, 2, 5, 10], T2: [0, 1, 2, 3, 4, 5, 6, 10], T3: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], T4: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] };
+function firstPart(a, b) {   /* proof 12, the guided retry: the lesson's first step, the number it gives (marked on the gauge) and what is left to do, never the answer */
+  const t = TAUGHT[LVL.lv] || [], k = [a, b].filter((x) => t.includes(x) && [3, 4, 6, 7, 8, 9].includes(x)).sort((x, y) => y - x)[0];
+  if (k == null) return { say: a + (+a === 1 ? ' row of ' : ' rows of ') + b + '. Count by ' + b + 's.', mark: null };
+  const c = k === a ? b : a;
+  return { 3: { say: 'Double ' + c + ' is ' + 2 * c + '. Add one more ' + c + '.', mark: [2 * c, '2 × ' + c] }, 4: { say: 'Double ' + c + ' is ' + 2 * c + '. Double it again.', mark: [2 * c, '2 × ' + c] },
+    6: { say: '3 × ' + c + ' is ' + 3 * c + '. Double it.', mark: [3 * c, '3 × ' + c] }, 7: { say: '5 × ' + c + ' is ' + 5 * c + '. Add 2 × ' + c + '.', mark: [5 * c, '5 × ' + c] },
+    8: { say: '4 × ' + c + ' is ' + 4 * c + '. Double it.', mark: [4 * c, '4 × ' + c] }, 9: { say: '10 × ' + c + ' is ' + 10 * c + '. Take away one ' + c + '.', mark: [10 * c, '10 × ' + c] } }[k]; }
 function twoParts(a, b) {   /* the lesson's own way (times1-3: two parts I know), only for a table his level has taught; else "a rows of b" */
   const t = TAUGHT[LVL.lv] || [], k = [a, b].filter((x) => t.includes(x) && [3, 4, 6, 7, 8, 9].includes(x)).sort((x, y) => y - x)[0], r = a * b;
   if (k == null) return [a + (+a === 1 ? ' row of ' : ' rows of ') + b + ' is ' + r + '.'];
@@ -402,7 +411,7 @@ function twoParts(a, b) {   /* the lesson's own way (times1-3: two parts I know)
   return { 3: ['Double ' + c + ' is ' + 2 * c + '.', 'One more ' + c + ': ' + r + '.'], 4: ['Double ' + c + ' is ' + 2 * c + '.', 'Double ' + 2 * c + ' is ' + r + '.'],
     6: ['3 × ' + c + ' is ' + 3 * c + '.', 'Double ' + 3 * c + ' is ' + r + '.'], 7: ['5 × ' + c + ' is ' + 5 * c + '. 2 × ' + c + ' is ' + 2 * c + '.', 5 * c + ' + ' + 2 * c + ' = ' + r + '.'],
     8: ['4 × ' + c + ' is ' + 4 * c + '.', 'Double ' + 4 * c + ' is ' + r + '.'], 9: ['10 × ' + c + ' is ' + 10 * c + '.', 'Take away one ' + c + ': ' + r + '.'] }[k]; }
-const passAsk = () => setCard('Fly at height ' + PS.it.a + ' × ' + PS.it.b + '.', touch ? 'Hold ▲ Climb or ▼ Down. Then tap Fly in.' : 'Up and down arrows, or type the height. Then Space.');
+const passAsk = () => setCard('Fly at height ' + PS.it.a + ' × ' + PS.it.b + '.', PS.re && PS.hint ? PS.hint : touch ? 'Hold ▲ Climb or ▼ Down. Then tap Fly in.' : 'Up and down arrows, or type the height. Then Space.');
 function armPass() {   /* after each load the cloud comes down over the pass, with one fact: a missed one first */
   if (!PS.meshes.length || !HOLD.length || PS.armed) return;
   let fi = -1; while (REV.length && fi < 0) { const f = REV.shift(), v = prod(f); if (v >= 12 && v <= 100 && !HOLD.some((c) => c.fi === f)) fi = f; }
@@ -411,7 +420,7 @@ function armPass() {   /* after each load the cloud comes down over the pass, wi
   if (fi < 0) { const pool = [...new Set(order)], a = pool.filter((f) => fits(f, true)), b = a.length ? a : pool.filter((f) => fits(f, false)); if (b.length) fi = b[(rnd() * b.length) | 0]; }   /* from the level's facts, without using up the sacks' queue */
   if (fi < 0) return;
   PS.recent = [fi].concat(PS.recent).slice(0, 2);
-  const it = B.item(LV.id, fi); Object.assign(PS, { pending: true, armed: false, ph: null, fi, it, v: it.a * it.b, re: 0 }); }
+  const it = B.item(LV.id, fi); Object.assign(PS, { pending: true, armed: false, ph: null, fi, it, v: it.a * it.b, re: 0, mark: null, hint: null }); }
 function moveTarget(T, t, off) {   /* a house (or boat) moves to a new place on the floor: its model and its flag */
   const w = halfW(t), r = RV + off * w, x = Math.cos(t) * r, z = Math.sin(t) * r, h = H(x, z); T.x = x; T.z = z;
   if (T.m) { T.m.position.x = x; T.m.position.z = z; T.m.position.y += Math.max(h, WATER) - T.gy + (T.kind === 'boat' ? -1 : 1.5); const b = box(T.m); T.top = b.max.y + 2; T.gy = T.kind === 'boat' ? WATER + 1 : b.max.y - 1.5; } }
@@ -433,7 +442,8 @@ function passWatch() {   /* he reaches the cloud (either way round): the plane w
 function flyIn(how) { if (PS.ph !== 'hold') return; PS.alt = Math.round(PS.alt); PS.ph = 'in'; PS.how = how; snd('whoosh', 0.6); setCard('Into the cloud at ' + PS.alt + '…', ''); }
 function passUI(on) { $('alt').style.display = on ? 'block' : 'none'; $('fastB').innerHTML = on ? '▲ Climb<small>W</small>' : 'Faster<small>W</small>'; $('slowB').innerHTML = on ? '▼ Down<small>S</small>' : 'Slower<small>S</small>'; $('dropB').innerHTML = on ? 'Fly in<small>Space</small>' : 'Drop<small>Space</small>'; drawAlt(); }
 function drawAlt() { $('altN').textContent = Math.round(PS.alt); const g = $('altG'); if (!g.dataset.ok) { g.dataset.ok = 1; let h = ''; for (let a = 0; a <= 100; a += 10) h += '<i style="bottom:' + a + '%"><span>' + a + '</span></i>'; g.innerHTML = h + '<b id="altP"></b>'; }
-  $('altP').style.bottom = clamp(PS.alt, 0, 100) + '%'; }
+  $('altP').style.bottom = clamp(PS.alt, 0, 100) + '%';
+  let u = g.querySelector('u'); if (PS.mark && PS.ph) { if (!u) { u = document.createElement('u'); g.appendChild(u); } u.style.bottom = clamp(PS.mark[0], 0, 100) + '%'; u.innerHTML = '<span>' + PS.mark[1] + ' = ' + PS.mark[0] + '</span>'; } else if (u) u.remove(); }
 let shakeT = 0;
 function passJudge() {   /* in the middle of the cloud: the right height, or the ridge / the storm roof */
   const ok = Math.abs(PS.alt - PS.v) < 0.5;
@@ -441,9 +451,10 @@ function passJudge() {   /* in the middle of the cloud: the right height, or the
   log.push({ a: PS.it.a, b: PS.it.b, v: PS.alt, ok, re: PS.re, how: PS.how, t: +P.t.toFixed(1), kind: 'pass' });
   if (ok) { PS.ok++; row++; if (!PS.re) firstTry++; snd('right', 0.8); setCard(PS.it.a + ' × ' + PS.it.b + ' = ' + PS.v, 'Through the cloud!', 'good'); PS.ph = 'out'; return; }
   misses++; loadMiss++; row = 0; PS.re = 1; PS.miss[PS.fi] = (PS.miss[PS.fi] || 0) + 1; if (!REV.includes(PS.fi)) REV.push(PS.fi); snd('miss', 0.8); snd('thunder', 0.5); shakeT = 0.6;
-  const low = PS.alt < PS.v, steps = PS.miss[PS.fi] >= 2 ? twoParts(PS.it.a, PS.it.b) : [PS.it.a + (+PS.it.a === 1 ? ' row of ' : ' rows of ') + PS.it.b + ' is ' + PS.v + '.'];   /* a second miss: the lesson's two parts */
+  const low = PS.alt < PS.v, fp = firstPart(PS.it.a, PS.it.b);   /* proof 12: the first miss gives the lesson's first step and marks it on the gauge (he works out the rest); the second gives the whole working */
+  PS.mark = PS.miss[PS.fi] >= 2 ? null : fp.mark; PS.hint = PS.miss[PS.fi] >= 2 ? twoParts(PS.it.a, PS.it.b).join(' ') : fp.say;
   if (PS.ridge && low) PS.ridge.visible = true;
-  setCard((low ? 'Too low: rocks! ' : 'Too high: storm! ') + 'You flew at ' + PS.alt + '.', PS.it.a + ' × ' + PS.it.b + ' = ' + PS.v + '. ' + steps.join(' ') + ' Come round.', 'bad');
+  setCard((low ? 'Too low: rocks! ' : 'Too high: storm! ') + 'You flew at ' + PS.alt + '.', (PS.miss[PS.fi] >= 2 ? PS.it.a + ' × ' + PS.it.b + ' = ' + PS.v + '. ' + twoParts(PS.it.a, PS.it.b).join(' ') : fp.say) + ' Come round.', 'bad');
   /* the storm throws him back out of the cloud at once (no white screen); the camera turns to show the cloud he came out of */
   const r = Math.hypot(P.x, P.z), tb = PASS_T + PS.side * (PASS_HALF + 10) / RV, [bx, bz] = ringPt(tb, r), [nx, nz] = ringPt(tb + PS.side * 0.05, r);
   P.x = bx; P.z = bz; P.h = headOf(nx - bx, nz - bz); P.steer = 0; P.bank = 0; scene.fog.near = 260; scene.fog.far = 1250; camInit = false;
@@ -578,7 +589,7 @@ function endFlight() { if (P.done) return; P.done = true; snd('win', 0.8);
   $('endX').textContent = firstTry + ' of ' + askedFirst + ' right the first time. ' + landings + ' landings.'; $('endKit').innerHTML = kitHtml(); $('end').style.display = 'flex';
   window.__end = { stars, firstTry, askedFirst, delivered, misses, landings, kit: HG.kit.slice(), t: +P.t.toFixed(1) }; }
 ready.then(() => requestAnimationFrame(frame));
-window.__valley = { P, TG, HOLD, POSTS, PS, REV, log, M, camera, H, scene, ground, renderer, state: () => ({ pass: PS.armed ? { ph: PS.ph, a: PS.it.a, b: PS.it.b, alt: Math.round(PS.alt), arc: Math.round(passArc(P.x, P.z)), re: PS.re } : null, passOk: PS.ok, x: +P.x.toFixed(1), z: +P.z.toFixed(1), y: +P.y.toFixed(1), h: +P.h.toFixed(3), v: +P.v.toFixed(1), land: P.land ? P.land.ph : null, delivered, firstTry, askedFirst, misses, landings, done: P.done, fps: meter.fps, aim: window.__aim, kit: HG.kit.slice(), started,
+window.__valley = { P, TG, HOLD, POSTS, PS, REV, log, M, camera, H, scene, ground, renderer, state: () => ({ pass: PS.armed ? { ph: PS.ph, a: PS.it.a, b: PS.it.b, alt: Math.round(PS.alt), arc: Math.round(passArc(P.x, P.z)), re: PS.re, miss: PS.miss[PS.fi] || 0, mark: PS.mark, hint: PS.hint } : null, passOk: PS.ok, x: +P.x.toFixed(1), z: +P.z.toFixed(1), y: +P.y.toFixed(1), h: +P.h.toFixed(3), v: +P.v.toFixed(1), land: P.land ? P.land.ph : null, delivered, firstTry, askedFirst, misses, landings, done: P.done, fps: meter.fps, aim: window.__aim, kit: HG.kit.slice(), started,
   ground: +H(P.x, P.z).toFixed(1), ap: apNow ? { k: apNow.p.k, a: +apNow.a.toFixed(1), b: +apNow.b.toFixed(1), dh: +apNow.dh.toFixed(2) } : null, landV: LANDV(), lane: LANE(), align: ALIGN(),
   hold: HOLD.map((c) => ({ fi: c.fi, a: c.it.a, b: c.it.b, v: c.v, re: c.re })), targets: TG.filter((t) => !t.done).map((t) => ({ v: t.v, x: +t.x.toFixed(1), z: +t.z.toFixed(1), right: t.right, kind: t.kind, ok: HOLD.some((c) => B.judge(LV.id, c.fi, t.v).ok) })),
   posts: POSTS.map((p) => ({ k: p.k, cx: +p.cx.toFixed(1), cz: +p.cz.toFixed(1), dx: +p.dx.toFixed(4), dz: +p.dz.toFixed(4), h: +p.h.toFixed(1) })) }) };
