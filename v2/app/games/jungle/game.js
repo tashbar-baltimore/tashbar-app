@@ -113,15 +113,24 @@ function story(id) {
 
 /* ---------- the world for this stage: roofs and people, camps, rocks ---------- */
 function setupWorld() {
-  const L = B.level(R.lv); W.clearSpots(); W.clearSmoke(); W.clearFlares(); W.ruleLine(null);
+  const L = B.level(R.lv); W.clearSpots(); W.clearSmoke(); W.clearFlares(); W.ruleLine(null); W.raftClear(); W.zipClear(); W.span(null); R.saved = [];
   if (L.mood !== 'gold') {
     const taken = {}, add = (x, y, folk) => { const k = x + ',' + y; if (x < L.min || x > L.max || y < L.min || y > L.max || (L.min < 0 && (!x || !y))) return; if (taken[k] != null && taken[k] >= folk) return; taken[k] = folk; W.addSpot(x, y, L.min < 0 ? 'rock' : 'roof', folk); };
-    R.items.forEach(it => { if (it.keys) return; add(it.x, it.y, 2 + (it.x + it.y) % 2); add(it.y, it.x, 2); if (L.min < 0) { add(-it.x, it.y, 2); add(it.x, -it.y, 1); } });
+    R.items.forEach(it => { if (it.keys || it.kind === 'raft') return; add(it.x, it.y, 2 + (it.x + it.y) % 2); add(it.y, it.x, 2); if (L.min < 0) { add(-it.x, it.y, 2); add(it.x, -it.y, 1); } });
     const r = B.rng(R.seed + 3); for (let n = 0; n < 10; n++) add(Math.round(L.min + r() * (L.max - L.min)), Math.round(L.min + r() * (L.max - L.min)), r() < 0.5 ? 0 : 1);
   }
 }
+/* G-JUNGLE-2: the raft and the zip line need their crossings clear; a roof or rock that stood there comes back after */
+function clearFor(pts) { pts.forEach(q => { const s = W.spot(q[0], q[1]); if (s) { R.saved.push([q[0], q[1], s.kind, s.people.length]); W.removeSpot(q[0], q[1]); } }); }
+function restoreSaved() { (R.saved || []).forEach(q => W.addSpot(q[0], q[1], q[2], q[3])); R.saved = []; }
+function marksOf(it) {
+  return it.kind === 'zip' ? [[it.A[0], it.A[1], '#4aa3ff'], [it.B[0], it.B[1], '#7dff8a']] : it.kind === 'raft' ? it.corners.map(q => [q[0], q[1], '#ffb020'])
+    : it.keys ? [[it.x, it.y, '#ff3b2a']] : it.kind === 'mirror' ? [[it.from[0], it.from[1], '#4aa3ff']] : it.kind === 'walk' ? [[it.from[0], it.from[1], '#9ad0ff']] : [];
+}
 function setupItem(it) {
-  const L = B.level(R.lv); W.clearFlares();
+  const L = B.level(R.lv); W.clearFlares(); W.raftClear(); W.zipClear(); W.span(null); restoreSaved();
+  if (it.kind === 'raft') { clearFor(it.corners.concat([[it.x, it.y]])); W.raftSet(it.corners); return; }
+  if (it.kind === 'zip') { clearFor([it.A, it.B]); W.zipSet(it.A, it.B); return; }
   if (it.rule) {   /* the camps on the rule: the shown ones are supplied (smoke, the dotted line); the rest are tents in the jungle, one of them his */
     W.clearSpots(); W.clearSmoke();
     it.shown.forEach(p => { W.addSpot(p[0], p[1], 'camp', 1); W.smoke(p[0], p[1]); });
@@ -143,10 +152,21 @@ async function model() { await showMe(R.items[0], 'Watch me'); afterModel(); }
 async function showMe(it, title) {
   ui.innerHTML = ''; showGame(); R.phase = 'model';
   const st = B.steps(it); cur = null; setupItem(it);
-  R.marks = it.kind === 'mirror' ? [[it.from[0], it.from[1], '#4aa3ff']] : it.kind === 'walk' ? [[it.from[0], it.from[1], '#9ad0ff']] : [];
+  R.marks = marksOf(it);
   radioCard(title, it, '<div class="step" id="mstep">' + esc(st[0]) + '</div>', '<button class="jr-plain" id="skip" style="margin:6px 0 0">Skip</button>');
   $('#skip').onclick = () => { R.skipModel = true; W.stopAuto(); };
   S.speak(it.say + ' ' + st.join(' '));
+  if (it.kind === 'zip') {   /* fly to the hikers, glow the steps between the trees, count them, fire the cable */
+    await W.autoTo(it.A[0], it.A[1]); if (R.skipModel) return;
+    W.span(it.A, it.B); $('#mstep').textContent = st[1]; await wait(2600); if (R.skipModel) return;
+    $('#mstep').textContent = st[2]; sfx('turbo', 0.35); W.focus(it.A[0], it.A[1], it.B[0], it.B[1], 3.6); await W.zipFire(it.n, true); W.span(null); await wait(1800); return;
+  }
+  if (it.kind === 'raft') {   /* across like one barrel, up like another: fly there and drop the 4th barrel */
+    W.guide({ col: it.x, colTo: it.y }); await W.autoTo(it.x, it.sameX[1]); if (R.skipModel) return;
+    $('#mstep').textContent = st[1]; W.guide({ col: it.x, colTo: it.y, row: it.y, rowTo: it.x }); await W.autoTo(it.x, it.y); if (R.skipModel) return;
+    $('#mstep').textContent = st[2]; sfx('drop', 0.5); { const xs = it.corners.map(q => q[0]).concat(it.x), ys = it.corners.map(q => q[1]).concat(it.y); W.focus(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), 3.6); }
+    const b = await W.raftDrop(it.x, it.y); await W.raftClose(true, it.x, it.y, b); sfx('win', 0.5); await wait(1200); return;
+  }
   if (it.keys) {   /* a flare: the model names it from the map */
     await wait(1800); if (R.skipModel) return;
     W.guide({ col: it.x, colTo: it.y, row: it.y, rowTo: it.x }); $('#mstep').textContent = st[0] + ' ' + st[1]; await wait(2200); if (R.skipModel) return; $('#mstep').textContent = st[2]; await wait(1600); W.guide(null); return;
@@ -178,7 +198,7 @@ async function teachAgain(it, title) {
   W.guide(null); own.skipModel = false; own.teaching = false; if (R !== own || R.phase !== 'model') return;
   setupWorld(); R.phase = 'play'; cur = it; it.t0 = Date.now(); it.tries = it.tries || 0; it.coach = true; it.moved = false; it.done = false; it.arrived = false; it.off = [];
   setupItem(it); drawRadio(); updateAct();
-  R.marks = it.keys ? [[it.x, it.y, '#ff3b2a']] : it.kind === 'mirror' ? [[it.from[0], it.from[1], '#4aa3ff']] : it.kind === 'walk' ? [[it.from[0], it.from[1], '#9ad0ff']] : [];
+  R.marks = marksOf(it);
   S.speak('Now you. ' + it.say);
 }
 function afterModel() {
@@ -194,10 +214,12 @@ function next() {
   if (R.phase === 'check' && R.i >= R.items.length) return finish();
   const it = R.items[R.i];
   if (R.phase === 'play' && it.kind === 'mirror' && !(R.shown = R.shown || {})[it.over]) { R.shown[it.over] = 1; S.item(); it.tries = 0; return teachAgain(it, 'New: the mirror point'); }
+  /* G-JUNGLE-2: a new mission is shown the first time he meets it (kept on this computer), then his own is coached */
+  if (R.phase === 'play' && (it.kind === 'raft' || it.kind === 'zip') && !(P.kinds = P.kinds || {})[it.kind]) { P.kinds[it.kind] = 1; save(); S.item(); it.tries = 0; return teachAgain(it, it.kind === 'raft' ? 'New: build the raft' : 'New: the zip line'); }
   cur = it; it.tries = it.tries || 0; it.moved = false; it.t0 = Date.now();
   it.coach = !!R.coach && R.phase === 'play'; R.coach = false;
   W.guide(null); S.item(); setupItem(it); drawRadio(); updateAct();
-  R.marks = it.keys ? [[it.x, it.y, '#ff3b2a']] : it.kind === 'mirror' ? [[it.from[0], it.from[1], '#4aa3ff']] : it.kind === 'walk' ? [[it.from[0], it.from[1], '#9ad0ff']] : [];
+  R.marks = marksOf(it);
   S.speak(it.say);
 }
 function drawRadio(extra) {
@@ -206,9 +228,12 @@ function drawRadio(extra) {
   let body = '';
   if (it.rule) { const gap = it.x !== it.shown[it.shown.length - 1][0] + 1 ? '<span>…</span>' : '';
     body += '<div class="rule"><span>across</span>' + it.shown.map(p => '<span>' + p[0] + '</span>').join('') + gap + '<span>' + it.x + '</span></div><div class="rule" style="margin-left:6px"><span>up</span>' + it.shown.map(p => '<span>' + p[1] + '</span>').join('') + gap + '<span style="color:#ffd23a">?</span></div>'; }
+  if (it.kind === 'raft') body += '<div class="rule"><span>barrels</span>' + it.corners.map(q => '<span>' + esc(B.P(q[0], q[1])) + '</span>').join('') + '<span style="color:#ffd23a">?</span></div>';
+  if (it.kind === 'zip') body += '<div class="rule"><span>hikers</span><span>' + esc(B.P(it.A[0], it.A[1])) + '</span><span>tree</span><span>' + esc(B.P(it.B[0], it.B[1])) + '</span></div>';
   if (it.coach || it.helped) body += '<div class="step" id="cstep">' + esc(coachLine()) + '</div>';
   if (extra) body += extra;
-  if (it.keys) body += '<div class="keys">' + it.keys.map((k, i) => { const [x, y] = k.split(',').map(Number); return '<button data-k="' + k + '"' + (it.arrived && !(it.off || []).includes(k) ? '' : ' disabled') + '><small>' + (i + 1) + '</small>' + esc(B.P(x, y)) + '</button>'; }).join('') + '</div>';
+  if (it.keys) body += '<div class="keys">' + it.keys.map((k, i) => { const [x, y] = k.split(',').map(Number), t = k.indexOf('len:') === 0 ? 'Cable ' + k.slice(4) : B.P(x, y);
+    return '<button data-k="' + k + '"' + (it.arrived && !(it.off || []).includes(k) ? '' : ' disabled') + '><small>' + (i + 1) + '</small>' + esc(t) + '</button>'; }).join('') + '</div>';
   radioCard(who, it, body);
   radio.querySelectorAll('[data-k]').forEach(b => b.onclick = () => answer(b.dataset.k, b));
 }
@@ -220,8 +245,9 @@ function radioCard(who, it, body, tail) {
 }
 function coachLine() {   /* the coached step follows where he is: across first, then up */
   const it = cur, s = W.state(), st = B.steps(it);
+  if (it.kind === 'zip') return it.arrived ? st[1] : 'Fly to the hikers at ' + B.P(it.A[0], it.A[1]) + '.';
   if (it.keys) return st[0] + ' ' + st[1];
-  if (it.rule || it.kind === 'walk' || it.kind === 'mirror') return st[1];
+  if (it.rule || it.kind === 'walk' || it.kind === 'mirror' || it.kind === 'raft') return st[1];
   const n = (v) => v < 0 ? '\u2212' + (-v) : String(v);
   if (s.ok && s.x === it.x && s.y === it.y) return 'You are there! ' + (TOUCH ? 'Tap the gold button.' : 'Press Space for the winch.');
   if (Math.abs(s.gx - it.x) > 0.45) return (TOUCH ? 'Drag to fly. ' : '') + 'Fly across to ' + n(it.x) + ' on the orange numbers' + (it.x < 0 ? ', left of 0.' : '.');
@@ -232,19 +258,23 @@ function coachLine() {   /* the coached step follows where he is: across first, 
 /* ---------- his answer ---------- */
 function act() {
   if (!R || !cur || cur.done || W.paused() || W.busy() || R.phase === 'model') return;
+  if (cur.kind === 'zip') return flash(cur.arrived ? 'Pick the cable on the radio.' : 'Fly to the hikers first.');
   if (cur.keys) return flash(cur.arrived ? 'Pick its point on the radio.' : 'Fly over the red flare first.');
   const s = W.state();
-  if (!cur.moved) return flash('Fly there first. Then lower the winch.');
+  if (!cur.moved) return flash(cur.kind === 'raft' ? 'Fly there first. Then drop the barrel.' : 'Fly there first. Then lower the winch.');
   if (!s.ok) return flash('Line up over a buoy first.');
   answer(s.x + ',' + s.y);
 }
 async function answer(k, el) {
   const it = cur; if (!it || it.done || R.busy) return;
-  if (it.keys && !it.arrived) return flash('Fly over the red flare first.');
+  if (it.keys && !it.arrived) return flash(it.kind === 'zip' ? 'Fly to the hikers first.' : 'Fly over the red flare first.');
   R.busy = true;
   const v = B.judge(it, k), [x, y] = k.split(',').map(Number), first = it.tries === 0;
   it.tries++;
-  if (!it.keys) {
+  if (it.kind === 'zip') { W.zipSet(it.A, it.B); W.focus(it.A[0], it.A[1], it.B[0], it.B[1], v.ok ? 3.4 : 2.4); sfx('turbo', 0.35); await W.zipFire(Number(k.slice(4)), v.ok); if (!v.ok) sfx('drop', 0.4); }   /* a missed cable stays in the water until his next try */
+  else if (it.kind === 'raft') { sfx('drop', 0.5); const xs = it.corners.map(q => q[0]).concat(x), ys = it.corners.map(q => q[1]).concat(y);
+    W.focus(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), v.ok ? 3.6 : 2.6); const b = await W.raftDrop(x, y); sfx('land', 0.4); await W.raftClose(v.ok, x, y, b); }
+  else if (!it.keys) {
     if (it.rule) { sfx('drop', 0.5); W.crate(x, y).then(() => { sfx('land', 0.4); if (v.ok) { W.smoke(x, y); W.addSpot(x, y, 'camp', 1); W.ruleLine(it.shown.concat([[x, y]])); } else W.smoke(x, y, 0xff8a6a); }); await wait(350); }
     else await W.winch(x, y, v.ok && !!(W.spot(x, y) || {}).people);
   }
@@ -259,15 +289,16 @@ function right(it, first, el) {
   if (counts) { R.firstRight++; R.streak++; if (R.bank < tanks()) R.bank++; } else if (!first) R.streak = 0;
   if (R.phase === 'play') { R.scored++; if (!it.coach) R.recent.push(first ? 1 : 0); }
   R.rescued++; if (R.phase === 'play' && !it.coach) { R.playN = (R.playN || 0) + 1; if (counts) R.playFirst = (R.playFirst || 0) + 1; }
-  S.right(el || radio, { what: it.rule ? 'the next camp' : 'the point' });
+  S.right(el || radio, { what: it.rule ? 'the next camp' : it.kind === 'raft' ? 'the raft' : it.kind === 'zip' ? 'the cable' : 'the point' });
   sfx(it.rule ? 'right' : 'win', 0.55); W.burst(it.x, it.y, R.streak >= 3 ? 70 : 40); K.music.level(R.streak);
   if (R.streak && R.streak % 5 === 0) { sfx('fan', 0.5); for (let i = 0; i < 3; i++) setTimeout(() => W.burst(it.x + (Math.random() - 0.5) * 3, it.y + (Math.random() - 0.5) * 3, 60), i * 250); }
   radio.classList.add('ok');
-  if (it.keys) { const s = radio.querySelector('.keys'); if (s) s.innerHTML = '<div class="step">Base copies ' + esc(B.P(it.x, it.y)) + '. A boat is on the way!</div>'; }
+  if (it.keys) { const s = radio.querySelector('.keys'); if (s) s.innerHTML = '<div class="step">' + (it.kind === 'zip' ? 'A ' + it.n + '-step cable. It holds! The hikers zip across.' : 'Base copies ' + esc(B.P(it.x, it.y)) + '. A boat is on the way!') + '</div>'; }
+  if (it.kind === 'raft') say(pick(['The raft holds! The family sails to dry land.', 'Four corners, square and tight. Off they sail!', 'A real raft! Everyone is aboard.']));
   if (R.phase === 'play' && counts && Math.random() < 0.55) say(pick(BASE[R.lv]));
   adapt(); drawHud(); updateAct();
   rise();
-  R.i++; setTimeout(next, it.keys ? 1100 : 650);
+  R.i++; setTimeout(next, it.kind === 'zip' ? 1700 : it.keys ? 1100 : it.kind === 'raft' ? 1300 : 650);
 }
 function wrong(it, v, el) {
   R.miss++; R.streak = 0; if (R.phase === 'check' && it.tries === 1) R.checkN++;
@@ -278,6 +309,7 @@ function wrong(it, v, el) {
   drawRadio('<div class="why">' + esc(v.why) + '</div>' + help);
   radio.classList.add('bad');
   if (it.helped && !it.keys) W.guide({ col: it.x, colTo: it.y, row: it.y, rowTo: it.x });
+  if (it.helped && it.kind === 'zip') W.span(it.A, it.B);
   if (it.keys) { it.off = (it.off || []).concat(el && el.dataset ? [el.dataset.k] : []); radio.querySelectorAll('[data-k]').forEach(b => { if (it.off.indexOf(b.dataset.k) >= 0) b.disabled = true; }); }
   S.speak(v.why); drawHud();
   it.moved = false;   /* he flies again for the next try */
@@ -299,7 +331,7 @@ function adapt() {
 function startCheck() {
   R.phase = 'check'; R.items = B.check(R.lv, R.seed, R.items); R.i = 0; R.checkRight = 0; R.checkN = 0; W.guide(null); setupWorld();
   const L = B.level(R.lv);
-  if (L.mood !== 'gold') { W.clearSpots(); const taken = {}; R.items.forEach(it => { if (it.keys) return; [[it.x, it.y, 2], [it.y, it.x, 2]].concat(L.min < 0 ? [[-it.x, it.y, 1], [it.x, -it.y, 1]] : []).forEach(p => { const k = p[0] + ',' + p[1]; if (taken[k] || (L.min < 0 && (!p[0] || !p[1]))) return; taken[k] = 1; W.addSpot(p[0], p[1], L.min < 0 ? 'rock' : 'roof', p[2]); }); }); }
+  if (L.mood !== 'gold') { W.clearSpots(); const taken = {}; R.items.forEach(it => { if (it.keys || it.kind === 'raft') return; [[it.x, it.y, 2], [it.y, it.x, 2]].concat(L.min < 0 ? [[-it.x, it.y, 1], [it.x, -it.y, 1]] : []).forEach(p => { const k = p[0] + ',' + p[1]; if (taken[k] || (L.min < 0 && (!p[0] || !p[1]))) return; taken[k] = 1; W.addSpot(p[0], p[1], L.min < 0 ? 'rock' : 'roof', p[2]); }); }); }
   say('Check time. Four points, on your own. No help.'); S.speak('Check time. Four points on your own.');
   setTimeout(next, 900);
 }
@@ -393,7 +425,7 @@ function tick() {
   /* the coached line follows him; the action button glows when he is over a buoy */
   if (playing && cur) {
     const s0 = W.state();
-    if (cur.keys && !cur.arrived && s0.ok && s0.x === cur.x && s0.y === cur.y) { cur.arrived = true; drawRadio(); sfx('right', 0.3); say('You are over the flare. Now radio its point.'); }
+    if (cur.keys && !cur.arrived && s0.ok && s0.x === cur.x && s0.y === cur.y) { cur.arrived = true; drawRadio(); sfx('right', 0.3); say(cur.kind === 'zip' ? 'You are at the hikers. Pick the cable.' : 'You are over the flare. Now radio its point.'); }
     if (cur.coach && !cur.helped && !cur.keys) W.guide(Math.abs(s0.gx - cur.x) > 0.45 ? { col: cur.x, colTo: cur.y } : { col: cur.x, colTo: cur.y, row: cur.y, rowTo: cur.x });
     if ((cur.coach || cur.helped) && $('#cstep')) $('#cstep').textContent = coachLine();
     const s = W.state(); $('#act').classList.toggle('ready', !cur.keys && s.ok && cur.moved);

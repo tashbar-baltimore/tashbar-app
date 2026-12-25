@@ -15,10 +15,23 @@ module.exports = async function (browser) {
   const out = { fails: [], oks: [] }, bad = [];
   /* ---------- 1. the bank ---------- */
   const win = {}; new Function('window', fs.readFileSync(path.join(D, 'bank.js'), 'utf8'))(win); const B = win.JUNGLEBANK;
-  let n = 0;
+  let n = 0, zips = 0, rafts = 0;
   B.levels.forEach(L => { if (!fs.existsSync(path.join(R, 'v2', 'app', L.lesson + '.html'))) bad.push('no lesson page ' + L.lesson); });
   for (let s = 1; s <= 60; s++) B.levels.forEach(L => B.run(L.id, s).concat(B.check(L.id, s)).forEach(it => { n++;
     const t = L.id + ' ' + it.kind + ' ' + B.P(it.x, it.y); let right = 0;
+    if (it.kind === 'zip') {   /* G-JUNGLE-2: the answer is a cable length; the two trees are on one line, the length is their distance */
+      const d = Math.abs(it.A[0] - it.B[0]) + Math.abs(it.A[1] - it.B[1]);
+      if ((it.A[0] !== it.B[0] && it.A[1] !== it.B[1]) || d !== it.n) bad.push(t + ': the trees are not ' + it.n + ' apart on one line');
+      if ((it.A[0] < 0) !== (it.B[0] < 0) && it.A[1] === it.B[1] && !it.cross) bad.push(t + ': crosses 0 but not marked');
+      if (new Set(it.keys).size !== 3 || it.keys.filter(k => B.judge(it, k).ok).length !== 1) bad.push(t + ': cable replies');
+      it.keys.forEach(k => { const v = B.judge(it, k); if (!v.ok && (!v.why || v.why.split(/\s+/).length > 10)) bad.push(t + ': miss line "' + v.why + '"'); });
+      const other = it.cross ? Math.abs(it.parts[0] - it.parts[1]) : it.parts[0] + it.parts[1];
+      if (other !== it.n && other > 0 && B.judge(it, 'len:' + other).slip !== 'addsub') bad.push(t + ': add-for-take-away not named');
+      zips++; return; }
+    if (it.kind === 'raft') { const all = it.corners.concat([[it.x, it.y]]);
+      if (new Set(all.map(q => q[0])).size !== 2 || new Set(all.map(q => q[1])).size !== 2 || all.some(q => all.filter(o => o[0] === q[0] && o[1] === q[1]).length > 1)) bad.push(t + ': not a rectangle');
+      if (B.judge(it, it.corners[0].join(',')).slip !== 'start') bad.push(t + ': a barrel already there is not named');
+      rafts++; }
     for (let x = L.min; x <= L.max; x++) for (let y = L.min; y <= L.max; y++) { const v = B.judge(it, x + ',' + y); if (v.ok) right++; else if (!v.why || v.why.split(/\s+/).length > 10) bad.push(t + ': miss line "' + v.why + '"'); }
     if (right !== 1) bad.push(t + ': ' + right + ' right crossings');
     if (it.x < L.min || it.x > L.max || it.y < L.min || it.y > L.max) bad.push(t + ': off the grid');
@@ -28,7 +41,8 @@ module.exports = async function (browser) {
     if (L.min < 0 && it.kind === 'rescue4' && B.judge(it, (-it.x) + ',' + it.y).slip !== 'sign') bad.push(t + ': the lost minus is not named');
   }));
   if (bad.length) out.fails.push('Jungle Rescue bank: ' + bad.length + ' problems: ' + [...new Set(bad)].slice(0, 5).join('; '));
-  else out.oks.push('Jungle Rescue bank: ' + n + ' points over 3 stages: one right crossing each (every crossing tried), on the grid, radio replies fair, miss lines 10 words or fewer, swap / add-for-times / minus / wrong mirror line named');
+  else out.oks.push('Jungle Rescue bank: ' + n + ' points over 3 stages: one right crossing each (every crossing tried), on the grid, radio replies fair, miss lines 10 words or fewer, swap / add-for-times / minus / wrong mirror line named; ' + rafts + ' rafts (a true rectangle, one right 4th corner, a barrel already there named), ' + zips + ' zip lines (the trees on one line, the length their distance, add-for-take-away named)');
+  if (!rafts || !zips) out.fails.push('Jungle Rescue bank: no raft (' + rafts + ') or no zip line (' + zips + ') in the runs');
   if (!browser) return out;
 
   /* ---------- 2. the page ---------- */
@@ -48,13 +62,16 @@ module.exports = async function (browser) {
     await pg.click('#go'); await ready(pg);
     return { ctx, pg, errs };
   };
-  const ready = (pg) => pg.waitForFunction(() => { const s = JR.state(); return s.phase === 'end' || (s.phase === 'play' || s.phase === 'check') && s.item && !JR.W.busy() && !document.querySelector('.jr-radio.ok'); }, null, { timeout: 40000 });
+  const ready = (pg) => pg.waitForFunction(() => { const s = JR.state(); if (s.phase === 'model' && document.querySelector('#skip')) document.querySelector('#skip').click();   /* a new mission's first-time demo (G-JUNGLE-2) */
+    return s.phase === 'end' || (s.phase === 'play' || s.phase === 'check') && s.item && !JR.W.busy() && !document.querySelector('.jr-radio.ok'); }, null, { timeout: 40000, polling: 250 });
   const nudge = async (pg) => { await pg.keyboard.down('ArrowUp'); await pg.waitForTimeout(120); await pg.keyboard.up('ArrowUp'); };
   const at = (pg, x, y) => pg.evaluate(([x, y]) => JR.W.put(x, y), [x, y]);
   /* the up-first swap of a flare's answer is right for no other kind: go() puts him there only for crossings */
   const go = async (pg, right) => {   /* fly a little (a real key), then put the helicopter over the crossing (or pick the reply) and answer */
     const it = await pg.evaluate(() => JR.state().item);
-    if (it.keys) { const locked = await pg.evaluate(() => [...document.querySelectorAll('.jr-radio [data-k]')].every(b => b.disabled));
+    if (it.kind === 'zip') { await nudge(pg); await at(pg, it.x, it.y); await pg.waitForFunction(() => JR.state().item && JR.state().item.arrived, null, { timeout: 20000 });
+      const k = it.keys.findIndex(k => (k === 'len:' + it.n) === right); await pg.keyboard.press('Digit' + (k + 1)); }
+    else if (it.keys) { const locked = await pg.evaluate(() => [...document.querySelectorAll('.jr-radio [data-k]')].every(b => b.disabled));
       if (!it.arrived && !locked) throw new Error('flare replies open before he flew over the flare');
       await nudge(pg); await at(pg, it.x, it.y); await pg.waitForFunction(() => JR.state().item && JR.state().item.arrived, null, { timeout: 20000 });
       const k = it.keys.findIndex(k => (k === it.x + ',' + it.y) === right); await pg.keyboard.press('Digit' + (k + 1)); }
@@ -118,7 +135,7 @@ module.exports = async function (browser) {
         if (!gone) f.push('Skip did not end the demo in 8 s'); else if (Date.now() - t0 > slowest) slowest = Date.now() - t0; await ready(pg); };
       let slowest = 0;
       let it = await pg.evaluate(() => JR.state().item), guard = 0, shown = '';
-      while (guard++ < 10) { await go(pg, true); await step(); if (await pg.evaluate(() => JR.state().phase === 'model')) { shown = await who(); await skip(); break; } }
+      while (guard++ < 10) { await go(pg, true); await step(); if (await pg.evaluate(() => JR.state().phase === 'model')) { const w = await who(); await skip(); if (/mirror point/.test(w)) { shown = w; break; } } }   /* the zip line's first demo comes before (G-JUNGLE-2) */
       it = await pg.evaluate(() => JR.state().item);
       if (!/mirror point/.test(shown) || !it || it.kind !== 'mirror' || !it.coach) f.push('the first mirror point was not shown first (card "' + shown + '", then ' + (it && it.kind) + ')');
       else { await nudge(pg); await at(pg, -it.x, -it.y); await pg.waitForTimeout(80); await pg.keyboard.press('Space'); await pg.waitForSelector('.jr-radio .why', { timeout: 20000 });

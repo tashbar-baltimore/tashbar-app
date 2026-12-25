@@ -278,13 +278,133 @@ export async function createWorld(canvas, opts = {}) {
   }
   function clearFlares() { flares.forEach(f => scene.remove(f.m, f.l)); flares.length = 0; }
   const crates = [];
-  function crate(gx, gy) {
+  function crate(gx, gy, own) {
     return new Promise(done => {
-      const m = MODELS['game-crate-chute-2'] ? MODELS['game-crate-chute-2'].clone(true) : new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 1.2), new THREE.MeshLambertMaterial({ map: T.planks }));
-      fit(m, 2.6, 'y'); m.position.copy(heli.position).add(V.set(0, -1.6, 0)); scene.add(m);
+      const m = own || (MODELS['game-crate-chute-2'] ? MODELS['game-crate-chute-2'].clone(true) : new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 1.2), new THREE.MeshLambertMaterial({ map: T.planks })));
+      if (!own) fit(m, 2.6, 'y'); m.position.copy(heli.position).add(V.set(0, -1.6, 0)); scene.add(m);
       crates.push({ m, from: m.position.clone(), to: new THREE.Vector3(wx(gx), 0.6, wz(gy)), t: 0, done });
     });
   }
+  /* ---------- G-JUNGLE-2 (2026-12-25): two missions where the answer BUILDS something and the world tests it ----------
+     THE RAFT (Stage 1, the 4th corner of a rectangle): three rescue barrels float at three corners, roped along two sides. He drops the
+     4th barrel. Right: the last two ropes pull tight, the plank deck lays itself plank by plank, the family steps on and the raft sails
+     to dry land. Wrong: the barrel bobs at his point, red ropes from its two neighbours show the slanted shape, then it sinks.
+     THE ZIP LINE (Stage 3, the distance between two points on one line): hikers wait on a platform; a rescue tree stands on the same line.
+     He picks the cable. The cable shoots across: too short drops into the river, too long sags into the water, the right one pulls tight
+     and the hikers ride it across one by one. The world never judges: the game tells it right or wrong. */
+  const ropeM = new THREE.MeshLambertMaterial({ color: 0xe8c060 }), redRopeM = new THREE.MeshBasicMaterial({ color: 0xff4a3a }), cableM = new THREE.MeshBasicMaterial({ color: 0xffc94a });
+  const segG = new THREE.CylinderGeometry(1, 1, 1, 6), UPV = new THREE.Vector3(0, 1, 0);
+  function stick(m, a, b, r) { const d = V.copy(b).sub(a), l = d.length(); m.position.copy(a).addScaledVector(d, 0.5); m.scale.set(r, Math.max(0.01, l), r); if (l > 1e-4) m.quaternion.setFromUnitVectors(UPV, d.multiplyScalar(1 / l)); return m; }
+  function barrelMesh() {
+    const g = new THREE.Group(), b = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 1.7, 16), new THREE.MeshLambertMaterial({ color: 0xf26a1b }));
+    g.add(b); [-0.5, 0.5].forEach(y => { const r = new THREE.Mesh(new THREE.TorusGeometry(0.87, 0.09, 6, 18), new THREE.MeshLambertMaterial({ color: 0xffffff })); r.rotation.x = Math.PI / 2; r.position.y = y; g.add(r); });
+    return g;
+  }
+  const raftG = new THREE.Group(); scene.add(raftG);
+  let rf = null; const sailing = [];
+  function raftClear() { if (rf) { raftG.remove(rf.g); rf = null; } }
+  function raftSet(corners) {
+    raftClear(); const g = new THREE.Group(); raftG.add(g); rf = { g, corners, barrels: [], t: 0, bad: null };
+    corners.forEach((q, i) => { const b = barrelMesh(); b.position.set(wx(q[0]), 0.55, wz(q[1])); b.userData.ph = i * 1.7; g.add(b); rf.barrels.push(b); });
+    /* the two sides already roped: from the right-angle corner to each of the other two */
+    for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) { const a = corners[i], c = corners[j]; if (a[0] !== c[0] && a[1] !== c[1]) continue;
+      g.add(stick(new THREE.Mesh(segG, ropeM), new THREE.Vector3(wx(a[0]), 1.1, wz(a[1])), new THREE.Vector3(wx(c[0]), 1.1, wz(c[1])), 0.09)); }
+  }
+  function raftDrop(gx, gy) { const b = barrelMesh(); return crate(gx, gy, b).then(() => b); }
+  /* after the drop: ok = the raft closes and sails; else red ropes show the slanted shape and the barrel sinks. Resolves when the game may go on. */
+  function raftClose(ok, gx, gy, barrel) {
+    return new Promise(done => {
+      if (!rf) { if (barrel) scene.remove(barrel); return done(); }
+      const C = rf.corners, P4 = [gx, gy], pt = (q, y) => new THREE.Vector3(wx(q[0]), y, wz(q[1]));
+      if (barrel) { scene.remove(barrel); barrel.position.set(wx(gx), 0.55, wz(gy)); barrel.userData.ph = 3; rf.g.add(barrel); rf.barrels.push(barrel); }
+      if (ok) {
+        C.forEach(q => { if (q[0] === gx || q[1] === gy) rf.g.add(stick(new THREE.Mesh(segG, ropeM), pt(q, 1.1), pt(P4, 1.1), 0.09)); });
+        const xs = C.map(q => q[0]).concat(gx), ys = C.map(q => q[1]).concat(gy), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+        const deck = new THREE.Group(), w = (x1 - x0) * U, d = (y1 - y0) * U, n = Math.max(4, Math.round(d / 1.6)), pm = new THREE.MeshLambertMaterial({ map: T.planks, color: 0xd8b98a });
+        deck.position.set((wx(x0) + wx(x1)) / 2, 0.95, (wz(y0) + wz(y1)) / 2); rf.g.add(deck);
+        for (let i = 0; i < n; i++) { const p = new THREE.Mesh(new THREE.BoxGeometry(w, 0.22, d / n * 0.86), pm); p.position.z = -d / 2 + (i + 0.5) * d / n; p.scale.x = 0.001; p.userData.at = i / n; deck.add(p); }
+        const folk = []; for (let i = 0; i < 4; i++) { const p = person(i ? 'boy' : 'man'); p.position.set((i - 1.5) * 1.1, 0.15, 0); p.visible = false; deck.add(p); folk.push(p); }
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 4, 6), darkM); pole.position.set(w / 2 - 0.6, 2, -d / 2 + 0.6); pole.visible = false; deck.add(pole);
+        const flag = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1), new THREE.MeshLambertMaterial({ color: 0xf26a1b, side: THREE.DoubleSide })); flag.position.set(0.8, 1.5, 0); pole.add(flag);
+        burst(deck.position.x, 2, deck.position.z, 60, [0xffd23a, 0xff7a3d, 0xffffff], 10);
+        rf.anim = { t: 0, deck, folk, pole, flag }; sailing.push(rf); rf = null; setTimeout(done, 1300);
+      } else {
+        const red = [C.find(q => q[0] === gx || q[1] === gy) || C[0]], bad = new THREE.Group();
+        /* the two corners a 4th corner must join: the ends of the open side (they are not the right-angle corner) */
+        const ends = C.filter(q => C.filter(o => o !== q && (o[0] === q[0] || o[1] === q[1])).length === 1);
+        (ends.length === 2 ? ends : red).forEach(q => bad.add(stick(new THREE.Mesh(segG, redRopeM), pt(q, 1.1), pt(P4, 1.1), 0.1)));
+        if (rf.bad) { rf.g.remove(rf.bad.g); if (rf.bad.barrel) { rf.g.remove(rf.bad.barrel); rf.barrels.splice(rf.barrels.indexOf(rf.bad.barrel), 1); } }
+        rf.g.add(bad); rf.bad = { g: bad, barrel, t: 0 };
+        setTimeout(done, 450);
+      }
+    });
+  }
+  function stepRaft(dt) {
+    if (rf) { rf.barrels.forEach(b => { b.position.y = 0.55 + Math.sin(st.t * 2 + b.userData.ph) * 0.12; b.rotation.z = Math.sin(st.t * 1.4 + b.userData.ph) * 0.08; });
+      if (rf.bad) { const B = rf.bad; B.t += dt; if (B.t > 1.6) { if (B.barrel) { B.barrel.position.y -= dt * 1.6; if (B.barrel.position.y < -2) { rf.g.remove(B.barrel); rf.barrels.splice(rf.barrels.indexOf(B.barrel), 1); B.barrel = null; } }
+        B.g.visible = B.t < 2.6; if (B.t > 2.8 && !B.barrel) { rf.g.remove(B.g); rf.bad = null; } } } }
+    for (let i = sailing.length - 1; i >= 0; i--) { const s = sailing[i], a = s.anim; a.t += dt;
+      a.deck.children.forEach(p => { if (p.userData.at != null) p.scale.x = clamp((a.t * 1.6 - p.userData.at) * 3, 0.001, 1); });
+      if (a.t > 0.9) { a.folk.forEach((p, k) => { p.visible = a.t > 0.9 + k * 0.2; const arm = p.getObjectByName && p.getObjectByName('armR'); if (arm) arm.rotation.z = 2.4 + Math.sin(st.t * 6 + k) * 0.5; }); a.pole.visible = true; a.flag.rotation.y = Math.sin(st.t * 5) * 0.3; }
+      s.barrels.forEach(b => { b.position.y = 0.55 + Math.sin(st.t * 2 + b.userData.ph) * 0.1; });
+      if (a.t > 2.6) { const v = (a.t - 2.6) * 7; s.g.position.x += dt * Math.min(18, v); s.g.position.y = Math.sin(st.t * 1.5) * 0.15; if (Math.random() < dt * 12) puff(a.deck.position.x + s.g.position.x - 4, 0.6, a.deck.position.z, 0xffffff, 1.6, 0.3); }
+      if (a.t > 9) { raftG.remove(s.g); sailing.splice(i, 1); } }
+  }
+
+  const zipG = new THREE.Group(); scene.add(zipG);
+  let zp = null; const NSEG = 18;
+  function anchor(q, h, folk) {
+    const g = new THREE.Group(); g.position.set(wx(q[0]), 0, wz(q[1]));
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.85, h + 1, 10), new THREE.MeshLambertMaterial({ map: T.bark, color: 0xb09a80 })); trunk.position.y = (h + 1) / 2 - 0.5; g.add(trunk);
+    const deck = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 2.0, 0.3, 14), new THREE.MeshLambertMaterial({ map: T.planks, color: 0xd8b98a })); deck.position.y = h; g.add(deck);
+    const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(2.6, 0), new THREE.MeshLambertMaterial({ color: 0x2f6a2c, flatShading: true })); crown.position.set(0, h + 3.4, -1.6); crown.scale.set(0.8, 0.55, 0.8); g.add(crown);
+    const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(1.9, 0), new THREE.MeshLambertMaterial({ map: T.granite, color: 0xc4beb0 })); rock.scale.y = 0.55; rock.position.y = 0.2; g.add(rock);
+    const people = []; for (let i = 0; i < (folk || 0); i++) { const p = person(i ? 'boy' : 'man'); p.scale.multiplyScalar(0.9); p.position.set((i - (folk - 1) / 2) * 0.95, h + 0.15, 0.6); g.add(p); people.push(p); }
+    zipG.add(g); return { g, people, top: h + 1.6 };
+  }
+  function zipClear() { if (zp) { zipG.remove(zp.A.g, zp.B.g, zp.cab); zp = null; } }
+  function zipSet(A, B) {
+    zipClear(); const a = anchor(A, 7, 3), b = anchor(B, 6, 0), cab = new THREE.Group(); zipG.add(cab);
+    const segs = []; for (let i = 0; i < NSEG; i++) { const m = new THREE.Mesh(segG, cableM); m.visible = false; cab.add(m); segs.push(m); }
+    zp = { Aq: A, Bq: B, A: a, B: b, cab, segs, anim: null, riders: [] };
+  }
+  const zpt = (s, A, T2, sag, out) => out.copy(A).lerp(T2, s).setY(lerp(A.y, T2.y, s) - sag * 4 * s * (1 - s));
+  function zipFire(len, ok) {
+    return new Promise(done => {
+      if (!zp) return done();
+      const A = new THREE.Vector3(wx(zp.Aq[0]), zp.A.top, wz(zp.Aq[1])), B = new THREE.Vector3(wx(zp.Bq[0]), zp.B.top, wz(zp.Bq[1]));
+      const d = A.distanceTo(new THREE.Vector3(B.x, A.y, B.z)) / U, dir = new THREE.Vector3(B.x - A.x, 0, B.z - A.z).normalize();
+      const kind = ok ? 'ok' : len < d - 0.01 ? 'short' : 'long';
+      const tip = kind === 'short' ? A.clone().addScaledVector(dir, len * U).setY(A.y - 0.5) : B.clone();
+      zp.anim = { t: 0, A, B, tip, kind, len, d, done, said: false };
+      zp.riders = [];
+    });
+  }
+  function stepZip(dt) {
+    if (!zp || !zp.anim) return; const a = zp.anim; a.t += dt;
+    const e = Math.min(1, a.t / 0.8), T2 = a.A.clone().lerp(a.tip, e); let sag = 0.5;
+    if (a.kind === 'short' && a.t > 0.8) { const f = Math.min(1, (a.t - 0.8) / 0.5); T2.y = lerp(a.tip.y, -0.4, f * f); sag = 0.5 + f * 1.5;
+      if (!a.splash && f >= 1) { a.splash = 1; burst(T2.x, 0.6, T2.z, 40, [0xcfe9ff, 0xffffff], 7); } }
+    if (a.kind === 'long' && a.t > 0.8) { const f = Math.min(1, (a.t - 0.8) / 0.6), full = Math.min(a.A.y + 0.6, 2.2 + (a.len - a.d) * 3.2); sag = lerp(0.5, full, f);
+      if (!a.splash && f >= 1) { a.splash = 1; const m = new THREE.Vector3(); zpt(0.5, a.A, T2, sag, m); burst(m.x, 0.6, m.z, 40, [0xcfe9ff, 0xffffff], 7); } }
+    if (a.kind === 'ok') sag = a.t < 0.8 ? 0.5 : lerp(0.5, 0.35, Math.min(1, (a.t - 0.8) * 3));
+    const p0 = new THREE.Vector3(), p1 = new THREE.Vector3();
+    for (let i = 0; i < NSEG; i++) { zpt(i / NSEG, a.A, T2, sag, p0); zpt((i + 1) / NSEG, a.A, T2, sag, p1); stick(zp.segs[i], p0, p1, 0.2); zp.segs[i].visible = true; }
+    if (a.kind === 'ok' && a.t > 0.9) {
+      if (!a.ding) { a.ding = 1; burst(a.B.x, a.B.y, a.B.z, 30, [0xffd23a, 0xffffff], 8); }
+      zp.A.people.forEach((p, k) => { const s = clamp((a.t - 1.0 - k * 0.55) / 1.1, 0, 1); if (s <= 0) return;
+        if (p.parent !== zipG) { zp.A.g.remove(p); zipG.add(p); }
+        const at = new THREE.Vector3(); zpt(s, a.A, a.B, sag, at); p.position.set(at.x, at.y - 2.1, at.z); p.rotation.y = Math.atan2(a.B.x - a.A.x, a.B.z - a.A.z);
+        const arm = p.getObjectByName && p.getObjectByName('armR'), arm2 = p.getObjectByName && p.getObjectByName('armL'); if (arm) arm.rotation.z = 3.0; if (arm2) arm2.rotation.z = -3.0;
+        if (s >= 1 && !p.userData.landed) { p.userData.landed = 1; p.position.set(a.B.x + (k - 1) * 0.9, a.B.y - 1.45, a.B.z + 0.6); if (arm) arm.rotation.z = 2.4; burst(p.position.x, p.position.y + 1, p.position.z, 14, [0x7dff8a, 0xffffff], 5); } });
+    }
+    if (!a.said && a.t > (a.kind === 'ok' ? 1.4 : 1.5)) { a.said = true; a.done(); }
+  }
+  /* a glow along the line between two points (the zip model and help): the steps he counts */
+  const gSpan = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xffd23a, transparent: true, opacity: 0.4, depthWrite: false })); gSpan.rotation.x = -Math.PI / 2; gSpan.position.y = 0.24; gSpan.visible = false; scene.add(gSpan);
+  function span(a, b) { if (!a) { gSpan.visible = false; return; } const x0 = wx(a[0]), z0 = wz(a[1]), x1 = wx(b[0]), z1 = wz(b[1]);
+    gSpan.scale.set(Math.max(1.4, Math.abs(x1 - x0)), Math.max(1.4, Math.abs(z1 - z0)), 1); gSpan.position.set((x0 + x1) / 2, 0.24, (z0 + z1) / 2); gSpan.visible = true; }
+
   const birds = [];
   function flock(dir = 1) {
     if (!MODELS['game-eagle'] || birds.length) return null;
@@ -424,6 +544,7 @@ export async function createWorld(canvas, opts = {}) {
     for (let i = crates.length - 1; i >= 0; i--) { const c = crates[i]; c.t += dt / 1.15; const e = Math.min(1, c.t);
       c.m.position.lerpVectors(c.from, c.to, e); c.m.position.y = lerp(c.from.y, c.to.y, e * e * 0.6 + e * 0.4); c.m.rotation.z = Math.sin(st.t * 4) * 0.15 * (1 - e);
       if (c.t >= 1) { crates.splice(i, 1); burst(c.to.x, 1, c.to.z, 16, [0xfff2b0, 0xb5ff9a], 5); c.done(c.m); } }
+    stepRaft(dt); stepZip(dt);
     /* birds cross his lane (bump = a wobble and a joke, never a crash, never an answer) */
     for (let i = birds.length - 1; i >= 0; i--) { const b = birds[i]; b.position.x += b.userData.v * dt; const f = Math.sin(t * 9 + b.userData.ph) * 0.5;
       if (b.userData.wl) b.userData.wl.rotation.z = f; if (b.userData.wr) b.userData.wr.rotation.z = -f;
@@ -441,7 +562,11 @@ export async function createWorld(canvas, opts = {}) {
     if (st.mood === 'storm') { st.flashT -= dt; if (st.flashT <= 0 && !st.calm) { st.flashT = 6 + Math.random() * 7; st.light = 1; if (st.onLightning) st.onLightning(); } st.light = Math.max(0, st.light - dt * 3.5); flash.intensity = st.light * (st.light > 0.6 ? 9 : 3); hemi.intensity = MOODS.storm.hemi + st.light * 1.6; }
     /* the camera: behind (south of) him and above, lagging a little, leaning with the bank; higher on a narrow screen */
     const narrow = camera.aspect < 1, back = narrow ? 26 : 18, up = narrow ? 46 : 29;
-    if (st.attract) { const a = t * 0.05; camPos.lerp(V.set(Math.sin(a) * 90, 55, Math.cos(a) * 90 + 10), Math.min(1, dt * 0.8)); camLook.lerp(V.set(0, 4, -10), Math.min(1, dt)); }
+    if (st.focus && st.focus.t > 0 && !st.attract) {   /* G-JUNGLE-2: a short shot of the raft or the cable while the world tests his answer */
+      const f = st.focus; f.t -= dt;   /* a span that runs up the grid is shot from the side (east), so it lies across the screen, under the card */
+      if (f.side) { camPos.lerp(V.set(f.x + f.back, f.h, f.z), Math.min(1, dt * 2.6)); camLook.lerp(new THREE.Vector3(f.x - f.lead, 0, f.z), Math.min(1, dt * 3)); }
+      else { camPos.lerp(V.set(f.x, f.h, f.z + f.back), Math.min(1, dt * 2.6)); camLook.lerp(new THREE.Vector3(f.x, 0, f.z - f.lead), Math.min(1, dt * 3)); } }
+    else if (st.attract) { const a = t * 0.05; camPos.lerp(V.set(Math.sin(a) * 90, 55, Math.cos(a) * 90 + 10), Math.min(1, dt * 0.8)); camLook.lerp(V.set(0, 4, -10), Math.min(1, dt)); }
     else { const lead = V.set(st.vel.x * 0.35, 0, st.vel.z * 0.35); camPos.lerp(new THREE.Vector3(heli.position.x + lead.x * 0.5, heli.position.y + up, heli.position.z + back + lead.z * 0.5), Math.min(1, dt * 3.2));
       camLook.lerp(new THREE.Vector3(heli.position.x + lead.x, 0, heli.position.z - (narrow ? 2 : 6) + lead.z), Math.min(1, dt * 4)); }
     camera.position.copy(camPos); camera.lookAt(camLook); camera.rotation.z += clamp(-st.vel.x * 0.004, -0.05, 0.05);
@@ -456,6 +581,9 @@ export async function createWorld(canvas, opts = {}) {
     setLevel, setMood, guide, flare, clearFlares, crate: (x, y) => crate(x, y), winch, autoTo, stopAuto, flock, burst: (gx, gy, n, cols, sp) => burst(wx(gx), 3, wz(gy), n || 40, cols || [0xffd23a, 0xff7a3d, 0x7dff8a, 0x4aa3ff], sp),
     addSpot, removeSpot, clearSpots, spot: (x, y) => spots[k2(x, y)], smoke: (gx, gy, color) => smokers.push({ x: wx(gx), z: wz(gy), c: color || 0x8aff9a }), clearSmoke: () => { smokers.length = 0; },
     ruleLine: setRuleLine, nearest, toScreen,
+    raftSet, raftDrop, raftClose, raftClear, zipSet, zipFire, zipClear, span,
+    focus: (ax, ay, bx, by, secs) => { const narrow = camera.aspect < 1, x = (wx(ax) + wx(bx)) / 2, z = (wz(ay) + wz(by)) / 2, s = Math.max(Math.abs(wx(bx) - wx(ax)), Math.abs(wz(by) - wz(ay)), 12);
+      st.focus = { side: Math.abs(wz(by) - wz(ay)) > Math.abs(wx(bx) - wx(ax)) * 1.3 && Math.abs(wx(bx) - wx(ax)) < 0.1, x, z, t: secs || 3, h: (narrow ? 34 : 18) + s * (narrow ? 1.3 : 0.75), back: (narrow ? 14 : 18) + s * (narrow ? 0.5 : 0.65), lead: narrow ? 4 : 14 }; },
     input: (x, y) => st.input.set(clamp(x, -1, 1), clamp(y, -1, 1)),
     turbo: (s = 2.2) => { st.turbo = Math.max(st.turbo, 0) + s; burst(heli.position.x, heli.position.y, heli.position.z + 4, 30, [0xffd23a, 0xff7a3d], 9); },
     turboOn: () => st.turbo > 0,
