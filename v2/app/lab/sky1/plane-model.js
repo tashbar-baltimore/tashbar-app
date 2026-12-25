@@ -8,10 +8,11 @@ export const PLANE_FILE = { mail: 'game-plane-2', hawk: 'game-plane-hawk', storm
 export const PLANE_SCALE = 6.5 / 9.8;
 /* wrap the loaded model: a group whose origin is the plane's middle (it banks and pitches round its own middle);
    returns { g, prop, wheel } where wheel is how far below that middle the wheels or floats touch */
-export function mountPlane(THREE, src) {
-  const g = new THREE.Group(); src.scale.setScalar(PLANE_SCALE); src.updateMatrixWorld(true);
+export function mountPlane(THREE, src, scale = PLANE_SCALE) {   /* scale: Valley and Relief use PLANE_SCALE; the race uses 3.4 / 9.8 (its red plane is 3.4 wide) */
+  const g = new THREE.Group(); src.scale.setScalar(scale); src.updateMatrixWorld(true);
   const b = new THREE.Box3().setFromObject(src), mid = b.getCenter(new THREE.Vector3());
   src.position.y = -mid.y; g.add(src); g.rotation.order = 'YXZ';
   let prop = null; src.traverse((o) => { if (o.name === 'prop') prop = o; });
-  return { g, prop, wheel: b.min.y - mid.y };
+  const sz = b.getSize(new THREE.Vector3());
+  return { g, prop, wheel: b.min.y - mid.y, size: Math.max(sz.x, sz.z) };
 }

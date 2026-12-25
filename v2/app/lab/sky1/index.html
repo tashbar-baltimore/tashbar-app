@@ -98,6 +98,7 @@ import GFX from '../../stage/gfx-kit.js';
 import { course } from '../../stage/race-loop.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
 import { flightLook } from './flight-look.js';
+import { PLANE_FILE, mountPlane } from './plane-model.js';
 const THREE = GFX.THREE, { clamp, lerp, ease, calm } = GFX;
 const Qs = new URLSearchParams(location.search), B = window.CARTBANK, S = window.STAGE, $ = (id) => document.getElementById(id);
 if (Qs.get('calm') === '1') document.documentElement.classList.add('gk-still');
@@ -118,21 +119,9 @@ const lvAsk = +Qs.get('level') || (lvLink ? 1 + LEVELS.findIndex((L) => L.lv ===
 const LVL = LEVELS[clamp(lvAsk || Math.min(HG.lvlOpen || 1, HG.lvlPick || HG.lvlOpen || 1), 1, LEVELS.length) - 1], LV = B.level(LVL.lv);
 const LESSON = '/' + LV.lesson + '.html';
 if (S && S.mount) try { S.mount({ grower: { label: 'Answers', slots: 12 }, key: 'sky-command', lesson: false }); } catch (e) {}
-/* EARNED PLANES (one approved model, game-plane-2.glb; each earned plane has its own paint and its own handling) */
-const paintCache = new Map();
-function repaint(o) {   /* recolors the red paint of the approved plane model, texture or flat color; the rest stays */
-  const m = o.material = o.material.clone(); const tc = new THREE.Color(VCUR.tint);
-  const red = (r, g, b) => r > g + 0.18 && r > b + 0.18;
-  const vc = o.geometry && o.geometry.attributes.color;
-  if (vc) { o.geometry = o.geometry.clone(); const a = o.geometry.attributes.color; for (let i = 0; i < a.count; i++) { const r = a.getX(i), g = a.getY(i), b = a.getZ(i); if (red(r, g, b)) { const l = Math.min(1.25, r * 1.35); a.setXYZ(i, tc.r * l, tc.g * l, tc.b * l); } } a.needsUpdate = true; }
-  if (!m.map) { const c = m.color; if (red(c.r, c.g, c.b)) m.color.copy(tc); return; }
-  const img = m.map.image; if (!img || !img.width) return;
-  let t = paintCache.get(img); if (!t) {
-    const cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height; const x = cv.getContext('2d'); x.drawImage(img, 0, 0);
-    const d = x.getImageData(0, 0, cv.width, cv.height), p = d.data;
-    for (let i = 0; i < p.length; i += 4) { const r = p[i] / 255, g = p[i + 1] / 255, b = p[i + 2] / 255; if (!red(r, g, b)) continue; const l = Math.min(1.25, r * 1.35); p[i] = Math.min(255, tc.r * 255 * l); p[i + 1] = Math.min(255, tc.g * 255 * l); p[i + 2] = Math.min(255, tc.b * 255 * l); }
-    x.putImageData(d, 0, 0); t = m.map.clone(); t.image = cv; t.needsUpdate = true; paintCache.set(img, t); }
-  m.map = t; }
+/* EARNED PLANES: each is its own model (plane-model.js: game-plane-2, -hawk, -storm, -gold), at one scale (the red plane 3.4 wide), so a bigger plane looks bigger;
+   its own prop spins on its own hub; its wheels or floats touch the runway. tint is only the colour chip on the start card. Each has its own handling (VH). */
+const RACE_SCALE = 3.4 / 9.8; let PSZ = 1, GEAR = 1.15;   /* PSZ: his plane's size against the red plane (the camera steps back for a bigger one); GEAR: middle to wheels */
 const VEH = [{ id: 'mail', name: 'Red Mail Plane', need: null, tint: null, does: 'steady and simple' },
   { id: 'hawk', name: 'Blue Sea Hawk', need: 'supply', tint: 0x2f74d6, does: 'holds still in a side wind; crates glide farther', earn: 'every boat right the first time' },
   { id: 'storm', name: 'Silver Storm Wing', need: 'storm', tint: 0xb9c3cf, does: 'quick turns; a right wind lifts higher', earn: '1st place in the storm race' },
@@ -249,11 +238,10 @@ const AMB = []; function life(boats, house) {
   window.__AMB = AMB; window.__life = { boats: AMB.filter((a) => !a.still).length, houses: AMB.filter((a) => a.still).length }; }
 function lifeStep(wdt) { for (const a of AMB) { if (a.still) continue; a.s += a.v * wdt; a.bob += wdt; a.m.visible = Math.abs(a.s - P.s) < 520;
   if (a.m.visible) { const p = pt(a.s, a.off, -7.5); a.m.position.set(p.x, p.y + a.m.userData.y0 - 0.35 + Math.sin(a.bob * 1.4) * 0.15, p.z); a.m.rotation.y = Math.PI - headAt(a.s); a.m.rotation.z = Math.sin(a.bob) * 0.05; } } }
-const ready = Promise.all([load('/models/game-plane-2.glb'), load('/models/game-rock-2.glb'), load('/models/game-cloud.glb'), load('/models/game-boat-2.glb'), load('/models/game-boat-3.glb'),
+const ready = Promise.all([load('/models/' + PLANE_FILE[VCUR.id] + '.glb'), load('/models/game-rock-2.glb'), load('/models/game-cloud.glb'), load('/models/game-boat-2.glb'), load('/models/game-boat-3.glb'),
   load('/models/game-crate-chute-2.glb'), load('/models/game-eagle.glb'), load('/models/game-gate-2.glb'), load('/models/game-house-2.glb')]).then(([pl, rock, cloud, b2, b3, crate, eagle, gate, house]) => {
   const fit = (m, w, axis = 'x') => { const b = new THREE.Box3().setFromObject(m), sz = b.getSize(new THREE.Vector3()); return w / (sz[axis] || 1); };
-  if (pl) { const k = fit(pl, 3.4); pl.scale.setScalar(k); const g = new THREE.Group(); g.add(pl); const b = new THREE.Box3().setFromObject(pl), c = b.getCenter(new THREE.Vector3()); pl.position.sub(c);
-    g.rotation.order = 'YXZ'; scene.add(g); M.plane = g; pl.traverse((o) => { if (o.name === 'prop') M.prop = o; if (VCUR.tint && o.isMesh && o.material) repaint(o); }); }   /* the earned plane's paint: only the red parts of the approved model change */
+  if (pl) { const w = mountPlane(THREE, pl, RACE_SCALE); scene.add(w.g); M.plane = w.g; M.prop = w.prop; M.planeFile = PLANE_FILE[VCUR.id]; M.wheel = w.wheel; GEAR = -w.wheel + 0.03; PSZ = clamp(w.size / (9.8 * RACE_SCALE), 0.9, 1.3); }   /* his earned plane, its own model (not a repaint) */
   if (CHEAP) [rock, cloud, b2, b3, crate, eagle].forEach((m) => m && m.traverse((o) => { if (o.isMesh && o.material && o.material.isMeshStandardMaterial) { const q = o.material; o.material = new THREE.MeshLambertMaterial({ map: q.map, color: q.color, emissive: q.emissive, emissiveMap: q.emissiveMap, transparent: q.transparent, opacity: q.opacity, side: q.side }); } }));
   life([b2, b3].filter(Boolean), house);
   M.rock = rock; M.cloud = cloud; M.gate = gate; M.boat = [b2, b3].filter(Boolean); M.crate = crate; M.eagle = eagle; window.__models = Object.keys(M).filter((k) => M[k] && (!Array.isArray(M[k]) || M[k].length)); });
@@ -450,9 +438,9 @@ function frame(now) {
   P.climb = clamp(P.climb + cl * dt * 5, -4, MIS.low && st === 0 ? 2 : 9);   /* Canyon Post: a low cloud roof over the canyons, he stays under it */ if (!cl) P.climb = lerp(P.climb, 0, ease(0.25, dt));
   const base = [1.5, -1.8, 2.5, 0][Math.min(st, 3)], fl = Math.max(LK.floor(P.s, P.off), LK.floor(P.s + 10, P.off), LK.floor(P.s + 22, P.off) - 1);
   let yT = Math.max(fl + 2.2, base + P.climb + (P.lift > 0 ? 8 : 0) - (P.sink > 0 ? 3 : 0));
-  if (P.s > SUMMIT + 60) { const g = LK.floor(P.s, P.off) + 1.15; const k = clamp((P.s - (SUMMIT + 60)) / (LAND_S - SUMMIT - 60), 0, 1); yT = lerp(Math.max(yT, g + 9), g, k * k); if (P.s > LAND_S - 10) yT = g; }
+  if (P.s > SUMMIT + 60) { const g = LK.floor(P.s, P.off) + GEAR;   /* touchdown: his plane's own wheels or floats on the runway */ const k = clamp((P.s - (SUMMIT + 60)) / (LAND_S - SUMMIT - 60), 0, 1); yT = lerp(Math.max(yT, g + 9), g, k * k); if (P.s > LAND_S - 10) yT = g; }
   if (cur && cur.e.land && cur.gateY != null && choiceS(cur) - P.s < 80 && choiceS(cur) - P.s > -8) yT = cur.gateY;   /* he flies down into the gate opening, not over it */
-  P.vy = lerp(P.vy, (yT - P.y) * 2.4, ease(4, dt)); P.y += P.vy * dt; if (P.y < fl + 1.2) { P.y = fl + 1.2; P.vy = Math.max(0, P.vy); }
+  P.vy = lerp(P.vy, (yT - P.y) * 2.4, ease(4, dt)); P.y += P.vy * dt; const lnd = P.s > SUMMIT + 60, flo = lnd ? LK.floor(P.s, P.off) + GEAR : fl + Math.max(1.2, GEAR);   /* in the air: never skim the ground; on the landing run: his own wheels or floats touch the runway under him */ if (P.y < flo) { P.y = flo; P.vy = Math.max(0, P.vy); }
   if (!P.landed && P.s > LEN + 40) { P.landed = true; snd('land', 1); landT = P.t; }
   if (P.landed && !P.done && P.t - landT > 2.2) endFlight();
   /* the part 2 boats sail; crates fall under their parachutes */
@@ -508,18 +496,18 @@ function render(dt, wdt) {
   /* the chase camera: behind and above, it swings with the turn, widens with speed, steps back on a phone */
   const port = innerHeight > innerWidth, wideOn = cur && !cur.done && !P.landed && choiceS(cur) - P.s < 70 && choiceS(cur) - P.s > -4; camWide = lerp(camWide, wideOn ? (port ? 1 : 0.35) : 0, ease(2, dt));
   /* near a choice the camera rises and steps back to the middle of the course, so every answer is on the screen (a phone most of all) */
-  const back = (port ? 12.5 : 9) + camWide * (port ? 18 : 14), upH = (port ? 3.6 : 2.3) + camWide * 6.5;
+  const back = (port ? 12.5 : 9) * PSZ + camWide * (port ? 18 : 14), upH = (port ? 3.6 : 2.3) * (0.6 + 0.4 * PSZ) + camWide * 6.5;   /* a bigger plane: the camera a little farther back */
   /* how far the camera moves to the middle of the course: on a phone only part way, so his own plane always stays on the screen; between canyon towers it follows straight behind him (never through a rock) */
   const twr = ENC.some((e) => e.st === 0 && e.s > P.s - back - 6 && e.s < P.s + 4); camAlign = lerp(camAlign, twr ? 1 : 0, ease(twr ? 8 : 2, dt));
   const cw = camWide * (port ? 0.32 : 1) * (1 - camAlign), side0 = 0.28 * (1 - camAlign);
   fwd.set(Math.sin(h), 0, -Math.cos(h)); const side = new THREE.Vector3(Math.cos(h), 0, Math.sin(h));
   const want = tmp.copy(p).addScaledVector(fwd, -back).addScaledVector(side, -P.off * (side0 + 0.72 * cw) - P.vo * 0.12 * (1 - cw) * (1 - camAlign)).add(new THREE.Vector3(0, upH + Math.max(0, -P.vy) * 0.05, 0));
-  if (P.landed || P.s > LEN - 20) { want.copy(p).addScaledVector(side, 4).addScaledVector(fwd, 12).add(new THREE.Vector3(0, 3.2, 0)); want.y = Math.max(want.y, LK.floor(P.s + 12, P.off + 4) + 2.5); }   /* after touchdown: in front of his plane, looking back over it down the valley he flew, to the dusk sky (never into the hillside) */
+  if (P.landed || P.s > LEN - 20) { const sd = (port ? 1.6 : 4) * PSZ, fd = (port ? 11 : 12) * PSZ; want.copy(p).addScaledVector(side, sd).addScaledVector(fwd, fd).add(new THREE.Vector3(0, 3.2 * PSZ, 0)); want.y = Math.max(want.y, LK.floor(P.s + fd, P.off + sd) + 2.5); }   /* on a narrow phone the camera stays nearly in line, so his plane never slides off the side while the camera swings round */   /* after touchdown: in front of his plane, looking back over it down the valley he flew, to the dusk sky (never into the hillside) */
   if (intro > 0 && !calm()) { intro = Math.max(0, intro - dt); const k = 1 - intro / INTRO, e = introE = k * k * (3 - 2 * k), u = 1 - e;
     want.copy(p).addScaledVector(fwd, -(back + 26 * u)).add(new THREE.Vector3(0, upH + 16 * u, 0));   /* a high crane shot down the course that comes down behind his plane; it stays over his lane, never in a wall or a rock */ camPos.copy(want); camInit = true; }
   if (!camInit) { camPos.copy(want); camInit = true; } camPos.lerp(want, ease(P.landed ? 1.2 : 4.5, dt)); camera.position.copy(camPos);
   if (shake > 0) { shake -= dt; camera.position.x += (rnd() - 0.5) * shake; camera.position.y += (rnd() - 0.5) * shake * 0.6; }
-  camLook.copy(p).addScaledVector(side, P.landed ? 0 : -P.off * (0.22 * (1 - camAlign) + 0.78 * cw)).addScaledVector(fwd, P.landed ? -26 : 34).add(new THREE.Vector3(0, P.landed ? 5 : 2.2, 0)); if (intro > 0) camLook.lerpVectors(tmp2.copy(p).add(new THREE.Vector3(0, 0.6, 0)), camLook, introE * introE); camera.lookAt(camLook); if (!calm()) camera.rotateZ(-P.bank * 0.18);
+  camLook.copy(p).addScaledVector(side, P.landed ? 0 : -P.off * (0.22 * (1 - camAlign) + 0.78 * cw)).addScaledVector(fwd, P.landed ? (port ? -16 : -26) : 34).add(new THREE.Vector3(0, P.landed ? 5 : 2.2, 0)); if (intro > 0) camLook.lerpVectors(tmp2.copy(p).add(new THREE.Vector3(0, 0.6, 0)), camLook, introE * introE); camera.lookAt(camLook); if (!calm()) camera.rotateZ(-P.bank * 0.18);
   const fov = (port ? 74 : 60) + (P.surge > 0 ? 9 : 0) + Math.min(6, P.v / 6); camera.fov = lerp(camera.fov, fov, ease(3, dt)); camera.updateProjectionMatrix();
   sun.position.copy(p).add(new THREE.Vector3(-60, 120, 40)); sun.target.position.copy(p);
   LB.update(); renderer.render(scene, camera);

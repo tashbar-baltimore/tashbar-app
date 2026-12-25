@@ -10,10 +10,12 @@ const WRONG = (process.env.WRONG || '').split(',').filter(Boolean).map(Number);
   const p = await ctx.newPage(); const errs = [];
   p.on('pageerror', (e) => errs.push(String(e).slice(0, 200))); p.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 160)); });
   await p.addInitScript(() => { try { if (!sessionStorage.getItem('kept')) { localStorage.clear(); sessionStorage.setItem('kept', 1); } } catch (e) {} });
+  if (process.env.PLANE) await p.addInitScript((pl) => { try { if (!sessionStorage.getItem('planeSet')) { localStorage.setItem('sky-command', JSON.stringify({ lvlOpen: 4, best: {}, medals: ['supply', 'storm', 'master'], flights: 1, checks: [], veh: pl })); sessionStorage.setItem('planeSet', 1); } } catch (e) {} }, process.env.PLANE);   // fly an earned plane (its own model)
+  await p.addInitScript({ path: require('path').join(__dirname, 'perf-probe.js') });
   await p.goto(url); await p.waitForTimeout(2500);
   if (shots) await p.screenshot({ path: shots + '-start.png' });
   if (touch) await p.tap('#stGo'); else await p.keyboard.press('Enter');
-  const t0 = Date.now(); let lat = [], boostLog = [], thrLog = []; let seen = -1, qn = 0, shotAt = { 0: 0, 1: 0, 2: 0, 3: 0 }, holds = [], fpsLog = [];
+  const t0 = Date.now(); let lat = [], boostLog = [], thrLog = []; let seen = -1, qn = 0, shotAt = { 0: 0, 1: 0, 2: 0, 3: 0 }, holds = [], fpsLog = [], touch1 = null;
   if (mode === 'slow') { await p.waitForTimeout(500); await p.keyboard.press('KeyL'); } if (mode === 'numpad') await p.keyboard.press('NumpadEnter');
   while ((Date.now() - t0) / 1000 < +maxS) {
     await p.waitForTimeout(400);
@@ -21,6 +23,7 @@ const WRONG = (process.env.WRONG || '').split(',').filter(Boolean).map(Number);
     if (s.st.fps) fpsLog.push(s.st.fps);
     if (s.end) break;
     if (await p.evaluate(() => document.getElementById('twice').style.display === 'flex')) { if (shots) await p.screenshot({ path: shots + '-twice.png' }); await p.waitForTimeout(800); await p.keyboard.press('Enter'); continue; }
+    if (!touch1 && await p.evaluate(() => window.__sky.P.landed)) { touch1 = await p.evaluate(() => { const K = window.__sky, b = new K.THREE.Box3().setFromObject(K.M.plane); return { wheelsAboveGround: +(b.min.y - K.lk.floor(K.P.s, K.P.off)).toFixed(2) }; }); if (shots) { for (const [w, n] of [[500, 'a'], [900, 'b'], [1200, 'c']]) { await p.waitForTimeout(w); await p.screenshot({ path: shots + '-touch' + n + '.png' }); } } }   /* the moment his wheels touch: the plane on the runway, before the card */
     if (shots && s.st.st <= 3 && !shotAt[s.st.st] && s.st.cur && !s.st.cur.done && s.st.cur.dist < 30 && s.st.cur.dist > 8) { shotAt[s.st.st] = 1; await p.screenshot({ path: shots + '-part' + (s.st.st + 1) + '.png' }); }
     const c = s.cur; if (!c || c.i === seen || !s.st.cur || s.st.cur.done) continue;
     if (c.worked) { seen = c.i; continue; }
@@ -48,10 +51,10 @@ const WRONG = (process.env.WRONG || '').split(',').filter(Boolean).map(Number);
       else { await p.keyboard.down(key); await p.waitForTimeout(1500); await p.keyboard.up(key); }
       await p.waitForTimeout(1500); const a1 = await p.evaluate(() => ({ thr: +window.__P.thr.toFixed(2), v: +window.__P.v.toFixed(1), ts: +window.__P.ts.toFixed(2) })); thrLog.push({ q: qn, fast, key: touch ? 'button' : key, before: a0, after: a1 }); }
   }
-  const out = await p.evaluate(() => ({ end: window.__end || null, state: window.__sky.state(), log: window.__log, check: window.__check || null, twice: window.__twice || 0, models: window.__models, meter: { fps: window.__sky.meter.fps, slow: window.__sky.meter.slow, frames: window.__sky.meter.frames } }));
+  const out = await p.evaluate(() => ({ probe: window.__probe ? window.__probe.report() : null, plane: window.__sky.M.planeFile, gear: (() => { const K = window.__sky, b = new K.THREE.Box3().setFromObject(K.M.plane); return { landed: K.P.landed, wheelsAboveGround: +(b.min.y - K.lk.floor(K.P.s, K.P.off)).toFixed(2), propHub: K.M.prop ? K.M.prop.getWorldPosition(new K.THREE.Vector3()).sub(b.getCenter(new K.THREE.Vector3())).toArray().map((v) => +v.toFixed(2)) : null }; })(), hangar: JSON.parse(localStorage.getItem('sky-command') || 'null'), end: window.__end || null, state: window.__sky.state(), log: window.__log, check: window.__check || null, twice: window.__twice || 0, models: window.__models, meter: { fps: window.__sky.meter.fps, slow: window.__sky.meter.slow, frames: window.__sky.meter.frames } }));
   if (shots) await p.screenshot({ path: shots + '-end.png' });
   const lg = out.log.filter((x) => x.a != null);
   const extra = await p.evaluate(() => ({ man: window.__sky.MAN, life: window.__life, plane: window.__sky.veh && window.__sky.veh(), mission: window.__sky.mis && window.__sky.mis() })); lat.sort((a, b) => a - b);
-  console.log(JSON.stringify({ extra, latMed: lat[lat.length >> 1], latMax: lat[lat.length - 1], holds, boostLog, thrLog, mode, W, H, secs: Math.round((Date.now() - t0) / 1000), end: out.end, state: out.state, answers: lg.length, splash: out.log.filter((x) => x.splash).length, boosts: out.log.filter((x) => x.boost).length, wrong: lg.filter((x) => !x.ok).length, hows: [...new Set(lg.map((x) => x.how))], held: lg.map((x) => x.held), twice: out.twice, models: out.models, fpsMed: fpsLog.sort((a, b) => a - b)[fpsLog.length >> 1], errs: errs.slice(0, 8) }));
+  console.log(JSON.stringify({ plane: out.plane, gear: out.gear, touch: touch1, probe: out.probe, hangar: out.hangar, extra, latMed: lat[lat.length >> 1], latMax: lat[lat.length - 1], holds, boostLog, thrLog, mode, W, H, secs: Math.round((Date.now() - t0) / 1000), end: out.end, state: out.state, answers: lg.length, splash: out.log.filter((x) => x.splash).length, boosts: out.log.filter((x) => x.boost).length, wrong: lg.filter((x) => !x.ok).length, hows: [...new Set(lg.map((x) => x.how))], held: lg.map((x) => x.held), twice: out.twice, models: out.models, fpsMed: fpsLog.sort((a, b) => a - b)[fpsLog.length >> 1], errs: errs.slice(0, 8) }));
   await b.close();
 })();

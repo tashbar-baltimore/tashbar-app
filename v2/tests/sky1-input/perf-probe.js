@@ -5,14 +5,14 @@
    - overlap: every 250 ms, the card, counters, hold row, hint, landing panel and every flag on the screen, pairs that cover each other (more than 3 px).
    window.__probe.report() gives it all. */
 (() => {
-  const G = () => window.__relief || window.__valley; const T0 = performance.now();
+  const G = () => window.__relief || window.__valley || window.__sky;   /* __sky: the race */ const T0 = performance.now();
   const P = { load: {}, frames: {}, cost: { fly: { calls: 0, tris: 0 }, land: { calls: 0, tris: 0 } }, ov: { samples: 0, hits: 0, kinds: {}, first: [] } };
   let last = 0;
   function frame(t) {
     const g = G();
     if (g && g.M) { if (!P.load.plane && g.M.plane) P.load.plane = Math.round(t - T0); if (!P.load.world && (g.M.strip || g.M.isl || (g.POSTS && g.M.plane))) P.load.world = Math.round(t - T0); }
     const started = g && g.P && ![...document.querySelectorAll('.ov')].some((o) => o.style.display && o.style.display !== 'none') && (g.P.t || 0) > 1;
-    if (started && last && document.visibilityState === 'visible') { const ph = g.P.land ? g.P.land.ph : (g.P.landing ? g.P.landing.ph : 'fly'); (P.frames[ph] = P.frames[ph] || []).push(t - last);
+    if (started && last && document.visibilityState === 'visible') { const ph = g.P.land ? g.P.land.ph : g.P.landed ? 'landed' : (g.P.landing ? g.P.landing.ph : 'fly'); (P.frames[ph] = P.frames[ph] || []).push(t - last);
       const inf = g.renderer && g.renderer.info && g.renderer.info.render; if (inf) { const c = P.cost[ph === 'fly' ? 'fly' : 'land']; c.calls = Math.max(c.calls, inf.calls); c.tris = Math.max(c.tris, inf.triangles); } }
     last = t; requestAnimationFrame(frame); }
   requestAnimationFrame(frame);
