@@ -228,6 +228,57 @@ module.exports = async function (browser) {
     await ctx.close();
   }
 
+  /* 5f (REV-FIX-KABC-RECEIPT MUST-1, MUST-2): every K ABC round he plays reaches the server, and nothing is sent for doing nothing.
+     - Picture Train (u1 train counts its own rounds) at 1366, the K ABC robot with one slip: one answer a round, the right ones = his first
+       tries = the end score.
+     - Drum on d (u3 d-hunt: tap the drum only for a d picture, wait for the others) at 390 by touch on the drum, misses on purpose: he lets one
+       d picture go by twice (a missed round), and taps the drum on one picture that is not d (a wrong move). Every drum round and the wrong tap
+       is one answer; a picture he rightly let go by is not an answer (waiting is no move); the end score is the right answers sent, so the
+       server's best rule (a best counts only answers it saw) takes it.
+     - Drum on d, a boy who never touches the screen (390): no right answer is sent; each d picture he let go by is one not-ok answer. */
+  for (const [w, h, play] of [[1366, 768, 'train'], [390, 844, 'drum'], [390, 844, 'idle']]) {
+    const calls = [], tag = 'K ABC ' + play + ' ' + w, KA = require('./k-abc-unit1.js'); let gStart = 0, gUsed = 0, times = 0;
+    const ctx = await browser.newContext(w === 390 ? { viewport: { width: w, height: h }, hasTouch: true, isMobile: true } : { viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(s => sessionStorage.setItem('tl2-session', JSON.stringify(s)), BOY);
+    await pg.route('**/*', async r => { const u = new URL(r.request().url());
+      if (u.host === 'api.v2.test') { const b = JSON.parse(r.request().postData() || '{}'); calls.push(b);
+        if (b.fn === 'v2GameStart') { gStart = Date.now(); gUsed = 0; }
+        let res = b.fn === 'v2GameStart' ? { ok: true, id: 'gmadeup0007' } : { ok: false };
+        if (b.fn === 'v2GameSave') { const ms = (b.args[3].answers || []).reduce((t, x) => t + (x.ms || 0), 0); if (gUsed + ms > Date.now() - gStart + 5000) { res = { ok: false, why: 'time' }; times++; } else { gUsed += ms; res = { ok: true, cents: 0, paid: [] }; } }
+        return r.fulfill({ body: JSON.stringify({ ok: true, result: res }), contentType: 'application/json' }); }
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({ path: f }); return r.fulfill({ status: 404, body: '' }); }
+      return r.abort(); });
+    try {
+      await pg.goto('http://v2.test/k-abc/play.html?u=' + (play === 'train' ? '1&g=train' : '3&g=d-hunt') + '&fast=1'); await pg.waitForFunction(() => window.__abc && window.__abc.ready, null, { timeout: 60000 });
+      const said = () => pg.evaluate(() => window.__abc.said.map(x => (x.text || x) + ''));
+      if (play === 'train') { const res = await KA.play(pg, { wrong: true, limit: 180000 }); if (!(res.wrongs >= 1)) throw new Error('the robot made no slip'); }
+      else { await pg.tap('#play', { force: true }); const t0 = Date.now(); let idled = false, tapped = false, xy = null;
+        while (Date.now() - t0 < 150000) { const s = await pg.evaluate(() => ({ name: window.__abc.name, rounds: window.__abc.rounds, next: window.__abc.nextScreen ? window.__abc.nextScreen() : null, last: window.__abc.said.map(x => (x.text || x) + '').pop() || '' }));
+          if (s.name === 'end' || (play === 'idle' && s.rounds >= 4)) break;
+          if (play === 'idle') { await pg.waitForTimeout(400); continue; }
+          if (s.next && s.next.kind === 'tap' && s.next.x != null) { xy = { x: s.next.x, y: s.next.y };
+            if (!idled && /^d[a-z]*$/.test(s.last)) { idled = true; await pg.waitForFunction(() => window.__abc.said.some(x => /Next time, tap the drum/.test(x.text || x)), null, { timeout: 30000 }); continue; }
+            await pg.touchscreen.tap(s.next.x, s.next.y); await pg.waitForTimeout(1200); continue; }
+          if (xy && !tapped && /^[a-ce-z][a-z]*$/.test(s.last)) { tapped = true; await pg.touchscreen.tap(xy.x, xy.y); await pg.waitForTimeout(1200); continue; }
+          await pg.waitForTimeout(120); }
+        if (play === 'drum' && !(idled && tapped)) throw new Error('the misses on purpose did not happen (let go by ' + idled + ', wrong tap ' + tapped + ')'); }
+      await pg.waitForTimeout(6000);   /* the page sends answers 4 s after the last one */
+      const sent = calls.filter(c => c.fn === 'v2GameSave').reduce((a, c) => a.concat(c.args[3].answers || []), []), okN = sent.filter(x => x.ok).length;
+      const end = calls.filter(c => c.fn === 'v2GameSave' && c.args[3].score != null).map(c => c.args[3]), A = await pg.evaluate(() => ({ rounds: window.__abc.rounds, first: window.__abc.firstTry }));
+      const waited = (await said()).filter(x => /^Good waiting!/.test(x)).length, fail = m => out.fails.push('2.0 server pay (' + tag + '): ' + m);
+      if (times) fail('the server refused ' + times + ' saves for time');
+      else if (sent.some((x, i) => x.n !== i)) fail('answers not numbered in order');
+      else if (play === 'train' && (sent.length !== A.rounds || okN !== A.first || A.rounds - A.first < 1)) fail('one answer a round (' + A.rounds + ' rounds, ' + A.first + ' first try), got ' + sent.length + ' answers, ' + okN + ' right');
+      else if (play === 'drum' && (sent.length !== A.rounds - waited || sent.length - okN < 2)) fail('every drum round and the wrong tap is one answer, a picture he rightly let go by is none (' + A.rounds + ' rounds, ' + waited + ' let go by), got ' + sent.length + ' answers, ' + (sent.length - okN) + ' not ok; said: ' + (await said()).filter(x => /^(Good waiting|Next time|.*Listen to the start)/.test(x)).join(' / '));
+      else if (play === 'idle' && (okN !== 0 || sent.length < 1 || sent.length !== A.rounds - waited)) fail('a boy who never touches: no right answer, one not-ok answer for each d picture he let go by (' + A.rounds + ' rounds, ' + waited + ' waits), got ' + okN + ' right of ' + sent.length);
+      else if (play !== 'idle' && (end.length !== 1 || end[0].score !== okN)) fail('the end score is the right answers sent (' + okN + '), once; got ' + JSON.stringify(end.map(e => e.score)));
+      else out.oks.push('2.0 server pay (' + tag + '): ' + A.rounds + ' rounds, ' + waited + ' let go by, ' + sent.length + ' answers sent, ' + okN + ' right' + (end.length ? ', end score ' + end[0].score : ', no end yet'));
+      if (errs.length) out.fails.push('2.0 server pay (' + tag + '): page errors ' + errs.join(' | '));
+    } catch (e) { out.fails.push('2.0 server pay (' + tag + '): ' + String(e).split('\n')[0].slice(0, 200)); }
+    await ctx.close();
+  }
+
   /* 3 + 4: the Yard */
   { const calls = [];
     const { ctx, pg, errs } = await page(1366, 768, calls, (fn, a) => fn === 'v2GameStart' ? { ok: true, id: 'gmadeup0001' } : fn === 'v2GameSave' ? { ok: true, cents: 140, paid: [] } : { ok: false }, BOY);

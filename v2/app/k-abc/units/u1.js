@@ -250,7 +250,7 @@ const train = {
         await new Promise(res => { G.onDrop(async (it, at) => {
           const sp = [0, 1, 2].map(slotPos), hitP = G.near(it, sp, 130); if (!hitP) return false; const near = { i: sp.indexOf(hitP) };
           if (near.i === k) { G.onDrop(null); it.placed = true; loaded.push(it); it.size *= 0.85; await it.moveTo(slotPos(k), 300); it.home = slotPos(k);
-            T.cars[k].userData.slot.material.opacity = 0; audio.pop(); G.A.rounds++; if (G.missed() === 0) G.A.firstTry++; const d = document.getElementById('pips').children[G.ri++]; if (d) d.className = G.missed() ? 'done' : 'star'; res(); return true; }
+            T.cars[k].userData.slot.material.opacity = 0; audio.pop(); G.A.rounds++; if (G.missed() === 0) G.A.firstTry++; if (G.srvRound) G.srvRound(G.missed() === 0); const d = document.getElementById('pips').children[G.ri++]; if (d) d.className = G.missed() ? 'done' : 'star'; res(); return true; }
           await G.wrong(['We start at the green flag.', 'Fill this car first.']); T.cars[k].userData.slot.material.opacity = 1; return false; }); });
       }
       /* the train "reads" left to right */

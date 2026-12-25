@@ -148,7 +148,7 @@ const hunt = {
         for (;;) { tries++;
         /* he has a few seconds: tap (yes) or wait (no); the hourglass is the glowing ring around the stump */
         const ring = new THREE.Mesh(new THREE.RingGeometry(1.05, 1.18, 48, 1, 0, Math.PI * 2), new THREE.MeshBasicMaterial({ color: C(0xFFF3A0).multiplyScalar(1.4), side: THREE.DoubleSide, transparent: true, opacity: 0.8 })); ring.rotation.x = -Math.PI / 2; ring.position.set(0, 1.02, -1.2); S.scene.add(ring);
-        G.expect(yes ? { kind: 'tap', at: drum } : { kind: 'wait' }); G.A.wrongMove = yes ? null : { kind: 'tap', at: drum };
+        G.noSrv = !yes; G.expect(yes ? { kind: 'tap', at: drum } : { kind: 'wait' }); G.A.wrongMove = yes ? null : { kind: 'tap', at: drum };
         const T0 = S.t, limit = FAST ? 3.5 : 4.5; let ok = null;
         await new Promise(res => { const id = setInterval(() => { const el = S.t - T0; ring.scale.setScalar(Math.max(0.01, 1 - el / limit));
           if (tapped > 0) { clearInterval(id); ok = yes; res(); } else if (el > limit) { clearInterval(id); ok = !yes ? true : null; res(); } }, 50); });
@@ -157,7 +157,7 @@ const hunt = {
         else if (ok === null && tries < 2) { await G.wrong([say(w) + '!', snd('d'), 'It starts with this sound. Try again!']); drum.scale.setScalar(1.9); setTimeout(() => drum.scale.setScalar(1.6), 900); tapped = 0; continue; }   /* one more try, the drum glows big */
         else { if (ok === false) await G.wrong([say(w) + '. Listen to the start.', 'Wait when it is not this sound.']);
           else await G.wrong([say(w) + ' starts with this sound.', 'Next time, tap the drum!']);
-          G.A.rounds++; const pip = document.getElementById('pips').children[G.ri++]; if (pip) pip.className = 'done'; }   /* a missed round still counts (no star) */
+          G.A.rounds++; if (G.srvRound) G.srvRound(false); const pip = document.getElementById('pips').children[G.ri++]; if (pip) pip.className = 'done'; }   /* a missed round still counts (no star) */
         break; }
         await it.remove();
       }

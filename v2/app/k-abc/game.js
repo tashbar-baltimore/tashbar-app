@@ -122,17 +122,18 @@ export function makeGame(host, o) {
   /* FIX-KABC-RECEIPT (COORD 2026-12-25; HoS 2026-12-20: every game pays, a little): the shared stage/server.js, as K Numbers (k-numbers/kit.js).
      Each round's real first-try result is one game answer (ok, ms since the last), the end of a game his first tries on that game; only a
      signed-in 2.0 boy is sent (a preview, a test or the look pages send nothing). src/V2Money.js sets every amount. Game id: 'k-abc'. */
-  let srvT = Date.now(), srvOn = false;
+  let srvT = Date.now(), srvOn = false, srvOk = 0;   /* srvOk: right answers sent, the end score (the server takes a best only up to the answers it saw) */
   if (!window.TLS) { const sc = document.createElement('script'); sc.src = '../stage/server.js'; sc.async = true; document.head.appendChild(sc); }
   /* the round opens when he taps Play and the clock starts then: the server refuses answers whose time adds up to more than the round has
      been open (src/V2Money.js, 'time'), so time before the round never counts. If server.js came late, the round opens at his first answer
      and that answer counts at most 2 s. */
   const srvOpen = () => { srvT = Date.now(); if (!srvOn && window.TLS && TLS.gameAuto) { srvOn = true; TLS.gameAuto('k-abc'); } };
-  const srvAnswer = ok => { const now = Date.now(); let ms = now - srvT; srvT = now; if (!window.TLS || !TLS.gameAuto) return; if (!srvOn) { srvOn = true; TLS.gameAuto('k-abc'); ms = Math.min(ms, 2000); } TLS.gameAnswer(!!ok, ms, 0); };
+  const srvAnswer = ok => { const now = Date.now(); let ms = now - srvT; srvT = now; if (!window.TLS || !TLS.gameAuto) return; if (!srvOn) { srvOn = true; TLS.gameAuto('k-abc'); ms = Math.min(ms, 2000); } if (ok) srvOk++; TLS.gameAnswer(!!ok, ms, 0); };
+  G.srvRound = ok => srvAnswer(!!ok);   /* REV-FIX-KABC-RECEIPT MUST-1: a round a unit counts itself (the train cars, a drum round missed twice) is sent too, right or not */
   const srvEnd = (level, score) => { if (window.TLS && TLS.gameEnd && srvOn) TLS.gameEnd(level, score); };
   G.newRound = () => { miss = 0; A.round = (A.round || 0) + 1; G.hintFn = null; };
   G.right = async (at, line) => { audio.chime([784, 988, 1319]); if (at) G.P.burst(at, 0.12);   /* a small reward burst near the answer, not a storm over the screen (K clarity 10) */ G.mendy.set('happy', 1.1); G.mendy.hopNow();
-    A.rounds++; if (miss === 0) { A.firstTry++; A.run = (A.run || 0) + 1; } else A.run = 0; srvAnswer(miss === 0); const d = pips.children[G.ri++]; if (d) d.className = miss === 0 ? 'star' : 'done';
+    A.rounds++; if (miss === 0) { A.firstTry++; A.run = (A.run || 0) + 1; } else A.run = 0; if (!G.noSrv) srvAnswer(miss === 0);   /* MUST-2: a round where the right move is to wait (G.noSrv) is not a game answer: no pay for no touch */ const d = pips.children[G.ri++]; if (d) d.className = miss === 0 ? 'star' : 'done';
     /* a bigger cheer he can see at 3 and 5 in a row: Mendy jumps twice and the sky sparkles (between rounds, never over a question) */
     const big = A.run === 3 || A.run === 5;
     if (big) { A.cheers = (A.cheers || 0) + 1; audio.party(); G.P.burst(V(-3.2, 4.4, 1), 0.3); G.P.burst(V(3.2, 4.4, 1), 0.3);   /* out at the sides, off the tiles he just read (review 1) */ setTimeout(() => { G.mendy.set('happy', 1.4); G.mendy.hopNow(); }, 380); }
@@ -144,7 +145,7 @@ export function makeGame(host, o) {
   G.hint = fn => { G.hintFn = fn; };
   G.missed = () => miss;
   G.done = async (line) => {
-    const r = A.rounds ? A.firstTry / A.rounds : 1, stars = r >= 0.85 ? 3 : r >= 0.55 ? 2 : 1; A.stars = stars; srvEnd('u' + o.unit + '-' + o.id, A.firstTry);   /* to the school server */
+    const r = A.rounds ? A.firstTry / A.rounds : 1, stars = r >= 0.85 ? 3 : r >= 0.55 ? 2 : 1; A.stars = stars; srvEnd('u' + o.unit + '-' + o.id, srvOk);   /* to the school server */
     try { const k = 'kabc-stars', all = JSON.parse(localStorage.getItem(k) || '{}'), id = 'u' + o.unit + '.' + o.id; all[id] = Math.max(all[id] || 0, stars); localStorage.setItem(k, JSON.stringify(all)); } catch (e) {}
     G.mendy.set('happy', 2.5); G.mendy.hopNow(); G.P.burst(V(0, 3, 1), 0.4); audio.party();
     /* the finale: bursts across the sky, one after another (short, and the stars and buttons come at once) */
