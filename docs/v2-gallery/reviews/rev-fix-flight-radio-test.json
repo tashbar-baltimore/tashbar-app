@@ -1,0 +1,17 @@
+{
+  "seat": "REV-FIX-FLIGHT-RADIO-TEST",
+  "reviewer": "session_01JPKZXDSYPw7HZBdZUg2t7c (independent: built none of Valley Flight or this fix; lock claude/claim-rev-fix-flight-radio-test)",
+  "date": "2026-12-25",
+  "commit": "742a7b95c (claude/happy-brahmagupta-6a5v1e; one file, v2/tests/flight.js, test only)",
+  "how": "Read the diff and the game's radio() at the same commit (game.js 253-259: removes old notes, builds the new one at once, removes it after 2 s). Ran v2/tests/flight.js on the exact commit twice; then, in a throwaway copy only, made the note vanish after 30 ms and ran the new test and the parent's old test against it. Game file restored; nothing committed to that branch.",
+  "results": {
+    "new_test_exact_commit_run1": "FAILS 0, OKS 5",
+    "new_test_exact_commit_run2": "FAILS 0, OKS 5",
+    "stress_30ms_new_test": "FAILS 0, OKS 5",
+    "stress_30ms_old_test": "FAILS 1: 'Valley Flight storm boss: the storm level radio line is not one of the storm lines' (the run 6 failure, reproduced)"
+  },
+  "not_weakened": "The same three checks remain (the line is a storm line, at most 10 words, the note takes no taps) and 'no radio note' still fails when the first note never shows. The read is one synchronous step right after radio(), which picks the line by the level's own mood, so it still tests the storm pool.",
+  "verdict": "PASS",
+  "musts": [],
+  "shoulds": []
+}
