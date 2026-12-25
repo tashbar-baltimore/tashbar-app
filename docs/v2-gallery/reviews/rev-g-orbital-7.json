@@ -1,0 +1,30 @@
+{
+  "seat": "REV-G-ORBITAL-7",
+  "reviewer": "session_012aQwm2dTR6Hmws2oujQJwv (fresh: built and reviewed none of Orbital Expedition)",
+  "exact": "45ec0f0ee46fc4adf0926b8680a7bcc63f386460",
+  "handoff": "d7899d4b4d12e4bb369c3aacbdaaca02135d77c7 docs/v2-all/handoffs/orbital-expedition/PROOF-7.md",
+  "verdict": "NOT PASSED: 1 MUST (keyboard), the proof 6 layout MUST is cleared",
+  "how": "Real headless Chromium (Playwright), page served from the exact tree. Whole expedition (3 missions x 4 jobs) by real map clicks at 1366x768, 911x512, 1024x576, and real touch taps at 390x844 and 260x563; one deliberate miss per mission; geometry read before and after the first flight; arrow keys measured with timed key holds. Scripts: docs/v2-all/handoffs/rev-g-orbital-7/orbplay.js, orbkey.js (ORB_ROOT=<checkout of the exact SHA>). Emulated, not a Chromebook; no sound in the game.",
+  "results": {
+    "all sizes": "12 jobs each, 9 right the first time, 3 misses each named (swap: 'You switched the two numbers'; corner: 'Not a rectangle yet'; cargo: 'Count the spaces from the green base' / 'You switched across and up'), receipts 12, page errors 0.",
+    "911x512": "task (ask 87-109), grid (57-505) and Dock button (422-466) all on screen together before and after flight; page not scrollable; not wider.",
+    "1024x576": "same: ask 87-109, grid 57-569, button 500-544; no scroll.",
+    "1366x768": "no scroll; ask, grid, button on screen.",
+    "390x844": "no scroll; ask 84-104, grid 171-706, button 770-814.",
+    "260x563": "everything on screen before flight; after flight the page is 1-40 px taller than the screen (scrollable) but ask, grid and button stay in view."
+  },
+  "MUST": [
+    "K1 An ordinary arrow-key tap does not move the ship. The keyboard only flies while held (3.8 squares/s) and then snaps to the nearest point, so a press under about 130 ms rounds back to where it was: measured holds of 40, 80 and 120 ms moved 0 squares; 160 ms moved 1; five taps of 90 ms on Up moved 0. A boy on a Chromebook who counts '3 across' by pressing Right three times sees nothing happen, and counting the steps is the skill. The hint line says 'Arrow keys or tap the map'. The on-screen arrow pad already steps one square on a short tap. Fix (small): on keydown without e.repeat, step one square at once the way the pad does; keep flying while the key is held (repeat)."
+  ],
+  "SHOULD": [
+    "S1 Repair help says 'Follow the bottom corner straight up' while two of the three blue corners are on the bottom row; say which one ('the corner on the right').",
+    "S2 260x563: the page becomes a few px scrollable after the first flight (the Next button row); harmless today.",
+    "S3 Known and owner-listed, not new: the ship, station, crates and rocks are drawn in code and there is no sound; real art and sound are still needed before this leaves the lab (ironclad real-art rule)."
+  ],
+  "checked and fine": [
+    "Proof 6 MUST (911x512 / 1024x576 job words and grid never on screen together): fixed.",
+    "Corner help example never shows the job's own answer (code: examples (4,3) and (3,4), picks the one that is not the answer).",
+    "A miss leaves no credit; the job is counted with help; only first-try jobs count first."
+  ],
+  "deploy": "none"
+}
