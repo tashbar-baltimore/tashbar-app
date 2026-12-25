@@ -90,7 +90,7 @@
   var P = { mission: Q.get('m') || null, from: Q.get('from') || '' };
   var R = null, C = null, paused = false, keys = {}, last = 0, shake = 0, fps = { n: 0, t: 0, v: 0, low: 99 };
   var tr = { x: 0, y: 0, a: -Math.PI / 2, v: 0, siren: 0, charges: 0, veh: 'Ladder truck', vmax: 300, bags: 0 };
-  var parts = [], drops = [], walls = [];
+  var parts = [], drops = [], walls = [], cars = [], hornAt = 0;
   var still = function () { return K.still(); };
   var store = { get: function (k, d) { try { var v = localStorage.getItem('city-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem('city-' + k, JSON.stringify(v)); } catch (e) {} } };
@@ -98,7 +98,7 @@
 
   /* ================= the title: the station map ================= */
   function title() {
-    K.hush(); R = null; paused = false; timers.length = 0; C = buildCity(B.mission('A')); placeTruck(); setPhase('title');
+    K.hush(); R = null; paused = false; timers.length = 0; C = buildCity(B.mission('A')); placeTruck(); makeCars(18); setPhase('title');
     var lit = { A: bestOf('A') > 0, B: bestOf('B') > 0, C: bestOf('C') > 0 }, all = lit.A && lit.B && lit.C;
     var rec = P.mission || (!lit.A ? 'A' : !lit.B ? 'B' : !lit.C ? 'C' : 'N');
     ui.innerHTML = '<div class="cr-title"><div class="cr-tcard">' +
@@ -124,11 +124,28 @@
   }
 
   /* ================= a run ================= */
+  /* the traffic: cars drive the streets and pull over to the curb for the rescue truck (lights on while it drives a call) */
+  var CARC = ['#3f6fb5', '#e8e4da', '#2f2f35', '#8a9aa8', '#6b8f4e', '#b88a3e', '#7a4a8c'];
+  function makeCars(n) { cars = [];
+    for (var k = 0; k < n; k++) { var horiz = k % 2 === 0, line, tries = 0;
+      do { line = 1 + Math.floor(Math.random() * (N - 1)); tries++; } while (tries < 30 && (horiz ? (C.river && (line === 10 || line === 11)) : (C.river && C.bridges.indexOf(line) < 0 && false)));
+      cars.push({ h: horiz, line: line, p: Math.random() * N * U, dir: Math.random() < 0.5 ? 1 : -1, sp: 70 + Math.random() * 50, side: 0, col: CARC[k % CARC.length], len: 16 + Math.random() * 6 }); } }
+  function carXY(c) { var lane = c.dir * (11 + c.side * 9); return c.h ? { x: c.p, y: c.line * U + lane } : { x: c.line * U - lane, y: c.p }; }
+  function updateCars(dt) {
+    var calling = R && (R.phase === 'drive');
+    cars.forEach(function (c) { var q = carXY(c), d = Math.hypot(q.x - tr.x, q.y - tr.y), pull = calling && d < 170;
+      c.side += ((pull ? 1 : 0) - c.side) * Math.min(1, dt * 4);   /* ease to the curb and back */
+      var sp = pull ? Math.max(0, c.sp * (d - 60) / 110) : c.sp; c.v = sp;
+      c.p += c.dir * sp * dt;
+      var nq = carXY(c);
+      if (C.solid(nq.x, nq.y) || c.p < -RW || c.p > N * U + RW) { c.dir = -c.dir; if (c.p < 0) c.p = 0; if (c.p > N * U) c.p = N * U; }   /* a dead end or the edge: turn round */
+      if (d < 22 && Math.abs(tr.v) > 40 && R && R.gt - hornAt > 1.2) { hornAt = R.gt; snd('horn', 0.35); tr.v *= -0.2; shake = still() ? 0 : 0.2; if (R) R.honks = (R.honks || 0) + 1; }
+    }); }
   function placeTruck() { tr.x = C.station.i * U + U / 2; tr.y = C.station.j * U + U + 2; var n = nearestNode(C, tr.x, tr.y); tr.x = n.i * U; tr.y = n.j * U; tr.a = 0; tr.v = 0; tr.siren = 0; cam.x = tr.x; cam.y = tr.y; }
   var cam = { x: 0, y: 0, z: 1 };
   function begin(id) {
     var M = B.mission(id || P.mission || 'A'); P.mission = M.id; timers.length = 0; paused = false; var pz = $('#pause'); if (pz) pz.remove();
-    C = buildCity(M); walls = []; parts = []; placeTruck();
+    C = buildCity(M); walls = []; parts = []; placeTruck(); makeCars(M.id === 'N' ? 10 : 18);
     var deal = B.deal(M.id), steps = [];
     if (deal.model) steps.push({ t: 'item', it: deal.model });
     if (deal.together) steps.push({ t: 'item', it: deal.together });
@@ -329,8 +346,8 @@
     switch (it.kind) {
       case 'toReal': case 'scale2': drawMini(it); break;
       case 'toMap': drawMini(it); if (R.call && R.dest) { hose(); snd('water', 0.5); } break;
-      case 'rate': tr.veh = it.veh; tr.vmax = 220 + it.ans * 14; snd('horn', 0.4); break;
-      case 'fastest': { var x = it.list[it.ans]; tr.veh = x.name; tr.vmax = 220 + x.r * 14; snd('horn', 0.45); break; }
+      case 'rate': tr.veh = it.veh; tr.vmax = 220 + it.ans * 14; R.rate = it.ans; snd('horn', 0.4); break;
+      case 'fastest': { var x = it.list[it.ans]; tr.veh = x.name; tr.vmax = 220 + x.r * 14; R.rate = x.r; snd('horn', 0.45); break; }
       case 'table': fillBags(it.ans); tr.bags = it.ans; break;
       case 'tableBack': fillBags(it.bags); if (R.dest) buildWall(it.ans, true); break;
     }
@@ -351,6 +368,7 @@
       var bank = []; for (var i = 1; i < N; i++) { [10, 11].forEach(function (j) { if (C.node(i, j) && Math.abs(i - from.i) + Math.abs(j - from.j) >= 4) bank.push({ i: i, j: j }); }); }
       if (bank.length) dest = bank[Math.floor(Math.random() * bank.length)]; }
     R.dest = { i: dest.i, j: dest.j, x: dest.i * U, y: dest.j * U, kind: kind, place: c.place, big: R.callN === 2, D: exact ? D : null, t0: R.gt };
+    if (!/^(rate|fastest)$/.test(c.items[0].kind)) R.rate = 0;
     R.path = bfs(C, from, dest); R.route = R.path ? R.path.length - 1 : 0; R.odo = 0; R.flood = 0; R.afterDrive = done;
     if (R.path && R.path.length > 1 && Math.abs(tr.v) < 5) { tr.x = from.i * U; tr.y = from.j * U; tr.a = Math.atan2(R.path[1].j - from.j, R.path[1].i - from.i); }   /* the truck pulls out facing its route */
     card(''); setPhase('drive');
@@ -360,14 +378,17 @@
   }
   function arrive() {
     var d = R.dest; setPhase('scene'); tr.v = 0; status('');
-    if (d.kind === 'fire') { snd('water', 0.6); burst(d.x, d.y, 'water', 40); later(0.6, function () { d.out = true; }); }
+    if (d.kind === 'fire') { snd('water', 0.6); spray(d.x + 45, d.y + 45, 1.4); later(1.2, function () { d.out = true; burst(d.x + 45, d.y + 45, 'steam', 24); }); }
     if (d.kind === 'harbor') { snd('horn', 0.6); snd('splash', 0.5); burst(d.x, d.y, 'spark', 30); d.out = true; }
     if (d.kind === 'flood') { buildWall(tr.bags, false); tr.bags = 0; }
     var line = d.kind === 'fire' ? 'The fire is out. Good driving!' : d.kind === 'harbor' ? 'You got there. The crew is safe!' : 'The wall is holding!';
-    banner(d.place, line); K.cheer && K.cheer('right', { what: d.place, el: $('#status') || document.body });
+    banner(d.place, line); K.cheer && K.cheer('right', { what: d.place, el: $('#stg') || document.body });
     later(1.8, function () { var f = R.afterDrive; R.afterDrive = null; f && f(); });
   }
-  function hose() { var d = R.dest; if (!d) return; burst(d.x, d.y, 'water', 30); d.out = true; }
+  function hose() { var d = R.dest; if (!d) return; spray(d.x + 45, d.y + 45, 1); d.out = true; }
+  /* the hose: a stream of drops from the truck's nozzle to the target, for a second or so */
+  function spray(x, y, sec) { var n = Math.round((still() ? 18 : 60) * sec); for (var i = 0; i < n; i++) { var dl = i / n * sec, dx = x - tr.x, dy = y - tr.y, L = Math.hypot(dx, dy) || 1, sp = 260;
+      parts.push({ x: tr.x, y: tr.y, vx: dx / L * sp + (Math.random() - 0.5) * 30, vy: dy / L * sp + (Math.random() - 0.5) * 30, life: L / sp, t: -dl, kind: 'water' }); } }
   function buildWall(n, second) { var d = R.dest; if (!d) return; var base = walls.filter(function (w) { return w.d === d; }).length;
     for (var i = 0; i < n; i++) walls.push({ d: d, k: base + i, at: R.gt + i * (still() ? 0 : 0.06) }); snd('thud', 0.5); if (!second) R.flood = Math.max(0, R.flood - 0.5); d.out = true; }
   function burst(x, y, kind, n) { if (still()) n = Math.ceil(n / 3); for (var i = 0; i < n; i++) { var a = Math.random() * 6.28, s = 30 + Math.random() * 120;
@@ -378,8 +399,9 @@
 
   /* ================= the simulation (fixed small steps; the test drives it with step()) ================= */
   function step(dt) {
-    if (!R || paused) return;
-    R.gt += dt;
+    if (paused) return;
+    if (!R) { if (C) updateCars(dt); return; }
+    R.gt += dt; updateCars(dt);
     for (var i = 0; i < timers.length; i++) { if (timers[i].t <= R.gt) { var f = timers[i].fn; timers.splice(i, 1); i--; f(); } }
     var drv = R.phase === 'drive';
     var gas = drv && (keys.gas), brk = drv && keys.brake, L = drv && keys.l, Rt = drv && keys.r;
@@ -412,10 +434,11 @@
       if (R.gt - R.lastRoute > 0.5) { R.lastRoute = R.gt; var nn = nearestNode(C, tr.x, tr.y), onR = R.path && R.path.some(function (p) { return p.i === nn.i && p.j === nn.j; });
         if (!onR && Math.hypot(nn.i * U - tr.x, nn.j * U - tr.y) < 30) R.path = bfs(C, nn, R.dest); }
       if (R.dest.kind === 'flood') R.flood = Math.min(0.85, R.flood + dt * 0.02);
-      var o = $('#odo'); if (o && (R.gt * 10 | 0) % 2 === 0) o.innerHTML = '<b>' + R.odo.toFixed(1) + '</b> blocks driven' + (R.dest.D ? ' · GPS ' + R.dest.D : '');
+      var o = $('#odo'); if (o && (R.gt * 10 | 0) % 2 === 0) o.innerHTML = '<b>' + R.odo.toFixed(1) + '</b> blocks driven' + (R.dest.D ? ' · GPS ' + R.dest.D : '') +
+        (R.rate ? '<br>Trip clock: <b>' + (R.odo / R.rate).toFixed(1) + '</b> min at ' + R.rate + ' blocks a minute' : '');
       if (Math.hypot(R.dest.x - tr.x, R.dest.y - tr.y) < 34) arrive();
     }
-    for (var p = 0; p < parts.length; p++) { var pt = parts[p]; pt.t += dt; pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.vx *= 0.96; pt.vy *= 0.96; if (pt.t > pt.life) { parts.splice(p, 1); p--; } }
+    for (var p = 0; p < parts.length; p++) { var pt = parts[p]; pt.t += dt; if (pt.t < 0) continue; if (pt.t - dt < 0) { pt.x = tr.x; pt.y = tr.y; } pt.x += pt.vx * dt; pt.y += pt.vy * dt; if (pt.kind !== 'water') { pt.vx *= 0.96; pt.vy *= 0.96; } if (pt.t > pt.life) { parts.splice(p, 1); p--; } }
     if (R.dest && !R.dest.out && R.dest.kind === 'fire' && Math.random() < (still() ? 0.15 : 0.5)) parts.push({ x: R.dest.x + 30 + Math.random() * 30, y: R.dest.y + 30 + Math.random() * 30, vx: 10 + Math.random() * 10, vy: -20 - Math.random() * 20, life: 2.4, t: 0, kind: 'smoke' });
     if (tr.siren > 0 && !still() && Math.random() < 0.6) parts.push({ x: tr.x - Math.cos(tr.a) * 20, y: tr.y - Math.sin(tr.a) * 20, vx: -Math.cos(tr.a) * 60 + (Math.random() - 0.5) * 40, vy: -Math.sin(tr.a) * 60 + (Math.random() - 0.5) * 40, life: 0.5, t: 0, kind: 'spark' });
     shake = Math.max(0, shake - dt);
@@ -436,20 +459,13 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = sky.road; ctx.fillRect(0, 0, W, H);
     ctx.setTransform(cam.z, 0, 0, cam.z, W / 2 - cam.x * cam.z + sx, H / 2 - cam.y * cam.z + sy);
     var vx0 = cam.x - W / 2 / cam.z - U, vx1 = cam.x + W / 2 / cam.z + U, vy0 = cam.y - H / 2 / cam.z - U, vy1 = cam.y + H / 2 / cam.z + U, t = R ? R.gt : performance.now() / 1000;
-    /* the edge of the city */
-    ctx.fillStyle = sky.ground; ctx.fillRect(-RW * 4, -RW * 4, N * U + RW * 8, RW * 3.5); ctx.fillRect(-RW * 4, N * U + RW / 2, N * U + RW * 8, RW * 3.5);
-    ctx.fillRect(-RW * 4, -RW * 4, RW * 3.5, N * U + RW * 8); ctx.fillRect(N * U + RW / 2, -RW * 4, RW * 3.5, N * U + RW * 8);
-    /* water */
-    if (C.harborX != null) { ctx.fillStyle = '#2f6f8f'; ctx.fillRect(C.harborX, -RW * 4, N * U, N * U + RW * 8); waves(C.harborX, vy0, vx1, vy1, t, R && R.callN === 2 && R.M.id === 'B'); }
-    if (C.river) { var rise = R ? R.flood * 26 : 0; ctx.fillStyle = '#3a6f86'; ctx.fillRect(-RW * 4, C.river.y0 - rise, N * U + RW * 8, C.river.y1 - C.river.y0 + rise * 2); waves(-RW * 4, C.river.y0 - rise, N * U + RW * 4, C.river.y1 + rise, t, true);
-      C.bridges.forEach(function (bi) { var x = bi * U; ctx.fillStyle = sky.road; ctx.fillRect(x - RW / 2, C.river.y0 - 4, RW, C.river.y1 - C.river.y0 + 8); ctx.fillStyle = '#c9c2b0'; ctx.fillRect(x - RW / 2 - 4, C.river.y0 - 4, 4, C.river.y1 - C.river.y0 + 8); ctx.fillRect(x + RW / 2, C.river.y0 - 4, 4, C.river.y1 - C.river.y0 + 8); }); }
-    /* street lines */
-    ctx.strokeStyle = 'rgba(255,230,150,0.55)'; ctx.lineWidth = 2; ctx.setLineDash([14, 14]); ctx.beginPath();
-    for (var gi = Math.max(0, Math.floor(vx0 / U)); gi <= Math.min(N, Math.ceil(vx1 / U)); gi++) { ctx.moveTo(gi * U, Math.max(0, vy0)); ctx.lineTo(gi * U, Math.min(N * U, vy1)); }
-    for (var gj = Math.max(0, Math.floor(vy0 / U)); gj <= Math.min(N, Math.ceil(vy1 / U)); gj++) { ctx.moveTo(Math.max(0, vx0), gj * U); ctx.lineTo(Math.min(N * U, vx1), gj * U); }
-    ctx.stroke(); ctx.setLineDash([]);
-    /* blocks */
-    C.blocks.forEach(function (b) { var x = b.i * U + RW / 2, y = b.j * U + RW / 2, s = U - RW; if (x > vx1 || y > vy1 || x + s < vx0 || y + s < vy0 || b.kind === 'water') return; drawBlock(b, x, y, s, t); });
+    /* the still city, baked once per mission (roofs, roads, lamps); only moving things are drawn every frame */
+    if (!C.layer) bake(C);
+    ctx.drawImage(C.layer, -RW * 4, -RW * 4, C.layer.width / C.layerK, C.layer.height / C.layerK);
+    if (C.harborX != null) waves(C.harborX, vy0, vx1, vy1, t, R && R.callN === 2 && R.M.id === 'B');
+    if (C.river) { var rise = R ? R.flood * 26 : 0; if (rise > 0.5) { ctx.fillStyle = 'rgba(58,111,134,0.9)'; ctx.fillRect(vx0, C.river.y0 - rise, vx1 - vx0, rise); ctx.fillRect(vx0, C.river.y1, vx1 - vx0, rise); }
+      waves(Math.max(vx0, -RW * 4), C.river.y0 - rise, Math.min(vx1, N * U + RW * 4), C.river.y1 + rise, t, true);
+      C.bridges.forEach(function (bi) { var x = bi * U; if (x < vx0 - U || x > vx1 + U) return; ctx.fillStyle = C.sky.road; ctx.fillRect(x - RW / 2, C.river.y0 - 4, RW, C.river.y1 - C.river.y0 + 8); ctx.fillStyle = '#c9c2b0'; ctx.fillRect(x - RW / 2 - 4, C.river.y0 - 4, 4, C.river.y1 - C.river.y0 + 8); ctx.fillRect(x + RW / 2, C.river.y0 - 4, 4, C.river.y1 - C.river.y0 + 8); }); }
     /* the GPS route */
     if (R && R.phase === 'drive' && R.path) { ctx.strokeStyle = 'rgba(80,200,255,0.85)'; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.setLineDash([2, 16]); ctx.lineDashOffset = -t * 40;
       ctx.beginPath(); ctx.moveTo(tr.x, tr.y); R.path.forEach(function (p) { ctx.lineTo(p.i * U, p.j * U); }); ctx.stroke(); ctx.setLineDash([]); ctx.lineDashOffset = 0; }
@@ -458,12 +474,15 @@
     /* sandbag walls */
     walls.forEach(function (w) { if (w.at > t) return; var d = w.d, row = Math.floor(w.k / 8), col = w.k % 8, x = d.x - 44 + col * 11, y = d.y + (d.j === 10 ? RW / 2 + 2 : -RW / 2 - 12) - row * 6 * (d.j === 10 ? -1 : 1);
       ctx.fillStyle = (w.k % 2) ? '#c8ad74' : '#b89a5e'; ctx.fillRect(x, y, 10, 9); ctx.strokeStyle = 'rgba(80,60,30,0.6)'; ctx.lineWidth = 1; ctx.strokeRect(x, y, 10, 9); });
-    /* lamps */
-    if (sky.lamps) { for (var li = Math.max(0, Math.floor(vx0 / U)); li <= Math.min(N, Math.ceil(vx1 / U)); li++) for (var lj = Math.max(0, Math.floor(vy0 / U)); lj <= Math.min(N, Math.ceil(vy1 / U)); lj++) {
-      if ((li + lj) % 2 || C.water(li * U, lj * U)) continue; var gx = li * U + RW / 2 + 4, gy = lj * U + RW / 2 + 4, gr = ctx.createRadialGradient(gx, gy, 2, gx, gy, 46); gr.addColorStop(0, 'rgba(255,220,140,0.55)'); gr.addColorStop(1, 'rgba(255,220,140,0)'); ctx.fillStyle = gr; ctx.fillRect(gx - 46, gy - 46, 92, 92); } }
+    cars.forEach(function (c) { var q = carXY(c); if (q.x < vx0 || q.x > vx1 || q.y < vy0 || q.y > vy1) return; ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(c.h ? (c.dir > 0 ? 0 : Math.PI) : (c.dir > 0 ? Math.PI / 2 : -Math.PI / 2));
+      ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.fillRect(-c.len / 2 + 2, -5, c.len, 10); ctx.fillStyle = c.col; ctx.fillRect(-c.len / 2, -6, c.len, 12);
+      ctx.fillStyle = 'rgba(30,40,55,0.85)'; ctx.fillRect(c.len / 2 - 6, -5, 3, 10); ctx.fillRect(-c.len / 2 + 2, -5, 2.5, 10);
+      if (c.side > 0.5) { ctx.fillStyle = Math.floor(t * 4) % 2 ? '#ffb300' : 'rgba(255,179,0,0.2)'; ctx.fillRect(c.len / 2 - 1, -6, 2, 2); ctx.fillRect(-c.len / 2, -6, 2, 2); }   /* hazard lights while pulled over */
+      if (C.sky.lamps) { ctx.fillStyle = 'rgba(255,250,200,0.5)'; ctx.beginPath(); ctx.moveTo(c.len / 2, -4); ctx.lineTo(c.len / 2 + 30, -10); ctx.lineTo(c.len / 2 + 30, 10); ctx.lineTo(c.len / 2, 4); ctx.fill(); }
+      ctx.restore(); });
     drawTruck(t);
     /* particles */
-    parts.forEach(function (p) { var k = 1 - p.t / p.life; if (p.kind === 'smoke') { ctx.fillStyle = 'rgba(70,70,75,' + (0.35 * k) + ')'; ctx.beginPath(); ctx.arc(p.x, p.y, 10 + p.t * 14, 0, 7); ctx.fill(); }
+    parts.forEach(function (p) { if (p.t < 0) return; var k = 1 - p.t / p.life; if (p.kind === 'steam') { ctx.fillStyle = 'rgba(235,240,245,' + (0.5 * k) + ')'; ctx.beginPath(); ctx.arc(p.x, p.y, 6 + p.t * 18, 0, 7); ctx.fill(); return; } if (p.kind === 'smoke') { ctx.fillStyle = 'rgba(70,70,75,' + (0.35 * k) + ')'; ctx.beginPath(); ctx.arc(p.x, p.y, 10 + p.t * 14, 0, 7); ctx.fill(); }
       else if (p.kind === 'water') { ctx.fillStyle = 'rgba(150,210,255,' + k + ')'; ctx.fillRect(p.x, p.y, 4, 4); }
       else if (p.kind === 'dust') { ctx.fillStyle = 'rgba(200,190,170,' + (0.6 * k) + ')'; ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, 7); ctx.fill(); }
       else { ctx.fillStyle = 'rgba(255,' + (180 + Math.floor(70 * k)) + ',80,' + k + ')'; ctx.fillRect(p.x, p.y, 3, 3); } });
@@ -474,6 +493,22 @@
     if (C.river && (R ? R.M.sky === 'rain' : false)) rain(W, H);
     fpsTick();
   }
+  function bake(C) {
+    var k = Math.min(1, (cv._dpr || 1) * (lowQ ? 0.6 : 0.85)), W = Math.round((N * U + RW * 8) * k), lay = document.createElement('canvas'); lay.width = W; lay.height = W;
+    var keep = ctx; ctx = lay.getContext('2d'); ctx.setTransform(k, 0, 0, k, RW * 4 * k, RW * 4 * k);
+    var sky = C.sky; ctx.fillStyle = sky.road; ctx.fillRect(-RW * 4, -RW * 4, N * U + RW * 8, N * U + RW * 8);
+    ctx.fillStyle = sky.ground; ctx.fillRect(-RW * 4, -RW * 4, N * U + RW * 8, RW * 3.5); ctx.fillRect(-RW * 4, N * U + RW / 2, N * U + RW * 8, RW * 3.5);
+    ctx.fillRect(-RW * 4, -RW * 4, RW * 3.5, N * U + RW * 8); ctx.fillRect(N * U + RW / 2, -RW * 4, RW * 3.5, N * U + RW * 8);
+    if (C.harborX != null) { ctx.fillStyle = '#2f6f8f'; ctx.fillRect(C.harborX, -RW * 4, N * U, N * U + RW * 8); }
+    if (C.river) { ctx.fillStyle = '#3a6f86'; ctx.fillRect(-RW * 4, C.river.y0, N * U + RW * 8, C.river.y1 - C.river.y0); }
+    ctx.strokeStyle = 'rgba(255,230,150,0.55)'; ctx.lineWidth = 2; ctx.setLineDash([14, 14]); ctx.beginPath();
+    for (var gi = 0; gi <= N; gi++) { ctx.moveTo(gi * U, 0); ctx.lineTo(gi * U, N * U); ctx.moveTo(0, gi * U); ctx.lineTo(N * U, gi * U); } ctx.stroke(); ctx.setLineDash([]);
+    if (C.river) { ctx.fillStyle = '#3a6f86'; ctx.fillRect(-RW * 4, C.river.y0, N * U + RW * 8, C.river.y1 - C.river.y0); }
+    if (C.harborX != null) { ctx.fillStyle = '#2f6f8f'; ctx.fillRect(C.harborX, -RW * 4, N * U, N * U + RW * 8); }
+    C.blocks.forEach(function (b) { if (b.kind !== 'water') drawBlock(b, b.i * U + RW / 2, b.j * U + RW / 2, U - RW, 0); });
+    if (sky.lamps) { var sp = document.createElement('canvas'); sp.width = sp.height = 92; var sg = sp.getContext('2d'), gr = sg.createRadialGradient(46, 46, 2, 46, 46, 46); gr.addColorStop(0, 'rgba(255,220,140,0.5)'); gr.addColorStop(1, 'rgba(255,220,140,0)'); sg.fillStyle = gr; sg.fillRect(0, 0, 92, 92);
+      for (var li = 0; li <= N; li++) for (var lj = 0; lj <= N; lj++) { if ((li + lj) % 2 || C.water(li * U, lj * U)) continue; ctx.drawImage(sp, li * U + RW / 2 + 4 - 46, lj * U + RW / 2 + 4 - 46); } }
+    ctx = keep; C.layer = lay; C.layerK = k; }
   function waves(x0, y0, x1, y1, t, rough) { ctx.strokeStyle = 'rgba(255,255,255,' + (rough ? 0.28 : 0.18) + ')'; ctx.lineWidth = 2; ctx.beginPath();
     for (var y = Math.floor(y0 / 28) * 28; y < y1; y += 28) for (var x = Math.floor(x0 / 60) * 60; x < x1; x += 60) { var o = Math.sin(t * (rough ? 2.4 : 1.3) + x * 0.05 + y * 0.1) * 6; ctx.moveTo(x + o, y); ctx.quadraticCurveTo(x + 15 + o, y - (rough ? 7 : 4), x + 30 + o, y); } ctx.stroke(); }
   function drawBlock(b, x, y, s, t) {
@@ -519,7 +554,7 @@
   function rain(W, H) { var n = still() ? 40 : lowQ ? 90 : 160; while (drops.length < n) drops.push({ x: Math.random() * W, y: Math.random() * H, s: 600 + Math.random() * 400 });
     drops.length = n; ctx.strokeStyle = 'rgba(200,220,255,0.35)'; ctx.lineWidth = 1.2; ctx.beginPath();
     drops.forEach(function (d) { d.y += d.s / 60; d.x -= d.s / 400; if (d.y > H) { d.y = -10; d.x = Math.random() * W; } ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 3, d.y + 12); }); ctx.stroke(); }
-  function fpsTick() { var now = performance.now(); fps.n++; if (now - fps.t > 1000) { fps.v = fps.n * 1000 / (now - fps.t); fps.n = 0; fps.t = now; if (R && R.gt > 3) fps.low = Math.min(fps.low, fps.v); if (fps.v < 28 && !lowQ && R && R.gt > 3) { lowQ = true; resize(); } } }
+  function fpsTick() { var now = performance.now(); fps.n++; if (now - fps.t > 1000) { fps.v = fps.n * 1000 / (now - fps.t); fps.n = 0; fps.t = now; if (R && R.gt > 3) fps.low = Math.min(fps.low, fps.v); if (fps.v < 28 && !lowQ && R && R.gt > 3) { lowQ = true; resize(); if (C) C.layer = null; } } }
   function loop(ts) { var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts; if (!window.__crManual) step(dt); draw(); requestAnimationFrame(loop); }
 
   /* ================= the end ================= */
