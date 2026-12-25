@@ -24,7 +24,7 @@
   const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
   const N = B.N, SKILL = 'MATH.NUM.L07.01';
-  const PIC = { open: '/pics/game-harbour-title.webp', end: '/pics/game-harbour-title-winter.webp' };
+  const PIC = { open: '/pics/game-harbour-title.webp', end: '/pics/game-harbour-title-storm.webp' };
   const SND = { step: 'game-sfx-step', bump: 'sfx-bump-1', vault: 'sfx-swish-1', leap: 'sfx-whoosh', zip: 'sfx-whoosh-2', lift: 'game-sfx-lever',
     door: 'royal-door-open', right: 'sfx-right-5', job: 'sfx-fanfare-1', click: 'game-sfx-click', rise: 'game-sfx-rise', splash: 'game-sfx-water',
     wind: 'game-sfx-wind', spark: 'game-sfx-sparkle', pop: 'sfx-pop-1', boing: 'sfx-boing-1', cat: 'sfx-animal-cat' };
@@ -373,12 +373,19 @@
     const sy = 0 - camY;
     const g = cx.createLinearGradient(0, sy, 0, bot - camY + 60); g.addColorStop(0, '#6b5a48'); g.addColorStop(0.08, '#58493b'); g.addColorStop(1, '#2d2620');
     cx.fillStyle = g; cx.fillRect(0, sy, VW, Math.max(0, VH - sy));
-    cx.fillStyle = 'rgba(0,0,0,.12)'; for (let f = -2; f >= L.lo - 2; f -= 3) { const y = floorY(f) - camY; if (y > 0 && y < VH) cx.fillRect(0, y, VW, 3); }
+    /* below the street, by depth: cellars, the subway (a train runs through at -8), big pipes, deep tunnels with lamps */
+    for (let f = -1; f >= L.lo - 3; f--) { const y = floorY(f + 1) - camY; if (y > VH || y + fh < sy) continue;
+      cx.fillStyle = f > -6 ? (f % 2 ? '#5d4c3c' : '#594837') : f > -16 ? (f % 2 ? '#463f43' : '#423b3f') : f > -30 ? (f % 2 ? '#37434d' : '#334049') : (f % 2 ? '#2c3140' : '#292e3c');
+      cx.fillRect(0, y, VW, fh + 1); if (f % 5 === 0) { cx.fillStyle = '#ffd98a'; cx.beginPath(); cx.arc(tx - 40, y + fh * 0.4, 3, 0, 7); cx.fill(); cx.beginPath(); cx.arc(tx + tw + 110, y + fh * 0.4, 3, 0, 7); cx.fill(); } }
+    if (L.lo <= -9) { const y = floorY(-7) - camY, h = fh * 2; if (y < VH && y + h > 0) {
+      cx.fillStyle = '#1d1a1e'; cx.fillRect(0, y, VW, h); cx.fillStyle = '#6b6f75'; cx.fillRect(0, y + h - 5, VW, 3);
+      const tl = 520, trx = ((T * 160) % (VW + tl * 2)) - tl; cx.fillStyle = '#c8d2dc'; cx.fillRect(trx, y + h * 0.18, tl, h * 0.74); cx.fillStyle = '#2b6fd8'; cx.fillRect(trx, y + h * 0.62, tl, 4);
+      cx.fillStyle = '#fff2b8'; for (let wx = trx + 14; wx < trx + tl - 20; wx += 34) cx.fillRect(wx, y + h * 0.28, 20, h * 0.24);
+      cx.font = '700 12px system-ui'; cx.fillStyle = 'rgba(255,255,255,.75)'; cx.textAlign = 'left'; cx.fillText('subway', 10, y + 12); } }
+    if (L.lo <= -19) { const y = floorY(-18) - camY + fh * 0.3; if (y > -20 && y < VH) { cx.fillStyle = '#7d8c96'; cx.fillRect(0, y, VW, 10); cx.fillRect(0, y + 16, VW, 7); cx.fillStyle = '#b5482e'; for (let px = 60; px < VW; px += 240) cx.fillRect(px, y - 4, 8, 18); } }
+    cx.fillStyle = 'rgba(0,0,0,.12)'; for (let f = -2; f >= L.lo - 2; f -= 3) { const y = floorY(f) - camY; if (y > 0 && y < VH) cx.fillRect(0, y, VW, 2); }
     for (let i = 0; i < 40; i++) { cx.fillStyle = 'rgba(0,0,0,.08)'; cx.fillRect((i * 97) % VW, sy + 20 + ((i * 53) % Math.max(40, bot - camY - sy)), 18, 5); }
     cx.fillStyle = '#8f8a83'; cx.fillRect(0, sy - 6, VW, 10); cx.fillStyle = '#4a4744'; cx.fillRect(0, sy + 4, VW, 4);
-    /* canal on the left, below the street */
-    const cw = phone ? VW * 0.25 : VW * 0.28; cx.fillStyle = '#3f6f86'; cx.fillRect(0, sy + 34, cw, Math.max(0, 3 * fh)); cx.fillStyle = 'rgba(255,255,255,.25)';
-    for (let i = 0; i < 6; i++) cx.fillRect((i * 70 + T * 20) % cw, sy + 40 + (i % 3) * 12, 26, 2);
     /* the tower: above the street brick and glass, below it stone cellars */
     for (let f = L.hi; f >= L.lo; f--) {
       const y = floorY(f) - camY; if (y < -fh || y - fh > VH) continue;
@@ -664,7 +671,7 @@
     if (stars > best(R.M.id)) store.set('best-' + R.M.id, stars);
     const mins = R.gt / 60, dpm = R.log.length / Math.max(0.5, mins);
     window.__pkEnd = { stars, first: R.first, total: R.total, walls: R.walls, spins: R.spins, decisionsPerMin: +dpm.toFixed(1), log: R.log.slice(), slips: Object.assign({}, R.slips) };
-    K.payoff({ bg: PIC.end, alt: 'The harbour town at night with warm lit windows', line: 'Every parcel delivered! The city lights up.', stars, go: 'Next', onDone: () => endCard(stars) });
+    K.payoff({ bg: PIC.end, alt: 'The harbour town at dusk in the rain, every lamp lit', line: 'Every parcel delivered! The city lights up.', stars, go: 'Next', onDone: () => endCard(stars) });
   }
   function endCard(stars) {
     mode = 'title-end';

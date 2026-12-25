@@ -22,7 +22,7 @@ The city is a number line standing up: the street is 0, roofs are above it, the 
 
 ## Files
 - `v2/app/games/parkour/` index.html, game.js (the play, drawn in a 2D canvas: no 3D, light for Chromebooks), bank.js (the math), parkour.css, HANDOFF.md.
-- `v2/tests/parkour.js`. Art: `docs/art-orders/ADV-PARKOUR.md` (5 rows, WRITTEN, not sent). Uses library art only: game-harbour-title, game-harbour-title-winter, library sounds (listed in game.js).
+- `v2/tests/parkour.js`. Art: `docs/art-orders/ADV-PARKOUR.md` (5 rows, WRITTEN, not sent). Uses library art only: game-harbour-title, game-harbour-title-storm, library sounds (listed in game.js).
 - Dev links: `?m=R|U|F` mission, `?job=lift|run|zip` one job, `?seed=N` the same deal, `?skipopen=1`.
 
 ## Checks (how to run)

@@ -8,7 +8,7 @@
      ZIP   he types how far the line drops or climbs (the change: end - start), and his own number flies him.
    Missions:  R Rookie      (numbers to 10, every floor named)
               U Runner      (numbers to 20, a name every 5 floors)
-              F Free Runner (numbers to 40, a name every 10 floors; more take-away-a-negative)
+              F Free Runner (numbers to 40, a name every 5 floors on a taller tower; more take-away-a-negative)
    Every wrong value names the real slip (wrong side of 0, added the sizes, two minuses read as one, counted the start floor,
    end and start swapped). Words: one short line each, every miss line 10 words or fewer. Money is never set here. */
 (function () {
@@ -23,7 +23,7 @@
   const missions = [
     { id: 'R', name: 'Rookie', grade: 'Numbers to 10', lim: 10, label: 1, lift: [-10, 12], kinds: ['pn', 'np', 'ps', 'pn', 'mn', 'nn', 'np', 'ps', 'ns'] },
     { id: 'U', name: 'Runner', grade: 'Numbers to 20', lim: 20, label: 5, lift: [-20, 20], kinds: ['pn', 'np', 'ps', 'mn', 'nn', 'ns', 'mn', 'np'] },
-    { id: 'F', name: 'Free Runner', grade: 'Numbers to 40', lim: 40, label: 10, lift: [-40, 40], kinds: ['mn', 'ns', 'nn', 'pn', 'mn', 'np', 'ps', 'mnn'] }
+    { id: 'F', name: 'Free Runner', grade: 'Numbers to 40', lim: 40, label: 5, lift: [-40, 40], kinds: ['mn', 'ns', 'nn', 'pn', 'mn', 'np', 'ps', 'mnn'] }
   ];
   const mission = (id) => missions.find((m) => m.id === id) || missions[0];
 
