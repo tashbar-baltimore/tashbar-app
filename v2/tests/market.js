@@ -107,12 +107,12 @@ module.exports = async function (browser) {
       for (const c of cs) await pg.click('.mk-pc:not(.gone)[data-c="' + c + '"]');
       if (wrong) await pg.click('.mk-pc:not(.gone)');   /* one coin too many */
       await pg.click('#paybtn');
-      await pg.waitForFunction(() => /¢/.test((document.querySelector('#mksum') || {}).textContent || ''), null, { timeout: 8000 }).catch(() => {});
+      await pg.waitForFunction(() => /¢|\$1/.test((document.querySelector('#mksum') || {}).textContent || ''), null, { timeout: 8000 }).catch(() => {});
       const t = await pg.evaluate(() => ({ lab: [...document.querySelectorAll('#tray .mk-tc em')].map(x => +x.textContent), cv: [...document.querySelectorAll('#tray .mk-tc')].map(x => x.className.match(/c-(\w)/)[1]), sum: (document.querySelector('#mksum') || {}).textContent || '' }));
-      let run = 0; const want = t.cv.map(c => (run += B.CV[c]));
+      let run = e.change ? e.price : 0; const want = t.cv.map(c => (run += B.CV[c]));   /* change: counted up from the price */
       if (t.lab.join() !== want.join()) f('the count-on numbers ' + t.lab.join(',') + ' are not the running total ' + want.join(','));
-      if (t.cv.some((c, i) => i && B.CV[c] > B.CV[t.cv[i - 1]])) f('the shopkeeper did not count biggest coin first: ' + t.cv.join(''));
-      if (wrong ? !/too much/.test(t.sum) : t.sum !== e.n + '¢') f('the counter total says "' + t.sum + '"');
+      if (t.cv.some((c, i) => i && (e.change ? B.CV[c] < B.CV[t.cv[i - 1]] : B.CV[c] > B.CV[t.cv[i - 1]]))) f('the shopkeeper did not count in the taught order (' + (e.change ? 'smallest first, up from the price' : 'biggest first') + '): ' + t.cv.join(''));
+      if (wrong ? !/too much/.test(t.sum) : t.sum !== (e.change ? '$1' : e.n + '¢')) f('the counter total says "' + t.sum + '"');
       counterOk.push(e.n + '¢ ' + (wrong ? 'one too many: "' + t.sum + '"' : t.cv.join('') + ' counted ' + t.lab.join(',')));
       return; }
     else if (e.kind === 'pay') { const cs = B.fewest(e.n, (e.coinset || []).indexOf('q') >= 0); if (wrong) cs.push('p'); for (const c of cs) await pg.click('.mk-coin[data-c="' + c + '"]'); await pg.click('#paybtn'); }

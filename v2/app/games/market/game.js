@@ -414,10 +414,10 @@
     var tag = e.change ? '<span class="mk-ptag big">It costs ' + e.price + '¢</span><span class="mk-ptag big">Eli gave $1</span>' : '<span class="mk-ptag">' + e.n + '¢</span>',
       goods = e.change ? '' : (PIC.fruit[e.what] || []).map(function (u) { return '<img class="mk-good" src="' + u + '" alt="' + esc(e.what) + '">'; }).join('');
     return '<div class="mk-counter"><div class="mk-goods" id="goods">' + goods + tag + '</div>' +
-      '<div class="mk-tray mk-ctop" id="tray" aria-label="The counter"><span class="mk-traynote">Tap Eli\'s coins to put them here.</span></div><div class="mk-sum" id="mksum" aria-live="polite"></div></div>' +
+      '<div class="mk-tray mk-ctop" id="tray" aria-label="The counter"><span class="mk-traynote">' + (e.change ? 'Count up from ' + e.price + '¢ to $1.' : 'Tap Eli\'s coins to put them here.') + '</span></div><div class="mk-sum" id="mksum" aria-live="polite"></div></div>' +
       '<div class="mk-purse" id="purse" aria-label="Eli\'s coins">' + e.purse.map(function (c, i) {
         return '<button class="mk-coin mk-pc c-' + c + '" data-c="' + c + '" data-i="' + i + '" aria-label="' + B.CN[c] + ', ' + B.CV[c] + ' cents"><img src="' + PIC.coin[c] + '" alt=""><span>' + B.CV[c] + '¢</span></button>'; }).join('') + '</div>' +
-      '<button class="mk-gold" id="paybtn">Pay</button>';
+      '<button class="mk-gold" id="paybtn">' + (e.change ? 'Give change' : 'Pay') + '</button>';
   }
   function still() { return !!(K && K.still && K.still()); }
   /* a coin slides from where it was to where it goes (no slide in Calm) */
@@ -430,18 +430,19 @@
     var e = cur.e, t = $('#tray'); if (!t) return;
     [].forEach.call(document.querySelectorAll('.mk-pc'), function (b) { b.classList.toggle('gone', cur.tray.indexOf(+b.dataset.i) >= 0); b.disabled = cur.tray.indexOf(+b.dataset.i) >= 0; });
     t.innerHTML = cur.tray.length ? cur.tray.map(function (i, k) { var c = e.purse[i]; return '<button class="mk-tc c-' + c + '" data-k="' + k + '" aria-label="Take back a ' + B.CN[c] + '"><img src="' + PIC.coin[c] + '" alt=""><em></em></button>'; }).join('')
-      : '<span class="mk-traynote">Tap Eli\'s coins to put them here.</span>';
+      : '<span class="mk-traynote">' + (e.change ? 'Count up from ' + e.price + '¢ to $1.' : 'Tap Eli\'s coins to put them here.') + '</span>';
     [].forEach.call(t.querySelectorAll('.mk-tc'), function (b) { b.onclick = function () { if (busy || cur.tallying) return; cur.tray.splice(+b.dataset.k, 1); trayDraw2(); }; });   /* catalog 084: a coin goes back with one tap */
     var s = $('#mksum'); if (s) { s.textContent = ''; s.className = 'mk-sum'; }
   }
   /* Pay: the shopkeeper counts on, biggest coin first (the way the lesson teaches), one number over each coin; then the judge decides */
   function tally(e, btn) {
     cur.tallying = true; var t0 = Date.now();
-    cur.tray.sort(function (a, b) { return B.CV[e.purse[b]] - B.CV[e.purse[a]]; }); trayDraw2();
-    var coins = cur.tray.map(function (i) { return e.purse[i]; }), els = document.querySelectorAll('#tray .mk-tc'), run = 0, k = 0, gap = still() ? 0 : Math.round(330 / (window.GKIT_SPEED || 1));
+    /* REV-G-MARKET-COUNTER: change is counted UP from the price, smallest coin first (g2-math/money2): 45, 50, 75, 100 */
+    var up = !!e.change; cur.tray.sort(function (a, b) { return up ? B.CV[e.purse[a]] - B.CV[e.purse[b]] : B.CV[e.purse[b]] - B.CV[e.purse[a]]; }); trayDraw2();
+    var coins = cur.tray.map(function (i) { return e.purse[i]; }), els = document.querySelectorAll('#tray .mk-tc'), run = up ? e.price : 0, k = 0, gap = still() ? 0 : Math.round(330 / (window.GKIT_SPEED || 1));
     var step = function () {
       if (k < coins.length) { run += B.CV[coins[k]]; var x = els[k]; if (x) { x.querySelector('em').textContent = run; x.classList.add('on'); } if (K && gap) K.sound('sfx-coin-1', 0.35); k++; return gap ? setTimeout(step, gap) : step(); }
-      var s = $('#mksum'), ok = run === e.n; if (s) { s.textContent = run + '¢' + (ok ? '' : run > e.n ? ': too much' : ': not enough'); s.className = 'mk-sum ' + (ok ? 'ok' : 'no'); }
+      var goal = up ? 100 : e.n, s = $('#mksum'), ok = run === goal; if (s) { s.textContent = (up && ok ? '$1' : run + '¢') + (ok ? '' : run > goal ? ': too much' : ': not enough'); s.className = 'mk-sum ' + (ok ? 'ok' : 'no'); }
       cur.tallying = false; if (cur.t0) cur.t0 += Date.now() - t0;   /* the count is the shopkeeper's time, not his */
       if (ok && !still()) { [].forEach.call(document.querySelectorAll('#goods .mk-good'), function (g) { g.classList.add('mk-bought'); }); if (K) K.sound('sfx-coin-stack-1', 0.5); }
       answer(coins, btn);

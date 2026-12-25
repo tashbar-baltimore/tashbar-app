@@ -156,7 +156,8 @@
     var yes = shuf(HEAVY.filter(function (x) { return x.h === h; }))[0], no = shuf(HEAVY.filter(function (x) { return x.h !== h; })).slice(0, 2), items = shuf([yes].concat(no));
     return { kind: 'heavy', h: h, unit: unit, items: items, right: items.indexOf(yes), ask: 'Which one do we weigh in ' + unit + '?' }; }
   /* change from a dollar (g2-math/money2): count up from the price to 100 */
-  function change(by5) { var pr = by5 ? m5(3, 18) : rnd(21, 94); if (pr % 5 === 0 && !by5) pr++;
+  var lastPr = 0;   /* REV-G-MARKET-COUNTER SHOULD-2: never the same price twice in a row */
+  function change(by5) { var pr; do { pr = by5 ? m5(3, 18) : rnd(21, 94); if (pr % 5 === 0 && !by5) pr++; } while (pr === lastPr); lastPr = pr;
     return { kind: 'pay', n: 100 - pr, price: pr, coinset: ['q', 'd', 'n', 'p'], purse: purse(100 - pr, true), change: true, what: 'his change', ask: 'Eli paid $1 for ' + pr + '¢. Give his change.' }; }
   /* the ruler counter (g2-math/len1 inches, len2 centimeters): a ruler is a number line */
   function rread(u, max, trap) { for (;;) { var n = rnd(2, max - 3), s0 = trap ? rnd(1, Math.min(4, max - n)) : 0, o = [n];

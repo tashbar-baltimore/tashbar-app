@@ -166,3 +166,9 @@ HoS ask (kickoff 08:20 ET): "rich, immersive, skill-driven games ... not flat qu
 1. Fresh review REV-G-MARKET-COUNTER (not this session).
 2. The count errand ("How much does Eli have?") could use the same counter: he slides coins in the order he counts (biggest first) before typing the total.
 3. A receipt on the counter that fills with what he bought (catalog 051), and the next stall opens when a shop is mastered (057).
+
+## REV-G-MARKET-COUNTER fix (DEC25, owner session_01T4M7Xo)
+- MUST-1 fixed with the reviewer's tested diff: change errands (g2-math/money2) count UP from the price, smallest coin first (45, 50, 75, $1); the counter says "$1" when right; the tray says "Count up from 45¢ to $1."
+- SHOULD-1: the gold button says "Give change" on a change errand. SHOULD-2: the same change price never comes twice in a row (bank.js `lastPr`).
+- Not done yet: SHOULD-3 (a handful where two sets work), SHOULD-4 (count errands onto the counter).
+- `MK_RUNONLY=1 market.js`: FAILS 0, OKS 49. The patch also applies clean on `7fbe51251` (G-MARKET DEPTH line, session_01884AzB): docs/v2-all/handoffs/market-counter-fix/MARKET-COUNTER-FIX.patch on claude/v2-all.
