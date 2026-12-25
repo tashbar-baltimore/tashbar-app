@@ -1,0 +1,29 @@
+{
+  "id": "REV-FIX-FRAC3B-SETB: after a missed check, set B is new questions (v2/app/g3-math/frac3b.js) at exact fb5ea769135249c5e82cfed4bd693f06b44ba990",
+  "reviewer": "independent (built, fixed and reviewed none of frac3b or PV.check): session_01884AzBShwfLS2xY1WsYWLJ, lock claude/claim-rev-fix-frac3b-setb",
+  "date": "2026-12-25",
+  "kind": "lesson fix",
+  "how": "Worktree at exact fb5ea7691, real Chromium. (1) The builder's checks: g2-math-pv.js with G2ONLY=g3-math/frac3b G2FAILB=1, and check-fresh.js. (2) My own recorder (docs/v2-all/handoffs/rev-fix-frac3b-setb/recorder.diff: wraps PV.ask in the page and logs every question actually put to him in the check, with its kind, pair, words and whether he was walked through it), driven by the same player with the check missed on purpose (sets A and B missed, set C passed), 3 plays: 1366 once, 390 twice. Looked at the 390 screens around the miss (set A end, Look again, Try a new set, set B 1 of 6).",
+  "verdict": "NOT PASSED (1 MUST)",
+  "evidence": {
+    "builder_checks": "g2-math-pv frac3b: 0 fails; reaches Done at 1366 (3 stars) and at 390 with the check missed (2 stars). check-fresh.js: 0 fails.",
+    "done": "All 3 recorder plays reach Done, 0 page errors, nothing wider than the screen.",
+    "setB_vs_setA_exact": "Set B never repeated a question of set A by its exact key (PV.check's 'last' filter): the old fault (set B = the same six questions) is gone.",
+    "play_390_a": "A: cover 1/4/8, name 1/3/6, [same 1/2 v 5/8 with cover 1/2 in 8], cover 3/4/8, name 2/3/6, cover 1/2/6. B: cover 1/2/10, name 1/2/6, [same 1/3 v 3/6 with cover 1/3 in 6], cover 2/5/10, name 2/4/8, cover 1/2/8. C: cover 1/4/8, name 1/2/8, [same with cover 1/2 in 10], cover 1/3/6, name 1/2/10, cover 1/2/6.",
+    "play_390_b": "A: cover 1/3/6, name 1/2/4, [same 1/4 v 3/8 with cover 1/4 in 8], cover 2/4/8, name 2/5/10, cover 1/4/8. B: cover 2/5/10, name 1/3/6, [same 2/5 v 4/10 with cover 2/5 in 10], cover 1/2/6, name 1/4/8, cover 1/2/8. C: cover 1/3/6, name 1/2/8, [same with cover 1/2 in 8], cover 2/4/8, name 2/3/6, cover 1/2/10.",
+    "play_1366": "A was a drawn set, not the fixed one: cover 1/2/10, name 1/2/6, [same 1/2 v 1/4 with cover 1/2 in 4], cover 1/2/8, name 1/2/4, cover 1/4/8 (5 of 6 about 1/2).",
+    "screens_390": "Set A 5 of 6 '2/5 = ?/10', then 'You got 4 of 6. Let's look together.' with the answers, then set B 1 of 6 'Shade the same as 2/5.' on a 10-bar: the same fact, one screen after it was shown."
+  },
+  "good": [
+    "Set B is no longer the six questions whose answers he was just shown; every set B drawn was different from set A by exact question.",
+    "Small, one-file change; the fresh-check selection in PV.check (fewest walked-through questions, no repeat of the set just done) still runs on the drawn sets; the lesson reaches Done at both sizes with the check missed."
+  ],
+  "must": [
+    "MUST 1 (Meir: 'a fresh check he does alone on something new'; the fix's own claim 'set B (and C) is drawn new'): the drawn sets still re-ask what he has just done or been shown. (a) Set C repeats set A's exact questions, whose answers were shown after set A: 'cover 1/4/8' (390 play a, set C 1 of 6 = set A 1 of 6), 'cover 1/3/6' and 'cover 2/4/8' (play b). PV.check's 'last' holds only the set just done. (b) The same-share item draws its own pair with PV.pick(PAIRS), so it can be the same pair as another question in that set or the set before: set B asked 'shade 2/5 in 10' twice (play b: 1 of 6 and inside 3 of 6); set A asked 'shade 1/4 in 8' twice (play b: inside 3 of 6 and 6 of 6). The check key differs ('same 25410' vs 'cover 2/5/10'), so the repeat filter does not see it. (c) Across sets, the same fact comes back as the other kind on the next screen (set A 'name 2/5/10' then set B 1 of 6 'cover 2/5/10'). Suggested fix (owner decides): drawn sets use 6 different pairs, the same-share item takes its pair from the shuffled list (q[5]) not PV.pick, and a pair used in any earlier set of this check is not used again (keep all earlier sets, not just the last). 10 pairs are not enough for 3 sets of 6 distinct pairs, so set C may need to reuse only pairs from set B's correct answers, or set C may use another kind."
+  ],
+  "should": [
+    "SHOULD 1: set A is not always the fixed fresh set (1366 play and 390 play b drew a random set A). PV.check calls makeSet up to 12 times while a set has a walked-through or just-asked question, and checkN++ makes every call after the first a random draw. Harmless for freshness but not what the handoff says; count sets in PV.check's 'after', not in makeSet calls.",
+    "SHOULD 2: a random draw can be almost all halves (1366 set A: 5 of 6 questions about 1/2). Pick at least 3 different first fractions."
+  ],
+  "not_checked": "No real Chromebook; no sound; no person play. Not merged, not published. Builder fixes; this reviewer does not."
+}
