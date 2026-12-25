@@ -210,7 +210,8 @@ function nextProbe(){ const r = R(), pr = r.place.probes;
   if(plan.start != null){ r.place.start = plan.start; r.place.why = plan.why; r.place.provisional = plan.provisional; save(); return placed(); }
   probeCard(plan.it, ok => { pr.push({show:plan.it.show, ok}); save(); nextProbe(); }); }
 function probeCard(it, done){ const n = (R().place.probes || []).length, dots = Array.from({length:Math.max(6, n + 2)}, (_, i) => `<i class="${i < n ? 'done' : i === n ? 'now' : ''}"></i>`).join('');
-  guide('forward', it.landing ? 'One you know. Read it to open the gate!' : n ? 'Good. The next sign.' : 'Read this sign to the grown-up.');
+  const lastOk = n && (R().place.probes[n - 1] || {}).ok, isPick = it.kind === 'pick' && it.answer;   // REV-ROYAL-NEXT MUST-1: "Good." only after a right answer; SHOULD-3: one line, not two
+  if(!isPick) guide('forward', it.landing ? 'One you know. Read it to open the gate!' : n ? (lastOk ? 'Good. The next sign.' : 'The next sign.') : 'Read this sign to the grown-up.');
   view(`<div class="rj-place"><img class="rj-pkey" src="${ART}kk-icon-key.webp" alt=""><span class="rj-pdots" aria-label="${n} signs read">${dots}</span></div><div class="rj-scroll rj-unroll"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(it.show)}</div></div>`, 'read');
   if(it.kind === 'pick' && it.answer){ const opts = it.show.split(/\s+/).filter(Boolean);   // a look-alike pair: he points to the one the grown-up names (recognition, his own tap)
     guide('forward', 'Listen to the grown-up. Tap the sign.');
@@ -395,7 +396,7 @@ function open(s, c){ score(''); const L = L0(), lp = lampsOf(c.lesson), n = (L.m
     rule:`Today: ${L.t.replace(/^./, x => x.toLowerCase())}. Learn it, then read words by yourself.`,
     listen:'Today: listen to words. Is the end of each word open, or closed?',
     words:ofK([].concat(L.youdo || [], L.check || []), ['line']).length ? `Today: read ${L.t} by yourself.` : ofK(L.youdo, ['real']).length ? 'Today: read words by yourself.' : 'Today: read these signs by yourself.'}[sh];
-  guide('forward', (lit ? (lit === 1 ? 'One lamp is lit. ' : `${lit} lamps are lit. `) : 'This is your reading room. ') + say + ' Then your lamp lights up.');
+  guide('forward', 'Learn the new signs. Then light your lamp!'); score(`Grown-up: ${esc(say)}${lit ? ` (${lit} lamp${lit === 1 ? '' : 's'} lit)` : ''}`);   // REV-ROYAL-NEXT SHOULD-4: a short line for him, the plan in the strip
   const G = goalOf(c);
   view(`<div class="rj-goal"><p class="rj-lesson">${esc(L.t)}</p><p class="rj-objective">Your goal: ${esc(G.text.toLowerCase())}</p><p class="rj-mastered big" dir="rtl">${G.chips.map(x => `<span class="rj-chip${x.lit ? ' lit' : ''}${x.ids ? ' word' : ''}">${x.icon ? `<span class="rj-icon">${x.icon}</span>` : heb(x.show)}</span>`).join('')}</p><button class="rj-go rj-gold" type="button">Go</button></div>`, 'open');
   $('.rj-go').onclick = step; }
@@ -424,9 +425,11 @@ function teach(s, c){ const m = s.it, pg = pegOf(m) || {}; inRoom(c);
     if(!ok){ guide('forward', 'That is fine. Say it with me again.'); return teach(s, c); }
     sparks($('.rj-on'), 8); step(); }); }
 
-function together(s, c){ const it = s.it; inRoom(c); guide('forward', 'Read it with me.');
+function together(s, c){ const it = s.it; inRoom(c); guide('forward', s.again ? 'Again, with me.' : 'Read it with me.');
   view(scrollV(heb(it.show), '', fitCq(it.show)), 'read');
-  score(`Read it together: <b>${esc(it.say)}</b>`, ok => { attempt(it, {mode:'read', ok, aid:true, itemId:'together:' + it.show}); step(); }); }
+  score(`Read it together: <b>${esc(it.say)}</b>`, ok => { attempt(it, {mode:'read', ok, aid:true, itemId:'together:' + it.show});
+    if(!ok && !s.again){ s.again = 1; save(); return together(s, c); }   // REV-ROYAL-NEXT SHOULD-5: Not yet -> once more together
+    step(); }); }
 
 function pick(s, c){ const its = (s.its || []).filter(Boolean); if(!its.length) return step(); let k = s.n || 0; const it = its[k % its.length];
   inRoom(c); const opts = it.show.split(/\s+/).filter(Boolean);

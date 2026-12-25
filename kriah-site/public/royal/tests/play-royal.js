@@ -131,6 +131,7 @@ async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positi
       const t = await p.textContent('.rj-on .rj-heb'); const right = profile === 'remedial' && !/[\u05B0-\u05BB\u05C7]/.test(t);
       await scoreIt(p, how, right); probes++; await p.waitForTimeout(150); if(probes > 14) break; }
     const placed = (await p.textContent('.rj-banner .rj-big').catch(() => '')).trim(); await shot(p, tag + '-4-placed');
+    if(profile === 'novice'){ const good = await p.evaluate(() => window.__said.filter(t => /^Good\b/.test(t))); ok(!good.length, `${tag}: placement never says "Good." after a Not yet or a wrong tap (REV-ROYAL-NEXT MUST-1)${good.length ? ': ' + good.join(' | ') : ''}`); }
     ok(/kk-fortress-open/.test(await p.evaluate(() => (document.querySelector('.rj-bg img.on') || {}).src || '')), `${tag}: placement ends with the gate open (the picture changes)`);
     ok(profile === 'novice' ? /Alef and Beis/.test(placed) : /Kometz and Pasach/.test(placed), `${tag}: placed at "${placed}" after ${probes} probe reads`);
     await act(p, how, '.rj-go'); const tBegin = Date.now(), cBegin = await taps(p);
@@ -176,6 +177,18 @@ async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positi
     await p.waitForFunction(() => /Try again/.test((document.querySelector('.rj-go') || {}).textContent || '')); const msg = (await p.textContent('.rj-card p')).trim(); await shot(p, '1366-mic-' + kind);
     ok(kind === 'blocked' ? /blocked/.test(msg) : /No microphone/.test(msg), `mic ${kind}: "${msg}"`);
     await p.click('.rj-adult'); await p.waitForSelector('.rj-scroll .rj-heb, .rj-signs .rj-sign'); const m = await p.evaluate(() => window.RoyalJourney.reader().mic); ok(m === 'adult', `mic ${kind}: the grown-up listens, the probe starts (mic=${m})`); await ctx.close(); }
+
+  // REV-ROYAL-NEXT MUST-2: the parent's form from For grown-ups: "Save and go on" is on screen and nothing covers it, at both sizes
+  for(const phone of [false, true]){ const {ctx, p} = await ctxFor(b, phone), W = phone ? 390 : 1366;
+    await p.goto(url); await p.evaluate(() => window.RoyalJourney.reset()); await p.click('.rj-go'); await p.fill('#rjname', 'Parent' + W); await p.click('.rj-go');
+    await p.waitForSelector('.rj-scroll .rj-heb, .rj-signs .rj-sign'); await p.click('.rj-grown'); await p.waitForSelector('.rj-panel'); await p.evaluate(() => document.querySelector('[data-mic]').click());
+    await p.waitForSelector('.rp-parent'); await p.click('.rp-parent'); await p.waitForSelector('form.rp-card .rj-go'); await p.waitForTimeout(300);
+    const v = await p.evaluate(() => { const out = []; for(const sel of ['form.rp-card .rj-go', '.rp-later']){ const e = document.querySelector(sel); if(!e) continue; e.scrollIntoView({block:'center'});
+        const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, hit = document.elementFromPoint(x, y);
+        const over = [...document.querySelectorAll('.rj-guide, .rj-strip')].filter(g => { if(!g.offsetParent && getComputedStyle(g).position !== 'fixed') return false; const q = g.getBoundingClientRect(); return q.width && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; }).map(g => g.className);
+        out.push({sel, on:r.top >= 0 && r.bottom <= innerHeight, mine:!!hit && (hit === e || e.contains(hit)), over}); } return out; });
+    await shot(p, W + '-parent-form');
+    ok(v.length && v.every(x => x.on && x.mine && !x.over.length), `${W} parent form: Save and go on (and ask later) on screen and not covered: ${JSON.stringify(v)}`); await ctx.close(); }
 
   if(SHOTS) fs.writeFileSync(path.join(SHOTS, 'results.json'), JSON.stringify(out, null, 1));
   console.log(fails ? fails + ' FAIL' : 'all ok'); await b.close(); srv.close(); process.exit(fails ? 1 : 0); })();
