@@ -1,0 +1,24 @@
+{
+ "seat": "REV-FIX-KABC-R6-CLOCK",
+ "sha": "12b974f60b4b69904a251059e769cbe707c77a87",
+ "builder": "03 session_0185JPkz9NQxTgRGsGV4c2vT (branch claude/gifted-franklin-3i71t7; later commits c38e5e1f2, 67b1fb9e0 do not touch v2/app/k-abc or k-abc-unit1.js)",
+ "reviewer": "3CC session_01F5TiTzfjSzVZdqsPzEGgCU (built/fixed none of K ABC)",
+ "when": "2026-12-25",
+ "verdict": "PASSED",
+ "musts": [],
+ "change": "v2/app/k-abc/kit3d.js:118 frame step cap 0.05 -> 0.25 s (game time S.t keeps near real time on slow frames, so tweens and S.wait/setTimeout no longer drift apart); k-abc-unit1.js play() failure names steps moved, last change age, STUCK vs still moving slowly, page fps.",
+ "evidence": [
+  "Door test k-abc-paths.js KPATHONLY='k-read/r25#1,k-read/r16#3' at exact: FAILS 0, OKS 1 (2 doors x 1366/390).",
+  "Clock, own driver kclock.cjs, page capped at 3 fps, 1366, u3 d-hunt: game-seconds per real second 0.52 at exact vs 0.11 with the old 0.05 cap put back (about 4.7x closer to real time). No page errors.",
+  "Every S.tick use in cast.js, game.js, lworlds.js, worlds.js, kit3d.js read: decays or Math.min(1, dt*k) lerps, stable at dt 0.25; particles fade per frame (cosmetic).",
+  "Drum on d (go/no-go), own driver kdrum.cjs, 4 fps, 390 touch and 1366 touch: waits on not-d pictures -> 'Good waiting!'; idle on a d picture -> '<word>!', d sound, 'It starts with this sound. Try again!', then tap -> right (miss counted); drum tap on a not-d picture -> '<word>. Listen to the start.' 'Wait when it is not this sound.', round counted with no star; then the 'dad' reading step. End: first 5, misses 2, rounds 7, stars 2, both sizes, 38-45 s, no page errors. Clean run: 7/7, 3 stars.",
+  "Saved stars (synthetic localStorage, seeded u3.d-hunt 1 and another game 3): after the 2-star game u3.d-hunt 2, other kept; same after page reload.",
+  "No real voice heard (voice host blocked here); speech checked from the game's said log."
+ ],
+ "shoulds": [
+  "SHOULD-1 (handoff accuracy): HANDOFF says v2/app/k-abc/world.js has no such clamp; world.js:145 has 'var dt = Math.min(clock.getDelta(), 0.05)'. world.js runs k-abc/meet-s.html (and g1-math pages), which still go slow-motion on slow frames. Owner 03: same 0.25 change there plus a check, or correct the handoff line.",
+  "SHOULD-2 (timing note for COORD): game-time timers now run at their designed length on slow Chromebooks. The drum ring (units/u3.js, limit 4.5 s game time) was ~20 s real at 3-4 fps before; now ~5-9 s. Measured runs still fair (a tap lands well inside it), but a slow-moving K boy on a slow machine has less time than before; consider 5.5-6 s if teachers see misses.",
+  "PRE-1 (not this change, route to K ABC owner): go/no-go idle credit. A boy who never touches the screen (kidle.cjs, full speed, 5 min) gets 3 first-try rights for the wait rounds and 'Three in a row! Hooray!'; game did not end (rounds 6, misses 6). No money in K ABC, so stars/praise only; suggest no streak praise for wait rounds unless a tap round came between."
+ ],
+ "drivers": "docs/v2-all/handoffs/rev-fix-kabc-r6-clock/{kclock.cjs,kdrum.cjs,kidle.cjs}"
+}
