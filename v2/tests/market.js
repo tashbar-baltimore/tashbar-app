@@ -288,7 +288,7 @@ module.exports = async function (browser) {
   /* G-MARKET-5 (2026-12-25): a whole run as a boy who knows the skill. Every errand right; at each corner he steers to the right sign as
      soon as the signs show (before the wagon has to stop). Want: a corner on every other stretch (4 of the 8), all 4 the right way, the
      wagon never waits, and each corner stretch's mission ('Pick the right way before the wagon stops') done. */
-  async function g2run(w, h, lvId) {
+  async function g2run(w, h, lvId, missFirst) {   /* missFirst: the first n errand cards answered wrong once each (a boy who struggles at the start) */
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], tag = 'GAMES 2.0 run ' + lvId + ' ' + w + 'x' + h;
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
     await pg.addInitScript(() => { window.GKIT_SPEED = 2; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; window.parent.postMessage = function () {}; try { localStorage.setItem('mk-drove', '1'); } catch (e) {} });
@@ -297,14 +297,15 @@ module.exports = async function (browser) {
       return r.abort(); });
     const D = () => pg.evaluate(() => ({ s: window.MKDRIVE.stats, c: window.MKDRIVE.corner, r: window.MKDRIVE.race, run: window.MKDRIVE.running }));
     const bad = m => out.fails.push('Market Street ' + tag + ': ' + m);
-    let corners = 0, sure = 0, shotChip = 0, lastSeq = null, bgs = [], runSeen = false;
+    let corners = 0, sure = 0, shotChip = 0, lastSeq = null, bgs = [], runSeen = false, cards = 0;
     try {
       await pg.goto('http://v2.test/games/market/index.html?lv=' + lvId + '&from=lesson'); await pg.waitForSelector('#go', { timeout: 20000 }); await pg.click('#go');
       await pg.waitForTimeout(800); const skip = await pg.$('.gk-skip'); if (skip) await skip.click();
       for (let guard = 0; guard < 400; guard++) {
         if (await pg.$('.gk-pay, .mk-end')) break;
+        if (await pg.isVisible('.mk-why button').catch(() => false)) { await pg.click('.mk-why button'); await pg.waitForTimeout(400); continue; }   /* the same mistake twice: Let us learn it again (TEACH, PRACTICE, DEEPEN) */
         const s = await pg.evaluate(() => window.__market.state());
-        if (!(await pg.evaluate(() => window.MKDRIVE && window.MKDRIVE.running)) && s.cur && s.cur.e && s.cur.seq !== lastSeq && await pg.isVisible('.mk-card .mk-ask').catch(() => false)) { lastSeq = s.cur.seq; await act(pg, s.cur.e, false); await pg.waitForTimeout(300); continue; }
+        if (!(await pg.evaluate(() => window.MKDRIVE && window.MKDRIVE.running)) && s.cur && s.cur.e && s.cur.seq !== lastSeq && await pg.isVisible('.mk-card .mk-ask').catch(() => false)) { lastSeq = s.cur.seq; const wrong = !!missFirst && cards < missFirst && !s.cur.missed; cards += wrong ? 1 : 0; await act(pg, s.cur.e, wrong); if (wrong) { await pg.waitForSelector('.gk-miss .gk-gotit', { timeout: 8000 }); await pg.waitForTimeout(300); await pg.click('.gk-miss .gk-gotit'); } await pg.waitForTimeout(300); continue; }
         const d = await D();
         if (d.run && !runSeen) { runSeen = true; const m = await pg.evaluate(() => window.__market.state().mission); bgs.push(m && m.now); const sc = await pg.evaluate(() => [scrollX, scrollY, document.scrollingElement.scrollWidth, document.scrollingElement.scrollHeight, (document.activeElement || {}).className || (document.activeElement || {}).id || '']); if (sc[0] || sc[1]) bad('the page is scrolled on stretch ' + bgs.length + ' (' + JSON.stringify(sc) + ')'); if (SHOTS && !d.c) { await pg.waitForTimeout(500); await pg.screenshot({ path: path.join(SHOTS, 'g2run-' + lvId + '-' + w + '-s' + bgs.length + '.png') }); } }
         if (!d.run) runSeen = false;
@@ -327,13 +328,13 @@ module.exports = async function (browser) {
       else if (bgs.join(',') !== '1,1,1,2,2,2,3,3,3') bad('the 9 stretches are not missions 1,1,1,2,2,2,3,3,3 (' + bgs.join(',') + ')');
       else if (z.s.cornerWaits) bad('the wagon waited at a corner ' + z.s.cornerWaits + ' times though he picked as soon as the signs showed');
       else if (sure !== 3) bad('the corner mission (right way before the wagon stops) was done on ' + sure + ' of 3 corner stretches');
-      else if ((ms.match(/⭐/g) || []).length !== 3 || !/Shop Run/.test(ms) || !/Clock-Tower Lanes/.test(ms) || !/Race Home/.test(ms)) bad('the end card does not show 3 mission stars ("' + ms + '")');
-      else out.oks.push('Market Street ' + tag + ': a whole run of 3 missions (stretches ' + bgs.join(',') + '), a corner on each stretch of mission 2, all the right way with no wait, each corner mission done, end card "' + ms + '"');
+      else if (missFirst ? !/^☆ The Shop Run · ⭐ The Clock-Tower Lanes · ⭐ The Race Home/.test(ms.trim()) : ((ms.match(/⭐/g) || []).length !== 3 || !/Shop Run/.test(ms) || !/Clock-Tower Lanes/.test(ms) || !/Race Home/.test(ms))) bad('the end card mission stars are wrong for ' + (missFirst ? missFirst + ' misses in mission 1' : 'a run with no misses') + ' ("' + ms + '")');
+      else out.oks.push('Market Street ' + tag + ': a whole run of 3 missions' + (missFirst ? ' with ' + missFirst + ' misses in mission 1' : '') + ' (stretches ' + bgs.join(',') + '), a corner on each stretch of mission 2, all the right way with no wait, each corner mission done, end card "' + ms + '"');
     } catch (e) { bad('after ' + corners + ' corners: ' + String(e).split('\n')[0].slice(0, 220)); if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, 'g2run-' + lvId + '-' + w + '-stop.png') }).catch(() => {}); }
     if (errs.length) bad('page errors: ' + errs.slice(0, 3).join(' | '));
     await ctx.close();
   }
-  await g2run(1366, 768, 'k-long'); await g2run(390, 844, 'm2-coins');
+  await g2run(1366, 768, 'k-long'); await g2run(390, 844, 'm2-coins'); await g2run(1366, 768, 'c-clock', 2);
   if (!process.env.MK_RUNONLY) { await g2(1366, 768, 'k-where', true); await g2(390, 844, 'm2-cap', false); await g2(1366, 768, 'm2-graph', false); await g2(390, 844, 'c-graph', true); }
   if (process.env.MK_ONLY === 'g2') return out;   /* a quick run of section 4 alone */
   await drive(1366, 768, false); await drive(390, 844, false); await drive(1366, 768, true);

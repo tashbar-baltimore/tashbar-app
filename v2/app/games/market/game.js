@@ -37,13 +37,13 @@
      the shop's skill in each. The stretch that leads to errand i belongs to mission mOf(i - 1). 1 THE SHOP RUN: the market square,
      errands 1-3 at the shop counter (his hands on the ribbons, clock hands, coins, rulers, cups). 2 THE CLOCK-TOWER LANES: the old town,
      a corner on every stretch, the shop's skill picks the way. 3 THE RACE HOME: the street at sunset, the last three errands and the
-     race to Zeidy's door. A mission star each for the skill (at most one miss; at the corners at most one wrong way), never for time. */
+     race to Zeidy's door. A mission star each for the skill (at most one miss in the errands asked in it, counted by the mission he is in, so a re-asked
+     errand after the wagon rolls back counts where he is; at the corners at most one wrong way), never for time. */
   var MISSION = [null,
     { name: 'The Shop Run', bg: '/pics/g1-market-square-bg.webp', go: 'Mission 1: The Shop Run. Load 3 parcels for Zeidy.', ms: ['apples', 'clean'] },
     { name: 'The Clock-Tower Lanes', bg: '/pics/g1-clock-tower-town-bg.webp', go: 'Mission 2: The Clock-Tower Lanes. Pick the right way at every corner.', ms: ['sure'] },
     { name: 'The Race Home', bg: '/pics/mkt-street-evening.webp', go: 'Mission 3: The Race Home. Beat Dovi to Zeidy\'s door!', ms: ['pass', 'clean'] }];
   function mOf(at) { return at <= 1 ? 1 : at <= 4 ? 2 : 3; }   /* the stretch after errand at+1 (at -1 = from Zeidy's house to the first shop) */
-  function mErr(i) { return i <= 2 ? 1 : i <= 5 ? 2 : 3; }     /* errand i (0-7): the errand at the end of a stretch belongs to that stretch's mission */
   function mStar(m) { return m === 2 ? R.mCorner[1] > 0 && R.mCorner[1] - R.mCorner[0] <= 1 && R.mMiss[2] <= 1 : R.mMiss[m] <= 1; }
   var Q = new URLSearchParams(location.search), FROM = Q.get('from') === 'lesson';
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -454,7 +454,7 @@
       if (cur.rush && !cur.missed) R.short = true;   /* the rush errand right the first time opens the shortcut through the alley */
       setTimeout(function () { drive(R.done - 1, next); }, cur.missed ? 1400 : zoom ? 600 : 1100);
     } else {
-      cur.missed = true; R.misses++; R.mMiss[mErr(R.done)]++; S.wrong(el); hud();
+      cur.missed = true; R.misses++; R.mMiss[R.mNow || 1]++; S.wrong(el); hud();
       if (ST) ST.miss();   /* the top parcel tumbles off; a goat on the road bumps the wagon */
       R.done = Math.max(0, R.done - (R.l.boss ? 2 : 1)); road(); if (ST) ST.pile(R.done, RUN);   /* the wagon jolts back one shop (two on the last street, REV2/REV3: the clock is against him); its lamps go out */
       var w = $('#play'); w.classList.remove('mk-jolt'); void w.offsetWidth; w.classList.add('mk-jolt');
