@@ -32,3 +32,8 @@ Wait for the review (docs/v2-all/reviews/quiz-show.md) and fix what comes back. 
 - A teacher-run class quiz show with the answer on screen (for the teacher to reveal) is OK in the 2.0 Arena (exception to G1 and G7 for this game).
 - Kevin MacLeod music (CC BY 4.0, with the credit line) is OK for 2.0.
 - The Beaver game's free-license pictures go into the shared library. DONE: 5 new pictures (`art/pics/qs-*.webp`, originals in `art/originals/`) and the 8 songs (`art/sounds/mus-*.mp3`) have catalog rows; the other 11 pictures and every sound were already in the library. The game now names every file as `/pics/<file>` or `/sounds/<file>` and keeps no copies of its own (`node v2/build.js` copies them; `tools/quiz-show/build.js` puts them inside the one file).
+
+## 2026-12-25 G-QS-FIX-2 (session_01T4M7XogVSThs6dthWizYv6, lock `claude/claim-g-qs-fix-2`): REV-QS-FIX MUST 1
+- From the palace, Back to the Arena used to reload `/` and land on the gate, signed out (the palace keeps a boy only in memory).
+- Now the Arena's Quiz Showdown room opens the show over the palace in a frame, like a lesson (`TOOLS.quizshow` -> `playLesson({..., bare: true})` in `v2/app/index.html`; a bare frame has no second Close). The show's Back to the Arena, inside that frame, closes it (`leaveShow` in `qs.js` posts `{tl2:'close'}`); opened alone it still goes back a page or to `/`.
+- Test `v2/tests/quiz-show.js`: ?demo boy 8888 -> The Arena -> Quiz Showdown -> Back: no frame, not the gate, the room title is The Arena, at 1366 and 390. 25 ok, 0 fails; the same test on the old game code fails (no frame opens).

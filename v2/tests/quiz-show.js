@@ -1,5 +1,5 @@
 /* Quiz Showdown (the Arena's class quiz show) played as a teacher with real clicks (G-QS-FIX 2026-12-25, REV-QUIZ-SHOW asked for a test).
-   1366x768: Back to the Arena (from the Royal Road and opened alone), Space opens a game card, START THE SHOW! on screen without scrolling,
+   1366x768: Back to the Arena (from the palace, ?demo boy 8888: the show opens over it and Back lands in the Arena, signed in; and opened alone), Space opens a game card, START THE SHOW! on screen without scrolling,
    every square (every third WRONG), the bonus bet, the final round and the winner; no dollars anywhere (2.0 money is set only by the server),
    0 page errors, 0 missing files, no sideways scroll. 390x844: the menu's Back to the Arena, START on screen, no dollars on the board.
    Alone: node v2/tests/quiz-show.js   (QSW=1366 or 390 for one size) */
@@ -29,10 +29,21 @@ module.exports = async function (browser) {
       const m = t.match(/\$\s?\d|dollar|\bmoney\b/i); ok(!m, tag + where + ': points, no dollars' + (m ? ' (found "' + m[0] + '")' : '')); };
     const onScreen = sel => pg.evaluate(s => { const r = document.querySelector(s).getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.bottom <= innerHeight; }, sel);
     try {
-      await pg.goto('http://v2.test/'); await pg.waitForTimeout(600);
-      await pg.evaluate(() => { location.href = '/games/quiz-show/'; }); await pg.waitForSelector('#hExit', { timeout: 20000 });
-      await dollars('menu'); ok(await onScreen('#hExit'), tag + 'menu has Back to the Arena on screen');
-      await click('#hExit'); await pg.waitForTimeout(800); ok(new URL(pg.url()).pathname === '/', tag + 'Back to the Arena from the Royal Road goes back (' + new URL(pg.url()).pathname + ')');
+      /* G-QS-FIX-2 (REV-QS-FIX MUST 1): the real way in. Preview school (?demo), made-up boy 8888 -> The Arena -> Quiz Showdown opens over the palace;
+         its Back to the Arena closes it, and he is still signed in, in the Arena (it used to reload / and land on the gate, signed out) */
+      await pg.goto('http://v2.test/index.html?demo'); await pg.waitForTimeout(2500);
+      for (const d of '8888') { await pg.keyboard.press(d); await pg.waitForTimeout(200); }
+      await pg.waitForFunction(() => document.querySelector('[data-go="map"]'), null, { timeout: 60000 });
+      await pg.evaluate(() => document.querySelector('[data-go="map"]').click());
+      await pg.waitForFunction(() => [...document.querySelectorAll('[data-ri]')].some(b => /Quiz Showdown/.test(b.textContent + (b.getAttribute('aria-label') || ''))), null, { timeout: 30000 });
+      await pg.evaluate(() => [...document.querySelectorAll('[data-ri]')].find(b => /Quiz Showdown/.test(b.textContent + (b.getAttribute('aria-label') || ''))).click());
+      await pg.waitForSelector('.lplay iframe', { timeout: 20000 }); const fr = await (await pg.$('.lplay iframe')).contentFrame(); await fr.waitForSelector('#hExit', { timeout: 20000 });
+      ok(!(await vis('.lplay .lclose')), tag + 'the show opens over the palace with one way back (no second Close)');
+      ok(await fr.evaluate(() => { const r = document.querySelector('#hExit').getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.bottom <= innerHeight; }), tag + 'menu has Back to the Arena on screen');
+      await fr.locator('#hExit').click(); await pg.waitForTimeout(800);
+      const back = await pg.evaluate(() => ({ frame: !!document.querySelector('.lplay'), gate: !!document.querySelector('#signin-ui') && !document.querySelector('#signin-ui').hidden, title: (document.querySelector('.rtitle') || {}).textContent || '', path: location.pathname }));
+      ok(!back.frame && !back.gate && /Arena/.test(back.title), tag + 'Back to the Arena lands in the Arena, still signed in (' + JSON.stringify(back) + ')');
+      await pg.goto('http://v2.test/games/quiz-show/'); await pg.waitForSelector('#hExit', { timeout: 20000 }); await dollars('menu');
       if (full) { await pg.goto('http://v2.test/games/quiz-show/'); await pg.waitForSelector('#hExit'); await click('#hExit'); await pg.waitForTimeout(800); ok(new URL(pg.url()).pathname === '/', tag + 'Back to the Arena when opened alone goes to the Royal Road'); }
       await pg.goto('http://v2.test/games/quiz-show/'); await pg.waitForSelector('#hPlay'); await click('#hPlay');
       if (full) { await pg.locator('.gcard').first().focus(); await pg.keyboard.press(' '); await pg.waitForTimeout(900); ok(!(await pg.locator('.gcard').count()), tag + 'Space on a game card opens it'); }

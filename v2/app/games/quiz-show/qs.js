@@ -341,6 +341,7 @@ function toast(msg, err){
 function leaveShow(){
   stopMusic(); if (window.speechSynthesis) speechSynthesis.cancel();
   if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  if (window.parent !== window) { try { parent.postMessage({tl2: 'close'}, location.origin === 'null' ? '*' : location.origin); return; } catch (e) {} }   /* G-QS-FIX-2: opened over the palace in a frame: close the frame, he is in the Arena, still signed in */
   let same = false; try { same = !!document.referrer && new URL(document.referrer).origin === location.origin && !/\/games\/quiz-show\//.test(new URL(document.referrer).pathname); } catch (e) {}
   if (same && history.length > 1) history.back(); else location.href = '/';
 }

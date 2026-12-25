@@ -371,6 +371,7 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 .lbar{display:flex;align-items:center;gap:14px;padding:8px 14px;min-height:56px;background:linear-gradient(180deg,#1B2350,#11173A);box-shadow:0 2px 0 #C9A04A}
 .ltitle{display:flex;flex-direction:column;min-width:0}.ltitle small{font:700 12px/1.2 var(--sans);color:#E9C977;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ltitle b{font:800 18px/1.2 var(--caps);color:#FFF4D6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lframe{flex:1;width:100%;border:0;background:#fff}
+.lplay.bare .lbar{display:none}   /* a page with its own one way back (Quiz Showdown): no second Close */
 .ldone{position:absolute;inset:0;display:grid;place-items:center;background:rgba(15,20,48,.72)}.ldone[hidden]{display:none}
 .ldcard{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 34px;border-radius:22px;background:linear-gradient(180deg,#FFFDF6,#FBF2DC);box-shadow:inset 0 0 0 2px #C9A04A,0 10px 40px rgba(0,0,0,.4);text-align:center;max-width:min(92vw,440px)}
 .ldcard small{font:800 12px/1 var(--caps);letter-spacing:.12em;text-transform:uppercase;color:#7A5A1C}.ldcard h2{margin:0;font:800 30px/1.15 var(--caps);color:#2A1C05}.ldscore b{font:800 34px/1 var(--caps);color:#2E7A3A}.ldcard p{margin:0;font:600 15px/1.3 var(--sans);color:var(--soft)}
@@ -517,7 +518,7 @@ function api(fn, ...args) { return DEMO ? Promise.resolve().then(() => DEMO_API[
 function kapi(fn, ...args) { return DEMO ? Promise.resolve().then(() => DEMO_API[fn](boy, ...args)) : call(fn, boy && boy.token, ...args); }
 const TOOLS = {};
 TOOLS.mlesson = r => { location.href = r[6]; };   /* a Math lesson (MATH_ROOMS) */
-TOOLS.quizshow = () => { location.href = '/games/quiz-show/'; };
+TOOLS.quizshow = () => playLesson({title: 'Quiz Showdown', subject: 'The Arena', page: '/games/quiz-show/', game2: true, bare: true});   /* G-QS-FIX-2 (REV-QS-FIX MUST 1): over the palace in a frame, like a lesson; its own Back to the Arena closes it, so he is still signed in, in the Arena */
 TOOLS.kodesh = () => { location.href = '/kodesh/'; };   /* One door: the Kodesh tile in My Learning opens the Kodesh page (v2/app/kodesh/: the six daily Chumash items), which had no door since the middle door (2026-12-13) */
 TOOLS.chumashlab = () => { location.href = '/lab/'; };   /* One door (docs/ONE-DOOR.md: a word that names a thing is the button to it): the Chumash Lab tile in My Learning opens the lab (v2/app/lab/) */   /* Quiz Showdown: a teacher runs it for the class (HoS 2026-12-16) */
 function toolCard(title, lead, o = {}) {
@@ -1465,7 +1466,7 @@ function setToday() { if (!boy || boy.cls || boy.kind === 'staff') return;
 TOOLS.lesson = r => playLesson(r[6]);
 function playLesson(L) {
  if (!L) return; document.querySelector('.lplay')?.remove();
- const p = document.createElement('div'); p.className = 'lplay'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', L.title);
+ const p = document.createElement('div'); p.className = 'lplay' + (L.bare ? ' bare' : ''); p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', L.title);
  p.innerHTML = `<div class="lbar"><button type="button" class="quiet lclose">Close</button><div class="ltitle"><small>${esc(L.subject)}${L.skill ? ' · ' + esc(L.skill) : ''}</small><b>${esc(L.title)}</b></div></div>
   <iframe class="lframe" title="${esc(L.title)}" allow="autoplay; fullscreen" src="${esc(L.page + (L.page.includes('?') ? '&' : '?') + 'in=2')}"></iframe><div class="ldone" hidden></div>`;
  const f = p.querySelector('iframe'), to = location.origin === 'null' ? '*' : location.origin;
@@ -1480,7 +1481,7 @@ function playLesson(L) {
    dn.innerHTML = `<div class="ldcard"><small>${esc(L.subject)}</small><h2>${d.passed === false ? 'Good work. Try it again soon.' : 'You did it!'}</h2>${n ? `<p class="ldscore"><b>${k}</b> of ${n} right</p>` : ''}<p>${esc(L.title)}</p><button type="button" class="gold">Back to ${esc(L.subject)}</button></div>`;
    dn.hidden = false; dn.querySelector('button').addEventListener('click', close); dn.querySelector('button').focus(); } };
  window.addEventListener('message', onMsg); document.addEventListener('keydown', onKey, true); p.querySelector('.lclose').addEventListener('click', close);
- document.body.appendChild(p); p.querySelector('.lclose').focus({preventScroll:true});
+ document.body.appendChild(p); (L.bare ? f : p.querySelector('.lclose')).focus({preventScroll:true});
 }
 
 /* ---------- home ---------- */
