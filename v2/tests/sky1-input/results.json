@@ -1381,8 +1381,8 @@
    "end screen: flight buttons, tiles, card and readouts hidden; one gold next step; reward names without a stray full stop"
   ],
   "card_while_thinking": {
-   "1366": "4 × 9 = ? | Take your time. Land through the gate with the answer.",
-   "390": "8 × 5 = ? | Take your time. Land through the gate with the answer.",
+   "1366": "4 \u00d7 9 = ? | Take your time. Land through the gate with the answer.",
+   "390": "8 \u00d7 5 = ? | Take your time. Land through the gate with the answer.",
    "part1": "Take your time. Fly into the canyon with the answer.",
    "part3": "Take your time. Fly into the rising wind with the answer."
   },
@@ -4583,5 +4583,108 @@
     "earlier_run_secs": 60
    }
   }
+ },
+ "proof10_depth": {
+  "game_sha": "95323d494d5eaad8d75df00e6e7203515f2e5d8c",
+  "frozen_for_review": [
+   "c0eba22725b8831fb89f4b0c4de44ab137cc0de7",
+   "4bd3d7251dece4b5fcc86e8afc80a15e3ee13b65"
+  ],
+  "how": "Emulated Chromium (SwiftShader, no GPU), scripted player with real key, number-pad and touch events, served locally. Not a person, not a Chromebook.",
+  "new_actions": {
+   "valley_cloud_pass": "after the first sack of a load a cloud bank closes the valley ahead and the rest of the load's houses are past it; he holds, sets his height to a times fact (arrows / typed / Climb-Down) and flies in; too low = rocks, too high = storm, card shows why, he comes round; missed facts come back next load",
+   "relief_split_the_net": "after a landing one crate of the new load is laid out as rows of crates (library crate picture); he cuts the rows into two parts he knows (arrows+Space or tap a line), each part shows its fact, then types/taps the total; a cut with an unlearned part is refused with an example; only levels with a new table (T2: 3,4,6; T3: 7,8,9)"
+  },
+  "full_missions_1366_keys_level3": {
+   "relief_40": {
+    "secs": 330,
+    "nets": 7,
+    "netFirstTry": 6,
+    "stars": 3,
+    "delivered": 40,
+    "fps": 42,
+    "errs": 0
+   },
+   "valley_40_before_gate_fix": {
+    "secs": 481,
+    "passes": 8,
+    "passOk": 7,
+    "gapMax_s": 82.8,
+    "note": "a house left behind the cloud meant flying round the valley; fixed in 95323d494"
+   },
+   "valley_20_after": {
+    "secs": 187,
+    "passes": 5,
+    "gapMax_s": 51.6,
+    "stars": 3,
+    "kit": [
+     "net",
+     "lamp",
+     "glass"
+    ],
+    "note": "gap includes the pass hold, a wrong height and the come-round"
+   }
+  },
+  "phone_390_touch": {
+   "relief_level2_wrongnet": {
+    "net": "4x8 cut 2+2, wrong total 40 refused, 32 ok",
+    "stars": 3,
+    "waitFair": true
+   },
+   "valley_level3_pass": "4x5: 24 refused (storm), 20 ok"
+  },
+  "struggling_valley_level2_keys": {
+   "wrongDrops": 3,
+   "wrongPass": 1,
+   "misses": 4,
+   "stars": 1,
+   "kit": [],
+   "note": "no kit, one star: no false reward"
+  },
+  "slow_thinker_relief_390_touch_wait30s": {
+   "idleInNet_s": 30,
+   "countedWhileIdle": 0,
+   "netUnchanged": true,
+   "pause": {
+    "moved": 0,
+    "counted": 0
+   },
+   "stars": 3,
+   "note": "thinking time never punished, idling never credited"
+  },
+  "valley_numpad_150pct_911x512": {
+   "pass": "5x3 typed 15 ok",
+   "idle4s_in_hold_counted": 0
+  },
+  "regression": {
+   "orbit_valley": {
+    "trials": 24,
+    "circled": 0,
+    "slowest_s": 2.49
+   },
+   "orbit_relief": {
+    "trials": 24,
+    "circled": 0,
+    "slowest_s": 2.46
+   },
+   "edge_arrows": {
+    "390": {
+     "edge": 29,
+     "cut": 0
+    },
+    "1366": {
+     "edge": 28,
+     "cut": 0
+    }
+   },
+   "layout_18_sizes": "0 hidden, 0 off-screen (both games)"
+  },
+  "open": [
+   "Valley 'back' after a wrong height: the camera sits in the cloud for about a second (white screen, card readable)",
+   "Engine/wind sound by speed (042) not done",
+   "Level 1 (times 0,1,2,5,10) gets the cloud pass but no net: nothing new to split",
+   "Not wired to a lesson button or receipt: lab pages",
+   "No Chromebook or person: pending"
+  ]
  }
 }

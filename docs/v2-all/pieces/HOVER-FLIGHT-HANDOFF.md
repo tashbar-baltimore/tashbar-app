@@ -1,5 +1,52 @@
 # G-HOVER-FLIGHT: the Hover Run: race6 free flight, race7 road + sky, race8 (current)
 
+## SKY COMMAND proof 10: game depth (2026-12-25, game exact SHA 95323d494d5eaad8d75df00e6e7203515f2e5d8c; c0eba2272 and 4bd3d7251 stay frozen for their reviewers)
+Audit template (`docs/v2-all/GAME-DEPTH-AUDIT.md`, "Standard for every next proof"). Everything below is emulated Chromium (SwiftShader) with a scripted player using real key, number-pad and touch events. No person and no Chromebook.
+- **GAME / skills / learner:** Sky Command, Grade 3 times facts. Levels: T1 = times 0, 1, 2, 5, 10; T2 = 3, 4, 6 ("two parts I know"); T3 = 7, 8, 9 ("from facts I know"). The missing factor is not used, because only the division lessons teach it.
+- **Owner / SHA / baseline:** G-HOVER, session_015qUdtmpGrUMuMvnC96qe7r, branch `claude/vigilant-newton-uzx0a5` at 95323d494. Baseline is proof 9c, 4bd3d7251. Pages tested: `lab/sky1/valley.html`, `lab/sky1/relief.html`, served locally.
+- **Lesson button -> game -> receipt:** NOT wired. These are lab pages (pending).
+- **Three missions, different place, tool and goal:**
+  1. Race (index.html): canyon gates.
+  2. Valley Post: mail sacks to houses round a valley, with the new **cloud pass**.
+  3. Island Relief: crates to boats and villages, with the new **split the net**.
+- **New action 1, CLOUD PASS (Valley):** After his first sack of a load, a cloud bank (library cloud model, lit white) comes down across the valley ahead, and every house still to feed is past it.
+  - He circles at the cloud's edge and is asked "Fly at height 7 × 7."
+  - He sets the height on a gauge: hold ▲ Climb or ▼ Down, or arrows, or type the number. Then he flies in.
+  - The gap is hidden in the cloud, so he cannot fly it by looks.
+  - Too low hits the rocks (library rock model) and too high hits the storm (thunder). The card says "Too high: storm! You flew at 56." and "7 × 7 = 49. 7 rows of 7 is 49." (on a second miss, the lesson's two-parts steps). Then he comes round and tries again.
+  - A missed fact comes back on the next load.
+- **New action 2, SPLIT THE NET (Relief):** After a landing, the crew lays out one crate of the new load as rows of crates (library `g1y-crate`).
+  - The card says "8 × 4 is 4 rows of 8. Cut it in two parts you know."
+  - He moves the cut (arrows and Space, or tap a line between rows). A cut with a part he has not learned yet is refused, with an example: "like 6 rows and 1 row".
+  - Each part shows its fact (2 × 8 = 16). He then types or taps the total and taps Load it.
+  - A wrong total shows "Not 40. 16 + 16 = ?". The second time it shows the whole sum.
+  - Flags are hidden while the net is open, so the answer cannot be read off a flag.
+  - Only T2 and T3 have a net. T1 has no new table to split.
+- **Catalog IDs chosen:** 002, 016, 019, 028, 042/049, 063, 065, 092 (posted on the board at caa4fa6f1). Rejected as noise: cosmetic unlocks and timed runs. 042 (engine and wind sound by speed) was NOT done; the pass uses only library wind, rain, thunder and whoosh sounds.
+- **First 30 s / 5 min / full mission (1366, keys, T3):**
+  - First 30 s: take-off and the first drops.
+  - Relief, full 40 crates: 330 s, 7 nets (6 right the first time), 3 stars, 0 errors, 42 fps.
+  - Valley, full 40 sacks: 481 s, 8 passes (7 right the first time). It had one 83 s stretch, because a house left behind the cloud meant flying round the valley. Fixed in 95323d494: the whole rest of the load moves past the cloud.
+  - Valley after the fix, 20 sacks: 187 s, 5 passes. The longest stretch was 52 s, which includes holding at the cloud, one wrong height and the come-round. 3 stars, kit 3 of 3.
+- **Fluent / struggling:**
+  - Fluent: see the full missions above.
+  - Struggling (Valley T2, keys, 3 wrong drops and 1 wrong height): 4 misses gave 1 star and no kit, so no false reward. The wrong height (36 for 6 × 5) was refused and 30 accepted on the retry.
+- **Wrong / wait / idle / pause:**
+  - Relief phone (390, touch, T2): 30 s idle inside the net counted 0 and the net did not change. Pause moved 0 and counted 0. The slow thinker still got 3 stars.
+  - Valley numpad at 150% (911×512): 4 s idle in the hold counted 0; typed 15 for 5 × 3 and it was accepted.
+- **Keys / numpad / touch / 150%:** all three inputs were played on both new actions.
+  - lay.cjs at 18 sizes: 0 hidden and 0 off-screen in both games.
+  - Edge arrows: 29 at 390 and 28 at 1366, 0 cut.
+  - orbit.js: 24 + 24 spots, none circled; slowest 2.49 s.
+- **Assets:** all from the library: game-cloud.glb, game-rock-2.glb, pics/g1y-crate.webp, and the library sounds. No new art or audio.
+- **Chromebook:** PENDING. The emulated frame rate is 26-42 fps on a full mission.
+- **Open (SHOULD):**
+  - After a wrong height, the camera sits inside the cloud for about 1 s (a white screen; the card stays readable).
+  - 042 engine sound not done.
+  - Not wired to a lesson or a receipt.
+  - The race has no new action in this proof.
+- **Next:** a fresh, independent reviewer plays 95323d494 for 5+ minutes on both games ("would he continue?"). Then: wire these games to the lesson and receipt flow, and do 042.
+
 ## SKY COMMAND proof 9c (2026-12-25, game exact SHA 4bd3d7251dece4b5fcc86e8afc80a15e3ee13b65; c0eba2272 stays frozen for REV-SKY-CIVILIAN)
 - **Asked:** fix the clipped Pine Post edge arrow on 390 and other long names; the race must show each earned plane's own model, not recoloured copies, with natural prop, pivots and camera; reproduce the 357 s Valley play and the slow one-finger landing across the heading, with no autopilot; real hand flying at 1366 and 390, pace, real rewards. New exact proof for an independent recheck. No publish, no new art.
 - **Race (`index.html`):** loads `/models/<plane>.glb` for his plane (`mountPlane` from `plane-model.js`, scaled to the race size); the repaint code is gone (`plane-paint.js` is no longer used). Mail, Hawk, Storm and Gold each load their own file (checked by `M.planeFile`, both widths, 0 errors). The prop spins on its hub (hub on the nose line, off by 0.01-0.04 m). His own wheels or floats touch the runway: 0.03-0.06 m above it at touchdown (it was 0.83 m: a 1.2 m floor clamp overrode the gear height in the landing run). Camera distance follows the model's size; after touchdown on a phone the camera stays nearly in line, so the plane stays on screen.
