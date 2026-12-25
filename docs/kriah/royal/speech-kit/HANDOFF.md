@@ -6,15 +6,18 @@
 | `ea2c769af` | `bench.js`: a fixture report of the 100 planned trials, 20 unknown cases, research note |
 | `06b1f7b0c` | `infer.py` (offline, approved manifest only), `adapter.js` (phones to RIGHT / NOT_YET / UNCERTAIN, with calibrated abstain), havara-specific corrections, volunteer protocol draft |
 | `468c86459` | Dot's noon review: bad or mixed input refused, true CTC blank, no safe calibration means no operating point, ambiguity only when scoring |
-| this commit | `kit.js` and `docs/kriah/royal/speech-kit/`: recording script, scorer sheet, manifest template, privacy and rubric (README), sources shortlist, this handoff |
+| `37f570c52` | first kit: recording script, scorer sheet, manifest template, rubric, sources shortlist, handoff (kept as the proof Dot reviewed) |
+| this commit | Dot's 22:00 review: blind two-listener first pass with crypto-random codes (`kit.js blind/merge`), separate blind adjudication, truth against the target only at the end (`kit.js resolve`); ANSWER-KEY replaces the scorer sheet (never shown to listeners); SPLIT.json + `adapter.js --split --calibrate-from` (held-out speakers and pairs, headline = held-out x held-out, refusals for any leak); speaker codes in infer.py and phones files (names refused); free text limited to short pointed Hebrew or fixed words, real sheets refused inside a git worktree; corrected sources wording; protocol steps updated |
 
 **What the tests are:** mock only (made-up phone tokens and made-up listener sheets). **This is not a voice test.** No audio was recorded or used, no model was run, no provider was used, nobody was contacted, nothing was released.
 
 ## Decided, and why
-- **Truth = what two listeners heard, never what the card planned.** A volunteer can misread a card; the card is only the plan.
+- **Truth = what two BLIND listeners heard (and, where they differ, a separate blind adjudicator), never what the card planned.** Listeners see only random codes; the target enters only in `kit.js resolve` (Dot 22:00: the old scorer sheet showed target, card and expected sounds to the raters).
 - **The kit finds ambiguity by sound.** It reached P40-B (all havaros) and P10-B (chassidish only) on its own, the same as the hand-written corrections. The corrections file stays as the audit record.
-- **Disputed trials are left out and counted, never guessed.**
-- **The listener sheet refuses unknown columns,** so no name can enter it.
+- **Unresolved trials (adjudicator UNCLEAR) are left out and counted, never guessed.**
+- **Free text cannot carry a name:** only pointed Hebrew of at most 3 words or UNCLEAR / NO_SPEECH / OTHER_SPEECH; Latin, digits, punctuation, long or unpointed text refused; real sheets refused inside a git worktree.
+- **No tuning on held-out data:** tau comes only from calibration speakers on calibration pairs; the headline is held-out speaker x held-out pairs. On MOCK tokens the hold-out already shows its value: a tau safe on calibration (every no-evidence to the grown-up) let 2 of 6 held-out no-evidence trials through. Not tuned away: it is what a real run must check.
+- **Sources:** the only *presently verified* suitable source of test audio is consenting school adults; licensed external human recordings may qualify if separately verified.
 - **Computer voices are never evidence.** The library's `voice-sample-*` files are text-to-speech.
 
 ## Next step (the exact one)
@@ -27,11 +30,11 @@
 ## How to run the checks (no audio, about 5 seconds)
 ```
 cd kriah-site/tools/speech-bench
-node kit.js --self-test        # 22 ok
-node adapter.js --self-test    # all ok (44)
-python3 infer.py --self-test   # all ok (11)
+node kit.js --self-test        # 29 ok (MOCK sheets)
+node adapter.js --self-test    # all ok (59, MOCK tokens; includes the split refusals)
+python3 infer.py --self-test   # all ok (12)
 node bench.js                  # rewrites docs/kriah/royal/SPEECH-BENCH-REPORT.md (same input, same file)
-node kit.js                    # rewrites speech-kit/ RECORDING-SCRIPT.md, SCORER-SHEET.csv, MANIFEST-TEMPLATE.json (same input, same files)
+node kit.js                    # rewrites speech-kit/ RECORDING-SCRIPT.md, ANSWER-KEY.csv, SPLIT.json, MANIFEST-TEMPLATE.json (same input, same files)
 ```
 
 ## Not mine, not duplicated

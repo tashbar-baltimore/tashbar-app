@@ -8,12 +8,12 @@ for adapter.js. No upload, no provider, no training, no copy of any audio.
   python3 infer.py --self-test        # checks the refusals with no audio and no model
 
 Manifest (JSON, next to the WAV files):
-  {"approved_by": "<role, never a name of a student>", "approval_ref": "<board/HoS line>", "consent_ref": "<consent form code>",
+  {"approved_by": "<role, never a name of a student>", "approval_ref": "<board/HoS line>", "consent_ref": "<volunteer code V1, V2 ... (never a name)>",
    "havara": "yeshivish|litvish|chassidish|yekkish", "delete_by": "YYYY-MM-DD",
    "items": [{"id": "P01-A", "wav": "p01a.wav", "sha256": "<64 hex>"}]}
 WAV: 16 kHz, mono, 16-bit PCM, 0.2 to 10 seconds (no resampling here, so nothing is guessed).
 """
-import hashlib, json, os, struct, sys, time
+import hashlib, json, os, re, struct, sys, time
 
 HAVARAS = {"yeshivish", "litvish", "chassidish", "yekkish"}
 SKIP = {"<pad>", "<s>", "</s>", "<unk>"}
@@ -40,6 +40,8 @@ def load_manifest(path):
     for k in ("approved_by", "approval_ref", "consent_ref", "havara", "delete_by", "items"):
         if not m.get(k):
             raise Refused("manifest has no %s: nothing runs without an approval, a consent code and a deletion date" % k)
+    if not re.fullmatch(r"V\d{1,2}", str(m["consent_ref"])):
+        raise Refused("consent_ref must be a volunteer code like V1 (never a name): it becomes the speaker code the adapter's speaker split uses")
     if m["havara"] not in HAVARAS:
         raise Refused("unknown havara %r" % m["havara"])
     if time.strftime("%Y-%m-%d") > m["delete_by"]:
@@ -148,7 +150,7 @@ def run(manifest, model_dir, out):
             toks, speech, special = ctc_tokens(pr, id2tok, blank)
             fo.write(json.dumps({"id": i, "tokens": [t[0] for t in toks], "probs": [round(t[1], 4) for t in toks], "min": [round(t[2], 4) for t in toks],
                                  "peak": [round(t[3], 4) for t in toks], "frames": [t[4] for t in toks], "speech": round(speech, 3), "special": round(special, 3),
-                                 "havara": m["havara"], "model": "facebook/wav2vec2-xlsr-53-espeak-cv-ft", "model_sha256": msha[:16],
+                                 "havara": m["havara"], "speaker": m["consent_ref"], "model": "facebook/wav2vec2-xlsr-53-espeak-cv-ft", "model_sha256": msha[:16],
                                  "latency_ms": round((time.time() - t0) * 1000), "mock": False}, ensure_ascii=False) + "\n")
     print("wrote %d rows to %s (tokens only, no audio)" % (len(items), out))
 
@@ -167,8 +169,9 @@ def self_test():
         except Refused as e:
             ok += 1
             print("ok   refused:", what, "->", e)
-    good = {"approved_by": "role", "approval_ref": "x", "consent_ref": "c1", "havara": "yeshivish", "delete_by": "2999-01-01"}
+    good = {"approved_by": "role", "approval_ref": "x", "consent_ref": "V1", "havara": "yeshivish", "delete_by": "2999-01-01"}
     expect({}, "no approval")
+    expect(dict(good, consent_ref="Moshe Cohen", items=[{"id": "a"}]), "a name as consent_ref")
     expect(dict(good, havara="modern", items=[{"id": "a"}]), "unknown havara")
     expect(dict(good, delete_by="2000-01-01", items=[{"id": "a"}]), "past the deletion date")
     expect(dict(good, items=[{"id": "a", "wav": "https://example.org/a.wav", "sha256": "0" * 64}]), "a URL")
@@ -197,7 +200,7 @@ def self_test():
     good_blank = toks2 == [] and sp2 == 0
     ok += good_blank
     print(("ok  " if good_blank else "FAIL") + " only blank frames: no token, no speech")
-    print("all ok" if ok == 11 else "%d of 11 ok" % ok)
+    print("all ok" if ok == 12 else "%d of 12 ok" % ok)
     return ok == 11
 
 

@@ -1,94 +1,119 @@
 # SPEECH-BENCH adult recording kit: DRAFT, NOT APPROVED, DO NOT USE
 
 **Status (2026-12-25):** papers and tools only. Nobody has been asked, nothing has been recorded, no model has been run.
-The adapter and this kit have passed **mock** tests (made-up phone tokens, made-up listener sheets). **That is not a voice test** and says nothing about any engine, reader or child.
-Nothing in this kit may be used until the Head of School writes an approval on the Royal board and each volunteer signs the consent in `../SPEECH-BENCH-VOLUNTEER-PROTOCOL.md`.
+- **Every test so far is a mock test** (made-up phone tokens, made-up listener sheets). That is not a voice test, and it says nothing about any engine, reader or child.
+- Nothing in this kit may be used until the Head of School writes an approval on the Royal board and each volunteer signs the consent in `../SPEECH-BENCH-VOLUNTEER-PROTOCOL.md`.
+- **Version history:**
+  - `37f570c52`: the first kit, kept as it was.
+  - This version: Dot's 22:00 desk review (Royal board). Blind two-listener first pass, separate adjudication, calibration kept apart from held-out speakers and pairs, free text stays local, and the corrected sources wording.
 
-## The files (all made by `node kriah-site/tools/speech-bench/kit.js`; the same CSV gives the same files)
+## The files (made by `node kriah-site/tools/speech-bench/kit.js`; the same CSV gives the same files)
 | file | for whom | what |
 |---|---|---|
-| `RECORDING-SCRIPT.md` | coordinator | the 100 cards in one fixed order (seed 1225; the two cards of a pair are never next to each other), the one line said before card 1, what to do for the 5 action cards |
-| `SCORER-SHEET.csv` | two listeners | one row per card: the card as shown, the target (the exact prompt a boy would see), the intent, and the sounds each havara expects for the target and for the card, with the difference named |
-| `MANIFEST-TEMPLATE.json` | coordinator | the shape `infer.py` needs; refused as it is (placeholders, no files) |
-| `README.md` | everyone | this page: privacy, scoring rubric, the commands |
+| `RECORDING-SCRIPT.md` | coordinator, volunteer | the 100 cards in one fixed order (seed 1225; the two cards of a pair are never next to each other); the one line said before card 1; the 5 action cards |
+| `ANSWER-KEY.csv` | coordinator and the computer **only** | each card's intent, target, card text and the sounds each havara expects. **Never shown to a listener or the adjudicator.** (Replaces the old SCORER-SHEET.csv, which showed all this to the listeners.) |
+| `SPLIT.json` | coordinator, `adapter.js --split` | calibration vs held-out prompt pairs (odd/even, 25/25, at least 2 of each in every group of 5). The rule for putting volunteer codes on each side, written in before the session |
+| `MANIFEST-TEMPLATE.json` | coordinator | the shape `infer.py` needs. Refused as it is. `consent_ref` must be a volunteer code (V1), never a name |
+| `SOURCES-SHORTLIST.md` | everyone | licence and access, kept apart from untested ideas |
 
-## Adults only, exact prompt vs intentionally wrong
+## 1. Recording
 - 100 cards from `SPEECH-BENCHMARK-100.csv` (Dot's CSV, unchanged):
-  - **50 EXACT_PROMPT:** the card is the target.
-  - **45 INTENTIONAL_WRONG:** the card is written wrong on purpose, so the adult says one specific Ashkenazi mistake by reading what is written, e.g. target בָּ, card בַּ.
-  - **5 NO_EVIDENCE actions:** silence, room noise, half a sound, an unrelated sentence, and two readers at once (only with a second consenting adult; otherwise skipped).
-- The volunteer sees only the card, never the id, the intent or the target.
-- On the sheet, a pair the havara cannot tell apart reads the same sound for target and card. Examples: P40-B in every havara, and P10-B in chassidish. Those are scored AMBIGUOUS, never as a miss.
+  - 50 exact prompts;
+  - 45 written wrong on purpose, so the adult says one specific Ashkenazi mistake just by reading what is written;
+  - 5 actions: silence, room noise, half a sound, one Hebrew word of the volunteer's own, two readers at once (only with a second consenting adult).
+- The volunteer sees only the card.
 
-## Manifest and privacy (binding on top of the protocol)
-- **Who:** adult staff volunteers only. Never a student, never a child's voice, never a recording from the app.
-- **Where:** one school laptop, offline (airplane mode) from the session until deletion. No cloud sync, backup, email, chat, upload or provider. The model is copied onto the laptop beforehand; `infer.py` never downloads.
-- **Names:** none in any file. Files are `<id>.wav`; the volunteer is a code (V1, V2 ...). The manifest names roles, never people. The listener sheet refuses any column that is not in the template, so a name column cannot slip in.
-- **Manifest** (`infer.py` refuses it otherwise):
-  - `approved_by` (a role);
-  - `approval_ref` (the Royal board line with the approval);
-  - `consent_ref` (the form code);
-  - `havara`;
-  - `delete_by` (at most 30 days after the session);
-  - `items`: each with the id, the file name next to the manifest and its sha256.
+## 2. Blind first pass (two listeners, who never meet the script, the answer key or the engine)
+- `kit.js blind --out <laptop folder>` writes:
+  - `KEY.csv`: the coordinator's alone;
+  - `BLIND-L1.csv` and `BLIND-L2.csv`: each with only `code,heard`;
+  - `COPY-PLAN.txt`.
+- **Codes:** each listener has a different set of crypto-random 6-letter codes, in a different order.
+- **The copies:** the coordinator copies `<id>.wav` to `<code>.wav` into each listener's own folder, per COPY-PLAN.
+- **What a listener writes:** for each code, what they heard, from the audio only.
+  - Pointed Hebrew of at most 3 words, or
+  - `UNCLEAR`, `NO_SPEECH`, or `OTHER_SPEECH` (any speech that is not a short Hebrew reading; never write the words).
+- **Anything else is refused,** so free text cannot carry a name or a note: Latin letters, digits, punctuation, unpointed Hebrew, long text, an extra column, a code from the other listener, a missing code.
 
-  `infer.py` refuses files outside the folder, links, a wrong hash, anything that is not 16 kHz mono 16-bit PCM of 0.2 to 10 s, and every run after `delete_by`.
-- **What may enter the project:** only the report's counts (`SPEECH-BENCH-REPORT.md`, `speech-bench-results.json`). Never audio, phone lists, filled sheets, the manifest, or anything per volunteer.
-- **Deletion:** the WAVs, phones.jsonl, pred.csv, the filled sheets and truth files are deleted by `delete_by`, the trash emptied, and the coordinator signs the consent page.
-- **Not used for:** training, tuning or improving any model; any decision about a boy. The game keeps the grown-up's Right / Not yet.
-- **Never as evidence:** computer voices (text-to-speech), including the library's `voice-sample-*` files, are never a pronunciation sample. A model run on them proves nothing.
+## 3. Compare, then separate blind adjudication
+- `kit.js merge --key KEY.csv --l1 ... --l2 ... --havara h --out <folder>` compares the two hearings **by sound** in that havara. If the spelling differs but the sound is the same, they agree.
+- **Agreements** go to `AGREED.csv`.
+- **Each disagreement** goes to `ADJUDICATE.csv`:
+  - new random codes;
+  - only the two hearings, in random A/B order;
+  - no id, card or target.
+- **The adjudicator** is a third adult, not listener 1 or 2. For each code they write `A`, `B`, `UNCLEAR`, or their own hearing in the same allowed form. UNCLEAR is left out and counted as unresolved.
 
-## Scoring rubric
-**1. Ground truth comes from two listeners, not from the card.**
-- Two adults who read in the session's havara, neither of them the volunteer, listen offline before any engine output is opened.
-- For each card, each writes one of:
+## 4. Only now, against the target
+`kit.js resolve --dir <folder> --adjudicated ADJUDICATE.csv --havara h` is the only step that sees the target. It writes `truth.csv` and `truth-corrections.csv` for the bench:
 
-  | value | meaning |
-  |---|---|
-  | `CARD` | said exactly what the card shows |
-  | `TARGET` | said the target, not the card |
-  | `OTHER` + the pointed Hebrew actually said | something else |
-  | `UNCLEAR` | cannot tell |
-  | `NO_SPEECH` | nothing was said |
-  | `NOT_RECORDED` | the card was skipped |
-
-**2. `kit.js --truth` turns the sheet into truth for one havara**, comparing the sounds heard with the target's sounds:
-
-| what the two listeners agree they heard | truth |
+| what was heard (agreed or adjudicated) | truth |
 |---|---|
 | the target's exact pointing | RIGHT |
-| different sounds from the target in this havara | NOT_YET (the difference is named, e.g. ɔ→a) |
-| different pointing, same sounds in this havara | AMBIGUOUS (scored apart, neither right nor wrong) |
-| UNCLEAR, NO_SPEECH, text with no nekudos | UNCERTAIN (no evidence: the grown-up decides) |
-| NOT_RECORDED by both | left out, counted as skipped |
-| the two listeners disagree | DISPUTED: left out, counted, listed |
+| different sounds from the target in this havara | NOT_YET (difference named, e.g. ɔ→a) |
+| different pointing, same sounds in this havara | AMBIGUOUS (scored apart; found by sound: P40-B in every havara, P10-B in chassidish) |
+| UNCLEAR, NO_SPEECH, OTHER_SPEECH | UNCERTAIN (no evidence: the grown-up decides) |
+| adjudicator UNCLEAR | left out, counted as unresolved |
 
-**3. The engine is scored against that truth** with the existing bench:
-- **Per category:** coverage, false green (a real miss called RIGHT), false red (a right read called NOT_YET), how many misses were caught, and whether the wrong sound was named.
-- **Overall:** the same counts, plus every no-evidence case going to the grown-up.
-- Each count comes with a Wilson 95% interval.
-- An UNCERTAIN answer is never counted as a success.
+## 5. Calibration vs held-out (no tuning on the held-out data)
+**Before the session:**
+- `SPLIT.json` lists which prompt pairs calibrate.
+- Each volunteer code is written into `calibration` or `heldout` at enrollment: odd enrollment numbers calibrate, even ones are held out, at least one of each.
 
-**4. Draft gate for assisted mode only (SPEECH-BENCHMARK.md):**
-- at least 95% of right reads accepted;
-- at least 95% of misses caught;
-- at most 2% false green;
-- every no-evidence case to the grown-up.
-
-With 2 to 4 volunteers the intervals stay wide. A pass means "worth a larger approved study", never "score boys automatically".
-
-**5. Report** the exact model and its sha256, the havara, the number of volunteers and listeners, the disputed and skipped counts, the laptop and the time per read. Report no names.
-
-## The commands (offline, after approval only)
+**The run:**
 ```
-node kriah-site/tools/speech-bench/kit.js                                   # the papers (already in this folder)
-python3 kriah-site/tools/speech-bench/infer.py --manifest <laptop>/manifest.json --model-dir <laptop>/model --out <laptop>/phones.jsonl
-node kriah-site/tools/speech-bench/adapter.js --phones <laptop>/phones.jsonl --calibrate --out <laptop>/pred.csv
-node kriah-site/tools/speech-bench/kit.js --truth <laptop>/sheet.csv --havara <havara> --out <laptop>
-node kriah-site/tools/speech-bench/bench.js --csv <laptop>/truth.csv --corrections <laptop>/truth-corrections.csv --predictions <laptop>/pred.csv --out <laptop>
+adapter.js --phones <held-out V>.jsonl --split SPLIT.json --calibrate-from <cal V1>.jsonl,<cal V2>.jsonl --out pred.csv
 ```
-**Checks that need no audio:**
-- `node kit.js --self-test` (22 checks)
-- `node adapter.js --self-test` (44)
-- `python3 infer.py --self-test` (11)
-- `node bench.js` (the fixture report)
+- tau is chosen **only** from calibration speakers on calibration pairs.
+- **Refused:** a held-out speaker used to calibrate; a calibration speaker used as the held-out file; a speaker on both sides; a pair on both sides; files with different havara, model or mock status.
+
+**The report** has four cells. **The headline is held-out speaker × held-out pairs.**
+- Plain `--calibrate` (one speaker) prints that it is a pair split only, not a speaker hold-out.
+
+**Mock example (made-up tokens; nothing about any engine):**
+- tau 0.3 from MOCK-V1 and MOCK-V2 sends every no-evidence trial to the grown-up on the calibration pairs.
+- On held-out pairs, 4 of 6 (calibration speakers) and 2 of 3 (held-out speaker) go to the grown-up.
+- So the hold-out catches a safety miss that calibration alone would hide. That is why it exists.
+
+## Privacy (binding on top of the protocol)
+- **Who:** adults only. Never a student, a child's voice, or a recording from the app.
+- **Where:** one school laptop, offline from the session until deletion. No cloud, sync, backup, email, chat, upload or provider. The model is copied in beforehand; `infer.py` never downloads.
+- **No names anywhere:**
+  - files are `<id>.wav`, then listener copies `<code>.wav`;
+  - the volunteer is a code (V1);
+  - the manifest names roles;
+  - `infer.py` refuses a `consent_ref` that is not a code like V1;
+  - the adapter refuses a phones file whose speaker is not a code.
+- **Free text stays local:** `kit.js` refuses to write real sheets, keys or truth files inside a git repository (only `--mock` may). Only the report's counts may enter the project.
+- **Deletion:** WAVs, listener copies, phones.jsonl, sheets, keys, truth and predictions are deleted by `delete_by`; the coordinator signs it.
+- **Never:** training or tuning any model; any decision about a boy; generated or computer speech as a pronunciation sample.
+
+## Scoring and the draft gate
+- **Engine scored against the truth (`bench.js`):** coverage, false green, false red, misses caught, wrong sound named, no-evidence to the grown-up. Per category and overall, each with Wilson 95% intervals.
+- **Never a success:** an UNCERTAIN answer.
+- **Counted and listed, never guessed:** disputed, unresolved and skipped trials.
+- **Draft gate, assisted mode only, on the headline cell:**
+  - right reads accepted ≥ 95%;
+  - misses caught ≥ 95%;
+  - false green ≤ 2%;
+  - every no-evidence trial to the grown-up.
+
+  With 2 to 4 volunteers the intervals stay wide. A pass means "worth a larger approved study", never "score boys automatically".
+
+## Commands (offline, after approval only)
+```
+node kriah-site/tools/speech-bench/kit.js                                   # papers (already here)
+node kriah-site/tools/speech-bench/kit.js blind --out <laptop>/s1
+python3 kriah-site/tools/speech-bench/infer.py --manifest <laptop>/V1/manifest.json --model-dir <laptop>/model --out <laptop>/V1.jsonl   # per volunteer
+node kriah-site/tools/speech-bench/kit.js merge --key <laptop>/s1/KEY.csv --l1 <laptop>/s1/BLIND-L1.csv --l2 <laptop>/s1/BLIND-L2.csv --havara <h> --out <laptop>/s1
+node kriah-site/tools/speech-bench/kit.js resolve --dir <laptop>/s1 --adjudicated <laptop>/s1/ADJUDICATE.csv --havara <h>
+node kriah-site/tools/speech-bench/adapter.js --phones <laptop>/V2.jsonl --split <laptop>/SPLIT.json --calibrate-from <laptop>/V1.jsonl --out <laptop>/pred.csv
+node kriah-site/tools/speech-bench/bench.js --csv <laptop>/s1/truth.csv --corrections <laptop>/s1/truth-corrections.csv --predictions <laptop>/pred.csv --out <laptop>
+```
+One blind session is per volunteer: the truth for each volunteer comes from that volunteer's own audio.
+
+**Checks with no audio (all mock):**
+- `node kit.js --self-test`: 29 ok
+- `node adapter.js --self-test`: 59 ok
+- `python3 infer.py --self-test`: 12 ok
+- `node bench.js`: the fixture report, unchanged

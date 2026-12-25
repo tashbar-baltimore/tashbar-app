@@ -26,7 +26,7 @@ The page has two parts that are kept apart:
 - `voice-sample-*-hebrew.mp3`, `voice-sample-litvish-sounds-*-slow.mp3` and the other voice samples are **Google text-to-speech** samples (catalog: "made with an AI voice tool"). They were made to choose a voice. They are **never** a pronunciation sample and never a test input.
 - `sfx-say-*` are Kenney CC0 English number words, which are not relevant here.
 - `kriah-site/VOICE-LINES.md`: every line with a Hebrew sound is said by the grown-up, and the machine stays silent until a real recording exists. That rule stays.
-- **The only lawful source of Ashkenazi teaching sounds or test audio is the school's own adults.** They would record with written consent, as a separate, approved job. The benchmark session in this kit is not a teaching-sound recording, and its files are deleted.
+- **Corrected (Dot 22:00):** the only *presently verified* suitable source of Ashkenazi test audio is consenting school adults, recorded under the approved protocol. Licensed external human recordings may qualify if their licence, consent terms, havara and labels are separately verified first; none has been verified yet. The same holds for teaching sounds, which are a separate job: they need permission and a reader whose havara an expert has checked, and they are never generated speech. The benchmark session's files are deleted and are never teaching sounds.
 
 ## Part 2: what each might do (NOT verified; each needs the consented adult test)
 1. **Meta phone model on adult Ashkenazi nekudos:**
