@@ -100,3 +100,9 @@ Review seat REV-FIX-RR19-ART is free (a fresh look as a boy). I do not self-clea
 - RR19-ART.patch regenerated against the board (14 lesson files + the order file).
 
 Review seat REV-FIX-RR19-ART-2 is free. I do not self-clear.
+
+## Round 3 (2026-12-25): the order brief made neutral (Dot QA, MONDAY 07:32 ET)
+- The twin's picture shows beside its question before he answers (rd-room.js: askItem and "Watch me prove it"), so a picture may show only the place, never the answer or a wrong choice.
+- Dot's rows fixed: 18 (no flat bread), 19 (stands at a corner, no shul ahead), 20 (no ice on the door), 27 (rainy colony, no minyan in a home), 28 (no rock, no father), 31 (one sukkah, no rubber feet up close), 32 (an empty street and hill, no walk home), 44 (one boy writing at home, no other class), 52 (two boys talking, no bow). Row 21 stays (story, not an answer).
+- My own recheck of all 53 (each prompt against its question and its three choices) fixed 10 more: 2, 9, 23, 25, 26, 29, 36, 38, 39, 40.
+- File names, sizes and numbering unchanged; still not emailed, not generated. Independent recheck seat REV-RR19-TWINS-BRIEF free. I do not self-clear.
