@@ -40,10 +40,11 @@ async function play(pg, opt = {}) {
   if (opt.shot) await opt.shot('start');
   await pg.click('#play', { force: true });
   const want = opt.wrong ? (opt.wrongs || 1) : 0; let wrongN = 0, wrongRound = -1, waitWrong = 0, shotRounds = new Set(); const t0 = Date.now();
-  const wronged = () => wrongN >= want;
+  const wronged = () => wrongN >= want; let seen = '', moved = Date.now(), moves = 0;   /* RUN 10: when the step last changed, so a slow game and a stuck one read differently */
   while (Date.now() - t0 < (opt.limit || 240000)) {
     const st = await pg.evaluate(() => ({ name: window.__abc.name, step: window.__abc.step || 0, round: window.__abc.round || 0, fixes: window.__abc.fixes, helps: window.__abc.helps, next: window.__abc.nextScreen(), wrong: window.__abc.wrongScreen ? window.__abc.wrongScreen() : null }));
     if (process.env.ABC_DEBUG) console.log((Date.now() % 100000) + ' ' + st.name + ' r' + st.round + ' step' + st.step + ' ' + (st.next && st.next.kind));
+    if (st.round + ':' + st.step !== seen) { seen = st.round + ':' + st.step; moved = Date.now(); moves++; }
     if (st.name === 'end') break;
     if (opt.stopAt && st.round >= opt.stopAt) return pg.evaluate(() => ({ partial: true, items: window.__abc.items(), said: window.__abc.said.slice(), fixes: window.__abc.fixes, mendy: window.__abc.mendyScreen() }));
     if (!st.next) { await pg.waitForTimeout(60); continue; }
@@ -59,7 +60,8 @@ async function play(pg, opt = {}) {
   }
   /* run 8 (k-read/r25 at 1366): on a slow runner the game ran past the limit and the 30 s end wait hid where it was; say it */
   const last = await pg.evaluate(() => ({ name: window.__abc.name, round: window.__abc.round || 0, step: window.__abc.step || 0, next: window.__abc.nextScreen() }));
-  if (last.name !== 'end') throw new Error('the game did not reach its end in ' + Math.round((Date.now() - t0) / 1000) + ' s (still ' + last.name + ', round ' + last.round + ', step ' + last.step + ', next ' + (last.next ? last.next.kind : 'none') + ')');
+  if (last.name !== 'end') { const idle = Math.round((Date.now() - moved) / 1000), fps = await pg.evaluate(() => new Promise(r => { let n = 0; const t = performance.now(), f = () => { n++; if (performance.now() - t < 1000) requestAnimationFrame(f); else r(n); }; requestAnimationFrame(f); })).catch(() => '?');
+    throw new Error('the game did not reach its end in ' + Math.round((Date.now() - t0) / 1000) + ' s (still ' + last.name + ', round ' + last.round + ', step ' + last.step + ', next ' + (last.next ? last.next.kind : 'none') + '; ' + moves + ' steps, the last change ' + idle + ' s ago: ' + (idle > 20 ? 'STUCK on this step' : 'still moving, slowly') + '; ' + fps + ' frames a second)'); }
   await pg.waitForSelector('#end.on', { timeout: 30000 });
   if (opt.shot) await opt.shot('end');
   return Object.assign(await pg.evaluate(() => ({ stars: window.__abc.stars, fixes: window.__abc.fixes, rounds: window.__abc.rounds, said: window.__abc.said.slice(), helps: window.__abc.helps })), { wrongs: wrongN });

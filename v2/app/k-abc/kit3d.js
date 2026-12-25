@@ -115,7 +115,7 @@ export function stage(host, o = {}) {
   S.fps = 60;
   function loop(now) {
     requestAnimationFrame(loop);
-    const real = (now - last) / 1000, dt = Math.min(0.05, real); last = now; S.dt = dt; S.t += dt;
+    const real = (now - last) / 1000, dt = Math.min(0.25, real); last = now; S.dt = dt; S.t += dt;   /* RUN 10 (r16/r25): the clock keeps real time down to 4 frames a second; at 0.05 a 3.5-frame screen ran every tween (given in ms) at 0.18x, so a slow Chromebook played in slow motion. 0.25 still stops a jump after a tab switch */
     frames++; acc += real; settle += real;
     if (acc > 1.5) { S.fps = frames / acc; frames = 0; acc = 0;
       if (!FAST && FORCE_TIER == null && settle > 3 && S.fps < 34 && S.tier > 0) { slow++; if (slow >= 2) { slow = 0; settle = 0; S.setTier(S.tier - 1); } } else slow = 0; }
