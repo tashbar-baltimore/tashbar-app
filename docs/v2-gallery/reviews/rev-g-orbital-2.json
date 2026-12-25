@@ -1,0 +1,30 @@
+{
+  "id": "REV-G-ORBITAL-2: real-Chromium cold play of Orbital Expedition proof 2 (v2/app/lab/orbital-expedition/index.html) at exact 2cba78688",
+  "reviewer": "independent (built, fixed and reviewed none of Orbital Expedition; not the Dot owner, not the REV-G-ORBITAL-1 reviewer): session_01T4M7XogVSThs6dthWizYv6, lock claude/claim-rev-g-orbital-2",
+  "date": "2026-12-25",
+  "kind": "game (lab proof, not adopted)",
+  "how": "Built exact 2cba78688 with v2/build.js and opened /lab/orbital-expedition/ in real headless Chromium. My own driver (not the owner's mock): whole expeditions (3 missions, 12 jobs) at 1366x768 with held arrow keys and at 390x844 with touch taps on the map and on the arrow pad; planned misses (a swap, then a second different wrong spot on some jobs), the worked example's 'I can try', the cargo tow back, a 30 s idle in the middle; every visible button measured; text at 150% at both sizes. Looked at every mission, the worked examples, the rewards and the end card at both sizes.",
+  "verdict": "NOT PASSED: the four REV-G-ORBITAL-1 MUSTs are fixed; 1 new MUST",
+  "evidence": [
+    "Both sizes play to 'EXPEDITION COMPLETE · 12 jobs done · Docking, Repair, Rescue', 0 page errors, no sideways scroll; 1366: 15 tries, 5 first-try; 390: 16 tries, 6 first-try (planned misses).",
+    "ORBITAL-1 MUST 1 fixed: no depth, no Near/Far, no step without math before Dock.",
+    "ORBITAL-1 MUST 2 fixed: short plain lines ('Dock at (3, 6).', 'Put the panel at the missing corner.', 'From the green base, fly 4 across and 3 up.').",
+    "ORBITAL-1 MUST 3 fixed: a first miss gives a hint without the answer ('You switched the two numbers. Read across, then up.', 'Not a rectangle yet. Match the straight sides.', 'Count the spaces from the green base.'); a second miss on a different spot opens 'Watch me first' with a different worked example and a small grid for each mission (dock (2, 3); corner (4, 3); from (1, 1) count 3 across, 2 up, 'Do not start at zero'), with 'I can try' and 'Show my path'. Dock stays grey until he moves, so pressing it twice on one wrong spot does not count twice.",
+    "ORBITAL-1 MUST 4 fixed: smallest visible button 44 px at 390 and 45 px at 1366, also with text at 150%; nothing clipped.",
+    "Idle 30 s mid-job: jobs, first tries, tries and flight time all unchanged (no credit, no clock).",
+    "Each run draws new jobs (two runs at 1366 had different points)."
+  ],
+  "must": [
+    "MUST-O1 (mission 3, Cargo rescue): the corner readout shows the ship's place on the whole grid ('Across 4 · Up 3'), but the job is counted from the green base. At the start the ship sits on the base, so the readout often shows the very numbers of the order: 'From the green base, fly 4 across and 3 up.' with the readout 'Across 4 · Up 3' before he moves (base (4, 3); also base (3, 0) with 'fly 3 across', base (2, 0) with 'fly 2 across'). A boy who trusts the readout thinks he is already there. Fix: in mission 3 show the count from the base ('3 across · 2 up from BASE') or hide the readout; check at 1366 and 390 that at the start it never reads the order's numbers."
+  ],
+  "should": [
+    "The tow back to BASE has no math in it (the base is green and its point is written in the line): it is flying for its own sake. Make the return count (deliver to a dock named by its point) or drop it.",
+    "Mission 1: the same readout lets a boy fly until 'Across 3 · Up 6' matches 'Dock at (3, 6)' without reading the grid; consider showing it only after a miss.",
+    "1366x768: the page scrolls 21 px (69 px with text at 150%); the bottom row of the arrow pad sits on the fold.",
+    "390x844: about 170 px of empty space between the map and the controls while the grid rows are about 30 px apart; a bigger map would make taps easier.",
+    "Asteroid belt: a large empty green circle (near (1, 6)) looks like a target and means nothing.",
+    "Art is drawn in code (the owner's own note: placeholders). Before adoption it needs real art from the library (CLAUDE.md 'Real art')."
+  ],
+  "not_done": "A real Chromebook; a timed 5-minute count by a person (my driver is a fast player: about 70 s of play for 12 jobs).",
+  "pictures": "looked at all screens at 1366 and 390 (scratch only, none stored)"
+}
