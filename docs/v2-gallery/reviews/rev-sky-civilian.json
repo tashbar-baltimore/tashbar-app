@@ -1,0 +1,43 @@
+{
+ "seat": "REV-SKY-CIVILIAN",
+ "sha": "c0eba22725b8831fb89f4b0c4de44ab137cc0de7",
+ "builder": "session_015qUdtmpGrUMuMvnC96qe7r (G-HOVER, branch claude/vigilant-newton-uzx0a5, proof 9b)",
+ "reviewer": "3CC session_01F5TiTzfjSzVZdqsPzEGgCU (did not build or review earlier Sky proofs)",
+ "when": "2026-12-25",
+ "how": "Own drivers (handoff dir), not the builder's: real Playwright keys (arrows, Space, P) at 1366x768, touch (pointer events on the on-screen buttons, taps on flags/airstrip/Home chips) at 390x844, 1366x768 at 125% and 150%, 1280x720@150%, 1920x1080@150%, 768x1024 tablet, 360x640, 390@150%. Emulated Chromium SwiftShader, not a person, no sound heard. Local static server of the exact SHA (v2/app + art/).",
+ "verdict": "NOT PASSED",
+ "musts": [
+  {
+   "id": "MUST-1",
+   "what": "Controls covered by the sack row. Laptop at 150% (1366x768 -> 911x512 CSS, and 1280x720@150%): the Right turn button is fully under the hold row in both games; in Relief Boost too, Drop partly. Tablet portrait 768x1024 touch: Left, Right, Boost and Drop all fully under the hold row (elementFromPoint at each button centre = a hold DIV), so a touch player cannot drop at all.",
+   "evidence": "lay.cjs output before patch; shots v150-drop1 (Right hidden behind 5x6), lay2-relief-768",
+   "fix": "SKY-CIVILIAN-REVIEW.patch: lay() on wider than 600 px measures the buttons; if the hold row meets one, a .tight style shrinks it, and if it still meets one it is lifted above the buttons (both valley.html and relief.html). After: lay.cjs 0 covered buttons at every laptop/tablet size; real plays relief 1366@150% touch and valley 768x1024 touch 6/6 with a wrong drop and two landings, no page errors.",
+   "owner": "session_015qUdtmpGrUMuMvnC96qe7r"
+  },
+  {
+   "id": "MUST-2",
+   "what": "Wrong-answer line says '1 rows of 0 is 0.' (seen live: 'This house needs 2. 1 rows of 0 is 0.'). Words rule: every word right.",
+   "fix": "same patch: '1 row of', other numbers 'rows of' (valley.html, relief.html)",
+   "owner": "session_015qUdtmpGrUMuMvnC96qe7r"
+  }
+ ],
+ "shoulds": [
+  "Phone with large text (390 at 150% = 260 CSS): hold row runs off screen, Boost covers Right (Relief). 360x640 Relief: Boost overlaps Right by 8 px; a 6-sack load would not fit.",
+  "At 768-911 CSS widths the top card covers the HUD title ('Island Relief · Times 0, 1, 2, 5...').",
+  "Phone buttons show keyboard hints (W, S, Space, B) that mean nothing on a phone.",
+  "Relief phone start line ('Hold ◀ ▶ to turn. Tap a flag to fly to it. Tap Drop.') does not say how to land (Home chip, Slower), though the card does later.",
+  "Straight-across slow pass: no landing (right), but no 'Line up' toast during the pass (approach() ignores |b|>45/40); the standing card does say 'Line up with the lamps/runway'. Proof's claim of a toast for straight-across is only the card.",
+  "Relief ends on the last crate without a final landing home (Valley needs one). Fine if meant; say so."
+ ],
+ "passed": [
+  "Valley 1366 keys full mission n=40: 352 s, 40 delivered, 38/40 first try (2 wrong on purpose), 3 stars, 7 real landings (glide, roll, stop, load, take off), all 3 kit pieces earned, no page errors, fps ~24 emulated (open item 357 s confirmed: 352 s).",
+  "Valley 390 touch, Relief 1366 keys, Relief 390 touch, Valley 1366@150% Gold plane: all whole plays, wrong drops keep the crate (hold n->n, misses +1, sack marked 'try again', the right house stays), right drops remove one sack, no false credit, stars 2 with one miss / 3 with none.",
+  "Refused landings: too fast lined up -> 'Too fast to land. Slow down.' + 'Come round and try again.'; off line -> 'Line up with the lamps/runway.'; slow straight across Valley strip and Relief runway -> no landing.",
+  "Phone chips: Valley airstrip chip (Home Field) and Relief 'Home ▼' chip fly the plane round and land with Slower held only near the strip.",
+  "Idle 46 s: no credit (0/0/0 before and after) in both games; pause: overlay shown, plane moved 0.00 in 3 s, Space while paused counts nothing.",
+  "Planes: Mail, Hawk (floats), Storm, Gold (twin boom) load from their own glb, propellers turn; airstrip model at Valley posts, island at Relief water line; 15 models loaded, no 404s.",
+  "B.judge the only rule for drops (drop(): HOLD.findIndex(B.judge(...).ok))."
+ ],
+ "handoff": "docs/v2-all/handoffs/rev-sky-civilian/ (drive.cjs, chip.cjs, lay.cjs, planes.cjs, SKY-CIVILIAN-REVIEW.patch applies to c0eba2272)",
+ "no_publish": true
+}

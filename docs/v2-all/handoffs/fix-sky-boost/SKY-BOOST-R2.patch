@@ -1,0 +1,115 @@
+From ecc2b90e1c3358ef01c32f8ccfc7446c73458a1f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 25 Dec 2026 05:14:34 +0000
+Subject: [PATCH 1/2] FIX-SKY-BOOST: the quick first try is answered the frame
+ its card appears
+
+Runs 5 and 6: 'a quick first try charged 0 boosts'. A boost is charged
+only by a right first try within 4.5 s of the card; the test read the
+page twice before answering and on a busy runner that took longer, so
+its quick answer was slow. The page now answers the first card in the
+same frame it appears. Test only; the check is unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0185JPkz9NQxTgRGsGV4c2vT
+---
+ v2/tests/sky-bridges.js | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/v2/tests/sky-bridges.js b/v2/tests/sky-bridges.js
+index 329ff70bf..40d9c7771 100644
+--- a/v2/tests/sky-bridges.js
++++ b/v2/tests/sky-bridges.js
+@@ -168,13 +168,20 @@ module.exports = async function (browser) {
+       if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
+       return r.abort(); });
+     try {
+-      await pg.goto('http://v2.test/games/sky-bridges/index.html?lv=A2'); await pg.waitForFunction(() => window.__sky && window.__sky.state().armed, null, { timeout: 90000 });
++      await pg.goto('http://v2.test/games/sky-bridges/index.html?lv=A2');
++      /* FIX-SKY-BOOST (runs 5 and 6): a boost is charged only by a right first try within ZOOM (4.5 s) of the card. The test used to wait
++         for the card, then read the page twice before answering; on a busy runner those reads took longer than 4.5 s, so the 'quick' answer
++         was slow and charged nothing. The page now answers the first card in the same frame it appears (a truly quick boy). */
++      const q1 = await pg.evaluate(() => new Promise(res => { const t = performance.now(); const go = () => { const S = window.__sky, s = S && S.state();
++        if (s && s.armed && s.cur) { const seq = s.seq; S.answer(S.B.judge(s.cur.lv, s.cur.i, '').right); return res({ seq }); }
++        if (performance.now() - t > 90000) return res(null); requestAnimationFrame(go); }; go(); }));
++      if (!q1) throw new Error('the first card never came (90 s)');
+       const st = () => pg.evaluate(() => { const s = window.__sky.state(); return { seq: s.seq, cur: s.cur, armed: s.armed, boost: s.P.boost || 0, zoom: s.W ? null : null, paused: window.__sky.W.isPaused(), crossing: window.__sky.W.crossing(), zooming: window.__sky.W.zooming(), mis: !!document.querySelector('.sk-mis'), pz: !!document.querySelector('.sk-pause'), boostBtn: !!document.querySelector('#boost'), pzBtn: !!document.querySelector('#pz') }; });
+       const ans = async () => { const s = await st(); await pg.evaluate(v => window.__sky.answer(v), B.judge(s.cur.lv, s.cur.i, '').right); return s; };
+-      let s0 = await st();
++      let s0 = await st(); s0.seq = q1.seq;
+       if (!s0.mis || !s0.boostBtn || !s0.pzBtn) bad.push('the run has no mission chip, boost button or Break button');
+-      /* a quick right: one charge, and no automatic zoom */
+-      await ans(); await pg.waitForFunction(() => window.__sky.W.crossing(), null, { timeout: 30000 });
++      /* a quick right (answered above): one charge, and no automatic zoom */
++      await pg.waitForFunction(() => window.__sky.W.crossing(), null, { timeout: 30000 });
+       let s1 = await st(); if (s1.boost !== 1) bad.push('a quick first try charged ' + s1.boost + ' boosts, want 1'); if (s1.zooming) bad.push('the boost fired by itself');
+       /* he fires it on the crossing */
+       await pg.keyboard.press('b'); s1 = await st(); if (!s1.zooming || s1.boost !== 0) bad.push('B on a crossing did not fire the boost (zoom ' + s1.zooming + ', left ' + s1.boost + ')');
+-- 
+2.43.0
+
+
+From be842b098647075bef8fba88f1be13c487273d22 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 25 Dec 2026 07:12:54 +0000
+Subject: [PATCH 2/2] FIX-SKY-BOOST r2: the quick answer and B are ready before
+ the page loads and the crossing starts
+
+REV-FIX-SKY-BOOST SHOULD: at 10-20x slower the first answer could still
+miss the 4.5 s window. The watcher now goes in before the page loads.
+At 20x a B sent from outside could also arrive after the short crossing,
+so B is pressed inside the page in the frame the crossing starts (a real
+keydown through the game's own key handler). Checks unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0185JPkz9NQxTgRGsGV4c2vT
+---
+ v2/tests/sky-bridges.js | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
+
+diff --git a/v2/tests/sky-bridges.js b/v2/tests/sky-bridges.js
+index 40d9c7771..f7f0528e2 100644
+--- a/v2/tests/sky-bridges.js
++++ b/v2/tests/sky-bridges.js
+@@ -168,23 +168,31 @@ module.exports = async function (browser) {
+       if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
+       return r.abort(); });
+     try {
+-      await pg.goto('http://v2.test/games/sky-bridges/index.html?lv=A2');
+       /* FIX-SKY-BOOST (runs 5 and 6): a boost is charged only by a right first try within ZOOM (4.5 s) of the card. The test used to wait
+          for the card, then read the page twice before answering; on a busy runner those reads took longer than 4.5 s, so the 'quick' answer
+-         was slow and charged nothing. The page now answers the first card in the same frame it appears (a truly quick boy). */
+-      const q1 = await pg.evaluate(() => new Promise(res => { const t = performance.now(); const go = () => { const S = window.__sky, s = S && S.state();
++         was slow and charged nothing. The page now answers the first card in the same frame it appears (a truly quick boy). r2 (REV-FIX-SKY-BOOST
++         SHOULD): the watcher is put in before the page loads, so even at 10-20x slower it is already waiting when the first card comes. */
++      await pg.addInitScript(() => { window.__quick1 = new Promise(res => { const t = performance.now(); const go = () => { const S = window.__sky, s = S && S.state && S.state();
+         if (s && s.armed && s.cur) { const seq = s.seq; S.answer(S.B.judge(s.cur.lv, s.cur.i, '').right); return res({ seq }); }
+-        if (performance.now() - t > 90000) return res(null); requestAnimationFrame(go); }; go(); }));
++        if (performance.now() - t > 90000) return res(null); requestAnimationFrame(go); }; requestAnimationFrame(go); }); });
++      await pg.goto('http://v2.test/games/sky-bridges/index.html?lv=A2');
++      const q1 = await pg.evaluate(() => window.__quick1);
+       if (!q1) throw new Error('the first card never came (90 s)');
+       const st = () => pg.evaluate(() => { const s = window.__sky.state(); return { seq: s.seq, cur: s.cur, armed: s.armed, boost: s.P.boost || 0, zoom: s.W ? null : null, paused: window.__sky.W.isPaused(), crossing: window.__sky.W.crossing(), zooming: window.__sky.W.zooming(), mis: !!document.querySelector('.sk-mis'), pz: !!document.querySelector('.sk-pause'), boostBtn: !!document.querySelector('#boost'), pzBtn: !!document.querySelector('#pz') }; });
+       const ans = async () => { const s = await st(); await pg.evaluate(v => window.__sky.answer(v), B.judge(s.cur.lv, s.cur.i, '').right); return s; };
+       let s0 = await st(); s0.seq = q1.seq;
+       if (!s0.mis || !s0.boostBtn || !s0.pzBtn) bad.push('the run has no mission chip, boost button or Break button');
+       /* a quick right (answered above): one charge, and no automatic zoom */
+-      await pg.waitForFunction(() => window.__sky.W.crossing(), null, { timeout: 30000 });
+-      let s1 = await st(); if (s1.boost !== 1) bad.push('a quick first try charged ' + s1.boost + ' boosts, want 1'); if (s1.zooming) bad.push('the boost fired by itself');
++      /* r2: the crossing is short; at 20x slower a key sent from outside arrived after it. B is pressed inside the page in the frame the
++         crossing starts (a real keydown through the game's own key handler), and the state is read just before and just after it. */
++      const cr = await pg.evaluate(() => new Promise(res => { const t = performance.now(); const go = () => { const S = window.__sky;
++        if (S.W.crossing()) { const a = { boost: S.state().P.boost || 0, zooming: S.W.zooming() }; window.dispatchEvent(new KeyboardEvent('keydown', { key: 'b', bubbles: true, cancelable: true }));
++          return res({ a, b: { boost: S.state().P.boost || 0, zooming: S.W.zooming() } }); }
++        if (performance.now() - t > 30000) return res(null); requestAnimationFrame(go); }; requestAnimationFrame(go); }));
++      if (!cr) throw new Error('no crossing after the first answer (30 s)');
++      if (cr.a.boost !== 1) bad.push('a quick first try charged ' + cr.a.boost + ' boosts, want 1'); if (cr.a.zooming) bad.push('the boost fired by itself');
+       /* he fires it on the crossing */
+-      await pg.keyboard.press('b'); s1 = await st(); if (!s1.zooming || s1.boost !== 0) bad.push('B on a crossing did not fire the boost (zoom ' + s1.zooming + ', left ' + s1.boost + ')');
++      if (!cr.b.zooming || cr.b.boost !== 0) bad.push('B on a crossing did not fire the boost (zoom ' + cr.b.zooming + ', left ' + cr.b.boost + ')');
+       await pg.waitForFunction(q => window.__sky.state().seq !== q && window.__sky.state().armed, s0.seq, { timeout: 30000 });
+       /* pause mid-question: world stops, digits do nothing, the same card is there after Keep going; that card earns no charge */
+       s0 = await st(); await pg.keyboard.press('p'); let s2 = await st();
+-- 
+2.43.0
+

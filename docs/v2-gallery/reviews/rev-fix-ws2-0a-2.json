@@ -1,0 +1,18 @@
+{
+  "seat": "REV-FIX-WS2-0A-2",
+  "reviewer": "session_01T4M7XogVSThs6dthWizYv6",
+  "builder": "session_01F5TiTzfjSzVZdqsPzEGgCU",
+  "commit": "e5bb0891f",
+  "date": "2026-12-25T06:28:00Z",
+  "verdict": "PASS",
+  "evidence": {
+    "fix": "v2/tests/mistakes.js on the exact commit: 'Words not taught yet: none in Word Study Level 2', 0 fails.",
+    "word_list_missing": "spelling-g2.md moved away: FAIL 'decodable.py did not run (FileNotFoundError ...)'. Before the fix this was a quiet ok 'python3 not found here, skipped'.",
+    "old_words_new_test": "g2-words ws3/6/8/11/16 from the parent with the new test: FAIL Level 2 Units 3, 6, 8, 11 (2), 16 = 6 words, as reported.",
+    "decodable_py": "exits 0 when it runs (no sys.exit), so the new catch only fires on a crash; a missing python3 (ENOENT) still skips.",
+    "words": "6 swaps keep the answers and stay true: main 'the big one, the top one'; gnat 'a bug that flies and bites'; mask 'Naftali had a ___ on Purim'; cone 'A big ___ stands in the road'; range 'the wide ___'.",
+    "applies": "git apply --check of e5bb0891f^..e5bb0891f on claude/v2-all: applies; spelling-g2.md is on v2-all."
+  },
+  "should": ["main clue 'the big one, the top one' reads as two clues; 'the top one' alone is plainer."],
+  "note": "COORD: the run candidate must carry docs/v2-all/khaver-core/sources/spelling-g2.md, or this test now fails (as it should)."
+}

@@ -261,3 +261,63 @@ Built on part 6 `eeeb9c9dd` (which stays as it is for REV-G-CART-4); this is a s
 - The driver's own 2.2 s screenshot wait at a stage start made it miss the first gate of a stage (bot only; with the wait off, every gate right and idle 0 in 3 of 3 runs).
 - Kits at this SHA: focus-run fails [], focus-cart fails [], game-mistakes focus-cart clean. Screens: stage banners read at 1366 and 390 (summit, canyon).
 **Open / waiting:** a fresh cold review of this SHA by a session that is not session_01RanvkmNQ; Chromebook FPS (Dot); the open reviews of `eeeb9c9dd` and `7034b6362` are untouched by this.
+
+## Part 7b: FIX-G-CART-6 (REV-G-CART-4 MUST + SHOULD 2), 2026-12-25, on top of part 7 `88364e1ff` (which stays as it is for REV-G-CART-5)
+- **MUST, real cause fixed:** the canyon's LAST gate had no rockslide left before the canyon edge (it sat 40 m from the edge, and rocks never stand within 50 m before a gate), so its right answer cleared nothing and counted nothing. Measured on part 7: last canyon gate bare on all 5 courses (`RRRR-`). Now build() puts a rockslide 34 m past any canyon gate that has none ahead of it inside the canyon: all 5 courses `RRRRR`. A right answer at any canyon gate now clears a real rockslide; nothing is counted without a rock. (The review's CANYON.patch would have counted a 'Rockslide cleared!' with no rock; not used.)
+- **SHOULD 2:** a gate he never answered (idle, or passed by) comes back as a first try, not as "You fixed ...".
+- Test: the three-stage check also fails when a canyon gate has no rockslide ahead (fails on part 7's layout, passes now).
+- Evidence (emulated): T3 1366 typed on Canyon Drop, miss at canyon gate 2, last canyon gate right: 'Rockslide Canyon: 4 rockslides cleared.' medal, "You fixed 8 × 7"; T4 390 on The Summit Sprint, gate 3 left untouched: it came back, answered right, no "You fixed" line, "14 of 15 gates right". focus-run fails [].
+- **Run 6 flake 'a tap on the old answer chose the next gate' (1366), the cause:** the TEST read the state too late. It tapped the green answer and checked "no card open" after several round trips; on a slow machine the next card had already opened properly (it waits about 1.4 s after an answer: measured 1310-1475 ms, 4 of 4 races). Reproduced with the CPU slowed 20x: old check FAILS with the run-6 message `{"acted":true,"open":true}`; new check passes. The new check taps the old green answer inside the page on the first frame it shows, then checks the tap changed nothing and no card was open. Same check, made exact; nothing skipped. Kit focus-run fails [] (normal speed).
+
+## Part 7c: FIX-CUP (REV-G-CART-5 MUST-C1), 2026-12-25, on top of `d75ddf1ee` (which stays as it is)
+The MUST: a no-tap T2 boy won the Mountain Cup while a 15-of-15 T4 boy lost; jumps and ice decided the summit, not answers.
+Cause found in real play (emulated Chromium, swiftshader): on the summit a boy with 15 of 15 right spent 386 of 621 samples (about 60%) off the road
+at 9 m/s, because nothing held his line between gates (the tapped lane is let go at its gate) and the bends carried him off. Average 19.2 m/s against Sam's 25.
+What changed (no trophy hidden, nothing faked; the race is the race):
+- A bend does not push him while he is not steering (no tapped lane, no arrow, no finger); the same frame time as the engine (dt up to 0.25 s), so a slow computer is the same. The same for every boy, right or wrong.
+- `pushCap: 25`: at turbo speed (37 m/s) a summit bend pushed 11 m/s, more than his 9 m/s steering.
+- A wrong portal costs ground (speed x0.75 after the engine skid, skid 0.9 s) and one saved turbo. The draft no longer saves a turbo (feel.js): every turbo is a right answer.
+- Sam on the summit: always 25 (his full speed, never more), his own fixed turbos (SAMT, unchanged), never bumps a rock.
+- End card: a boy with fewer than a third right gets "Fly through the portal with the answer at every gate. Right answers save turbos." (no praise); no old Sam line behind the end card (SHOULDs).
+- Test (focus-run, both sizes): a wrong portal costs a turbo and ground, Sam rides 25, a bend does not move him while he is not steering (with the hold 0.01 m; with it turned off 2.29 m at 1366 and 1.14 m at 390, so the check fails).
+Results (actual engine and inputs; my scratch drivers, not kept in the project):
+| who | runs | result |
+|---|---|---|
+| no tap at all (reviewer driver, every gate idle) | T1-T4 x 1366 and 390 (8) | 0 right, 2nd, no win, no Cup, no summit medal |
+| every first try wrong | T1 390, T2 390, T3 1366, T4 1366 | 4th / 2nd / 2nd / 2nd, no win, no Cup |
+| fluent (taps the answer 1.5 s after the card) | T1 390 15/15, T2 390 14/15, T3 390 c1 14/15, T4 390 c2 14/15, T2 1366 c1 11/15, T3 1366 12/15, T4 1366 13/15 | all won (1st), Sam 16-125 m behind |
+| fluent, driver late | T1 1366 c2 12/15 (3 taps landed after the gate on this slow machine) | 2nd by 12 m |
+The 1366 misses are the driver's taps arriving after the gate on this slow container (swiftshader), not the game: the same driver missed on the old build too.
+Next: a fresh reviewer (REV-G-CART-6), not this session.
+
+## Part 7d: FIX-CUP 2 (REV-G-CART-6 MUST-C2 + SHOULD), 2026-12-25, on top of `270aebc12`
+The MUST: riding the road edge (off +-5.4, beside the portals) and never answering won 3 of 3 with the Cup and the Summit medal.
+Cause (measured, line held at 5.4 vs 0, no answers): the edge hits no rocks (0 vs 6) and rides the inside ice on about a third of the summit
+(+7 m/s), while a gate ridden past cost only the engine's 0.5 s skid. (My first try at a bigger skip cost did nothing: the engine sets its skid
+after `pick` returns, so the cost now lives in `onResult`.)
+What changed:
+- A gate he rides past or never chooses costs more than a wrong one: speed x0.48 (engine 0.8, then 0.6), a 1.3 s skid, one saved turbo
+  (`pickGate` returns `{ skip: true }`, `onResult` adds it; `onNone` the same at once). The line: "You went past the gate. Steer or tap to choose."
+- The Summit medal and the Cup need 4 of the 5 summit gates right AND first place (`topOK`); the mission line shows "Right n of 4". First place
+  without it: "You finished 1st!" and "The Cup needs 4 summit gates right. Fly through the answers!" (no Cup, no fanfare).
+- Fewer than a third right: no stars, no praise line from the stage (its cheer line is taken out), headline ends with a full stop.
+- Test (focus-run, both sizes): a gate ridden past costs a turbo and at least as much speed as a wrong one; the Cup needs 4 summit gates right.
+Results (actual game; the reviewer's driver `rev-g-cart-5-driver.js` with EDGE, and an in-page fluent driver that sends the game's own DOM
+pointer/key events, because Playwright round trips at 1366 on this container land taps after the gate):
+| who | races | result |
+|---|---|---|
+| edge rider +-5.4, never taps | T1-T4 x 1366 and 390 (8) | all 2nd, no Cup, no medal |
+| no tap (center) | T1 1366, T2 390, T3 1366, T4 390 | all 2nd, no Cup |
+| every answer wrong (retries too) | T1 390, T2 1366, T3 390, T4 1366 | all 2nd, no Cup |
+| every first try wrong | T2 390, T3 1366 | 2nd, no Cup |
+| fluent, 1.5 s a card | T1-T4 x 1366 and 390, courses 0-2 (8) | all 1st with the Cup and 3 medals, Sam 44-136 m behind |
+| about 4 of 5 right | T4 1366, T1 390 | 1st with the Cup |
+| about 2 of 3 right | T2 390, T3 1366 | 1st, no Cup (3 summit gates right) |
+| slow, 3.5-5 s a card, gas off while choosing | T1/T2 1366, T3/T4 390 | 15/15 first try, 2 medals, 2nd by 12-41 m |
+| slow, 3.5 s, gas held | T2 1366, T4 390 | taps too late for the lane: 9-10 right |
+No praise line on any race with few right. Next: a fresh reviewer (REV-G-CART-7).
+
+## Part 7e: REV-G-CART-7 SHOULD-1, 2026-12-25, on top of `2728c6c76` (PASSED by REV-G-CART-7, 32 races)
+"That is real speed!" only for a first place; a boy with every gate right on the first try who did not win reads "Every gate right on the first try. You know these facts!".
+Test (focus-run, both sizes): a 3rd-place 15/15 end card has the facts line and not the speed line (with the old line put back, it fails at both sizes).
+Run 8 shard 15 (candidate fb7df0609) and run 9 (f850da76a): both candidates carry the Downhill from before part 7 (no in-page stale tap, no wait for gate 2's card); see `docs/v2-all/handoffs/g-cart-run8/HANDOFF.md`.

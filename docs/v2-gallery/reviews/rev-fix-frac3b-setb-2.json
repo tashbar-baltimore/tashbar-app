@@ -1,0 +1,25 @@
+{
+  "id": "REV-FIX-FRAC3B-SETB-2: FIX-FRAC3B-SETB r2 (v2/app/g3-math/frac3b.js) at exact e74152a74",
+  "reviewer": "independent (built, fixed and reviewed none of frac3b or PV.check): session_01JPKZXDSYPw7HZBdZUg2t7c, lock claude/claim-rev-fix-frac3b-setb-2",
+  "date": "2026-12-25",
+  "how": "Worktree at exact e74152a74, real Chromium (emulated, no sound). The earlier reviewer's recorder (docs/v2-all/handoffs/rev-fix-frac3b-setb/recorder.diff: logs every question put to him in the check) on g2-math-pv with G2ONLY=g3-math/frac3b G2FAILB=1 (sets A and B missed on questions 1-2, set C passed), 2 plays, each 1366 (no miss) and 390 (misses). analyze.py (this folder) splits the record into sets and counts repeats. Builder's checks: g2-math-pv frac3b G2FAILB, check-fresh.js.",
+  "verdict": "NOT PASSED (1 MUST)",
+  "evidence": {
+    "builder_checks": "g2-math-pv frac3b G2FAILB: reaches Done at 1366 (3 stars) and at 390 with misses (2 stars), 0 fails, both plays. check-fresh.js: 1 ok 0 fails.",
+    "set_B": "Set B is new: no question of set A by kind and numbers, no fact twice in a set, it does not open with set A's last facts, at most 2 halves (both plays).",
+    "set_C_play_1_390": "B: cover 2/5/10, name 1/2/4, same 1/2 v 5/8 (cover 1/2/8), cover 2/3/6, name 2/4/8, cover 1/3/6. C: exactly the same six, in the same order, the same-share question even with the same 5/8.",
+    "set_C_play_2_390": "B: cover 2/5/10, name 1/2/8, same (cover 1/2/4), cover 2/4/8, name 1/4/8, cover 1/3/6. C: exactly the same six again."
+  },
+  "must": [
+    "MUST 1 (the MUST of REV-FIX-FRAC3B-SETB, part a, still there for set C): after set B is missed, 'Learn it again' runs PV.reteach before run(makeSet(), 'C') (stage/pv.js PV.check). The reteach asks its own questions, so window.__ai is a reteach question with no ckRound when checkSet is called; checkSet reads that as 'still the same round' and returns set B unchanged. Set C = set B, whose answers he was just shown, in 2 of 2 plays. Set A to B works only because no reteach comes between. Suggested fix (owner decides): do not read the round from window.__ai; a new round is the first call after PV.check's synchronous draw loop, e.g. `if (ckFresh) { make the next set; ckFresh = false; setTimeout(function () { ckFresh = true; }, 0); }` with ckFresh true at the start, or have PV.check pass `which` ('A','B','C') to makeSet. Then check that set C has no question of A or B."
+  ],
+  "should": [
+    "SHOULD 1: the same-share question's first step 'Shade 2/4 in 8 pieces' (set A) and a plain 'Shade the same as 2/4' on 8 pieces (set B, play 2) are the same task to a boy, but their keys differ ('same' vs 'cover'), so set B may ask it again. Key the same-share item's shading step as 'cover' too."
+  ],
+  "good": [
+    "Set B is truly new, never opens with what was just shown, and keeps halves at 2 or fewer.",
+    "Set A stays the fixed fresh set (the old SHOULD 1 fixed).",
+    "One file; the lesson reaches Done at both sizes; no page errors."
+  ],
+  "not_checked": "No real Chromebook, no sound, no person play. Not merged, not published. The builder fixes; this reviewer does not."
+}

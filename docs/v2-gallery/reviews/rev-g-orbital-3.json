@@ -1,0 +1,33 @@
+{
+  "game": "Orbital Expedition proof 3 (v2/app/lab/orbital-expedition/index.html), seat REV-G-ORBITAL-3",
+  "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS (independent; built, fixed and reviewed none of Orbital Expedition)",
+  "owner": "Dot",
+  "date": "2026-12-25",
+  "commit": "39f1544b83e057b7d555427bbe05bdf5656fb932 (page blob 5f4ab87f4)",
+  "verdict": "NOT PASSED: 1 MUST",
+  "how": "Served the exact SHA's v2/app in real Chromium (headless, emulation only, no Chromebook). My own driver plays through the page itself: taps on the map + the big button (touch, 390x844) or arrow keys + Space (1366x768); it reads window.__orbital.state() only to know where the right and wrong places are. No page code changed. 5 runs, 0 page errors.",
+  "runs": [
+    "kF 1366 keys, fluent: whole expedition to EXPEDITION COMPLETE in 95 s, 12/12 first try, page does not scroll.",
+    "tS 390 touch, struggling: two misses on one Mission 1 job, one rectangle miss, two wrong returns on one cargo job, one wrong crate: 121 s, 8/12 first try, 22 decisions; each second miss opened 'Watch me first'.",
+    "kB 1366 keys, 150% text, misses incl. a wrong return: 108 s, 9/12.",
+    "tB 390 touch, 150% text, fluent: 77 s, 12/12.",
+    "c5 390 touch, cold 5 minutes with Play again, 3 s thinking, 3 planned misses: 301 s, two whole expeditions + 8 jobs."
+  ],
+  "passes": [
+    "ORBITAL-2 MUST fixed: the corner number readout (#hud) was hidden and empty on every sample of every run.",
+    "Cargo return is a real delivery: after the crate he must fly to 'dock (x, y)'; a wrong dock counts (attempts, streak 0, no first try) with 'Read across from zero, then up. Find the receiving dock.'; the second wrong return opens 'Watch me first'. No green answer marker during the return (seen at 1366 and 390).",
+    "Miss lines name the slip ('You switched the two numbers. Read across, then up.'; 'You switched across and up. Start at the green base.'); the second miss on a job opens a worked example different from his job.",
+    "Every control 44 px or more at both sizes, also at 150% text; at normal text no control leaves the screen; 1366 no longer scrolls.",
+    "First-try count honest: helped or missed jobs are not counted first try (12/12, 8/12, 9/12 match the plays)."
+  ],
+  "musts": [
+    "MUST-O3 (answer by looks alone): on the return, the three docks are always the asked dock plus one dock 1 to the right and one dock 1 above it (receivingDocks), so the right dock is always the corner of the L. Measured over the whole cargo bank (FLIGHTBANK G3 'walk', 7 items): 7 of 7 have the right dock at the corner, 0 at the edge where it would flip. Screens: 'Deliver cargo to dock (3, 4)' with docks at (3,4), (4,4), (3,5); 'dock (2, 1)' with (2,1), (3,1), (2,2). A boy can learn 'the corner one' and never read the numbers. Place the two other docks so the right one is not always in the same spot of the group (for example the real look-alikes of a switched or off-by-one reading: (y, x), (x±1, y), (x, y±1), mixed), and check it over the bank."
+  ],
+  "shoulds": [
+    "150% text: at 390 the page scrolls 155 px, so the job line and the controls are not on screen together; the down/left/right arrows end up to 52 px below the screen and 'Deliver cargo' at 845 of 844. At 1366 the arrow row ends 6-7 px below the screen (scroll 31 px). Map taps still work.",
+    "390 normal text: the page still scrolls 50 px, with an empty band under the map (ORBITAL-2 SHOULD, still there); the 'UP' axis word is cut at the left edge.",
+    "The worked example is the same in Mission 1 and in the cargo return ('(2, 3): count 2 across, then 3 up'), so a boy who needs help twice sees the same example.",
+    "Cold 5 minutes: the whole expedition takes 77-121 s; after Play again the same three missions start over: in 5 minutes, 9 of 21 different jobs came back (some 3 times); the cargo bank has only 7 jobs.",
+    "With keys, after a miss the button stays off until he moves; fine, but nothing says so."
+  ]
+}

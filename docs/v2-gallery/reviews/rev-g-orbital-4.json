@@ -1,0 +1,35 @@
+{
+  "game": "Orbital Expedition (private lab prototype v2/app/lab/orbital-expedition/index.html)",
+  "reviewer": "3CC session_01F5TiTzfjSzVZdqsPzEGgCU, lock claude/claim-rev-g-orbital-4 at a81655f34; built, fixed and reviewed none of Orbital (not ORBITAL-1/2/3)",
+  "owner": "Dot (G-ORBITAL, claude/claim-g-orbital-expedition)",
+  "date": "2026-12-25",
+  "commit": "a81655f34ca5886eae9848c863343af7b690ab2f (PROOF-4.md is docs-only on top, 4ab9c41c4)",
+  "verdict": "NOT PASSED: 1 MUST (MUST-O4) to the Dot owner, with a 3-line patch. MUST-O3 (dock L-corner) is FIXED. No false credit, no idle credit, no page errors.",
+  "how": "Served the exact SHA's v2/app; real headless Chromium (software GL, emulation, no Chromebook). My own driver (orbdrive.cjs, new, not the owner's or ORBITAL-3's) plays only through the page: held arrow keys, Space/click on the big button, mouse map clicks at 1366; arrow-pad taps and map taps on a touch screen at 390. It reads window.__orbital.state() only to know where the right and wrong places are (return target = returnDock; wrong dock = a real other visible dock; wrong crate = rescueSpots[1]/[2]). Per job a plan: right / wrong once / wrong twice / Help+I can try / Help+Show my path, plus two wrong docks on some cargo jobs and Escape pause. 30 s idle every ~100 s. Canvas pixel check of the docks for any lit or gold marker before help. Separately orbgeo.js runs the page's own choiceSpots / makeReceivingDocks on the real FLIGHTBANK 'walk' items 12,000 times.",
+  "runs": {
+    "1366x768 100% keys": "k100 647 s (10.8 min, 3 expeditions, 36 jobs) and k100b 651 s (3 expeditions, 36 jobs); scroll 0, task + big button + arrows in view 72/72 jobs",
+    "390x844 100% touch": "t100d 348 s (5.8 min, 4 expeditions, 48 jobs, 0 fails); t100b/t100c 272-274 s, 3 expeditions each; scroll 0, all in view",
+    "1366 150% zoom": "1 expedition 0 fails; page scrolls 24 px, arrow pad bottom 516 of 512",
+    "390 150% zoom": "1 expedition 0 fails; page scrolls up to 61 px; task and controls still in view on every job",
+    "1366 / 390 150% text": "1 expedition each, 0 fails, scroll 0",
+    "patched (ORBITAL-CRATES.patch)": "1366 keys 1 expedition + 390 touch 2 expeditions, 36 jobs, 0 fails",
+    "driver notes": "4 stalls in early runs were my driver (it did not expect 'Try another way' after a crate miss + one wrong dock); fixed, then clean."
+  },
+  "passes": [
+    "MUST-O3 fixed: right dock is the middle of the three in 3,924/12,000 samples (chance); sorted position 4,040/4,004/3,956; in real play 15/61. No dock on the base, the crate or an earlier delivery in 61 real cargo jobs. No lit/gold dock before help (pixel check, 61 jobs).",
+    "Credit: 236 real jobs, firstTry true exactly when there was no miss and no help (incl. a wrong dock after a right crate); debrief 'N right on your first try' matched receipts every run; receipts' decision = crate, delivery = returnDock.",
+    "Wrong: 1st miss a plain hint; 2nd miss opens 'Try another way / Watch me first' with a worked example that never shows his answer; wrong answers add no receipt.",
+    "Idle 30 s (x20) and pause: no change to jobs, first tries, decisions or ship; Escape pauses, time stands still.",
+    "All buttons at least 44 px at every size; no horizontal scroll; 0 page errors."
+  ],
+  "musts": [
+    "MUST-O4 (crate found by looks alone): in Cargo rescue the three crates are the right crate plus two of its own neighbours (rescueSpots = choiceSpots(at, swap)), so the right crate is the middle of the group. Page's own code on the real bank, 12,000 jobs: right crate is the unique middle (least total distance) 8,283 times (69%, chance 33%); it is the middle of the three sorted left-to-right 6,558 times (55%). Real play: 48 of 61 cargo jobs (79%). Screens: 'fly 2 across and 3 up' from base (2,0): crates (4,4), (4,3), (5,3) at 1366 (the L corner) and (3,3), (4,3), (5,3) at 390 (the middle of the row). The return docks were fixed this way in proof 4, the crates were not. Patch ORBITAL-CRATES.patch (3 lines): build the trio's shape first, then move it so a random one of the three sits on the answer (crateTrio). With it: unique middle 4,085/12,000 (34%), nearest base 3,858, sorted position 3,709/4,126/4,165; plays clean at both sizes. The patch drops the switched-numbers (swap) crate; the owner may keep a misread crate if the right one's place in the group stays random."
+  ],
+  "shoulds": [
+    "Teaching after two DIFFERENT misses: a wrong crate then one wrong dock (attempts 2) opens 'Try another way' after the first dock miss (seen 4 times). The rule is the same mistake twice; count crate and dock misses apart.",
+    "150% zoom: 1366 arrows 4 px below the screen (scroll 24 px); 390 the page scrolls up to 61 px, 'SPACE RESCUE' is cut at the top and 'Ready to fly!' runs into the map; grid points are 16.6 px apart, so map taps are tight (the arrow pad works).",
+    "390: the 'UP' axis word is cut at the left edge (also seen by ORBITAL-3).",
+    "Cargo return worked example is still (2, 3) / (3, 2), the same as Mission 1."
+  ],
+  "files": "docs/v2-all/handoffs/rev-g-orbital-4/{orbdrive.cjs, orbgeo.js, orbhit.cjs, ORBITAL-CRATES.patch}"
+}

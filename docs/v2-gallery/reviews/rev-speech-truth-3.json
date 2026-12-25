@@ -1,0 +1,32 @@
+{
+  "seat": "REV-SPEECH-TRUTH-3",
+  "exact": "016a8837a",
+  "page": "kriah-site/tools/speech-bench (adapter.js, kit.js, hebrew.js) + docs/kriah/royal/speech-kit (RECEIPT-STRICT-2, strict2/repro2.sh)",
+  "builder": "session_01AAtYymA1PAu7mozDtKdmwc",
+  "reviewer": "session_01JPKZXDSYPw7HZBdZUg2t7c (not the builder, not the earlier reviewer 3CC session_01F5TiTzfjSzVZdqsPzEGgCU)",
+  "date": "2026-12-25",
+  "how": "Mock only: made-up tokens and made-up listener sheets; no audio, no model, no real provider, no child data. Own probes (docs/v2-all/handoffs/rev-speech-truth-3/sprobe.py, xcell.sh, ctl.py) run on old 6f8ee1feb and new 016a8837a in separate worktrees, absolute paths, inputs backed up; plus the builder's strict2/repro2.sh on the new commit.",
+  "verdict": "PASSED (0 MUST, 1 SHOULD)",
+  "must": [],
+  "fixed_from_proof_2": [
+    "Stale --out: old leaves p.csv from the good run after all 5 refusal kinds (pairs swapped, held-out truth missing, phones missing, split not JSON, held-out speaker in --calibrate-from); new removes it in all 5.",
+    "--out naming an input: old runs and overwrites T2.csv (same path, via .., the split file, V1.jsonl; symlink to T2 changes T2); new refuses '--out is one of the input files', inputs unchanged; symlink case replaces only the link, T2 intact.",
+    "Real-format run without a split: old runs with --tau 0.4 and with --calibrate on itself; new refuses both, no file written.",
+    "Invalid SPLIT: old crashes (pairs as string / null -> TypeError) or accepts extra top key, extra pairs key, a code twice; new refuses all 16 bad shapes cleanly, no crash.",
+    "Extra column / extra cell: old accepts an extra header column or cell on AGREED, extra header on KEY-ADJ and ADJUDICATE, and an extra cell on a KEY-ADJ or ADJUDICATE row (xcell.sh, seed 9, 2 disagreements); new refuses each ('row 2 has 5 cells, not 4', 'KEY-ADJ row 2 has 3 cells, not 2'). Truth csv with a notes column refused on both."
+  ],
+  "should": [
+    "Real-format data (mock:false) with --planned-labels --tau 0.4 and no split still runs (exit 0), writes q.csv and prints tallies ('held-out pairs, SAME speaker ...: right 21/25'). It is labelled 'a dry run of the pipe, NOT adjudicated truth: never a result', so no claim leaks, but a hand tau on real-format data is the one path left: refuse it on real runs, or print no tallies there."
+  ],
+  "ok": [
+    "Self-tests: adapter 104 ok 'all ok', kit 47 ok (old 92 / 43); file hashes match RECEIPT-STRICT-2 (kit 514aa881, adapter 4ffd3c1f, hebrew 01cfd6c8); worktree clean afterwards.",
+    "Actual truth is used: flipping 5 held-out V2 RIGHT->NOT_YET changes the headline (right 24/25 -> 20/20, false green 4); tau unchanged 0.3.",
+    "Frozen split holds: with the split, an added --tau 0.9 or --calibrate is ignored (tau stays 0.3 from V1 V3 on calibration pairs); --planned-labels with a split is refused ('pick one').",
+    "Held-out cannot tune: V2 truth changed, and V1/V3 truth on held-out pairs inverted entirely -> tau 0.3 and headline unchanged. Positive control (ctl.py): changing V1/V3 truth on calibration pairs moves tau 0.3 -> NONE (every read to the grown-up), so the check is sensitive.",
+    "Builder repro2.sh on 016a8837a reproduces every refusal and the AGREED control.",
+    "No audio: no audio file in the diff; runs write only .csv/.json/.jsonl/.txt. No accuracy claim: the only match in the added lines is the 'no accuracy claim' disclaimer; all numbers are labelled made-up tokens."
+  ],
+  "scores": {},
+  "scores_note": "Tooling review, no boy-facing screens; no feel/words scores apply.",
+  "shots": []
+}

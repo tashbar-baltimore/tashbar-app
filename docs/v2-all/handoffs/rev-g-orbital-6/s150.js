@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();
+for(const [w,h,dpr] of [[911,512,1.5],[1366,768,1],[1280,720,1.5/1.5],[1024,576,1]]){const ctx=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:dpr});const pg=await ctx.newPage();await pg.goto('http://localhost:8876/lab/orbital-expedition/index.html');await pg.waitForTimeout(600);await pg.click('#launch');await pg.waitForTimeout(500);
+const m=await pg.evaluate(()=>{const g=q=>{const r=document.querySelector(q).getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom)]};return {scrollY,docH:document.documentElement.scrollHeight,ask:g('#ask'),scene:g('#scene'),act:g('#act'),pad:g('[data-key=up]')}});
+console.log(w+'x'+h,JSON.stringify(m),'ask visible with act:',m.ask[0]>=0&&m.act[1]<=h);await pg.screenshot({path:'v150-'+w+'.png'});await ctx.close();}await b.close();})();

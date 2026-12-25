@@ -18136,6 +18136,246 @@
    "teaching": "pass",
    "date": "2026-12-25T05:09Z",
    "note": "LOOK-21-A: local v2 build of this commit, robot g2-math-pv 1366 all right + 390 with misses, 0 fails; Check above the 1366 fold (FIX-SORT-FOLD by session_01JPKZXHCAZ6Jw2Y2MzeX8iG). SHOULD: after a right answer Next can sit just below the 1366 fold (pv.js PV.fb scrolls the feedback only); bracket cards mix capitals (With a sigh / here it is)."
+  },
+  {
+   "lesson": "reading/t0010",
+   "commit": "e15724228e3ea6304518c4ad3daaf87bc2ecd93a",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/e15724228e3ea6304518c4ad3daaf87bc2ecd93a/v2/app/reading",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01JPKZXDSYPw7HZBdZUg2t7c",
+   "builder": "session_0185JPkz9NQxTgRGsGV4c2vT",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "game": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T09:11Z",
+   "note": "LOOK-RR19: robot run 1366 + 390 with misses, all screens looked at; real pictures match the stories"
+  },
+  {
+   "lesson": "reading/t0022",
+   "commit": "e15724228e3ea6304518c4ad3daaf87bc2ecd93a",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/e15724228e3ea6304518c4ad3daaf87bc2ecd93a/v2/app/reading",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01JPKZXDSYPw7HZBdZUg2t7c",
+   "builder": "session_0185JPkz9NQxTgRGsGV4c2vT",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "game": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T09:11Z",
+   "note": "LOOK-RR19: robot run 1366 + 390 with misses, all screens looked at; real pictures match the stories"
+  },
+  {
+   "lesson": "reading/t0026",
+   "commit": "e15724228e3ea6304518c4ad3daaf87bc2ecd93a",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/e15724228e3ea6304518c4ad3daaf87bc2ecd93a/v2/app/reading",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01JPKZXDSYPw7HZBdZUg2t7c",
+   "builder": "session_0185JPkz9NQxTgRGsGV4c2vT",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "game": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T09:11Z",
+   "note": "LOOK-RR19: robot run 1366 + 390 with misses, all screens looked at; real pictures match the stories"
+  },
+  {
+   "lesson": "reading/t0027",
+   "commit": "e15724228e3ea6304518c4ad3daaf87bc2ecd93a",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/e15724228e3ea6304518c4ad3daaf87bc2ecd93a/v2/app/reading",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01JPKZXDSYPw7HZBdZUg2t7c",
+   "builder": "session_0185JPkz9NQxTgRGsGV4c2vT",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "game": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T09:11Z",
+   "note": "LOOK-RR19: robot run 1366 + 390 with misses, all screens looked at; real pictures match the stories"
+  },
+  {
+   "lesson": "reading/t0030",
+   "commit": "e15724228e3ea6304518c4ad3daaf87bc2ecd93a",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/e15724228e3ea6304518c4ad3daaf87bc2ecd93a/v2/app/reading",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01JPKZXDSYPw7HZBdZUg2t7c",
+   "builder": "session_0185JPkz9NQxTgRGsGV4c2vT",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "game": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T09:11Z",
+   "note": "LOOK-RR19: robot run 1366 + 390 with misses, all screens looked at; real pictures match the stories"
+  },
+  {
+   "lesson": "reading/t0032",
+   "commit": "e15724228e3ea6304518c4ad3daaf87bc2ecd93a",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/e15724228e3ea6304518c4ad3daaf87bc2ecd93a/v2/app/reading",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01JPKZXDSYPw7HZBdZUg2t7c",
+   "builder": "session_0185JPkz9NQxTgRGsGV4c2vT",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "game": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T09:11Z",
+   "note": "LOOK-RR19: robot run 1366 + 390 with misses, all screens looked at; real pictures match the stories"
+  },
+  {
+   "lesson": "reading/t0034",
+   "commit": "e15724228e3ea6304518c4ad3daaf87bc2ecd93a",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/e15724228e3ea6304518c4ad3daaf87bc2ecd93a/v2/app/reading",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01JPKZXDSYPw7HZBdZUg2t7c",
+   "builder": "session_0185JPkz9NQxTgRGsGV4c2vT",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "game": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T09:11Z",
+   "note": "LOOK-RR19: robot run 1366 + 390 with misses, all screens looked at; real pictures match the stories"
+  },
+  {
+   "lesson": "reading/t0043",
+   "commit": "e15724228e3ea6304518c4ad3daaf87bc2ecd93a",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/e15724228e3ea6304518c4ad3daaf87bc2ecd93a/v2/app/reading",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01JPKZXDSYPw7HZBdZUg2t7c",
+   "builder": "session_0185JPkz9NQxTgRGsGV4c2vT",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "game": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T09:11Z",
+   "note": "LOOK-RR19: robot run 1366 + 390 with misses, all screens looked at; real pictures match the stories"
+  },
+  {
+   "lesson": "reading/t0047",
+   "commit": "e15724228e3ea6304518c4ad3daaf87bc2ecd93a",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/e15724228e3ea6304518c4ad3daaf87bc2ecd93a/v2/app/reading",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01JPKZXDSYPw7HZBdZUg2t7c",
+   "builder": "session_0185JPkz9NQxTgRGsGV4c2vT",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "game": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T09:11Z",
+   "note": "LOOK-RR19: robot run 1366 + 390 with misses, all screens looked at; real pictures match the stories"
+  },
+  {
+   "lesson": "reading/t0048",
+   "commit": "e15724228e3ea6304518c4ad3daaf87bc2ecd93a",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/e15724228e3ea6304518c4ad3daaf87bc2ecd93a/v2/app/reading",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01JPKZXDSYPw7HZBdZUg2t7c",
+   "builder": "session_0185JPkz9NQxTgRGsGV4c2vT",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "game": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T09:11Z",
+   "note": "LOOK-RR19: robot run 1366 + 390 with misses, all screens looked at; real pictures match the stories"
+  },
+  {
+   "lesson": "reading/t0052",
+   "commit": "e15724228e3ea6304518c4ad3daaf87bc2ecd93a",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/e15724228e3ea6304518c4ad3daaf87bc2ecd93a/v2/app/reading",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01JPKZXDSYPw7HZBdZUg2t7c",
+   "builder": "session_0185JPkz9NQxTgRGsGV4c2vT",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "game": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T09:11Z",
+   "note": "LOOK-RR19: robot run 1366 + 390 with misses, all screens looked at; real pictures match the stories"
+  },
+  {
+   "lesson": "g3-words/ws1",
+   "commit": "e15724228e3ea6304518c4ad3daaf87bc2ecd93a",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/e15724228e3ea6304518c4ad3daaf87bc2ecd93a/v2/app/g3-words",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01JPKZXDSYPw7HZBdZUg2t7c",
+   "builder": "session_01RanvkmNQFv2F4bBDimMPvS",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "game": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T09:11Z",
+   "note": "LOOK-RR19: letter tiles build each word onto the word wall; short lines"
   }
  ]
 }

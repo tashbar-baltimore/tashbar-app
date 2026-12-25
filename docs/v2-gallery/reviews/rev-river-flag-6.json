@@ -1,0 +1,32 @@
+{
+ "id": "REV-RIVER-FLAG-6: fresh cold play of River proof 6 (G-WATER-12) at exact eb7e9d59a (claude/festive-wright-71rmhk-river7): two rows of cargo crates on one stretch",
+ "reviewer": "independent (built, fixed and reviewed none of the River before): session_01884AzBShwfLS2xY1WsYWLJ, lock claude/claim-rev-river-flag-6",
+ "date": "2026-12-25",
+ "kind": "game",
+ "how": "Built exact eb7e9d59a and frozen 4b844148b side by side (v2/build.js). Maths: my own exact-fraction parser (BigInt, not the game's numOf) over every item's cargo plan 12 times (bank.js). Play: my own driver (probe.js), real input only: held arrow keys at 1366, number pad 4/6/5 at 1366, held touches beside the boat plus the Row button at 390; a recorder in the page notes, for every crate row as it ends, the boat x, each crate's x and distance, and what counted. Planned in each run: 10 s idle before row 1, let row 1 go down the middle, miss row 2; a hit 1.95 from a crate's middle; 8 s idle before row 2 then 2.35 off; a row-1 miss then a slow (5 s) right row 2; SLOW=4000 before every rope at 390. Pace: the builder's river9.js FLUENT on both builds, old and new run at the same time on the same machine. Emulated Chromium, software GL: NOT a Chromebook, no sound heard.",
+ "verdict": "PASSED (0 MUST, 2 SHOULD)",
+ "must": [],
+ "good": [
+  "Every crate is real maths: 771 items, 637 with a cargo plan, 415 can get two rows; 7644 plans and 12624 rows checked; 0 problems. Every right crate equals the rope's answer, every look-alike does not, every miss line 'X is Y' is true, no crate repeats in a plan, no hyphen used as a minus. All 12 forms met: frac, frac100, dec, decm, x2, x3, x2m, mix, imp, hund, m4, m6 (e.g. 0.75 -> 75/100 / 65/100; 1 1/4 -> 5/4 / 7/4; 7/8 -> 21/24 / 24/24; -4 -> 0 - 4 / -4 - 4).",
+  "True hits only: across 44 crate rows in 4 runs, a crate counted only when it was within 2.1 of the boat as it reached him (dx 0.01-1.91); every row with no crate that close floated by with nothing counted (dx 2.24 and more). The pictures agree: a hit shows the boat on the crate, a let-go shows it clearly between them. Letting row 1 go says 'It floated by. One more crate is coming.' and row 2 is still a full choice.",
+  "No idle credit: before row 1 (10 s) and before row 2 (8 s) the boat stops 9.00 m short, speed 0, nothing counted or asked, in all 4 runs; the Watch me row never counts.",
+  "Miss lines are short, true and plain: '1 10/24 is 1 5/12, not 1 11/12. 1 11/12 = 1 22/24.'; '1.12 is not 1 1/2. 1 1/2 = 1.5.' (classic slip, no false 'is').",
+  "Keys, number pad and touch all steer and row; 0 page errors in 10 runs; every new-build pace run ended 12 of 12, 3 stars."
+ ],
+ "evidence": {
+  "pace_game_clock": {
+   "W5 1366 number pad": "4b844148b 41 choices in 226.6 s = 10.9/min -> eb7e9d59a 47 in 221.6 s = 12.7/min (+17%)",
+   "W6 390 touch": "30 in 204.5 s = 8.8/min -> 41 in 218.3 s = 11.3/min (+28%)",
+   "W9 1366 keys": "35 in 195.0 s = 10.8/min -> 39 in 186.9 s = 12.5/min (+16%)",
+   "cargo crates per run": "18 -> 23, 9 -> 17, 9 -> 15",
+   "note": "one run each, so noisy: the builder saw no gain at W9, I saw +16%. The old W5 run stopped at 9 of 12 counted while the header said Rope 10: the old rope that never counted, which proof 6 fixes."
+  },
+  "runs": "probe 1366 W5 keys, 1366 W9 number pad, 390 W6 touch, 390 W5 slow (SLOW=4000); pace 3 levels x 2 builds",
+  "current": "After he lets go of the keys the boat still slides 0.3-1.0 sideways before the row: the river current (world.js:476), not aim help; it can push him off a crate (a let-go) but never onto the other one (6.8 apart)."
+ },
+ "should": [
+  "After he lets a row-1 crate row go by, those two boards stay on screen, the largest thing there, beside or in front of the boat while he waits at row 2, and one of them is a right form of the asked number (1366 W9: waiting at '1 more crate that is 4.8' the passed 4 2/10 and 4 8/10 fill the bottom corners; 390 W5: passed 7/3 and 4/3 while 2 1/3 is asked). He can no longer hit them; the real row-2 boards are small behind. After a hit the other crate already sinks; do the same (or fade them) when a row floats by. world.js line 518 path.",
+  "The cargo miss line and 'It floated by' are only shown for 4.5 s (hint()), never said aloud, while the next rope is already rising; the row-2 card '1 more crate that is ...' is not said either. Same in 4b844148b (not new)."
+ ],
+ "not_checked": "No real Chromebook or person; no real voice; holding Up (row hard) through both rows was read in code only (it still needs a crate hit per row to count)."
+}

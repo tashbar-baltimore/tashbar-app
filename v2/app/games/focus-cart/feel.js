@@ -69,8 +69,7 @@ export function feel(o) {
     /* T4: the draft behind Sam */
     if (!o.stageNow || o.stageNow() === 2) { const sam = X.rivals.find((r) => r.name === 'Sam'), d = sam ? sam.s - P.s : 99;   /* the summit: the draft behind Sam */
       if (sam && d > 2 && d < 13 && Math.abs((sam.off || 0) - P.off) < 1.8 && !P.done) F.draftT += dt; else F.draftT = Math.max(0, F.draftT - dt * 2);
-      if (F.draftT > 1.6 && performance.now() - F.draftAt > 10000 && (P.bank || 0) < (o.cap ? o.cap() : 2)) { F.draftT = 0; F.draftAt = performance.now(); P.bank = (P.bank || 0) + 1;
-        o.banner('<b>Draft!</b> Right behind Sam: one more turbo.'); o.sound('game-sfx-crystal', 0.5); } }
+      /* FIX-CUP (REV-G-CART-5 MUST-C1): the draft no longer saves a turbo; every turbo comes from a right answer */ }
   }
   return { frame, F };
 }

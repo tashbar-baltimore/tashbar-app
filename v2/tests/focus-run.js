@@ -66,15 +66,19 @@ module.exports = async function (browser) {
         if (!/\?/.test(box.text)) out.fails.push(`Downhill Run ${tag}: the card asks nothing ("${box.text}")`);
         /* gate 1 right by a TAP on its answer (the craft steers itself), gate 2 wrong by the keys */
         const g1 = await pg.evaluate(() => { const g = window.__run.R.G.list.find((x) => x.q && !x.done); return { i: g.i, rk: g.q.items.findIndex((x) => x.right) }; });
+        /* run 6 flake (FIX-G-CART-6): the stale tap is made in the page on the first frame the green answer shows, so a slow machine cannot let the next card open first */
+        await pg.evaluate((n) => { window.__stale = null; const G = window.__run.G; const f = () => { if (G.log.length > n) { const sp = document.querySelector('#lanes span.right');
+            if (sp && !G.open) { const a0 = G.acted; sp.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })); window.__stale = { tapped: true, acted: G.acted !== a0, open: G.open }; return; }   /* acted: did this tap change anything */
+            if (G.open) { window.__stale = { tapped: false, late: true }; return; } } requestAnimationFrame(f); }; f(); }, g1.i);
         await pg.click(`#lanes span[data-k="${g1.rk}"]`);
         const c0 = await pg.evaluate(() => window.STAGE.cents);
         await pg.waitForFunction((i) => window.__run.G.log.length > i, g1.i, { timeout: 30000 });
         const r1 = await pg.evaluate(() => ({ log: window.__run.G.log.slice(-1)[0], cents: window.STAGE.cents, boost: window.__run.R.P.boost, card: document.getElementById('card').className }));
         if (!r1.log.ok || r1.cents <= c0 || r1.boost > 0.5 || r1.card !== 'ok')   /* G-CART part 2 (Meir 2:46 PM): a right answer no longer surges him forward; turbo is saved and fired by him */ out.fails.push(`Downhill Run ${tag}: a tap on the right answer: ${JSON.stringify(r1)}`);
         /* cold play 12-25: a tap on the last gate's green answer (still on screen while "Right!" shows) must not choose the next gate, whose numbers he has not seen */
-        await pg.click('#lanes span.right', { force: true }).catch(() => {});
-        const stale = await pg.evaluate(() => ({ acted: window.__run.G.acted, open: window.__run.G.open }));
-        if (stale.acted || stale.open) out.fails.push(`Downhill Run ${tag}: a tap on the old answer chose the next gate ${JSON.stringify(stale)}`);
+        await pg.waitForFunction(() => window.__stale, null, { timeout: 10000 }).catch(() => {});
+        const stale = await pg.evaluate(() => window.__stale || {});
+        if (!stale.tapped || stale.acted || stale.open) out.fails.push(`Downhill Run ${tag}: a tap on the old answer chose the next gate ${JSON.stringify(stale)}`);
         await pg.waitForFunction(() => { const g = window.__run.R.G.list.find((x) => x.q && !x.done); return g && g.i === 1 && window.__run.G.open && document.getElementById('card').dataset.gate === '1'; }, null, { timeout: 30000 });   /* part 7: he steers once gate 2's card is on screen (it waits for the last answer's line; a choice before that does not count) */
         const g2 = await pg.evaluate(() => { const g = window.__run.R.G.list.find((x) => x.q && !x.done); return { rk: g.q.items.findIndex((x) => x.right), fi: window.__run.G.cur[1].fi }; });
         /* the skid starts at the miss and runs down in about a second, but the log line can come seconds later (COORD 2026-12-24: read 4-8 s after on
@@ -98,9 +102,10 @@ module.exports = async function (browser) {
         const sg = await pg.evaluate(() => { const out = []; for (let ci = 0; ci < window.__run.courses.length; ci++) { const c = window.__run.build(ci); let at = 0; const th = [];
             c.segs.forEach((g) => { if (th[th.length - 1] !== g.theme) th.push(g.theme); at += g.len; });
             const n3 = c.gates.length / 3, e0 = c.gates[n3 - 1] + 40, e1 = c.gates[2 * n3 - 1] + 40, per = (a, b) => c.rocks.filter((r) => r[0] >= a && r[0] < b).length / ((b - a) / 100);
-            out.push({ th: th.join('>'), r0: per(140, e0), r1: per(e0, e1), r2: per(e1, c.gates[c.gates.length - 1] + 150) }); }
+            const bare = c.gates.slice(n3, 2 * n3).filter((g, j) => !c.rocks.some((r) => r[0] > g + 25 && r[0] < (j === n3 - 1 ? e1 : c.gates[n3 + j + 1] - 50))).length;   /* FIX-G-CART-6: every canyon gate has a rockslide ahead to clear */
+            out.push({ th: th.join('>'), r0: per(140, e0), r1: per(e0, e1), r2: per(e1, c.gates[c.gates.length - 1] + 150), bare }); }
           return { out, line: document.getElementById('mission').textContent }; });
-        if (sg.out.some((o) => !/^(forest|meadow)>canyon>peak$/.test(o.th) || !(o.r1 > o.r0 && o.r1 > o.r2)) || !/^Stage [123] of 3: /.test(sg.line)) out.fails.push(`Downhill Run ${tag}: three stages ${JSON.stringify(sg)}`);
+        if (sg.out.some((o) => !/^(forest|meadow)>canyon>peak$/.test(o.th) || !(o.r1 > o.r0 && o.r1 > o.r2) || o.bare) || !/^Stage [123] of 3: /.test(sg.line)) out.fails.push(`Downhill Run ${tag}: three stages ${JSON.stringify(sg)}`);
         /* G-CART part 2: Space = gas, B = brake, T fires a saved turbo, P pauses exactly where he is */
         await pg.keyboard.down('Space'); const gas = await pg.evaluate(() => window.__run.R.ctx.held.up); await pg.keyboard.up('Space');
         await pg.keyboard.down('KeyB'); const brk = await pg.evaluate(() => window.__run.R.ctx.held.dn); await pg.keyboard.up('KeyB');
@@ -122,8 +127,22 @@ module.exports = async function (browser) {
           F.banner('<b>A</b>', 2000); F.banner('<b>B</b>'); const shown = document.getElementById('banner').textContent;
           return { d0, ahead, behind, v: +(ahead * 17).toFixed(2), shown }; });
         if (fair.d0 < 0 || fair.d0 > 6 || fair.ahead !== fair.behind || fair.v > 25.01 || fair.shown === 'B') out.fails.push(`Downhill Run ${tag}: a fair Sam and whole banners ${JSON.stringify(fair)}`);
+        /* FIX-CUP (REV-G-CART-5 MUST-C1): only right answers win. A wrong portal costs ground and a saved turbo; Sam rides the same full speed (25);
+           with no finger, arrow or tapped lane a bend does not carry him off the road (a boy with 15 of 15 right lost the Cup to the bends between gates) */
+        const cup = await pg.evaluate(async () => { const W = window.__run, R = W.R, F = W.fair, P = R.P;
+          P.bank = 1; P.v = 20; F.onResult(0, { ok: false }); const wrong = { bank: P.bank, v: +P.v.toFixed(1) };
+          P.bank = 1; P.v = 20; F.onNone(0); const skip = { bank: P.bank, v: +P.v.toFixed(1) };   /* FIX-CUP 2: riding past the portals costs at least a wrong one */
+          const t0 = F.lvs.top; F.lvs.top = 4 - 1; const cupLow = F.topOK(); F.lvs.top = 4; const cupOk = F.topOK(); F.lvs.top = t0;
+          let s = F.edge[1] + 20, best = s; for (let x = s; x < s + 400; x += 2) if (Math.abs(R.ctx.C.at(x).curve || 0) > Math.abs(R.ctx.C.at(best).curve || 0)) best = x;
+          W.steerTo(null); R.ctx.held.l = R.ctx.held.r = 0; P.s = best - 10; P.off = 0; P.vo = 0; P.v = 25; P.skid = 0; const curve = R.ctx.C.at(best).curve;
+          await new Promise((ok) => setTimeout(ok, 1500)); return { wrong, skip, cupLow, cupOk, samv: F.samv(), curve: +curve.toFixed(4), off: +Math.abs(P.off).toFixed(2) }; });
+        if (cup.wrong.bank !== 0 || cup.skip.bank !== 0 || cup.skip.v > 12.01 || cup.cupLow || !cup.cupOk || !(cup.wrong.v < 16) || cup.samv !== 25 || !(Math.abs(cup.curve) > 0.002) || cup.off > 0.5) out.fails.push(`Downhill Run ${tag}: only right answers win ${JSON.stringify(cup)}`);
+        /* REV-G-CART-7 SHOULD-1: every gate right on the first try but not first place: he is praised for knowing the facts, not for speed */
+        const slow = await pg.evaluate(() => { const W = window.__run, F = W.fair, G = W.G; G.first = G.right = F.n; G.fixed = []; F.lvs.top = 5; F.endCard({ place: 3, time: 140 }, false, false);
+          const c = [...document.querySelectorAll('.dr-end')].pop(), t = c ? c.innerText : ''; if (c) c.closest('.dr-cover').remove(); return { facts: /You know these facts/.test(t), speed: /real speed/.test(t), head: (t.match(/You (won|finished)[^\n]*/) || [''])[0] }; });
+        if (!slow.facts || slow.speed) out.fails.push(`Downhill Run ${tag}: a slow boy with every gate right (3rd) is praised for knowing the facts, not speed ${JSON.stringify(slow)}`);
         if (errs.length) out.fails.push(`Downhill Run ${tag}: page errors ${errs.slice(0, 3).join(' | ')}`);
-        else out.oks.push(`Downhill Run ${tag}: keys steer, a tap flies to its answer, right pays (no surge), Space gas, B brake, T fires a saved turbo, P pauses exactly, wrong skids and shows the way, the fact comes back, answers clear of the top bar, Sam starts level on the summit and keeps one pace (never above full speed), banners never cover each other, three stages (forest, canyon, peak), a tap on the old answer chooses nothing${W > 900 ? ', typing a number steers to its gate' : ''}`);
+        else out.oks.push(`Downhill Run ${tag}: keys steer, a tap flies to its answer, right pays (no surge), Space gas, B brake, T fires a saved turbo, P pauses exactly, wrong skids and shows the way, the fact comes back, answers clear of the top bar, Sam starts level on the summit and keeps one pace (never above full speed), banners never cover each other, a wrong portal or a gate ridden past costs ground and a saved turbo, the Cup needs 4 summit gates right, a slow 15 of 15 is praised for the facts (not speed), a bend never carries him off the road while he is not steering, three stages (forest, canyon, peak), a tap on the old answer chooses nothing${W > 900 ? ', typing a number steers to its gate' : ''}`);
       } catch (e) { out.fails.push(`Downhill Run ${tag}: ${String(e).slice(0, 200)}`); }
       await ctx.close();
     }
