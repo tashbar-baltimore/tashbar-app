@@ -500,12 +500,12 @@ function cabGet(k) {   /* grab one piece of kind k from its stack */
   if (h.n && (h.k !== k || h.from === 'wagon')) cabDrop();   /* the other pieces go first: into the wagon (or back where they came from) */
   cabJob(done => { const hh = CABS.held; if (hh.n && (hh.k !== k || hh.from === 'wagon')) return done();
     if (hh.n >= 10) { tradeSay('The sling holds ten.'); return done(); }
-    cabAt(KN[k], () => { CABS.held = { k, n: (CABS.held.k === k ? CABS.held.n : 0) + 1, from: 'stack' }; W.cab.hold(KN[k], CABS.held.n); SFX.block(true); later(done, 140); }); }); }
+    cabAt(KN[k], () => { CABS.held = { k, n: (CABS.held.k === k ? CABS.held.n : 0) + 1, from: 'stack' }; W.cab.hold(KN[k], CABS.held.n); SFX.block(true); later(done, 110); }); }); }
 function cabDrop(back) {   /* the sling's pieces into his wagon, one by one; pieces he lifted off go back to their stack (back), or onto the wagon if he drove them over it */
   cabJob(done => { const h = CABS.held; if (!h.n) return done();
     if (h.from === 'wagon' && (back || W.cab.over() !== 'wagon')) return cabAt(KN[h.k], () => { const lh = CABS.hist[CABS.hist.length - 1]; if (lh && lh.d < 0) lh.closed = true; CABS.held = { k: null, n: 0, from: null }; W.cab.hold(null, 0); W.cab.dust(KN[h.k]); SFX.block(false); later(done, 160); });
     cabAt('wagon', () => { const k = h.k, n = h.n, back = h.from === 'wagon'; CABS.held = { k: null, n: 0, from: null }; W.cab.hold(null, 0);
-      let i = 0; (function one() { if (!CABS.on) return done(); change(k, 1); i++; if (i < n) later(one, 90); else { W.cab.dust('wagon'); if (back) { const last = CABS.hist[CABS.hist.length - 1]; if (last && last.k === k && last.d < 0) { last.n -= n; if (last.n <= 0) CABS.hist.pop(); } } else CABS.hist.push({ k, n, d: 1 }); later(done, 120); } })(); }); }); }
+      let i = 0; (function one() { if (!CABS.on) return done(); change(k, 1); i++; if (i < n) later(one, 70); else { W.cab.dust('wagon'); if (back) { const last = CABS.hist[CABS.hist.length - 1]; if (last && last.k === k && last.d < 0) { last.n -= n; if (last.n <= 0) CABS.hist.pop(); } } else CABS.hist.push({ k, n, d: 1 }); later(done, 120); } })(); }); }); }
 function cabLift(k) {   /* the hook takes one piece off his wagon: the kind under the hook (or k) */
   cabJob(done => { const h = CABS.held; if (h.n && h.from !== 'wagon') return done();
     const go = () => { const kn = k ? KN[k] : W.cab.wagonKind(); if (!kn) { tradeSay('Your wagon is empty.'); return done(); } const kk = NK[kn];
