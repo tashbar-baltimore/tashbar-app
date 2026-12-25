@@ -1,0 +1,21 @@
+{
+  "seat": "REV-LOOK21A-FIX",
+  "reviewer": "session_01T4M7XogVSThs6dthWizYv6",
+  "builder": "session_01F5TiTzfjSzVZdqsPzEGgCU",
+  "commit": "4f611a1e8",
+  "date": "2026-12-25T06:23:00Z",
+  "verdict": "PASS",
+  "how": "Robot g2-math-pv (G2ONLY=g5-words/ws4,g6-words/ws9,g6-words/ws15) at 1366x768 and 390x844 on the exact commit, with a page watcher that records any word the spelling test is asking (window.__ai.n) that shows as text in the scene (#pvsc) while PV.inCheck. Same watcher on the parent commit as control.",
+  "evidence": {
+    "ws4_leak_old_parent": "1366: 2 asked words on the trail signs during the test (chart, course); 390: 2 (course, starch). The watcher catches the bug.",
+    "ws4_leak_fixed": "0 at 1366 (4 asked) and 390 (8 asked); screenshot of test item 1: all four signs blank.",
+    "ws9_ws15_leak_fixed": "0 at both sizes.",
+    "robot": "6 ok, 0 fails (3 lessons x 2 sizes), no page errors.",
+    "sort_fold_1366": "ws9 4-pile sort at 1366x768: piles go under the picture, all 4 piles, 6 words and Check on screen with no scroll before he sorts. ws15 practice screens 768 tall except one spell screen (832, Next still on screen).",
+    "phone_390": "ws9 build-the-word and sort screens fit; Check on screen."
+  },
+  "should": [
+    "ws9 at 1366: after he fills the piles, the semi pile grows and the page becomes 928 tall; its last word is below the fold. Check and Next stay on screen, so nothing is blocked."
+  ],
+  "look_record": "Not added: look.js needs a look link that plays these exact files. Add it (ws4, g6 ws9, g6 ws15) after COORD integrates 4f611a1e8 and a look link exists; any reviewer who is not session_01F5TiTzfjSzVZdqsPzEGgCU may add it."
+}
