@@ -117,13 +117,14 @@ const BONK = ['Bonk! The rock is fine. So are you!', 'Bump! Jump next time: J, o
 const STREAK = ['NITRO! 3 in a row!', 'NITRO again! You are flying!', 'Super NITRO!'];
 let lastQuip = 0, lastLine = '';
 /* REV-G-CART-10 SHOULD: what the game says. × and = are said as words; a correction ("5 times 7 is 35.") is never cut off by the next
-   line (the depot, the next gate): that line waits until the correction is said. o: 'fix' (a correction, protected), 'now' (How to do it) */
+   line (the depot, the next gate): that line waits until the correction is said. o: 'fix' (a correction, protected), 'how' (How to do it: waits only for a correction) */
 let talkHold = 0, talkWait = null;
 function talk(t, o) { const line = String(t || '').replace(/\s*×\s*/g, ' times ').replace(/\s*=\s*\?/g, ' is what').replace(/\s*=\s*/g, ' is ').replace(/\s+/g, ' ').trim(), t0 = performance.now();
   clearTimeout(talkWait); talkWait = null;
   const busy = () => performance.now() < talkHold || !!(window.speechSynthesis && speechSynthesis.speaking && !S.mute);
   const go = () => { S.speak(line); talkHold = o === 'fix' ? performance.now() + 900 + line.split(' ').length * 420 : 0; };
-  if (o === 'now' || o === 'fix') return go();   /* How to do it and a correction speak at once */
+  if (o === 'now' || o === 'fix') return go();   /* a correction speaks at once */
+  if (o === 'how') { (function wait() { if (performance.now() < talkHold) { talkWait = setTimeout(wait, 150); return; } talkWait = null; go(); })(); return; }   /* How to do it: after the correction it follows (cold run 12-25: it cut '4 times 4 is 16.'), before anything else */
   (function wait() { if (busy() && performance.now() - t0 < 4500) { talkWait = setTimeout(wait, 150); return; } talkWait = null; go(); })(); }   /* any other line waits for the one being said (latest line wins) */
 function say(t, who) { const el = $('toast'); if (!el || G.fin) return; if (performance.now() < banUntil) { clearTimeout(say.w); say.w = setTimeout(() => say(t, who), banUntil - performance.now() + 120); return; } const line = who ? '<b>' + esc(who) + ':</b> ' + esc(t) : esc(t); if (line === lastLine) return; lastLine = line;
   el.innerHTML = line; el.style.opacity = 1; clearTimeout(say.t); say.t = setTimeout(() => { el.style.opacity = 0; }, 1900); }
@@ -181,7 +182,7 @@ function howTo(it, stuck) {
   R.pause(true); session.pause(); const w = FM.way(it, LV.id), cover = document.createElement('div'); cover.className = 'dr-cover';
   cover.innerHTML = '<div class="dr-panel" role="dialog" aria-label="How to do it"><h2>How to do it: ' + nb(esc(it.a + ' × ' + it.b)) + '</h2>' + dots(w) +
     '<ol>' + w.steps.map((s) => '<li>' + nb(esc(s)) + '</li>').join('') + '</ol><button class="st-go" type="button">Back to the race</button></div>';
-  ui.appendChild(cover); talk(w.steps.join(' '), 'now');
+  ui.appendChild(cover); talk(w.steps.join(' '), 'how');
   const go = cover.querySelector('.st-go'); go.focus();
   go.onclick = () => { K.hush && K.hush(); cover.remove(); if (stuck) P.step = 0; R.pause(false); session.go(); try { R.ctx.renderer.domElement.focus(); } catch (e) {} };
 }
@@ -363,7 +364,13 @@ function begin() {
   R.pause(true); window.__run.R = R; addGoat();
   G.feel = feel({ R, THREE, LP, LVS, gates: c.gates, spans: SPANS, crystals: SG - 1, fields: [EDGE[0] - 20, EDGE[1]], stageNow: () => LVS.stage, cap: () => LP.cap, load: R.ctx.load, say, banner, sound: (n, v) => K.sound(n, v), missionShow }); window.__run.feel = G.feel.F;
   setInterval(() => { if (!R) return; $('place').textContent = ord(R.P.place); $('place').className = 'p' + R.P.place; rubber(); }, 300);
-  let tf = performance.now(); (function tick() { const now = performance.now(), ms = now - tf, dt = ms > 1500 ? 0 : Math.min(0.25, ms / 1000); tf = now;   /* REV-G-CART-10 (slow frames): the same step as the race loop, so on a slow Chromebook steering and the depot brake never run ahead of the sled */ steerTick(dt); taskTick(dt); goatTick(); if (G.feel && !R.paused) G.feel.frame(dt); requestAnimationFrame(tick); })();
+  /* REV-G-CART-10 (racing after a stop): a pause (the depot, the ditch, How to do it, Pause) lets go of every held key in the race loop. A key
+     he still holds down comes back at once when the race runs again (not only after the keyboard's repeat, and never with the race still waiting) */
+  const PHYS = new Set(), GAS = ['Space', 'ArrowUp', 'KeyW', 'Numpad8', 'Numpad0'], BRK = ['KeyB', 'ArrowDown', 'KeyS', 'Numpad2', 'NumpadDecimal'];
+  addEventListener('keydown', (e) => PHYS.add(e.code), true); addEventListener('keyup', (e) => PHYS.delete(e.code), true); addEventListener('blur', () => PHYS.clear());
+  const reheld = () => { if (!R || R.paused || R.P.done || TK.cur || $('paused').className === 'on') return; const h = R.ctx.held;
+    if (!h.up && !h.dn && GAS.some((c) => PHYS.has(c))) h.up = 1; else if (!h.dn && !h.up && BRK.some((c) => PHYS.has(c))) h.dn = 1; };
+  let tf = performance.now(); (function tick() { reheld(); const now = performance.now(), ms = now - tf, dt = ms > 1500 ? 0 : Math.min(0.25, ms / 1000); tf = now;   /* REV-G-CART-10 (slow frames): the same step as the race loop, so on a slow Chromebook steering and the depot brake never run ahead of the sled */ steerTick(dt); taskTick(dt); goatTick(); if (G.feel && !R.paused) G.feel.frame(dt); requestAnimationFrame(tick); })();
   countdown(() => { R.pause(false); session.go(); G.started = true; const c0 = COURSES[G.ci]; setTimeout(() => { banner('<b>' + esc(c0.say) + '</b>'); }, 300); });
 }
 
