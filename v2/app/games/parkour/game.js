@@ -271,7 +271,7 @@
     delete document.documentElement.dataset.pkMiss;
     const J = JOBS[R.job].id, tag = it.model ? '<span class="pk-tag">Watch me</span>' : it.coach ? '<span class="pk-tag pk-we">Together</span>' : it.tries ? '<span class="pk-tag pk-again">Try again</span>' : '';
     const ask = J === 'lift' ? 'Ride from ' + N(it.a) + '. Stop on the answer floor.' : J === 'run' ? 'Leap into the door on the answer level.' : 'Type the change: end \u2212 start. Down is \u2212.';
-    const sum = J === 'zip' && (R.M.id === 'R' || it.model || it.coach || it.tries);   /* the end − start sum is shown to a Rookie and on a guided call; a Runner works it out */
+    const sum = J === 'zip' && (it.model || it.coach || it.tries);   /* the end − start sum is shown only on a guided call; after Together he sets it up himself (REV-ADV-PARKOUR SHOULD 1) */
     card(tag + '<p class="pk-ask"><span class="pk-num">' + esc(sum ? N(it.e) + ' \u2212 ' + B.P(it.s) : it.q) + '</span>' + (sum ? '<span class="pk-sub">' + esc(it.q) + '</span>' : '') + '</p><p class="pk-q">' + esc(ask) + '</p>' + sayBtn(J === 'zip' ? it.say + '. What is the change?' : it.say));
     coach(it.coach ? '<b>Together:</b> ' + esc(B.howTo(it)[1]) : '');
     if (!it.model && !it.coach && !it.tries) say(J === 'zip' ? it.say : it.say);
@@ -440,7 +440,7 @@
     $('#ru').onclick = () => runClimb(-1); $('#rd').onclick = () => runClimb(1); hold($('#rs'), 'l'); hold($('#rf'), 'r'); $('#rj').onclick = () => runJump(); $('#bwall').onclick = () => wallRun();
   }
   const tierY = (i) => { const d = phone ? [0.5, 0.76] : [0.45, 0.79];
-    let t0 = Math.max(VH * d[0], band.top + 78), t2 = Math.min(VH * d[1], (band.bot || VH) - 28); if (t2 - t0 < 120) t2 = Math.min(VH - 30, t0 + 120);
+    let t0 = Math.max(VH * d[0], band.top + 92), t2 = Math.min(VH * d[1], (band.bot || VH) - 28); if (t2 - t0 < 120) t2 = Math.min(VH - 30, t0 + 120);
     return t0 + (t2 - t0) * i / 2; };
   function runAsk(it) {
     const r = rng((it.ans + 50) * 131 + run.seg * 7);
@@ -532,6 +532,7 @@
       else { cx.fillStyle = '#7b766e'; cx.fillRect(-10, y + 6, xe + 10, 14); }
     }
     /* pass 2: the surface he runs on, its signs, what is on it */
+    const plates = [];
     for (let i = 0; i < 3; i++) {
       const y = tierY(i), v = lv[i];
       if (v > 0) { cx.fillStyle = '#3b3436'; cx.fillRect(-10, y - 2, xe + 10, 9); cx.fillStyle = '#c9a48a'; cx.fillRect(-10, y - 6, xe + 10, 5); }
@@ -554,9 +555,10 @@
         cx.fillStyle = glow ? '#1a9e4b' : res && res.tier === i ? (res.ok ? '#ffe28a' : '#ff8a6a') : '#2c1f18'; cx.fillRect(dx + 20, y - 78, 54, 78);
         cx.fillStyle = '#6a4630'; cx.fillRect(dx + 20 + open * 46, y - 78, 54 - open * 46, 78); cx.fillStyle = '#d9b44a'; cx.fillRect(dx + 64 - open * 40, y - 42, 4, 4);
         cx.fillStyle = 'rgba(205,232,245,.7)'; cx.fillRect(dx + 100, y - 100, 40, 44); cx.fillRect(dx + 170, y - 100, 40, 44);
-        levelSign(dx + 84, y - 72, v, true, glow);
+        plates.push([dx + 84, y - 72, v, glow]);   /* drawn after every storey, so a squeezed level above never covers it (REV-ADV-PARKOUR SHOULD 4) */
       }
     }
+    for (const q of plates) levelSign(q[0], q[1], q[2], true, q[3]);
     const sl = 'Street 0'; cx.font = '800 15px system-ui'; cx.textAlign = 'left'; cx.textBaseline = 'middle'; const w = cx.measureText(sl).width + 16;
     const slx = streetY > VH - 230 ? 100 : 8; cx.fillStyle = 'rgba(26,122,60,.95)'; cx.fillRect(slx, streetY - 12, w, 24); cx.fillStyle = '#fff'; cx.fillText(sl, slx + 8, streetY);
     /* the courier */

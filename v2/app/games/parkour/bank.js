@@ -76,6 +76,8 @@
     add(ans + (ans > 0 ? 1 : -1), 'count'); add(ans - (ans > 0 ? 1 : -1), 'count');
     return out;
   }
+  /* a stop that is no named slip still gets the move (REV-ADV-PARKOUR SHOULD 3): "From 4, go down 7." */
+  const moveHint = (it) => { if (it.kind === 'chg') return 'Change = end − start.'; const mv = it.op === '+' ? it.b : -it.b; return 'From ' + N(it.a) + ', go ' + (mv > 0 ? 'up ' : 'down ') + Math.abs(mv) + '.'; };
   const LINE = {
     sign: (it, v) => N(v) + ' is on the wrong side of 0.',
     sizes: () => 'Up and down cancel. Take the smaller size away.',
@@ -86,8 +88,8 @@
     downneg: () => 'Going down is negative. Change = end \u2212 start.',
     upplus: () => 'Going up is positive. Change = end \u2212 start.',
     cross: () => 'Crossing 0: add the part above and below.',
-    high: (it, v) => N(v) + ' is too high.',
-    low: (it, v) => N(v) + ' is too low.'
+    high: (it, v) => N(v) + ' is too high. ' + moveHint(it),
+    low: (it, v) => N(v) + ' is too low. ' + moveHint(it)
   };
   function judge(it, v) {
     v = +v; if (v === it.ans) return { ok: true };
@@ -124,13 +126,15 @@
       if (c[i][1] === 'count' && c[j][1] === 'count') continue;
       const all = [it.ans, c[i][0], c[j][0]].sort((p, q) => q - p);
       if (all[0] - all[1] === 1 && all[1] - all[2] === 1) continue;
-      by[all.indexOf(it.ans)].push(all);
+      by[all.indexOf(it.ans)].push({ all, nc: (c[i][1] === 'count') + (c[j][1] === 'count') });
     }
     const ok = [0, 1, 2].filter((k) => by[k].length);
     if (!ok.length) return [it.ans + 4, it.ans, it.ans - 3];
     /* the middle is the easiest place to make, so when all three places are possible the middle is picked less (measured in v2/tests/parkour.js) */
     const k = ok.length === 3 ? pick([0, 0, 0, 1, 1, 2, 2, 2], r) : pick(ok, r);
-    return pick(by[k], r);
+    /* the real sign and take-away-a-negative slips come first; an off-by-one door only when nothing else fits (REV-ADV-PARKOUR SHOULD 2) */
+    const best = by[k].filter((p) => p.nc === 0);
+    return pick(best.length && r() < 0.8 ? best : by[k], r).all;
   }
 
   /* a shift: 8 lift calls, 8 rooftop doors, 6 zip lines; the first of each job is Watch me, the second is done together */

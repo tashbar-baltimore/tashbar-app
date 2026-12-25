@@ -46,6 +46,12 @@ Scores: fun 3, movement 3, art 3, skill-driven 3, progression 3, teaching 4, pla
 - SHOULDs done: Rookie never deals 10 + (−11) (pn range bug; every number now within the mission's limit, checked over 12,000 deals); doors now top 28 / middle 35 / bottom 37 % (was 25/30/45); 0 − (−5) answered −5 is named take-away-a-negative; zip "From −3 to −9" typed −12 is named "Change is end minus start."; the lift miss frames both the floor he chose and the right one; spoken steps say "1 plus negative 2"; only first-try deliveries light windows; payoff is the lit harbour city (`baltimore-skyline.webp`, library).
 - Not done (next layer): each run call still about 11 s and is a 3-door pick (the lift and the zip are the real skill moves); "Street 0" tag can touch the 18 plate at 911.
 
+## Independent review REV-ADV-PARKOUR (session_01MRZDZK, fresh) on 1863ceb: PASSED, 0 MUST, 4 SHOULD, all done
+- SHOULD 1: the zip card writes end − start only on a guided call (Watch me, Together, a come-back); after Together he sets it up himself (Rookie too).
+- SHOULD 2: run doors favour the real slips: an off-by-one door only 1 in 5 when another real slip fits (wrong doors now sizes 32 %, sign 28 %, count 24 %, both 9 %, take-away-a-negative 8 %; places still 28/35/37 %).
+- SHOULD 3: a lift stop that is no named slip says the move: "5 is too high. From 18, go down 20." (zip: "Change = end − start.").
+- SHOULD 4: door plates are drawn after every storey, so a squeezed level never covers the plate below it (911x512 checked).
+
 ## Next (exact)
 1. Fresh independent review of the rev2 fixes (REV-ADV-PARKOUR seat, not this session): cold play at 1366 keys + 390 touch + 150%, the three jobs, a struggling run and a fluent run, "would you play again?".
 2. Fix what it finds; then COORD: V2Money id + HALF.map line above.
