@@ -119,7 +119,7 @@ function story(then) {
 }
 function stars(n) { return '<span class="rv-stars">' + [1, 2, 3].map(i => '<b class="' + (i <= n ? 'on' : '') + '">★</b>').join('') + '</span>'; }
 function map() {
-  if (W.rival) W.rival(false); W.clear();
+  if (W.rival) W.rival(false); W.clear(); if (W.lockOff) W.lockOff(); if (W.hbOff) W.hbOff(); ['#lockpad', '#hbpad'].forEach(q => { const e = $(q); if (e) e.remove(); });
   W.ride(false); K.music.play('game-music-play'); W.goal(chOf(nextLevel().id).lv.filter(l => passed(l.id)).length / chOf(nextLevel().id).lv.length);
   const nx = nextLevel(), ch = chOf(nx.id);
   /* the way down the river: a stop per level, the boat at his place, the harbour shul at the end (the painted map, order GAME-RIVER-1 item 7, replaces this) */
@@ -543,8 +543,10 @@ function twin(it) {
 function lockFits(it) { const L = it && it.line; if (!L || it.from || Math.abs(L.lo) > 1e-9 || !(L.tick > 0)) return false;
   const max = Math.round((L.hi - L.lo) / L.tick), v = rightV(it.lv, it.i), n = v / L.tick;
   return Math.abs(max * L.tick - (L.hi - L.lo)) < 1e-9 && max >= 4 && max <= 24 && Math.abs(n - Math.round(n)) < 1e-6 && n >= 1.5 && n < max && Math.abs(v - Math.round(v)) > 1e-9; }
-function lockItem(it) { if (lockFits(it)) return it;
-  const L = B.level(it.lv), used = new Set(R.q.filter(x => x.lv === it.lv).map(x => x.i)), ok = L.items.map((_, j) => j).filter(j => j !== it.i && !used.has(j) && lockFits(B.item(it.lv, j)));
+function lockItem(it) { const pend = new Set(R.again.filter(a => a.it.lv === it.lv).map(a => a.it.i));   /* never the same question as a rope still to come back */
+  if (lockFits(it) && !pend.has(it.i)) return it;
+  const L = B.level(it.lv), used = new Set(R.q.filter(x => x.lv === it.lv).map(x => x.i).concat([...pend])), ok = L.items.map((_, j) => j).filter(j => j !== it.i && !used.has(j) && lockFits(B.item(it.lv, j)));
+  if (!ok.length) ok.push(...L.items.map((_, j) => j).filter(j => j !== it.i && !pend.has(j) && lockFits(B.item(it.lv, j))));   /* a small bank: one already in the run, never one still to come back */
   if (!ok.length) return null; const t = B.item(it.lv, ok[Math.floor(Math.random() * ok.length)]); t.review = it.review; return t; }
 let lockDec = false;   /* a decimal rope: the lock speaks in decimals (0.1, 1.2), never 12/10 */
 function stepWord(tk) { if (lockDec) return fmtN(tk); const d = Math.round(1 / tk); return d > 1 && Math.abs(d * tk - 1) < 1e-9 ? '1/' + d : fmtN(tk); }

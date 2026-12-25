@@ -695,6 +695,7 @@ export async function createWorld(canvas) {
     lockPour(dn) { if (!lk.on || !lk.ready || lk.free) return lk.n; const n = Math.max(0, Math.min(lk.max, lk.n + dn)); if (n !== lk.n) { lk.n = n; if (dn > 0) foam(-3, lk.g.position.z - 10.6, 18, 3, 1.4); } return lk.n; },
     lockSet(n) { if (lk.on) lk.n = Math.max(0, Math.min(lk.max, n)); },
     lockOpen() { if (lk.on) lk.free = true; },
+    lockOff() { lk.on = false; lk.g.visible = false; lk.cb = null; lk.n = 0; lk.k = 0; },   /* a new run never meets an old lock */
     /* THE HARBOUR: harbour(line, n) builds the wall with n marks; hbHook(label) hangs the next crate; hbMove(dk) moves it one mark; hbDrop() puts it down */
     harbour(line, n) { hbOff(); camera.updateMatrixWorld(); const D = 11, hh = D * Math.tan(camera.fov * Math.PI / 360), hw = hh * camera.aspect, tall = camera.aspect < 0.8;
       hb.n = n; hb.w = Math.min(hw * 2 * 0.86, hh * 2 * 1.5) * (1 - 0.08); hb.cs = hb.w * (tall ? 0.22 : 0.1); const W2 = hb.w / (1 - 0.08), ph = W2 * (tall ? 0.2 : 0.1);
