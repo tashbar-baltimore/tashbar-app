@@ -101,7 +101,8 @@ async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positi
       const cover = await p.evaluate(() => { const g = document.querySelector('.rj-guide:not([hidden]) p'); if(!g) return []; const b = g.getBoundingClientRect();
         return [...document.querySelectorAll('.rj-on, .rj-say, .rj-peg, .rj-track, .rj-blend')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.left < b.right - 2 && r.right > b.left + 2 && r.top < b.bottom - 2 && r.bottom > b.top + 2; }).map(e => e.className); });
       ok(!cover.length, `${tag} ${t}: the guide's bubble covers nothing he reads${cover.length ? ' (covers ' + cover.join(', ') + ')' : ''}`);
-      const miss = o.missRead && (t === 'read' || t === 'row') && (seen.missDone || 0) < (o.missTwice ? 2 : 1); if(miss) seen.missDone = (seen.missDone || 0) + 1;
+      let miss = o.missRead && (t === 'read' || t === 'row') && (seen.missDone || 0) < (o.missTwice ? 2 : 1); if(miss) seen.missDone = (seen.missDone || 0) + 1;
+      if(o.gateMiss && t === 'gate' && (seen.gateMissed || 0) < o.gateMiss){ miss = true; seen.gateMissed = (seen.gateMissed || 0) + 1; }
       await scoreIt(p, how, !miss); if((t === 'read' || t === 'row') && !miss && firstRight === null) firstRight = Date.now(); await p.waitForTimeout(t === 'gate' ? 1900 : 650); continue; }
     if(t === 'end'){ await shot(p, tag + '-end'); break; }
     await p.waitForTimeout(300); }
@@ -177,6 +178,18 @@ async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positi
     await p.waitForFunction(() => /Try again/.test((document.querySelector('.rj-go') || {}).textContent || '')); const msg = (await p.textContent('.rj-card p')).trim(); await shot(p, '1366-mic-' + kind);
     ok(kind === 'blocked' ? /blocked/.test(msg) : /No microphone/.test(msg), `mic ${kind}: "${msg}"`);
     await p.click('.rj-adult'); await p.waitForSelector('.rj-scroll .rj-heb, .rj-signs .rj-sign'); const m = await p.evaluate(() => window.RoyalJourney.reader().mic); ok(m === 'adult', `mic ${kind}: the grown-up listens, the probe starts (mic=${m})`); await ctx.close(); }
+
+  // REV-B-NEXT MUST-1: three gate misses: after the 2nd, back to the teaching, then the gate again (still last); after the 3rd the lamp waits and the chapter ends on an easy success
+  { const {ctx, p} = await ctxFor(b, false); await p.goto(url); await p.evaluate(() => window.RoyalJourney.reset()); await p.click('.rj-go'); await p.fill('#rjname', 'Gatemiss'); await p.click('.rj-go');
+    let n = 0; while(!(await p.$('.rj-banner .rj-big')) && n < 16){ await p.waitForSelector('.rj-on .rj-heb, .rj-signs .rj-sign:not([disabled]), .rj-banner .rj-big', {timeout:8000}); if(await p.$('.rj-banner .rj-big')) break;
+      if(await p.$('.rj-signs .rj-sign:not([disabled])')){ await p.click('.rj-signs .rj-sign'); n++; await p.waitForTimeout(700); continue; } await scoreIt(p, 'mouse', false); n++; await p.waitForTimeout(150); }
+    await act(p, 'mouse', '.rj-go'); const res = await playChapter(p, 'mouse', '1366-gatemiss', {gateMiss:3});
+    const g = await p.evaluate(() => { const c = window.RoyalJourney.reader().ch, st = c.steps, gi = st.map((x, i) => x && x.t === 'gate' ? i : -1).filter(i => i >= 0), lastGate = gi[gi.length - 1];
+      const after2 = st.slice(gi[1] - 3 < 0 ? 0 : gi[0] + 1, gi[2] || st.length).some(x => x && x.t === 'teach' && x.back), easy = st.slice(lastGate + 1).filter(x => x && x.t === 'read' && x.easy);
+      const ev = window.RoyalJourney.reader().events, lastRead = ev.filter(e => e.mode === 'read').slice(-1)[0];
+      return {gates:gi.length, after2, easy:easy.length, passed:c.passed, last:lastRead ? lastRead.result + ' ' + lastRead.itemId : null}; });
+    ok(g.gates === 3 && g.after2 && g.passed === false && g.easy >= 1 && /^right/.test(g.last || ''), `1366 three gate misses: teaching again after the 2nd, the gate 3 times, the lamp waits, and he ends on an easy success read (${JSON.stringify(g)})`);
+    await shot(p, '1366-gatemiss-end'); await ctx.close(); }
 
   // REV-ROYAL-NEXT MUST-2: the parent's form from For grown-ups: "Save and go on" is on screen and nothing covers it, at both sizes
   for(const phone of [false, true]){ const {ctx, p} = await ctxFor(b, phone), W = phone ? 390 : 1366;

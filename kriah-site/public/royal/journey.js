@@ -541,7 +541,12 @@ function gate(s, c){ if(s.done) return step(); const it = s.it; room(c.lesson, '
     if(ok){ s.done = 1; c.passed = true; c.mile = 3; R().done[c.id] = R().done[c.id] || day(); save(); top(true); room(c.lesson, 'light'); guide('cheer', it.mean ? `You read it: "${it.mean}". Your lamp is lit!` : 'You read it! Your lamp is lit!'); score(''); sparks($('.rj-gatesign'), 24);
       $('.rj-gatesign').classList.add('open'); setTimeout(step, RM() ? 300 : 1750); }
     else { const n = c.misses['gate'] = (c.misses['gate'] || 0) + 1; save();
-      if(n >= 2){ c.passed = false; save(); return step(); }
+      if(n >= 3){ c.passed = false;   // REV-B-NEXT MUST-1: the lamp waits for next time, but the chapter still ends on a success: one easy sign he knows
+        const NX = window.RoyalNext, e = NX && NX.easySign ? NX.easySign(null, R().events, window.RoyalRecords ? window.RoyalRecords.dayOf(now()) : 0, it.show) : null;
+        if(e) c.steps.splice(c.k + 1, 0, {t:'read', it:{show:e, say:(P.letters[e] || {}).name || e, kind:'name'}, easy:true});
+        save(); return step(); }
+      if(n === 2){ const backs = [...new Set(String(it.show).split(/\s+/))].map(x => teachStepOf(x, c)).filter(Boolean).slice(0, 2);   // missed twice: back to the teaching of its signs, then the gate once more (still last)
+        if(backs.length){ c.steps.splice(c.k + 1, 0, ...backs.map(m => ({t:'teach', it:m, back:1})), {t:'gate', it}); save(); return step(); } }
       const fresh = it.skills && it.skills.length === 2 && /\s/.test(it.show) ? Object.assign({}, it, {show:it.show.split(/\s+/).reverse().join(' '), say:String(it.say).split(', ').reverse().join(', '), skills:it.skills.slice().reverse()}) : it;   // lane B: a look-alike pair comes back in the other order, so the retry is a fresh read, not an echo of what was just said
       c.steps.splice(c.k + 1, 0, {t:'repair', it, n:1}, {t:'gate', it:fresh}); save(); step(); } }); }
 
