@@ -986,6 +986,15 @@
         { x: Z1(p - o * Math.abs(a)), slip: 'count', why: 'That is ' + pl(w + o, 'jump') + '. Make ' + w + '.' }],
         why: w + ' jumps of ' + nm(a) + ' = ' + nm(p) + '.' });
     });
+    /* REV-GORGE (2026-12-24): minus times minus on the rope: the same signs make plus, so the place is to the right of zero (the gorge needs
+       find-the-place ropes with the answer at the right end too; the ones above all land left of their sign mistake) */
+    [[-3, -1.5], [-2, -1.5], [-4, -1], [-2, -2]].forEach(function (x) {
+      var w = x[0], a = x[1], p = w * a, W = Math.abs(w), A = Math.abs(a);
+      push(W16, { kind: 'spot', h: 2, t: 'Steer to ' + nm(w) + ' × ' + sg(a) + '.', say: 'Steer to ' + say(Z1(w)) + ' times ' + say(Z1(a)) + '.', line: zr(5, 0.5, 5), right: Z1(p), cands: [
+        { x: Z1(-p), slip: 'sign', why: 'Same signs: plus. ' + W + ' jumps of ' + nm(A) + ' go above zero.' },
+        { x: Z1(p - A), slip: 'count', why: 'That is ' + pl(W - 1, 'jump') + '. Make ' + W + '.' }],
+        why: 'Same signs: plus. ' + W + ' jumps of ' + nm(A) + ' = ' + nm(p) + '.' });
+    });
     [[-0.5, 4], [-1.5, -2], [2.5, -2], [-0.4, -5], [1.2, -3], [-0.3, -4], [-2, 0.5], [0.6, -5]].forEach(function (x) {
       var a = x[0], b = x[1], p = Math.round(a * b * 100) / 100;
       push(W16, { kind: 'pick', h: 2, t: 'Steer to ' + nm(a) + ' × ' + sg(b) + '.', say: 'Steer to ' + say(Z1(a)) + ' times ' + say(Z1(b)) + '.', line: zr(10, 1, 5), right: Z1(p), cands: [
