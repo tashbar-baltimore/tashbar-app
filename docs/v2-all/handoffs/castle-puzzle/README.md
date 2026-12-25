@@ -43,3 +43,56 @@ a fast **Chazara Hall** (4 in a row, no walking between them), and the crest roo
 
 ## Review seat
 **REV-G-CASTLE-PUZZLE**: independent cold play of this proof by a session that did not build it, at the exact SHA in the post, both sizes, all three wings: what he does with the skill in each wing, worked example, miss and help, idle and pause, no false credit, every answer re-solved against its bank. Not claimed yet.
+
+---
+
+# Proof 2: `v2/app/lab/castle-puzzle-2/` (proof 1 left as it is)
+
+Proof 1 stays frozen at **c4727ebcf6d204417c2af8ee222391a1b50f6c84** (`v2/app/lab/castle-puzzle/` has not changed since). Proof 2 is a separate folder, so both can be played side by side.
+Open it locally: http://localhost:8875/v2/app/lab/castle-puzzle-2/. QA: `node docs/v2-all/handoffs/castle-puzzle/qa2.cjs [fluent|struggle|all] [1366|390|all]` (QA_SHOTS=dir saves pictures).
+
+## What is new (what he does, not a new coat of paint)
+- **Grade 4 rail pad.** Under the picture is a big strip with one button per rail step (at least 46 px wide; it scrolls with him), plus Step back, Step on, Drop anchor and Pull lever. On a phone he never has to hit a 13 px tick. The lamp step, his own step and the anchor are marked on the pad and on the rail.
+- **Teaching in steps after repeated misses.** A 2nd miss opens a step-by-step list, and he has to do each step. A wrong step gets a correction right away:
+  - Gate: "That is more than 2 beams. Take one back (X)."
+  - Bridge: a wrong block bounces back off the plank with the rule ("ou does not spell this sound in howl ...").
+  - Drawbridge: "Past it: that is more than 4 steps. Go back one." The rail and the pad count the steps with him (1, 2, 3 ...). While the steps run, tapping a step only moves him; he drops the anchor himself, after counting.
+
+  The second time he needs help in a wing, or when he taps Show me, Zeidy first works a *different* item of the same kind, then they do his item together. Help is logged as help. No key and no 3 stars come from it, and a fresh item follows for him to do alone.
+- **More real spelling words.** All words come from the Snowline bank only (B_UNITS WS19, WS21, WS22, WS28, WS29: 39 spelling items, one unit per chamber; the rapid hall mixes them). Every word was checked to split into its sounds and rebuild exactly. No word was invented. The QA saw 9 to 11 different words in one run.
+- **The castle changes as he works.**
+  - Each room starts dark (only his lantern lights it), and its torches and banner light up when he solves it.
+  - Bridge planks turn to stone.
+  - In the courtyard: the Gate Wing opens the Great Hall door, the Rune Bridge puts a bridge over the channel, and the Drawbridge Tower brings the fountain's water back. Lanterns show how many rooms in each wing are lit.
+- **Equipment he earns and uses:**
+  - Crank Gear (first right answer in the Gate Wing): hold to turn the crank.
+  - Satchel (Rune Bridge): carries 2 blocks.
+  - Swift Boots (3 right in a row): walks faster.
+  - Rail Sled (Drawbridge Tower): rides straight to a step.
+
+  Each one only saves time; none of them does the thinking for him.
+- **A clear goal.** "Restore the castle: n of 3 wings". The Great Hall says what is still to do, and the finale opens when all three wings are done.
+- **Guide.** Zeidy Shlomo, from art already approved for this band: `art/pics/dash-act-zeidy-1.webp` and `-2.webp` (catalog, Midbar Zoomers; bands B23, E45, M68). No new pictures or sounds. Everything else is drawn in code.
+
+## Checks run on code commit 1db56ebea3811492d77ebe11fdb3cd18fbb1975f (real Chromium, real input only, cold start each run)
+- Fluent, 1366 and 390: FAILS 0. 27 of 27 right on the first try, 3 stars in every wing; all 4 pieces of equipment earned and used (crank hold, 2-block carry, rail pad on phone); Great Hall finale; about 183 s.
+- Struggle, 1366 and 390: FAILS 0. Guided steps twice per wing, Zeidy's other-item demo, a wrong step corrected in every wing, the pad counting with him, no key or opening on a wrong answer, 2 stars, idle nudge after 27 s, pause.
+- Both runs: nothing wider than the screen in every wing during the guided steps and at the end; nothing saved in localStorage, no page errors, every file loaded (Zeidy included), nothing wider than the screen.
+
+## Known gaps (proof 2)
+- Not played by a person yet. No real Chromebook frame rate measured (one canvas plus a darkness layer).
+- Spelling is a real dictation only where the computer has a voice (same as proof 1).
+- The Zeidy catalog rows do not yet name this lab as a user (a lab only; add it if this ever ships).
+- On a phone the rail pad sits under the step list, so during guided steps he scrolls down a little to reach it.
+- Lab only: no server adapter, no money, not linked from the app.
+
+## Review seat
+**REV-G-CASTLE-PUZZLE-2** asks for an independent cold play of proof 2 by a session that did not build it, at the exact SHA in the post, at both sizes, in all three wings. It should check:
+- the rail pad on a phone
+- the guided steps and their corrections
+- the other-item demo
+- no false credit
+- the bank words (every answer re-solved against its bank)
+- whether the castle's changes and the equipment make a boy want to go on
+
+Not claimed yet.
