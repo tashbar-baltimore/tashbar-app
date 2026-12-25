@@ -105,6 +105,7 @@
   function open(wait) {   /* open the sitting; if the server cannot be reached, keep his answers and try again */
     call('v2LessonStart', [L.s.token, L.s.sid, L.id]).then(function (r) {
       if (!r || !r.ok || !r.id || /^look/.test(r.id)) { L.q = []; L.dead = true; wPut({ k: L.k, a: [] }); if (L.onWait) L.onWait(false); return; }   /* not a student, or a lesson that does not pay: preview */
+      if (r && r.nopay) try { document.body.classList.add('st-nomoney'); } catch (e0) {}   /* no-money setting (default): received and saved, no jar */ 
       L.rid = r.id; L.live = true; keep(); if (L.onLive) L.onLive(); flush();
     }).catch(function (e) { if (!e || !e.net) { L.q = []; L.dead = true; wPut({ k: L.k, a: [] }); if (L.onWait) L.onWait(false); return; } setTimeout(function () { open(Math.min(60000, wait * 2)); }, wait); });
   }
@@ -166,6 +167,7 @@
       session().then(function (s) { if (!s || TLS.manual) { G.dead = true; return; } G.s = s;
         return call('v2GameStart', [s.token, s.sid, G.game]).then(function (r) {
           if (!r || !r.ok || !r.id || /^look/.test(r.id)) { gDie(); return; }
+          if (r && r.nopay) try { document.body.classList.add('st-nomoney'); } catch (e0) {}   /* no-money setting (default): received and saved, no jar */ 
           G.id = r.id; if (onLive) onLive(); gFlush();
         }); }).catch(function () { gDie(); });
     },
@@ -182,7 +184,7 @@
       TLS.manual = true;
       return session().then(function (s) {
         if (!s) return null;
-        return call('v2GameStart', [s.token, s.sid, game]).then(function (r) { return r && r.ok && r.id && !/^look/.test(r.id) ? { id: r.id, s: s } : null; });
+        return call('v2GameStart', [s.token, s.sid, game]).then(function (r) { if (r && r.nopay) try { document.body.classList.add('st-nomoney'); } catch (e0) {}   /* no-money setting (default): received and saved, no jar */ return r && r.ok && r.id && !/^look/.test(r.id) ? { id: r.id, s: s } : null; });
       }).catch(function () { return null; });
     },
     gameSave: function (game, h, round) {

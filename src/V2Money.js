@@ -88,6 +88,10 @@ function v2mWho_(token, sid) {
   var b = v2bBoys_().filter(function (x) { return x.id === String(s.sid); })[0]; if (!b || !b.active) throw new Error('Please sign in again.');
   return { bid: b.id };
 }
+/* COORD candidate 2026-12-25 (Meir: "use both no-money and test-only money configurations, default no-money remains live"): the server setting
+   V2B_TEST_MONEY = 'on' pays (the table above); anything else (the default) pays nothing, but his sitting, answers, pass and ladder move are still
+   received and saved, and the page hides the jar (start returns nopay). */
+function v2mPayOn_() { try { return String(PropertiesService.getScriptProperties().getProperty('V2B_TEST_MONEY') || '') === 'on'; } catch (e) { return false; } }
 function v2mLook_() { return 'look' + Utilities.getUuid().replace(/-/g, '').slice(0, 12); }
 function v2mLesson_(lesson, bid) {
   lesson = String(lesson || '').replace(/^\/+|\.html$/g, '');
@@ -108,17 +112,17 @@ function v2mOpen_(st, prefix) {
 
 /* ---------- lessons ---------- */
 function v2LessonStart(token, sid, lesson) {
-  var w = v2mWho_(token, sid), L = v2mLesson_(lesson, w.bid);
+  var w = v2mWho_(token, sid), L = w.look ? { page: String(lesson || ''), title: '' } : v2mLesson_(lesson, w.bid);   /* a staff look skips the lesson lookup (REV-COORD-RECEIPT SHOULD-3) */
   if (w.look) return { ok: true, id: v2mLook_(), pay: v2mLessonPay_() };
   return sgLock_(function () {
     var what = 'L:' + L.page, st = v2mState_(w.bid, what), id = v2mOpen_(st, 'l'); if (!st.first) st.first = gcNow_();   /* when he first opened this lesson */
     v2mPutState_(w.bid, what, st);
-    return { ok: true, id: id, pay: v2mLessonPay_() };
+    return { ok: true, id: id, pay: v2mLessonPay_(), nopay: !v2mPayOn_() || undefined };
   });
 }
 
 function v2LessonSave(token, sid, lesson, round) {
-  var w = v2mWho_(token, sid), L = v2mLesson_(lesson, w.bid);
+  var w = v2mWho_(token, sid), L = w.look ? { page: String(lesson || ''), title: '' } : v2mLesson_(lesson, w.bid);   /* a staff look skips the lesson lookup (REV-COORD-RECEIPT SHOULD-3) */
   round = round || {};
   var rid = String(round.id || ''); if (!/^[A-Za-z0-9_-]{6,40}$/.test(rid)) throw new Error('Bad round.');
   if (w.look) return { ok: true, look: true, paid: [], cents: 0 };
@@ -136,6 +140,7 @@ function v2LessonSave(token, sid, lesson, round) {
     var seen = {}; v2mLedger_(bid).forEach(function (r) { seen[r.key] = 1; });
     var paidN = Object.keys(st.paid).length, paid = [], cents = 0, name = L.title;
     function pay(rule, key) {
+      if (!v2mPayOn_()) return;
       var row = v2mPost_(bid, 'lesson', P[rule], L.page + ':' + key, name + ' · ' + V2M.LABEL[rule], L.page, day, seen);
       if (row) { cents += row.cents; paid.push({ why: V2M.LABEL[rule], cents: row.cents }); }
     }
@@ -184,7 +189,7 @@ function v2GameStart(token, sid, game) {
   return sgLock_(function () {
     var what = 'G:' + game, st = v2mState_(w.bid, what), id = v2mOpen_(st, 'g');
     v2mPutState_(w.bid, what, st);
-    return { ok: true, id: id, pay: v2mGamePay_(), today: { cents: v2mGameToday_(w.bid, gcDay_()), cap: V2M.GAME_DAY_CAP } };
+    return { ok: true, id: id, pay: v2mGamePay_(), nopay: !v2mPayOn_() || undefined, today: { cents: v2mGameToday_(w.bid, gcDay_()), cap: V2M.GAME_DAY_CAP } };
   });
 }
 function v2GameSave(token, sid, game, round) {
@@ -208,6 +213,7 @@ function v2GameSave(token, sid, game, round) {
     var spent = ledger.filter(function (r) { return r.kind === 'game' && r.day === day; }).reduce(function (a, r) { return a + r.cents; }, 0);
     var paid = [], cents = 0, rights = 0;
     function pay(rule, key) {
+      if (!v2mPayOn_()) return;
       var c = Math.min(P[rule], V2M.GAME_DAY_CAP - spent); if (c <= 0) return;
       var row = v2mPost_(bid, 'game', c, game + ':' + key, v2mGameName_(game) + ' · ' + V2M.LABEL[rule], game + (level ? ':' + level : ''), day, seen);
       if (row) { spent += row.cents; cents += row.cents; paid.push({ why: V2M.LABEL[rule], cents: row.cents }); }

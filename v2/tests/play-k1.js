@@ -35,7 +35,7 @@ module.exports = async function (browser) {
   SIZES.forEach((W, si) => BOYS.forEach((b, bi) => KIDS.push(Object.assign({}, b, { W, code: '73' + (si + 1) + (bi + 1), first: b.first + (si ? 'i' : '') }))));
   const APPROVED = BOYS.map(b => ({ id: b.id, title: b.title, subject: 'MATH', page: b.page + '.html', rung: '/' + b.page + '.html', game: b.game, gameRung: b.gameRung, approvedBy: 'TEST ONLY (made-up)', approvedAt: '2026-12-24' }));
   const ROWS = BOYS.map(b => ({ id: b.id, title: b.title, skill: 'I can', subject: 'Math', grade: b.grade, page: b.page + '.html', rung: b.rung, game: b.game, approvedBy: 'TEST ONLY (made-up)', approvedAt: '2026-12-24' }));
-  const db = fake(0), MAIN = 'SELFTEST_900311', props = { SCHOOL_STAGING_DATABASE_ID: MAIN, V2B_TEST_APPROVED: JSON.stringify(APPROVED) };
+  const db = fake(0), MAIN = 'SELFTEST_900311', props = { SCHOOL_STAGING_DATABASE_ID: MAIN, V2B_TEST_APPROVED: JSON.stringify(APPROVED), V2B_TEST_MONEY: 'on' }, OFF = process.env.PK1MONEY === 'off'; if (OFF) delete props.V2B_TEST_MONEY;   /* PK1MONEY=off: the default no-money setting */   /* test-only money (COORD 12-25); default is no money */
   let srv = new FsServer(db, { ns: MAIN, props, preload: true });
   const per = n => (/Log/i.test(n) ? 400 : 20);
   const seed = async (book, tabs) => { await srv.bookRef(book).set({ tabs: Object.keys(tabs) });
@@ -148,7 +148,9 @@ module.exports = async function (browser) {
       if (!calls.includes('v2bFinished')) bad(tag + ': finishing the lesson never told the server (no v2bFinished)');
       else if (m.lesson && m.lesson.id === b.id) bad(tag + ': after he finished, his day still gives the same lesson');
       else ok(tag + ': the server saved the lesson as done; his Math now says: ' + (m.lesson ? m.lesson.title : m.note));
-      if (!money || !(money.balance > 0)) bad(tag + ': the server paid him nothing for the lesson (balance ' + JSON.stringify(money && money.balance) + ')');
+      if (OFF) { if (!calls.slice(0).includes('v2LessonSave')) bad(tag + ': money off: the server never received his lesson (no v2LessonSave)'); else if (!money || money.balance !== 0) bad(tag + ': money off, but he was paid (balance ' + JSON.stringify(money && money.balance) + ')'); else ok(tag + ': money off: his lesson was received (v2LessonSave) and nothing paid');
+        const jar = await fr.evaluate(() => { const j = document.querySelector('#st-jar'); return !!(j && j.offsetParent); }).catch(() => 'gone'); if (jar === true) bad(tag + ': money off, but the jar shows in his lesson'); else ok(tag + ': money off: no jar in his lesson'); }
+      else if (!money || !(money.balance > 0)) bad(tag + ': the server paid him nothing for the lesson (balance ' + JSON.stringify(money && money.balance) + ')');
       else ok(tag + ': the server paid him: $' + (money.balance / 100).toFixed(2) + ' in his 2.0 jar');
       const gs = calls.slice(c0).includes('v2GameSave');
       if (b.game === 'k-numbers') ok(tag + ': NOTE (gap, not a fail here): the K Numbers games keep his stars only on this computer and pay nothing (no v2GameStart/v2GameSave; k-numbers/kit.js does not load stage/server.js)' + (gs ? ' (but a save was seen)' : ''));

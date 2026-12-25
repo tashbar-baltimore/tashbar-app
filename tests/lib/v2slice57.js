@@ -8,13 +8,14 @@
      - the server takes his work: v2LessonStart opens a sitting for that lesson, v2LessonSave receives an answer (the receipt);
      - finishing it moves him up (v2bFinished): his next day gives the next ready lesson, saved on the server (a fresh sign-in sees it).
    It also reports, per grade ladder, the rungs with no ready lesson (a boy put there is moved past them to the next ready one).
+   Run twice: money 'off' (the default, as live: received and saved, paid nothing, start says nopay) and 'on' (test-only money: paid).
    Returns { fails, oks, gaps }. */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..', '..'), R = path.join(ROOT, 'server') + '/', APP = path.join(ROOT, 'v2', 'app');
 const { fake } = require(R + 'fakefs.js'), { FsServer } = require(R + 'fsstore.js'), { createRuntime } = require(R + 'runtime.js');
 
-module.exports = async function v2slice57(grades) {
-  grades = grades || [5, 6, 7];
+module.exports = async function v2slice57(grades, money) {
+  grades = grades || [5, 6, 7]; money = money === 'on' ? 'on' : 'off';   /* off = the default (no money, as live); on = test-only money (V2B_TEST_MONEY) */
   const fails = [], oks = [], gaps = [], f = m => fails.push('2.0 G5-7 slice: ' + m), ok = m => oks.push(m);
   const probe = createRuntime({ store: { books: {}, props: {} } }), ev = x => vm.runInContext(x, probe.ctx), H = (s, c) => ev('msHash_(' + JSON.stringify(s) + ',' + JSON.stringify(c) + ')');
   const LADDER = JSON.parse(ev('JSON.stringify(V2_LADDER)')), CAND = JSON.parse(ev('JSON.stringify(typeof V2_CANDIDATE === "undefined" ? [] : V2_CANDIDATE)'));
@@ -33,7 +34,7 @@ module.exports = async function v2slice57(grades) {
   }));
 
   const db = fake(0), MAIN = 'SELFTEST_900571', boys = plan.map((p, n) => 'V2B' + String(9000 + n));
-  const props = { SCHOOL_STAGING_DATABASE_ID: MAIN, V2B_TEST_APPROVED: '[]', V2B_TEST_GRADES: grades.join(',') };   /* the real V2_CANDIDATE, cut to the slice by the server's own switch */
+  const props = { SCHOOL_STAGING_DATABASE_ID: MAIN, V2B_TEST_APPROVED: '[]', V2B_TEST_GRADES: grades.join(',') }; if (money === 'on') props.V2B_TEST_MONEY = 'on';   /* the real V2_CANDIDATE, cut to the slice by the server's own switch */
   const srv = new FsServer(db, { ns: MAIN, props, preload: true });
   const seed = async (book, tabs) => { await srv.bookRef(book).set({ tabs: Object.keys(tabs) });
     for (const [n, rows] of Object.entries(tabs)) { const p = /Log/i.test(n) ? 400 : 20; await srv.tabRef(book, n).set({ ver: 1, nRows: rows.length, per: p, shift: 0, incFrom: 1, text: {} });
@@ -72,6 +73,9 @@ module.exports = async function v2slice57(grades) {
       await new Promise(ok => setTimeout(ok, 1700));
       const sv = await run('v2LessonSave', K.token, id, L.page, { id: st.id, answers: [{ n: 0, ok: true, first: true, phase: 'practice', ms: 1600 }] });
       if (err(sv) || !res(sv).ok) f(tag + ': the server did not take his answer (' + (err(sv) || JSON.stringify(res(sv))) + ')'); else received++;
+      const bal = (res(sv) || {}).balance;
+      if (money === 'off' && (!st.nopay || bal !== 0)) f(tag + ': money off, but the start did not say nopay or he was paid (' + JSON.stringify({ nopay: st.nopay, balance: bal }) + ')');
+      if (money === 'on' && (st.nopay || !(bal > 0))) f(tag + ': test money on, but he was not paid (' + JSON.stringify({ nopay: st.nopay, balance: bal }) + ')');
     }
     /* saved progress: finishing moves him up, and a fresh sign-in sees the next lesson */
     const fin = res(await run('v2bFinished', K.token, L.id));
@@ -90,9 +94,9 @@ module.exports = async function v2slice57(grades) {
       if (err(up)) f('Grade 4 control boy: sign-up refused: ' + err(up));
       else { props.V2B_TEST_BOYS += ',' + (res(up).boy || res(up)).id; const K = res(await run('msSignInCode', '7193', 'v2')), d = res(await run('v2bMyDay', K.token)), m = d.subjects.find(s => s.key === 'MATH');
         if (m.lesson) f('the slice switch did not cut: a Grade 4 test boy on ' + r4.k + ' was given ' + m.lesson.id); else ok('the slice switch cuts: a Grade 4 test boy on ' + r4.k + ' is given nothing'); } } }
-  ok('Grade ' + grades.join('/') + ' slice: ' + SLICE.length + ' ready lessons; ' + plan.length + ' made-up boys at the first, middle and last rung of every ladder: ' + received + ' receipts, ' + moved + ' moved up, ' + saved + ' saw the next lesson after a fresh sign-in');
+  ok('money ' + money + ': Grade ' + grades.join('/') + ' slice: ' + SLICE.length + ' ready lessons; ' + plan.length + ' made-up boys at the first, middle and last rung of every ladder: ' + received + ' receipts, ' + moved + ' moved up, ' + saved + ' saw the next lesson after a fresh sign-in');
   return { fails, oks, gaps };
 };
 
-if (require.main === module) module.exports(process.env.SLICE ? process.env.SLICE.split(',').map(Number) : undefined).then(r => {
+if (require.main === module) module.exports(process.env.SLICE ? process.env.SLICE.split(',').map(Number) : undefined, process.env.MONEY).then(r => {
   console.log(r.oks.map(x => 'ok   ' + x).concat(r.gaps.map(x => 'GAP  ' + x), r.fails.map(x => 'FAIL ' + x)).join('\n') + '\nFAILS ' + r.fails.length); process.exit(r.fails.length ? 1 : 0); });

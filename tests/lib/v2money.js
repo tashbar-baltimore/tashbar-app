@@ -17,7 +17,7 @@ const { createRuntime } = require(R + 'runtime.js');
 module.exports = function v2money() {
   const fails = [], oks = [], f = m => fails.push('2.0 money: ' + m), ok = m => oks.push(m), BOOK = 'SELFTEST_V2M1';
   const MADE = [1, 2, 3].map(n => ({ id: 'made-up-pv' + n, title: 'Made-up Lesson ' + n, subject: 'MATH', page: 'g2-math/pv' + n + '.html', rung: '/g2-math/pv' + n + '.html', game: 'yard', gameRung: 'MADE.UP.' + n, approvedBy: 'Made-up Approver' }));
-  const store = { books: {}, props: { SCHOOL_STAGING_DATABASE_ID: BOOK, V2B_TEST_APPROVED: JSON.stringify(MADE) } };
+  const store = { books: {}, props: { SCHOOL_STAGING_DATABASE_ID: BOOK, V2B_TEST_APPROVED: JSON.stringify(MADE), V2B_TEST_MONEY: 'on' } };
   const rt = createRuntime({ store });
   if (rt.loadErrors.length) return { fails: rt.loadErrors.map(e => 'server file failed to load: ' + e), oks: [] };
   const ev = s => JSON.parse(vm.runInContext('JSON.stringify(' + s + ')', rt.ctx));

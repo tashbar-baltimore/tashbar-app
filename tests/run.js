@@ -387,7 +387,7 @@ async function staffTests(browser) {
   /* 2.0 SIGN-UP (HoS 2026-12-20): one new boy at a time, every field given, codes unique and hashed, a parent's own son only, level changes recorded, his day */
   try { const v = require('./lib/v2money.js')(); v.fails.forEach(fail); v.oks.forEach(m => ok('2.0 money: ' + m)); }
   catch (e) { fail('2.0 money test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
-  try { const v = await require('./lib/v2slice57.js')(); v.fails.forEach(fail); v.oks.concat(v.gaps.map(g => 'NOTE gap: ' + g)).forEach(m => ok('2.0 G5-7 slice: ' + m)); }
+  try { for (const mo of ['off', 'on']) { const v = await require('./lib/v2slice57.js')(undefined, mo); v.fails.forEach(fail); v.oks.concat(mo === 'off' ? v.gaps.map(g => 'NOTE gap: ' + g) : []).forEach(m => ok('2.0 G5-7 slice: ' + m)); } }
   catch (e) { fail('2.0 G5-7 slice test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const v = await require('./lib/v2signup.js')(); v.fails.forEach(fail); v.oks.forEach(m => ok('2.0 sign-up: ' + m)); }
   catch (e) { fail('2.0 sign-up test crashed: ' + String(e && e.stack || e).slice(0, 300)); }

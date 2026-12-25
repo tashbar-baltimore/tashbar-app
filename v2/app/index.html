@@ -1489,7 +1489,7 @@ function playLesson(L, onComplete) {
  const onKey = e => { if (e.key === 'Escape' && p.isConnected) { e.stopPropagation(); close(); } };
  const card = (h, n, k, extra, btn) => { dn.innerHTML = `<div class="ldcard"><small>${esc(L.subject)}</small><h2>${h}</h2>${n ? `<p class="ldscore"><b>${k}</b> of ${n} right</p>` : ''}<p>${esc(L.title)}</p>${extra}${btn}<button type="button" class="${btn ? 'quiet' : 'gold'} ldback">Back to ${esc(L.subject)}</button></div>`;
   dn.hidden = false; dn.querySelector('.ldback').addEventListener('click', close); (dn.querySelector('.ldplay') || dn.querySelector('.ldback')).focus(); };
- const gameUrl = g => g && g.id ? `games/${g.id}/index.html?skill=${encodeURIComponent(g.skill || '')}&from=lesson${boy && boy.kind === 'kid2' ? '&in=2' : ''}` : '';   /* a 2.0 student's game shows no money (as the lesson) */
+ const gameUrl = g => g && g.id ? `games/${g.id}/index.html?skill=${encodeURIComponent(g.skill || '')}&from=lesson${boy && boy.kind === 'kid2' ? '&in=2' : ''}` : '';   /* the game opens a server round for a 2.0 student; it shows the jar only when the server's test money is on (V2B_TEST_MONEY; default no money, as live) */
  const playGame = () => { const u = gameUrl(ck && ck.game); if (!u) return; dn.hidden = true; inGame = true; f.src = u; f.focus(); };
  const toPlay = () => card('You passed the check!', ck.of, ck.right, '<p class="ldgame">Play the game to finish.</p>', gameUrl(ck.game) ? '<button type="button" class="gold ldplay">Play the game</button>' : '');
  const wirePlay = () => { const b = dn.querySelector('.ldplay'); if (b) b.addEventListener('click', playGame); };
