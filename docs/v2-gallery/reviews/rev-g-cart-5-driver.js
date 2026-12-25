@@ -27,7 +27,9 @@ const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', 
     if (st.cover && st.paused) { log.push({ cover: (await pg.evaluate(() => document.querySelector('.dr-cover').innerText.replace(/\s+/g, ' ').slice(0, 160))) }); if (SH) await pg.screenshot({ path: SH + '-' + tag + '-cover.png' }); await pg.click('.dr-cover button'); await pg.waitForTimeout(300); await pg.keyboard.up('Space'); await pg.keyboard.down('Space'); }
     if (JUMP && st.rock && !st.air) await pg.keyboard.press('KeyJ');
     if (st.bank > 0 && !(st.turbo > 0) && (st.nextG == null || st.nextG > 80)) { await pg.keyboard.press('KeyT'); turbos++; }
-    if (Math.abs(st.off) > 5.2 && !(st.open && answered[st.i]) && Date.now() - lastAns > 2500) { const kk = st.off > 0 ? 'ArrowLeft' : 'ArrowRight'; await pg.keyboard.down(kk); await pg.waitForTimeout(160); await pg.keyboard.up(kk); steers++; }
+    const EDGE = process.env.EDGE ? +process.env.EDGE : null;
+    if (EDGE != null && Math.abs(st.off - EDGE) > 0.5) { const kk = st.off < EDGE ? 'ArrowRight' : 'ArrowLeft'; await pg.keyboard.down(kk); await pg.waitForTimeout(120); await pg.keyboard.up(kk); steers++; }
+    else if (EDGE == null && Math.abs(st.off) > 5.2 && !(st.open && answered[st.i]) && Date.now() - lastAns > 2500) { const kk = st.off > 0 ? 'ArrowLeft' : 'ArrowRight'; await pg.keyboard.down(kk); await pg.waitForTimeout(160); await pg.keyboard.up(kk); steers++; }
     const key = st.open ? st.i + ':' + st.card : '';
     if (key !== openKey) { openKey = key; openSince = Date.now(); }
     if (Math.abs(st.off) > 6.2) offRoad++;

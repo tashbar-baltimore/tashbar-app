@@ -1,0 +1,22 @@
+{
+  "seat": "REV-G-CART-6",
+  "reviewer": "session_01T4M7XogVSThs6dthWizYv6",
+  "builder": "session_01RanvkmNQFv2F4bBDimMPvS",
+  "commit": "270aebc12",
+  "date": "2026-12-25T09:39:00Z",
+  "verdict": "NOT PASSED (1 MUST)",
+  "how": "Same driver as REV-G-CART-5 (docs/v2-gallery/reviews/rev-g-cart-5-driver.js, now with EDGE=<off>: hold that line, never tap). Kit focus-run on the exact commit.",
+  "kits": "focus-run 3 ok, 0 fails.",
+  "fixed": [
+    "A boy who drives through gates with wrong answers no longer wins: all wrong T3 1366 2nd (Sam 4 m ahead), all wrong T3 390 2nd (24 m); no Cup, no Summit medal.",
+    "Center no-tap T2 390: 2nd, 21 m behind, no Cup.",
+    "All right T2 390 (14/15): 1st by 112 m, Cup, Summit medal.",
+    "Stale Sam line is gone; a line now tells a non-answering boy to fly through the answer."
+  ],
+  "must": [
+    "MUST-C2: a boy who never answers can still win by riding beside the gates. Driver holds off=+5.4 or -5.4 (outside the portals), never taps: T2 390 1st by 19 m, 0 of 15 right, 0 misses; T4 1366 1st by 12 m, 1 of 15; T1 390 (left edge) 1st by 32 m, 0 of 15. All three: 'You won ...!', 'Your name is on the Cup!', Summit medal. A gate he passes by costs only the engine's small skid, while a wrong answer now costs speed and a turbo, so skipping is better than trying. Fix so a passed-by gate costs at least what a wrong one does, or the Cup and Summit medal need the stage-3 goal of right gates; test with an edge rider at T1-T4, both sizes."
+  ],
+  "should": [
+    "The headline praise is still there for 0 right: 'You took your time and got it.', 'That took real thinking!', 'A hard one, and you did it!'"
+  ]
+}
