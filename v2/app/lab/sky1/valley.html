@@ -371,7 +371,7 @@ function step(dt) {
   if (!s && P.goal && !P.goal.done) { const [gx, gz, flag] = goalPoint(P.goal), d = wrapA(headOf(gx - P.x, gz - P.z) - P.h), gd = Math.hypot(gx - P.x, gz - P.z);
     s = flag && gd < 34 && Math.abs(d) > 1.1 ? 0 : clamp(d * 2.2, -1, 1); P.near = flag && gd < 45; }
   /* steering by hand toward a house or boat right beside him: he slows down like the autopilot does, so his turn is tight enough to reach it (at full speed the turn is wider than the drop ring and he would circle it for ever) */
-  if (s && !P.goal) for (const T of TG) { if (T.done) continue; const dx = T.x - P.x, dz = T.z - P.z, gd = Math.hypot(dx, dz); let b = Math.atan2(dx, -dz) - P.h; while (b > Math.PI) b -= 2 * Math.PI; while (b < -Math.PI) b += 2 * Math.PI; if (gd < 40 && Math.abs(b) > 0.45 && Math.sign(b) === Math.sign(s)) { P.near = true; break; } }
+  if (s && !P.goal && HOLD.length) for (const T of TG) { if (T.done) continue; const dx = T.x - P.x, dz = T.z - P.z, gd = Math.hypot(dx, dz); let b = Math.atan2(dx, -dz) - P.h; while (b > Math.PI) b -= 2 * Math.PI; while (b < -Math.PI) b += 2 * Math.PI; if (gd < 40 && Math.abs(b) > 0.45 && Math.sign(b) === Math.sign(s)) { P.near = true; break; } }
   /* the valley walls: if he heads into the mountain, the plane turns him back down the valley (never a crash, never a loss) */
   const t0 = angOf(P.x, P.z), dv = Math.hypot(P.x, P.z) - RV, w = halfW(t0);
   if (!s && !P.goal) { const f = fwd(P.h), dir = -Math.sin(t0) * f.x + Math.cos(t0) * f.z >= 0 ? 1 : -1, [qx, qz] = ringPt(t0 + dir * 0.22, RV + dv * 0.55); s = clamp(wrapA(headOf(qx - P.x, qz - P.z) - P.h) * 1.3, -0.55, 0.55); }   /* hands off: the plane follows the valley round (it never flies into the mountain by itself) */
@@ -379,7 +379,7 @@ function step(dt) {
   if (Math.abs(dv) > w * 1.35) { const f = fwd(P.h), tang = -Math.sin(t0) * f.x + Math.cos(t0) * f.z, dir = tang >= 0 ? 1 : -1, [qx, qz] = ringPt(t0 + dir * 0.25, RV); s = clamp(wrapA(headOf(qx - P.x, qz - P.z) - P.h) * 2.5, -1, 1); }
   const thr = (keys.KeyW || keys.ArrowUp || keys.Numpad8 || keys.Fast ? 1 : 0) - (keys.KeyS || keys.ArrowDown || keys.Numpad2 || keys.Slow ? 1 : 0);
   P.steer = lerp(P.steer, s, ease(6, dt)); P.h += P.steer * (P.slow ? 1.4 : 1.9) * dt;
-  const want = thr > 0 ? VMAX() : thr < 0 || P.near ? VMIN() : CRUISE(); P.v = lerp(P.v, want, ease(thr ? 1.6 : 0.9, dt));
+  if (thr < 0 && apNow) P.flaps = true; if (thr > 0 || !apNow || HOLD.length) P.flaps = false;   /* on the way in to land: once he slows down he stays slow until he lands, presses Faster or flies off (on a phone one finger can steer and still land slowly) */ const want = thr > 0 ? VMAX() : thr < 0 || P.near || P.flaps ? VMIN() : CRUISE(); P.v = lerp(P.v, want, ease(thr ? 1.6 : 0.9, dt));
   const f = fwd(P.h); P.x += f.x * P.v * dt; P.z += f.z * P.v * dt;
   /* height: he flies about 13 over the land, and climbs early for a rise ahead (the land under him is never a crash) */
   const g = Math.max(H(P.x, P.z), H(P.x + f.x * 25, P.z + f.z * 25), H(P.x + f.x * 50, P.z + f.z * 50) - 4, WATER), apr = !HOLD.length ? approach() : null;
