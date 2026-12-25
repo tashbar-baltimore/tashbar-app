@@ -1,0 +1,80 @@
+note G2 390: his day gives 4 lessons: MATH g2-math-sub2, WORDS g2-words-ws6, GRAMMAR grammar-g2-7, READING reading-r2-1
+note G3 390: his day gives 4 lessons: MATH g3-math-times5, WORDS g3-words-ws1, GRAMMAR grammar-g3-3, READING reading-r3-6
+note G4 390: his day gives 4 lessons: MATH g4-math-add5, WORDS g4-words-ws7, GRAMMAR grammar-g4-7, READING reading-r4-1
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G2 390: desk shows his 4 lessons: Math Grade 2 Math · Subtract within 1,000 · The big store Start | Word Study Grade 2 Word Study · Unit 6 · Short o and long o Start | Grammar Grade 2 Grammar · Lesson 7 · Nouns Start | Reading Level 2 Reading · Lesson 1 · Who, what, where, when Start
+ok   G2 390 [Math Grade 2 Math · Subtract within 1,000 · The big store St]: g2-math/sub2 answered with taps in 43 s; its game opened: /games/yard/index.html?skill=MATH.OPS.L03.09&from=lesson
+ok   G2 390 [Math Grade 2 Math · Subtract within 1,000 · The big store St]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G2 390 [Math Grade 2 Math · Subtract within 1,000 · The big store St]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G2 390 [Math Grade 2 Math · Subtract within 1,000 · The big store St]: back on his desk, Math now shows the next lesson: Math Grade 2 Math · Word problems within 1,000 · A busy week Start
+ok   G2 390 [Word Study Grade 2 Word Study · Unit 6 · Short o and long o ]: g2-words/ws6 answered with taps in 47 s; its game opened: /games/snowline/index.html?skill=WS.G2.U06&from=lesson
+ok   G2 390 [Word Study Grade 2 Word Study · Unit 6 · Short o and long o ]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G2 390 [Word Study Grade 2 Word Study · Unit 6 · Short o and long o ]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G2 390 [Word Study Grade 2 Word Study · Unit 6 · Short o and long o ]: back on his desk, Word Study now shows the next lesson: Word Study Grade 2 Word Study · Unit 7 · Short u and long u Start
+ok   G2 390 [Grammar Grade 2 Grammar · Lesson 7 · Nouns Start]: grammar/g2-7 answered with taps in 32 s; its game opened: /games/switch-yard/index.html?skill=LANG.GRAM.L01.02&from=lesson
+ok   G2 390 [Grammar Grade 2 Grammar · Lesson 7 · Nouns Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G2 390 [Grammar Grade 2 Grammar · Lesson 7 · Nouns Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G2 390 [Grammar Grade 2 Grammar · Lesson 7 · Nouns Start]: back on his desk, Grammar now shows the next lesson: Grammar Grade 2 Grammar · Lesson 8 · Plural nouns with -s and -es Star
+ok   G2 390 [Reading Level 2 Reading · Lesson 1 · Who, what, where, when ]: reading/r2-1 answered with taps in 20 s; its game opened: /games/word-tower/index.html?skill=RDG.L02.01&from=lesson
+ok   G2 390 [Reading Level 2 Reading · Lesson 1 · Who, what, where, when ]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G2 390 [Reading Level 2 Reading · Lesson 1 · Who, what, where, when ]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G2 390 [Reading Level 2 Reading · Lesson 1 · Who, what, where, when ]: back on his desk, Reading now shows the next lesson: Reading Level 2 Reading · Lesson 2 · Why did he do it? Start
+ok   G2 390: the server moved him on: MATH -> g2-math-word2, WORDS -> g2-words-ws7, GRAMMAR -> grammar-g2-8, READING -> reading-r2-2
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G2 390: fresh sign-in desk: Math Grade 2 Math · Word problems within 1,000 · A busy week Start | Word Study Grade 2 Word Study · Unit 7 · Short u and long u Start | Grammar Grade 2 Grammar · Lesson 8 · Plural nouns with -s and -es Start | Reading Level 2 Reading · Lesson 2 · Why did he do it? Start
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G3 390: desk shows his 4 lessons: Math Times tens: small fact, then the tens Start | Word Study Level 3 Word Study · Unit 1 · Short vowels in words with ble Start | Grammar Level 3 Grammar · Lesson 3 · Capitals and end marks Start | Reading Level 3 Reading · Lesson 6 · New words Start
+ok   G3 390 [Math Times tens: small fact, then the tens Start]: g3-math/times5 answered with taps in 35 s; its game opened: /games/sky-bridges/index.html?skill=MATH.OPS.L04.08&from=lesson
+ok   G3 390 [Math Times tens: small fact, then the tens Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G3 390 [Math Times tens: small fact, then the tens Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G3 390 [Math Times tens: small fact, then the tens Start]: back on his desk, Math now shows the next lesson: Math Round to the nearest 10 or 100 Start
+ok   G3 390 [Word Study Level 3 Word Study · Unit 1 · Short vowels in wor]: g3-words/ws1 answered with taps in 46 s; its game opened: /games/snowline/index.html?skill=WS.G3.U01&from=lesson
+ok   G3 390 [Word Study Level 3 Word Study · Unit 1 · Short vowels in wor]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G3 390 [Word Study Level 3 Word Study · Unit 1 · Short vowels in wor]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G3 390 [Word Study Level 3 Word Study · Unit 1 · Short vowels in wor]: back on his desk, Word Study now shows the next lesson: Word Study Level 3 Word Study · Unit 2 · Long a: a_e, ai, ay Start
+ok   G3 390 [Grammar Level 3 Grammar · Lesson 3 · Capitals and end marks ]: grammar/g3-3 answered with taps in 29 s; its game opened: /games/case/index.html?skill=MECH.L03.01&from=lesson
+ok   G3 390 [Grammar Level 3 Grammar · Lesson 3 · Capitals and end marks ]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G3 390 [Grammar Level 3 Grammar · Lesson 3 · Capitals and end marks ]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G3 390 [Grammar Level 3 Grammar · Lesson 3 · Capitals and end marks ]: back on his desk, Grammar now shows the next lesson: Grammar Level 3 Grammar · Lesson 4 · Commands Start
+ok   G3 390 [Reading Level 3 Reading · Lesson 6 · New words Start]: reading/r3-6 answered with taps in 36 s; its game opened: /games/word-tower/index.html?skill=RDG.L03.06&from=lesson
+ok   G3 390 [Reading Level 3 Reading · Lesson 6 · New words Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G3 390 [Reading Level 3 Reading · Lesson 6 · New words Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G3 390 [Reading Level 3 Reading · Lesson 6 · New words Start]: back on his desk, Reading now shows the next lesson: Reading Level 3 Reading · Lesson 7 · First, next, finally Start
+ok   G3 390: the server moved him on: MATH -> g3-math-est1, WORDS -> g3-words-ws2, GRAMMAR -> grammar-g3-4, READING -> reading-r3-7
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G3 390: fresh sign-in desk: Math Round to the nearest 10 or 100 Start | Word Study Level 3 Word Study · Unit 2 · Long a: a_e, ai, ay Start | Grammar Level 3 Grammar · Lesson 4 · Commands Start | Reading Level 3 Reading · Lesson 7 · First, next, finally Start
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G4 390: desk shows his 4 lessons: Math Add big numbers Start | Word Study Level 4 Word Study · Unit 7 · Digraphs Start | Grammar Level 4 Grammar · Lesson 7 · Common and proper nouns Start | Reading Level 4 Reading · Lesson 1 · Prove it Start
+ok   G4 390 [Math Add big numbers Start]: g4-math/add5 answered with taps in 65 s; its game opened: /games/yard/index.html?skill=MATH.OPS.L05.03&from=lesson
+ok   G4 390 [Math Add big numbers Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G4 390 [Math Add big numbers Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G4 390 [Math Add big numbers Start]: back on his desk, Math now shows the next lesson: Math Subtract across zeros Start
+ok   G4 390 [Word Study Level 4 Word Study · Unit 7 · Digraphs Start]: g4-words/ws7 answered with taps in 49 s; its game opened: /games/snowline/index.html?skill=WS.G4.U07&from=lesson
+ok   G4 390 [Word Study Level 4 Word Study · Unit 7 · Digraphs Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G4 390 [Word Study Level 4 Word Study · Unit 7 · Digraphs Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G4 390 [Word Study Level 4 Word Study · Unit 7 · Digraphs Start]: back on his desk, Word Study now shows the next lesson: Word Study Level 4 Word Study · Unit 8 · Three-letter blends Start
+ok   G4 390 [Grammar Level 4 Grammar · Lesson 7 · Common and proper nouns]: grammar/g4-7 answered with taps in 30 s; its game opened: /games/switch-yard/index.html?skill=GRAM.L04.07&from=lesson
+ok   G4 390 [Grammar Level 4 Grammar · Lesson 7 · Common and proper nouns]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G4 390 [Grammar Level 4 Grammar · Lesson 7 · Common and proper nouns]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G4 390 [Grammar Level 4 Grammar · Lesson 7 · Common and proper nouns]: back on his desk, Grammar now shows the next lesson: Grammar Level 4 Grammar · Lesson 8 · Singular and plural nouns Start
+ok   G4 390 [Reading Level 4 Reading · Lesson 1 · Prove it Start]: reading/r4-1 answered with taps in 40 s; its game opened: /games/word-tower/index.html?skill=RDG.L04.01&from=lesson
+ok   G4 390 [Reading Level 4 Reading · Lesson 1 · Prove it Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G4 390 [Reading Level 4 Reading · Lesson 1 · Prove it Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G4 390 [Reading Level 4 Reading · Lesson 1 · Prove it Start]: back on his desk, Reading now shows the next lesson: Reading Level 4 Reading · Lesson 2 · Why did he do it? Start
+ok   G4 390: the server moved him on: MATH -> g4-math-sub5, WORDS -> g4-words-ws8, GRAMMAR -> grammar-g4-8, READING -> reading-r4-2
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G4 390: fresh sign-in desk: Math Subtract across zeros Start | Word Study Level 4 Word Study · Unit 8 · Three-letter blends Start | Grammar Level 4 Grammar · Lesson 8 · Singular and plural nouns Start | Reading Level 4 Reading · Lesson 2 · Why did he do it? Start
+FAILS 0
+OKS 57

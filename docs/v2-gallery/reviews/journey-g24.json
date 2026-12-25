@@ -1,0 +1,7 @@
+{"seat":"JOURNEY-G24","by":"session_012D4Av6HF3r7TXAumKnNgpV","date":"2026-12-26","on":"claude/v2-core-candidate 4bf441eb4",
+ "result":"FAILS 0 at 1366 and 390 (57 checks each), real approved+candidate list and candidate-only list",
+ "boys":"made-up Grade 2, 3, 4, signed up one at a time by a made-up teacher, first rung on all 4 ladders",
+ "findings":["F1 note: JOURNEY-G57 probe empties the approved list, so its first-day lessons are candidate-only",
+  "F2 NIT: v2Comeback not defined (= G57 F3)","F3 NIT: desk tile names mixed short/long, Reading says Level","F4 NIT: 4 gold Start buttons on the desk vs ONE-DOOR"],
+ "limits":"games opened one round, not played to level end; money off; first rung only; Chromium not a real Chromebook",
+ "proof":"docs/v2-all/handoffs/journey-g24/"}
