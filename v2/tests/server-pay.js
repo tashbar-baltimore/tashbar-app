@@ -194,6 +194,35 @@ module.exports = async function (browser) {
     } catch (e) { let at = ''; try { at = await pg.evaluate(() => window.__shp.name); } catch (x) {} out.fails.push('2.0 server pay (K Shapes) (at ' + at + '): ' + String(e).split('\n')[0].slice(0, 200)); }
     await ctx.close();
   }
+  /* 5e (FIX-KABC-RECEIPT): Kindergarten ABC pays too (it has its own page, no shared stage). u1 rhyme played by the K ABC robot with one
+     slip on purpose, a boy signed in: one 'k-abc' round, one answer a round (only the slipped round not ok, n in order), the end sends
+     { level: 'u1-rhyme', score: first tries } once. With no sign-in nothing is sent. */
+  for (const signed of [true, false]) {
+    const calls = [], tag = signed ? 'signed in' : 'no sign-in', KA = require('./k-abc-unit1.js');
+    const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    if (signed) await pg.addInitScript(s => sessionStorage.setItem('tl2-session', JSON.stringify(s)), BOY);
+    await pg.route('**/*', async r => { const u = new URL(r.request().url());
+      if (u.host === 'api.v2.test') { const b = JSON.parse(r.request().postData() || '{}'); calls.push(b);
+        return r.fulfill({ body: JSON.stringify({ ok: true, result: b.fn === 'v2GameStart' ? { ok: true, id: 'gmadeup0006' } : b.fn === 'v2GameSave' ? { ok: true, cents: 0, paid: [] } : { ok: false } }), contentType: 'application/json' }); }
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({ path: f }); return r.fulfill({ status: 404, body: '' }); }
+      return r.abort(); });
+    try {
+      await pg.goto('http://v2.test/k-abc/play.html?u=1&g=rhyme&fast=1');
+      const res = await KA.play(pg, { wrong: true, limit: 180000 }); await pg.waitForTimeout(5000);
+      const sent = calls.filter(c => c.fn === 'v2GameSave').reduce((a, c) => a.concat(c.args[3].answers || []), []);
+      const end = calls.filter(c => c.fn === 'v2GameSave' && c.args[3].score != null).map(c => c.args[3]);
+      const first = await pg.evaluate(() => window.__abc.firstTry), rounds = await pg.evaluate(() => window.__abc.rounds);
+      if (!signed) { if (calls.length) out.fails.push('2.0 server pay (K ABC, ' + tag + '): sent ' + calls.map(c => c.fn).join(', ') + ' with no boy signed in'); else out.oks.push('2.0 server pay (K ABC, no sign-in): nothing sent'); }
+      else if (!calls.some(c => c.fn === 'v2GameStart' && c.args[2] === 'k-abc' && c.args[0] === BOY.token)) out.fails.push('2.0 server pay (K ABC): rhyme opens a k-abc round (' + JSON.stringify(calls.map(c => c.fn)) + ')');
+      else if (sent.length !== rounds || sent.filter(x => !x.ok).length !== rounds - first || !(res.wrongs >= 1) || rounds - first < 1 || sent.some((x, i) => x.n !== i)) out.fails.push('2.0 server pay (K ABC): one answer a round, only the slipped round not ok (rounds ' + rounds + ', first tries ' + first + ', got ' + JSON.stringify(sent) + ')');
+      else if (end.length !== 1 || end[0].level !== 'u1-rhyme' || end[0].score !== first) out.fails.push('2.0 server pay (K ABC): the end sends { level: u1-rhyme, score: ' + first + ' } once (got ' + JSON.stringify(end.map(e => ({ level: e.level, score: e.score }))) + ')');
+      else out.oks.push('2.0 server pay (K ABC): rhyme, ' + sent.length + ' rounds sent to one k-abc round (' + (rounds - first) + ' slipped), end score ' + end[0].score);
+      if (errs.length) out.fails.push('2.0 server pay (K ABC, ' + tag + '): page errors ' + errs.join(' | '));
+    } catch (e) { out.fails.push('2.0 server pay (K ABC, ' + tag + '): ' + String(e).split('\n')[0].slice(0, 200)); }
+    await ctx.close();
+  }
+
   /* 3 + 4: the Yard */
   { const calls = [];
     const { ctx, pg, errs } = await page(1366, 768, calls, (fn, a) => fn === 'v2GameStart' ? { ok: true, id: 'gmadeup0001' } : fn === 'v2GameSave' ? { ok: true, cents: 140, paid: [] } : { ok: false }, BOY);
