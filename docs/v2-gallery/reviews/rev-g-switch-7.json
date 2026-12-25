@@ -1,0 +1,22 @@
+{
+ "seat": "REV-G-SWITCH-7",
+ "reviewer": "session_01T4M7XogVSThs6dthWizYv6 (built, fixed and reviewed none of the Switch Yard or Runaway Express)",
+ "builder": "session_012aQwm2dTR6Hmws2oujQJwv",
+ "commit": "914d25d58",
+ "branch": "claude/sleepy-davinci-3sltz0",
+ "date": "2026-12-25",
+ "verdict": "PASSED (0 MUST, 4 SHOULD)",
+ "how": "Exact 914d25d58 in its own worktree. Read express/hump.js whole and the express.js hook. Ran v2/tests/switch-yard-express.js. Probe rev-g-switch-7-probe.js (copy into v2/tests/) plays the Sorting Yard at normal speed (__rxSpeed 1) at 1366 (mouse) and 390 (touch): all 6 cars, car 3 sent down the wrong track and pulled back, the end card, then 4 s of the run; screenshots looked at.",
+ "kits": "switch-yard-express.js 4 ok, 0 fails (whole run 1366, 390 taps, sorting yard 1366 keys and 390 taps). Probe 20 ok, 0 page errors at both sizes.",
+ "good": [
+  "Sorting is the skill: each car is a sentence or a fragment, he throws the points and lets it roll; the car rolls down the hump through his points and couples onto that track. Worked first car with only the right lever live and the reason said; a wrong track: the car stops there, \"Wrong track! What about the new siddur? It has no telling part. It goes to Fragment.\", Pull it back, that lever closed, no first-try credit.",
+  "The tracks fill with his sorted cars; the Main-line cars join his express (3 at the end card), so the yard feeds the run. Plain words; signs say the rule and the place (Sentence / Main line, Fragment / Repair depot). Money only through the same accounting as a junction."
+ ],
+ "must": [],
+ "should": [
+  "After the yard, the run opens with a second \"Watch me first\" on the same skill (Eli found his hat.) right after the yard worked one: skip the run's worked move when the yard just showed it.",
+  "390: the number plate of the next waiting car (4) draws on top of the Sentence/Fragment buttons.",
+  "The yard is a flat gravel plane with box cars and the hump hardly shows from the 1366 camera; each tie and rail is its own mesh (about 400 draw calls, no instancing as express.js does). SwiftShader gave 6.5 fps at 1366 (with another test running) and 13 at 390: check on a Chromebook and instance the ties and rails.",
+  "With two tracks, after a wrong track only the right lever is left, so the second try is not a choice (it pays nothing, so it is not a hole); consider leaving both open and letting him choose again."
+ ]
+}
