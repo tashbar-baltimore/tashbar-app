@@ -1,0 +1,212 @@
+From affe3c5203dfa7a4277313999f9a30fff0fbaa44 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 25 Dec 2026 02:51:08 +0000
+Subject: [PATCH 1/2] Valley Flight night boat: landmarks he can read at night;
+ a reminder when he waits
+
+Found in the miss and idle play of 8d95bebbf at 390: at night the fallen
+tree and the boat's path were too dark to read, and the how-far answer
+needs both. The tree gets a red beam; the boat leaves one bright piece of
+wake per jump, so he counts them. If he waits 12 s with no answer, the
+what-to-do line comes back once; nothing is counted or lost.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0185JPkz9NQxTgRGsGV4c2vT
+---
+ v2/app/games/flight/game.js  | 6 ++++--
+ v2/app/games/flight/world.js | 7 +++++--
+ 2 files changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/v2/app/games/flight/game.js b/v2/app/games/flight/game.js
+index 7fc841bc8..a9bf053a2 100644
+--- a/v2/app/games/flight/game.js
++++ b/v2/app/games/flight/game.js
+@@ -183,9 +183,11 @@ function next() {
+   build(it);
+   W.boosts(P.calm ? 1 : 2 + (R.streak >= 3 ? 1 : 0));
+   if (MOOD[it.lv] === 'storm' && !P.calm && (B.level(it.lv).ch !== 'c4' || B.level(it.lv).boss)) W.squalls(2 + Math.min(2, R.pressure));   /* the storm: dark clouds drift across his route */   /* tailwind rings: a burst of speed for the boy who flies through one */
+-  setTimeout(() => { if (cur === it && R) { armed = true; steered = finger != null || tapAt != null || Object.keys(held).some(k => held[k]); it.t0 = performance.now(); if (!P['taught_' + it.kind]) hint(TAP[it.kind]); else if (!P.flew) hint(FLY); overNow(W.over()); birdsLater(it); } }, 700);
++  setTimeout(() => { if (cur === it && R) { armed = true; steered = finger != null || tapAt != null || Object.keys(held).some(k => held[k]); it.t0 = performance.now(); if (!P['taught_' + it.kind]) hint(TAP[it.kind]); else if (!P.flew) hint(FLY); overNow(W.over()); birdsLater(it); nudge(it); } }, 700);
+ }
+ const FLY = 'Steer: arrow keys, or hold your finger where to fly.';
++/* REV look 12-25: if he waits 12 s with no answer, the what-to-do line comes back once (nothing is counted, nothing is lost) */
++function nudge(it) { const t0 = it.t0; setTimeout(() => { if (R && cur === it && armed && it.ok == null && it.t0 === t0) hint(TAP[it.kind] || GATE_T); }, 12000); }
+ /* the second job (FOCUS-TRAINING): birds cross the farm while he flies to his answer; he steers round them. A bump only slows him. */
+ function birdsLater(it) {
+   if (P.calm || !R || R.asked < 2) return;
+@@ -285,7 +287,7 @@ function stepOn(it, note, ask) {
+   if (ask) { const h = document.querySelector('.fl-qt h2'); if (h) h.innerHTML = HP.nums(ask.t); const tg = document.querySelector('.fl-qt small'); if (tg) tg.textContent = HP.prompt(it).tag; SP(ask.say); $('#hear').onclick = () => SP(ask.say); }
+   else { const h = document.querySelector('.fl-qt h2'), n = parseInt(note, 10) || 1, t = it.t.replace(/Drop the other \d+\./, 'Drop ' + n + ' more.'); if (h) h.innerHTML = HP.nums(t); SP(t.split('. ').slice(-1)[0]); $('#hear').onclick = () => SP(t); hint('Right! ' + note); }
+   it.ok = null; it.t0 = performance.now(); steered = false;
+-  setTimeout(() => { if (cur === it && R) { armed = true; steered = finger != null || tapAt != null || Object.keys(held).some(k => held[k]); overNow(W.over()); } }, 500);
++  setTimeout(() => { if (cur === it && R) { armed = true; steered = finger != null || tapAt != null || Object.keys(held).some(k => held[k]); overNow(W.over()); nudge(it); } }, 500);
+ }
+ const TRICKS = ['Fast and right!', 'Quick and right!', 'Right on the point!', 'A clean drop!', 'Fast thinking!', 'Quick work!'];   /* plain words (no figures of speech) */
+ const WHAT = { island: 'the corners', route: 'the open turn', routefar: 'how far', roof: 'the point', roofwalk: 'the point', wall: 'the last corner', boatfar: 'how far', gate: 'the point', what: 'the point', far: 'how far', count: 'the number', roads: 'the roads', drop: 'the point', corner: 'the last corner', walk: 'the point', land: 'the field' };
+diff --git a/v2/app/games/flight/world.js b/v2/app/games/flight/world.js
+index 3f8ce4e6e..1ef2d106a 100644
+--- a/v2/app/games/flight/world.js
++++ b/v2/app/games/flight/world.js
+@@ -460,7 +460,8 @@ export async function createWorld(canvas) {
+      closed, and a boy steps onto the dry island. */
+   let boat3 = null;
+   function fallen(p) { const g = new THREE.Group(), t = copy('pine-2', 5.2); t.rotation.z = Math.PI / 2 - 0.15; t.position.set(-1.6, 0.6, 0); g.add(t);
+-    const r = copy('rock-2', 1.2); r.position.set(1.2, 0, 0.8); g.add(r); const w = glow('red', 6); w.position.y = 2.2; g.add(w);   /* a red light: no way through here (seen at night) */
++    const r = copy('rock-2', 1.2); r.position.set(1.2, 0, 0.8); g.add(r); const w = glow('red', 9); w.position.y = 2.2; g.add(w);   /* a red light: no way through here (seen at night) */
++    const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 1, 12, 12, 1, true), new THREE.MeshBasicMaterial({ color: 0xff3a22, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide })); beam.position.y = 6; g.add(beam);   /* REV look 12-25: a red beam over the tree, readable on a phone at night */
+     live.push({ obj: g, tick(dt, t) { if (!g.parent) return false; w.material.opacity = 0.6 + Math.sin(t * 4) * 0.35; } });
+     g.position.set(gx(p[0]), 0, gz(p[1])); g.rotation.y = 0.7; turn.add(g); return g; }
+   function sail(pts) { const b = boat3; if (!b) return Promise.resolve();
+@@ -469,7 +470,9 @@ export async function createWorld(canvas) {
+       b.rotation.y = Math.atan2(gx(z[0]) - gx(a[0]), gz(z[1]) - gz(a[1]));   /* faces where it sails (the rescue boat: -x is -PI/2) */
+       live.push({ obj: b, tick(dt) { if (!b.parent) { res(); return false; } t += dt / (still ? 0.05 : 0.45 * n); const k = Math.min(1, t), u = k * n;
+         b.position.x = gx(a[0] + (z[0] - a[0]) * k); b.position.z = gz(a[1] + (z[1] - a[1]) * k);
+-        while (lit < Math.floor(u + 1e-6) && lit < n) { lit++; const q = [a[0] + Math.sign(z[0] - a[0]) * lit, a[1] + Math.sign(z[1] - a[1]) * lit], gw = glow('blue', 3.2); gw.position.set(gx(q[0]), 0.5, gz(q[1])); turn.add(gw); }
++        while (lit < Math.floor(u + 1e-6) && lit < n) { lit++; const q = [a[0] + Math.sign(z[0] - a[0]) * lit, a[1] + Math.sign(z[1] - a[1]) * lit], gw = glow('blue', 4.5); gw.position.set(gx(q[0]), 0.5, gz(q[1])); turn.add(gw);
++          const p0 = [q[0] - Math.sign(z[0] - a[0]), q[1] - Math.sign(z[1] - a[1])], x0 = gx(p0[0]), z0 = gz(p0[1]), x1 = gx(q[0]), z1 = gz(q[1]), L = Math.hypot(x1 - x0, z1 - z0);   /* one bright piece of wake per jump: he counts them (lit the same day or night) */
++          const wk = new THREE.Mesh(new THREE.BoxGeometry(Math.max(0.5, L - 0.7), 0.3, 1), new THREE.MeshBasicMaterial({ color: 0x8fd0ff, transparent: true, opacity: 0.95 })); wk.position.set((x0 + x1) / 2, 1, (z0 + z1) / 2); wk.rotation.y = -Math.atan2(z1 - z0, x1 - x0); turn.add(wk); }
+         if (k >= 1) { res(); return false; } } }); })), Promise.resolve()); }
+   function wallUp(C) { for (let i = 0; i < 4; i++) { const a = C[i], z = C[(i + 1) % 4], n = Math.abs(z[0] - a[0]) + Math.abs(z[1] - a[1]);
+       for (let j = 1; j < n; j++) { const q = [a[0] + Math.sign(z[0] - a[0]) * j, a[1] + Math.sign(z[1] - a[1]) * j], g = crate('crate'); g.userData.chute.forEach(c => { c.visible = false; }); g.scale.setScalar(0.7); g.position.set(gx(q[0]), 0, gz(q[1])); turn.add(g); } }
+-- 
+2.43.0
+
+
+From 74782a4e039130a9c43260d7bb5fa8acfac48466 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 25 Dec 2026 04:48:08 +0000
+Subject: [PATCH 2/2] Valley Flight: number boards on their own rows, row 0 and
+ (0, 0) show, boards over the flood
+
+REV-G-FLIGHT-3 MUST-F1: up board k looked level with row k+1 (a raised
+board on a slanted camera) and the across boards hid row 0. Each board is
+now placed every frame on the line from the camera to its own spot on the
+ground: up boards level with their rows left of column 0, across boards
+under their columns below row 0. MUST-F2: boards draw over the flood water.
+flight.js checks every board against its line at 1366 (R3) and 390 (R2),
+and that a tap level with up k picks row k. Also names the tap sound so
+the build copies it (it was missing).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0185JPkz9NQxTgRGsGV4c2vT
+---
+ v2/app/games/flight/game.js  |  2 +-
+ v2/app/games/flight/world.js | 30 ++++++++++++++++++++----------
+ v2/tests/flight.js           | 16 ++++++++++++++++
+ 3 files changed, 37 insertions(+), 11 deletions(-)
+
+diff --git a/v2/app/games/flight/game.js b/v2/app/games/flight/game.js
+index a9bf053a2..092b4e53e 100644
+--- a/v2/app/games/flight/game.js
++++ b/v2/app/games/flight/game.js
+@@ -37,7 +37,7 @@ const open = (l) => l.n === 0 || passed(B.levels[l.n - 1].id) || passed(l.id) ||
+ const PIC = { title: '/pics/game-flight-title.webp', bridge: '/pics/game-flight-bridge.webp', plane: '/pics/game-flight-zeidy-plane.webp', storm: '/pics/game-flight-storm.webp',
+   night: '/pics/game-flight-night.webp', party: '/pics/game-flight-simcha.webp', zeidy: '/pics/game-flight-zeidy-cut.webp', shmuli: '/pics/game-flight-shmuli-cut.webp' };   /* order GAME-FLIGHT-1, placed by G-FLIGHT 12-22 */
+ const ZEIDY = { pic: PIC.zeidy, alt: 'Zeidy waving, flying goggles on his hat', side: 'left' }, SHMULI = { pic: PIC.shmuli, alt: 'Shmuli holding a crate, thumbs up', side: 'right' };
+-const SOUND = { right: 'game-sfx-glide', thud: 'game-sfx-water', miss: 'game-sfx-soft-miss', bell: 'game-sfx-horn' };   /* /sounds/game-sfx-glide.mp3 /sounds/game-sfx-water.mp3 /sounds/game-sfx-horn.mp3 /sounds/game-sfx-soft-miss.mp3 /sounds/game-sfx-wind.mp3 /sounds/sfx-thunder-1.mp3 /sounds/game-music-play.mp3 /sounds/game-music-boss.mp3 /sounds/sfx-whoosh-2.mp3 */
++const SOUND = { right: 'game-sfx-glide', thud: 'game-sfx-water', miss: 'game-sfx-soft-miss', bell: 'game-sfx-horn' };   /* /sounds/sfx-tap-1.mp3 (the tap on a crossing; the build copies only the sounds named like this) /sounds/game-sfx-glide.mp3 /sounds/game-sfx-water.mp3 /sounds/game-sfx-horn.mp3 /sounds/game-sfx-soft-miss.mp3 /sounds/game-sfx-wind.mp3 /sounds/sfx-thunder-1.mp3 /sounds/game-music-play.mp3 /sounds/game-music-boss.mp3 /sounds/sfx-whoosh-2.mp3 */
+ const FLOODK = { R1: 0.25, R2: 0.45, R3: 0.5 };   /* the lake round the farm: higher each stage; in the boss it rises with every miss */
+ const MOOD = { R1: 'storm', R2: 'gold', R3: 'night', G1: 'day', G2: 'day', G3: 'gold', G4: 'storm', F1: 'gold', F2: 'gold', F3: 'day', F4: 'night', E1: 'day', E2: 'gold', E3: 'gold' };
+ const PAY = { R1: [PIC.bridge, [SHMULI]], R2: [PIC.plane, [ZEIDY]], R3: [PIC.party], E1: [PIC.title, [ZEIDY]], E2: [PIC.plane], E3: [PIC.title, [SHMULI]], G1: [PIC.plane], G2: [PIC.plane], G3: [PIC.title, [ZEIDY]], G4: [PIC.storm, [SHMULI]], F1: [PIC.title, [ZEIDY]], F2: [PIC.plane], F3: [PIC.title, [SHMULI]], F4: [PIC.party] };
+diff --git a/v2/app/games/flight/world.js b/v2/app/games/flight/world.js
+index 1ef2d106a..6639b2eb8 100644
+--- a/v2/app/games/flight/world.js
++++ b/v2/app/games/flight/world.js
+@@ -77,18 +77,27 @@ export async function createWorld(canvas) {
+     let size = h * (o.size || 0.62); g.font = '900 ' + size + 'px Andika, system-ui, sans-serif'; while (g.measureText(label).width > w * 0.86 && size > 10) { size -= 2; g.font = '900 ' + size + 'px Andika, system-ui, sans-serif'; }
+     g.fillText(label, w / 2, h / 2 + size * 0.04);
+     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+-  function sprite(label, w, h, o) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: boardTex(label, 256 * w / h | 0, 256, o), depthWrite: false, fog: false })); s.scale.set(w, h, 1); return s; }
++  function sprite(label, w, h, o) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: boardTex(label, 256 * w / h | 0, 256, o), depthWrite: false, fog: false })); s.scale.set(w, h, 1); s.userData.w = w; s.userData.h = h; s.userData.label = label; return s; }
+   const posts = new THREE.Group(); gridG.add(posts);
+   const postMat = new THREE.MeshStandardMaterial({ map: T.bark, color: 0x8a6a48 });
++  /* REV-G-FLIGHT-3 MUST-F1/F2: every board is placed each frame on the camera's line of sight to its own spot on the ground, so on screen
++     the up board k sits exactly level with row k and the across board k exactly under column k (a raised board no longer looks like the next
++     row), the across boards hang below row 0 so (0, 0) and row 0 show, and the boards draw over the flood water (never hidden). */
++  const BOARD_H = 2.6, BOARDS = [];
++  const onTop = s => { s.material.depthTest = false; s.renderOrder = 20; return s; };
++  function board(s, ground, cx, cy, drop) { s.center.set(cx, cy); onTop(s); posts.add(s); BOARDS.push({ s, p: new THREE.Vector3(...ground), drop: drop || 0 }); return s; }
++  const stub = (x, z) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.7, 6), postMat); m.position.set(x, 0.35, z); posts.add(m); };
+   for (let k = 0; k <= N; k++) {
+-    const sx = sprite(String(k), 3, 3, { size: 0.74 }); sx.position.set(gx(k), 2.8, gz(0) + 2.8); posts.add(sx);
+-    const px = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.4, 6), postMat); px.position.set(gx(k), 0.7, gz(0) + 2.6); posts.add(px);
+-    if (k) { const sy = sprite(String(k), 2.3, 2.3, { size: 0.74 }); sy.position.set(gx(0) - 2.8, 2.4, gz(k));   /* REV-G-FLIGHT: on the slant the rows are closer than 3 m on screen; smaller boards keep 8, 9, 10 apart */ posts.add(sy);
+-      const py = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.4, 6), postMat); py.position.set(gx(0) - 2.6, 0.7, gz(k)); posts.add(py); } }
+-  const acrossSign = sprite('across →', 7.6, 2.4, { bg: '#fff6dc', size: 0.56 }); acrossSign.position.set(gx(N) + 7, 2.2, gz(0) + 1); posts.add(acrossSign);
+-  /* REV-G-FLIGHT (12-22): on a phone the camera cuts the sign off past 10, so there it sits under the middle of the across numbers */
+-  if (innerWidth < 700) { acrossSign.position.set(gx(N / 2), 1.2, gz(0) + 5.4); }
+-  const upSign = sprite('up ↑', 4.4, 2.4, { bg: '#fff6dc', size: 0.56 }); upSign.position.set(gx(0) - 3, 4.6, gz(N) - 3); posts.add(upSign);
++    board(sprite(String(k), 2.6, 2.6, { size: 0.74 }), [gx(k), 0, gz(0) + 1.2], 0.5, 1); stub(gx(k), gz(0) + 1.2);   /* top edge just below row 0, under its column */
++    if (k) { board(sprite(String(k), 2.1, 2.1, { size: 0.74 }), [gx(0) - 1.2, 0, gz(k)], 1, 0.5); stub(gx(0) - 1.2, gz(k)); } }   /* right edge just left of column 0, level with its row */
++  const acrossSign = innerWidth < 700 ? board(sprite('across →', 7.6, 2.4, { bg: '#fff6dc', size: 0.56 }), [gx(N / 2), 0, gz(0) + 1.2], 0.5, 1, 2.6 + 0.3)   /* phone: under the middle of the across numbers */
++    : board(sprite('across →', 7.6, 2.4, { bg: '#fff6dc', size: 0.56 }), [gx(N) + 1.8, 0, gz(0) + 1.2], 0, 1);
++  const upSign = board(sprite('up ↑', 4.4, 2.4, { bg: '#fff6dc', size: 0.56 }), [gx(0) - 1.2, 0, gz(N) - U * 0.8], 1, 0);
++  const camUp = new THREE.Vector3(), camW = new THREE.Vector3(), tmpV = new THREE.Vector3();
++  function placeBoards() {   /* Q = P + (C - P) * (h / C.y): the point at height h on the line from the camera to P projects onto P */
++    camera.getWorldPosition(camW); camUp.set(0, 1, 0).applyQuaternion(camera.quaternion);
++    for (const B of BOARDS) { const P = posts.localToWorld(tmpV.copy(B.p)), k = BOARD_H / Math.max(1, camW.y);
++      P.lerp(camW, k); if (B.drop) P.addScaledVector(camUp, -B.drop * (1 - k)); B.s.position.copy(posts.worldToLocal(P)); B.s.scale.setScalar(1).multiply(new THREE.Vector3(B.s.userData.w, B.s.userData.h, 1)).multiplyScalar(1 - k); } }
+ 
+   /* ---------- the shared painted models ---------- */
+   const gl = new GLTFLoader();
+@@ -389,7 +398,7 @@ export async function createWorld(canvas) {
+     camera.position.copy(camBase); if (kick > 0 && !still) { camera.position.x += (Math.random() - 0.5) * kick; camera.position.y += (Math.random() - 0.5) * kick; kick = Math.max(0, kick - dt0 * 3); } else kick = 0;
+     camera.position.x += Math.sin(t * 0.15) * 0.8;
+     if (trick && !still) { const k = Math.sin(trick.t * Math.PI) * 0.22; camera.position.lerp(planeRoot.position, k); }   /* the camera swoops in for the trick */
+-    camera.lookAt(look);
++    camera.lookAt(look); camera.updateMatrixWorld(true); placeBoards();
+     renderer.render(scene, camera);
+     requestAnimationFrame(frame);
+   }
+@@ -539,6 +548,7 @@ export async function createWorld(canvas) {
+       flock = { pilot: true, t: 0, secs: 5.5, dir, x0: dir > 0 ? B.x0 - 14 : B.x1 + 14, x1: dir > 0 ? B.x1 + 14 : B.x0 - 14, z, hit: false, near: 99 };
+       return new Promise(res => { flock.res = res; }); },
+     birds: sendBirds, climb, flying: () => !!flight || !!flock, flockLive: () => !!flock,
++    boardsAt: () => BOARDS.map((B, i) => ({ i, label: B.s.userData.label, up: B.s.center.x === 1 && B.s.center.y === 0.5, across: B.s.center.x === 0.5 && B.s.center.y === 1 && !B.drop, top: B.s.material.depthTest === false && B.s.material.fog === false, at: screenOf(B.s.getWorldPosition(new THREE.Vector3())), ground: screenOf(posts.localToWorld(B.p.clone())) })),   /* REV-G-FLIGHT-3: tests check each board against its line */
+     pickAt, planeScreen, screenAtPoint(p) { return screenOf(new THREE.Vector3(gx(p[0]), 0, gz(p[1]))); },
+     screenOfGate(i) { const g = G[i]; return g ? screenOf(g.g.position.clone()) : null; }, screenOfField(i) { const f = F[i]; return f ? screenOf(new THREE.Vector3(f.cx, 1, f.cz)) : null; }
+   };
+diff --git a/v2/tests/flight.js b/v2/tests/flight.js
+index 0c3098734..4f2723f62 100644
+--- a/v2/tests/flight.js
++++ b/v2/tests/flight.js
+@@ -65,6 +65,20 @@ module.exports = async function (browser) {
+   try { cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' }); }
+   catch (e) { out.fails.push('Valley Flight: build failed: ' + String(e.stderr || e).slice(0, 200)); return out; }
+   const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2', '.glb': 'model/gltf-binary' };
++  /* REV-G-FLIGHT-3 MUST-F1/F2: every up board level with its own row, every across board on its own column below row 0 (origin shown),
++     a tap level with up k picks row k, every board on screen and drawn over the flood water */
++  const boardsLine = (pg) => pg.evaluate(() => { const W = window.__flight.W, bs = W.boardsAt(), bad = [], card = document.querySelector('.fl-qt'), cb = card ? card.getBoundingClientRect().bottom : 0;
++    let ups = 0, acs = 0;
++    for (const B of bs) {
++      if (B.up) { ups++; const k = +B.label, p = W.screenAtPoint([0, k]), d = Math.abs(B.at.y - p.y); if (d > 1.5) bad.push('up ' + k + ' is ' + d.toFixed(1) + ' px off row ' + k);
++        if (B.at.x > p.x) bad.push('up ' + k + ' sits right of column 0'); if (B.at.y < cb) bad.push('up ' + k + ' is under the question card');
++        const q = W.screenAtPoint([3, k]), pk = W.pickAt(q.x, B.at.y); if (!pk || pk.x !== 3 || pk.y !== k) bad.push('a tap level with up ' + k + ' picks ' + JSON.stringify(pk)); }
++      else if (B.across) { acs++; const k = +B.label, p = W.screenAtPoint([k, 0]), d = Math.abs(B.at.x - B.ground.x) + Math.abs(B.at.y - B.ground.y);
++        if (d > 1.5) bad.push('across ' + k + ' is ' + d.toFixed(1) + ' px off its column'); if (B.at.y <= p.y + 2) bad.push('across ' + k + ' covers row 0'); if (B.at.y > innerHeight) bad.push('across ' + k + ' is off the screen'); }
++      if (B.at.x < 0 || B.at.x > innerWidth) bad.push(B.label + ' is off the screen'); }
++    if (ups !== 10 || acs !== 11) bad.push('boards: ' + ups + ' up, ' + acs + ' across');
++    if (bs.some(B => B.top !== true)) bad.push('a board is not drawn over the water');
++    return bad; });
+   const page = async (w, h, url) => {
+     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), errs = [];
+     await ctx.route('**/*', r => { const u = new URL(r.request().url());
+@@ -200,6 +214,7 @@ module.exports = async function (browser) {
+         if (rp !== 'done' || b2 !== b0.saved + 1) f.push('R2 the closed island did not count one family (' + rp + ', ' + b0.saved + ' -> ' + b2 + ')'); }
+       /* MISSION 3, PLAN: the tree corner gets its own line; the open turn sails the boat, then three gates ask how far */
+       await closeMiss(); await pg.evaluate(() => { window.__flight.start('R3'); }); await armedAt('R3');
++      { const bl = await boardsLine(pg); if (bl.length) f.push('1366 R3 number boards: ' + bl.slice(0, 4).join('; ')); else out.oks.push('Valley Flight 1366 R3 (flood high): every number board on its own row or column, row 0 and (0, 0) show, boards over the water'); }
+       { const tr = await pg.evaluate(() => { const F = window.__flight, c = F.state().cur; return F.B.judge(c.lv, c.i, c.d.tree.join(','), c); });
+         if (tr.slip !== 'tree' || !/tree/i.test(tr.why)) f.push('R3 the tree corner line is "' + tr.why + '"');
+         await answer(pg, true); await armedAt('R3');
+@@ -220,6 +235,7 @@ module.exports = async function (browser) {
+     { const { ctx, pg, errs } = await page(390, 844, 'games/flight/index.html?lv=G1'); const f = [];
+       await armed(pg); await pg.evaluate(() => { window.__flight.state().P.floodSeen = 1; window.__flight.start('R2'); });
+       await pg.waitForFunction(() => { const s = window.__flight.state(); return s.cur && s.cur.lv !== 'G1' && s.armed; }, null, { timeout: 40000 });
++      { const bl = await boardsLine(pg); if (bl.length) f.push('390 R2 number boards: ' + bl.slice(0, 4).join('; ')); else out.oks.push('Valley Flight 390 R2 (flood): every number board on its own row or column, row 0 and (0, 0) show, boards over the water'); }
+       let turns = 0, end = false;
+       while (turns < 30) {
+         const st = await pg.waitForFunction(() => { if (document.querySelector('.fl-end')) return 'end'; const s = window.__flight.state(); if (s.armed && s.cur && s.cur.ok == null) return 'turn';
+-- 
+2.43.0
+

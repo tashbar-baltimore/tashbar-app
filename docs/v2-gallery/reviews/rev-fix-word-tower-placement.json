@@ -1,0 +1,18 @@
+{
+  "id": "REV-FIX-WORD-TOWER-PLACEMENT: real-browser review of the 1.0 Word Tower placement test fix (tests/lib/gametower.js) at exact 49bc1ab0201603b6a32a27719afeeec7f7380276",
+  "reviewer": "independent (built, fixed and reviewed none of the Word Tower or its test before): session_01T4M7XogVSThs6dthWizYv6, lock claude/claim-rev-fix-word-tower-placement",
+  "date": "2026-12-25",
+  "kind": "test fix (1.0 kit, no product change)",
+  "how": "Checked the commit changes only tests/lib/gametower.js. Read it against src/GameCoreUI.html (R.t0 reset after two animation frames, line 314; isLive line 792; answers.push line 556). Real Chromium: a small runner that opens the real 1.0 kid page exactly as tests/run.js does (openPage, the pretend server, made-up boy) and runs require('tests/lib/gametower.js').page(pg), which covers 1366 and 390. Ran the new and the old (parent 622254741) test: normal; CPU slowed 4x and 6x (2 runs each); and with slow paint (each animation frame delayed 150 ms or 250 ms by an init script).",
+  "verdict": "PASSES",
+  "evidence": [
+    "Normal: new test 2 ok, 0 fails (1366 and 390: story, placement, the Tower map, key tiles, 20 locks, end card).",
+    "CPU 4x and 6x, 2 runs each: new 2 ok every run; the old test also passes here (slowing the CPU alone does not reproduce run 6).",
+    "Slow paint, the run 6 case: OLD test FAILS 'placement must save its 4 answers (got 2)' at 150 ms and '(got 3)' at 250 ms, at both sizes, the same failure as candidate run 6; NEW test 2 ok, 0 fails at 150 ms and 250 ms. So the test was answering before the fact was on screen (the game's 400 ms floor), and the new test waits for the game's own clock.",
+    "The new test still taps the real key tiles, never changes t0, checks each answer's level, key and speed, the 4 saved answers and the map with Open, and closes the tower in a finally block; nothing is skipped (after a missing map it records the fail and stops that page)."
+  ],
+  "must": [],
+  "should": [],
+  "not_done": "The whole kit part 3 on a new candidate (about 60 minutes): GitHub runs it when COORD integrates.",
+  "integrate": "COORD may integrate 49bc1ab02 (tests/lib/gametower.js only)."
+}

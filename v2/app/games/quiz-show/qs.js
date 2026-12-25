@@ -9,7 +9,10 @@ const R = window.R || (p => p);               // the one-file build turns a path
 const app = $('#app'), ov = $('#ov');
 const COLORS = ['#ff5a5f','#3fa7ff','#ffd23f','#5ee07a','#c77dff','#ff9f43'];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const money = n => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US');
+/* G-QS-FIX (REV-QUIZ-SHOW MUST 2, 2026-12-25): the show keeps POINTS, never dollars. 2.0 money is real and only the server sets it (HoS 12-20),
+   so a class show must not pay out '$1,100' next to the money jar. The name money() stays: it is the one place for squares, scores and bets. */
+const money = n => (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('en-US');
+const pts = n => money(n) + (Math.abs(n) === 1 ? ' point' : ' points');
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const focusBtn = sel => setTimeout(() => { const b = $(sel); if (b) b.focus(); }, 60);
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -245,7 +248,7 @@ window.addEventListener('resize', () => { sizeFx(); relight(); });
 /* ---------- scores ---------- */
 function podsHTML(active, asButtons){
   const tag = asButtons ? 'button' : 'div';
-  return S.players.map((p, i) => `<${tag} class="pod${i === active ? ' active' : ''}" data-pod="${i}" style="--c:${COLORS[i]}"${asButtons ? ` title="Tap to fix this score" aria-label="${esc(p.name)}: ${money(p.score)}. Tap to fix the score."` : ''}>
+  return S.players.map((p, i) => `<${tag} class="pod${i === active ? ' active' : ''}" data-pod="${i}" style="--c:${COLORS[i]}"${asButtons ? ` title="Tap to fix this score" aria-label="${esc(p.name)}: ${pts(p.score)}. Tap to fix the score."` : ''}>
     <div class="nm">${(p.streak || 0) >= 3 ? '<span class="emoji flame">🔥</span>' : ''}${esc(p.name)}</div><div class="sc${p.score < 0 ? ' neg' : ''}" data-sc="${i}">${money(p.score)}</div></${tag}>`).join('');
 }
 function renderPods(){
@@ -333,6 +336,15 @@ function toast(msg, err){
 }
 
 /* ================= HOME ================= */
+/* G-QS-FIX (REV-QUIZ-SHOW MUST 1, 2026-12-25): one door back to where the show was opened (the Arena on the Royal Road; ONE-DOOR.md).
+   Opened from the Royal Road it goes back a page, so the Arena is as he left it; opened any other way it goes to the Royal Road. */
+function leaveShow(){
+  stopMusic(); if (window.speechSynthesis) speechSynthesis.cancel();
+  if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  if (window.parent !== window) { try { parent.postMessage({tl2: 'close'}, location.origin === 'null' ? '*' : location.origin); return; } catch (e) {} }   /* G-QS-FIX-2: opened over the palace in a frame: close the frame, he is in the Arena, still signed in */
+  let same = false; try { same = !!document.referrer && new URL(document.referrer).origin === location.origin && !/\/games\/quiz-show\//.test(new URL(document.referrer).pathname); } catch (e) {}
+  if (same && history.length > 1) history.back(); else location.href = '/';
+}
 function home(){
   closeOv(); S = null; G = null; $$('.fix').forEach(f => f.remove());
   if (window.QS_ONLY) return gameTitle(window.QS_ONLY);
@@ -348,6 +360,7 @@ function home(){
         <button class="btn" id="hNew"><span class="emoji">✏️</span> Make a new game</button>
         <button class="btn" id="hOpen"><span class="emoji">📂</span> Open a game file</button>
         ${canCont ? `<button class="btn" id="hCont" style="grid-column:1/-1"><span class="emoji">↻</span> Continue: ${esc(gameName(saved.board))}</button>` : ''}
+        ${location.protocol === 'file:' ? '' : '<button class="btn" id="hExit" style="grid-column:1/-1">◀ Back to the Arena</button>'}
       </div>
       <p class="tagline">Teams answer out loud. The teacher shows the answer and taps right or wrong.</p>
       <button class="btn sm ghost" id="hCred">Picture, sound and music credits</button>
@@ -359,6 +372,7 @@ function home(){
   $('#hNew').onclick = () => { SFX.select(); window.QSM.edit(window.QSM.blank()); };
   $('#hOpen').onclick = openFile;
   $('#hCred').onclick = credits;
+  if ($('#hExit')) $('#hExit').onclick = leaveShow;   /* not in the one-file game a teacher emails (opened from a file, there is no Arena) */
   if (canCont) $('#hCont').onclick = () => { S = saved; G = S.board; SFX.select(); stopMusic(); applyLook(S.theme, G.bg); board(false); };
   focusBtn('#hPlay');
 }
@@ -399,7 +413,7 @@ function pickGame(tab){
       if (t && t.dataset.del) { if (confirm('Delete "' + gameName(b) + '" from My games?')) { setMyGames(myGames().filter(x => x.id !== b.id)); pickGame('mine'); } return; }
       SFX.select(); gameTitle(b);
     };
-    card.onkeydown = e => { if (e.key === 'Enter' && e.target === card) card.click(); };
+    card.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === card) { e.preventDefault(); card.click(); } };   /* G-QS-FIX: Space opens a card too, as on a button */
   });
 }
 
@@ -444,8 +458,8 @@ function setup(){
     <div class="set-row"><span>Hidden bonus squares</span><div class="chips" id="bon">${[0,1,2].map(n => `<button class="chip ${st.bonus === n ? 'on' : ''}" data-b="${n}">${n || 'None'}</button>`).join('')}</div></div>
     ${hasFinal ? `<div class="set-row"><span>Final round at the end</span><button class="chip ${st.final ? 'on' : ''}" id="sFin">${st.final ? 'On' : 'Off'}</button></div>` : ''}
     <div class="set-row"><span>Read the questions out loud</span><button class="chip ${st.read ? 'on' : ''}" id="sRead">${st.read ? 'On' : 'Off'}</button></div>
-    <div class="set-row"><span>Take money away for a wrong answer</span><button class="chip ${st.penalty ? 'on' : ''}" id="sPen">${st.penalty ? 'On' : 'Off'}</button></div>
-    <div class="btn-row"><button class="btn" id="bBack">◀ Back</button><button class="btn gold big" id="bGo">START THE SHOW!</button></div>
+    <div class="set-row"><span>Take points away for a wrong answer</span><button class="chip ${st.penalty ? 'on' : ''}" id="sPen">${st.penalty ? 'On' : 'Off'}</button></div>
+    <div class="btn-row go-row"><button class="btn" id="bBack">◀ Back</button><button class="btn gold big" id="bGo">START THE SHOW!</button></div>
   </div></div>`;
   applyLook(pick.theme, G.bg);
   const redo = () => { saveSettings(); setup(); };
@@ -491,7 +505,7 @@ function board(intro){
   let cells = cats.map(c => `<div class="cat${intro ? ' pre' : ''}"><div class="cat-icon" data-img="${esc(c.img || '')}"><span class="emoji">${esc(c.emoji || '')}</span></div><div class="cat-name">${esc(c.name)}</div></div>`).join('');
   for (let r = 0; r < rows; r++) for (let c = 0; c < nc; c++) {
     const k = c + '-' + r, used = S.used.includes(k);
-    cells += `<button class="tile${used ? ' used' : ''}${intro ? ' pre' : ''}" data-k="${k}" ${used ? 'disabled' : ''} aria-label="${esc(cats[c].name)} for ${money(valueOf(G, r))}">${used ? '' : money(valueOf(G, r))}</button>`;
+    cells += `<button class="tile${used ? ' used' : ''}${intro ? ' pre' : ''}" data-k="${k}" ${used ? 'disabled' : ''} aria-label="${esc(cats[c].name) + ' for ' + pts(valueOf(G, r))}">${used ? '' : money(valueOf(G, r))}</button>`;
   }
   app.innerHTML = `<div class="screen board-screen" style="--catfs:${catfs.toFixed(1)}px;--tilefs:${tilefs.toFixed(1)}px">
     <div class="board-head"><div class="mini-logo">${esc(G.title.top)} <b>${esc(G.title.main)}</b> ${esc(G.title.sub)}</div><div class="turn" id="turn"></div></div>
@@ -643,8 +657,8 @@ function judged(ok){
 /* ---------- the hidden bonus square ---------- */
 async function bonusSplash(){
   const words = bonusName().split(' ');
-  showOv(`<div class="splash"><div class="rays"></div><div class="bonus-art" id="bart"><span class="emoji">💰</span></div><h1 class="splash-title">${words.map(esc).join('<br>')}!</h1></div>`);
-  if (G.bonusPic) picInto($('#bart'), G.bonusPic); else picInto($('#bart'), '/pics/dollar-bills-and-coins.webp');
+  showOv(`<div class="splash"><div class="rays"></div><div class="bonus-art" id="bart"><span class="emoji">🏆</span></div><h1 class="splash-title">${words.map(esc).join('<br>')}!</h1></div>`);
+  if (G.bonusPic) picInto($('#bart'), G.bonusPic); else picInto($('#bart'), '/pics/game-race-trophy.webp');
   SFX.bonus(); setTimeout(() => confetti(140), 900); say(bonusName() + '!');
   await wait(2800);
   bonusWager();
@@ -658,7 +672,7 @@ function bonusWager(){
   showOv(`<div class="stage center-stage">
     <h2 class="gold-title">${esc(bonusName())}!</h2>
     <div class="prompt">${many() ? teamName(i) + ', you' : 'You'} found a hidden bonus square!<br>The category is <span style="color:var(--gold)">${esc(C.cat)}</span>.</div>
-    <div class="prompt sm">How much do you bet? Right: you win it. Wrong: you lose it.</div>
+    <div class="prompt sm">How many points do you bet? Right: you win them. Wrong: you lose them.</div>
     ${betButtons(max)}
     <div class="corner-host">${hostHTML('cheer')}</div></div>`);
   $$('.bet').forEach(b => b.onclick = () => { C.value = +b.dataset.v; play('sfx-coin-stack-1', .8); showClue(); });
@@ -683,14 +697,14 @@ function finalWager(i){
   if (max === 0) {
     S.final.w[i] = 0;
     showOv(`<div class="stage center-stage"><h2 class="gold-title">${esc(finalName())}</h2>
-      <div class="prompt">${many() ? teamName(i) + ', you have' : 'You have'} $0, so you play this one for fun!</div>
+      <div class="prompt">${many() ? teamName(i) + ', you have' : 'You have'} 0 points, so you play this one for fun!</div>
       <button class="btn gold" id="bN">OK ▶</button><div class="corner-host">${hostHTML()}</div></div>`);
     $('#bN').onclick = () => finalWager(i + 1); focusBtn('#bN'); return;
   }
   showOv(`<div class="stage center-stage"><h2 class="gold-title">YOUR BET</h2>
     <div class="prompt">${many() ? teamName(i) + ', you have' : 'You have'} ${money(p.score)}.</div>
-    <div class="prompt sm">Category: <b>${esc(G.final.cat || '')}</b>. How much do you bet?</div>
-    ${betButtons(max, '<button class="btn bet" data-v="0">$0</button>')}
+    <div class="prompt sm">Category: <b>${esc(G.final.cat || '')}</b>. How many points do you bet?</div>
+    ${betButtons(max, '<button class="btn bet" data-v="0">0</button>')}
     <div class="corner-host">${hostHTML()}</div></div>`);
   $$('.bet').forEach(b => b.onclick = () => { S.final.w[i] = +b.dataset.v; save(); play('sfx-coin-stack-1', .8); finalWager(i + 1); });
 }
@@ -719,7 +733,7 @@ function finalJudge(){
     <div style="display:flex;gap:3vw;align-items:center"><div class="ans-pic" id="apic" style="max-height:26vh"></div>
     <div class="ans-box flip"><div class="ans-label">THE ANSWER IS</div><div class="ans-text" style="--ansfs:${fitText(G.final.a, 'clamp(34px,5vw,80px)', 'clamp(24px,3.4vw,54px)', 'clamp(18px,2.4vw,38px)')}">${esc(G.final.a)}</div></div></div>
     <div class="prompt sm">Who got it right?</div>
-    <div class="fjudge">${S.players.map((p, i) => `<div class="frow" style="--c:${COLORS[i]}"><span class="nm">${esc(p.name)}</span><span class="bet-amt">bet ${money(S.final.w[i] || 0)}</span>
+    <div class="fjudge">${S.players.map((p, i) => `<div class="frow" style="--c:${COLORS[i]}"><span class="nm">${esc(p.name)}</span><span class="bet-amt">bet ${pts(S.final.w[i] || 0)}</span>
       <button class="btn judge yes sm2" data-i="${i}" data-ok="1" aria-label="${esc(p.name)} right">✓</button><button class="btn judge no sm2" data-i="${i}" data-ok="0" aria-label="${esc(p.name)} wrong">✗</button></div>`).join('')}</div>
     <button class="btn gold big" id="bAdd" disabled>Add up the scores! ▶</button>
     <div class="corner-host">${hostHTML()}</div></div>`);

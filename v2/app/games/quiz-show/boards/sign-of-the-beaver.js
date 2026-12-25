@@ -4,7 +4,7 @@
   id: 'sign-of-the-beaver',
   title: { top: 'SIGN OF THE', main: 'BEAVER', sub: 'SHOWDOWN' },
   tagline: 'The quiz show about the book. Questions written by a Tashbar 5th grader.',
-  emoji: '🦫', logo: '/pics/beaver-at-dam.webp', bg: '/pics/crescent-moon-twilight-trees.webp', bonusPic: '/pics/dollar-bills-and-coins.webp',
+  emoji: '🦫', logo: '/pics/beaver-at-dam.webp', bg: '/pics/crescent-moon-twilight-trees.webp', bonusPic: '/pics/game-race-trophy.webp',
   bonusName: 'BEAVER BONUS', finalName: 'FINAL TRAIL',
   theme: 'forest', music: 'rock',
   values: [100, 200, 300, 400],

@@ -81,7 +81,12 @@ module.exports = async function (browser) {
     await step('opener', async () => { P = await open(w, h, 'opener', label);
       await W(P.pg, () => __g1.state === 'tapcount', null, 60000); await notBlank(P, 'count on');
       if (!(await P.pg.evaluate(() => __g1.said.some(t => /in my head/.test(t))))) bad(P.label + ': the lesson does not teach "in my head"');
-      for (let i = 0; i < 3; i++) { if (!(await tryUntil(P.pg, () => tap(P.pg, 'hit.barrel', i), { fn: n => __g1.said.includes(String(n)), arg: 7 + i }))) bad(P.label + ': tapping a barrel does not count on'); }
+      /* the boat's count, not the words said ('9' is already said in Watch me); then two taps at once, both count */
+      if (!(await tryUntil(P.pg, () => tap(P.pg, 'hit.barrel', 0), { fn: n => __g1.count >= n, arg: 7 }))) bad(P.label + ': tapping a barrel does not count on');
+      { const p1 = await pos(P.pg, 'hit.barrel', 1), p2 = await pos(P.pg, 'hit.barrel', 2);   /* two taps in the same instant (a quick boy): both must count */
+        await P.pg.evaluate(([a, b]) => { const c = document.querySelector('canvas'); for (const p of [a, b]) c.dispatchEvent(new PointerEvent('pointerdown', { clientX: p.x, clientY: p.y, bubbles: true, pointerId: 1, isPrimary: true })); }, [p1, p2]); }
+      if (!(await P.pg.waitForFunction(() => __g1.count === 9, null, { timeout: 5000 }).then(() => true, () => false))) bad(P.label + ': quick taps on the barrels were lost (count ' + (await P.pg.evaluate(() => __g1.count)) + ', not 9)');
+      else if (!(await P.pg.waitForFunction(() => ['7', '8', '9'].every(x => __g1.said.includes(x)) && __g1.said.lastIndexOf('9') > __g1.said.lastIndexOf('8'), null, { timeout: 15000 }).then(() => true, () => false))) bad(P.label + ': the count on is not said 7, 8, 9');
       await W(P.pg, () => __g1.state === 'write');
       const k = await saidN(P.pg); await typePad(P.pg, 8); await P.pg.waitForTimeout(150); if (!(await saidSince(P.pg, k, 'then 7, 8, 9'))) bad(P.label + ': a wrong answer in the lesson is not explained');
       await typePad(P.pg, 9);

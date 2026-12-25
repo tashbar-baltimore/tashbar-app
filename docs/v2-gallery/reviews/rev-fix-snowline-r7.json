@@ -1,0 +1,22 @@
+{
+  "id": "REV-FIX-SNOWLINE-R7: cold review of FIX-SNOWLINE-R7 (Snowline steering on a slow screen) at exact c339a9798",
+  "reviewer": "independent (built, fixed and reviewed none of Snowline; not the fix's taker): session_01AAtYymA1PAu7mozDtKdmwc, lock claude/claim-rev-fix-snowline-r7",
+  "date": "2026-12-25",
+  "kind": "game fix (release path: candidate run 7 shard 23)",
+  "how": "Diff ab90c26ec..c339a9798: only v2/app/games/snowline/world.js, 5 lines (this_lineLane(dir): past a board's edge less 0.3 m toward the next gate, the next gate is his; letting go uses the direction he held). Built v2 from both commits. My own probe (Playwright, every frame slowed by a busy loop as in the handoff's snow-slow.js), 140 ms taps with 120 ms gaps, a needed move at each of 6 gates, max 40 taps: 1366 keys on old and new at 60 ms a frame, 390 touch (CDP touchStart/touchEnd on the left/right side) on new. A second probe held an arrow and pushed on. Ran v2/tests/snowline.js and v2/tests/cedar-peak.js on the exact commit.",
+  "verdict": "PASSES",
+  "evidence": [
+    "Old ab90c26ec, 1366 keys, 60 ms a frame (3-6 fps): 4 of 5 needed moves NEVER arrive in 40 taps (0->1, 1->2, 2->1, 1->2); 1 arrives in 7 taps. Same bug as the run 7 fail.",
+    "Fix c339a9798, same probe: 5 of 5 arrive (1, 11, 10, 7, 1 taps). One more gate in each run read lineLane -1 (the gate had gone); same on both builds, not counted.",
+    "Fix, 390 touch held sides, 60 ms a frame: 6 of 6 arrive (2, 4, 6, 1, 1, 1 taps). This was the 'not checked' item in the handoff; touch goes through the same W.hold.",
+    "v2/tests/snowline.js: 40 ok, 0 fails. v2/tests/cedar-peak.js (same world): 12 ok, 0 fails. 0 page errors in every run.",
+    "The answer is still the gate his skis cross (onCross by st.x); the shift only changes where his line settles when he lets go and which gate grows while he holds, and both use the same rule, so the gate that grows is the gate he settles on."
+  ],
+  "must": [],
+  "should": [],
+  "notes": [
+    "Holding an arrow while pushing on can take him through a different gate than the one that grew at the moment he pushed (he keeps steering). Seen on the old build too (2 of 4 holds, both builds alike), so not from this fix.",
+    "On a fast screen the place where a long hold hands over to the next gate moves 0.6 m earlier (from half-way to 1.45 m past the gate's middle); each gate's span keeps its 4.1 m width, and the next gate grows as he passes the mark, so he sees it. I could not run a real 60 fps screen here (software renderer 4-10 fps).",
+    "No test changed. Lab and emulation only; nothing merged or published."
+  ]
+}

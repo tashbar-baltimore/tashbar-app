@@ -45,15 +45,26 @@ let LV = (Q.get('skill') && B.bySkill(Q.get('skill'))) || (Q.get('lv') && B.leve
      T4 (every fact, fluent)  SAM THE CHAMP: a faster rival who pushes when he is close; one more right in a row gives one more turbo
                               tank (3, not 2); mission: beat the Champ.
    Rank comes only from racing: rivals ahead never ease off for him, and a gate he never steered to does not count. */
-const LPLAY = { T1: { mission: 'Collect 200 crystals. Each row counts by 2s, 5s or 10s. A right gate adds its answer.', cones: 200 },
-  T2: { mission: 'Finish ahead of both twins. A right double gate slows them both.', twins: true },
-  T3: { mission: 'Rockslide! Each right answer clears the next rocks. Clear 5 rockslides.', rocks: 1.7, clear: true, hills: 1.6, clears: 5 },
-  T4: { mission: 'Beat Sam the Champ to the finish.', champ: true, cap: 3 } };
-const LP = (LV && LPLAY[LV.id]) || {};
+/* ADOPTED 19:43 (G-CART part 6, 2026-12-25): every race is one run down the mountain in THREE STAGES, each its own place, tool and goal,
+   the level's facts at every gate (the level sets the facts, the crystal counts and how strong Sam is):
+     1 SUPPLY RUN (forest or meadow): the sled; crystal rows count by the level's numbers (7, 14, 21); goal: a crate per right gate, pack 4 of the 5.
+     2 ROCKSLIDE CANYON (red canyon, steeper hills, many rocks that fall): the jump; goal: each right answer clears the next rockslide, clear 4.
+     3 SUMMIT SPRINT (snow peak, ice on the bends): banked turbo he fires; a right answer here or a draft behind Sam saves one; goal: beat Sam.
+   A medal per stage goal met; all three medals earn the third turbo tank for that level (kept). 9 right opens the next course. */
+const LPLAY = { T1: { by: [2, 5, 10] }, T2: { by: [3, 4, 6], twins: true }, T3: { by: [7, 8, 9] }, T4: { by: [3, 6, 9], champ: true } };
+const STAGES = [
+  { key: 'supply', name: 'Supply Run', goal: 4, intro: 'Stage 1: Supply Run! A right gate packs a crate for the hut.', done: 'Supply Run: 4 crates packed.', not: 'Supply Run: pack 4 crates.' },
+  { key: 'rocks', name: 'Rockslide Canyon', goal: 4, intro: 'Stage 2: Rockslide Canyon! A right answer clears the next rockslide.', done: 'Rockslide Canyon: 4 rockslides cleared.', not: 'Rockslide Canyon: clear 4 rockslides.' },
+  { key: 'cup', name: 'Summit Sprint', intro: 'Stage 3: Summit Sprint! A right answer saves a turbo. Beat Sam!', done: 'Summit Sprint: you beat Sam the Champ.', not: 'Summit Sprint: beat Sam the Champ.' } ];
+const SG = 5, GOAL = SG - 1, gateS = (i) => 220 + i * 152, EDGE = [gateS(SG - 1) + 40, gateS(2 * SG - 1) + 40];   /* a stage ends just after its 5th gate; the goal is 4 of its 5 (part 7: 15 gates in the same 2.8 km, so a fluent racer meets more facts a minute) */
+const stageAt = (s) => (s >= EDGE[1] ? 2 : s >= EDGE[0] ? 1 : 0), stageOfGate = (i) => Math.min(2, Math.floor(i / SG));
+function tank3() { try { return !!(JSON.parse(localStorage.getItem('focus-run-tank3') || '{}')[LV.id]); } catch (e) { return false; } }
+function setTank3() { try { const o = JSON.parse(localStorage.getItem('focus-run-tank3') || '{}'); o[LV.id] = 1; localStorage.setItem('focus-run-tank3', JSON.stringify(o)); } catch (e) {} }
+const LP = (LV && LPLAY[LV.id]) || { by: [2, 5, 10] }; LP.cap = LV && tank3() ? 3 : 2;   /* the third tank is earned (all three medals), not given */
 const prefs = F.prefs('focus-cart');
 if (Q.get('fresh') === '1') { try { ['focus-focus-cart', 'focus-run-course', 'focus-run-cups', 'focus-race-rivals'].forEach((k) => localStorage.removeItem(k)); } catch (e) {} }
 const session = F.session({ key: 'focus-cart', minutes: 15, ms: Q.get('ms') ? Number(Q.get('ms')) : null });
-const N = 12;
+const N = 3 * SG;
 
 /* ---------- THE COURSES: each race the next one down the mountain (GREAT-GAMES 7: the ground keeps changing) ---------- */
 const THEMES = {
@@ -62,25 +73,29 @@ const THEMES = {
   canyon: { ground: '/pics/game-tex-canyon.webp', road: '/pics/game-tex-sand.webp', pano: '/pics/snow-pano-day.webp', fog: 0xe9d6bd, sky: 0x7aa6dc },
   meadow: { ground: '/pics/game-tex-meadow.webp', road: '/pics/game-tex-trail.webp', pano: '/pics/snow-pano-day.webp', fog: 0xd6e8d0, sky: 0x6fa3e0 } };
 const COURSES = [
-  { name: 'Pine Pass', themes: ['peak', 'forest', 'meadow'], bend: 0.7, rocks: 0.6, ice: 1, say: 'Pine Pass! Steer through the bends.' },
-  { name: 'Eagle Ridge', themes: ['peak', 'canyon', 'forest'], bend: 0.9, rocks: 0.8, ice: 2, goat: true, say: 'Eagle Ridge! Sharp bends. Ice on the inside is a shortcut.' },
-  { name: 'Canyon Drop', themes: ['canyon', 'canyon', 'meadow'], bend: 1.0, rocks: 1.3, ice: 1, say: 'Canyon Drop! Rocks everywhere. Jump or steer round.' },
-  { name: 'Ice Bends', themes: ['peak', 'peak', 'forest'], bend: 1.15, rocks: 0.9, ice: 4, goat: true, say: 'Ice Bends! Hug the ice on the inside to fly.' },
-  { name: 'The Summit Sprint', themes: ['forest', 'canyon', 'meadow'], bend: 1.2, rocks: 1.1, ice: 3, say: 'The Summit Sprint! The fastest course. Go!' } ];
+  { name: 'Pine Pass', themes: ['forest', 'canyon', 'peak'], bend: 0.7, rocks: 0.6, ice: 1, say: 'Pine Pass! Steer through the bends.' },
+  { name: 'Eagle Ridge', themes: ['meadow', 'canyon', 'peak'], bend: 0.9, rocks: 0.8, ice: 2, goat: true, say: 'Eagle Ridge! Sharp bends. Ice on the inside is a shortcut.' },
+  { name: 'Canyon Drop', themes: ['meadow', 'canyon', 'peak'], bend: 1.0, rocks: 1.3, ice: 1, say: 'Canyon Drop! Rocks everywhere. Jump or steer round.' },
+  { name: 'Ice Bends', themes: ['forest', 'canyon', 'peak'], bend: 1.15, rocks: 0.9, ice: 4, goat: true, say: 'Ice Bends! Hug the ice on the inside to fly.' },
+  { name: 'The Summit Sprint', themes: ['meadow', 'canyon', 'peak'], bend: 1.2, rocks: 1.1, ice: 3, say: 'The Summit Sprint! The fastest course. Go!' } ];
 function rng(seed) { let s = seed >>> 0 || 1; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 function build(ci) {
-  const c = COURSES[ci], r = rng(9 + ci * 101), segs = [], len = 230 + N * 190 + 260;
+  const c = COURSES[ci], r = rng(9 + ci * 101), segs = [], len = gateS(N - 1) + 450;
   let at = 0, k = 0;
   segs.push({ len: 90, theme: c.themes[0] }); at = 90;
-  while (at < len) { const th = c.themes[Math.min(c.themes.length - 1, Math.floor(at / len * c.themes.length))], L = 110 + Math.floor(r() * 90);
-    const bend = r() < 0.72 ? (r() < 0.5 ? -1 : 1) * (0.004 + r() * 0.006) * c.bend : 0, hill = (r() < 0.5 ? -(0.03 + r() * 0.06) : r() < 0.5 ? 0.03 : 0) * (LP.hills || 1);   /* T3: steeper dips and rises */
-    segs.push({ len: L, curve: bend || undefined, hill: hill || undefined, theme: th, ice: bend && k % Math.max(1, 5 - c.ice) === 0 ? 1 : 0 }); at += L; k++; }
-  const gates = []; for (let i = 0; i < N; i++) gates.push(230 + i * 190);
+  while (at < len) { const st = stageAt(at), th = c.themes[st], nx = EDGE.find((e) => e > at + 30), L0 = 110 + Math.floor(r() * 90), L = nx && at + L0 > nx ? nx - at : L0;   /* a segment ends at the stage line, so the new place starts with the new stage */   /* the place changes with the stage: forest or meadow, canyon, snow peak */
+    const bend = r() < 0.72 ? (r() < 0.5 ? -1 : 1) * (0.004 + r() * 0.006) * c.bend * (st === 2 ? 1.25 : 1) : 0, hill = (r() < 0.5 ? -(0.03 + r() * 0.06) : r() < 0.5 ? 0.03 : 0) * (st === 1 ? 1.6 : 1);   /* the canyon: steeper dips and rises */
+    segs.push({ len: L, curve: bend || undefined, hill: hill || undefined, theme: th, ice: bend && (st === 2 || k % Math.max(1, 5 - c.ice) === 0) ? 1 : 0 }); at += L; k++; }   /* the summit: ice on every bend */
+  const gates = []; for (let i = 0; i < N; i++) gates.push(gateS(i));
   /* rocks between gates (never in the 50 units before a gate: he is choosing there); a rock field leaves an open line */
   const rocks = []; const rr = rng(77 + ci * 13);
-  const rk = c.rocks * (LP.rocks || 1);   /* T3 THE ROCKSLIDE: more rock fields */
-  for (let s = 140; s < gates[N - 1] + 150; s += Math.round(60 / rk)) { if (gates.some((g) => g - s < 50 && g - s > -15)) continue;
-    const off = [-3.2, 0, 3.2, -1.6, 1.6][Math.floor(rr() * 5)]; rocks.push([s, off]); if (rk > 1 && rr() < 0.4) rocks.push([s, off > 0 ? off - 3.2 : off + 3.2]); }
+  for (let s = 140; s < gates[N - 1] + 150;) { const st = stageAt(s), rk = c.rocks * [0.5, 1.7, 0.9][st];   /* few rocks in the forest, rockslides in the canyon */
+    if (!gates.some((g) => g - s < 50 && g - s > -15)) { const off = [-3.2, 0, 3.2, -1.6, 1.6][Math.floor(rr() * 5)]; rocks.push([s, off]); if (st === 1 && rr() < 0.4) rocks.push([s, off > 0 ? off - 3.2 : off + 3.2]); }
+    s += Math.round(60 / rk); }
+  /* FIX-G-CART-6 (REV-G-CART-4 MUST): a right answer at ANY canyon gate clears a real rockslide, so each canyon gate has one ahead of it inside the canyon (the last one sat 40 m from the edge with no rock) */
+  for (let i = SG; i < 2 * SG; i++) { const g0 = gates[i], top = i === 2 * SG - 1 ? EDGE[1] : gates[i + 1] - 50;
+    if (!rocks.some((q) => q[0] > g0 + 25 && q[0] < top)) { const off = [-3.2, 0, 3.2][Math.floor(rr() * 3)]; rocks.push([g0 + 34, off], [g0 + 34, off > 0 ? off - 3.2 : off + 3.2]); } }
+  rocks.sort((a, b) => a[0] - b[0]);
   return { segs, gates, rocks };
 }
 function courseNow() { const forced = Q.get('course'); if (forced != null) return Math.max(0, Math.min(COURSES.length - 1, +forced || 0));
@@ -101,9 +116,16 @@ const QUIP = {
 const BONK = ['Bonk! The rock is fine. So are you!', 'Bump! Jump next time: J, or tap the road.', 'Oof! Steer round the next one.', 'A rock! Keep going!'];
 const STREAK = ['NITRO! 3 in a row!', 'NITRO again! You are flying!', 'Super NITRO!'];
 let lastQuip = 0, lastLine = '';
-function say(t, who) { const el = $('toast'); if (!el) return; const line = who ? '<b>' + esc(who) + ':</b> ' + esc(t) : esc(t); if (line === lastLine) return; lastLine = line;
+function say(t, who) { const el = $('toast'); if (!el || G.fin) return; if (performance.now() < banUntil) { clearTimeout(say.w); say.w = setTimeout(() => say(t, who), banUntil - performance.now() + 120); return; } const line = who ? '<b>' + esc(who) + ':</b> ' + esc(t) : esc(t); if (line === lastLine) return; lastLine = line;
   el.innerHTML = line; el.style.opacity = 1; clearTimeout(say.t); say.t = setTimeout(() => { el.style.opacity = 0; }, 1900); }
-function banner(t) { const el = $('banner'); el.innerHTML = t; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); clearTimeout(banner.t); banner.t = setTimeout(() => el.classList.remove('on'), 1700); }
+/* part 7: one banner at a time. A banner never covers another (a new one waits its turn) and a rival's line waits until it is gone, so every stage banner is seen whole */
+const BQ = []; let banUntil = 0;
+function banner(t, ms, cls) { const el = $('banner');
+  if (performance.now() < banUntil) { if (cls === 'stage' && el.className.indexOf('stage') < 0) { BQ.unshift([el.innerHTML, banner.ms, el.className.replace(/\bon\b/, '').trim()]); }   /* a stage banner goes first; the one it stopped shows again after it */
+    else { if (BQ.length < 3 && !BQ.some((b) => b[0] === t)) BQ.push([t, ms, cls]); return; } }
+  const tz = $('toast'); if (tz) { tz.style.opacity = 0; clearTimeout(say.t); lastLine = ''; }   /* a banner never shows on top of a line */
+  const d = ms || 1700; banner.ms = d; el.innerHTML = t; el.style.setProperty('--ban', d + 'ms'); el.className = cls || ''; void el.offsetWidth; el.classList.add('on'); banUntil = performance.now() + d;
+  clearTimeout(banner.t); banner.t = setTimeout(() => { el.classList.remove('on'); banUntil = 0; const nx = BQ.shift(); if (nx) setTimeout(() => banner(nx[0], nx[1], nx[2]), 150); }, d); }
 
 /* ---------- the pressure dial (FOCUS rule 3): cruising speed and the look-alikes; the skill never moves ---------- */
 const STEPS = [
@@ -113,7 +135,7 @@ let P = null, R = null;
 const G = { feedUntil: 0, ci: 0, asked: [], cur: {}, back: [], kinds: [], last: [], missed: {}, right: 0, first: 0, misses: 0, lastMiss: 0, run: 0, nitro: 0, log: [], fixed: [], started: false, fin: false, goatSaid: false };
 
 function pickFact(i) {
-  const due = G.back.findIndex((b) => b.at <= i); if (due >= 0) { const b = G.back.splice(due, 1)[0]; G.last.push(b.fi); if (G.last.length > 5) G.last.shift(); return { fi: b.fi, re: true }; }
+  const due = G.back.findIndex((b) => b.at <= i); if (due >= 0) { const b = G.back.splice(due, 1)[0]; G.last.push(b.fi); if (G.last.length > 5) G.last.shift(); return { fi: b.fi, re: !b.idle }; }   /* FIX-G-CART-6: a gate he never answered comes back as a first try, not as a fix */
   const all = [], rev = []; for (let k = 0; k < LV.count; k++) (B.item(LV.id, k).review ? rev : all).push(k);
   if (i === 0) G.revN = 0;   /* REV-G-CART MUST 3: at most 2 review facts a race, none in the first 3 gates, so the level's own table leads */
   const useRev = rev.length && i >= 3 && (G.revN || 0) < 2 && Math.random() < 0.15; if (useRev) G.revN = (G.revN || 0) + 1; const from = useRev ? rev : all; let fi;
@@ -133,12 +155,15 @@ function ask(i) {
 function cardHTML(q, state, chosen) {
   const story = q.kind === 'story' || !!q.q;   /* a level gate (forms.js LEVELS) shows like a story: what he knows, then the question */
   if (!state) return (story ? '<p class="dr-story">' + esc(q.card) + '</p><b>' + esc(q.q) + '</b>' : '<b>' + nb(esc(q.card)) + '</b><small>' + esc(q.sub) + '</small>');
-  const it = q.it, p = q.p, full = it.a + ' × ' + it.b + ' = ' + p;
+  const it = q.it, p = q.p, full = q.q && /× \d+ = \?$/.test(q.q) ? q.q.replace('?', p) : it.a + ' × ' + it.b + ' = ' + p;   /* FIX-RUN-DEAL 70f0454fe: the answer reads the way he was asked (7 × 3, not 3 × 7) */
   if (state === 'ok') return '<b>' + nb(esc(full)) + '</b><small>' + esc(pick(['Boost!', 'Right! Boost!', 'Yes! Fly!'])) + '</small>';
   const w = FM.way(it, LV.id);
-  return '<b>' + nb(esc(full)) + '</b>' + (chosen && chosen.why ? '<small>' + nb(esc(chosen.why)) + '</small>' : '') + '<small class="dr-way">' + nb(esc(w.steps.join(' '))) + '</small>';
+  /* a miss: the true fact, then what his number is ("Not 70. That is 10 groups of 7."), then the lesson's way once. Only the why's first
+     sentence is kept, so the way is never said twice (cold play 12-25: "That is 10 groups. Take away one 7: 63. 10 × 7 is 70. Take away one 7: 63.") */
+  const why = chosen && chosen.why ? String(chosen.why).split(/(?<=\.)\s/)[0] : '';
+  return '<b>' + nb(esc(full)) + '</b>' + (chosen ? '<small>' + nb(esc('Not ' + chosen.v + '.' + (why ? ' ' + why : ''))) + '</small>' : '') + '<small class="dr-way">' + nb(esc(w.steps.join(' '))) + '</small>';
 }
-function lanesShow(q) { const ls = $('lanes'); [].forEach.call(ls.children, (el, k) => { const it = q.items[k]; el.style.display = it ? '' : 'none'; if (!it) return; el.textContent = it.v; el.className = 'l' + k + (/×/.test(it.v) ? ' fact' : ''); el.dataset.k = k; el.setAttribute('aria-label', 'Fly to ' + it.v); }); ls.className = ''; }
+function lanesShow(q) { const ls = $('lanes'); typed = ''; [].forEach.call(ls.children, (el, k) => { const it = q.items[k]; el.style.display = it ? '' : 'none'; if (!it) return; el.textContent = it.v; el.className = 'l' + k + (/×/.test(it.v) ? ' fact' : ''); el.dataset.k = k; el.setAttribute('aria-label', 'Fly to ' + it.v); }); ls.className = ''; }
 
 /* "How to do it" (FOCUS rule 4): stuck, or the same fact missed twice: the race waits, the lesson's way with its own numbers */
 function dots(w) { if (!w.rows || !w.cols) return ''; let h = '<div class="dr-dots">'; for (let r = 0; r < Math.min(10, w.rows); r++) { h += '<div>'; for (let c = 0; c < Math.min(10, w.cols); c++) h += '<i class="' + (w.split && r >= w.split ? 'g' : '') + '"></i>'; h += '</div>'; } return h + '</div>'; }
@@ -154,10 +179,10 @@ function howTo(it, stuck) {
 function pickGate(i, item, k, el) {
   const c = G.cur[i], q = c.q;
   if (!G.acted) {   /* he never steered or tapped for this gate: no answer, no pay, no rank help; it comes back */
-    G.idle = (G.idle || 0) + 1; G.back.push({ fi: c.fi, at: i + 2 }); G.run = 0; say('Steer or tap to choose. This one comes back.');
+    G.open = false; G.idle = (G.idle || 0) + 1; G.back.push({ fi: c.fi, at: i + 2, idle: true }); G.run = 0; say('Steer or tap to choose. This one comes back.');
     const cd = $('card'); cd.className = 'hide'; $('lanes').className = 'hide'; $('gates').textContent = (i + 1) + ' of ' + N; return {}; }
   const ok = FM.check(LV.id, c.fi, q, item.v);
-  if (target != null) { target = null; R.ctx.held.l = R.ctx.held.r = 0; }   /* a tapped lane is held only to its gate */
+  G.open = false; if (target != null) { target = null; R.ctx.held.l = R.ctx.held.r = 0; }   /* a tapped lane is held only to its gate */
   G.log.push({ gate: i, fact: q.it.a + 'x' + q.it.b, kind: q.kind, chose: item.v, lane: k, ok, retry: c.re });
   try { F.note(q.it, ok, ok ? null : { v: item.v, why: item.why }); } catch (e) {}
   const res = P.answer(ok) || {}, card = $('card');
@@ -166,7 +191,7 @@ function pickGate(i, item, k, el) {
     S.right(el, { what: q.kind === 'story' ? 'the story' : q.kind === 'make' ? 'the fact' : 'the gate' });
     card.className = 'ok'; card.innerHTML = cardHTML(q, 'ok');
     G.run = c.re ? 0 : G.run + 1; K.sound('game-sfx-sparkle', 0.5); K.music.level(S.streak);
-    levelRight(q);
+    levelRight(q, i);
   } else {
     G.misses++; G.lastMiss = performance.now(); G.run = 0; G.back.push({ fi: c.fi, at: i + 3 }); S.wrong(el);
     card.className = 'why'; card.innerHTML = cardHTML(q, 'why', item); K.sound('game-sfx-stone-2', 0.45);
@@ -183,6 +208,8 @@ function pickGate(i, item, k, el) {
   return { ok, bank: ok && !c.re && G.run > 0 && G.run % 2 === 0 };
 }
 function onResult(i, r) {
+  /* FIX-CUP (REV-G-CART-5 MUST-C1): a wrong portal costs real ground, about as much as a rock (the engine's skid, then 0.75 more), and a saved turbo; no answer gets the engine's small skid only */
+  if (r.ok === false) { R.P.v *= 0.75; R.P.skid = Math.max(R.P.skid || 0, 0.9); if ((R.P.bank || 0) > 0) R.P.bank--; return; }
   if (!r.ok) return;
   if (r.bank) {   /* TURBO he saves: 2 first-try gates in a row put one in the tank (Meir 2:46 PM: never an automatic surge); he fires it with T */
     banner('<b>Turbo saved!</b> ' + (innerWidth < 600 ? 'Tap Turbo' : 'Press T') + ' on a straight.'); K.sound('game-sfx-crystal', 0.55); }
@@ -204,10 +231,10 @@ function goatTick() { if (!G.goat || G.goatSaid) return; if (R.P.s > G.goat.s - 
   setTimeout(() => { const near = R.ctx.rivals.filter((r) => Math.abs(r.s - R.P.s) < 40); if (near.length) say(pick(['Did that goat just cheer for you?', 'Hi, goat! Bye, goat!', 'That goat wants a ride!']), near[0].name); }, 2300); } }
 
 /* the race stays close (suspense): a rival far ahead eases off a little, one far behind pushes; only right answers make HIM fast */
-function rubber() { if (!R || R.P.done) return; const k = rivalK(); R.ctx.rivals.forEach((r) => { const d = r.s - R.P.s; r.pace = r.base * k * (d < -70 ? 1.06 : 1); });   /* rank by racing: a rival far AHEAD no longer eases off for him (it was a passive gain); one far behind still pushes */ }
+function rubber() { if (!R || R.P.done) return; const k = rivalK(); R.ctx.rivals.forEach((r) => { const d = r.s - R.P.s; r.pace = r.summit ? SAMV() / 17 : r.base * k * (d < -70 ? 1.06 : 1); });   /* on the summit Sam keeps one fixed pace: never faster because he is behind, never slower because he is ahead */   /* rank by racing: a rival far AHEAD no longer eases off for him (it was a passive gain); one far behind still pushes */ }
 
 function finish(r) {
-  if (G.fin) return; G.fin = true; session.pause(); K.music.stop();
+  if (G.fin) return; G.fin = true; session.pause(); K.music.stop(); clearTimeout(say.w); clearTimeout(say.t); BQ.length = 0; { const tz = $('toast'); if (tz) tz.style.opacity = 0; }   /* REV-G-CART-5 SHOULD: no old rival line behind the end card */
   const close = R.ctx.rivals.some((x) => Math.abs(x.s - R.P.s) < 7), won = r.place === 1;
   if (close && !still()) { document.body.classList.add('dr-flash'); setTimeout(() => document.body.classList.remove('dr-flash'), 450); banner('<b>Photo finish!</b>'); }
   setRivalK(rivalK() * (won ? 1.05 : r.place === 4 ? 0.94 : 1));
@@ -221,12 +248,16 @@ function finish(r) {
 function endCard(r, won, close) {
   const acc = G.first / N, stars = acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : 1, rep = F.report ? F.report() : null, cupN = cups(), over = session.done();
   const lines = [];
-  if (LP.mission) lines.push('<p class="dr-unlock">' + (missionOk(r) ? 'Mission done: ' : 'Mission not yet: ') + esc(LP.mission) + '</p>');
+  LVS.medals[2] = beatSam();   /* judged at the line: ahead of Sam when he crosses it */
+  lines.push('<div class="dr-medals">' + STAGES.map((st, k) => '<span class="' + (LVS.medals[k] ? 'on' : '') + '">' + (LVS.medals[k] ? '🏅 ' + esc(st.done) : esc(st.not)) + '</span>').join('') + '</div>');
+  const all3 = LVS.medals.every(Boolean), newTank = all3 && !tank3(); if (all3) setTank3();
+  if (newTank) lines.push('<p class="dr-unlock"><b>All 3 medals! You earned a third turbo tank.</b></p>');
   lines.push('<p class="dr-big">' + (won ? 'You won ' + esc(COURSES[G.ci].name) + '!' : 'You finished ' + ord(r.place) + '!') + '</p>');
   lines.push('<p>' + G.right + ' of ' + N + ' gates right' + (G.first < G.right ? ' (' + (G.right - G.first) + ' on the second try)' : '') + '. Time ' + r.time.toFixed(1) + ' s.</p>');
   if (G.fixed.length) lines.push('<p class="dr-chizuk">You fixed ' + nb(esc(G.fixed[0])) + ' and got it right the next time!</p>');
   else if (G.first === N) lines.push('<p class="dr-chizuk">Every gate on the first try. That is real speed!</p>');
-  else if (close && !won) lines.push('<p class="dr-chizuk">So close! One more boost and you win.</p>');
+  else if (G.right * 3 < N) lines.push('<p class="dr-chizuk">Fly through the portal with the answer at every gate. Right answers save turbos.</p>');   /* REV-G-CART-5 SHOULD: no praise for a race he did not answer */
+  else if (close && !won) lines.push('<p class="dr-chizuk">So close! One more turbo and you win.</p>');
   if (won) lines.push('<div class="dr-cup"><img src="/pics/game-race-trophy.webp" alt="The Mountain Cup"><span>Your name is on the Cup!' + (cupN > 1 ? ' (' + cupN + ' Cups)' : '') + '</span></div>');
   const nextC = Math.min(COURSES.length - 1, G.ci + 1), unlocked = G.right >= 9 && nextC > G.ci;
   if (unlocked) lines.push('<p class="dr-unlock">Next course: <b>' + esc(COURSES[nextC].name) + '</b></p>');
@@ -235,21 +266,40 @@ function endCard(r, won, close) {
   const done = '<button class="dr-small" type="button" id="done">' + (FROM_LESSON ? 'Back to the lesson' : 'Done') + '</button>';
   const box = document.createElement('div'); box.className = 'dr-cover'; box.innerHTML = '<div class="dr-panel dr-end">' + S.finish(stars) + lines.join('') + (over ? '<p>That is today\'s racing. Come back tomorrow!</p>' : '') + again + done + '</div>';
   ui.appendChild(box); window.__runEnd = { stars, place: r.place, right: G.right, first: G.first, time: r.time, rep };
-  const a = $('again'); if (a) { a.focus(); a.onclick = () => { const u = new URLSearchParams(location.search); u.set('lv', LV.id); u.delete('skill'); u.set('course', String(unlocked ? nextC : G.ci)); u.set('go', '1'); u.delete('fresh'); location.search = u.toString(); }; }
+  const a = $('again'); if (a) { a.focus({ preventScroll: true }); box.querySelector('.dr-panel').scrollTop = 0; a.onclick = () => { const u = new URLSearchParams(location.search); u.set('lv', LV.id); u.delete('skill'); u.set('course', String(unlocked ? nextC : G.ci)); u.set('go', '1'); u.delete('fresh'); location.search = u.toString(); }; }
   $('done').onclick = back;
 }
 function back() { K.hush && K.hush(); if (FROM_LESSON) window.parent.postMessage('half-done', location.origin); else location.href = '/all/'; }
 
 /* ---------- tap an answer at the bottom: the craft steers itself into that lane (touch, and boys who prefer it) ---------- */
 let target = null;
-function steerTick() {
+function steerTick(dt) {
   if (!R || R.P.done) return; const h = R.ctx.held;
+  /* FIX-CUP (fair slow thinking): when he is not steering (no tapped lane, no arrow, no finger), a bend does not push him toward the edge: reading, or the
+     answer line after a gate, never costs him the road (cold play REV-G-CART-5: a boy with 15 of 15 right spent 60% of the summit off the road at 9 m/s
+     because nothing held his line between gates, and lost to Sam; at turbo speed a bend also carried him to the edge before his tap could get back).
+     The same for every boy, right or wrong; his steering is still his own the moment he touches it. */
+  const own = R.steerU ? R.steerU() : (h.r || 0) - (h.l || 0);
+  if (target == null && !own && !R.paused && dt > 0 && dt <= 1.5) { const a = R.ctx.C.at(R.P.s), v = Math.min(R.P.v, 25); R.P.off += (a.curve || 0) * v * v * 0.55 * Math.min(0.25, dt); }   /* the same frame time as the engine (at most 0.25 s), so a slow computer is treated the same */
   if (target == null) return; const want = SPANS[target], d = want - R.P.off;
   /* hold that lane until the gate (a bend pushes outward): steer while more than 0.6 off, coast inside it */
   if (Math.abs(d) < 0.6) { h.l = h.r = 0; return; } h.l = d < 0 ? 1 : 0; h.r = d > 0 ? 1 : 0;
 }
-$('lanes').addEventListener('pointerdown', (e) => { const b = e.target.closest('span[data-k]'); if (!b || !R) return; e.preventDefault(); e.stopPropagation(); target = +b.dataset.k; });
-addEventListener('keydown', (e) => { if (/^(ArrowLeft|ArrowRight|KeyA|KeyD|Numpad4|Numpad6)$/.test(e.code)) target = null; }, true);   /* his own steering takes over; Up and Down do not */
+$('lanes').addEventListener('pointerdown', (e) => { const b = e.target.closest('span[data-k]'); if (!b || !R || !G.open) return; e.preventDefault(); e.stopPropagation(); target = +b.dataset.k; });
+addEventListener('keydown', (e) => { if (/^(ArrowLeft|ArrowRight|KeyA|KeyD|Numpad4|Numpad6)$/.test(e.code)) target = null; }, true);
+/* typing the answer (keyboard, the top row of digits; the number pad stays the steering pad): when what he typed is a gate's number the
+   craft steers itself to that gate, like a tap; a digit that fits no gate starts over, Backspace takes one back. A "which fact" gate
+   (7 × 8 on the boards) is chosen by steering or a tap. */
+let typed = '', typedGate = '';
+function typeKey(d) { const ls = $('lanes'), cd = $('card'); if (!R || R.paused || !G.open || ls.className === 'hide') return;
+  if (typedGate !== cd.dataset.gate) { typed = ''; typedGate = cd.dataset.gate; }
+  const els = [...ls.children], vals = els.map((el) => (el.style.display === 'none' ? '' : el.textContent));
+  if (vals.some((v) => /×/.test(v))) return;
+  typed = d === 'back' ? typed.slice(0, -1) : typed + d; while (typed && !vals.some((v) => v && v.startsWith(typed))) typed = typed.slice(1);
+  const k = vals.findIndex((v) => v && v === typed); els.forEach((el, j) => el.classList.toggle('typed', j === k || (!!typed && k < 0 && vals[j].startsWith(typed))));
+  if (k >= 0) { target = k; G.acted = true; } }
+addEventListener('keydown', (e) => { if (!R || !G.started || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  const m = /^Digit([0-9])$/.exec(e.code); if (m) { e.preventDefault(); typeKey(m[1]); } else if (e.code === 'Backspace') { e.preventDefault(); typeKey('back'); } }, true);   /* his own steering takes over; Up and Down do not */
 
 /* ---------- the screens ---------- */
 function chooser() {
@@ -261,7 +311,7 @@ function startCard() {
   if (session.done()) { ui.innerHTML = '<div class="dr-cover"><div class="dr-panel"><h1>The Downhill Run</h1><p>You raced today. Come back tomorrow!</p><button class="st-go" type="button" id="done">' + (FROM_LESSON ? 'Back to the lesson' : 'Done') + '</button></div></div>'; $('done').onclick = back; return; }
   const c = COURSES[G.ci], phone = innerWidth < 600, cupN = cups();
   ui.innerHTML = '<div class="dr-cover dr-start"><div class="dr-panel"><p class="dr-kicker">The Mountain Cup · Course ' + (G.ci + 1) + ' of ' + COURSES.length + '</p><h1>' + esc(c.name) + '</h1>' +
-    '<p class="dr-lv">' + esc(LV.name) + '</p>' + (FM.LEVELS[LV.id] ? '<p class="dr-mission"><b>' + esc(FM.LEVELS[LV.id].mission) + '</b></p>' : '') + (LP.mission ? '<p class="dr-mission">Mission: ' + esc(LP.mission) + '</p>' : '') + '<p>Fly through the portal with the answer. Win, and your name goes on the Cup!</p>' +
+    '<p class="dr-lv">' + esc(LV.name) + '</p>' + (FM.LEVELS[LV.id] ? '<p class="dr-mission"><b>' + esc(FM.LEVELS[LV.id].mission) + '</b></p>' : '') + '<ol class="dr-stages">' + STAGES.map((st) => '<li><b>' + esc(st.name) + ':</b> ' + esc(st.not.replace(/^[^:]*: /, '')) + '</li>').join('') + '</ol>' + '<p>Fly through the portal with the answer.' + (phone ? '' : ' Or type it.') + '</p>' +
     '<div class="dr-keys">' + (phone ? '<span>Tap an answer to fly to it</span><span>Hold Gas or Brake</span><span>Tap the road to jump</span>' : '<span><kbd>←</kbd><kbd>→</kbd> steer</span><span><kbd>Space</kbd> gas <kbd>B</kbd> brake</span><span><kbd>J</kbd> jump <kbd>T</kbd> turbo <kbd>P</kbd> pause</span>') + '</div>' +
     (cupN ? '<p class="dr-cups">🏆 ' + cupN + (cupN === 1 ? ' Cup' : ' Cups') + ' so far</p>' : '') +
     '<button class="st-go" type="button" id="go">Start</button><br><button class="dr-small" type="button" id="wait">Gates that wait for me</button></div></div>';
@@ -280,71 +330,77 @@ function begin() {
   ui.innerHTML = ''; P = F.pressure({ steps: STEPS, every: 4, warm: { first: 10, need: 8 } });
   const c = build(G.ci), k = rivalK();
   try { session.raced = +(sessionStorage.getItem('focus-run-raced') || 0); } catch (e) { session.raced = 0; }
-  R = RL.race({ look: look({ pylons: !LP.clear,   /* T3 THE ROCKSLIDE: real rocks (library model game-rock-2) that fall, not road posts */ track: '/pics/game-race-tex-track.webp', kerb: '/pics/game-race-tex-kerb.webp', finishPic: '/pics/game-race-finish-arch.webp',
+  R = RL.race({ look: look({ pylons: false,   /* real rocks (library model game-rock-2) on every course, never road posts */ track: '/pics/game-race-tex-track.webp', kerb: '/pics/game-race-tex-kerb.webp', finishPic: '/pics/game-race-finish-arch.webp',
       skies: { peak: '/pics/game-race-pano-peak.webp', forest: '/pics/game-race-pano-forest.webp', canyon: '/pics/game-race-pano-canyon.webp', meadow: '/pics/game-race-pano-meadow.webp' } }),
-    portals: { pic: '/pics/game-race-portal.webp' }, noTags: true, ahead: 190, bank: 45, gateModel: '/models/game-gate-2.glb', lowTheme: 'meadow',
+    portals: { pic: '/pics/game-race-portal.webp' }, noTags: true, ahead: 148, openNext: true,   /* gates 152 m apart: the next card opens only after this gate */ bank: 45, gateModel: '/models/game-gate-2.glb', lowTheme: 'meadow',
     racer: { back: '/pics/game-hover-red-back.webp', left: '/pics/game-hover-red-left.webp', right: '/pics/game-hover-red-right.webp', boost: '/pics/game-hover-red-boost.webp', w: 1.9, h: 2.53, shadow: 2.1 }, hover: 0.45, cam: { back: 6.6, up: 2.8 },
     rivals: rivalSet(k),
     box: $('play'), canvas: $('world'), segs: c.segs, themes: THEMES, gates: c.gates, rocks: c.rocks, key: 'focus-run',
     /* no timer on his thinking: two misses close together and the course cruises slower; he can always brake for more time */
-    cruiseNow: () => (G.misses >= 2 && performance.now() - G.lastMiss < 25000 ? 12 : P.knobs().cruise),
-    ask, onCard(q, i) { const c2 = G.cur[i], show = () => { S.item(); const card = $('card'); card.dataset.gate = String(i); card.className = c2.q.kind === 'story' || c2.q.q ? 'story' : ''; card.innerHTML = cardHTML(c2.q); lanesShow(c2.q); S.speak(c2.q.say); };
+    cruiseNow: () => { const base = G.misses >= 2 && performance.now() - G.lastMiss < 25000 ? 12 : P.knobs().cruise, g = R && R.G.list.find((x) => x.q && !x.done);
+      return g && !G.acted && g.s - R.P.s < 95 ? Math.min(base, R.P.ice ? 2 : 9) : base; },   /* part 7: gates are closer, so while he is still choosing the craft eases to 9 for the last 95 m (ice adds 7, so 2 + 7 on ice): about the same thinking time as before; he can always brake for more */
+    ask, onCard(q, i) { const c2 = G.cur[i], show = () => { S.item(); const card = $('card'); card.dataset.gate = String(i); card.className = c2.q.kind === 'story' || c2.q.q ? 'story' : ''; card.innerHTML = cardHTML(c2.q); lanesShow(c2.q); G.open = true; target = null; G.acted = false; S.speak(c2.q.say); };   /* he chooses only once he sees this gate's numbers (cold play 12-25: a tap on the last gate's green answer used to steer the next, unseen gate) */
       /* the last gate's answer (and on a miss, its way) stays up long enough to read; the next card waits for it (its portals are far ahead) */
       const wait = G.feedUntil - performance.now(); if (wait > 0) setTimeout(show, wait); else show(); },
-    turbo: { bank: true, cap: LP.cap || 2, sec: 1.6, add: 12, safe: 70 }, noAutoBoost: true, onTurbo, onNone,
+    turbo: { bank: true, cap: LP.cap || 2, sec: 1.6, add: 12, safe: 70 }, pushCap: 25, noAutoBoost: true,   /* FIX-CUP: a bend pushes him no harder at turbo speed than at full speed (at 37 m/s the summit bends pushed 11 m/s, more than his 9 m/s steering, so a turbo threw him off the answer he tapped) */ onTurbo, onNone,
     pick: pickGate, onResult, onPlace, onBump() { say(pick(BONK)); K.sound('game-sfx-stone-1', 0.4); }, onFinish: finish });
   R.pause(true); window.__run.R = R; addGoat();
-  G.feel = feel({ R, THREE, LP, LVS, gates: c.gates, spans: SPANS, load: R.ctx.load, say, banner, sound: (n, v) => K.sound(n, v), missionShow }); window.__run.feel = G.feel.F;
+  G.feel = feel({ R, THREE, LP, LVS, gates: c.gates, spans: SPANS, crystals: SG - 1, fields: [EDGE[0] - 20, EDGE[1]], stageNow: () => LVS.stage, cap: () => LP.cap, load: R.ctx.load, say, banner, sound: (n, v) => K.sound(n, v), missionShow }); window.__run.feel = G.feel.F;
   setInterval(() => { if (!R) return; $('place').textContent = ord(R.P.place); $('place').className = 'p' + R.P.place; rubber(); }, 300);
-  let tf = performance.now(); (function tick() { const now = performance.now(), dt = (now - tf) / 1000; tf = now; steerTick(); goatTick(); if (G.feel && !R.paused) G.feel.frame(dt); requestAnimationFrame(tick); })();
+  let tf = performance.now(); (function tick() { const now = performance.now(), dt = (now - tf) / 1000; tf = now; steerTick(dt); goatTick(); if (G.feel && !R.paused) G.feel.frame(dt); requestAnimationFrame(tick); })();
   countdown(() => { R.pause(false); session.go(); G.started = true; const c0 = COURSES[G.ci]; setTimeout(() => { banner('<b>' + esc(c0.say) + '</b>'); }, 300); });
 }
 
 /* ---------- YEAR-LONG LEVELS, part 2: the rivals, the level's own race, turbo, pedals, Pause ---------- */
 function rivalSet(k) {
   const L = [{ name: 'Max', pic: '/pics/game-hover-green-back.webp', base: 0.95 }, { name: 'Eli', pic: '/pics/game-hover-yellow-back.webp', base: 1.0 }, { name: 'Sam', pic: '/pics/game-hover-blue-back.webp', base: 1.04 }];
-  if (LP.twins) { L[0].base = L[1].base = 1.0; }   /* T2: the twins race side by side, at one pace */
   if (LP.champ) L[2].base = 1.09;   /* T4: Sam the Champ is faster */
   return L.map((r) => Object.assign(r, { pace: r.base * k }));
 }
-const LVS = { cones: 0, twinsSlowed: 0, twinsPassed: false, cleared: 0 };
-function levelRight(q) {
-  if (LP.cones) { LVS.cones += q.p; missionShow(); if (LVS.cones >= LP.cones && !LVS.conesSaid) { LVS.conesSaid = 1; banner('<b>' + LP.cones + ' cones! Mission done!</b>'); } }
-  if (LP.twins && q.kind === 'dbl') { const tw = R.ctx.rivals.filter((r) => (r.name === 'Max' || r.name === 'Eli') && r.s > R.P.s - 5 && r.s - R.P.s < 110);
-    tw.forEach((r) => { r.slow = 2.4; }); if (tw.length) { LVS.twinsSlowed++; setTimeout(() => say('Double! Both twins slow down.'), 700); } }
-  if (LP.clear) clearRocks();   /* REV-G-CART MUST 2: every right answer clears (not only the level gate), so steering to right answers can win */
-  if (LP.champ && q.kind === 'more' && (R.P.bank || 0) < (LP.cap || 2)) { R.P.bank = (R.P.bank || 0) + 1; setTimeout(() => banner('<b>One more group, one more turbo!</b>'), 600); }   /* T4: the skill's own reward */
+const LVS = { cones: 0, crates: 0, cleared: 0, stage: 0, medals: [false, false, false], said: [false, false, false] };
+function samOf() { return R ? R.ctx.rivals.find((x) => x.name === 'Sam') : null; }
+function medal(k) { if (LVS.medals[k]) return; LVS.medals[k] = true; setTimeout(() => { banner('<b>Medal: ' + esc(STAGES[k].name) + '!</b>'); K.sound('game-sfx-crystal', 0.6); }, 900); missionShow(); }
+function levelRight(q, i) {
+  const st = stageOfGate(i == null ? 0 : i);
+  if (st === 0 && LVS.crates < GOAL) { LVS.crates++; setTimeout(() => say('Crate packed! ' + LVS.crates + ' of ' + GOAL + '.'), 700); if (LVS.crates === GOAL) medal(0); }
+  if (st === 1) clearRocks();   /* every right answer in the canyon clears the next rockslide; it never touches his answers */
+  if (st === 2 && (R.P.bank || 0) < LP.cap && !(G.run > 0 && G.run % 2 === 0)) { R.P.bank = (R.P.bank || 0) + 1; setTimeout(() => banner('<b>Turbo saved!</b> ' + (innerWidth < 600 ? 'Tap Turbo' : 'Press T') + ' on a straight.'), 500); }
+  if (LP.twins && q.kind === 'dbl') { const tw = R.ctx.rivals.filter((r) => r.s > R.P.s - 5 && r.s - R.P.s < 110);   /* T2: a right doubling gate slows the rivals just ahead */
+    tw.forEach((r) => { r.slow = 2.4; }); if (tw.length) setTimeout(() => say('Double! The racers ahead slow down.'), 1200); }
+  if (LP.champ && q.kind === 'more' && (R.P.bank || 0) < LP.cap) { R.P.bank = (R.P.bank || 0) + 1; setTimeout(() => banner('<b>One more group, one more turbo!</b>'), 600); }   /* T4: the skill's own reward */
 }
-function clearRocks() {   /* T3: the next rock field ahead is cleared (a puff where each rock stood, then it is gone); it never touches his answers */
-  const X = R.ctx, RK = X.ROCKS || [], s0 = R.P.s, idx = []; const nx = RK.filter((r) => !r.hit && r.s > s0 + 25).reduce((m, r) => Math.min(m, r.s), Infinity);   /* the next rock field ahead, however far */
+function clearRocks() {   /* the next rock field ahead is cleared (a puff where each rock stood, then it is gone) */
+  const X = R.ctx, RK = X.ROCKS || [], s0 = R.P.s, idx = []; const nx = RK.filter((r) => !r.hit && r.s > s0 + 25 && r.s < EDGE[1]).reduce((m, r) => Math.min(m, r.s), Infinity);   /* the next rockslide in the canyon */
   RK.forEach((r, i) => { if (!r.hit && r.s >= nx && r.s < nx + 60) idx.push(i); });
   if (!idx.length) return;   idx.forEach((i) => { const r = RK[i]; r.hit = true; if (X.F && X.F.spray) X.F.spray(X.pt(r.s, r.off, 0.4), 1, 14); });
-  X.scene.traverse((m) => { if (m.isInstancedMesh && m.count === RK.length) { const z = m.matrixWorld.clone().makeScale(0, 0, 0); idx.forEach((i) => m.setMatrixAt(i, z)); m.instanceMatrix.needsUpdate = true; } });
-  LVS.cleared++; missionShow(); setTimeout(() => say(LP.clears && LVS.cleared === LP.clears ? 'Five rockslides cleared! Mission done!' : 'Rockslide cleared! The road ahead is open.'), 700);
+  X.scene.traverse((m) => { if (m.isInstancedMesh && m.instanceMatrix.count === RK.length) { const z = m.matrixWorld.clone().makeScale(0, 0, 0); idx.forEach((i) => m.setMatrixAt(i, z)); m.instanceMatrix.needsUpdate = true; } });
+  LVS.cleared++; missionShow(); setTimeout(() => say('Rockslide cleared! ' + Math.min(LVS.cleared, GOAL) + ' of ' + GOAL + '.'), 700); if (LVS.cleared === GOAL) medal(1);
 }
-function missionOk(r) {
-  if (LP.cones) return LVS.cones >= LP.cones;
-  if (LP.twins) return twinsAhead() === 0;   /* REV-G-CART MUST 1: judged at the finish; passing them once is not enough */
-  if (LP.clears) return LVS.cleared >= LP.clears;
-  if (LP.champ) { const sam = R.ctx.rivals.find((x) => x.name === 'Sam'); return !!sam && R.P.s >= sam.s; }
-  return false;
-}
-function missionShow() { const el = $('mission'); if (!el || !LP.mission) return;
-  if (LP.cones) el.textContent = 'Crystals: ' + Math.min(LVS.cones, 999) + ' of ' + LP.cones;
-  else if (LP.twins) { const n = twinsAhead(); el.textContent = n === 0 ? 'Both twins behind you. Stay ahead to the finish!' : n === 1 ? 'One twin still ahead.' : 'Pass both twins (Max and Eli).'; }
-  else if (LP.clears) el.textContent = 'Rockslides cleared: ' + Math.min(LVS.cleared, LP.clears) + ' of ' + LP.clears;
-  else if (LP.champ) { const sam = R && R.ctx.rivals.find((x) => x.name === 'Sam'), d = sam ? Math.round(sam.s - R.P.s) : 0;
-    el.textContent = !sam || !G.started ? 'Beat Sam the Champ.' : d > 0 ? 'Sam the Champ: ' + d + ' m ahead' : 'You lead Sam by ' + (-d) + ' m!'; }
-  el.className = (LP.cones && LVS.cones >= LP.cones) || (LP.clears && LVS.cleared >= LP.clears) ? 'done' : ''; }
+function beatSam() { const sam = samOf(); return !!sam && R.P.s >= sam.s; }
+function missionShow() { const el = $('mission'); if (!el) return; const st = LVS.stage, S0 = STAGES[st];
+  let t = 'Stage ' + (st + 1) + ' of 3: ' + S0.name + '. ';
+  if (st === 0) t += 'Crates ' + LVS.crates + ' of ' + GOAL + ' · crystals ' + LVS.cones;
+  else if (st === 1) t += 'Rockslides cleared ' + Math.min(LVS.cleared, GOAL) + ' of ' + GOAL;
+  else { const sam = samOf(), d = sam ? Math.round(sam.s - R.P.s) : 0; t += !sam ? 'Beat Sam.' : d > 0 ? 'Sam is ' + d + ' m ahead' : d === 0 ? 'Side by side with Sam!' : 'You lead Sam by ' + (-d) + ' m!'; }
+  el.textContent = t; el.className = LVS.medals[st] || (st === 2 && beatSam()) ? 'done' : ''; }
+function stageTick() { if (!R || !G.started) return; const st = stageAt(R.P.s);
+  if (st !== LVS.stage) { LVS.stage = st; K.sound('game-jingle-chapter', 0.35);
+    if (st === 2) { const sam = samOf(); if (sam) { sam.s = R.P.s + 3; sam.v = Math.max(R.P.v || 0, 15); sam.summit = SAMV() / 17; sam.kick = 0; sam.slow = 0;   /* part 7: Sam the Champ waits at the summit line and starts level with him (no head start), then holds one fixed pace a little under full speed; he wins only by racing: full speed, no bumps, turbos he earned */
+      setTimeout(() => say('We start side by side. Race you to the finish!', 'Sam'), 2600); } } }
+  if (!LVS.said[st]) { LVS.said[st] = true; setTimeout(() => banner('<b>' + esc(STAGES[st].intro) + '</b>', 2800, 'stage'), st ? 300 : 1800); }
+  missionShow(); }
+/* part 7: Sam has turbos of his own, 1.6 s each like his, fired at fixed places on the course, never because of where he is */
+const SAMV = () => 25,   /* FIX-CUP: Sam rides the same craft as he does: full speed (25) and his own turbos; he never bumps a rock, so only turbos earned by right answers beat him */ SAMT = () => (LP.champ ? [gateS(N - 5) - 60, gateS(N - 2) - 60] : [gateS(N - 3) - 60]);
+function samTurbo() { const sam = samOf(); if (!sam || !sam.summit) return; sam.fired = sam.fired || 0; const at = SAMT()[sam.fired];
+  if (at != null && sam.s >= at) { sam.fired++; sam.kick = 1.6; if (Math.abs(sam.s - R.P.s) < 120) say('Sam fires his turbo!', 'Sam'); } }
 function twinsAhead() { return R ? R.ctx.rivals.filter((x) => (x.name === 'Max' || x.name === 'Eli') && x.s > R.P.s).length : 2; }
 setInterval(() => { if (!R || R.paused || R.P.done || !G.started) return;
-  if (LP.twins) { const n = twinsAhead(); if (!LVS.twinsPassed && n === 0 && R.P.s > 300) { LVS.twinsPassed = true; say('You passed both twins!'); } else if (LVS.twinsPassed && n > 0) { LVS.twinsPassed = false; say('A twin passed you. Catch him!'); } }
-  if (LP.champ || LP.clears || LP.twins) missionShow();
-  if (LP.champ) { const sam = R.ctx.rivals.find((x) => x.name === 'Sam'), d = sam ? R.P.s - sam.s : 99; if (sam && d > 1 && d < 20 && !(sam.kick > 0) && Math.random() < 0.25) { sam.kick = 1.6; say('Sam the Champ is pushing hard!', 'Sam'); } }
+  stageTick();
+  if (LVS.stage === 2) samTurbo();
   missionShow(); }, 1000);
 function onTurbo(lvl) { banner('<b>' + (lvl === 2 ? 'DOUBLE TURBO!' : 'TURBO!') + '</b>'); K.sound('sfx-whoosh-2', 0.6);
   if (!still() && R.ctx.F.sparks) R.ctx.F.sparks(R.ctx.pt(R.P.s + 2, R.P.off, 1.2), 30 * lvl, 0xffc23a); }
-function onNone(i) { const c = G.cur[i]; if (c) G.back.push({ fi: c.fi, at: i + 2 }); const cd = $('card'); cd.className = 'hide'; $('lanes').className = 'hide'; }
+function onNone(i) { G.open = false; const c = G.cur[i]; if (c) G.back.push({ fi: c.fi, at: i + 2, idle: true }); const cd = $('card'); cd.className = 'hide'; $('lanes').className = 'hide'; }
 /* the pedals and keys (Meir 2:47 PM): Space HELD = gas, B = brake, T or Enter = fire a saved turbo, J = jump, P or Escape = Pause.
    The shared loop's own pedals are for flight only, so the cart sets its held faster/slower itself; ↑ ↓ still work too. */
 let pausedAt = 0;
@@ -365,7 +421,7 @@ addEventListener('keydown', (e) => {
 addEventListener('keyup', (e) => { if (!R) return; const c = e.code;
   if (c === 'Space' || c === 'Numpad0') { e.stopImmediatePropagation(); R.ctx.held.up = 0; } if (c === 'KeyB' || c === 'NumpadDecimal') { e.stopImmediatePropagation(); R.ctx.held.dn = 0; } }, true);
 $('play').addEventListener('pointerdown', (e) => { const r = e.currentTarget.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width; if (fx < 0.4 || fx > 0.6) G.acted = true; }, true);
-$('lanes').addEventListener('pointerdown', () => { G.acted = true; }, true);
+$('lanes').addEventListener('pointerdown', () => { if (G.open) G.acted = true; }, true);
 const hold = (id, up) => { const b = $(id); const on = (e) => { e.preventDefault(); if (!R || R.paused) return; R.ctx.held[up ? 'up' : 'dn'] = 1; R.ctx.held[up ? 'dn' : 'up'] = 0; b.classList.add('held'); },
   off = () => { if (R) R.ctx.held[up ? 'up' : 'dn'] = 0; b.classList.remove('held'); };
   b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('pointerleave', off); };
@@ -379,7 +435,7 @@ setInterval(() => { if (!R) return; const b = R.P.bank || 0; [...$('tb').querySe
 /* ---------- go ---------- */
 S.mount({ grower: { label: 'Gates', slots: N }, key: 'focus-cart', lesson: false });
 $('hud').innerHTML = S.hud(); S.wire && S.wire();
-window.__run = { G, STEPS, P: () => P, R: null, session, steerTo: (k) => { target = k; }, courses: COURSES, build, LP, LVS, setPause };
+window.__run = { G, STEPS, P: () => P, R: null, session, steerTo: (k) => { target = k; }, courses: COURSES, build, LP, LVS, setPause, fair: { rubber, stageTick, banner, edge: EDGE, samv: () => SAMV(), onResult } };
 if (!LV) chooser();
 else if (prefs.steer === false && Q.get('go') !== '1') location.replace('classic.html' + location.search);
 else { G.ci = courseNow(); if (Q.get('go') === '1') { K.music.play('game-music-play'); begin(); } else startCard(); }

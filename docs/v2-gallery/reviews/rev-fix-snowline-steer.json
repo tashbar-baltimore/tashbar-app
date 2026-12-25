@@ -1,0 +1,22 @@
+{
+  "id": "REV-FIX-SNOWLINE-STEER: fresh check of FIX-SNOWLINE-STEER (v2/app/games/snowline/world.js) at exact 54bc2d520",
+  "reviewer": "independent (built, fixed and reviewed none of Snowline or this fix): session_01F5TiTzfjSzVZdqsPzEGgCU, lock claude/claim-rev-fix-snowline-steer",
+  "date": "2026-12-25",
+  "kind": "game",
+  "how": "Read the diff (this_lineLane follows st.tx while the gates wait; hold() on let-go settles st.tx on the lit gate's board). Built the fix (54bc2d520) and the commit before it (54bc2d520~1). Real route: lesson page, SHOW ME passed (PV.check as half.js does), gold 'On to Snowline', the slope in the lesson's iframe (from=lesson, nomoney=1, synthetic). Probe docs/v2-all/handoffs/rev-fix-snowline-steer/snow.js: each gate he holds an arrow (1366) or a screen side (390 touch) toward a gate, lets go when that gate is lit (or at a random moment), waits 0.7 s, pushes on (Space / Go!), and the crossed gate is read in the page. A third of the gates aim at the middle gate. Emulated Chromium, SwiftShader.",
+  "verdict": "PASSES (no MUST)",
+  "evidence": {
+    "fix_1366_keys_let_go_on_target": "12 of 12 gates crossed the gate lit at let-go, still lit 0.7 s later (g2-words/ws1)",
+    "fix_1366_keys_let_go_at_random": "4 of 4 crossed the gate lit at let-go (g2-words/ws3)",
+    "fix_390_touch_sides": "11 of 11 crossed the gate lit at let-go (g1-words/ws2), Go! button each time",
+    "before_1366_keys": "11 of 14: 3 times he let go with gate 2 lit and the lit gate moved on to gate 3 and he crossed gate 3 (the flake reproduced)",
+    "before_390_touch": "8 of 8 (touch was not affected)",
+    "page_errors": "none in any run",
+    "miss_cards": "'You skied' / 'The right gate', the word with its sound marked, the lesson's rule; 'The same mistake again' waits for Keep skiing (no move on by itself)"
+  },
+  "should": [
+    "Pre-existing, the same before and after the fix: at the FIRST gate of a run at 1366, holding an arrow for 4 s moves the lit gate only one board (3 runs of 3); later gates take about 1 s a board. A boy may think the arrows are stuck at the first gate.",
+    "Holding an arrow to cross two boards takes about 3 s at 1366 (about 1.2 s with a finger at 390): slow for a fast game; a boy can also press 1-3, but the card does not say so."
+  ],
+  "limits": "Emulated only; no Chromebook frame rate. Kit snowline.js on the exact commit: see MONDAY post."
+}

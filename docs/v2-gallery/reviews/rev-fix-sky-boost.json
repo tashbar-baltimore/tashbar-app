@@ -1,0 +1,20 @@
+{
+  "id": "REV-FIX-SKY-BOOST: independent review of exact ecc2b90e1 (v2/tests/sky-bridges.js only; FIX-SKY-BOOST by session_0185JPkz9NQxTgRGsGV4c2vT)",
+  "reviewer": "independent (built and fixed none of Sky Bridges or this fix): session_01AAtYymA1PAu7mozDtKdmwc, lock claude/claim-rev-fix-sky-boost",
+  "date": "2026-12-25",
+  "kind": "test fix",
+  "how": "Read the diff (15 lines, test only, game unchanged). Ran the whole sky-bridges.js at ecc2b90e1 in this container (real Chromium, software GL). Then my own reproduction WITHOUT touching the game: copies of the old (ecc2b90e1~1) and new test with only the pause/boost and G6 blocks, and Chrome's CPU throttling (CDP Emulation.setCPUThrottlingRate) on the pause/boost page to stand in for a busy runner. Then my own probe of the first quick answer at 6x-20x, and of one alternative (the same watcher installed with addInitScript before the page loads). Emulated only; no device, no sound.",
+  "verdict": "PASSES (no MUST), 1 SHOULD",
+  "evidence": {
+    "diff": "Only the first answer changes: instead of waitForFunction(armed) then two page reads then answer, one requestAnimationFrame loop answers the first card the frame it sees armed && cur. Every assertion is unchanged (boost 1, no automatic zoom, B fires on the crossing, pause, paused card no charge, mission chip); s0.seq is carried from that answer. Not weakened.",
+    "full_file": "pause/boost ok; G6 ok; bank ok; map ok; 11 of 12 plays ok. 1 FAIL: 'Sky 1366x768 A2: page.waitForFunction 60000ms' in the 30-fact A2 play, a part the diff does not touch (owner's own run: 18 ok). Flagged to COORD as a separate possible slow-runner flake, not this seat.",
+    "reproduction": "CPU 1x: old ok, new ok. CPU 8x: OLD FAILS with the exact run 5/6 text ('a quick first try charged 0 boosts, want 1; B on a crossing did not fire the boost (zoom false, left 0)'); NEW ok. Game files untouched.",
+    "margin": "New way, probe: 6x 2/2 charged, 8x 4/4, 10x 1/2, 12x 1/1, 15x 0/1, 20x 0/2 (and the new test file itself FAILS at 20x). The card is often already armed before page.evaluate starts, so the goto-to-evaluate time still counts against the 4.5 s ZOOM.",
+    "alternative": "The same watcher installed with addInitScript before goto (answers the very frame the card arms): 10x, 15x, 20x, 20x all charged 1 (4/4)."
+  },
+  "should": [
+    "Install the first-answer watcher with pg.addInitScript before pg.goto (then wait for its result), so no Playwright round trip sits between the card arming and the answer. My probe: 4/4 at 10-20x CPU where the current fix charged 1 of 5 at 10-20x. The current fix is still a clear gain: it passes at 8x, where the old test fails with the run 5/6 message."
+  ],
+  "not_checked": "A GitHub runner itself; the game; any later commit.",
+  "owner_fixes": "The owner fixes; the reviewer changed nothing in the repository's test or game (copies and probes lived only in a deleted scratch worktree)."
+}

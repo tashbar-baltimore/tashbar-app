@@ -88,7 +88,7 @@ module.exports = async function (browser) {
       if (id === 'oops' && await pg.$('#nc [data-p]')) { const k = await pg.evaluate(() => window.__oops); await pg.click(`#nc [data-p="${k}"]`); continue; }
       if (/^teach/.test(id) && !st.next && await pg.$('#dmo')) { await pg.waitForSelector('#next', { timeout: 30000 }); continue; }   /* PV.sceneDemo: the guide shows it, then Next */
       if (!fresh && !st.next && id !== 'big' && ai.drawn && redo < 5) { redo++; await pg.waitForTimeout(400); await pg.evaluate(w => window.__ai && window.__ai.auto && window.__ai.auto(w), lastWrong); continue; }   /* a drawn item whose auto tap landed before its screen was drawn (r4-8 under load): tap again; a real stall still fails below */
-      if (!fresh && !st.next && id !== 'big') { bad(`no new question at ${id} (${w}px)`); break; }
+      if (!fresh && !st.next && id !== 'big') { bad(`no new question at ${id} (${w}px): ${JSON.stringify({ kind: ai.kind, short: ai.short, head: String(st.head || '').slice(0, 60), h1: String(st.h1 || '').slice(0, 60), fb: st.fb, practiceMissed })}`); break; }   /* FIX-SUB5-PHONE: the state on screen, so a rare runner failure says what he saw */
       if (fresh) redo = 0;
       lastAi = JSON.stringify(ai);
       const wrong = miss && ((inCheck && (process.env.G2FAILB ? /· [12] of/.test(st.head) && ++checkMiss && checkMiss <= 4 : checkMiss < 2 && ++checkMiss)) || (!inCheck && id === 'practice' && !practiceMissed && (practiceMissed = true)));

@@ -877,7 +877,7 @@
       /* lv (seat 2L): the lesson's own levels ("C1,A2,A4"), when two lessons share a skill code (sky-bridges reads ?lv=) */
       var lv = (o && o.lv) || (m && m.game === h.game && m.lv) || '';
       /* G-KABC 12-25: a game that lives outside games/ (K ABC, K Numbers, K Shapes) has its page on the lesson's own line; without it the
-         lesson's button opened /games/<game>/index.html, a page that does not exist. The lesson's own line first (lessons can share a skill). */
+         lesson's button opened /games/<game>/index.html, a page that does not exist. The lesson's own line first (lessons can share a skill). Also covers FIX-PLAY-K1 (12-24, same fix for K Numbers / K Shapes; merged here by COORD). */
       var src = m && m.game === h.game && m.page ? m : hit && hit.page ? hit : null;
       return { game: h.game, name: G.name, pic: G.pic, alt: G.alt, skill: skill, lv: lv, does: hit ? hit.does : '', ready: !!hit && G.back !== false,
         page: src ? src.page : undefined, more: src && src.more ? src.more : undefined, key: k };
