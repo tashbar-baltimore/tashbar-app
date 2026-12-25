@@ -1,0 +1,29 @@
+{
+  "seat": "REV-ISLAND-RELIEF",
+  "reviewer": "session_01JPKZXDSYPw7HZBdZUg2t7c (independent: built, fixed and reviewed none of Sky Command; lock claude/claim-rev-island-relief)",
+  "date": "2026-12-25",
+  "commit": "071021034 (claude/vigilant-newton-uzx0a5), page /lab/sky1/relief.html, level 1 (Times 0, 1, 2, 5 and 10)",
+  "how": "Emulated only: my own build of the exact SHA, headless Chromium, my own driver (not relief-play.js): held arrow keys / number pad 4 6 0 / touch pads (Left, Right, Drop, Pause), steers by heading to the nearest boat whose number is a crate's answer and drops when over it; two planned wrong drops on look-alikes; a 45 s idle with no input after the 4th drop; a 3 s Pause; a slow thinker who waits 6 s before every choice. Plus a label-overlap probe (60 samples, every 0.5 s). No hardware, no real data, nothing published.",
+  "runs": {
+    "keys_1366": "40 of 40 delivered, 38 first try, 2 planned misses, 3 stars, game 245.6 s, 12.6 facts/min (idle 45 s taken out), median choose->drop 3.4 s, 0 page errors",
+    "numpad_1366": "40 of 40, 38 first try, 3 stars, 261.0 s, 11.7 facts/min, 0 page errors",
+    "touch_390": "40 of 40, 38 first try, 3 stars, 247.4 s, 12.5 facts/min, 0 page errors",
+    "slow_6s_keys_1366": "40 of 40, 3 stars, 598 s, 4.6 facts/min: every wait fair, nothing dropped or judged by itself",
+    "slow_6s_touch_390": "40 of 40, 3 stars, 616.6 s, 4.4 facts/min, fair",
+    "idle_45s": "all 5 runs: delivered, asked and log unchanged (the plane flies on; nothing counts)",
+    "pause": "all 5 runs: game clock frozen over 3 s (e.g. 74.26 -> 74.26), the Paused box shown",
+    "wrong_drop": "'6 × 10 = 60. This boat needs 54. 6 rows of 10 is 60.' The crate stays in the hold marked 'try again'; the retry is not first try. True every time."
+  },
+  "verdict": "NOT PASSED (2 MUSTs)",
+  "musts": [
+    "The off-screen boat flags pile up at the screen edge and hide each other, so he cannot read all his choices. Probe, 60 samples each: at 1366, 51 had at least one flag more than 30% covered by another; at 390, 60 of 60. Seen: 1366 start, the left edge shows 16 / 3 / 4 / 9 stacked and the '100' for '10 × 10' is not readable at all (overlap-1366); 1366 mid-run '10' under '45' (drop20); 390 '6' under '60' next to 54 (miss3). Keep every edge flag whole and readable (stack them apart along the edge, or one arrow with the numbers listed).",
+    "Words: the miss line says '1 rows of 2 is 2.' and '4 rows of 1 is 4.' style lines; with a = 1 it reads '1 rows'. Say '1 row of 2 is 2.' (seen twice in the 1366 keys run: '1 × 2 = 2. | This boat needs 4. 1 rows of 2 is 2.')."
+  ],
+  "should": [
+    "The same fact missed twice does nothing new: missN is counted (relief.html 207) but never used. The 2.0 rule is that the same mistake twice sends him back to the teaching (or at least shows the rows picture); here he only gets the same line again.",
+    "No Watch me at the very start: the first load goes straight to finding boats. One shown drop (the gold boat, 'Watch me: 3 × 0 = 0. This boat needs 0.') would make the first minute clear for a weak reader.",
+    "Facts per minute is about 12 for a fluent player (my driver; the builder reported 10), slow 4.4-4.6: fair, but a fluent boy spends most of the time flying between boats; nearer boats after a first-try streak would raise it without any clock."
+  ],
+  "scores": { "fun": 4, "pace": 4, "depth": 3, "visual_motion": 4, "honesty": 5, "words": 3 },
+  "still": "Real-child steering is untested (emulated only). Models listed by the builder (earned planes, sea island, airstrip) not judged here."
+}
