@@ -146,7 +146,7 @@
     /* ---------- his controls ---------- */
     function up() { if (S.lane > 0) { S.to(S.lane - 1); D.stats.steers++; note('steer'); } }
     function down() { if (S.lane < 2) { S.to(S.lane + 1); D.stats.steers++; note('steer'); } }
-    function hop() { if (S.jump()) { D.stats.hops++; note('hop'); snd('sfx-jump-1', 0.35); chose(); } }
+    function hop() { if (S.jump()) { D.stats.hops++; note('hop'); snd('sfx-jump-1', 0.35); } }   /* a hop is not a pick: at a corner only ↑ ↓, → or a tap on a sign picks (REV-G-MARKET-G2 SHOULD 1) */
     /* THE CORNER: any steer, tap or hop after the signs come into view is his own pick; standing at the corner he has a moment to settle */
     function chose() { if (cs && cs.shown && !cs.passed) { cs.chose = true; cs.settle = 0.9; } }
     function fire() { if (finished || D.paused || turbo <= 0) return; turbo--; tb = Math.min(5, tb + 2.6); D.stats.turbos++; note('turbo');
