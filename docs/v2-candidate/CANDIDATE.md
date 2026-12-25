@@ -74,3 +74,13 @@ The robot answers through the page; nothing is injected. These are emulation run
 - The Bank room: fixed in the candidate (a plain "Money is not on yet." line, no money shown, no call to the money server). Live still says "The school did not answer"; it changes only with option C in TEST-BATCH.md.
 - Games: Meir rejected incremental progress (GAMES-2-REBUILD 1878812f). The candidate carries the current games; the flagship rebuilds replace them in place when they pass independent play.
 - 18 looks, and B's Royal patch (Royal is separate).
+
+## Dec 25 18:34 UTC (COORD): runs 10-12, receipt, money switch, Grade 5-7 slice
+- Run 10 `51800387841` (b0c637975, queue 1-6): all 3 kits PASS, 18/24 shards. Run 11 `51821331426` (8fd4c389f): kits failed only on the slice gap t0047 (expected; fixed by the status re-read); replaced by run 12 `51829771316` on `84070ca51`.
+- `87442d312`: signed-in receipt and saved progress (board V2Money exact + API calls, board v2bPassedPage_, desk without nomoney=1, a test boy's candidate lessons accepted). REV-COORD-RECEIPT PASSED (0 MUST) on 8fd4c389f.
+- `8fd4c389f`: server setting `V2B_TEST_GRADES` (the slice switch). REV-SLICE-57 PASSED (0 MUST).
+- `7ee2b8eae`: FIX-TIMES-ROUTE 92e6d07d6 alone (REV PASSED): times1-4 open The Downhill Run.
+- `c893c2021`: lesson status re-read from the board ledger at d7d45dfc1 (9 opened on the same files, 9 closed: back to VERIFY; frac3e look-fix version has no look).
+- `84070ca51`: server setting `V2B_TEST_MONEY`: default no money (received and saved, no jar); `on` = test-only money. Receipt review SHOULD-1 and SHOULD-3.
+- Local at 84070ca51: v2money 18/0, v2signup 14/0, v2giveserver 9/0, slice money off 0 FAIL and on 0 FAIL (33 boys each: 33 receipts, 33 moved up, 33 next lesson after a new sign-in), play-k1 on 32/0 and PK1MONEY=off 0 fail.
+- Open: K Numbers/K Shapes game receipt (board fix 9f4301cd3 + dc5440010 waits for REV-FIX-K-GAME-PAY); K ABC has no server path (FIX-KABC-RECEIPT); slice look gaps (LOOK-SLICE57) and div6b#2 (FIX-SLICE-GAPS). Scope: docs/v2-all/SLICE-G5-7.md on the board.
