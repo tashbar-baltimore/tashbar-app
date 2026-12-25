@@ -57,6 +57,9 @@ async function play(pg, opt = {}) {
     await act(pg, st.next);
     await pg.waitForFunction(s => window.__abc.step !== s || window.__abc.name === 'end', st.step, { timeout: 5000, polling: 50 }).catch(() => {});
   }
+  /* run 8 (k-read/r25 at 1366): on a slow runner the game ran past the limit and the 30 s end wait hid where it was; say it */
+  const last = await pg.evaluate(() => ({ name: window.__abc.name, round: window.__abc.round || 0, step: window.__abc.step || 0, next: window.__abc.nextScreen() }));
+  if (last.name !== 'end') throw new Error('the game did not reach its end in ' + Math.round((Date.now() - t0) / 1000) + ' s (still ' + last.name + ', round ' + last.round + ', step ' + last.step + ', next ' + (last.next ? last.next.kind : 'none') + ')');
   await pg.waitForSelector('#end.on', { timeout: 30000 });
   if (opt.shot) await opt.shot('end');
   return Object.assign(await pg.evaluate(() => ({ stars: window.__abc.stars, fixes: window.__abc.fixes, rounds: window.__abc.rounds, said: window.__abc.said.slice(), helps: window.__abc.helps })), { wrongs: wrongN });

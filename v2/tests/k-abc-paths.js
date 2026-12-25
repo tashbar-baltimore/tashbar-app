@@ -63,7 +63,7 @@ module.exports = async function (browser) {
         if (!full.has(d)) { walked++; continue; }   /* the other doors: the right game opens over the lesson and starts */
         /* the first door of each unit: he plays the game to its end (the same player the unit tests use), and Next on the end screen takes him back */
         const fpg = new Proxy(fr, { get: (t, k) => (k === 'mouse' ? pg.mouse : k === 'keyboard' ? pg.keyboard : typeof t[k] === 'function' ? t[k].bind(t) : t[k]) });
-        await play(fpg, { limit: 240000 });
+        await play(fpg, { limit: 480000 });   /* run 8: about 82 s here, over 240 s on a slow GitHub runner (k-read/r25 at 1366) */
         const nx = await fr.$('#end.on #next'), box = nx && await nx.boundingBox();
         if (!box || box.x < 0 || box.y < 0 || box.x + box.width > w || box.y + box.height > h) { bad(d.lesson + ' at ' + w + ': the Next button is not on the end screen'); continue; }
         await nx.click({ force: true });   /* it bobs, so it is never "still" */
