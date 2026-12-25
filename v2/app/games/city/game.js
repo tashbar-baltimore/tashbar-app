@@ -101,7 +101,7 @@
   function hud() { var h = $('#hud'); if (!h || !R) return; h.innerHTML = S.hud(); S.wire();
     var s = $('#sir'); if (s) s.innerHTML = '<b>Siren</b>' + [0, 1, 2].map(function (i) { return '<i class="' + (i < R.charges ? 'on' : '') + '"></i>'; }).join('') + (W.truck.boost > 0 ? '<em>GO!</em>' : '');
     var bt = $('#bt'); if (bt) bt.disabled = !(R.charges > 0) || W.truck.boost > 0 || nearDecision(); }
-  function banner(a, b) { var d = document.createElement('div'); d.className = 'cr-banner'; d.innerHTML = '<b>' + esc(a) + '</b>' + (b ? '<span>' + esc(b) + '</span>' : ''); ui.appendChild(d); setTimeout(function () { d.remove(); }, 2600); }
+  function banner(a, b) { [].forEach.call(document.querySelectorAll('.cr-banner'), function (x) { x.remove(); }); var d = document.createElement('div'); d.className = 'cr-banner'; d.innerHTML = '<b>' + esc(a) + '</b>' + (b ? '<span>' + esc(b) + '</span>' : ''); ui.appendChild(d); setTimeout(function () { d.remove(); }, 2000); }
   function card(h) { var c = $('#card'); if (c) c.innerHTML = h; }
   function coach(t) { var c = $('#coach'); if (!c) return; c.hidden = !t; if (t) c.innerHTML = t; }
   function actBtn(t) { var a = $('#act'); if (!a) return; a.hidden = !t; if (t && a.textContent !== t) a.textContent = t; }
@@ -111,6 +111,7 @@
 
   function startLeg(n) {
     R.leg = n; R.k = 0; R.items = R.deal.legs[n].slice(); R.retry = []; R.cur = null;
+    R.depot = R.shelters = R.shelter = R.fire = R.site = R.pump = R.fork = R.ruler = R.hose = null; R.loaded = false; W.zoom = 1;
     W.district(n); W.truck.cargo = 0; W.truck.slow = 0; W.truck.v = 0; W.focus = null; W.powerOut = true; W.dayFade = null;
     W.truck.highWheels = n === 1 && !!store.get('gear', {}).wheels || (n === 1 && R.legFirst[0] >= 4);
     setupLeg(n);
@@ -220,7 +221,7 @@
     var sh = R.shelters.filter(function (s) { return s !== R.lastShelter; }); R.shelter = sh[Math.floor(Math.random() * sh.length)]; R.lastShelter = R.shelter;
     R.loaded = false; R.target = { x: R.depot.x, y: R.depot.y, r: 46, label: 'Loading bay', decide: true };
     $('#scale').hidden = true;
-    card(tag(it) + '<p class="cr-ask"><span class="cr-num">' + esc(it.recipe) + '</span><small>for every pallet group</small></p><p class="cr-q">For ' + esc(it.place) + ': ' + esc(it.q) + '</p>' + sayBtn(it.say));
+    card(tag(it) + '<p class="cr-ask"><small>' + (it.k0 === 1 ? 'Each pallet holds' : it.k0 + ' pallets hold') + '</small><span class="cr-num">' + esc(it.recipe.replace(' : ', ' and ')) + '</span></p><p class="cr-q">For ' + esc(it.place) + ': ' + esc(it.q) + '</p>' + sayBtn(it.say));
     if (it.model) { var T = W.truck; T.x = R.depot.x - 10; T.y = R.depot.y; T.v = 0; W.cam.snap = true; later(0.8, function () { openLoad(it); }); }
     else coach('Drive to the <b>loading bay</b> (the yellow box).');
   }
@@ -490,8 +491,9 @@
     var it = R.cur, T = W.truck;
     if (it && it.kind === 'scale' && R.ruler) { var rd = rulerRead(); R.ruler.on = rd.on; R.ruler.read = rd.s;
       var el = $('#read'); if (el) { el.hidden = !rd.on; if (rd.on) el.innerHTML = '<b>' + (Math.round(clamp(rd.s, 0, 9) * 10) / 10).toFixed(1) + '</b><span>cm from the corner</span>'; }
-      if (rd.on && R.target && R.target.label === 'The corner') R.target = null; }
-    else { var el2 = $('#read'); if (el2) el2.hidden = true; }
+      if (rd.on && R.target && R.target.label === 'The corner') R.target = null;
+      W.zoom = rd.on ? Math.min(1, (innerHeight - 40) / (W.cam.base * 11.5 * CM)) : 1; }
+    else { W.zoom = 1; var el2 = $('#read'); if (el2) el2.hidden = true; }
     if (R.fork && !R.fork.done) forkCheck();
     if (R.fire && !R.fire.out && Math.random() < dt * 22) { W.fx('flame', R.fire.x + (Math.random() - 0.5) * 30, R.fire.y + (Math.random() - 0.5) * 20, 1); if (Math.random() < 0.4) W.fx('smoke', R.fire.x, R.fire.y - 10, 1); }
     if (R.hose && R.ruler && R.ruler.hydrant) { R.hose.t += dt; for (var s = 0; s < 3; s++) W.spray(T.x, T.y, R.fire.x, R.fire.y); }
@@ -511,7 +513,7 @@
       g.strokeStyle = 'rgba(255,240,180,.95)'; g.lineWidth = 4; g.beginPath(); g.moveTo(ax, ay); g.lineTo(ax + r.dx * len, ay + r.dy * len); g.stroke();
       for (var m = 0; m <= 9; m += 0.5) { var p = markXY(m), big = m % 1 === 0, L = big ? 14 : 8;
         g.strokeStyle = big ? '#fff6c8' : 'rgba(255,246,200,.7)'; g.lineWidth = big ? 3 : 2; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - r.nx * L, p.y - r.ny * L); g.stroke();
-        if (big) { g.save(); g.translate(p.x - r.nx * 26, p.y - r.ny * 26); g.fillStyle = 'rgba(10,16,34,.75)'; g.beginPath(); g.arc(0, 0, 11, 0, 7); g.fill(); g.fillStyle = '#fff6c8'; g.font = 'bold 13px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(m), 0, 1); g.restore(); } }
+        if (big) { g.save(); g.translate(p.x - r.nx * 26, p.y - r.ny * 26); g.fillStyle = 'rgba(10,16,34,.75)'; g.beginPath(); g.arc(0, 0, 13, 0, 7); g.fill(); g.fillStyle = '#fff6c8'; g.font = 'bold 16px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(m), 0, 1); g.restore(); } }
       var c = markXY(-0.4); g.fillStyle = '#ffd54a'; g.font = 'bold 12px system-ui,sans-serif'; g.textAlign = 'center'; g.fillText('0 = corner', c.x - r.nx * 26, c.y - r.ny * 26 - 16);
       /* the snow drifts on the curb (the hydrant is under one) */
       r.drifts.forEach(function (m) { if (r.gone[m]) return; var q = markXY(m, SW / 2 + 8); var gl = r.glow != null && Math.abs(r.glow - m) < 0.01;
@@ -533,7 +535,7 @@
     if (R.site && R.pump) { var st = R.site; g.fillStyle = 'rgba(40,110,170,' + (0.25 + 0.55 * R.pump.level) + ')'; g.beginPath(); g.ellipse(st.x, st.y, 30 + 60 * R.pump.level, 18 + 30 * R.pump.level, 0, 0, 7); g.fill();
       g.fillStyle = '#e67e22'; g.fillRect(st.x - 10, st.y - 10, 20, 20); g.fillStyle = '#2c3e50'; g.fillRect(st.x - 4, st.y - 4, 8, 8); }
     if (R.fork && R.fork.exits && !R.fork.done) { var F = R.fork, it = R.cur;
-      F.exits.forEach(function (e, k) { var road = it.roads[k], sx = F.x + e.d[0] * (SW / 2 + 54), sy = F.y + e.d[1] * (SW / 2 + 54);
+      F.exits.forEach(function (e, k) { var road = it.roads[k], sx = F.x + e.d[0] * (SW / 2 + 112), sy = F.y + e.d[1] * (SW / 2 + 70);
         g.save(); g.translate(sx, sy); g.fillStyle = 'rgba(10,16,34,.9)'; g.strokeStyle = '#ffd54a'; g.lineWidth = 2; g.beginPath(); g.rect(-62, -22, 124, 44); g.fill(); g.stroke();
         g.fillStyle = '#ffffff'; g.font = 'bold 13px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(road.name, 0, -9);
         g.fillStyle = '#ffd54a'; g.font = 'bold 14px system-ui,sans-serif'; g.fillText(road.m + ' m in ' + road.min + ' min', 0, 10); g.restore(); }); }

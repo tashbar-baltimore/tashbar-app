@@ -35,13 +35,15 @@ const BOT = async function (opts) {
     key('ArrowUp', s.v < want - 10 && (Math.abs(da) < 1.6 || s.v < 25)); key('ArrowDown', s.v > want + 25 || (Math.abs(da) > 1.6 && s.v > 40)); return d; };
   const wrongNext = new Set(opts.wrong || []);
   let lastCur = null, missFor = null;
-  for (let g = 0; g < 30000; g++) {
+  for (let g = 0; g < (opts.maxG || 30000); g++) {
+    if (opts.untilSrc && (opts.until = opts.until || (0, eval)(opts.untilSrc)) && C.state() && opts.until(C.state())) break;
     if (document.querySelector('.gk-pay')) { out.payoff = true; break; }
     const how = document.querySelector('#howok'); if (how) { how.click(); }
     const got = document.querySelector('.gk-miss .gk-gotit'); if (got) { all.forEach((c) => key(c, false)); got.click(); C.step(0.1); continue; }
     const s = C.state(); if (!s) { C.step(0.1); continue; }
     if (s.state === 'done') break;
     if (s.cur !== lastCur) { lastCur = s.cur; route = null; if (s.cur && !s.cur.model && !s.cur.together && !s.cur.tries) out.calls++; if (out.legs[s.leg] == null) out.legs[s.leg] = g; }
+    if (!s.cur) { C.step(0.1); continue; }
     const it = s.cur, n = out.calls, mistake = it && !it.model && !it.together && !it.tries && wrongNext.has(it.kind + n);
     if (s.state === 'model' || s.state === 'legdone' || s.state === 'hose' || s.state === 'unload' || s.state === 'pumping' || s.state === 'miss') { all.forEach((c) => key(c, false)); C.step(0.1); if (g % 50 === 0) await new Promise((r) => setTimeout(r, 0)); continue; }
     if (s.panel) { all.forEach((c) => key(c, false));
@@ -184,3 +186,4 @@ module.exports = async function (browser) {
   try { fs.rmSync(dist, { recursive: true, force: true }); } catch (e) {}
   return out;
 };
+module.exports.BOT = BOT;

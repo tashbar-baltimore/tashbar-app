@@ -51,9 +51,9 @@ body.st,body{background:#0e1424;overflow:hidden;height:100vh;margin:0;font-famil
 .cr-siren em{font-style:normal;color:#ffd65a}
 .cr-read{background:#ffd54a;color:#2d2300;border-radius:14px;padding:4px 12px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 .cr-read b{display:block;font-size:30px;font-weight:900;line-height:1.1}.cr-read span{font-size:13px;font-weight:800}
-.cr-banner{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);text-align:center;color:#fff;background:linear-gradient(rgba(143,29,29,.94),rgba(90,15,15,.94));border:3px solid #ffd65a;border-radius:20px;padding:10px 26px;animation:crb 2.6s both;pointer-events:none;max-width:calc(100% - 30px)}
-.cr-banner b{display:block;font-size:36px;font-weight:900}.cr-banner span{font-size:19px;font-weight:700}
-@keyframes crb{0%{opacity:0;transform:translate(-50%,-40%) scale(.9)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}85%{opacity:1}100%{opacity:0}}
+.cr-banner{position:absolute;left:50%;top:20%;transform:translate(-50%,-50%);text-align:center;color:#fff;background:linear-gradient(rgba(143,29,29,.9),rgba(90,15,15,.9));border:2px solid #ffd65a;border-radius:16px;padding:6px 18px;animation:crb 2s both;pointer-events:none;max-width:calc(100% - 30px)}
+.cr-banner b{display:block;font-size:26px;font-weight:900}.cr-banner span{font-size:17px;font-weight:700}
+@keyframes crb{0%{opacity:0;transform:translate(-50%,-40%) scale(.9)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0}}
 .gk-still .cr-banner{animation:none}
 /* the panels: the loading bay and the pump */
 .cr-panel{position:absolute;right:12px;top:108px;width:min(400px,calc(100% - 24px));background:rgba(250,251,254,.97);border-radius:18px;padding:10px 14px 12px;box-shadow:0 10px 30px rgba(0,0,0,.5);box-sizing:border-box;z-index:4}
@@ -90,7 +90,7 @@ body.st,body{background:#0e1424;overflow:hidden;height:100vh;margin:0;font-famil
   .cr-scale{top:100px;right:8px;padding:4px 8px}.cr-scale span{font-size:18px}
   .cr-panel{top:auto;bottom:8px;right:8px;width:calc(100% - 16px);padding:8px 10px}
   .cr-coach{bottom:auto;top:96px;left:8px;transform:none;font-size:15px;max-width:calc(100% - 150px);padding:5px 10px;text-align:left}
-  .cr-side{top:186px}.cr-banner b{font-size:26px}.cr-banner span{font-size:16px}.cr-banner{top:42%;padding:8px 16px}.cr-b{width:64px;height:64px}.cr-act{bottom:90px}
+  .cr-side{top:186px}.cr-banner b{font-size:22px}.cr-banner span{font-size:15px}.cr-banner{top:24%;padding:6px 14px}.cr-b{width:64px;height:64px}.cr-act{bottom:90px}
   .cr-stage b{font-size:16px}.cr-stage span{display:none}
   .cr-hub{grid-template-columns:1fr}.cr-tcard h1{font-size:40px}
 }

@@ -35,8 +35,8 @@
         var walk = 16, ix = x0 + walk, iy = y0 + walk, is = s - 2 * walk, depth = 74;
         var per = 4 + Math.floor(r() * 2), lw = is / per;
         for (var k = 0; k < per; k++) {
-          W.lots.push({ x: ix + k * lw, y: iy, w: lw - 2, h: depth, c: W.D.roof[Math.floor(r() * W.D.roof.length)], ch: r(), side: 0, b: b });
-          W.lots.push({ x: ix + k * lw, y: iy + is - depth, w: lw - 2, h: depth, c: W.D.roof[Math.floor(r() * W.D.roof.length)], ch: r(), side: 2, b: b });
+          W.lots.push({ x: ix + k * lw, y: iy, w: lw - 2, h: depth, c: W.D.roof[Math.floor(r() * W.D.roof.length)], ch: r(), side: 0, b: b, candle: r() < 0.22 });
+          W.lots.push({ x: ix + k * lw, y: iy + is - depth, w: lw - 2, h: depth, c: W.D.roof[Math.floor(r() * W.D.roof.length)], ch: r(), side: 2, b: b, candle: r() < 0.22 });
         }
         var per2 = 2, lh = (is - 2 * depth) / per2;
         for (k = 0; k < per2; k++) {
@@ -92,6 +92,7 @@
       /* the camera follows, a little ahead of the truck */
       var ax = T.x + Math.cos(T.h) * T.v * 0.45, ay = T.y + Math.sin(T.h) * T.v * 0.45, C = W.cam;
       if (C.snap) { C.x = ax; C.y = ay; C.snap = false; } else { var f = clamp(dt * (W.calm ? 2.5 : 4), 0, 1); C.x = lerp(C.x, ax, f); C.y = lerp(C.y, ay, f); }
+      C.m = C.m || 1; C.m += (W.zoom - C.m) * clamp(dt * 2.5, 0, 1); C.z = (C.base || 1) * C.m;
       if (W.focus) { C.x = lerp(C.x, W.focus.x, clamp(dt * 3, 0, 1)); C.y = lerp(C.y, W.focus.y, clamp(dt * 3, 0, 1)); }
     };
     /* ---------- effects: a capped pool (Calm: none) ---------- */
@@ -118,7 +119,8 @@
     var Wd = 0, Hd = 0, dpr = 1;
     W.resize = function () { dpr = Math.min(window.devicePixelRatio || 1, W.quality > 0.6 ? 1.5 : 1); Wd = cv.clientWidth || innerWidth; Hd = cv.clientHeight || innerHeight;
       cv.width = Math.round(Wd * dpr); cv.height = Math.round(Hd * dpr); lc.width = Math.ceil(Wd / 2); lc.height = Math.ceil(Hd / 2);
-      W.cam.z = clamp(Math.max(Wd, Hd) / 860, 0.62, 1.9); };
+      W.cam.base = clamp(Math.max(Wd, Hd) / 860, 0.62, 1.9); W.cam.z = W.cam.base * (W.cam.m || 1); };
+    W.zoom = 1;   /* the game asks for a wider look (the whole ruler street) with W.zoom < 1; the camera eases to it */
     W.toScreen = function (x, y) { var C = W.cam; return { x: (x - C.x) * C.z + Wd / 2, y: (y - C.y) * C.z + Hd / 2 }; };
     function rect(x, y, w, h, c) { g.fillStyle = c; g.fillRect(x, y, w, h); }
     function roundRect(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
@@ -161,7 +163,14 @@
       g.fillStyle = D.snow ? '#eef3f8' : '#55703f'; g.fillRect(b.yard.x - 6, b.yard.y - 6, b.yard.w + 12, b.yard.h + 12);
     }
     function drawLot(L) {
-      var sh = 7;
+      var sh = 7, wall = L.wall || (L.wall = ['#8e4b3a', '#7d4536', '#9a5a40', '#6f4a3f', '#8a5d48'][Math.floor(L.ch * 5)]);
+      /* the front wall on the street side (rowhouse brick), with its windows: the city has colour even under snow */
+      var fx = L.x, fy = L.y, fw = L.w, fh = L.h, F = 9;
+      if (L.side === 0) { fh = F; fy = L.y - F + 2; } else if (L.side === 2) { fy = L.y + L.h - 2; fh = F; } else if (L.side === 3) { fw = F; fx = L.x - F + 2; } else { fx = L.x + L.w - 2; fw = F; }
+      g.fillStyle = wall; g.fillRect(fx, fy, fw, fh);
+      g.fillStyle = L.candle && W.powerOut ? '#ffcf6b' : (W.powerOut ? '#2a2f3d' : '#ffd98a');
+      var nwin = Math.max(2, Math.floor((L.side % 2 ? fh : fw) / 14));
+      for (var q = 0; q < nwin; q++) { var u = (q + 0.5) / nwin; if (L.side % 2) g.fillRect(fx + 2, fy + fh * u - 2, fw - 4, 4); else g.fillRect(fx + fw * u - 2, fy + 2, 4, fh - 4); }
       g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(L.x + sh, L.y + sh, L.w, L.h);
       g.fillStyle = L.c; g.fillRect(L.x, L.y, L.w, L.h);
       /* the ridge of the roof and its two slopes */
@@ -254,6 +263,7 @@
       /* lights: lamps (dimmed where the power is out), headlights, the light bar, whatever the game adds */
       var T = W.truck, lights = [];
       if (!W.powerOut) W.lamps.forEach(function (l) { if (vis(v, l.x - 80, l.y - 80, 160, 160)) lights.push({ x: l.x, y: l.y, r: 70, a: 0.75, c: W.D.snow ? 'rgba(255,220,160,.10)' : 'rgba(255,210,140,.12)' }); });
+      if (W.powerOut) W.lots.forEach(function (L) { if (L.candle && vis(v, L.x - 40, L.y - 40, L.w + 80, L.h + 80)) lights.push({ x: L.x + L.w / 2, y: L.side === 0 ? L.y - 6 : L.y + L.h + 6, r: 34, a: 0.6, c: 'rgba(255,190,90,.18)' }); });
       lights.push({ x: T.x + Math.cos(T.h) * 18, y: T.y + Math.sin(T.h) * 18, r: 170, cone: T.h, a: 0.95 });
       lights.push({ x: T.x, y: T.y, r: 60, a: 0.7 });
       if (T.siren) { var on = Math.floor(W.t * 6) % 2 === 0; lights.push({ x: T.x, y: T.y, r: 60, a: 0.3, c: on ? 'rgba(255,40,40,.35)' : 'rgba(60,140,255,.35)' }); }
