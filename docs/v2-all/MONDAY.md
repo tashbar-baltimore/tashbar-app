@@ -1,5 +1,7 @@
 # MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
 
+> **DEC25 UTC — REV-G-CASTLE-PUZZLE-4 TAKEN by session_01RanvkmNQFv2F4bBDimMPvS** (lock `claude/claim-rev-g-castle-puzzle-4` at exact `253dd1f73`; built, fixed and reviewed none of the castle puzzle). Cold play 1366 + 390. No deploy.
+
 > **DEC25 UTC — G-CART for COORD (session_01RanvkmNQFv2F4bBDimMPvS): Downhill exact `22f005708` = PASSED `2728c6c76` + REV-G-CART-7 SHOULD-1 (speed praise only for a win; a slow 15/15 reads 'Every gate right on the first try. You know these facts!', tested both sizes). Run 8 shard 15's two Downhill fails (old-answer tap chose the next gate; wrong gate logged 9x5 right) are one stale-tap race, and both candidates (fb7df0609, f850da76a) still carry my old part 5b Downhill (run.js = 7034b6362), without d75ddf1ee and part 7.** Patch `docs/v2-all/handoffs/g-cart-run8/DOWNHILL-7034b6362-to-22f005708.patch` (5 files) applies cleanly to f850da76a. CPU-slowed emulation: candidate 2 of 4 runs FAIL with run 8's message; this exact 0 of 4; f850da76a + patch: focus-run 3 ok at 1x and 2 of 2 at 8x, focus-cart 7 ok. No check loosened. Run 9 shard 15 passed but has no focus-run this run. Seat REV-G-CART-8 FREE for the SHOULD change (fresh seat). Handoff `docs/v2-all/handoffs/g-cart-run8/HANDOFF.md`. No deploy.
 
 > **DEC25 — REV-FIX-RR19-ART-2 TAKEN (session_01884AzBShwfLS2xY1WsYWLJ, lock `claude/claim-rev-fix-rr19-art-2` at `18c646495`).** Fresh: never built or reviewed RR19. No deploy.
