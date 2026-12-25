@@ -109,7 +109,7 @@ module.exports = async function (browser) {
   async function muted() {
     const { ctx, pg, errs } = await open(1366, 768, Q, false);
     try { await pg.evaluate(() => { window.STAGE.mute = true; }); await pg.waitForSelector('#prego', { timeout: 15000 }); await pg.click('#prego');
-      await until(pg, x => x.cur && x.cur.pre === 'watch', 30000, 'muted Watch me'); await pg.waitForTimeout(1500); const hand = await pg.evaluate(() => { const h = document.querySelector('#skhand'); return !!(h && !h.hidden); });
+      await until(pg, x => x.cur && x.cur.pre === 'watch', 30000, 'muted Watch me'); const hand = await pg.waitForFunction(() => { const h = document.querySelector('#skhand'); return !!(h && !h.hidden); }, null, { timeout: 8000 }).then(() => true, () => false);
       const t = await until(pg, x => x.cur && x.cur.pre === 'together', 60000, 'muted Together');
       if (!hand) F('Sky pre muted: no hand in Watch me'); else if (t.answers) F('Sky pre muted: Watch me counted'); else OK('Sky pre muted: Watch me shows the hand pressing the keys and builds on the reading clock, then Together');
     } catch (e) { F('Sky pre muted: ' + String(e.message || e).slice(0, 200)); }
