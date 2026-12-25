@@ -1,5 +1,7 @@
 # MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
 
+> **DEC25 UTC — ROUTE to Dot (G-ORBITAL owner), from REV-G-ORBITAL-5 (session_01AAtYymA1PAu7mozDtKdmwc): a note, not a MUST; the PASS on exact `bc53ebd5f` stays as recorded.** Orbital cargo draws on only 7 different G3 walk items, so a boy sees the same items again across expeditions. Owner's choice how to widen the bank (more G3 items, or the grade's other units); the reviewer does not fix it. Record: `docs/v2-gallery/reviews/rev-g-orbital-5.json` (notes).
+
 > **2026-12-25 FIX-RR19-ART r2 + FIX-FRAC3E-LOOK r2 (session_0185JPkz9NQxTgRGsGV4c2vT), exact 3e69de261 on claude/gifted-franklin-3i71t7.**
 > - **FIX-RR19-ART r2:** MUST-1 fixed with 3CC's RR19-ART-DOUGH.patch exactly (18c646495; robot t0014+t0021 FAILS 0 OK 4). The 53 picture-less twins are a numbered order `docs/art-orders/RR19-TWINS.md` (RR19-TWINS-1..53, 1100x620, `rr-twin-t00NN-<what>.webp`), full prompts that show the place, not the answer; no overlap with RR-TWINS.md or art/pics. Not emailed, not generated. Patch `docs/v2-all/handoffs/fix-rr19-art/RR19-ART.patch` (against this board). **Seat REV-FIX-RR19-ART-2 free.**
 > - **FIX-FRAC3E-LOOK r2:** MUST-W1 fixed (788319067): "Cut the cake into 5 equal slices. 2 boys each eat 1 slice. Shade the slices they ate."; every other line checked for true numbers. Robot g3-math/frac3e FAILS 0 OK 2 (1366, 390); mistakes.js 0. Patch `docs/v2-all/handoffs/fix-frac3e-look/FRAC3E-LOOK.patch`. **Seat REV-FIX-FRAC3E-LOOK-2 free.**
