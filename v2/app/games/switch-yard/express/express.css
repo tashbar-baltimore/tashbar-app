@@ -76,3 +76,16 @@ body.rx-driving .rx-gauge{display:block;left:14px;right:auto;bottom:118px}
 }
 @media (max-height:700px) and (min-width:761px){.rx-card{top:56px}.rx-q{font-size:22px}}
 [hidden]{display:none!important}
+/* THE SORTING YARD (G-SWITCH-7, hump.js): the hump yard over the whole screen, the car's card on top, the points and Let it roll below */
+.hx{position:fixed;inset:0;z-index:40;background:#9cc3e6}
+.hx-c{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hx-card{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:min(760px,calc(100% - 20px));background:rgba(255,252,244,.97);border-radius:20px;padding:12px 18px;box-shadow:0 8px 30px rgba(40,30,10,.3);z-index:2}
+.hx-btns{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;width:min(900px,calc(100% - 20px));z-index:2}
+.hx-sws{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.hx-btns .rx-sw{min-height:64px}
+.hx-roll{min-width:200px}
+.hx-sign,.hx-num{position:absolute;left:0;top:0;pointer-events:none;z-index:1;font-weight:900;white-space:nowrap}
+.hx-sign{background:var(--c);color:#fff;border-radius:10px;padding:4px 10px;font-size:16px;border:3px solid rgba(255,255,255,.9);box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.hx-sign.on{outline:4px solid #ffe14a;transform-origin:center}
+.hx-num{background:#fff3d8;color:#2b1d10;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:16px;border:3px solid #6b4320}
+@media (max-width:700px){.hx-card{padding:8px 12px}.hx-btns{bottom:8px;gap:8px}.hx-btns .rx-sw{min-height:58px}.hx-roll{min-width:170px}.hx-sign{font-size:13px;padding:3px 7px}}

@@ -24,6 +24,7 @@
 import GFX from '../../../stage/gfx-kit.js';
 import { course } from '../../../stage/race-loop.js';
 import { GLTFLoader } from '../../../lib/GLTFLoader.js';
+import { runHump } from './hump.js';
 const THREE = GFX.THREE, { clamp, lerp, calm } = GFX;
 const B = window.SWBANK, S = window.STAGE, $ = (s) => document.querySelector(s);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -538,7 +539,18 @@ function title() {
 /* engine paints are earned once, by mastery in one run (not by playing again and again): maroon for 8 of 10 on his own overall, blue for every stage 9 of 10 */
 const PAINT_NEED = ['', '8 of 10 on your own in one run', 'every stage 9 of 10 on your own'];
 function unlocked() { return (SAVE.paints || [0]).reduce((a, b) => Math.max(a, b), 0); }
+/* THE SORTING YARD (G-SWITCH-7, hump.js): on a sorting line (tracks, not words) he first makes up his train in a hump yard; then the run */
+const HUMP_ON = () => !/[?&]hump=0(&|$)/.test(location.search) && !!tracksOf(LINES[0]);
+function sortingYard(then) {
+  const used = {}, items = deal(LINES[0], 6, used).map((c) => c.i);
+  $('#ui').innerHTML = ''; music(true); sfx('game-jingle-start', 0.5);
+  window.__hump = runHump({ THREE, B, S, lv: LINES[0], n: 6, items, placeName, esc, lit, sfx, calm, F: null,
+    rec(ok, first, ms, btn, pick) { if (ok) { if (first) { R.first++; R.asked++; tally(true); S.right(btn, { what: B.label(pick) }); } else { R.fix++; S.right(btn); } }
+      else if (first) { R.asked++; tally(false); S.wrong(btn); } R.decisions.push({ ok, first, ms }); R.sorted = (R.sorted || 0) + (ok ? 1 : 0); },
+    onDone(r) { window.__hump = null; for (let k = 0; k < Math.min(4, r.main); k++) addCar(false); R.made = r.main; then(); } });
+}
 function start() {
+  if (HUMP_ON() && !R.humped) { R.humped = true; return sortingYard(start); }
   $('#ui').innerHTML = ''; R.started = true; R.t0 = performance.now(); $('#pedals').hidden = false; $('#tools').hidden = false; music(true); sfx('game-jingle-start', 0.5);
   document.body.classList.add('rx-driving'); R.want = 5;
 }
