@@ -246,7 +246,12 @@ module.exports = async function (browser) {
       if (d.s.turbos !== 1) bad('T did not fire the banked turbo');
       await pg.keyboard.down('ArrowRight'); await pg.waitForTimeout(700); await pg.keyboard.up('ArrowRight'); d = await D();
       if (!(d.s.fastSecs > 0.3)) bad('holding the right arrow did not run faster (' + d.s.fastSecs + ' s)');
-      if (!d.c) { bad('no corner on the stretch after errand 1'); throw new Error('stop'); }
+      /* ADOPTED 19:43: errands 1-3 are mission 1 (the Shop Run, no corners); the first corner is on the stretch after errand 3 (mission 2) */
+      if (d.c) bad('a corner in mission 1 (the stretch after errand 1)');
+      for (let n = 0; n < 3 && !d.c; n++) { await pg.waitForFunction(() => !window.MKDRIVE.running && document.querySelector('.mk-card .mk-ask'), null, { timeout: 40000 });
+        await act(pg, (await st()).cur.e, false); await pg.waitForFunction(() => window.MKDRIVE.running, null, { timeout: 15000 }); await pg.waitForTimeout(300); d = await D(); }
+      const ms = (await st()).mission; if (!ms || ms.now !== 2) bad('the corner stretch is not mission 2 (' + JSON.stringify(ms) + ')');
+      if (!d.c) { bad('no corner on the stretch after errand 3 (mission 2)'); throw new Error('stop'); }
       await pg.waitForFunction(() => window.MKDRIVE.corner && window.MKDRIVE.corner.waiting, null, { timeout: 25000 });
       const w0 = await D(); await pg.waitForTimeout(2500); const w1 = await D();
       if (w0.r.me !== w1.r.me || w0.r.rival !== w1.r.rival || w1.c.passed) bad('the idle wagon (or Dovi) moved at the corner');
@@ -292,7 +297,7 @@ module.exports = async function (browser) {
       return r.abort(); });
     const D = () => pg.evaluate(() => ({ s: window.MKDRIVE.stats, c: window.MKDRIVE.corner, r: window.MKDRIVE.race, run: window.MKDRIVE.running }));
     const bad = m => out.fails.push('Market Street ' + tag + ': ' + m);
-    let corners = 0, sure = 0, shotChip = 0, lastSeq = null;
+    let corners = 0, sure = 0, shotChip = 0, lastSeq = null, bgs = [], runSeen = false;
     try {
       await pg.goto('http://v2.test/games/market/index.html?lv=' + lvId + '&from=lesson'); await pg.waitForSelector('#go', { timeout: 20000 }); await pg.click('#go');
       await pg.waitForTimeout(800); const skip = await pg.$('.gk-skip'); if (skip) await skip.click();
@@ -301,6 +306,8 @@ module.exports = async function (browser) {
         const s = await pg.evaluate(() => window.__market.state());
         if (!(await pg.evaluate(() => window.MKDRIVE && window.MKDRIVE.running)) && s.cur && s.cur.e && s.cur.seq !== lastSeq && await pg.isVisible('.mk-card .mk-ask').catch(() => false)) { lastSeq = s.cur.seq; await act(pg, s.cur.e, false); await pg.waitForTimeout(300); continue; }
         const d = await D();
+        if (d.run && !runSeen) { runSeen = true; const m = await pg.evaluate(() => window.__market.state().mission); bgs.push(m && m.now); const sc = await pg.evaluate(() => [scrollX, scrollY, document.scrollingElement.scrollWidth, document.scrollingElement.scrollHeight, (document.activeElement || {}).className || (document.activeElement || {}).id || '']); if (sc[0] || sc[1]) bad('the page is scrolled on stretch ' + bgs.length + ' (' + JSON.stringify(sc) + ')'); if (SHOTS && !d.c) { await pg.waitForTimeout(500); await pg.screenshot({ path: path.join(SHOTS, 'g2run-' + lvId + '-' + w + '-s' + bgs.length + '.png') }); } }
+        if (!d.run) runSeen = false;
         if (SHOTS && d.run && d.c && !d.c.shown && corners === 1 && !shotChip) { shotChip = 1; await pg.waitForTimeout(700); await pg.screenshot({ path: path.join(SHOTS, 'g2run-' + lvId + '-' + w + '-chip.png') }); }
         if (d.run && d.c && d.c.shown && !d.c.passed) {
           const m0 = d.s.missions; let l = d.r.lane; const want = d.c.right;
@@ -312,10 +319,16 @@ module.exports = async function (browser) {
         await pg.waitForTimeout(150);
       }
       const z = await D();
-      if (corners !== 4) bad('want a corner on 4 of the 8 stretches, got ' + corners);
+      /* ADOPTED 19:43: three missions; the end card gives a mission star each (all right here, so 3 of 3) */
+      const pay = await pg.$('.gk-pay button, .gk-payoff button'); if (pay) { await pay.click().catch(() => {}); await pg.waitForSelector('.mk-end', { timeout: 10000 }).catch(() => {}); }
+      const ms = await pg.evaluate(() => (document.querySelector('.mk-mstars') || {}).textContent || '');
+      if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, 'g2run-' + lvId + '-' + w + '-end.png') });
+      if (corners !== 3) bad('want a corner on each of the 3 stretches of mission 2, got ' + corners);
+      else if (bgs.join(',') !== '1,1,1,2,2,2,3,3,3') bad('the 9 stretches are not missions 1,1,1,2,2,2,3,3,3 (' + bgs.join(',') + ')');
       else if (z.s.cornerWaits) bad('the wagon waited at a corner ' + z.s.cornerWaits + ' times though he picked as soon as the signs showed');
-      else if (sure !== 4) bad('the corner mission (right way before the wagon stops) was done on ' + sure + ' of 4 corner stretches');
-      else out.oks.push('Market Street ' + tag + ': a whole run, 4 corners (every other stretch) all the right way with no wait, and each corner stretch\'s mission done (' + z.s.missions + ' missions in the run)');
+      else if (sure !== 3) bad('the corner mission (right way before the wagon stops) was done on ' + sure + ' of 3 corner stretches');
+      else if ((ms.match(/⭐/g) || []).length !== 3 || !/Shop Run/.test(ms) || !/Clock-Tower Lanes/.test(ms) || !/Race Home/.test(ms)) bad('the end card does not show 3 mission stars ("' + ms + '")');
+      else out.oks.push('Market Street ' + tag + ': a whole run of 3 missions (stretches ' + bgs.join(',') + '), a corner on each stretch of mission 2, all the right way with no wait, each corner mission done, end card "' + ms + '"');
     } catch (e) { bad('after ' + corners + ' corners: ' + String(e).split('\n')[0].slice(0, 220)); if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, 'g2run-' + lvId + '-' + w + '-stop.png') }).catch(() => {}); }
     if (errs.length) bad('page errors: ' + errs.slice(0, 3).join(' | '));
     await ctx.close();
