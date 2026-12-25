@@ -1,0 +1,22 @@
+{
+  "id": "REV-G-QS-FIX-2: Quiz Showdown G-QS-FIX + G-QS-FIX-2, exact 8060f220c",
+  "reviewer": "independent (built and fixed none of Quiz Showdown; wrote the first review REV-QUIZ-SHOW): session_01CJTs1dqhHAdFw7VBeF1pj8, lock claude/claim-rev-g-qs-fix-2",
+  "date": "2026-12-25",
+  "kind": "game",
+  "how": "Built exact 8060f220c. Builder test v2/tests/quiz-show.js: 25 ok, 0 fails (twice). My own driver, real input only, as a boy from the palace: ?demo, made-up code 8888 typed, waited for the palace to be ready, then at 1366x768 a mouse click on The Arena door and on the Quiz Showdown piece in the Arena hall; at 390x844 touch: the ‹ arrow twice to The Arena door, a tap on the door, a tap on the piece. The show opened in the frame over the palace; a whole show played inside it (1366: 2 teams, 13 squares, every third answer wrong, a tie; 390: 3 teams, Team 1 wins 1,100), then the end screen's Main menu (🏠 is the same) and Back to the Arena. Emulated Chromium only: NOT a Chromebook, no sound heard.",
+  "verdict": "PASSED",
+  "must": [],
+  "checked": [
+    "REV-QS-FIX MUST 1 fixed: Back to the Arena closes the frame; he is in The Arena, signed in (no gate), path stays /index.html, focus on a button, at 1366 and 390",
+    "the frame has one way back (no second Close bar); 🏠 on the end screen goes to the show's own menu, still in the frame",
+    "0 page errors and 0 missing files at both sizes; nothing off screen at the end (1366)",
+    "MUST 2 of REV-QS-FIX (points, not dollars) still holds in the builder test"
+  ],
+  "should": [
+    "390: after Back the Arena shows the Duels room ('Coming to 2.0'), not Quiz Showdown, the room he came from",
+    "1366 setup START below the fold (from REV-QUIZ-SHOW) is unchanged, as the builder says"
+  ],
+  "notes": [
+    "Not a Quiz Showdown issue: the palace ignores taps on its doors until its walk-in ends (about 12-19 s on this slow headless renderer; faster on a real GPU), with no sign that a tap was seen."
+  ]
+}
