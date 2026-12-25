@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Seat / session | G-BAKE / session_016N866v3ik5YqgWqd6mGXun (took over 2026-12-23 14:40 UTC, two-hour rule; step 7). Before: session_01TScHB4oWTqhW6LSLvPKLBL (02:45, no commit), session_01Cri5bSAT4nYJupCJ6zQeCx (steps 5-6), session_01DTZeS9JBFNr38SzyewA2MM (steps 1-4) |
-| Lock / work branch | `claude/claim-g-bake-2` / `claude/lucid-bell-bp871w` (merged into `claude/v2-all`; steps 1-4: `claude/claim-g-bake`, `claude/eloquent-fermat-vaz86h`) |
+| Seat / session | G-BAKE / session_01CJTs1cgrh4yCiJyQ7oyHRJ (took over 2026-12-24 ~05:30 UTC, two-hour rule: no Bakery commit since 12-23 14:55; step 8, rev3 MUSTs). Before: session_016N866v3ik5YqgWqd6mGXun (step 7), session_01TScHB4oWTqhW6LSLvPKLBL (02:45, no commit), session_01Cri5bSAT4nYJupCJ6zQeCx (steps 5-6), session_01DTZeS9JBFNr38SzyewA2MM (steps 1-4) |
+| Lock / work branch | step 8: `claude/stoic-brown-fph2jh` (based on `claude/v2-all` b06152701). Earlier: `claude/claim-g-bake-2` / `claude/lucid-bell-bp871w` (merged into `claude/v2-all`; steps 1-4: `claude/claim-g-bake`, `claude/eloquent-fermat-vaz86h`) |
 | HoS ask (his words) | "Upgrade ALL games to be genuinely exciting, immersive and replayable: fast movement, academic decisions, humor, suspense, age-appropriate danger, satisfying victories and authentic varied chizuk ... Improve existing games ... reuse art" |
 | Files I own | `v2/app/games/bakery/*` (incl. `ride.js`), `v2/tests/bakery.js` |
 | Not mine (do not edit) | `stage/stage.js`, `stage/game-kit.js` (CHIZUK), `stage/gfx-kit.js` (GFX-KIT), `games/half.js` |
@@ -95,3 +95,51 @@
 - Basket: cut lines drawn light so every piece can be counted; trays stack (26 px each at 1366, 22 px on phones).
 - **Checks:** bank 4,800 ride rounds (every level), each Grade 3 level rides its own kind, the right label only, every look-alike coached and never the same amount (test `Bakery Delivery Run bank`); rides at 1366 by keys with one coached miss for B3B, B3C, B3D, never-steering B3D (cannot earn 2 stars, waits and coaches), 390 by tapping B4 and B3C. `BK_LV=RIDE3,RIDE node docs/v2-all/program/run-test.js $PWD/v2/tests/bakery.js` FAILS 0. Looked at 1366 and 390 for B3B, B3C, B3D, B4 (headless Chromium; not a Chromebook).
 - **Waits on:** a fresh review (not me) of step 7 and the rev2 MUST re-check (rev3), a person look, Chromebook FPS.
+
+## Step 8 (2026-12-24, session_01CJTs1cgrh4yCiJyQ7oyHRJ): rev3 MUSTs 1-2 fixed (`ride.js`, `bakery.css`, `v2/tests/bakery.js`)
+rev3 (`docs/v2-gallery/reviews/bakery-gbake-rev3.json`, session_015qUdtmpGrUMuMvnC96qe7r) said ships:false for two MUSTs. Fixed:
+- **MUST 1, Pause** (GAMES-2-REBUILD universal features): a Pause button first in the bottom bar (pause icon), **P**, or leaving the tab. The street, bike, hazards, clock and music stop under an opaque cover ("Paused. Take a break. Your bike waits right here.", gold **Keep going**, focused). Keep going / P / Escape / Enter / Space ride on from the same spot; steering and taps are ignored while paused; no score change. Phone: the three buttons (Pause, Hop, Stop at each family) fit side by side at 390.
+- **MUST 2, passive answers:** a lane is judged only when he chose it: `G.acted` is set by a steer (keys, swipe, tap a lane), a tap on a family, or Enter/tap on a waiting bike, and cleared at every row of families. With no choice the bike stops before the families (clock stopped, lane glows) and asks "Which family gets your box? Steer to them, then tap them (or press Enter)." (phone: no Enter); after one miss it keeps that miss's coaching line and adds "Then steer to that family and tap them." A boy already in the right lane presses Enter or taps them.
+- **Test `BK_LV=RIDESTILL`** (also in the full kit): idle at 1366 (B3C) and 390 (B4): no right and no miss, the bike waits, the clock does not move for 2.5 s, then one choice delivers; pause at 1366 (B1) and 390 (B3D) by P and by the button: clock and street frozen, cover shown, steering blocked, Enter / Keep going goes on, score unchanged, phone buttons fit. The 'middle' run now waits for his choice at every family (4 of 10 first tries by Enter alone, cannot earn 2 stars).
+- **Checks run (emulated Chromium in a cloud container, NOT a person, NOT a Chromebook, no sound heard):** `BK_LV=RIDESTILL,RIDE,RIDE3 node v2/tests/bakery.js` FAILS 0; `node v2/tests/game-mistakes.js` 0 left, none new. Looked at the idle wait (1366, 390) and the Pause cover (390).
+
+## Step 9 (2026-12-24, same session): THE NUMBER LINE BLOCK for B3 (frac3a) + the YEAR-LONG LEVELS map
+B3 ("The babka line", MATH.FRAC.L04.01, fractions on a number line) used to ride the same naming lanes as B1/B2/B3E. Now its Delivery Run is the skill itself (GAMES-2-REBUILD year-long example: "steer precisely to the correct position on a physically meaningful number line"):
+- At each block the bike stops at corner **0** (clock stopped, no pressure while he counts). The block to corner **1** is cut by lamp posts into d equal jumps (d = 2, 3, 4, 6, 8). The basket says "Drop it at 3/4 of the block". He moves the bike one jump at a time (→ / ←, only fresh presses, so a held pedal key never runs him past), or taps a post on a phone, then drops it (Enter, Space, or the gold **Drop it here**). The fraction is never written at the bike.
+- Right: the roll flies to that post and the family appears there. Miss: a red ring where he dropped it, coached by where it landed (`posts`: "Count the jumps, not the posts. 0 is the start, not 1."; `near`; `back`: counted from the 1 end); the same box rides to the next block; after two misses every post shows its jump count (1, 2, 3 ...) and the how. End card "Watch out for" names the trap.
+- Data: `BAKEBANK.ride('B3')` → `RIDE.line()` (bank.js); judged only by `judgeRush`. Test: the bank test checks k/d inside the block and every look-alike on it (600 rounds); `BK_LV=RIDE3` rides B3 at 1366 by keys (one drop off on purpose, coached, then 9 first tries) and at 390 by tapping posts + Drop it here.
+- Checks: `BK_LV=RIDE3`, `BK_LV=RIDE,RIDESTILL` FAILS 0; game-mistakes 0 left, none new; looked at the block at 1366 (before and after a miss) and 390 (emulated Chromium, not a person, not a Chromebook).
+
+### YEAR-LONG LEVELS: skill → level → what changes in play (GAMES-2-REBUILD "Year-long mastery play")
+| Level | Lesson / skill (half.js) | Morning at the counter | Delivery Run: the one real change | Growing adventure |
+|---|---|---|---|---|
+| B1 Halves and quarters | g1-math/half · MATH.GEO.L02.02 | cut pies in 2 or 4 equal parts, box parts | naming lanes (half / quarter labels) | first morning: Glen Avenue, the cat, planks |
+| B2 Fair shares | g2-math/frac1 · BAKE.FRAC.L02 | fair shares: halves, thirds, fourths | naming lanes (same loop as B1: **NEXT to differentiate**, idea: a stop where 2-4 families share one tray and he splits it fair) | thirds and fourths, more families |
+| B3E Name the part | g3-math/frac3e · MATH.FRAC.L04.02 | name the dark part (top / bottom) | naming lanes, look-alikes = the naming mistakes (light pieces, swapped, cut lines) | Ticket Rush unlocked |
+| B3 The babka line | g3-math/frac3a · MATH.FRAC.L04.01 | cut the babka on the number line | **the number line block** (step 9) | lamp-post blocks, families at their spot |
+| B3B The same amount | g3-math/frac3b · MATH.FRAC.L04.03 | box the same amount from another tray | lanes: the same amount in other pieces (step 7) | basket "Same amount as" |
+| B3C Whole trays | g3-math/frac3c · MATH.FRAC.L04.04 | send whole trays: 8/4 = 2 | lanes: every piece in his trays (step 7) | trays stack in the basket |
+| B3D Which is more? | g3-math/frac3d · MATH.FRAC.L04.05 | hand over the bigger share | lanes: ride to MORE, same top or bottom (step 7) | "Ride to MORE than" |
+| B4 Erev Shabbos rush | boss · BAKE.FINAL.L4 | the kiddush mix | mixed boxes, the basket title changes with each kind; last box to the shul (baker) | boss music, gold sky, shul finish |
+Three truly different rides now playable: B1 (new learner: name it), B3 (growing: place it on a number line), B4 (fluent: four kinds mixed). Still the same loop: B1 / B2 / B3E (naming lanes). Next differentiator: B2 fair shares; then B4 can mix in the number line block.
+
+## Step 10 (2026-12-24, same session): FAIR SHARES ride for B2 (frac1, BAKE.FRAC.L02)
+B2 no longer rides the naming lanes. The basket says "Share it fairly: 3 brothers share one pie" (2 boys / 3 brothers / 4 cousins, the lesson's own families). Each lane's sign is a pie (drawn model, turned a new way each time): the right one is cut in n equal pieces; the look-alikes are n pieces that are clearly not the same size (`uneq`: "Those pieces are not the same size. That is not fair!") or equal pieces in the wrong number (`count`: "Equal pieces, but count them: 3 brothers need 3 pieces."). The wait asks "Which pie is fair for them?". Bank `RIDE.fair` (600 rounds checked: right pie e<n>, an unequal n always among the look-alikes); `BK_LV=RIDE` rides B2 by keys at 1366 (one wrong on purpose, coached, 9 first tries) and by tapping pies at 390. Looked at 1366 and 390. Now four truly different rides: B1 name it, B2 pick the fair cut, B3 place it on a line, B3B-D compare/convert, B4 mixed.
+
+## Step 11 (2026-12-24, same session): the number line block joins the B4 mix
+B4 "The Erev Shabbos rush" now deals name / same amount / whole trays / more / **number line block** (in-grade chazara of frac3a; the Grade 2 fair pies stay in B2). The basket title and the hint change with each kind (the boss ask names "a spot on the block"). RIDESTILL's idle run handles a line box (no input = no answer at the block too; a drop then delivers). Forced-mix check (line, lane, line, lane by keys at 1366): 4 of 4, no page errors. `BK_LV=RIDE3,RIDESTILL` FAILS 0.
+
+## Next (exact, after step 11)
+1. **rev4** (not this session): steps 8-11 on `claude/stoic-brown-fph2jh`: `BK_LV=RIDESTILL,RIDE,RIDE3`, `v2/tests/bake-rev3/ride.js` idle/stop/slow; B2 pies and B3 block by keys and touch; person look; Chromebook FPS.
+
+## Next (exact, after step 10)
+1. **rev4** (not this session): steps 8, 9, 10: `BK_LV=RIDESTILL,RIDE,RIDE3`, `v2/tests/bake-rev3/ride.js` idle/stop/slow; play B2 and B3 by keys and touch; person look; Chromebook FPS.
+2. Add the number line block and the fair-share pies to the B4 mix (update the B4 tap test); B1 vs B3E still share the naming loop (B1 Grade 1 words half/quarter, B3E Grade 3 top/bottom), acceptable as their skills are naming.
+
+## Next (exact, after step 9)
+1. **rev4** (not this session): step 8 (Pause, no passive answers) and step 9 (number line block): `BK_LV=RIDESTILL,RIDE3`, `v2/tests/bake-rev3/ride.js` idle/stop/slow, play B3 by keys and by touch; person look; Chromebook FPS.
+2. B2 fair-share ride (see the table), then add the number line block to the B4 mix (update the B4 tap test).
+
+## Next (exact, after step 8)
+1. **rev4** by a reviewer who did not build or fix the Bakery (not session_01CJTs1cgrh4yCiJyQ7oyHRJ): re-check rev3 MUST 1-2 with `v2/tests/bake-rev3/ride.js` (modes idle, stop, slow) and RIDESTILL; then a person look and a real Chromebook frame rate; sound in real play.
+2. YEAR-LONG LEVELS (MONDAY G-BAKE row): map half.js skill IDs to levels in this handoff, each level one real change + a growing adventure.

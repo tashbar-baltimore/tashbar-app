@@ -219,6 +219,30 @@
         how: ['The bottom: how many pieces in one tray (' + d + ').', 'The top: count every piece in all the trays.', 'Ride to the family whose order is that many pieces.'],
         coach: { trays: 'That counts the trays. The top counts every piece.', flip: 'That is upside down: the bottom is the pieces in one tray.', one: 'Count every tray in the box.', near: 'Count again: ' + d + ' pieces in each tray.', other: 'Count all the pieces in the trays.' } };
     },
+    /* G-BAKE step 10 (frac1, BAKE.FRAC.L02, Grade 2 fair shares): a family of n shares one pie. Each lane holds a pie; he rides to
+       the one cut FAIR for them: n equal pieces. Look-alikes: n pieces that are not the same size (uneq), or equal pieces in the wrong
+       number for the family (count). Labels are ids, drawn as pies by ride.js: 'e3' = 3 equal pieces, 'u3' = 3 pieces, not equal. */
+    fair: function () {
+      var n = RND([2, 3, 4]), who = { 2: 'boys', 3: 'brothers', 4: 'cousins' }[n], w = NM2[n], looks = [{ t: 'u' + n, trap: 'uneq' }];
+      [2, 3, 4].forEach(function (m) { if (m !== n) looks.push({ t: 'e' + m, trap: 'count' }); });
+      return { kind: 'fair', model: 'fair', d: n, k: 1, who: who, right: 'e' + n, looks: looks, show: n + ' ' + who,
+        why: n + ' equal pieces: each one gets one ' + w[0] + '.',
+        how: ['Count the ' + who + ': ' + n + '.', 'Find the pie with ' + n + ' pieces, all the same size.', 'Ride to that pie.'],
+        coach: { uneq: 'Those pieces are not the same size. That is not fair!', count: 'Equal pieces, but count them: ' + n + ' ' + who + ' need ' + n + ' pieces.',
+          other: 'Find ' + n + ' equal pieces, one for each.' } };
+    },
+    /* G-BAKE step 9 (frac3a, MATH.FRAC.L04.01): the block from corner 0 to corner 1 is a number line in d equal jumps (lamp posts);
+       he moves the bike jump by jump and drops the box at k/d. The look-alikes are where the real mistakes land (each is coached). */
+    line: function () {
+      var d = RND([2, 3, 4, 6, 8]), k = 1 + Math.floor(Math.random() * (d - 1)), right = FR(k, d), looks = [], add = function (n, trap) {
+        var t = FR(n, d); if (n >= 0 && n <= d && t !== right && !looks.some(function (x) { return x.t === t; })) looks.push({ t: t, trap: trap }); };
+      add(k - 1, 'posts'); add(k + 1, 'near'); add(d - k, 'back'); if (looks.length < 2) add(k === 1 ? 2 : k - 2, 'near');
+      return { kind: 'line', model: 'line', d: d, k: k, right: right, looks: looks, ask: 'Drop it at', show: right,
+        why: 'The block has ' + d + ' equal jumps from 0 to 1. <b>' + right + '</b> is ' + k + ' jump' + (k > 1 ? 's' : '') + ' from 0.',
+        how: ['The block from 0 to 1 has ' + d + ' equal jumps.', 'Count ' + k + ' jump' + (k > 1 ? 's' : '') + ' from 0.', 'Stop there and drop the box.'],
+        coach: { posts: 'Count the jumps, not the posts. 0 is the start, not 1.', near: 'Count the jumps from 0 again, one at a time.',
+          back: 'Start at 0, the corner where you stopped, and count from there.', other: 'The block has ' + d + ' equal jumps. Count ' + k + ' from 0.' } };
+    },
     more: function () {   /* frac3d: the same bottom, or the same top */
       var sameBottom = Math.random() < 0.5, b, a, right, looks = [], v = function (t) { var m = /^(\d+)\/(\d+)$/.exec(t); return m ? +m[1] / +m[2] : 0; }, add = function (t, trap) {
           if (t !== right && v(t) > 0 && v(t) <= v(FR(a, b)) && !looks.some(function (x) { return x.t === t; })) looks.push({ t: t, trap: trap }); };
@@ -260,10 +284,10 @@
        B3B: the box is a tray with its dark part; ride to the family whose order is the same amount in other pieces (frac3b).
        B3C: the box holds whole trays, every piece in them; ride to the family whose order is that many pieces (frac3c).
        B3D: the box is a tray with its fraction; ride to the family who ordered MORE, same bottom or same top (frac3d).
-       B4 mixes these with naming boxes. Other levels: rush(lv), naming the dark part. Every look-alike is a real mistake for that skill
+       B3 (step 9): the number line block (RIDE.line). B4 mixes these (the line block too, step 11) with naming boxes. Other levels: rush(lv), naming the dark part. Every look-alike is a real mistake for that skill
        and is never worth the same as the right label (the test checks every round). judgeRush says right or wrong for all of them. */
     ride: function (lv) {
-      var l = by[lv] || L[0], k = l.id === 'B3B' ? 'equal' : l.id === 'B3C' ? 'wholes' : l.id === 'B3D' ? 'more' : l.id === 'B4' ? RND(['name', 'equal', 'wholes', 'more']) : 'name';
+      var l = by[lv] || L[0], k = l.id === 'B2' ? 'fair' : l.id === 'B3' ? 'line' : l.id === 'B3B' ? 'equal' : l.id === 'B3C' ? 'wholes' : l.id === 'B3D' ? 'more' : l.id === 'B4' ? RND(['name', 'equal', 'wholes', 'more', 'line']) : 'name';
       if (k === 'name') { var r = window.BAKEBANK.rush(l.id); r.kind = 'name'; return r; }
       return RIDE[k]();
     },

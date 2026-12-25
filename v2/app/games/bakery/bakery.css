@@ -298,6 +298,17 @@ button{font-family:inherit}
 @keyframes bk-rcp{from{transform:translateX(-50%) scale(1.6);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
 .bk-rctl{position:absolute;left:2vw;bottom:10px;z-index:4;display:flex;gap:8px}
 .bk-rjump{display:none}
+.bk-rpzi{display:inline-block;width:12px;height:14px;margin-right:7px;vertical-align:-1px;border-left:4px solid currentColor;border-right:4px solid currentColor;box-sizing:border-box}
+.bk-rctl .bk-plain{margin:0}
+.bk-rctl.lining #rjump,.bk-rctl.lining #rstop{display:none}
+.bk-rctl .bk-rdrop{margin:0;font-size:20px;padding:8px 20px}
+.bk-rsign.pie{height:auto;line-height:0;min-width:0;padding:5px}
+.bk-rsign.pie svg{width:74px;height:74px;display:block}
+.bk-rfrac{display:block;font-size:44px;line-height:1.05;color:#2a1a08}
+.bk-pause{position:absolute;inset:0;z-index:9;background:#24160a;display:grid;place-items:center}
+.bk-pause>div{background:#fffdf6;color:#3a2600;border-radius:20px;padding:22px 30px;text-align:center;max-width:min(460px,90vw)}
+.bk-pause h3{margin:0 0 6px;font-size:28px}.bk-pause p{font-size:21px;margin:0 0 6px}
+.bk-pause button:focus-visible,.bk-rctl button:focus-visible{outline:4px solid #4ab3ff;outline-offset:3px}
 @media (pointer:coarse){.bk-rjump{display:inline-block}}
 @media (max-width:760px){
   .bk-rbox{top:auto;bottom:58px;right:auto;left:8px;width:40vw;padding:4px}
@@ -306,6 +317,11 @@ button{font-family:inherit}
   .bk-rsign{min-width:70px;height:40px;line-height:40px;font-size:20px;padding:0 8px}
   .bk-rhint{top:auto;bottom:58px;left:calc(40vw + 16px);right:8px;transform:none;max-width:none;font-size:15px}
   .bk-rctl{left:8px;right:8px;bottom:8px;justify-content:space-between}
+  .bk-rctl .bk-plain{font-size:15px;padding:7px 11px}
+  .bk-rctl .bk-rdrop{font-size:15px;padding:7px 10px}
+  .bk-rfrac{font-size:32px}
+  .bk-rsign.pie{min-width:0;height:auto;line-height:0;padding:4px}
+  .bk-rsign.pie svg{width:54px;height:54px}
   .bk-rcount{font-size:72px}
 }
 @media (prefers-reduced-motion:reduce){.bk-rbox.bk-in,.bk-rcount.pop{animation:none}}
