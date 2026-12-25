@@ -51,7 +51,7 @@
   function makeZip(lim, r) {
     let s, e, t = 0;
     do { t++; s = rnd(-lim, lim, r); e = rnd(-lim, lim, r); }
-    while ((s === e || Math.abs(e - s) < 3 || !(s < 0 || e < 0) || (s > 0) === (e > 0) && r() < 0.6 || s === 0 || e === 0 || Math.abs(s) === Math.abs(e)) && t < 400);
+    while ((s === e || Math.abs(e - s) < 3 || Math.abs(e - s) > lim * 1.5 || !(s < 0 || e < 0) || (s > 0) === (e > 0) && r() < 0.6 || s === 0 || e === 0 || Math.abs(s) === Math.abs(e)) && t < 400);
     return { kind: 'chg', s, e, a: e, b: s, op: '-', ans: e - s, q: 'From ' + N(s) + ' to ' + N(e), say: 'from ' + SAY(s) + ' to ' + SAY(e) };
   }
 
@@ -61,17 +61,17 @@
     const add = (v, s) => { if (v !== ans && !out.some((o) => o[0] === v)) out.push([v, s]); };
     if (it.kind === 'chg') {
       const s = it.s, e = it.e;
-      add(s - e, 'order'); add(-ans, 'sign');
+      add(s - e, ans < 0 ? 'downneg' : 'upplus');   /* 7 to −5 typed 12: the size without its sign (it is also start − end) */
       if ((s > 0) !== (e > 0)) { const c = Math.abs(Math.abs(s) - Math.abs(e)); if (c) { add(Math.sign(ans) * c, 'cross'); add(-Math.sign(ans) * c, 'cross'); } }   /* 7 to −5: found 7 − 5 */
       add(ans + 1, 'count'); add(ans - 1, 'count');
       return out;
     }
     add(-ans, 'sign');
+    if (op === '-' && b < 0) add(a + b, 'twominus');                       /* 4 − (−3): took 3 away (named before 'sizes': −2 − (−4) -> −6 is this slip) */
+    if (op === '+' && a < 0 && b < 0) add(-Math.abs(a - b), 'both');       /* −6 + (−3): took the sizes apart */
+    if (op === '-' && a < 0 && b > 0) add(a + b, 'both');                  /* −6 − 4 went up */
     const mv = op === '+' ? b : -b, sa = Math.abs(a), sm = Math.abs(mv);   /* the move he really makes */
     if (a !== 0 && (a > 0) !== (mv > 0)) { add(Math.sign(a) * (sa + sm), 'sizes'); add(Math.sign(mv) * (sa + sm), 'sizes'); }   /* up and down: added the sizes */
-    if (op === '-' && b < 0) add(a + b, 'twominus');                       /* 4 − (−3): took 3 away */
-    if (op === '+' && a < 0 && b < 0) add(-Math.abs(sa - Math.abs(b)), 'both');   /* −6 + (−3): took the sizes apart */
-    if (op === '-' && a < 0 && b > 0) add(a + b, 'both');                  /* −6 − 4 went up */
     add(ans + (ans > 0 ? 1 : -1), 'count'); add(ans - (ans > 0 ? 1 : -1), 'count');
     return out;
   }
@@ -82,6 +82,8 @@
     both: () => 'Both moves go down. Add the sizes.',
     count: () => 'Off by one. Count the moves, not the floors.',
     order: () => 'Change is end minus start.',
+    downneg: () => 'Going down is negative. Change = end \u2212 start.',
+    upplus: () => 'Going up is positive. Change = end \u2212 start.',
     cross: () => 'Crossing 0: add the part above and below.',
     high: (it, v) => N(v) + ' is too high.',
     low: (it, v) => N(v) + ' is too low.'
@@ -114,14 +116,20 @@
 
   /* three levels for the rooftop run: the answer and two real slips, the answer lowest, middle or highest about a third each */
   function chutes(it, lim, r) {
-    const c = slips(it).map((o) => o[0]).filter((v) => Math.abs(v) <= lim + 2 && v !== it.ans);
-    const want = Math.floor(r() * 3);
-    for (let t = 0; t < 60; t++) {
-      const x = pick(c, r), y = pick(c, r); if (x === y) continue;
-      const all = [it.ans, x, y].sort((p, q) => q - p);   /* high to low */
-      if (all.indexOf(it.ans) === want || t > 40) return all;
+    /* every pair of real slips (never two off-by-ones, never three levels in a row), grouped by where the answer lands; a position is
+       picked first (lowest, middle, highest equally among those this call can make), then a pair (REV-ADV-PARKOUR-1 MUST 2) */
+    const c = slips(it).filter((o) => Math.abs(o[0]) <= lim * 2 && o[0] !== it.ans), by = [[], [], []];
+    for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) {
+      if (c[i][1] === 'count' && c[j][1] === 'count') continue;
+      const all = [it.ans, c[i][0], c[j][0]].sort((p, q) => q - p);
+      if (all[0] - all[1] === 1 && all[1] - all[2] === 1) continue;
+      by[all.indexOf(it.ans)].push(all);
     }
-    const f = [it.ans, it.ans + 2, it.ans - 3].sort((p, q) => q - p); return f;
+    const ok = [0, 1, 2].filter((k) => by[k].length);
+    if (!ok.length) return [it.ans + 4, it.ans, it.ans - 3];
+    /* the middle is the easiest place to make, so when all three places are possible the middle is picked less (measured in v2/tests/parkour.js) */
+    const k = ok.length === 3 ? pick([0, 0, 2, 2, 2, 1], r) : pick(ok, r);
+    return pick(by[k], r);
   }
 
   /* a shift: 8 lift calls, 8 rooftop doors, 6 zip lines; the first of each job is Watch me, the second is done together */

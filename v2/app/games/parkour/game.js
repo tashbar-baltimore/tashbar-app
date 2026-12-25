@@ -267,7 +267,7 @@
     if (!it.model) { S.item(); if (it.tries || it.coach) { S.miss = true; S.prevMiss = !!it.tries; } }   /* a call that came back, or done together: practice, not a first try */
     R.tq = R.gt; R.state = it.model ? 'model' : 'ask';
     const J = JOBS[R.job].id, tag = it.model ? '<span class="pk-tag">Watch me</span>' : it.coach ? '<span class="pk-tag pk-we">Together</span>' : it.tries ? '<span class="pk-tag pk-again">Try again</span>' : '';
-    const ask = J === 'lift' ? 'Ride from ' + N(it.a) + '. Stop on the answer floor.' : J === 'run' ? 'Leap into the door on the answer level.' : (it.ans < 0 ? 'How far down? ' : 'How far up? ') + 'Type the change: end ' + '\u2212' + ' start.';
+    const ask = J === 'lift' ? 'Ride from ' + N(it.a) + '. Stop on the answer floor.' : J === 'run' ? 'Leap into the door on the answer level.' : 'Type the change: end \u2212 start. Down is \u2212.';
     const sum = J === 'zip' && (R.M.id === 'R' || it.model || it.coach || it.tries);   /* the end − start sum is shown to a Rookie and on a guided call; a Runner works it out */
     card(tag + '<p class="pk-ask"><span class="pk-num">' + esc(sum ? N(it.e) + ' \u2212 ' + B.P(it.s) : it.q) + '</span>' + (sum ? '<span class="pk-sub">' + esc(it.q) + '</span>' : '') + '</p><p class="pk-q">' + esc(ask) + '</p>' + sayBtn(J === 'zip' ? it.say + '. What is the change?' : it.say));
     coach(it.coach ? '<b>Together:</b> ' + esc(B.howTo(it)[1]) : '');
@@ -283,7 +283,7 @@
       const first = !it.tries && !it.coach && !it.model;
       if (first) { R.first++; if (R.flow < 3) { R.flow++; snd('spark', 0.4); } }
       if (!it.model) S.right(el || $('#card'), { what: ['the floor', 'the door', 'the change'][R.job] });
-      R.lit++; store.set('lit', lit() + (it.model ? 0 : 1));
+      if (!it.model) { R.lit++; store.set('lit', lit() + 1); }
       R.k++; hud(); return true;
     }
     it.tries++; R.misses++; R.slips[j.slip] = (R.slips[j.slip] || 0) + 1;
@@ -308,7 +308,7 @@
     const y = (v) => 10 + (hi - v) / n * h;
     let s = '<svg class="pk-nl" viewBox="0 0 160 ' + (h + 20) + '" aria-label="A standing number line from ' + N(a) + ' to ' + N(end) + '"><line x1="60" x2="60" y1="10" y2="' + (h + 10) + '" stroke="#456" stroke-width="3"/>';
     for (let v = lo; v <= hi; v++) { const big = v % step === 0; s += '<line x1="' + (big ? 50 : 55) + '" x2="70" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#456" stroke-width="' + (v === 0 ? 3 : 1) + '"/>';
-      if (big || v === a || v === end) s += '<text x="44" y="' + (y(v) + 4) + '" text-anchor="end" font-size="11" font-weight="' + (v === 0 || v === a || v === end ? 800 : 400) + '" fill="' + (v === 0 ? '#1a5' : '#234') + '">' + N(v) + (v === 0 ? ' street' : '') + '</text>'; }
+      if (big || v === a || v === end) s += '<text x="44" y="' + (y(v) + 4) + '" text-anchor="end" font-size="14" font-weight="' + (v === 0 || v === a || v === end ? 800 : 400) + '" fill="' + (v === 0 ? '#1a5' : '#234') + '">' + N(v) + (v === 0 ? ' street' : '') + '</text>'; }
     s += '<path d="M78 ' + y(a) + ' C 120 ' + y(a) + ', 120 ' + y(end) + ', 82 ' + y(end) + '" fill="none" stroke="#e8710a" stroke-width="3" marker-end="url(#pkar)"/>' +
       '<defs><marker id="pkar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#e8710a"/></marker></defs>' +
       '<circle cx="60" cy="' + y(a) + '" r="6" fill="#2b6fd8"/><circle cx="60" cy="' + y(end) + '" r="6" fill="#1a9e4b"/>' +
@@ -359,7 +359,7 @@
       if (L.auto.left === 0 && L.auto.t <= 0 && !L.auto.done) { L.auto.done = true; L.door = { f: L.f, ok: true, t: 0 }; snd('door', 0.5); confetti(towerX() + 70, floorY(L.f) - L.fh * 0.5, 24); answer(L.f); R.state = 'between'; later(2.2, next); } }
     /* held arrow repeats, faster the longer he holds (the Free Runner tower is tall) */
     const d = (keys.u ? 1 : 0) - (keys.d ? 1 : 0);
-    if (d && R.state === 'ask') { if (L.dir !== d) { L.dir = d; L.hold = 0; L.rep = 0; } else { L.hold += dt; const rate = L.hold < 0.35 ? 0 : clamp(4 + L.hold * 6, 4, R.M.id === 'F' ? 18 : 10); L.rep += rate * dt; while (L.rep >= 1) { L.rep--; liftMove(d); } } }
+    if (d && R.state === 'ask') { if (L.dir !== d) { L.dir = d; L.hold = 0; L.rep = 0; } else { L.hold += dt; const rate = L.hold < 0.45 ? 0 : clamp(3 + L.hold * 4, 3, R.M.id === 'F' ? 16 : R.M.id === 'U' ? 9 : 5); L.rep += rate * dt; while (L.rep >= 1) { L.rep--; liftMove(d); } } }
     else L.dir = 0;
     L.y = lerp(L.y, L.f, Math.min(1, dt * 12)); if (Math.abs(L.y - L.f) < 0.01) L.y = L.f;
     if (L.door) L.door.t += dt;
@@ -367,7 +367,7 @@
     const want = floorY(L.y) - VH * 0.52; camY = lerp(camY, want, Math.min(1, dt * 5)); camX = 0;
   }
   function liftDraw() {
-    const L = lift, tx = towerX(), tw = phone ? 120 : 210, fh = L.fh, top = floorY(L.hi) - fh, bot = floorY(L.lo);
+    const it = R.cur, L = lift, tx = towerX(), tw = phone ? 120 : 210, fh = L.fh, top = floorY(L.hi) - fh, bot = floorY(L.lo);
     drawSky('morning', 0, -camY > 0 ? VH * 0.72 : VH * 0.72 - camY * 0.2);
     /* the street and the ground cut away below it */
     const sy = 0 - camY;
@@ -422,7 +422,7 @@
       cx.strokeStyle = '#1a9e4b'; cx.lineWidth = 4; cx.setLineDash([8, 6]); cx.beginPath(); cx.moveTo(x, a - fh / 2); cx.lineTo(x, b - fh / 2); cx.stroke(); cx.setLineDash([]);
       cx.fillStyle = '#1a9e4b'; cx.beginPath(); cx.arc(x, b - fh / 2, 9, 0, 7); cx.fill(); cx.font = '800 15px system-ui'; cx.textAlign = 'right'; cx.fillText(N(L.path.to), x - 14, b - fh / 2); }
     /* moves so far (Rookie only: the number line model, counted for him) */
-    if (R.M.id === 'R' && R.state === 'ask' && L.moved) { cx.font = '700 14px system-ui'; cx.fillStyle = '#fff'; cx.textAlign = 'left'; cx.fillText((L.moved > 0 ? 'up ' : 'down ') + Math.abs(L.moved), lx + 96, ly - 50); }
+    if (R.state === 'ask' && L.moved && it && (it.coach || it.tries)) { cx.font = '700 14px system-ui'; cx.fillStyle = '#fff'; cx.textAlign = 'left'; cx.fillText((L.moved > 0 ? 'up ' : 'down ') + Math.abs(L.moved), lx + 96, ly - 50); }
   }
 
   /* ================= JOB 2: THE ROOFTOP RUN (three levels; climb, drop, vault; leap into the door on the answer level) ================= */
@@ -448,8 +448,8 @@
     run.model = it.model ? { t: 0 } : null;
     if (it.model) { const st = B.howTo(it); let i = 0; const show = () => { if (!R || R.cur !== it || run.state === 'judged') return; coach('<b>Watch me. ' + (i + 1) + ' of ' + st.length + ':</b> ' + esc(st[i])); say(st[i]); i++; if (i < st.length) later(2.6, show); }; show(); }
   }
-  function runClimb(d) {
-    if (!run || paused || run.jump || run.climb > 0 || !(run.state === 'go' || run.state === 'edge' || run.state === 'model')) return;
+  function runClimb(d, auto) {
+    if (!run || paused || run.jump || run.climb > 0 || !(run.state === 'go' || run.state === 'edge' || (auto && run.state === 'model'))) return;
     const nt = clamp(run.tier + d, 0, 2); if (nt === run.tier) { snd('bump', 0.2); return; }
     run.from = run.tier; run.tier = nt; run.climb = 1; snd(d < 0 ? 'vault' : 'leap', 0.35);
     if (run.state === 'edge') run.state = 'go';
@@ -468,13 +468,13 @@
   function runStep(dt) {
     const it = R.cur, rn = run;
     /* the model run: the courier climbs to the answer level and leaps in himself */
-    if (rn.state === 'model' && it && it.model) { const want = rn.doors.indexOf(it.ans); if (rn.edgeX - rn.x < 900 && rn.tier !== want && !rn.climb) runClimb(Math.sign(want - rn.tier)); if (rn.edgeX - rn.x < 120 && !rn.jump) { R.state = 'ask'; leap(); } }
+    if (rn.state === 'model' && it && it.model) { const want = rn.doors.indexOf(it.ans); if (rn.edgeX - rn.x < 900 && rn.tier !== want && !rn.climb) runClimb(Math.sign(want - rn.tier), true); if (rn.edgeX - rn.x < 120 && !rn.jump) { R.state = 'ask'; leap(); } }
     let target = 230 * (R.M.id === 'F' ? 1.1 : 1);
     if (keys.r) target *= 1.7; if (keys.l) target = 40; if (R.wall > 0) target *= 1.45; if (rn.stumble > 0) target = 70;
     if (rn.state === 'edge' || R.state === 'miss' || R.state === 'between' && rn.state !== 'leap' && rn.state !== 'next') target = 0;
     rn.v = lerp(rn.v, target, Math.min(1, dt * 3));
     /* the edge: he stops by himself until he leaps (idle never answers) */
-    if (rn.state === 'go' && rn.x >= rn.edgeX - 8) { rn.x = rn.edgeX - 8; rn.v = 0; rn.state = 'edge'; coach('<b>The edge!</b> Pick your level (▲ ▼), then <b>Space</b> to leap.'); }
+    if (rn.state === 'go' && rn.x >= rn.edgeX - 8) { rn.x = rn.edgeX - 8; rn.v = 0; rn.state = 'edge'; if (!(R.cur && R.cur.coach)) coach('<b>The edge!</b> Pick your level (▲ ▼), then <b>Space</b> to leap.'); }
     if (rn.state !== 'edge') rn.x += rn.v * dt;
     rn.ph += rn.v * dt * 0.045;
     if (rn.climb > 0) { rn.climb -= dt / (has('gloves') ? 0.22 : 0.42); if (rn.climb <= 0) { rn.climb = 0; puff(rn.x, tierY(rn.tier), 6); } }
@@ -492,7 +492,8 @@
     if (rn.jump) { rn.jump.t += dt;
       if (rn.jump.leap) { rn.x = lerp(rn.jump.x0, rn.doorX + 26, Math.min(1, rn.jump.t / rn.jump.dur)); }
       if (rn.jump.t >= rn.jump.dur) { const lp = rn.jump.leap; rn.jump = null; if (lp) landDoor(); else puff(rn.x, tierY(rn.ty), 6); } }
-    let cwant = rn.x - VW * (phone ? 0.3 : 0.32); if (rn.doorX != null && rn.edgeX - rn.x < VW) cwant = Math.max(cwant, Math.min(rn.doorX + (phone ? 110 : 280) - VW, rn.x - 40));
+    let cwant = rn.x - VW * (phone ? 0.3 : 0.32);
+    if (rn.doorX != null) { const k = clamp(1 - (rn.edgeX - rn.x) / 700, 0, 1), ec = clamp(rn.doorX + (phone ? 150 : 290) - VW, rn.x - VW * 0.85, rn.x - 40); cwant = lerp(cwant, ec, k); }
     camX = lerp(camX, cwant, Math.min(1, dt * 4)); camY = 0;
     if (rn.state === 'next' && rn.t0 != null) { rn.t0 -= dt; if (rn.t0 <= 0) { rn.t0 = null; rn.state = 'go'; } }
   }
@@ -542,17 +543,17 @@
       const dx = rn.doorX - camX;
       if (rn.doorX != null && dx < VW + 260) {
         const res = rn.result, glow = R.state === 'miss' && rn.doors && rn.doors[i] === (R.cur && R.cur.ans), bh = i < 2 ? tierY(i + 1) - y - 22 : VH - y;
-        cx.fillStyle = v < 0 ? '#596a72' : v === 0 ? '#8d8a84' : '#c98a5e'; const top2 = phone ? 104 : 132; cx.fillRect(dx, y - top2, 240, top2 + bh * 0.6);
+        cx.fillStyle = v < 0 ? '#596a72' : v === 0 ? '#8d8a84' : '#c98a5e'; const top2 = Math.min(phone ? 104 : 132, VH * 0.17 + 20); cx.fillRect(dx, y - top2, 240, top2 + bh * 0.6);
         cx.fillStyle = '#6b3e2a'; cx.fillRect(dx - 4, y - top2 - 4, 248, 8); cx.fillStyle = '#3b3436'; cx.fillRect(dx - 6, y - 2, 252, 8);
         const open = res && res.tier === i ? Math.min(1, (res.t += 1 / 60) * 3) : 0;
         cx.fillStyle = glow ? '#1a9e4b' : res && res.tier === i ? (res.ok ? '#ffe28a' : '#ff8a6a') : '#2c1f18'; cx.fillRect(dx + 20, y - 78, 54, 78);
         cx.fillStyle = '#6a4630'; cx.fillRect(dx + 20 + open * 46, y - 78, 54 - open * 46, 78); cx.fillStyle = '#d9b44a'; cx.fillRect(dx + 64 - open * 40, y - 42, 4, 4);
         cx.fillStyle = 'rgba(205,232,245,.7)'; cx.fillRect(dx + 100, y - 100, 40, 44); cx.fillRect(dx + 170, y - 100, 40, 44);
-        levelSign(dx + 18, y - (phone ? 100 : 124), v, true, glow);
+        levelSign(dx + 84, y - 72, v, true, glow);
       }
     }
     const sl = 'Street 0'; cx.font = '800 15px system-ui'; cx.textAlign = 'left'; cx.textBaseline = 'middle'; const w = cx.measureText(sl).width + 16;
-    cx.fillStyle = 'rgba(26,122,60,.95)'; cx.fillRect(8, streetY - 12, w, 24); cx.fillStyle = '#fff'; cx.fillText(sl, 16, streetY);
+    const slx = streetY > VH - 230 ? 100 : 8; cx.fillStyle = 'rgba(26,122,60,.95)'; cx.fillRect(slx, streetY - 12, w, 24); cx.fillStyle = '#fff'; cx.fillText(sl, slx + 8, streetY);
     /* the courier */
     const y = lerp(tierY(Math.floor(rn.ty)), tierY(Math.ceil(rn.ty)), rn.ty - Math.floor(rn.ty));
     let jy = 0, pose = rn.v > 20 ? 'run' : 'stand';
@@ -614,7 +615,7 @@
   }
   function zipSpin() { if (!zip || !zip.fire || R.flow <= 0 || zip.spin > 0) return; R.flow--; R.spins++; zip.spin = 1; snd('boing', 0.4); hud(); }
   function zipRange() { const lo = Math.min(zip.s, zip.e, 0, zip.end == null ? 0 : zip.end) - 2, hi = Math.max(zip.s, zip.e, 0, zip.end == null ? 0 : zip.end) + 2; return [lo, hi]; }
-  function zipY(v) { const [lo, hi] = zipRange(), top = VH * (phone ? 0.4 : 0.44), bot = VH * (phone ? 0.66 : 0.9); return top + (hi - v) / (hi - lo) * (bot - top); }
+  function zipY(v) { const [lo, hi] = zipRange(), pd = $('#pad'), ph = pd && !phone ? 0 : 0, top = VH * (phone ? 0.4 : 0.44), bot = VH * (phone ? 0.66 : 0.9) - ph; return top + (hi - v) / (hi - lo) * (bot - top); }
   function zipStep(dt) {
     zip.wind = Math.sin(T * 0.7) * 1.5 + Math.sin(T * 2.3) * 0.5;
     if (!K.still() && Math.random() < dt * 0.08) { zip.flash = 1; }
@@ -624,13 +625,14 @@
   function zipLand() {
     const it = R.cur, v = zip.fire.v, ok = answer(v, $('#zgo'));
     const [lo, hi] = zipRange(); void lo; void hi;
-    if (ok) { snd('door', 0.5); confetti(VW * 0.78, zipY(zip.e) - 30, 60); R.state = 'between'; later(1.4, next); }
+    if (ok) { snd('door', 0.5); confetti(VW * 0.78, zipY(zip.e) - 30, 60); R.state = 'between'; later(2.0, next); }
     else { if (zip.end < Math.min(zip.s, zip.e) - 1 && zip.end < 0) { snd('splash', 0.5); puff(VW * 0.78, zipY(zip.end), 20, '#bfe3ff', 200, 1.2); } }
     void it;
   }
   function zipDraw() {
     drawSky('dusk', T * 8, VH * 0.6);
-    const ax = phone ? VW * 0.22 : VW * 0.2, bx = phone ? VW * 0.8 : VW * 0.6, y0 = zipY(0), sy = zipY(zip.s), ey = zipY(zip.e);
+    const kp = $('.pk-keypad'), kr = kp && kp.getBoundingClientRect(); if (kr && kr.width) zip.kl = kr.left;   /* hidden during a miss: keep the last place */
+    const kl = !phone && zip.kl ? zip.kl : VW, ax = phone ? VW * 0.22 : VW * 0.2, bx = phone ? VW * 0.8 : Math.min(VW * 0.6, kl - 110), y0 = zipY(0), sy = zipY(zip.s), ey = zipY(zip.e);
     /* water and the street (0) */
     cx.fillStyle = '#26384f'; cx.fillRect(0, y0, VW, VH - y0); cx.fillStyle = 'rgba(255,190,120,.25)'; for (let i = 0; i < 10; i++) cx.fillRect(((i * 157 + T * 25) % VW), y0 + 20 + (i % 4) * 24, 40, 2);
     cx.fillStyle = '#8f8a83'; cx.fillRect(0, y0 - 3, VW, 6);
@@ -638,18 +640,20 @@
     const [lo, hi] = zipRange(), px = phone ? 26 : 52; cx.strokeStyle = 'rgba(255,255,255,.85)'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(px, zipY(hi)); cx.lineTo(px, zipY(lo)); cx.stroke();
     cx.font = '800 15px system-ui'; cx.textAlign = 'left'; cx.textBaseline = 'middle';
     const step = hi - lo > 30 ? 10 : hi - lo > 14 ? 5 : 1;
-    for (let v = lo; v <= hi; v++) { const y = zipY(v); cx.fillStyle = 'rgba(255,255,255,.8)'; cx.fillRect(px - 4, y - 0.5, v % step === 0 ? 14 : 8, 1.5);
-      if (v === 0 || v === zip.s || v === zip.e || v % step === 0) { cx.fillStyle = v === 0 ? '#7cf08a' : '#fff'; cx.fillText(v === 0 ? (phone ? '0' : '0 street') : N(v), px + 14, y); } }
+    const done = [];
+    for (const v of [0, zip.s, zip.e, ...Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).filter((v) => v % step === 0)]) {   /* 0, start and end first; no label on top of another */
+      const y = zipY(v); if (done.some((d) => Math.abs(d - y) < 15)) continue; done.push(y); cx.fillStyle = v === 0 ? '#7cf08a' : '#fff'; cx.fillText(v === 0 ? (phone ? '0' : '0 street') : N(v), px + 14, y); }
+    for (let v = lo; v <= hi; v++) { const y = zipY(v); cx.fillStyle = 'rgba(255,255,255,.8)'; cx.fillRect(px - 4, y - 0.5, v % step === 0 ? 14 : 8, 1.5); }
     /* the two roofs (or a dock below 0) */
     const bld = (x, y, w, below) => { cx.fillStyle = below ? '#3b4a56' : '#5a3a40'; cx.fillRect(x - w / 2, y, w, VH - y); cx.fillStyle = below ? '#7b6448' : '#3a2428'; cx.fillRect(x - w / 2 - 4, y - 4, w + 8, 8);
       cx.fillStyle = 'rgba(255,214,120,.85)'; for (let i = 0; i < 12; i++) { const wy = y + 18 + Math.floor(i / 3) * 34; if (wy > VH) break; if ((i * 7) % 3) cx.fillRect(x - w / 2 + 12 + (i % 3) * (w - 24) / 3, wy, 14, 18); } };
     bld(ax, sy, phone ? 90 : 150, zip.s < 0); bld(bx, ey, phone ? 90 : 150, zip.e < 0);
-    levelSign(ax - 24, sy - 46, zip.s, true); levelSign(bx - 24, ey - 46, zip.e, true);
+    levelSign(ax - 26, sy + 10, zip.s, true); levelSign(bx - 26, ey + 10, zip.e, true);   /* on the building fronts: never under the card */
     /* the wrong end: a ledge where his number put the line */
     const bw2 = phone ? 45 : 75, wx0 = phone ? bx - bw2 - 84 : bx + bw2 + 10;   /* a wrong number ends the line beside the roof, where his number put it: a ledge above the canal, a mooring post in it */
     if (zip.fire && zip.end !== zip.e) { const wy = zipY(zip.end); if (zip.end >= 0) { cx.fillStyle = '#b07a3a'; cx.fillRect(wx0, wy, 70, 8); cx.fillStyle = '#7a5226'; cx.fillRect(wx0 + 4, wy + 8, 6, 18); }
       else { cx.fillStyle = '#6b4a2a'; cx.fillRect(wx0 + 24, wy, 14, VH - wy); cx.fillStyle = '#e44'; cx.fillRect(wx0 + 22, wy - 4, 18, 6); }
-      levelSign(wx0 + 4, wy - 40, zip.end, false); }
+      levelSign(phone ? wx0 - 48 : wx0 + 78, wy - 14, zip.end, false); }
     /* the line and the ride */
     if (zip.fire) { const ty = zipY(zip.end), tx2 = zip.end === zip.e ? bx : wx0 + 30, k = Math.min(1, zip.fire.t / zip.fire.dur), e2 = k * k * (3 - 2 * k);
       cx.strokeStyle = has('line') ? '#e8eef5' : '#2b2b2b'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(ax, sy - 60); cx.lineTo(tx2, ty - 40); cx.stroke();

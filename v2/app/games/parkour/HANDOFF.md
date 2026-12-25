@@ -29,6 +29,17 @@ The city is a number line standing up: the street is 0, roofs are above it, the 
 - `bash /tmp/lane.sh --run ~/job v2/tests/parkour.js` (about 2 minutes). Last run: see the board row / commit message.
 - Looks: scratch harness (not in the project) builds v2 and plays a whole shift at 1366 and 390, screenshots every job.
 
+## Review rev1 (fresh subagent, cold play ~6 min real time + 198,000 dealt calls, on accff26) and what was fixed
+Scores: fun 3, movement 3, art 3, skill-driven 3, progression 3, teaching 3, plain words 3, phone/zoom 2, academic 3 (no wrong math; two slips misnamed). Fixed since:
+- MUST 1: keys during the run's Watch me made the courier leap into a wrong door and logged a miss: input is ignored during Watch me (test: ▲▼ pressed during it change nothing).
+- MUST 2: the right door was the middle one 46% of the time and 19-26% of calls had three doors in a row: doors are now every pair of real slips (never two off-by-ones, never three in a row), the place chosen first; per kind no place over 55% (a two-negatives answer is below all its real slips, so it is never the top door), over all calls 45/30/25. Wrong doors may go to twice the mission's numbers.
+- MUST 3: the zip asked "How far down?" and then wanted a negative: now "Type the change: end − start. Down is −."; typing the size without its sign says "Going down is negative. Change = end − start." (or "Going up is positive ...").
+- MUST 4: −2 − (−4) answered −6 was called "Up and down cancel": the take-away-a-negative slip is now named first ("Take away a negative: go up. Add the opposite.").
+- MUST 5: things covered the doors and the dock at 150% (911x512) and at 1366: the camera brings the door building to the right at the edge, address plates sit beside the doors, short screens get a smaller card/pad/keypad, the zip dock stays left of the keypad, number-line labels never overlap, Street 0 moves clear of the pad, roof signs sit on the building fronts.
+- MUST 6: the wrong-ledge sign sat under the courier: it is beside the ledge now.
+- SHOULD done: the Together hint stays at the edge; windows and "New gear" count only real deliveries; lift hold is slower (Rookie at most 5 floors/s); the move counter shows only on guided calls; How-to number line labels bigger; no key hints on touch screens; zip changes at most 1.5 x the mission's numbers; payoff painting is the dusk-in-rain harbour (game-harbour-title-storm).
+- SHOULD left (next layer): make the run's climb itself the move (climb/drop by the number, doors unnumbered except the start); run levels to scale; painted art (order ADV-PARKOUR PK-1..5).
+
 ## Next (exact)
 1. Fresh independent review (REV-ADV-PARKOUR seat, not this session): cold play at 1366 keys + 390 touch + 150%, the three jobs, a struggling run and a fluent run, "would you play again?".
 2. Fix what it finds; then COORD: V2Money id + HALF.map line above.

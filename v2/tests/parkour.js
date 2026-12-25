@@ -55,6 +55,7 @@ module.exports = async function (browser) {
     for (const it of [...d.lift, ...d.run, ...d.zip]) { n++;
       const val = it.kind === 'chg' ? it.e - it.s : ev(it.q);
       if (val !== it.ans) bad.push(it.q + ' is not ' + it.ans);
+      if (it.kind === 'chg' && Math.abs(it.ans) > M.lim * 1.5) bad.push(M.id + ' zip change too big: ' + it.q);
       if (it.kind !== 'chg' && (Math.abs(it.ans) > M.lim || Math.abs(it.a) > M.lim || it.ans === 0)) bad.push(M.id + ' out of range: ' + it.q);
       if (d.lift.includes(it) && (it.ans < M.lift[0] || it.ans > M.lift[1])) bad.push(M.id + ' lift floor off the tower: ' + it.q);
       if (!B.judge(it, it.ans).ok) bad.push('the answer is judged wrong: ' + it.q);
@@ -62,13 +63,17 @@ module.exports = async function (browser) {
       if (it.doors) { const ok = it.doors.filter((v) => B.judge(it, v).ok);
         if (it.doors.length !== 3 || new Set(it.doors).size !== 3 || ok.length !== 1) bad.push('doors ' + it.q + ': ' + it.doors.join('/'));
         if (it.doors.some((v, i) => i && v >= it.doors[i - 1])) bad.push('doors not high to low: ' + it.doors.join('/'));
+        if (it.doors[0] - it.doors[1] === 1 && it.doors[1] - it.doors[2] === 1) bad.push('three doors in a row (the middle is always right): ' + it.doors.join('/'));
         const o = it.doors.slice().sort((x, y) => x - y).indexOf(it.ans); (pos[it.kind] = pos[it.kind] || [0, 0, 0])[o]++; }
       const how = B.howTo(it); if (how.length < 3) bad.push('How to do it is short: ' + it.q);
       how.forEach((st) => { const re = /((?:\u2212?\d+|\(\u2212\d+\))(?:\s*[+\u2212]\s*(?:\u2212?\d+|\(\u2212\d+\)))+)\s*=\s*(\u2212?\d+)/g; let x; while ((x = re.exec(st))) if (ev(x[1]) !== ev(x[2])) bad.push('How to do it is wrong: ' + st); });
     } }
+  /* no place wins: per kind none over 55% (a two-negatives answer is always below its real slips, so it is never the top door, and splits
+     lowest/middle about evenly); over all calls none over 50% (REV-ADV-PARKOUR-1 MUST 2) */
+  { const all = [0, 1, 2].map((i) => Object.values(pos).reduce((n, c) => n + c[i], 0)), t = all[0] + all[1] + all[2]; if (all.some((x) => x / t > 0.5)) bad.push('over all calls the right door is lowest/middle/highest ' + all.map((x) => Math.round(100 * x / t) + '%').join('/')); }
   for (const [k, c] of Object.entries(pos)) { const t = c[0] + c[1] + c[2]; if (c.some((x) => x / t > 0.55)) bad.push(k + ': the right door is lowest/middle/highest ' + c.map((x) => Math.round(100 * x / t) + '%').join('/')); }
   const named = [[{ kind: 'pn', a: 4, b: -7, op: '+', ans: -3, q: '4 + (\u22127)' }, 3, 'sign'], [{ kind: 'mn', a: 4, b: -3, op: '-', ans: 7, q: '4 \u2212 (\u22123)' }, 1, 'twominus'],
-    [{ kind: 'chg', s: 7, e: -5, a: -5, b: 7, op: '-', ans: -12, q: 'From 7 to \u22125' }, 12, 'order'], [{ kind: 'pn', a: 4, b: -7, op: '+', ans: -3, q: '4 + (\u22127)' }, -11, 'sizes'],
+    [{ kind: 'chg', s: 7, e: -5, a: -5, b: 7, op: '-', ans: -12, q: 'From 7 to \u22125' }, 12, 'downneg'], [{ kind: 'mnn', a: -2, b: -4, op: '-', ans: 2, q: '\u22122 \u2212 (\u22124)' }, -6, 'twominus'], [{ kind: 'pn', a: 4, b: -7, op: '+', ans: -3, q: '4 + (\u22127)' }, -11, 'sizes'],
     [{ kind: 'chg', s: 7, e: -5, a: -5, b: 7, op: '-', ans: -12, q: 'From 7 to \u22125' }, -2, 'cross']];
   for (const [it, v, slip] of named) if (B.judge(it, v).slip !== slip) bad.push(it.q + ' -> ' + v + ' should be named ' + slip + ', got ' + B.judge(it, v).slip);
   [...new Set(bad)].slice(0, 12).forEach((b) => out.fails.push('Skyline Parkour bank: ' + b));
@@ -97,6 +102,11 @@ module.exports = async function (browser) {
   const st = (p) => p.evaluate(() => { const s = window.__parkour.state(); return JSON.parse(JSON.stringify(s)); });
   try {
     /* idle in each job: 90 s of game time with no key pays and answers nothing */
+    { const { p, ctx } = await page(1366, 768, false, '&job=run'); await steps(p, 50, 0.05);   /* REV-ADV-PARKOUR-1 MUST 1: keys during Watch me do nothing */
+      for (let i = 0; i < 6; i++) { await p.keyboard.press(i % 2 ? 'ArrowUp' : 'ArrowDown'); await steps(p, 20, 0.05); }
+      await steps(p, 300, 0.05); const w = await st(p);
+      if (w.misses || w.k < 1) out.fails.push('Skyline Parkour Watch me: keys changed the courier\'s own run (misses ' + w.misses + ', k ' + w.k + ')'); else out.oks.push('Skyline Parkour Watch me: ▲▼ pressed during it change nothing; the courier leaps into the right door himself');
+      await ctx.close(); }
     for (const job of ['lift', 'run', 'zip']) {
       const { p, ctx } = await page(1366, 768, false, '&job=' + job);
       await steps(p, 400, 0.05);   /* Watch me (20 s), then the Together call waits */
