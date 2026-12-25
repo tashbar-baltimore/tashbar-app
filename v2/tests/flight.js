@@ -107,11 +107,14 @@ module.exports = async function (browser) {
       const w0 = await pg.evaluate(() => window.__flight.state().R.storm);
       await answer(pg, true); await pg.evaluate(() => window.__flight.radio());   /* the radio comes on about half the right turns; here on this one */
       await pg.waitForSelector('.fl-radio', { timeout: 8000 }).catch(() => f.push('no radio note'));
-      const inList = await pg.evaluate(() => { const p = document.querySelector('.fl-radio p'), R = window.__flight.RADIO; return !!p && R.storm.some(l => p.textContent.endsWith(l)); });
-      if (!inList) f.push('the storm level radio line is not one of the storm lines');
-      const line = await pg.evaluate(() => { const p = document.querySelector('.fl-radio p'); return p ? p.textContent : ''; });
+      /* FIX-FLIGHT-RADIO-TEST (run 6): the note removes itself after 2 s (game.js radio()); on a slow runner three separate reads could find it
+         gone (getComputedStyle(null)). The note is read once, in one step, right after a fresh radio() call, so it is always the one just shown */
+      const rn = await pg.evaluate(() => { window.__flight.radio(); const d = document.querySelector('.fl-radio'), p = d && d.querySelector('p'), R = window.__flight.RADIO;
+        return { line: p ? p.textContent : '', inList: !!p && R.storm.some(l => p.textContent.endsWith(l)), pe: d ? getComputedStyle(d).pointerEvents : '' }; });
+      if (!rn.inList) f.push('the storm level radio line is not one of the storm lines');
+      const line = rn.line;
       if (line && line.replace(/^Zeidy on the radio/, '').split(/\s+/).length > 10) f.push('radio line over 10 words: ' + line);
-      if (line && await pg.evaluate(() => getComputedStyle(document.querySelector('.fl-radio')).pointerEvents !== 'none')) f.push('the radio note takes taps');
+      if (line && rn.pe !== 'none') f.push('the radio note takes taps');
       await pg.waitForFunction(() => !document.querySelector('.fl-radio') || 1, null);
       await armed(pg); const w1 = await pg.evaluate(() => window.__flight.state().R.storm);
       await answer(pg, false); await pg.waitForSelector('.gk-miss .gk-gotit', { timeout: 20000 }); const w2 = await pg.evaluate(() => window.__flight.state().R.storm);
