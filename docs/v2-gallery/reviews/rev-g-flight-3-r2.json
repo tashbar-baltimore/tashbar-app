@@ -1,0 +1,23 @@
+{
+  "id": "REV-G-FLIGHT-3-R2: fresh re-look of Valley Flight round 2 (MUST-F1, MUST-F2) at exact 74782a4e0",
+  "reviewer": "independent (built, fixed and reviewed none of Valley Flight before; not '03', not the REV-G-FLIGHT-3 reviewer): session_01T4M7XogVSThs6dthWizYv6, lock claude/claim-rev-g-flight-3-r2",
+  "date": "2026-12-25",
+  "kind": "game",
+  "how": "Built exact 74782a4e0 (branch claude/gifted-franklin-3i71t7). Ran v2/tests/flight.js. My own driver (not the builder's): G2, R1, R2, R3 at 1366x768 and 390x844: each up board against its row (W.screenAtPoint([0,k])), each across board against its column, and a pick at every crossing (j,k) taken level with up board k: W.pickAt(column j's x, board k's y), 110 crossings per level; row 0 on screen between the card and the across boards. A whole R1 at 390 with real touch taps on the crossings (every third tap wrong on purpose) to the end card. A tap on the right roof followed by the gold Drop button, 3 tries. Emulated only (software GL, about 10 fps).",
+  "verdict": "NOT YET: MUST-F1 and MUST-F2 are fixed; one older MUST found (MUST-F3)",
+  "evidence": [
+    "flight.js on the exact commit: 9 ok, 0 fails (includes the new board checks at 1366 R3 and 390 R2).",
+    "MUST-F1 fixed: up boards within 0.1 px of their rows in all 8 level/size runs; across boards within 1-4 px of their columns; 110 of 110 crossings picked right when tapped level with their up board, in every run; row 0 and (0, 0) on screen in every run.",
+    "MUST-F2 fixed: in R1 and R3 (1366, 390) every up number 1-10 and 'up' draw over the flood water (pictures).",
+    "R1 at 390, real touch taps: 14 of 14 right taps judged right, 6 of 6 wrong taps judged wrong with the miss card; the end card is honest (one star of three, '8 of 12 rescues right the first time. Get 10 of 12 to finish it.'); 0 page errors."
+  ],
+  "must": [
+    "MUST-F3 (older than round 2, in 8d95bebbf too; owner '03'): a right tap can be judged wrong. In a drop turn he taps the right roof ('Tap the roof. The plane flies there and drops the raft.'). While the plane flies there, the big gold Drop button shows each time it passes over another crossing (overNow in game.js shows the drop bar for the crossing under the plane). If he presses Drop, the raft drops at that crossing: 390, tapped (2, 1), pressed Drop 0.5 s later, judged (8, 9), miss card 'Across 2 first. Then up 1.'; tapped (2, 5), Drop at 1.5 s, judged (6, 8), miss. In my first R1 run with Drop pressed after each tap, almost every right tap came back wrong and the water rose. A boy who read the grid right and pressed the only gold button is told he is wrong. Fix: while the plane flies to a tapped spot, hide the Drop bar (or let Drop drop at the tapped spot); test: tap the right crossing, press Drop at once and again a second later, judged right both times, at 1366 and 390."
+  ],
+  "should": [
+    "390: the up boards shrink with distance, so 8, 9 and 10 are about 9-10 px tall at the top of the grid; with rows 14-19 px apart they are hard to read and to tap (the earlier phone tap size SHOULD still stands).",
+    "End card: 'Birds: you flew round 5 of 7. Tailwinds: 11.' and 'Families safe at the barn: 14' under '8 of 12 rescues' are more counts than a boy can use (earlier SHOULD still stands).",
+    "Earlier SHOULDs not re-checked here (pause, night tree, flood in the menu, Enter on the title, swap named) stay with the owner."
+  ],
+  "pictures": "looked at R1, R3 and the Drop-while-flying screen at 1366 and 390 (scratch only, none stored)"
+}
