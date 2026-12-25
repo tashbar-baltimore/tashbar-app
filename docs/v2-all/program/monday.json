@@ -210,7 +210,8 @@
   "REV-ADV-MARKET-EMPIRE": "FREE: a fresh session that built none of Market Empire; cold play of 427917c at 1366x768, 1366x650 and 390, a whole day with misses; lock claude/claim-rev-adv-market-empire",
   "REV-ADV-PARKOUR": "DONE by session_01MRZDZKboirjkST1PMyDqfu (fresh): Skyline Parkour 1863ceb PASSED, 0 MUST, 4 SHOULD (parkour.js 13 ok; 264,000-job fuzz clean; played at 1366, 911x512, 390)",
   "ADV-HEIST": "session_01T5wrckFSCrPUyjnVgCnvHP (claimed 2026-12-24 06:15 UTC; The Great Heist Mystery, adventure #9; v2/app/games/heist/ only)",
-  "K1-NUMBER-OVERHAUL": "session_016N866reQwYaBYvAnTjJq5X (claimed 2026-12-25 ~21:30 UTC; G-KNUM owner session_01GJ5WbBWitmPm2K6rTxPzoe quiet since 12-24 05:55, two-hour rule; lock claude/claim-k1-number-overhaul, work branch claude/loving-fermat-s5fl8q): K1-GAME-OVERHAUL.md lane 3, private pre-reader proof for the K Numbers games (13 K pages): spoken asks, muted demo, guided then unaided, direct counting; launch candidate untouched; fresh review after"
+  "K1-NUMBER-OVERHAUL": "session_016N866reQwYaBYvAnTjJq5X (claimed 2026-12-25 ~21:30 UTC; G-KNUM owner session_01GJ5WbBWitmPm2K6rTxPzoe quiet since 12-24 05:55, two-hour rule; lock claude/claim-k1-number-overhaul, work branch claude/loving-fermat-s5fl8q): K1-GAME-OVERHAUL.md lane 3, private pre-reader proof for the K Numbers games (13 K pages): spoken asks, muted demo, guided then unaided, direct counting; launch candidate untouched; fresh review after",
+  "FIX-K-GAME-PAY-2": "session_01T5wrco47A5hZZ6LhGnpp1T (claimed 2026-12-25 21:25 UTC; REV-FIX-K-GAME-PAY MUST-1 unfixed, author on reviews): K Numbers/K Shapes game clock starts when the round opens + the real time rule in the server-pay stand-in; patch on the candidate for COORD; lock claude/claim-fix-k-game-pay-2"
  },
  "owner": {
   "Math": {
