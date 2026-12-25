@@ -9,10 +9,15 @@ const WRONG = (process.env.WRONG || '').split(',').filter(Boolean).map(Number), 
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const touch = mode === 'touch';
   const p = await (await b.newContext({ viewport: { width: +W, height: +H }, hasTouch: touch, isMobile: touch, deviceScaleFactor: 1 })).newPage(); const errs = [];
   p.on('pageerror', (e) => errs.push(String(e).slice(0, 200))); p.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 160)); });
+  if (process.env.PLANE) await p.addInitScript((pl) => { localStorage.setItem('sky-command', JSON.stringify({ lvlOpen: 4, best: {}, medals: ['supply', 'storm', 'master'], flights: 1, checks: [], veh: pl })); }, process.env.PLANE);   // fly an earned plane
   await p.goto(url); await p.waitForTimeout(3000); if (shots) await p.screenshot({ path: shots + '-start.png' });
   if (touch) await p.tap('#stGo'); else await p.keyboard.press('Enter'); const t0 = Date.now(); await p.waitForTimeout(600);
-  if (WAIT) { if (touch) await p.tap('#pause'); else await p.keyboard.press('KeyP'); await p.waitForTimeout(300); await p.click('#slowMode'); await p.click('#goon'); }
   const st = () => p.evaluate(() => window.__relief.state());
+  const IDLE = +(process.env.IDLE || 0); let idle = null, pz = null;
+  if (IDLE) { const a = await st(); await p.waitForTimeout(IDLE * 1000); const z = await st(); idle = { secs: IDLE, counted: z.askedFirst + z.misses - a.askedFirst - a.misses, holdSame: JSON.stringify(a.hold) === JSON.stringify(z.hold), inBay: Math.hypot(z.x, z.z) < 420 }; }
+  if (process.env.PAUSECHK) { if (touch) await p.tap('#pause'); else await p.keyboard.press('KeyP'); await p.waitForTimeout(400); const a2 = await st(); await p.waitForTimeout(3000); const z = await st(); await p.click('#goon'); await p.waitForTimeout(800); const y = await st();
+    pz = { moved: +Math.hypot(z.x - a2.x, z.z - a2.z).toFixed(2), counted: z.askedFirst + z.misses - a2.askedFirst - a2.misses, movesAfter: Math.hypot(y.x - z.x, y.z - z.z) > 1 }; }
+  if (WAIT) { if (touch) await p.tap('#pause'); else await p.keyboard.press('KeyP'); await p.waitForTimeout(300); await p.click('#slowMode'); await p.click('#goon'); }
   let taps = 0, pick = 0, goal = null, waits = [], drops = 0, empty = 0, held = { l: 0, r: 0, w: 0, s: 0 }, comeRounds = [], lastAp = null, lastCard = '', BAD = process.env.BADLAND ? 'fast' : process.env.BADLINE ? 'line' : '', shotN = 0, lastShot = 0, boosts = 0, landings = 0, wasLanding = 0;
   const key = async (k, on) => { const kk = { l: mode === 'numpad' ? 'Numpad4' : 'ArrowLeft', r: mode === 'numpad' ? 'Numpad6' : 'ArrowRight', w: mode === 'numpad' ? 'Numpad8' : 'KeyW', s: mode === 'numpad' ? 'Numpad2' : 'KeyS' }[k];
     if (touch && k !== 'w') { if (on === !!held[k]) return; const id = { l: '#leftB', r: '#rightB', s: '#slowB' }[k]; const bb = await p.locator(id).boundingBox(); if (on) { await p.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await p.mouse.down(); } else await p.mouse.up(); held[k] = on; return; }
@@ -55,10 +60,10 @@ const WRONG = (process.env.WRONG || '').split(',').filter(Boolean).map(Number), 
     if (!goal || goal.home) continue;
   }
   await key('l', 0); await key('r', 0);
-  const out = await p.evaluate(() => ({ dropsLog: window.__drops, end: window.__end || null, s: window.__relief.state(), log: window.__relief.log }));
+  const out = await p.evaluate(() => ({ plane: window.__relief.M.planeFile, dropsLog: window.__drops, end: window.__end || null, s: window.__relief.state(), log: window.__relief.log }));
   if (shots) await p.screenshot({ path: shots + '-end.png' });
   const secs = (Date.now() - t0) / 1000, right = out.log.filter((x) => x.ok).length;
   console.log(JSON.stringify({ mode, W, H, wait: WAIT, secs: Math.round(secs), end: out.end, right, wrong: out.log.filter((x) => !x.ok).length, factsPerMin: +(right / secs * 60).toFixed(1), dropsLog: process.env.DBG ? out.dropsLog : undefined, attemptsPerMin: +(out.log.length / secs * 60).toFixed(1),
-    drops, landings, comeRounds, boosts, retaps: taps, gameFactsPerMin: out.end ? +(right / out.end.t * 60).toFixed(1) : null, ts: out.log.map((x) => x.t), waits: waits.length, waitFair: waits.every((w) => w.countedWhileWaiting === 0 && w.holdSame && w.lostTargets === 0), fps: out.s.fps, errs: errs.slice(0, 6) }));
+    drops, landings, comeRounds, idle, pause: pz, plane: out.plane, boosts, retaps: taps, gameFactsPerMin: out.end ? +(right / out.end.t * 60).toFixed(1) : null, ts: out.log.map((x) => x.t), waits: waits.length, waitFair: waits.every((w) => w.countedWhileWaiting === 0 && w.holdSame && w.lostTargets === 0), fps: out.s.fps, errs: errs.slice(0, 6) }));
   await b.close();
 })();
