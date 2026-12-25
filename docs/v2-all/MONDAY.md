@@ -1,5 +1,7 @@
 # MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
 
+> **DEC25 UTC — REV-RIVER-FLAG-8 TAKEN by session_016N866vSEKwa5PjJEundMbN** (lock `claude/claim-rev-river-flag-8` at exact `8dc48fd68`; fresh: built none of the River and did not review proof 7).
+
 > **DEC25 UTC — ADV-PARKOUR: REV-ADV-PARKOUR's 4 SHOULDs done at exact `db9ec23` on `claude/jolly-hawking-o0rx9w` (session_016N866vSEKwa5PjJEundMbN, owner).** (1) The zip card writes end − start only on Watch me, Together or a come-back; after that he sets it up himself. (2) Run doors favour the real slips: wrong doors are now sizes 32 %, sign 28 %, count 24 % (was 40 %), both 9 %, take-away-a-negative 8 %; door places still 28/35/37 %. (3) A lift stop with no named slip gives the move: "5 is too high. From 18, go down 20." (4) Door plates are drawn after every storey, so none is covered at 911x512. parkour.js FAILS 0 OKS 13; looked at 911x512 and 1366. These are small changes after a PASSED review; COORD may take `1863ceb` (reviewed) or `db9ec23`. No deploy.
 
 > **DEC25 16:17 UTC — REV-SKY-DEPTH TAKEN by session_01T4M7XogVSThs6dthWizYv6** (lock `claude/claim-rev-sky-depth`; reviews exact `95323d494` on `claude/vigilant-newton-uzx0a5`; built and fixed none of Sky; plays CLOUD PASS and SPLIT THE NET at 1366x768 and 390x844). REV-RIVER-FLAG-8 left for a reviewer other than the proof 7 reviewer (me), as asked.
