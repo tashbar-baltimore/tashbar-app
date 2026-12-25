@@ -19,12 +19,10 @@ with sync_playwright() as pw:
    else: page.mouse.click(x,y)
    wait('!window.__orbital.state().target')
   def act():page.locator('#act').click()
-  def lower():
-   if touch:
-    for _ in range(2):page.locator('#near').tap()
-   else:
-    page.keyboard.down('q');page.wait_for_timeout(610);page.keyboard.up('q')
-   wait('Math.abs(window.__orbital.state().ship.z)<0.34',4000)
+  def button_sizes():
+   return page.locator('button:visible').evaluate_all('(nodes)=>nodes.filter(n=>!n.classList.contains("empty")).map(n=>[n.id||n.dataset.key||n.innerText, n.getBoundingClientRect().width,n.getBoundingClientRect().height])')
+  def targets_ok():
+   sizes=button_sizes();assert all(x[1]>=44 and x[2]>=44 for x in sizes),sizes
   # untouched: even if target would be on first cell no credit, pause stabilizes
   assert state()['total']==0 and page.locator('#act').is_disabled()
   page.wait_for_timeout(1000); assert state()['total']==0
@@ -36,17 +34,37 @@ with sync_playwright() as pw:
   else:
     page.keyboard.down('ArrowRight');page.wait_for_timeout(300);page.keyboard.up('ArrowRight')
   assert state()['ship']['x']>.4,state()['ship']
-  lower()
+  assert state()['ship']['z']==0
+  assert page.locator('#near,#far').count()==0
+  targets_ok()
   # wrong coordinate on first assignment; retry correct cannot earn mastery
   p=state()['item']['d']['at']; wrong=[1 if p[0]!=1 else 2,0]
   map_to(wrong);wait('!document.querySelector("#act").disabled');act();assert state()['attempts']==1 and state()['total']==0
+  assert state()['mode']=='play' and not state()['revealGuide']
+  map_to(wrong);wait('!document.querySelector("#act").disabled');act()
+  assert state()['attempts']==2 and state()['mode']=='help' and state()['paused'] and state()['helped'] and not state()['revealGuide']
+  assert page.get_by_role('img',name='Worked grid example').is_visible()
+  targets_ok();page.screenshot(path=f'{out}/{w}-teach-again.png')
+  page.locator('#guide').click()
+  assert not state()['revealGuide']
   page.screenshot(path=f'{out}/{w}-wrong.png')
   for mission in range(3):
    for j in range(4):
     s=state(); assert s['stage']==mission and s['turn']==j,(s['stage'],s['turn'])
-    if mission==0 and j>0:lower()
+    assert state()['ship']['z']==0
+    targets_ok()
     if mission==1 and j==0:
-     page.locator('#help').click(); assert state()['paused'];page.locator('#guide').click();assert state()['helped']
+     page.locator('#help').click(); assert state()['paused'];page.locator('#reveal').click();assert state()['helped'] and state()['revealGuide']
+    if mission==2 and j==0:
+     bad=state()['rescueSpots'][1]
+     for k in (1,2):
+      map_to(bad);wait('!document.querySelector("#act").disabled');act()
+      assert state()['attempts']==k and state()['total']==8
+      if k==1: assert state()['mode']=='play' and ', '.join(map(str,state()['item']['d']['at'])) not in page.locator('#status').inner_text()
+      else:
+       assert state()['mode']=='help' and not state()['revealGuide']
+       assert 'Do not start at zero.' in page.locator('#dialog').inner_text()
+       page.locator('#guide').click()
     p=state()['item']['d']['at'];map_to(p);wait('!document.querySelector("#act").disabled');act()
     if mission==2:
      assert state()['phase']=='tow' and not state()['pending']
@@ -60,12 +78,15 @@ with sync_playwright() as pw:
    page.locator('#advance').click()
    if mission<2:page.locator('#launch').click()
   end=state()
-  assert end['completed'] and end['total']==12 and end['first']==10,end
-  assert end['receipts'][0]['attempts']==1 and not end['receipts'][0]['firstTry']; assert end['receipts'][4]['helped'] and not end['receipts'][4]['firstTry']
+  assert end['completed'] and end['total']==12 and end['first']==9,end
+  assert end['receipts'][0]['attempts']==2 and not end['receipts'][0]['firstTry']; assert end['receipts'][4]['helped'] and not end['receipts'][4]['firstTry']
+  assert end['receipts'][8]['attempts']==2 and not end['receipts'][8]['firstTry']
   assert all(x['decision']!=None for x in end['receipts'])
   assert len(errors)==0,errors
   assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
   results.append({'size':f'{w}x{h}','input':'touch' if touch else 'keyboard + pointer','total':end['total'],'unaided':end['first'],'decisions':end['decisions'],'play_seconds':round(end['playTime'],1),'flight_seconds':round(end['flightTime'],1),'page_errors':errors,'receipt_check':'PASS','idle_and_pause':'PASS','visual_end':'present'})
+  targets_ok()
+  assert page.get_by_label('Your three badges').is_visible()
   page.screenshot(path=f'{out}/{w}-final.png')
   page.close()
  browser.close()
