@@ -1,0 +1,36 @@
+{
+  "seat": "REV-G-CASTLE-PUZZLE-5",
+  "exact": "d8e1e971bcac7dde0c283ef94f969c4d6242ead6",
+  "game": "The Castle of Keys, proof 5 (v2/app/lab/castle-puzzle-5)",
+  "reviewer": "session_013cXNjcWtSdwoUcTKJdD8a4 (not the builder session_01884AzBShwfLS2xY1WsYWLJ)",
+  "date": "2026-12-25",
+  "kind": "emulation only (headless Chromium, the builder's qa5 driving real input, my own bank audits and screenshots); no hardware, no real child, no deploy",
+  "verdict": "PASS as a lab proof (0 MUST for the proof). Before it leaves the lab: RULES 17 art (should 1) is required.",
+  "must": [],
+  "evidence": {
+    "qa5 as given (handoff 4a16a62d1)": {
+      "fluent 1366": "FAILS 0",
+      "struggle 1366": "FAILS 0",
+      "struggle 390, run 1": "FAILS 1: 'timeout: next room' in Wing B's Chazara Hall (sort mode), door open, rapidDone 4, hero at 83.5,5.5 (room 5, just above a shelf), never went through",
+      "struggle 390, runs 2 and 3": "FAILS 0 (run 3 with a screenshot at every door-open moment: the door column is in view, nothing covers it)"
+    },
+    "Sorting Library audit": "All 40 SNOWBANK sort words of WS17/18/20/24: exactly one shelf is judged right, it is the shelf the game marks right, and only that shelf's letters in the gap spell the word. Wrong-shelf line ('hurd is not how herd is spelled.') is true for every wrong shelf.",
+    "Water Lock audit": "All 25 RIVERBANK W1 spot items (the pool the lock deals): the lock is cut in the denominator of the item's keys, exactly one fill n/d is judged right for each, and it equals the target (e.g. 8/10 in fifths = 4/5, 2/8 in fourths = 1/4); the 'more/less' miss line is always true. No 'the one equal to' or 'biggest' items reach the lock.",
+    "looked at": "390: library (w _ k, four shelves, bell, scroll), library door open, lock (8/10 into 5 parts, wheel, lever, boat), Chazara revisit, summaries; plain words fine for Grades 2-4 ('Fill the lock to 8/10.', 'Put the scroll on its shelf.')."
+  },
+  "should": [
+    "1 (RULES 17, required before it leaves the lab): the boy, shelves, scrolls, bell, lever, wheel, lock, boat and rooms are drawn in code (person(), scrollIcon(), GS/GL draw). Only Zeidy is a library picture. RULES 17: every code-drawn person or thing is a listed stand-in with an order sent the same day. Add the stand-in list to the handoff and send the order (docs/art-orders/), or use library art.",
+    "2 (QA, intermittent): 1 of 3 struggle 390 runs stalled at Wing B's Chazara Hall with the door open (state above). Not reproduced in 2 reruns. qa5 taps the door once and waits 12 s; make it re-tap (a boy would), and check whether a door tap right after the last scroll can be dropped while the 850 ms 'room lights up' timer runs.",
+    "3 (visuals, game-depth bar): the world is a flat dark top-down grid; the new rooms are good ideas but look like boxes. With real art for the library and the lock this becomes the 'water really rises' moment the plan promises."
+  ],
+  "nit": [
+    "Handoff says 27 RIVERBANK W1 spot items; the bank has 25.",
+    "Open question 1 answered: keep one '_' whatever the spelling's length (a longer gap would give the answer away). For 'oar' the scroll shows only '_'; with a voice that is a true dictation, without one the whole word shows. Fine.",
+    "Open question 2: the lock's 'is the same as' guided line states the answer only after two misses and is logged as helped: fine, it is teaching."
+  ],
+  "not_checked": [
+    "New best! line (needs a second full wing run)",
+    "Real Chromebook frame times",
+    "150% zoom (builder ran it)"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+ "seat": "REV-ADV-ESCAPE",
+ "reviewer": "session_01T4M7XogVSThs6dthWizYv6 (built, fixed and reviewed none of the Escape Lab)",
+ "builder": "session_01GJ5WbCc9qXsQuKPZe1z4ev",
+ "commit": "71594635b (+ handoff-only 28cb06189)",
+ "branch": "claude/blissful-cerf-5glgf2",
+ "date": "2026-12-25",
+ "verdict": "NOT PASSED (2 MUST)",
+ "how": "Exact 71594635b in its own worktree. Ran v2/tests/escape.js whole. Probe rev-adv-escape-probe.js (copy into v2/tests/) plays \"Escape the whole lab\" at 1366x768 (mouse) and 390x844 (touch) with real clicks on the gaps, keys and switches, the 2nd lock of each room wrong on purpose, and screenshots every room (looked at). Checked the banks against grammar/g4-36, g4-11 and g4-38.",
+ "kits": "escape.js 6 ok, 1 FAIL (the misses: {\"missed\":[\"comma:doer\",\"apos:one\"],\"glow\":0,\"misses\":1}). Probe 12 ok, 0 page errors; the whole lab in 89 s (1366) and 88 s (390).",
+ "good": [
+  "The move is the skill: he sets each comma in its gap, picks the key that spells the word, lights each title word that needs a capital. A wrong answer glows the wrong gap or word, says the rule in one line (\"After Yes at the start, put a comma.\", \"You talk to Chaim ...\"), and that lock comes back as unpaid practice.",
+  "Academics match the lessons: the small-word list is word for word g4-38 (a, an, the, and, but, or, of, in, on, to, for, at); the comma room has the \"doer gets no comma\" lock that g4-36 teaches (Tzvi ran); apostrophes cover one owner, many owners, irregular plurals and plain plurals (g4-11). Bank: 14,400 locks, 375,004 wrong answers judged right.",
+  "Fits at 390 (every gap, key and switch on screen); pause, magnifier (unpaid lock) and keys work; money only through STAGE.right."
+ ],
+ "must": [
+  "MUST-T1 (the test fails at random): the robot makes its comma mistake by dropping the first needed comma (need.slice(1)). When the 2nd comma lock is a \"doer\" lock (need = [], e.g. \"Tzvi looked up\"), the \"mistake\" is the right answer, so only 1 miss happens and the misses check fails. It failed on my run at the exact commit; a bank check shows every doer lock is hit (2,000 of 2,000). Fix in v2/tests/escape.js: when need is empty, the wrong answer sets gap 0 (on = [0]); the probe does that.",
+  "MUST-V1 (look, HoS 00:52 directive and the art rule): every room is a still picture taken from other lessons (Zeidy and the boys at a workbench, an attic, boys round a map) behind a brown quiz card; the vault wheel and bolts are drawn in CSS (div/i/b), not library art; nothing in the room moves or opens around him, and there is no lab he moves through. The builder names this gap in HANDOFF. It is below the bar for the twenty adventures (\"no static picture with a little sliding icon\", \"real art, never drawn in code\"). Fix: library art for the vault door, the doors and the code panel (order them if not in the catalog), and a room that reacts (the door swings open to the next room, the camera moves in)."
+ ],
+ "should": [
+  "After a wrong key the plaque shows the wrong spelling struck through, but the right spelling only after Got it; show \"the baker's oven\" on the plaque in the miss card too, as the comma room shows its right gap.",
+  "The title room's picture is boys round a map, not a code panel; the room names (vault, doors, code) promise things the pictures do not show."
+ ]
+}

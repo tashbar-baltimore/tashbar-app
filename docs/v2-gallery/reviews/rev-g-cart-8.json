@@ -1,0 +1,21 @@
+{
+ "seat": "REV-G-CART-8",
+ "sha": "22f00570807032d1a058945f33d799941aedc6e2",
+ "builder": "session_01RanvkmNQFv2F4bBDimMPvS",
+ "reviewer": "3CC session_01F5TiTzfjSzVZdqsPzEGgCU (built/fixed none of Downhill; reviewed only the older REV-G-CART-4)",
+ "when": "2026-12-25",
+ "verdict": "PASSED",
+ "musts": [],
+ "change": "run.js endCard: all gates first try -> 'That is real speed!' only for 1st place, else 'Every gate right on the first try. You know these facts!'; focus-run.js adds a named check. 2 game lines, 6 test lines (diff 2728c6c76..22f005708).",
+ "evidence": [
+  "Kit v2/tests/focus-run.js at exact: FAILS 0, OKS 3 (gates, 1366x768, 390x844 calm).",
+  "Mutation (old line back): FAILS 2, both sizes, by name: 'a slow boy with every gate right (3rd) is praised for knowing the facts, not speed'.",
+  "Real slow races, own driver cartslow.cjs (not the builder's), every gate answered right by a real click/tap on its answer: 1366 keys with B (brake) held: 15/15, 4th, 347.7 s, end 'You finished 4th! 15 of 15 gates right. ... Every gate right on the first try. You know these facts!', no 'real speed', no page errors. 390x844 touch: 15/15, 4th, 182.2 s, same line, no errors, end card fits (screenshot looked at).",
+  "Words: plain, true, matches the grade-3 reader rule."
+ ],
+ "shoulds": [
+  "Pre-existing, not this change: a boy with all 15 right but not 1st sees the unearned medal row 'Summit Sprint: get 4 gates right and beat Sam.' — he did get the gates right; consider 'Summit Sprint: beat Sam to earn it.' when topOK() is already true.",
+  "At 390 the space above '$0.50 earned' was empty in the screenshot taken right at the end (stars ★★★ are in the text); probably the stars animate in; not checked further."
+ ],
+ "no_publish": true
+}

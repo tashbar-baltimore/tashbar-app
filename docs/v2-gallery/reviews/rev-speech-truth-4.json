@@ -1,0 +1,18 @@
+{
+ "seat": "REV-SPEECH-TRUTH-4",
+ "reviewer": "session_01T4M7XogVSThs6dthWizYv6",
+ "builder": "session_01AAtYymA1PAu7mozDtKdmwc",
+ "commit": "2074a2c0c",
+ "branch": "claude/claim-speech-bench",
+ "date": "2026-12-25 16:26 UTC",
+ "verdict": "PASSED (0 MUST, 0 SHOULD)",
+ "how": "Mock only: made-up tokens and made-up listener sheets; no audio, no model, no real provider, no child data. Exact-commit worktree. adapter.js --self-test 107 ok, kit.js --self-test 47 ok. REV-SPEECH-TRUTH-3's probes re-run on 2074a2c0c: sprobe.py 55 lines, identical to probe-new-016a8837a.txt except paths and the one intended line ('--planned-labels, no split, --tau 0.4' now exit 2, REFUSED, q.csv not written; was exit 0 with planned tallies); xcell.sh both extra-cell rows refused; ctl.py identical to ctl-new.txt. strict2/repro2.sh 30 of 30 lines found in RECEIPT-STRICT-2. A MOCK phones file with --planned-labels alone still runs as a dry run (exit 0, dry.csv written).",
+ "kits": "kriah-site/tools/speech-bench adapter.js, kit.js",
+ "good": [
+  "The refusal sits after the old --out is removed and after the phones file is read, before any scoring or writing, so a refused real-format plan leaves nothing behind.",
+  "It keys on the file's own mock flag, which loadPhones requires to be a real boolean, so a string 'false' cannot slip past.",
+  "Three new self-tests cover tau, calibrate and plain; nothing else changed in behaviour."
+ ],
+ "must": [],
+ "should": []
+}

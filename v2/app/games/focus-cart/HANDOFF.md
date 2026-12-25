@@ -321,3 +321,51 @@ No praise line on any race with few right. Next: a fresh reviewer (REV-G-CART-7)
 "That is real speed!" only for a first place; a boy with every gate right on the first try who did not win reads "Every gate right on the first try. You know these facts!".
 Test (focus-run, both sizes): a 3rd-place 15/15 end card has the facts line and not the speed line (with the old line put back, it fails at both sizes).
 Run 8 shard 15 (candidate fb7df0609) and run 9 (f850da76a): both candidates carry the Downhill from before part 7 (no in-page stale tap, no wait for gate 2's card); see `docs/v2-all/handoffs/g-cart-run8/HANDOFF.md`.
+
+## Part 8: G-CART DEPTH, two new things to do (2026-12-25, session_01RanvkmNQFv2F4bBDimMPvS, the builder; lock `claude/claim-g-cart-3`)
+Built on `22f005708` (PASSED by REV-G-CART-8). HoS game-depth directive (GAME-FEATURE-CATALOG + GAME-DEPTH-AUDIT Downhill row, L2 "supply sled, rockslide jump, summit sprint").
+```
+GAME / skill IDs / grade: The Downhill Run, g3-math times1-4 (MATH.OPS.L04.04/05/06/01), Grade 3.
+Owner + exact private SHA + baseline: G-CART session_01RanvkmNQ; this part's exact SHA is on the MONDAY line; baseline 22f005708.
+Lesson button -> game -> receipt: unchanged here. Route note for COORD: half.js maps times1-4 to focus-cart, but the lesson files
+  g3-math/times1-4.js still pass game 'sky-bridges' (not my files; route ownership open).
+First 30 s / 5 min / full mission: 30 s first gates of the Supply Run; ~40 s THE DEPOT (brake, load rows of crates); ~65-75 s THE DITCH
+  (stop at the edge, hold Jump, let go at a × b); then the Summit Sprint against Sam. One race is about 2 minutes.
+Three different interactions (place | tool | goal):
+  1 Supply Run / forest: steer through answer portals + LOAD THE SLED at the depot (Brake to stop, rows of crates) | pack 4 crates.
+  2 Rockslide Canyon: portals clear rockslides + JUMP THE DITCH (hold, the number counts by the factor, let go) | clear 4.
+  3 Summit Sprint / snow: portals + saved turbo he fires, fair Sam | 4 right and beat Sam.
+Skill does what in the world: the depot asks "Load 24 crates. Each row holds 8." He adds rows (8 crates each, no running total) and taps
+  Done: 3 × 8 is the load; the ditch is marked 3 × 8 and the number counts 8, 16, 24 while he holds: he lets go at 24 and lands on the
+  wooden landing; 16 lands short in the ditch (he climbs out), 32 lands hard past it. Novice: rows of crates stay on screen to count;
+  a second wrong load shows the way ("3 × 8 = 24. Load 3 rows."); the same fact missed twice opens How to do it (existing).
+  Fresh equivalent: a missed fact comes back 3 gates later as a portal gate.
+Catalog IDs: 001 physical number building (rows of crates), 002 world-linked correctness (the load packs the crate, the count is the
+  jump), 017 terrain traversal (ditch, ledge, landing), 019 precision (brake to stop on the depot), 032 three different stage states,
+  047 safe recovery (short landing climbs out, nothing lost), 053 turbo he saves and fires (kept), 051 progress only for unaided right.
+  Rejected as noise: cosmetic racers (needs new art), weather, multiplayer, a third task at the summit (the race there is the point).
+Fluent / struggling runs (emulated headless Chromium, software GL, real taps and keys; not a person, not a Chromebook):
+  fluent T3 1366 keys: 1st, 15/15 first try, all 3 medals, 3 stars, race 115.6 s (126 s with the depot and ditch waits), idle 0.
+  struggling T3 390 touch (3 gate misses, a load one row too many then fixed, a jump one step short, 2.5-3 s thinking): 4th, 1 star,
+  10 right (7 first try), 5 misses, idle 0, Canyon medal only.
+Wrong, helped, skip, pause, idle -> no false credit: a wrong load is scored once (the fix is not scored again); riding past the depot or
+  Skip at the depot/ditch = no answer, no crate, ground lost (0.6 x speed and a 1.3 s skid, the same as an unanswered gate) and the fact
+  comes back; a short or long jump is a miss with the line on the card for 3.6 s; the race and rivals wait while he loads or holds (no
+  clock on thinking); Pause then Go on keeps it waiting (bug found and fixed: P used to un-wait the race at the depot); a calm reminder
+  every 16 s of waiting, never credit.
+Answer spread: the load is any number of rows (0 to the answer + 4); the jump is any count up to 3 groups past; no lanes to guess.
+Keyboard / touch / 150% / calm: depot + / L / arrows add, − / Backspace take off, Enter Done; ditch J or Space held; touch buttons 56-72
+  px; while a task is open only the task shows (stage bar, pads and turbo meter hidden). Calm at 390 tested. 150% not yet looked at.
+Screens (looked at, scale 1, not stored): depot panel 1366 and 390 (rows of crates, the plain wrong line), ditch edge and the hold
+  panel at 390 (big counting number), the depot deck and the ditch from the road. Art: library only (models game-crate-chute-2 with the
+  chute hidden, game-plank-2; pictures g1y-crate, game-tex-planks tinted, game-tex-cliffrock dark); sounds already in art/sounds
+  (gate, click, step, wind, crystal, soft-miss, stone-1, whoosh-2). Pending art (not ordered; no new art this pass): natural skier
+  racers Meir asked for.
+Chromebook: PENDING (Dot). Headless software-GL fps here is 9-24 and says nothing about hardware.
+Review: needs a fresh reviewer (REV-G-CART-9), five minutes and a full race at 1366 and 390, fluent and struggling.
+```
+Checks: `node v2/tests/focus-run.js` 5 ok (two new depth checks: 1366 keys docking, waiting through Pause, wrong load scored once and
+fixed, right jump lands and counts, next gate opens; 390 touch calm riding past = no credit and the fact back, one step too far = miss
+past the landing). Mutations: with the race not waiting, or a long jump counted right, the depth checks fail. `node v2/tests/focus-cart.js`
+7 ok. Test setup in the depth checks moves the craft ahead to just before each task (gates before it marked done); all after is played.
+**Next step (exact):** fresh review REV-G-CART-9 at the exact SHA; then 150% look; then COORD route question (times1-4 lesson files).

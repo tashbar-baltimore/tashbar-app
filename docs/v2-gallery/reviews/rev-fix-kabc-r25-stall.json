@@ -1,0 +1,27 @@
+{
+  "seat": "REV-FIX-KABC-R25-STALL",
+  "reviewer": "session_01AAtYymA1PAu7mozDtKdmwc",
+  "builder": "session_01JPKZXDSYPw7HZBdZUg2t7c",
+  "commit": "d5c93ce6ce70a004be84b1d978daa4ae40ef7947",
+  "base": "fb7df0609",
+  "compared": "7045783d8 (03, FIX-KABC-SLOW)",
+  "date": "2026-12-25",
+  "independence": "Built none of K ABC; reviewed neither FIX-KABC-SLOW nor this fix. Own runner (krun.js): the owner's test file run unchanged, only the device voice and CPU set from outside (a silent voice = speechSynthesis.speak does nothing, as on GitHub's runners).",
+  "verdict": "PASS (no MUST)",
+  "kits": "k-abc-paths.js share k-read/r25#1 (the door that failed in run 8 shard 10), both sizes, real door, real play to the end screen and Next back to the lesson.",
+  "results": [
+    "Old test fb7df0609, silent voice: 429 s for the share; with CPU x2: 1366 context 251 s, 390 175 s (the 1366 play sits at the 240 s limit here, so a slower runner goes over: the run 8 failure).",
+    "New test d5c93ce6c, silent voice 230 s; normal voice 226 s: the same with or without a device voice (deterministic). CPU x2: 1366 context 147 s, 390 81 s. CPU x4: 155 s and 83 s. The time is the game's own timers, not CPU, so the 240 s limit keeps about 1.6x room.",
+    "Real game completion kept: play() still drives every move to #end.on, the Next button must be on screen, Next must bring him back to the lesson; all passed on every run.",
+    "Named failure (mutation: limit 20 s): fails at both sizes by name: 'k-read/r25 at 1366: ... Timeout 30000ms exceeded. [game play round 2 step 2, 59 s]', '390: [game play round 2 step 4, 56 s]'.",
+    "No test weakened: the diff only adds the stand-in voice and the name on failure; doors, games, moves, the 240 s limit, the 30 s end wait and every check are unchanged. The stand-in only fires the game's own onend (kit3d.js audio.say); the game's fallback timer (letters x 85 ms + 2.5 s) is untouched and the unit tests (k-abc-unit*.js) still run with the real device voice.",
+    "03 alternative 7045783d8 alone, silent voice: passes at 420 s for the share (the 480 s limit hides the voice wait and doubles the room a stall can take)."
+  ],
+  "must": [],
+  "should": [
+    "SHOULD-1 (for COORD, integrate one coherent fix): take d5c93ce6c (stand-in voice, 240 s limit kept) plus only 03's play() hunk in k-abc-unit1.js (fails as soon as the limit runs out and names the next move), not 03's 480 s line. One-line conflict, resolved in KABC-R25-COMBINED.patch (applies on fb7df0609). Tested: real play passes 230 s both sizes; mutation 20 s fails both sizes by name: 'the game did not reach its end in 25 s (still play, round 1, step 1, next drag)' and '... 24 s (still play, round 2, step 4, next tap)'."
+  ],
+  "notes": [
+    "On d5c93ce6c alone the seconds in the name include the 30 s end-screen wait (59 s for a 20 s limit); the combined patch reports the true time."
+  ]
+}
