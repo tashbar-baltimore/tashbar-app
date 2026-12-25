@@ -1,0 +1,33 @@
+{
+ "id": "REV-ADV-MARKET-EMPIRE",
+ "reviewer": "independent reviewer, session_01RmCu9qcGssSV74pdeFWcUt (did not build or patch Market Empire)",
+ "date": "2026-12-25",
+ "kind": "fresh game-quality review (fun-game pass, not a technical pass)",
+ "exact": "427917c78a8a6bede78dd7da452e75b131bf7011 (claude/sweet-hopper-nqrac6), v2/app/games/empire/",
+ "how": "Cold play from the title, real input only (driver docs/v2-all/handoffs/rev-adv-market-empire/emp-drv.js): 1366x768 keys, whole day, every 4th fresh job a planned wrong; 1366x650 keys, first 4 jobs; 390x844 CDP touch on the stick, #act, the cut buttons and keypad, every 2nd fresh job wrong (12 of 13 jobs before my 9-minute cap). Walking follows W.path to a free tile beside the target, the same rule the game's own Watch me uses. Kit: run-test.js v2/tests/empire.js.",
+ "verdict": "NOT PASSED as a fun game: technically sound (kit 14 ok, 0 errors, 0 stuck, every slip named) but 3 MUST below.",
+ "must": [
+  {"id": "MUST-1", "what": "The price bar (the tape model the game teaches) is optional. At 1366 my driver never touched Cut or the shading, typed only the number, and got 10 of 13 first-try rights and paid. The game's move is 'type the answer in a keypad'; the model is decoration.", "fix": "Before Set the price lights, he must cut into the right number of parts and shade the right number (or the typed $ must agree with what he shaded); a typed answer with Shaded 0% is refused with the How to do it line 'Cut first, then shade'. Keep the keyboard path: digits for cut (C then 2/4/5/10) and +/- for shading."},
+  {"id": "MUST-2", "what": "Deals (pick the better wagon) are a walk to one of two wagons with nothing typed: a guess is right half the time and pays as a first-try right.", "fix": "After he reaches a wagon, ask the one number that decides it (its sale price) on the price bar before it counts; or three wagons, and only a right price + right wagon counts first-try."},
+  {"id": "MUST-3", "what": "On the phone (390) the price bar covers the whole map for every job (screenshot emp-390x844-panel2), so the game is a full-screen quiz between short walks; the walk itself has no skill in it (the arrow leads, shoppers do not block or choose). At 1366 the question is also shown twice (card top-left and panel).", "fix": "Make the market do the math work: shoppers at the stall react to his price in the world (walk past if too high, line up if right), the wagon's tag shows the deal, and the panel is a bottom sheet at most half the phone with the stall still visible; drop the duplicate card text while the panel is open."}
+ ],
+ "should": [
+  "A miss on a 50%-off sale gives the answer: 'Cut $52 into 2 parts. One part is $26.' and $26 is the sale price. For 50% name the step, not the number ('One part comes off. How much is left?').",
+  "At 390 the miss card and the panel cover Pause (top right).",
+  "Art is plain top-down (grey cobbles, shoppers as heads seen from above, a small stall); the only rich picture is the end card. A market that feels alive (stalls with goods, shoppers with faces from the side, the till filling) is what makes him want to play again.",
+  "Money: $0.20 earned for 10 first-try rights over a full day is in line with 'games pay little'; keep it server-set."
+ ],
+ "passes": [
+  "Real skill: percent markup, sale price, percent change (with sign) and comparing two deals, Grade 7 (skill MATH.ALG.L08.02); the kit checks 54,000 bank jobs cut evenly; I spot-checked the worked steps on screen (e.g. $45 + 40% = $63, $110 to $132 = +20%).",
+  "Replay varies: Math.random numbers, items and wagons; returning jobs get new numbers (kit 98%).",
+  "Teaching: Watch me walks and works the bar itself, Together on each new kind, every slip named (price:part, sale:add, chg:sign, deal:list), How to do it lines are clear and short.",
+  "Controls: arrows/WASD, Space, digits/Backspace/Enter/'-' all work at 1366; stick, Act, keypad and cut work at 390; no stuck walking once routed through the free tile beside a wagon; pause freezes everything; Sprint refused beside the wagons.",
+  "Speed: about 10 s per job at 1366, whole day 3.5 min; 0 page errors at all sizes, 48-61 fps."
+ ],
+ "tests": {
+  "kit": "node docs/v2-all/program/run-test.js v2/tests/empire.js: 14 ok, 0 fail (this container)",
+  "1366x768 keys": "22 jobs, 3 planned wrongs all named, first 10 of 13, end card 2 stars, 3.5 min, 0 errors",
+  "1366x650 keys": "4 jobs ok, panel fits (bottom 494 of 650), 0 errors",
+  "390x844 touch": "21 jobs, 5 wrongs all named, 12 of 13 items before cap, 0 errors, 0 stuck"
+ }
+}
