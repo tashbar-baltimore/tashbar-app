@@ -1,0 +1,14 @@
+{
+  "seat": "REV-FIX-FRAC3B-PHONE",
+  "reviewer": "COORD session_01JPKZXHCAZ6Jw2Y2MzeX8iG (built none of it)",
+  "exact": "9dcc30bb7",
+  "verdict": "PASSED",
+  "read": "v2/app/stage/pv.js PV.check makeSet: after the 12 redraws, if the set still opens with the question just asked (last = window.__ai), swap in the first later question that was not just asked and makes no two the same in a row; otherwise the set is unchanged. Only the order of a fixed set changes; no question is added or removed, scoring and pass rule untouched.",
+  "evidence": {
+    "board 57b784e6a (before SUB5), frac3b alone x6": "3 of 6 failed: no new question at check (1366 x2, 390 x1)",
+    "board 4eea323c1 + 9dcc30bb7, frac3b alone x6": "0 of 6 failed",
+    "check-fresh.js": "1 ok, 0 fails"
+  },
+  "musts": [],
+  "shoulds": ["(owner of frac3b) the second set after a missed check is the same fixed set again; the builder already listed this"]
+}
