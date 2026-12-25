@@ -1,0 +1,30 @@
+{
+  "seat": "REV-RR19-TWINS-BRIEF",
+  "reviewer": "session_01AAtYymA1PAu7mozDtKdmwc",
+  "owner": "FIX-RR19-ART (session_0185JPkz9NQxTgRGsGV4c2vT)",
+  "commit": "446ad1516a57751616c09d6f7511872004fe5d11",
+  "file": "docs/art-orders/RR19-TWINS.md",
+  "date": "2026-12-25",
+  "independence": "Built, fixed and reviewed none of RR19 or its art. Desk review only: nothing emailed, nothing generated.",
+  "verdict": "NOT PASSED (1 MUST)",
+  "how": "A script matched each of the 53 rows to its twin in review-room/lessons/T-0005/0014/0021/0028/0033/0040/0041/0050.json at 446ad1516 (53 of 53 found by question text). I read every prompt beside the twin's story, question, all choices and the answer, by the brief's own rule: the picture shows beside the question before he answers, so it shows the place, never the answer or a wrong choice.",
+  "checks_ok": [
+    "53 rows, 53 unique file names (rr-twin-t00NN-<what>.webp), none already in art/pics, none in RR-TWINS.md.",
+    "Every prompt carries 'Boys and men only', 'modest frum dress', 'kosher food only' and 'No text, letters, numbers or signs anywhere'; every row is 1100x620.",
+    "The commit changed exactly the 19 rows it names (2, 9, 18, 19, 20, 23, 25, 26, 27, 28, 29, 31, 32, 36, 38, 39, 40, 44, 52); each of those now shows neither the answer nor the wrong choice it was flagged for.",
+    "50 of 53 prompts are fair: they show the story's place and people as the story text already says, without settling the question."
+  ],
+  "must": [
+    "MUST-1, row RR19-TWINS-22 (rr-twin-t0021-classroom-board-games, t0021 scene twin): the question is 'How did the storm change the class's plans?' and the answer is 'It canceled the trip, so they stayed in school.' The prompt draws exactly that: boys playing board games in their classroom while the storm blows outside. It also rules out the wrong choice 'It made the teacher cancel the board games in class' by the picture, not the reading. This is the same case as row 27 (the minyan in the home), which the brief already made neutral. Fix: a neutral place, e.g. 'A yellow school bus parked in an empty lot in heavy rain and wind on a grey morning. No people in the picture.'"
+  ],
+  "should": [
+    "SHOULD-1, row 34 (snowy bare bakery): the question asks what job the LAST stanza does; the wrong choice is 'It sets the scene: the snow, the roads and the empty bakery', and the prompt draws those very things (deep snow, empty shelves, snow against the door). A weak reader can match the picture to that choice. Suggest: 'Snow falling on a quiet street of houses at dusk, warm lights in the windows. No people and no shops.' Row 35 leans the same way less strongly (pouring rain = wrong choice 'more about the rain'); owner's judgment.",
+    "SHOULD-2, row 6 (boy leining): 'a large open sefer Torah' asks the image account for a scroll of writing while the same prompt says no letters anywhere; a generated scroll tends to draw letter-like marks, and a real sefer Torah holds the Divine Name. Suggest the boy seen from the side at the bimah with the yad raised, the parchment turned away or under its cover, no writing visible.",
+    "SHOULD-3, row 36 (gym): 'a coach stands calmly at the side with his arms folded' contradicts the story ('My voice was sore from yelling'). Suggest 'a coach watches from the side' (no calm, no yelling)."
+  ],
+  "notes": [
+    "Rows 48 and 49 ask for a wall clock and an alarm clock while the rules say no numbers; ask for a plain clock face with marks, no numerals.",
+    "Row 31 'Only this one sukkah' leans a little toward the wrong choice 'Only Shloimy's family got the safer ladder'; a closer view of the sukkah wall and ladder (no yard) avoids both. Owner's judgment.",
+    "Rows 32 and 33 (poems) unavoidably show one stanza's place; I found neither a giveaway."
+  ]
+}
