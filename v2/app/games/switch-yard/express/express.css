@@ -1,0 +1,78 @@
+/* The Runaway Express (express.js). The world fills the screen; the car's sentence sits in a card at the top left (top on a phone);
+   the switch buttons sit at the bottom centre between Brake and Go; Slow and Pause at the top right. */
+html,body{margin:0;height:100%;overflow:hidden;background:#0d1620;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1d2430}
+.rx-world{position:fixed;inset:0}.rx-world canvas{display:block;width:100%;height:100%}
+#hud{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:5}
+.rx-loading{position:fixed;inset:0;display:grid;place-items:center;color:#fff;font-size:28px;font-weight:800}
+.rx-panel{background:rgba(255,251,242,.97);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.35);padding:22px 26px;width:min(560px,calc(100vw - 24px));box-sizing:border-box;max-height:calc(100vh - 24px);overflow:auto}
+.rx-ui{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:20;pointer-events:none;padding:12px}
+.rx-ui>*{pointer-events:auto}.rx-ui:empty{display:none}
+.rx-title small{display:block;color:#8a5a2b;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+.rx-title h1{margin:2px 0 8px;font-size:34px;color:#1f5a3c}
+.rx-lead{font-size:19px;line-height:1.35;margin:0 0 10px}
+.rx-stages{margin:0 0 10px;padding-left:0;list-style:none;font-size:16px;line-height:1.35}.rx-stages li{margin:4px 0}.rx-stages b{color:#1f5a3c}
+.rx-best{background:#ffe9a8;border-radius:8px;padding:1px 6px;font-size:13px}
+.rx-skill{font-weight:700;margin:6px 0}.rx-keys{font-size:14px;color:#556;margin:6px 0 12px}
+.rx-paint{font-size:14px;margin:12px 0 0}.rx-pt{border:2px solid #c9a24a;background:#fff;border-radius:10px;padding:5px 9px;font:inherit;cursor:pointer;min-height:36px}
+.rx-pt.on{background:#1f5a3c;color:#fff}.rx-pt:disabled{opacity:.5;cursor:default}
+.rx-card{position:fixed;left:14px;top:62px;width:min(440px,calc(100vw - 28px));z-index:10;background:rgba(255,251,242,.96);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:12px 16px 14px;border-left:8px solid #c9a24a;max-height:calc(100vh - 62px - var(--swh,90px) - 40px);overflow:auto}
+.rx-tag{font-size:13px;font-weight:800;color:#8a5a2b;text-transform:uppercase;letter-spacing:.03em}.rx-tag.new{color:#b02a1f}
+.rx-q{font-size:26px;font-weight:800;line-height:1.25;margin:6px 0 4px;color:#14202c}.rx-q.long{font-size:22px}
+.rx-q mark{background:#ffe27a;border-radius:4px;padding:0 3px}
+.rx-gap{display:inline-block;width:3.2em;border-bottom:4px solid #2f6fd0;margin:0 3px;vertical-align:-3px}
+.rx-end{display:inline-block;width:.7em;height:.9em;border:3px dashed #2f6fd0;border-radius:4px;vertical-align:-2px;margin-left:2px}
+.rx-ask{font-size:17px;color:#33404f;margin:2px 0}
+.rx-model{background:#eef6ea;border-radius:10px;padding:8px 10px;font-size:16px;margin:8px 0 2px}
+.rx-how{margin-top:6px;font-size:15px}.rx-how summary{cursor:pointer;color:#2f6fd0;font-weight:700;min-height:28px}
+.rx-why{margin-top:8px;border-radius:10px;padding:8px 10px;font-size:16px;line-height:1.35}.rx-why p{margin:3px 0}
+.rx-why.ok{background:#e4f6e8}.rx-why.no{background:#fde8e4}.rx-whole{font-style:italic}
+.rx-man{padding-left:22px;margin:8px 0 0}.rx-man li{margin:6px 0}
+.rx-mrow{width:100%;text-align:left;font:inherit;font-size:18px;font-weight:600;background:#fff;border:2px solid #c9b48a;border-radius:10px;padding:9px 11px;cursor:pointer;min-height:44px}
+.rx-mrow:hover{border-color:#2f6fd0}.rx-mrow.nope{opacity:.55;border-color:#2e8b57}.rx-mrow.fixed{border-color:#2e8b57;background:#e4f6e8}
+.rx-tick{color:#2e8b57;font-weight:800;font-size:14px}
+.rx-switches{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:11;display:flex;gap:10px;justify-content:center;max-width:calc(100vw - 340px)}
+.rx-sw{--c:#2f6fd0;min-width:150px;min-height:64px;border-radius:14px;border:3px solid var(--c);background:#fffdf7;color:#14202c;font:inherit;cursor:pointer;padding:6px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 6px 0 rgba(0,0,0,.25);transition:transform .08s}
+.rx-sw b{font-size:20px}.rx-sw small{font-size:13px;color:#556}
+.rx-sw:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.rx-sw.set{background:var(--c);color:#fff}.rx-sw.set small{color:#fff}
+.rx-sw.hint{animation:rxpulse 1s infinite}.rx-sw:disabled{opacity:.45;cursor:default}
+@keyframes rxpulse{50%{box-shadow:0 0 0 6px rgba(255,216,74,.8),0 6px 0 rgba(0,0,0,.25)}}
+.rx-note{background:rgba(255,251,242,.95);border-radius:12px;padding:10px 16px;font-weight:700}
+.rx-pedals{position:fixed;inset:auto 0 0 0;height:0;z-index:9}
+.rx-ped{position:fixed;bottom:14px;width:120px;height:88px;border-radius:18px;border:0;font:inherit;font-size:22px;font-weight:800;color:#fff;cursor:pointer;touch-action:none;user-select:none;box-shadow:0 7px 0 rgba(0,0,0,.3)}
+.rx-ped.br{left:14px;background:#b33a2c}.rx-ped.go{right:14px;background:#1f8a4c}.rx-ped.down{transform:translateY(4px);box-shadow:0 3px 0 rgba(0,0,0,.3);filter:brightness(1.15)}
+.rx-gauge{position:fixed;right:148px;bottom:20px;width:120px;height:20px;background:rgba(0,0,0,.45);border-radius:12px;overflow:visible;display:none}
+.rx-gauge i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--v,0)*100%);background:linear-gradient(90deg,#ffd84a,#ff7a2f);border-radius:12px}
+.rx-gauge b{position:absolute;left:0;right:0;bottom:24px;text-align:center;color:#fff;font-size:15px;text-shadow:0 1px 3px #000}
+.rx-steam{position:absolute;right:0;bottom:46px;display:flex;gap:4px}.rx-steam u{width:16px;height:10px;border-radius:4px;background:rgba(255,255,255,.3)}
+.rx-steam[data-n="1"] u:first-child,.rx-steam[data-n="2"] u{background:#fff}
+body.rx-driving .rx-gauge{display:block;left:14px;right:auto;bottom:118px}
+.rx-tools{position:fixed;top:10px;right:10px;z-index:12;display:flex;gap:8px}
+.rx-tool{min-height:44px;min-width:70px;border-radius:12px;border:2px solid #fff;background:rgba(20,30,44,.7);color:#fff;font:inherit;font-weight:700;cursor:pointer;padding:0 12px}
+.rx-tool.on{background:#2f6fd0}#tboost{background:#b06a10}#tboost:disabled{opacity:.5}
+.rx-sign{background:var(--c);color:#fff;border-radius:10px;padding:5px 10px;text-align:center;border:2px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.35);white-space:nowrap;opacity:.85}
+.rx-sign b{display:block;font-size:17px}.rx-sign small{display:block;font-size:12px;opacity:.9}
+.rx-sign.on{opacity:1;outline:4px solid #ffd84a}
+.rx-quip{background:#fffdf2;border-radius:14px;padding:7px 12px;font-weight:800;font-size:17px;box-shadow:0 6px 16px rgba(0,0,0,.3);white-space:nowrap}
+.rx-earn{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:25;background:#1f5a3c;color:#fff;border:3px solid #c9a24a;border-radius:16px;padding:12px 20px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.4);animation:rxpop .4s}
+.rx-earn b{display:block;font-size:22px}.rx-earn span{font-size:15px}
+@keyframes rxpop{from{transform:translateX(-50%) scale(.6);opacity:0}}
+.rx-pausebox{position:fixed;inset:0;background:rgba(10,16,24,.55);z-index:30;display:flex;align-items:center;justify-content:center}.rx-pausebox h2{margin:0 0 6px}
+.rx-endcard h2{margin:0 0 8px;color:#1f5a3c}.rx-res{font-size:18px}.rx-res2{font-size:15px;color:#445}
+.rx-btns{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.rx-plain{min-height:48px;border-radius:12px;border:2px solid #1f5a3c;background:#fff;font:inherit;font-weight:700;padding:0 16px;cursor:pointer}
+/* phone: the card on top, the switches across the bottom, Brake and Go above them */
+@media (max-width:760px){
+  #hud{top:4px}
+  .rx-tools{top:auto;bottom:calc(var(--swh,70px) + 108px);right:8px;flex-direction:column}
+  .rx-earn{top:44%;width:80vw}
+  .rx-card{left:8px;right:8px;top:62px;width:auto;padding:10px 12px;max-height:calc(100vh - 62px - var(--swh,80px) - 130px)}
+  .rx-q{font-size:21px}.rx-q.long{font-size:18px}.rx-ask{font-size:15px}
+  .rx-switches{left:8px;right:8px;transform:none;bottom:10px;max-width:none;flex-wrap:wrap;gap:8px}
+  .rx-sw{flex:1 1 40%;min-width:0;min-height:58px}.rx-sw b{font-size:17px}
+  .rx-ped{bottom:calc(var(--swh,70px) + 22px);width:96px;height:70px;font-size:19px}
+  body.rx-driving .rx-gauge{left:50%;transform:translateX(-50%);bottom:calc(var(--swh,70px) + 40px);width:110px}
+  .rx-tool{min-width:56px;padding:0 8px;font-size:14px}
+  .rx-panel{padding:16px 16px;max-height:calc(100vh - 24px);overflow:auto}.rx-title h1{font-size:27px}.rx-lead{font-size:17px}.rx-stages{font-size:15px}
+}
+@media (max-height:700px) and (min-width:761px){.rx-card{top:56px}.rx-q{font-size:22px}}
+[hidden]{display:none!important}

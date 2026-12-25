@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Runaway Express</title>
+<link rel="stylesheet" href="../../../stage/stage.css"><link rel="stylesheet" href="../../../stage/game-kit.css"><link rel="stylesheet" href="../../../stage/gfx-kit.css"><link rel="stylesheet" href="express.css">
+<!-- THE RUNAWAY EXPRESS (G-SWITCH railway flagship, session_01T4M7Xo9QfW6QFwW3JAYjCo, 2026-12-24; Meir 00:35 / 00:46 / 00:52 ET, GAMES-2-REBUILD.md):
+     a real 3D railway: he drives the engine (the camera follows it, the wheels and rods turn), throws the switch at each junction, and the
+     grammar answer IS the track the train takes: whole sentences to the main line, fragments to the repair depot; how / when / where freight to
+     its own platform; words that fit through the open tunnel. Three stages that play differently: the Yard (route each car; the train grows),
+     Countryside Freight (deliveries, hills to climb, animals to brake for), Bridge and Tunnel (fix the manifest before the bridge, pick the
+     tunnel). The answer banks, judge and "why" lines are the Switch Yard's (../bank.js); the old yard (../index.html) stays the baseline. -->
+</head><body class="rx">
+<div id="world" class="rx-world" aria-label="A steam train on a railway"></div>
+<div id="hud"></div>
+<div id="card" class="rx-card" aria-live="polite" hidden></div>
+<div id="ui" class="rx-ui" aria-live="polite"><div class="rx-loading">The Runaway Express</div></div>
+<div id="switches" class="rx-switches"></div>
+<div id="pedals" class="rx-pedals" hidden>
+  <button class="rx-ped br" id="pbr" aria-label="Brake (hold, Down key)" aria-keyshortcuts="ArrowDown">Brake</button>
+  <div class="rx-gauge" id="gauge" aria-hidden="true"><i></i><b>Speed</b><span class="rx-steam" data-n="0"><u></u><u></u></span></div>
+  <button class="rx-ped go" id="pgo" aria-label="Go (hold, Up key)" aria-keyshortcuts="ArrowUp">Go</button>
+</div>
+<div class="rx-tools" id="tools" hidden>
+  <button class="rx-tool" id="tboost" aria-label="Steam boost (T)" aria-keyshortcuts="T" hidden>Boost</button>
+  <button class="rx-tool" id="tslow" aria-label="Slow mode (S)" aria-pressed="false">Slow</button>
+  <button class="rx-tool" id="tpause" aria-label="Pause (P)" aria-keyshortcuts="P">Pause</button>
+</div>
+<script src="../../../stage/stage.js"></script><script src="../../../stage/game-kit.js"></script><script src="../bank.js"></script>
+<script type="module" src="express.js"></script>
+</body></html>
