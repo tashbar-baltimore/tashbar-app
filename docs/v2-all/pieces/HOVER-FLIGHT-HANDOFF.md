@@ -1,5 +1,30 @@
 # G-HOVER-FLIGHT: the Hover Run: race6 free flight, race7 road + sky, race8 (current)
 
+## SKY COMMAND proof 12: the 8 procedural sound previews, guided retry, terrain (2026-12-25, game exact SHA ec1763f3f; ae93bc954 stays frozen for REV-SKY-AV)
+Asked: evaluate the 8 original procedural previews from the Art Inbox ZIP (board daf3dd9a) and use them only if better, labelled procedural (not native Sound), originals kept; test event timing and controls; keep deepening picture, motion, terrain and the math in the missions. No publication.
+
+Emulated Chromium, headless audio, scripted player with real keys and touch, sound ON. **Nobody listened**, and no Chromebook was used. Numbers: `v2/tests/sky1-input/results.json` `proof12_sound_preview`.
+
+- **The previews** (`v2/app/lab/sky1/snd-preview/`, README there): the 8 MP3s unchanged from the ZIP (SHA-256 checked). Procedural, made in code by the audio desk; not native Sound, not recordings. The originals stay in the Inbox. They are NOT in `art/` yet, so the build does not take them: before any merge they move to `art/` with catalog rows after a by-ear yes, or they are dropped.
+- **Better? Measured against the stand-ins:**
+
+| Sound | Preview | Stand-in now |
+|---|---|---|
+| prop loop | steady (swing 0.028), seam clean in MP3 | sfx-launch swells every 1.3 s (0.343) |
+| air loop | steady (0.04) | gust with silence at both ends (0.726) |
+| drop, cloud-in | peak -3.6 dB | sfx-whoosh-2 clips (+3.1 dB) |
+| touchdown | 1 s | 0.07 s click |
+| ring | 0.4 s | 2 s sparkle |
+| turbo | quieter, even | even |
+
+  So the previews are the default in Valley and Relief; `?sndset=library` plays the old set to compare. The race is unchanged.
+- **Timing:** 4 full missions with wrong answers, both sizes: every judged drop had its sound in the same frame (41 of 41 each run). Preview events heard in the log: ring, drop, touchdown, takeoff, cloud, turbo (Relief 24 and 27 plays).
+- **Controls** (`sound-controls.js`): no sound before his first key or tap; pause stops it; sound off stays off after reload; sound on comes back; no missing files.
+- **Guided retry in the cloud pass (the math):** a wrong height now teaches the lesson's first step. 8 × 9 too high: "10 × 8 is 80. Take away one 8." and a dashed mark at 80 on the height gauge. Wrong again: the whole working, "… Take away one 8: 72." Then he flies it. Steps follow the lessons (double, double again, 5 and 2 more, 10 take away one).
+- **Terrain:** ridged canyon walls, scree rocks at the foot of the walls (never on steep slopes, never floating), more pines.
+- **Checks:** netsplits 8 of 8; layout 18 of 18 sizes clean; edge arrows 30 (390) and 29 (1366), none cut.
+- **Open:** a person listens on a Chromebook and says yes or no to each preview; Chromebook fps; wall stripes still show up close; race picture unchanged.
+
 ## SKY COMMAND proof 11: sound and picture pass (2026-12-25, game exact SHA ae93bc9542cdf88b62ed16de47d91fd6f3567d9f)
 Asked: realistic terrain, a flight camera and plane that react, rings he can read, meaningful missions, the existing light models, and engine, turbo, ring and landing sounds driven by game events. Original sounds are coordinated with the art desk.
 
