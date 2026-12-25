@@ -1,0 +1,28 @@
+{
+  "seat": "REV-B-NEXT",
+  "reviewer": "session_012D4Av6HF3r7TXAumKnNgpV (fresh: wrote none of it)",
+  "date": "2026-12-25",
+  "reviewed": {"branch": "claude/claim-rev-b-next", "head": "3d927c0", "data": "a6e8a11 kriah-site/public/royal/learning/next.js", "wiring": "67af5fc + 3d927c0 journey.js", "base": "a758009"},
+  "verdict": "NOT PASSED",
+  "must": [
+    {"id": "MUST-1", "what": "journey.js gate() (lines ~533-545) does not use RoyalNext.afterMiss / nextMiss. After 2 gate misses it sets c.passed=false and calls step(), so the chapter ENDS ON HIS MISS (end card 'Keep going. You are close... Try again') with no easy read and no teaching again. Breaks the brief point 4 ('two misses in a row go back to the teaching') and next.js's own rules (easy read after a miss in a row, end on success). Row and read steps do use nextMiss (line ~488); only the gate skips it.", "fix": "On a gate miss call nextMiss(it, c, n) like the other steps; keep the gate as the last step and end on an easy success."}
+  ],
+  "should": [
+    "First gate miss brings the fresh read back at once; next.js says a gap of 2.",
+    "A pair item miss counts against both letters (two records per item is by design, but the miss is charged to the letter he did not miss).",
+    "The old flow scripts (new-reader, returning, academic) time out at GAP on base a758009 too: stale, update or retire them."
+  ],
+  "checks": {
+    "next.test, learning, academic, precision, bench-play": "all pass",
+    "play-royal (with kk-* art in the sparse set)": "209 ok, 0 fail",
+    "road-guard, play-children": "all ok",
+    "flow scripts": "GAP timeouts, same on base a758009 (not B's)",
+    "looked as a boy": [
+      "new reader 1366: placement 1 ask, lands 'Meet Alef and Beis', teach steps carry Right/Not yet strip; 1st gate miss gives repair + fresh reversed pair; 2nd gate miss ends the chapter on the miss (MUST-1)",
+      "tired reader 390: stops after 4 asks, lands 'Meet Alef and Beis' together",
+      "struggling reader 390: 9 asks, lands 'Side by side: Vov and Zayin', chapter passes, lamp lit, CONTINUE and grown-ups panel right",
+      "0 page errors in every run"
+    ]
+  },
+  "scores_note": "Pass/fail gate review of a learning engine, not a lesson; no 1-5 lesson table."
+}
