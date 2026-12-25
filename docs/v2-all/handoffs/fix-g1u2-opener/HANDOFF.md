@@ -17,3 +17,8 @@ Run 4 and run 5: `2.0 G1 Math unit 2: phone opener (at opener tapcount): Timeout
 
 ## For the G1 Math owner (seen, not changed here)
 - During his own 6 + 3 turn the sign still says "8 + 3 = 11" from Watch me, and the boat's hatch shows 9 while the pad asks "How many in the boat now?" (he can copy it). Clear the sign to "6 + 3" and leave the hatch blank until he writes.
+
+## FIX-G1U2-TEACH (2026-12-25, session_01T5wrcm8oP5WY38Hy7p6k1a; the two notes of REV-FIX-G1U2-OPENER)
+- His turn's sign reads **6 + 3 = ?** (it still read the Watch me '8 + 3 = 11'), and **6 + 3 = 9** once he writes 9.
+- While he taps and counts on, the boat's hatch shows **?**, not 7, 8, 9, so "How many in the boat now? Write it." is his own count, not a number to copy; it shows 9 when he writes it.
+- Checks: `v2/tests/g1-math-unit2.js` 0 fails; real-speed play (Play tapped), three quick taps at 1366 mouse and 390 touch: count 9, said 7, 8, 9, wrong 8 explained, 9 praised, 0 page errors; pictures of the write step at both sizes show '6 + 3 = ?' and '?' on the boat.

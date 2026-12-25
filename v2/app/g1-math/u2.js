@@ -154,18 +154,20 @@ async function opener() {
   for (let i = 0; i < 3; i++) { lightUp(more[i], '#FFE27A', 1.4); chime('tap'); await wait(350); await tween(300, u => more[i].position.lerp(bt.position.clone().add(V(-0.6, 0.6, 0)), u)); more[i].visible = false; bt.setHatch(9 + i); await say(String(9 + i)); }
   os.set('8 + 3 = 11'); await say('8 and 3 more is 11!'); m.act('cheer'); dots(4, 2);
   /* 2. now you: 6 in your head, tap each new barrel */
-  bt.setHatch(6); await say('Now you! 6 is in the boat.');
+  /* FIX-G1U2-TEACH (REV-FIX-G1U2-OPENER notes, 2026-12-25): his own problem on the sign (it still read the Watch me '8 + 3 = 11'), and the hatch
+     shows '?' while he counts on, so 'How many in the boat now? Write it.' is his count, not a number to copy; it shows 9 once he writes it */
+  bt.setHatch(6); os.set('6 + 3 = ?'); await say('Now you! 6 is in the boat.');
   const yours = []; for (let i = 0; i < 3; i++) { const b = keep(barrel('#5C8FD6')); b.position.set(-0.9 + i * 0.95, 0.55, 2.8); yours.push(b); }
   await say('Tap each new barrel and count on.'); G.state = 'tapcount'; G.hit = { barrel: i => sc(yours[i], 0.3) };
   /* every tap counts at once, however quick: the barrel flies in and the numbers are said in turn (a tap was lost while the last number was said) */
   let n = 6; G.count = n;
-  await new Promise(done => { const t = S.onTap(yours, o => { if (o.taken) return; o.taken = true; n++; G.count = n; chime('tap'); bt.setHatch(n);
+  await new Promise(done => { const t = S.onTap(yours, o => { if (o.taken) return; o.taken = true; n++; G.count = n; chime('tap'); bt.setHatch('?');
     tween(260, u => o.position.lerp(bt.position.clone().add(V(-0.6, 0.6, 0)), u)).then(() => { o.visible = false; }); sayNum(String(n));
     if (n === 9) { t.enabled = false; done(); } }); });
   await vq; await wait(300);
   G.state = 'write'; await say('How many in the boat now? Write it.');
   while ((await pad(2)) !== 9) { G.fixes++; await say('6 in your head, then 7, 8, 9.'); }
-  chime('good'); m.act('cheer'); await say('Yes! 9. You counted on!'); dots(4, 3);
+  bt.setHatch(9); os.set('6 + 3 = 9'); chime('good'); m.act('cheer'); await say('Yes! 9. You counted on!'); dots(4, 3);
   /* 3. counting back is the same, going back */
   clearTemp(); G.state = 'busy';
   const L = lineOf(6, PORTRAIT ? 8 : 9); const b2 = keep(bob(boat())); b2.position.copy(boatSpot(L.posOf(12))); b2.setHatch(12);
