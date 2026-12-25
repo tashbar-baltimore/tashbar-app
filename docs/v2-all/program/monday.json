@@ -191,7 +191,8 @@
   "ADV-KINGDOM": "session_013cXNjcWtSdwoUcTKJdD8a4 (claimed 2026-12-25 UTC; Kingdom Defense, adventure #19; v2/app/games/kingdom/ only; lock claude/claim-adv-kingdom, work branch claude/relaxed-gates-aphju9): BUILT proof 1 at 442dbea35 (kingdom.js 6 ok); REV-ADV-KINGDOM FREE",
   "REV-ADV-KINGDOM": "FREE: a fresh session that built none of Kingdom Defense; cold play of 442dbea35 at 1366 and 390, one whole night, a deliberate miss, pause; lock claude/claim-rev-adv-kingdom",
   "ADV-FORGE": "session_013cXNjcWtSdwoUcTKJdD8a4 (claimed 2026-12-25 UTC; Wordsmith's Forge, adventure #13; v2/app/games/forge/ only; lock claude/claim-adv-forge, work branch claude/relaxed-gates-aphju9): Level 5 word parts (ws17, ws21, ws26, ws27; Level 4 ws6, ws28)",
-  "ADV-CITY": "session_01MRZDZKboirjkST1PMyDqfu (claimed 2026-12-25 UTC; City Rescue, adventure #11; v2/app/games/city/ only; lock claude/claim-adv-city, work branch claude/sweet-hopper-nqrac6): new game, Grade 6 ratios, unit rates and map scale (g6-math/ratio7) as city rescue logistics",
+  "ADV-ANCIENT": "session_01MRZDZKboirjkST1PMyDqfu (claimed 2026-12-25 UTC; Ancient Expedition, adventure #18; v2/app/games/ancient/ only; lock claude/claim-adv-ancient, work branch claude/sweet-hopper-nqrac6): Level 6 Greek and Latin roots (g6-words ws1-ws7)",
+  "ADV-CITY": "session_01MRZDZKboirjkST1PMyDqfu (claimed 2026-12-25 UTC; City Rescue, adventure #11; v2/app/games/city/ only; lock claude/claim-adv-city, work branch claude/sweet-hopper-nqrac6): new game, Grade 6 ratios, unit rates and map scale (g6-math/ratio7) as city rescue logistics; DUPLICATE of seat 01GJ5 (its row came first): stopped at 17009dc for COORD's pick",
   "ADV-HEIST": "session_01T5wrckFSCrPUyjnVgCnvHP (claimed 2026-12-24 06:15 UTC; The Great Heist Mystery, adventure #9; v2/app/games/heist/ only)"
  },
  "owner": {
