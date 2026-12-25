@@ -162,7 +162,7 @@
   function place(el, p) { el.style.left = p[0] + '%'; el.style.top = p[1] + '%'; }
   U.place = place;
   U.size = function (n) { return Math.max(8, Math.min(18, 86 / Math.max(1, n) - 1.5)); };
-  U.clear = function () { [].slice.call($('scene').querySelectorAll('.it, .plate3, .shelf')).forEach(function (e) { e.remove(); }); };
+  U.clear = function () { [].slice.call($('scene').querySelectorAll('.it, .plate3, .shelf')).forEach(function (e) { e.remove(); }); [].slice.call(document.querySelectorAll('.order3')).forEach(function (e) { e.remove(); }); };
   U.put = function (kind, p, w, i, cls) {
     var d = document.createElement('div'); d.className = 'it ' + (cls || ''); d.dataset.i = i; d.innerHTML = U.svg(kind);
     d.style.width = w + '%'; d.style.aspectRatio = '1'; place(d, p); $('scene').appendChild(d); return d;
@@ -241,7 +241,7 @@
         if (!d.moved) { if (onIt) back(d.r); else add(d.r); return; }
         var p = pl.getBoundingClientRect(), inPlate = e.clientX > p.left && e.clientX < p.right && e.clientY > p.top && e.clientY < p.bottom + 20;
         if (inPlate && !onIt) add(d.r); else if (!inPlate && onIt) back(d.r); else layout(); }
-      function stop() { $('scene').removeEventListener('pointerdown', down); document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); btn.onclick = null; }
+      function stop() { $('scene').removeEventListener('pointerdown', down); document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); btn.onclick = null; [].slice.call(document.querySelectorAll('.order3')).forEach(function (e) { e.remove(); }); }
       async function press() {
         NK.unlock(); if (GAME.phase !== 'answer') return; if (!onPlate.length) { F.say('Put rolls on the plate first.'); return; }
         GAME.phase = 'busy'; F.lock(true);
@@ -255,6 +255,13 @@
         GAME.phase = 'answer'; F.lock(false); ready(); hooks();
       }
       $('scene').addEventListener('pointerdown', down); document.addEventListener('pointermove', move); document.addEventListener('pointerup', up); btn.onclick = press;
+      if (o.order) {   /* K1-NUMBER-OVERHAUL: Bubby's order as a picture too (her note with the number), so a boy who missed the voice
+                          (or plays with the sound off) still knows how many; tapping the note says it again. Not the answer: he still counts them out. */
+        var note = document.createElement('button'); note.className = 'order3 btn3d b-white'; note.setAttribute('aria-label', 'Bubby needs ' + o.n);
+        note.innerHTML = '<span class="on">' + o.n + '</span><svg viewBox="0 0 100 100"><use href="#u3Roll"/></svg>';
+        note.addEventListener('pointerdown', function (e) { e.stopPropagation(); NK.unlock(); NK.again(); });
+        if (nar) { note.classList.add('nar'); document.body.appendChild(note); } else $('scene').appendChild(note);   /* phone: beside the check button, clear of the plate's slots */
+      }
       GAME.phase = 'answer'; F.lock(false); ready(); hooks();
       if (o.intro !== false) await F.say('Bubby needs ' + F.word(o.n) + ' challah ' + (o.n === 1 ? 'roll.' : 'rolls.'), { repeat: 'Bubby needs ' + F.word(o.n) + ' challah rolls. Put them on the plate.' });
     });

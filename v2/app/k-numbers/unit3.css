@@ -28,3 +28,8 @@
   #hands .fhand{ width:min(44vw,22vh); }
   .panel #check{ width:84px; }
 }
+/* K1-NUMBER-OVERHAUL: Bubby's order note (the number she needs, beside the plate) */
+.order3{ position:absolute; left:2.5%; top:6%; z-index:4; display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px 12px 6px; border-radius:22px; min-width:88px; }
+.order3 .on{ font:800 clamp(44px,8vh,72px)/1 "Andika",system-ui,sans-serif; color:#2B2350; }
+.order3 svg{ width:clamp(40px,7vh,60px); height:auto; }
+.order3.nar{ position:fixed; left:14px; top:auto; bottom:calc(env(safe-area-inset-bottom,0px) + 34px); min-width:70px; padding:6px 10px 4px; z-index:30; }

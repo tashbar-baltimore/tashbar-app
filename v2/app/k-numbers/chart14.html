@@ -71,7 +71,12 @@ async function pick(n, el) {
   const i = R.nums.indexOf(g), from = Math.max(0, i - 2);
   await FR.say(R.col ? "Let's look down. Each one is ten more." : "Let's look. Count on with me.");
   await lightRun(R.nums.slice(from, i)); cell(g).classList.add('lit'); await FR.wait(500);
-  await FR.say('Next is ' + FR.word(g) + '. Find ' + FR.word(g) + '.'); unlight(); open();
+  /* K1-NUMBER-OVERHAUL: the voice just told the answer, so tapping it proves nothing: the told number goes in by itself (this row stays a miss)
+     and he counts on to the NEXT shining box on his own */
+  await FR.say('Next is ' + FR.word(g) + '.'); unlight();
+  const card = document.querySelector('#cards .numcard[data-n="' + g + '"]'); if (card) card.classList.add('used'); NK.sound.pop(); fillCell(g); R.k++;
+  if (R.k >= R.gaps.length) return finish();
+  open(); await FR.say('Now you. Count on to the shining box.', { repeat: 'Count on to the shining box. Tap that number.' });
 }
 async function finish() {
   mark(); await FR.say(R.col ? 'Read it down with me.' : R.i === 0 ? 'Read the row with me.' : 'Read the end with me.', { noRepeat: true });

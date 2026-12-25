@@ -53,11 +53,11 @@
       var help = easy > 0, n = help ? F.pick([2, 3, 4]) : PLAN[i]; if (easy > 0) easy--;
       if (i === 2 && !help) { await U.silentDemo(F, 'roll'); await F.say('Now you count by yourself!'); }
       /* the voice counts with him only in rounds 1-2, or as help after two misses */
-      var first = await U.giveRound(F, { n: n, silent: !(i < 2 || help) });
+      var first = await U.giveRound(F, { n: n, silent: !(i < 2 || help), order: true });
       if (!first) { misses++; if (misses >= 2) { easy = 2; misses = 0; } } else misses = 0;
       return first;
     },
-    bonus: async function (F) { await U.giveRound(F, { n: 7, silent: true }); }   /* one step past round 5's six */
+    bonus: async function (F) { await U.giveRound(F, { n: 7, silent: true, order: true }); }   /* one step past round 5's six */
   });
 })();
 </script>

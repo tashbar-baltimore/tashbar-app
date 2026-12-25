@@ -57,8 +57,9 @@ const handAt = pg => pg.evaluate(() => { const r = document.getElementById('hand
       rep.includes(ask) ? ok(tag + ' 8 s quiet: the ask again ("' + ask + '")') : bad(tag + ' no ask at 8 s: ' + JSON.stringify(rep));
       let d1 = await pg.evaluate(() => document.querySelectorAll('#dots i')[1].className);
       !/help/.test(d1) ? ok(tag + ' the repeat costs nothing (' + d1 + ')') : bad(tag + ' repeat made it helped');
-      await pg.waitForTimeout(11500); const h2 = await handAt(pg); d1 = await pg.evaluate(() => document.querySelectorAll('#dots i')[1].className);
-      h2 && /help/.test(d1) ? ok(tag + ' 18 s quiet: the hand shows the move, item helped') : bad(tag + ' 18 s: hand ' + h2 + ' dot ' + d1);
+      await pg.waitForFunction(() => { const r = document.getElementById('hand').getBoundingClientRect(); return r.top < innerHeight; }, null, { timeout: 16000, polling: 100 }).catch(() => {});
+      const h2 = await handAt(pg); d1 = await pg.evaluate(() => document.querySelectorAll('#dots i')[1].className);
+      h2 && /help/.test(d1) ? ok(tag + ' 10 s after the repeat: the hand shows the move, item helped') : bad(tag + ' 18 s: hand ' + h2 + ' dot ' + d1);
       await pg.screenshot({ path: name + '-idle.png' });
       /* play on to the end by real input, all right */
       for (let k = 0; k < 80; k++) {

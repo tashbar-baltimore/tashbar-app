@@ -46,7 +46,11 @@ async function pick(k) {
   for (let k = 0; k < lo; k++) { await O.bump(O.sides[short].apples[k]); await FR.say(FR.Word(k + 1) + (k === lo - 1 ? '.' : ','), { noRepeat: true }); }
   O.glowSide(m, true); for (let k = lo; k < R.n[m]; k++) await O.bump(O.sides[m].apples[k]);
   await FR.say(NAME[m] + ' has more. ' + FR.Word(R.n[m]) + ' is more!'); O.glowSide(m, false);
-  hide(); open(); await FR.say('Tap the number that is more.');
+  /* K1-NUMBER-OVERHAUL: the answer was just shown, so tapping it again proves nothing. He gets NEW numbers (this item stays a miss) */
+  R.n = fresh(R.n); hide(); $('c0').innerHTML = U5.num(R.n[0]); $('c1').innerHTML = U5.num(R.n[1]);
+  await FR.say('New apples!'); O.glowSide(0, true); await FR.say('Dovid has ' + FR.word(R.n[0]) + '.'); O.glowSide(0, false);
+  O.glowSide(1, true); await FR.say('Shmuel has ' + FR.word(R.n[1]) + '.'); O.glowSide(1, false);
+  open(); await FR.say('Tap the number that is more.', { repeat: FR.Word(R.n[0]) + ' or ' + FR.word(R.n[1]) + '. Which is more?' });
 }
 /* a fresh deal each game (G-KNUM: the old fixed six put the bigger number right, left, right, left... so the pattern could win):
    numbers 1 to 10, two close pairs (one apart) and the rest wider, the bigger side mixed (3 or more each side), never 3 the same side running, never strictly alternating */
@@ -63,6 +67,11 @@ function deal() {
     return q;
   }
   return PLAN;
+}
+/* a new pair after a shown answer: 1-10, 2-4 apart (easier than a close pair), neither number used just now, the bigger side picked at random */
+function fresh(old) {
+  for (let t = 0; t < 200; t++) { const a = 1 + Math.floor(Math.random() * 8), b = a + 2 + Math.floor(Math.random() * 3); if (b > 10 || old.includes(a) || old.includes(b)) continue; return Math.random() < 0.5 ? [a, b] : [b, a]; }
+  return old[0] > old[1] ? [2, 6] : [6, 2];
 }
 function play(F, i) {
   return new Promise(async res => {
