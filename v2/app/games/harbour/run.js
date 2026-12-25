@@ -314,20 +314,20 @@ export async function run(host, ch, o) {
       if (robot) { const tx = robot.x != null ? robot.x : robot.lane != null ? (robot.lane - 1) * SPAN : st.x; steer = Math.abs(tx - st.x) > 0.3 ? Math.sign(tx - st.x) : 0; thr = robot.thr || 0; }
       /* THE LOCKS (G-HARBOUR 12-25): leaving one, entering one, and the still boat while he works the water */
       const inLock = st.ph === 'exit' || st.ph === 'enter' || st.ph === 'shut' || st.ph === 'lock';
-      if (XL) { XL.fO += (XL.fT - XL.fO) * Math.min(1, dt * 2.4); XL.rO += (XL.rT - XL.rO) * Math.min(1, dt * 2.4); setGates(XL); }
-      if (KL) { KL.rO += (KL.rT - KL.rO) * Math.min(1, dt * 2.2); KL.rattle = Math.max(0, KL.rattle - dt); setGates(KL);
+      if (XL) { XL.fO += (XL.fT - XL.fO) * Math.min(1, dt * 3.2); XL.rO += (XL.rT - XL.rO) * Math.min(1, dt * 2.4); setGates(XL); }
+      if (KL) { KL.rO += (KL.rT - KL.rO) * Math.min(1, dt * (KL.rT ? 2.2 : 3.6)); KL.rattle = Math.max(0, KL.rattle - dt); setGates(KL);
         const was = KL.lv; KL.lv += (KL.tgt - KL.lv) * Math.min(1, dt * (KL.inst ? 30 : 3.2)); KL.water.position.y = KL.lv * HH;
         if (!o.calm && Math.abs(KL.tgt - KL.lv) > 0.004 && Math.random() < dt * 30) { const up = KL.tgt > was;   /* the paddles: water pours in at the front gate, or runs out at the rear */
           splash((Math.random() - 0.5) * CW * 0.8, up ? L + LK - 0.7 : L + 0.7, 3, 0xe8f6ff, up ? 3.5 : 1.5, KL.lv * HH + 0.15); } }
-      if (st.ph === 'exit') { st.et += dt; steer = 0; st.v = 0; st.t -= dt; if (st.et > 0.35 && XL.fT < 1) { XL.fT = 1; if (o.onGate) o.onGate('open'); }
-        if (XL.fO > 0.72) { st.ph = 'out'; st.v = base * 0.35; } }
+      if (st.ph === 'exit') { st.et += dt; steer = 0; st.v = 0; st.t -= dt; if (st.et > 0.2 && XL.fT < 1) { XL.fT = 1; if (o.onGate) o.onGate('open'); }
+        if (XL.fO > 0.6) { st.ph = 'out'; st.v = base * 0.45; } }
       if (st.ph === 'out' || st.ph === 'exit') { st.cb = Math.max(0, st.cb - dt * (st.ph === 'out' ? 0.8 : 0)); if (st.s > 2) st.ph = 'river'; }
-      if (KL && st.ph === 'river' && st.s >= L - 18) { st.ph = 'enter'; st.e0 = st.s; st.boost = 0; if (o.onGate) o.onGate('in'); }
-      if (st.ph === 'enter') { steer = 0; st.x += (BX - st.x) * Math.min(1, dt * 2.6); st.vx = 0; st.v = Math.min(st.v, Math.max(0.9, (sStop - st.s) * 1.25)); st.t -= dt;
+      if (KL && st.ph === 'river' && st.s >= L - 14) { st.ph = 'enter'; st.e0 = st.s; st.boost = 0; if (o.onGate) o.onGate('in'); }
+      if (st.ph === 'enter') { steer = 0; st.x += (BX - st.x) * Math.min(1, dt * 2.6); st.vx = 0; st.v = Math.min(st.v, Math.max(1.6, (sStop - st.s) * 2.1)); st.t -= dt;
         st.cb = sm((st.s - st.e0) / (sStop - st.e0));
         if (st.s >= sStop - 0.04) { st.s = sStop; st.v = 0; st.ph = 'shut'; KL.rT = 0; if (o.onGate) o.onGate('shut'); } }
       if (st.ph === 'shut' || st.ph === 'lock') { steer = 0; st.vx = 0; st.v = 0; st.s = sStop; st.x += (BX - st.x) * Math.min(1, dt * 4); st.t -= dt; st.cb = 1;
-        if (st.ph === 'shut' && KL.rO < 0.04) { st.ph = 'lock'; d.classList.add('lk'); arrive(); } }
+        if (st.ph === 'shut' && KL.rO < 0.08) { st.ph = 'lock'; d.classList.add('lk'); arrive(); } }
       st.vx += (steer * 8 - st.vx) * Math.min(1, dt * 7);                     /* responsive: full sideways speed in about a tenth of a second */
       st.cut = st.s > S1 && st.s < S2 && sg * st.x > 4.8;
       const push = inLock || st.ph === 'out' ? 0 : clamp((st.cut ? 0 : drift(st.s)) - bend(st.s) * Math.min(st.v, base * 1.35) ** 2 * 2.5, -4, 4);   /* never more than half his steering: he can always hold his line */   /* the cross-current and the bend push him outward (a boost does not push harder than full steam: G-HARBOUR 12-23, gates close together) */
@@ -412,7 +412,7 @@ export async function run(host, ch, o) {
         if (kind === 'high') { for (let i = -2; i <= 2; i++) splash(i * 1.1, L + LK - 0.4, 9, 0xe8f6ff, 7, y + 0.3); }   /* too high: the water surges against the front gate and over */
         else if (kind === 'low') splash(BX, sStop - 2.2, 22, 0xc8a46a, 4, y + 0.2);   /* too low: the keel scrapes the sill */
         else KL.rattle = 0.7; },   /* a wrong reading or number: the gates rattle */
-      release() { if (!KL) return; w.exitH = KL.lv * HH; finish(false, true); },
+      release() { if (!KL) return; w.exitH = KL.tgt * HH; finish(false, true); },   /* the next reach starts at the level he made */
       phase: () => st.ph
     };
     function finish(gone, rel) {

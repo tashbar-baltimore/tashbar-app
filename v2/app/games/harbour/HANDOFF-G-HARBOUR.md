@@ -2,15 +2,28 @@
 
 | Field | Value |
 |---|---|
-| Seat / session | G-HARBOUR / session_01CJTs1cgrh4yCiJyQ7oyHRJ (took over 2026-12-24 06:40 UTC, two-hour rule; before: session_01Cri5bPVzV1UxFg6RJJLbQF, session_01GJ5WbBuoCoXB8ax7m62CBj) |
-| Lock branch | `claude/claim-g-harbour-4` (was `-2`, `claude/claim-g-harbour`) |
-| Work branch | `claude/stoic-brown-fph2jh` (12-24; COORD merges it into `claude/v2-all`); before `claude/cool-dirac-4666n9` (was `claude/elegant-shannon-qm7qmm`), merged into `claude/v2-all` after each step |
+| Seat / session | G-HARBOUR / session_01MRZDZHQx3q5grcXoHrQ65T (took over 2026-12-25 13:40 UTC, two-hour rule; before: session_01CJTs1cgrh4yCiJyQ7oyHRJ, session_01Cri5bPVzV1UxFg6RJJLbQF, session_01GJ5WbBuoCoXB8ax7m62CBj) |
+| Lock branch | `claude/claim-g-harbour-5` (was `-4`, `-2`, `claude/claim-g-harbour`) |
+| Work branch | `claude/affectionate-sagan-9610sg` (12-25, on `claude/v2-all` 4a47bd6 + stoic-brown 5a555bd, which was never merged); before `claude/stoic-brown-fph2jh` (12-24; COORD merges it into `claude/v2-all`); before `claude/cool-dirac-4666n9` (was `claude/elegant-shannon-qm7qmm`), merged into `claude/v2-all` after each step |
 | Base commit of `claude/v2-all` | cbf172d20 (claim) |
 | HoS ask, his words | "real steering and jumping ... danger that suits his age, big bursts in the scene ... humor, danger, suspense ... a reward he feels"; "Improve existing games and share mechanics rather than building from scratch" |
 | Files I own | `v2/app/games/harbour/*` (run.js, game.js, fx.js, harbour.css, bank.js, index.html), `v2/tests/harbour.js` |
 | Shared files NOT edited | `stage/stage.js` (CHIZUK), `stage/game-kit.js`, `stage/gfx-kit.js` (GFX-KIT), `games/half.js` |
 | Tests | `node v2/tests/harbour.js` (bank, map, a whole stretch at 1366 and 390) |
 
+
+## 12-25 (session_01MRZDZHQx3q5grcXoHrQ65T): ONE FLOWING CANAL (Meir DEC24 22:16 playtest; GAME-DEPTH-AUDIT Harbour row L2)
+**His words:** "driving is cool; preserve it ... Replace that cutaway with one flowing canal experience: steer into recognizable real 3D lock between stone walls; same boat/pilot, shore, camera and water persist; close rear gate, physically raise water AND boat as child fills ... readable gauge bolted to chamber, then visibly open front gate and drive out onto elevated canal. No teleport."
+**Built (run.js, game.js, harbour.css; nothing shared touched):**
+- `run.js` `makeLock` / `buildLocks`: a real lock chamber (made once, two copies reused, no per-reach allocation): stone terrace walls with coping and bollards, two miter-gate pairs on hinges, chamber water, a gauge post in the chamber, the keeper's house and pines on the high ground, the shul on the hill ahead. The reach is straight where a lock stands (`env`), so the chamber lines up with the river.
+- Phases in one stretch: `exit` (he starts in the lock he just filled, the front gate swings open) → `out` → `river` (unchanged: steering, rocks, shortcut, ghost, buoy gates, docks) → `enter` (the boat lines up and glides in) → `shut` (wide look: the rear gate swings shut behind him) → `lock` (the game asks its question in the chamber; `onArrive(lockApi)`).
+- `lockApi.level(f)`: his water raises the chamber water AND the boat (sluice spray at the front gate when filling, at the rear when letting out). `miss('high'|'low'|'other')`: water surges at the front gate / the keel scrapes the sill / the gates rattle. `win()`: gold spray. `release()`: the next reach starts at the level he made (`w.exitH = tgt × HH`), so the canal really climbs (the lower canal stays visible behind the rear gate).
+- The gauge: the game's own svg (marks, labels, gold mark after a miss, his water level) is laid on the post's face with a perspective `matrix3d` every frame (crisp, fixed to the post, readable at 1366 and 390); under water the marks are tinted blue. Drag on the gauge sets the water (touch path); ▲▼, PgUp/PgDn, typed digits and the place buttons unchanged.
+- `game.js`: `intro()` (a short approach into the first lock), `lockRun()` (every reach: leave the lock → river/quay → next lock), `account()` (river stats shared by both endings), `setup3d()`. Right/miss act in the chamber; the painted 2D lock remains only when there is no 3D (or `?flat=1`). Calm or "River runs: off": a short quiet canal (`transit`, no rocks, no clock) still goes lock to lock.
+- After a quay delivery the boat goes on up a short canal to the next lock (a new reach; the quay is a dead end, so that one cut remains: see Open).
+**Catalog picks (GAME-FEATURE-CATALOG):** 001 physical number building (the decimal is the chamber's water height), 002 world-linked correctness (right = the front gate opens onto the canal at that height; wrong = surge / scrape / rattle in the same chamber), 005 interactive measurement (the gauge post in the chamber, drag on it), 020 world manipulation (operate the lock: rear gate shuts, paddles fill, front gate opens), 030 coherent explorable geometry (one canal: river → lock → higher canal → next lock), 018 camera and perspective (chase → wide gate look → working look → chase, eased), 026 responsive scenery (sluice spray, swinging gates), 045 safe suspense (surge at the gate), 042 action-synchronised sound (gate on shut/open, water on fill). Rejected as noise: altitude counter (the units differ per chapter: m, %, $), extra camera shake.
+**Proof (SwiftShader in this container, not a Chromebook):** contiguous sequence lock → right → exit → river → enter → next lock with 0 page errors (`seq.js`, 1366); C1 (pad, price), P1 (percent, snow), N1 (fraction, rain, 390), K1 (thousandths with the lens, 390) each with a miss and a right; full 150 s driver runs at 1366 (T1 wrong) and 390 (K1) with 0 page errors. FPS here 15-22 (1366, two browsers at once) and 31-60 (390): a real Chromebook number is still pending.
+**Next step:** fresh REV seat (REV-G-HARBOUR-CANAL) on the exact commit: cold play 1366 + 390, fluent and struggling, keys + touch.
 
 ## 12-24 (session_01CJTs1cgrh4yCiJyQ7oyHRJ): Meir's 00:39 first-use list, pass 1 (done)
 - Keys: digits, point, Backspace now TYPE the water level on a fill lock (a "Water" readout shows what he typed; the water and gauge move to it); arrows still step; Enter opens the gate. On a pick, 1..9 choose (the old keydown returned early with no `#open`, so pick keys never worked).
@@ -87,6 +100,8 @@ Should-fix taken: **the look-alike to skip** (FOCUS-TRAINING) is now the channel
 
 ## Open
 - Real Chromebook FPS (target 45+, never under 30).
+- (12-25) The quay (stage 3) is a dead end across the river, so after a delivery a new reach starts below the next lock (one cut left). Next layer: a side berth along the bank so the canal goes on.
+- (12-25) Art order for the lock (Dot): a stone lock-keeper's hut and painted lock-gate textures would replace the plank/limestone stand-ins; the models now are the library's pine, house, shul and boat.
 - `v2/tests/game-mistakes.js` is red on word-tower G7c R5-7 (RD5-BUILD's, not this seat's).
 
 ## Playable link

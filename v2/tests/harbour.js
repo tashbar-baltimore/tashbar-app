@@ -53,6 +53,8 @@ module.exports = async function (browser) {
   const fmt = k => { const w = Math.floor(k / 1000), f = String(k % 1000).padStart(3, '0').replace(/0+$/, ''); return w + (f ? '.' + f : ''); };
   /* THE RIVER STRETCH (run.js): a real key moves the boat; then a robot steers like a boy to the true span (or, once, a wrong one) */
   async function river(pg, rv, opt) {
+    await pg.waitForFunction(() => { const p = window.HBRUN.api.state().ph; return p === 'river' || !document.querySelector('.hb-run:not(.lk)'); }, null, { timeout: 20000 });   /* out of the lock first: in the chamber the boat is held while the gate opens */
+    if (!(await pg.$('.hb-run:not(.lk)'))) return;
     const x0 = await pg.evaluate(() => window.HBRUN.api.state().x); await pg.keyboard.down('ArrowRight'); await pg.waitForTimeout(400); await pg.keyboard.up('ArrowRight');
     const x1 = await pg.evaluate(() => window.HBRUN.api.state().x); rv.steer = Math.max(rv.steer, x1 - x0); rv.n++;   /* the key probe at real speed, so it does not eat the lead-in to gate 1 */
     let st = await pg.evaluate(() => window.HBRUN.api.state()); const multi = st.right >= 0 && st.gates > 1;
