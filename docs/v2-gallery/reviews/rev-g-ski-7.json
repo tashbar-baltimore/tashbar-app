@@ -1,0 +1,20 @@
+{
+ "seat": "REV-G-SKI-7",
+ "reviewer": "session_01T4M7XogVSThs6dthWizYv6",
+ "builder": "session_012aQwm2dTR6Hmws2oujQJwv",
+ "commit": "5844af5cf7e5dbf747a2ffec2595b3a70ff13f9c",
+ "branch": "claude/sleepy-davinci-3sltz0",
+ "date": "2026-12-25 21:29 UTC",
+ "verdict": "NOT PASSED (1 MUST: a test that fails at random; the game itself is right)",
+ "how": "Exact-commit worktree. Read the game diff d88921813..5844af5cf (cedar-peak/game.js: ridgeStep's wrong row, ridgeFor, __pkLast) and the Pick-up test drive. cedar-peak.js: CP_ONLY=ridge 5 ok (twice, once with CP_SHOT), CP_ONLY=gk5 4 ok (three times); the whole file once: 18 ok, 1 FAIL.",
+ "kits": "v2/app/games/cedar-peak, v2/tests/cedar-peak.js",
+ "good": [
+  "MUST-1 of REV-G-SKI-6 fixed: a wrong Twin Ridges row shows his gate on that row and that row's right gate: 1366 '938 (his gate) vs Same', 390 '509 vs Same', with the place named ('Both have 9 hundreds. Ski Same, then look at the tens.').",
+  "SHOULD-2: up to 4 ridges a run, from order 3, 3 apart (ridgeFor).",
+  "The Pick-up test now reads the field as judged (window.__pkLast) and gives a short load one more field."
+ ],
+ "must": [
+  "MUST-T1 (the gate can fail at random): whole cedar-peak.js, run alone on this machine: 'Patrol Pick-up 1366: an exact load (after Drop one) was not judged right: {h:3,t:2,o:0} for {h:2,t:2,o:0}'. CP_ONLY=gk5 passed 3 of 3, and REV-G-SKI-6 saw the same family fail in 1 of 2 whole runs. Cause, in the test's drive (cedar-peak.js, the Pick-up setInterval): it presses Backspace as soon as got[k0] reaches dig[k0]+1, but the game's Drop one (pickDrop) tosses the LAST piece grabbed (hist.pop()), by design. On a slow tick another band (here a ten) is grabbed between the extra hundred and the 40 ms check, so the ten is dropped, the steering takes a ten again, and the sled ends with 3 hundreds. The game is right; the test is not. Fix: press Backspace only when the last piece grabbed is the extra kind (c.pk.hist ends with k0), and keep pressing it while got[k0] > dig[k0] (the steering refills anything else); then the over-load case can never be judged. The short-load retry can stay."
+ ],
+ "should": []
+}

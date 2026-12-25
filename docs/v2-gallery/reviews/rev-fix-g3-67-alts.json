@@ -1,0 +1,28 @@
+{
+ "seat": "REV-FIX-G3-67-ALTS",
+ "exact": "83a8975f98e47bb6d85c0dd9f247715ba1cb0e51",
+ "page": "v2/app/grammar/g3-67.js (alt lists)",
+ "builder": "session_01CJTs1fWAqW8q387SbUjyK9",
+ "reviewer": "session_01T5wrco47A5hZZ6LhGnpp1T (fresh: built, fixed and reviewed none of g3-67 or its set-B fix)",
+ "date": "2026-12-25",
+ "kind": "lesson review",
+ "verdict": "PASSED (0 MUST, 1 SHOULD that is older than this fix and lives in shared stage/pv.js, 1 NIT)",
+ "how": "Read the whole lesson at the exact commit and the wbuild grader (v2/app/stage/pv.js: his line must equal n or an alt word for word; GR.build sets low only when the first word is not a name; only then is the line's first word given a capital). Built the site from the exact commit and, on the real page at 1366x768 and 390x844, asked every one of the 11 build items with its own tiles and alt list, built each order with real taps and read the stage's judgment (probe2.js). Also built the 5 removed orders. Ran G2ONLY=grammar/g3-67 g2-math-pv.js (Done at 1366 3 stars, 390 with misses 2 stars, FAILS 0) and looked at the hook, warm-up, Watch me, Together, all three practice levels, check and Done at both sizes (93 pictures, not stored).",
+ "lessons": {
+  "grammar/g3-67": {
+   "scores": {"skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 3, "walkaway": 4, "pictures": 4, "words": 3},
+   "overall": 3,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "Confirmed: the 5 orders that are not standard Grade 3 English are now judged wrong on the real page at 1366 and 390: 'Hop yesterday hid in a boot.', 'In a boot Hop hid yesterday.', 'In the sukkah we will sing later.', 'We will later sing in the sukkah.', 'Abba will later light the candles.'.",
+    "Confirmed: every kept order whose first tile can take a capital is judged RIGHT at both sizes (We will eat tomorrow in the sukkah / Tomorrow we will eat in the sukkah / Shmuli will soon come back / We hung the chain yesterday / It rained hard yesterday / Abba will soon come home / We ate last week in the sukkah / We ate in the sukkah last week / We will sing later in the sukkah / Later we will sing in the sukkah / Hop hid yesterday in a boot / Hop hid in a boot yesterday); every base sentence RIGHT.",
+    "SHOULD-1 (older than this fix; shared code; check 3): in the 4 builds that start with a name, the time-word-first order the alt list promises can never be judged right: 'Soon Shmuli will come back.' (L3), 'Later Abba will light the candles.' (L3), 'Soon Abba will come home.' (big step), 'Tomorrow Zeidy will visit.' (oops fix). The tile is 'soon'; GR.build sets low:false for a name-first sentence, so the line never capitalizes its first word, shows 'soon Shmuli will come back .' and judges it wrong ('Not quite. Here's the idea.'). The show line ('Shmuli will come back ___.') steers him to the end, so few boys will meet it. The same cause makes 53 accepted orders in 21 grammar lessons unbuildable (g3-71 10, g6-35 7, g5-49 5, g5-58 4, g3-67 4, g6-36 3, g5-21 3 ...; list caps.txt). Fix for the stage/pv.js owner: in wbuild, give the line's FIRST word a capital always (display and grading: `it.low && !k` -> `!k`, both places); a sentence's first word always takes a capital, and a name tile is already capital, so no wrong order becomes right. Not done here (shared code, not this seat).",
+    "NIT (shared scene, 390): the note pinned on the picture is cut at its left edge ('bba will light the').",
+    "Words 3: as the sixth read scored them; the why lines now say Will means not yet."
+   ]
+  }
+ },
+ "proof": "docs/v2-all/handoffs/rev-fix-g3-67-alts/ (probe2.js, items.js, all.js, caps.js, caps.txt)"
+}

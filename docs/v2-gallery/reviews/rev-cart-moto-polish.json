@@ -1,0 +1,28 @@
+{
+ "seat": "REV-CART-MOTO-POLISH",
+ "reviewer": "session_01MRZDZK5uNvLy5RR9sDuhUZ (fresh: built, fixed and reviewed none of Downhill Run or Trail Riders)",
+ "exact": "29b1b17b1ae56db3f92845f709ce30020b31f48a (G-CART + G-MOTO SHOULD polish by session_01RanvkmNQFv2F4bBDimMPvS, on top of passed 87a7420c2 and 0af934848)",
+ "verdict": "PASSED: 0 MUST, 1 SHOULD, 2 NIT. All five SHOULDs it answers (REV-G-CART-11 S1/S2, REV-G-MOTO-DEPTH S1/S2/S3) are fixed.",
+ "how": "Real headless Chromium (Playwright, SwiftShader), site built from the exact tree (node v2/build.js) and served locally, money preview only, no server, no real data. Kit: v2/tests/trail.js FAILS 0 / OKS 29; v2/tests/focus-run.js FAILS 0 / OKS 5. Own drivers in docs/v2-all/handoffs/rev-cart-moto-polish/: regas.cjs (based on REV-G-CART-11's c10play-regas.cjs; after each depot/ditch it lets go of every key and watches toast, voice, #gas.nudge and speed for 6 s; RELEASE=1 lets go during the task, PAUSEP=n pauses 3.5 s right after stop n), trail.cjs (H3 stop by real keys at 1366 and real taps at 390), flags.cjs (every H4 flag pair, 30 fresh banks).",
+ "downhill": [
+  "Whole T3 races, 1366 keys and 390 touch: 15 on the gates, 3 stars, 0 page errors, ~142 s.",
+  "Regain prompt after a depot: 1366 'Hold Space to go.' and 390 'Hold Gas to go.' shown and spoken once (stand-in voice, 2.4 s, not cut), Gas pad pulses 3 times then stops; after the 4th ditch the same at both sizes.",
+  "Holding gas through the stop clears it (no prompt): correct, once per stop.",
+  "Pause right after a stop, Go on: the prompt comes at once on Go on (fine).",
+  "390 ditch panel sits at the top (question, pad, Jump); the ditch, the landing ramp and the kart stay in view below it. Jump with no number: 'Type a number first.', nothing scored."
+ ],
+ "trail": [
+  "H3 load stop, 1366 keys (Space held 14 s) and 390 touch (Hold to load held 14 s): the trailer stops at exactly its stated size (20 of 20; 10 of 10), never past it; set to the answer with -1 / Down, Hitch up / Enter.",
+  "Pill: 'Stop 1 of 10' (1366) and 'Stop 1/10' (390) at the stop; 'Jump 2 of 10' / 'Jump 2/10' the moment it is done.",
+  "H4 flags: 1200 flag pairs over 30 fresh banks: every good flag ('up 30 of 40', 'down 6 of 40') is exactly the answer with its sign; no look-alike ('of' the new number) ever equals it."
+ ],
+ "SHOULD": [
+  "S1 Downhill: the kart is already rolling when the prompt comes (no gas = cruise 15 m/s, gas = 25 m/s; measured 12.3 -> 15 m/s during the prompt), so 'Hold Space to go.' tells him to do what he sees happening. Say 'Hold Space to go fast.' / 'Hold Gas to go fast.' (run.js line 374, one word each)."
+ ],
+ "NIT": [
+  "N1 Downhill: after Pause, a rival's line ('Sam: Wheee! Downhill!') replaces the prompt in the toast after 1.5 s (the voice already said it once).",
+  "N2 Trail H3: with the cap at the stated size, the named slip 'used the percent' (judge: got === n[1]) can only be made when the percent is not more than the size (e.g. 10% of 20); in most items he hears 'Too many' at full instead. Real-world honest; the test of SHOULD-1 is right."
+ ],
+ "limits": "Emulated Chromium with SwiftShader, not a real Chromebook (no FPS claim); stand-in voice logged, not heard; sounds are placeholders (known); H3 fuel stop and H4 stops checked by the kit test, not by my own play.",
+ "no": "No merge, no deploy, no approval line."
+}
