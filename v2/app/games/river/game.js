@@ -127,7 +127,7 @@ function map() {
   const rest = !FROM && P.day && P.day.d === new Date().toDateString() && P.day.runs >= DAY_RUNS;
   const here = ch.lv.indexOf(nx), path = '<div class="rv-path" aria-label="Your way down the river">' + ch.lv.map((l, i) => '<span class="rv-stop' + (passed(l.id) ? ' done' : '') + (l === nx ? ' here' : '') + '"><i></i><small>' + esc(l.short) + '</small></span>').join('<b class="rv-water"></b>') +
     '<b class="rv-water"></b><img class="rv-port" src="/pics/game-harbour-shul-front.webp" alt="The harbour shul at the end of the river"></div>';
-  ui.innerHTML = '<img class="rv-mapbg" src="' + PIC.map + '" alt="The map of the river down to the harbour"><div class="rv-map"><div class="rv-mapcard"><h2>' + esc(ch.name) + '</h2>' + path + (P.cargo ? '<p class="rv-cargo">Crates for the shul: <b>' + P.cargo + '</b></p>' : '') + '<ol class="rv-levels">' +
+  ui.innerHTML = '<img class="rv-mapbg" src="' + PIC.map + '" alt="The map of the river down to the harbour"><div class="rv-map"><div class="rv-mapcard"><h2>' + esc(ch.name) + '</h2>' + path + (P.cargo ? '<p class="rv-cargo">Crates for the shul: <b>' + P.cargo + '</b></p>' : '') + (P.hb && P.hb.wall ? '<p class="rv-cargo">Crates on the harbour wall: <b>' + P.hb.wall + '</b></p>' : '') + '<ol class="rv-levels">' +
     ch.lv.map(l => '<li class="' + (passed(l.id) ? 'done' : open(l) ? 'open' : 'shut') + (l.id === nx.id ? ' here' : '') + '"><button class="rv-lv" data-lv="' + l.id + '"' + (open(l) ? '' : ' disabled') + '>' +
       '<b>' + esc(l.name) + '</b><span>' + esc(l.short) + '</span>' + stars((P.lv[l.id] || {}).stars || 0) + '</button></li>').join('') + '</ol>' +
     '<div class="rv-mapgo">' + (rest ? '<p class="rv-rest">That is ' + DAY_RUNS + ' rides today. The river opens again tomorrow.</p>' : go('Ride: ' + nx.name)) + '<label class="rv-calm"><input type="checkbox" id="calm"' + (P.calm ? ' checked' : '') + '> Calm water</label></div>' +
@@ -542,9 +542,11 @@ function lockFits(it) { const L = it && it.line; if (!L || it.from || Math.abs(L
 function lockItem(it) { if (lockFits(it)) return it;
   const L = B.level(it.lv), used = new Set(R.q.filter(x => x.lv === it.lv).map(x => x.i)), ok = L.items.map((_, j) => j).filter(j => j !== it.i && !used.has(j) && lockFits(B.item(it.lv, j)));
   if (!ok.length) return null; const t = B.item(it.lv, ok[Math.floor(Math.random() * ok.length)]); t.review = it.review; return t; }
-function stepWord(tk) { const d = Math.round(1 / tk); return d > 1 && Math.abs(d * tk - 1) < 1e-9 ? '1/' + d : fmtN(tk); }
-function levelText(n, tk) { const d = Math.round(1 / tk); return d > 1 && Math.abs(d * tk - 1) < 1e-9 ? n + '/' + d : fmtN(Math.round(n * tk * 1000) / 1000); }
+let lockDec = false;   /* a decimal rope: the lock speaks in decimals (0.1, 1.2), never 12/10 */
+function stepWord(tk) { if (lockDec) return fmtN(tk); const d = Math.round(1 / tk); return d > 1 && Math.abs(d * tk - 1) < 1e-9 ? '1/' + d : fmtN(tk); }
+function levelText(n, tk) { if (lockDec) return fmtN(Math.round(n * tk * 1000) / 1000); const d = Math.round(1 / tk); return d > 1 && Math.abs(d * tk - 1) < 1e-9 ? n + '/' + d : fmtN(Math.round(n * tk * 1000) / 1000); }
 function lockTurn(it) { const run = R, L = it.line, tk = L.tick, need = Math.round(rightV(it.lv, it.i) / tk);
+  lockDec = /\./.test(B.judge(it.lv, it.i, '').right);
   const first = !P.lockT; it.lock = true; if (first) { it.lockTog = true; it.helped = true; S.paid = true; }   /* the first lock ever: Together (the steps on the card; it does not count) */
   cur = it; armed = false; S.item(); hud();
   const p0 = HP.prompt(it), sw = x => x.replace(/^Steer to the answer:|^Steer to/, 'Fill the lock to'), html = sw(p0.html), sayL = sw(p0.say);
@@ -713,14 +715,14 @@ function harbourTurn(pl) { const run = R; R.hb = { pl, i: 0, first: 0, run, busy
   ($('.rv-run') || document.body).appendChild(pad); const bo = document.getElementById('boost'); if (bo) bo.remove(); $('#hbl').onclick = () => hbStep(-1); $('#hbr').onclick = () => hbStep(1); $('#hbgo').onclick = () => hbGo();
   hint('Move with ◀ ▶ or ← →. Then tap Put it here.'); SP('The harbour! Put each crate in its place on the wall.'); hbNext(); }
 function hbNext() { const h = R && R.hb; if (!h) return; const cr = h.pl.crates[h.i];
-  const q = $('#hbq'); if (q) q.innerHTML = 'Put ' + HP.nums(cr.label) + ' on the wall.' + (h.missed ? '<span class="rv-hbtip">Each mark is ' + HP.nums('1/' + h.pl.L) + '.</span>' : '');
+  const q = $('#hbq'); if (q) q.innerHTML = 'Put ' + HP.nums(cr.label) + ' on the wall.' + (h.missed ? '<span class="rv-hbtip">Each mark is ' + HP.nums(/\./.test(cr.label) ? fmtN(Math.round(1000 / h.pl.L) / 1000) : '1/' + h.pl.L) + '.</span>' : '');
   W.hbHook(cr.label, 0); h.busy = false; }
 function hbStep(dk) { const h = R && R.hb; if (!h || h.busy || W.isPaused()) return; W.hbMove(dk); K.sound('sfx-tick', 0.25); }
 function hbGo() { const h = R && R.hb; if (!h || h.busy || W.isPaused()) return; const st = W.hbState(); if (!st || !st.hook) return; h.busy = true;
   const cr = h.pl.crates[h.i], at = st.k, ok = at === cr.k, i = W.hbDrop(), L = h.pl.L, run = h.run;
-  const spot = at === 0 ? '0' : at % L === 0 ? String(at / L) : at + '/' + L;
-  if (ok) { h.first++; K.sound('game-sfx-sparkle', 0.5); S.banner('<b>Right!</b> ' + HP.nums(cr.label) + ' goes there.', true); }
-  else { h.missed = true; K.sound(SOUND.miss, 0.35); S.banner('<b>Not there.</b> That spot is ' + HP.nums(spot) + '.', true); SP('Not there. That spot is ' + spot + '. Each mark is 1/' + L + '. ' + cr.label + ' is ' + cr.k + ' marks.');
+  const dec = /\./.test(cr.label), spot = at === 0 ? '0' : at % L === 0 ? String(at / L) : dec ? fmtN(Math.round(at / L * 1000) / 1000) : at + '/' + L, unit = dec ? fmtN(Math.round(1000 / L) / 1000) : '1/' + L;
+  if (ok) { h.first++; P.hb = P.hb || { runs: 0, best: 0 }; P.hb.wall = (P.hb.wall || 0) + 1; save(); K.sound('game-sfx-sparkle', 0.5); S.banner('<b>Right!</b> ' + HP.nums(cr.label) + ' goes there.', true); }
+  else { h.missed = true; K.sound(SOUND.miss, 0.35); S.banner('<b>Not there.</b> That spot is ' + HP.nums(spot) + '.', true); SP('Not there. That spot is ' + spot + '. Each mark is ' + unit + '. ' + cr.label + ' is ' + cr.k + ' marks.');
     setTimeout(() => { if (R !== run) return; W.hbFix(i, cr.k); }, 900); }
   setTimeout(() => { if (R !== run) return; h.i++; if (h.i < h.pl.crates.length) return hbNext();
     const all = h.pl.crates.length; P.hb = P.hb || { runs: 0, best: 0 }; P.hb.runs++; const isBest = h.first > P.hb.best; P.hb.best = Math.max(P.hb.best, h.first); save();
