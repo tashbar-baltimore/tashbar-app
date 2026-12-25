@@ -1,0 +1,19 @@
+{
+  "id": "REV-FIX-G1U2-PULL: cold review of FIX-G1U2-PULL (G1 Math unit 2, the rope pull game) at exact 3ed3e3b90",
+  "reviewer": "independent (built, fixed and reviewed none of G1 Math unit 2 before): session_01T4M7XogVSThs6dthWizYv6, lock claude/claim-rev-fix-g1u2-pull",
+  "date": "2026-12-25",
+  "kind": "game fix",
+  "how": "Built exact 3ed3e3b90 (one line in v2/app/g1-math/u2.js: G.state = 'busy' while the game explains too many pulls and puts the boat back). Ran v2/tests/g1-math-unit2.js 3 times on it (both sizes, all 7 games), and 2 times with that one line taken out. My own driver at 1366x768 and 390x844 without fast mode: Go, pull one too many, tap the anchor, a pull while it explains, then 2 quick pulls 150 ms apart, then the anchor.",
+  "verdict": "PASSES",
+  "evidence": [
+    "Exact commit: the pull step passes 3 of 3 runs at both sizes; run 1's only fail is the separate phone opener flake (stuck at tapcount), fixed on its own since (FIX-G1U2-OPENER, f0a38901b).",
+    "With the line taken out: run 2 fails 'phone pull: a pull on the rope does not bring the boat back {at:5, state:pull}' and times out at pull q2, as the builder said; run 1 hit only the opener flake. So the test sees the bug and the fix closes it.",
+    "My driver, both sizes: 'You pulled 3. We need 2. Try again from 8/10.' is said, the boat goes back to the start, the game waits for pulls again; 2 quick pulls 150 ms apart both count (the queue); 0 page errors.",
+    "What a boy sees is unchanged by the fix (the line changes only the game's state while it talks; a pull during the sentence was and is not taken, and the boat then starts over), so nothing new can go wrong for him."
+  ],
+  "must": [],
+  "should": [
+    "390x844: the boat sits on top of the buoy it is at (the 9 buoy is half under it in my picture), so the number he is on is hard to read while the boat is there; the small pill at the bottom does show it. For the G1 Math owner, not this fix."
+  ],
+  "pictures": "looked at both sizes after the explanation (scratch only, none stored)"
+}
