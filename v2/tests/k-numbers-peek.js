@@ -84,10 +84,15 @@ module.exports = async function (browser) {
     await until(pg, () => PEEK.phase === 'done');
     const opens = await pg.evaluate(() => __peekOpen); if (opens.length < 8 || opens.some(Boolean)) bad('the new fruit were showing before "Peek!" (the towel must be down): ' + JSON.stringify(opens));
     const end = await pg.evaluate(() => ({ stars: PEEK.stars, first: PEEK.firstTry, saved: JSON.parse(localStorage.getItem('tl2.kNumbers') || '{}'), next: !document.getElementById('next').hidden, said: NK.said }));
-    if (end.stars !== 2 || end.first !== 7) bad('7 of 8 right first time should give 2 stars (got ' + end.stars + ')');
+    /* K1-NUMBER-OVERHAUL (K1-GAME-OVERHAUL.md): the first item of a fresh play is looked at TOGETHER, so it is not his own (blue dot, not in
+       the stars). Here his misses were in that item, then 7 own items right first time: 3 stars. One slip in 7 own items is still 2 stars. */
+    const res0 = await pg.evaluate(() => PEEK.results[0]);
+    if (res0 !== 'help') bad('the together item should be marked as done together (got ' + res0 + ')');
+    if (end.stars !== 3 || end.first !== 7) bad('7 own items right first time (after the together item) should give 3 stars (got ' + end.stars + ', ' + end.first + ')');
+    if (await pg.evaluate(() => NK.starsFor(6, 7)) !== 2) bad('one slip in 7 own items should give 2 stars');
     const g = end.saved.games && end.saved.games.peek;
-    if (!g || g.best !== 2 || !g.passed) bad('the stars were not saved, or 2 stars did not open the next game');
-    if (!end.next) bad('with 2 stars the "go on" button is missing');
+    if (!g || g.best !== 3 || !g.passed) bad('the stars were not saved, or 3 stars did not open the next game');
+    if (!end.next) bad('with 3 stars the "go on" button is missing');
     const long = end.said.filter(s => s.split(/\s+/).length > 12); if (long.length) bad('spoken lines longer than 12 words: ' + long.join(' | '));
     if (end.said.some(s => /\bbites?\b/i.test(s))) bad('a spoken line has a word boys must never see');
     await pg.screenshot({ path: path.join(shots, 'k-numbers-peek-end-chromebook.png') });

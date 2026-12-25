@@ -46,6 +46,7 @@ svg{ display:block; }
 .dots i{ width:clamp(18px,2.4vw,28px); height:clamp(18px,2.4vw,28px); border-radius:50%; background:radial-gradient(circle at 40% 35%,#fff,#DDEBFA); border:3px solid #fff; box-shadow:0 3px 0 rgba(30,60,120,.18); transition:all .3s; }
 .dots i.now{ background:radial-gradient(circle at 40% 35%,var(--sun-l),var(--sun) 65%); box-shadow:0 3px 0 var(--sun-d),0 0 0 5px rgba(255,201,61,.35); transform:scale(1.25); }
 .dots i.ok{ background:radial-gradient(circle at 40% 35%,var(--green-l),var(--green) 65%); box-shadow:0 3px 0 var(--green-d); }
+.dots i.help{ background:radial-gradient(circle at 40% 35%,#DDF2FF,#8FC9F0 65%); box-shadow:0 3px 0 #5A9CCB; }   /* looked at together: not his own */
 .dots i.fix{ background:radial-gradient(circle at 40% 35%,#D6F5E0,#8FD3A8 65%); box-shadow:0 3px 0 #5FAE7E; }
 
 /* the play area */
@@ -271,7 +272,7 @@ svg{ display:block; }
   function flashFor(n) { return (n <= 3 ? 1100 : 1300) + S.flashAdj; }   /* short: he must SEE, not count */
 
   var S = window.PEEK = { phase: 'start', round: 0, target: 0, basket: 0, holes: [], firstTry: 0, missed: false, flashAdj: 0, missStreak: 0, hitStreak: 0, easy: 0, easyJust: false,
-    bonus: false, bonusRight: 0, prev: 0, results: [], fruit: FRUIT[0], layout: null };
+    bonus: false, bonusRight: 0, prev: 0, results: [], fruit: FRUIT[0], layout: null, helped: false, helpN: 0, together: false };
   function fruitSvg(cls, extra) { return '<svg class="' + cls + '"' + (extra || '') + ' viewBox="0 0 100 100"><use href="#' + S.fruit.id + '"/></svg>'; }
   function many(n) { return n === 1 ? S.fruit.one : S.fruit.many; }
 
@@ -284,7 +285,7 @@ svg{ display:block; }
 
   /* ---------- drawing ---------- */
   function drawDots() {
-    var h = ''; for (var i = 0; i < ROUNDS; i++) h += '<i class="' + (S.results[i] === 'ok' ? 'ok' : S.results[i] === 'fix' ? 'fix' : (i === S.round && S.phase !== 'start' && !S.bonus ? 'now' : '')) + '"></i>';
+    var h = ''; for (var i = 0; i < ROUNDS; i++) h += '<i class="' + (S.results[i] === 'ok' ? 'ok' : S.results[i] === 'fix' ? 'fix' : S.results[i] === 'help' ? 'help' : (i === S.round && S.phase !== 'start' && !S.bonus ? 'now' : '')) + '"></i>';
     $('dots').innerHTML = h;
   }
   function drawPlate(spots) {
@@ -363,7 +364,28 @@ svg{ display:block; }
   document.addEventListener('pointerup', endDrag); document.addEventListener('pointercancel', function () { if (drag && drag.ghost) { drag.ghost.remove(); drag.el.classList.remove('ghosted'); } drag = null; });
 
   /* ---------- talking ---------- */
-  function say(t, o) { $('again').classList.add('talk'); return NK.say(t, o).then(function () { $('again').classList.remove('talk'); }); }
+  var talking = 0;
+  function say(t, o) { talking++; $('again').classList.add('talk'); return NK.say(t, o).then(function () { talking = Math.max(0, talking - 1); if (!talking) $('again').classList.remove('talk'); }); }
+  /* ---------- PRE-READER COACH (K1-NUMBER-OVERHAUL, docs/v2-all/K1-GAME-OVERHAUL.md) ----------
+     TOGETHER: the first item of a fresh play (or of a replay after < 2 stars): after the peek, the towel lifts again and we look at the
+     shape together; that item is not his own (blue dot, not sent, not in the stars). IDLE: 8 s with no touch after the last spoken line:
+     the ask again (no cost); 10 s more: the towel lifts and the shape is shown and said, and the item is helped (not his own). */
+  var idle = { last: Date.now(), n: 0, busy: false, ph: '' };
+  function lookTogether() {
+    idle.busy = true; S.helped = true; drawDots(); var ph = S.phase; S.phase = 'checking'; lock(true);
+    towel(true); $('peek').classList.add('look');
+    return showShape(true).then(function () { towel(false); $('peek').classList.remove('look'); return NK.wait(350); })
+      .then(function () { S.phase = ph; lock(false); draw(); idle.busy = false; idle.last = Date.now(); return say(ask()); });
+  }
+  ['pointerdown', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function () { idle.last = Date.now(); idle.n = 0; }, true); });
+  setInterval(function () {
+    if (S.phase !== idle.ph) { idle.ph = S.phase; idle.last = Date.now(); idle.n = 0; }
+    if (talking || idle.busy || drag) { idle.last = Date.now(); return; }
+    if (!(S.phase === 'answer' || S.phase === 'fix') || S.bonus) return;
+    var q = Date.now() - idle.last;
+    if (idle.n === 0 && q > 8000) { idle.n = 1; idle.last = Date.now(); say(NK.last || ask(), { noRepeat: true }); }
+    else if (idle.n >= 1 && q > 10000) { idle.n++; idle.last = Date.now(); lookTogether(); }
+  }, 250);
   $('again').addEventListener('click', function () { NK.unlock(); $('again').classList.add('talk'); NK.again(); setTimeout(function () { $('again').classList.remove('talk'); }, 1800); });
   $('home').addEventListener('click', function () { NK.hush(); location.href = './' + (/[?&]look=1/.test(location.search) ? '?look=1' : ''); });   /* back to the Numbers map */
   function ask() { return 'How many ' + S.fruit.many + '? Put them in the basket.'; }
@@ -411,7 +433,7 @@ svg{ display:block; }
   async function round() {
     if (!S.bonus) { S.target = nextTarget(); S.fruit = FRUIT[S.round % FRUIT.length]; } else S.fruit = FRUIT[0];
     if (!S.bonus && S.round === 4) { towel(false); $('peek').classList.remove('look'); S.basket = 0; fillCrate(); draw(); await NK.wait(420); await chant(false); await bigTeach(); }   /* halfway: stand up, clap, then bigger numbers */
-    S.missed = false; S.misses = 0; S.showHint = false; S.basket = 0; fillCrate(); S.phase = 'flash'; lock(true);
+    S.missed = false; S.misses = 0; S.helped = false; S.showHint = false; S.basket = 0; fillCrate(); S.phase = 'flash'; lock(true);
     if ($('peek').classList.contains('open')) { towel(false); await NK.wait(420); }   /* cover first: new fruit are never seen before the peek */
     $('peek').classList.remove('look'); draw();
     if (S.bonus) { var b = BONUS[S.bonusAt]; S.parts = b; S.target = b[0] + b[1];
@@ -422,6 +444,10 @@ svg{ display:block; }
     drawPlate(S.layout.p);
     await say(S.round === 0 && !S.bonus ? 'Ready? Peek!' : 'Peek!', { repeat: ask() });
     towel(true); await NK.wait(S.bonus ? 900 : flashFor(S.target)); towel(false); await NK.wait(380);
+    if (S.together && S.round === 0 && !S.bonus) {   /* together: before he answers, we look at the shape again */
+      S.together = false; S.helped = true; drawDots(); await say('Let\'s look again together.', { noRepeat: true });
+      towel(true); $('peek').classList.add('look'); await showShape(true); towel(false); $('peek').classList.remove('look'); await NK.wait(350);
+      S.phase = 'answer'; lock(false); draw(); await say(ask()); return; }
     S.phase = 'answer'; lock(false); draw();
     if (S.round < 3 && !S.bonus) await say(ask());
     else if (!S.bonus) await say('How many ' + S.fruit.many + '?', { repeat: ask() });
@@ -457,9 +483,12 @@ svg{ display:block; }
     if (S.basket === S.target) {
       towel(true); $('basket').classList.add('good'); $('yes').classList.add('on'); NK.sound.yes();
       if (S.bonus) { var ta = $('plate').querySelectorAll('.ta'); S.layout.g[0].forEach(function (i) { ta[i].classList.add('hi'); }); S.layout.g[1].forEach(function (i) { ta[i].classList.add('hi2'); }); }
-      if (!S.missed) { S.hitStreak++; S.missStreak = 0; if (S.bonus) S.bonusRight++; else S.firstTry++; if (S.hitStreak >= 2) S.flashAdj = Math.max(-300, S.flashAdj - 100); }
-      if (!S.bonus) S.results[S.round] = S.missed ? 'fix' : 'ok';
-      NK.answer(!S.missed);   /* to the school server (kit.js) */
+      if (S.helped && !S.bonus) { S.results[S.round] = 'help'; S.helpN++; }   /* looked at together: not his own, nothing sent */
+      else {
+        if (!S.missed) { S.hitStreak++; S.missStreak = 0; if (S.bonus) S.bonusRight++; else S.firstTry++; if (S.hitStreak >= 2) S.flashAdj = Math.max(-300, S.flashAdj - 100); }
+        if (!S.bonus) S.results[S.round] = S.missed ? 'fix' : 'ok';
+        NK.answer(!S.missed);   /* to the school server (kit.js): his own answers only */
+      }
       drawDots();
       var n = NK.word(S.target);
       await Promise.all([NK.wait(1000), say(S.bonus ? NK.Word(S.parts[0]) + ' and ' + NK.word(S.parts[1]) + ' make ' + n + '!' : wasFix ? 'Yes! Now you have ' + n + '.' : pick(['Yes! ' + NK.Word(S.target) + ' ' + many(S.target) + '!', 'Right! You saw ' + n + '!', 'Good eyes! ' + NK.Word(S.target) + '!']))]);
@@ -489,14 +518,14 @@ svg{ display:block; }
     if (S.bonus) { S.bonusAt++; if (S.bonusAt < 2) return round(); return finish(); }
     S.round++; drawDots();
     if (S.round < ROUNDS) return round();
-    if (S.firstTry >= ROUNDS - 1) { S.bonus = true; S.bonusAt = 0; S.hitStreak = 0; var rest = [[2, 2], [2, 3], [1, 3]]; BONUS = [[3, 2], rest[Math.floor(Math.random() * 3)]]; await say('Bonus! Super quick peek!'); return round(); }
+    if (S.firstTry >= ROUNDS - S.helpN - 1) { S.bonus = true; S.bonusAt = 0; S.hitStreak = 0; var rest = [[2, 2], [2, 3], [1, 3]]; BONUS = [[3, 2], rest[Math.floor(Math.random() * 3)]]; await say('Bonus! Super quick peek!'); return round(); }
     return finish();
   }
 
   /* ---------- the end: 2 seconds of joy, then on ---------- */
   async function finish() {
     S.phase = 'end'; lock(true);
-    var stars = S.stars = NK.starsFor(S.firstTry, ROUNDS), g = NK.save('peek', stars); S.saved = g; NK.runEnd('peek', S.firstTry);
+    var stars = S.stars = NK.starsFor(S.firstTry, Math.max(1, ROUNDS - S.helpN)), g = NK.save('peek', stars);   /* his own items only */ S.saved = g; NK.runEnd('peek', S.firstTry);
     var h = ''; for (var i = 0; i < 3; i++) h += i < stars ? STAR : STAR_OFF; $('stars').innerHTML = h;
     $('next').hidden = stars < 2; $('end').hidden = false; NK.sound.win(); burst();
     $('stars').querySelectorAll('svg').forEach(function (s, i) { setTimeout(function () { s.classList.add('on'); }, 150 + i * 250); });
@@ -508,16 +537,16 @@ svg{ display:block; }
     for (var i = 0; i < 28; i++) { var c = document.createElement('i'); c.style.cssText = 'left:50%;top:40%;background:' + cols[i % 6] + ';--dx:' + Math.round(Math.random() * 700 - 350) + 'px;--dy:' + Math.round(Math.random() * 500 - 150) + 'px';
       var w = document.createElement('div'); w.className = 'burst'; w.appendChild(c); document.body.appendChild(w); setTimeout(function (x) { x.remove(); }.bind(null, w), 1700); }
   }
-  $('replay').addEventListener('click', function () { NK.unlock(); $('end').hidden = true; var slow = S.stars < 2, adj = S.flashAdj; reset(); if (slow) { S.easy = 8; S.flashAdj = Math.max(250, adj); } S.round = 0; drawDots(); round(); });
+  $('replay').addEventListener('click', function () { NK.unlock(); $('end').hidden = true; var slow = S.stars < 2, adj = S.flashAdj; reset(); if (slow) { S.easy = 8; S.flashAdj = Math.max(250, adj); S.together = true; } S.round = 0; drawDots(); round(); });
   $('next').addEventListener('click', function () { NK.hush(); location.href = './' + (/[?&]look=1/.test(location.search) ? '?look=1' : ''); });   /* on to the Numbers map: the next stop shines */
-  function reset() { S.firstTry = 0; S.bonusRight = 0; S.results = []; S.flashAdj = 0; S.missStreak = S.hitStreak = S.easy = 0; S.easyJust = false; S.bonus = false; S.prev = 0; }
+  function reset() { S.helpN = 0; S.helped = false; S.together = false; S.firstTry = 0; S.bonusRight = 0; S.results = []; S.flashAdj = 0; S.missStreak = S.hitStreak = S.easy = 0; S.easyJust = false; S.bonus = false; S.prev = 0; }
 
   /* ---------- start ---------- */
   (function hero() { var h = '<div class="dish"></div>'; [[30, 52], [52, 66], [42, 38]].forEach(function (p) { h += '<svg class="ta" viewBox="0 0 100 100" style="left:' + p[0] + '%;top:' + p[1] + '%"><use href="#nkApple"/></svg>'; }); $('hero').innerHTML = h + '<div class="corner"></div>'; })();
   if (NK.fast) document.body.classList.add('fast');
   fillCrate(); draw();
   $('play').addEventListener('click', async function () {
-    NK.unlock(); $('start').hidden = true; reset(); S.round = 0;
+    NK.unlock(); $('start').hidden = true; reset(); S.round = 0; S.together = true;
     await chant(true); await demo(); await round();
   });
 })();
