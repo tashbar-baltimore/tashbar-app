@@ -8781,7 +8781,9 @@
  },
  "grammar/g3-67": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -8793,11 +8795,10 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)",
-   "independent review, no score below 3"
+   "every choice is right somewhere (MISTAKES 47)"
   ],
-  "ok": true,
-  "src": "4dd794b735"
+  "ok": false,
+  "src": "c55129ef17"
  },
  "grammar/g3-68": {
   "exceptions": [],
