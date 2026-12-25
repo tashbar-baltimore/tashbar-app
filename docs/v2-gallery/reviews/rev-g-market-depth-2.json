@@ -1,0 +1,15 @@
+{
+  "seat": "REV-G-MARKET-DEPTH-2",
+  "reviewer": "session_012aQwm2dTR6Hmws2oujQJwv (fresh: built, fixed and reviewed none of Market Street)",
+  "exact": "7fbe51251",
+  "branch": "claude/friendly-carson-3yud6f",
+  "verdict": "PASSED: 0 MUST, 1 SHOULD (older than these fixes)",
+  "how": "Worktree at the exact commit; MK_RUNONLY=1 MK_ONLY=g2 node v2/tests/market.js with MK_SHOTS (real keys at 1366, real taps at 390); read the 4-file diff against 656978052; looked at every saved picture. Headless Chromium with SwiftShader, not a Chromebook.",
+  "tests": "FAILS 0, OKS 7: bank 17 shops x 400, corners 17 x 300, stall hands-off 3 s at k-long 1366 and c-clock 390 (wagon and Dovi wait; wrong pick 0 of 1, next right), whole runs k-long 1366, m2-coins 390, c-clock 1366 with 2 misses.",
+  "should1_fixed": "Yes. At the k-long 1366 wrong pick (g2pick-k-long-1366-why) the three ribbon crates stand just right of Shmuli and his wagon, none over them; the why line 'That ribbon is shorter. Look: the glowing one is the longest.' is on the street and the right crate glows. At c-clock 390 (g2pick-c-clock-390-why) the clock crates also stand right of him, the right one (5:00) glows, 'That clock says 6:00. The baker opens at 5:00.'",
+  "should2_fixed": "Yes. The end card (g2run-k-long-1366-end) reads 'Every errand done!', then the label 'Errand stars' over the big stars (they grow in after 0.25-0.75 s, so a picture taken at once shows the space), then 'Mission stars: ⭐ The Shop Run · ⭐ The Clock-Tower Lanes · ☆ The Race Home' and the race line. The payoff line in the diff reads 'Every errand is right.' / 'The wagon made it home.' + ' Mission stars: x of 3.'",
+  "should": [
+    { "id": "SHOULD-1", "what": "Older than these fixes, corners only (the fix rightly leaves corners out): at 390, just after a right corner ('Goal done! Shortcut!', g2run-m2-coins-390-done), the passing coin boards slide over Shmuli and his wagon for a moment; only his head shows. It is motion past him, not a wait, so not a MUST. If easy, fade the passed corner boards as they reach him, as the stall and gate boards now go." }
+  ],
+  "deploy": "none"
+}
