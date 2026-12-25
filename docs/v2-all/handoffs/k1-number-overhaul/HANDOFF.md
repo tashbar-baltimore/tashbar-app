@@ -39,9 +39,12 @@
 
 ## Limits / not done
 - Not heard by ear (speech is stubbed and logged); Chromebook fps not measured.
-- Keyboard: the frame has no arrow/Enter play for rolls and beads (buttons are focusable); not changed.
-- grad-mixed after a miss counts on aloud and asks the same item again (he still has to show it); jump's chant + demo is 35 s before the first touch.
+- jump's chant + demo is 35 s before the first touch (kept: it is the movement break and the drum model).
+
+## Proof 1b (same seat, after posting)
+- **Graduation pages** (grad-mixed, grad-parade1/2, grad-chant via grad.js): after the help that counts the answer out, a NEW item of the same kind (new numbers); the item stays a miss. k-numbers-games on the 4 grad pages: FAILS 0.
+- **Keyboard:** on the 12 coached pages, arrows reach every choice the game offers (found from GAME.right/GAME.wrong and their look-alike neighbours, so nothing marks the right one) and the check; Enter/Space = one tap. Peek: arrows over crate fruit, basket fruit and the check. `kb.js`: all 12 pages played to the end by keys only, with a wrong answer on purpose: FAILS 0. `peek-kb.js`: FAILS 0 (wrong basket fixed by keys).
+- play-k1.js PK1ONLY=K (real server code, made-up K boy): FAILS 0, 14 ok. k-numbers-levels.js: FAILS 0. k-numbers-games (14 pages incl. a check and an opener) after the keyboard change: FAILS 0. k-numbers-peek.js: FAILS 0.
 
 ## Next
-- Fresh review seat REV-K1-NUMBER-OVERHAUL (not me).
-- Then: keyboard play in the frame; K Shapes (1 page) with its owner.
+- Fresh review seat REV-K1-NUMBER-OVERHAUL (not me), on the newest exact commit in the seat row.
