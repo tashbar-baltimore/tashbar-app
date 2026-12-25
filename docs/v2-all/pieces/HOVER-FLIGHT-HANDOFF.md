@@ -1,5 +1,11 @@
 # G-HOVER-FLIGHT: the Hover Run: race6 free flight, race7 road + sky, race8 (current)
 
+## SKY COMMAND proof 5 (2026-12-25, on top of 73a6e6581, which stays the exact SHA under independent review): a year of play
+- **Done:** three missions per level, a new one each flight (Mail Run; Rescue Run: boats drift, follow your boat; Canyon Post: low clouds over the canyons, stay low), each its own route. Four earned planes (Red Mail Plane; Blue Sea Hawk for every boat right the first time; Silver Storm Wing for 1st in the storm race; Gold Commander for the Level 4 check), picked on the start screen, locked ones say how to earn them; each changes handling. Earned planes repaint only the red parts of the approved `game-plane-2.glb` at load (no new file). No forced dive at sea after a pick. Storm sway and drifting boats stay within reach. End screen names a new plane on its own line. Test hooks: `?mission=0..2`, `?plane=id` (only if earned), `__sky.veh()`, `__sky.mis()`.
+- **Runs (emulated Chromium only, `v2/tests/sky1-input/results.json` proof5_year_long):** slow reader waiting 6 s at every question, keys 1366 L2 Rescue and touch 390 L3 Canyon Post: 55 of 55 questions held (time stopped, question stayed, no place lost), 3 stars, 0 page errors. Fast fluent with boost after every answer, numpad 1366 L4 and touch 390 L1 Rescue: 28/28, 1st, every boost fired, Faster/Slower and numpad +/- change speed, 0 page errors, 0 splashes.
+- **Art gaps:** own models for the three earned planes, `docs/art-orders/G-HOVER-SKY.md` rows 4-6 (to build by the art seat; not sent).
+- **Next:** a fresh reviewer cold-plays proof 5; then the start-hangar backdrop (order 3) when it arrives. Driver: `WAIT=6000 node v2/tests/sky1-input/play.js "<url>?level=2&mission=1&voice=0" 1366 768 keys 1100` (BOOST=1 THR=1 for the fast run).
+
 ## SKY COMMAND patch 4 (2026-12-24, on top of reviewed d274c28dc): scene and words
 - Asked (13:53 ET): the far storm blocks, the blurry end picture (approved assets only), a landing instruction that stays, a short clear flow.
 - Done: where the coast meets the next land its walls rise over 240 units, not 50 (no block in the sea); the end shot stands in front of the plane on

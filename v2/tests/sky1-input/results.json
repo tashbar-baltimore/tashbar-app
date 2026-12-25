@@ -1443,5 +1443,121 @@
    "errs": []
   },
   "pause_idle": "part1+part3 exact, idle 0 answers, eagles unchanged, no errors"
+ },
+ "proof5_year_long": {
+  "base": "on top of 73a6e6581 (kept unchanged for the independent review)",
+  "all": "emulated Chromium (SwiftShader); no person look, no real hardware",
+  "built": [
+   "three missions per level, a new one each flight (Mail Run; Rescue Run: the boats drift and he follows his boat; Canyon Post: low clouds, he stays low), each with its own route of parts",
+   "four planes he earns: Red Mail Plane; Blue Sea Hawk (every boat right the first time: steadier in wind); Silver Storm Wing (1st in the storm race: quicker turns, wind lifts higher); Gold Commander (Level 4 mastery check: one more boost and all of the above). Picked on the start screen; locked ones say how to earn them",
+   "earned planes repaint the red parts of the approved model game-plane-2 (texture, vertex colors); no new file; own models routed to docs/art-orders/G-HOVER-SKY.md rows 4-6",
+   "no forced dive at sea: the plane no longer drops to the water after a pick; crates still land",
+   "storm sway kept within reach (+-13.5); drifting boats kept within the sea lane",
+   "end screen names a new plane on its own line"
+  ],
+  "runs": [
+   {
+    "run": "slow reader, keys 1366, L2 Rescue Run (drift), waits 6 s at every question",
+    "secs": 587,
+    "stars": 3,
+    "firstTry": "28/28",
+    "place": 1,
+    "answers": 28,
+    "splash": 0,
+    "fpsMed": 26,
+    "pageErrors": 0,
+    "holds": {
+     "n": 28,
+     "questionStayed": true,
+     "closestDist": 9,
+     "maxTimeFlow": 0,
+     "placeLost": 0
+    }
+   },
+   {
+    "run": "slow reader, touch 390, L3 Canyon Post (low clouds), waits 6 s at every question",
+    "secs": 561,
+    "stars": 3,
+    "firstTry": "27/27",
+    "place": 1,
+    "answers": 27,
+    "splash": 0,
+    "fpsMed": 44,
+    "pageErrors": 0,
+    "holds": {
+     "n": 27,
+     "questionStayed": true,
+     "closestDist": 9,
+     "maxTimeFlow": 0,
+     "placeLost": 0
+    }
+   },
+   {
+    "run": "fast fluent, numpad 1366, L4, boost after every answer, numpad +/-",
+    "secs": 349,
+    "stars": 3,
+    "firstTry": "28/28",
+    "place": 1,
+    "answers": 28,
+    "splash": 0,
+    "fpsMed": 23,
+    "pageErrors": 0,
+    "boosts": {
+     "used": 26,
+     "everyFire": true
+    },
+    "throttle": [
+     {
+      "key": "NumpadAdd",
+      "fast": true,
+      "v": [
+       31.7,
+       52
+      ]
+     },
+     {
+      "key": "NumpadSubtract",
+      "fast": false,
+      "v": [
+       59.7,
+       15.1
+      ]
+     }
+    ]
+   },
+   {
+    "run": "fast fluent, touch 390, L1 Rescue Run, boost button after every answer, Faster/Slower buttons",
+    "secs": 347,
+    "stars": 3,
+    "firstTry": "28/28",
+    "place": 1,
+    "answers": 28,
+    "splash": 0,
+    "fpsMed": 47,
+    "pageErrors": 0,
+    "boosts": {
+     "used": 26,
+     "everyFire": true
+    },
+    "throttle": [
+     {
+      "key": "button",
+      "fast": true,
+      "v": [
+       30.6,
+       45.8
+      ]
+     },
+     {
+      "key": "button",
+      "fast": false,
+      "v": [
+       59.7,
+       13.4
+      ]
+     }
+    ]
+   }
+  ]
  }
 }

@@ -26,6 +26,9 @@ const WRONG = (process.env.WRONG || '').split(',').filter(Boolean).map(Number);
     if (c.worked) { seen = c.i; continue; }
     if (mode === 'idle') continue;
     if (mode === 'slow' && s.st.cur.dist > 10) continue;   // wait until time slows right in front of the choice
+    if (process.env.WAIT && s.st.cur.dist > 10) continue;   // a slow reader: let the plane reach the hold point, then read for WAIT ms
+    if (process.env.WAIT) { const h0 = await p.evaluate(() => window.__sky.state()); await p.waitForTimeout(+process.env.WAIT); const h1 = await p.evaluate(() => window.__sky.state());
+      holds.push({ i: c.i, st: c.st, d0: h0.cur && h0.cur.dist, d1: h1.cur && h1.cur.dist, ts: h1.ts, place0: h0.place, place1: h1.place, same: !!(h1.cur && h1.cur.i === c.i && !h1.cur.done) }); }
     seen = c.i; qn++;
     let j = c.right; if (WRONG.includes(qn)) j = (j + 1) % 3; if (process.env.WRONGST && c.st === +process.env.WRONGST && !c.re) j = (c.right + 1) % 3;   // miss every first asking in one part
     if (mode === 'steer' && c.st !== 1) { // steer with arrows toward the option
@@ -47,6 +50,6 @@ const WRONG = (process.env.WRONG || '').split(',').filter(Boolean).map(Number);
   const out = await p.evaluate(() => ({ end: window.__end || null, state: window.__sky.state(), log: window.__log, check: window.__check || null, twice: window.__twice || 0, models: window.__models, meter: { fps: window.__sky.meter.fps, slow: window.__sky.meter.slow, frames: window.__sky.meter.frames } }));
   if (shots) await p.screenshot({ path: shots + '-end.png' });
   const lg = out.log.filter((x) => x.a != null);
-  console.log(JSON.stringify({ boostLog, thrLog, mode, W, H, secs: Math.round((Date.now() - t0) / 1000), end: out.end, state: out.state, answers: lg.length, splash: out.log.filter((x) => x.splash).length, boosts: out.log.filter((x) => x.boost).length, wrong: lg.filter((x) => !x.ok).length, hows: [...new Set(lg.map((x) => x.how))], held: lg.map((x) => x.held), twice: out.twice, models: out.models, fpsMed: fpsLog.sort((a, b) => a - b)[fpsLog.length >> 1], errs: errs.slice(0, 8) }));
+  console.log(JSON.stringify({ holds, boostLog, thrLog, mode, W, H, secs: Math.round((Date.now() - t0) / 1000), end: out.end, state: out.state, answers: lg.length, splash: out.log.filter((x) => x.splash).length, boosts: out.log.filter((x) => x.boost).length, wrong: lg.filter((x) => !x.ok).length, hows: [...new Set(lg.map((x) => x.how))], held: lg.map((x) => x.held), twice: out.twice, models: out.models, fpsMed: fpsLog.sort((a, b) => a - b)[fpsLog.length >> 1], errs: errs.slice(0, 8) }));
   await b.close();
 })();
