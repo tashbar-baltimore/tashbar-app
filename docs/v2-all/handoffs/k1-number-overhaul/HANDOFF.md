@@ -27,7 +27,20 @@
 - `node docs/v2-all/handoffs/k1-number-overhaul/coach.js v2/dist giveme.html,more7.html,...` (real speed, real input; W=390 H=844 for phone)
 - `KNUM_ONLY=<pages> bash /tmp/lane.sh --run ~/job v2/tests/k-numbers-games.js`
 
+## Also in proof 1
+- **Peek!** (own engine, the first K rung): the same coach. Together = after the first peek the towel lifts again and we look at the shape together; idle 8 s = the ask; idle 18 s = the towel lifts and the shape is shown (helped). `peek-coach.js`: FAILS 0. `k-numbers-peek.js` updated to the rule (together item 'help'; one slip in own items still 2 stars): FAILS 0.
+- **Told answers are not re-asked:** more7 deals new numbers after the reteach that showed the answer; chart14 puts the told number in by itself and goes on to the next shining box.
+- **Give me!:** Bubby's order as a picture too (a note with the number and a roll; tap = hear it again); 1366 top-left of the table, phone beside the check button (clear of the plate's slots).
+
+## Results (real input, real speed)
+- coach.js 1366: giveme, more7, match4, jump, chart14?to=20; 390: giveme, more7, beads: together hand, quiet before 8 s, ask at 8 s (no cost), hand 10 s after the repeat (helped), sent = own items, end score = rights sent, no page errors.
+- k-numbers-games.js on the 12 pages: FAILS 0 (twice, before and after the more7/chart14/giveme changes).
+
+## Limits / not done
+- Not heard by ear (speech is stubbed and logged); Chromebook fps not measured.
+- Keyboard: the frame has no arrow/Enter play for rolls and beads (buttons are focusable); not changed.
+- grad-mixed after a miss counts on aloud and asks the same item again (he still has to show it); jump's chant + demo is 35 s before the first touch.
+
 ## Next
-- Two misses -> a new item + a different reteach in more7, grad-mixed, chart14.
-- Muted: the ask as a picture where the skill allows (giveme: the numeral on Bubby's note).
-- Fresh review seat REV-K1-NUMBER-OVERHAUL.
+- Fresh review seat REV-K1-NUMBER-OVERHAUL (not me).
+- Then: keyboard play in the frame; K Shapes (1 page) with its owner.

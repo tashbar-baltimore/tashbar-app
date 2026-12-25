@@ -285,7 +285,7 @@ svg{ display:block; }
 
   /* ---------- drawing ---------- */
   function drawDots() {
-    var h = ''; for (var i = 0; i < ROUNDS; i++) h += '<i class="' + (S.results[i] === 'ok' ? 'ok' : S.results[i] === 'fix' ? 'fix' : S.results[i] === 'help' ? 'help' : (i === S.round && S.phase !== 'start' && !S.bonus ? 'now' : '')) + '"></i>';
+    var h = ''; for (var i = 0; i < ROUNDS; i++) h += '<i class="' + (S.results[i] === 'ok' ? 'ok' : S.results[i] === 'fix' ? 'fix' : S.results[i] === 'help' ? 'help' : (i === S.round && S.phase !== 'start' && !S.bonus ? (S.helped ? 'now help' : 'now') : '')) + '"></i>';
     $('dots').innerHTML = h;
   }
   function drawPlate(spots) {
