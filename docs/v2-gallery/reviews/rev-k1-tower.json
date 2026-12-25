@@ -1,0 +1,25 @@
+{
+  "seat": "REV-K1-TOWER",
+  "reviewer": "Enterprise session_01JPKZXDSYPw7HZBdZUg2t7c (built none of Word Tower or K1-TOWER; wrote the K1-AUDITION 3b findings it answers)",
+  "exact": "bac9f9a85e996a632d5e372b8d6e38a50a1dd93e",
+  "builder": "session_013cXNjeb7kej1xYMnquy8eT",
+  "when": "2026-12-25 23:00 UTC",
+  "verdict": "NOT PASSED",
+  "must": [
+    "MUST-1 (made by this change): the sea's lines, now said aloud on Level 1 (sail.js say -> o.onSay -> S.speak), cut each other at every gate. 'Rocks! Steer into the lit gap.' is cut after 0.5 s by 'Follow the beam!' 4 of 4 times at 390 (R1-2) and 6 of 6 at 1366 (R1-1); 'Follow the beam!' is then cut by another 'Follow the beam!' or by the next message (0.5-1.0 s); 'Bump! Steer around the rocks.' is cut by 'Rocks!' after 2 s. A first reader hears 'Rocks! St-' then 'Follow the be-' about 6 times a night. Fix: in onSay, do not speak when a line is still being said or one was said in the last ~3 s (or say only one sea line per gate), and never over the message; a test that counts cut lines (stand-in voice: docs/v2-all/handoffs/rev-k1-tower/voice.js logs 'CUT')."
+  ],
+  "checked_ok": [
+    "word-tower.js on the exact commit: FAILS 0 (bank 100 floors; R2-5 at 1366 unchanged; R1-2 390 and R1-1 1366: Watch me first, 13 s idle re-ask, no bump, 3 messages).",
+    "Watch me (1366 R1-1, 390 R1-2, 1366 R1-3 muted): before the first message, on a message of its own (Mendy / the cat on the mat), a hand on the answer, the answer lit, the line in text; spoken 'Watch me first. Who has a red ball? Who means a person. Mendy is a person. I tap Mendy.' and not cut; ends after the voice (7.9-8.1 s) or on My turn; muted it runs on its own 8 s clock and shows everything. Never scored: firsts count only his own messages (8 of 8 muted run).",
+    "Plain lines: 'Who means people. Find the boys who dig.', 'A spot means a place...', 'When means a time...' heard on misses.",
+    "Idle re-ask: once, 12 s after the last touch ('Who has the bag? Tap the name. Tap the word in the message.'); 30 s idle gives no answer and no credit (reminders 1, the message stays).",
+    "No bumps while he reads: no 'Bump!' while a message was open in 3 runs; one 'Bump! Steer around the rocks.' at 1366 came after his answer, while sailing.",
+    "All three runs to the end card, 0 page errors; Levels 2+ unchanged (easy() is R1 only)."
+  ],
+  "should": [
+    "The second-miss How to do it on R1 still begins 'Read the question: what must you find? Read the message word by word.' A first reader: 'Listen to the question.' (R1 only)."
+  ],
+  "hos_question": "Builder's HOS QUESTION stands: whole message read aloud on Level 1, or only the question.",
+  "limits": ["Sound not heard: speech is a stand-in that logs start, end and cuts (300 ms + 70 ms a character).", "R1-3 played muted only; R1-4+ not played."],
+  "probe": "docs/v2-all/handoffs/rev-k1-tower/tower-play.js + voice.js (node tower-play.js W H tag RDG.L01.0x missAt idleAt; MUTE=1 for muted); built from the exact commit with v2/build.js"
+}
