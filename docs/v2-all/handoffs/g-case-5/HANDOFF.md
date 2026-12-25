@@ -28,8 +28,21 @@ right answer, snatched up in the street), 044 distinct success cue (page + spark
 - Test: `v2/tests/case.js` samples facing every 100 ms in the 1366 chase run (no front pose while running, >= 8 stride frames, a leap,
   Reb Tzvi never moves along the street facing us, side run faces its way, place nearer).
 
+- Witness (W.visit, second case note): was a no-op in the chase; now steps out at the door of the place they run to (c1 baker, c2 clerk,
+  c3 the men by the Herald, c4 the porter, c5 the workers), facing them. The place and witness keep their colour through the dusk haze.
+- Art placed (catalog "used by" updated): game-e4-boys-run, -leap, -bump, game-e4-tzvi-run.
+
+## Proof (played as a made-up boy, swiftshader emulation, not a Chromebook)
+- 1366x768, M1, a whole 20-note run: 0 page errors; boys pose 'run' with 700 stride frames over 570 m; 4 case-note scraps picked up by
+  16 right; witness out at 8 right; place 95 m -> 58 m at 19 right; three-star end card.
+- 390x844, M1, whole run: 0 page errors; Reb Tzvi seen running in from the side (vx +5.5, facing right), never moving along the street
+  facing us (backwards counter 0); at the catch the boys turn round to us (pose 'front') before the market stalls and the baker.
+- `v2/tests/case.js` before the Tzvi-entry fix: OKS 36, FAILS 1 (my own new facing check: two one-frame samples at his reappearance,
+  fixed in 7a4d608). Re-run on 1134108: **OKS 37, FAILS 0** (532 s), the facing check included.
+- Screens kept out of the project (rule); before/after pairs were looked at: boys front-facing while running away (before) vs back-view stride (after).
+
 ## Next step
-1. Play proof at 1366 + 390 (screens in this folder), run `bash /tmp/lane.sh --run ~/job v2/tests/case.js`.
+1. Fresh reviewer: seat REV-G-CASE-5 (cold play at 1366 + 390, keys/touch, a miss, Calm, a whole run per size).
 2. Next layer (proof 2): the witness (W.visit is a no-op in the chase) waits at the place and hands over the clue; a fork at each case note
    where the gate answer picks the alley; Reb Tzvi back strip when CASE-RUN-2 arrives.
 
