@@ -44,6 +44,20 @@
   #banner.on { opacity: 1; } #banner b { display: block; font-size: 30px; } #banner span { font-size: 18px; }
   #toast { position: fixed; left: 50%; top: 116px; transform: translateX(-50%); z-index: 6; background: rgba(20,30,50,.8); color: #fff; padding: 6px 16px; border-radius: 14px; font-size: 20px; opacity: 0; transition: opacity .3s; pointer-events: none; }
   #toast.on { opacity: 1; }
+  /* proof 10, SPLIT THE NET: the crew lays the crates of one fact in rows; he cuts the net into two parts he knows, then says how many */
+  #net { position: fixed; left: 50%; top: 52%; transform: translate(-50%, -50%); z-index: 7; display: none; background: rgba(250,246,234,.96); border: 5px solid #8a5a2b; border-radius: 22px; padding: 10px 14px 12px; box-shadow: 0 10px 30px rgba(0,0,0,.4); text-align: center; }
+  #netG { display: inline-grid; gap: 0; position: relative; margin-right: 150px; }
+  #netG .r { display: flex; gap: 2px; padding: 2px 6px; border-radius: 8px; cursor: pointer; position: relative; }
+  #netG .r img { width: var(--c); height: var(--c); display: block; }
+  #netG .r.p1 { background: rgba(43,179,232,.28); } #netG .r.p2 { background: rgba(255,177,40,.32); }
+  #netG .cut { height: 6px; margin: 1px 0; border-radius: 3px; background: transparent; cursor: pointer; }
+  #netG .cut.on { background: #d23b3b; box-shadow: 0 0 0 2px #fff; }
+  #netG .lab { position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); font: 800 22px Andika, system-ui, sans-serif; white-space: nowrap; color: #1d2433; }
+  #netT { font: 800 34px Andika, system-ui, sans-serif; margin-top: 6px; min-height: 42px; color: #1d2433; } #netT b { display: inline-block; min-width: 70px; border-bottom: 4px solid #8a5a2b; }
+  #netK { display: none; flex-wrap: wrap; gap: 6px; justify-content: center; max-width: 330px; margin: 6px auto 0; }
+  #netK button { width: 54px; height: 50px; font: 800 26px Andika, system-ui, sans-serif; border-radius: 12px; border: 3px solid #2b5f8a; background: #fff; }
+  #netK button.go { width: 120px; background: #ffc531; border-color: #a77800; }
+  @media (max-width: 600px) { #net { top: 56%; padding: 6px 8px 8px; } #netG { margin-right: 112px; } #netG .lab { font-size: 17px; } #netT { font-size: 26px; min-height: 32px; } #netK button { width: 46px; height: 44px; font-size: 22px; } #netK { max-width: 290px; } }
   .ov { position: fixed; inset: 0; z-index: 9; display: none; align-items: center; justify-content: center; background: rgba(15,25,45,.45); }
   .ov > div { background: #fffdf6; border-radius: 24px; padding: 20px 26px; max-width: 560px; width: 88vw; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); max-height: 92vh; overflow: auto; }
   .ov h2 { margin: 4px 0 8px; font-size: 30px; } .ov p { font-size: 19px; margin: 6px 0; }
@@ -65,6 +79,7 @@
 <div id="hud"><div id="hudT"></div><div id="hudN"></div></div>
 <div id="card"><b id="cardB"></b><small id="cardS"></small></div>
 <div id="hold"></div>
+<div id="net"><div id="netG"></div><div id="netT"></div><div id="netK"></div></div>
 <button id="pause" type="button" aria-label="Pause">⏸</button>
 <div id="pads"><button id="fastB" type="button">Faster<small>W</small></button><button id="slowB" type="button">Slower<small>S</small></button><button id="leftB" type="button">◀<small>Left</small></button><button id="rightB" type="button">▶<small>Right</small></button>
   <button id="boostB" type="button" class="off">Boost<small>B</small></button><button id="dropB" type="button">Drop<small>Space</small></button></div>
@@ -231,9 +246,53 @@ function judge(c, T, ok, how) {
   if (delivered >= TOTAL) setTimeout(endFlight, 1800); }
 function leave(T, after) { T.done = 2; setTimeout(() => { T.done = 1; T.el.remove(); if (T.m) T.sail = 1; }, after * 1000); }
 
+/* ---------- SPLIT THE NET (proof 10): one fact of each load, laid out as rows of crates; times2-3's way, two parts he knows ---------- */
+const TAUGHT = { T1: [0, 1, 2, 5, 10], T2: [0, 1, 2, 3, 4, 5, 6, 10], T3: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], T4: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] };
+const KNOWN = { T1: [1, 2, 5, 10], T2: [1, 2, 5, 10], T3: [1, 2, 3, 4, 5, 6, 10], T4: [1, 2, 3, 4, 5, 6, 10] };   /* parts he knew before this level's new tables */
+const NET = { open: false, ph: null, c: null, a: 0, b: 0, k: 0, typed: '', tries: 0, t0: 0, n: 0, ok: 0 };
+function armNet() {   /* after a landing: a crate of this load whose fact has a new table (3, 4, 6 at Sea Wind; 7, 8, 9 after) */
+  const t = TAUGHT[LVL.lv] || [], hard = (x) => t.includes(x) && [3, 4, 6, 7, 8, 9].includes(x) && !(KNOWN[LVL.lv] || []).includes(x);
+  const fits = (q) => (hard(+q.it.a) || hard(+q.it.b)) && Math.min(q.it.a, q.it.b) >= 2, c = HOLD.find((q) => q.re && fits(q)) || HOLD.find(fits);   /* a crate he missed comes first */
+  if (!c) return false;
+  const A = +c.it.a, Bb = +c.it.b, rows = hard(A) ? A : Bb, cols = rows === A ? Bb : A;   /* rows = the new table */
+  Object.assign(NET, { open: true, ph: 'split', c, a: rows, b: cols, k: 0, typed: '', tries: 0, t0: P.t, n: NET.n + 1 }); for (const k in keys) keys[k] = 0;
+  const G = $('netG'), sz = Math.max(14, Math.min(34, Math.floor(Math.min((innerWidth - 180) / cols, (innerHeight * 0.5) / rows) - 4))); G.style.setProperty('--c', sz + 'px'); G.innerHTML = '';
+  for (let r = 0; r < rows; r++) { if (r) { const cut = document.createElement('div'); cut.className = 'cut'; cut.dataset.k = r; cut.addEventListener('pointerdown', (e) => { e.stopPropagation(); netCut(r); }); G.appendChild(cut); }
+    const d = document.createElement('div'); d.className = 'r'; d.dataset.r = r; for (let i = 0; i < cols; i++) { const im = document.createElement('img'); im.src = '/pics/g1y-crate.webp'; im.alt = ''; d.appendChild(im); }
+    d.addEventListener('pointerdown', (e) => { e.stopPropagation(); netCut(r ? r : 1); }); G.appendChild(d); }
+  const K = $('netK'); K.innerHTML = ''; [1, 2, 3, 4, 5, 6, 7, 8, 9, 0, '⌫'].forEach((x) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = x; b.addEventListener('pointerdown', (e) => { e.stopPropagation(); netKey(String(x)); }); K.appendChild(b); });
+  const g = document.createElement('button'); g.type = 'button'; g.className = 'go'; g.textContent = 'Load it'; g.addEventListener('pointerdown', (e) => { e.stopPropagation(); netKey('go'); }); K.appendChild(g);
+  $('net').style.display = 'block'; $('netK').style.display = 'none'; $('labels').style.visibility = 'hidden'; $('banner').classList.remove('on'); netDraw();   /* only the net: no flags to read the answer from */
+  setCard(A + ' × ' + Bb + ' is ' + rows + ' rows of ' + cols + '. Cut it in two parts you know.', touch ? 'Tap a line between two rows. Then tap Load it.' : 'Up and down arrows move the cut. Then Space.'); snd('load', 0.5); return true; }
+function netCut(k) { if (NET.ph !== 'split') return; NET.k = clamp(k, 1, NET.a - 1); netDraw(); if (touch) netSplit(); }
+function netDraw() { const G = $('netG'), k = NET.k, ph = NET.ph;
+  G.querySelectorAll('.cut').forEach((c) => c.classList.toggle('on', +c.dataset.k === k));
+  G.querySelectorAll('.r').forEach((d) => { const r = +d.dataset.r; d.className = 'r' + (k ? (r < k ? ' p1' : ' p2') : ''); const old = d.querySelector('.lab'); if (old) old.remove(); });
+  if (k && ph !== 'split') { const rs = G.querySelectorAll('.r'); [[0, k], [k, NET.a - k]].forEach(([r0, n]) => { const L = document.createElement('div'); L.className = 'lab'; L.textContent = n + ' × ' + NET.b + ' = ' + n * NET.b; const mid = rs[r0 + ((n - 1) >> 1)]; mid.appendChild(L); }); }
+  $('netT').innerHTML = ph === 'total' ? 'Crates: <b>' + (NET.typed || '&nbsp;') + '</b>' : '';
+  $('netK').style.display = ph === 'total' && touch ? 'flex' : 'none'; }
+function netSplit() {   /* both parts must be facts he knows */
+  const k = NET.k, kn = KNOWN[LVL.lv] || [], ok = k && kn.includes(k) && kn.includes(NET.a - k);
+  if (!k) return setCard('Pick where to cut.', touch ? 'Tap a line between two rows.' : 'Up or down arrow. Then Space.');
+  if (!ok) { snd('miss', 0.5); NET.log = (NET.log || 0) + 1; const s = kn.filter((x) => x < NET.a && kn.includes(NET.a - x)).sort((x, y) => y - x)[0];
+    return setCard(k + ' rows and ' + (NET.a - k) + ' rows: you do not know one of these yet.', 'Cut so both parts are facts you know, like ' + s + ' rows and ' + (NET.a - s) + ' rows.', 'bad'); }
+  NET.ph = 'total'; netDraw(); snd('right', 0.5);
+  setCard(k * NET.b + ' and ' + (NET.a - k) * NET.b + '. How many crates in all?', touch ? 'Tap the number. Then tap Load it.' : 'Type the number. Then Enter.'); }
+function netKey(x) { if (NET.ph === 'split') return; if (x === 'go') return netTotal(); if (x === '⌫') NET.typed = NET.typed.slice(0, -1); else if (NET.typed.length < 3) NET.typed += x; netDraw(); }
+function netTotal() { if (!NET.typed) return; const v = +NET.typed, c = NET.c, ok = B.judge(LV.id, c.fi, v).ok, p1 = NET.k * NET.b, p2 = (NET.a - NET.k) * NET.b;
+  if (!NET.tries && !c.re) askedFirst++; log.push({ a: c.it.a, b: c.it.b, v, ok, re: c.re || NET.tries, how: 'net', t: +P.t.toFixed(1), kind: 'net', cut: NET.k, waitS: +(P.t - NET.t0).toFixed(1) });
+  if (ok) { if (!NET.tries && !c.re) { firstTry++; NET.ok++; } snd('right', 0.8); c.net = 1; drawHold(); setCard(c.it.a + ' × ' + c.it.b + ' = ' + c.v + '. Loaded!', p1 + ' + ' + p2 + ' = ' + c.v + '.', 'good'); NET.ph = 'done'; setTimeout(netClose, 1400); return; }
+  NET.tries++; misses++; row = 0; c.re = 1; missN[c.fi] = (missN[c.fi] || 0) + 1; snd('miss', 0.8); NET.typed = ''; netDraw(); drawHold();
+  setCard('Not ' + v + '. ' + p1 + ' + ' + p2 + ' = ?', NET.tries > 1 ? NET.k + ' rows of ' + NET.b + ' is ' + p1 + '. ' + (NET.a - NET.k) + ' rows of ' + NET.b + ' is ' + p2 + '. ' + p1 + ' + ' + p2 + ' = ' + c.v + '.' : 'Add the two parts.', 'bad'); }
+function netClose() { NET.open = false; NET.ph = null; $('net').style.display = 'none'; $('labels').style.visibility = ''; setCard(...ASK()); }
+
 /* ---------- input: keys, number pad, touch pads, tap a flag ---------- */
 const keys = {}; let started = false, paused = false, cardUntil = 0;
 addEventListener('keydown', (e) => { if ($('start').style.display === 'flex') { if (['Enter', 'NumpadEnter', 'Space'].includes(e.code)) { e.preventDefault(); go(); } return; }
+  if (NET.open && e.code !== 'KeyP' && e.code !== 'Escape') { e.preventDefault(); if (paused) return;
+    if (NET.ph === 'split') { if (e.code === 'ArrowUp' || e.code === 'KeyW') netCut((NET.k || NET.a) - 1); else if (e.code === 'ArrowDown' || e.code === 'KeyS') netCut((NET.k || 0) + 1); else if (['Space', 'Enter', 'NumpadEnter'].includes(e.code)) netSplit(); }
+    else if (NET.ph === 'total') { const m = e.code.match(/^(?:Digit|Numpad)(\d)$/); if (m) netKey(m[1]); else if (e.code === 'Backspace') netKey('⌫'); else if (['Enter', 'NumpadEnter', 'Space'].includes(e.code)) netKey('go'); }
+    return; }
   keys[e.code] = 1; if (['Space', 'Numpad0', 'NumpadEnter', 'Enter'].includes(e.code)) { e.preventDefault(); drop('key'); } if (e.code === 'KeyB' || e.code === 'ShiftLeft' || e.code === 'NumpadAdd') boost(); if (e.code === 'KeyP' || e.code === 'Escape') pause(!paused);
   if (e.code.startsWith('Arrow')) e.preventDefault(); P.goal = null; });
 addEventListener('keyup', (e) => { keys[e.code] = 0; });
@@ -313,8 +372,8 @@ function landStep(dt) {   /* glide down the line, touch just past the runway's n
   if (L.ph === 'glide') { P.v = lerp(P.v, Math.min(P.v, 17), ease(1.5, dt)); a += P.v * dt; b = lerp(b, 0, ease(1.6, dt)); P.h += wrapA(hd - P.h) * ease(2.2, dt);
     const k = clamp((a - L.a0) / (-15 - L.a0), 0, 1); P.y = lerp(L.y0, gy, k * k * (3 - 2 * k)); P.pitch = lerp(P.pitch, -0.08, ease(3, dt)); P.bank = lerp(P.bank, 0, ease(4, dt)); P.steer = 0;
     if (a >= -15) { L.ph = 'roll'; P.y = gy; snd('land', 0.8); } }
-  else if (L.ph === 'roll') { P.v = Math.max(0, P.v - 9 * dt); a += P.v * dt; b = lerp(b, 0, ease(3, dt)); P.h = hd; P.y = gy; P.pitch = lerp(P.pitch, 0, ease(4, dt)); if (P.v < 0.6) { L.ph = 'stop'; L.t = 0; load3(); setCard(...ASK()); snd('load', 0.7); banner(CAP + ' new crates', 'Find the boats and villages with the answers.'); } }
-  else if (L.ph === 'stop') { P.v = 0; if (L.t > 1.3) { L.ph = 'go'; L.t = 0; snd('boost', 0.5); } }
+  else if (L.ph === 'roll') { P.v = Math.max(0, P.v - 9 * dt); a += P.v * dt; b = lerp(b, 0, ease(3, dt)); P.h = hd; P.y = gy; P.pitch = lerp(P.pitch, 0, ease(4, dt)); if (P.v < 0.6) { L.ph = 'stop'; L.t = 0; load3(); setCard(...ASK()); snd('load', 0.7); if (!NET.open) banner(CAP + ' new crates', 'Find the boats and villages with the answers.'); } }
+  else if (L.ph === 'stop') { P.v = 0; if (L.t > 1.2 && NET.ph == null && !L.netAsked) { L.netAsked = 1; armNet(); } if (L.t > 1.3 && !NET.open) { L.ph = 'go'; L.t = 0; snd('boost', 0.5); } }
   else if (L.ph === 'go') { P.v = Math.min(CRUISE(), P.v + 14 * dt); a += P.v * dt; b = lerp(b, 0, ease(3, dt)); P.h = hd; const lift = clamp((P.v - CRUISE() * 0.5) / (CRUISE() * 0.3), 0, 1); P.y = Math.max(P.y + lift * 6 * dt, gy); P.pitch = lerp(P.pitch, lift * 0.14, ease(3, dt));
     if (P.y > gy + 6) { P.land = null; P.pitch = 0; if (started && HOLD.length) setCard(...ASK()); } }
   P.x = RW.cx + ux * a - uz * b; P.z = RW.cz + uz * a + ux * b; }
@@ -360,7 +419,7 @@ function endFlight() { if (P.done) return; P.done = true; snd('win', 0.8);
   window.__end = { stars, firstTry, askedFirst, delivered, misses, t: +P.t.toFixed(1) }; }
 ready.then(() => requestAnimationFrame(frame));
 window.__relief = { P, TG, HOLD, log, M, camera, scene, renderer, state: () => ({ x: +P.x.toFixed(1), z: +P.z.toFixed(1), h: +P.h.toFixed(3), v: +P.v.toFixed(1), landing: P.land ? P.land.ph : 0, ap: apNow ? { a: +apNow.a.toFixed(1), b: +apNow.b.toFixed(1), dh: +apNow.dh.toFixed(2) } : null, rw: RW, delivered, firstTry, askedFirst, misses, boosts: P.boosts, done: P.done, fps: meter.fps, aim: window.__aim,
-  hold: HOLD.map((c) => ({ fi: c.fi, a: c.it.a, b: c.it.b, v: c.v, re: c.re })), targets: TG.filter((t) => !t.done).map((t) => ({ v: t.v, x: +t.x.toFixed(1), z: +t.z.toFixed(1), right: t.right, kind: t.kind, ok: HOLD.some((c) => B.judge(LV.id, c.fi, t.v).ok) })) }) };
+  hold: HOLD.map((c) => ({ fi: c.fi, a: c.it.a, b: c.it.b, v: c.v, re: c.re })), net: NET.open ? { ph: NET.ph, a: NET.a, b: NET.b, k: NET.k, typed: NET.typed, fi: NET.c.fi, known: KNOWN[LVL.lv] } : null, netN: NET.n, netOk: NET.ok, targets: TG.filter((t) => !t.done).map((t) => ({ v: t.v, x: +t.x.toFixed(1), z: +t.z.toFixed(1), right: t.right, kind: t.kind, ok: HOLD.some((c) => B.judge(LV.id, c.fi, t.v).ok) })) }) };
 </script>
 </body>
 </html>

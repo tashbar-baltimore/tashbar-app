@@ -25,8 +25,23 @@ const WRONG = (process.env.WRONG || '').split(',').filter(Boolean).map(Number), 
   const key = async (k, on) => { on = !!on;   /* true/false always: a 0 or 1 here once made the phone driver lift its finger every loop */ const kk = { l: mode === 'numpad' ? 'Numpad4' : 'ArrowLeft', r: mode === 'numpad' ? 'Numpad6' : 'ArrowRight', w: mode === 'numpad' ? 'Numpad8' : 'KeyW', s: mode === 'numpad' ? 'Numpad2' : 'KeyS' }[k];
     if (touch && k !== 'w') { if (on === !!held[k]) return; const id = { l: '#leftB', r: '#rightB', s: '#slowB' }[k]; const bb = await p.locator(id).boundingBox(); if (on) { await p.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await p.mouse.down(); } else await p.mouse.up(); held[k] = on; return; }
     if (on && !held[k]) await p.keyboard.down(kk); if (!on && held[k]) await p.keyboard.up(kk); held[k] = on; };
+  const NETX = { log: [], waits: [], secs: [] };
   while ((Date.now() - t0) / 1000 < +maxS) {
     await p.waitForTimeout(90); const s = await st(); if (s.done) break;
+    if (s.net) {   // proof 10, SPLIT THE NET: cut the rows into two parts he knows (arrows + Space, or tap a line), then the total (type + Enter, or tap the pad + Load it)
+      const n = s.net, kn = n.known, NW = (process.env.WRONGNET || '').split(',').filter(Boolean).map(Number).includes(s.netN);
+      if (process.env.NETSHOTS && (NETX.lastPh !== n.ph + s.netN) && (NETX.shots = (NETX.shots || 0) + 1) <= 8) { NETX.lastPh = n.ph + s.netN; await p.waitForTimeout(300); await p.screenshot({ path: process.env.NETSHOTS + '-' + NETX.shots + '-' + n.ph + '.png' }); }
+      if (!NETX.t0) NETX.t0 = Date.now();
+      if (WAIT && NETX.waited !== s.netN) { NETX.waited = s.netN; const a = await st(); await p.waitForTimeout(WAIT); const z = await st(); NETX.waits.push({ ms: WAIT, counted: z.askedFirst - a.askedFirst + z.firstTry - a.firstTry, sameNet: JSON.stringify(z.net) === JSON.stringify(a.net) }); continue; }
+      if (n.ph === 'split') { const good = kn.filter((x) => x < n.a && kn.includes(n.a - x)).sort((x, y) => y - x)[0], bad = [...Array(n.a - 1).keys()].map((x) => x + 1).find((x) => !(kn.includes(x) && kn.includes(n.a - x)));
+        const want = NW && bad && !NETX.badCut ? (NETX.badCut = bad) : good;
+        if (touch) await p.locator('#netG .cut[data-k="' + want + '"]').tap(); else { if (n.k !== want) { await p.keyboard.press(n.k > want ? 'ArrowUp' : 'ArrowDown'); continue; } await p.keyboard.press('Space'); }
+        await p.waitForTimeout(250); continue; }
+      if (n.ph === 'total') { const v = n.a * n.b, typed = NW && !NETX.badTotal ? (NETX.badTotal = v + n.b) : v; NETX.log.push({ fact: n.a + '×' + n.b, cut: n.k + '+' + (n.a - n.k), typed, ok: typed === v });
+        if (touch) { for (const ch of String(typed)) await p.locator('#netK button', { hasText: new RegExp('^' + ch + '$') }).tap(); await p.locator('#netK button.go').tap(); }
+        else { for (const ch of String(typed)) await p.keyboard.press((mode === 'numpad' ? 'Numpad' : 'Digit') + ch); await p.keyboard.press(mode === 'numpad' ? 'NumpadEnter' : 'Enter'); }
+        await p.waitForTimeout(400); if (typed === v) { NETX.secs.push(+((Date.now() - NETX.t0) / 1000).toFixed(1)); NETX.t0 = 0; } continue; }
+      continue; }
     if (MAN || !touch) { MT.loops++; MT.apLoops += await p.evaluate(() => window.__relief.P.goal ? 1 : 0); }   /* the autopilot never flies for him */
     if (s.landing && !wasLanding) landings++; wasLanding = s.landing; if (s.landing && OFFM && OFFR.ph && !OFFR.done) { OFFR.landed = true; OFFR.landAt = OFFR.landAt || { ap: s.ap, v: s.v, prev: OFFR.lastAp || null }; } if (OFFM && !OFFR.done && s.ap) OFFR.lastAp = { a: s.ap.a, b: s.ap.b, dh: s.ap.dh, v: s.v };   /* where he was when the game landed him */
     if (lastAp && !s.landing && !s.hold.length && ((s.ap && s.ap.a < lastAp.a - 50) || (!s.ap && lastAp.a > -45)) && /Come round/.test(lastCard)) comeRounds.push(lastCard);
@@ -71,7 +86,7 @@ const WRONG = (process.env.WRONG || '').split(',').filter(Boolean).map(Number), 
   const out = await p.evaluate(() => ({ hangar: JSON.parse(localStorage.getItem('sky-command') || 'null'), probe: window.__probe ? window.__probe.report() : null, plane: window.__relief.M.planeFile, dropsLog: window.__drops, end: window.__end || null, s: window.__relief.state(), log: window.__relief.log }));
   if (shots) await p.screenshot({ path: shots + '-end.png' });
   const secs = (Date.now() - t0) / 1000, right = out.log.filter((x) => x.ok).length;
-  console.log(JSON.stringify({ hangar: out.hangar, manual: MAN || !touch ? { loops: MT.loops, autopilotLoops: MT.apLoops, taps } : undefined, mode, W, H, wait: WAIT, secs: Math.round(secs), end: out.end, right, wrong: out.log.filter((x) => !x.ok).length, factsPerMin: +(right / secs * 60).toFixed(1), dropsLog: process.env.DBG ? out.dropsLog : undefined, attemptsPerMin: +(out.log.length / secs * 60).toFixed(1),
+  console.log(JSON.stringify({ net: { n: out.s.netN, ok: out.s.netOk, log: NETX.log, secs: NETX.secs, waits: NETX.waits, badCut: NETX.badCut || null, lessons: out.log.filter((x) => x.kind === 'net') }, hangar: out.hangar, manual: MAN || !touch ? { loops: MT.loops, autopilotLoops: MT.apLoops, taps } : undefined, mode, W, H, wait: WAIT, secs: Math.round(secs), end: out.end, right, wrong: out.log.filter((x) => !x.ok).length, factsPerMin: +(right / secs * 60).toFixed(1), dropsLog: process.env.DBG ? out.dropsLog : undefined, attemptsPerMin: +(out.log.length / secs * 60).toFixed(1),
     drops, landings, comeRounds, idle, pause: pz, plane: out.plane, probe: out.probe, offTest: OFFM ? OFFR : undefined, boosts, retaps: taps, gameFactsPerMin: out.end ? +(right / out.end.t * 60).toFixed(1) : null, ts: out.log.map((x) => x.t), waits: waits.length, waitFair: waits.every((w) => w.countedWhileWaiting === 0 && w.holdSame && w.lostTargets === 0), fps: out.s.fps, errs: errs.slice(0, 6) }));
   await b.close();
 })();
