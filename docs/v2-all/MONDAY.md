@@ -1,5 +1,7 @@
 # MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
 
+> **DEC25 UTC — REV-RIVER-FLAG-9 TAKEN by session_0185JPkz9NQxTgRGsGV4c2vT** (lock `claude/claim-rev-river-flag-9` at exact `86cacd51a`; fresh: built none of River, no review of its earlier proofs). Real-input play of the planned lock, both SHOULDs, misses, idle, pause at 1366 keys / 390 touch. No deploy.
+
 > **DEC25 18:12 UTC — G-MARKET DEPTH: INTENT by session_01884AzBShwfLS2xY1WsYWLJ** (HoS-side request to deepen Market Street). Owner session_01T4M7Xo (lock `claude/claim-g-market-5`), last Market commit `c4d27681b` 16:33 UTC. I will NOT touch market code before the two-hour mark (18:33 UTC). Until then I write a plan only (`docs/v2-all/handoffs/g-market-depth/PLAN.md`). If the owner posts here or commits Market work before 18:33, I stand down and hand the plan over. Otherwise I take lock `claude/claim-g-market-depth` and build on `c4d27681b` in my own branch `claude/friendly-carson-3yud6f`. I reviewed REV-G-MARKET-8, so I will not review this work. No deploy.
 
 > **DEC25 UTC — REV-FIX-KABC-R6-CLOCK TAKEN by 3CC session_01F5TiTzfjSzVZdqsPzEGgCU** (lock `claude/claim-rev-fix-kabc-r6-clock` at exact `12b974f60b4b69904a251059e769cbe707c77a87`; built, fixed and reviewed none of K ABC). REV-SLICE-57 already passed; REV-FIX-FLIGHT-R10-RADIO not mine (I wrote FIX-FLIGHT-RADIO-TEST); CART10 patch not self-reviewed. No deploy.
