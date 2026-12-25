@@ -1,0 +1,13 @@
+diff --git a/tests/lib/shell-city.js b/tests/lib/shell-city.js
+index 0a17ddc3..39a8bb89 100644
+--- a/tests/lib/shell-city.js
++++ b/tests/lib/shell-city.js
+@@ -101,7 +101,7 @@ module.exports.page = async function (pg, map) {
+       o.cheerTools = pageOf('arena').querySelectorAll('.tlk-tool[data-cy="cheer"]').length === 6;
+       click('arena', '[data-cy="pw"][data-k="split"]'); await until(() => calls('arPower').length); const pw = calls('arPower')[0]; o.power = !!(pw && pw[1] === '4821' && pw[2] === 'split' && pw[3] === 0);
+       click('arena', '[data-cy="cheer"][data-k="yasher"]'); await until(() => calls('arCheer').length); o.cheer = JSON.stringify(calls('arCheer')[0]) === JSON.stringify(['arCheer', '4821', 'yasher']);
+-      const n0 = SRV.pendingEv.length; await sleep(60); click('arena', '.cy-op[data-cy="ans"]'); await until(() => calls('arAnswer').length); await sleep(60);
++      const n0 = SRV.pendingEv.length; await until(() => !window.SHC.arena.busy); await sleep(60); click('arena', '.cy-op[data-cy="ans"]');   /* the power-up's reply first: the duel takes no answer while it is out (R.busy); on a slow runner it came after the old 60 ms and the tap was dropped (FIX-KIT-FLAKES, candidate run 13 part 3) */ await until(() => calls('arAnswer').length); await sleep(60);
+       const an = calls('arAnswer')[0]; o.answer = !!(an && an[1] === '4821' && an[2] === 0 && typeof an[3] === 'number'); o.ev = SRV.pendingEv.length > n0 && SRV.pendingEv[SRV.pendingEv.length - 1].phase === 'arena';
+       o.answered = !!pageOf('arena').querySelector('.cy-ops.cy-done');
+       const R = window.SHC.arena; POLL = { state: 'done', res: { winner: 'MADEUP-OTHER', hs: 2, gs: 5 }, review: R.m.qs.map(q => ({ q: q.q, o: q.o, a: q.a, me: (q.a + 1) % q.o.length, them: q.a, pic: '' })), shake: {} };

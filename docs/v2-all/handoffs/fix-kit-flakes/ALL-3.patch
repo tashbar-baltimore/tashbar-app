@@ -1,0 +1,42 @@
+diff --git a/src/BonusOffer.html b/src/BonusOffer.html
+index 98cb4e73..8db5ee24 100644
+--- a/src/BonusOffer.html
++++ b/src/BonusOffer.html
+@@ -138,6 +138,7 @@
+       var r = A.res;
+       if (A.view === 'result' && r && r !== BT.seen && OKS[r.outcome]) {
+         BT.seen = r; var id = r.id || r.skill || ''; BT.last = { id: id, at: Date.now(), shown: false };
++        try { if (W.OB && OB.quietSync) OB.quietSync(); } catch (e) {}   /* the quiet / solemn body classes follow the screen on their own 250 ms timer: bring them to THIS Done screen first, so a quiet lesson a moment ago cannot hide this offer (FIX-KIT-FLAKES, bonus offer 390px) */
+         if (young() || calmNow(id)) { BT.last.shown = true; return; }
+         var last = BT.last;
+         setTimeout(function () { if (BT.last !== last) return; decide(id, function () { return A.view === 'result' && A.res === r; }).then(function (o) { if (o) last.shown = true; }); }, 1200);
+diff --git a/tests/lib/k1fast.js b/tests/lib/k1fast.js
+index fdf601c3..eaa59ea0 100644
+--- a/tests/lib/k1fast.js
++++ b/tests/lib/k1fast.js
+@@ -15,8 +15,11 @@ module.exports = async function (browser, openPage, K) {
+     const ms = Date.now() - t0;
+     if (!ok) out.fails.push('K-1 FIRST: a K boy on a K-1 Chromebook did not see PLAY within 8 seconds');
+     await pg.waitForFunction(() => typeof BANK_ALL !== 'undefined' && Object.keys(BANK_ALL).length > 500, null, { timeout: 120000 }); await pg.waitForTimeout(15000);
+-    const k = await require('./k1home.js')(pg); k.fails.forEach(f => out.fails.push('K-1 FIRST (after everything loaded): ' + f));
++    /* the lesson count first: k1home.js ends by putting the page back (tl-k1only off, the boy it found), so he is no longer K-1, and on this
++       K-1-first load Speed.js then reloads the page within 400 ms (on purpose). An evaluate after it could meet that reload: "Execution context
++       was destroyed" (FIX-KIT-FLAKES, candidate run 13 part 1). Same check, read before the page is put back. */
+     const n = await pg.evaluate(() => Object.keys(BANK_ALL).length); if (n < 1000) out.fails.push('K-1 FIRST: only ' + n + ' lessons loaded');
++    const k = await require('./k1home.js')(pg); k.fails.forEach(f => out.fails.push('K-1 FIRST (after everything loaded): ' + f));
+     errs.forEach(e => out.fails.push('K-1 FIRST page: ' + e));
+     if (!out.fails.length) out.oks.push('K-1 first: on a K-1 Chromebook a K boy sees PLAY in ' + (ms / 1000).toFixed(1) + ' s; after everything loads the K-1 rules still hold and all ' + n + ' lessons are there');
+   } catch (e) { out.fails.push('K-1 FIRST check crashed: ' + String(e).slice(0, 200)); }
+diff --git a/tests/lib/shell-city.js b/tests/lib/shell-city.js
+index 0a17ddc3..39a8bb89 100644
+--- a/tests/lib/shell-city.js
++++ b/tests/lib/shell-city.js
+@@ -101,7 +101,7 @@ module.exports.page = async function (pg, map) {
+       o.cheerTools = pageOf('arena').querySelectorAll('.tlk-tool[data-cy="cheer"]').length === 6;
+       click('arena', '[data-cy="pw"][data-k="split"]'); await until(() => calls('arPower').length); const pw = calls('arPower')[0]; o.power = !!(pw && pw[1] === '4821' && pw[2] === 'split' && pw[3] === 0);
+       click('arena', '[data-cy="cheer"][data-k="yasher"]'); await until(() => calls('arCheer').length); o.cheer = JSON.stringify(calls('arCheer')[0]) === JSON.stringify(['arCheer', '4821', 'yasher']);
+-      const n0 = SRV.pendingEv.length; await sleep(60); click('arena', '.cy-op[data-cy="ans"]'); await until(() => calls('arAnswer').length); await sleep(60);
++      const n0 = SRV.pendingEv.length; await until(() => !window.SHC.arena.busy); await sleep(60); click('arena', '.cy-op[data-cy="ans"]');   /* the power-up's reply first: the duel takes no answer while it is out (R.busy); on a slow runner it came after the old 60 ms and the tap was dropped (FIX-KIT-FLAKES, candidate run 13 part 3) */ await until(() => calls('arAnswer').length); await sleep(60);
+       const an = calls('arAnswer')[0]; o.answer = !!(an && an[1] === '4821' && an[2] === 0 && typeof an[3] === 'number'); o.ev = SRV.pendingEv.length > n0 && SRV.pendingEv[SRV.pendingEv.length - 1].phase === 'arena';
+       o.answered = !!pageOf('arena').querySelector('.cy-ops.cy-done');
+       const R = window.SHC.arena; POLL = { state: 'done', res: { winner: 'MADEUP-OTHER', hs: 2, gs: 5 }, review: R.m.qs.map(q => ({ q: q.q, o: q.o, a: q.a, me: (q.a + 1) % q.o.length, them: q.a, pic: '' })), shake: {} };
