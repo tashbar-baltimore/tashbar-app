@@ -126,6 +126,34 @@ const MODELS = {
   'game-rock-2': () => { rs = 19; return { parts: [P('rock', tex(move(ico(0.55, 1, C.rock, 0.18, 0.7), 0, 0.3, 0), 'game-tex-granite', 1.5))] }; },
   'game-peak-2': () => { rs = 41; const m = tex(xf(ico(4, 1, C.rock, 0.12, 1), v => [v[0], Math.max(0, v[1] * 1.6 + 1.2), v[2]]), 'game-tex-granite', 4);
     return { parts: [P('peak', retag(m, y => y > 5.0 ? { id: 'game-tex-snow', tile: 4 } : y < 1.4 ? { id: 'game-tex-meadow', tile: 4 } : undefined))] }; },
+  /* Island Relief: low coastal terrain at metre scale, with library paintings only. */
+  'game-island-sea': () => {
+    rs = 817; const n = 28, radii = Array.from({length:n}, (_, i) => 1 + 0.047*Math.sin(i*1.9) + 0.065*Math.cos(i*0.81));
+    const ring = (r,y) => radii.map((k,i)=>[r*k*Math.cos(i*2*Math.PI/n),y,r*k*Math.sin(i*2*Math.PI/n)*0.88]);
+    const a=ring(33,-0.45), b=ring(31.6,0.55), c=ring(26.1,1.45), d=ring(22.0,2.7);
+    const sand=G(), grass=G(), edge=G();
+    for(let i=0;i<n;i++){const j=(i+1)%n;
+      quad(edge,a[i],b[i],b[j],a[j],col(C.rockLight));
+      quad(sand,b[i],c[i],c[j],b[j],col('#e8d3a5'));
+      quad(grass,c[i],d[i],d[j],c[j],col(C.meadow));
+      tri(grass,d[i],[0,3,0],d[j],col(C.meadow));
+    }
+    const rocks=merge(...[2,5,9,12,17,20,24].map((i,k)=>move(scale(ico(1.35+(k%3)*0.28,0,C.rock,0.12,0.55),1.3,1,0.88),b[i][0]*0.96,0.5,b[i][2]*0.96)));
+    const dock=merge(...Array.from({length:9},(_,i)=>box(-2.1,0.9,24+i*0.85,2.1,1.18,24.76+i*0.85,C.wood)),...[-1.6,1.6].flatMap(x=>[25,28,31].map(z=>move(cyl(0.22,0.2,2,7,C.woodDark,{y0:-0.65}),x,0,z))));
+    return {parts:[P('shore',merge(tex(edge,'game-tex-granite',4),tex(sand,'game-tex-trail',5,'#f3dda4'))),P('meadow',tex(grass,'game-tex-meadow',5)),P('shoreRocks',tex(rocks,'game-tex-granite',2)),P('dock',tex(dock,'game-tex-planks',2))]};
+  },
+  /* Island Relief: unarmed civilian grass runway, use y=0 at surface base and +z along the runway. */
+  'game-airstrip': () => {
+    const turf=tex(slab(15,0.10,40,0.035,C.meadow),'game-tex-meadow',4,'#8bb479');
+    const markings=merge(...Array.from({length:8},(_,i)=>box(-0.15,0.105,-16+i*4.5,0.15,0.13,-13+i*4.5,C.snow)),box(-4.6,0.105,-17.8,4.6,0.13,-17.4,C.snow),box(-4.6,0.105,17.4,4.6,0.13,17.8,C.snow));
+    const walls=tex(box(9,0,-9,13,2.6,-5,C.wood),'game-tex-planks',2);
+    const door=box(10.05,0.05,-4.97,11.95,2.2,-4.91,C.woodDark);
+    const roofMesh=G(), rc=col(C.roof); quad(roofMesh,[8.7,2.6,-9.3],[8.7,2.6,-4.7],[11,3.55,-4.7],[11,3.55,-9.3],rc); quad(roofMesh,[11,3.55,-9.3],[11,3.55,-4.7],[13.3,2.6,-4.7],[13.3,2.6,-9.3],shade(rc,0.86)); tri(roofMesh,[8.7,2.6,-4.7],[13.3,2.6,-4.7],[11,3.55,-4.7],col(C.woodDark)); tri(roofMesh,[13.3,2.6,-9.3],[8.7,2.6,-9.3],[11,3.55,-9.3],col(C.woodDark)); const roof=roofMesh;
+    const pole=move(cyl(0.11,0.085,4.3,9,C.stoneDark),-9,0,13);
+    const sock=G(), segs=[0,0.5,1,1.5,2], r0=[0.42,0.36,0.29,0.21,0.14]; const nozzle=(x,r,i)=>[x,4.05+r*Math.cos(i*Math.PI/4)-0.17*x,13+r*Math.sin(i*Math.PI/4)];
+    for(let k=0;k<4;k++) for(let i=0;i<8;i++){const j=(i+1)%8,a=nozzle(segs[k],r0[k],i),b=nozzle(segs[k],r0[k],j),c=nozzle(segs[k+1],r0[k+1],j),d=nozzle(segs[k+1],r0[k+1],i),h=col(k%2?'#f0e8de':'#c8583f');quad(sock,a,b,c,d,h);quad(sock,d,c,b,a,shade(h,0.85));}
+    return {parts:[P('grassRunway',turf),P('paintedMarkings',markings),P('shed',merge(walls,door,roof)),P('windsockPole',pole),P('windsock',move(sock,-9,0,0))]};
+  },
   'game-island-2': () => { rs = 53; const top = xf(cyl(2.4, 2.4, 0.4, 9, C.meadow), v => [v[0] * (1 + 0.06 * rnd()), v[1], v[2]]);
     const under = xf(cyl(2.3, 0.2, 2.2, 9, C.stoneDark), v => [v[0], -v[1], v[2]]);
     return { parts: [P('island', merge(tex(under, 'game-tex-canyon', 3), retag(tex(top, 'game-tex-trail', 3), (y) => y > 0.39 ? { id: 'game-tex-meadow', tile: 4 } : undefined)))] }; },
