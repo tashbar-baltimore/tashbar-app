@@ -47,7 +47,9 @@
     { name: 'The Clock-Tower Lanes', bg: '/pics/g1-clock-tower-town-bg.webp', go: 'Mission 2: The Clock-Tower Lanes. Pick the right way at every corner.', ms: ['sure'] },
     { name: 'The Race Home', bg: '/pics/mkt-street-evening.webp', go: 'Mission 3: The Race Home. Beat Dovi to Zeidy\'s door!', ms: ['pass', 'clean'] }];
   function mOf(at) { return at <= 1 ? 1 : at <= 4 ? 2 : 3; }   /* the stretch after errand at+1 (at -1 = from Zeidy's house to the first shop) */
-  function mStar(m) { return m === 2 ? R.mCorner[1] > 0 && R.mCorner[1] - R.mCorner[0] <= 1 && R.mMiss[2] <= 1 : R.mMiss[m] <= 1; }
+  /* REV-G-MARKET-6: a star means the words came true. Mission 2 = every corner right; Mission 3 = beat Dovi home. */
+  function raceWon() { return !!(R.race && R.race.rival < RUN); }
+  function mStar(m) { return m === 2 ? R.mCorner[1] > 0 && R.mCorner[1] === R.mCorner[0] && R.mMiss[2] <= 1 : m === 3 ? raceWon() && R.mMiss[3] <= 1 : R.mMiss[m] <= 1; }
   var Q = new URLSearchParams(location.search), FROM = Q.get('from') === 'lesson';
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var STARS = {}; try { STARS = JSON.parse(localStorage.getItem('mk-stars') || '{}'); } catch (e) {}
@@ -597,7 +599,7 @@
   }
   function missionLine() { return '<p class="mk-mstars">' + [1, 2, 3].map(function (m) { return (mStar(m) ? '⭐ ' : '☆ ') + esc(MISSION[m].name); }).join(' · ') + '</p>'; }
   /* the race result: a line of its own, never instead of the stars (MONDAY: medals never stand in for getting the math right) */
-  function race() { var won = R.race.rival < RUN, best = {}; try { best = JSON.parse(localStorage.getItem('mk-race') || '{}') || {}; } catch (x) {}
+  function race() { var won = raceWon(), best = {}; try { best = JSON.parse(localStorage.getItem('mk-race') || '{}') || {}; } catch (x) {}
     var b = best[R.lv] || { wins: 0, apples: 0 }, had = !!best[R.lv], rec = R.race.apples > b.apples; if (won) b.wins++; if (rec) b.apples = R.race.apples; best[R.lv] = b;
     try { localStorage.setItem('mk-race', JSON.stringify(best)); } catch (x) {}
     return '<p class="mk-race' + (won ? ' won' : '') + '"><img src="' + PIC.dovi + '" alt="">' + (won ? 'You beat Dovi to Zeidy\'s door!' : 'Dovi got there first with the challos. Race him again!') +

@@ -310,7 +310,7 @@ module.exports = async function (browser) {
   /* G-MARKET-5 (2026-12-25): a whole run as a boy who knows the skill. Every errand right; at each corner he steers to the right sign as
      soon as the signs show (before the wagon has to stop). Want: a corner on every other stretch (4 of the 8), all 4 the right way, the
      wagon never waits, and each corner stretch's mission ('Pick the right way before the wagon stops') done. */
-  async function g2run(w, h, lvId, missFirst) {   /* missFirst: the first n errand cards answered wrong once each (a boy who struggles at the start) */
+  async function g2run(w, h, lvId, missFirst, forceWin) {   /* forceWin: Dovi is put back at the start before the end card, so the won card (and its star) is checked too */   /* missFirst: the first n errand cards answered wrong once each (a boy who struggles at the start) */
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], tag = 'GAMES 2.0 run ' + lvId + ' ' + w + 'x' + h;
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
     await pg.addInitScript(() => { window.GKIT_SPEED = 2; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; window.parent.postMessage = function () {}; try { localStorage.setItem('mk-drove', '1'); } catch (e) {} });
@@ -343,20 +343,24 @@ module.exports = async function (browser) {
       }
       const z = await D();
       /* ADOPTED 19:43: three missions; the end card gives a mission star each (all right here, so 3 of 3) */
+      if (forceWin) await pg.evaluate(() => { window.__market.state().race.rival = 0; });
       const pay = await pg.$('.gk-pay button, .gk-payoff button'); if (pay) { await pay.click().catch(() => {}); await pg.waitForSelector('.mk-end', { timeout: 10000 }).catch(() => {}); }
       const ms = await pg.evaluate(() => (document.querySelector('.mk-mstars') || {}).textContent || '');
+      /* REV-G-MARKET-6 MUST 1: "Beat Dovi to Zeidy's door!" -- the Race Home star only when the end card says he won */
+      const won = await pg.evaluate(() => !!document.querySelector('.mk-end .mk-race.won')), rs = won ? '⭐' : '☆';
       if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, 'g2run-' + lvId + '-' + w + '-end.png') });
-      if (corners !== 3) bad('want a corner on each of the 3 stretches of mission 2, got ' + corners);
+      if (forceWin && !won) bad('Dovi was put behind, yet the end card does not say he won the race');
+      else if (corners !== 3) bad('want a corner on each of the 3 stretches of mission 2, got ' + corners);
       else if (bgs.join(',') !== '1,1,1,2,2,2,3,3,3') bad('the 9 stretches are not missions 1,1,1,2,2,2,3,3,3 (' + bgs.join(',') + ')');
       else if (z.s.cornerWaits) bad('the wagon waited at a corner ' + z.s.cornerWaits + ' times though he picked as soon as the signs showed');
       else if (sure !== 3) bad('the corner mission (right way before the wagon stops) was done on ' + sure + ' of 3 corner stretches');
-      else if (missFirst ? !/^☆ The Shop Run · ⭐ The Clock-Tower Lanes · ⭐ The Race Home/.test(ms.trim()) : ((ms.match(/⭐/g) || []).length !== 3 || !/Shop Run/.test(ms) || !/Clock-Tower Lanes/.test(ms) || !/Race Home/.test(ms))) bad('the end card mission stars are wrong for ' + (missFirst ? missFirst + ' misses in mission 1' : 'a run with no misses') + ' ("' + ms + '")');
-      else out.oks.push('Market Street ' + tag + ': a whole run of 3 missions' + (missFirst ? ' with ' + missFirst + ' misses in mission 1' : '') + ' (stretches ' + bgs.join(',') + '), a corner on each stretch of mission 2, all the right way with no wait, each corner mission done, end card "' + ms + '"');
+      else if (ms.trim() !== (missFirst ? '☆' : '⭐') + ' The Shop Run · ⭐ The Clock-Tower Lanes · ' + rs + ' The Race Home') bad('(race ' + (won ? 'won' : 'lost') + ') '+'the end card mission stars are wrong for ' + (missFirst ? missFirst + ' misses in mission 1' : 'a run with no misses') + ' ("' + ms + '")');
+      else out.oks.push('Market Street ' + tag + ': a whole run of 3 missions' + (missFirst ? ' with ' + missFirst + ' misses in mission 1' : '') + ' (stretches ' + bgs.join(',') + '), a corner on each stretch of mission 2, all the right way with no wait, each corner mission done, race ' + (won ? 'won' : 'lost') + ', end card "' + ms + '"');
     } catch (e) { bad('after ' + corners + ' corners: ' + String(e).split('\n')[0].slice(0, 220)); if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, 'g2run-' + lvId + '-' + w + '-stop.png') }).catch(() => {}); }
     if (errs.length) bad('page errors: ' + errs.slice(0, 3).join(' | '));
     await ctx.close();
   }
-  await g2run(1366, 768, 'k-long'); await g2run(390, 844, 'm2-coins'); await g2run(1366, 768, 'c-clock', 2);
+  await g2run(1366, 768, 'k-long'); await g2run(390, 844, 'm2-coins', 0, true); await g2run(1366, 768, 'c-clock', 2);
   if (!process.env.MK_RUNONLY) { await g2(1366, 768, 'k-where', true); await g2(390, 844, 'm2-cap', false); await g2(1366, 768, 'm2-graph', false); await g2(390, 844, 'c-graph', true); }
   if (process.env.MK_ONLY === 'g2') return out;   /* a quick run of section 4 alone */
   await drive(1366, 768, false); await drive(390, 844, false); await drive(1366, 768, true);
