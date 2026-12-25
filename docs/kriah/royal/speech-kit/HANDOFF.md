@@ -44,3 +44,7 @@ node kit.js                    # rewrites speech-kit/ RECORDING-SCRIPT.md, ANSWE
 ## Not mine, not duplicated
 - The A/B Royal candidate work (candidate 7, the Friday offline package) belongs to A and B.
 - This lane changes no game file and no 1.0 file.
+
+## STRICT-3 (DEC25, REV-SPEECH-TRUTH-3 SHOULD)
+- `--planned-labels` on real-format phones is refused (any tau, calibrate or split); MOCK dry runs unchanged. Adapter 107 ok, kit 47 ok, both receipts identical, reviewer probes 54/55 identical plus the intended refusal. `RECEIPT-STRICT-3.md`.
+- Next: a fresh reviewer (not this session, not 3CC) re-looks; mock only, no real voice.

@@ -73,7 +73,7 @@ adapter.js --phones <held-out V>.jsonl --split SPLIT.json --calibrate-from <cal 
 - **The split is frozen** (REV-SPEECH-TRUTH): the pairs must equal the committed `SPLIT.json` on every run; in a real run the speaker codes must follow the enrollment rule (odd calibrate, even held out). A split written after the results is refused.
 - The held-out speaker's truth is never passed to calibration: changing it changes only the headline, never tau or the fit (self-test).
 - **A real run uses only the frozen speaker split** (REV-SPEECH-TRUTH-2): without `--split` and `--calibrate-from` it is refused, so no hand-picked `--tau` and no speaker calibrating on itself. A refused run leaves no old `--out` file behind. A SPLIT file of any other shape, or with a code like ` V1`, `V03` or a code twice, is refused.
-- `--planned-labels` uses the plan instead of truth, only as a dry run of the pipe, and is refused for a speaker hold-out.
+- `--planned-labels` uses the plan instead of truth, only as a dry run of the pipe on MOCK tokens: it is refused for a speaker hold-out and for any real-format (`mock:false`) phones file, with or without `--tau`, `--calibrate` or the split.
 - tau is chosen **only** from calibration speakers on calibration pairs.
 - **Refused:** a held-out speaker used to calibrate; a calibration speaker used as the held-out file; a speaker on both sides; a pair on both sides; files with different havara, model or mock status.
 

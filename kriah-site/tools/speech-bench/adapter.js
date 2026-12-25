@@ -224,6 +224,10 @@ function selfTest(){   /* fixed MOCK token sequences with known answers (no audi
       chk('a MOCK run on the frozen pairs keeps its own MOCK speaker codes (receipt unchanged)', ['--phones', F('MOCK-V3.jsonl'), '--out', F('p.csv'), '--split', w('mf.json', fz, ['MOCK-V1', 'MOCK-V2'], ['MOCK-V3']), '--calibrate-from', F('MOCK-V1.jsonl') + ',' + F('MOCK-V2.jsonl'), '--truth', T3], /tau 0.3 from calibration speakers MOCK-V1 MOCK-V2[\s\S]*HEADLINE held-out speaker MOCK-V3/, 0);
       /* REV-SPEECH-TRUTH-2 MUST 2: a real-format run without the frozen speaker split is refused (hand-picked --tau, or one speaker calibrating on itself) */
       chk('real format, hand-picked --tau 0.4 without the split: refused', ['--phones', F('V2.jsonl'), '--out', F('p.csv'), '--tau', '0.4', '--truth', F('TV2.csv')], /REFUSED: a real run is scored only on the frozen speaker split/, 2);
+      /* REV-SPEECH-TRUTH-3 SHOULD: the plan is never truth for real-format data, with or without a tau, a calibration or the split */
+      chk('real format, --planned-labels --tau 0.4 without the split: refused', ['--phones', F('V2.jsonl'), '--out', F('p.csv'), '--tau', '0.4', '--planned-labels'], /REFUSED: --planned-labels is a dry run of the pipe on MOCK tokens only/, 2);
+      chk('real format, --planned-labels --calibrate without the split: refused', ['--phones', F('V2.jsonl'), '--out', F('p.csv'), '--calibrate', '--planned-labels'], /REFUSED: --planned-labels is a dry run of the pipe on MOCK tokens only/, 2);
+      chk('real format, --planned-labels alone: refused', ['--phones', F('V2.jsonl'), '--out', F('p.csv'), '--planned-labels'], /REFUSED: --planned-labels is a dry run of the pipe on MOCK tokens only/, 2);
       chk('real format, --calibrate on its own speaker without the split: refused', ['--phones', F('V2.jsonl'), '--out', F('p.csv'), '--calibrate', '--truth', F('TV2.csv')], /REFUSED: a real run is scored only on the frozen speaker split/, 2);
       /* invalid SPLIT shapes and tokens refuse with a reason, never a crash and never passed over */
       const raw = (n, txt) => { fs.writeFileSync(F(n), txt); return F(n); };
@@ -290,6 +294,7 @@ if (hv !== meta.havara) refuse('the phones file is for ' + meta.havara + ', not 
 const planned = process.argv.includes('--planned-labels'), truthArg = arg('--truth');
 if (planned && truthArg) refuse('--planned-labels and --truth together: pick one');
 if (!planned && !truthArg) refuse('--truth actual-truth.csv[,...] is needed (what each speaker really said, from kit.js resolve); --planned-labels only for a dry run of the pipe');
+if (planned && !meta.mock) refuse('--planned-labels is a dry run of the pipe on MOCK tokens only: a real-format run is scored only against adjudicated truth (--truth) on the frozen speaker split');   /* REV-SPEECH-TRUTH-3 SHOULD: no plan-as-truth tallies, tau or headline on real-format data */
 let truths = [];
 if (truthArg) { const files = truthArg.split(','); if (new Set(files.map(f => path.resolve(f))).size !== files.length) refuse('a truth file is given twice');
   truths = files.map(f => { try { return loadTruth(fs.readFileSync(f, 'utf8')); } catch(e) { refuse(f + ': ' + (e instanceof Refused ? e.message : 'not readable')); } });
