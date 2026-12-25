@@ -100,3 +100,21 @@ body.dr-off #pads, body.dr-off #tb, body.dr-off #mission { display: none; }
 .dr-medals { display: flex; flex-direction: column; gap: 4px; margin: 6px auto; max-width: 440px; }
 .dr-medals span { border-radius: 10px; padding: 3px 10px; background: #eef0f5; color: #5a6275; font-size: 17px; } .dr-medals span.on { background: #fff4c7; color: #6b4b00; font-weight: 700; }
 @media (max-width: 600px) { .dr-stages { font-size: 16px; } .dr-medals span { font-size: 15px; } }
+/* G-CART DEPTH: the depot (load the sled) and the ditch (hold Jump, let go at the product); the race waits under it */
+#task { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 9; width: min(620px, 94vw); background: rgba(255,253,246,.96); border-radius: 20px; padding: 12px 18px 14px; text-align: center; color: #1f2a44; font: 20px Andika, system-ui, sans-serif; box-shadow: 0 6px 22px rgba(0,0,0,.35); }
+#task.hide { display: none; } #task.ok { outline: 4px solid #3fae5a; }
+#task .tk-q { margin: 0 0 6px; font-size: 26px; line-height: 1.2; } #task .tk-q b { font-size: 32px; color: #8a4b12; white-space: nowrap; }
+#task .tk-sub { margin: 0 0 4px; font-size: 20px; }
+#task .tk-sled { display: flex; flex-direction: column-reverse; align-items: center; gap: 2px; min-height: 64px; max-height: 34vh; overflow: hidden; margin: 4px auto 6px; padding: 6px 10px; border-radius: 12px; background: #e9dcc4; border-bottom: 6px solid #7a4b24; }
+#task .tk-row { display: flex; gap: 2px; } #task .tk-row img { width: clamp(22px, 5.4vw, 38px); height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
+#task .tk-empty { margin: 14px 0; color: #6b5a44; font-size: 18px; }
+#task .tk-n { margin: 2px 0 4px; } #task .tk-n b { display: inline-block; min-width: 2.2em; font-size: 64px; line-height: 1; color: #1f4f8a; }
+#task .tk-n b.pop { animation: tkpop .3s ease-out; } @keyframes tkpop { 0% { transform: scale(1.35); } 100% { transform: scale(1); } }
+#task .tk-why { min-height: 1.2em; margin: 2px 0 8px; font-size: 19px; color: #7a2e12; }
+#task .tk-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+#task .tk-btns button { min-width: 120px; min-height: 56px; border-radius: 14px; border: 0; background: #2f4f7a; color: #fff; font: 700 20px Andika, system-ui, sans-serif; cursor: pointer; touch-action: none; padding: 6px 14px; }
+#task .tk-btns button small { display: block; font-size: 12px; font-weight: 400; opacity: .85; }
+#task .tk-btns button.st-go { background: linear-gradient(#ffd54a, #f2a91c); color: #3a2400; }
+#task.jump .tk-btns button.st-go { min-width: 220px; min-height: 72px; font-size: 24px; } #task.held .tk-btns button.st-go { transform: scale(.95); filter: brightness(1.1); }
+@media (max-width: 600px) { #task { bottom: 8px; padding: 8px 10px 10px; } #task .tk-q { font-size: 21px; } #task .tk-q b { font-size: 26px; } #task .tk-btns button { min-width: 96px; font-size: 17px; } }
+body.tk #mission, body.tk #pads, body.tk #tb, body.tk #lanes { visibility: hidden; }   /* while he loads or holds Jump, only the task shows */
