@@ -1,0 +1,21 @@
+{
+  "id": "REV-QS-FIX: fresh look at G-QS-FIX (Quiz Showdown, claude/epic-gauss-wlgxdh-qs 83eb7fe66 + d4414c4d7) against REV-QUIZ-SHOW's 2 MUSTs",
+  "reviewer": "independent (built, fixed and reviewed none of Quiz Showdown before): session_01T4M7XogVSThs6dthWizYv6, lock claude/claim-rev-qs-fix",
+  "date": "2026-12-25",
+  "kind": "game",
+  "how": "Built exact d4414c4d7. The builder's v2/tests/quiz-show.js: 23 ok, 0 fails. My own driver (not theirs), real clicks: (A) as a boy from the palace: preview school ?demo, boy 8888, the Arena door, tap Quiz Showdown, menu, '◀ Back to the Arena', at 1366. (B) a whole show as the teacher at 1920 (3 teams), 1366 (2 teams), 390 (3 teams, touch): every square in random order, every third judged WRONG, the bonus bets, FINAL TRAIL, the winner; every screen's text and every aria-label/title searched for '$<digit>', 'dollar', 'money', 'cash', '¢'.",
+  "verdict": "NOT PASSED: MUST 2 FIXED; MUST 1 NOT FIXED (the button is there, but it lands on the palace's code screen)",
+  "musts": [
+    {"must": "REV-QUIZ-SHOW MUST 2: points, never dollars", "result": "FIXED",
+     "evidence": "0 dollar words on any screen or label at 1920, 1366 and 390: squares 100-400, scores ('Team 1 1,500 · Team 2 700 · Team 3 0'), 'How many points do you bet? Right: you win them. Wrong: you lose them.', 'ALL IN! 400', final 'bet 100 points', winner. Bonus picture is the trophy. 12 squares, 4 judged wrong, 3 bet screens, final, a winner at each size; 0 page errors, 0 missing files, no sideways scroll."},
+    {"must": "REV-QUIZ-SHOW MUST 1: one button back to where it was opened (the Arena)", "result": "NOT FIXED",
+     "evidence": "The menu has '◀ Back to the Arena' (on screen at 1366 and 390). Opened from the palace's Arena door (TOOLS.quizshow: location.href = '/games/quiz-show/'), it goes back a page and the palace reloads at its gate: 'Type your code' with the number coins (picture door-1366-3back). The palace keeps a signed-in boy only in memory (index.html never reads a stored session) and has no address for a hall, so a reload can never land in the Arena. Chrome's back-forward cache may restore the page if he comes back within about 10 minutes (headless here never uses it, so not seen either way); a class show runs longer. The test's check 'goes back (/)' passes on this, so it does not catch it.",
+     "fix": "Keep the palace and open the show over it, the way lessons and their games open in a frame (the Arena stays open behind it; Back closes the frame), or let the palace restore the boy and the hall from the address (e.g. /?hall=map with the stored session). Then test that Back lands on the Arena hall, signed in."}
+  ],
+  "should": [
+    "1366 setup: START THE SHOW! now stays on screen (top 637, bottom 728 of 768), but it sits over the 'Hidden bonus squares' and 'Final round' choices (their chips are behind it until he scrolls).",
+    "Still open from REV-QUIZ-SHOW: 'Make one from lessons' uses the 1.0 lesson bank (Arena owner)."
+  ],
+  "fixed_shoulds_seen": ["Space on a game card opens it (builder test)", "START on screen without scrolling at 1366, 390 and 1920 (922-1024 of 1080)"],
+  "not_tested": "real device, sound, real speech, Open a game file, the emailed one-file game, Game Maker editing, the 390 palace walk to the Arena (the walk was still moving when tapped; same code as 1366)."
+}

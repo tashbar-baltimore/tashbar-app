@@ -141,7 +141,7 @@ async function opener() {
   const m = keep(addKid(S, 'mendy', V(PORTRAIT ? -2.2 : -4.5, 0.55, 3.2))); m.scale.setScalar(0.8);
   S.frame(V(PORTRAIT ? -0.6 : -0.5, 1.2, 4.6), PORTRAIT ? 7 : 13, 6, V(0, 0.6, 1), true);
   await say('Hi! Welcome to the harbor!'); m.act('wave', 1.6);
-  await say('Today we learn a fast way to add and take away.');
+  await say('Today: start with the big number. Count on, or count back.');
   /* 1. eight barrels go in at once */
   const pile = []; for (let i = 0; i < 8; i++) { const b = keep(barrel()); b.position.set(-2 + (i % 4) * 0.75, 0.55, 2.6 + Math.floor(i / 4) * 0.75); pile.push(b); }
   const os = keep(signBoard('8 + 3 = ?')); os.position.set(PORTRAIT ? 1.6 : 4.6, 0.45, 2.4); os.scale.setScalar(PORTRAIT ? 0.6 : 0.8);
@@ -157,8 +157,12 @@ async function opener() {
   bt.setHatch(6); await say('Now you! 6 is in the boat.');
   const yours = []; for (let i = 0; i < 3; i++) { const b = keep(barrel('#5C8FD6')); b.position.set(-0.9 + i * 0.95, 0.55, 2.8); yours.push(b); }
   await say('Tap each new barrel and count on.'); G.state = 'tapcount'; G.hit = { barrel: i => sc(yours[i], 0.3) };
-  let n = 6; for (let i = 0; i < 3; i++) {
-    await new Promise(res => { const t = S.onTap(yours.filter(b => b.visible), o => { t.enabled = false; res(o); }); }).then(async o => { n++; chime('tap'); bt.setHatch(n); await tween(260, u => o.position.lerp(bt.position.clone().add(V(-0.6, 0.6, 0)), u)); o.visible = false; await say(String(n)); }); }
+  /* every tap counts at once, however quick: the barrel flies in and the numbers are said in turn (a tap was lost while the last number was said) */
+  let n = 6; G.count = n;
+  await new Promise(done => { const t = S.onTap(yours, o => { if (o.taken) return; o.taken = true; n++; G.count = n; chime('tap'); bt.setHatch(n);
+    tween(260, u => o.position.lerp(bt.position.clone().add(V(-0.6, 0.6, 0)), u)).then(() => { o.visible = false; }); sayNum(String(n));
+    if (n === 9) { t.enabled = false; done(); } }); });
+  await vq; await wait(300);
   G.state = 'write'; await say('How many in the boat now? Write it.');
   while ((await pad(2)) !== 9) { G.fixes++; await say('6 in your head, then 7, 8, 9.'); }
   chime('good'); m.act('cheer'); await say('Yes! 9. You counted on!'); dots(4, 3);

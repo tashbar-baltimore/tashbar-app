@@ -1,0 +1,21 @@
+{
+  "game": "Midbar Rally (v2/app/games/rally), FIX-RALLY-INPUT",
+  "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS (independent; built none of Rally)",
+  "date": "2026-12-25",
+  "commit": "2a9cda549 on claude/fix-rally-input (built on 65140d0a1)",
+  "verdict": "PASS WITH SHOULDS",
+  "how": "Read the diff (game.js forkAsk resets r.typed; typed digits keep only a prefix of some gate; gate labels tap:true; rally.css z-index 4 on card/miss/tell/panel; rally.js +3 checks). Ran v2/tests/rally.js at the exact SHA: fails []. Built the exact SHA in a scratch worktree and cold-played the whole race twice from a fresh profile (story, teach, 7 forks, 3 charge rows, 8 sandstorm walls, end card) with a scripted driver using real key events and real taps. Emulated, software GL only; never a Chromebook number.",
+  "runs": {
+    "keys_1366": "Typed a stray '7' before every fork (carry test), one wrong fork, one wrong charge, one wrong wall, Turbo, Pause. All 7 forks went to the aimed gate (e.g. vals 4/6/5: '7' then '5' -> gate 5; vals 6/7/0 -> 7). Wrong fork 10x8 typed 18 -> miss shown with why. Pause froze the race clock (a = b). Wall 0x7 typed 7 -> 'Not 7' card, retry 0 ok. End: 1st, 2 stars, acc 0.83, 19 decisions, idle 0, errs [].",
+    "touch_390": "Tapped gate numbers on all 7 forks: each tap aimed the intended gate (wrong fork 10x4 tapped 4 -> miss card). Wall 1x10 tapped 20 -> 'Not 20' card shows above the pad, retry 10 ok. End: 1st, 2 stars, acc 0.83, errs [].",
+    "covering": "Looked at fork, miss, wall-miss and end screens at both sizes: the WHY/miss card and the 'Yes, the gate!' line sit above the gate numbers and the numpad; nothing covered.",
+    "scoring": "End card '5 of 6 walls on the first try' matches the code: repeat ('again') walls are not counted, the missed first try is. Stars 2 for 0.83 are earned honestly."
+  },
+  "musts": [],
+  "shoulds": [
+    "Wall miss card says 'Think 1 rows of 10.' -> '1 row of 10' when the count is 1 (plain words).",
+    "End card always says '3 stars: 9 of 10 sandstorm walls on the first try' even when only 6 walls counted this race; say it as a share the boy can reach ('all but one wall' or 'N of M') so the target is true for this race.",
+    "End card '12 on the Rally' does not say 12 of what; name it (e.g. '12 right on the first try')."
+  ],
+  "not_tested": "Real Chromebook or phone, sound, server money (preview amounts only), frame rate on hardware (software GL showed 10-27 fps)."
+}
