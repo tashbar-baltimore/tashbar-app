@@ -1,0 +1,30 @@
+{
+  "seat": "REV-K1-ABC-OVERHAUL",
+  "exact": "4757638e7a618583c9f3c783f9c1c14499a0e6ea",
+  "branch": "claude/gifted-franklin-3i71t7",
+  "builder": "G-KABC owner 03, session_0185JPkz9NQxTgRGsGV4c2vT",
+  "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+  "fresh": "wrote none of K ABC or the pilot",
+  "verdict": "NOT PASSED",
+  "must": [
+    "MUST-1 'Hear it again' does not repeat the task in his own part. The kit's promise (game.js: every instruction is spoken, and 'hear it again' repeats it) is the pre-reader's way back to the ask, but the runner repeats the LAST line said. In hear, his own items have no ask of their own, so after his first own answer the button says the praise: again.js at 1366 gives 'Muffin. Mmm!' and 'Mop. Mmm!' before items 2 and 3. In blend, before the second word it says 'Yes! Mug!' instead of 'Push the first sound into the rest'. Only the 9 s idle says the ask. Fix: say a short ask at each own item ('Which one starts with mmm?' / 'Push mmm into the rest.'), or set the runner's repeat line to the ask after the praise. Build and the letter find are fine: their next step's line is the ask."
+  ],
+  "should": [
+    "SHOULD-1 Two star rules disagree. The boy sees the engine's stars (firstTry/rounds: 0.85 for 3, 0.55 for 2), but the pilot's P.stars and its end line use their own rule. Hear at 4 of 5 first tries (1 helped): he sees 2 stars and hears 'The crate is full of mmm things!' (the 3-star line), and window.__pilot.stars says 3. Blend at 1 of 2: he sees 1 star, P.stars says 2. Use one rule.",
+    "SHOULD-2 At 390 the van that moves one stop per right answer is off the screen (no 390 hear screenshot shows it), so on a phone the growth is only the crate filling. Bring the road into the narrow view.",
+    "SHOULD-3 The keys-only check is flaky. Its 'keys build' failed in my run of pilot-check.js (done false, own 1/1): in the letter find every tile reports focus 'blank', so the driver presses Enter on whatever the ring is on. My own driver (keys.js), which moves the ring on after a miss, finished all 3 runs with keys only. The game is fine; add data.ch to P.focus so the check is honest."
+  ],
+  "nit": [
+    "Hear can give the same picture twice in a run (Mug at item 3 and item 6, after the pool reshuffles).",
+    "The guided right line uses the word in lower case ('Yes! moon. Mmm.'); only matters if lines are ever shown."
+  ],
+  "evidence": {
+    "authors_check": "pilot-check.js on the exact tree: 17 ok, 1 FAIL (keys build, SHOULD-3)",
+    "own_play": "own.js, real speed (no fast), voice host blocked (as a muted device), cold: hear, build, blend at 1366 mouse and 390 touch, 6 runs, 0 page errors, no outside host, no server send (only the blocked voice requests), TLS quiet. A miss on his first own item is said with its reason ('Wig. Listen: wig. We need mmm.', 'Not yet. First the tall stick.', 'That is mop. We made mug.') and not counted (helped 1); in hear, a second miss re-shows the way ('Watch. mop. Mmm... mop.' with the trail) and gives a NEW item. The demo moves with no voice (frames differ; 3.8-10.6 s long). No words on the screen in his part except the title. Lines all 10 words or fewer.",
+    "look": "contact sheets at 1366 and 390: real library pictures and 3D props, the crate fills with what he put in, the m board turns red part by part, the letters join on the road; Play, hear-again, home, stars, replay and next are the kit's buttons",
+    "keys": "keys.js: build with keys only, 3 runs, all done (presses 10-20)",
+    "not_done": "not heard by ear (phoneme pronunciation: pending as the author says); no real Chromebook"
+  },
+  "next": "back to the owner 03 (session_0185JPkz9NQxTgRGsGV4c2vT); a fresh re-review after the fix",
+  "deploy": "none"
+}
