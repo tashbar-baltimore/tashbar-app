@@ -309,7 +309,11 @@ export async function createWorld(canvas) {
   function drawNum(g, s, cx, cy, size, col, maxW) {
     g.fillStyle = col; g.textAlign = 'center'; g.textBaseline = 'middle';
     const m = /^(-?\d+ )?(-?\d+)\/(\d+)$/.exec(String(s));
-    if (!m) { g.font = '900 ' + size + 'px Andika, system-ui, sans-serif'; const tw = g.measureText(s).width; if (maxW && tw > maxW) { size *= maxW / tw; g.font = '900 ' + size + 'px Andika, system-ui, sans-serif'; } g.fillText(s, cx, cy + size * 0.04); return; }
+    if (!m) {   /* REV-RIVER-FLAG-2 MUST: a repeating digit (written with U+0305) gets a thick, plain bar drawn over it; the combining mark itself was a faint dash */
+      const bar = []; let plain = ''; for (const ch of String(s)) { if (ch === '\u0305') { if (plain.length) bar.push(plain.length - 1); } else plain += ch; } s = plain;
+      g.font = '900 ' + size + 'px Andika, system-ui, sans-serif'; const tw = g.measureText(s).width; if (maxW && tw > maxW) { size *= maxW / tw; g.font = '900 ' + size + 'px Andika, system-ui, sans-serif'; } g.fillText(s, cx, cy + size * 0.04);
+      if (bar.length) { const w0 = g.measureText(s).width, x0 = cx - w0 / 2; bar.forEach(i => { const a = g.measureText(s.slice(0, i)).width, w = g.measureText(s[i]).width; g.fillRect(x0 + a + w * 0.06, cy - size * 0.64, w * 0.88, Math.max(5, size * 0.1)); }); }
+      return; }
     const fs = size * 0.56, whole = m[1] ? m[1].trim() : '';
     g.font = '900 ' + fs + 'px Andika, system-ui, sans-serif';
     const fw = Math.max(g.measureText(m[2]).width, g.measureText(m[3]).width);
