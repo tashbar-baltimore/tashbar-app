@@ -700,7 +700,7 @@ export async function createWorld(canvas) {
       hb.n = n; hb.w = Math.min(hw * 2 * 0.86, hh * 2 * 1.5) * (1 - 0.08); hb.cs = hb.w * (tall ? 0.22 : 0.1); const W2 = hb.w / (1 - 0.08), ph = W2 * (tall ? 0.2 : 0.1);
       hb.g = new THREE.Group(); hb.g.position.copy(new THREE.Vector3(0, -hh * (tall ? 0.04 : 0.3), -D).applyMatrix4(camera.matrixWorld)); hb.g.quaternion.copy(camera.quaternion);
       const wood = new THREE.Mesh(new THREE.PlaneGeometry(W2 * 1.04, ph * 1.6 + hh), new THREE.MeshBasicMaterial({ map: T.planks, color: 0xb08a5a, transparent: true, depthTest: false, depthWrite: false })); wood.position.set(0, -ph * 0.8 - hh / 2 + ph * 0.3, -0.05); wood.renderOrder = 9; hb.g.add(wood);
-      const plate = new THREE.Mesh(new THREE.PlaneGeometry(W2, ph), new THREE.MeshBasicMaterial({ map: wallTex(line, n, W2, ph, tall), transparent: true, depthTest: false, depthWrite: false })); plate.position.set(0, -ph * 0.3 + ph * 0.0, 0); plate.renderOrder = 10; hb.g.add(plate);
+      const plate = new THREE.Mesh(new THREE.PlaneGeometry(W2, ph), new THREE.MeshBasicMaterial({ map: wallTex(line, n, W2, ph, tall), transparent: true, depthTest: false, depthWrite: false })); plate.position.set(0, -ph * 0.3 + ph * 0.0, 0); plate.renderOrder = 10; hb.g.add(plate); hb.plate = plate; hb.wood = wood;
       hb.top = ph * 0.2 + ph * 0.02; hb.lineY = 0;
       const ag = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-1, 1, 0), new THREE.Vector3(1, 1, 0), new THREE.Vector3(0, 0, 0)]); ag.setIndex([0, 2, 1]);
       hb.arrow = new THREE.Mesh(ag, new THREE.MeshBasicMaterial({ color: 0xf5a623, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide })); hb.arrow.scale.setScalar(hb.cs * 0.22); hb.arrow.position.set(0, hb.top + 0.02 * hb.cs, 0.03); hb.arrow.renderOrder = 13; hb.g.add(hb.arrow);
@@ -709,6 +709,12 @@ export async function createWorld(canvas) {
     hbHook(label, k) { if (!hb.on) return; hb.k = k || 0; hb.hx = hbX(hb.k); hb.hook = hbCrate(label); hb.hook.position.set(hb.hx, hb.top + hb.cs * 0.75, 0); hb.arrow.visible = hb.rope.visible = true; },
     hbMove(dk) { if (!hb.hook) return hb.k; hb.k = Math.max(0, Math.min(hb.n, hb.k + dk)); return hb.k; },
     hbDrop() { if (!hb.hook) return null; const m = hb.hook, p = { m, k: hb.k, x: hb.hx, y: hb.cs * 0.75 }; hb.put.push(p); hb.hook = null; hb.arrow.visible = hb.rope.visible = false; return hb.put.length - 1; },
+    /* a tap on the wall: the mark nearest the tap (he still reads the line; the crate goes only where he taps) */
+    hbPick(cx, cy) { if (!hb.on || !hb.hook) return null; const r = canvas.getBoundingClientRect(), rc = new THREE.Raycaster();
+      rc.setFromCamera(new THREE.Vector2((cx - r.left) / r.width * 2 - 1, -((cy - r.top) / r.height) * 2 + 1), camera);
+      const h = rc.intersectObjects([hb.plate, hb.wood], false)[0]; if (!h) return null; const x = hb.g.worldToLocal(h.point.clone()).x;
+      const k = Math.round((x + hb.w / 2) / hb.w * hb.n); if (k < 0 || k > hb.n) return null; hb.k = k; return k; },
+    hbAt(k) { if (!hb.on) return null; const v = new THREE.Vector3(hbX(k), -0.1 * (hb.plate.geometry.parameters.height), 0); hb.g.localToWorld(v); v.project(camera); const r = canvas.getBoundingClientRect(); return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height }; },   /* test read: where mark k is on the screen */
     hbFix(i, k) { const p = hb.put[i]; if (p) { p.k = k; p.slow = true; } },
     hbOff,
     hbState: () => (hb.on ? { n: hb.n, k: hb.k, hook: !!hb.hook, put: hb.put.map(p => ({ k: p.k, x: +p.x.toFixed(2) })) } : null),

@@ -380,7 +380,7 @@ function next() {
   else if (fresh && R.teach === 1 && R.asked === 0) { R.teach = 2; it.together = true; it.helped = true; S.paid = true; }   /* a rope that comes back does not pay twice */
   stageCheck();
   if (R.stg === 2 && R.lk0 == null) R.lk0 = R.asked;   /* the lock comes on stage 2's second rope or later: the stage's own line is said first, never over the lock's */
-  if (R.stg === 2 && !R.lockDone && R.asked > R.lk0 && !again && !more && !it.watch && !it.together && W.lock) { const lt = lockItem(it); if (lt) { R.lockDone = 1; return lockTurn(lt); } }   /* proof 8: the lock, once a run, where the river climbs into the flood */
+  if (R.stg === 2 && !R.lockDone && R.asked > R.lk0 && !(R.again && R.again.length) && !again && !more && !it.watch && !it.together && W.lock) { const lt = lockItem(it); if (lt) { R.lockDone = 1; return lockTurn(lt); } }   /* proof 8: the lock, once a run, where the river climbs into the flood */
   it.rescue = R.stg === 3 && !P.calm && it.kind === 'spot' && !it.watch && !it.together;
   if (it.rescue) gorgeMarks(it);
   const wave = R.stg === 2 && !it.watch && !it.together && it.gates.length >= 2;
@@ -539,7 +539,7 @@ function twin(it) {
    above, and the water lifts the boat. The answer is judged by the bank like a rope (the level he set is a channel's number, or no channel at all). */
 function lockFits(it) { const L = it && it.line; if (!L || it.from || Math.abs(L.lo) > 1e-9 || !(L.tick > 0)) return false;
   const max = Math.round((L.hi - L.lo) / L.tick), v = rightV(it.lv, it.i), n = v / L.tick;
-  return Math.abs(max * L.tick - (L.hi - L.lo)) < 1e-9 && max >= 4 && max <= 24 && Math.abs(n - Math.round(n)) < 1e-6 && n >= 1 && n < max && Math.abs(v - Math.round(v)) > 1e-9; }
+  return Math.abs(max * L.tick - (L.hi - L.lo)) < 1e-9 && max >= 4 && max <= 24 && Math.abs(n - Math.round(n)) < 1e-6 && n >= 1.5 && n < max && Math.abs(v - Math.round(v)) > 1e-9; }
 function lockItem(it) { if (lockFits(it)) return it;
   const L = B.level(it.lv), used = new Set(R.q.filter(x => x.lv === it.lv).map(x => x.i)), ok = L.items.map((_, j) => j).filter(j => j !== it.i && !used.has(j) && lockFits(B.item(it.lv, j)));
   if (!ok.length) return null; const t = B.item(it.lv, ok[Math.floor(Math.random() * ok.length)]); t.review = it.review; return t; }
@@ -562,7 +562,7 @@ function lockTurn(it) { const run = R, L = it.line, tk = L.tick, need = Math.rou
     '<button class="st-go rv-lko" id="lkgo" type="button">Open the gate</button>';
   $('.rv-run').appendChild(pad); pad.querySelectorAll('button').forEach(b => { b.disabled = true; });
   R.lockOn = { it, need, tk, run, done: false };
-  SP(sayL + (tog ? ' ' + tog.join(' ') : '') + (first ? '' : ' Pour one mark at a time.'));
+  S.whenQuiet(() => { if (R === run && R.lockOn) SP(sayL + (tog ? ' ' + tog.join(' ') : '') + (first ? '' : ' Pour one mark at a time.')); }, 0, 4000);   /* never over a line still being said */
   if (!P.lockTold) { P.lockTold = 1; S.banner('<b>The lock!</b> The river climbs here.', true); }
   W.lock(L, k => { if (R !== run) return;
     if (k === 'ready') { pad.querySelectorAll('button').forEach(b => { b.disabled = false; }); hint('Tap Pour, or press ↑. ↓ lets one out.'); }
@@ -714,7 +714,7 @@ function harbourTurn(pl) { const run = R; R.hb = { pl, i: 0, first: 0, run, busy
   const pad = document.createElement('div'); pad.id = 'hbpad'; pad.className = 'rv-lk';
   pad.innerHTML = '<button class="rv-lkb" id="hbl" type="button" aria-label="Move the crate back one mark">◀ Back</button><button class="rv-lkb" id="hbr" type="button" aria-label="Move the crate on one mark">On ▶</button><button class="st-go rv-lko" id="hbgo" type="button">Put it here</button>';
   ($('.rv-run') || document.body).appendChild(pad); const bo = document.getElementById('boost'); if (bo) bo.remove(); $('#hbl').onclick = () => hbStep(-1); $('#hbr').onclick = () => hbStep(1); $('#hbgo').onclick = () => hbGo();
-  hint('Move with ◀ ▶ or ← →. Then tap Put it here.'); SP('The harbour! Put each crate in its place. Put ' + pl.crates[0].label + ' on the wall.'); hbNext(); }
+  hint('Tap the wall, or move with ◀ ▶. Then tap Put it here.'); SP('The harbour! Put each crate in its place. Put ' + pl.crates[0].label + ' on the wall.'); hbNext(); }
 function hbNext(say) { const h = R && R.hb; if (!h) return; const cr = h.pl.crates[h.i]; if (say) SP('Put ' + cr.label + ' on the wall.');
   const q = $('#hbq'); if (q) q.innerHTML = 'Put ' + HP.nums(cr.label) + ' on the wall.' + (h.missed ? '<span class="rv-hbtip">Each mark is ' + HP.nums(/\./.test(cr.label) ? fmtN(Math.round(1000 / h.pl.L) / 1000) : '1/' + h.pl.L) + '.</span>' : '');
   W.hbHook(cr.label, 0); h.busy = false; }
@@ -729,6 +729,8 @@ function hbGo() { const h = R && R.hb; if (!h || h.busy || W.isPaused()) return;
     const all = h.pl.crates.length; P.hb = P.hb || { runs: 0, best: 0 }; P.hb.runs++; const isBest = h.first > P.hb.best; P.hb.best = Math.max(P.hb.best, h.first); save();
     const lp = $('#hbpad'); if (lp) lp.remove(); S.banner('<b>The cargo is on the wall!</b> ' + h.first + ' of ' + all + ' right the first time.' + (isBest && P.hb.runs > 1 ? ' A new best!' : ''), true);
     S.speakThen(HP.spoken('The cargo is on the wall! ' + h.first + ' of ' + all + ' right the first time.'), () => { if (R !== run) return; R.hb = null; W.hbOff(); finish(); }, { min: 2600 }); }, { min: ok ? 1100 : 2400 }); }
+addEventListener('pointerdown', e => { const h = R && R.hb; if (!h || h.busy || W.isPaused() || (e.target && e.target.closest && e.target.closest('button,.rv-q,.gk-miss'))) return;
+  const k = W.hbPick(e.clientX, e.clientY); if (k != null) K.sound('sfx-tick', 0.25); });
 addEventListener('keydown', e => { const h = R && R.hb; if (!h) return; if (e.target.closest && e.target.closest('input,textarea')) return;
   const l = e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A' || e.code === 'Numpad4', r = e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D' || e.code === 'Numpad6';
   const go = (e.key === ' ' || e.key === 'Enter' || e.code === 'Numpad5') && !(e.target.closest && e.target.closest('button'));
@@ -826,7 +828,7 @@ setInterval(() => { const r = $('#row'); if (!r || !W) return; const sh = !!(R &
   W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; cur.t0 = performance.now(); if (cur.watch && !cur.helped) setTimeout(() => { if (cur && cur.watch && !cur.helped && cur.ok == null && R) howTo(cur); }, 300);   /* Watch me: the rope is in view behind the box */ if (!P.taught) hint(matchMedia('(pointer: coarse)').matches ? 'Hold the left or right side of the water to steer. Then tap Row.' : cur.kind === 'pick' ? 'Steer to the right number. Then row!' : 'Steer to the right place on the rope. Then row!');
     const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { SP(it.say); hint(it.kind === 'pick' ? 'Steer to the right number. Then row.' : 'Steer to the right place. Then row.'); } setTimeout(nudge, 12000); };
     setTimeout(nudge, 12000); });
-  window.__river = { pause: (on) => pause(on), W, B, hp: (got) => harbourPlan(got), er: (lv, i) => { const it = B.item(lv, i); it.v = B.judge(lv, i, ''); const r = echoPlan(it); return r && r.map(p => Object.assign({ rv: numOf(p.right), gv: numOf(p.good), bv: numOf(p.bad), bov: numOf(p.badOf), gs: shapeOf(p.good), bs: shapeOf(p.bad), bov: p.badOf == null ? numOf(p.bad) : numOf(p.badOf) }, p)); }, ep: (lv, i) => { const it = B.item(lv, i); it.v = B.judge(lv, i, ''); const p = echoPair(it); return p && Object.assign({ rv: numOf(p.right), gv: numOf(p.good), bv: numOf(p.bad), bov: numOf(p.badOf) }, p); }, gm: (lv, i) => { const it = B.item(lv, i), was = R.lv; R.lv = lv; gorgeMarks(it); R.lv = was; return { t: it.t, kind: it.kind, show: gorgeOf(lv).show, tick: it.line && it.line.tick, lo: it.line && it.line.lo, hi: it.line && it.line.hi, marks: it.line ? it.line.marks.map(m => [m.v, m.label]) : [] }; }, state: () => ({ R, cur: cur && { lv: cur.lv, i: cur.i, keys: W.keys(), kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };
+  window.__river = { pause: (on) => pause(on), W, B, hp: (got) => harbourPlan(got), lf: (lv, i) => lockFits(B.item(lv, i)), er: (lv, i) => { const it = B.item(lv, i); it.v = B.judge(lv, i, ''); const r = echoPlan(it); return r && r.map(p => Object.assign({ rv: numOf(p.right), gv: numOf(p.good), bv: numOf(p.bad), bov: numOf(p.badOf), gs: shapeOf(p.good), bs: shapeOf(p.bad), bov: p.badOf == null ? numOf(p.bad) : numOf(p.badOf) }, p)); }, ep: (lv, i) => { const it = B.item(lv, i); it.v = B.judge(lv, i, ''); const p = echoPair(it); return p && Object.assign({ rv: numOf(p.right), gv: numOf(p.good), bv: numOf(p.bad), bov: numOf(p.badOf) }, p); }, gm: (lv, i) => { const it = B.item(lv, i), was = R.lv; R.lv = lv; gorgeMarks(it); R.lv = was; return { t: it.t, kind: it.kind, show: gorgeOf(lv).show, tick: it.line && it.line.tick, lo: it.line && it.line.lo, hi: it.line && it.line.hi, marks: it.line ? it.line.marks.map(m => [m.v, m.label]) : [] }; }, state: () => ({ R, cur: cur && { lv: cur.lv, i: cur.i, keys: W.keys(), kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };
   document.body.classList.add('rv-ready');
   const q = new URLSearchParams(location.search), want = B.level(q.get('lv') || '') || B.levels.find(l => l.skill === q.get('skill'));
   if (want) { P.seen = true; save(); start(want.id); } else title();
