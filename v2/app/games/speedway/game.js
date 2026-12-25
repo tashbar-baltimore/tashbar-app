@@ -1,7 +1,7 @@
 /* v2/app/games/speedway/game.js: SPEEDWAY ARENA, the play (seat ADV-SPEEDWAY, 2026-12-25; GAMES-2-REBUILD.md adventure #15:
    "Speedway Arena: Ground/flight racing multiplayer mode: math/spelling powers mastery-earned boosts; private teacher-approved lesson
    choice, fair competition.").
-   A soapbox kart race down a mountain road drawn in depth (a projected road with curves and hills, the library's race panoramas behind,
+   A hover-craft race down a mountain road drawn in depth (a projected road with curves and hills, the library's race panoramas behind,
    trees, rocks and flags along it). Every question is three gates across the road, the answer and two look-alikes on their boards;
    he steers (one lane at a time) into the gate he chooses. A right gate gives a boost; a wrong one gives none (no other penalty), and
    its own short line. So the only way ahead is right answers.
@@ -18,8 +18,9 @@
   var $ = function (q) { return document.querySelector(q); };
   var Q = new URLSearchParams(location.search);
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var PIC = { gate: '/pics/game-race-gate.webp', arch: '/pics/game-race-finish-arch.webp', start: '/pics/game-race-start.webp', finish: '/pics/game-race-finish.webp', trophy: '/pics/game-race-trophy.webp',
-    peak: '/pics/game-race-pano-peak.webp', meadow: '/pics/game-race-pano-meadow.webp', canyon: '/pics/game-race-pano-canyon.webp', coast: '/pics/game-race-pano-coast.webp' };
+  var PIC = { gate: '/pics/game-race-gate.webp', arch: '/pics/game-race-finish-arch.webp', trophy: '/pics/game-race-trophy.webp',
+    peak: '/pics/game-race-pano-peak.webp', meadow: '/pics/game-race-pano-meadow.webp', canyon: '/pics/game-race-pano-canyon.webp', coast: '/pics/game-race-pano-coast.webp',
+    hvRed: '/pics/game-hover-red-back.webp', hvLeft: '/pics/game-hover-red-left.webp', hvRight: '/pics/game-hover-red-right.webp', hvBoost: '/pics/game-hover-red-boost.webp', hvBlue: '/pics/game-hover-blue-back.webp' };
   var SND = { click: 'game-sfx-click', lane: 'sfx-whoosh-2', boost: 'sfx-whoosh', ok: 'royal-code-right', miss: 'game-sfx-soft-miss', bell: 'sfx-bell-2', go: 'sfx-fanfare-1', big: 'sfx-fanfare-3' };
   /* (named so v2/build.js copies them: /sounds/game-sfx-click.mp3 /sounds/sfx-whoosh-2.mp3 /sounds/sfx-whoosh.mp3 /sounds/royal-code-right.mp3 /sounds/game-sfx-soft-miss.mp3
      /sounds/sfx-bell-2.mp3 /sounds/sfx-fanfare-1.mp3 /sounds/sfx-fanfare-3.mp3 /sounds/game-music-boss.mp3) */
@@ -98,9 +99,11 @@
   }
   function opening(go) {
     window.__speedSeen = true;
+    var me = { pic: PIC.hvRed, alt: 'The racer from behind in his red and white hover craft', side: 'center', h: 46 };
     K.opening({ title: 'Speedway Arena', music: 'game-music-boss', scenes: [
-      { bg: PIC.start, line: 'The karts are at the top of the mountain road.', alt: 'Four boys in soapbox karts at a checkered start line at the top of a mountain road' },
-      { bg: PIC.finish, line: 'Every right answer is a boost. Ready?', alt: 'A boy in a red soapbox kart crosses the finish line under a checkered banner' }], onDone: go });
+      { bg: PIC.peak, line: 'The race road runs over the snowy mountains.', alt: 'Snowy mountain peaks over green fields', who: [me] },
+      { bg: PIC.canyon, line: 'Three gates cross the road. One answer is right.', alt: 'Red canyon cliffs under a blue sky', who: [{ pic: PIC.hvLeft, alt: 'The racer banking left in his hover craft', side: 'center', h: 46 }] },
+      { bg: PIC.coast, line: 'Fly through the right gate for a boost. Ready?', alt: 'Green cliffs and a waterfall over the sea', who: [{ pic: PIC.hvBoost, alt: 'The racer at full boost, gold jets behind his hover craft', side: 'center', h: 46 }] }], onDone: go });
   }
 
   /* ================= a race ================= */
@@ -217,7 +220,7 @@
     if (!R || R.done) return; R.done = true; K.music.play(null);
     var P = R.racers[0], pct = P.first / GATES, st = pct >= 0.85 ? 3 : pct >= 0.6 ? 2 : 1;
     window.__speedEnd = { mode: R.mode, racers: R.racers.map(function (x) { return { set: x.set, fin: x.fin, right: x.right, first: x.first, misses: x.misses, helped: x.helped, slips: Object.assign({}, x.slips), log: x.log.slice(), newBest: !!x.newBest }; }), gaps: R.gapLog.slice(), stars: st };
-    if (R.mode === 'solo') K.payoff({ bg: PIC.finish, alt: 'A boy in a red soapbox kart crosses the finish line under a checkered banner', line: (P.newBest ? 'A new best: ' : 'Finished: ') + fmtT(P.fin) + '. ' + P.first + ' of ' + GATES + ' gates right.', stars: st, go: 'Next', onDone: function () { endCard(st); } });
+    if (R.mode === 'solo') K.payoff({ bg: PIC[theme], alt: 'The race road at the finish', who: [{ pic: PIC.hvBoost, alt: 'The racer in his hover craft, jets glowing', side: 'center', h: 46 }], line: (P.newBest ? 'A new best: ' : 'Finished: ') + fmtT(P.fin) + '. ' + P.first + ' of ' + GATES + ' gates right.', stars: st, go: 'Next', onDone: function () { endCard(st); } });
     else endCard(0);
   }
   function endCard(st) {
@@ -271,8 +274,8 @@
       if (O && O.z > P.z && Math.floor(O.z / SEG) === sg.i) kart(q.x + q.sc * (O.x * RW - 0) * vw.w / 2 - 0, q.y, q.sc * vw.w / 2 * 520, O.color, O.boost > 0, 1);
       if (P.ghostZ && P.ghostZ > P.z + 200 && Math.floor(P.ghostZ / SEG) === sg.i) kart(q.x, q.y, q.sc * vw.w / 2 * 520, 'ghost', false, 0.4); }
     /* his own kart, from behind */
-    var kw = Math.min(vw.w * 0.2, 170), bob = Math.sin(t * 20) * (P.v > 100 ? 1 : 0) + (P.wob > 0 ? Math.sin(t * 40) * 3 : 0);
-    kart(vw.x + vw.w / 2 + (P.x * 0 ), vw.y + vw.h - (isTouch() ? 100 : 40) + bob, kw, P.color, P.boost > 0, 1, true);
+    var kw = Math.min(vw.w * 0.17, 150), bob = Math.sin(t * 20) * (P.v > 100 ? 1 : 0) + (P.wob > 0 ? Math.sin(t * 40) * 3 : 0);
+    kart(vw.x + vw.w / 2, vw.y + vw.h - (isTouch() ? 100 : 30) + bob, kw, P.color, P.boost > 0, 1, true, LANES[P.lane] - P.x);
     if (P.boost > 0) { g.strokeStyle = 'rgba(255,255,255,' + (0.25 * Math.min(1, P.boost)).toFixed(2) + ')'; g.lineWidth = 2; for (var s = 0; s < 14; s++) { var ang = s / 14 * 6.283 + t, r1 = vw.w * 0.25, r2 = vw.w * 0.7; g.beginPath(); g.moveTo(vw.x + vw.w / 2 + Math.cos(ang) * r1, hz + Math.sin(ang) * r1 * 0.6); g.lineTo(vw.x + vw.w / 2 + Math.cos(ang) * r2, hz + Math.sin(ang) * r2 * 0.6); g.stroke(); } }
     g.restore();
   }
@@ -292,16 +295,17 @@
     else if (pr.k === 'oak') { g.fillStyle = '#5a3d22'; g.fillRect(x - 70 * s, y - 900 * s, 140 * s, 900 * s); g.fillStyle = '#4f8a3a'; [[0, -1500, 700], [-450, -1150, 480], [450, -1150, 480]].forEach(function (c) { g.beginPath(); g.arc(x + c[0] * s, y + c[1] * s, c[2] * s, 0, 7); g.fill(); }); }
     else if (pr.k === 'rock') { g.fillStyle = '#a5583a'; g.beginPath(); g.moveTo(x - 600 * s, y); g.lineTo(x - 450 * s, y - 1500 * s); g.lineTo(x + 300 * s, y - 1700 * s); g.lineTo(x + 600 * s, y); g.fill(); g.fillStyle = 'rgba(0,0,0,.15)'; g.fillRect(x, y - 1650 * s, 300 * s, 1650 * s); }
     else { g.fillStyle = '#ddd'; g.fillRect(x - 20 * s, y - 1600 * s, 40 * s, 1600 * s); g.fillStyle = (Math.floor(x) % 2) ? '#c0392b' : '#2d6fd1'; g.beginPath(); g.moveTo(x + 20 * s, y - 1600 * s); g.lineTo(x + 520 * s + Math.sin(gt * 4) * 30 * s, y - 1450 * s); g.lineTo(x + 20 * s, y - 1300 * s); g.fill(); } }
-  /* a soapbox kart seen from behind: wheels, the wooden box, the boy's back and helmet */
-  function kart(x, y, w, color, boost, alpha, own) {
-    if (w < 4) return; var c = { red: ['#c0392b', '#e05a48'], blue: ['#2d6fd1', '#5a8fe6'], ghost: ['#9fb8d8', '#c8d8ee'] }[color] || ['#888', '#aaa'], h = w * 0.62;
-    g.save(); g.globalAlpha = alpha; g.translate(x, y);
-    g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(0, 0, w * 0.6, w * 0.08, 0, 0, 7); g.fill();
-    g.fillStyle = '#1e1e1e'; g.fillRect(-w * 0.55, -h * 0.42, w * 0.2, h * 0.42); g.fillRect(w * 0.35, -h * 0.42, w * 0.2, h * 0.42);
-    g.fillStyle = '#9a6a3a'; g.fillRect(-w * 0.4, -h * 0.55, w * 0.8, h * 0.38); g.fillStyle = c[0]; g.fillRect(-w * 0.4, -h * 0.55, w * 0.8, h * 0.1);
-    g.fillStyle = '#2c3e6b'; g.beginPath(); g.moveTo(-w * 0.22, -h * 0.55); g.lineTo(-w * 0.18, -h * 0.95); g.lineTo(w * 0.18, -h * 0.95); g.lineTo(w * 0.22, -h * 0.55); g.fill();
-    g.fillStyle = c[0]; g.beginPath(); g.arc(0, -h * 1.05, w * 0.15, 0, 7); g.fill(); g.fillStyle = c[1]; g.beginPath(); g.arc(-w * 0.04, -h * 1.1, w * 0.05, 0, 7); g.fill();
-    if (boost) { var fl = w * (0.18 + Math.random() * 0.1); [-0.2, 0.2].forEach(function (d) { var fg = g.createLinearGradient(0, -h * 0.2, 0, -h * 0.2 + fl); fg.addColorStop(0, 'rgba(255,240,170,.95)'); fg.addColorStop(1, 'rgba(255,100,30,0)'); g.fillStyle = fg; g.beginPath(); g.moveTo(w * d - w * 0.05, -h * 0.25); g.lineTo(w * d, -h * 0.25 + fl); g.lineTo(w * d + w * 0.05, -h * 0.25); g.fill(); }); }
+  /* a hover racer seen from behind (library cut-outs): his own banks left and right as he changes lane and shows its jets on a boost;
+     the rival (blue) and his ghost use the plain view. It floats: a bob, a glow and a shadow on the road under it. */
+  function kart(x, y, w, color, boost, alpha, own, tilt) {
+    if (w < 4) return; var key = color === 'blue' ? 'hvBlue' : own && boost ? 'hvBoost' : own && tilt > 0.08 ? 'hvRight' : own && tilt < -0.08 ? 'hvLeft' : 'hvRed', im = img[key];
+    if (!im || !im.complete || !im.naturalWidth) im = img.hvRed; if (!im || !im.complete || !im.naturalWidth) return;
+    var h = w * im.naturalHeight / im.naturalWidth, lift = w * (0.07 + Math.sin(gt * 5 + x * 0.01) * 0.015);
+    g.save(); g.globalAlpha = alpha;
+    g.fillStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.ellipse(x, y, w * 0.42, w * 0.06, 0, 0, 7); g.fill();
+    var gl = g.createRadialGradient(x, y - lift * 0.4, 0, x, y - lift * 0.4, w * 0.45); gl.addColorStop(0, boost ? 'rgba(255,210,90,.45)' : 'rgba(90,220,255,.35)'); gl.addColorStop(1, 'rgba(90,220,255,0)'); g.fillStyle = gl; g.fillRect(x - w * 0.5, y - lift - w * 0.2, w, w * 0.4);
+    if (color === 'ghost') { g.globalAlpha = alpha * 0.8; g.filter = 'grayscale(0.6) brightness(1.25)'; }
+    g.drawImage(im, x - w / 2, y - lift - h, w, h); g.filter = 'none';
     g.restore();
   }
 
@@ -309,7 +313,7 @@
   function pause(on) {
     if (!R || R.done || on === paused) return; paused = on; var p = $('#pause'); if (p) p.remove(); keys = {};
     if (on) { p = document.createElement('div'); p.id = 'pause'; p.className = 'sw-pausebox';
-      p.innerHTML = '<div class="sw-tcard"><h1>Paused</h1><p class="sw-tline">The karts wait.</p><button class="st-go" id="resume">Race on</button>' +
+      p.innerHTML = '<div class="sw-tcard"><h1>Paused</h1><p class="sw-tline">The racers wait.</p><button class="st-go" id="resume">Race on</button>' +
         '<label class="sw-calm"><input type="checkbox" id="calm"' + (K.still() ? ' checked' : '') + '> Calm (less shaking and sparkles)</label><button class="sw-plain" id="quit">Change racers</button></div>';
       ui.appendChild(p); $('#resume').onclick = function () { pause(false); }; $('#quit').onclick = function () { paused = false; title(); }; $('#calm').onchange = function (e) { K.still(e.target.checked); };
       try { speechSynthesis.cancel(); } catch (e) {} }

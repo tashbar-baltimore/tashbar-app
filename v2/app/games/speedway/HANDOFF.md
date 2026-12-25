@@ -3,7 +3,7 @@
 Adventure #15 of Meir's 20 (docs/v2-all/GAMES-2-REBUILD.md), in his words: "Speedway Arena: Ground/flight racing multiplayer mode: math/spelling powers mastery-earned boosts; private teacher-approved lesson choice, fair competition."
 
 ## What a boy does
-He drives a soapbox kart down a pseudo-3D road with curves and hills, in one of four places (snowy peaks, meadow, canyon, coast). The far scenery is a library panorama. Every gate is three arches across the road with a board on each. **The lane he drives through is his answer.**
+He flies a hover craft just above a pseudo-3D road with curves and hills, in one of four places (snowy peaks, meadow, canyon, coast). The far scenery is a library panorama. Every gate is three arches across the road with a board on each. **The lane he drives through is his answer.**
 - The right board gives a boost: flames, more speed and a sound.
 - A look-alike slows him a little, gives no boost, and its line names the mistake ("That is plus. Times means equal groups.").
 - If he never chose (no steer, no tap, no Up), the gate is **no answer**: nothing is paid and nothing is guessed for him. An idle boy earns nothing.
@@ -35,7 +35,7 @@ The sets (each racer picks his own; a teacher can limit the list with `?sets=add
 
 ## Money and art
 - Money only through STAGE.right / STAGE.wrong; the server sets every amount (src/V2Money.js id 'speedway').
-- Art from the library only: game-race-gate (the gate boards), game-race-finish-arch, game-race-start (opening), game-race-finish (payoff), game-race-trophy, game-race-pano-peak / meadow / canyon / coast. The karts, road and props are drawn in code.
+- Art from the library only: the racer is the "Race kart boy" cast in his hover craft (game-hover-red-back, and -left / -right as he changes lane, -boost on a right answer); the second racer is rival Sam (game-hover-blue-back); his ghost is the same picture, see-through. The gates are game-race-gate, the finish game-race-finish-arch, the far world game-race-pano-peak / meadow / canyon / coast, the end card game-race-trophy. The opening and payoff show the racer over the panoramas. The road and the roadside trees, rocks and flags are drawn in code (the world moves in depth around them).
 
 ## Proof
 `node v2/tests/speedway.js`: 11 ok, 0 fails.
