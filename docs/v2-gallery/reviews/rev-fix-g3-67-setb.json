@@ -1,0 +1,23 @@
+{
+  "seat": "REV-FIX-G3-67-SETB",
+  "exact": "cc895ec72",
+  "page": "v2/tests/g2-math-pv.js (wbuild planned miss) for grammar/g3-67; lesson v2/app/grammar/g3-67.js read, unchanged",
+  "builder": "session_01T4M7XnZTz6DF62uWZKaGGp",
+  "reviewer": "session_012D4Av6HF3r7TXAumKnNgpV (fresh: built none of the fix or g3-67; earlier I only reproduced the run-12 failure on the candidate)",
+  "date": "2026-12-25",
+  "verdict": "PASSED (0 MUST, 1 SHOULD for the lesson owner, 0 NIT on the fix)",
+  "must": [],
+  "checks": [
+    "Read the change: a planned wbuild miss now swaps the first word pair whose order is not the sentence or any alt (read from the page, lower-cased, matching the lesson's own grading: exact join, first word re-capitalized for it.low); punctuation never swapped; if no swap is wrong it fails by name.",
+    "Board c-line (claude/v2-all) + fix: G2ONLY=grammar/g3-67, 6 runs, FAILS 0 each (1366 no misses, 390 with misses).",
+    "Candidate 4bf441eb4 engine (stage/pv.js + server.js) + fix: 6 runs FAILS 0; same engine + OLD test: 6 runs, 1 FAIL 'a failed check (4 of 6) should give set B' (the bug reproduced).",
+    "Mutation A (lesson grades any order right) and B (every one-swap order listed right): the fixed test fails by name exactly when a build is a planned miss (handoffs/rev-fix-g3-67-setb/MUTATIONS.md).",
+    "Neighbours with the fix: grammar g3-6, g3-60..66, g3-68..72: 26 ok, 0 fails.",
+    "As a boy at 390 with misses (G2SHOTS): check 1 'Build it' Hop missed, 2 missed, '4 of 6. Let's look.' with the right sentence and why, 'Try a new set', a fresh set B (Where/When/How sort), Done with stars. (pictures looked at, not stored: no screenshots in the project)."
+  ],
+  "should": [
+    "SHOULD (lesson owner, G5-TAIL / grammar; not the fix): g3-67's alt list grades as RIGHT orders a Grade 3 boy should not learn as standard: 'Hop yesterday hid in a boot.' (a definite time word between subject and verb) and 'In a boot Hop hid yesterday.' (a fronted place phrase). The item also shows the frame '___ Hop hid in a boot.', so only 'Yesterday Hop hid in a boot.' fits what he sees; the end orders ('Hop hid in a boot yesterday.') are fine. Same check for 'We will later sing in the sukkah.', 'Abba will later light the candles.' and 'In the sukkah we will sing later.'. Suggest: keep only the beginning and end positions for yesterday/today/tomorrow/later (MISTAKES 65 two-right rule still met), or drop the frame for that item."
+  ],
+  "not_run": ["the full kit (GitHub runs it)", "a real Chromebook"],
+  "next": "COORD takes cc895ec72's test change into the candidate. The SHOULD goes to the g3-67 lesson owner as its own small fix with its own fresh review."
+}
