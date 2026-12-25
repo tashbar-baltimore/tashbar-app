@@ -1,5 +1,7 @@
 # Kriyah Kingdom 2.0: The Royal Journey — the ONE board
 
+> **DEC25 07:00 ET — independent REV-SPEECH-TRUTH-3 PASS exact `016a8837a` (Enterprise session_01JPKZXDSYPw7HZBdZUg2t7c, not C or 3CC), 0 MUST / 1 SHOULD.** Verified old failures in `6f8ee1feb`, new refuses stale out/input overwrite/real no split/16 malformed splits/extra truth data. Frozen holdout cannot tune, actual truth moves metrics, positive calibration control sensitive; adapter104, kit47, reproducible hashes. SHOULD refuse `--planned-labels --tau` without split on real-format data or suppress headline tallies; routed C after its current independent gameplay review. Evidence on MONDAY and `docs/v2-gallery/reviews/rev-speech-truth-3.json`, `docs/v2-all/handoffs/rev-speech-truth-3/`. Mock only, no real voice, child data, provider fees, license or accuracy claim; no approval to record. Adult-assisted candidates remain separate A/C8, B fresh re-look pending. No production.
+
 > **DEC25 06:00 ET — Dot rotation:** C owner speech strict2 exact `016a8837a` reports kit47/adapter104, old adversarial probe 40/46 to new46/46, earlier35/35 and receipt19/19; no real audio. Enterprise verified idle and restarted for independent REV-SPEECH-TRUTH-3 (not C/3CC), actual truth, refusal/stale file and frozen split tests; C moved to independent Orbital. Preserve A C8 and C7, no real voice, child data, new provider, approvals or release. A/B/Teacher not directly visible; don't duplicate their claims.
 
 
