@@ -68,3 +68,25 @@
 .cp-ball.go{transform:translateY(-14px) scale(1.2)}
 @media (max-width:600px){.cp-snow{right:auto;left:12px;bottom:154px;min-width:120px;font-size:18px}}
 .cp-supply .cp-chart td{min-width:40px;height:40px;font-size:26px}@media (max-width:600px){.cp-supply .cp-chart td{min-width:32px;height:32px;font-size:21px}}
+/* G-SKI-5: Patrol Pick-up and Trail Markers cards */
+.cp-load { display: flex; gap: 10px; margin: 6px 0 2px; }
+.cp-lk { display: flex; align-items: center; gap: 6px; background: #fff; border: 2px solid #c9d6ea; border-radius: 12px; padding: 4px 10px; }
+.cp-lk b { font-size: 1.5rem; color: #10284f; min-width: 1.2em; text-align: center; }
+.cp-lk small { color: #3b4d6b; font-weight: 700; }
+.cp-lk i { display: inline-block; border: 1.5px solid rgba(20,30,60,.55); }
+.cp-h i { width: 22px; height: 22px; background: #f2b544; background-image: linear-gradient(rgba(20,30,60,.3) 1px, transparent 1px), linear-gradient(90deg, rgba(20,30,60,.3) 1px, transparent 1px); background-size: 4.4px 4.4px; }
+.cp-t i { width: 26px; height: 6px; background: #5cc8a8; }
+.cp-o i { width: 8px; height: 8px; background: #ff8a5c; }
+.cp-pnote { margin: 4px 0 0; font-size: .95rem; color: #3b4d6b; }
+.cp-drop:disabled { opacity: .45; }
+.cp-count td { min-width: 2.2em; }
+@media (max-width: 600px) { .cp-load { gap: 5px; } .cp-lk { padding: 3px 6px; } .cp-lk b { font-size: 1.2rem; } .cp-lk small { font-size: .75rem; } .cp-pnote { font-size: .85rem; } }
+.cp-btns { display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 600px) {
+  .cp-pick, .cp-line { flex-wrap: wrap; }
+  .cp-pick .sl-qt, .cp-line .sl-qt { flex: 1 1 100%; min-width: 0; }
+  .cp-pick .cp-btns { flex-direction: row; width: 100%; justify-content: flex-end; }
+  .cp-pick .cp-btns .sl-how, .cp-line > .sl-how { min-height: 48px; }
+  .cp-line > .sl-how { margin-left: auto; }
+  .cp-load { flex-wrap: nowrap; } .cp-lk i { display: none; }
+}

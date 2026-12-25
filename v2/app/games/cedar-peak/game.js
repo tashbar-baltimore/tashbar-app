@@ -73,6 +73,16 @@ const SFX = (function () {
     bells() { K.sound('sfx-bell-3', 0.5); setTimeout(() => K.sound('sfx-bell-4', 0.45), 260); },
     horn() { K.sound('game-sfx-horn', 0.5); },
     air() { K.sound('game-sfx-glide', 0.5); },
+    /* G-SKI-5 event hooks (approved library sounds; build copies: /sounds/sfx-blip-1.mp3 /sounds/sfx-blip-2.mp3 /sounds/sfx-blip-3.mp3 /sounds/sfx-back.mp3
+       /sounds/sfx-land.mp3 /sounds/sfx-whoosh.mp3 /sounds/game-sfx-gate.mp3 /sounds/sfx-arcade-up-2.mp3 /sounds/sfx-badge-2.mp3). Missing cues
+       (ski snowplough scrape, piece onto the sled) are ordered in docs/art-orders/SKI2.md section SKI2-S2; until they come these stand in. */
+    grab(k) { K.sound(k === 'h' ? 'sfx-blip-3' : k === 't' ? 'sfx-blip-2' : 'sfx-blip-1', 0.55); },   /* a hundred sounds lower than a one */
+    toss() { K.sound('sfx-back', 0.5); },
+    land(big) { K.sound('sfx-land', big ? 0.6 : 0.4); },
+    whoosh() { K.sound('sfx-whoosh', 0.5); },
+    mark() { K.sound('game-sfx-gate', 0.55); },
+    loaded() { K.sound('sfx-arcade-up-2', 0.5); },
+    earned() { K.sound('sfx-badge-2', 0.55); },
     music(n) { K.music.play(n); },
     level(streak) { K.music.level(streak); }
   };
@@ -249,6 +259,81 @@ function supplyStep(lane, words) {   /* one row: the flag he skis through goes o
   b.sum += w; b.row++;
   if (b.row >= b.places.length) { it.ok = true; it.right = String(b.target); it.chosen = String(b.sum); W.commit(lane, true, lane, false); SFX.carve(); trickPop('Supply loaded: ' + b.target + '!'); supplyCard(it); return; }
   it.part = true; W.commit(lane, true, lane, false); SFX.carve(); SFX.pole(); supplyCard(it); }
+/* ---------- G-SKI-5 (DEC25): TWO MORE THINGS HE DOES WITH THE SKILL, ON THE SLOPE ----------
+   PATROL PICK-UP (P1 Build the number, P2 Squeeze it): the order is a bank item ("3 hundreds, 0 tens, 7 ones", "4 + 600 + 10"). Base-ten
+   pieces stand on the snow in three bands (flats of 100, rods of 10, cubes of 1); he steers over the ones he wants and past (or jumps) the
+   rest. The sled's count fills as he grabs; "Drop one" (Backspace) tosses the last piece off. At the patrol hut the load is judged by the
+   bank's own judge (B.judge(lv, i, load)): exactly the number is right; too many, too few, or pieces in a place that needs 0 is a miss that
+   names it, shows the order and his load in the place chart, and the same item comes back as a gate.
+   TRAIL MARKERS (P4 Jump it, 10 more / 10 less): a number line is painted across the course, one tick a number; the start number has a gold
+   flag. He steers to where 10 more (or less) is and skis across; the tick under his skis is his answer (B.judge). On the line a tap moves one
+   tick and a held key moves slowly (precision); letting go settles on a tick. A named mistake from the bank (472 for 10 more than 482,
+   483) gets its own line; any other number: "That was 487. 10 more than 482 is 492."
+   PROGRESSION (kept on the device): two right fields in a row lift Patrol Pick-up to Level 2 (the bands come in any order, and an empty place
+   always has pieces he must leave); two right lines lift Trail Markers to Level 2 (only the hundred is labelled, the tens he finds). Earned:
+   3 right fields: the Patrol magnet (he grabs from a little further away); 3 right lines: Sharp edges (he slows earlier for the line). */
+const PICK_AT = [9, 17],   /* from gate 8 on, the first order that fits, two a run, at least 6 gates apart */ PICK_KINDS = { parts: 1, unsaid: 1, mixed: 1, squeeze: 1, jumble: 1, gap: 1 }, PNAME = { h: ['hundred', 'hundreds'], t: ['ten', 'tens'], o: ['one', 'ones'] };
+function gk5() { P.gk5 = P.gk5 || { pick: { lv: 1, row: 0, ok: 0 }, line: { lv: 1, row: 0, ok: 0 } }; return P.gk5; }
+const GK5Q = new URLSearchParams(location.search).get('gk5');   /* review and test shortcut: gk5=pick or gk5=line brings it in from gate 2 */
+function pickFor(it) { return !R.race && (R.lv === 'P1' || R.lv === 'P2') && R.k >= (GK5Q === 'pick' ? 2 : PICK_AT[0] - 1) && (R.picks || 0) < PICK_AT.length && !(R.pickAt && R.k - R.pickAt < 6) && SUPPLY_AT.indexOf(R.k) < 0 && PICK_KINDS[it.kind] && +B.judge(it.lv, it.i, '').right >= 1 && +B.judge(it.lv, it.i, '').right < 1000; }
+function lineFor(it) { return !R.race && R.lv === 'P4' && it.kind === 'jump' && it.x && it.x.by === 10 && (R.lines || 0) < 2 && R.k >= (GK5Q === 'line' ? 2 : 4) && !(R.lineAt && R.k - R.lineAt < 4); }
+function pkCounts() { const c = cur && cur.pk; return c ? c.got : { h: 0, t: 0, o: 0 }; }
+function pickCard(it) { const k = it.pk, g = k.got, n = g.h * 100 + g.t * 10 + g.o, p = HP.prompt(it);
+  card('<div class="sl-q cp-pick"><img class="sl-face" src="/pics/ski-coach.webp" alt=""><div class="sl-qt"><small>Patrol pick-up' + (gk5().pick.lv > 1 ? ' · Level ' + gk5().pick.lv : '') + '</small><h2>' + p.html + '</h2>' +
+    '<div class="cp-load" aria-live="polite">' + ['h', 't', 'o'].map(x => '<span class="cp-lk cp-' + x + '"><i></i><b>' + g[x] + '</b><small>' + PNAME[x][1] + '</small></span>').join('') + '</div>' +
+    '<p class="cp-pnote">' + (k.judged ? '' : 'Steer over the pieces you need. Pass the rest.') + '</p></div><div class="cp-btns"><button class="sl-how" id="how">How to do it</button><button class="sl-how cp-drop" id="pkdrop"' + (k.hist.length && !k.judged ? '' : ' disabled') + '>Drop one</button></div></div>');
+  const d = $('#pkdrop'); if (d) d.onclick = () => pickDrop(); const hw = $('#how'); if (hw) hw.onclick = () => howTo(it); }
+function pickDrop() { const it = cur; if (!it || !it.pk || it.pk.judged || !it.pk.hist.length) return; const x = it.pk.hist.pop(); it.pk.got[x]--; SFX.toss(); trickPop('Dropped 1 ' + PNAME[x][0]); pickCard(it); }
+function pickLayout(it) {
+  const n = +B.judge(it.lv, it.i, '').right, dig = { h: Math.floor(n / 100), t: Math.floor(n / 10) % 10, o: n % 10 }, L = gk5().pick.lv, LANES = [-4.2, -1.4, 1.4, 4.2];
+  let order = ['h', 't', 'o']; if (L > 1) order = shuffle(order.slice());
+  const out = []; let d = 36, lane = Math.floor(Math.random() * 4);
+  order.forEach(kind => { const need = dig[kind]; if (!need && L === 1 && kind === 'h') return; const m = need ? Math.min(12, need + 2 + Math.floor(Math.random() * 2)) : 3, gap = kind === 'h' ? 5.6 : kind === 't' ? 4.8 : 4.4;   /* about 0.7 s apart at field speed: time to steer on or off */
+    for (let j = 0; j < m; j++) { out.push({ kind, x: LANES[lane], d }); d += gap; if (Math.random() < (need >= 6 ? 0.2 : 0.4)) lane = Math.max(0, Math.min(3, lane + (Math.random() < 0.5 ? -1 : 1)));   /* a long row wanders less: counting, not chasing */ }
+    d += 9; lane = Math.floor(Math.random() * 4); });
+  return { list: out, dig, n, end: d };
+}
+function pickStart(it) {
+  if (cur !== it) return; if (PZ || W.moundAhead() || W.segActive() || document.querySelector('.st-banner')) return setTimeout(() => pickStart(it), 150);
+  const lay = pickLayout(it); it.pk.lay = lay; W.reach(has5('magnet') ? 1.35 : 1); R.base = R.base == null ? W.want() : R.base; W.speed(6.5); W.center();
+  W.field(lay.list); if (W.kicker && !CALMQ()) { W.kicker(0, 15); setTimeout(() => SFX.whoosh(), 1300); } it.t0 = performance.now(); armed = false;   /* the drop-in: a kicker launches him into the field */
+  if (!(P.tips || {}).pick) { P.tips = P.tips || {}; P.tips.pick = 1; tip(TOUCH() ? 'Hold a side of the slope to steer onto a piece.' : 'Steer onto a piece to pick it up. Space jumps over one.'); }
+  const run = R, wait = () => { if (R !== run || cur !== it || it.pk.judged) return; if (PZ) return setTimeout(wait, 300); if (W.fieldLeft() > 0) return setTimeout(wait, 200); setTimeout(() => pickJudge(it), 900); }; setTimeout(wait, 1200);
+}
+function pickGrab(o) { const it = cur; if (!it || !it.pk || it.pk.judged) return; it.pk.got[o.kind]++; it.pk.hist.push(o.kind); input(); SFX.grab(o.kind); trickPop('+1 ' + PNAME[o.kind][0]); pickCard(it); }
+function pickJudge(it) {
+  const k = it.pk; if (k.judged || cur !== it) return; k.judged = true; W.clearField(); if (R.base != null) W.speed(R.base);
+  const g = k.got, load = g.h * 100 + g.t * 10 + g.o, v = B.judge(it.lv, it.i, String(load)), dig = k.lay.dig; if (it.t0) R.pace.push(Math.round(performance.now() - it.t0));
+  it.ok = !!v.ok; it.right = v.right; it.chosen = String(load);
+  if (!v.ok) { const bad = ['h', 't', 'o'].filter(x => g[x] !== dig[x]), x = bad[0], df = g[x] - dig[x], zero = bad.find(y => dig[y] === 0 && g[y] > 0);
+    it.mistake = zero ? 'zero' : df > 0 ? 'over' : 'under';
+    const part = y => { const e = g[y] - dig[y], a = Math.abs(e); return a + ' ' + PNAME[y][a === 1 ? 0 : 1] + (e > 0 ? ' too many' : ' missing'); };
+    const say = bad.length === 1 && zero ? 'No ' + PNAME[zero][1] + ' in this order. Leave them.' : bad.map(part).join(', ').replace(/^./, c => c.toUpperCase()) + '.';   /* each place he got wrong, in a few words */
+    it.px = { say, html: HP.chart([{ n: +v.right, lab: 'the order' }], ['h', 't', 'o'].indexOf(zero || x)) + '<table class="cp-chart cp-count" aria-label="your load"><tr>' + ['h', 't', 'o'].map(y => '<td class="' + (bad.indexOf(y) >= 0 ? 'lit' : '') + '">' + g[y] + '</td>').join('') + '<td class="cp-lab">on your sled</td></tr></table>' }; }
+  const S5 = gk5().pick; if (!it.again && !it.more) { if (it.ok) { S5.row++; S5.ok++; if (S5.row >= 2 && S5.lv < 2) { S5.lv = 2; setTimeout(() => K.sound('game-jingle-chapter', 0.5), 1400); setTimeout(() => S.banner('<b>Patrol Pick-up, Level 2!</b> The bands come in any order.'), 1400); } if (S5.ok === 3) setTimeout(() => { SFX.earned(); S.banner('<b>You earned the Patrol magnet!</b> It grabs from a little further.'); }, 2600); } else S5.row = 0; save(); }
+  if (it.ok) { trickPop('Loaded ' + load + '!'); SFX.loaded(); if (!it.again && !it.more) setTimeout(() => turboEarn('A full load!'), 1200); }   /* G-SKI-5: an exact load is a turbo he fires himself */
+  pickCard(it); passed(it.ok);
+}
+function lineSpec(it) { const n = it.x.n, r = +B.judge(it.lv, it.i, '').right, lo0 = Math.min(n, r), span = 30, a = 4 + Math.floor(Math.random() * (span - 10 - 8)), lo = Math.max(0, lo0 - a), hi = lo + span, L = gk5().line.lv;
+  const labels = []; for (let v = Math.ceil(lo / 10) * 10; v <= hi; v += 10) if (L === 1 || v % 100 === 0) labels.push(v);
+  if (L > 1 && !labels.length) labels.push(Math.ceil(lo / 10) * 10);   /* Level 2: one label to count from */
+  return { lo, hi, d: 44, labels: labels.filter(v => Math.abs(v - n) > 2), start: n }; }
+function lineCard(it) { const p = HP.prompt(it);
+  card('<div class="sl-q cp-line"><img class="sl-face" src="/pics/ski-coach.webp" alt=""><div class="sl-qt"><small>Trail markers' + (gk5().line.lv > 1 ? ' · Level ' + gk5().line.lv : '') + '</small><h2>' + esc(p.html) + '</h2><p class="cp-pnote">Start at the gold flag. Steer to the answer on the line.</p></div><button class="sl-how" id="how">How to do it</button></div>'); const hw = $('#how'); if (hw) hw.onclick = () => howTo(it); }
+function lineStart(it) {
+  if (cur !== it) return; if (PZ || W.moundAhead() || W.segActive() || document.querySelector('.st-banner')) return setTimeout(() => lineStart(it), 150);
+  const sp = lineSpec(it); it.ln = sp; R.base = R.base == null ? W.want() : R.base; W.speed(has5('edges') ? 4.2 : 5.2); W.line(sp); W.fine(true); armed = false; it.t0 = performance.now(); R.lines = (R.lines || 0) + 1; R.lineAt = R.k;
+  if (!(P.tips || {}).line) { P.tips = P.tips || {}; P.tips.line = 1; tip(TOUCH() ? 'Tap a side to move one mark. Ski across on the answer.' : 'Tap Left or Right to move one mark. Ski across on the answer.'); }
+}
+function lineCross(v) {
+  const it = cur; if (!it || !it.ln || it.ln.done) return; it.ln.done = true; W.fine(false); if (R.base != null) W.speed(R.base); if (it.t0) R.pace.push(Math.round(performance.now() - it.t0));
+  const j = B.judge(it.lv, it.i, String(v)); it.ok = !!j.ok; it.right = j.right; it.chosen = String(v); it.mistake = j.ok ? null : j.mistake || 'other';
+  if (!j.ok && (!j.mistake || j.mistake === 'other')) it.px = { say: 'That was ' + v + '. ' + it.q + ' is ' + j.right + '.', html: HP.why(it, j.right, 'other') };
+  const S5 = gk5().line; if (!it.again && !it.more) { if (it.ok) { S5.row++; S5.ok++; if (S5.row >= 2 && S5.lv < 2) { S5.lv = 2; setTimeout(() => K.sound('game-jingle-chapter', 0.5), 1400); setTimeout(() => S.banner('<b>Trail Markers, Level 2!</b> Now only the hundreds are marked.'), 1400); } if (S5.ok === 3) setTimeout(() => { SFX.earned(); S.banner('<b>You earned Sharp edges!</b> You slow down sooner for the line.'); }, 2600); } else S5.row = 0; save(); }
+  if (it.ok) { trickPop('On the mark: ' + v + '!'); SFX.mark(); setTimeout(() => { if (W.jump()) { SFX.whoosh(); trickPop('Big hop!'); } }, 350); }   /* right on the mark: he springs off it */
+  passed(it.ok);
+}
+function has5(g) { const s = gk5(); return g === 'magnet' ? s.pick.ok >= 3 : g === 'edges' ? s.line.ok >= 3 : false; }
 function start(id, race) {
   const lv = race ? null : B.level(id), ch = race ? id : lv.ch;
   R = { lv: race ? null : id, ch, race: !!race, q: pickRun(id, race), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], tuck: false, pace: [], t0: performance.now() };
@@ -300,16 +385,17 @@ function next() {
   const due = R.again.findIndex(a => a.at <= R.k);
   if (due >= 0 && R.asked >= 1 && !(cur && R.again[due].it.lv === cur.lv && R.again[due].it.i === cur.i && R.k < R.q.length)) { const a = R.again.splice(due, 1)[0]; it = a.it; again = a.skip ? a.wasAgain : !a.more; more = a.skip ? a.wasMore : !!a.more; }   /* never the gate he just had, twice in a row */
   else if (R.k < R.q.length) { const x = R.q[R.k]; it = B.item(x.lv, x.i); it.review = x.review; R.k++;
-    if (!R.race && R.lv === 'P1' && SUPPLY_AT.indexOf(R.k) >= 0) { const sp = supplyItem('P1'); if (sp) it = sp; } }
+    if (!R.race && R.lv === 'P1' && SUPPLY_AT.indexOf(R.k) >= 0) { const sp = supplyItem('P1'); if (sp) it = sp; }
+    if (!it.build && pickFor(it)) { it.pk = { got: { h: 0, t: 0, o: 0 }, hist: [], judged: false }; R.picks = (R.picks || 0) + 1; R.pickAt = R.k; } else if (!it.build && lineFor(it)) it.lnOn = true; }
   else if (R.again.length) { const a = R.again.shift(); it = a.it; again = a.skip ? a.wasAgain : !a.more; more = a.skip ? a.wasMore : !!a.more; }   /* review 5 SMALL 7: a NEW gate with the same rule is a real gate: it counts and pays */
   else return afterBanner(finish); }   /* the end card waits until a banner ('20 in a row! +$1.00') has gone, so it never covers the summary (review 3) */
   if (!again && !R.race && !R.stretch && R.q.length >= STRETCH * 2 && R.k === R.q.length - STRETCH + 1) stretchStart();
   if (!again && R.twist && R.twist.left-- <= 0) twistEnd();
   if (!again && !R.race && !R.twist && R.q.length >= 15 && R.k === 9) twistStart();   /* the 5th gate from the end */
-  course(again || more);
+  if (!it.pk && !it.lnOn) course(again || more);   /* G-SKI-5: the field and the line get straight snow of their own */
   it.again = again; it.more = more; cur = it; armed = false; seq++; S.item(); if (again || it.demo || it.coach) { S.paid = true; }   /* Watch me and Together never pay */   /* a gate that comes back does not pay twice */
   const p = it.demo ? { say: it.say } : HP.prompt(it), lvName = (B.level(it.lv) || {}).name || '';
-  if (it.demo) teachCard(it); else if (it.build) supplyCard(it); else card('<div class="sl-q"><img class="sl-face" src="/pics/ski-coach.webp" alt=""><div class="sl-qt"><small>' + esc(again ? 'Again: ' + p.tag : it.coach ? 'Together: your turn, with help' : more ? 'One more like it' : it.review ? (('Review: ' + lvName).length > 24 ? 'Review: ' + p.tag : 'Review: ' + lvName) : p.tag) + '</small><h2>' + p.html + '</h2>' + (it.coach ? '<ol class="cp-tlines">' + HP.howTo(it).steps.map(l => '<li>' + esc(l) + '</li>').join('') + '</ol>' : '') + '</div>' +
+  if (it.demo) teachCard(it); else if (it.build) supplyCard(it); else if (it.pk) pickCard(it); else if (it.lnOn) lineCard(it); else card('<div class="sl-q"><img class="sl-face" src="/pics/ski-coach.webp" alt=""><div class="sl-qt"><small>' + esc(again ? 'Again: ' + p.tag : it.coach ? 'Together: your turn, with help' : more ? 'One more like it' : it.review ? (('Review: ' + lvName).length > 24 ? 'Review: ' + p.tag : 'Review: ' + lvName) : p.tag) + '</small><h2>' + p.html + '</h2>' + (it.coach ? '<ol class="cp-tlines">' + HP.howTo(it).steps.map(l => '<li>' + esc(l) + '</li>').join('') + '</ol>' : '') + '</div>' +
     '<button class="sl-hear" id="hear" aria-label="Hear it again"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#5a3d0a"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#5a3d0a" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><button class="sl-how" id="how">How to do it</button></div>');
   if ($('#hear')) $('#hear').onclick = () => SP(p.say);
   if ($('#how')) $('#how').onclick = () => howTo(it);
@@ -317,6 +403,7 @@ function next() {
     off = S.speakThen(t.lines.join(' ') + ' ' + t.say + ' Watch me.', ride, { min: 7000 }); $('#showme').onclick = () => { try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} ride(); }; }   /* he reads at his pace: Show me starts Coach's ride at once */
   else SP(it.coach ? 'Your turn. I will help. ' + p.say : p.say);
   const rise = () => { if (cur !== it) return; if (PZ || W.moundAhead() || W.segActive() || document.querySelector('.st-banner') || document.querySelector('.cp-hat:not(.landed)')) return setTimeout(rise, 120); const hn = $('#hint'); if (hn && /Snow ahead|Snow slide/.test(hn.textContent)) hn.hidden = true; W.spawnGates(it.gates); };   /* J4 review 2: the steer hint is gone before the gates arm */   /* never while a snow mound is still ahead, nor under a banner (review 3: Big air, Final stretch sat over live gate words) */
+  if (it.pk) { setTimeout(() => pickStart(it), 900); return; } if (it.lnOn) { setTimeout(() => lineStart(it), 900); return; }
   if (!it.demo) setTimeout(rise, R && R.twist && !R.twist.done && R.twist.kind === 'rush' ? 150 : 700);   /* the voice leads, then the gates rise; he may choose once he can read them (onNear) */
 }
 function hint() {
@@ -431,6 +518,7 @@ function moundHint() {
 function jumped(on) {
   if (!R || !on) return;
   R.jumps = (R.jumps || 0) + 1; SFX.air(); setTimeout(() => SFX.pole(), 700);
+  if (cur && cur.pk && !cur.pk.judged) { trickPop('Drop in!'); return; }   /* G-SKI-5: the kicker into the Patrol field (no banner over the pieces) */
   S.banner(innerWidth < 600 ? '<b>Big air!</b>' : '<b>Big air!</b> ' + (R.streak >= 3 ? R.streak + ' clean in a row' : 'Clean gates earn the jump'), true);   /* one short line on a phone, so it does not sit over the gates (review 3) */
   challenge();
 }
@@ -516,7 +604,7 @@ function passed(ok) {
     const rem = HP.remember(it, it.right, it.mistake);   /* his gate crossed out beside the right one, the one line that names his mistake, the place chart */
     R.mk = R.mk || {}; const mk = it.lv + ':' + HP.family(it.kind) + ':' + it.mistake;   /* the same mistake on the same kind of problem */ R.mk[mk] = (R.mk[mk] || 0) + 1; const twice = R.mk[mk] >= 2 && it.mistake !== 'other'; if (twice) R.mk[mk] = 0;
     w.innerHTML = '<div class="sl-whyrow">' + guide([], 'tiny') + '<div><h3>' + HP.missSay(it, it.right, it.mistake) + '</h3>'   /* a fit card says its sentence once, under the gates (re-review) */ +
-      '<div class="sl-pair"><span class="sl-mine"><small>You skied</small><s>' + esc(it.chosen) + '</s></span><span class="sl-good"><small>The right gate</small><b>' + esc(it.right) + '</b></span></div>' + HP.why(it, it.right, it.mistake) + '</div></div>' + '<div class="sl-missgo"><button class="sl-how" id="mhow">How to do it</button>' + go('Ski on', 'skion') + '</div>';
+      '<div class="sl-pair"><span class="sl-mine"><small>' + (it.pk ? 'You loaded' : it.ln ? 'You crossed at' : 'You skied') + '</small><s>' + esc(it.chosen) + '</s></span><span class="sl-good"><small>' + (it.pk ? 'The order' : it.ln ? 'The answer' : 'The right gate') + '</small><b>' + esc(it.right) + '</b></span></div>' + HP.why(it, it.right, it.mistake) + '</div></div>' + '<div class="sl-missgo"><button class="sl-how" id="mhow">How to do it</button>' + go('Ski on', 'skion') + '</div>';
     lastMiss = { it, rem };   /* GDIR 1: the sounds and the rule wait behind How to do it; the card is one line and the two gates */
     SP(HP.missSay(it, it.right, it.mistake));
     const run = R; let gone = false; const on = () => { if (gone || R !== run) return; gone = true; twice ? teachAgain(it, next) : next(); };
@@ -618,6 +706,7 @@ function laneFromKey(k) { const n = W.lanes(); if (!n) return -1; if (k === 'Arr
 let steerAt = 0;
 addEventListener('keydown', e => {
   if (W && W.free && R && (e.target.closest && e.target.closest('input,textarea'))) return;
+  if (R && cur && cur.pk && !cur.pk.judged && (e.key === 'Backspace' || e.key === 'z' || e.key === 'Z')) { e.preventDefault(); pickDrop(); return; }   /* G-SKI-5: Drop one */
   if (ctlKey(e)) return;   /* CEDAR-PEAK-2: pause, turbo, speed up and slow down; while paused nothing else moves */
   if (W && W.free && R && HK[e.key]) { e.preventDefault(); input(); if (!e.repeat && !W.gatesUp()) W.steer(HK[e.key]); held.add(e.key); feed(); return; }   /* held: he steers, also across the gate line */
   if (W && W.free && R && armed && /^[1-4]$/.test(e.key)) { const n = +e.key - 1; if (n < W.lanes()) { e.preventDefault(); input(); W.aim(n); push(); } return; }   /* a number: his line to that gate, and on */
@@ -659,7 +748,7 @@ function toward(cx) { const m = W && W.meScreen && W.meScreen(); if (!m) return 
 function follow() { if (followOn) return; followOn = true;
   (function f() { if (!fing.size || !W) { followOn = false; return; } if (!PZ) { fing.forEach((x, id) => sides.set(id, toward(x))); feed(); } requestAnimationFrame(f); })(); }
 function turboEarn(need) { if (!R) return; R.turbo = Math.min(2, (R.turbo || 0) + 1); R.turbos = (R.turbos || 0) + 1; SFX.bells();
-  S.banner('<b>Turbo ready!</b> ' + (TOUCH() ? 'Tap Turbo.' : 'Press T.'), true); TELL('Turbo ready! ' + need + ' right in a row.'); ctlBtns(); }
+  S.banner('<b>Turbo ready!</b> ' + (TOUCH() ? 'Tap Turbo.' : 'Press T.'), true); TELL(typeof need === 'string' ? 'Turbo ready! ' + need : 'Turbo ready! ' + need + ' right in a row.'); ctlBtns(); }
 /* SNOWBALL (HoS Dec 23 2:38 PM: "gather snow as you go and release a comic snow-spray or snowball slow-down"): earned only by right answers
    (3 first-try in a row packs one; he holds 2 at most), thrown only in the final stretch, only between gates (never while a question waits),
    2 a race at most. The Pine Ridge racer tumbles into the snow, laughs, and drops back a third of a gate. It never touches his answers. */
@@ -730,14 +819,14 @@ function ctlBtns() {
   W = await createWorld($('#world'), { ski: true, free: true, edge: true, clear: true, goal: '/pics/ski-ambulance.webp', pics: { back: '/pics/ski-racer-back.webp', left: '/pics/ski-racer-left.webp', right: '/pics/ski-racer-right.webp', air: '/pics/ski-racer-air.webp', sled: '/pics/ski-rival-back.webp', sledTint: 0xffffff, guide: '/pics/ski-coach.webp', guideAsp: 0.6 } });
   W.onCross((l, clipped) => { if (cur && cur.demo && cur.ok == null) { const r = W.stats().gates.indexOf(cur.right); cur.ok = true; W.commit(r, true, r, false); SFX.carve(); return; }
     if (!armed) return; choose(l); if (clipped && cur && cur.ok != null) { R.clips = (R.clips || 0) + 1; trickPop('Close one!'); SFX.whump(); } });
-  W.onPass(ok => passed(ok)); W.onBump(bumped); W.onJump(jumped); W.onMogul(mogul); W.onWide(wide);
+  W.onPass(ok => passed(ok)); W.onGrab(pickGrab); W.onLine(lineCross); W.onLand(big => SFX.land(big)); W.onBump(bumped); W.onJump(jumped); W.onMogul(mogul); W.onWide(wide);
   W.onTrick(trickPop);
   W.onNear(() => { if (!cur || cur.ok != null) return;
     if (cur.demo) { const it = cur, r = W.stats().gates.indexOf(it.right); W.aim(r); const g = () => { if (cur !== it || it.ok != null) return; if (PZ || !W.go()) return setTimeout(g, 300); }; setTimeout(g, 1400); return; }   /* Watch me: Coach steers to the right gate himself, then pushes on */
     armed = true; cur.t0 = performance.now(); if (!P.lv.__taught) hint();
     const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { SP(HP.prompt(it).say); hint(); } setTimeout(nudge, 12000); };   /* he waits: the word again, and where to tap */
     setTimeout(nudge, 12000); });
-  window.__peak = { W, B, bumped, jumped, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, gates: cur.gates, kind: cur.kind, coach: !!cur.coach, demo: !!cur.demo, build: cur.build ? Object.assign({}, cur.build) : null }, armed, P, stage: S.state() }), choose, start, map, title };
+  window.__peak = { W, B, bumped, jumped, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, gates: cur.gates, kind: cur.kind, coach: !!cur.coach, demo: !!cur.demo, build: cur.build ? Object.assign({}, cur.build) : null, pk: cur.pk ? { got: Object.assign({}, cur.pk.got), judged: cur.pk.judged, dig: cur.pk.lay && cur.pk.lay.dig, list: cur.pk.lay && cur.pk.lay.list } : null, ln: cur.ln ? { lo: cur.ln.lo, hi: cur.ln.hi, start: cur.ln.start, done: !!cur.ln.done } : null, lnOn: !!cur.lnOn, ok: cur.ok, right: cur.right, q: cur.q }, armed, P, stage: S.state() }), choose, start, map, title };
   document.body.classList.add('sl-ready');
   /* the handoff: a 2.0 lesson opens its rung's level by itself (?lv=<level id> or ?skill=<rung id>) */
   const q = new URLSearchParams(location.search), want = B.level((q.get('lv') || '').split(',')[0]) || B.levels.find(l => l.skill === q.get('skill'));

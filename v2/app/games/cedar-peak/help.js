@@ -21,6 +21,7 @@
   function howTo(it) { var f = family(it.kind); return { steps: HOW[f], example: f === 'cmp' ? 'Example: 482 > 428. Same hundreds, and 8 tens beat 2 tens.' : f === 'jump' ? 'Example: 10 more than 395 is 405.' : f === 'stretch' ? 'Example: 734 = 700 + 30 + 4.' : 'Example: 3 hundreds, 0 tens, 8 ones is 308.' }; }
   /* the one line after a miss: at most 10 words, it names what went wrong */
   function missSay(it, a, m) {
+    if (it.px) return it.px.say;   /* G-SKI-5: Patrol Pick-up and Trail Markers name their own miss */
     var x = it.x || {};
     switch (m) {
       case 'zero': return it.kind === 'stretch' ? 'The ' + dg(x.n)[0] + ' is in the hundreds. It is worth ' + dg(x.n)[0] * 100 + '.' : 'The empty place still needs a 0.';
@@ -57,6 +58,7 @@
       return '<tr>' + d.map(function (c, k) { return '<td class="' + (k === lit ? 'lit' : '') + '">' + (c === ' ' ? '' : esc(c)) + '</td>'; }).join('') + (r.lab ? '<td class="cp-lab">' + esc(r.lab) + '</td>' : '') + '</tr>'; }).join('') + '</table>';
   }
   function why(it, a, m) {
+    if (it.px) return it.px.html;
     var x = it.x || {};
     if (it.kind === 'supply') return chart([{ n: +a, lab: 'the order' }, { n: x.sum, lab: 'right so far' }], x.p) + '<p class="cp-sum">' + esc(x.say) + '</p>';
     if (it.kind === 'cmp') { var A = dg(x.n1), Bd = dg(x.n2), k = x.n1 < 100 || x.n2 < 100 ? 0 : A[0] !== Bd[0] ? 0 : A[1] !== Bd[1] ? 1 : 2;

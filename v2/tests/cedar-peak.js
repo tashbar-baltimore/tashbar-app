@@ -130,8 +130,57 @@ module.exports = async function (browser) {
     } catch (e) { out.fails.push(tag + ': ' + String(e.message || e).slice(0, 200) + (errs.length ? ' (page: ' + errs[0] + ')' : '')); }
     await ctx.close();
   }
+  /* G-SKI-5: PATROL PICK-UP at 1366 by keys (one extra piece, then Drop one, so the load is exact) and TRAIL MARKERS at 390 by taps */
+  async function gk5(w, h, mode) {
+    const tag = 'Cedar Peak ' + (mode === 'pick' ? 'Patrol Pick-up' : 'Trail Markers') + ' ' + w, touch = w < 700;
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: touch }), pg = await ctx.newPage(), errs = [];
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; try { localStorage.clear(); } catch (e) {} });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.fulfill({ status: 404, body: '' }); }
+      return r.abort(); });
+    try {
+      await pg.goto('http://v2.test/games/cedar-peak/index.html?lv=' + (mode === 'pick' ? 'P1' : 'P4') + '&from=lesson&gk5=' + mode); await pg.waitForFunction(() => window.__peak && window.__peak.state().R, null, { timeout: 60000 });
+      const S = () => pg.evaluate(() => { const s = window.__peak.state(); return { armed: s.armed, cur: s.cur, right: s.R && s.R.right, up: window.__peak.W.gatesUp(), why: !!(document.querySelector('#why') && !document.querySelector('#why').hidden), line: window.__peak.W.pk().line }; });
+      let done = false, dropped = false, r0 = null, n = 0; const t0 = Date.now();
+      while (!done && Date.now() - t0 < 240000) {
+        const s = await S(); const c = s.cur;
+        if (s.why) { const b = await pg.$('#skion'); if (b) await b.click().catch(() => {}); await pg.waitForTimeout(300); continue; }
+        if (c && c.pk && c.pk.list && !c.pk.judged) { if (r0 == null) r0 = s.right;
+          await pg.evaluate(() => { if (window.__ctl) return; const W = window.__peak.W; let held = null, extra = true; const press = k => { if (held === k) return; if (held) dispatchEvent(new KeyboardEvent('keyup', { key: held })); held = k; if (k) dispatchEvent(new KeyboardEvent('keydown', { key: k })); };
+            window.__ctl = setInterval(() => { const c = window.__peak.state().cur; if (!c || !c.pk || c.pk.judged) { press(null); clearInterval(window.__ctl); window.__ctl = null; return; }
+              const st = W.stats(), got = c.pk.got, dig = Object.assign({}, c.pk.dig), k0 = c.pk.list[0].kind; if (extra) dig[k0]++;
+              if (extra && got[k0] >= dig[k0]) { extra = false; dispatchEvent(new KeyboardEvent('keydown', { key: 'Backspace' })); window.__dropped = true; }
+              const up = W.__pkList().filter(o => o.s > st.Tr + 0.3).sort((a, b) => a.s - b.s), nx = up[0]; if (!nx) { press(null); return; }
+              let tx; if (got[nx.kind] < dig[nx.kind]) tx = nx.x; else { const nn = up.slice(1).find(o => got[o.kind] < dig[o.kind]); const cs = [-4.2, -1.4, 1.4, 4.2].filter(x => Math.abs(x - nx.x) > 2).sort((a, b) => Math.abs(a - (nn ? nn.x : st.x)) - Math.abs(b - (nn ? nn.x : st.x))); tx = cs[0]; }
+              press(st.x < tx - 0.25 ? 'ArrowRight' : st.x > tx + 0.25 ? 'ArrowLeft' : null); }, 40); });
+          await pg.waitForFunction(() => { const c = window.__peak.state().cur; return !c || !c.pk || c.pk.judged; }, null, { timeout: 120000, polling: 200 });
+          const e = await pg.evaluate(() => { const s = window.__peak.state(); return { ok: s.cur && s.cur.ok, got: s.cur && s.cur.pk && s.cur.pk.got, dig: s.cur && s.cur.pk && s.cur.pk.dig, right: s.R.right, dropped: !!window.__dropped, P: s.P.gk5 }; });
+          if (!e.dropped) out.fails.push(tag + ': Drop one never ran'); if (!e.ok) out.fails.push(tag + ': an exact load (after Drop one) was not judged right: ' + JSON.stringify(e.got) + ' for ' + JSON.stringify(e.dig));
+          else if (e.right !== r0 + 1) out.fails.push(tag + ': the right load did not count (' + r0 + ' then ' + e.right + ')');
+          else out.oks.push(tag + ': by keys he loaded exactly ' + JSON.stringify(e.dig) + ' (one extra, then Drop one), judged right and counted'); done = true; break; }
+        if (c && c.ln && !c.ln.done && s.line) { if (r0 == null) { r0 = s.right; c.want = +(await pg.evaluate(([lv, i]) => window.__peak.B.judge(lv, i, '').right, [c.lv, c.i])); pg.__want = c.want; }
+          const at = s.line.at; if (at !== pg.__want) { if (touch) await pg.touchscreen.tap(at < pg.__want ? w * 0.9 : w * 0.1, h * 0.6); else await pg.keyboard.press(at < pg.__want ? 'ArrowRight' : 'ArrowLeft'); await pg.waitForTimeout(140); continue; }
+          if (s.line.d < 3) { await pg.waitForFunction(() => { const c = window.__peak.state().cur; return !c || !c.ln || c.ln.done; }, null, { timeout: 30000, polling: 150 });
+            const e = await pg.evaluate(() => { const s = window.__peak.state(); return { ok: s.cur && s.cur.ok, right: s.R.right }; });
+            if (!e.ok) out.fails.push(tag + ': crossing on the right mark (' + pg.__want + ') was not judged right'); else if (e.right !== r0 + 1) out.fails.push(tag + ': the right mark did not count');
+            else out.oks.push(tag + ': by ' + (touch ? 'taps' : 'keys') + ' he moved mark by mark to ' + pg.__want + ' and crossed: judged right, counted'); done = true; break; }
+          await pg.waitForTimeout(150); continue; }
+        if (s.armed && s.up && c && c.gates && c.gates.length) { n++; const r = String(await pg.evaluate(([lv, i]) => window.__peak.B.judge(lv, i, '').right, [c.lv, c.i])); const k = Math.max(0, c.gates.indexOf(r));
+          if (touch) { const sc = await pg.evaluate(k => window.__peak.W.screenOf(k), k); if (sc) await pg.touchscreen.tap(sc.x, sc.y); await pg.waitForTimeout(200); if (await pg.$('#skigo:not([hidden])')) await pg.tap('#skigo').catch(() => {}); } else await pg.keyboard.press(String(k + 1));
+          await pg.waitForFunction(q => window.__peak.state().seq !== q, await pg.evaluate(() => window.__peak.state().seq), { timeout: 40000, polling: 200 }).catch(() => {}); continue; }
+        await pg.waitForTimeout(200);
+      }
+      if (!done) out.fails.push(tag + ': never reached ' + mode + ' (' + n + ' gates)');
+      if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) out.fails.push(tag + ': wider than the screen');
+      if (errs.length) out.fails.push(tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
+    } catch (e) { out.fails.push(tag + ': ' + String(e.message || e).slice(0, 200)); }
+    await ctx.close();
+  }
+  if (process.env.CP_ONLY === 'gk5') { await gk5(1366, 768, 'pick'); await gk5(390, 844, 'line'); return out; }
   await play(1366, 768, 24);
   await play(390, 844, 4);
+  await gk5(1366, 768, 'pick'); await gk5(390, 844, 'line');
   return out;
 };
 if (require.main === module) (async () => {

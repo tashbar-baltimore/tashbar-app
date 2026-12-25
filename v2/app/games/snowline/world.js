@@ -313,7 +313,7 @@ export async function createWorld(canvas, opt) {
     scene.add(g); const o = { m: g, x, s, done: false, ramp: true }; mounds.push(o); return o; }
   /* ---------- the run: speed, steering, the camera ---------- */
   const st = { thr: 1, x: 0, tx: 0, vx: 0, speed: 0, want: 13, tuck: false, hold: false, last: performance.now(), t: 0, lean: 0, frames: 0, slowT: 0, paused: false, ride: false, stumble: 0, cf: 0.6, air: 0, zoom: 0, combo: 0, trick: null, hold: 0, go: false, clip: 0 };
-  let onPass = null, onNear = null, onTrick = null, onCross = null;
+  let onPass = null, onNear = null, onTrick = null, onCross = null, onLand = null;
   /* ZOOM AND TRICKS (HoS 2026-12-18: "if you know the answer, you can zoom through ... do flips and tricks ... so the repetition isn't so great"):
      a quick right gate (the game says fast) tucks him to the gate at speed and brings the next gate up sooner; through the gate he jumps and
      does a trick, never the same one twice in a row; 4 quick gates in a row: a big double spin. The painted air pose moves; nothing is drawn. */
@@ -357,7 +357,7 @@ export async function createWorld(canvas, opt) {
     /* FREE: held steering (keys, a held side of the slope). While the gates wait, his line moves across them, never further than the outer poles */
     if (FREE && st.hold && !st.paused) { const up = G && !G.passed && G.chosen < 0, xs = up ? G.gates.map(g => g.x) : null,
       lo = up ? Math.min.apply(null, xs) - BW / 2 + 0.3 : -5.4, hi = up ? Math.max.apply(null, xs) + BW / 2 - 0.3 : 5.4;
-      st.tx = Math.max(lo, Math.min(hi, (Math.abs(st.tx - st.x) > 2.5 ? st.x : st.tx) + st.hold * 7.5 * dt)); }
+      st.tx = Math.max(lo, Math.min(hi, (Math.abs(st.tx - st.x) > 2.5 ? st.x : st.tx) + st.hold * (PK.fine ? 1.6 : 7.5) * dt)); }
     /* FREE: the gate line. The gate nearest his skis is the one he skis through; the game asks the judge (onCross). Off the board's
        middle, he clips a pole: a wobble and less speed, never the answer. If the game will not take it yet, he stops at the line. */
     if (FREE && G && G.chosen < 0 && G.s - Tr < 1.6) {
@@ -371,6 +371,9 @@ export async function createWorld(canvas, opt) {
     skMat.map = (st.air > 0 || st.trick) && airT ? airT : st.lean < -0.4 ? skT.left : st.lean > 0.4 ? skT.right : skT.back;
     const img = skMat.map.image, asp = img && img.width ? img.width / img.height : 0.6, hgt = st.tuck ? 1.45 : 1.75;
     const gy = H(st.x, Tr); skier.scale.set(hgt * asp, hgt, 1); skier.position.set(st.x, gy + hgt / 2 - 0.05 + Math.sin(st.t * 7) * 0.015, 0);
+    if (SKI) { st.sq = Math.max(0, (st.sq || 0) - dt * 4);   /* G-SKI-5 NATURAL MOTION: knees bend on a landing or a grab and spring back; he crouches at speed */
+      const crouch = Math.max(0, Math.min(0.1, (st.speed - 14) * 0.02)), k = 1 - 0.2 * Math.sin(Math.min(1, st.sq) * Math.PI) - crouch; skier.scale.y *= k; skier.position.y -= hgt * (1 - k) / 2;
+      if (PK.fine && st.speed > 2.5 && Math.random() < dt * 8) puff(st.x + (Math.random() - 0.5) * 0.6, gy, 0, 4, 0.6, 0); }   /* snowplough spray as he checks speed for the line */
     if (sl.lead == null) sledM.visible = false; else {   /* he leads: the sled is behind him (z > 0, toward the camera, at most 1.6 on a phone, 0.6 on a wide screen, so it stays in the shot); it gains as the clock runs */
       const im = sledT.image, sa = im && im.width ? im.width / im.height : 2.65, ph = camera.aspect < 0.8, sh = ph ? 0.95 : 1.15, side = sh * sa / 2 + (ph ? 0.35 : 1.5), tz = Math.max(-9, Math.min(ph ? -3.2 : 0, sl.lead * 7))   /* review 15 SMALL 5: phone: closer beside him and further up, so the whole sled is in the shot */, skX = skier.position.x;   /* J4 review 3 MUST 7: a lane from where he really is (a tumble moves him), on a side kept until he crosses to it */
       if (!sl.side) sl.side = st.x > 0.6 ? -1 : 1; var fl = ph ? 0.8 : 3; if ((sl.side > 0 && skX > fl) || (sl.side < 0 && skX < -fl)) sl.side = -sl.side;   /* review 15 SMALL 5: on a phone it went half off the left edge: it crosses to the open side sooner */
@@ -385,13 +388,13 @@ export async function createWorld(canvas, opt) {
         if (!sl.oops) { sledM.rotation.z = 0; sl.plop = 0; } }
     }
     if (st.air > 0) { const k0 = st.air; st.air = Math.max(0, st.air - dt / (st.airDur || 1.35)); const ph = 1 - st.air; skier.position.y += Math.sin(ph * Math.PI) * (st.airH || 1.6); skier.rotation.z = Math.sin(ph * Math.PI * 2) * 0.16;
-      if (k0 > 0 && st.air === 0) puff(st.x, gy, 0, 30, 1.3, 0); }
+      if (k0 > 0 && st.air === 0) { puff(st.x, gy, 0, 30, 1.3, 0); st.sq = 1; if (onLand) onLand((st.airH || 1) > 1.2); } }
     if (st.tumble > 0) { st.tumble = Math.max(0, st.tumble - dt / 2.2); const ph = 1 - st.tumble, side = st.x > 0 ? -1 : 1;
       const tip = ph < 0.25 ? ph / 0.25 : ph < 0.75 ? 1 : 1 - (ph - 0.75) / 0.25, e = tip * tip * (3 - 2 * tip);   /* over, a moment in the bank, back up */
       skier.rotation.z = side * 1.6 * e; skier.position.y -= 0.3 * e; skier.position.x += side * 0.3 * e;
       const b = Math.min(1, ph / 0.2) * (ph > 0.85 ? 1 - (ph - 0.85) / 0.15 : 1); bank.position.set(st.x + side * 0.75, gy - 0.1, -0.15); bank.scale.set(1.1 * b, 0.85 * b, 0.8 * b); bank.visible = b > 0.02;
       if (ph > 0.24 && ph < 0.28 && !st.tumbled) { st.tumbled = true; puff(st.x + side * 0.4, gy + 0.4, 0, 34, 1.8, 0); } if (st.tumble === 0) { st.tumbled = false; bank.visible = false; skier.rotation.z = 0; } }
-    else if (st.stumble > 0) { st.stumble = Math.max(0, st.stumble - dt * 0.9); const k = st.stumble; skier.rotation.z = Math.sin(k * 14) * 0.5 * k; skier.position.y -= 0.35 * Math.sin(k * Math.PI); } else if (!(st.air > 0)) skier.rotation.z = 0;
+    else if (st.stumble > 0) { st.stumble = Math.max(0, st.stumble - dt * 0.9); const k = st.stumble; skier.rotation.z = Math.sin(k * 14) * 0.5 * k; skier.position.y -= 0.35 * Math.sin(k * Math.PI); } else if (!(st.air > 0)) skier.rotation.z = SKI && !CALM ? Math.max(-0.2, Math.min(0.2, -st.vx * 0.05)) : 0;   /* G-SKI-5: he leans into the carve */
     if (st.trick && !(st.tumble > 0)) { const tr = st.trick; tr.k = Math.min(1, tr.k + dt / tr.dur); const e = tr.k, up = Math.sin(e * Math.PI);
       skier.position.y += up * 1.3 * (tr.hi || 1);
       if (tr.spin) skier.rotation.z = tr.spin * (1 - Math.cos(e * Math.PI)) * Math.PI;   /* one whole turn (two for the big spin), slow at take-off and landing */
@@ -434,8 +437,8 @@ export async function createWorld(canvas, opt) {
         if (onBump) onBump(hit, !!o.rock, Math.abs(st.x - o.x)); }   /* SKI: how close he came (a near miss is a cheer) */
       if (o.s < Tr - 12) { scene.remove(o.m); mounds.splice(k, 1); } }
     /* past a gate with no mound ahead, he glides back to the middle (with a mound, he must steer himself) */
-    if ((!G || (G.passed && G.s - Tr < -6)) && !mounds.some(o => !o.done) && !(SKI && seg) && !st.hold) st.tx = 0;
-    if (SKI) skiStep(dt, gy);
+    if ((!G || (G.passed && G.s - Tr < -6)) && !mounds.some(o => !o.done) && !(SKI && seg) && !st.hold && !PK.on) st.tx = 0;
+    if (SKI) skiStep(dt, gy); if (SKI && (PK.on || PK.list.length)) pkStep(dt);
     planted.forEach(p => { p.m.position.set(p.x + bx(-(p.s - Tr)), H(p.x, p.s), -(p.s - Tr)); p.t += dt; const f = p.m.children[0]; if (f) f.rotation.y = Math.sin(p.t * 6 + p.x) * 0.35; if (p.t < 0.35) p.m.scale.y = Math.max(0.05, p.t / 0.35); else p.m.scale.y = 1; });
     /* particles */
     for (let i = 0; i < FN; i++) { fallP[i * 3 + 1] -= dt * (1.4 + (i % 7) * 0.12); fallP[i * 3] += Math.sin(st.t + i) * dt * 0.4; fallP[i * 3 + 2] += st.speed * dt * 0.9;
@@ -455,7 +458,7 @@ export async function createWorld(canvas, opt) {
     /* a tall phone: zoom in on gates that are still far (54 degrees at 20 m or more), out to 76 at the stop (10 m), so the gate
        words read big while he decides and all three whole boards show when he waits (at a fixed 70 the far words were about 16 px and the outer boards were cut off at the stop) */
     { const gd = G && !G.passed ? G.s - Tr : 99, base = tall ? 76 : camera.aspect < 1.2 ? 60 : 50, far = tall ? 54 : base - 10,
-        want = gd >= 99 ? (tall ? 62 : base) : base - (base - far) * Math.max(0, Math.min(1, (gd - 10) / 10));   /* review 2: on a computer too, far gates zoom in so the words read big */
+        want = gd >= 99 ? (tall ? 62 : base) : base - (base - far) * Math.max(0, Math.min(1, (gd - 10) / 10)) + (SKI && gd >= 99 && !CALM ? Math.max(0, Math.min(9, (st.speed - 13) * 0.7)) : 0);   /* G-SKI-5: speed widens the view (turbo, steep runs), never while gates wait */   /* review 2: on a computer too, far gates zoom in so the words read big */
       if (Math.abs(camera.fov - want) > 0.05) { camera.fov += (want - camera.fov) * Math.min(1, dt * 4); camera.updateProjectionMatrix(); } }
     sky.position.copy(camera.position); stars.position.copy(camera.position); pano.position.set(camera.position.x, camera.position.y + 140, camera.position.z);
     renderer.render(scene, camera);
@@ -500,6 +503,57 @@ export async function createWorld(canvas, opt) {
       for (let i = 0; i < 7 && n < MOGN; i++) { const x = -6 + i * 2 + ((Math.floor(r.s) % 2) ? 0.5 : -0.5); q.identity(); v3.set(x + bx(z), H(x, r.s) - 0.12, z); sc3.set(1.0, 0.85, 0.8); m4.compose(v3, q, sc3); mogIM.setMatrixAt(n++, m4); } }
     for (let i = n; i < MOGN; i++) { m4.makeScale(0, 0, 0); mogIM.setMatrixAt(i, m4); } mogIM.instanceMatrix.needsUpdate = true;
   }
+  /* ---------- G-SKI-5 (Cedar Peak only, opt-in: Snowline never calls these): THE PATROL FIELD and THE TRAIL MARKER LINE ----------
+     field(list): base-ten pieces (h a hundred flat, t a ten rod, o a one cube) stand on the snow ahead; he steers over one and it is his
+     (onGrab), or jumps / steers past it. line(spec): a number line painted across the course (one tick a number, labels he is given); where
+     his skis cross it is his number (onLine). fine(on): precision steering on the line: a tap moves one tick, a held key moves slowly. The
+     pieces are the math model itself (a flat of 100 squares, a rod of 10, one cube), drawn from their squares like the Yard's pieces. */
+  const PK = { on: false, list: [], onGrab: null, line: null, onLine: null, fine: 0, reach: 1 };
+  function pieceTex(cols, rows, hex) { const c = document.createElement('canvas'), u = 26; c.width = cols * u + 4; c.height = rows * u + 4; const g = c.getContext('2d');
+    g.fillStyle = hex; g.fillRect(0, 0, c.width, c.height); g.strokeStyle = 'rgba(20,30,60,0.55)'; g.lineWidth = 2;
+    for (let i = 0; i <= cols; i++) { g.beginPath(); g.moveTo(2 + i * u, 2); g.lineTo(2 + i * u, 2 + rows * u); g.stroke(); }
+    for (let j = 0; j <= rows; j++) { g.beginPath(); g.moveTo(2, 2 + j * u); g.lineTo(2 + cols * u, 2 + j * u); g.stroke(); }
+    g.fillStyle = 'rgba(255,255,255,0.22)'; g.fillRect(2, 2, cols * u, 5); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+  const PCS = {};
+  function pieceMesh(kind) {
+    if (!PCS[kind]) { const d = kind === 'h' ? [10, 10, '#f2b544', 1.7, 1.7] : kind === 't' ? [10, 1, '#5cc8a8', 2.1, 0.32] : [1, 1, '#ff8a5c', 0.5, 0.5];
+      PCS[kind] = { geo: new THREE.BoxGeometry(d[3], d[4], kind === 'o' ? 0.5 : 0.16), mat: new THREE.MeshStandardMaterial({ map: pieceTex(d[0], d[1], d[2]), roughness: 0.6, emissive: 0x222222, emissiveIntensity: 0.25 }) }; }
+    const g = new THREE.Group(), m = new THREE.Mesh(PCS[kind].geo, PCS[kind].mat); m.rotation.x = -0.35; m.position.y = kind === 'h' ? 1.15 : kind === 't' ? 0.7 : 0.55; g.add(m);
+    const sh = new THREE.Mesh(new THREE.CircleGeometry(kind === 'h' ? 1.0 : kind === 't' ? 1.1 : 0.4, 16), new THREE.MeshBasicMaterial({ color: 0x9fb4d8, transparent: true, opacity: 0.35, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.04; g.add(sh);
+    g.userData.box = m; return g; }
+  function field(list) { clearField(); PK.on = true; list.forEach(p => { const m = pieceMesh(p.kind); scene.add(m); PK.list.push({ m, kind: p.kind, x: p.x, s: Tr + p.d, done: false, t: Math.random() * 6 }); }); return PK.list.length; }
+  function clearField() { PK.list.splice(0).forEach(o => scene.remove(o.m)); PK.on = !!PK.line; }
+  function lineTex(spec) { const n = spec.hi - spec.lo, c = document.createElement('canvas'); c.width = 2048; c.height = 160; const g = c.getContext('2d');
+    g.fillStyle = 'rgba(28,52,96,0.88)'; g.fillRect(0, 54, 2048, 22); const X = v => 40 + (v - spec.lo) / n * 1968;
+    for (let v = spec.lo; v <= spec.hi; v++) { const big = v % 10 === 0, x = X(v); g.fillStyle = big ? '#10284f' : '#2c4a7c'; g.fillRect(x - (big ? 5 : 2.5), big ? 10 : 30, big ? 10 : 5, big ? 110 : 66); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+  function labelSprite(txt, gold) { const c = document.createElement('canvas'); c.width = 256; c.height = 112; const g = c.getContext('2d');
+    g.fillStyle = gold ? '#ffd451' : '#ffffff'; g.strokeStyle = '#10284f'; g.lineWidth = 8; const r = 22; g.beginPath(); g.roundRect(6, 6, 244, 100, r); g.fill(); g.stroke();
+    g.fillStyle = '#10284f'; g.font = '800 64px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 128, 60);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })); sp.scale.set(1.5, 0.66, 1); sp.renderOrder = 9; return sp; }
+  const LW = 10.8;
+  function lineX(v) { const L = PK.line; return -LW / 2 + (v - L.lo) / (L.hi - L.lo) * LW; }
+  function lineAt(x) { const L = PK.line; return Math.max(L.lo, Math.min(L.hi, L.lo + Math.round((x + LW / 2) / LW * (L.hi - L.lo)))); }
+  function line(spec) { clearLine(); const g = new THREE.Group(), strip = new THREE.Mesh(new THREE.PlaneGeometry(LW + 0.6, 0.95), new THREE.MeshBasicMaterial({ map: lineTex(spec), transparent: true, depthWrite: false }));
+    strip.rotation.x = -Math.PI / 2; strip.position.y = 0.06; strip.renderOrder = 5; g.add(strip); PK.line = Object.assign({ g, s: Tr + spec.d, done: false, labs: [] }, spec);
+    { const n = spec.hi - spec.lo + 1, pg = new THREE.InstancedMesh(new THREE.BoxGeometry(0.09, 1, 0.09), new THREE.MeshBasicMaterial({ color: 0x10284f }), n), M4 = new THREE.Matrix4();   /* a peg for every number: tallest at the tens, taller at the fives */
+      for (let k = 0; k < n; k++) { const v = spec.lo + k, hh = v % 10 === 0 ? 0.75 : v % 5 === 0 ? 0.45 : 0.26; M4.makeScale(v % 10 === 0 ? 1.6 : 1, hh, v % 10 === 0 ? 1.6 : 1); M4.setPosition(lineX(v), hh / 2, 0); pg.setMatrixAt(k, M4); } g.add(pg); }
+    (spec.labels || []).forEach(v => { const sp = labelSprite(String(v), false); sp.position.set(lineX(v), 1.15, 0); g.add(sp); PK.line.labs.push(sp); });
+    if (spec.start != null) { const sp = labelSprite(String(spec.start), true); sp.position.set(lineX(spec.start), 2.0, 0); g.add(sp); const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.5, 6), new THREE.MeshBasicMaterial({ color: 0xffb300 })); pin.position.set(lineX(spec.start), 0.75, 0); g.add(pin); }
+    const mk = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.5, 3), new THREE.MeshBasicMaterial({ color: 0xff3b6b, depthTest: false })); mk.rotation.x = Math.PI; mk.position.y = 0.5; mk.renderOrder = 10; g.add(mk); PK.line.mk = mk;
+    scene.add(g); PK.on = true; return true; }
+  function clearLine() { if (PK.line) scene.remove(PK.line.g); PK.line = null; PK.fine = 0; PK.on = PK.list.length > 0; }
+  function pkStep(dt) {
+    for (let k = PK.list.length - 1; k >= 0; k--) { const o = PK.list[k], z = -(o.s - Tr); o.t += dt; o.m.position.set(o.x + bx(z), H(o.x, o.s) - 0.05, z); o.m.visible = z < 2 && !o.done;
+      if (o.m.userData.box) o.m.userData.box.position.y = (o.kind === 'h' ? 1.15 : o.kind === 't' ? 0.7 : 0.55) + Math.sin(o.t * 2.2) * 0.06;
+      if (!o.done && Tr >= o.s - 0.5) { o.done = true; const got = Math.abs(st.x - o.x) < (o.kind === 't' ? 1.25 : o.kind === 'h' ? 1.05 : 0.85) * PK.reach && st.air <= 0; if (got) { puff(o.x, H(o.x, o.s) + 0.6, 0, 10, 0.9, 0); st.sq = Math.max(st.sq || 0, 0.6); if (PK.onGrab) PK.onGrab(o); } }
+      if (o.s < Tr - 8) { scene.remove(o.m); PK.list.splice(k, 1); } }
+    if (PK.list.length === 0 && !PK.line) PK.on = false;
+    const L = PK.line; if (L) { const z = -(L.s - Tr); L.g.position.set(bx(z), H(0, L.s), z); const aim = PK.fine ? st.tx : st.x; L.mk.position.x = lineX(lineAt(aim)); L.mk.visible = !L.done;   /* the marker shows the mark he is steering to */
+      if (PK.fine && Math.abs(st.tx - st.x) < 0.5) st.x += (st.tx - st.x) * Math.min(1, dt * 6);   /* on the line his skis settle onto the mark */
+      if (!L.done && Tr >= L.s) { L.done = true; const v = lineAt(aim); if (PK.onLine) PK.onLine(v, lineX(v)); }
+      if (L.s < Tr - 10) clearLine(); }
+  }
   function this_lineLane() { if (!G) return -1; const ax = FREE && G.chosen < 0 && !G.passed ? st.tx : st.x; let li = 0; G.gates.forEach((g, i) => { if (Math.abs(g.x - ax) < Math.abs(G.gates[li].x - ax)) li = i; }); return li; }
   /* FIX-SNOWLINE-STEER: while the gates wait, the gate that grows is the one his skis are heading to (st.tx), not the one they are passing:
      held, his target runs up to 2.5 ahead of his skis, so he let go on the middle gate and slid on through the next one */
@@ -525,6 +579,7 @@ export async function createWorld(canvas, opt) {
        is not an answer: only the gate line is); go() pushes on through the gates once he can read them; onCross(lane, clipped) at the line */
     hold(d) { const was = st.hold; st.hold = st.paused ? 0 : d > 0 ? 1 : d < 0 ? -1 : 0;
       /* FIX-SNOWLINE-STEER: he lets go, and his skis settle on the board of the gate that grew, never on the line between two gates */
+      if (PK.fine && PK.line && was && !st.hold) st.tx = lineX(lineAt(st.tx));   /* G-SKI-5: let go on the line: his skis settle on the nearest tick */
       if (FREE && was && !st.hold && G && !G.passed && G.chosen < 0) { const g = G.gates[this_lineLane()]; if (g) st.tx = Math.max(g.x - BW / 2 + 0.3, Math.min(g.x + BW / 2 - 0.3, st.tx)); } }, aim(i) { if (st.paused || !G || G.chosen >= 0 || !G.gates[i]) return false; st.tx = G.gates[i].x; return true; },
     go() { if (!FREE || !G || G.chosen >= 0 || !G.near || st.paused) return false; st.go = true; st.ride = true; return true; }, going() { return !!st.go; },
     onCross(f) { onCross = f; }, free: FREE, lineLane() { return this_lineLane(); },
@@ -549,7 +604,8 @@ export async function createWorld(canvas, opt) {
     sled(lead) { if (lead == null) sl.lead = null; else { if (sl.lead == null) { const sd = camera.aspect < 0.8 ? 2.3 : 2.7; sl.z = 6; sl.side = st.x > 0.6 ? -1 : 1; sl.x = st.x + sl.side * sd; } sl.lead = lead; } },   /* the final-stretch sled: his lead (0-1), or null to hide it */
     onJump(f) { onJump = f; }, inAir() { return st.air > 0; }, clock() { return st.t; },   /* the world's own seconds: stop while paused, slow on a slow screen (the race uses it) */
     /* steer a lane's width left (-1) or right (1); only between gates, never while the gates wait for his choice */
-    steer(dir) { if (G && !G.passed) return false; st.tx = Math.max(-5.4, Math.min(5.4, st.tx + dir * 3.2)); return true; },
+    steer(dir) { if (G && !G.passed) return false; if (PK.fine && PK.line) { st.tx = lineX(lineAt(st.tx) + dir); return true; } st.tx = Math.max(-5.4, Math.min(5.4, st.tx + dir * 3.2)); return true; },
+    field, clearField, kicker(x, d) { if (!SKI) return null; const o = addRamp(x || 0, Tr + (d || 15)); o.kick = 1; return o; }, onLand(f) { onLand = f; }, onGrab(f) { PK.onGrab = f; }, reach(m) { PK.reach = Math.max(1, Math.min(1.6, +m || 1)); }, fieldLeft() { return PK.list.filter(o => !o.done).length; }, line, clearLine, onLine(f) { PK.onLine = f; }, __pkList() { return PK.list.filter(o => !o.done).map(o => ({ kind: o.kind, x: o.x, s: o.s })); }, fine(on) { PK.fine = on ? 1 : 0; if (on && PK.line) st.tx = lineX(lineAt(st.x)); }, lineAt(x) { return PK.line ? lineAt(x == null ? st.x : x) : null; }, lineX(v) { return PK.line ? lineX(v) : null; }, pk() { return { on: PK.on, left: PK.list.filter(o => !o.done).length, line: PK.line ? { lo: PK.line.lo, hi: PK.line.hi, d: PK.line.s - Tr, done: PK.line.done, at: lineAt(PK.fine ? st.tx : st.x) } : null, fine: PK.fine }; },
     moundAhead() { return mounds.some(o => !o.done); },
     onBump(f) { onBump = f; }, clearMounds,
     /* SKI (opt.ski): a bending stretch with mogul rows; is it still running (the gates wait); a jump; his mogul and bank events */

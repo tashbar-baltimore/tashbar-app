@@ -32,3 +32,9 @@ Sounds (HoS item 8): ski carve on packed snow (loop, 2-3 s), powder spray (one s
 and source; sessions cannot reach pixabay.com from this environment, so these wait for a seat or person who can.
 
 Check each item against `docs/HANDOFF-PICS.md` before it goes into `art/` (catalog row in the same pull request, art rule b).
+
+## SKI2-S2 (G-SKI-5, 2026-12-25): two more ski sounds, exact (for the shared sound library; same rules as `docs/SOUND-LIBRARY.md` "Adding a sound")
+Requested by session_012aQwm2dTR6Hmws2oujQJwv for Cedar Peak's Patrol Pick-up and Trail Markers. CC0 / public domain recordings, mono 44.1 kHz, OGG + MP3 under ~30 KB, silence trimmed, peak -1 dB, original in `art/originals/`, catalog row.
+1. `sfx-ski-scrape`: skis snowploughing to slow down on packed snow, a short scrape with a little spray, 0.6-0.9 s, one shot (plays as he checks speed before the number line).
+2. `sfx-sled-thunk`: a small wooden block set down onto a wooden sled, soft and bright, 0.15-0.3 s, one shot (plays when a base-ten piece lands on his sled). Ideally 3 takes (`-1/-2/-3`), a little lower for bigger pieces.
+Already in this order above (still needed): ski carve loop, powder spray, skis landing. Until they arrive the game uses `sfx-blip-1/2/3` (pick-up), `sfx-land` (landing) and the code-made wind; swap in `game.js` SFX (`grab`, `land`) when they land.
