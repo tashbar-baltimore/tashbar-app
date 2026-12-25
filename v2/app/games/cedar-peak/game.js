@@ -76,7 +76,10 @@ const SFX = (function () {
     /* G-SKI-5 event hooks (approved library sounds; build copies: /sounds/sfx-blip-1.mp3 /sounds/sfx-blip-2.mp3 /sounds/sfx-blip-3.mp3 /sounds/sfx-back.mp3
        /sounds/sfx-land.mp3 /sounds/sfx-whoosh.mp3 /sounds/game-sfx-gate.mp3 /sounds/sfx-arcade-up-2.mp3 /sounds/sfx-badge-2.mp3). Missing cues
        (ski snowplough scrape, piece onto the sled) are ordered in docs/art-orders/SKI2.md section SKI2-S2; until they come these stand in. */
-    grab(k) { K.sound(k === 'h' ? 'sfx-blip-3' : k === 't' ? 'sfx-blip-2' : 'sfx-blip-1', 0.55); },   /* a hundred sounds lower than a one */
+    grab(k) { K.sound(k === 'h' ? 'sfx-blip-3' : k === 't' ? 'sfx-blip-2' : 'sfx-blip-1', 0.5); setTimeout(() => K.sound(k === 'h' ? 'sfx-sled-thunk-3' : k === 't' ? 'sfx-sled-thunk-2' : 'sfx-sled-thunk', 0.4), 90); },   /* the blip says the place (a hundred lower than a one); the thunk is the piece landing on the sled, heavier for a hundred */
+    /* G-SKI-6: SKI2-S2 arrived (Art Inbox DEC25, original procedural sounds made in code from noise and tones, NOT recordings; listening review pending):
+       /sounds/sfx-ski-scrape.mp3 /sounds/sfx-sled-thunk.mp3 /sounds/sfx-sled-thunk-2.mp3 /sounds/sfx-sled-thunk-3.mp3. Quiet, after a tap only (K.sound), mute and the voice duck as every cue. */
+    scrape() { K.sound('sfx-ski-scrape', 0.3); },   /* a hundred sounds lower than a one */
     toss() { K.sound('sfx-back', 0.5); },
     land(big) { K.sound('sfx-land', big ? 0.6 : 0.4); },
     whoosh() { K.sound('sfx-whoosh', 0.5); },
@@ -273,8 +276,8 @@ function supplyStep(lane, words) {   /* one row: the flag he skis through goes o
    always has pieces he must leave); two right lines lift Trail Markers to Level 2 (only the hundred is labelled, the tens he finds). Earned:
    3 right fields: the Patrol magnet (he grabs from a little further away); 3 right lines: Sharp edges (he slows earlier for the line). */
 const PICK_AT = [9, 17],   /* from gate 8 on, the first order that fits, two a run, at least 6 gates apart */ PICK_KINDS = { parts: 1, unsaid: 1, mixed: 1, squeeze: 1, jumble: 1, gap: 1 }, PNAME = { h: ['hundred', 'hundreds'], t: ['ten', 'tens'], o: ['one', 'ones'] };
-function gk5() { P.gk5 = P.gk5 || { pick: { lv: 1, row: 0, ok: 0 }, line: { lv: 1, row: 0, ok: 0 } }; return P.gk5; }
-const GK5Q = new URLSearchParams(location.search).get('gk5');   /* review and test shortcut: gk5=pick or gk5=line brings it in from gate 2; gk5=0 leaves both out (the older run checks) */
+function gk5() { P.gk5 = P.gk5 || { pick: { lv: 1, row: 0, ok: 0 }, line: { lv: 1, row: 0, ok: 0 } }; P.gk5.ridge = P.gk5.ridge || { lv: 1, row: 0, ok: 0 }; return P.gk5; }
+const GK5Q = new URLSearchParams(location.search).get('gk5');   /* review and test shortcut: gk5=pick, gk5=line or gk5=ridge brings it in from gate 2; gk5=0 leaves both out (the older run checks) */
 function pickFor(it) { return GK5Q !== '0' && !R.race && (R.lv === 'P1' || R.lv === 'P2') && R.k >= (GK5Q === 'pick' ? 2 : PICK_AT[0] - 1) && (R.picks || 0) < PICK_AT.length && !(R.pickAt && R.k - R.pickAt < 6) && SUPPLY_AT.indexOf(R.k) < 0 && PICK_KINDS[it.kind] && +B.judge(it.lv, it.i, '').right >= 1 && +B.judge(it.lv, it.i, '').right < 1000; }
 function lineFor(it) { return GK5Q !== '0' && !R.race && R.lv === 'P4' && it.kind === 'jump' && it.x && it.x.by === 10 && (R.lines || 0) < 2 && R.k >= (GK5Q === 'line' ? 2 : 4) && !(R.lineAt && R.k - R.lineAt < 4); }
 function pkCounts() { const c = cur && cur.pk; return c ? c.got : { h: 0, t: 0, o: 0 }; }
@@ -333,6 +336,37 @@ function lineCross(v) {
   if (it.ok) { trickPop('On the mark: ' + v + '!'); SFX.mark(); setTimeout(() => { if (W.jump()) { SFX.whoosh(); trickPop('Big hop!'); } }, 350); }   /* right on the mark: he springs off it */
   passed(it.ok);
 }
+/* ---------- G-SKI-6 (DEC25): TWIN RIDGES (P3 Compare) ----------
+   The slope splits round two ridges, one number on each ("780" left, "708" right). Three rows of gates come one after the other: the
+   hundreds, then the tens, then the ones. At each row he skis through the number that has MORE in that place, or through "Same" when the
+   place is the same and he must look at the next one. The first place that is not the same decides: that ridge wins, and he jumps off its
+   lip. So he does the comparing itself, place by place, left to right; a tap on a sign is not enough. The bank's judge marks the answer
+   ("780 > 708" is B.judge(lv, i, '>')); a wrong row stops at once and says why with the place chart ("Both have 7 hundreds. Ski Same,
+   then look at the tens."). Level 2 (2 right in a row): the chart no longer lights the place; he finds it. 3 right: the Ridge flag. */
+const PLACE = ['hundreds', 'tens', 'ones'];
+const pv = (n, p) => n + ' ' + ['hundred', 'ten', 'one'][p] + (n === 1 ? '' : 's');   /* 1 hundred, 7 hundreds */
+function ridgeFor(it) { const x = it.x || {}; return GK5Q !== '0' && !R.race && R.lv === 'P3' && it.kind === 'cmp' && x.n1 >= 100 && x.n1 < 1000 && x.n2 >= 100 && x.n2 < 1000 && x.n1 !== x.n2 && (R.ridges || 0) < 2 && R.k >= (GK5Q === 'ridge' ? 2 : 5) && !(R.ridgeAt && R.k - R.ridgeAt < 5); }
+function ridgeRow(it) { const n = it.rr.n; return [String(n[0]), 'Same', String(n[1])]; }
+function ridgeCard(it) { const r = it.rr, p = r.row, lv2 = gk5().ridge.lv >= 2;
+  card('<div class="sl-q cp-ridge"><img class="sl-face" src="/pics/ski-coach.webp" alt=""><div class="sl-qt"><small>Twin Ridges: ' + esc(r.n[0] + ' or ' + r.n[1]) + '</small><h2>' + (p > 2 ? 'Ridge won!' : lv2 ? 'Which has more? Or Same?' : 'Which has more ' + PLACE[p] + '? Or Same?') + '</h2>' +
+    HP.chart([{ n: r.n[0], lab: 'left' }, { n: r.n[1], lab: 'right' }], lv2 || p > 2 ? -1 : p) + '</div></div>'); }
+function ridgeStep(lane, words) {   /* one row: the gate he skis through is his call for this place */
+  const it = cur, r = it.rr, p = r.row, a = Math.floor(r.n[0] / [100, 10, 1][p]) % 10, b = Math.floor(r.n[1] / [100, 10, 1][p]) % 10, w = words[lane], nm = PLACE[p];
+  const want = a > b ? 0 : a < b ? 2 : 1; armed = false; input(); const h = $('#hint'); if (h) h.hidden = true; if (it.t0) R.pace.push(Math.round(performance.now() - it.t0));
+  if (lane === want && want === 1) { r.row++; it.part = true; W.commit(lane, true, lane, false); SFX.carve(); SFX.pole(); TELL('Same ' + nm + '. Look at the ' + PLACE[r.row] + '.'); ridgeCard(it); return; }
+  const sym = lane === 0 ? '>' : lane === 2 ? '<' : '=', v = B.judge(it.lv, it.i, sym), big = a > b ? r.n[0] : r.n[1], small = a > b ? r.n[1] : r.n[0];
+  const rsym = String(v.right);
+  it.right = rsym; it.chosen = sym; it.mistake = v.mistake;
+  if (lane === want) { it.ok = !!v.ok; W.commit(lane, it.ok, lane, false); SFX.carve(); if (it.ok) { r.row = 3; ridgeCard(it); trickPop(big + ' wins!'); } }
+  else { it.ok = false; const say = want === 1 ? 'Both have ' + pv(a, p) + '. Ski Same, then look at the ' + PLACE[p + 1] + '.'
+      : w === 'Same' ? pv(a, p) + ' and ' + pv(b, p) + ' are not the same. ' + big + ' has more: ' + r.n[0] + ' ' + rsym + ' ' + r.n[1] + '.'
+      : pv(Math.max(a, b), p) + ' is more than ' + pv(Math.min(a, b), p) + '. ' + r.n[0] + ' ' + rsym + ' ' + r.n[1] + '.';
+    it.mistake = it.mistake || 'same'; it.px = { say, html: HP.chart([{ n: r.n[0], lab: 'left' }, { n: r.n[1], lab: 'right' }], p) };
+    W.commit(lane, false, want, false); SFX.carve(); }
+  const S6 = gk5().ridge; if (!it.again && !it.more) { if (it.ok) { S6.row++; S6.ok++; if (S6.row >= 2 && S6.lv < 2) { S6.lv = 2; setTimeout(() => K.sound('game-jingle-chapter', 0.5), 1400); setTimeout(() => S.banner('<b>Twin Ridges, Level 2!</b> Now you find the place.'), 1400); }
+      if (S6.ok === 3) setTimeout(() => { SFX.earned(); S.banner('<b>You earned the Ridge flag!</b> A right ridge gives a big jump.'); }, 2600); } else S6.row = 0; save(); }
+  if (it.ok) { SFX.whoosh(); W.ramp(S6.ok >= 3 ? 12 : 18); if (!it.again && !it.more) setTimeout(() => turboEarn('The ridge that wins!'), 1200); }
+  void small; }
 function has5(g) { const s = gk5(); return g === 'magnet' ? s.pick.ok >= 3 : g === 'edges' ? s.line.ok >= 3 : false; }
 function start(id, race) {
   const lv = race ? null : B.level(id), ch = race ? id : lv.ch;
@@ -386,7 +420,7 @@ function next() {
   if (due >= 0 && R.asked >= 1 && !(cur && R.again[due].it.lv === cur.lv && R.again[due].it.i === cur.i && R.k < R.q.length)) { const a = R.again.splice(due, 1)[0]; it = a.it; again = a.skip ? a.wasAgain : !a.more; more = a.skip ? a.wasMore : !!a.more; }   /* never the gate he just had, twice in a row */
   else if (R.k < R.q.length) { const x = R.q[R.k]; it = B.item(x.lv, x.i); it.review = x.review; R.k++;
     if (!R.race && R.lv === 'P1' && SUPPLY_AT.indexOf(R.k) >= 0) { const sp = supplyItem('P1'); if (sp) it = sp; }
-    if (!it.build && pickFor(it)) { it.pk = { got: { h: 0, t: 0, o: 0 }, hist: [], judged: false }; R.picks = (R.picks || 0) + 1; R.pickAt = R.k; } else if (!it.build && lineFor(it)) it.lnOn = true; }
+    if (!it.build && pickFor(it)) { it.pk = { got: { h: 0, t: 0, o: 0 }, hist: [], judged: false }; R.picks = (R.picks || 0) + 1; R.pickAt = R.k; } else if (!it.build && lineFor(it)) it.lnOn = true; else if (!it.build && ridgeFor(it)) { it.rr = { row: 0, n: [it.x.n1, it.x.n2] }; it.gates = ridgeRow(it); R.ridges = (R.ridges || 0) + 1; R.ridgeAt = R.k; } }
   else if (R.again.length) { const a = R.again.shift(); it = a.it; again = a.skip ? a.wasAgain : !a.more; more = a.skip ? a.wasMore : !!a.more; }   /* review 5 SMALL 7: a NEW gate with the same rule is a real gate: it counts and pays */
   else return afterBanner(finish); }   /* the end card waits until a banner ('20 in a row! +$1.00') has gone, so it never covers the summary (review 3) */
   if (!again && !R.race && !R.stretch && R.q.length >= STRETCH * 2 && R.k === R.q.length - STRETCH + 1) stretchStart();
@@ -395,7 +429,7 @@ function next() {
   if (!it.pk && !it.lnOn) course(again || more);   /* G-SKI-5: the field and the line get straight snow of their own */
   it.again = again; it.more = more; cur = it; armed = false; seq++; S.item(); if (again || it.demo || it.coach) { S.paid = true; }   /* Watch me and Together never pay */   /* a gate that comes back does not pay twice */
   const p = it.demo ? { say: it.say } : HP.prompt(it), lvName = (B.level(it.lv) || {}).name || '';
-  if (it.demo) teachCard(it); else if (it.build) supplyCard(it); else if (it.pk) pickCard(it); else if (it.lnOn) lineCard(it); else card('<div class="sl-q"><img class="sl-face" src="/pics/ski-coach.webp" alt=""><div class="sl-qt"><small>' + esc(again ? 'Again: ' + p.tag : it.coach ? 'Together: your turn, with help' : more ? 'One more like it' : it.review ? (('Review: ' + lvName).length > 24 ? 'Review: ' + p.tag : 'Review: ' + lvName) : p.tag) + '</small><h2>' + p.html + '</h2>' + (it.coach ? '<ol class="cp-tlines">' + HP.howTo(it).steps.map(l => '<li>' + esc(l) + '</li>').join('') + '</ol>' : '') + '</div>' +
+  if (it.demo) teachCard(it); else if (it.build) supplyCard(it); else if (it.pk) pickCard(it); else if (it.lnOn) lineCard(it); else if (it.rr) ridgeCard(it); else card('<div class="sl-q"><img class="sl-face" src="/pics/ski-coach.webp" alt=""><div class="sl-qt"><small>' + esc(again ? 'Again: ' + p.tag : it.coach ? 'Together: your turn, with help' : more ? 'One more like it' : it.review ? (('Review: ' + lvName).length > 24 ? 'Review: ' + p.tag : 'Review: ' + lvName) : p.tag) + '</small><h2>' + p.html + '</h2>' + (it.coach ? '<ol class="cp-tlines">' + HP.howTo(it).steps.map(l => '<li>' + esc(l) + '</li>').join('') + '</ol>' : '') + '</div>' +
     '<button class="sl-hear" id="hear" aria-label="Hear it again"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#5a3d0a"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#5a3d0a" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><button class="sl-how" id="how">How to do it</button></div>');
   if ($('#hear')) $('#hear').onclick = () => SP(p.say);
   if ($('#how')) $('#how').onclick = () => howTo(it);
@@ -436,6 +470,7 @@ function choose(lane) {
   if (!armed || !cur || !W.gatesUp()) return;
   const words = W.stats().gates, it = cur, chosen = words[lane]; if (chosen == null) return;
   if (it.build) return supplyStep(lane, words);
+  if (it.rr) return ridgeStep(lane, words);
   const v = B.judge(it.lv, it.i, chosen);          /* THE JUDGE decides, never the screen */
   const rightLane = words.indexOf(v.right);
   armed = false; P.lv.__taught = 1; input(); if (it.t0) R.pace.push(Math.round(performance.now() - it.t0)); const h = $('#hint'); if (h) h.hidden = true;
@@ -567,7 +602,7 @@ function bumped(hit, rock, d) {
 }
 function passed(ok) {
   const it = cur; if (!it) return;
-  if (it.part) { it.part = false; it.ok = null; const run = R; setTimeout(() => { if (R !== run || cur !== it) return; it.gates = supplyRow(it.build); W.spawnGates(it.gates); }, 350); return; }   /* the next row of flags; the load is not an answer yet */
+  if (it.part) { it.part = false; it.ok = null; const run = R; setTimeout(() => { if (R !== run || cur !== it) return; it.gates = it.rr ? ridgeRow(it) : supplyRow(it.build); W.spawnGates(it.gates); }, 350); return; }   /* the next row of flags; the load is not an answer yet */
   if (it.demo) { trickPop('That is how!'); TELL('Your turn now. I will help.'); const run = R; setTimeout(() => { if (R === run) next(); }, 900); return; }   /* Watch me: Coach's ride, never his score */
   if (it.coach) { P.taught = P.taught || {}; P.taught[it.lv] = 1; save();   /* Together: cheered or coached, never scored, never paid, nothing comes back */
     if (ok) { SFX.pole(); S.right(spot(), { what: WHAT[it.kind] }); TELL('You did it! Now the run is all yours.'); const run = R; setTimeout(() => { if (R === run) next(); }, 900); return; }
@@ -819,14 +854,14 @@ function ctlBtns() {
   W = await createWorld($('#world'), { ski: true, free: true, edge: true, clear: true, goal: '/pics/ski-ambulance.webp', pics: { back: '/pics/ski-racer-back.webp', left: '/pics/ski-racer-left.webp', right: '/pics/ski-racer-right.webp', air: '/pics/ski-racer-air.webp', sled: '/pics/ski-rival-back.webp', sledTint: 0xffffff, guide: '/pics/ski-coach.webp', guideAsp: 0.6 } });
   W.onCross((l, clipped) => { if (cur && cur.demo && cur.ok == null) { const r = W.stats().gates.indexOf(cur.right); cur.ok = true; W.commit(r, true, r, false); SFX.carve(); return; }
     if (!armed) return; choose(l); if (clipped && cur && cur.ok != null) { R.clips = (R.clips || 0) + 1; trickPop('Close one!'); SFX.whump(); } });
-  W.onPass(ok => passed(ok)); W.onGrab(pickGrab); W.onLine(lineCross); W.onLand(big => SFX.land(big)); W.onBump(bumped); W.onJump(jumped); W.onMogul(mogul); W.onWide(wide);
+  W.onPass(ok => passed(ok)); W.onGrab(pickGrab); W.onLine(lineCross); W.onLand(big => SFX.land(big)); if (W.onPlough) W.onPlough(() => SFX.scrape()); W.onBump(bumped); W.onJump(jumped); W.onMogul(mogul); W.onWide(wide);
   W.onTrick(trickPop);
   W.onNear(() => { if (!cur || cur.ok != null) return;
     if (cur.demo) { const it = cur, r = W.stats().gates.indexOf(it.right); W.aim(r); const g = () => { if (cur !== it || it.ok != null) return; if (PZ || !W.go()) return setTimeout(g, 300); }; setTimeout(g, 1400); return; }   /* Watch me: Coach steers to the right gate himself, then pushes on */
     armed = true; cur.t0 = performance.now(); if (!P.lv.__taught) hint();
     const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { SP(HP.prompt(it).say); hint(); } setTimeout(nudge, 12000); };   /* he waits: the word again, and where to tap */
     setTimeout(nudge, 12000); });
-  window.__peak = { W, B, bumped, jumped, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, gates: cur.gates, kind: cur.kind, coach: !!cur.coach, demo: !!cur.demo, build: cur.build ? Object.assign({}, cur.build) : null, pk: cur.pk ? { got: Object.assign({}, cur.pk.got), judged: cur.pk.judged, dig: cur.pk.lay && cur.pk.lay.dig, list: cur.pk.lay && cur.pk.lay.list } : null, ln: cur.ln ? { lo: cur.ln.lo, hi: cur.ln.hi, start: cur.ln.start, done: !!cur.ln.done } : null, lnOn: !!cur.lnOn, ok: cur.ok, right: cur.right, q: cur.q }, armed, P, stage: S.state() }), choose, start, map, title };
+  window.__peak = { W, B, bumped, jumped, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, gates: cur.gates, kind: cur.kind, rr: cur.rr ? Object.assign({}, cur.rr) : null, px: cur.px ? cur.px.say : null, coach: !!cur.coach, demo: !!cur.demo, build: cur.build ? Object.assign({}, cur.build) : null, pk: cur.pk ? { got: Object.assign({}, cur.pk.got), judged: cur.pk.judged, dig: cur.pk.lay && cur.pk.lay.dig, list: cur.pk.lay && cur.pk.lay.list } : null, ln: cur.ln ? { lo: cur.ln.lo, hi: cur.ln.hi, start: cur.ln.start, done: !!cur.ln.done } : null, lnOn: !!cur.lnOn, ok: cur.ok, right: cur.right, q: cur.q }, armed, P, stage: S.state() }), choose, start, map, title };
   document.body.classList.add('sl-ready');
   /* the handoff: a 2.0 lesson opens its rung's level by itself (?lv=<level id> or ?skill=<rung id>) */
   const q = new URLSearchParams(location.search), want = B.level((q.get('lv') || '').split(',')[0]) || B.levels.find(l => l.skill === q.get('skill'));

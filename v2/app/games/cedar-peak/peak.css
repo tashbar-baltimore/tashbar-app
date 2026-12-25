@@ -90,3 +90,7 @@
   .cp-line > .sl-how { margin-left: auto; }
   .cp-load { flex-wrap: nowrap; } .cp-lk i { display: none; }
 }
+
+/* G-SKI-6 Twin Ridges: on a wide screen the place chart sits beside the question, so the card stays short and the gate signs show below it */
+@media (min-width: 700px) { .cp-ridge .sl-qt { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 22px; align-items: center; }
+  .cp-ridge .sl-qt small, .cp-ridge .sl-qt h2 { grid-column: 1; } .cp-ridge .sl-qt .cp-chart { grid-column: 2; grid-row: 1 / span 2; margin: 0; } }

@@ -8,6 +8,25 @@
 
 Session: session_015qUdtnG4eSiSG8t8VjUMvu (took over 2026-12-22 06:05 UTC from session_01Ub8m75wP8Bo44KhBCJA47o, quiet since 12-21 05:03) · lock `claude/claim-g-ski` · work branch `claude/gracious-bohr-g9gp2n` · updated 2026-12-22
 
+## 2026-12-25: G-SKI-6, TWIN RIDGES + SKI2-S2 sounds (session_012aQwm2dTR6Hmws2oujQJwv)
+
+**Twin Ridges (P3 Compare), a third move on the slope.** The slope splits round two ridges, one number on each. Rows of three gates come one after the other: the hundreds, then the tens, then the ones. In each row he skis through the number with more in that place ("938" left, "983" right), or through "Same" to go on to the next place. The first place that is not the same decides, and he jumps off the winning ridge's lip (a ramp). The bank's judge marks the answer (`B.judge(lv, i, '>')`). A wrong row stops at once, and the line names the place: "Both have 8 hundreds. Ski Same, then look at the tens.", "3 tens is more than 1 ten. 938 > 913." Level 2 comes after 2 right in a row: the chart no longer lights the place, so he finds it himself. After 3 right he earns the Ridge flag, which makes the next ramp come sooner (12 m, not 18 m). A right ridge banks a turbo. The move comes at most twice a run, from gate 5, at least 5 gates apart, and only with two different 3-digit numbers. Equal pairs stay normal `<, =, >` gates. Code: game.js `ridgeFor/ridgeRow/ridgeCard/ridgeStep`; rows reuse the supply run's `it.part` path; peak.css `.cp-ridge` puts the chart beside the question on a wide screen. Review shortcut: `?lv=P3&from=lesson&gk5=ridge`.
+
+**Sounds SKI2-S2 (arrived in the Art Inbox 2026-12-25, `Tashbar_SKY_AUDIO_1_procedural_preview.zip`).** These are original procedural sounds, made in code from seeded noise and sine tones. They are **not real recordings**. I checked them:
+- 44.1 kHz mono, no clipping, no DC offset, start and end at about 0, which means no clicks.
+- Scrape: 0.78 s, mean −15.9 dB, centroid 2.7 kHz. It fills a gap; until now the snowplough had no sound.
+- Thunks: 0.23 s, mean −19 to −22 dB, 190/165/141 Hz bodies. They add a landing body after the place blip, which until now was a bare UI blip.
+
+`sfx-land` stays for jump landings. Hooks:
+- `SFX.grab(k)`: the place blip at 0.5, then the thunk at 0.4, 90 ms later. The ones get take 1, the tens take 2, the hundreds take 3 (the lowest).
+- `SFX.scrape()` at 0.3 on `W.onPlough`. The shared slope fires it only when Cedar Peak sets it (SKI): in precision mode, on a mark step at speed above 2.5, at most once each 0.9 s. Snowline never sets it.
+
+All sounds go through `K.sound` (after a tap only, mute, and ducked under the voice). Catalog: 4 rows, "Tashbar original", "listening review pending". **A person still needs to listen on a Chromebook.** If one is harsh, take out its one SFX line; the blip, or silence for the scrape, comes back. The SKY cues in the same zip belong to the sky lane and were not touched.
+
+Not done: no new scenery art. The ridges are the gate rows and the chart on the existing slope sections; a painted twin-ridge backdrop needs an art order.
+
+Checks: `CP_ONLY=ridge node v2/tests/cedar-peak.js` (1366 keys: a planted wrong row must name the place and not count, then a right ridge counts; 390 taps: right and counted).
+
 ## 2026-12-25: G-SKI-5, PATROL PICK-UP + TRAIL MARKERS + natural motion and sound (session_012aQwm2dTR6Hmws2oujQJwv, two-hour rule: G-SKI quiet since 12-24 06:29)
 Lock `claude/claim-g-ski-5` · work branch `claude/sleepy-davinci-3sltz0` (board v2-all merged in) · no deploy. Every bank item, stage 1 gates, Supply Run, Watch me, snowballs and the final stretch are unchanged.
 **What he does now (two new moves, both judged by the bank's own `B.judge(lv, i, answer)`, same accounting as a gate):**

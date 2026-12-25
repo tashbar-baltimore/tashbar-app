@@ -177,10 +177,52 @@ module.exports = async function (browser) {
     } catch (e) { out.fails.push(tag + ': ' + String(e.message || e).slice(0, 200)); }
     await ctx.close();
   }
+  /* G-SKI-6 Twin Ridges (P3): rows of gates, the hundreds, the tens, the ones. 1366 by keys: the first ridge is skied with one wrong row
+     on purpose (a miss that names the place, never counted); then a ridge skied right row by row is judged right and counted. 390 by taps: right. */
+  async function ridge(w, h) {
+    const tag = 'Cedar Peak Twin Ridges ' + w, touch = w < 700, ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: touch }), pg = await ctx.newPage(), errs = [];
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; try { localStorage.clear(); } catch (e) {} });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.fulfill({ status: 404, body: '' }); }
+      return r.abort(); });
+    try {
+      await pg.goto('http://v2.test/games/cedar-peak/index.html?lv=P3&from=lesson&gk5=ridge'); await pg.waitForFunction(() => window.__peak && window.__peak.state().R, null, { timeout: 60000 });
+      const S = () => pg.evaluate(() => { const s = window.__peak.state(); return { armed: s.armed, cur: s.cur, right: s.R && s.R.right, seq: s.seq, up: window.__peak.W.gatesUp(), why: !!(document.querySelector('#why') && !document.querySelector('#why').hidden) }; });
+      const go = async k => { if (touch) { const sc = await pg.evaluate(k => window.__peak.W.screenOf(k), k); if (sc) await pg.touchscreen.tap(sc.x, sc.y); await pg.waitForTimeout(200); if (await pg.$('#skigo:not([hidden])')) await pg.tap('#skigo').catch(() => {}); } else await pg.keyboard.press(String(k + 1)); };
+      let planted = touch, missSeen = touch, done = false, n = 0, r0 = null; const t0 = Date.now();
+      while (!done && Date.now() - t0 < 240000) {
+        const s = await S(), c = s.cur;
+        if (s.why) { const b = await pg.$('#skion'); if (b) await b.click().catch(() => {}); await pg.waitForTimeout(300); continue; }
+        if (!(s.armed && s.up && c && c.gates && c.gates.length)) { await pg.waitForTimeout(200); continue; }
+        if (c.rr) { const p = c.rr.row, a = Math.floor(c.rr.n[0] / [100, 10, 1][p]) % 10, b = Math.floor(c.rr.n[1] / [100, 10, 1][p]) % 10, want = a > b ? 0 : a < b ? 2 : 1;
+          if (r0 == null) r0 = s.right;
+          if (!planted) { planted = true; const bad = want === 1 ? 0 : 1; await go(bad); await pg.waitForFunction(q => window.__peak.state().seq !== q || (document.querySelector('#why') && !document.querySelector('#why').hidden), s.seq, { timeout: 40000, polling: 200 }).catch(() => {});
+            const e = await pg.evaluate(() => { const s = window.__peak.state(); return { px: s.cur && s.cur.px, right: s.R.right, why: document.querySelector('#why') && document.querySelector('#why').innerText.replace(/\s+/g, ' ').slice(0, 200) }; });
+            if (!e.px || !/hundreds|tens|ones/.test(e.px)) out.fails.push(tag + ': a wrong row did not name the place (' + e.px + ')'); else if (e.right !== r0) out.fails.push(tag + ': a wrong ridge counted as right'); else { missSeen = true; out.oks.push(tag + ': a wrong row (' + ['left', 'Same', 'right'][bad] + ') is a miss that names the place: "' + e.px + '"'); }
+            r0 = null; continue; }
+          await go(want);
+          if (want === 1) { await pg.waitForFunction(r => { const c = window.__peak.state().cur; return c && c.rr && c.rr.row > r && window.__peak.W.gatesUp(); }, p, { timeout: 40000, polling: 150 }).catch(() => {}); continue; }
+          await pg.waitForFunction(q => window.__peak.state().seq !== q, s.seq, { timeout: 40000, polling: 200 }).catch(() => {});
+          const e = await pg.evaluate(() => window.__peak.state().R.right);
+          if (e !== r0 + 1) out.fails.push(tag + ': a ridge skied right row by row was not counted (' + r0 + ' then ' + e + ', ' + c.rr.n.join(' vs ') + ')');
+          else out.oks.push(tag + ': by ' + (touch ? 'taps' : 'keys') + ' he skied ' + c.rr.n.join(' vs ') + ' place by place (' + (p + 1) + ' rows): judged right, counted'); done = true; break; }
+        n++; const r = String(await pg.evaluate(([lv, i]) => window.__peak.B.judge(lv, i, '').right, [c.lv, c.i])); await go(Math.max(0, c.gates.indexOf(r)));
+        await pg.waitForFunction(q => window.__peak.state().seq !== q, s.seq, { timeout: 40000, polling: 200 }).catch(() => {});
+      }
+      if (!done) out.fails.push(tag + ': never finished a ridge (' + n + ' gates)'); if (!missSeen) out.fails.push(tag + ': the planted miss was never seen');
+      if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) out.fails.push(tag + ': wider than the screen');
+      if (process.env.CP_SHOT) await pg.screenshot({ path: process.env.CP_SHOT + '-ridge-' + w + '.png' });
+      if (errs.length) out.fails.push(tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
+    } catch (e) { out.fails.push(tag + ': ' + String(e.message || e).slice(0, 200)); }
+    await ctx.close();
+  }
+  if (process.env.CP_ONLY === 'ridge') { await ridge(1366, 768); await ridge(390, 844); return out; }
   if (process.env.CP_ONLY === 'gk5') { await gk5(1366, 768, 'pick'); await gk5(390, 844, 'line'); return out; }
   await play(1366, 768, 24);
   await play(390, 844, 4);
   await gk5(1366, 768, 'pick'); await gk5(390, 844, 'line');
+  await ridge(1366, 768); await ridge(390, 844);
   return out;
 };
 if (require.main === module) (async () => {

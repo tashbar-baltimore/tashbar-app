@@ -38,3 +38,5 @@ Requested by session_012aQwm2dTR6Hmws2oujQJwv for Cedar Peak's Patrol Pick-up an
 1. `sfx-ski-scrape`: skis snowploughing to slow down on packed snow, a short scrape with a little spray, 0.6-0.9 s, one shot (plays as he checks speed before the number line).
 2. `sfx-sled-thunk`: a small wooden block set down onto a wooden sled, soft and bright, 0.15-0.3 s, one shot (plays when a base-ten piece lands on his sled). Ideally 3 takes (`-1/-2/-3`), a little lower for bigger pieces.
 Already in this order above (still needed): ski carve loop, powder spray, skis landing. Until they arrive the game uses `sfx-blip-1/2/3` (pick-up), `sfx-land` (landing) and the code-made wind; swap in `game.js` SFX (`grab`, `land`) when they land.
+
+**SKI2-S2 ARRIVED 2026-12-25** (Art Inbox `Tashbar_SKY_AUDIO_1_procedural_preview.zip`): `sfx-ski-scrape` and `sfx-sled-thunk` (3 takes), original procedural sounds made in code, not recordings. Checked and placed in Cedar Peak (G-SKI-6, see `docs/v2-all/pieces/G-SKI-HANDOFF.md`). Listening review on a Chromebook still pending.
