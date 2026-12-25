@@ -510,7 +510,8 @@
       (r.river.n ? '<p class="hb-rec">River time: <b>' + r.river.t.toFixed(1) + ' s</b> \u00b7 Rocks bumped: <b>' + r.river.hits + '</b>' + (r.river.cuts ? ' \u00b7 Shortcuts: <b>' + r.river.cuts + '</b>' : '') + (r.river.beat ? ' \u00b7 Beat your best: <b>' + r.river.beat + '</b> times' : '') + '</p>' : '');
     if (FX) FX.weather(null);
     if (pass && FX && $('#play') && !(K && K.still && K.still())) { var pr = at($('#play')); FX.show(pr.w * 0.62, pr.h * 0.28, pr.w * 0.5, 7); snd('game-jingle-chapter', 0.5); setTimeout(pay, 1500); } else pay();
-    function pay() { K.payoff({ bg: r.PL.bg, ground: 4, focus: { x: 52, y: 18, zoom: 1.5 }, phone: 52, alt: 'The shul at the top of the locks, its windows lit', line: chDone ? 'The cargo is at the shul. Shabbos is ready!' : pass ? 'The boat is at the top lock!' : 'Good try. The boat will climb next time.',
+    function pay() { var hr = document.querySelector('.hb-run'); if (hr) hr.remove(); r.lk = null;   /* the canal stops drawing under the payoff (it ends its own loop) */
+      K.payoff({ bg: r.PL.bg, ground: 4, focus: { x: 52, y: 18, zoom: 1.5 }, phone: 52, alt: 'The shul at the top of the locks, its windows lit', line: chDone ? 'The cargo is at the shul. Shabbos is ready!' : pass ? 'The boat is at the top lock!' : 'Good try. The boat will climb next time.',
       stars: stars, go: 'Next', who: pass ? [{ pic: PIC.front, alt: 'Yossi the pilot cheers', side: 'left', h: 56 }, { pic: PIC.keeper, alt: 'The lock keeper waves', side: 'right', h: 56 }] : [], onDone: card }); }
     function card() {
       var nx = B.levels.find(function (l) { return l.n > L.n && !passed(l.id); }) || B.levels.find(function (l) { return !passed(l.id); });

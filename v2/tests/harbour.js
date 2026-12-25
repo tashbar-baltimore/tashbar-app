@@ -86,7 +86,7 @@ module.exports = async function (browser) {
       for (let k = 0; k < 80; k++) {
         if (await pg.$('.gk-pay')) { await pg.waitForTimeout(600); await pg.click('.gk-payok'); await pg.waitForTimeout(600); }
         if (await pg.$('.hb-end')) { ended = true; const et = await pg.evaluate(() => document.querySelector('.hb-end').textContent); if (rv.docks && !/Deliveries: \d of 3/.test(et)) rv.bad.push('the end card does not show the deliveries'); break; }
-        if (await pg.$('.hb-demo')) { await pg.click('#dskip'); await pg.waitForTimeout(300); continue; }
+        if (await pg.$('.hb-demo')) { await pg.click('#dskip', { timeout: 4000 }).catch(() => {}); await pg.waitForTimeout(300); continue; }   /* the demo may end on its own between the look and the click */
         if (await pg.$('.hb-help')) { taught++; await pg.click('#gotit'); await pg.waitForTimeout(300); }
         if (await pg.$('.hb-run:not(.lk)')) { await river(pg, rv, opt); continue; }
         const s = await pg.evaluate(() => { const s = window.__harbour.state(); return s.cur && !s.busy && !s.cur.demo ? { ans: s.cur.it.ans, slip: s.cur.it.slip, k: s.cur.it.k, step: s.cur.it.g && s.cur.it.g.step, missed: s.cur.missed, done: s.R.done } : null; });
@@ -150,7 +150,7 @@ module.exports = async function (browser) {
         const ok = await pg.evaluate(() => window.__harbour.state().R.right || window.__harbour.state().R.done); if (!ok) bad.push('Enter after typing did not open the gate'); }
       else bad.push('no fill item in T1\'s first 7');
       /* the river: let go of the wheel; the boat must hold before the buoys, credit nothing */
-      await pg.waitForSelector('.hb-run', { timeout: 30000 }).catch(() => {});
+      await pg.waitForSelector('.hb-run:not(.lk)', { timeout: 30000 }).catch(() => {});
       if (await pg.$('.hb-run:not(.lk)')) { await pg.evaluate(() => { window.HBRUN.api.drive(null); window.HBRUN.setTimeScale(3); });
         const g0 = await pg.evaluate(() => window.HBRUN.api.state()), gates = g0.gates;
         if (g0.right >= 0) { await pg.waitForTimeout(5000); const g1 = await pg.evaluate(() => window.HBRUN.api.state());
@@ -198,7 +198,7 @@ module.exports = async function (browser) {
     try {
       await pg.goto('http://v2.test/games/harbour/index.html?lv=' + lv + '&nodemo=1'); await pg.waitForFunction(() => { const s = window.__harbour && window.__harbour.state(); return s && s.cur && !s.busy; }, null, { timeout: 90000 });
       await pg.evaluate(() => { const s = window.__harbour.state(); s.R.done = 3; window.__harbour.answer(s.cur.it.ans); });
-      await pg.waitForSelector('.hb-run', { timeout: 20000 }); await pg.evaluate(() => window.HBRUN.setTimeScale(4));
+      await pg.waitForSelector('.hb-run:not(.lk)', { timeout: 20000 }); await pg.evaluate(() => window.HBRUN.setTimeScale(4));
       await pg.waitForFunction(() => { const d = window.HBRUN.api.state().dock; return d && d.phase === 'line'; }, null, { timeout: 40000 });
       await pg.evaluate(() => window.HBRUN.setTimeScale(1)); await pg.waitForTimeout(2500);
       let d = await D(); if (d.phase !== 'line' || d.tries) bad.push('idle at the quay moved on (' + d.phase + ', tries ' + d.tries + ')');
