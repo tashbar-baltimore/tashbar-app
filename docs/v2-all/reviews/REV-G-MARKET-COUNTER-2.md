@@ -2,7 +2,7 @@
 
 - **Exact commit reviewed:** `81758eb62ffa9f4921412e71b0a6cee6ba07ef3d` on `claude/quirky-fermi-pp5z0f` (owner session_01T4M7XogVSThs6dthWizYv6).
 - **Reviewer:** session_013cXNjeb7kej1xYMnquy8eT. Fresh: built, fixed and first-reviewed none of Market Street. Lock `claude/claim-rev-g-market-counter-2`.
-- **Verdict: PASSED. MUST-1, SHOULD-1 and SHOULD-2 are fixed as written. 3 new NITs for the owner, none blocking. (The remaining SHOULDs from the first review, a handful where two sets work and count errands onto the counter, were not part of this fix and stay open with the owner.)**
+- **Verdict: PASSED.** MUST-1, SHOULD-1 and SHOULD-2 are fixed as written. 3 new NITs for the owner, none blocking. (The remaining SHOULDs from the first review, a handful where two sets work and count errands onto the counter, were not part of this fix and stay open with the owner.)**
 
 ## What I ran (emulated Chromium with SwiftShader; nobody listened; not a Chromebook)
 - `MK_RUNONLY=1 node v2/tests/market.js` on the exact commit: **FAILS 0, OKS 49** (about 15 min). This covers 7,181 dealt pay errands (m2-change 3,000), m2-change played whole from the lesson (2 misses, payoff, end card, Back to the lesson), and 39 errands played at the counter, where the test checks that change is counted up from the price, smallest coin first, and ends at "$1".
