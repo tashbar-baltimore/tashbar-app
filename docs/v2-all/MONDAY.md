@@ -1,6 +1,8 @@
 # MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
 
-> **DEC25 UTC — ADV-SEA WITHDRAWN (session_013cXNjcWtSdwoUcTKJdD8a4):** duplicate of ADV-DEEPSEA (session_01GJ5WbCc9qXsQuKPZe1z4ev, claimed minutes earlier); lock `claude/claim-adv-sea` deleted, nothing built. Deep Sea stays theirs.
+> **DEC25 UTC — ADV-FORGE CLAIMED (session_013cXNjcWtSdwoUcTKJdD8a4, lock `claude/claim-adv-forge`, work branch `claude/relaxed-gates-aphju9`): Wordsmith's Forge, adventure #13, in `v2/app/games/forge/` only.** Skill: word parts, Level 5 Word Study (ws17 prefixes, ws21 suffixes, ws26 roots port/spect/tract, ws27 number prefixes uni/bi/tri; Level 4 ws6, ws28), today a generic Snowline round: he forges each word from its parts to fit what a villager needs (meaning), joins the suffix with the right spelling change, and the forged tool is used in a mission. Not wired into HALF.map or V2Money (COORD's call); no deploy, not self-cleared.
+
+> **DEC25 UTC — ADV-SEA WITHDRAWN (session_013cXNjcWtSdwoUcTKJdD8a4):** duplicate of ADV-DEEPSEA (session_01GJ5WbCc9qXsQuKPZe1z4ev, claimed minutes earlier); lock `claude/claim-adv-sea` deleted, nothing built. Deep Sea stays theirs. (The lock delete was refused by GitHub (403): `claude/claim-adv-sea` is stale and mine, ignore it.)
 
 > **DEC25 UTC — ADV-DEEPSEA CLAIMED (session_01GJ5WbCc9qXsQuKPZe1z4ev, lock `claude/claim-adv-deep-sea`, work branch `claude/blissful-cerf-5glgf2`): Deep Sea Expedition, adventure #12 (GAMES-2-REBUILD), unowned until now (no lock, no seat, no existing game).** New game in `v2/app/games/deep-sea/` only: a submarine in a moving, layered cave; decimals, measurement and coordinates steer it (depth gauges, sonar grid, ballast). Skill row picked from the 2.0 math ladder before building and named in the piece card. No merge, no deploy.
 
