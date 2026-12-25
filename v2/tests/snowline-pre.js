@@ -22,6 +22,8 @@ const VOICE = () => {   /* a stand-in voice: logs each line it is given, with wh
     cancel() { this.q = []; this.pending = false; const u = this.cur; if (!u) return; clearTimeout(u._tm); u._rec.cut = true; u._rec.e = Math.round(performance.now()); this.cur = null; this.speaking = false; if (u.onerror) u.onerror({}); } };
   Object.defineProperty(window, 'speechSynthesis', { value: sy, configurable: true });
   window.SpeechSynthesisUtterance = function (t) { this.text = t; };
+  /* a lesson's game frame he has not touched yet (headless Chromium reports one as touched) */
+  try { Object.defineProperty(navigator, 'userActivation', { value: { hasBeenActive: false, isActive: false }, configurable: true }); } catch (e) {}
 };
 module.exports = async function (browser) {
   const out = { fails: [], oks: [] }, D = path.join(R, 'v2', 'app', 'games', 'snowline');
