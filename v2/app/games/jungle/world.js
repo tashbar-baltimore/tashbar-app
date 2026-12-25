@@ -583,7 +583,7 @@ export async function createWorld(canvas, opts = {}) {
     ruleLine: setRuleLine, nearest, toScreen,
     raftSet, raftDrop, raftClose, raftClear, zipSet, zipFire, zipClear, span,
     focus: (ax, ay, bx, by, secs) => { const narrow = camera.aspect < 1, x = (wx(ax) + wx(bx)) / 2, z = (wz(ay) + wz(by)) / 2, s = Math.max(Math.abs(wx(bx) - wx(ax)), Math.abs(wz(by) - wz(ay)), 12);
-      st.focus = { side: Math.abs(wz(by) - wz(ay)) > Math.abs(wx(bx) - wx(ax)) * 1.3 && Math.abs(wx(bx) - wx(ax)) < 0.1, x, z, t: secs || 3, h: (narrow ? 34 : 18) + s * (narrow ? 1.3 : 0.75), back: (narrow ? 14 : 18) + s * (narrow ? 0.5 : 0.65), lead: narrow ? 4 : 14 }; },
+      st.focus = { side: Math.abs(wz(by) - wz(ay)) > Math.abs(wx(bx) - wx(ax)) * 1.3 && Math.abs(wx(bx) - wx(ax)) < 0.1, x, z, t: secs || 3, h: (narrow ? 34 : 18) + s * (narrow ? 1.3 : 0.75), back: (narrow ? 14 : 18) + s * (narrow ? 0.5 : 0.65), lead: narrow ? 18 : 14 }; },
     input: (x, y) => st.input.set(clamp(x, -1, 1), clamp(y, -1, 1)),
     turbo: (s = 2.2) => { st.turbo = Math.max(st.turbo, 0) + s; burst(heli.position.x, heli.position.y, heli.position.z + 4, 30, [0xffd23a, 0xff7a3d], 9); },
     turboOn: () => st.turbo > 0,

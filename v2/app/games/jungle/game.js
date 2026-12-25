@@ -271,6 +271,7 @@ async function answer(k, el) {
   R.busy = true;
   const v = B.judge(it, k), [x, y] = k.split(',').map(Number), first = it.tries === 0;
   it.tries++;
+  if (it.kind === 'zip' || it.kind === 'raft') document.body.classList.add('jr-watch');
   if (it.kind === 'zip') { W.zipSet(it.A, it.B); W.focus(it.A[0], it.A[1], it.B[0], it.B[1], v.ok ? 3.4 : 2.4); sfx('turbo', 0.35); await W.zipFire(Number(k.slice(4)), v.ok); if (!v.ok) sfx('drop', 0.4); }   /* a missed cable stays in the water until his next try */
   else if (it.kind === 'raft') { sfx('drop', 0.5); const xs = it.corners.map(q => q[0]).concat(x), ys = it.corners.map(q => q[1]).concat(y);
     W.focus(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), v.ok ? 3.6 : 2.6); const b = await W.raftDrop(x, y); sfx('land', 0.4); await W.raftClose(v.ok, x, y, b); }
@@ -278,6 +279,8 @@ async function answer(k, el) {
     if (it.rule) { sfx('drop', 0.5); W.crate(x, y).then(() => { sfx('land', 0.4); if (v.ok) { W.smoke(x, y); W.addSpot(x, y, 'camp', 1); W.ruleLine(it.shown.concat([[x, y]])); } else W.smoke(x, y, 0xff8a6a); }); await wait(350); }
     else await W.winch(x, y, v.ok && !!(W.spot(x, y) || {}).people);
   }
+  if (v.ok && (it.kind === 'zip' || it.kind === 'raft')) await wait(700);   /* a moment to watch the hikers ride / the deck lay */
+  document.body.classList.remove('jr-watch');
   R.busy = false; if (cur !== it || it.done) return;
   if (v.ok) return right(it, first, el);
   wrong(it, v, el);

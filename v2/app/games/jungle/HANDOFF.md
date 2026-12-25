@@ -1,5 +1,36 @@
 # HANDOFF: Jungle Rescue (seat G-JUNGLE, adventure #2 of Meir's 20)
 
+## G-JUNGLE-2 depth upgrade (2026-12-25, session_01T5wrcksQfsfWNhLYhMvfid, took over under the two-hour rule)
+| Field | Value |
+|---|---|
+| Seat / lock / work branch | G-JUNGLE (takeover) / `claude/claim-g-jungle-2` / `claude/stoic-volta-33yccw` |
+| Base | `claude/v2-all` 8df8b7e (my claim commit on f734d14) |
+| HoS ask, his words | "Build genuinely rich, immersive, skill-driven games ... not flat quiz reskins" (DEC25 08:20 kickoff); GAME-DEPTH-AUDIT row: "Coordinate success is real rescue interaction, not a separate card." |
+| Files I own | `v2/app/games/jungle/*`, `v2/tests/jungle.js` |
+| Not edited | `stage/*`, `games/half.js`, `lib/*`, the server |
+
+**Baseline (cold play at 8df8b7e, 1366):** every turn of all three stages was the same move: read a point on the card, fly to a buoy, press Space (winch / crate / radio). Good controls, honest scoring, but one loop.
+
+**What changed: two new missions where the answer BUILDS something and the world tests it** (both are the lesson's own second skill, so the game half now practises the whole lesson):
+| Mission | Stage / lesson skill | What he does | The world answers |
+|---|---|---|---|
+| **Build the raft** | Stage 1, g4-math/grid5 'corner' (the 4th corner of a rectangle) | three rescue barrels float at three corners, roped on two sides; he works out the 4th corner, flies there, drops the last barrel | right: the two open ropes pull tight, the plank deck lays itself plank by plank, the family steps on, the flag goes up, the raft sails to dry land; wrong: red ropes from the two open corners show the slanted shape, the barrel sinks; the line names why ("A barrel is there. Find the empty corner." / "Across like (4, 4), up like (6, 8)." / "Its across matches one corner. Its up, another.") |
+| **The zip line** | Stage 3, g6-math/quad7 'dist' (two points on one line, across 0 or not) | hikers wait on a tree platform, a rescue tree stands on the same line; he flies to the hikers, then picks a cable (3 spools, keys 1-3) | too short: the cable drops into the river (splash); too long: it sags into the water; right: it pulls tight and the three hikers ride it across one by one. Named slips: "Two sides of 0: add. 3 + 4 = 7." / "Same side: take away. 5 − 2 = 3." / "Count the steps between, not the posts." |
+
+- Each new mission is **shown first** (I do: "New: build the raft" / "New: the zip line", kept per computer), then his first one is **coached** (we do), then alone; one of each is in the stage's **4-point check** (L1 check: rescue, raft, flare, walk; L3: rescue, mirror, zip, flare).
+- While the world tests his answer, a **short cinematic shot** frames the raft / cable (a cable that runs up the grid is shot from the side) and the task card fades back, so he SEES what his answer built.
+- No new false credit: the raft scores only from a real drop at a buoy he flew to; the zip replies stay locked until he is over the hikers; a fixed miss pays nothing (same rules as every point).
+
+**Catalog features used (GAME-FEATURE-CATALOG):** 037 build-and-test, 005 interactive measurement, 002 world-linked correctness, 020 world manipulation, 026 responsive scenery, 047 dramatic recovery (a missed cable stays in the water until his next try, no lost credit), 064 skill-themed levels, 087 contrast/zoom resilience (fixes below), 092 frame instrumentation (`JR.W.state().fps`). Rejected as noise: timers, rival racers, extra currencies.
+
+**Audit L1 fixes (phone):** the money jar's "earned / preview" line was clipped by the task card (card top was 6 px above the jar's bottom): the card now starts below the HUD (78 px / 74 px phone). On a phone the hint note now sits left of the mini-map and above Pause (it covered both).
+
+**Checks (local, SwiftShader, not a Chromebook):** `node v2/tests/jungle.js` 7 ok 0 fails (bank: 2,520 points incl. 180 rafts, 180 zip lines; every crossing tried for every raft; every cable reply judged; miss lines 10 words or fewer). Looked at as a boy at 1366 and 390: the raft task, a swap miss (red ropes, "That is (9, 1). Across 1 first, then up 9."), the right drop (deck, family, flag, sailing); the zip task, arrived, a "posts" miss (cable in the water), the right cable (taut, riders). No page errors.
+
+**Still open (SHOULD):** on a phone a 9-step cable runs past the screen edges (the cable is seen, the end trees are not); hikers on the cable are small; a picture order for a zip-line platform, a rescue raft and hikers in harnesses (JUNGLE-ART-2, to write); a real Chromebook frame rate; a fresh cold review (seat REV-G-JUNGLE-3, free).
+
+---
+
 | Field | Value |
 |---|---|
 | Seat / session | G-JUNGLE, session_01CJTs1cvzzbBNe6NGimrm4p, claimed 2026-12-24 (no earlier claim on Jungle Rescue) |
