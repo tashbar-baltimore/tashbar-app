@@ -147,7 +147,17 @@ function home(){ top(false); guide(null); score(''); bg('kk-kingdom-map', 'pan')
     <button class="rj-go rj-gold" type="button">${cont ? 'CONTINUE' : 'START'}</button>
     ${cont ? `<p class="rj-who">${esc(r.name)}${r.ch ? ' · ' + esc(lessonOf(r.ch.lesson).t) : ''}</p>` : ''}
     <p class="rj-test">Private test · made-up readers · saved on this device · nothing is recorded</p>`, 'home');
+  const mp = roadMap(r); if(mp) score(`Grown-up: ${esc(mp.line)}${mp.due.length ? ` · today's chazara: ${mp.due.length} sign${mp.due.length === 1 ? '' : 's'}` : ''}`);   // B-NEXT: CONTINUE says exactly where he is, in one line
   $('.rj-go').onclick = () => !r ? setup() : !r.mic ? mic() : r.ch ? chapter() : r.place ? chapter() : probe(); }
+/* B-NEXT (RoyalNext.map): where he is on the road, from the grown-up's verdicts only */
+function roadMap(r){ if(!r || !r.ch || !window.RoyalNext || !window.RoyalRecords || !r.rec) return null;
+  try{ return window.RoyalNext.map(r.rec, {lesson:r.ch.lesson, step:r.ch.k, steps:(r.ch.steps || []).length}, window.RoyalRecords.dayOf(now())); }catch(e){ return null; } }
+function roadHTML(r){ const m = roadMap(r); if(!m) return '';
+  const lands = m.lands.filter(x => x.state !== 'ahead' || x === m.lands.find(y => y.state === 'ahead'));
+  return `<details class="rj-sec" open><summary>The road: ${esc(m.line)}</summary><table><thead><tr><th>Land</th><th></th><th>Signs</th><th>Mastered</th><th>Learning</th></tr></thead><tbody>${lands.map(x => `<tr><td>${esc(x.name)}</td><td>${x.state === 'done' ? 'behind him' : x.state === 'now' ? 'he is here' : 'next'}</td><td>${x.signs}</td><td>${x.mastered}</td><td>${x.learning}</td></tr>`).join('')}</tbody></table>
+    ${m.trouble.length ? `<p>Practise: ${m.trouble.map(x => `<b dir="auto">${esc(x.name)}</b> (Not yet ${x.misses}${x.mixes.length ? ', mixes it with ' + x.mixes.map(esc).join(', ') : ''})`).join('; ')}.</p>` : ''}
+    ${m.due.length ? `<p>Today's chazara: ${m.due.map(x => `<b dir="auto">${esc(x.name)}</b>${x.fix ? ' (fix)' : ''}`).join(', ')}.</p>` : ''}
+    ${m.next ? `<p>Next lesson: ${esc(m.next.title)} (${esc(m.next.land)}).</p>` : ''}<p class="rj-why">${esc(window.RoyalNext.MASTERY.needs)} ${esc(window.RoyalNext.MASTERY.never)}</p></details>`; }
 
 /* ---------------- the grown-up: who is reading (one unique name each) ---------------- */
 function setup(){ score(''); bg('kk-courtyard');
@@ -647,6 +657,7 @@ function grownUps(){ const r = R(); closePanel(); runPause(); const p = document
     ${r ? `<p><b>${esc(r.name)}</b>${r.place && r.place.start != null ? ` · started at ${esc(lessonOf(r.place.start).t)}${r.place.provisional ? ' (first guess)' : ''}` : ''}${r.mic ? ' · ' + (r.mic === 'ok' ? 'microphone works (nothing recorded)' : 'grown-up listens, no microphone') : ''}</p>
     ${r.place && r.place.why ? `<p class="rj-why">${esc(r.place.why)}</p>` : ''}
     <p>Read aloud, scored by you: <b>${reads.filter(e => e.result === 'right').length}</b> right of <b>${reads.length}</b>${PREC() ? ', reads with help included (reading alone: open "Where he is")' : ''}. Tapped or flown (not reading): <b>${rec.filter(e => e.result === 'right').length}</b> of <b>${rec.length}</b>.${r.refused ? ` Not kept (broke the record rules): <b>${r.refused}</b>.` : ''}</p>
+    ${roadHTML(r)}
     ${window.RoyalSkillMap && window.RoyalSkillMap.goal && r.rec && r.ch ? window.RoyalSkillMap.goal(r.rec, r.ch.lesson, window.RoyalRecords.dayOf(now())).html : ''}
     ${PREC() && r.rec ? `<details class="rj-sec"><summary>Where he is: what he reads alone, with help, and what to practise</summary>${(() => { try{ return PREC().html(r.rec); }catch(e){ return ''; } })()}</details>` : ''}
     <details class="rj-sec"><summary>Every skill, one by one</summary>${window.RoyalSkillMap && r.rec ? window.RoyalSkillMap.html(r.rec, Object.keys(r.rec.skills), window.RoyalRecords.dayOf(now())) : ''}
