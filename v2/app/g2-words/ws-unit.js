@@ -405,7 +405,7 @@
       PV.show(sc, STAGE.say('Let\'s <em>look at it again</em>.')); PV.next('Show me', one);
     };
     if (!document.getElementById('wsre-css')) { var rs = document.createElement('style'); rs.id = 'wsre-css'; rs.textContent = '.wsre{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}.wsre .wspic img{max-height:180px}.wsbig{font-size:72px;font-weight:900;letter-spacing:4px;margin:10px 0;color:#2c3e66}.wslit{background:#ffe27a;color:#b5321b;border-radius:10px;padding:0 6px}'; document.head.appendChild(rs); }
-    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, builds: C.builds, game: C.game || (LEAN ? 'snowline' : undefined), lean: LEAN, shufPicks: C.shufPicks !== false,   /* every unit: the right reason is never always first (g3-words-ws3ver-fresh must) */   /* cfg.shufPicks: picks come in a new order each time (WS6) */
+    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, builds: C.builds, game: C.game || (LEAN ? 'snowline' : undefined), lean: LEAN, sortSide: !!C.sortSide, /* REV LOOK-21-A: a unit sets sortSide: true when its 4-pile sorts push Check below the 1366 fold (FIX-SORT-FOLD) */ shufPicks: C.shufPicks !== false,   /* every unit: the right reason is never always first (g3-words-ws3ver-fresh must) */   /* cfg.shufPicks: picks come in a new order each time (WS6) */
       guide: C.guide, grower: C.grower || { label: 'Word wall', slots: 40 }, screens: S, scene: SCN || undefined, reteach: reteach,
       /* the unit's story pictures beside every screen that shows none of its own (STANDARD.md: no screen only words) */
       photos: C.photos || [[C.hook.pic, C.hook.alt], [C.par.pic, C.par.alt]] }); });
