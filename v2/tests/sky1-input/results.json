@@ -1932,5 +1932,258 @@
    "game-dock-airstrip.glb: a short grass airstrip with a windsock on the home island (the landing)",
    "earned planes rows 4-6 (models, model builder)"
   ]
+ },
+ "proof8_valley_post": {
+  "sha": "a33b8d26c4c4422f52992048ca01690652e2af71",
+  "base": "on top of 071021034 (Island Relief, kept exact for review)",
+  "page": "v2/app/lab/sky1/valley.html; the race and Island Relief start cards get a plain Valley Post link",
+  "all": "emulated Chromium (SwiftShader), made-up player driven by v2/tests/sky1-input/valley-play.js; author check only, not a review; no real Chromebook, no person look",
+  "what_he_does": "free flight round a ring valley in the mountains (meadow floor, cliff-rock walls, snow on the peaks, a lake, pine woods, four gravel airstrips with lamps). Five sacks (six with the net), each a times fact; ten flags on houses (boats on the lake), each sack's answer and one real look-alike (focus.js through B.row). He chooses where to fly, either way round, drops over the house; B.judge is the only rule. Hold empty: he lands himself at any airstrip: line up with the lamps and slow down (a Lined up / Slow panel shows both); the plane glides down, touches, rolls, stops, loads and takes off. Not lined up or too fast: it says which, he comes round, nothing lost.",
+  "earned_kit": "kept in his hangar save; a load with one miss or none earns the next piece at the next landing: Cargo net (6 sacks; the library parachute crate hangs under the plane), Landing lamp (the library lantern on the nose; wider lane, landing at a higher speed), Spotter glass (drop counts 4 farther). Library models attached to the one approved plane; not new planes.",
+  "fair": "nothing timed; nothing drops by itself; a sack where no house is counts nothing; hands off, the plane follows the valley round and never flies into the mountain; Slow flying in Pause (take-off lifts at his own cruise speed: fixed a stuck take-off found by the slow run).",
+  "runs": [
+   {
+    "run": "fluent, keys 1366, L1, 20 sacks, 1 wrong drop on purpose",
+    "secs": 118,
+    "stars": 3,
+    "firstTry": "19/20",
+    "delivered": 20,
+    "wrongOnPurpose": 1,
+    "factsPerMin": 10.2,
+    "landings": 4,
+    "comeRounds": 0,
+    "comeRoundWords": [],
+    "kitEarned": [
+     "net",
+     "lamp",
+     "glass"
+    ],
+    "slowWaits": 0,
+    "waitsFair": true,
+    "idle": null,
+    "pause": null,
+    "touchRetaps": 0,
+    "fpsEmulated": 27,
+    "pageErrors": 0
+   },
+   {
+    "run": "fluent, number pad 1366, L3, 20 sacks",
+    "secs": 111,
+    "stars": 3,
+    "firstTry": "20/20",
+    "delivered": 20,
+    "wrongOnPurpose": 0,
+    "factsPerMin": 10.8,
+    "landings": 4,
+    "comeRounds": 0,
+    "comeRoundWords": [],
+    "kitEarned": [
+     "net",
+     "lamp",
+     "glass"
+    ],
+    "slowWaits": 0,
+    "waitsFair": true,
+    "idle": null,
+    "pause": null,
+    "touchRetaps": 0,
+    "fpsEmulated": 27,
+    "pageErrors": 0
+   },
+   {
+    "run": "fluent, touch 390 (tap a flag, Drop, tap an airstrip, hold Slower), L2, 20 sacks, 1 wrong drop",
+    "secs": 172,
+    "stars": 3,
+    "firstTry": "19/20",
+    "delivered": 20,
+    "wrongOnPurpose": 1,
+    "factsPerMin": 7,
+    "landings": 4,
+    "comeRounds": 0,
+    "comeRoundWords": [],
+    "kitEarned": [
+     "net",
+     "lamp",
+     "glass"
+    ],
+    "slowWaits": 0,
+    "waitsFair": true,
+    "idle": null,
+    "pause": null,
+    "touchRetaps": 28,
+    "fpsEmulated": 60,
+    "pageErrors": 0
+   },
+   {
+    "run": "slow thinker, keys 1366, Slow flying on, waits 6 s with no input before every choice, L2, 10 sacks, 1 wrong drop",
+    "secs": 165,
+    "stars": 3,
+    "firstTry": "9/10",
+    "delivered": 10,
+    "wrongOnPurpose": 1,
+    "factsPerMin": 3.6,
+    "landings": 2,
+    "comeRounds": 0,
+    "comeRoundWords": [],
+    "kitEarned": [
+     "net"
+    ],
+    "slowWaits": 11,
+    "waitsFair": true,
+    "idle": null,
+    "pause": null,
+    "touchRetaps": 0,
+    "fpsEmulated": 28,
+    "pageErrors": 0
+   },
+   {
+    "run": "slow thinker, touch 390, Slow flying on, waits 6 s before every choice, L4, 10 sacks",
+    "secs": 178,
+    "stars": 3,
+    "firstTry": "10/10",
+    "delivered": 10,
+    "wrongOnPurpose": 0,
+    "factsPerMin": 3.4,
+    "landings": 2,
+    "comeRounds": 1,
+    "comeRoundWords": [
+     "Come round and try again. | Line up with the lamps."
+    ],
+    "kitEarned": [
+     "net"
+    ],
+    "slowWaits": 13,
+    "waitsFair": true,
+    "idle": null,
+    "pause": null,
+    "touchRetaps": 12,
+    "fpsEmulated": 60,
+    "pageErrors": 0
+   },
+   {
+    "run": "idle 45 s at the start, then pause 3 s, keys 1366, L1, 5 sacks",
+    "secs": 91,
+    "stars": 3,
+    "firstTry": "5/5",
+    "delivered": 5,
+    "wrongOnPurpose": 0,
+    "factsPerMin": 3.3,
+    "landings": 1,
+    "comeRounds": 0,
+    "comeRoundWords": [],
+    "kitEarned": [],
+    "slowWaits": 0,
+    "waitsFair": true,
+    "idle": {
+     "secs": 45,
+     "counted": 0,
+     "holdSame": true,
+     "inValley": true,
+     "ground": -8.6,
+     "y": 5.2
+    },
+    "pause": {
+     "movedBeforeKey": 1.1,
+     "moved": 0,
+     "counted": 0,
+     "holdSame": true,
+     "movesAfter": true
+    },
+    "touchRetaps": 0,
+    "fpsEmulated": 27,
+    "pageErrors": 0
+   },
+   {
+    "run": "idle 45 s, then pause 3 s, touch 390, L1, 5 sacks",
+    "secs": 105,
+    "stars": 3,
+    "firstTry": "5/5",
+    "delivered": 5,
+    "wrongOnPurpose": 0,
+    "factsPerMin": 2.8,
+    "landings": 1,
+    "comeRounds": 0,
+    "comeRoundWords": [],
+    "kitEarned": [],
+    "slowWaits": 0,
+    "waitsFair": true,
+    "idle": {
+     "secs": 45,
+     "counted": 0,
+     "holdSame": true,
+     "inValley": true,
+     "ground": -8.7,
+     "y": 5.1
+    },
+    "pause": {
+     "movedBeforeKey": 4.8,
+     "moved": 0,
+     "counted": 0,
+     "holdSame": true,
+     "movesAfter": true
+    },
+    "touchRetaps": 6,
+    "fpsEmulated": 60,
+    "pageErrors": 0
+   },
+   {
+    "run": "landing too fast on purpose (holds Faster on the first approach), keys 1366, L2, 5 sacks",
+    "secs": 31,
+    "stars": 3,
+    "firstTry": "5/5",
+    "delivered": 5,
+    "wrongOnPurpose": 0,
+    "factsPerMin": 9.6,
+    "landings": 1,
+    "comeRounds": 1,
+    "comeRoundWords": [
+     "Come round and try again. | Too fast to land. Slow down."
+    ],
+    "kitEarned": [],
+    "slowWaits": 0,
+    "waitsFair": true,
+    "idle": null,
+    "pause": null,
+    "touchRetaps": 0,
+    "fpsEmulated": 29,
+    "pageErrors": 0
+   },
+   {
+    "run": "landing off the line on purpose (comes in 24 beside the strip first), number pad 1366, L3, 5 sacks",
+    "secs": 35,
+    "stars": 3,
+    "firstTry": "5/5",
+    "delivered": 5,
+    "wrongOnPurpose": 0,
+    "factsPerMin": 8.6,
+    "landings": 1,
+    "comeRounds": 1,
+    "comeRoundWords": [
+     "Come round and try again. | Line up with the lamps."
+    ],
+    "kitEarned": [],
+    "slowWaits": 0,
+    "waitsFair": true,
+    "idle": null,
+    "pause": null,
+    "touchRetaps": 0,
+    "fpsEmulated": 28,
+    "pageErrors": 0
+   }
+  ],
+  "fixed_during_check": [
+   "take-off never lifted with Slow flying on (cruise 15 < lift 16): now lifts at his own cruise speed",
+   "the tap-an-airstrip autopilot came in off the line on a phone: now intercepts the centre line (out to a point 175 down the line, then a look-ahead point on it; not lined up close in = goes back out); a second tap keeps the approach",
+   "8 fps emulated: anisotropic filtering and five texture reads on the ground; weak computers now get two reads, no anisotropy, sun baked per corner (27-29 fps emulated at 1366)",
+   "top card wrapped and covered the HUD and Pause on a phone",
+   "ten flags in one heap: on-screen flags step apart, far ones smaller"
+  ],
+  "honest_gaps": [
+   "touch fluent 7.0/min is lower than keys (10.2-10.8): the autopilot goes out to line up properly before every landing",
+   "slow touch run: 1 come-round (\"Line up with the lamps\") before it landed; nothing lost, but the autopilot is not perfect at Slow flying",
+   "the ground is shaped in code from library textures (as the race valley is); a real terrain or airstrip model would need a model builder (art orders row 8 game-airstrip.glb already lists the strip; no new order sent)",
+   "the kit is library models attached to the plane, not models of their own",
+   "emulated only: no real Chromebook, no real child, no person look"
+  ]
  }
 }
