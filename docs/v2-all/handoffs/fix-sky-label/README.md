@@ -1,0 +1,33 @@
+# FIX-SKY-LABEL (2026-12-25)
+
+Builder: session_015qUdtmpGrUMuMvnC96qe7r (G-HOVER seat), lock `claude/claim-fix-sky-label`. Sky Bridges (G-SKY) was quiet since 12-24 23:58 UTC (two-hour rule); only this fix is taken.
+
+## What a boy saw
+The Grade 1 game half of `g1-math/add1` opens The Sky Bridges on level A5. The card puts the level name right over the sum: **"ADD 8 AND 9"** over **"9 + 2 = ?"** (FIX-PLAY-K1-R2 note on MONDAY, 12-25 09:45 UTC; seen again here at 390x844 over "8 + 5 = ?"). A boy reads it as an order: add 8 and 9. A1 has the same fault: "Add 0, 1 and 2" over "7 + 1".
+
+## The fix
+- `v2/app/games/sky-bridges/bank.js`: A1 is **"Sums with 0, 1 or 2"**, A5 is **"Sums with 8 or 9"**. Same ids, same facts; true of every fact in the level.
+- `docs/v2-all/program/program.json`: the one line that names A1. **After applying, run `python3 docs/v2-all/program/mk.py`**: it regenerates `v2/app/program/data.js` and `v2/app/stage/plan.js` with only that name changed (checked: byte-identical to my hand edit). They are left out of the patch because each is one 600 KB line.
+- `v2/app/games/sky-bridges/HANDOFF.md`: a short note.
+- Not changed: `v2/app/lab/sky-base/` (the before-picture).
+
+## The test: `v2/tests/sky-bridges-label.js` (new file, test kit picks it up)
+1. No level name reads as "add / take away <numbers>".
+2. A5 at 390x844 and at 1366x768, 3 cards each: the line above the sum names a number of that sum.
+3. **The Sky Boost pressed off a crossing** (while he thinks, standing still), with the **real B key at 1366** and a **real tap on the rocket at 390 (touch)**. He first earns one boost with a quick right answer and types the first digit of the next answer. Then: the boost does not fire, is not spent, his digit and the card stay the same, and the rocket shows it is ready. A second press spends nothing. A wrong answer does not use it. On the right answer it fires on his next bridge (zoom, 1 spent, counted as fired) and is no longer ready.
+   - The next card comes up while he is still walking off the last bridge; there B fires at once (on a crossing). So the test waits until he stands still.
+
+Results (emulated Chromium, SwiftShader; scripted, not a person):
+- `sky-bridges-label.js`: 5 ok, 0 fails.
+- `sky-bridges.js`: 18 ok, 0 fails.
+- `half.js`: 7 ok, 0 fails.
+
+It fails by name on three broken versions:
+- old names: 3 fails;
+- a boost that fires off a crossing: "fired off a crossing", "spent the boost";
+- a ready boost that never fires: "did not fire on his next bridge".
+
+## Integrate
+- The patch applies cleanly to board `4059ac9b5`, and still applies after `docs/v2-all/handoffs/fix-sky-boost/SKY-BOOST-R2.patch` (different files).
+- `git apply docs/v2-all/handoffs/fix-sky-label/SKY-LABEL.patch && python3 docs/v2-all/program/mk.py`
+- Seat **REV-FIX-SKY-LABEL** is free; I do not clear my own work. No deploy.
