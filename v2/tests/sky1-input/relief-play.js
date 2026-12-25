@@ -3,6 +3,7 @@
 // WAIT=ms: a slow thinker who waits before each choice with no input (and turns on Slow flying). Logs facts per minute, waits, drops.
 const { chromium } = require('playwright');
 const [url, W, H, mode = 'keys', maxS = '600', shots = ''] = process.argv.slice(2);
+const wrapA = (d) => { while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; };
 const WRONG = (process.env.WRONG || '').split(',').filter(Boolean).map(Number), WAIT = +(process.env.WAIT || 0);
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const touch = mode === 'touch';
@@ -12,18 +13,32 @@ const WRONG = (process.env.WRONG || '').split(',').filter(Boolean).map(Number), 
   if (touch) await p.tap('#stGo'); else await p.keyboard.press('Enter'); const t0 = Date.now(); await p.waitForTimeout(600);
   if (WAIT) { if (touch) await p.tap('#pause'); else await p.keyboard.press('KeyP'); await p.waitForTimeout(300); await p.click('#slowMode'); await p.click('#goon'); }
   const st = () => p.evaluate(() => window.__relief.state());
-  let taps = 0, pick = 0, goal = null, waits = [], drops = 0, empty = 0, held = { l: 0, r: 0, w: 0 }, shotN = 0, lastShot = 0, boosts = 0, landings = 0, wasLanding = 0;
-  const key = async (k, on) => { const kk = { l: mode === 'numpad' ? 'Numpad4' : 'ArrowLeft', r: mode === 'numpad' ? 'Numpad6' : 'ArrowRight', w: mode === 'numpad' ? 'Numpad8' : 'KeyW' }[k];
-    if (touch && k !== 'w') { const id = k === 'l' ? '#leftB' : '#rightB'; const bb = await p.locator(id).boundingBox(); if (on) { await p.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await p.mouse.down(); } else await p.mouse.up(); held[k] = on; return; }
+  let taps = 0, pick = 0, goal = null, waits = [], drops = 0, empty = 0, held = { l: 0, r: 0, w: 0, s: 0 }, comeRounds = [], lastAp = null, lastCard = '', BAD = process.env.BADLAND ? 'fast' : process.env.BADLINE ? 'line' : '', shotN = 0, lastShot = 0, boosts = 0, landings = 0, wasLanding = 0;
+  const key = async (k, on) => { const kk = { l: mode === 'numpad' ? 'Numpad4' : 'ArrowLeft', r: mode === 'numpad' ? 'Numpad6' : 'ArrowRight', w: mode === 'numpad' ? 'Numpad8' : 'KeyW', s: mode === 'numpad' ? 'Numpad2' : 'KeyS' }[k];
+    if (touch && k !== 'w') { if (on === !!held[k]) return; const id = { l: '#leftB', r: '#rightB', s: '#slowB' }[k]; const bb = await p.locator(id).boundingBox(); if (on) { await p.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await p.mouse.down(); } else await p.mouse.up(); held[k] = on; return; }
     if (on && !held[k]) await p.keyboard.down(kk); if (!on && held[k]) await p.keyboard.up(kk); held[k] = on; };
   while ((Date.now() - t0) / 1000 < +maxS) {
     await p.waitForTimeout(90); const s = await st(); if (s.done) break;
     if (s.landing && !wasLanding) landings++; wasLanding = s.landing;
+    if (lastAp && !s.landing && !s.hold.length && ((s.ap && s.ap.a < lastAp.a - 50) || (!s.ap && lastAp.a > -45)) && /Come round/.test(lastCard)) comeRounds.push(lastCard);
+    lastAp = s.ap; if (s.ap && s.ap.a > -40) lastCard = await p.evaluate(() => document.getElementById('cardB').textContent + ' | ' + document.getElementById('toast').textContent);
+    if (process.env.LANDSHOTS && s.landing && s.landing !== (globalThis.__lph || null) && (globalThis.__lsn = (globalThis.__lsn || 0)) < 12 && !(globalThis.__lsn === 0 && s.landing === 'go')) { globalThis.__lsn++; await p.screenshot({ path: process.env.LANDSHOTS + '-' + globalThis.__lsn + '-' + s.landing + '.png' }); } globalThis.__lph = s.landing || null;   // the landing, phase by phase
     if (shots && Date.now() - lastShot > 20000 && shotN < 6) { lastShot = Date.now(); await p.screenshot({ path: shots + '-' + (shotN++) + '.png' }); }
-    if (s.landing) { goal = null; continue; }
+    if (s.landing) { goal = null; await key('l', 0); await key('r', 0); await key('s', 0); continue; }
     // choose: home when the hold is empty, else the nearest flag that answers a crate (or a look-alike on purpose)
-    if (!s.hold.length) { if (!goal || !goal.home) { goal = { x: 0, z: 0, home: 1 }; if (touch) { const box = await p.evaluate(() => { const e = [...document.querySelectorAll('.tg.home')][0]; if (!e || e.style.display === 'none') return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }); if (box) await p.mouse.click(box.x, box.y); else goal = null; } } }
-    else if (!goal || goal.home || !s.targets.some((t) => t.v === goal.v)) {
+    if (!s.hold.length) {   // land on the home runway: onto its line (keys) or tap Home (touch), then hold Slower
+      const R = s.rw, bad = BAD && !comeRounds.length;
+      if (!goal || !goal.home) { goal = { home: 1, leg: 1, e: Math.sin(s.h) * R.dx - Math.cos(s.h) * R.dz >= 0 ? 1 : -1 }; await key('l', 0); await key('r', 0); await key('s', 0); }
+      if (touch) { const g = await p.evaluate(() => { const G = window.__relief.P.goal; return !!(G && G.home); }); if (!g && Date.now() - (goal.tap || 0) > 1500) { goal.tap = Date.now(); await key('s', 0); const box = await p.evaluate(() => { const e = document.querySelector('.tg.home'); if (!e || e.style.display === 'none') return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }); if (box) { await p.mouse.click(box.x, box.y); taps++; } } }
+      else { const ux = R.dx * goal.e, uz = R.dz * goal.e, a = (s.x - R.cx) * ux + (s.z - R.cz) * uz, bb = -(s.x - R.cx) * uz + (s.z - R.cz) * ux, hd = Math.atan2(ux, -uz); let tx, tz;
+        if (goal.leg === 1 && (a > -60 || Math.abs(bb) > 6 || Math.abs(wrapA(s.h - hd)) > 0.4)) { tx = R.cx - ux * 130; tz = R.cz - uz * 130; if (Math.hypot(tx - s.x, tz - s.z) < 20) goal.leg = 2; } else { goal.leg = 2; tx = R.cx - ux * 8; tz = R.cz - uz * 8; }
+        if (a > -12) { goal.e = -goal.e; goal.leg = 1; }
+        if (BAD === 'line' && bad) { tx += -uz * 16; tz += ux * 16; }
+        const da = wrapA(Math.atan2(tx - s.x, -(tz - s.z)) - s.h); await key('l', da < -0.05); await key('r', da > 0.05); }
+      await key('s', !(bad && BAD === 'fast') && !!(s.ap && Math.abs(s.ap.b) < 30)); if (BAD === 'fast' && !touch) { if (bad && s.ap) { if (!held.w) { await p.keyboard.down('KeyW'); held.w = 1; } } else if (held.w) { await p.keyboard.up('KeyW'); held.w = 0; } }
+      continue; }
+    await key('s', 0);
+    if (!goal || goal.home || !s.targets.some((t) => t.v === goal.v)) {
       if (WAIT && goal !== 'waited') { await key('l', 0); await key('r', 0); const a = await st(); await p.waitForTimeout(WAIT); const z = await st(); waits.push({ ms: WAIT, lostTargets: a.targets.length - z.targets.filter((t) => a.targets.some((q) => q.v === t.v)).length, countedWhileWaiting: z.askedFirst - a.askedFirst + z.misses - a.misses, holdSame: JSON.stringify(a.hold) === JSON.stringify(z.hold) }); }
       pick++; const wantWrong = WRONG.includes(pick); const list = s.targets.filter((t) => (wantWrong ? !t.ok : t.ok)); const pool = list.length ? list : s.targets.filter((t) => t.ok);
       pool.sort((a, c) => Math.hypot(a.x - s.x, a.z - s.z) - Math.hypot(c.x - s.x, c.z - s.z)); goal = pool[0]; if (!goal) continue;
@@ -44,6 +59,6 @@ const WRONG = (process.env.WRONG || '').split(',').filter(Boolean).map(Number), 
   if (shots) await p.screenshot({ path: shots + '-end.png' });
   const secs = (Date.now() - t0) / 1000, right = out.log.filter((x) => x.ok).length;
   console.log(JSON.stringify({ mode, W, H, wait: WAIT, secs: Math.round(secs), end: out.end, right, wrong: out.log.filter((x) => !x.ok).length, factsPerMin: +(right / secs * 60).toFixed(1), dropsLog: process.env.DBG ? out.dropsLog : undefined, attemptsPerMin: +(out.log.length / secs * 60).toFixed(1),
-    drops, landings, boosts, retaps: taps, ts: out.log.map((x) => x.t), waits: waits.length, waitFair: waits.every((w) => w.countedWhileWaiting === 0 && w.holdSame && w.lostTargets === 0), fps: out.s.fps, errs: errs.slice(0, 6) }));
+    drops, landings, comeRounds, boosts, retaps: taps, gameFactsPerMin: out.end ? +(right / out.end.t * 60).toFixed(1) : null, ts: out.log.map((x) => x.t), waits: waits.length, waitFair: waits.every((w) => w.countedWhileWaiting === 0 && w.holdSame && w.lostTargets === 0), fps: out.s.fps, errs: errs.slice(0, 6) }));
   await b.close();
 })();

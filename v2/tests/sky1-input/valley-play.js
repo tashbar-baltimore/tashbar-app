@@ -25,8 +25,9 @@ const wrapA = (d) => { while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI
   while ((Date.now() - t0) / 1000 < +maxS) {
     await p.waitForTimeout(90); const s = await st(); if (s.done) break;
     if (s.land && !wasLand) landings++; if (!s.land && wasLand === 'glide') goArounds++; wasLand = s.land;
-    if (lastAp && !s.land && !s.hold.length && ((s.ap && s.ap.a < lastAp.a - 50) || (!s.ap && lastAp.a > -45))) { goArounds++; passCards.push(lastCard); } lastAp = s.ap; if (s.ap && s.ap.a > -30) lastCard = await p.evaluate(() => document.getElementById('cardB').textContent + ' | ' + document.getElementById('toast').textContent);
+    if (lastAp && !s.land && !s.hold.length && ((s.ap && s.ap.a < lastAp.a - 50) || (!s.ap && lastAp.a > -45)) && /Come round/.test(lastCard)) { goArounds++; passCards.push(lastCard); }   // a come-round the game asked for (not the autopilot flying on past to the other end) lastAp = s.ap; if (s.ap && s.ap.a > -30) lastCard = await p.evaluate(() => document.getElementById('cardB').textContent + ' | ' + document.getElementById('toast').textContent);
     kitSeen = s.kit;
+    if (process.env.LANDSHOTS && s.land && s.land !== (globalThis.__lph || null) && (globalThis.__lsn = (globalThis.__lsn || 0)) < 12 && !(globalThis.__lsn === 0 && s.land === 'go')) { globalThis.__lsn++; await p.screenshot({ path: process.env.LANDSHOTS + '-' + globalThis.__lsn + '-' + s.land + '.png' }); } globalThis.__lph = s.land || null;   // the landing, phase by phase
     if (shots && Date.now() - lastShot > 15000 && shotN < 8) { lastShot = Date.now(); await p.screenshot({ path: shots + '-' + (shotN++) + '.png' }); }
     if (s.land) { goal = null; await key('l', 0); await key('r', 0); await key('s', 0); continue; }
     if (process.env.DBG && !s.hold.length) console.error(JSON.stringify(await p.evaluate(() => { const v = window.__valley, s = v.state(), G = v.P.goal; return { t: +v.P.t.toFixed(1), ap: s.ap, v: s.v, land: s.land, gk: G && G.post ? G.post.k : G ? 'flag' : null, leg: G && G.leg, e: G && G.e, slowKey: !!0 }; })) + ' held.s=' + held.s);

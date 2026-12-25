@@ -84,7 +84,7 @@
 <script type="module">
 import GFX from '../../stage/gfx-kit.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
-import { paintPlane } from './plane-paint.js';
+import { PLANE_FILE, mountPlane } from './plane-model.js';
 const THREE = GFX.THREE, { clamp, lerp, ease } = GFX;
 const Qs = new URLSearchParams(location.search), B = window.CARTBANK, $ = (id) => document.getElementById(id), rnd = Math.random;
 const touch = matchMedia('(hover: none) and (pointer: coarse)').matches || Qs.get('touch') === '1';
@@ -134,7 +134,7 @@ function H(x, z) {
   let h = rawH(x, z);
   for (const p of POSTS) { const ax = x - p.cx, az = z - p.cz, a = ax * p.dx + az * p.dz, b = -ax * p.dz + az * p.dx;
     if (Math.abs(a) > 200 || Math.abs(b) > 60) continue;
-    const m = (1 - clamp((Math.abs(a) - 48) / 30, 0, 1)) * (1 - clamp((Math.abs(b) - 11) / 22, 0, 1)); h = lerp(h, p.h, m * m * (3 - 2 * m));
+    const m = (1 - clamp((Math.abs(a) - 48) / 30, 0, 1)) * (1 - clamp((Math.abs(b) - 15) / 22, 0, 1));   /* level under the whole airstrip, its shed and windsock */ h = lerp(h, p.h, m * m * (3 - 2 * m));
     /* the approach is clear: the floor runs gently down to the strip, so the glide never meets a hill */
     const c = 1 - clamp((Math.abs(b) - 18) / 26, 0, 1); if (c > 0) h = lerp(h, Math.min(h, p.h + Math.max(0, Math.abs(a) - 48) * 0.1), c); }
   return h; }
@@ -165,9 +165,6 @@ lake.position.y = WATER; scene.add(lake);
 const skyT = tex('/pics/game-race-pano-peak.webp'); skyT.wrapS = THREE.MirroredRepeatWrapping; skyT.repeat.set(4, 1);
 const sky = new THREE.Mesh(new THREE.CylinderGeometry(1600, 1600, 1400, 48, 1, true), new THREE.MeshBasicMaterial({ map: skyT, side: THREE.BackSide, fog: false, depthWrite: false })); sky.position.y = 520; sky.renderOrder = -10; scene.add(sky);
 /* the airstrips: gravel, laid flat on the levelled ground */
-const stripT = tex('/pics/game-tex-gravel.webp', 2, 12);
-POSTS.forEach((p) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(14, 92).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ map: stripT, polygonOffset: true, polygonOffsetFactor: -3 }));
-  m.position.set(p.cx, p.h + 0.12, p.cz); m.rotation.y = Math.atan2(p.dx, p.dz); scene.add(m); });
 
 /* ---------- library models: plane, houses, shul, boats, sack, lanterns, pines, peaks ---------- */
 const loader = new GLTFLoader(), load = (u) => new Promise((ok) => loader.load(u, (g) => ok(g.scene), undefined, () => ok(null)));
@@ -176,14 +173,16 @@ const M = {};
 function instanced(src, list, mk) {   /* one InstancedMesh per part of a library model: many trees for the cost of a few */
   src.updateMatrixWorld(true); const parts = []; src.traverse((o) => { if (o.isMesh) parts.push(o); }); const mt = new THREE.Matrix4();
   parts.forEach((o) => { const im = new THREE.InstancedMesh(o.geometry, o.material, list.length); list.forEach((q, i) => { mk(q, mt); im.setMatrixAt(i, mt.clone().multiply(o.matrixWorld)); }); im.frustumCulled = false; scene.add(im); }); }
-const ready = Promise.all(['plane-2', 'house-2', 'shul-2', 'boat-2', 'crate-chute-2', 'lantern-2', 'pine-2', 'peak-snow-2', 'rock-2'].map((k) => load('/models/game-' + k + '.glb'))).then(([pl, house, shul, boat, crate, lantern, pine, peak, rock]) => {
-  Object.assign(M, { pl, house, shul, boat, crate, lantern, pine, peak, rock });
-  if (pl) { const s = size(pl), k = 6.5 / Math.max(s.x, s.z), g = new THREE.Group(); pl.scale.setScalar(k); pl.position.y = -box(pl).getCenter(new THREE.Vector3()).y; g.add(pl); g.rotation.order = 'YXZ'; scene.add(g); M.plane = g;
-    M.wheel = box(pl).min.y; pl.traverse((o) => { if (o.name === 'prop') M.prop = o; }); if (VCUR.tint) paintPlane(pl, VCUR.tint); }
+const ready = Promise.all([PLANE_FILE[VCUR.id].slice(5), 'house-2', 'shul-2', 'boat-2', 'crate-chute-2', 'lantern-2', 'pine-2', 'peak-snow-2', 'rock-2', 'airstrip'].map((k) => load('/models/game-' + k + '.glb'))).then(([pl, house, shul, boat, crate, lantern, pine, peak, rock, strip]) => {
+  Object.assign(M, { pl, house, shul, boat, crate, lantern, pine, peak, rock, strip });
+  if (pl) { const w = mountPlane(THREE, pl); scene.add(w.g); M.plane = w.g; M.prop = w.prop; M.wheel = w.wheel; M.planeFile = PLANE_FILE[VCUR.id]; }   /* the plane he earned, its own model */
   const LAMPS = [];
   /* each airstrip: lamps down both edges, a house or two, the shul at Home Field */
   POSTS.forEach((p) => {
-    if (lantern) for (let i = -4; i <= 4; i++) for (const sd of [-1, 1]) { const a = i * 11, b = sd * 9.5; LAMPS.push({ x: p.cx + p.dx * a - p.dz * b, z: p.cz + p.dz * a + p.dx * b, h: p.h }); }
+    /* the airstrip model, as built (40 m grass runway, centre line, shed, windsock; ground datum y = 0), down the strip's line on the levelled ground */
+    const lx = p.dz, lz = -p.dx, at = (x, z) => [p.cx + lx * x + p.dx * z, p.cz + lz * x + p.dz * z];   /* the model's own x and z on the land */
+    if (strip) { const m = strip.clone(); m.position.set(p.cx, p.h + 0.02, p.cz); m.rotation.y = Math.atan2(p.dx, p.dz); scene.add(m); }
+    if (lantern) for (let z = -18; z <= 18; z += 9) for (const x of [-8.4, 8.4]) { if ((x > 0 && z > -12 && z < -2) || (x < 0 && z > 10 && z < 16)) continue; const [lx2, lz2] = at(x, z); LAMPS.push({ x: lx2, z: lz2, h: p.h }); }   /* lamps down both edges, clear of the shed and the windsock */
     const put = (src, hgt, a, b) => { if (!src) return; const m = src.clone(), k = hgt / size(src).y; m.scale.setScalar(k); const x = p.cx + p.dx * a - p.dz * b, z = p.cz + p.dz * a + p.dx * b; m.position.set(x, H(x, z) - box(m).min.y - 0.2, z); m.rotation.y = Math.atan2(p.dx, p.dz) + (b > 0 ? -Math.PI / 2 : Math.PI / 2); scene.add(m); };
     put(house, 7, 18, 24); if (p.k === 0) put(shul, 11, -14, -26); else put(house, 6, -22, -25); });
   if (lantern && LAMPS.length) { const k = 2.6 / size(lantern).y, mn = box(lantern).min.y; instanced(lantern, LAMPS, (q, mt) => mt.compose(new THREE.Vector3(q.x, q.h - mn * k, q.z), new THREE.Quaternion(), new THREE.Vector3(k, k, k))); }   /* the strip lamps: one draw per part, not 72 copies */
@@ -218,7 +217,7 @@ const CRUISE = () => (P.slow ? 15 : 32), VMIN = () => (P.slow ? 9 : 14), VMAX = 
 const LANDV = () => (P.slow ? 13 : 19) + (has('lamp') ? 6 : 0), LANE = () => (has('lamp') ? 19 : 13), ALIGN = () => (has('lamp') ? 0.62 : 0.42);
 const fwd = (h) => new THREE.Vector3(Math.sin(h), 0, -Math.cos(h));
 const headOf = (dx, dz) => Math.atan2(dx, -dz);
-{ const p = POSTS[0]; P.h = headOf(p.dx, p.dz); P.x = p.cx - p.dx * 34; P.z = p.cz - p.dz * 34; P.y = p.h + 1.6; P.land = { p, e: 1, ph: 'go', t: 0 }; }
+{ const p = POSTS[0]; P.h = headOf(p.dx, p.dz); P.x = p.cx - p.dx * 16; P.z = p.cz - p.dz * 16; P.y = p.h + 1.6; P.land = { p, e: 1, ph: 'go', t: 0 }; }
 
 /* ---------- a load: five sacks (six with the net), ten flags (each sack's answer and one look-alike) ---------- */
 function loadUp() {
@@ -318,16 +317,17 @@ function landCheck() {
   if (!want || !ap) { g.style.display = 'none'; return; }
   const lined = Math.abs(ap.b) < LANE() && ap.dh < ALIGN(), slowOk = P.v <= LANDV();
   g.style.display = 'block'; $('gL').textContent = lined ? 'yes' : 'no'; $('gL').className = lined ? 'ok' : 'no'; $('gS').textContent = slowOk ? 'yes' : 'no'; $('gS').className = slowOk ? 'ok' : 'no';
-  if (lined && slowOk && ap.a < -24) { P.land = { p: ap.p, e: ap.e, ph: 'glide', t: 0, y0: P.y, a0: ap.a, b0: ap.b, h0: P.h }; P.goal = null; snd('wind', 0.5); setCard('Landing at ' + ap.p.name + '…', 'Down to the strip.'); g.style.display = 'none'; return; }
+  if (lined && slowOk && ap.a < -40) {   /* room for a gentle glide down to the runway's near end */ P.land = { p: ap.p, e: ap.e, ph: 'glide', t: 0, y0: P.y, a0: ap.a, b0: ap.b, h0: P.h }; P.goal = null; snd('wind', 0.5); setCard('Landing at ' + ap.p.name + '…', 'Down to the strip.'); g.style.display = 'none'; return; }
+  if (P.goal && P.goal.post && P.goal.leg !== 2) { if (ap.a > -60) { setCard('Flying round to line up.', 'Then slow down to land.'); cardUntil = P.t + 2; } return; }   /* the autopilot is still flying round: no "try again" */
   if (ap.a > -60) { if (!lined) toast('Line up with the lamps.'); else if (!slowOk) toast('Too fast to land. Slow down.'); }
-  if (ap.a > -26 && (!lined || !slowOk)) { setCard('Come round and try again.', 'Line up with the lamps. Slow down.'); cardUntil = P.t + 3; } }
+  if (ap.a > -40 && (!lined || !slowOk)) { setCard('Come round and try again.', 'Line up with the lamps. Slow down.'); cardUntil = P.t + 3; } }
 function landStep(dt) {
   const L = P.land, p = L.p, ux = p.dx * L.e, uz = p.dz * L.e, hd = headOf(ux, uz); L.t += dt;
-  const ax = P.x - p.cx, az = P.z - p.cz; let a = ax * ux + az * uz, b = -ax * uz + az * ux; const gy = p.h - (M.wheel || -1.2) + 0.05;
+  const ax = P.x - p.cx, az = P.z - p.cz; let a = ax * ux + az * uz, b = -ax * uz + az * ux; const gy = p.h + 0.12 - (M.wheel || -1.2);   /* wheels (or floats) on the grass runway */
   if (L.ph === 'glide') {   /* down the glide path: line up, lose height, touch at the near end of the strip */
     P.v = lerp(P.v, Math.min(P.v, 18), ease(1.5, dt)); a += P.v * dt; b = lerp(b, 0, ease(1.6, dt)); P.h = P.h + wrapA(hd - P.h) * ease(2.2, dt);
-    const k = clamp((a - L.a0) / (-40 - L.a0), 0, 1); P.y = lerp(L.y0, gy, k * k * (3 - 2 * k)); P.pitch = lerp(P.pitch, -0.08, ease(3, dt)); P.bank = lerp(P.bank, 0, ease(4, dt));
-    if (a >= -40) { L.ph = 'roll'; P.y = gy; snd('land', 0.8); } }
+    const k = clamp((a - L.a0) / (-17 - L.a0), 0, 1); P.y = lerp(L.y0, gy, k * k * (3 - 2 * k)); P.pitch = lerp(P.pitch, -0.08, ease(3, dt)); P.bank = lerp(P.bank, 0, ease(4, dt));
+    if (a >= -17) { L.ph = 'roll';   /* touch down just past the runway's near end (it runs -20 to 20) */ P.y = gy; snd('land', 0.8); } }
   else if (L.ph === 'roll') { P.v = Math.max(0, P.v - 9 * dt); a += P.v * dt; b = lerp(b, 0, ease(3, dt)); P.h = hd; P.y = gy; P.pitch = lerp(P.pitch, 0, ease(4, dt)); if (P.v < 0.6) { L.ph = 'stop'; L.t = 0; arrived(p); } }
   else if (L.ph === 'stop') { P.v = 0; if (L.t > (P.done ? 99 : 1.4)) { L.ph = 'go'; L.t = 0; snd('up', 0.6); } }
   else if (L.ph === 'go') {   /* take-off: run down the strip, lift, climb back to the valley height */
@@ -351,11 +351,12 @@ function frame(now) {
 }
 function goalPoint(G) {   /* a flag: fly to it. An airstrip: first to a point on its line, well back, then down the line */
   if (!G.post) return [G.x, G.z, true];
-  const p = G.post, f = fwd(P.h), e = G.e || (f.x * p.dx + f.z * p.dz >= 0 ? 1 : -1); G.e = e; const ux = p.dx * e, uz = p.dz * e, ax = P.x - p.cx, az = P.z - p.cz, a = ax * ux + az * uz, b = -ax * uz + az * ux;
-  const dh = Math.abs(wrapA(P.h - headOf(ux, uz)));
-  if (G.leg === 2 && (a > -16 || (a > -70 && (Math.abs(b) > 14 || dh > 0.55)))) { G.leg = 1; if (a > -16) { G.e = -e; return [p.cx + ux * 175, p.cz + uz * 175, false]; } }   /* past it: come round from the other end */   /* not lined up close in (or past it): go back out and come round */
-  if (G.leg !== 2) { if (a < -110 && Math.abs(b) < 45) G.leg = 2; else return [p.cx - ux * 175, p.cz - uz * 175, false]; }   /* out to a point well down the line */
-  const ca = Math.min(a + Math.max(40, P.v * 2.5), -10); return [p.cx + ux * ca, p.cz + uz * ca, false]; }   /* on the line: chase a point on the centre line just ahead, so he comes in straight down the lamps */
+  const p = G.post, f = fwd(P.h), eh = f.x * p.dx + f.z * p.dz >= 0 ? 1 : -1;
+  const frame = (e) => { const ux = p.dx * e, uz = p.dz * e, ax = P.x - p.cx, az = P.z - p.cz; return { e, ux, uz, a: ax * ux + az * uz, b: -ax * uz + az * ux, dh: Math.abs(wrapA(P.h - headOf(ux, uz))) }; };
+  let F = frame(G.leg === 2 ? G.e : eh);
+  if (G.leg === 2 && (F.a > -16 || (F.a > -70 && (Math.abs(F.b) > 14 || F.dh > 0.55)))) { G.leg = 1; F = frame(eh); }   /* not lined up close in: go on past and come in from the other end */
+  if (G.leg !== 2) { if (F.a < -90 && Math.abs(F.b) < 60 && F.dh < 1.3) G.leg = 2; else { if (F.a > -90) F = frame(-eh); G.e = F.e; return [p.cx - F.ux * 175, p.cz - F.uz * 175, false]; } }   /* heading for the strip from well out: onto the line; else out to a point well down the line */
+  G.e = F.e; const ca = Math.min(F.a + Math.max(40, P.v * 2.5), -10); return [p.cx + F.ux * ca, p.cz + F.uz * ca, false]; }   /* on the line: chase a point on the centre line just ahead, so he comes in straight down the lamps */
 function step(dt) {
   P.t += dt;
   if (P.land) return landStep(dt);
@@ -393,6 +394,7 @@ function render(dt) {
   want.y = Math.max(want.y, H(want.x, want.z) + 3);
   if (!camInit) { camPos.copy(want); camInit = true; } camPos.lerp(want, ease(3, dt)); camPos.y = Math.max(camPos.y, H(camPos.x, camPos.z) + 2.5); camera.position.copy(camPos);
   camLook.set(P.x, P.y + (ph ? 1 : 2), P.z).addScaledVector(f, ph ? 18 : 26); camera.lookAt(camLook); camera.rotateZ(-P.bank * 0.15);
+  if (Qs.get('cam') === 'side') { const sd = +Qs.get('camd') || 11; camera.position.set(P.x + Math.cos(P.h) * sd - Math.sin(P.h) * 3, P.y + 2.2, P.z + Math.sin(P.h) * sd + Math.cos(P.h) * 3); camera.lookAt(P.x, P.y + 0.3, P.z); }   /* test only: a close look at the plane from its side */
   sky.position.x = camera.position.x; sky.position.z = camera.position.z;
   renderer.render(scene, camera);
   labelsDraw();
@@ -407,7 +409,7 @@ function place(el, x, y, z, txt) {
   if (on) { el.classList.remove('edge'); for (let n = 0; n < 6 && ons.some((q) => Math.abs(q[0] - sx) < (W < 600 ? 52 : 70) && Math.abs(q[1] - sy) < (W < 600 ? 40 : 50)); n++) sy -= W < 600 ? 42 : 52;   /* two flags never cover each other: the farther one steps up */
     ons.push([sx, sy]); el.style.left = sx + 'px'; el.style.top = sy + 'px'; return true; }
   let dx = sx - W / 2, dy = sy - Hh / 2; if (behind) { dx = -dx; dy = -dy; if (Math.abs(dy) < 1) dy = 1; } const k = Math.min((W / 2 - pad) / Math.max(1, Math.abs(dx)), (Math.min(Hh / 2 - top, bot - Hh / 2)) / Math.max(1, Math.abs(dy)));
-  el.classList.add('edge'); const ex = W / 2 + dx * k; let ey = Hh / 2 + dy * k; for (let n = 0; n < 8 && edges.some((q) => Math.abs(q[0] - ex) < 70 && Math.abs(q[1] - ey) < 34); n++) ey += ey > Hh / 2 ? -36 : 36; edges.push([ex, ey]); el.style.left = ex + 'px'; el.style.top = ey + 'px'; const a = Math.atan2(dy, dx) * 180 / Math.PI;
+  el.classList.add('edge'); const ex = W / 2 + dx * k; let ey = Hh / 2 + dy * k; const ey0 = ey; for (let n = 1; n < 16 && edges.some((q) => Math.abs(q[0] - ex) < 70 && Math.abs(q[1] - ey) < 42); n++) ey = clamp(ey0 + (n % 2 ? 1 : -1) * Math.ceil(n / 2) * 42, top, bot);   /* edge chips never cover each other: try above and below in turn */ edges.push([ex, ey]); el.style.left = ex + 'px'; el.style.top = ey + 'px'; const a = Math.atan2(dy, dx) * 180 / Math.PI;
   el.innerHTML = '<i style="transform:rotate(' + a.toFixed(0) + 'deg)">➜</i>' + txt; return false; }
 function labelsDraw() {
   edges.length = 0; ons.length = 0; const R = dropR(); let aimT = null, ad = 1e9;
