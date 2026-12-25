@@ -217,8 +217,9 @@ function fork(to) { const run = R, was = to - 1, sc = R.st[was] || [0, 0], open 
   const b0 = R.bumps;
   W.fork(open, k => { if (R !== run) return;
     if (k === 'shut') { hint('Logs block the rocky way. Hold right ➡'); K.sound(SOUND.miss, 0.2); }
-    else if (k === 'fast') { R.decs = (R.decs || 0) + 1; rec.side = 'fast'; K.sound('sfx-whoosh-2', 0.6); S.banner('<b>The rocky way!</b> Steer past the rocks.', true);
-      setTimeout(() => { if (R === run) W.snag(); }, 300); setTimeout(() => { if (R === run) W.snag(); }, 1500); }
+    if (k === 'calm' && !rec.echo) early(900);
+    if (k === 'fast') { R.decs = (R.decs || 0) + 1; rec.side = 'fast'; K.sound('sfx-whoosh-2', 0.6); S.banner('<b>The rocky way!</b> Steer past the rocks.', true);
+      setTimeout(() => { if (R === run) W.snag(); }, 300); setTimeout(() => { if (R !== run) return; W.snag(); if (!rec.echo) early(150); }, 1500); }   /* the crate check comes once both rocks are on the water, so its crates float past them */
     else if (k === 'calm') { R.decs = (R.decs || 0) + 1; rec.side = 'calm'; hint('The calm way. Safe and slow.'); if (to === 3 && W.rival) W.rivalBack(-8); }
     else if (k === 'past') { const t0 = Date.now(); (function wait() { if (R !== run) return; if (rec.side === 'fast' && W.stats().rocks.length && Date.now() - t0 < 9000) return setTimeout(wait, 150); done(); })(); } });
   function done() { rec.hits = R.bumps - b0; R.forking = 0; boostBtn();
@@ -226,9 +227,16 @@ function fork(to) { const run = R, was = to - 1, sc = R.st[was] || [0, 0], open 
       else if (rec.side === 'fast' && !rec.hits) { if (to === 3 && W.rival) W.rivalBack(16); S.banner('<b>You got past the rocks!</b>' + (to === 3 ? ' You pulled ahead.' : ''), true); }   /* three boosts is the most he can hold */
       else if (rec.side === 'fast') S.banner('<b>Bump!</b> No boost this time.', true);
       const c2 = $('#card'); if (c2) c2.style.visibility = '';
-      /* G-WATER-10 pace with real math: the ride past the fork brings a crate check on a rope he got right earlier (spaced recall), then the next rope rises close */
-      const old = (R.got || []).slice(0, -1).filter(x => !x.recalled && echoPair(x))[0];
-      setTimeout(() => { if (R !== run) return; if (old && R.asked < RUN) { old.recalled = 1; whenClear(() => { if (R === run) echo(old, true); }); } else whenClear(next); }, 700); } }
+      if (rec.echo) return;   /* the crate check that came with the fork calls the next rope */
+      setTimeout(() => { if (R === run) whenClear(next); }, 700); }
+  /* G-WATER-11 pace with real math (the fork ride is no longer empty): once he picks a side, the crate check on a rope he got right earlier
+     (spaced recall) shows at once and its two crates wait just past the island. He reads and thinks while he rides the channel; the boat still
+     eases up and waits at the crates until he rows (no clock), then the next rope rises close. */
+  function early(ms) { const old = R.asked < RUN && (R.got || []).slice(0, -1).filter(x => !x.recalled && echoPair(x))[0]; if (!old) return;
+    rec.echo = 1; old.recalled = 1;
+    setTimeout(() => { if (R !== run) return; const c3 = $('#card'); if (c3) c3.style.visibility = ''; const fs = W.forkState();
+      const rk = W.stats().rocks.filter(r => r.d > 0).map(r => r.d + 16);   /* the crates float past the rocks of the rocky way: he never has to hit a rock to reach one */
+      echo(old, true, Math.max(30, (fs ? fs.d : 20) + 24, ...rk)); }, ms); } }
 /* G-WATER-9 THE CARGO CHECK (Meir 19:43 ET + 12-25: several real choices a ride, much faster practice). After a right rope two crates float
    in: the same number as his answer written another way, and the same kind of number made from one of the rope's wrong answers
    (0.7: '7/10' and '6/10'; 3/4: '0.75' and '0.5'; 2 1/4: '9/4' and '7/4'). The boat eases up and waits until he rows (no clock); the
@@ -254,11 +262,11 @@ function echoPair(it) { if (!it || !it.v || !it.v.right) return null; const righ
   if (!good || !isFinite(rv) || Math.abs(numOf(good) - rv) > 1e-9) return null;
   const bad = shuffle((it.keys || []).filter(k => k !== right)).map(k => ({ k, f: otherForm(k) })).find(o => o.f && o.f !== good && shapeOf(o.f) === shapeOf(good) && denOf(o.f) === denOf(good) && isFinite(numOf(o.f)) && Math.abs(numOf(o.f) - rv) > 1e-9 && Math.abs(numOf(o.f) - numOf(o.k)) < 1e-9);
   return bad ? { right, good, bad: bad.f, badOf: bad.k } : null; }
-function echo(it, back) { const p = echoPair(it); if (!p || !R) return whenClear(next); const first = !P.echoT;
+function echo(it, back, dist) { const p = echoPair(it); if (!p || !R) return whenClear(next); const first = !P.echoT;
   R.echo = { it, p, first }; if (cur) cur.echo = true;
   card('<div class="rv-q"><div class="rv-qt"><small>' + (first ? 'Watch me' : 'Cargo check') + '</small><h2>Catch the crate that is ' + HP.nums(esc(p.right)) + '.</h2></div></div>');
   SP('Catch the crate that is ' + p.right + '.');
-  if (!W.crateWave(shuffle([{ key: p.good, label: p.good, glow: first }, { key: p.bad, label: p.bad }]), 22)) { R.echo = null; return whenClear(next); }
+  if (!W.crateWave(shuffle([{ key: p.good, label: p.good, glow: first }, { key: p.bad, label: p.bad }]), dist || 22)) { R.echo = null; return whenClear(next); }
   if (first) hint('Watch me: ' + p.right + ' = ' + p.good + '. The gold crate. Steer to it, then row.'); }
 function echoCaught(key) { const e = R.echo, run = R; R.echo = null; const p = e.p;
   if (key == null) hint('It floated by. The next rope is coming.');
