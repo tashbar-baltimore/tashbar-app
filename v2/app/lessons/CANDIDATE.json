@@ -5,8 +5,8 @@
  "counts": {
   "all": 772,
   "approved": 51,
-  "ready": 703,
-  "gated": 18
+  "ready": 718,
+  "gated": 3
  },
  "lessons": [
   {
@@ -4242,8 +4242,8 @@
    "page": "g5-words/ws4.html",
    "rung": "WS.G5.U04",
    "game": "snowline",
-   "status": "gated",
-   "why": "VERIFY (look)"
+   "status": "ready",
+   "why": ""
   },
   {
    "id": "g5-words-ws5",
@@ -4638,8 +4638,8 @@
    "page": "g6-words/ws9.html",
    "rung": "WS.G6.U09",
    "game": "snowline",
-   "status": "gated",
-   "why": "VERIFY (look)"
+   "status": "ready",
+   "why": ""
   },
   {
    "id": "g6-words-ws10",
@@ -4710,8 +4710,8 @@
    "page": "g6-words/ws15.html",
    "rung": "WS.G6.U15",
    "game": "snowline",
-   "status": "gated",
-   "why": "VERIFY (look)"
+   "status": "ready",
+   "why": ""
   },
   {
    "id": "g6-words-ws16",
@@ -5394,8 +5394,8 @@
    "page": "grammar/g2-30.html",
    "rung": "GRAM.L02.29",
    "game": "switch-yard",
-   "status": "gated",
-   "why": "VERIFY (look)"
+   "status": "ready",
+   "why": ""
   },
   {
    "id": "grammar-g2-31",
@@ -8538,8 +8538,8 @@
    "page": "reading/r4-7.html",
    "rung": "RDG.L04.07",
    "game": "word-tower",
-   "status": "gated",
-   "why": "VERIFY (look)"
+   "status": "ready",
+   "why": ""
   },
   {
    "id": "reading-r4-8",
@@ -9270,8 +9270,8 @@
    "page": "reading/t0050.html",
    "rung": "RDG.RR0050.L08",
    "game": "word-tower",
-   "status": "gated",
-   "why": "COORD 12-25: board ledger at d7d45dfc1 says VERIFY (look) on these same files"
+   "status": "ready",
+   "why": ""
   }
  ],
  "resync": [
@@ -9320,6 +9320,21 @@
    ],
    "closed": [],
    "how": "status only; LOOK-SLICE57 fresh looks (9377e1bbe) and passes.py; each opened lesson own html/js equal the board files"
+  },
+  {
+   "at": "2026-12-25T20:39:21.000Z",
+   "by": "COORD",
+   "ledger": "10c128cb5",
+   "opened": [
+    "g5-words/ws4",
+    "g6-words/ws9",
+    "g6-words/ws15",
+    "grammar/g2-30",
+    "reading/r4-7",
+    "reading/t0050"
+   ],
+   "closed": [],
+   "note": "LOOK-STALE-14 (session_01884AzBShwfLS2xY1WsYWLJ) looked these on exact 5219fab3d; board DONE on the same files. g3-math/frac3e stays gated: board file differs and says VERIFY (look)."
   }
  ]
 }
