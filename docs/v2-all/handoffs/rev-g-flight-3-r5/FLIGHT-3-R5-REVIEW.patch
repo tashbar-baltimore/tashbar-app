@@ -1,0 +1,85 @@
+diff --git a/v2/app/games/flight/bank.js b/v2/app/games/flight/bank.js
+index fe3371360..3ccd35fe6 100644
+--- a/v2/app/games/flight/bank.js
++++ b/v2/app/games/flight/bank.js
+@@ -225,12 +225,19 @@
+ 
+   /* ---------- chapter 4: the flood (rescue) ---------- */
+   /* REV-G-FLIGHT-3-R4 SHOULD-1: the house one post off is beside his house or behind it, never in front (a house one row nearer hid his roof: 390, about 19x19 px left) */
+-  function offOf(p) { return R(0, 1) || p[1] >= 9 ? [p[0] + (p[0] < 9 ? 1 : -1), p[1]] : [p[0], p[1] + 1]; }
++  /* REV-G-FLIGHT-3-R5 MUST-1: the house one post off was always to the right of his house or behind it, so 'the left or nearer house of the
++     close pair' won every dealt turn (20 of 20) without reading the point. Now it stands beside, left or right at random (never in front,
++     never behind), and the swapped point gets a neighbour too: two pairs, the answer is not where a house stands alone */
++  function offOf(p) { var s = p[0] <= 1 ? 1 : p[0] >= 9 ? -1 : (R(0, 1) ? 1 : -1); return [p[0] + s, p[1]]; }
++  function fourRoofs(p, sw, off) { var o2 = offOf(sw), k = function (q) { return K(q[0], q[1]); };
++    var bad = function (q) { return [p, sw, off, [p[0], p[1] - 1]].some(function (r) { return k(r) === k(q); }) || q[0] < 0 || q[0] > 10; };   /* never on a roof, never in front of his house */
++    if (bad(o2)) o2 = [sw[0] * 2 - o2[0], sw[1]];
++    return bad(o2) ? [p, sw, off] : [p, sw, off, o2]; }
+   /* a raft on a roof: three roofs stand at the point, its swap and one post off; any crossing can be his drop */
+   function roof(id) {
+     var p = pt(), sw = [p[1], p[0]], off = offOf(p);
+     if (K(off[0], off[1]) === K(sw[0], sw[1])) return false;
+-    return push(id, { kind: 'roof', t: 'Drop the raft at ' + P(p[0], p[1]) + '.', say: 'Drop the raft at ' + p[0] + ', ' + p[1] + '.', d: { at: p, roofs: [p, sw, off] },
++    return push(id, { kind: 'roof', t: 'Drop the raft at ' + P(p[0], p[1]) + '.', say: 'Drop the raft at ' + p[0] + ', ' + p[1] + '.', d: { at: p, roofs: fourRoofs(p, sw, off) },
+       right: K(p[0], p[1]), swap: K(p[1], p[0]), why: 'Across ' + p[0] + ' first. Then up ' + p[1] + '.', path: [[0, 0], [p[0], 0], p] });
+   }
+   /* from the red flare: a across, b up; roofs at the end, at the swapped walk (b across, a up) and one post off */
+@@ -239,7 +246,7 @@
+     var e = [s[0] + a, s[1] + b], sw = [s[0] + b, s[1] + a], off = offOf(e);
+     if (K(off[0], off[1]) === K(sw[0], sw[1]) || K(off[0], off[1]) === K(s[0], s[1])) return false;
+     return push(id, { kind: 'roofwalk', t: 'From the red flare, fly ' + a + ' across and ' + b + ' up. Drop the raft.', say: 'From the red flare, fly ' + a + ' across and ' + b + ' up. Drop the raft.',
+-      d: { from: s, at: e, roofs: [e, sw, off] }, right: K(e[0], e[1]), swap: K(sw[0], sw[1]), why: a + ' across, then ' + b + ' up: ' + P(e[0], e[1]) + '.', path: [s, [e[0], s[1]], e] });
++      d: { from: s, at: e, roofs: fourRoofs(e, sw, off) }, right: K(e[0], e[1]), swap: K(sw[0], sw[1]), why: a + ' across, then ' + b + ' up: ' + P(e[0], e[1]) + '.', path: [s, [e[0], s[1]], e] });
+   }
+   /* how far must the boat go to the family? on one road (same across or same up) */
+   function boatfar(id) {
+@@ -279,8 +286,13 @@
+       d: { a: A, b: B2, tree: tree, at: open }, right: K(open[0], open[1]), swap: K(tree[0], tree[1]),
+       why: 'Go along the lines, round the tree: turn at ' + P(open[0], open[1]) + '.', path: [A, open, B2],
+       then: { kind: 'routefar', t: 'How far did the boat go?', say: 'How far did the boat go?', right: String(far),
+-        wrong: [{ x: String(w2), slip: 'posts', why: 'Count the jumps, not the posts: ' + dx + ' and ' + dy + '.' },
+-          { x: String(w3), slip: 'one', why: 'Add both parts: ' + dx + ' and ' + dy + ' is ' + far + '.' }],
++        /* REV-G-FLIGHT-3-R5 MUST-2: with one part and the posts the right number was always the middle one (24 of 24). Now one of three real
++           slip sets, so it is the lowest, the middle or the highest about a third each: one part + posts / posts on one part + on both / each part alone */
++        wrong: (function (m, lo) { var J = { x: String(w2), slip: 'posts', why: 'Count the jumps, not the posts: ' + dx + ' and ' + dy + '.' },
++            one = function (v) { return { x: String(v), slip: 'one', why: 'Add both parts: ' + dx + ' and ' + dy + ' is ' + far + '.' }; };
++          if (m === 1) return [J, { x: String(far + 2), slip: 'posts', why: 'Count the jumps, not the posts: ' + dx + ' and ' + dy + '.' }];
++          if (m === 2 && lo !== w3) return [one(w3), one(lo)];
++          return [J, one(w3)]; })(R(0, 2), Math.min(dx, dy)),
+         why: dx + ' across and ' + dy + ' up: ' + dx + ' + ' + dy + ' = ' + far + '.' } });
+   }
+   fill('R1', [roof, roofwalk, roof, roofwalk, roof], 20);
+diff --git a/v2/app/games/flight/world.js b/v2/app/games/flight/world.js
+index 1ad472538..9a15d9d1a 100644
+--- a/v2/app/games/flight/world.js
++++ b/v2/app/games/flight/world.js
+@@ -253,8 +253,8 @@ export async function createWorld(canvas) {
+   /* sky gates: brass rings on the near side, each with its board; G holds them for picking */
+   const G = [];
+   const ringMat = new THREE.MeshStandardMaterial({ map: T.brass, color: 0xd9b25a, metalness: 0.5, roughness: 0.4, emissive: 0x2a1c00 });
+-  function gates(labels) {
+-    const n = labels.length, ph = camera.aspect < 0.8, xs = n === 3 ? (ph ? [-12.5, 0, 12.5] : [-16, 0, 16]) : labels.map((_, i) => (i - (n - 1) / 2) * 12);
++  function gates(labels) {   /* REV-G-FLIGHT-3-R5 MUST-3: on a phone the left gate stood under the Pause button (bottom left); a re-teach card one line taller sank the row onto it and his tap paused the game. The row now starts right of the button */
++    const n = labels.length, ph = camera.aspect < 0.8, xs = n === 3 ? (ph ? [-4.5, 7.5, 19.5] : [-16, 0, 16]) : labels.map((_, i) => (i - (n - 1) / 2) * 12);
+     labels.forEach((lab, i) => { const g = new THREE.Group(); g.position.set(xs[i], 6, topDown ? 27 : 36);
+       const ring = new THREE.Mesh(new THREE.TorusGeometry(ph ? 3.4 : 3.9, 0.36, 10, 40), ringMat.clone()); g.add(ring);
+       const b = sprite(lab, lab.length > 8 ? (ph ? 9.6 : 10) : lab.length > 3 ? 6.6 : 4.2, lab.length > 8 ? 2.6 : 3.0, { round: true, bg: '#fffaf0', edge: '#8a5a12', size: 0.6 }); b.position.set(0, 0, 0.2); g.add(b);
+diff --git a/v2/tests/flight.js b/v2/tests/flight.js
+index 01692f49e..bbdd3f089 100644
+--- a/v2/tests/flight.js
++++ b/v2/tests/flight.js
+@@ -57,6 +57,14 @@ module.exports = async function (browser) {
+       }
+     });
+   });
++  /* REV-G-FLIGHT-3-R5 MUST-1: on the rooftops, 'the left or nearer house of the close pair' may not win more than half the dealt turns (it won 20 of 20) */
++  { let t = 0, w = 0; B.level('R1').items.forEach((_, i) => { const d = B.item('R1', i).d, rs = d.roofs, pr = []; t++;
++      for (let p = 0; p < rs.length; p++) for (let q = p + 1; q < rs.length; q++) if (Math.abs(rs[p][0] - rs[q][0]) + Math.abs(rs[p][1] - rs[q][1]) === 1) pr.push([rs[p], rs[q]]);
++      pr.forEach(([P, Q]) => { const k = P[1] === Q[1] ? (P[0] < Q[0] ? P : Q) : (P[1] < Q[1] ? P : Q); if (k[0] === d.at[0] && k[1] === d.at[1]) w += 1 / pr.length; }); });
++    if (w > t / 2) bad.push('rooftops: the left or nearer house of the close pair is right on ' + w.toFixed(1) + ' of ' + t + ' turns (a guess, not the point)'); }
++  /* REV-G-FLIGHT-3-R5 MUST-2: in the night boat's 'How far did the boat go?' the right number may not be the middle one on most turns (it was 24 of 24) */
++  { let t = 0, m = 0; B.level('R3').items.forEach((_, i) => { const it = B.item('R3', i); if (!it.then) return; const v = it.then.keys.map(Number).sort((a, b) => a - b), r = Number(it.then.keys.find(k => B.judge('R3', i, k, { phase: 1 }).ok)); t++; if (r !== v[0] && r !== v[v.length - 1]) m++; });
++    if (m > t * 0.6) bad.push('night boat: the right distance is the middle number on ' + m + ' of ' + t + ' turns'); }
+   if (bad.length) out.fails.push('Valley Flight bank: ' + bad.length + ' problems: ' + [...new Set(bad)].slice(0, 5).join('; '));
+   else out.oks.push('Valley Flight bank: ' + B.levels.length + ' levels, ' + n + ' items: one right answer each (121 crossings tried on every drop), miss lines 10 words or fewer, the up-first swap named');
+   if (!browser) return out;
