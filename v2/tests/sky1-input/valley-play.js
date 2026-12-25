@@ -10,6 +10,7 @@ const wrapA = (d) => { while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const touch = mode === 'touch';
   const p = await (await b.newContext({ viewport: { width: +W, height: +H }, hasTouch: touch, isMobile: touch, deviceScaleFactor: 1 })).newPage(); const errs = [];
   p.on('pageerror', (e) => errs.push(String(e).slice(0, 200))); p.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 160)); });
+  await p.addInitScript({ path: require('path').join(__dirname, 'perf-probe.js') });   // proof 9b: frames by landing phase, model load, on-screen overlap
   if (process.env.PLANE) await p.addInitScript((pl) => { localStorage.setItem('sky-command', JSON.stringify({ lvlOpen: 4, best: {}, medals: ['supply', 'storm', 'master'], flights: 1, checks: [], veh: pl })); }, process.env.PLANE);   // fly an earned plane
   await p.goto(url); await p.waitForFunction(() => window.__models, null, { timeout: 90000 }); await p.waitForTimeout(1500); if (shots) await p.screenshot({ path: shots + '-start.png' });
   if (touch) await p.tap('#stGo'); else await p.keyboard.press('Enter'); const t0 = Date.now(); await p.waitForTimeout(600);
@@ -55,10 +56,10 @@ const wrapA = (d) => { while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI
     if (aimT && (goal.wrong ? !aimT.ok : aimT.ok)) { await key('l', 0); await key('r', 0); if (touch) await p.tap('#dropB'); else await p.keyboard.press(mode === 'numpad' ? 'Numpad0' : 'Space'); drops++; goal = null; await p.waitForTimeout(250); }
   }
   await key('l', 0); await key('r', 0); await key('s', 0);
-  const out = await p.evaluate(() => ({ plane: window.__valley.M.planeFile, end: window.__end || null, s: window.__valley.state(), log: window.__valley.log }));
+  const out = await p.evaluate(() => ({ probe: window.__probe ? window.__probe.report() : null, plane: window.__valley.M.planeFile, end: window.__end || null, s: window.__valley.state(), log: window.__valley.log }));
   if (shots) await p.screenshot({ path: shots + '-end.png' });
   const secs = (Date.now() - t0) / 1000, right = out.log.filter((x) => x.ok).length;
   console.log(JSON.stringify({ mode, W, H, wait: WAIT, secs: Math.round(secs), end: out.end, right, wrong: out.log.filter((x) => !x.ok).length, factsPerMin: +(right / secs * 60).toFixed(1), gameFactsPerMin: out.end ? +(right / out.end.t * 60).toFixed(1) : null, attemptsPerMin: +(out.log.length / secs * 60).toFixed(1),
-    drops, landings, goArounds, passCards, retaps: taps, kit: kitSeen, idle, pause: pz, plane: out.plane, waits: waits.length, waitFair: waits.every((w) => w.countedWhileWaiting === 0 && w.holdSame && w.lostTargets === 0), fps: out.s.fps, errs: errs.slice(0, 6) }));
+    drops, landings, goArounds, passCards, retaps: taps, kit: kitSeen, idle, pause: pz, plane: out.plane, probe: out.probe, waits: waits.length, waitFair: waits.every((w) => w.countedWhileWaiting === 0 && w.holdSame && w.lostTargets === 0), fps: out.s.fps, errs: errs.slice(0, 6) }));
   await b.close();
 })();
