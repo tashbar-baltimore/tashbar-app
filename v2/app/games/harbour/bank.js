@@ -170,8 +170,23 @@
   var CH = { c1: 'The Low Locks', c2: 'The Scale House', c3: 'The Cargo Quay', c4: 'The Crane Docks', c5: 'The Market Quay', c6: 'The Snow Locks', c7: 'The Storm Channel' };
   /* plain English for one: "1 tenth", "1 small mark" (never "1 tenths"); a 1 after a point or a digit is left alone */
   function one(t) { return t == null ? t : String(t).replace(/(^|[^\d.\/])1 (tenth|hundredth|thousandth|big mark|small mark|mark|small one|one|dollar bill|dollar|cent|dime|meter)s\b/g, '$11 $2').replace(/(^|[^\d.\/])1 pennies\b/g, '$11 penny'); }
+  /* REV-G-HARBOUR-CANAL MUST-D1: in these levels the answer is the water. A typed 'pad' sum becomes a fill: the lock fills to the
+     product, sum or percent on a post that fits it (0-1 in tenths/hundredths/thousandths, else 0-3, 0-50, $0-$20, 0-100%). */
+  var WATER = { T3: 1, Q2: 1, C1: 1, C2: 1, M1: 1, M2: 1, P2: 1 };
+  function fitG(k, t) {
+    var pre = /\$\{in\}/.test(t) ? '$' : '', suf = /\{in\}%/.test(t) ? '%' : '', step = k % 10 ? 1 : k % 100 ? 10 : k % 1000 ? 100 : 1000;
+    if (pre && step > 10) step = 10;   /* money moves by the cent */
+    if (!pre && !suf && k < 1000) return step === 1 ? G3 : step === 10 ? G2 : G1;
+    var max = 0, c = [1, 2, 3, 5, 10, 20, 30, 50, 100, 200, 300, 500, 1000, 2000, 3000, 5000];
+    for (var j = 0; j < c.length && !max; j++) if (c[j] * 1000 >= k * 1.12 && c[j] * 1000 > k) max = c[j] * 1000;
+    if (suf) max = 100000;
+    var m = max / 1000, lab = (m % 3 === 0 ? m / 3 : m % 5 === 0 && m >= 5 && String(m)[0] === '5' ? m / 5 : m % 2 === 0 && String(m)[0] === '2' ? m / 4 : m / 5) * 1000;
+    if (suf) lab = 20000;
+    return { max: max, step: step, lab: lab, tick: lab / 5, pre: pre, suf: suf };
+  }
   function item(id, i) {
     var l = BY[id], d = l.items(), g = d[6] || null;
+    if (d[0] === 'pad' && WATER[id] && d[3] > 0) { g = fitG(d[3], d[1]); d[0] = 'fill'; d[6] = g; d[7] = null; }
     d[1] = one(d[1]); d[2] = one(d[2]); d[4] = one(d[4]);
     return { lv: id, i: i, kind: d[0], t: d[1], say: d[2], k: d[3], ans: fmt(d[3]), w: d[4], slip: d[5] == null ? null : String(d[5]), g: g, ch: l.ch,
       level: d[7] != null ? d[7] : d[0] === 'pad' || d[0] === 'pick' ? null : d[3], from: d[8] || 0, opts: d[9] || null };   /* level: where the water stands (fill: where it must stand) */
@@ -183,5 +198,5 @@
     if (it.slip != null && k === toK(it.slip)) return 'slip';
     var d = k - it.k; return (d > 0 ? 'over' : 'under') + (Math.abs(d) >= 100 ? 'T' : Math.abs(d) >= 10 ? 'H' : 'K'); }
   window.HARBANK = { levels: L.map(function (l) { return { id: l.id, n: l.n, ch: l.ch, skill: l.skill, name: l.name }; }), level: function (id) { return BY[id]; },
-    chapters: CH, item: item, judge: judge, mistake: mistake, fmt: fmt, toK: toK };
+    chapters: CH, item: item, judge: judge, mistake: mistake, fmt: fmt, toK: toK, money: money };
 })();

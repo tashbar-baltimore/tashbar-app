@@ -130,3 +130,23 @@ Checks: node v2/tests/harbour.js (5 ok). Next: fresh review 3 (pairs dec8, adec5
 **Look fixes:** the buoy boards ride above the river (y 4.3) and fade before the camera reaches them (on a phone they filled half the screen); Yossi stands on the deck.
 **Independent test (a fresh agent that did not write it, 12-22):** true span 10/10 right, slips 10/10 wrong, 8 stretches in a row with no errors and a flat heap, Calm and "River runs: off" show no stretch, buttons 76/64 px work by pointer. **MUST fixed:** the buoys were shuffled with sort(random), so the true one was Left 44% / Middle 19% / Right 38% and always-left passed 44%; now a Fisher-Yates shuffle (34/33/34%, and `harbour.js` fails if any side is under 29% or over 38%). SHOULD fixed: a lost keyup (window blur) no longer leaves the boat steering; the stretch's materials are disposed. Open: at 390 the far-left board can be partly off screen when the boat is far right (the chips name all three).
 **Next:** a person look at 1366 and phone on the board link; real Chromebook FPS of the stretch (SwiftShader here: about 13 game-seconds in 16 s); a fresh review (another seat) of the stretch; maybe a lock-keeper's horn and a rival barge.
+
+## 12-25 REV-G-HARBOUR-CANAL fixes (owner session_01MRZDZHQx3q5grcXoHrQ65T)
+Review `docs/v2-gallery/reviews/rev-g-harbour-canal.json` on claude/v2-all: NOT PASSED, MUST-D1 (7 of 15 levels were keypad cards in the lock).
+- **MUST-D1 fixed:** in T3, Q2, C1, C2, M1, M2 and P2, every typed sum is now a fill (bank.js `WATER`, `fitG`). The lock fills to the answer on a post that fits it:
+  - 0-1 in tenths, hundredths or thousandths;
+  - else 0-2/3/5/10/20/30/50/... with labels;
+  - $0-$N in cents, with "$10" labels;
+  - 0-100% in whole percents.
+  - The card's blank shows the water as it rises ("4 crates at $1.70 each = $ 6.80").
+  - Steps: ▲▼ now include ones, tens and hundreds where the post goes past 1. At most 4 step groups at 1366 and 3 at phone width, keeping the finest; drag or typing reach the rest.
+  - The judge is unchanged (sum = answer). Checked: 21,000 items all fit their post on a whole step, and each item's own answer is judged right.
+- **SHOULD fixed:** "You beat your best time!" is no longer shouted over the lock question. It comes after a first-try right lock ("Right, and you beat your best time!").
+- **SHOULD fixed:** at phone width the up-close sits tight beside the post (92 px), clear of the boat.
+- **Still open (SHOULD):**
+  - pace: about 3 locks a minute, and no buoy gate in short runs;
+  - the percent up-close for P1 read items;
+  - the quay dead end;
+  - the lock art order;
+  - Chromebook FPS.
+- **Next:** NEW fresh reviewer (not REV-G-HARBOUR-CANAL's) on the newest commit.

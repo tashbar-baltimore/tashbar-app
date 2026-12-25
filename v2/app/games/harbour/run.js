@@ -402,7 +402,7 @@ export async function run(host, ch, o) {
       const m = [a / 300, dd / 300, 0, g / 300, b / 1000, e / 1000, 0, h / 1000, 0, 0, 1, 0, x0, y0, 0, 1].map((v) => +v.toFixed(6)), key = m.map((v) => v.toFixed(3)).join();
       if (key === gLast) return; gLast = key;
       Object.assign(gEl.style, { left: '0px', top: '0px', right: 'auto', width: '300px', height: '1000px', transformOrigin: '0 0', transform: 'matrix3d(' + m.join(',') + ')' });
-      if (lEl) { const lw = Math.max(96, Math.min(130, wd * 0.11)), lx = Math.min(x0, x3); Object.assign(lEl.style, { left: Math.max(4, lx - lw - 8).toFixed(1) + 'px', top: Math.max(170, y0).toFixed(1) + 'px', width: lw + 'px', right: 'auto' }); }
+      if (lEl) { const nar = wd < 600, lw = nar ? 92 : Math.max(96, Math.min(130, wd * 0.11)), lx = Math.min(x0, x3); Object.assign(lEl.style, { minWidth: nar ? '0' : '', left: Math.max(4, lx - lw - (nar ? 4 : 8)).toFixed(1) + 'px', top: Math.max(170, y0).toFixed(1) + 'px', width: lw + 'px', right: 'auto' }); }
     }
     const lockApi = {
       level(f, inst) { if (!KL) return; KL.tgt = clamp(f, 0, 1); KL.inst = !!inst; },

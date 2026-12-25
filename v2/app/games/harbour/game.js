@@ -143,7 +143,7 @@
     (res.gates || []).forEach(function (g) { var c = R.chan; c.n++; if (g.caught) c.right++; c.log.push({ ok: !!g.caught, t: g.buoy && g.buoy.t });
       if (c.n % 3 === 0) { var last = c.log.slice(-3).filter(function (x) { return x.ok; }).length; c.speed = Math.max(0, Math.min(2, c.speed + (last === 3 ? 1 : last <= 1 ? -1 : 0))); } });
     if (res.gates && res.gates.length > 1) { var gr = res.gates.filter(function (g) { return g.caught; }).length; if (gr === res.gates.length) shout('All ' + gr + ' gates true!'); }
-    if (res.beat && !str.dock && !str.transit) shout('You beat your best time!');
+    if (res.beat && !str.dock && !str.transit) R.beatLock = true;   /* REV-G-HARBOUR-CANAL: told after the lock is right, never over its question */
     if (res.dock) { (R.docks || (R.docks = [])).push(res.dock); P.deliv = (P.deliv || 0) + 1; save();
       if (P.deliv % 3 === 0 && P.deliv <= 9) shout('The town grows! A new house on the quay.'); else if (res.dock.first) shout('Delivered on the first try!'); }
   }
@@ -232,7 +232,7 @@
     for (var tr = 0; o.form && tr < 40 && form(it) !== o.form; tr++) it = B.item(o.lv, R.n++);   /* one more like the one he missed: the same kind of question */ it.rev = o.rev; cur = { it: it, val: it.kind === 'fill' ? it.from : null, typed: '', missed: false, seq: ++seq, t0: Date.now() };
     S.item();
     var tag = '<span class="hb-tn">' + (it.rev ? 'From before: ' + esc(B.level(it.lv).name) : esc(B.level(it.lv).name)) + ' \u00b7 </span>lock ' + (R.done + 1) + ' of ' + RUN;
-    $('#card').innerHTML = '<div class="hb-tag">' + tag + '</div><div class="hb-qt">' + (it.kind === 'fill' ? esc(it.t).replace(/\s*\{in\}/, '') : esc(it.t).replace('{in}', '<b class="hb-blank" id="blank">?</b>')) + '</div>' +
+    $('#card').innerHTML = '<div class="hb-tag">' + tag + '</div><div class="hb-qt">' + (it.kind === 'fill' && !/=\s*\$?\{in\}/.test(it.t) ? esc(it.t).replace(/\s*\{in\}/, '') : esc(it.t).replace('{in}', '<b class="hb-blank" id="blank">?</b>')) + '</div>' +
       '<div class="hb-mis">' + esc(MISSION[it.kind] || '') + '</div><div class="hb-why" id="why" hidden></div><div class="hb-cbtn"><button class="hb-say" id="say" aria-label="Say it again">\ud83d\udd0a</button><button class="hb-how" id="how">How to do it</button></div>';
     $('#say').onclick = function () { S.speak(sayMath(it.say)); };
     $('#how').onclick = function () { help(it, false); };
@@ -252,9 +252,9 @@
     for (var k = 0; !g.lab && k <= g.max; k += small) { var isBig = k % big === 0, isW = k % 1000 === 0, y = Y(k).toFixed(1);
       if (g.max > 1000 && !isBig) continue;
       o += '<line x1="36" x2="' + (isW ? 150 : isBig ? 132 : 80) + '" y1="' + y + '" y2="' + y + '" stroke="#3a2510" stroke-width="' + (isW ? 10 : isBig ? 7 : 3.4) + '"/>'; }
-    var lab = function (k, t) { return '<text x="158" y="' + Math.min(985, Math.max(62, Y(k) + 22)) + '" font-size="64" font-weight="700" fill="#fff" stroke="#2a1a08" stroke-width="14" paint-order="stroke">' + t + '</text>'; };
+    var lab = function (k, t) { return '<text x="158" y="' + Math.min(985, Math.max(62, Y(k) + 22)) + '" font-size="' + Math.round(Math.min(64, 140 / (0.58 * String(t).length))) + '" font-weight="700" fill="#fff" stroke="#2a1a08" stroke-width="14" paint-order="stroke">' + t + '</text>'; };
     if (g.pct) { o += lab(0, '0%') + lab(500, '50%') + lab(1000, '100%'); }
-    else if (g.lab) { for (var m = 0; m <= g.max; m += g.lab) o += lab(m, B.fmt(m)); }
+    else if (g.lab) { for (var m = 0; m <= g.max; m += g.lab) o += lab(m, g.pre && m % 1000 === 0 ? g.pre + m / 1000 : fmtShow(it, m)); }   /* '$10', not '$10.00', fits the post */
     else if (g.max > 1000) { for (var m = 0; m <= g.max; m += 1000) o += lab(m, B.fmt(m)); }
     else o += lab(0, '0') + lab(1000, '1');
     o += '<g id="gk"></g><g id="gm"></g>';
@@ -269,14 +269,15 @@
     var wl = Math.max(lo, Math.min(hi, cur.lvl)); o += '<rect x="22" y="' + y(wl) + '" width="18" height="' + (190 - y(wl)) + '" fill="#4aa0d8" opacity=".8"/>';
     for (var k = lo; k <= hi; k += unit) { var e = k === lo || k === hi, mid = (k - lo) === band / 2;
       o += '<line x1="20" x2="' + (e ? 66 : mid ? 58 : 50) + '" y1="' + y(k) + '" y2="' + y(k) + '" stroke="#3a2510" stroke-width="' + (e ? 3 : 1.6) + '"/>'; }
-    var lb = function (k) { return g.pct ? Math.round(k / 10) + '%' : B.fmt(k); };
+    var lb = function (k) { return fmtShow(it, k); };
     o += '<text x="70" y="' + (y(hi) + 7) + '" font-size="19" font-weight="700" fill="#2a1a08">' + lb(hi) + '</text><text x="70" y="' + (y(lo) + 7) + '" font-size="19" font-weight="700" fill="#2a1a08">' + lb(lo) + '</text>';
     if (cur.gold != null && cur.gold >= lo && cur.gold <= hi) o += '<line x1="14" x2="72" y1="' + y(cur.gold) + '" y2="' + y(cur.gold) + '" stroke="#f0b400" stroke-width="5"/>';
     el.innerHTML = o + '</svg><small>up close</small>'; el.hidden = false;
   }
   function setWater(k, instant) {
     var it = cur.it, g = it.g || { max: 1000, step: 100 }; k = Math.max(0, Math.min(g.max, k)); cur.lvl = k;
-    if (it.kind === 'fill') { cur.val = k; var wv = $('#wv'); if (wv) wv.textContent = cur.tw != null ? cur.tw : fmtShow(it, k); }
+    if (it.kind === 'fill') { cur.val = k; var wv = $('#wv'); if (wv) wv.textContent = cur.tw != null ? cur.tw : fmtShow(it, k);
+      var bl = $('#blank'); if (bl) bl.textContent = cur.tw != null ? cur.tw : !k ? '?' : g.pre ? B.money(Math.round(k / 10)) : B.fmt(k); }   /* a sum card: the blank is the water */
     var pct = 100 * k / g.max, w = $('#water'), b = $('#boat');
     w.style.transition = b.style.transition = instant ? 'none' : ''; w.style.height = pct + '%'; b.style.bottom = (7 + 0.85 * pct).toFixed(2) + '%';   /* the chamber is 7% to 92% of the lock */
     if (R && R.lk) R.lk.level(it.kind === 'pick' ? 0 : k / g.max, !!instant);   /* the real chamber: the water AND the boat rise */
@@ -291,7 +292,9 @@
   function controls() {
     var it = cur.it, c = $('#ctl');
     if (it.kind === 'fill') {
-      var g = it.g, places = [[100, g.pct ? '10%' : 'tenth', '0.1'], [10, g.pct ? '1%' : 'hundredth', '0.01'], [1, 'thousandth', '0.001']].filter(function (p) { return p[0] >= g.step; });
+      /* REV-G-HARBOUR-CANAL: posts that go past 1 (0-50, $0-$20, 0-100%) get whole steps too; at most 4, the finest kept */
+      var g = it.g, pr = g.pre || '', places = [[100000, 'hundred', '100'], [10000, 'ten', '10'], [1000, 'one', '1'], [100, g.pct ? '10%' : 'tenth', '0.1'], [10, g.pct ? '1%' : 'hundredth', '0.01'], [1, 'thousandth', '0.001']]
+        .filter(function (p) { return p[0] >= g.step && (p[0] < 1000 || p[0] * 2 <= g.max); }).slice(innerWidth < 600 ? -3 : -4).map(function (p) { return p[0] >= 1000 ? [p[0], p[1], pr + p[2] + (g.suf || '')] : pr ? [p[0], p[1], pr + B.money(p[0] / 10)] : p; });
       c.innerHTML = '<div class="hb-fill"><div class="hb-wread" aria-live="polite"><small>Water</small><b id="wv">0</b></div>' + places.map(function (p) { return '<div class="hb-step"><button data-d="' + p[0] + '" aria-label="Up one ' + p[1] + '">\u25b2</button><span>' + (g.pct ? p[1] : p[2]) + '</span><button data-d="-' + p[0] + '" aria-label="Down one ' + p[1] + '">\u25bc</button></div>'; }).join('') +
         '<button class="st-go hb-open" id="open">Open the gate</button></div><p class="hb-hint">Drag the water, use \u25b2 \u25bc, or type the number. Then open the gate.</p>';
       c.querySelectorAll('[data-d]').forEach(function (b) { b.onclick = function () { if (busy) return; cur.tw = null; snd('game-sfx-water', 0.25); setWater(cur.lvl + Number(b.dataset.d)); }; });
@@ -320,7 +323,7 @@
     if (!cur || busy || !R || R.done >= RUN || document.querySelector('.hb-help')) return;
     var it = cur.it, k = e.key, b = null;
     if (k === 'Enter') { b = $('#open'); }
-    else if (it.kind === 'fill') { var g = it.g, big = e.shiftKey || /^Page/.test(k), d = big ? Math.max(100, g.step) : g.step;
+    else if (it.kind === 'fill') { var g = it.g, big = e.shiftKey || /^Page/.test(k), d = big ? Math.max(g.lab ? g.lab / 5 : 100, g.step) : g.step;
       if (k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); cur.tw = null; snd('game-sfx-water', 0.2); setWater(cur.lvl + d); return; }
       if (k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); cur.tw = null; snd('game-sfx-water', 0.2); setWater(cur.lvl - d); return; }
       var m0 = k === ',' ? '.' : k, tw = cur.tw || '';
@@ -351,7 +354,7 @@
       if (it.kind === 'pad') { if (!showTyped(it, it.k, true)) setWater(1000); } else if (it.g) setWater(it.level);   /* a typed answer: the water rises to it */
       var w = $('#why'); w.hidden = !cur.missed; w.className = 'hb-why ok'; w.textContent = cur.missed ? 'That is it. The gate opens.' : '';
       if (R.lk) { if (it.kind === 'pick') R.lk.level(0.75); R.lk.win();
-        if (S.streak === 3) shout('Three in a row! Full steam ahead.');
+        if (R.beatLock && !cur.missed) shout('Right, and you beat your best time!'); else if (S.streak === 3) shout('Three in a row! Full steam ahead.'); R.beatLock = false;
         if (S.streak && S.streak % 10 === 0 && FX) { var pr3 = at($('#play')); FX.show(pr3.w / 2, pr3.h * 0.3, pr3.w * 0.5, 4); }
         var wave3 = (R.done === 4 || R.done === 8) && R.done < RUN; if (wave3) setTimeout(function () { snd('game-sfx-horn', 0.45); shout('Hold on! The ferry\u2019s big wave!'); }, 600);
         var str3 = stretchFor(it, !cur.missed);
@@ -480,7 +483,7 @@
   /* how hard an item is, for the order inside a run: more places, a named trap, typing, fine marks, bigger numbers */
   function hard(it) { var a = String(it.ans), pl = (a.split('.')[1] || '').length; return pl * 2 + (it.slip != null ? 2 : 0) + (it.kind === 'pad' ? 1 : 0) + (it.g && it.g.step <= 10 ? 1 : 0) + (it.g && it.g.step === 1 ? 1 : 0) + Math.min(2, a.replace(/\D/g, '').length / 3); }
   function form(it) { return it.kind + ':' + String(it.t).replace(/[\d.,\/$%×÷−+]+/g, '#'); }
-  function fmtShow(it, k) { return it.g && it.g.pct ? Math.round(k / 10) + '%' : B.fmt(k); }
+  function fmtShow(it, k) { var g = it.g; return g && g.pct ? Math.round(k / 10) + '%' : g && g.pre ? g.pre + B.money(Math.round(k / 10)) : B.fmt(k) + (g && g.suf || ''); }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
 
   /* ---------- How to do it, and the teaching again after the same mistake twice ---------- */
