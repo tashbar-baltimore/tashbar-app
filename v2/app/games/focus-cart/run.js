@@ -259,7 +259,7 @@ function endCard(r, won, close) {
   lines.push('<p class="dr-big">' + (won ? 'You won ' + esc(COURSES[G.ci].name) + '!' : 'You finished ' + ord(r.place) + (few ? '.' : '!')) + '</p>');
   lines.push('<p>' + G.right + ' of ' + N + ' gates right' + (G.first < G.right ? ' (' + (G.right - G.first) + ' on the second try)' : '') + '. Time ' + r.time.toFixed(1) + ' s.</p>');
   if (G.fixed.length) lines.push('<p class="dr-chizuk">You fixed ' + nb(esc(G.fixed[0])) + ' and got it right the next time!</p>');
-  else if (G.first === N) lines.push('<p class="dr-chizuk">Every gate on the first try. That is real speed!</p>');
+  else if (G.first === N) lines.push('<p class="dr-chizuk">' + (r.place === 1 ? 'Every gate on the first try. That is real speed!' : 'Every gate right on the first try. You know these facts!') + '</p>');   /* REV-G-CART-7 SHOULD-1: speed praise only for a win; a slower boy with every gate right is praised for knowing the facts */
   else if (few) lines.push('<p class="dr-chizuk">Fly through the portal with the answer at every gate. Right answers save turbos.</p>');   /* REV-G-CART-5 SHOULD: no praise for a race he did not answer */
   else if (close && r.place > 1) lines.push('<p class="dr-chizuk">So close! One more turbo and you win.</p>');
   if (r.place === 1 && !won) lines.push('<p class="dr-chizuk">The Cup needs 4 summit gates right. Fly through the answers!</p>');
@@ -443,7 +443,7 @@ setInterval(() => { if (!R) return; const b = R.P.bank || 0; [...$('tb').querySe
 /* ---------- go ---------- */
 S.mount({ grower: { label: 'Gates', slots: N }, key: 'focus-cart', lesson: false });
 $('hud').innerHTML = S.hud(); S.wire && S.wire();
-window.__run = { G, STEPS, P: () => P, R: null, session, steerTo: (k) => { target = k; }, courses: COURSES, build, LP, LVS, setPause, fair: { rubber, stageTick, banner, edge: EDGE, samv: () => SAMV(), onResult, onNone, topOK, lvs: LVS } };
+window.__run = { G, STEPS, P: () => P, R: null, session, steerTo: (k) => { target = k; }, courses: COURSES, build, LP, LVS, setPause, fair: { rubber, stageTick, banner, edge: EDGE, samv: () => SAMV(), onResult, onNone, topOK, lvs: LVS, endCard, n: N } };
 if (!LV) chooser();
 else if (prefs.steer === false && Q.get('go') !== '1') location.replace('classic.html' + location.search);
 else { G.ci = courseNow(); if (Q.get('go') === '1') { K.music.play('game-music-play'); begin(); } else startCard(); }

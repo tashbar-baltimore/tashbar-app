@@ -316,3 +316,8 @@ pointer/key events, because Playwright round trips at 1366 on this container lan
 | slow, 3.5-5 s a card, gas off while choosing | T1/T2 1366, T3/T4 390 | 15/15 first try, 2 medals, 2nd by 12-41 m |
 | slow, 3.5 s, gas held | T2 1366, T4 390 | taps too late for the lane: 9-10 right |
 No praise line on any race with few right. Next: a fresh reviewer (REV-G-CART-7).
+
+## Part 7e: REV-G-CART-7 SHOULD-1, 2026-12-25, on top of `2728c6c76` (PASSED by REV-G-CART-7, 32 races)
+"That is real speed!" only for a first place; a boy with every gate right on the first try who did not win reads "Every gate right on the first try. You know these facts!".
+Test (focus-run, both sizes): a 3rd-place 15/15 end card has the facts line and not the speed line (with the old line put back, it fails at both sizes).
+Run 8 shard 15 (candidate fb7df0609) and run 9 (f850da76a): both candidates carry the Downhill from before part 7 (no in-page stale tap, no wait for gate 2's card); see `docs/v2-all/handoffs/g-cart-run8/HANDOFF.md`.
