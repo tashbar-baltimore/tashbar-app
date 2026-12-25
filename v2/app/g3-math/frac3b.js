@@ -28,7 +28,8 @@
     { name: 'Level 2: more than one piece', n: 2, gen: function (k) { return [function () { return I.cover(PV.pick([[2, 3, 6], [3, 4, 8], [2, 5, 10]])); }, I.same, function () { return I.name(); }, function () { return I.cover(); }][k](); } },
     { name: 'Level 3: find the same share', n: 2, gen: function (k) { return [function () { return I.name(); }, function () { return I.cover(); }, function () { return I.name(); }, I.same][k](); } }
   ];
-  var checkSet = function () { return [I.cover([1, 4, 8]), I.name([1, 3, 6]), I.same(), I.cover([3, 4, 8]), I.name([2, 3, 6]), I.cover([1, 2, 6])]; };   /* FRESH CHECK 2026-12-23: the first was we1 itself (1/2 in 4); 1/4 in 8 is new to him */
+  var checkN = 0, checkSet = function () { var q = PAIRS.slice().sort(function () { return Math.random() - 0.5; }); return checkN++ ? [I.cover(q[0]), I.name(q[1]), I.same(), I.cover(q[2]), I.name(q[3]), I.cover(q[4])]   /* FIX-FRAC3B-SETB 2026-12-25: after a missed check, set B (and C) is drawn new; it was the same six questions, answers just shown */
+    : [I.cover([1, 4, 8]), I.name([1, 3, 6]), I.same(), I.cover([3, 4, 8]), I.name([2, 3, 6]), I.cover([1, 2, 6])]; };   /* FRESH CHECK 2026-12-23: the first was we1 itself (1/2 in 4); 1/4 in 8 is new to him */
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Pizza for Chanukah', run: function (sc) {
