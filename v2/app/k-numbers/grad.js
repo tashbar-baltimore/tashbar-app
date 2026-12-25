@@ -95,17 +95,46 @@ async function help() {
       await FR.say('Which number is bigger? Find it.'); break;
   }
 }
+/* K1-NUMBER-OVERHAUL: help() counts the answer out loud, so the same question again only checks that he heard it.
+   After the help he gets a NEW one of the same kind (new numbers; this item stays a miss). */
+function rnd(lo, hi) { return lo + Math.floor(Math.random() * (hi - lo + 1)); }
+function variant(r) {
+  const k0 = answer(r);
+  for (let t = 0; t < 60; t++) {
+    const v = Object.assign({}, r);
+    switch (r.kind) {
+      case 'flash': v.n = rnd(2, 5); break;
+      case 'count': case 'find': v.n = rnd(4, 10); break;
+      case 'five': v.b = rnd(1, 4); break;
+      case 'onemore': v.n = rnd(2, 9); break;
+      case 'after': v.n = r.n < 10 ? rnd(2, 9) : r.n < 20 ? rnd(11, 18) : rnd(2, 9) * 10 + rnd(0, 9); break;
+      case 'part': v.a = rnd(1, r.w - 1); break;
+      case 'add': v.a = rnd(3, 7); v.b = rnd(1, Math.min(3, 10 - v.a)); break;
+      case 'sub': v.a = rnd(5, 10); v.b = rnd(1, 3); break;
+      case 'teen': v.n = rnd(11, 19); break;
+      case 'more': v.a = rnd(1, 10); v.b = rnd(1, 10); if (Math.abs(v.a - v.b) < 2) continue; break;
+      default: return r;
+    }
+    if (answer(v) !== k0 && onHands(v) === onHands(r)) return v;
+  }
+  return r;
+}
+async function again() {
+  const m = R.misses; R = Object.assign(variant(R), { misses: m });
+  await FR.say('Here is a new one.', { noRepeat: true });
+  const ask = await setup(FR, R); open(); await FR.say(ask, { repeat: REPEAT[R.kind] });
+}
 async function check() {
   NK.unlock(); if (GAME.phase !== 'answer' || !onHands(R)) return; GAME.phase = 'busy'; FR.lock(true); H.lock(true);
   const k = answer(R);
   if (H.count() === k) { await FR.yes($('check'), yesLine(R, k)); return finish(); }
-  FR.oops($('check')); R.misses++; await help(); H.set(0); await FR.say('Show me again.', { noRepeat: true }); open();
+  FR.oops($('check')); R.misses++; await help(); H.set(0); return again();
 }
 async function pick(x, el) {
   NK.unlock(); if (GAME.phase !== 'answer' || onHands(R)) return; GAME.phase = 'busy'; FR.lock(true);
   const k = answer(R);
   if (x === k) { el.classList.add('done'); await FR.yes(el, yesLine(R, k)); return finish(); }
-  FR.oops(el); R.misses++; await help(); open();
+  FR.oops(el); R.misses++; await help(); return again();
 }
 function yesLine(r, k) {
   switch (r.kind) {
