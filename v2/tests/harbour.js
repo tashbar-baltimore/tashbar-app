@@ -57,7 +57,7 @@ module.exports = async function (browser) {
     const x1 = await pg.evaluate(() => window.HBRUN.api.state().x); rv.steer = Math.max(rv.steer, x1 - x0); rv.n++;   /* the key probe at real speed, so it does not eat the lead-in to gate 1 */
     let st = await pg.evaluate(() => window.HBRUN.api.state()); const multi = st.right >= 0 && st.gates > 1;
     if (st.dock) { rv.docks = (rv.docks || 0) + 1; await pg.evaluate(k => { window.HBRUN.api.drive({ dock: k }); window.HBRUN.setTimeScale(3); }, st.dock.k);   /* the harbour: tie up at the order's berth */
-      await pg.waitForFunction(() => !document.querySelector('.hb-run'), null, { timeout: 60000 }); return; }
+      await pg.waitForFunction(() => !document.querySelector('.hb-run:not(.lk)'), null, { timeout: 60000 }); return; }
     if (multi) rv.multi = Math.max(rv.multi || 0, st.gates);
     while (st.right >= 0) { const k = st.gi, wrong = opt.wrongAt === rv.gates; rv.gates++; await pg.evaluate(l => { window.HBRUN.api.drive({ lane: l }); window.HBRUN.setTimeScale(3); }, wrong ? (st.right + 1) % 3 : st.right);   /* speed up only once the robot has its line */
       if (multi && k > 0) { await pg.waitForFunction(n => { const a = document.querySelector('.hb-run-gn'); return a && a.textContent.indexOf('Gate ' + n + ' of') === 0; }, k + 1, { timeout: 8000 }).catch(() => rv.bad.push('gate ' + (k + 1) + ' ask never shown')); }
@@ -68,7 +68,7 @@ module.exports = async function (browser) {
       st = await pg.evaluate(() => window.HBRUN.api.state()); }
     if (rv.n && st.gates === undefined) rv.bad.push('no state');
     if (st.gi === 0) await pg.evaluate(() => { window.HBRUN.api.drive({ x: 0 }); window.HBRUN.setTimeScale(3); });
-    await pg.waitForFunction(() => !document.querySelector('.hb-run'), null, { timeout: 60000 });
+    await pg.waitForFunction(() => !document.querySelector('.hb-run:not(.lk)'), null, { timeout: 60000 });
   }
   async function play(w, h, lv, opt) {
     opt = opt || {}; const rv = { n: 0, gates: 0, right: 0, wrong: 0, steer: 0, bad: [] };
@@ -86,7 +86,7 @@ module.exports = async function (browser) {
         if (await pg.$('.hb-end')) { ended = true; const et = await pg.evaluate(() => document.querySelector('.hb-end').textContent); if (rv.docks && !/Deliveries: \d of 3/.test(et)) rv.bad.push('the end card does not show the deliveries'); break; }
         if (await pg.$('.hb-demo')) { await pg.click('#dskip'); await pg.waitForTimeout(300); continue; }
         if (await pg.$('.hb-help')) { taught++; await pg.click('#gotit'); await pg.waitForTimeout(300); }
-        if (await pg.$('.hb-run')) { await river(pg, rv, opt); continue; }
+        if (await pg.$('.hb-run:not(.lk)')) { await river(pg, rv, opt); continue; }
         const s = await pg.evaluate(() => { const s = window.__harbour.state(); return s.cur && !s.busy && !s.cur.demo ? { ans: s.cur.it.ans, slip: s.cur.it.slip, k: s.cur.it.k, step: s.cur.it.g && s.cur.it.g.step, missed: s.cur.missed, done: s.R.done } : null; });
         if (!s) { await pg.waitForTimeout(300); continue; }
         if (small == null) { small = await pg.evaluate(() => Math.min(...[...document.querySelectorAll('.hb-ctl button,.hb-pad button')].map(b => Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height))));
@@ -115,8 +115,8 @@ module.exports = async function (browser) {
   /* after an answer: steer any river stretch that opens (the boat waits for a steer), until the next lock is ready */
   async function settle(pg) {
     for (let t = 0; t < 120; t++) {
-      if (await pg.$('.hb-run')) { await pg.evaluate(() => { window.HBRUN.setTimeScale(4); window.HBRUN.api.drive({ lane: Math.max(0, window.HBRUN.api.state().right) }); }); await pg.waitForTimeout(400); continue; }
-      if (await pg.evaluate(() => { const s = window.__harbour.state(); return !!(s.cur && !s.busy && !document.querySelector('.hb-run')); })) return;
+      if (await pg.$('.hb-run:not(.lk)')) { await pg.evaluate(() => { window.HBRUN.setTimeScale(4); window.HBRUN.api.drive({ lane: Math.max(0, window.HBRUN.api.state().right) }); }); await pg.waitForTimeout(400); continue; }
+      if (await pg.evaluate(() => { const s = window.__harbour.state(); return !!(s.cur && !s.busy && !document.querySelector('.hb-run:not(.lk)')); })) return;
       await pg.waitForTimeout(500); }
     throw new Error('the next lock never came'); }
   async function firstUse(w, h) {
@@ -149,7 +149,7 @@ module.exports = async function (browser) {
       else bad.push('no fill item in T1\'s first 7');
       /* the river: let go of the wheel; the boat must hold before the buoys, credit nothing */
       await pg.waitForSelector('.hb-run', { timeout: 30000 }).catch(() => {});
-      if (await pg.$('.hb-run')) { await pg.evaluate(() => { window.HBRUN.api.drive(null); window.HBRUN.setTimeScale(3); });
+      if (await pg.$('.hb-run:not(.lk)')) { await pg.evaluate(() => { window.HBRUN.api.drive(null); window.HBRUN.setTimeScale(3); });
         const g0 = await pg.evaluate(() => window.HBRUN.api.state()), gates = g0.gates;
         if (g0.right >= 0) { await pg.waitForTimeout(5000); const g1 = await pg.evaluate(() => window.HBRUN.api.state());
           if (g1.gi !== 0 || g1.v > 0.01) bad.push('with nobody steering the boat went on (gi ' + g1.gi + ', v ' + g1.v + ')');
@@ -210,7 +210,7 @@ module.exports = async function (browser) {
       await pg.waitForFunction(() => window.HBRUN.api.state().dock.phase === 'line', null, { timeout: 15000 });
       await go(d.k, w < 700); await pg.waitForFunction(() => window.HBRUN.api.state().dock.phase === 'done', null, { timeout: 15000 });
       await pg.waitForTimeout(500); await pg.screenshot({ path: path.join(os.tmpdir(), 'hb-dock-done-' + w + lv + '.png') });
-      await pg.waitForFunction(() => !document.querySelector('.hb-run'), null, { timeout: 15000 });
+      await pg.waitForFunction(() => !document.querySelector('.hb-run:not(.lk)'), null, { timeout: 15000 });
       const rd = await pg.evaluate(() => window.__harbour.state().R.docks); if (!rd || !rd[0] || rd[0].first !== false || rd[0].tries !== 2) bad.push('the delivery was not recorded as 2 tries (' + JSON.stringify(rd) + ')');
     } catch (e) { bad.push(String(e).slice(0, 200)); }
     if (errs.length) bad.push('page errors: ' + errs[0]);

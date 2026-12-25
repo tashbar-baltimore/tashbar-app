@@ -109,7 +109,67 @@
     hud(); var ln = CHLINE[L.ch]; if (ln && !R.saidCh) { R.saidCh = 1; S.banner(esc(B.chapters[L.ch])); }
     climb();
     var pz = document.createElement('button'); pz.className = 'hb-pz'; pz.id = 'pz'; pz.type = 'button'; pz.setAttribute('aria-label', 'Pause (P)'); pz.innerHTML = '<i class="hb-pzi"></i>Pause'; pz.onclick = function () { pause(true); }; $('#play').appendChild(pz);
-    P.demo = P.demo || {}; if (!passed(id) && !P.demo[id] && !Q.get('nodemo')) demo(id, function () { next(ln); }); else next(ln);
+    var go = function () { P.demo = P.demo || {}; if (!passed(id) && !P.demo[id] && !Q.get('nodemo')) demo(id, function () { next(ln); }); else next(ln); };
+    intro(go);
+  }
+  /* ---------- ONE FLOWING CANAL (G-HARBOUR 12-25, Meir DEC24 22:16: "steer into recognizable real 3D lock ... same boat/pilot, shore, camera
+     and water persist; close rear gate, physically raise water AND boat ... then visibly open front gate and drive out onto elevated canal.
+     No teleport"). With 3D every lock is a real chamber at the end of the reach (run.js o.lock): the boat steers in, the rear gate shuts,
+     and the question is asked right there; his water raises the chamber's water and the boat, against the gauge post in the chamber. A
+     right answer opens the front gate onto the canal at the height he made (run.js o.from), and the next reach begins. Without 3D (or
+     ?flat=1) the painted lock stays, as before. Calm keeps the locks; between them the boat glides up a short quiet canal by itself. ---------- */
+  function intro(go) {
+    if (Q.get('flat') || R.noRun) return go();
+    var my = R, t0 = Date.now(); busy = true; $('#card').classList.add('hb-away'); $('#ctl').classList.add('hb-dim'); $('#lock').classList.add('hb-away');
+    (function wait() { if (R !== my || !$('#play')) return;
+      if (window.HBRUN && window.HBRUN.ready) return lockRun({ transit: true, intro: true }, null, go);
+      if (Date.now() - t0 > 6000) { $('#card').classList.remove('hb-away'); $('#ctl').classList.remove('hb-dim'); $('#lock').classList.remove('hb-away'); busy = false; return go(); }
+      setTimeout(wait, 60); })();
+  }
+  function setup3d() {
+    var p = $('#play'); if (!p) return; p.classList.add('hb-3d');
+    ['#gauge', '#lens', '#shout'].forEach(function (q) { var e = $(q); if (e && e.parentNode !== p) p.appendChild(e); });
+    var g = $('#gauge'), on = false; if (g.dataset.d3) return; g.dataset.d3 = '1';
+    var at3 = function (e) { var r = g.getBoundingClientRect(), it = cur.it, gg = it.g, y1 = r.top + r.height * 0.98, y0 = r.top + r.height * 0.02, f = (y1 - e.clientY) / (y1 - y0);
+      return Math.round(Math.max(0, Math.min(1, f)) * gg.max / gg.step) * gg.step; };
+    g.onpointerdown = function (e) { if (busy || !cur || cur.it.kind !== 'fill' || !R.lk) return; on = true; try { g.setPointerCapture(e.pointerId); } catch (x) {} cur.tw = null; setWater(at3(e), true); e.preventDefault(); };
+    g.onpointermove = function (e) { if (on && cur && cur.it.kind === 'fill') setWater(at3(e), true); };
+    g.onpointerup = g.onpointercancel = function () { if (on) { on = false; snd('game-sfx-water', 0.25); } };
+  }
+  /* the river's results, the same for a reach that ends in a lock (onArrive) and one that ends at the quay (onDone) */
+  function account(str, res, best, kind) {
+    var v = R.river, gh = P.ghost || (P.ghost = {}); v.n++; v.t += res.time; v.hits += res.hits; if (res.shortcut) v.cuts++; if (res.beat) v.beat++;
+    if (!str.dock && !str.transit && (!best || res.time < best)) { gh[kind] = res.time; save(); }
+    (res.gates || []).forEach(function (g) { var c = R.chan; c.n++; if (g.caught) c.right++; c.log.push({ ok: !!g.caught, t: g.buoy && g.buoy.t });
+      if (c.n % 3 === 0) { var last = c.log.slice(-3).filter(function (x) { return x.ok; }).length; c.speed = Math.max(0, Math.min(2, c.speed + (last === 3 ? 1 : last <= 1 ? -1 : 0))); } });
+    if (res.gates && res.gates.length > 1) { var gr = res.gates.filter(function (g) { return g.caught; }).length; if (gr === res.gates.length) shout('All ' + gr + ' gates true!'); }
+    if (res.beat && !str.dock && !str.transit) shout('You beat your best time!');
+    if (res.dock) { (R.docks || (R.docks = [])).push(res.dock); P.deliv = (P.deliv || 0) + 1; save();
+      if (P.deliv % 3 === 0 && P.deliv <= 9) shout('The town grows! A new house on the quay.'); else if (res.dock.first) shout('Delivered on the first try!'); }
+  }
+  /* one reach of the canal in 3D: out of the lock he is in (if any), up the river, into the next lock (or to the quay) */
+  function lockRun(str, ln, after) {
+    hush(); busy = true; $('#card').classList.add('hb-away'); $('#ctl').classList.add('hb-dim'); $('#lock').classList.add('hb-away');
+    var p = $('#play'); p.classList.remove('hb-lk');
+    var from = false; if (R.lk) { var old = R.lk; R.lk = null; from = true; old.release(); }
+    if (str.steam) { shout('Full steam! First try.'); snd('game-sfx-horn', 0.3); }
+    var ch0 = Array.isArray(str.ch) ? str.ch[0] : str.ch;
+    if (ch0) S.speak(sayMath(ch0.ask.replace('Steer to it!', 'Steer through it.')));
+    if (str.dock) { S.speak(str.dock.ask); shout('Delivery ' + str.dock.n + ' of ' + str.dock.of + ': ' + str.dock.cargo + '!'); }
+    var kind = R.lv + ':' + (str.dock ? 'd' : str.ch ? 'g' : 'p'), gh = P.ghost || (P.ghost = {}), best = str.dock || str.transit ? 0 : gh[kind] || 0, arrived = false, my = R;
+    R.chanRun = window.HBRUN.run(p, str.ch || null, { chapter: R.L.ch, steam: str.steam, pressure: R.chan.speed, best: best, dock: str.dock || null, transit: !!str.transit,
+      from: from, lock: !str.dock, calm: !!(K && K.still && K.still()),
+      onGate: function (w) { if (w === 'shut') snd('game-sfx-gate', 0.5); else if (w === 'open') { snd('game-sfx-gate', 0.45); setTimeout(function () { snd('game-sfx-water', 0.35); }, 250); } },
+      onDock: function (ok, v) { snd(ok ? 'game-sfx-gate' : 'sfx-bump-1', 0.55); if (ok) setTimeout(function () { snd('sfx-bell-2', 0.4); }, 300); S.speak(sayMath(ok ? str.dock.yes : str.dock.why(v))); },
+      onHit: function (b) { snd(b.ok ? 'sfx-bell-2' : 'sfx-bump-1', 0.5); },
+      onAsk: function (c) { S.speak(sayMath(c.ask.replace('Steer to it!', 'Steer through it.'))); },
+      onRock: function () { snd('sfx-bump-1', 0.45); }, onShort: function () { snd('sfx-bell-2', 0.3); },
+      onArrive: function (api, res) { if (R !== my) return; arrived = true; R.chanRun = null; R.lk = api; setup3d(); api.bindGauge($('#gauge'), $('#lens'));
+        p.classList.add('hb-lk'); $('#card').classList.remove('hb-away'); $('#ctl').classList.remove('hb-dim');
+        if (!str.intro) account(str, res, best, kind); busy = false; (after || next)(ln); },
+      onDone: function (res) { if (arrived || R !== my) return; R.chanRun = null;
+        if (res.skipped) { R.noRun = true; p.classList.remove('hb-3d', 'hb-lk'); $('#card').classList.remove('hb-away'); $('#ctl').classList.remove('hb-dim'); $('#lock').classList.remove('hb-away'); busy = false; return (after || next)(ln); }
+        account(str, res, best, kind); lockRun({ transit: true }, ln, after); } });   /* after the quay: on up the canal to the next lock */
   }
   /* ---------- ONE WORKED MOVE (Meir 00:39 "show one actual worked movement ... then a supported practice"): before his first lock on a
      level he has not passed, the keeper raises the water to a DIFFERENT number, one mark at a time, counting the marks out loud; the
@@ -179,7 +239,7 @@
     $('#play').classList.toggle('hb-ongauge', it.kind !== 'pad' && it.kind !== 'pick'); $('#play').classList.remove('hb-padg');
     $('#gate').classList.remove('open', 'hb-rattle'); $('#boat').classList.remove('out', 'bump', 'rock'); $('#quay').classList.remove('hb-wet');
     var lk = $('#lock'); lk.classList.remove('hb-rise'); void lk.offsetWidth; if (R.done) lk.classList.add('hb-enter');
-    gauge(); setWater(it.kind === 'read' ? it.level : it.kind === 'fill' ? it.from : 0, true); controls();
+    gauge(); setWater(it.kind === 'read' ? it.level : it.kind === 'fill' ? it.from : 0, !(R && R.lk)); controls();   /* in the chamber the keeper lets the water in to its start */
     S.speak(sayMath((news ? news + ' ' : '') + it.say));
   }
 
@@ -219,7 +279,8 @@
     if (it.kind === 'fill') { cur.val = k; var wv = $('#wv'); if (wv) wv.textContent = cur.tw != null ? cur.tw : fmtShow(it, k); }
     var pct = 100 * k / g.max, w = $('#water'), b = $('#boat');
     w.style.transition = b.style.transition = instant ? 'none' : ''; w.style.height = pct + '%'; b.style.bottom = (7 + 0.85 * pct).toFixed(2) + '%';   /* the chamber is 7% to 92% of the lock */
-    var mk = $('#gk'); if (mk) { var Y = 980 - 960 * k / g.max; mk.innerHTML = it.kind === 'pad' ? '' : '<path d="M 0 ' + (Y - 18) + ' L 30 ' + Y + ' L 0 ' + (Y + 18) + ' Z" fill="#1f6fb2" stroke="#fff" stroke-width="3"/>'; }
+    if (R && R.lk) R.lk.level(it.kind === 'pick' ? 0 : k / g.max, !!instant);   /* the real chamber: the water AND the boat rise */
+    var mk = $('#gk'); if (mk) { var Y = 980 - 960 * k / g.max; mk.innerHTML = (R && R.lk && it.g ? '<rect x="36" y="' + Y.toFixed(1) + '" width="96" height="' + (980 - Y).toFixed(1) + '" fill="#2f7fa8" fill-opacity=".5"/>' : '') + (it.kind === 'pad' ? '' : '<path d="M 0 ' + (Y - 18) + ' L 30 ' + Y + ' L 0 ' + (Y + 18) + ' Z" fill="#1f6fb2" stroke="#fff" stroke-width="3"/>'); }
     lens();
   }
   /* the right mark glows gold after a miss (never before) */
@@ -289,6 +350,13 @@
       R.done++; if (S.streak > R.best) R.best = S.streak; hud(); snd('game-sfx-gate', 0.6); setTimeout(function () { snd('game-sfx-water', 0.4); }, 200);
       if (it.kind === 'pad') { if (!showTyped(it, it.k, true)) setWater(1000); } else if (it.g) setWater(it.level);   /* a typed answer: the water rises to it */
       var w = $('#why'); w.hidden = !cur.missed; w.className = 'hb-why ok'; w.textContent = cur.missed ? 'That is it. The gate opens.' : '';
+      if (R.lk) { if (it.kind === 'pick') R.lk.level(0.75); R.lk.win();
+        if (S.streak === 3) shout('Three in a row! Full steam ahead.');
+        if (S.streak && S.streak % 10 === 0 && FX) { var pr3 = at($('#play')); FX.show(pr3.w / 2, pr3.h * 0.3, pr3.w * 0.5, 4); }
+        var wave3 = (R.done === 4 || R.done === 8) && R.done < RUN; if (wave3) setTimeout(function () { snd('game-sfx-horn', 0.45); shout('Hold on! The ferry\u2019s big wave!'); }, 600);
+        var str3 = stretchFor(it, !cur.missed);
+        setTimeout(function () { var ln = climb(); if (R.done >= RUN) return next(ln); lockRun(str3 && str3.run ? str3 : { transit: true }, ln); }, wave3 ? 1700 : 1250);
+        return; }
       var wt = at($('#water')), bt = at($('#boat'), 0.85);
       if (FX && wt) FX.spray(wt.x, wt.y, wt.w, 22, { up: 200 });
       if (S.streak >= 3) $('#rider').classList.add('on');   /* a gull hitches a ride on a streak (it stays aboard after a miss: a miss is never punished) */
@@ -306,7 +374,10 @@
     }
     S.wrong(btn); snd('sfx-bump-1', 0.6); $('#boat').classList.remove('bump'); void $('#boat').offsetWidth; $('#boat').classList.add('bump');
     var want = it.kind === 'fill' ? it.k : it.kind === 'read' ? it.level : null, wt = at($('#water')), bt = at($('#boat'), 0.85);
-    if (it.kind === 'fill' && cur.val > want) { if (FX && wt) FX.spill(wt.x + wt.w * 0.9, wt.y, 36); $('#quay').classList.remove('hb-wet'); void $('#quay').offsetWidth; $('#quay').classList.add('hb-wet'); snd('sfx-splash-1', 0.45); shout('Whoa! The water sloshes over!'); }
+    if (R.lk) { R.lk.miss(it.kind === 'fill' ? (cur.val > want ? 'high' : 'low') : 'other');
+      if (it.kind === 'fill') { snd(cur.val > want ? 'sfx-splash-1' : 'sfx-bump-1', 0.45); shout(cur.val > want ? 'Whoa! The water surges at the gate!' : 'Scrape! The boat sits too low.'); }
+      else showTyped(it, B.toK(v), false); }
+    else if (it.kind === 'fill' && cur.val > want) { if (FX && wt) FX.spill(wt.x + wt.w * 0.9, wt.y, 36); $('#quay').classList.remove('hb-wet'); void $('#quay').offsetWidth; $('#quay').classList.add('hb-wet'); snd('sfx-splash-1', 0.45); shout('Whoa! The water sloshes over!'); }
     else if (it.kind === 'fill') { if (FX && bt) FX.spray(bt.x + bt.w * 0.2, bt.y, bt.w * 0.6, 18, { col: 'sand', up: 120 }); shout('Scrape! The boat sits too low.'); }
     else { var gt = $('#gate'); gt.classList.remove('hb-rattle'); void gt.offsetWidth; gt.classList.add('hb-rattle'); showTyped(it, B.toK(v), false); }
     var first = !cur.missed; cur.missed = true; cur.tw = null;   /* a new try types from empty */

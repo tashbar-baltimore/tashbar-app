@@ -13,21 +13,21 @@ const [lv, W, H, mode, secs, shots] = [process.argv[2], +process.argv[3], +proce
   let shotN = 0, lastSeq = -1, missedThis = 0, f0 = await pg.evaluate(() => window.__fr), ft = Date.now();
   if (mode === 'idle') { const s0 = await pg.evaluate(() => ({ seq: window.__harbour.state().seq, done: window.__harbour.state().R.done, jar: (document.querySelector('.st-jar,.st-money,[class*=jar]') || {}).textContent }));
     await shot('idle-a'); await pg.waitForTimeout(secs * 1000);
-    const s1 = await pg.evaluate(() => ({ seq: window.__harbour.state().seq, done: window.__harbour.state().R.done, jar: (document.querySelector('.st-jar,.st-money,[class*=jar]') || {}).textContent, run: !!document.querySelector('.hb-run') }));
+    const s1 = await pg.evaluate(() => ({ seq: window.__harbour.state().seq, done: window.__harbour.state().R.done, jar: (document.querySelector('.st-jar,.st-money,[class*=jar]') || {}).textContent, run: !!document.querySelector('.hb-run:not(.lk)') }));
     await shot('idle-b'); console.log(JSON.stringify({ lv, W, mode, s0, s1, errs })); await b.close(); return; }
   while (Date.now() - t0 < secs * 1000) {
     if (Date.now() - ft > 5000) { const f = await pg.evaluate(() => window.__fr); log.fps.push(Math.round((f - f0) / ((Date.now() - ft) / 1000))); f0 = f; ft = Date.now(); }
     if (await pg.$('.hb-end')) { log.end = await pg.evaluate(() => document.querySelector('.hb-end').innerText.replace(/\s+/g, ' ').slice(0, 300)); await shot('end'); break; }
     if (await pg.$('.gk-pay')) { log.pays++; await pg.waitForTimeout(500); await tap('.gk-payok'); await pg.waitForTimeout(500); continue; }
     if (await pg.$('.hb-help')) { log.helps++; if (log.helps === 1) await shot('help'); await tap('#gotit'); await pg.waitForTimeout(400); continue; }
-    if (await pg.$('.hb-run')) {   // the river: steer for real toward the target span
+    if (await pg.$('.hb-run:not(.lk)')) {   // the river: steer for real toward the target span
       const st = await pg.evaluate(() => window.HBRUN.api.state()); if (st.right < 0 || !st.spans) { await pg.waitForTimeout(150); continue; }
       const gi = st.gi, wrong = mode === 'wrong' && gi === 0 && log.gWrong < 2, lane = wrong ? (st.right + 1) % 3 : st.right;
       if (log.gates < 2 && shotN < 12) { await shot('river' + (shotN++)); }
       let down = null; const hold = async k => { if (down === k) return; if (down) { if (touch) await pg.mouse.up(); else await pg.keyboard.up(down); } down = k; if (k) { if (touch) { const r = await (await pg.$(`.hb-run-b[data-k="${k === 'ArrowLeft' ? 'L' : 'R'}"]`)).boundingBox(); await pg.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await pg.mouse.down(); } else await pg.keyboard.down(k); } };
       if (mode === 'slow' && !touch) await pg.keyboard.down('ArrowDown');
-      if (mode === 'riveridle') { await pg.waitForFunction(g => !document.querySelector('.hb-run') || window.HBRUN.api.state().gi > g, gi, { timeout: 60000 }).catch(() => {}); log.idleGate = (log.idleGate || 0) + 1; }
-      else for (let i = 0; i < 400; i++) { const s = await pg.evaluate(() => { const a = window.HBRUN && window.HBRUN.api.state(); return a && document.querySelector('.hb-run') ? a : null; }); if (!s || s.gi > gi) break;
+      if (mode === 'riveridle') { await pg.waitForFunction(g => !document.querySelector('.hb-run:not(.lk)') || window.HBRUN.api.state().gi > g, gi, { timeout: 60000 }).catch(() => {}); log.idleGate = (log.idleGate || 0) + 1; }
+      else for (let i = 0; i < 400; i++) { const s = await pg.evaluate(() => { const a = window.HBRUN && window.HBRUN.api.state(); return a && document.querySelector('.hb-run:not(.lk)') ? a : null; }); if (!s || s.gi > gi) break;
         const sp = s.spans.filter(x => x[0]); const xs = s.spans.slice(gi * 3, gi * 3 + 3).map(x => x[2]); const tx = (lane - 1) * 4.9;
         const dx = tx - s.x; await hold(Math.abs(dx) < 0.6 ? null : dx > 0 ? 'ArrowRight' : 'ArrowLeft'); await pg.waitForTimeout(80); }
       await hold(null); if (mode === 'slow' && !touch) await pg.keyboard.up('ArrowDown');

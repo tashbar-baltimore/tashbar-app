@@ -174,3 +174,13 @@ body{margin:0;background:#2a2318;font-family:"Andika","Trebuchet MS",system-ui,s
 @media (max-width:700px){.hb-run-dmsg{font-size:16px}}
 /* cold play D3: on a phone the fill controls sit on one row, so the boat and the gauge's 0 stay above them */
 @media (max-width:700px){.hb-fill{flex-wrap:nowrap;gap:8px}.hb-wread{min-width:62px;padding:4px 8px}.hb-fill .hb-open{width:auto;margin-top:0;min-width:0;flex:1 1 auto;padding:12px 10px;font-size:19px}.hb-hint{font-size:13px}}
+/* ONE FLOWING CANAL (G-HARBOUR 12-25): the 3D lock is the lock. The river canvas stays first in the page; in the lock (.lk) the card,
+   the gauge laid over the chamber's gauge post and his buttons stand over it. The painted 2D lock is kept only for no-3D. */
+.hb-run.lk{z-index:0}
+.hb-run.lk .hb-run-top,.hb-run.lk .hb-run-pad,.hb-run.lk .hb-run-why,.hb-run.transit .hb-run-hud{display:none}
+.hb-play.hb-3d .hb-lock{pointer-events:none}.hb-play.hb-3d .hb-lock>*{visibility:hidden}
+.hb-play.hb-3d .hb-sky,.hb-play.hb-3d .hb-sun,.hb-play.hb-3d .hb-gulls{display:none}
+.hb-play.hb-3d .hb-gauge{right:auto;z-index:3;pointer-events:auto;touch-action:none;cursor:ns-resize;aspect-ratio:auto}
+.hb-play.hb-3d .hb-lens{z-index:3}
+.hb-play.hb-3d:not(.hb-lk) .hb-gauge,.hb-play.hb-3d:not(.hb-lk) .hb-lens{display:none}
+.hb-play.hb-3d .hb-shout{top:31%;right:2%}

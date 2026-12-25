@@ -13,10 +13,15 @@
    The game owns right and wrong (ch.buoys[i].ok, made by channel.js); this file only moves, lights and splashes.
    Pictures and models named here (so v2/build.js copies them): /models/game-boat-3.glb /models/game-rock-2.glb /models/game-pine-2.glb
    /models/game-lantern-2.glb /models/game-lockgate-2.glb /pics/game-tex-water.webp /pics/game-harbour-tex-limestone.webp
-   /pics/game-tex-meadow.webp /pics/game-river-pano-day.webp /pics/game-harbour-pilot-back.webp */
+   /pics/game-tex-meadow.webp /pics/game-river-pano-day.webp /pics/game-harbour-pilot-back.webp /pics/game-tex-planks.webp
+   THE LOCK IS IN THE SAME WORLD (G-HARBOUR 12-25, Meir DEC24 22:16 playtest: "one flowing canal ... no teleport"): with o.lock the
+   stretch ends in a real lock chamber between stone walls; the boat steers in, the rear gate swings shut, and the game's question is asked
+   right there (onArrive gives the lock: level() raises the chamber water AND the boat, the gauge post stands in the chamber). On release()
+   the next stretch starts with o.from: the same chamber, now at the level he made, the front gate swings open onto the higher canal. */
 import * as THREE from '../../lib/three.module.min.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
 
+const CW = 5.2, LK = 15, HH = 3.2, TOP = HH + 0.9, BX = -0.75, PZ = 4.4;   /* PZ: the gauge post, this far into the chamber from the rear gate */   /* the lock: chamber width and length, the gauge's full height, the wall top, the boat's line in the chamber */
 const RW = 8.6, SPAN = 4.9, GATE = 150, LEN_G = 186, LEN_P = 100, GAP = 60;   /* GAP: buoy gates one after another, about 4-5 s apart, the next ask shown 0.6 s after a gate (G-HARBOUR 12-23 14:40: one decision per 15-20 s of river was too slow) */   /* a stretch with no buoy gate is short (G-HARBOUR 12-23: about 2/3 of before), the math stays the main thing */
 const MOOD = {   /* sky, fog, water tint, sun: by chapter (c6 snow, c7 storm) */
   c1: [0x6aa6e0, 0xd8e8f0, 0x5d9db0, 2.3], c2: [0x5e98da, 0xdde8ee, 0x5a96aa, 2.3], c3: [0x7aa0d0, 0xe8dccb, 0x55889c, 2.0], c4: [0x5a8fd6, 0xe4e6e0, 0x4f8ea4, 2.2],
@@ -36,7 +41,7 @@ async function world() {
   const hemi = new THREE.HemisphereLight(0xeef6ff, 0x6b7a60, 1.2), sun = new THREE.DirectionalLight(0xfff2d8, 2.3); sun.position.set(20, 40, 10); scene.add(hemi, sun);
   const TL = new THREE.TextureLoader();
   const tex = (u, rx, ry) => { const t = TL.load(u); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; if (rx) t.repeat.set(rx, ry || rx); return t; };
-  const T = { water: tex('/pics/game-tex-water.webp'), stone: tex('/pics/game-harbour-tex-limestone.webp'), meadow: tex('/pics/game-tex-meadow.webp') };
+  const T = { water: tex('/pics/game-tex-water.webp'), stone: tex('/pics/game-harbour-tex-limestone.webp'), meadow: tex('/pics/game-tex-meadow.webp'), planks: tex('/pics/game-tex-planks.webp') };
   const pano = TL.load('/pics/game-river-pano-day.webp'); pano.colorSpace = THREE.SRGBColorSpace;
   const sky = new THREE.Mesh(new THREE.CylinderGeometry(380, 380, 160, 32, 1, true), new THREE.MeshBasicMaterial({ map: pano, side: THREE.BackSide, fog: false, transparent: true, opacity: 0.9 }));
   sky.position.y = 40; scene.add(sky);
@@ -66,7 +71,7 @@ async function world() {
   pg.setAttribute('position', new THREE.BufferAttribute(pp, 3)); pg.setAttribute('color', new THREE.BufferAttribute(pc, 3));
   const dc = document.createElement('canvas'); dc.width = dc.height = 32; { const g = dc.getContext('2d'), gr = g.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.6, 'rgba(255,255,255,.8)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 32, 32); }
   const drops = new THREE.Points(pg, new THREE.PointsMaterial({ size: 0.34, map: new THREE.CanvasTexture(dc), vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false })); drops.frustumCulled = false; scene.add(drops);
-  W = { canvas, renderer, scene, camera, hemi, sun, sky, T, boat, ghostG, rocks, pines, lanterns, lockgate, bollards, houses, shul, drops, pp, pv, pl, pc, pg, meshes: [], spans: [], dockM: [] };
+  W = { models: { pineS, houseS, shulS }, fitM: fit, canvas, renderer, scene, camera, hemi, sun, sky, T, boat, ghostG, rocks, pines, lanterns, lockgate, bollards, houses, shul, drops, pp, pv, pl, pc, pg, meshes: [], spans: [], dockM: [], lockM: [], exitH: 0 };
   return W;
 }
 
@@ -90,6 +95,79 @@ function ruler(step) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
 
+
+/* THE LOCK (G-HARBOUR 12-25): one real chamber, made once and placed where it is needed (two of them: the one he leaves, the one he enters).
+   Local frame: the rear gate at z 0, the front gate at z -LK, y 0 = the gauge's 0 = the lower canal. The walls are the stone banks of the
+   terrace the lock is cut into; the gate leaves swing on hinges at the walls; the gauge post stands in the chamber, facing the boat. */
+function makeLock(w) {
+  const g = new THREE.Group(), cl = (t, rx, ry) => { const c = t.clone(); c.repeat.set(rx, ry); c.needsUpdate = true; return c; };
+  const stoneM = new THREE.MeshStandardMaterial({ map: cl(w.T.stone, LK / 4, (TOP + 2.4) / 4), color: 0xe8e0d0, roughness: 0.92 });
+  const meadowM = new THREE.MeshStandardMaterial({ map: cl(w.T.meadow, 18, 4), roughness: 0.95 });
+  const plankM = new THREE.MeshStandardMaterial({ map: cl(w.T.planks, 1, 2), color: 0xb08a5a, roughness: 0.8 });
+  const ironM = new THREE.MeshStandardMaterial({ color: 0x2b2b30, roughness: 0.6, metalness: 0.5 });
+  const add = (geo, mat, x, y, z, par) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); (par || g).add(m); return m; };
+  /* the terrace on each side: its inner face is the chamber wall, its top the grass beside the lock */
+  [-1, 1].forEach((sd) => add(new THREE.BoxGeometry(70, TOP + 2.4, LK + 2.4), [stoneM, stoneM, meadowM, stoneM, stoneM, stoneM], sd * (CW / 2 + 35), (TOP - 2.4) / 2, -LK / 2));
+  /* coping stones along the top of each wall, and iron bollards to tie up to */
+  [-1, 1].forEach((sd) => { add(new THREE.BoxGeometry(0.7, 0.22, LK + 2.4), new THREE.MeshStandardMaterial({ color: 0xcfc6b4, roughness: 0.9 }), sd * (CW / 2 + 0.35), TOP + 0.11, -LK / 2);
+    [-LK + 2.5].forEach((z) => { add(new THREE.CylinderGeometry(0.16, 0.2, 0.55, 10), ironM, sd * (CW / 2 + 0.75), TOP + 0.27, z); }); });
+  const deep = add(new THREE.PlaneGeometry(CW, LK), new THREE.MeshBasicMaterial({ color: 0x1b2a2e }), 0, -2.3, -LK / 2); deep.rotation.x = -Math.PI / 2;
+  const wm = new THREE.MeshStandardMaterial({ map: cl(w.T.water, 1, 3), color: 0x5d9db0, roughness: 0.2, metalness: 0.15 });
+  const water = add(new THREE.PlaneGeometry(CW + 0.1, LK + 0.3), wm, 0, 0, -LK / 2); water.rotation.x = -Math.PI / 2;
+  /* the gates: two leaves each, hinged at the walls; a walkway rail on top */
+  function gate(z) { const lv = [-1, 1].map((sd) => { const p = new THREE.Group(); p.position.set(sd * CW / 2, 0, z); g.add(p); const wd = CW / 2 + 0.08;
+      add(new THREE.BoxGeometry(wd, TOP + 1.7, 0.34), plankM, -sd * wd / 2, (TOP + 1.7) / 2 - 1.5, 0, p);
+      add(new THREE.BoxGeometry(wd, 0.12, 0.5), ironM, -sd * wd / 2, TOP + 0.26, 0, p);
+      add(new THREE.BoxGeometry(0.12, 1.0, 0.12), ironM, -sd * 0.12, TOP + 0.75, 0, p); return p; });
+    return lv; }
+  const rear = gate(0), front = gate(-LK);
+  /* the gauge post: a cream board on a dark frame, bolted in the chamber by the front gate (the game draws its marks over it, crisp) */
+  const post = new THREE.Group(); post.position.set(CW / 2 - 0.62, 0, -PZ); g.add(post);
+  add(new THREE.BoxGeometry(0.9, HH + 2.7, 0.14), new THREE.MeshStandardMaterial({ color: 0x4a3018, roughness: 0.8 }), 0, (HH + 2.7) / 2 - 2.3, -0.04, post);
+  add(new THREE.BoxGeometry(0.78, HH + 2.5, 0.16), new THREE.MeshStandardMaterial({ color: 0xf6ecd2, roughness: 0.7 }), 0, (HH + 2.5) / 2 - 2.2, 0, post);
+  /* behind the rear gate (only for the lock he leaves): the lower canal he came up from */
+  const behind = new THREE.Group(); g.add(behind);
+  const lw = add(new THREE.PlaneGeometry(RW * 2 + 2, 70), new THREE.MeshStandardMaterial({ map: cl(w.T.water, 3, 5), color: 0x5d9db0, roughness: 0.25, metalness: 0.1 }), 0, 0, 36, behind); lw.rotation.x = -Math.PI / 2;
+  [-1, 1].forEach((sd) => add(new THREE.BoxGeometry(70, 3.6, 70), [stoneM, stoneM, meadowM, stoneM, stoneM, stoneM], sd * (RW + 35), -0.2, 36.2, behind));
+  /* beyond the front gate (only for the lock he enters): the high ground, so nothing of the next reach shows before the gate opens */
+  const beyond = new THREE.Group(); g.add(beyond);
+  add(new THREE.BoxGeometry(CW + 0.2, TOP + 2.4, 160), [stoneM, stoneM, meadowM, stoneM, stoneM, stoneM], 0, (TOP - 2.4) / 2, -(LK + 80.9), beyond);
+  /* the land around the lock: pines on the high ground, the keeper's house by the lock, and (ahead, on the lock he enters) the shul on the hill */
+  function grove(root, size, spots, par) { if (!root) return; const f = w.fitM(root, size); f.updateMatrixWorld(true); const M = new THREE.Matrix4(), Qt = new THREE.Quaternion(), Sv = new THREE.Vector3();
+    f.traverse((m) => { if (!m.isMesh) return; const im = new THREE.InstancedMesh(m.geometry, m.material, spots.length);
+      spots.forEach((sp, i) => { M.compose(new THREE.Vector3(sp[0], sp[1], sp[2]), Qt.setFromEuler(new THREE.Euler(0, sp[3] || 0, 0)), Sv.set(sp[4] || 1, sp[4] || 1, sp[4] || 1)); im.setMatrixAt(i, M.multiply(m.matrixWorld)); });
+      (par || g).add(im); }); }
+  const rr = rnd(7), trees = [];
+  for (let i = 0; i < 16; i++) { const sd = i % 2 ? 1 : -1; trees.push([sd * (CW / 2 + 5 + rr() * 22), TOP, 2 - rr() * (LK + 30), rr() * 6, 0.7 + rr() * 0.6]); }
+  grove(w.models.pineS, 7, trees);
+  grove(w.models.houseS, 7, [[-(CW / 2 + 6.5), TOP, -LK * 0.35, Math.PI / 2, 1]]);
+  grove(w.models.shulS, 12, [[0, TOP, -LK - 52, 0, 1]], beyond);
+  g.visible = false; w.scene.add(g);
+  return { g, water, wm, rear, front, post, behind, beyond, lv: 0, tgt: 0, rO: 0, fO: 0, rT: 0, fT: 0, rattle: 0 };
+}
+/* the gate leaves: 0 shut across the chamber, 1 swung back against the walls (the rear gate opens downstream, the front gate upstream) */
+function setGates(k) {
+  const a = Math.PI / 2 * 0.96;
+  k.rear.forEach((p, i) => { p.rotation.y = (i ? 1 : -1) * a * k.rO + (k.rattle > 0 ? Math.sin(k.rattle * 50) * 0.02 : 0); });
+  k.front.forEach((p, i) => { p.rotation.y = (i ? -1 : 1) * a * k.fO + (k.rattle > 0 ? Math.sin(k.rattle * 47) * 0.02 : 0); });
+}
+function buildLocks(w, o, L) {
+  if (!w.lockA) { w.lockA = makeLock(w); w.lockB = makeLock(w); }
+  const out = { leave: null, enter: null }; w.lockA.g.visible = w.lockB.g.visible = false;
+  if (o.from) { const k = w.lockA, h = w.exitH || 0; k.s0 = -LK; k.zero = -h; k.g.position.set(0, -h, LK); k.g.visible = true; k.behind.visible = true; k.beyond.visible = false;
+    k.lv = k.tgt = h / HH; k.rO = k.rT = 0; k.fO = k.fT = 0; k.rattle = 0; setGates(k); k.water.position.y = h; out.leave = k; }
+  if (o.lock) { const k = w.lockB; k.s0 = L; k.zero = 0; k.g.position.set(0, 0, -L); k.g.visible = true; k.behind.visible = false; k.beyond.visible = true;
+    k.lv = k.tgt = 0; k.rO = k.rT = 1; k.fO = k.fT = 0; k.rattle = 0; setGates(k); k.water.position.y = 0; out.enter = k; }
+  return out;
+}
+/* where the camera stands at a lock: above and behind the rear gate, looking down the chamber at the boat and the gauge post */
+function lockCam(k, ph, wide) {
+  const z0 = -k.s0, y0 = k.zero;
+  if (wide) return { p: [6.5, y0 + TOP + 6.5, z0 + 7], l: [-0.5, y0 + 0.5, z0 - LK * 0.45] };   /* the whole lock, the rear gate swinging shut */
+  const c = window.__hbcam || (ph ? [0.6, TOP + 3.1, 1.5, 1.4, -0.6, -7.5] : [-0.8, TOP + 1.5, -0.5, 1.0, 0, -7.5]);
+  return { p: [c[0], y0 + c[1], z0 + c[2]], l: [c[3], y0 + c[4], z0 + c[5]] };
+}
+
 /* run one stretch in host. ch: a channel from HBCHAN.make, a list of them (one buoy gate each, GAP apart, no shortcut), or null (a stretch with no gate). o: { ch: 'c1'.., steam: bool, pressure: 0..2,
    best: seconds or 0 (the ghost), onHit(b), onDone({ caught, buoy, time, hits, shortcut }) } */
 export async function run(host, ch, o) {
@@ -98,18 +176,21 @@ export async function run(host, ch, o) {
   const chs = !ch ? [] : Array.isArray(ch) ? ch.filter(Boolean) : [ch], multi = chs.length > 1;
   const G = multi ? chs.map((c, i) => 80 + i * GAP) : chs.length ? [GATE] : [];   /* where each gate stands */
   ch = chs[0] || null;
-  const { renderer, scene, camera } = w, r = rnd((Math.random() * 1e9) | 0), dk = o.dock || null, L = dk ? LEN_P + 10 : multi ? G[G.length - 1] + 26 : ch ? LEN_G : LEN_P;
+  const { renderer, scene, camera } = w, r = rnd((Math.random() * 1e9) | 0), dk = o.dock || null, L = o.transit ? 48 : dk ? LEN_P + 10 : multi ? G[G.length - 1] + 26 : ch ? LEN_G : LEN_P;
   const md = MOOD[o.chapter] || MOOD.c1; scene.background.setHex(md[0]); scene.fog.color.setHex(md[1]); w.sun.intensity = md[3]; w.hemi.intensity = o.chapter === 'c7' ? 0.8 : 1.2;
   /* the river's line: gentle bends (the boat's x is across the river from this line) */
   const A1 = 4 + r() * 3, F1 = 0.018 + r() * 0.01, P1 = r() * 6, A2 = 1.5 + r() * 1.5, F2 = 0.05, P2 = r() * 6;
-  const cx = (s) => A1 * Math.sin(s * F1 + P1) + A2 * Math.sin(s * F2 + P2), hd = (s) => A1 * F1 * Math.cos(s * F1 + P1) + A2 * F2 * Math.cos(s * F2 + P2);
-  const bend = (s) => -A1 * F1 * F1 * Math.sin(s * F1 + P1) - A2 * F2 * F2 * Math.sin(s * F2 + P2);
+  /* G-HARBOUR 12-25: the reach is straight where a lock stands (the start after a lock, the end before one), so the chamber lines up with the river */
+  const sm = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }, envS = o.from ? 0 : -1e9, envE = o.lock ? 0 : 1e9;
+  const env = (s) => sm((s - envS) / 28) * sm((L - envE - s) / 30);
+  const cx = (s) => env(s) * (A1 * Math.sin(s * F1 + P1) + A2 * Math.sin(s * F2 + P2)), hd = (s) => (cx(s + 0.5) - cx(s - 0.5));
+  const bend = (s) => cx(s + 1) - 2 * cx(s) + cx(s - 1);
   const drift = (s) => 1.7 * Math.sin(s * 0.045 + P2 * 2) * (0.6 + 0.2 * (o.pressure || 0));   /* the cross-current */
   /* the water, the walls and the land: ribbons along the line, rebuilt for each stretch */
   w.meshes.forEach((m) => { scene.remove(m); m.geometry.dispose(); m.material.dispose(); }); w.meshes = [];
   function ribbon(a, b, y0, y1, map, rx, rz, tint) {
-    const pos = [], uv = [], idx = [], N = Math.ceil((L + 120) / 3);
-    for (let i = 0; i <= N; i++) { const s = -30 + i * 3, c = cx(s); pos.push(c + a, y0, -s, c + b, y1, -s); uv.push(0, s / rz, rx, s / rz); }
+    const sA = o.from ? 0 : -30, sB = o.lock ? L : L + 90, pos = [], uv = [], idx = [], N = Math.ceil((sB - sA) / 3);
+    for (let i = 0; i <= N; i++) { const s = sA + i * 3, c = cx(s); pos.push(c + a, y0, -s, c + b, y1, -s); uv.push(0, s / rz, rx, s / rz); }
     for (let i = 0; i < N; i++) { const k = i * 2; idx.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
     const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map, color: tint || 0xffffff, roughness: 0.9, side: THREE.DoubleSide })); scene.add(m); w.meshes.push(m); return m; }
@@ -118,11 +199,11 @@ export async function run(host, ch, o) {
   ribbon(-RW - 70, -RW, 1.6, 1.6, w.T.meadow, 10, 14, o.chapter === 'c6' ? 0xf2f6fa : 0xffffff); ribbon(RW, RW + 70, 1.6, 1.6, w.T.meadow, 10, 14, o.chapter === 'c6' ? 0xf2f6fa : 0xffffff);
   const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), V = new THREE.Vector3(), SC = new THREE.Vector3();
   const place = (im, i, s, x, sc, ry) => { E.set(0, ry || 0, 0); Q.setFromEuler(E); M4.compose(V.set(cx(s) + x, x > RW || x < -RW ? 1.6 : 0, -s), Q, SC.set(sc, sc, sc)); im.set(i, M4); };
-  for (let i = 0; i < 90; i++) { const side = i % 2 ? 1 : -1; place(w.pines, i, -20 + r() * (L + 100), side * (RW + 2.5 + r() * 24), 0.7 + r() * 0.6, r() * 6); } w.pines.done();
+  for (let i = 0; i < 90; i++) { const side = i % 2 ? 1 : -1, p0 = o.from ? 6 : -20, p1 = o.lock ? L - 6 : L + 100; place(w.pines, i, p0 + r() * (p1 - p0), side * (RW + 2.5 + r() * 24), 0.7 + r() * 0.6, r() * 6); } w.pines.done();
   /* rocks to dodge (none near the gate), the shortcut behind a line of rocks */
-  const sg = r() < 0.5 ? -1 : 1, S1 = multi ? -99 : (ch ? 52 : 26) + r() * (ch ? 10 : 8), S2 = multi ? -98 : S1 + (ch ? 46 : 40), rk = [];   /* gates one after another leave no room for the shortcut */   /* the shortcut fits inside the shorter plain stretch */
+  const sg = r() < 0.5 ? -1 : 1, S1 = multi || o.transit ? -99 : (ch ? 52 : 26) + r() * (ch ? 10 : 8), S2 = multi ? -98 : S1 + (ch ? 46 : 40), rk = [];   /* gates one after another leave no room for the shortcut */   /* the shortcut fits inside the shorter plain stretch */
   for (let s = S1 + 3; s < S2 - 2; s += 6.5) rk.push({ s, x: sg * 3.6, wall: 1 });
-  for (let i = 0; i < 9; i++) { const s = 24 + i * ((ch ? G[G.length - 1] - 22 : L - 30) - 24) / 9 + r() * 6; if (s > S1 - 6 && s < S2 + 4) continue; if (G.some((g) => s > g - 16 && s < g + 8)) continue; rk.push({ s, x: (r() * 2 - 1) * (RW - 2.2) }); }   /* no rock just before a gate: the choice is the buoy, not a dodge */
+  for (let i = 0; i < (o.transit ? 0 : 9); i++) { const s = 24 + i * ((ch ? G[G.length - 1] - 22 : L - 30) - 24) / 9 + r() * 6; if (s > S1 - 6 && s < S2 + 4) continue; if (G.some((g) => s > g - 16 && s < g + 8)) continue; if ((o.lock && s > L - 20) || (o.from && s < 12)) continue; rk.push({ s, x: (r() * 2 - 1) * (RW - 2.2) }); }   /* no rock just before a gate: the choice is the buoy, not a dodge */
   rk.forEach((k, i) => place(w.rocks, i, k.s, k.x, k.wall ? 0.75 : 0.85 + r() * 0.3, r() * 6)); for (let i = rk.length; i < 40; i++) w.rocks.hide(i); w.rocks.done();
   let li = 0; if (!multi) { place(w.lanterns, li++, S1 - 1, sg * 3.6, 1); place(w.lanterns, li++, S2, sg * 3.6, 1); }
   /* the buoy gate: three spans; a lantern between them; a board over each span */
@@ -130,7 +211,8 @@ export async function run(host, ch, o) {
   chs.forEach((c, gi) => { (multi ? [-0.5, 0.5] : [-1.5, -0.5, 0.5, 1.5]).forEach((k) => place(w.lanterns, li++, G[gi], k * SPAN, 1.2));
     c.buoys.forEach((b, i) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: board(b.t), fog: false })); sp.scale.set(4.5, 2.25, 1); sp.position.set(cx(G[gi]) + (i - 1) * SPAN, 4.3, -G[gi]); sp.userData.g = gi; scene.add(sp); w.spans.push(sp); }); });
   for (; li < 10; li++) w.lanterns.hide(li); w.lanterns.done();
-  w.lockgate.position.set(cx(L), 0, -L); w.lockgate.rotation.y = 0; w.lockgate.visible = !dk;
+  w.lockgate.position.set(cx(L), 0, -L); w.lockgate.rotation.y = 0; w.lockgate.visible = !dk && !o.lock;
+  const LKS = buildLocks(w, o, L, md);   /* the lock he leaves (o.from) and the lock he enters (o.lock), real 3D chambers */
   /* STAGE 3, THE HARBOUR: a stone quay across the end of the river, its edge a number line; bollards at the tenths; the town behind */
   w.dockM.forEach((m) => { scene.remove(m); m.geometry.dispose(); if (m.material.map && m.material.map !== w.T.stone) m.material.map.dispose(); m.material.dispose(); }); w.dockM = [];
   for (let i = 0; i < 12; i++) w.bollards.hide(i); for (let i = 0; i < 4; i++) w.houses.hide(i); w.shul.visible = false;
@@ -162,20 +244,23 @@ export async function run(host, ch, o) {
     '<div class="hb-run-hud"><span id="rtime">0.0 s</span>' + (o.best ? '<span>Your best: ' + o.best.toFixed(1) + ' s</span>' : '') + (o.steam ? '<span class="steam">Full steam</span>' : '') + '</div></div>' +
     '<div class="hb-run-why" hidden></div>' +
     '<div class="hb-run-pad"><button class="hb-run-b" data-k="L" aria-label="Steer left">\u25c0</button><button class="hb-run-b" data-k="D" aria-label="Slower">\u25bc</button><button class="hb-run-b" data-k="U" aria-label="More steam">\u25b2</button><button class="hb-run-b" data-k="R" aria-label="Steer right">\u25b6</button>' + (dk ? '<button class="st-go hb-run-tie" id="rtie" hidden>Tie up</button>' : '') + '</div>';
-  d.insertBefore(w.canvas, d.firstChild); if (dk) d.classList.add('dock'); host.appendChild(d);
+  d.insertBefore(w.canvas, d.firstChild); if (dk) d.classList.add('dock'); if (o.transit) d.classList.add('transit');
+  host.insertBefore(d, host.firstChild);   /* first in the page: in the lock the game's card, gauge and buttons stand over it (.lk) */
+  const KL = LKS.enter, XL = LKS.leave, sStop = L + LK * 0.5;
   const tEl = d.querySelector('#rtime'), why = d.querySelector('.hb-run-why');
   /* input: keys held, pointer held on a side or on a button */
   let side = 0; const held = { L: 0, R: 0, U: 0, D: 0 }, KEYS = { ArrowLeft: 'L', a: 'L', A: 'L', ArrowRight: 'R', d: 'R', D: 'R', ArrowUp: 'U', w: 'U', W: 'U', ArrowDown: 'D', s: 'D', S: 'D' };
-  const kd = (e) => { if (run.paused) return; if (dockKey(e)) return; const k = KEYS[e.key]; if (k) { held[k] = 1; e.preventDefault(); } }, ku = (e) => { const k = KEYS[e.key]; if (k) { held[k] = 0; e.preventDefault(); } };
+  const kd = (e) => { if (run.paused || st.ph === 'lock' || st.ph === 'shut') return; if (dockKey(e)) return; const k = KEYS[e.key]; if (k) { held[k] = 1; e.preventDefault(); } }, ku = (e) => { const k = KEYS[e.key]; if (k) { held[k] = 0; e.preventDefault(); } };
   const blur = () => { held.L = held.R = held.U = held.D = 0; side = 0; };   /* a lost keyup (he switched windows) never leaves the boat steering */
   document.addEventListener('keydown', kd); document.addEventListener('keyup', ku); window.addEventListener('blur', blur); document.addEventListener('visibilitychange', blur);
   d.querySelectorAll('.hb-run-b').forEach((b) => { const k = b.dataset.k; b.onpointerdown = (e) => { e.preventDefault(); e.stopPropagation(); if (dockBtn(k, true)) return; held[k] = 1; try { b.setPointerCapture(e.pointerId); } catch (x) {} };
     b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => { held[k] = 0; dockBtn(k, false); }; });
-  w.canvas.onpointerdown = (e) => { const rc = w.canvas.getBoundingClientRect(), f = (e.clientX - rc.left) / rc.width; if (dockBtn(f < 0.5 ? 'L' : 'R', true)) { const up = () => { dockBtn('L', false); w.canvas.removeEventListener('pointerup', up); }; w.canvas.addEventListener('pointerup', up); return; } side = f < 0.4 ? -1 : f > 0.6 ? 1 : 0; try { w.canvas.setPointerCapture(e.pointerId); } catch (x) {} };
+  w.canvas.onpointerdown = (e) => { if (st.ph === 'lock') return; const rc = w.canvas.getBoundingClientRect(), f = (e.clientX - rc.left) / rc.width; if (dockBtn(f < 0.5 ? 'L' : 'R', true)) { const up = () => { dockBtn('L', false); w.canvas.removeEventListener('pointerup', up); }; w.canvas.addEventListener('pointerup', up); return; } side = f < 0.4 ? -1 : f > 0.6 ? 1 : 0; try { w.canvas.setPointerCapture(e.pointerId); } catch (x) {} };
   w.canvas.onpointermove = (e) => { if (!side) return; const rc = w.canvas.getBoundingClientRect(), f = (e.clientX - rc.left) / rc.width; side = f < 0.5 ? -1 : 1; };
   w.canvas.onpointerup = w.canvas.onpointercancel = () => { side = 0; };
   /* the boat's state */
-  const base = [9.5, 11, 12.5][clamp(o.pressure | 0, 0, 2)] * (o.steam ? 1.2 : 1), st = { s: 0, x: 0, vx: 0, v: base * 0.6, t: 0, boost: 0, kick: 0, hits: 0, cut: false, cutSaid: false, gate: !ch, gi: 0, hitAt: -9, lean: 0 };
+  const base = [9.5, 11, 12.5][clamp(o.pressure | 0, 0, 2)] * (o.steam ? 1.2 : 1), st = { s: 0, x: 0, vx: 0, v: base * 0.6, t: 0, boost: 0, kick: 0, hits: 0, cut: false, cutSaid: false, gate: !ch, gi: 0, hitAt: -9, lean: 0, ph: 'river', cb: 0, et: 0 };
+  if (XL) { st.ph = 'exit'; st.s = -LK * 0.5; st.x = BX; st.v = 0; st.cb = 1; }   /* he starts in the lock he just filled; the front gate opens */
   /* DOCKING: at the quay he moves the boat one mark at a time (← → a small mark, Shift or PageUp/PageDown a tenth; the buttons and the sides
      of the screen the same, held to repeat), then ties up (↑, Enter, Space or the Tie up button). Where he ties up is his answer. */
   const dok = dk ? { phase: 'come', dv: 0, tries: 0, first: null, rep: null } : null, tieB = d.querySelector('#rtie');
@@ -188,7 +273,7 @@ export async function run(host, ch, o) {
     if (k === 'U') { tie(); return true; } if (k === 'D') return true; const n = k === 'L' ? -1 : 1; nudge(n); let t0 = 0; dok.rep = setInterval(() => { if (++t0 > 3) nudge(n); }, 110); return true; }
   if (tieB) tieB.onclick = tie;
   let robot = null, done = false, last = performance.now(), np = 0, fpsT = 0, fpsN = 0;
-  function splash(x, s, n, col, up) { const c = new THREE.Color(col || 0xdff2ff); for (let i = 0; i < n; i++) { const k = np++ % 120; w.pp[k * 3] = cx(s) + x + (Math.random() - 0.5) * 1.6; w.pp[k * 3 + 1] = 0.3; w.pp[k * 3 + 2] = -s + (Math.random() - 0.5);
+  function splash(x, s, n, col, up, y0) { const c = new THREE.Color(col || 0xdff2ff); for (let i = 0; i < n; i++) { const k = np++ % 120; w.pp[k * 3] = cx(s) + x + (Math.random() - 0.5) * 1.6; w.pp[k * 3 + 1] = y0 == null ? 0.3 : y0; w.pp[k * 3 + 2] = -s + (Math.random() - 0.5);
     w.pv[k * 3] = (Math.random() - 0.5) * 5; w.pv[k * 3 + 1] = (up || 4) * (0.5 + Math.random()); w.pv[k * 3 + 2] = (Math.random() - 0.5) * 3; w.pl[k] = 0.7 + Math.random() * 0.5; w.pc[k * 3] = c.r; w.pc[k * 3 + 1] = c.g; w.pc[k * 3 + 2] = c.b; } }
   function say(t, ok) { why.hidden = false; why.className = 'hb-run-why ' + (ok ? 'ok' : 'no'); why.textContent = t; clearTimeout(say.t); say.t = setTimeout(() => { why.hidden = true; }, ok ? 1800 : 3600); }
   function resize() { const wd = d.clientWidth || 800, ht = d.clientHeight || 500; renderer.setSize(wd, ht, false); camera.aspect = wd / ht; camera.fov = wd < 600 ? 72 : 60; camera.updateProjectionMatrix(); }
@@ -227,13 +312,30 @@ export async function run(host, ch, o) {
       let steer = held.R - held.L || side, thr = held.U - held.D;
       if (steer || thr > 0 || robot) st.acted = true;   /* his own choice for the next gate: he steered, or pressed ahead */
       if (robot) { const tx = robot.x != null ? robot.x : robot.lane != null ? (robot.lane - 1) * SPAN : st.x; steer = Math.abs(tx - st.x) > 0.3 ? Math.sign(tx - st.x) : 0; thr = robot.thr || 0; }
+      /* THE LOCKS (G-HARBOUR 12-25): leaving one, entering one, and the still boat while he works the water */
+      const inLock = st.ph === 'exit' || st.ph === 'enter' || st.ph === 'shut' || st.ph === 'lock';
+      if (XL) { XL.fO += (XL.fT - XL.fO) * Math.min(1, dt * 2.4); XL.rO += (XL.rT - XL.rO) * Math.min(1, dt * 2.4); setGates(XL); }
+      if (KL) { KL.rO += (KL.rT - KL.rO) * Math.min(1, dt * 2.2); KL.rattle = Math.max(0, KL.rattle - dt); setGates(KL);
+        const was = KL.lv; KL.lv += (KL.tgt - KL.lv) * Math.min(1, dt * (KL.inst ? 30 : 3.2)); KL.water.position.y = KL.lv * HH;
+        if (!o.calm && Math.abs(KL.tgt - KL.lv) > 0.004 && Math.random() < dt * 30) { const up = KL.tgt > was;   /* the paddles: water pours in at the front gate, or runs out at the rear */
+          splash((Math.random() - 0.5) * CW * 0.8, up ? L + LK - 0.7 : L + 0.7, 3, 0xe8f6ff, up ? 3.5 : 1.5, KL.lv * HH + 0.15); } }
+      if (st.ph === 'exit') { st.et += dt; steer = 0; st.v = 0; st.t -= dt; if (st.et > 0.35 && XL.fT < 1) { XL.fT = 1; if (o.onGate) o.onGate('open'); }
+        if (XL.fO > 0.72) { st.ph = 'out'; st.v = base * 0.35; } }
+      if (st.ph === 'out' || st.ph === 'exit') { st.cb = Math.max(0, st.cb - dt * (st.ph === 'out' ? 0.8 : 0)); if (st.s > 2) st.ph = 'river'; }
+      if (KL && st.ph === 'river' && st.s >= L - 18) { st.ph = 'enter'; st.e0 = st.s; st.boost = 0; if (o.onGate) o.onGate('in'); }
+      if (st.ph === 'enter') { steer = 0; st.x += (BX - st.x) * Math.min(1, dt * 2.6); st.vx = 0; st.v = Math.min(st.v, Math.max(0.9, (sStop - st.s) * 1.25)); st.t -= dt;
+        st.cb = sm((st.s - st.e0) / (sStop - st.e0));
+        if (st.s >= sStop - 0.04) { st.s = sStop; st.v = 0; st.ph = 'shut'; KL.rT = 0; if (o.onGate) o.onGate('shut'); } }
+      if (st.ph === 'shut' || st.ph === 'lock') { steer = 0; st.vx = 0; st.v = 0; st.s = sStop; st.x += (BX - st.x) * Math.min(1, dt * 4); st.t -= dt; st.cb = 1;
+        if (st.ph === 'shut' && KL.rO < 0.04) { st.ph = 'lock'; d.classList.add('lk'); arrive(); } }
       st.vx += (steer * 8 - st.vx) * Math.min(1, dt * 7);                     /* responsive: full sideways speed in about a tenth of a second */
       st.cut = st.s > S1 && st.s < S2 && sg * st.x > 4.8;
-      const push = clamp((st.cut ? 0 : drift(st.s)) - bend(st.s) * Math.min(st.v, base * 1.35) ** 2 * 2.5, -4, 4);   /* never more than half his steering: he can always hold his line */   /* the cross-current and the bend push him outward (a boost does not push harder than full steam: G-HARBOUR 12-23, gates close together) */
-      st.x = clamp(st.x + (st.vx + push) * dt, -RW + 1.3, RW - 1.3);
-      if (Math.abs(st.x) >= RW - 1.31 && st.s - st.hitAt > 1.2) { st.hitAt = st.s; st.v *= 0.8; splash(st.x + Math.sign(st.x) * 0.8, st.s, 10); }   /* the wall scrapes */
+      const push = inLock || st.ph === 'out' ? 0 : clamp((st.cut ? 0 : drift(st.s)) - bend(st.s) * Math.min(st.v, base * 1.35) ** 2 * 2.5, -4, 4);   /* never more than half his steering: he can always hold his line */   /* the cross-current and the bend push him outward (a boost does not push harder than full steam: G-HARBOUR 12-23, gates close together) */
+      const xw = st.s < 1.5 && XL || st.s > L - 2 && KL ? CW / 2 - 1.05 : RW - 1.3;   /* inside a chamber the walls are close */
+      st.x = clamp(st.x + (st.vx + push) * dt, -xw, xw);
+      if (!inLock && Math.abs(st.x) >= RW - 1.31 && st.s - st.hitAt > 1.2) { st.hitAt = st.s; st.v *= 0.8; splash(st.x + Math.sign(st.x) * 0.8, st.s, 10); }   /* the wall scrapes */
       const target = base * (thr > 0 ? 1.35 : thr < 0 ? 0.5 : 1) * (st.cut ? 1.3 : 1) * (st.boost > 0 ? 1.6 : 1);
-      st.v += (target - st.v) * Math.min(1, dt * (st.boost > 0 ? 3 : 1.4)); st.boost -= dt; st.s += st.v * dt; st.t += dt;
+      if (!inLock) st.v += (target - st.v) * Math.min(1, dt * (st.boost > 0 ? 3 : 1.4)); st.boost -= dt; st.s += st.v * dt; st.t += dt;
       /* G-HARBOUR 12-24 (no idle credit, MONDAY 05:01): the boat never drifts through a gate on its own. If he has not steered since the
          last gate, it holds just before the buoys (the clock stops) until he steers into the gap he chose, or presses up to go on. */
       if (!st.acted && st.gi < chs.length && st.s >= G[st.gi] - 12) { st.s = G[st.gi] - 12; st.v = 0; st.t -= dt; st.holdSaid = (st.holdSaid || 0) - dt; if (!(st.holdSaid > 0)) { st.holdSaid = 1.5; say('Steer into the gap you choose (\u2190 \u2192), or press \u2191 to go.', true); } } st.kick = Math.max(0, st.kick - dt * 2);
@@ -252,7 +354,8 @@ export async function run(host, ch, o) {
         if (st.gi < chs.length) { const nx = st.gi; setTimeout(() => { if (done) return; const a = d.querySelector('#rask'); if (a) a.innerHTML = askH(chs[nx], nx); why.hidden = true; if (o.onAsk) o.onAsk(chs[nx], nx); }, 600); } }
       /* the boat, the ghost, the camera */
       const bx = cx(st.s) + st.x, h = hd(st.s); st.lean += ((-st.vx - push) * 0.035 - st.lean) * Math.min(1, dt * 5);
-      w.boat.position.set(bx, 0.05 + Math.sin(st.t * 2.2) * 0.06, -st.s); w.boat.rotation.set(Math.sin(st.t * 1.7) * 0.02 + (st.boost > 0 ? -0.06 : 0), -Math.atan(h) - st.vx * 0.03, st.lean);
+      const by = KL && st.s > L - 1 ? KL.lv * HH : 0, bob = Math.sin(performance.now() / 1000 * 2.2) * 0.06;
+      w.boat.position.set(bx, by + 0.05 + bob, -st.s); w.boat.rotation.set(Math.sin(st.t * 1.7) * 0.02 + (st.boost > 0 ? -0.06 : 0), -Math.atan(h) - st.vx * 0.03, st.lean);
       const gs = o.best ? clamp(L * st.t / o.best, 0, L) : -100; w.ghostG.visible = !!o.best && gs > 0 && gs < L - 2; w.ghostG.position.set(cx(gs) + sg * -2.4, 0.05, -gs); w.ghostG.rotation.y = -Math.atan(hd(gs));
       const sh = st.kick * 0.25 * Math.sin(st.t * 60), fovPush = st.boost > 0 ? 6 : 0;
       /* at the harbour the camera stops at the waiting spot, rises, and keeps the whole quay edge (0 to 1) on screen */
@@ -263,6 +366,13 @@ export async function run(host, ch, o) {
       const ql = dkStep >= 100 ? [cx(QS), 1.0, -QS] : [qp[0], 1.5, -QS];
       camera.position.set(cp[0] + (qp[0] - cp[0]) * qf, cp[1] + (qp[1] - cp[1]) * qf, cp[2] + (qp[2] - cp[2]) * qf);
       camera.lookAt(cl[0] + (ql[0] - cl[0]) * qf, cl[1] + (ql[1] - cl[1]) * qf, cl[2] + (ql[2] - cl[2]) * qf);
+      const lkk = st.cb > 0 || st.cP ? (st.ph === 'exit' || st.ph === 'out' || st.ph === 'river' ? XL : KL) : null;
+      if (lkk) { const lc = lockCam(lkk, ph, st.ph === 'enter' || st.ph === 'shut'), f = st.cb, P0 = camera.position.clone(), D0 = new THREE.Vector3(); camera.getWorldDirection(D0);
+        const T0 = P0.clone().add(D0.multiplyScalar(20)), Pl = new THREE.Vector3(...lc.p).add(V.set(sh, 0, 0)), Tl = new THREE.Vector3(...lc.l);
+        const Pd = P0.clone().lerp(Pl, f), Td = T0.lerp(Tl, f), sm2 = Math.min(1, dt * 2.6);   /* eased, so the wide look at the gate becomes the working look smoothly */
+        if (!st.cP) { st.cP = Pd.clone(); st.cT = Td.clone(); } else { st.cP.lerp(Pd, sm2); st.cT.lerp(Td, sm2); }
+        camera.position.copy(st.cP); camera.lookAt(st.cT); if (!(st.cb > 0) && st.cP.distanceTo(Pd) < 0.05) st.cP = null; } else st.cP = null;
+      if (st.ph === 'lock') { camera.updateMatrixWorld(); gaugeAt(); }
       if (mark) { mark.visible = !!dok && dok.phase !== 'come'; mark.position.x = cx(st.s) + st.x; }
       if (Math.abs(camera.fov - ((d.clientWidth < 600 ? 72 : 60) + fovPush)) > 0.3) { camera.fov += (((d.clientWidth < 600 ? 72 : 60) + fovPush) - camera.fov) * 0.1; camera.updateProjectionMatrix(); }
       w.sky.position.set(camera.position.x, 40, camera.position.z);
@@ -271,18 +381,48 @@ export async function run(host, ch, o) {
       if (st.v > 6 && Math.random() < dt * 14) splash(st.x + (Math.random() - 0.5) * 1.2, st.s - 1.6, 2, 0xffffff, 2);   /* the wake */
       for (let k = 0; k < 120; k++) { if (w.pl[k] <= 0) { w.pp[k * 3 + 1] = -50; continue; } w.pl[k] -= dt; w.pv[k * 3 + 1] -= 14 * dt; w.pp[k * 3] += w.pv[k * 3] * dt; w.pp[k * 3 + 1] += w.pv[k * 3 + 1] * dt; w.pp[k * 3 + 2] += w.pv[k * 3 + 2] * dt; }
       w.pg.attributes.position.needsUpdate = true; w.pg.attributes.color.needsUpdate = true;
-      tEl.textContent = st.t.toFixed(1) + ' s';
+      if (!inLock) tEl.textContent = st.t.toFixed(1) + ' s';
       renderer.render(scene, camera);
-      if (st.s >= L - 3) return finish(false);
+      if (!KL && st.s >= L - 3) return finish(false);
       requestAnimationFrame(frame);
     }
-    function finish(gone) {
+    /* the lock reached: the game asks its question right here; it drives the water with the lock's api */
+    function arrive() {
+      const out = Object.assign({ time: +st.t.toFixed(1), hits: st.hits, shortcut: st.cutSaid, beat: !!(o.best && st.t < o.best) }, result);
+      if (o.onArrive) o.onArrive(lockApi, out);
+    }
+    /* the gauge post's screen place: the game's crisp gauge (an svg) is laid exactly over the board in the chamber */
+    const GP = new THREE.Vector3(); let gEl = null, lEl = null, gLast = '';
+    function gaugeAt() {   /* a perspective map (matrix3d) of the 300 x 1000 svg onto the post's face: crisp marks, fixed to the post */
+      if (!gEl || !KL) return; const z = -(L + PZ) + 0.09, u0 = CW / 2 - 0.62 - 0.39 - 36 * 0.78 / 96, uw = 300 * 0.78 / 96, wd = d.clientWidth, ht = d.clientHeight;
+      const yv = (v) => KL.zero + HH * (980 - v) / 960, pts = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([u, v]) => { GP.set(u0 + u * uw, yv(v * 1000), z).project(camera); return [(GP.x + 1) / 2 * wd, (1 - GP.y) / 2 * ht, GP.z]; });
+      if (pts.some((q) => q[2] > 1)) return;
+      const [x0, y0] = pts[0], [x1, y1] = pts[1], [x2, y2] = pts[2], [x3, y3] = pts[3], dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2, sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3, den = dx1 * dy2 - dx2 * dy1;
+      const g = (sx * dy2 - dx2 * sy) / den, h = (dx1 * sy - sx * dy1) / den, a = x1 - x0 + g * x1, b = x3 - x0 + h * x3, dd = y1 - y0 + g * y1, e = y3 - y0 + h * y3;
+      const m = [a / 300, dd / 300, 0, g / 300, b / 1000, e / 1000, 0, h / 1000, 0, 0, 1, 0, x0, y0, 0, 1].map((v) => +v.toFixed(6)), key = m.map((v) => v.toFixed(3)).join();
+      if (key === gLast) return; gLast = key;
+      Object.assign(gEl.style, { left: '0px', top: '0px', right: 'auto', width: '300px', height: '1000px', transformOrigin: '0 0', transform: 'matrix3d(' + m.join(',') + ')' });
+      if (lEl) { const lw = Math.max(96, Math.min(130, wd * 0.11)), lx = Math.min(x0, x3); Object.assign(lEl.style, { left: Math.max(4, lx - lw - 8).toFixed(1) + 'px', top: Math.max(170, y0).toFixed(1) + 'px', width: lw + 'px', right: 'auto' }); }
+    }
+    const lockApi = {
+      level(f, inst) { if (!KL) return; KL.tgt = clamp(f, 0, 1); KL.inst = !!inst; },
+      bindGauge(g, l) { gEl = g; lEl = l; gLast = ''; },
+      win() { if (!KL) return; const y = KL.lv * HH; splash(BX, sStop + 1.5, 36, 0xffd34d, 7, y + 0.6); [-1, 1].forEach((sd) => splash(sd * CW / 2, L + LK, 14, 0xffd34d, 6, TOP + 0.4)); },
+      miss(kind) { if (!KL) return; const y = KL.lv * HH; st.kick = 1;
+        if (kind === 'high') { for (let i = -2; i <= 2; i++) splash(i * 1.1, L + LK - 0.4, 9, 0xe8f6ff, 7, y + 0.3); }   /* too high: the water surges against the front gate and over */
+        else if (kind === 'low') splash(BX, sStop - 2.2, 22, 0xc8a46a, 4, y + 0.2);   /* too low: the keel scrapes the sill */
+        else KL.rattle = 0.7; },   /* a wrong reading or number: the gates rattle */
+      release() { if (!KL) return; w.exitH = KL.lv * HH; finish(false, true); },
+      phase: () => st.ph
+    };
+    function finish(gone, rel) {
       if (done) return; done = true; document.removeEventListener('keydown', kd); document.removeEventListener('keyup', ku); window.removeEventListener('resize', resize); window.removeEventListener('blur', blur); document.removeEventListener('visibilitychange', blur);
       const out = Object.assign({ time: +st.t.toFixed(1), hits: st.hits, shortcut: st.cutSaid, beat: !!(o.best && st.t < o.best) }, result);
       if (gone) { resolve(out); return; }
+      if (rel) { d.remove(); if (o.onDone) o.onDone(out); resolve(out); return; }   /* out of the lock: the next reach takes the same canvas at once */
       setTimeout(() => { d.remove(); if (o.onDone) o.onDone(out); resolve(out); }, 450);
     }
-    api.drive = (t) => { robot = t; }; api.state = () => ({ dock: dok ? { k: dk.k, dv: dok.dv, phase: dok.phase, tries: dok.tries, first: dok.first, step: dkStep } : null, acted: !!st.acted, s: st.s, x: st.x, v: st.v, L, gate: G[Math.min(st.gi, G.length - 1)] || GATE, gates: G.length, gi: st.gi, hits: st.hits, last: result.gates[result.gates.length - 1] || null, boost: +st.boost.toFixed(2), cut: st.cut, t: st.t, base, rocks: rk.map((k) => ({ s: k.s, x: k.x, wall: !!k.wall })), sg, S1, S2, right: st.gi < chs.length ? chs[st.gi].buoys.findIndex((b) => b.ok) : -1, gated: st.gi > 0, cam: camera.position.toArray().map((v) => +v.toFixed(1)), spans: w.spans.map((sp) => [sp.visible, +sp.material.opacity.toFixed(2)].concat(sp.position.toArray().map((v) => +v.toFixed(1)))) });
+    api.drive = (t) => { robot = t; }; api.lock = lockApi; api.state = () => ({ ph: st.ph, lock: KL ? { lv: +KL.lv.toFixed(3), tgt: KL.tgt } : null, dock: dok ? { k: dk.k, dv: dok.dv, phase: dok.phase, tries: dok.tries, first: dok.first, step: dkStep } : null, acted: !!st.acted, s: st.s, x: st.x, v: st.v, L, gate: G[Math.min(st.gi, G.length - 1)] || GATE, gates: G.length, gi: st.gi, hits: st.hits, last: result.gates[result.gates.length - 1] || null, boost: +st.boost.toFixed(2), cut: st.cut, t: st.t, base, rocks: rk.map((k) => ({ s: k.s, x: k.x, wall: !!k.wall })), sg, S1, S2, right: st.gi < chs.length ? chs[st.gi].buoys.findIndex((b) => b.ok) : -1, gated: st.gi > 0, cam: camera.position.toArray().map((v) => +v.toFixed(1)), spans: w.spans.map((sp) => [sp.visible, +sp.material.opacity.toFixed(2)].concat(sp.position.toArray().map((v) => +v.toFixed(1)))) });
     api.finish = () => finish(false); api.el = d;
     requestAnimationFrame((t) => { last = t; frame(t); });
   });
