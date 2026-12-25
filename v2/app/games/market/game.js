@@ -32,7 +32,19 @@
   var FRONT = { stall: [0, 'The fruit shop'], shelf: [0, 'The fruit shop'], ribbon: [1, 'The ribbon shop'], signs: [2, 'The sign-maker\'s shop'] };
   /* the tower's blank clock face in g1-clock-tower-town-bg (1100x550): centre and radius as parts of the picture */
   var FACE = { x: 0.6425, y: 0.2556, r: 0.043, w: 1100, h: 550 };
-  var RUN = 8, FINAL = 3, RUSH = 3;
+  var RUN = 8, FINAL = 3, RUSH = 5;   /* ADOPTED 19:43: the rush errand is the last of mission 2, so its shortcut alley opens the race home (mission 2 keeps its 3 corners) */
+  /* GAMES 2.0 (Meir 19:43 ET, ADOPTED 19:43 in GAMES-2-REBUILD.md): every run is three missions, each its own place, tool and goal,
+     the shop's skill in each. The stretch that leads to errand i belongs to mission mOf(i - 1). 1 THE SHOP RUN: the market square,
+     errands 1-3 at the shop counter (his hands on the ribbons, clock hands, coins, rulers, cups). 2 THE CLOCK-TOWER LANES: the old town,
+     a corner on every stretch, the shop's skill picks the way. 3 THE RACE HOME: the street at sunset, the last three errands and the
+     race to Zeidy's door. A mission star each for the skill (at most one miss; at the corners at most one wrong way), never for time. */
+  var MISSION = [null,
+    { name: 'The Shop Run', bg: '/pics/g1-market-square-bg.webp', go: 'Mission 1: The Shop Run. Load 3 parcels for Zeidy.', ms: ['apples', 'clean'] },
+    { name: 'The Clock-Tower Lanes', bg: '/pics/g1-clock-tower-town-bg.webp', go: 'Mission 2: The Clock-Tower Lanes. Pick the right way at every corner.', ms: ['sure'] },
+    { name: 'The Race Home', bg: '/pics/mkt-street-evening.webp', go: 'Mission 3: The Race Home. Beat Dovi to Zeidy\'s door!', ms: ['pass', 'clean'] }];
+  function mOf(at) { return at <= 1 ? 1 : at <= 4 ? 2 : 3; }   /* the stretch after errand at+1 (at -1 = from Zeidy's house to the first shop) */
+  function mErr(i) { return i <= 2 ? 1 : i <= 5 ? 2 : 3; }     /* errand i (0-7): the errand at the end of a stretch belongs to that stretch's mission */
+  function mStar(m) { return m === 2 ? R.mCorner[1] > 0 && R.mCorner[1] - R.mCorner[0] <= 1 && R.mMiss[2] <= 1 : R.mMiss[m] <= 1; }
   var Q = new URLSearchParams(location.search), FROM = Q.get('from') === 'lesson';
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var STARS = {}; try { STARS = JSON.parse(localStorage.getItem('mk-stars') || '{}'); } catch (e) {}
@@ -174,7 +186,7 @@
     S.mount({ grower: { label: 'Errands', slots: RUN }, key: 'market' });
     lastDone = 0;
     R = { lv: lv, l: l, done: 0, firsts: 0, misses: 0, final: false, k: 0, quick: 0, trick: -1, tricks: 0, gold: [], rushed: false,
-      race: { rival: -0.65, secs: 0, apples: 0, bumps: 0 }, boost: 0, short: false, lane: 1, drove: false, turbo: 0, corners: 0, cornersRight: 0, missions: 0, paused: false };   /* G-MARKET: the race to Zeidy's door (drive.js) */
+      race: { rival: -0.65, secs: 0, apples: 0, bumps: 0 }, boost: 0, short: false, lane: 1, drove: false, turbo: 0, corners: 0, cornersRight: 0, missions: 0, paused: false, mNow: 0, mMiss: [0, 0, 0, 0], mCorner: [0, 0] };   /* G-MARKET: the race to Zeidy's door (drive.js) */
     if (window.MKDRIVE) window.MKDRIVE.reset();
     var sh = SHOP[l.shop];
     $('#ui').innerHTML = '<div class="mk-play mk-s-' + l.shop + '" id="play">' +
@@ -401,10 +413,12 @@
     /* GAMES 2.0 THE CORNER (corner.js): every other stretch forks at a corner where this shop's skill picks the way */
     /* G-MARKET-5 (2026-12-25; REV-G-MARKET-G2 SHOULD '6 of 8 stretches have no skill'): a corner every other stretch (4 of the 8, not 2);
        the home stretch stays a plain race to Zeidy's door */
-    var corner = !short && at < RUN - 1 && at % 2 === 0 && window.MKCORNER ? window.MKCORNER.make(R.lv) : null;
-    DR.run({ k: Math.max(0, at + 1), run: RUN, bg: SHOP[R.l.shop].bg, boost: 0, short: short, turbo: R.turbo, corner: corner, bell: raceWins() > 0, springs: missionsAll() >= 5, newSprings: missionsAll() >= 5 && !seenSprings(), final: R.final || at >= RUN - FINAL - 1, rival: R.race.rival, at: at, home: at >= RUN - 1,
+    var m = mOf(at), M = MISSION[m], fresh = m !== R.mNow; R.mNow = m;
+    var corner = !short && m === 2 && window.MKCORNER ? window.MKCORNER.make(R.lv) : null;   /* ADOPTED 19:43: a corner on every stretch of mission 2 */
+    if (fresh) { S.banner('<b>Mission ' + m + ':</b> ' + esc(M.name)); if (K) K.sound('sfx-bell-1', 0.4); }
+    DR.run({ k: Math.max(0, at + 1), run: RUN, bg: M.bg, mission: m, mline: fresh ? M.go : '', ms: M.ms, boost: 0, short: short, turbo: R.turbo, corner: corner, bell: raceWins() > 0, springs: missionsAll() >= 5, newSprings: missionsAll() >= 5 && !seenSprings(), final: R.final || at >= RUN - FINAL - 1, rival: R.race.rival, at: at, home: at >= RUN - 1,
       speed: window.GKIT_SPEED || 1, first: !R.drove && !seenDrive(), lvl2: /^m2-/.test(R.lv), lane: R.lane, onTick: function (r) { dovi(r.rival); } },
-      function (res) { if (R !== run) return; R.turbo = res.turbo || 0; if (res.corner) { R.corners++; if (res.corner.ok) R.cornersRight++; }
+      function (res) { if (R !== run) return; R.turbo = res.turbo || 0; if (res.corner) { R.corners++; if (res.corner.ok) R.cornersRight++; R.mCorner[1]++; if (res.corner.ok) R.mCorner[0]++; }
         if (missionsAll() >= 5) try { localStorage.setItem('mk-springs', '1'); } catch (x) {}
         if (res.mission && res.mission.done) { R.missions++; try { localStorage.setItem('mk-missions', String(missionsAll() + 1)); } catch (x) {} }
         R.race.rival = res.rival; R.race.secs += res.secs; R.race.apples += res.apples; R.race.bumps += res.bumps; R.lane = res.lane;
@@ -440,7 +454,7 @@
       if (cur.rush && !cur.missed) R.short = true;   /* the rush errand right the first time opens the shortcut through the alley */
       setTimeout(function () { drive(R.done - 1, next); }, cur.missed ? 1400 : zoom ? 600 : 1100);
     } else {
-      cur.missed = true; R.misses++; S.wrong(el); hud();
+      cur.missed = true; R.misses++; R.mMiss[mErr(R.done)]++; S.wrong(el); hud();
       if (ST) ST.miss();   /* the top parcel tumbles off; a goat on the road bumps the wagon */
       R.done = Math.max(0, R.done - (R.l.boss ? 2 : 1)); road(); if (ST) ST.pile(R.done, RUN);   /* the wagon jolts back one shop (two on the last street, REV2/REV3: the clock is against him); its lamps go out */
       var w = $('#play'); w.classList.remove('mk-jolt'); void w.offsetWidth; w.classList.add('mk-jolt');
@@ -517,7 +531,7 @@
       [].forEach.call(document.querySelectorAll('.st-banner, .mk-trick'), function (x) { x.remove(); });
       var l = R.l, nx = B.levels[l.n + 1];
       $('#ui').innerHTML = '<div class="mk-end" style="background-image:url(' + PIC.door + ')"><div class="mk-end-in"><h1>' + (stars === 3 ? 'Every errand done!' : 'The wagon is home!') + '</h1>' + S.finish(stars) +
-        '<p class="mk-sub">' + (R.misses ? R.misses + (R.misses === 1 ? ' miss' : ' misses') + ' on the way.' : 'No misses at all!') + '</p>' + race() +
+        '<p class="mk-sub">' + (R.misses ? R.misses + (R.misses === 1 ? ' miss' : ' misses') + ' on the way.' : 'No misses at all!') + '</p>' + missionLine() + race() +
         (FROM ? '<button class="mk-gold" id="back">Back to the lesson</button>' :
           (nx ? '<button class="mk-gold" id="nx">Next shop: ' + esc(nx.name) + '</button>' : '') + '<button class="mk-plain" id="street">The street</button><button class="mk-plain" id="redo">' + (R.race.rival < RUN ? 'Play this shop again' : 'Race Dovi again') + '</button>') + '</div></div>';
       if (FROM) $('#back').onclick = backToLesson;
@@ -532,12 +546,13 @@
     /* G-MKT: every lamp on the street flares with sparks first (about a second; none in Calm) */
     if (ST && !(K && K.still && K.still())) { ST.finale(); setTimeout(fin, 1100); } else fin();
   }
+  function missionLine() { return '<p class="mk-mstars">' + [1, 2, 3].map(function (m) { return (mStar(m) ? '⭐ ' : '☆ ') + esc(MISSION[m].name); }).join(' · ') + '</p>'; }
   /* the race result: a line of its own, never instead of the stars (MONDAY: medals never stand in for getting the math right) */
   function race() { var won = R.race.rival < RUN, best = {}; try { best = JSON.parse(localStorage.getItem('mk-race') || '{}') || {}; } catch (x) {}
     var b = best[R.lv] || { wins: 0, apples: 0 }, had = !!best[R.lv], rec = R.race.apples > b.apples; if (won) b.wins++; if (rec) b.apples = R.race.apples; best[R.lv] = b;
     try { localStorage.setItem('mk-race', JSON.stringify(best)); } catch (x) {}
     return '<p class="mk-race' + (won ? ' won' : '') + '"><img src="' + PIC.dovi + '" alt="">' + (won ? 'You beat Dovi to Zeidy\'s door!' : 'Dovi got there first with the challos. Race him again!') +
-      '<span>' + (R.corners ? 'Corners the right way: ' + R.cornersRight + ' of ' + R.corners + ' · ' : '') + (R.missions ? 'Missions: ' + R.missions + ' · ' : '') + R.race.apples + (R.race.apples === 1 ? ' apple' : ' apples') + ' picked up' + (had && rec && R.race.apples ? ' · a new best!' : '') + (b.wins ? ' · races won here: ' + b.wins : '') + '</span></p>'; }
+      '<span>' + (R.corners ? 'Corners the right way: ' + R.cornersRight + ' of ' + R.corners + ' · ' : '') + (R.missions ? 'Street goals: ' + R.missions + ' · ' : '') + R.race.apples + (R.race.apples === 1 ? ' apple' : ' apples') + ' picked up' + (had && rec && R.race.apples ? ' · a new best!' : '') + (b.wins ? ' · races won here: ' + b.wins : '') + '</span></p>'; }
   function backToLesson() { hush(); window.parent.postMessage('half-done', location.origin); }
 
   /* ---------- GAMES 2.0: PAUSE / TAKE A BREAK (HoS 2:33 PM: one obvious control; time stops; resume the very same state; nothing earned) ----------
@@ -561,7 +576,7 @@
   document.addEventListener('visibilitychange', function () { if (document.hidden && R && $('#play') && !R.paused) pause(true); });
 
   window.addEventListener('resize', place);
-  window.__market = { B: B, pause: function (on) { pause(on); }, state: function () { return { paused: !!(R && R.paused), turbo: R && R.turbo, corners: R && R.corners, cornersRight: R && R.cornersRight, corner: window.MKDRIVE && window.MKDRIVE.corner, race: R && R.race, drive: window.MKDRIVE && { stats: window.MKDRIVE.stats, running: window.MKDRIVE.running, fps: window.MKDRIVE.fps, kit: window.MKDRIVE.kit() }, lv: R && R.lv, taught: R && R.taught || 0, done: R && R.done, firsts: R && R.firsts, cur: cur && { e: cur.e, rev: cur.rev, missed: cur.missed, seq: cur.seq, a: cur.a, tray: cur.tray, rush: cur.rush }, gold: R && R.gold.length, rushed: R && R.rushed, quick: R && R.quick, tricks: R && R.tricks, stage: { firstTry: S.firstTry, cents: S.cents } }; }, map: function () { map(); } };
+  window.__market = { B: B, pause: function (on) { pause(on); }, state: function () { return { paused: !!(R && R.paused), turbo: R && R.turbo, corners: R && R.corners, cornersRight: R && R.cornersRight, mission: R && { now: R.mNow, miss: R.mMiss.slice(), corner: R.mCorner.slice(), stars: R ? [1, 2, 3].map(mStar) : null }, corner: window.MKDRIVE && window.MKDRIVE.corner, race: R && R.race, drive: window.MKDRIVE && { stats: window.MKDRIVE.stats, running: window.MKDRIVE.running, fps: window.MKDRIVE.fps, kit: window.MKDRIVE.kit() }, lv: R && R.lv, taught: R && R.taught || 0, done: R && R.done, firsts: R && R.firsts, cur: cur && { e: cur.e, rev: cur.rev, missed: cur.missed, seq: cur.seq, a: cur.a, tray: cur.tray, rush: cur.rush }, gold: R && R.gold.length, rushed: R && R.rushed, quick: R && R.quick, tricks: R && R.tricks, stage: { firstTry: S.firstTry, cents: S.cents } }; }, map: function () { map(); } };
   /* the handoff: a 2.0 lesson opens its shop by itself (?lv=<id> or ?skill=<code>) */
   var want = Q.get('lv') || '', sk = Q.get('skill') || '';
   var lv = B.by[want] ? want : (B.levels.filter(function (l) { return l.skill === sk; })[0] || {}).id;

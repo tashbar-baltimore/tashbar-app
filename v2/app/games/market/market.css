@@ -388,6 +388,8 @@ button.mk-tk { cursor: pointer; border-radius: 6px; } button.mk-tk:hover { backg
 .mk-race { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; margin: 4px 0 10px; font-weight: 700; font-size: 19px; }
 .mk-race img { height: 44px; }
 .mk-race span { flex-basis: 100%; font-weight: 500; font-size: 16px; opacity: .85; }
+.mk-mstars { margin: 2px 0 6px; font-weight: 800; font-size: 19px; }
+@media (max-width: 600px) { .mk-mstars { font-size: 16px; } }
 .mk-race.won { color: #1f7a2e; }
 @media (max-width: 760px) { .mk-hop { width: 78px; height: 78px; right: 12px; bottom: 14px; font-size: 19px; } .mk-dhint { top: 152px; font-size: 16px; white-space: normal; width: 86vw; text-align: center; }
   .mk-dovi { width: 40px; bottom: 34px; } }

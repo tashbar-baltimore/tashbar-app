@@ -121,6 +121,7 @@
     var behind = (o.rival || 0) > (o.at || 0) + 0.05, MS = [{ id: 'apples', t: 'Pick up 3 apples' }, { id: 'clean', t: 'No bumps on this street' }].concat(behind ? [{ id: 'pass', t: 'Pass Dovi' }] : []);
     /* G-MARKET-5 (2026-12-25; REV-G-MARKET-G2 SHOULD 'missions can be done without skill'): on a corner stretch the mission IS the skill:
        read Zeidy's sign and pick the right way before the wagon has to stop and wait for him. */
+    if (o.ms) { MS = MS.filter(function (x) { return o.ms.indexOf(x.id) >= 0; }); if (!MS.length) MS = [{ id: 'clean', t: 'No bumps on this street' }]; }   /* ADOPTED 19:43: each mission keeps its own kind of street goal */
     if (C) MS = [{ id: 'sure', t: 'Pick the right way before the wagon stops' }];
     var mis = o.k >= 1 && !o.short ? MS[(Math.random() * MS.length) | 0] : null, misDone = false, passedHere = 0;
     var cs = C ? { x: o.cx, shown: false, chose: false, passed: false, wait: false, settle: 0, glow: 0, banner: '', bannerT: 0, lane: -1, ok: null } : null;
@@ -129,13 +130,13 @@
     var sparks = [], words = [], stats = { bumps: 0, apples: 0, near: 0 }, rivalLane = 0, rivalWob = 0, rivalGo = 0, wasAhead = null, finished = false, homeSaid = false, tightSaid = false;
     D.running = true; D.paused = false; D.stats.stretches++; if (o.short) { D.stats.shortcuts++; note('shortcut'); } if (o.boost) { D.stats.boosts++; note('boost' + o.boost); }
     play.classList.add('mk-driving'); cv.classList.remove('out'); hopBtn.hidden = false;
-    var line = o.short ? 'The shortcut! Through the alley!' : o.boost === 2 ? 'Shmuli races ahead!' : o.boost ? 'First try! Shmuli runs faster!' : o.final ? 'Faster now: the clock is ticking toward four!' : '';
+    var line = o.mline ? o.mline : o.short ? 'The shortcut! Through the alley!' : o.boost === 2 ? 'Shmuli races ahead!' : o.boost ? 'First try! Shmuli runs faster!' : o.final ? 'Faster now: the clock is ticking toward four!' : '';
     var touch = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
     if (!line && turbo) line = 'You have ' + (turbo === 1 ? 'a turbo' : '2 turbos') + '. Fire one when the street is clear!';
     if (o.newSprings) line = 'Spring wheels! Now you can hop right over a goat.';
-    if (!line && mis) line = 'Mission: ' + mis.t + '!';
+    if (!line && mis) line = 'Goal: ' + mis.t + '!';
     hint.innerHTML = o.first ? (touch ? '<b>Steer:</b> tap a lane. <b>Hop:</b> Hop. <b>Hold</b> Fast or Slow.' : '<b>Steer:</b> ↑ ↓ <b>Hop:</b> Space. <b>Hold</b> → faster, ← slower. <b>T</b> turbo.') : line ? '<b>' + line + '</b>' : '';
-    hint.classList.toggle('on', !!hint.innerHTML); clearTimeout(hint._t); hint._t = setTimeout(function () { hint.classList.remove('on'); }, o.first ? 5500 / SPEED : 2400 / SPEED);
+    hint.classList.toggle('on', !!hint.innerHTML); clearTimeout(hint._t); hint._t = setTimeout(function () { hint.classList.remove('on'); }, o.first ? 5500 / SPEED : (o.mline ? 4200 : 2400) / SPEED);
     var tBtn = ctl.querySelector('.mk-turbo'), bBtn = ctl.querySelector('.mk-bell');
     function tools() { tBtn.querySelector('b').textContent = turbo; tBtn.classList.toggle('ready', turbo > 0); tBtn.classList.toggle('on', tb > 0); tBtn.disabled = turbo <= 0;
       bBtn.hidden = !bellOk || !!(cs && cs.shown && !cs.passed); bBtn.disabled = bellUsed; }   /* the bell steps aside while the corner signs are up */
@@ -331,7 +332,7 @@
         cx.lineWidth = 6; cx.strokeStyle = 'rgba(60,30,10,0.85)'; cx.strokeText(w.text, x, y); cx.fillStyle = w.big ? '#ffd65a' : '#fff'; cx.fillText(w.text, x, y); cx.restore(); return true; });
       /* the mission chip (top left) and its payoff */
       if (mis && !misDone && (mis.id === 'apples' ? stats.apples >= 3 : mis.id === 'pass' ? passedHere > 0 : false)) missionDone(g);
-      if (mis && (!cs || !cs.shown || cs.passed) && !hint.classList.contains('on')) {   /* the start line says the mission first; then the chip keeps it */ var mt = misDone ? 'Mission done! ✓' : mis.id === 'apples' ? 'Mission: 3 apples (' + Math.min(3, stats.apples) + '/3)' : mis.id === 'clean' ? (stats.bumps ? 'Mission: no bumps ✗' : 'Mission: no bumps') : mis.id === 'sure' ? (cs && cs.passed ? 'Mission: right way, no stop ✗' : 'Mission: right way, no stop') : 'Mission: pass Dovi';
+      if (mis && (!cs || !cs.shown || cs.passed) && !hint.classList.contains('on')) {   /* the start line says the mission first; then the chip keeps it */ var mt = misDone ? 'Goal done! ✓' : mis.id === 'apples' ? 'Goal: 3 apples (' + Math.min(3, stats.apples) + '/3)' : mis.id === 'clean' ? (stats.bumps ? 'Goal: no bumps ✗' : 'Goal: no bumps') : mis.id === 'sure' ? (cs && cs.passed ? 'Goal: right way, no stop ✗' : 'Goal: right way, no stop') : 'Goal: pass Dovi';
         cx.save(); var mf = Math.round(Math.max(15, Math.min(20, g.w / 60))); cx.font = '800 ' + mf + 'px system-ui, sans-serif'; var mw = cx.measureText(mt).width + 24, my = g.h > g.w * 1.1 ? g.h * 0.215 : g.h * 0.215;
         cx.fillStyle = misDone ? 'rgba(20,110,50,0.9)' : 'rgba(40,24,8,0.82)'; cx.beginPath(); cx.roundRect ? cx.roundRect(10, my, mw, mf + 16, 10) : cx.rect(10, my, mw, mf + 16); cx.fill();
         cx.fillStyle = misDone ? '#fff' : '#ffd65a'; cx.textBaseline = 'top'; cx.fillText(mt, 22, my + 8); cx.restore(); }
@@ -351,7 +352,7 @@
       if (typeof o.onTick === 'function') o.onTick(D.race);
       raf = requestAnimationFrame(frame);
     }
-    function missionDone(g) { misDone = true; D.stats.missions++; note('mission-' + mis.id); snd('game-sfx-crystal', 0.5); say('Mission done!', g.px + g.ppm * 3, g.h * 0.45, true); spark(g.px, laneY(g, S.x) - g.hS * 0.5, 18, '120,255,150'); }
+    function missionDone(g) { misDone = true; D.stats.missions++; note('mission-' + mis.id); snd('game-sfx-crystal', 0.5); say('Goal done!', g.px + g.ppm * 3, g.h * 0.45, true); spark(g.px, laneY(g, S.x) - g.hS * 0.5, 18, '120,255,150'); }
     function stop(gone) { if (finished) return; if (mis && mis.id === 'clean' && !misDone && !stats.bumps && !gone && gLast) missionDone(gLast); finished = true; cancelAnimationFrame(raf); D.running = false;
       removeEventListener('keydown', key); removeEventListener('keyup', keyUp); removeEventListener('blur', blur); held.fast = held.slow = 0; ctl.hidden = true; cv.removeEventListener('pointerdown', pdown); cv.removeEventListener('pointerup', pup); hopBtn.onclick = null; hopBtn.hidden = true;
       var rep = M.report(); D.fps.push(rep); note('arrive');

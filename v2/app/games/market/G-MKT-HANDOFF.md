@@ -127,3 +127,17 @@ mode; B bell key silent until a race is won; bottom sign under Turbo/Hop by ~16 
 - Go (→ key or Fast) now picks as soon as the signs show (before, it picked only after the wagon stopped, so a boy already in the right lane could not pick early).
 - Check: `MK_ONLY=g2 node v2/tests/market.js` 14 ok 0 fails, incl. new whole runs (k-long 1366, m2-coins 390): 4 corners, 0 waits, 4 of 4 corner missions done. `MK_RUNONLY=1` runs only those.
 - 2026-12-25 02:34 UTC (G-MARKET-5, same seat): a hop is no longer a pick at a corner (REV-G-MARKET-G2 SHOULD 1): only ↑ ↓, → (Go) or a tap on a sign picks, as the corner tip says. `market.js` section 4 now presses Space at every waiting corner and expects the wagon to keep waiting; it FAILS on the old code (6 plays) and passes on the new: `MK_ONLY=g2` 14 ok 0 fails.
+
+## THREE MISSIONS (ADOPTED 19:43, G-MARKET-5 seat, session_01T4M7XogVSThs6dthWizYv6, 2026-12-25)
+Meir 19:43 ET reset; row in `docs/v2-all/GAMES-2-REBUILD.md` ADOPTION GATE. Every run (8 errands, 9 stretches) is now three missions, each its own place, tool and goal, the shop's skill in every one (`game.js` MISSION, mOf, mErr, mStar):
+| Mission | Stretches (the one after errand n) | Place (library) | Tool | Goal | Star (skill, never time) |
+|---|---|---|---|---|---|
+| 1 The Shop Run | from Zeidy's house, after errands 1, 2 | the market square `g1-market-square-bg` | the shop counter (ribbons, clock hands, coins, rulers, cups) | load 3 parcels | errands 1-3 with at most 1 miss |
+| 2 The Clock-Tower Lanes | after errands 3, 4, 5 | the old town `g1-clock-tower-town-bg` | the corner signs: a fork on every stretch, the shop's skill picks the way | right way at every corner (goal chip "right way, no stop") | at most 1 wrong way and at most 1 errand miss (errands 4-6) |
+| 3 The Race Home | after errands 6, 7, and home | the street at sunset `mkt-street-evening` | the wagon: lanes, hop, the banked turbo, the bell; the rush errand (now errand 6) opens the shortcut alley | beat Dovi to Zeidy's door | errands 7-8 with at most 1 miss |
+- A banner "Mission n: name" and the mission's line on the street when it starts; the end card shows ⭐/☆ for each mission (above the race line).
+- The small street goals are now called "Goal" (chip "Goal: 3 apples", "Goal done!", end card "Street goals: n"), so "Mission" means only the three big ones.
+- The rush errand moved from errand 4 to errand 6 (RUSH = 5), so mission 2 always has its 3 corners and the shortcut alley opens the race home.
+- Checks: `MK_RUNONLY=1 MK_ONLY=g2 node v2/tests/market.js`: whole runs k-long 1366 and m2-coins 390, stretches 1,1,1,2,2,2,3,3,3, 3 corners all right with no wait, 3 corner goals, end card 3 mission stars, the page never scrolled; the g2 plays now play errands 1-3 first and check no corner in mission 1.
+- Looked at (scale 1, emulated): each mission's street at 1366 and 390, the corner, the end card. Seen once at 1366 on the race home: the whole page looked shifted (white strip right and bottom); not seen again in the next run, and the page was not scrolled on any stretch. Watch for it.
+- Next: a fresh cold play (fluent and struggling) by another seat; then the art-free polish: the floating street words ("Whoa!") can sit on the mission line for a moment.
