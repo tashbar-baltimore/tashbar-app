@@ -1,5 +1,15 @@
-{ "seat": "REV-FIX-KABC-PATHS-SPLIT", "reviewer": "COORD session_01JPKZXHCAZ6Jw2Y2MzeX8iG (built none of c15808f95)", "exact": "c15808f95 + V2SHARD-KPATH.patch", "verdict": "PASSED",
-  "read": "PARTS = 103 door ids (lesson#turn) + 'returning'; KPATHONLY share plays only its doors; the unit checks and the new-then-returning walk run only in the share holding 'returning'; the full plays stay on their doors. With no KPATHONLY everything runs as before. 24 shards: 16 x 4 + 8 x 5 = 104 of 104, each once.",
-  "evidence": { "candidate, shard 1 share": "1 ok, 0 fails, 132 s", "candidate, shard 8 share (holds returning)": "1 ok, 0 fails, 97 s", "V2SHARD=list V2N=24": "every shard gets 4 or 5 of 104" },
-  "musts": [],
-  "shoulds": ["KPATHONLY set but empty runs every door (falsy); cannot happen at 24 shards, but treat '' as an empty share like SWONLY", "an unknown name in KPATHONLY is silently ignored; fail it like SWONLY does"] }
+{
+  "seat": "REV-FIX-KABC-PATHS-SPLIT",
+  "reviewer": "session_01T4M7XogVSThs6dthWizYv6",
+  "builder": "session_0185JPkz9NQxTgRGsGV4c2vT",
+  "commit": "c15808f95",
+  "date": "2026-12-25T08:26:00Z",
+  "verdict": "PASS",
+  "evidence": {
+    "parts": "PARTS has 104 entries, all different (103 doors + 'returning').",
+    "split": "With the candidate's tests/v2shard.js slice (i % n === k-1) and the V2SHARD-KPATH line, 24 shards cover 104 of 104, each once, every share non-empty.",
+    "shares_run": "Real Chromium on the exact commit: shard 8's share (k-read/r4#2, r10#3, r16#1, r24, returning) 1 ok 0 fails, 8 walks; shard 13's share (r5#3, r12#1, r17#2, r28) 1 ok 0 fails, 8 walks. Each a few minutes (whole file was 70+ min).",
+    "nothing_loosened": "Same walk per door at 1366 and 390; unit checks and new-then-returning walk only gated to the share holding 'returning'; with no KPATHONLY every door and check runs as before (mine() true, whole true)."
+  },
+  "should": ["If a shard's share were ever empty (more than 104 shards), KPATHONLY='' reads as unset and that shard would run the whole file; not reachable at 24 shards."]
+}
