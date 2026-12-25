@@ -101,7 +101,7 @@ async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positi
       const cover = await p.evaluate(() => { const g = document.querySelector('.rj-guide:not([hidden]) p'); if(!g) return []; const b = g.getBoundingClientRect();
         return [...document.querySelectorAll('.rj-on, .rj-say, .rj-peg, .rj-track, .rj-blend')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.left < b.right - 2 && r.right > b.left + 2 && r.top < b.bottom - 2 && r.bottom > b.top + 2; }).map(e => e.className); });
       ok(!cover.length, `${tag} ${t}: the guide's bubble covers nothing he reads${cover.length ? ' (covers ' + cover.join(', ') + ')' : ''}`);
-      const miss = o.missRead && (t === 'read' || t === 'row') && !seen.missDone; if(miss) seen.missDone = 1;
+      const miss = o.missRead && (t === 'read' || t === 'row') && (seen.missDone || 0) < (o.missTwice ? 2 : 1); if(miss) seen.missDone = (seen.missDone || 0) + 1;
       await scoreIt(p, how, !miss); if((t === 'read' || t === 'row') && !miss && firstRight === null) firstRight = Date.now(); await p.waitForTimeout(t === 'gate' ? 1900 : 650); continue; }
     if(t === 'end'){ await shot(p, tag + '-end'); break; }
     await p.waitForTimeout(300); }
@@ -134,7 +134,8 @@ async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positi
     ok(/kk-fortress-open/.test(await p.evaluate(() => (document.querySelector('.rj-bg img.on') || {}).src || '')), `${tag}: placement ends with the gate open (the picture changes)`);
     ok(profile === 'novice' ? /Alef and Beis/.test(placed) : /Kometz and Pasach/.test(placed), `${tag}: placed at "${placed}" after ${probes} probe reads`);
     await act(p, how, '.rj-go'); const tBegin = Date.now(), cBegin = await taps(p);
-    const half = await playChapter(p, how, tag, {stopAt:profile === 'remedial' ? 'read' : null, missRead:profile === 'novice', pickMiss:profile === 'novice', flyMiss:profile === 'novice'});
+    const half = await playChapter(p, how, tag, {stopAt:profile === 'remedial' ? 'read' : null, missRead:profile === 'novice', missTwice:profile === 'novice' && !phone, pickMiss:profile === 'novice', flyMiss:profile === 'novice'});
+    if(profile === 'novice' && !phone){ const back = await p.evaluate(() => (window.RoyalJourney.reader().ch.steps || []).some(x => x && x.t === 'teach' && x.back)); ok(back, `${tag}: the same sign missed twice goes back to its teaching (Royal Next)`); }
     let res = half, resumed = null;
     if(half.stopped){ // RETURNING: reload in the middle of the chapter, CONTINUE goes back to the same step
       const before = await p.evaluate(() => window.RoyalJourney.step()); await p.reload(); await p.waitForSelector('.rj-go'); const lbl = (await p.textContent('.rj-go')).trim(); await shot(p, tag + '-5-continue');

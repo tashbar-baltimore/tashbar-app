@@ -128,6 +128,8 @@ function goalOf(c){ const L = lessonOf(c.lesson), m = L.meet || [], r = R(), t0 
 function view(html, cls){ const fl = window.RoyalJourney && window.RoyalJourney.flight; if(fl && scene.classList.contains('fly')) try{ fl.stop(); }catch(e){}
   const rr = window.RoyalJourney && window.RoyalJourney.run; if(rr){ window.RoyalJourney.run = null; try{ rr.destroy(); }catch(e){} }   // leaving the road any way: its frames and goal callback stop   // leaving the flight any way (stop for today, another reader, consent): its keys and frames stop too, so nothing is flown unseen
   scene.className = 'rj-scene ' + (cls || ''); scene.innerHTML = html; const g = $('.rj-go', scene); if(g && !('ontouchstart' in window)) setTimeout(() => g.isConnected && g.focus({preventScroll:true}), 30); }
+/* Royal Next: his own read makes the kingdom answer: a lamp rises from the scroll and flies to his goal (none with less movement) */
+function grow(){ if(RM()) return; const im = new Image(); im.src = ART + 'kk-icon-lamp.webp'; im.alt = ''; im.className = 'rj-grow'; document.body.appendChild(im); setTimeout(() => im.remove(), 1400); }
 function sparks(el, n){ if(RM() || !el) return; const b = el.getBoundingClientRect(); for(let i = 0; i < (n || 14); i++){ const s = document.createElement('i'); s.className = 'rj-spark';
   s.style.left = (b.left + b.width / 2) + 'px'; s.style.top = (b.top + b.height / 2) + 'px'; s.style.setProperty('--dx', (Math.cos(i) * (60 + 50 * Math.random())) + 'px'); s.style.setProperty('--dy', (Math.sin(i) * (50 + 40 * Math.random()) - 30) + 'px');
   document.body.appendChild(s); setTimeout(() => s.remove(), 900); } }
@@ -402,7 +404,7 @@ function teach(s, c){ const m = s.it, pg = pegOf(m) || {}; inRoom(c);
       attempt({show:ex, kind:'read'}, {mode:'read', ok, aid:true, itemId:'teach:' + ex});
       if(!ok){ guide('forward', 'That is fine. Read it with me again.'); return teach(s, c); }
       sparks($('.rj-on'), 8); step(); }); return; }
-  guide('forward', m.kind === 'nek' ? 'A new sign! Say it with the grown-up.' : 'A new letter! Say it with the grown-up.');
+  guide('forward', s.back ? 'Let us learn it again. Say it with the grown-up.' : m.kind === 'nek' ? 'A new sign! Say it with the grown-up.' : 'A new letter! Say it with the grown-up.');
   view(`<div class="rj-teach"><div class="rj-scroll onstand rj-unroll rj-hang"><img src="${ART}kk-scroll-open.webp" alt="A learning scroll"><div class="rj-on">${heb(m.glyph || m.t)}</div>
     ${pg.pic ? `<img class="rj-peg rj-onscroll" src="${ART}${pg.pic}.webp" alt="${esc(pg.word || m.name)}" onerror="this.remove()">` : ''}</div>
     <p class="rj-say"><b>${esc(m.name)}</b>${pg.word ? ' · ' + esc(pg.word) : ''}</p></div>`, 'teach');
@@ -455,19 +457,23 @@ function row(s, c){ if(s.done) return step(); const parts = partsOf(s.it), k = s
   const x = parts[k];
   score(`He reads the bright one alone. He should say: <b>${esc(x.say)}</b>`, ok => { c.reads++; if(ok) c.right++;
     attempt(x, {mode:'read', ok, itemId:(s.again ? 'again:' : 'row:') + s.it.show + '#' + k});
-    if(ok){ s.p = k + 1; save(); sparks($('.rj-part.now'), 8); return setTimeout(() => row(s, c), RM() ? 60 : 380); }
+    if(ok){ s.p = k + 1; save(); sparks($('.rj-part.now'), 8); if(s.p >= parts.length) grow(); return setTimeout(() => row(s, c), RM() ? 60 : 380); }
     const n = c.misses[x.show] = (c.misses[x.show] || 0) + 1; s.done = 1;
-    c.steps.splice(c.k + 1, 0, {t:'repair', it:Object.assign({}, x, {answer:x.show}), n}, ...(n < 2 ? [{t:'row', it:s.it, again:true}] : []));
+    const m2 = n === 2 && (lessonOf(c.lesson).meet || []).find(m => (m.glyph || m.t) === x.show);   // Royal Next: missed twice: back to its teaching, then the row once more
+    if(m2) c.steps.splice(c.k + 1, 0, {t:'teach', it:m2, back:1}, {t:'row', it:s.it, again:true});
+    else c.steps.splice(c.k + 1, 0, {t:'repair', it:Object.assign({}, x, {answer:x.show}), n}, ...(n < 2 ? [{t:'row', it:s.it, again:true}] : []));
     save(); step(); }); }
 function read(s, c){ if(s.done) return step(); const it = s.it; inRoom(c); guide('forward', 'Now you read. All by yourself.');
   view(scrollV(heb(it.show), '', fitCq(it.show)), 'read');
   score(`He reads it alone. He should say: <b>${esc(it.say)}</b>`, ok => { c.reads++; if(ok) c.right++;
     attempt(it, {mode:'read', ok, itemId:(s.again ? 'again:' : 'read:') + it.show});
-    if(ok){ s.done = 1; save(); sparks($('.rj-on'), 10); guide('cheer', CHEER[(c.right + c.k) % CHEER.length]); return setTimeout(step, RM() ? 100 : 500); }
+    if(ok){ s.done = 1; save(); sparks($('.rj-on'), 10); grow(); guide('cheer', CHEER[(c.right + c.k) % CHEER.length]); return setTimeout(step, RM() ? 100 : 500); }
     miss(it, c); }); }
 
 /* a specific miss: the feature named, said together, then a fresh read of the same thing two steps later */
 function miss(it, c){ const key = it.show, n = c.misses[key] = (c.misses[key] || 0) + 1; save();
+  const m2 = n === 2 && (lessonOf(c.lesson).meet || []).find(m => (m.glyph || m.t) === key);   // Royal Next: the same sign missed twice goes back to its teaching, then one more fresh read
+  if(m2){ c.steps.splice(c.k + 1, 0, {t:'teach', it:m2, back:1}, {t:'read', it, again:true}); save(); return step(); }
   c.steps.splice(c.k + 1, 0, {t:'repair', it, n}); if(n < 2) c.steps.splice(Math.min(c.steps.length - 1, c.k + 3), 0, {t:'read', it, again:true});
   save(); step(); }
 function repair(s, c){ const it = s.it, pg = P.letters[it.show] || P.letters[(it.show.match(/^.\u05BC?/) || [''])[0]] || {};
