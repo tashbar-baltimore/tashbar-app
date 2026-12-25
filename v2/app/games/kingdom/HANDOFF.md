@@ -56,6 +56,9 @@ Rejected as noise for this genre: rival racers, turbo, combat or "defense" tower
   - 390 × 844 touch: Steer, Gas, Brake, the panel and its buttons on screen, nothing wider.
 - Looked at as a boy (scratch screenshots, not stored): title, drive, roof job, the hole on a miss, How to do it, laying sandbags, the L-shaped shed, the floodgate, phone job.
 
+## Status
+Proof 1 at `442dbea35` (posted on MONDAY DEC25; seat REV-ADV-KINGDOM FREE). That commit added: shed walls laid from the shed kit along the outline (L-sheds match the L-roof), the gate plank stretching live as he sets the dial, and the storm opening on a sky-wide shot (rain streaks, the stream rising inland) before it visits each build.
+
 ## Next (exact)
 1. A fresh independent reviewer (not this session): REV-ADV-KINGDOM, cold play 5+ minutes and one whole night at 1366 and 390, real keys and touch, a deliberate miss, pause; score with GAMES-2-REBUILD / the depth audit standard.
 2. COORD: add `kingdom` to `src/V2Money.js` (see above) and decide the HALF.map line for meas3a / per3 (suggested: `'g3-math/meas3a': { game: 'kingdom', name: 'Kingdom Defense', skill: 'MATH.MEAS.L05.02', does: 'load the boards a roof needs, and stretch the gate to the missing side' }`, and per3 'ring the garden with sandbags').
