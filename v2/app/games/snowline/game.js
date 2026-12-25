@@ -672,14 +672,15 @@ function preAuto() {   /* one step: he steered, let go, and his line stays on on
    before them (no clock). The gate his skis cross is his answer (W.onCross), never a tap. A pole clipped is a wobble, never the answer. */
 const TOUCH = () => innerWidth < 600 || !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
 const HK = { ArrowLeft: -1, a: -1, A: -1, ArrowRight: 1, d: 1, D: 1 }, held = new Set(), sides = new Map();
-function feed() { let d = 0; held.forEach(k => { d += HK[k]; }); sides.forEach(v => { d += v; }); W.hold(Math.sign(d)); }
-function readyToGo() { return !!(R && armed && cur && cur.ok == null && W.gatesUp() && !W.going() && !W.isPaused() && $('#why') && $('#why').hidden); }
+function feed() { if (cur && cur.pre === 'watch') { W.hold(0); return; } let d = 0; held.forEach(k => { d += HK[k]; }); sides.forEach(v => { d += v; }); W.hold(Math.sign(d)); }
+function readyToGo() { return !!(R && armed && cur && cur.ok == null && cur.pre !== 'watch' && W.gatesUp() && !W.going() && !W.isPaused() && $('#why') && $('#why').hidden); }
 function push() { if (!readyToGo()) return false; input(); if (W.go()) { cur.goAt = performance.now(); const h = $('#hint'); if (h) h.hidden = true; SFX.carve(); return true; } return false; }
 function laneFromKey(k) { const n = W.lanes(); if (!n) return -1; if (k === 'ArrowLeft') return 0; if (k === 'ArrowRight') return n - 1; if ((k === 'ArrowUp' || k === 'ArrowDown') && n === 3) return 1; const d = parseInt(k, 10); return d >= 1 && d <= n ? d - 1 : -1; }
 let steerAt = 0;
 addEventListener('keydown', e => {
   if (W && W.free && R && (e.target.closest && e.target.closest('input,textarea'))) return;
   if (W && W.free && R && HK[e.key]) { e.preventDefault(); input(); if (armed && cur) cur.steered = 1; if (!e.repeat && !W.gatesUp()) W.steer(HK[e.key]); held.add(e.key); feed(); return; }   /* held: he steers, also across the gate line */
+  if (W && W.free && R && armed && cur && cur.pre === 'watch' && (/^[1-4]$/.test(e.key) || e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); return; }   /* K1-SNOW: Watch me is shown, not played */
   if (W && W.free && R && armed && /^[1-4]$/.test(e.key)) { const n = +e.key - 1; if (n < W.lanes()) { e.preventDefault(); input(); W.aim(n); push(); } return; }   /* a number: his line to that gate, and on */
   if (W && W.free && R && armed && W.gatesUp() && (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === 'Enter') && !(e.target.closest && e.target.closest('button'))) { e.preventDefault(); push(); return; }
   const l = laneFromKey(e.key); input(); if (l >= 0 && armed && !(W && W.free)) { e.preventDefault(); if (!/^Arrow/.test(e.key) || performance.now() - steerAt > 700) choose(l); }   /* an arrow still held from steering a bend never picks a gate by itself */
@@ -689,6 +690,7 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => { if (HK[e.key] && held.delete(e.key) && W) feed(); });
 addEventListener('blur', () => { held.clear(); sides.clear(); if (W) feed(); });
 $('#world').addEventListener('pointerdown', e => { if (W && W.free && R) { input();
+    if (cur && cur.pre === 'watch') return;   /* K1-SNOW: Watch me is shown, not played */
     if (armed && W.gatesUp()) { const l = W.laneAt(e.clientX), sc = l >= 0 && W.screenOf(l); if (sc && Math.abs(sc.x - e.clientX) < 70 && Math.abs(sc.y - e.clientY) < 60) { W.aim(l); if (cur) cur.steered = 1; return; } }   /* a tap on a board: his line goes there */
     const r = e.currentTarget.getBoundingClientRect(), f = (e.clientX - r.left) / r.width;
     if (!W.gatesUp() && f > 0.35 && f < 0.65) { W.jump(); return; }   /* between gates the middle jumps */
