@@ -43,3 +43,12 @@ opens the desk with the next lessons.
 - Snowline shows its plain "Snowline" title for a few seconds at 390 while it loads (G5, G6); not a failure.
 
 Next step for whoever continues: none for this seat. Optional: re-run after COORD's next candidate; add JRUNG=2 (second rung) if wanted.
+
+---
+# JOURNEY-G57-GAMES (same session, claimed DEC26 ~01:50 UTC; lock `claude/claim-journey-g57-games`) — IN PROGRESS
+The DOT 18:00 ET next QA priority: the linked games PLAYED to their end, accepted server receipts, lesson saved, next and return, both widths, money off and on.
+Probe: `journey-games.js` (journey.js + a robot that plays each game with right answers through the game's own test hook, >= 1.2 s apart;
+no day-round). `JW=1366 node ...journey-games.js` (money off), `JW=390 JMONEY=on node ...` (money on).
+- G6 1366 money off (first run): sky-bridges 104 s / 15 saves accepted, snowline 214 s / 20, switch-yard 262 s / 13, word-tower 59 s / 9;
+  0 refused; every lesson saved; desk and server moved on.
+- Full run G5-7, 1366 money off + 390 money on: running.
