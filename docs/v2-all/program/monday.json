@@ -222,7 +222,8 @@
   "REV-FIX-G3-67-ALTS": "PASSED by session_01T5wrco47A5hZZ6LhGnpp1T (fresh) on exact 83a8975f9: 0 MUST, SHOULD-1 is shared pv.js (FIX-WBUILD-FIRST-CAP); record docs/v2-gallery/reviews/rev-fix-g3-67-alts.json",
   "REV-FIX-KIT-FLAKES": "session_01GJ5WbBinfdatYX1gBAU2uy (claimed 2026-12-25 23:58 UTC; lock claude/claim-rev-fix-kit-flakes; fresh: not session_01T4M7XnZTz6DF62uWZKaGGp, built none of the 3 fixes or their tests): read ALL-3.patch against 4bf441eb4, run the three probes before/after, mutate each fix",
   "FIX-WBUILD-FIRST-CAP": "DONE by session_01T5wrco47A5hZZ6LhGnpp1T: exact 15d2a5d25 on claude/fix-wbuild-first-cap (candidate 4bf441eb4 + 1); wbuild-cap.js FAILS 0; handoffs/fix-wbuild-first-cap",
-  "REV-FIX-WBUILD-FIRST-CAP": "FREE: fresh (not session_01T5wrco47A5hZZ6LhGnpp1T); review exact 15d2a5d25 (shared stage/pv.js wbuild): wbuild-cap.js, a grammar + a reading build at 1366 and 390, a mutation; lock claude/claim-rev-fix-wbuild-first-cap"
+  "REV-FIX-WBUILD-FIRST-CAP": "FREE: fresh (not session_01T5wrco47A5hZZ6LhGnpp1T); review exact 15d2a5d25 (shared stage/pv.js wbuild): wbuild-cap.js, a grammar + a reading build at 1366 and 390, a mutation; lock claude/claim-rev-fix-wbuild-first-cap",
+  "REV-K1-SKY": "FREE: a fresh session that built none of Sky Bridges (not session_01GJ5WbBinfdatYX1gBAU2uy); cold pre-reader play of exact e9c0246f6e2d90d2fef0833bdffe01713ba870b4 on claude/sleepy-faraday-ohtytz at a G1 rung (.L01.) muted and with voice, 1366 keys and 390 touch; record PASSED/NOT PASSED on the board"
  },
  "owner": {
   "Math": {
