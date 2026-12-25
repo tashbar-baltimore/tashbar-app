@@ -189,7 +189,8 @@ async function showMe(it, title) {
    he watches a fresh point of the same kind, then does his own point together with the coach */
 function demoOf(it) {
   const L = B.level(R.lv), r = B.rng(R.seed * 13 + R.i * 101 + (R.miss || 0)); let d, n = 0;
-  do { d = B.make(it.kind, r, L); n++; } while (n < 60 && ((d.x === it.x && d.y === it.y) || (it.over && d.over !== it.over) || (!!d.hidden !== !!it.hidden)));
+  /* a zip demo is the OTHER kind (across 0 / one side) from his coached one, so both are shown or coached before he is alone (REV SHOULD 3) */
+  do { d = B.make(it.kind, r, L); n++; } while (n < 60 && ((d.x === it.x && d.y === it.y) || (it.over && d.over !== it.over) || (!!d.hidden !== !!it.hidden) || (it.kind === 'zip' && d.cross === it.cross)));
   return d;
 }
 async function teachAgain(it, title) {
@@ -373,7 +374,7 @@ function showGame() { $('#ctl').hidden = false; $('#pause').hidden = false; $('#
 function hideGame() { $('#ctl').hidden = true; $('#pause').hidden = true; $('#map').hidden = true; radio.hidden = true; note.hidden = true; W && W.guide(null); }
 function drawHud() { const h = $('#hud'); h.innerHTML = S.hud(); if (S.wire) S.wire(); const m = $('#st-mute'); if (m) m.addEventListener('click', () => setTimeout(soundOn, 0)); updateTurbo(); }
 function updateTurbo() { const t = $('#turbo'); if (!R) return; t.disabled = !R.bank; $('#pips').textContent = '●'.repeat(R.bank) + '○'.repeat(Math.max(0, tanks() - R.bank)); }
-function updateAct() { const a = $('#act'); if (!cur) return; a.textContent = cur.keys ? 'Radio ↑' : cur.rule ? 'Drop' : 'Winch'; }
+function updateAct() { const a = $('#act'); if (!cur) return; a.textContent = cur.keys ? 'Radio ↑' : cur.rule || cur.kind === 'raft' ? 'Drop' : 'Winch'; }
 function say(t) { note.textContent = t; note.hidden = false; noteT = 2.6; }
 function flash(t) { say(t); }
 const pick = (a) => a[Math.floor(Math.random() * a.length)];

@@ -15,7 +15,7 @@ module.exports = async function (browser) {
   const out = { fails: [], oks: [] }, bad = [];
   /* ---------- 1. the bank ---------- */
   const win = {}; new Function('window', fs.readFileSync(path.join(D, 'bank.js'), 'utf8'))(win); const B = win.JUNGLEBANK;
-  let n = 0, zips = 0, rafts = 0;
+  let n = 0, zips = 0, rafts = 0; const rank = [0, 0, 0];   /* where the right cable sits among the three: never a giveaway (cold review MUST 1) */
   B.levels.forEach(L => { if (!fs.existsSync(path.join(R, 'v2', 'app', L.lesson + '.html'))) bad.push('no lesson page ' + L.lesson); });
   for (let s = 1; s <= 60; s++) B.levels.forEach(L => B.run(L.id, s).concat(B.check(L.id, s)).forEach(it => { n++;
     const t = L.id + ' ' + it.kind + ' ' + B.P(it.x, it.y); let right = 0;
@@ -27,6 +27,7 @@ module.exports = async function (browser) {
       it.keys.forEach(k => { const v = B.judge(it, k); if (!v.ok && (!v.why || v.why.split(/\s+/).length > 10)) bad.push(t + ': miss line "' + v.why + '"'); });
       const other = it.cross ? Math.abs(it.parts[0] - it.parts[1]) : it.parts[0] + it.parts[1];
       if (other !== it.n && other > 0 && B.judge(it, 'len:' + other).slip !== 'addsub') bad.push(t + ': add-for-take-away not named');
+      { const ns = it.keys.map(k => +k.slice(4)).sort((p, q) => p - q); rank[ns.indexOf(it.n)]++; }
       zips++; return; }
     if (it.kind === 'raft') { const all = it.corners.concat([[it.x, it.y]]);
       if (new Set(all.map(q => q[0])).size !== 2 || new Set(all.map(q => q[1])).size !== 2 || all.some(q => all.filter(o => o[0] === q[0] && o[1] === q[1]).length > 1)) bad.push(t + ': not a rectangle');
@@ -42,6 +43,7 @@ module.exports = async function (browser) {
   }));
   if (bad.length) out.fails.push('Jungle Rescue bank: ' + bad.length + ' problems: ' + [...new Set(bad)].slice(0, 5).join('; '));
   else out.oks.push('Jungle Rescue bank: ' + n + ' points over 3 stages: one right crossing each (every crossing tried), on the grid, radio replies fair, miss lines 10 words or fewer, swap / add-for-times / minus / wrong mirror line named; ' + rafts + ' rafts (a true rectangle, one right 4th corner, a barrel already there named), ' + zips + ' zip lines (the trees on one line, the length their distance, add-for-take-away named)');
+  if (zips && rank.some(r => r < zips * 0.12)) out.fails.push('Jungle Rescue bank: the right cable sits in a giveaway place (smallest, middle, largest: ' + rank.join(', ') + ')');
   if (!rafts || !zips) out.fails.push('Jungle Rescue bank: no raft (' + rafts + ') or no zip line (' + zips + ') in the runs');
   if (!browser) return out;
 

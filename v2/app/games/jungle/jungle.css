@@ -85,3 +85,5 @@ body.touch .jr-stick { display: block; }
 /* G-JUNGLE-2: while the world tests his answer (the raft closing, the cable flying) the card steps back so he sees what his answer built */
 .jr-radio { transition: opacity .25s; }
 body.jr-watch .jr-radio { opacity: .18; }
+.jr-map { transition: opacity .25s; }
+@media (max-width: 600px) { body.jr-watch .jr-radio { opacity: .06; } body.jr-watch .jr-map, body.jr-watch .jr-note { opacity: 0; } }   /* phone: the whole screen shows the build (REV MUST 2) */

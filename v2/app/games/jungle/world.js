@@ -318,6 +318,7 @@ export async function createWorld(canvas, opts = {}) {
       const C = rf.corners, P4 = [gx, gy], pt = (q, y) => new THREE.Vector3(wx(q[0]), y, wz(q[1]));
       if (barrel) { scene.remove(barrel); barrel.position.set(wx(gx), 0.55, wz(gy)); barrel.userData.ph = 3; rf.g.add(barrel); rf.barrels.push(barrel); }
       if (ok) {
+        if (rf.bad) { rf.g.remove(rf.bad.g); if (rf.bad.barrel) { rf.g.remove(rf.bad.barrel); rf.barrels.splice(rf.barrels.indexOf(rf.bad.barrel), 1); } rf.bad = null; }   /* a missed barrel never sails with the raft (REV SHOULD 6) */
         C.forEach(q => { if (q[0] === gx || q[1] === gy) rf.g.add(stick(new THREE.Mesh(segG, ropeM), pt(q, 1.1), pt(P4, 1.1), 0.09)); });
         const xs = C.map(q => q[0]).concat(gx), ys = C.map(q => q[1]).concat(gy), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
         const deck = new THREE.Group(), w = (x1 - x0) * U, d = (y1 - y0) * U, n = Math.max(4, Math.round(d / 1.6)), pm = new THREE.MeshLambertMaterial({ map: T.planks, color: 0xd8b98a });
@@ -376,12 +377,15 @@ export async function createWorld(canvas, opts = {}) {
       const d = A.distanceTo(new THREE.Vector3(B.x, A.y, B.z)) / U, dir = new THREE.Vector3(B.x - A.x, 0, B.z - A.z).normalize();
       const kind = ok ? 'ok' : len < d - 0.01 ? 'short' : 'long';
       const tip = kind === 'short' ? A.clone().addScaledVector(dir, len * U).setY(A.y - 0.5) : B.clone();
-      zp.anim = { t: 0, A, B, tip, kind, len, d, done, said: false };
+      /* the helicopter backs off to the side of the span (away from the camera) so it never hides the hikers' tree (REV MUST 2) */
+      const along = Math.abs(B.x - A.x) > Math.abs(B.z - A.z), away = along ? new THREE.Vector3(A.x, 0, A.z - 2.6 * U) : new THREE.Vector3(A.x - 2.6 * U, 0, A.z);
+      zp.anim = { t: 0, A, B, tip, kind, len, d, done, said: false, away };
       zp.riders = [];
     });
   }
   function stepZip(dt) {
     if (!zp || !zp.anim) return; const a = zp.anim; a.t += dt;
+    if (a.t < 2.2) { const k = Math.min(1, dt * 3); heli.position.x = lerp(heli.position.x, a.away.x, k); heli.position.z = lerp(heli.position.z, a.away.z, k); st.vel.multiplyScalar(0.5); }   /* after a miss he picks again from where he is: the replies stay open */
     const e = Math.min(1, a.t / 0.8), T2 = a.A.clone().lerp(a.tip, e); let sag = 0.5;
     if (a.kind === 'short' && a.t > 0.8) { const f = Math.min(1, (a.t - 0.8) / 0.5); T2.y = lerp(a.tip.y, -0.4, f * f); sag = 0.5 + f * 1.5;
       if (!a.splash && f >= 1) { a.splash = 1; burst(T2.x, 0.6, T2.z, 40, [0xcfe9ff, 0xffffff], 7); } }
@@ -583,7 +587,9 @@ export async function createWorld(canvas, opts = {}) {
     ruleLine: setRuleLine, nearest, toScreen,
     raftSet, raftDrop, raftClose, raftClear, zipSet, zipFire, zipClear, span,
     focus: (ax, ay, bx, by, secs) => { const narrow = camera.aspect < 1, x = (wx(ax) + wx(bx)) / 2, z = (wz(ay) + wz(by)) / 2, s = Math.max(Math.abs(wx(bx) - wx(ax)), Math.abs(wz(by) - wz(ay)), 12);
-      st.focus = { side: Math.abs(wz(by) - wz(ay)) > Math.abs(wx(bx) - wx(ax)) * 1.3 && Math.abs(wx(bx) - wx(ax)) < 0.1, x, z, t: secs || 3, h: (narrow ? 34 : 18) + s * (narrow ? 1.3 : 0.75), back: (narrow ? 14 : 18) + s * (narrow ? 0.5 : 0.65), lead: narrow ? 18 : 14 }; },
+      /* the span lies along the screen's long side: across the screen on a wide screen, up the screen on a phone (REV MUST 2) */
+      const upSpan = Math.abs(wx(bx) - wx(ax)) < 0.1 && Math.abs(wz(by) - wz(ay)) > 0.1, acrossSpan = Math.abs(wz(by) - wz(ay)) < 0.1 && Math.abs(wx(bx) - wx(ax)) > 0.1;
+      st.focus = { side: narrow ? acrossSpan : upSpan, x, z, t: secs || 3, h: narrow ? 30 + s * 1.45 : 18 + s * 0.75, back: narrow ? 6 + s * 0.3 : 18 + s * 0.65, lead: narrow ? 3 : 14 }; },
     input: (x, y) => st.input.set(clamp(x, -1, 1), clamp(y, -1, 1)),
     turbo: (s = 2.2) => { st.turbo = Math.max(st.turbo, 0) + s; burst(heli.position.x, heli.position.y, heli.position.z + 4, 30, [0xffd23a, 0xff7a3d], 9); },
     turboOn: () => st.turbo > 0,

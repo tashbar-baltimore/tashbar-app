@@ -94,7 +94,12 @@
         else { var s2 = R() < 0.5 ? 1 : -1; p = s2 * Math.min(u, v); q = s2 * Math.max(u, v); d = Math.abs(u - v); }
       } while (!c || (!cross && u === v) || d < 2 || (cross && u === v));
       var A = across ? [p, c] : [c, p], Bq = across ? [q, c] : [c, q], other = cross ? Math.abs(u - v) : u + v;
-      var opts = [d, other !== d && other > 0 ? other : d + 2, d + 1];
+      /* REV (G-JUNGLE-2 cold review MUST 1): the near miss is d+1 or d-1 at random, and sometimes a far one, so where the right
+         cable sits among the three (smallest, middle, largest) tells him nothing: he has to count */
+      var near = R() < 0.5 && d > 2 ? d - 1 : d + 1, far = other !== d && other > 0 && other !== near && R() < 0.6 ? other : (other > d ? (d > 3 && d - 2 !== near ? d - 2 : d + 2) : d + 2);
+      if (far === near) far = near > d ? d + 2 : d + 3;
+      if (!cross && far !== other && d >= 3 && R() < 0.6) { near = d - 1; far = d - 2; }   /* one side of 0: sometimes both wrong cables are shorter */
+      var opts = [d, far, near];
       return { kind: kind, x: A[0], y: A[1], A: A, B: Bq, n: d, cross: cross, along: across ? 'across' : 'up', parts: [u, v], from: A,
         keys: shuffle(R, opts.map(function (n) { return 'len:' + n; })), unit: 'steps',
         ask: 'Zip the hikers from ' + P(A[0], A[1]) + ' to ' + P(Bq[0], Bq[1]) + '. How long a cable?',
@@ -120,7 +125,7 @@
       var z = { ok: false, slip: k < d ? 'short' : 'long', len: k };
       if (it.cross && k === Math.abs(u - w)) { z.slip = 'addsub'; z.why = 'Two sides of 0: add. ' + u + ' + ' + w + ' = ' + d + '.'; return z; }
       if (!it.cross && k === u + w) { z.slip = 'addsub'; z.why = 'Same side: take away. ' + Math.max(u, w) + ' \u2212 ' + Math.min(u, w) + ' = ' + d + '.'; return z; }
-      if (k === d + 1) { z.slip = 'posts'; z.why = 'Count the steps between, not the posts.'; return z; }
+      if (k === d + 1) { z.slip = 'posts'; z.why = 'Count the jumps between buoys, not the buoys.'; return z; }
       z.why = k < d ? 'Too short. Count every step between the trees.' : 'Too long. Count every step between the trees.'; return z;
     }
     var p = String(ans).split(',').map(Number), x = p[0], y = p[1], a = it.x, b = it.y;
@@ -131,7 +136,7 @@
     if (it.rule && it.rule.t === 'times' && x === a && y === a + it.rule.a) { v.slip = 'addtimes'; v.why = 'Times ' + it.rule.a + ', not add. ' + it.rule.a + ' \u00d7 ' + a + ' = ' + b + '.'; return v; }
     if (it.kind === 'raft') {
       if (x === a || y === b) { v.slip = x === a ? 'up' : 'across'; v.why = 'Across like ' + P(it.sameX[0], it.sameX[1]) + ', up like ' + P(it.sameY[0], it.sameY[1]) + '.'; return v; }
-      v.slip = 'corner'; v.why = 'Its across matches one corner. Its up, another.'; return v;
+      v.slip = 'corner'; v.why = 'Empty corner: across like ' + P(it.sameX[0], it.sameX[1]) + ', up like ' + P(it.sameY[0], it.sameY[1]) + '.'; return v;
     }
     if (it.kind === 'mirror') {
       var wx = -a, wy = -b;   /* flipped over the other line: both signs change from the target (reviewer REV 12-24 MUST 1) */
