@@ -1,0 +1,5 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const ROOT=process.argv[2]||process.cwd(),html=fs.readFileSync(ROOT+'/v2/app/lab/orbital-expedition/index.html','utf8');
+const src=html.match(/<script>([\s\S]*?)<\/script>/)[1],example=src.slice(src.indexOf('function example()'),src.indexOf('function help('));let ctx={same:(a,b)=>a[0]===b[0]&&a[1]===b[1],stage:1,phase:'solve',item:{d:{at:[0,0]}}};vm.createContext(ctx);vm.runInContext(example+'\nthis.run=example;',ctx);
+let n=0,swapped=0;for(let x1=1;x1<=4;x1++)for(let y1=1;y1<=4;y1++)for(let x2=6;x2<=9;x2++)for(let y2=6;y2<=9;y2++)for(const at of [[x1,y1],[x2,y1],[x2,y2],[x1,y2]]){ctx.item={d:{at}};let rendered=ctx.run(),match=rendered.match(/Both lines meet at \((\d+), (\d+)\)/);assert(match);let p=[+match[1],+match[2]];assert(!ctx.same(at,p),'same answer as practice');let expected=ctx.same(at,[4,3])?[3,4]:[4,3];assert(ctx.same(p,expected));assert(rendered.includes('('+p.join(', ')+')'));n++;if(ctx.same(at,[4,3]))swapped++;}
+assert(n===1024&&swapped===16);console.log({cornerJobs:n,dynamicAlternates:swapped,status:'all distinct; exact text/SVG answer'});
