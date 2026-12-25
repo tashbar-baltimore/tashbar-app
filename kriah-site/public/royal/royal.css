@@ -262,8 +262,10 @@ button{font:inherit;cursor:pointer}
 .rj-walker.go i{animation:rj-step .45s steps(4) 1}
 @keyframes rj-step{to{background-position-x:calc(var(--w) * -4)}}
 .rj-calm .rj-walker,.rj-walker.rj-rrun{transition:none}   /* lane C royal/run eases him itself */
-.rj-runon{position:absolute;inset:124px 0 50% 0}   /* candidate 8: room for a goal bar of two rows of footsteps */
-.rj-runon .rj-scroll.onstand{top:auto;bottom:0;translate:-50% 0;width:min(520px,88vw,calc((50vh - 160px) * 1.57))}   /* candidate 8: fits under a two-row goal bar */
+.rj-runon{position:absolute;inset:0 0 50% 0}
+.rj-runon.two{top:124px}   /* candidate 8: only a goal bar of two rows of footsteps pushes the scroll down */
+.rj-runon .rj-scroll.onstand{top:auto;bottom:0;translate:-50% 0;width:min(520px,88vw,calc((50vh - 120px) * 1.57))}
+.rj-runon.two .rj-scroll.onstand{width:min(520px,88vw,calc((50vh - 160px) * 1.57))}   /* candidate 8: smaller only under a two-row goal bar; the usual road keeps candidate 7's size */
 .rj-runcap{position:absolute;left:50%;top:calc(100% + 14px);translate:-50% 0;width:max-content;max-width:min(620px,88vw);margin:0;padding:8px 18px;border-radius:16px;background:rgba(20,14,4,.62);color:#fff;font-size:22px;font-weight:800;text-align:center;text-shadow:0 2px 6px #000}   /* candidate 8: below the scroll, never under its rods */
 .rj-scene.run .rj-walker{--w:min(14vh,108px)}   /* candidate 8: Shmuli big enough to follow on the road */
 .rj-runfix>img{filter:drop-shadow(0 0 22px #ffd34d)!important}

@@ -549,9 +549,10 @@ function run(s, c){ if(s.done || !c.passed) return step(); const r = R();
     if(window.RoyalJourney.run.stats().done) return runEnd(s, c); }   // reloaded after the last step: the end card at once (onGoal never comes twice)
   else requestAnimationFrame(() => runPlace(s));
   runShow(s, c); }
-addEventListener('resize', () => { const c = R() && R().ch, s = c && c.steps[c.k]; if(s && s.t === 'run' && scene.classList.contains('run')) runPlace(s); });
+addEventListener('resize', () => { const c = R() && R().ch, s = c && c.steps[c.k]; if(s && s.t === 'run' && scene.classList.contains('run')){ runFit(); runPlace(s); } });
 function runShow(s, c){ const it = s.q[s.k], host = $('.rj-runon', scene); if(!host) return;
   if(!it || s.n >= s.goal) return runEnd(s, c);   // the gate: the end card at once, in the same press (one state, no window for a reload, no late callback); it shows the gate open with Shmuli in its doorway. Lane C's onGoal stays guarded (s.done) and its run is destroyed with the view
+  runFit();
   if(s.it !== it){ s.it = it; save(); }   // like every scored step, the run names the sign being read now (lane B's checks read it)
   const first = !s.n && !s.tries && !s.fix, t = 'Read each sign out loud. Each one takes you one step to the gate.';   // the first sign is already there: no extra screen; the one line is said once
   host.innerHTML = (first ? `<p class="rj-runcap">${t}</p>` : '') + scrollV(heb(it.show), s.fix ? 'rj-runfix' : '', fitCq(it.show)); s.ts = s.fix || held() ? null : Date.now(); s.tsAcc = 0;   // hidden or a panel open: the clock starts only when he can see the sign (runPause)
@@ -576,6 +577,9 @@ const runPause = () => { const c = R() && R().ch, s = c && c.steps[c.k]; if(!s |
   if(h){ if(s.ts){ s.tsAcc = (s.tsAcc || 0) + Date.now() - s.ts; s.ts = null; } } else if(!s.ts) s.ts = Date.now(); };
 document.addEventListener('visibilitychange', runPause);
 new MutationObserver(runPause).observe(document.body, {childList:true});
+/* candidate 8: the goal bar wraps its footsteps onto two rows on a long road; only then does the scroll move down and get smaller */
+function runFit(){ const on = $('.rj-runon', scene); if(!on) return; const tops = new Set([...document.querySelectorAll('.rj-top:not([hidden]) .rj-chips .rj-chip')].map(e => e.offsetTop));
+  on.classList.toggle('two', tops.size > 1 && innerWidth > 700); }
 function runWalk(s){ if(!(window.RoyalJourney && window.RoyalJourney.run)) runPlace(s); top(true);   // with lane C's run, the move itself comes from its eased frames
   const w = $('.rj-walker', scene); if(w && !RM()){ w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); } }
 function runEnd(s, c){ s.done = 1; const reached = s.n >= s.goal;   // no pause screen: the end card comes at once, over the open gate (end())
@@ -612,7 +616,7 @@ function grownUps(){ const r = R(); closePanel(); runPause(); const p = document
   p.innerHTML = `<div class="rj-pin"><h2>For grown-ups</h2>
     ${r ? `<p><b>${esc(r.name)}</b>${r.place && r.place.start != null ? ` · started at ${esc(lessonOf(r.place.start).t)}${r.place.provisional ? ' (first guess)' : ''}` : ''}${r.mic ? ' · ' + (r.mic === 'ok' ? 'microphone works (nothing recorded)' : 'grown-up listens, no microphone') : ''}</p>
     ${r.place && r.place.why ? `<p class="rj-why">${esc(r.place.why)}</p>` : ''}
-    <p>Read aloud, scored by you: <b>${reads.filter(e => e.result === 'right').length}</b> right of <b>${reads.length}</b>${PREC() ? ', reads with help included (reading alone: below)' : ''}. Tapped or flown (not reading): <b>${rec.filter(e => e.result === 'right').length}</b> of <b>${rec.length}</b>.${r.refused ? ` Not kept (broke the record rules): <b>${r.refused}</b>.` : ''}</p>
+    <p>Read aloud, scored by you: <b>${reads.filter(e => e.result === 'right').length}</b> right of <b>${reads.length}</b>${PREC() ? ', reads with help included (reading alone: open "Where he is")' : ''}. Tapped or flown (not reading): <b>${rec.filter(e => e.result === 'right').length}</b> of <b>${rec.length}</b>.${r.refused ? ` Not kept (broke the record rules): <b>${r.refused}</b>.` : ''}</p>
     ${window.RoyalSkillMap && window.RoyalSkillMap.goal && r.rec && r.ch ? window.RoyalSkillMap.goal(r.rec, r.ch.lesson, window.RoyalRecords.dayOf(now())).html : ''}
     ${PREC() && r.rec ? `<details class="rj-sec"><summary>Where he is: what he reads alone, with help, and what to practise</summary>${(() => { try{ return PREC().html(r.rec); }catch(e){ return ''; } })()}</details>` : ''}
     <details class="rj-sec"><summary>Every skill, one by one</summary>${window.RoyalSkillMap && r.rec ? window.RoyalSkillMap.html(r.rec, Object.keys(r.rec.skills), window.RoyalRecords.dayOf(now())) : ''}

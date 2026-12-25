@@ -45,18 +45,23 @@ const S = p => J(p, () => { const RJ = window.RoyalJourney, r = RJ.reader(), c =
     x:w ? Math.round(parseFloat(w.style.left) || 0) : null, st:rr && rr.alive ? rr.stats() : null, ends:document.querySelectorAll('.rj-done').length, strip:!!document.querySelector('.rj-strip.on')}; });
 const evs = (p, n0) => J(p, n0 => window.RoyalJourney.reader().events.slice(n0).map(e => ({id:e.attemptId, item:e.itemId, aid:!!e.aidUsed, res:e.result, ms:e.activeMs, run:e.run, sk:(e.itemSkills || [e.skillId]).length})), n0);
 const tapOk = (p, how, right) => how === 'touch' ? p.tap(right ? '.rj-ok' : '.rj-no') : p.click(right ? '.rj-ok' : '.rj-no');
-async function toRoad(p, how, fresh){ await J(p, ([L, fresh]) => { const RJ = window.RoyalJourney, r = RJ.reader(); r.road = 10; RJ.startAt(L); const c = r.ch; c.passed = true; c.k = c.steps.findIndex(s => s.t === 'run'); if(fresh) c.id += '-d2'; }, [LESSON, !!fresh]);
+async function toRoad(p, how, fresh, road){ await J(p, ([L, fresh, road]) => { const RJ = window.RoyalJourney, r = RJ.reader(); r.road = road || 10; RJ.startAt(L); const c = r.ch; c.passed = true; c.k = c.steps.findIndex(s => s.t === 'run'); if(fresh) c.id += '-d2'; }, [LESSON, !!fresh, road || 10]);
   await p.click('.rj-snd'); await p.click('.rj-snd');   // the sound switch saves the state
   await p.reload(); await p.waitForSelector('.rj-go'); await press(p, how, '.rj-go'); await p.waitForSelector('.rj-runon .rj-heb', {timeout:9000}); await p.waitForTimeout(500); }
 async function play(b, phone){ const how = phone ? 'touch' : 'keys', who = phone ? 'phone 390 touch' : 'Chromebook 1366 keys';
   const ctx = await b.newContext({viewport:phone ? {width:390, height:844} : {width:1366, height:768}, hasTouch:phone, permissions:['microphone']}); const p = await prep(await ctx.newPage(), ctx, HID);
-  await begin(p, how === 'keys' ? 'mouse' : how, 'Test reader ' + (phone ? 'P' : 'C'), {url}); await toRoad(p, how);
+  await begin(p, how === 'keys' ? 'mouse' : how, 'Test reader ' + (phone ? 'P' : 'C'), {url});
+  // candidate 8: a short road (one row of footsteps) keeps candidate 7's sign size; only two rows move the scroll down
+  await toRoad(p, how, false, 4); const sz = await J(p, () => { const sc = document.querySelector('.rj-runon .rj-scroll').getBoundingClientRect(), H = innerHeight, W = innerWidth;
+    return {w:Math.round(sc.width), want:Math.round(W > 700 ? Math.min(520, W * .88, (H / 2 - 120) * 1.57) : W * .92), two:document.querySelector('.rj-runon').classList.contains('two')}; });
+  ok(!sz.two && Math.abs(sz.w - sz.want) <= 2, `${who}: a road of 4 signs (one row of footsteps): the sign scroll is full size, ${sz.w} px (candidate 7: ${sz.want} px)`);
+  await toRoad(p, how);
   let a = await S(p); ok(a.t === 'run' && a.st && a.st.presses === 0 && a.goal >= 6, `${who}: on the road of lesson ${LESSON + 1} (goal ${a.goal}, lane C's run mounted, nothing counted)`);
   if(SHOTS) await p.screenshot({path:path.join(SHOTS, `guard-${phone ? 'phone' : 'cb'}-road.png`)});
   // candidate 8: the first line sits clear of the scroll and the goal bar; Shmuli is big enough to follow
   const lay = await J(p, () => { const r = e => e && e.getBoundingClientRect(), cap = r(document.querySelector('.rj-runcap')), sc = r(document.querySelector('.rj-runon .rj-scroll')), g = r(document.querySelector('.rj-goal, .rj-top')), w = r(document.querySelector('.rj-walker i'));
     const hit = (a, b) => !!a && !!b && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom; return {cap:!!cap, capScroll:hit(cap, sc), scrollGoal:hit(sc, g), wh:w ? Math.round(w.height) : 0, vh:innerHeight}; });
-  ok(lay.cap && !lay.capScroll && !lay.scrollGoal, `${who}: the road's first line is clear of the scroll, and the scroll clear of the goal bar`);
+  ok(lay.cap && !lay.capScroll && !lay.scrollGoal, `${who}: road of 10 (two rows of footsteps): the first line is clear of the scroll, and the scroll clear of the goal bar`);
   ok(lay.wh >= Math.min(phone ? 160 : 190, lay.vh * (phone ? .2 : .26)), `${who}: Shmuli on the road is ${lay.wh} px tall (big enough to follow)`);
   // fast deliberate presses: two Rights 90 ms apart are two reads and two moves
   await p.waitForTimeout(400); let e0 = a.ev; await p.keyboard.press('r'); await p.waitForTimeout(90); await p.keyboard.press('r'); await p.waitForTimeout(500); let b1 = await S(p), E = await evs(p, e0);
@@ -75,7 +80,7 @@ async function play(b, phone){ const how = phone ? 'touch' : 'keys', who = phone
   await press(p, 'mouse', '.rj-grown'); await p.waitForSelector('.rj-pin'); await p.focus('.rj-panel [data-close]'); e0 = f1.ev;
   await p.keyboard.press('r'); await p.keyboard.press('n'); await J(p, () => { document.querySelector('.rj-ok').click(); document.querySelector('.rj-no').click(); }); await p.waitForTimeout(400); let g1 = await S(p);
   const top0 = await J(p, () => { const pin = document.querySelector('.rj-pin'); return {st:pin.scrollTop, goal:/This level's goal/.test(pin.textContent)}; });
-  ok(top0.st === 0, `${who}: For grown-ups opens at its top (name, today's count, this level's goal), scrollTop ${top0.st}`);
+  ok(top0.st === 0 && top0.goal, `${who}: For grown-ups opens at its top (name, today's count, this level's goal), scrollTop ${top0.st}`);
   const prec = await p.$eval('.rj-pin', e => /Exactly where he is/.test(e.textContent) && /one read = one grown-up press/.test(e.textContent)).catch(() => false);
   if(SHOTS) await p.screenshot({path:path.join(SHOTS, `guard-${phone ? 'phone' : 'cb'}-panel.png`)});
   ok(g1.ev === e0 && g1.n === f1.n && !g1.fix, `${who}: grown-up panel open, its Back button focused: R, N and clicks forced on Right / Not yet score nothing`);
