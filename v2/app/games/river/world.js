@@ -152,6 +152,47 @@ export async function createWorld(canvas) {
     const pg = new THREE.CylinderGeometry(0.22, 0.26, 2.4, 8), lm = new THREE.MeshStandardMaterial({ map: T.bark, roughness: 0.9 });
     for (let k = 0; k < 4; k++) [3.3, 7.9].forEach(x => { const p = new THREE.Mesh(pg, lm); p.position.set(x, 0.3, -5.4 + k * 3.6); dock.g.add(p); });
     dock.g.visible = false; scene.add(dock.g); }
+  /* G-WATER-DEPTH (River proof 8) THE LOCK: between the rope bridges and the flood the river climbs. Stone walls, two plank gates and a
+     gauge on the far gate with a mark for each step of the rope (whole numbers written, the rest counted). He pours water in one mark
+     at a time (and can let one out); the far gate opens only when the lock is at the level of the river above, and the water lifts the boat. */
+  const LH = 4.4;   /* the gauge's height from 0 to its top number */
+  const lk = { g: new THREE.Group(), on: false, s: 0, n: 0, max: 8, k: 0, lift: 0, ready: false, free: false, rearK: 0, frontK: 0, cb: null, gauge: null, water: null, float: null, front: [], rear: [] };
+  { const sm = new THREE.MeshStandardMaterial({ map: T.gravel, color: 0x8f9296, roughness: 0.95 }), pm = new THREE.MeshStandardMaterial({ map: T.planks, roughness: 0.85 });
+    [-1, 1].forEach(sd => { const w = new THREE.Mesh(new THREE.BoxGeometry(1.8, 7.4, 23), sm); w.position.set(sd * (RW - 0.1), 1.6, 0); w.castShadow = w.receiveShadow = true; lk.g.add(w);
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.35, 23.4), sm); cap.position.set(sd * (RW - 0.1), 5.4, 0); lk.g.add(cap); });
+    const door = (sd, z, list) => { const piv = new THREE.Group(); piv.position.set(sd * (RW - 1), 0, z); const m = new THREE.Mesh(new THREE.BoxGeometry(RW - 1, 6.2, 0.5), pm); m.position.set(-sd * (RW - 1) / 2, 1.9, 0); piv.add(m);
+      for (let b = 0; b < 3; b++) { const bar = new THREE.Mesh(new THREE.BoxGeometry(RW - 1.2, 0.22, 0.6), sm); bar.position.set(-sd * (RW - 1) / 2, 0 + b * 2, 0); piv.add(bar); }
+      piv.userData.sd = sd; lk.g.add(piv); list.push(piv); };
+    [-1, 1].forEach(sd => { door(sd, -11.4, lk.front); door(sd, 11.4, lk.rear); });
+    lk.water = new THREE.Mesh(new THREE.BoxGeometry(RW * 2 - 3.6, 1, 22.4), new THREE.MeshStandardMaterial({ map: T.water, color: 0x7fc2d6, roughness: 0.2, metalness: 0.1, transparent: true, opacity: 0.93 }));
+    lk.g.add(lk.water);
+    lk.gauge = new THREE.Mesh(new THREE.PlaneGeometry(3.3, LH + 1.2), new THREE.MeshBasicMaterial({ transparent: true, depthTest: false }));
+    lk.gauge.position.set(-5.5, LH / 2 - 0.02, -11.1); lk.gauge.renderOrder = 8; lk.g.add(lk.gauge);
+    lk.float = new THREE.Mesh(new THREE.SphereGeometry(0.28, 14, 10), new THREE.MeshBasicMaterial({ color: 0xf28c28, depthTest: false, transparent: true })); lk.float.renderOrder = 10; lk.float.position.set(-5.5 + 1.25, 0, -10.9); lk.g.add(lk.float);
+    lk.fill = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 1), new THREE.MeshBasicMaterial({ color: 0x2f8fd6, transparent: true, opacity: 0.72, depthTest: false })); lk.fill.renderOrder = 9; lk.fill.position.set(-5.5 + 0.4, 0, -11.0); lk.g.add(lk.fill);   /* the water in the gauge's tube: he reads its top against the marks */
+    lk.g.visible = false; scene.add(lk.g); }
+  /* the gauge: 0 at the river's level, the top number at LH; a mark for every step, the whole numbers written (and the top) */
+  function gaugeTex(line) { const w = 330, h = Math.round(330 * (LH + 1.2) / 3.3), c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+    g.fillStyle = '#f6ecd2'; g.fillRect(0, 0, w, h); g.strokeStyle = '#6b4a22'; g.lineWidth = 10; g.strokeRect(5, 5, w - 10, h - 10);
+    const yOf = v => h - (0.6 + (v - line.lo) / (line.hi - line.lo) * LH) / (LH + 1.2) * h, n = Math.round((line.hi - line.lo) / line.tick);
+    g.strokeStyle = '#2b1a08'; g.lineWidth = 6; g.beginPath(); g.moveTo(w * 0.62, yOf(line.lo)); g.lineTo(w * 0.62, yOf(line.hi)); g.stroke();
+    for (let i = 0; i <= n; i++) { const v = line.lo + i * line.tick, whole = Math.abs(v - Math.round(v)) < 1e-9, y = yOf(v);
+      g.lineWidth = whole ? 8 : 5; g.beginPath(); g.moveTo(w * (whole ? 0.44 : 0.52), y); g.lineTo(w * 0.8, y); g.stroke();
+      if (whole || i === n) drawNum(g, ((line.full || []).find(m => Math.abs(m.v - v) < 1e-9) || {}).label || fmtV(v), w * 0.24, y, 62, '#2b1a08', w * 0.4); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+  function fmtV(v) { return String(Math.round(v * 1000) / 1000); }
+  function placeLock(dt) { if (!lk.on) { lk.lift += (0 - lk.lift) * Math.min(1, dt * 1.5); return; }
+    const d = lk.s - Tr; lk.g.position.z = -d;
+    lk.k += (lk.n / lk.max - lk.k) * Math.min(1, dt * 3.2);
+    const top = lk.k * LH; lk.water.scale.y = Math.max(0.05, top + 0.4); lk.water.position.y = (top + 0.4) / 2 - 0.42; lk.float.position.y = top - 0.02; lk.fill.visible = top > 0.01; lk.fill.scale.y = Math.max(0.001, top); lk.fill.position.y = -0.02 + top / 2;
+    if (!lk.free && d < -5.5) { Tr = lk.s + 5.5; st.speed = 0; if (!lk.ready) { lk.ready = true; if (lk.cb) lk.cb('ready'); } }
+    if (!lk.free && d < 6) { st.xTo = 0; st.auto = Math.max(st.auto, 0.3); }   /* the boat lies in the middle of the lock, clear of the gauge */
+    if (lk.ready) lk.rearK = Math.min(1, lk.rearK + dt * 0.9);
+    if (lk.free) lk.frontK = Math.min(1, lk.frontK + dt * 0.7);
+    lk.rear.forEach(p => { p.rotation.y = p.userData.sd * (1 - lk.rearK) * 1.35; }); lk.front.forEach(p => { p.rotation.y = -p.userData.sd * lk.frontK * 1.35; });
+    if (d > -8) lk.lift = top; else lk.lift += (0 - lk.lift) * Math.min(1, dt * 0.6);
+    if (lk.free && lk.frontK < 0.85 && d < -5.5) { Tr = lk.s + 5.5; st.speed = 0; }
+    if (d < -16) { lk.on = false; lk.g.visible = false; if (lk.cb) lk.cb('past'); } }
   /* G-WATER-9 the fork (Meir 19:43 ET: a route choice he earns): a rock island splits the river. Left: Fast water (rocks to steer past,
      open only when he earned the stage star; a log jam shuts it otherwise). Right: Calm water. The boat eases up and waits until he
      steers to one side: no clock on a thinking boy. Library models and textures only (game-rock-2.glb, planks, the plank board). */
@@ -523,7 +564,7 @@ export async function createWorld(canvas) {
         if (!L.hit && d < -1.2 && !L.told) { L.told = true; onBump(false, L.good, L.label); }
         if (d < -12) { L.live = false; L.m.visible = false; } }
       placeRival(dt); placeFast(dt);
-      placeChunks(false); placeProps(); placeDock(); placeFork(dt);
+      placeChunks(false); placeProps(); placeDock(); placeFork(dt); placeLock(dt);
       /* water flows toward him and swells */
       T.water.offset.y = -Tr / 340 * 30 * 1;
       const wp = water.geometry.attributes.position; for (let i = 0; i < wp.count; i++) { const x = wBase[i * 3], y = wBase[i * 3 + 1]; wp.setZ(i, (Math.sin(x * 0.6 + st.clock * 1.6 + y * 0.2) * 0.07 + Math.sin(y * 0.35 - st.clock * 2.2) * 0.06) * (1 + st.rapids * 3.5)); }
@@ -540,11 +581,11 @@ export async function createWorld(canvas) {
     /* the boat bobs and leans into its turn */
     const lean = st.auto > 0 ? (st.xTo - st.x) * 0.08 : (st.vx + st.drift) * 0.035;
     st.bump = Math.max(0, st.bump - dt);
-    boatRoot.position.set(st.x, Math.sin(st.clock * 2.4) * 0.06 + (st.bump > 0 ? Math.sin(st.bump * 40) * 0.08 : 0), 0);
+    boatRoot.position.set(st.x, lk.lift + Math.sin(st.clock * 2.4) * 0.06 + (st.bump > 0 ? Math.sin(st.bump * 40) * 0.08 : 0), 0);
     boatRoot.rotation.set(Math.sin(st.clock * 1.7) * 0.02 + (st.zoom > 0 ? -0.04 : 0), 0, -lean + Math.sin(st.clock * 1.3) * 0.02);
     st.kick = Math.max(0, (st.kick || 0) - dt);
     { const fw = G && !G.done && G.near && st.rapids < 0.5 ? 1 : 0; cam.f += (fw - cam.f) * Math.min(1, dt * 1.5); }
-    camera.position.set(st.x * cam.fx, 4.4 * cam.k - 0.4 * cam.f + Math.sin(st.kick * 30) * st.kick * 0.25, 9.5 * cam.k - cam.push * cam.f - st.kick * 1.2); camera.lookAt(st.x * cam.fx * 0.7, 1.2 - 0.2 * cam.f, -16);
+    camera.position.set(st.x * cam.fx, lk.lift + 4.4 * cam.k - 0.4 * cam.f + Math.sin(st.kick * 30) * st.kick * 0.25, 9.5 * cam.k - cam.push * cam.f - st.kick * 1.2); camera.lookAt(st.x * cam.fx * 0.7, lk.lift + 1.2 - 0.2 * cam.f, -16);
     /* REV-GORGE-4 MUST (phone): a channel's number board is never cut by the screen edge ('−4.5' read as '4.5'): slide it in, whole */
     if (G && !G.done && G.tags.length) { camera.updateMatrixWorld(); const w = canvas.clientWidth || innerWidth, v = new THREE.Vector3(), pad = 6;
       G.tags.forEach(t => { if (!t.visible) return; t.getWorldPosition(v); const hw = 0.95 * t.scale.x, a = v.clone(), b = v.clone(); a.x -= hw; b.x += hw; a.project(camera); b.project(camera);
@@ -629,6 +670,14 @@ export async function createWorld(canvas) {
     cargo(k) { if (cargoSt.torah) cargoSt.torah.visible = k === 'torah'; if (cargoSt.wood) cargoSt.wood.visible = k === 'wood'; if (cargoSt.oil) cargoSt.oil.visible = k === 'oil'; if (cargoSt.books) cargoSt.books.visible = k === 'books'; },
     fork(open, cb) { fk.open = !!open; fk.cb = cb; fk.side = 0; fk.told = false; fk.fresh = false; fk.pushed = 0; fk.on = true; fk.s = Tr + 52; fk.jam.visible = !fk.open; forkSigns(); fk.g.visible = true; st.ride = true; st.xTo = 0; st.auto = 1.4; },
     forkState: () => (fk.on ? { d: fk.s - Tr, side: fk.side, open: fk.open } : null),
+    /* the lock (proof 8): line = the rope's own line { lo, hi, tick }; cb('ready') when the boat is inside, cb('past') when it has left */
+    lock(line, cb) { killGate(); lk.max = Math.round((line.hi - line.lo) / line.tick); lk.n = 0; lk.k = 0; lk.ready = false; lk.free = false; lk.rearK = 0; lk.frontK = 0; lk.cb = cb;
+      if (lk.gauge.material.map) lk.gauge.material.map.dispose(); lk.gauge.material.map = gaugeTex(line); lk.gauge.material.needsUpdate = true;
+      lk.s = Tr + 40; lk.on = true; lk.g.visible = true; st.xTo = 0; st.auto = 1.6; },
+    lockPour(dn) { if (!lk.on || !lk.ready || lk.free) return lk.n; const n = Math.max(0, Math.min(lk.max, lk.n + dn)); if (n !== lk.n) { lk.n = n; if (dn > 0) foam(-3, lk.g.position.z - 10.6, 18, 3, 1.4); } return lk.n; },
+    lockSet(n) { if (lk.on) lk.n = Math.max(0, Math.min(lk.max, n)); },
+    lockOpen() { if (lk.on) lk.free = true; },
+    lockState: () => (lk.on ? { d: lk.s - Tr, n: lk.n, max: lk.max, k: lk.k, ready: lk.ready, free: lk.free, lift: lk.lift, front: lk.frontK } : null),
     tagBoxes() { if (!G || G.done) return []; const w = canvas.clientWidth || innerWidth, v = new THREE.Vector3(); return G.tags.filter(t => t.visible && t.material.opacity > 0.3).map(t => { t.getWorldPosition(v); const hw = 0.95 * t.scale.x, a = v.clone(), b = v.clone(); a.x -= hw; b.x += hw; a.project(camera); b.project(camera); return [Math.round((a.x + 1) / 2 * w), Math.round((b.x + 1) / 2 * w)]; }); },
     rivalBack(d) { if (rv.on) rv.s -= d; },
     dockOff() { dock.on = false; dock.g.visible = false; },

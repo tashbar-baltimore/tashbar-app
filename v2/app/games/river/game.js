@@ -379,6 +379,7 @@ function next() {
   if (fresh && !R.teach) { R.teach = 1; it.watch = true; }
   else if (fresh && R.teach === 1 && R.asked === 0) { R.teach = 2; it.together = true; it.helped = true; S.paid = true; }   /* a rope that comes back does not pay twice */
   stageCheck();
+  if (R.stg === 2 && !R.lockDone && !again && !more && !it.watch && !it.together && W.lock) { const lt = lockItem(it); if (lt) { R.lockDone = 1; return lockTurn(lt); } }   /* proof 8: the lock, once a run, where the river climbs into the flood */
   it.rescue = R.stg === 3 && !P.calm && it.kind === 'spot' && !it.watch && !it.together;
   if (it.rescue) gorgeMarks(it);
   const wave = R.stg === 2 && !it.watch && !it.together && it.gates.length >= 2;
@@ -532,6 +533,54 @@ function twin(it) {
   R.again.push({ at: R.k, it: t, more: true });
   setTimeout(() => { S.banner('<b>Twin rope!</b> The same place, another name.', true); SP('Twin rope! The same place, another name.'); }, 700);
 }
+/* ---------- G-WATER-DEPTH (River proof 8) THE LOCK: a second way to use the same skill. The river climbs here. He pours water into the lock
+   one mark at a time (and can let one out) until it is at the answer, read on the gauge's marks; the far gate opens only at the level of the river
+   above, and the water lifts the boat. The answer is judged by the bank like a rope (the level he set is a channel's number, or no channel at all). */
+function lockFits(it) { const L = it && it.line; if (!L || it.from || Math.abs(L.lo) > 1e-9 || !(L.tick > 0)) return false;
+  const max = Math.round((L.hi - L.lo) / L.tick), v = rightV(it.lv, it.i), n = v / L.tick;
+  return Math.abs(max * L.tick - (L.hi - L.lo)) < 1e-9 && max >= 4 && max <= 24 && Math.abs(n - Math.round(n)) < 1e-6 && n >= 1 && n < max && Math.abs(v - Math.round(v)) > 1e-9; }
+function lockItem(it) { if (lockFits(it)) return it;
+  const L = B.level(it.lv), used = new Set(R.q.filter(x => x.lv === it.lv).map(x => x.i)), ok = L.items.map((_, j) => j).filter(j => j !== it.i && !used.has(j) && lockFits(B.item(it.lv, j)));
+  if (!ok.length) return null; const t = B.item(it.lv, ok[Math.floor(Math.random() * ok.length)]); t.review = it.review; return t; }
+function stepWord(tk) { const d = Math.round(1 / tk); return d > 1 && Math.abs(d * tk - 1) < 1e-9 ? '1/' + d : fmtN(tk); }
+function levelText(n, tk) { const d = Math.round(1 / tk); return d > 1 && Math.abs(d * tk - 1) < 1e-9 ? n + '/' + d : fmtN(Math.round(n * tk * 1000) / 1000); }
+function lockTurn(it) { const run = R, L = it.line, tk = L.tick, need = Math.round(rightV(it.lv, it.i) / tk);
+  const first = !P.lockT; it.lock = true; if (first) { it.lockTog = true; it.helped = true; S.paid = true; }   /* the first lock ever: Together (the steps on the card; it does not count) */
+  cur = it; armed = false; S.item(); hud();
+  const p0 = HP.prompt(it), sw = x => x.replace(/^Steer to the answer:|^Steer to/, 'Fill the lock to'), html = sw(p0.html), sayL = sw(p0.say);
+  const tog = first ? ['Each mark is ' + stepWord(tk) + '.', 'Pour ' + need + (need === 1 ? ' mark.' : ' marks.') + ' Count them on the gauge.'] : null;
+  card('<div class="rv-q"><div class="rv-qt"><small>' + (first ? 'Together: the lock' : 'The lock') + '</small><h2>' + html + '</h2>' +
+    (tog ? '<ol class="rv-tog">' + tog.map(x => '<li>' + HP.nums(x) + '</li>').join('') + '</ol>' : '<p class="rv-from">Pour one mark at a time. The far gate opens at the right level.</p>') + '</div>' +
+    '<button class="rv-hear" id="hear" aria-label="Hear it again">🔊</button><button class="rv-how" id="how">How to do it</button></div>');
+  $('#hear').onclick = () => SP(sayL + (tog ? ' ' + tog.join(' ') : ''));
+  $('#how').onclick = () => howTo(it);
+  const pad = document.createElement('div'); pad.className = 'rv-lk'; pad.id = 'lockpad';
+  pad.innerHTML = '<button class="rv-lkb" id="lkdn" type="button" aria-label="Let one mark of water out">▼ Let out</button><button class="rv-lkb" id="lkup" type="button" aria-label="Pour one mark of water in">Pour ▲</button>' +
+    '<button class="st-go rv-lko" id="lkgo" type="button">Open the gate</button>';
+  $('.rv-run').appendChild(pad); pad.querySelectorAll('button').forEach(b => { b.disabled = true; });
+  R.lockOn = { it, need, tk, run, done: false };
+  SP(sayL + (tog ? ' ' + tog.join(' ') : '') + (first ? '' : ' Pour one mark at a time.'));
+  if (!P.lockTold) { P.lockTold = 1; S.banner('<b>The lock!</b> The river climbs here.', true); }
+  W.lock(L, k => { if (R !== run) return;
+    if (k === 'ready') { pad.querySelectorAll('button').forEach(b => { b.disabled = false; }); hint('Tap Pour, or press ↑. ↓ lets one out.'); }
+    if (k === 'past') { const lp = $('#lockpad'); if (lp) lp.remove(); } });
+  $('#lkup').onclick = () => lockStep(1); $('#lkdn').onclick = () => lockStep(-1); $('#lkgo').onclick = () => lockGo(); }
+function lockStep(dn) { const o = R && R.lockOn; if (!o || o.done || W.isPaused()) return; const st = W.lockState(); if (!st || !st.ready) return;
+  const n0 = st.n, n = W.lockPour(dn); if (n !== n0) K.sound(dn > 0 ? 'sfx-splash-1' : SOUND.glide, 0.35); else if (dn > 0) hint('The lock is full.'); }
+function lockGo() { const o = R && R.lockOn; if (!o || o.done || W.isPaused()) return; const st = W.lockState(); if (!st || !st.ready) return;
+  o.done = true; const it = o.it, run = o.run, lvl = st.n * o.tk, g = it.gates.find(q => Math.abs(q.v - lvl) < 1e-9);
+  const v = B.judge(it.lv, it.i, g ? g.key : ''), ok = !!(g && v.ok);
+  const said = 'The lock is at ' + levelText(st.n, o.tk) + '.';
+  const vv = Object.assign({}, v, { ok, why: ok ? v.why : said + ' ' + (g ? v.why : v.rule) });
+  it.ok = ok; it.v = vv; it.chosen = g ? g.key : null; P.taught = 1;
+  const lp = $('#lockpad'); if (lp) lp.querySelectorAll('button').forEach(b => { b.disabled = true; });
+  if (ok) { if (it.lockTog) { P.lockT = 1; save(); } W.lockOpen(); S.banner('<b>The gate opens!</b> ' + HP.nums(levelText(st.n, o.tk)) + ' is the level of the river above.', true); R.lockOn = null; passedRope(true, true); return; }
+  K.sound(SOUND.miss, 0.35); W.lockSet(o.need); S.banner('<b>Not yet.</b> ' + HP.nums(said), true);
+  setTimeout(() => { if (R !== run) return; W.lockOpen(); }, 1200); R.lockOn = null; passedRope(false, true); }
+addEventListener('keydown', e => { const o = R && R.lockOn; if (!o || o.done || (e.target.closest && e.target.closest('input,textarea'))) return;
+  const up = e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.code === 'Numpad8', dn = e.key === 'ArrowDown' || e.key === 's' || e.key === 'S' || e.code === 'Numpad2';
+  const go = (e.key === ' ' || e.key === 'Enter' || e.code === 'Numpad5') && !(e.target.closest && e.target.closest('button'));
+  if (up || dn || go || e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.code === 'Numpad4' || e.code === 'Numpad6') { e.preventDefault(); e.stopImmediatePropagation(); if (e.repeat) return; if (up) lockStep(1); else if (dn) lockStep(-1); else if (go) lockGo(); } }, true);
 function passedRope(ok) {
   const it = cur; if (!it || !R) return;
   const counts = !it.again && !it.more && !it.helped;

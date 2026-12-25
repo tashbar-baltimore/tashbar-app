@@ -107,3 +107,10 @@ body.st,body{background:#cfe2ea;overflow:hidden;height:100vh;margin:0;font-famil
 .rv-boost{position:fixed;right:16px;bottom:96px;z-index:30;padding:12px 18px;border:0;border-radius:18px;font:800 20px/1 inherit;background:linear-gradient(#ff9b3d,#e2560f);color:#fff;box-shadow:0 6px 0 #9b3608,0 10px 20px rgba(0,0,0,.3);cursor:pointer;pointer-events:auto}
 .rv-boost:active{transform:translateY(4px);box-shadow:0 2px 0 #9b3608}
 @media (max-width:600px){.rv-boost{right:10px;bottom:150px;font-size:17px;padding:10px 14px}}
+/* G-WATER-DEPTH (River proof 8) the lock: Let out / Pour, and the gold Open the gate */
+.rv-lk{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:6;display:flex;gap:12px;align-items:center;pointer-events:auto}
+.rv-lkb{font:inherit;font-size:22px;font-weight:800;border:0;border-radius:16px;padding:14px 20px;background:#e8eef6;color:#2a4466;cursor:pointer;min-width:120px;box-shadow:0 4px 0 #b9c6d6}
+.rv-lkb:disabled,.rv-lko:disabled{opacity:.5;cursor:default}
+.rv-lko{min-width:190px;font-size:22px}
+.rv-run:has(.rv-lk) .rv-hint{margin-bottom:92px}
+@media (max-width:700px){.rv-lk{gap:8px;bottom:12px;width:calc(100% - 20px);justify-content:center}.rv-lkb{min-width:0;font-size:18px;padding:12px 12px}.rv-lko{min-width:0;font-size:18px;padding:12px 14px}.rv-run:has(.rv-lk) .rv-hint{margin-bottom:84px}}
