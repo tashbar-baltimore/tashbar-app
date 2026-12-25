@@ -18376,6 +18376,226 @@
    "teaching": "pass",
    "date": "2026-12-25T09:11Z",
    "note": "LOOK-RR19: letter tiles build each word onto the word wall; short lines"
+  },
+  {
+   "lesson": "g5-words/ws4",
+   "commit": "f9e10f191558a4823bd8585e3d18f9a66363902e",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/f9e10f191558a4823bd8585e3d18f9a66363902e/v2/app/g5-words",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+   "builder": "1L2 (lessons), S1-FIX (scenes); files changed since by session_01RanvkmNQFv2F4bBDimMPvS, session_01DTZeS6fHAK3NWaT6FKnWgp, session_011zsETGENyZkiAU3QYzCzpR",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T19:13Z",
+   "note": "LOOK-SLICE57 (fresh, built and changed none): robot play to Done at 1366 (all right, 3 stars) and 390 with misses (2 stars), FAILS 0; every distinct screen looked at on contact sheets: picture rules kept, Watch me before each ask, warm-up, together, try, check; words plain for the grade."
+  },
+  {
+   "lesson": "g6-words/ws9",
+   "commit": "f9e10f191558a4823bd8585e3d18f9a66363902e",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/f9e10f191558a4823bd8585e3d18f9a66363902e/v2/app/g6-words",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+   "builder": "WS1-CONNEC; files changed since by session_01DTZeS6fHAK3NWaT6FKnWgp, session_01JPKZXHCAZ6Jw2Y2MzeX8iG",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T19:13Z",
+   "note": "LOOK-SLICE57 (fresh, built and changed none): robot play to Done at 1366 (all right, 3 stars) and 390 with misses (2 stars), FAILS 0; every distinct screen looked at on contact sheets: picture rules kept, Watch me before each ask, warm-up, together, try, check; words plain for the grade. NIT: a 2-part build (inter + view) shows a third empty box that stays empty."
+  },
+  {
+   "lesson": "g6-words/ws15",
+   "commit": "f9e10f191558a4823bd8585e3d18f9a66363902e",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/f9e10f191558a4823bd8585e3d18f9a66363902e/v2/app/g6-words",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+   "builder": "WS1-CONNEC; files changed since by session_01DTZeS6fHAK3NWaT6FKnWgp, session_01JPKZXHCAZ6Jw2Y2MzeX8iG",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T19:13Z",
+   "note": "LOOK-SLICE57 (fresh, built and changed none): robot play to Done at 1366 (all right, 3 stars) and 390 with misses (2 stars), FAILS 0; every distinct screen looked at on contact sheets: picture rules kept, Watch me before each ask, warm-up, together, try, check; words plain for the grade."
+  },
+  {
+   "lesson": "reading/r5-1",
+   "commit": "f9e10f191558a4823bd8585e3d18f9a66363902e",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/f9e10f191558a4823bd8585e3d18f9a66363902e/v2/app/reading",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+   "builder": "RD-CORE and Review Room builders; fixes by REV-RDT25 (session_01TScHB3RHD3vFMh4PfBGtnE), REV-RD3/RD3-FIX/RD-NEWCHECK (session_01Cri5bRk48qe7xYukUP71Dd), r4/r5 fixes and art (session_01CJTs1fjDA4DPEqJgaU7aDy and others); files changed since by session_01RanvkmNQFv2F4bBDimMPvS, session_01CJTs1g7oxG1Uq4FhyLbome, session_01JPKZXHCAZ6Jw2Y2MzeX8iG",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T19:13Z",
+   "note": "LOOK-SLICE57 (fresh, built and changed none): robot play to Done at 1366 (all right, 3 stars) and 390 with misses (2 stars), FAILS 0; every distinct screen looked at on contact sheets: picture rules kept, Watch me before each ask, warm-up, together, try, check; words plain for the grade."
+  },
+  {
+   "lesson": "reading/t0033",
+   "commit": "f9e10f191558a4823bd8585e3d18f9a66363902e",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/f9e10f191558a4823bd8585e3d18f9a66363902e/v2/app/reading",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+   "builder": "RD-CORE and Review Room builders; fixes by REV-RDT25 (session_01TScHB3RHD3vFMh4PfBGtnE), REV-RD3/RD3-FIX/RD-NEWCHECK (session_01Cri5bRk48qe7xYukUP71Dd), r4/r5 fixes and art (session_01CJTs1fjDA4DPEqJgaU7aDy and others); files changed since by session_01JPKZXHCAZ6Jw2Y2MzeX8iG, session_016N866w1UakZ7PjeXrUbgpR",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T19:13Z",
+   "note": "LOOK-SLICE57 (fresh, built and changed none): robot play to Done at 1366 (all right, 3 stars) and 390 with misses (2 stars), FAILS 0; every distinct screen looked at on contact sheets: picture rules kept, Watch me before each ask, warm-up, together, try, check; words plain for the grade."
+  },
+  {
+   "lesson": "reading/t0040",
+   "commit": "f9e10f191558a4823bd8585e3d18f9a66363902e",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/f9e10f191558a4823bd8585e3d18f9a66363902e/v2/app/reading",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+   "builder": "RD-CORE and Review Room builders; fixes by REV-RDT25 (session_01TScHB3RHD3vFMh4PfBGtnE), REV-RD3/RD3-FIX/RD-NEWCHECK (session_01Cri5bRk48qe7xYukUP71Dd), r4/r5 fixes and art (session_01CJTs1fjDA4DPEqJgaU7aDy and others); files changed since by session_01JPKZXHCAZ6Jw2Y2MzeX8iG, session_01TScHB3RHD3vFMh4PfBGtnE, session_016N866w1UakZ7PjeXrUbgpR",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T19:13Z",
+   "note": "LOOK-SLICE57 (fresh, built and changed none): robot play to Done at 1366 (all right, 3 stars) and 390 with misses (2 stars), FAILS 0; every distinct screen looked at on contact sheets: picture rules kept, Watch me before each ask, warm-up, together, try, check; words plain for the grade."
+  },
+  {
+   "lesson": "reading/t0041",
+   "commit": "f9e10f191558a4823bd8585e3d18f9a66363902e",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/f9e10f191558a4823bd8585e3d18f9a66363902e/v2/app/reading",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC; files changed since by session_01JPKZXHCAZ6Jw2Y2MzeX8iG, session_01BjE2DdCNdE5tUAN1p9Ny6u, session_016N866w1UakZ7PjeXrUbgpR",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T19:13Z",
+   "note": "LOOK-SLICE57 (fresh, built and changed none): robot play to Done at 1366 (all right, 3 stars) and 390 with misses (2 stars), FAILS 0; every distinct screen looked at on contact sheets: picture rules kept, Watch me before each ask, warm-up, together, try, check; words plain for the grade. SHOULD: the plain golden-book picture stands in for 4 passages (Try it 4-5, check opening): no picture of what he reads there."
+  },
+  {
+   "lesson": "reading/r7-2",
+   "commit": "f9e10f191558a4823bd8585e3d18f9a66363902e",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/f9e10f191558a4823bd8585e3d18f9a66363902e/v2/app/reading",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+   "builder": "RD-BUILD / RD12-FIX / RD-BUILD-78; files changed since by session_01RanvkmNQFv2F4bBDimMPvS, session_011zsETGENyZkiAU3QYzCzpR, session_01JPKZXHCAZ6Jw2Y2MzeX8iG",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T19:13Z",
+   "note": "LOOK-SLICE57 (fresh, built and changed none): robot play to Done at 1366 (all right, 3 stars) and 390 with misses (2 stars), FAILS 0; every distinct screen looked at on contact sheets: picture rules kept, Watch me before each ask, warm-up, together, try, check; words plain for the grade."
+  },
+  {
+   "lesson": "reading/t0005",
+   "commit": "f9e10f191558a4823bd8585e3d18f9a66363902e",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/f9e10f191558a4823bd8585e3d18f9a66363902e/v2/app/reading",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+   "builder": "RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 (rr2stage.js) + Z-READ session_013qbMrd6GWMK5zRbBXM4Kb7 (sweep fixes); files changed since by session_01JPKZXHCAZ6Jw2Y2MzeX8iG, session_01TScHB33Gda9LZuUuXsHv2o, session_016N866w1UakZ7PjeXrUbgpR",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T19:13Z",
+   "note": "LOOK-SLICE57 (fresh, built and changed none): robot play to Done at 1366 (all right, 3 stars) and 390 with misses (2 stars), FAILS 0; every distinct screen looked at on contact sheets: picture rules kept, Watch me before each ask, warm-up, together, try, check; words plain for the grade. NIT: two passages show the golden-book stand-in picture."
+  },
+  {
+   "lesson": "reading/t0014",
+   "commit": "f9e10f191558a4823bd8585e3d18f9a66363902e",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/f9e10f191558a4823bd8585e3d18f9a66363902e/v2/app/reading",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+   "builder": "RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 (rr2stage.js) + Z-READ session_013qbMrd6GWMK5zRbBXM4Kb7 (sweep fixes); files changed since by session_01JPKZXHCAZ6Jw2Y2MzeX8iG, session_01TScHB33Gda9LZuUuXsHv2o, session_016N866w1UakZ7PjeXrUbgpR",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T19:13Z",
+   "note": "LOOK-SLICE57 (fresh, built and changed none): robot play to Done at 1366 (all right, 3 stars) and 390 with misses (2 stars), FAILS 0; every distinct screen looked at on contact sheets: picture rules kept, Watch me before each ask, warm-up, together, try, check; words plain for the grade."
+  },
+  {
+   "lesson": "reading/t0021",
+   "commit": "f9e10f191558a4823bd8585e3d18f9a66363902e",
+   "link": "https://github.com/tashbar-baltimore/tashbar-app/tree/f9e10f191558a4823bd8585e3d18f9a66363902e/v2/app/reading",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+   "builder": "RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 (rr2stage.js) + Z-READ session_013qbMrd6GWMK5zRbBXM4Kb7 (sweep fixes); files changed since by session_01JPKZXHCAZ6Jw2Y2MzeX8iG, session_01TScHB33Gda9LZuUuXsHv2o, session_016N866w1UakZ7PjeXrUbgpR",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-25T19:13Z",
+   "note": "LOOK-SLICE57 (fresh, built and changed none): robot play to Done at 1366 (all right, 3 stars) and 390 with misses (2 stars), FAILS 0; every distinct screen looked at on contact sheets: picture rules kept, Watch me before each ask, warm-up, together, try, check; words plain for the grade."
   }
  ]
 }
