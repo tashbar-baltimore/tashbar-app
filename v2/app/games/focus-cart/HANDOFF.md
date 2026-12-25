@@ -289,3 +289,30 @@ Results (actual engine and inputs; my scratch drivers, not kept in the project):
 | fluent, driver late | T1 1366 c2 12/15 (3 taps landed after the gate on this slow machine) | 2nd by 12 m |
 The 1366 misses are the driver's taps arriving after the gate on this slow container (swiftshader), not the game: the same driver missed on the old build too.
 Next: a fresh reviewer (REV-G-CART-6), not this session.
+
+## Part 7d: FIX-CUP 2 (REV-G-CART-6 MUST-C2 + SHOULD), 2026-12-25, on top of `270aebc12`
+The MUST: riding the road edge (off +-5.4, beside the portals) and never answering won 3 of 3 with the Cup and the Summit medal.
+Cause (measured, line held at 5.4 vs 0, no answers): the edge hits no rocks (0 vs 6) and rides the inside ice on about a third of the summit
+(+7 m/s), while a gate ridden past cost only the engine's 0.5 s skid. (My first try at a bigger skip cost did nothing: the engine sets its skid
+after `pick` returns, so the cost now lives in `onResult`.)
+What changed:
+- A gate he rides past or never chooses costs more than a wrong one: speed x0.48 (engine 0.8, then 0.6), a 1.3 s skid, one saved turbo
+  (`pickGate` returns `{ skip: true }`, `onResult` adds it; `onNone` the same at once). The line: "You went past the gate. Steer or tap to choose."
+- The Summit medal and the Cup need 4 of the 5 summit gates right AND first place (`topOK`); the mission line shows "Right n of 4". First place
+  without it: "You finished 1st!" and "The Cup needs 4 summit gates right. Fly through the answers!" (no Cup, no fanfare).
+- Fewer than a third right: no stars, no praise line from the stage (its cheer line is taken out), headline ends with a full stop.
+- Test (focus-run, both sizes): a gate ridden past costs a turbo and at least as much speed as a wrong one; the Cup needs 4 summit gates right.
+Results (actual game; the reviewer's driver `rev-g-cart-5-driver.js` with EDGE, and an in-page fluent driver that sends the game's own DOM
+pointer/key events, because Playwright round trips at 1366 on this container land taps after the gate):
+| who | races | result |
+|---|---|---|
+| edge rider +-5.4, never taps | T1-T4 x 1366 and 390 (8) | all 2nd, no Cup, no medal |
+| no tap (center) | T1 1366, T2 390, T3 1366, T4 390 | all 2nd, no Cup |
+| every answer wrong (retries too) | T1 390, T2 1366, T3 390, T4 1366 | all 2nd, no Cup |
+| every first try wrong | T2 390, T3 1366 | 2nd, no Cup |
+| fluent, 1.5 s a card | T1-T4 x 1366 and 390, courses 0-2 (8) | all 1st with the Cup and 3 medals, Sam 44-136 m behind |
+| about 4 of 5 right | T4 1366, T1 390 | 1st with the Cup |
+| about 2 of 3 right | T2 390, T3 1366 | 1st, no Cup (3 summit gates right) |
+| slow, 3.5-5 s a card, gas off while choosing | T1/T2 1366, T3/T4 390 | 15/15 first try, 2 medals, 2nd by 12-41 m |
+| slow, 3.5 s, gas held | T2 1366, T4 390 | taps too late for the lane: 9-10 right |
+No praise line on any race with few right. Next: a fresh reviewer (REV-G-CART-7).
