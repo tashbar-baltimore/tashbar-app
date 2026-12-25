@@ -31,7 +31,7 @@ const WRONG = (process.env.WRONG || '').split(',').filter(Boolean).map(Number), 
     if (s.net) {   // proof 10, SPLIT THE NET: cut the rows into two parts he knows (arrows + Space, or tap a line), then the total (type + Enter, or tap the pad + Load it)
       const n = s.net, kn = n.known, NW = (process.env.WRONGNET || '').split(',').filter(Boolean).map(Number).includes(s.netN);
       if (process.env.NETSHOTS && (NETX.lastPh !== n.ph + s.netN) && (NETX.shots = (NETX.shots || 0) + 1) <= 8) { NETX.lastPh = n.ph + s.netN; await p.waitForTimeout(300); await p.screenshot({ path: process.env.NETSHOTS + '-' + NETX.shots + '-' + n.ph + '.png' }); }
-      if (!NETX.t0) NETX.t0 = Date.now();
+      if (!NETX.t0 && n.ph === 'split') NETX.t0 = Date.now();
       if (WAIT && NETX.waited !== s.netN) { NETX.waited = s.netN; const a = await st(); await p.waitForTimeout(WAIT); const z = await st(); NETX.waits.push({ ms: WAIT, counted: z.askedFirst - a.askedFirst + z.firstTry - a.firstTry, sameNet: JSON.stringify(z.net) === JSON.stringify(a.net) }); continue; }
       if (n.ph === 'split') { const good = kn.filter((x) => x < n.a && kn.includes(n.a - x)).sort((x, y) => y - x)[0], bad = [...Array(n.a - 1).keys()].map((x) => x + 1).find((x) => !(kn.includes(x) && kn.includes(n.a - x)));
         const want = NW && bad && !NETX.badCut ? (NETX.badCut = bad) : good;

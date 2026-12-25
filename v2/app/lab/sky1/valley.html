@@ -399,16 +399,15 @@ function armPass() {   /* after each load the cloud comes down over the pass, wi
 function moveTarget(T, t, off) {   /* a house (or boat) moves to a new place on the floor: its model and its flag */
   const w = halfW(t), r = RV + off * w, x = Math.cos(t) * r, z = Math.sin(t) * r, h = H(x, z); T.x = x; T.z = z;
   if (T.m) { T.m.position.x = x; T.m.position.z = z; T.m.position.y += Math.max(h, WATER) - T.gy + (T.kind === 'boat' ? -1 : 1.5); const b = box(T.m); T.top = b.max.y + 2; T.gy = T.kind === 'boat' ? WATER + 1 : b.max.y - 1.5; } }
-function placePass() {   /* after his first sack of the load, the cloud comes down across the valley ahead of him, and one sack's house is beyond it */
+function placePass() {   /* after his first sack of the load, the cloud comes down across the valley ahead of him, and the rest of the load's houses are beyond it */
   const t0 = angOf(P.x, P.z), f = fwd(P.h), dir = -Math.sin(t0) * f.x + Math.cos(t0) * f.z >= 0 ? 1 : -1;
   for (let k = 0; k < 40; k++) { const T = t0 + dir * (0.42 + k * 0.04), arcT = (x, z) => wrapA(Math.atan2(z, x) - T) * RV;
     if (!POSTS.every((p) => Math.abs(arcT(p.cx, p.cz)) > PASS_HOLD + 40) || Math.abs(arcT(P.x, P.z)) < PASS_HOLD + 20) continue;
     PASS_T = T; PBASE = baseAt(T); PG.rotation.y = PASS_T0 - T; PG.position.y = PBASE - PBASE0; PG.visible = true; PS.pending = false; PS.armed = true;
     if (PS.ridge) PS.ridge.position.y = PBASE0 + (PS.v - 4) * AK - PS.ridge.userData.top;   /* its top just under the safe height */
     const live = TG.filter((g) => !g.done), far = (n) => T + dir * (PASS_HALF + 40 + n * 22) / RV; let n = 0;
-    const c = HOLD.find((q) => live.some((g) => g.fi === q.fi && g.right && Math.abs(arcT(g.x, g.z)) > PASS_HOLD + 24)) || HOLD[0];   /* one sack goes over the pass */
-    live.forEach((g) => { if ((c && g.fi === c.fi) || Math.abs(arcT(g.x, g.z)) < PASS_HOLD + 24) moveTarget(g, far(n++), (n % 2 ? 0.35 : -0.35)); });
-    toast('Cloud ahead! One house is past it.'); return; } }
+    live.forEach((g) => moveTarget(g, far(n++), n % 2 ? 0.35 : -0.35));   /* the rest of this load is past the cloud: he never has to turn back round the valley */
+    toast('Cloud ahead! The houses are past it.'); return; } }
 function passWatch() {   /* he reaches the cloud (either way round): the plane waits in a slow circle in front of it */
   const arc = passArc(P.x, P.z), f = fwd(P.h), t0 = angOf(P.x, P.z), tang = -Math.sin(t0) * f.x + Math.cos(t0) * f.z;
   if (Math.abs(arc) > PASS_HOLD || Math.abs(arc) < PASS_HALF || Math.sign(tang) === Math.sign(arc)) return false;
