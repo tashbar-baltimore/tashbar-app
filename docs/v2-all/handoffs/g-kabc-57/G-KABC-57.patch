@@ -1,0 +1,293 @@
+From 33151120932eb5a722f55a3b48e4f631600efdeb Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 25 Dec 2026 00:53:18 +0000
+Subject: [PATCH] G-KABC: every K ABC game has a way in; the lesson button
+ opens the real game
+
+The 57 unit games no boy could reach are each matched to the K reading
+lesson that teaches their skill (games/half.js 'more' lists, unit skill
+order). New boy: the lesson's own game, as before. Each time he comes
+back to that lesson's game: the next one on its list, then his own game
+again. No new buttons; Next and Home still go back; kept on the device,
+no money or mastery change. Nothing retired; overlaps written down in
+docs/v2-all/handoffs/G-KABC-57.md.
+
+Release bug fixed: HALF.pick (what the lesson's button calls) dropped the
+lesson's page, so every K ABC, K Numbers and K Shapes button opened
+/games/<game>/index.html, which does not exist. pick now carries the
+lesson's own line's page (60 lessons). k-abc-paths.js opens every door
+the way the button does (it failed on the old pick), adds the more games
+as doors, and walks one lesson new then returning with Next by Enter and
+by touch. Local: FAILS 0, 103 doors, 206 walks, 14 full plays.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0185JPkz9NQxTgRGsGV4c2vT
+---
+ docs/v2-all/handoffs/G-KABC-57.md | 69 +++++++++++++++++++++++++++++++
+ v2/app/games/half.js              | 52 ++++++++++++++---------
+ v2/tests/k-abc-paths.js           | 39 ++++++++++++++---
+ v2/tests/k-abc-unit1.js           |  4 +-
+ 4 files changed, 137 insertions(+), 27 deletions(-)
+ create mode 100644 docs/v2-all/handoffs/G-KABC-57.md
+
+diff --git a/docs/v2-all/handoffs/G-KABC-57.md b/docs/v2-all/handoffs/G-KABC-57.md
+new file mode 100644
+index 000000000..fcccc2f9c
+--- /dev/null
++++ b/docs/v2-all/handoffs/G-KABC-57.md
+@@ -0,0 +1,69 @@
++# K ABC: the 57 unit games no boy could reach, each matched to its lesson (G-KABC, 2026-12-25)
++
++Owner: G-KABC, session_0185JPkz9NQxTgRGsGV4c2vT (reassigned by the coordinator 12-25). Nothing is deleted, retired or waived;
++`RETIRED` in `v2/tests/k-abc-paths.js` stays empty.
++
++## The way in: the returning route (no change to the daily lesson)
++- **New boy:** the K reading lesson's gold button opens the lesson's own game, exactly as before (one button, one game).
++- **He comes back** to the same lesson's game (plays the lesson again, a review day, the 2- and 4-week return): each time he gets the
++  next game on that lesson's `more` list (`v2/app/games/half.js`), in the unit's skill order; after the last one, his own game again.
++- No new buttons, menus or choices; Next and Home still go back to the lesson. Kept on the device only (`tl2-more`).
++  Money and mastery do not change: the lesson's `D.mark('play')` is the same as before. The game stars and the missed-letter list
++  (`kabc-weak`, which Review Day's bingo asks first) stay on the device, as they already did.
++
++## A release bug found and fixed on the way (shared `games/half.js`)
++`HALF.pick` (what the lesson's button calls, `pv.js` `PV.half`) did not pass on the lesson's `page`, so every K ABC, K Numbers and
++K Shapes lesson button opened `/games/<game>/index.html`, a page that does not exist: a blank game, then "Back to the lesson" after
++20 s. The tests did not see it because they opened `HALF.open('<lesson>')` (the map line), not the button's own call. Now `pick`
++carries the lesson's own line's page first (lessons can share a skill code, so a skill-only lookup would open the wrong game), and
++`k-abc-paths.js` opens every door the way the button does.
++
++## The 57, lesson by lesson (turn = which return visit opens it)
++
++| Lesson (its skill) | Turn | Game (unit:id) | What he does | Distinct? |
++|---|---|---|---|---|
++| r1 read pictures left to right | 1 | u1:opener Ears On! | Mendy shows each listening skill, he taps along, clapping song | Overlaps the lesson's teaching of r1-r4; kept as a hands-on replay of all four ear skills |
++| | 2 | u1:paths Bee Paths | traces line, across, hill, circle, zigzag paths | Distinct: the only pre-writing (hand) practice before letters |
++| r4 first sound | 1 | u1:fixit Fix It | Eli says something about two pictures; thumbs up or down, drags the fix | Distinct: finds a mistake |
++| | 2 | u1:review Listening Walk | one round of rhyme, claps, first sound, mixed | Distinct: mixed review of Unit 1 |
++| | 3 | u1:check Show Me | tap kinds: rhyme, how many claps, first sound | Unit check; overlaps the lesson's SHOW ME, kept (whole-unit, on his return) |
++| r5 s | 1 | u2:opener | meets s a t p, the letter chant | Overlaps the lesson's teaching; kept as the unit's sound chant |
++| | 2 | u2:s-trace | traces s | Distinct: writing the letter (no lesson game writes) |
++| | 3 | u2:s-hunt | drags the sss pictures to the snake's rock | Distinct from s-meet (finds the sound in pictures, not the letter) |
++| r6 a | 1, 2 | u2:a-trace, u2:a-hunt | trace a; drag the a pictures into the crate | Distinct (as s) |
++| r7 t | 1, 2 | u2:t-trace, u2:t-hunt | trace t; only t pictures stack into the tower | Distinct |
++| r8 p | 1, 2 | u2:p-trace, u2:p-hunt | trace p; pop the p bubbles | Distinct |
++| r9 blend | 1 | u2:slide2 | word slide with p words | Distinct words (pat, tap, sap ...) from r9's slide |
++| | 2 | u2:story | 3-picture story, finds the words he can read | Distinct: reading in a story |
++| | 3 | u2:fixit | Ari built a word; thumbs, drags the right tile | Distinct: finds a spelling mistake |
++| | 4, 5 | u2:review, u2:check | Units 1-2 mixed; tap-kind check (saves missed letters) | Unit review and check |
++| r10 i | 1-3 | u3:opener, i-trace, i-hunt | chant; trace i; the inchworm fork path | Distinct (as Unit 2) |
++| r11 n | 1, 2 | u3:n-trace, n-hunt | trace n; basket catch | Distinct |
++| r12 m | 1, 2 | u3:m-trace, m-hunt | trace m; memory cards | Distinct |
++| r13 d | 1, 2 | u3:d-trace, d-hunt | trace d; drum only on d | Distinct |
++| r14 sound boxes | 1, 2 | u3:slide, u3:slide2 | word slide: it, in, sit, pin, tin / nap, man, mat, map, dip, dad | Distinct words; blending with the unit's sounds |
++| | 3-5 | u3:fixit, review, check | Dovid reads a word wrong, he taps the letter; review; check | Distinct / unit review and check |
++| r15 Review Day | 1-6 | ura:bingo, chalk, catch, bridge, speed, check | sound bingo (his missed letters first); mixed tracing; rhyme catch; word bridge; speed slide; check | Each a different kind; the map's "speed slide for quick boys" |
++| r16 g | 1-3 | u4:opener, g-meet, g-trace | chant; meet g; trace g | r16's own game is g-hunt; meet and trace were missing |
++| r17 o | 1-3 | u4:o-meet, o-trace, u4:slide | meet o; trace o; slide: on, got, mop, pot, top | Distinct (o words) |
++| r18 c | 1, 2 | u4:c-meet, c-trace | meet c; trace c | Distinct |
++| r19 k | 1-3 | u4:k-meet, k-trace, ksort | meet k; trace k; the c / k / ck houses | ksort is the only c-k-ck practice |
++| r20 e | 1-6 | u4:e-meet, e-trace, slide2, fixit, review, check | meet, trace e; slide: cap, kid, pen, net, peg, sock, neck; Eli's blocks; review; check | Distinct / unit review and check |
++| r25 f | 1 | u5:slide | slide: up, sun, hug, rub, fan, hat | Same game as u2's slide with Unit 5's sounds; kept (new words) |
++
++Count: 5 + 14 + 14 + 17 + 1 + 6 = 57, every one reachable.
++
++## Overlaps written down (none removed)
++- The five unit openers (u1, u2, u3, u4; ura's opener is r15's own game) overlap the 2.0 lesson's own teaching. Kept as the first
++  return visit, so a boy who comes back hears the unit's sounds again before the new games. A later owner may choose to retire them; that
++  needs the HoS or K ABC owner's name in `RETIRED`, with the date and where.
++- The unit checks overlap the lesson's SHOW ME check for one skill, but check the whole unit and save the letters he missed for Review
++  Day's bingo; kept.
++- u5:slide is u2's slide with new words; kept for the words.
++
++## Checks
++- `v2/tests/k-abc-paths.js`: every door the real way (own game and each more game on its turn) at 1366 and 390; the first door and the
++  first more-door of each unit played to the end, then Next back to the lesson; one lesson new then returning, Next by Enter (1366)
++  and by a finger tap (390).
++- `v2/tests/k-abc-unit1..unitra.js` count a door when `half.js` names the game's page (the more lists are full page paths), so their
++  "no way in" lines are now empty; every game still plays to the end in those tests.
+diff --git a/v2/app/games/half.js b/v2/app/games/half.js
+index bbd272b9b..27a61d2c6 100644
+--- a/v2/app/games/half.js
++++ b/v2/app/games/half.js
+@@ -24,32 +24,32 @@
+     'g3-math/frac3d': { game: 'bakery', name: 'The Bakery', skill: 'MATH.FRAC.L04.05', does: 'hand over the bigger share' },
+     /* Level K Math (g0-math) -> The Builders' Yard, chapter c00 The Tiny Yard (seat 2G, YARD-K 2026-12-17): K1 count, K2 teens, K3 make ten, K4 put together and take away, K5 tens */
+     /* Kindergarten reading K-R1..K-R15 (Word Study K, seat WS1, k-read/mk.js): the K ABC games are the game halves */
+-'k-read/r1': { game: 'k-abc', page: '/k-abc/play.html?u=1&g=train', name: 'K ABC: The Picture Train', skill: 'WS.GK.R01', does: "read pictures from left to right" },
++'k-read/r1': { game: 'k-abc', page: '/k-abc/play.html?u=1&g=train', name: 'K ABC: The Picture Train', skill: 'WS.GK.R01', does: "read pictures from left to right", more: ['/k-abc/play.html?u=1&g=opener', '/k-abc/play.html?u=1&g=paths'] },
+     'k-read/r2': { game: 'k-abc', page: '/k-abc/play.html?u=1&g=rhyme', name: 'K ABC: Rhyme Pond', skill: 'WS.GK.R02', does: "hear words that rhyme" },
+     'k-read/r3': { game: 'k-abc', page: '/k-abc/play.html?u=1&g=clap', name: 'K ABC: Drum Hill', skill: 'WS.GK.R03', does: "clap the parts of a word" },
+-    'k-read/r4': { game: 'k-abc', page: '/k-abc/play.html?u=1&g=sort', name: 'K ABC: Sound Garden', skill: 'WS.GK.R04', does: "hear the first sound of a word" },
+-    'k-read/r5': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=s-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R05', does: "find the letter for the start of sun" },
+-    'k-read/r6': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=a-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R06', does: "find the letter for the start of apple" },
+-    'k-read/r7': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=t-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R07', does: "find the letter for the start of top" },
+-    'k-read/r8': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=p-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R08', does: "find the letter for the start of pot" },
+-    'k-read/r9': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=slide', name: 'K ABC: The Word Slide', skill: 'WS.GK.R09', does: "put sounds together to read a word" },
+-    'k-read/r10': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=i-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R10', does: "find the letter for the start of igloo" },
+-    'k-read/r11': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=n-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R11', does: "find the letter for the start of nest" },
+-    'k-read/r12': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=m-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R12', does: "find the letter for the start of moon" },
+-    'k-read/r13': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=d-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R13', does: "find the letter for the start of dog" },
+-    'k-read/r14': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=boxes', name: 'K ABC: Sound Boxes', skill: 'WS.GK.R14', does: "hear each sound in a word" },
+-    'k-read/r15': { game: 'k-abc', page: '/k-abc/play.html?u=ra&g=opener', name: 'K ABC: Review Day', skill: 'WS.GK.R15', does: "read and build words with 8 letters" },
+-    'k-read/r16': { game: 'k-abc', page: '/k-abc/play.html?u=4&g=g-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R16', does: "find the letter for the start of goat" },
+-    'k-read/r17': { game: 'k-abc', page: '/k-abc/play.html?u=4&g=o-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R17', does: "find the letter for the start of octopus" },
+-    'k-read/r18': { game: 'k-abc', page: '/k-abc/play.html?u=4&g=c-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R18', does: "find the letter for the start of cat" },
+-    'k-read/r19': { game: 'k-abc', page: '/k-abc/play.html?u=4&g=k-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R19', does: "find the letter for the start of kite" },
+-    'k-read/r20': { game: 'k-abc', page: '/k-abc/play.html?u=4&g=e-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R20', does: "find the letter for the start of egg" },
++    'k-read/r4': { game: 'k-abc', page: '/k-abc/play.html?u=1&g=sort', name: 'K ABC: Sound Garden', skill: 'WS.GK.R04', does: "hear the first sound of a word", more: ['/k-abc/play.html?u=1&g=fixit', '/k-abc/play.html?u=1&g=review', '/k-abc/play.html?u=1&g=check'] },
++    'k-read/r5': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=s-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R05', does: "find the letter for the start of sun", more: ['/k-abc/play.html?u=2&g=opener', '/k-abc/play.html?u=2&g=s-trace', '/k-abc/play.html?u=2&g=s-hunt'] },
++    'k-read/r6': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=a-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R06', does: "find the letter for the start of apple", more: ['/k-abc/play.html?u=2&g=a-trace', '/k-abc/play.html?u=2&g=a-hunt'] },
++    'k-read/r7': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=t-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R07', does: "find the letter for the start of top", more: ['/k-abc/play.html?u=2&g=t-trace', '/k-abc/play.html?u=2&g=t-hunt'] },
++    'k-read/r8': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=p-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R08', does: "find the letter for the start of pot", more: ['/k-abc/play.html?u=2&g=p-trace', '/k-abc/play.html?u=2&g=p-hunt'] },
++    'k-read/r9': { game: 'k-abc', page: '/k-abc/play.html?u=2&g=slide', name: 'K ABC: The Word Slide', skill: 'WS.GK.R09', does: "put sounds together to read a word", more: ['/k-abc/play.html?u=2&g=slide2', '/k-abc/play.html?u=2&g=story', '/k-abc/play.html?u=2&g=fixit', '/k-abc/play.html?u=2&g=review', '/k-abc/play.html?u=2&g=check'] },
++    'k-read/r10': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=i-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R10', does: "find the letter for the start of igloo", more: ['/k-abc/play.html?u=3&g=opener', '/k-abc/play.html?u=3&g=i-trace', '/k-abc/play.html?u=3&g=i-hunt'] },
++    'k-read/r11': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=n-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R11', does: "find the letter for the start of nest", more: ['/k-abc/play.html?u=3&g=n-trace', '/k-abc/play.html?u=3&g=n-hunt'] },
++    'k-read/r12': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=m-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R12', does: "find the letter for the start of moon", more: ['/k-abc/play.html?u=3&g=m-trace', '/k-abc/play.html?u=3&g=m-hunt'] },
++    'k-read/r13': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=d-meet', name: 'K ABC: Meet the letter', skill: 'WS.GK.R13', does: "find the letter for the start of dog", more: ['/k-abc/play.html?u=3&g=d-trace', '/k-abc/play.html?u=3&g=d-hunt'] },
++    'k-read/r14': { game: 'k-abc', page: '/k-abc/play.html?u=3&g=boxes', name: 'K ABC: Sound Boxes', skill: 'WS.GK.R14', does: "hear each sound in a word", more: ['/k-abc/play.html?u=3&g=slide', '/k-abc/play.html?u=3&g=slide2', '/k-abc/play.html?u=3&g=fixit', '/k-abc/play.html?u=3&g=review', '/k-abc/play.html?u=3&g=check'] },
++    'k-read/r15': { game: 'k-abc', page: '/k-abc/play.html?u=ra&g=opener', name: 'K ABC: Review Day', skill: 'WS.GK.R15', does: "read and build words with 8 letters", more: ['/k-abc/play.html?u=ra&g=bingo', '/k-abc/play.html?u=ra&g=chalk', '/k-abc/play.html?u=ra&g=catch', '/k-abc/play.html?u=ra&g=bridge', '/k-abc/play.html?u=ra&g=speed', '/k-abc/play.html?u=ra&g=check'] },
++    'k-read/r16': { game: 'k-abc', page: '/k-abc/play.html?u=4&g=g-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R16', does: "find the letter for the start of goat", more: ['/k-abc/play.html?u=4&g=opener', '/k-abc/play.html?u=4&g=g-meet', '/k-abc/play.html?u=4&g=g-trace'] },
++    'k-read/r17': { game: 'k-abc', page: '/k-abc/play.html?u=4&g=o-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R17', does: "find the letter for the start of octopus", more: ['/k-abc/play.html?u=4&g=o-meet', '/k-abc/play.html?u=4&g=o-trace', '/k-abc/play.html?u=4&g=slide'] },
++    'k-read/r18': { game: 'k-abc', page: '/k-abc/play.html?u=4&g=c-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R18', does: "find the letter for the start of cat", more: ['/k-abc/play.html?u=4&g=c-meet', '/k-abc/play.html?u=4&g=c-trace'] },
++    'k-read/r19': { game: 'k-abc', page: '/k-abc/play.html?u=4&g=k-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R19', does: "find the letter for the start of kite", more: ['/k-abc/play.html?u=4&g=k-meet', '/k-abc/play.html?u=4&g=k-trace', '/k-abc/play.html?u=4&g=ksort'] },
++    'k-read/r20': { game: 'k-abc', page: '/k-abc/play.html?u=4&g=e-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R20', does: "find the letter for the start of egg", more: ['/k-abc/play.html?u=4&g=e-meet', '/k-abc/play.html?u=4&g=e-trace', '/k-abc/play.html?u=4&g=slide2', '/k-abc/play.html?u=4&g=fixit', '/k-abc/play.html?u=4&g=review', '/k-abc/play.html?u=4&g=check'] },
+     /* K-R21..K-R46 (seat WSK-GAME 2026-12-22): K ABC Units 5-7 (u5.js, u6.js, u7.js); hunts made from units/hunts.js, never the same play twice in a row */
+     'k-read/r21': { game: 'k-abc', page: '/k-abc/play.html?u=5&g=u-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R21', does: "find the letter for the start of umbrella" },
+     'k-read/r22': { game: 'k-abc', page: '/k-abc/play.html?u=5&g=r-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R22', does: "find the letter for the start of rabbit" },
+     'k-read/r23': { game: 'k-abc', page: '/k-abc/play.html?u=5&g=h-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R23', does: "find the letter for the start of horse" },
+     'k-read/r24': { game: 'k-abc', page: '/k-abc/play.html?u=5&g=b-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R24', does: "find the letter for the start of bee" },
+-    'k-read/r25': { game: 'k-abc', page: '/k-abc/play.html?u=5&g=f-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R25', does: "find the letter for the start of fish" },
++    'k-read/r25': { game: 'k-abc', page: '/k-abc/play.html?u=5&g=f-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R25', does: "find the letter for the start of fish", more: ['/k-abc/play.html?u=5&g=slide'] },
+     'k-read/r26': { game: 'k-abc', page: '/k-abc/play.html?u=6&g=l-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R26', does: "find the letter for the start of lock" },
+     'k-read/r27': { game: 'k-abc', page: '/k-abc/play.html?u=6&g=j-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R27', does: "find the letter for the start of jar" },
+     'k-read/r28': { game: 'k-abc', page: '/k-abc/play.html?u=6&g=v-hunt', name: 'K ABC: Sound Hunt', skill: 'WS.GK.R28', does: "find the letter for the start of van" },
+@@ -876,7 +876,11 @@
+       var G = GAMES[h.game];
+       /* lv (seat 2L): the lesson's own levels ("C1,A2,A4"), when two lessons share a skill code (sky-bridges reads ?lv=) */
+       var lv = (o && o.lv) || (m && m.game === h.game && m.lv) || '';
+-      return { game: h.game, name: G.name, pic: G.pic, alt: G.alt, skill: skill, lv: lv, does: hit ? hit.does : '', ready: !!hit && G.back !== false };
++      /* G-KABC 12-25: a game that lives outside games/ (K ABC, K Numbers, K Shapes) has its page on the lesson's own line; without it the
++         lesson's button opened /games/<game>/index.html, a page that does not exist. The lesson's own line first (lessons can share a skill). */
++      var src = m && m.game === h.game && m.page ? m : hit && hit.page ? hit : null;
++      return { game: h.game, name: G.name, pic: G.pic, alt: G.alt, skill: skill, lv: lv, does: hit ? hit.does : '', ready: !!hit && G.back !== false,
++        page: src ? src.page : undefined, more: src && src.more ? src.more : undefined, key: k };
+     },
+     url: function (h) { var nm = /[?&]nomoney=1(&|$)/.test(location.search) ? '&nomoney=1' : '';   /* a lesson opened with no money (a 2.0 test boy) opens its game with no money too */
+       if (h.page) return h.page + (h.page.indexOf('?') < 0 ? '?' : '&') + 'from=lesson' + nm; return '/games/' + h.game + '/index.html?skill=' + encodeURIComponent(h.skill) + (h.lv ? '&lv=' + encodeURIComponent(h.lv) : '') + '&from=lesson' + nm; },
+@@ -884,6 +888,14 @@
+     open: function (k, onClose) {
+       var h = k && typeof k === 'object' ? k : this.of(k);   /* k may be a picked half ({ game, name, skill }) */
+       if (!h || open) { if (!h && onClose) onClose(); return !!h; }
++      /* THE RETURNING ROUTE (G-KABC 12-25): a lesson line may list more games for the same skill (more: [pages]). The first time he opens
++         the lesson's game he gets its own game; each time he comes back to it, the next one in the list, in order, then its own game again.
++         The daily lesson does not change (one button, one game); kept on this device ('tl2-more'), never money or mastery. */
++      if (h.more && h.more.length && h.page) {
++        var mk = (typeof k === 'string' ? k : h.key) || here(), mt = {}; try { mt = JSON.parse(localStorage.getItem('tl2-more') || '{}') || {}; } catch (e) {}
++        var turn = (+mt[mk] || 0) % (h.more.length + 1); mt[mk] = turn + 1; try { localStorage.setItem('tl2-more', JSON.stringify(mt)); } catch (e) {}
++        if (turn) { h = Object.assign({}, h, { page: h.more[turn - 1] }); }
++      }
+       var d = document.createElement('div');
+       d.className = 'half-game';
+       d.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#0d1a33';
+diff --git a/v2/tests/k-abc-paths.js b/v2/tests/k-abc-paths.js
+index ece571c0a..4bb63565d 100644
+--- a/v2/tests/k-abc-paths.js
++++ b/v2/tests/k-abc-paths.js
+@@ -6,6 +6,11 @@
+       button is on the screen, and Next brings him back to the lesson (the game closes; the lesson is still there).
+    2. Every game a unit keeps (its ORDER) has a way in: a lesson door, or it is listed in RETIRED with who approved it. A game with
+       no way in fails here, so the unit tests never count a game no student can reach.
++   3. (G-KABC 12-25) THE REAL BUTTON: every door opens the way the lesson's gold button does (HALF.open(HALF.pick(lesson, the lesson's own
++      game))), not the map line alone, so a door that only works in the test fails here. Each lesson's MORE games (the returning route:
++      first time his lesson's own game, then each time he comes back the next one for the same skill) are doors too, each opened on its
++      turn; the first door and the first more-door of each unit are played to the end, and Next brings him back. One lesson is walked new
++      then returning (own game, each more game in order, own game again), with Next by keyboard (Enter) and by touch (a tap on a phone).
+    Returns { fails, oks }. */
+ const path = require('path'), fs = require('fs');
+ const { open, build, play } = require('./k-abc-unit1.js');
+@@ -15,7 +20,8 @@ const RETIRED = {};
+ function doorsAndOrders() {
+   const win = { location: { pathname: '/', search: '' } }; new Function('window', 'location', fs.readFileSync(path.join(APP, 'games', 'half.js'), 'utf8'))(win, win.location);
+   const doors = [];
+-  Object.keys(win.HALF.map).forEach(lesson => { const h = win.HALF.map[lesson], m = h && h.page && h.page.match(/\/k-abc\/play\.html\?u=([a-z0-9]+)&g=([a-z0-9-]+)/); if (m) doors.push({ lesson, u: m[1], g: m[2] }); });
++  Object.keys(win.HALF.map).forEach(lesson => { const h = win.HALF.map[lesson], m = h && h.page && h.page.match(/\/k-abc\/play\.html\?u=([a-z0-9]+)&g=([a-z0-9-]+)/); if (m) doors.push({ lesson, u: m[1], g: m[2], turn: 0 });
++    if (m) (h.more || []).forEach((pg, i) => { const x = pg.match(/\/k-abc\/play\.html\?u=([a-z0-9]+)&g=([a-z0-9-]+)/); if (x) doors.push({ lesson, u: x[1], g: x[2], turn: i + 1 }); }); });
+   const orders = {};
+   fs.readdirSync(path.join(APP, 'k-abc', 'units')).forEach(f => { const m = f.match(/^u([a-z0-9]+)\.js$/); if (!m) return;
+     const om = fs.readFileSync(path.join(APP, 'k-abc', 'units', f), 'utf8').match(/ORDER\s*=\s*\[([^\]]*)\]/);
+@@ -31,7 +37,7 @@ module.exports = async function (browser) {
+   if (noWay.length) bad(noWay.length + ' unit games have no way in (no lesson door, not approved as retired), so no student can reach them: ' + noWay.join(', '));
+   doors.forEach(d => { if (!orders[d.u] || orders[d.u].indexOf(d.g) < 0) bad(d.lesson + ' opens K ABC unit ' + d.u + ' game ' + d.g + ', which the unit does not have'); });
+   /* 1. every lesson door, both sizes, on the real lesson page */
+-  const full = new Set(); Object.keys(orders).forEach(u => { const d = doors.find(x => x.u === u); if (d) full.add(d); });
++  const full = new Set(); Object.keys(orders).forEach(u => { const d = doors.find(x => x.u === u && !x.turn), e = doors.find(x => x.u === u && x.turn); if (d) full.add(d); if (e) full.add(e); });
+   const dist = build(); let walked = 0;
+   try {
+     const only = process.env.KPATH_N ? doors.slice(0, +process.env.KPATH_N) : doors;
+@@ -41,13 +47,15 @@ module.exports = async function (browser) {
+       const { ctx, pg, errs } = await open(browser, dist, w, h, page + '?nomoney=1');
+       try {
+         await pg.waitForFunction(() => window.HALF && typeof window.HALF.open === 'function', null, { timeout: 20000 });
+-        const shut = await pg.evaluate(k => new Promise(res => { window.__shut = 0; const ok = window.HALF.open(k, () => { window.__shut = 1; }); res(ok); }), d.lesson);
++        await pg.waitForFunction(() => window.PV && window.PV.L, null, { timeout: 20000 });
++        const shut = await pg.evaluate(([k, t]) => new Promise(res => { window.__shut = 0; if (t) localStorage.setItem('tl2-more', JSON.stringify({ [k]: t }));
++          const ok = window.HALF.open(window.HALF.pick(k, window.PV.L.game), () => { window.__shut = 1; }); res(ok); }), [d.lesson, d.turn]);   /* the lesson's own button (pv.js PV.half) */
+         if (!shut) { bad(d.lesson + ' at ' + w + ': the lesson has no game to open'); continue; }
+         const fr = await (await pg.waitForSelector('.half-game iframe', { timeout: 15000 })).contentFrame();
+         await fr.waitForFunction(() => window.__abc && (window.__abc.ready || /nogl|nounit|nogame/.test(window.__abc.name)), null, { timeout: 60000, polling: 100 });
+         const st = await fr.evaluate(() => ({ name: window.__abc.name, url: location.search }));
+         if (/nogl|nounit|nogame/.test(st.name)) { bad(d.lesson + ' at ' + w + ': the game did not start (' + st.name + ')'); continue; }
+-        if (!new RegExp('[?&]u=' + d.u + '&g=' + d.g + '(&|$)').test(st.url)) bad(d.lesson + ' at ' + w + ': opened ' + st.url + ' (should be unit ' + d.u + ' game ' + d.g + ')');
++        if (!new RegExp('[?&]u=' + d.u + '&g=' + d.g + '(&|$)').test(st.url)) bad(d.lesson + (d.turn ? ' (coming back, turn ' + d.turn + ')' : '') + ' at ' + w + ': opened ' + st.url + ' (should be unit ' + d.u + ' game ' + d.g + ')');
+         if (!full.has(d)) { walked++; continue; }   /* the other doors: the right game opens over the lesson and starts */
+         /* the first door of each unit: he plays the game to its end (the same player the unit tests use), and Next on the end screen takes him back */
+         const fpg = new Proxy(fr, { get: (t, k) => (k === 'mouse' ? pg.mouse : k === 'keyboard' ? pg.keyboard : typeof t[k] === 'function' ? t[k].bind(t) : t[k]) });
+@@ -60,8 +68,29 @@ module.exports = async function (browser) {
+         walked++; if (process.env.KPATH_N) console.log('walk', d.lesson, w, Date.now() - t0, 'ms');
+       } catch (e) { bad(d.lesson + ' at ' + w + ': ' + String(e).slice(0, 160)); } finally { await ctx.close(); }
+     }
++    /* 3. new, then returning: one lesson with more games, in one browser, opened again and again by its own button */
++    const rl = Object.keys(doors.reduce((a, d) => (d.turn && (a[d.lesson] = 1), a), {}))[0], seq = doors.filter(d => d.lesson === rl).sort((a, b) => a.turn - b.turn);
++    if (rl) for (const [w, h, how] of [[1366, 768, 'key'], [390, 844, 'touch']]) {
++      const { ctx, pg, errs } = await open(browser, dist, w, h, '/' + rl + '.html?nomoney=1', how === 'touch' ? { hasTouch: true, isMobile: true } : undefined);
++      try {
++        await pg.waitForFunction(() => window.HALF && window.PV && window.PV.L, null, { timeout: 20000 });
++        for (const d of seq.concat([seq[0]])) {
++          await pg.evaluate(k => { window.__shut = 0; window.HALF.open(window.HALF.pick(k, window.PV.L.game), () => { window.__shut = 1; }); }, rl);
++          const fr = await (await pg.waitForSelector('.half-game iframe', { timeout: 15000 })).contentFrame();
++          await fr.waitForFunction(() => window.__abc && (window.__abc.ready || /nogl|nounit|nogame/.test(window.__abc.name)), null, { timeout: 60000, polling: 100 });
++          const url = await fr.evaluate(() => location.search);
++          if (!new RegExp('[?&]u=' + d.u + '&g=' + d.g + '(&|$)').test(url)) bad(rl + ' at ' + w + ': visit ' + (d.turn + 1) + ' opened ' + url + ' (should be unit ' + d.u + ' game ' + d.g + ')');
++          /* Next as a boy reaches it: Enter on the focused button (Chromebook), a finger tap (phone); the end button is the one he uses */
++          await fr.evaluate(() => { const e = document.getElementById('end'); if (e) e.classList.add('on'); });
++          if (how === 'key') { await fr.focus('#next'); await pg.keyboard.press('Enter'); }
++          else { const b = await (await fr.$('#next')).boundingBox(); await pg.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); }
++          await pg.waitForFunction(() => window.__shut === 1 && !document.querySelector('.half-game'), null, { timeout: 10000 }).catch(() => bad(rl + ' at ' + w + ': Next (' + how + ') did not bring him back to the lesson'));
++        }
++        errs.forEach(e => bad(rl + ' returning at ' + w + ': page error: ' + e));
++      } catch (e) { bad(rl + ' returning at ' + w + ': ' + String(e).slice(0, 160)); } finally { await ctx.close(); }
++    }
+   } finally { fs.rmSync(dist, { recursive: true, force: true }); }
+-  if (!out.fails.length) out.oks.push('2.0 K ABC way in: ' + doors.length + ' lesson doors open the right game over the lesson at 1366 and 390 (' + walked + ' walks); the first door of each unit (' + full.size + ') played to its end at both sizes, and Next on the end screen brings him back to the lesson; every unit game has a way in');
++  if (!out.fails.length) out.oks.push('2.0 K ABC way in: ' + doors.length + ' lesson doors (each lesson\'s own game and its more games for coming back) open the right game over the lesson by the lesson\'s own button at 1366 and 390 (' + walked + ' walks); the first door of each unit (' + full.size + ') played to its end at both sizes, and Next on the end screen brings him back to the lesson; every unit game has a way in');
+   else out.oks.push('2.0 K ABC way in: ' + walked + ' of ' + doors.length * 2 + ' lesson walks done');
+   return out;
+ };
+diff --git a/v2/tests/k-abc-unit1.js b/v2/tests/k-abc-unit1.js
+index 715d13d1f..af33593fe 100644
+--- a/v2/tests/k-abc-unit1.js
++++ b/v2/tests/k-abc-unit1.js
+@@ -15,8 +15,8 @@ const NOWRONG = ['opener', 'paths'];   /* games with nothing a boy can do wrong
+ 
+ function build() { const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2abc-'));
+   cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' }); return dist; }
+-async function open(browser, dist, w, h, url) {
+-  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: false }), pg = await ctx.newPage(), errs = [], outside = [];
++async function open(browser, dist, w, h, url, opt) {   /* opt (G-KABC 12-25): e.g. { hasTouch: true, isMobile: true } for a phone finger */
++  const ctx = await browser.newContext(Object.assign({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: false }, opt || {})), pg = await ctx.newPage(), errs = [], outside = [];
+   pg.on('pageerror', e => errs.push(String(e).slice(0, 200)));
+   await pg.route('**/*', r => { const u = new URL(r.request().url());
+     if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({ path: f });
+-- 
+2.43.0
+

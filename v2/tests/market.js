@@ -275,8 +275,51 @@ module.exports = async function (browser) {
         if (c.right === last) { cb.push(id + ': the right sign in the same way twice'); break; } last = c.right; pos[c.right]++; }
       if (pos.some(n => n < 50)) cb.push(id + ': right sign not spread over the 3 ways ' + pos.join('/')); });
     if (cb.length) out.fails.push('Market Street corners: ' + cb.slice(0, 4).join('; ')); else out.oks.push('Market Street corners: ' + Object.keys(C.BY).length + ' shops x 300: 3 different signs, one right, spread over the ways, never twice in the same way'); }
+  if (!process.env.MK_RUNONLY) {   /* MK_RUNONLY=1: only the whole runs below (a builder's quick run) */
   await g2(1366, 768, 'k-long', false); await g2(390, 844, 'c-clock', true); await g2(1366, 768, 'm2-coins', true); await g2(390, 844, 'k-long', true); await g2(1366, 768, 'c-clock', false); await g2(390, 844, 'm2-coins', false);
-  await g2(1366, 768, 'k-where', true); await g2(390, 844, 'm2-cap', false); await g2(1366, 768, 'm2-graph', false); await g2(390, 844, 'c-graph', true);
+  }
+  /* G-MARKET-5 (2026-12-25): a whole run as a boy who knows the skill. Every errand right; at each corner he steers to the right sign as
+     soon as the signs show (before the wagon has to stop). Want: a corner on every other stretch (4 of the 8), all 4 the right way, the
+     wagon never waits, and each corner stretch's mission ('Pick the right way before the wagon stops') done. */
+  async function g2run(w, h, lvId) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], tag = 'GAMES 2.0 run ' + lvId + ' ' + w + 'x' + h;
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { window.GKIT_SPEED = 2; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; window.parent.postMessage = function () {}; try { localStorage.setItem('mk-drove', '1'); } catch (e) {} });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
+      return r.abort(); });
+    const D = () => pg.evaluate(() => ({ s: window.MKDRIVE.stats, c: window.MKDRIVE.corner, r: window.MKDRIVE.race, run: window.MKDRIVE.running }));
+    const bad = m => out.fails.push('Market Street ' + tag + ': ' + m);
+    let corners = 0, sure = 0, shotChip = 0, lastSeq = null;
+    try {
+      await pg.goto('http://v2.test/games/market/index.html?lv=' + lvId + '&from=lesson'); await pg.waitForSelector('#go', { timeout: 20000 }); await pg.click('#go');
+      await pg.waitForTimeout(800); const skip = await pg.$('.gk-skip'); if (skip) await skip.click();
+      for (let guard = 0; guard < 400; guard++) {
+        if (await pg.$('.gk-pay, .mk-end')) break;
+        const s = await pg.evaluate(() => window.__market.state());
+        if (!(await pg.evaluate(() => window.MKDRIVE && window.MKDRIVE.running)) && s.cur && s.cur.e && s.cur.seq !== lastSeq && await pg.isVisible('.mk-card .mk-ask').catch(() => false)) { lastSeq = s.cur.seq; await act(pg, s.cur.e, false); await pg.waitForTimeout(300); continue; }
+        const d = await D();
+        if (SHOTS && d.run && d.c && !d.c.shown && corners === 1 && !shotChip) { shotChip = 1; await pg.waitForTimeout(700); await pg.screenshot({ path: path.join(SHOTS, 'g2run-' + lvId + '-' + w + '-chip.png') }); }
+        if (d.run && d.c && d.c.shown && !d.c.passed) {
+          const m0 = d.s.missions; let l = d.r.lane; const want = d.c.right;
+          while (l !== want) { await pg.keyboard.press(l > want ? 'ArrowUp' : 'ArrowDown'); l += l > want ? -1 : 1; await pg.waitForTimeout(60); }
+          if (d.r.lane === want) await pg.keyboard.press('ArrowRight');
+          await pg.waitForFunction(() => window.MKDRIVE.corner && window.MKDRIVE.corner.passed, null, { timeout: 15000 });
+          const e = await D(); corners++; if (!e.c.ok) bad('corner ' + corners + ' judged wrong (right ' + want + ', lane ' + e.c.lane + ')');
+          if (e.s.missions > m0) sure++; if (SHOTS && corners === 2) await pg.screenshot({ path: path.join(SHOTS, 'g2run-' + lvId + '-' + w + '-done.png') }); await pg.waitForTimeout(300); continue; }
+        await pg.waitForTimeout(150);
+      }
+      const z = await D();
+      if (corners !== 4) bad('want a corner on 4 of the 8 stretches, got ' + corners);
+      else if (z.s.cornerWaits) bad('the wagon waited at a corner ' + z.s.cornerWaits + ' times though he picked as soon as the signs showed');
+      else if (sure !== 4) bad('the corner mission (right way before the wagon stops) was done on ' + sure + ' of 4 corner stretches');
+      else out.oks.push('Market Street ' + tag + ': a whole run, 4 corners (every other stretch) all the right way with no wait, and each corner stretch\'s mission done (' + z.s.missions + ' missions in the run)');
+    } catch (e) { bad('after ' + corners + ' corners: ' + String(e).split('\n')[0].slice(0, 220)); if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, 'g2run-' + lvId + '-' + w + '-stop.png') }).catch(() => {}); }
+    if (errs.length) bad('page errors: ' + errs.slice(0, 3).join(' | '));
+    await ctx.close();
+  }
+  await g2run(1366, 768, 'k-long'); await g2run(390, 844, 'm2-coins');
+  if (!process.env.MK_RUNONLY) { await g2(1366, 768, 'k-where', true); await g2(390, 844, 'm2-cap', false); await g2(1366, 768, 'm2-graph', false); await g2(390, 844, 'c-graph', true); }
   if (process.env.MK_ONLY === 'g2') return out;   /* a quick run of section 4 alone */
   await drive(1366, 768, false); await drive(390, 844, false); await drive(1366, 768, true);
   for (const l of B.levels) await play(1366, 768, true, 2, l);
