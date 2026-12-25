@@ -4290,5 +4290,248 @@
     }
    }
   }
+ },
+ "proof9c_hand_flight": {
+  "game_sha": "40f39117ee4be000856479bf65530e3ba0c2aaf7",
+  "frozen_for_review": "c0eba22725b8831fb89f4b0c4de44ab137cc0de7",
+  "how": "Emulated Chromium (SwiftShader, no GPU), scripted player with real key and one-finger on-screen button events, served locally. Not a person, not hardware. Mutant = the c0eba2272 copy of the same page, served next to it.",
+  "race_models": {
+   "planes": {
+    "mail": "game-plane-2",
+    "hawk": "game-plane-hawk",
+    "storm": "game-plane-storm",
+    "gold": "game-plane-gold"
+   },
+   "widths": [
+    1366,
+    390
+   ],
+   "errors": 0,
+   "wheelsAboveRunwayAtTouchdown_m": {
+    "storm_1366": 0.01,
+    "gold_390": 0.03,
+    "hawk_1366_end": 0.05,
+    "gold_390_end": 0.03
+   },
+   "before_fix_m": 0.83,
+   "propHubOffsetFromNoseLine_m": "0.01-0.04",
+   "fullPlays": [
+    {
+     "plane": "gold",
+     "W": 1366,
+     "stars": 3,
+     "right": "28/28",
+     "secs": 243,
+     "fpsFly": "29.9/20",
+     "overlap": 0
+    },
+    {
+     "plane": "storm",
+     "W": 390,
+     "stars": 3,
+     "right": "28/28",
+     "secs": 255,
+     "fpsFly": "59.9/29.9",
+     "overlap": 0
+    },
+    {
+     "plane": "hawk",
+     "W": 1366,
+     "stars": 3,
+     "right": "28/28"
+    },
+    {
+     "plane": "mail",
+     "W": 390,
+     "stars": 3,
+     "right": "28/28",
+     "secs": 254
+    }
+   ]
+  },
+  "edge_arrows": {
+   "test": "edgechips.js",
+   "390": {
+    "edgeChips": 30,
+    "cut": 0
+   },
+   "1366": {
+    "edgeChips": 28,
+    "cut": 0
+   },
+   "names": [
+    "Home Field",
+    "Pine Post",
+    "Lake Post",
+    "Snow Post",
+    "Home"
+   ],
+   "c0eba2272_390": {
+    "edgeChips": 30,
+    "cut": 18,
+    "worst_px": 33
+   }
+  },
+  "circling": {
+   "test": "orbit.js",
+   "spots": 24,
+   "valley": {
+    "40f39117e": {
+     "circled": 0,
+     "slowestS": 2.75
+    },
+    "c0eba2272": {
+     "circled": 5
+    }
+   },
+   "relief": {
+    "40f39117e": {
+     "circled": 0,
+     "slowestS": 2.57
+    },
+    "c0eba2272": {
+     "circled": 7
+    }
+   },
+   "repro": "Valley keys 1366 n=20 WRONG=3 (vk4, one game change earlier): 80.8 s with no delivery, circling house 6 at 12-21 m with Left held; the 357 s play of 9b",
+   "keys_after": [
+    {
+     "secs": 122,
+     "gapMax": 20.8
+    },
+    {
+     "secs": 145,
+     "gapMax": 20.4
+    },
+    {
+     "secs": 124,
+     "gapMax": 22.3,
+     "factsPerMin": 9.7,
+     "autopilotLoops": 0
+    }
+   ]
+  },
+  "hand_flight": {
+   "valley_390_one_finger_before_slow_hold": {
+    "secs": 421,
+    "factsPerMin": 2.9,
+    "comeRounds": 29,
+    "tooFast": 19
+   },
+   "valley_390_one_finger": {
+    "secs": 142,
+    "factsPerMin": 8.5,
+    "comeRounds": 0,
+    "stars": 3,
+    "autopilotLoops": 0,
+    "taps": 0,
+    "fpsFly": "59.9/59.5"
+   },
+   "relief_390_one_finger": {
+    "plane": "storm",
+    "secs": 60,
+    "factsPerMin": 10,
+    "stars": 3,
+    "autopilotLoops": 0,
+    "taps": 0
+   },
+   "valley_1366_keys": {
+    "secs": 124,
+    "factsPerMin": 9.7,
+    "stars": 3,
+    "autopilotLoops": 0,
+    "taps": 0,
+    "fpsFly": "29.9/20"
+   },
+   "relief_1366_keys": {
+    "plane": "hawk",
+    "secs": 89,
+    "factsPerMin": 6.7,
+    "stars": 3,
+    "autopilotLoops": 0,
+    "taps": 0,
+    "fpsFly": "59.5/29.9"
+   }
+  },
+  "refused_landings": {
+   "note": "0 frames with an autopilot goal and never two buttons at once in every zone",
+   "valley_keys_line_24m": {
+    "landed": false,
+    "minB": 21.5,
+    "vMax": 14
+   },
+   "valley_phone_line_34m": [
+    {
+     "landed": false,
+     "minB": 17.3
+    },
+    {
+     "landed": false,
+     "minB": 25.9
+    }
+   ],
+   "relief_keys_line_16m": {
+    "landed": false,
+    "minB": 11.8,
+    "vMax": 14.1
+   },
+   "relief_phone_line_22m": {
+    "landed": false,
+    "minB": 17.5,
+    "vMax": 15.7
+   },
+   "valley_keys_cross": {
+    "landed": false,
+    "vAtCross": 14,
+    "dhAtCross": 1.74
+   },
+   "relief_phone_cross": {
+    "landed": false,
+    "vAtCross": 14,
+    "dhAtCross": 1.69
+   },
+   "valley_phone_one_finger_cross_7_tries": {
+    "refused_slow": 3,
+    "vAtCross": "14-14.8",
+    "dh": "0.57-1.23",
+    "landed_within_rule": 3,
+    "landedAt": "|b| 10.7-11.8 < 13 and dh 0.41-0.42 < 0.42",
+    "fast": 1
+   }
+  },
+  "rewards": {
+   "valley_2_loads_with_2_misses": {
+    "kit": [
+     "net",
+     "lamp"
+    ],
+    "stars": 2
+   },
+   "relief_2_misses": {
+    "stars": 2
+   },
+   "race_canyons_missed": {
+    "stars": 2,
+    "medals": [
+     "tank",
+     "storm",
+     "wings",
+     "supply",
+     "chute"
+    ],
+    "notEarned": [
+     "pass",
+     "turn",
+     "gold"
+    ],
+    "planesUnlocked": [
+     "Silver Storm Wing",
+     "Blue Sea Hawk"
+    ]
+   }
+  },
+  "not_rerun": [
+   "slow thinker waits and idle (proof 9b)"
+  ]
  }
 }
