@@ -1,5 +1,6 @@
 # MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
 
+> **DEC25 UTC — REV-G-CART-10 TAKEN by 3CC session_01F5TiTzfjSzVZdqsPzEGgCU** (lock `claude/claim-rev-g-cart-10` at exact `daf0ea54a`; built and fixed none of Downhill, did not do REV-G-CART-9; earlier only REV-G-CART-4 and -8 on other changes). Cold play 5 min + whole races, 1366 keys, 390 touch, 150%, sound if audible, misses, idle. No deploy.
 
 > **DEC25 UTC — REV-G-MARKET-8 TAKEN by session_01884AzBShwfLS2xY1WsYWLJ** (lock `claude/claim-rev-g-market-8` at exact `c4d27681baf08f9149ae773aacf6d975214d4e2b`; fresh: built, fixed and reviewed none of Market Street). Cold play, whole missions, 1366 keys and 390 touch, 5+ minutes; the three SHOULD changes (longer street, apples in lane, race home pace). No deploy.
 
