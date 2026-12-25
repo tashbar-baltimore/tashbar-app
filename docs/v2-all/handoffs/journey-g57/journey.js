@@ -7,7 +7,7 @@
    - Royal Gate: his code brings him in; Start opens his desk; every tile is his own grade (no lower grade, no other boy's);
    - each tile: the lesson answered with real taps (the stage robot of v2/tests/g2-math-pv.js), the check passed; its game opens over it;
      the game is NOT driven (any game): HALF_DAY + HALF_ROUND_MS (games/half.js) end it after one short round; it is left for that round and must show no page error, then "Great playing!" hands
-     back to the lesson; Back to the subject; the desk shows it Done;
+     back to the lesson; Back to the subject; the desk then shows the next lesson in that subject;
    - the server: v2LessonStart / v2LessonSave received, v2bFinished for each lesson; a fresh sign-in (new page) shows the next lesson.
    Run: node docs/v2-all/handoffs/journey-g57/journey.js   (JG=G5,G6,G7  JW=1366,390  JROUND=20000)
    Pictures: /tmp/journey-g57/<boy>-<size>-*.png (not stored in the project). */
@@ -93,9 +93,12 @@ module.exports = async function (browser) {
       else ok(tag + ': desk shows his ' + t0.length + ' lessons: ' + t0.join(' | '));
       const other = t0.filter(t => /Grade (\d)/.test(t) && +t.match(/Grade (\d)/)[1] !== b.g); if (other.length) bad(tag + ': a tile from another grade: ' + other.join(' | '));
       if (wide) bad(tag + ': the desk scrolls sideways');
-      for (let k = 0; k < t0.length; k++) {
-        const ttl = t0[k], tg = tag + ' [' + ttl.slice(0, 60) + ']', c0 = calls.length, e0 = w.errs.length;
-        const tl = pg.locator('.dktile').nth(k); await tl.click({ timeout: 10000 });
+      /* the desk re-orders and shows the NEXT lesson in a subject as soon as one is saved: so each tile is found by its subject, once */
+      const subs = t0.map(t => t.split(' ')[0] === 'Word' ? 'Word Study' : t.split(' ')[0]);
+      for (let k = 0; k < subs.length; k++) {
+        const cur = await tiles(pg), ki = cur.findIndex(t => t.startsWith(subs[k] + ' ')), ttl = cur[ki] || subs[k], tg = tag + ' [' + ttl.slice(0, 60) + ']', c0 = calls.length, e0 = w.errs.length;
+        if (ki < 0) { bad(tg + ': no tile for ' + subs[k] + ' on his desk'); continue; }
+        const tl = pg.locator('.dktile').nth(ki); await tl.click({ timeout: 10000 });
         const fe = await pg.waitForSelector('.lplay iframe', { timeout: 15000 }).catch(() => null);
         if (!fe) { bad(tg + ': the tile did not open the lesson'); await pg.screenshot({ path: shot(k + '-stuck-tile') }); continue; }
         const fr = await fe.contentFrame(); await fr.waitForFunction(() => window.PV && document.querySelector('#next'), null, { timeout: 30000 }).catch(() => {});
@@ -124,7 +127,8 @@ module.exports = async function (browser) {
         await pg.waitForTimeout(1500);
         const cs = calls.slice(c0); const recv = ['v2LessonStart', 'v2LessonSave', 'v2bFinished'].filter(f => !cs.includes(f));
         if (recv.length) bad(tg + ': the server never got ' + recv.join(', ')); else ok(tg + ': the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)');
-        const after = await tiles(pg); if (!after[k] || !/Done/.test(after[k])) bad(tg + ': back on his desk the tile does not say Done: ' + JSON.stringify(after[k] || after));
+        const after = await tiles(pg), nx = after.find(t => t.startsWith(subs[k] + ' '));
+        if (!nx || nx === ttl) bad(tg + ': back on his desk the ' + subs[k] + ' tile did not move on: ' + JSON.stringify(nx || after)); else ok(tg + ': back on his desk, ' + subs[k] + ' now shows the next lesson: ' + nx.slice(0, 70));
       }
       await pg.screenshot({ path: shot('8-desk-after') });
       /* a fresh sign-in (a new page): his day moved on in every subject he finished */
