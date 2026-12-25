@@ -32,12 +32,12 @@ export function skyAudio(files, opt = {}) {
     log, stats: { plays: 0, loops: 0 }, set: opt.set || 'library', loaded: () => Object.keys(buf), state: () => (ac ? (started ? ac.state : 'waiting for his first tap (' + ac.state + ')') : 'none'), gain: () => (master ? master.gain.value : null),
     start() { if (started || OFF) return; make(); if (!ac) return; started = true; if (!paused) ac.resume();
       ready.then(() => { ['motor', 'air', 'music'].forEach(loop); A.stats.loops = Object.keys(L).length; }); },
-    play(k, g = 0.8, r = 1) { if (!started || !buf[k] || paused) return false; const now = performance.now(); if (last[k] && now - last[k] < 110) return false; last[k] = now;
+    play(k, g = 0.8, r = 1, keep = false) { if (!started || !buf[k] || paused) return false; const now = performance.now(); if (last[k] && now - last[k] < 110) return false; last[k] = now;
       while (recent.length && now - recent[0] > 80) recent.shift(); recent.push(now);
-      const src = ac.createBufferSource(), gn = ac.createGain(); src.buffer = buf[k]; src.playbackRate.value = r; gn.gain.value = g * (talking() ? 0.45 : 1) / Math.sqrt(recent.length); src.connect(gn).connect(master); src.start(); A.stats.plays++; return k; },
+      const src = ac.createBufferSource(), gn = ac.createGain(); src.buffer = buf[k]; src.playbackRate.value = r; gn.gain.value = g * (talking() && !keep ? 0.45 : 1) / Math.sqrt(recent.length);   /* keep: the approach cue is a signal; it does not duck under the voice */ src.connect(gn).connect(master); src.start(); A.stats.plays++; return k; },
     event(name, info) { const L0 = { t: +((performance.now() - T0) / 1000).toFixed(2), e: name, ...(info || {}) }; log.push(L0); if (log.length > 400) log.shift();
       if (name === 'approach') duckAir = performance.now() + 1800;   /* the air loop steps back while the approach cue sounds */
-      L0.played = (EVENTS[name] || [[name, 0.8, 1]]).map(([k, g, r]) => A.play(k, g, r)).filter(Boolean); },   /* which recordings really started, in the same call */
+      L0.played = (EVENTS[name] || [[name, 0.8, 1]]).map(([k, g, r]) => A.play(k, g, r, name === 'approach')).filter(Boolean); },   /* which recordings really started, in the same call */
     /* every frame: v = speed, vmax = top speed, thr = -1..1 (Slower..Faster), surge = turbo left (0..1), ground = on the runway, still = paused or not started */
     engine(s) { if (!started || !L.motor) return; const q = s.still || paused ? 0 : talking() ? 0.35 : 1, sp = Math.min(1.3, s.v / (s.vmax || 40)), t = ac.currentTime;
       const mr = (s.ground ? 0.42 : 0.55) + sp * 0.5 + (s.thr || 0) * 0.06 + (s.surge || 0) * 0.22, mg = ((s.ground ? 0.05 : 0.07) + sp * 0.07 + (s.surge || 0) * 0.05) * q;
