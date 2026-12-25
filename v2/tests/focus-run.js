@@ -150,9 +150,11 @@ module.exports = async function (browser) {
        Test setup only: the craft is moved ahead to just before each task (the gates before it marked done); everything after is played.
        1366 (keys): Brake stops him at the depot; the race and the rivals wait; Pause then Go on keeps it waiting; a wrong load (one pallet
        too many) is scored once as a miss with the plain line, the fact comes back, he fixes it and rides on; at the ditch J held until the
-       number shows a × b lands him on the landing, counts for the canyon and the next gate opens.
-       390 (touch, calm): riding past the depot without braking gives no crate and no log, costs ground and the fact comes back; holding
-       Jump one step too far is a miss: it lands past the landing, slows him and the fact comes back. */
+       (REV-G-CART-9 MUST-1) the old counting robot (hold J, wait, let go) gets no jump and no answer: nothing counts by
+       itself; he types a × b and presses Enter: his number lands him on the landing, counts for the canyon and the next gate opens.
+       390 (touch, calm): riding past the depot without braking gives no crate and no log, costs ground and the fact comes back; typing
+       a × b + b on the screen pad and tapping Jump is a miss: it lands past the landing, slows him, the fact comes back and the
+       teacher's record names the slip ('jump: too far'). */
     for (const [W, H] of [[1366, 768], [390, 844]]) {
       const ph = W < 600, ctx = await browser.newContext(ph ? { viewport: { width: W, height: H }, hasTouch: true, isMobile: true } : { viewport: { width: W, height: H } }), pg = await ctx.newPage(), errs = [], tag = `${W}x${H} depth`, bad = [];
       pg.on('pageerror', (e) => errs.push(e.message)); const ev = (f, a) => pg.evaluate(f, a);
@@ -191,19 +193,22 @@ module.exports = async function (browser) {
         const J = await ev(() => { const t = window.__run.tasks.t[6]; return { lip: t.lip, gap: t.gap, p: t.p, size: t.size, groups: t.groups, s: window.__run.R.P.s, paused: window.__run.R.paused, q: document.querySelector('#task .tk-q').textContent }; });
         if (!J.paused || J.s > J.lip || J.q.indexOf(J.groups + '\u00a0×\u00a0' + J.size) < 0) bad.push('he does not stop at the ditch edge with its fact ' + JSON.stringify(J));
         const c0 = await ev(() => ({ cleared: window.__run.LVS.cleared, n: window.__run.G.log.length })), want = J.p + (ph ? J.size : 0);
-        if (ph) await press('#tkJump', true); else await pg.keyboard.down('KeyJ');
-        await pg.waitForFunction((n) => window.__run.tasks.t[6].c >= n, want, { timeout: 25000, polling: 20 });
-        if (ph) await press('#tkJump', false); else await pg.keyboard.up('KeyJ');
+        if (!ph) {   /* the robot that counted clicks: hold J 3 s and let go without typing: nothing counts up, no jump, no answer */
+          await pg.keyboard.down('KeyJ'); await pg.waitForTimeout(3000); await pg.keyboard.up('KeyJ');
+          const rb = await ev(() => ({ st: window.__run.tasks.t[6].state, c: window.__run.tasks.t[6].c, n: window.__run.G.log.length, shown: document.getElementById('tkN').textContent, why: document.getElementById('tkWhy').textContent }));
+          if (rb.st !== 'aim' || rb.c || rb.n !== c0.n || rb.shown !== '?' || !/Type a number first/.test(rb.why)) bad.push('holding Jump without a number jumped or counted ' + JSON.stringify(rb));
+          for (const ch of String(want)) await pg.keyboard.press('Digit' + ch); await pg.keyboard.press('Enter');
+        } else { for (const ch of String(want)) await pg.tap('#task .tk-pad button[data-d="' + ch + '"]'); await pg.tap('#tkJump'); }
         await pg.waitForFunction(() => window.__run.tasks.t[6].state === 'done', null, { timeout: 10000 }); await pg.waitForTimeout(300);
-        const L = await ev(() => { const t = window.__run.tasks.t[6]; return { c: t.c, s: window.__run.R.P.s, v: window.__run.R.P.v, log: window.__run.G.log.slice(-1)[0], cleared: window.__run.LVS.cleared, card: document.getElementById('card').className + ': ' + document.getElementById('card').textContent, back: window.__run.G.back.slice(-1)[0] }; });
+        const L = await ev(() => { const t = window.__run.tasks.t[6]; return { caught: Object.keys(window.FOCUS.report().caught), c: t.c, s: window.__run.R.P.s, v: window.__run.R.P.v, log: window.__run.G.log.slice(-1)[0], cleared: window.__run.LVS.cleared, card: document.getElementById('card').className + ': ' + document.getElementById('card').textContent, back: window.__run.G.back.slice(-1)[0] }; });
         const pad = [J.lip + J.gap + 2, J.lip + J.gap + 12];
-        if (L.c !== want) bad.push(`let go at ${want} but the jump took ${L.c}`);
+        if (L.c !== want) bad.push(`typed ${want} but the jump took ${L.c}`);
         else if (!ph && (!L.log || L.log.ok !== true || L.log.kind !== 'jump' || L.s < pad[0] || L.s > pad[1] + 3 || L.cleared !== c0.cleared + 1 || !/^ok:/.test(L.card))) bad.push('the right count does not land on the landing and count ' + JSON.stringify([J, L]));
-        else if (ph && (!L.log || L.log.ok !== false || L.s <= pad[1] || L.cleared !== c0.cleared || !/^why:.*Too far\. You let go at/.test(L.card) || !L.back || L.back.at !== 9 || L.v > 12)) bad.push('one step too far is not a miss past the landing ' + JSON.stringify([J, L]));
+        else if (ph && (!L.log || L.log.ok !== false || L.s <= pad[1] || L.cleared !== c0.cleared || !/^why:.*Too far\. You jumped/.test(L.card) || !L.back || L.back.at !== 9 || L.v > 12 || L.caught.indexOf('jump: too far') < 0 || L.caught.indexOf('undefined') >= 0)) bad.push('one step too far is not a miss past the landing ' + JSON.stringify([J, L]));
         if (!ph) { await pg.waitForFunction(() => { const g = window.__run.R.G.list.find((x) => x.q && !x.done); return g && g.i === 7; }, null, { timeout: 15000 }).catch(() => bad.push('the next gate did not open after the ditch')); }
         if (errs.length) bad.push('page errors ' + errs.slice(0, 3).join(' | '));
         if (bad.length) bad.forEach((b) => out.fails.push(`Downhill Run ${tag}: ${b}`));
-        else out.oks.push(`Downhill Run ${tag}: ` + (ph ? 'riding past the depot gives no crate and no answer, costs ground and the fact comes back; Jump held one step too far lands past the landing as a miss (the fact comes back)' : 'Brake stops him at the depot, the race waits (Pause and Go on too), a wrong load is a miss with its plain line and is fixed, the right count lands on the landing and counts for the canyon, the next gate opens'));
+        else out.oks.push(`Downhill Run ${tag}: ` + (ph ? 'riding past the depot gives no crate and no answer, costs ground and the fact comes back; a typed a × b + b lands past the landing as a miss (the fact comes back, the record says jump: too far)' : 'Brake stops him at the depot, the race waits (Pause and Go on too), a wrong load is a miss with its plain line and is fixed, holding Jump without a number does nothing, the typed product lands on the landing and counts for the canyon, the next gate opens'));
       } catch (e) { out.fails.push(`Downhill Run ${tag}: ${String(e).slice(0, 200)}`); }
       await ctx.close();
     }

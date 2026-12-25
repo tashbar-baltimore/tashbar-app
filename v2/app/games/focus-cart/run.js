@@ -185,7 +185,7 @@ function pickGate(i, item, k, el) {
   const ok = FM.check(LV.id, c.fi, q, item.v);
   G.open = false; if (target != null) { target = null; R.ctx.held.l = R.ctx.held.r = 0; }   /* a tapped lane is held only to its gate */
   G.log.push({ gate: i, fact: q.it.a + 'x' + q.it.b, kind: q.kind, chose: item.v, lane: k, ok, retry: c.re });
-  try { F.note(q.it, ok, ok ? null : { v: item.v, why: item.why }); } catch (e) {}
+  try { F.note(q.it, ok, ok ? null : { v: item.v, why: item.why, kind: q.kind + ' gate' }); } catch (e) {}
   const res = P.answer(ok) || {}, card = $('card');
   if (ok) {
     G.right++; if (!c.re) G.first++; if (c.re) G.fixed.push(q.it.a + ' × ' + q.it.b);
@@ -390,9 +390,10 @@ function clearRocks() {   /* the next rock field ahead is cleared (a puff where 
      LOAD THE SLED (stage 1, gate 3 or 4): a wooden depot deck on the road, crates beside it. He holds Brake and stops on it. The hut needs p crates and a row
        holds b: he loads rows of b crates on the sled (no running total) and taps Done. Right: the crate is packed (stage goal).
        Wrong: he sees what he loaded and fixes it (the miss is scored once; the fact comes back as a gate).
-     JUMP THE GAP (stage 2, gate 7, 8 or 9): he stops at the edge of a deep rock ditch marked a × b. He holds Jump and the number counts
-       by b (b, 2b, 3b ...); he lets go when it shows a × b. Right: he lands on the wooden landing. Short: down in the ditch, he climbs
-       out. Too far: a hard landing past it. Right counts toward the canyon goal.
+     JUMP THE GAP (stage 2, gate 7, 8 or 9): he stops at the edge of a deep rock ditch marked a × b = ?. He types the answer (keys or the
+       number pad on screen) and taps Jump: HIS number sets how far he jumps. a × b lands him on the wooden landing; less drops him in
+       the ditch (he climbs out), more is a hard landing past it. REV-G-CART-9 MUST-1: no counter he can stop by counting clicks; only
+       a number he gives is scored. After a miss the card shows the count (b, 2b, ... a × b) as the model. Right counts toward the canyon goal.
    No clock runs on his thinking: the race (rivals too) waits at the depot and at the edge. Riding past the depot or Skip costs at least
    what a wrong answer costs, and the fact comes back. Test hooks: ?sled=2..3&jump=6..8 fix the places. */
 const TK = { at: {}, t: {}, cur: null };
@@ -424,7 +425,7 @@ function taskProps(T) { const X = R.ctx, RD = 6.2;
 function taskArm(i) { if (TK.t[i] || !R) return; const kind = TK.at[i], f = taskFact(i), s = gateS(i);
   const T = TK.t[i] = Object.assign({ i, kind, state: 'ahead', n: 0, c: 0, acc: 0, tries: 0, wait: 0 }, f);
   if (kind === 'sled') { T.z0 = s - 40; T.z1 = s - 8; } else { T.lip = s - 22; T.gap = 14; }
-  taskProps(T); G.asked.push({ i, fi: f.fi, kind, card: kind === 'sled' ? 'Load ' + f.p + ' crates. Each row holds ' + f.size + '.' : f.groups + ' × ' + f.size + ' = ?' });
+  taskProps(T); G.asked.push({ i, fi: f.fi, kind, card: kind === 'sled' ? 'Load ' + f.p + ' crates. Each row holds ' + f.size + '.' : 'Jump the ditch: ' + f.groups + ' × ' + f.size + ' = ?' });
   banner('<b>' + (kind === 'sled' ? 'The depot is ahead! Hold Brake. Stop by the crates.' : 'A deep ditch is ahead! You stop at the edge.') + '</b>', 2800);
   S.speak(kind === 'sled' ? 'The depot is ahead. Hold Brake. Stop by the crates.' : 'A deep ditch is ahead. You stop at the edge.');
 }
@@ -434,9 +435,8 @@ function taskTick(dt) { if (!R || !G.started || R.P.done) return; const P0 = R.P
       if (R.ctx.held.dn && P0.s > T.z0 - 34 && P0.s < T.z1) P0.v = Math.max(P0.s < T.z0 ? 5 : 0, P0.v - 15 * dt);   /* his brake stops him on the gold (before it he rolls slowly up to it) */
       if (P0.s >= T.z0 - 2 && P0.s <= T.z1 && P0.v < 4.5) taskOpen(T); else if (P0.s > T.z1 + 1) rodePast(T); }
     else if (T.kind === 'jump' && T.state === 'ahead' && !R.paused && P0.s >= T.lip - 3) { P0.v = 0; taskOpen(T); }
-    else if (T.state === 'load' || T.state === 'hold') { if (over) return; T.wait += dt;
-      if (T.state === 'hold' && T.down) { T.wait = 0; T.acc += dt; while (T.acc >= 0.62) { T.acc -= 0.62; if (T.c < T.size * (T.groups + 3)) { T.c += T.size; K.sound('game-sfx-click', 0.35); const n = $('tkN'); if (n) { n.textContent = T.c; n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop'); } } } }
-      if (T.wait > 16) { T.wait = 0; S.speak(T.state === 'load' ? 'Load ' + T.p + ' crates. Each row holds ' + T.size + '.' : 'Hold Jump. Let go when it shows ' + T.groups + ' times ' + T.size + '.'); } }
+    else if (T.state === 'load' || T.state === 'aim') { if (over) return; T.wait += dt;
+      if (T.wait > 16) { T.wait = 0; S.speak(T.state === 'load' ? 'Load ' + T.p + ' crates. Each row holds ' + T.size + '.' : 'Type the answer to ' + T.groups + ' times ' + T.size + '. Then tap Jump.'); } }
     else if (T.state === 'air' && !R.paused) { if (P0.air) P0.v = T.v0; else if (P0.s > T.lip) taskLand(T); }
   });
 }
@@ -447,11 +447,12 @@ function taskOpen(T) { R.pause(true); R.P.v = 0; document.body.classList.add('tk
       '<div class="tk-btns"><button type="button" id="tkOff">Take a row off<small>−</small></button><button type="button" id="tkAdd">Add a row<small>+</small></button><button type="button" id="tkGo" class="st-go">Done<small>Enter</small></button></div>';
     $('tkAdd').onclick = () => sledAdd(T, 1); $('tkOff').onclick = () => sledAdd(T, -1); $('tkGo').onclick = () => sledDone(T);
     S.speak('Load ' + T.p + ' crates. Each row holds ' + T.size + '.'); }
-  else { T.state = 'hold'; K.sound('game-sfx-wind', 0.4);
-    box.innerHTML = '<p class="tk-q">Jump the ditch: <b>' + T.groups + '&nbsp;×&nbsp;' + T.size + '</b></p><p class="tk-sub">Hold Jump. Let go when it shows ' + T.groups + '&nbsp;×&nbsp;' + T.size + '.</p><p class="tk-n"><b id="tkN">0</b></p><p class="tk-why" id="tkWhy"></p>' +
-      '<div class="tk-btns"><button type="button" id="tkJump" class="st-go">Hold to jump<small>J</small></button></div>';
-    const b = $('tkJump'); b.addEventListener('pointerdown', (e) => { e.preventDefault(); jumpDown(T); }); ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => b.addEventListener(ev, () => jumpUp(T)));
-    S.speak('Jump the ditch. ' + T.groups + ' times ' + T.size + '. Hold Jump. Let go when it shows ' + T.groups + ' times ' + T.size + '.'); }
+  else { T.state = 'aim'; T.typed = ''; K.sound('game-sfx-wind', 0.4);
+    box.innerHTML = '<p class="tk-q">Jump the ditch: <b>' + T.groups + '&nbsp;×&nbsp;' + T.size + ' = ?</b></p><p class="tk-sub">Type the answer. Then tap Jump.</p><p class="tk-n"><b id="tkN">?</b></p><p class="tk-why" id="tkWhy"></p>' +
+      '<div class="tk-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((d) => '<button type="button" data-d="' + d + '">' + d + '</button>').join('') + '<button type="button" data-d="x" aria-label="Take back">⌫</button></div>' +
+      '<div class="tk-btns"><button type="button" id="tkJump" class="st-go">Jump<small>Enter</small></button></div>';
+    box.querySelectorAll('.tk-pad button').forEach((b) => { b.onclick = () => jumpType(T, b.dataset.d); }); $('tkJump').onclick = () => jumpGo(T);
+    S.speak('Jump the ditch. ' + T.groups + ' times ' + T.size + '. Type the answer. Then tap Jump.'); }
 }
 function taskShut(T) { document.body.classList.remove('tk'); $('task').className = 'hide'; $('task').innerHTML = ''; TK.cur = null; if ($('paused').className !== 'on') R.pause(false); }
 function sledAdd(T, d) { if (T.state !== 'load') return; T.n = Math.max(0, Math.min(T.groups + 4, T.n + d)); $('tkSled').innerHTML = crates(T.n, T.size); K.sound(d > 0 ? 'game-sfx-step' : 'game-sfx-click', 0.4); }
@@ -464,19 +465,19 @@ function sledDone(T) { if (T.state !== 'load') return; const why = $('tkWhy');
   S.speak('You loaded ' + got + '. The hut needs ' + T.p + '.');
   if (T.tries >= 2 || T.stuck) why.innerHTML += ' <b>' + T.groups + '&nbsp;×&nbsp;' + T.size + ' = ' + T.p + '. Load ' + T.groups + ' rows.</b>';   /* the way, after a second miss */
 }
-function jumpDown(T) { if (T.state !== 'hold' || T.down) return; T.down = true; T.acc = 0.3; $('task').classList.add('held'); }
-function jumpUp(T) { if (T.state !== 'hold' || !T.down) return; T.down = false; $('task').classList.remove('held');
-  if (!T.c) { $('tkWhy').textContent = 'Hold it longer.'; return; }
-  const ok = T.c === T.p; taskScore(T, ok, T.c); T.state = 'air'; taskShut(T);
+function jumpType(T, d) { if (T.state !== 'aim') return; T.typed = d === 'x' ? T.typed.slice(0, -1) : (T.typed + d).replace(/^0+(?=\d)/, '').slice(0, 3);
+  $('tkN').textContent = T.typed || '?'; $('tkWhy').textContent = ''; K.sound('game-sfx-click', 0.3); }
+function jumpGo(T) { if (T.state !== 'aim') return; if (!T.typed) { $('tkWhy').textContent = 'Type a number first.'; return; }
+  T.c = +T.typed; const ok = T.c === T.p; taskScore(T, ok, T.c); T.state = 'air'; taskShut(T);
   const land = ok ? T.lip + T.gap + 6 : T.c < T.p ? T.lip + 3 + (T.gap - 6) * T.c / T.p : T.lip + T.gap + 16 + 4 * Math.min(3, (T.c - T.p) / T.size);
-  const P0 = R.P; T.v0 = Math.max(4, (land - P0.s) / 0.9); P0.air = true; P0.vy = 10.8; P0.v = T.v0; K.sound('sfx-whoosh-2', 0.6);   /* 0.9 s in the air at a fixed speed: where he lands is what he chose */
+  const P0 = R.P; T.v0 = Math.max(4, (land - P0.s) / 0.9); P0.air = true; P0.vy = 10.8; P0.v = T.v0; K.sound('sfx-whoosh-2', 0.6);   /* 0.9 s in the air at a fixed speed: his number sets where he lands */
 }
 function taskLand(T) { const P0 = R.P, X = R.ctx, it = T.it; T.state = 'done';
   if (X.F && X.F.spray) X.F.spray(X.pt(P0.s, P0.off, 0.3), 1, T.c === T.p ? 12 : 22);
-  const ok = T.c === T.p, g = T.c / T.size, card = $('card'), fact = T.groups + '&nbsp;×&nbsp;' + T.size + ' = ' + T.p;   /* what happened stays on the card like a gate's answer (the next card waits for it) */
+  const ok = T.c === T.p, model = Array.from({ length: T.groups }, (x, k) => (k + 1) * T.size).join(', '), card = $('card'), fact = T.groups + '&nbsp;×&nbsp;' + T.size + ' = ' + T.p;   /* what happened stays on the card like a gate's answer (the next card waits for it) */
   if (ok) { P0.v = 18; K.sound('game-sfx-crystal', 0.5); card.innerHTML = '<b>' + fact + '</b><small>' + pick(['Right on the landing!', 'A clean landing!', 'Over the ditch!']) + '</small>'; }
-  else if (T.c < T.p) { P0.v = 2; P0.skid = 1.6; P0.wob = 1.6; K.sound('game-sfx-soft-miss', 0.5); card.innerHTML = '<b>' + fact + '</b><small>Short. You let go at ' + T.c + '. That is ' + g + ' groups of ' + T.size + '. Climb out!</small>'; }
-  else { P0.v = 14; lose(0.6, 1.3); X.cam && X.cam.shake && X.cam.shake(0.45); K.sound('game-sfx-stone-1', 0.5); card.innerHTML = '<b>' + fact + '</b><small>Too far. You let go at ' + T.c + '. That is ' + g + ' groups of ' + T.size + '.</small>'; }
+  else if (T.c < T.p) { P0.v = 2; P0.skid = 1.6; P0.wob = 1.6; K.sound('game-sfx-soft-miss', 0.5); card.innerHTML = '<b>' + fact + '</b><small>Short. You jumped ' + T.c + '. Count by ' + T.size + ': ' + model + '. Climb out!</small>'; }
+  else { P0.v = 14; lose(0.6, 1.3); X.cam && X.cam.shake && X.cam.shake(0.45); K.sound('game-sfx-stone-1', 0.5); card.innerHTML = '<b>' + fact + '</b><small>Too far. You jumped ' + T.c + '. Count by ' + T.size + ': ' + model + '.</small>'; }
   card.dataset.gate = String(T.i); card.className = ok ? 'ok' : 'why'; G.feedUntil = performance.now() + (ok ? 1500 : 3600);
   setTimeout(() => { if (card.dataset.gate === String(T.i)) card.className = 'hide'; }, ok ? 1500 : 3600);
   if (!ok) { S.speak(it.a + ' times ' + it.b + ' is ' + T.p + '.'); if (T.stuck) setTimeout(() => howTo(it, true), 1800); }
@@ -491,12 +492,14 @@ function taskKey(e, down) { const T = TK.cur, c = e.code; if (!T) return false; 
   if (T.kind === 'sled') { if (!down) return false;
     if (/^(NumpadAdd|Equal|KeyL|ArrowUp|ArrowRight)$/.test(c)) sledAdd(T, 1); else if (/^(NumpadSubtract|Minus|Backspace|ArrowDown|ArrowLeft)$/.test(c)) sledAdd(T, -1);
     else if (/^(Enter|NumpadEnter)$/.test(c)) { if (!(document.activeElement && document.activeElement.tagName === 'BUTTON')) sledDone(T); else used = false; } else used = false; }
-  else { if (/^(KeyJ|Space|Numpad0)$/.test(c)) { if (down) { if (!e.repeat) jumpDown(T); } else jumpUp(T); } else used = false; }
+  else { if (!down) return /^(KeyJ|Space|Enter|NumpadEnter|Backspace|Digit\d|Numpad\d)$/.test(c) && (e.preventDefault(), e.stopImmediatePropagation(), true);
+    const m = /^(?:Digit|Numpad)(\d)$/.exec(c); if (m) jumpType(T, m[1]); else if (c === 'Backspace') jumpType(T, 'x');
+    else if (/^(KeyJ|Space|Enter|NumpadEnter)$/.test(c)) { if (c.indexOf('Enter') >= 0 && document.activeElement && document.activeElement.tagName === 'BUTTON' && document.activeElement.id !== 'tkJump') used = false; else if (!e.repeat) jumpGo(T); } else used = false; }
   if (used) { e.preventDefault(); e.stopImmediatePropagation(); } return used;
 }
 function taskScore(T, ok, chose) { const it = T.it, el = document.querySelector('#task .st-go');
   G.log.push({ gate: T.i, fact: it.a + 'x' + it.b, kind: T.kind, chose, lane: -1, ok, retry: T.re });
-  try { F.note(it, ok, ok ? null : { v: chose, why: '' }); } catch (e) {}
+  try { F.note(it, ok, ok ? null : { v: chose, why: '', kind: T.kind === 'jump' ? (chose < T.p ? 'jump: short' : 'jump: too far') : (chose > T.p ? 'load: too many rows' : 'load: too few rows') }); } catch (e) {}   /* REV-G-CART-9 SHOULD-3: the teacher's record names the slip */
   const res = P.answer(ok) || {};
   if (ok) { G.right++; if (!T.re) G.first++; if (T.re) G.fixed.push(it.a + ' × ' + it.b); G.run = T.re ? 0 : G.run + 1;
     S.right(el, { what: T.kind === 'sled' ? 'the load' : 'the jump' }); K.music.level(S.streak); levelRight({ kind: T.kind, it, p: T.p }, T.i);
