@@ -320,3 +320,7 @@ For the two 3s in `docs/v2-gallery/reviews/sky-dash-rev1.json`:
 - **Trick words never over the stone or crystals:** a computer shows them above his crystal arc and below the banner; a phone in the open sky under the bridge.
 - Checks (Claude, SwiftShader in emulated Chromium, not a Chromebook): `v2/tests/sky-bridges.js` FAILS 0 (A2 road: 12 stones jumped, 4 bumps, 46 of 48 crystals); game-mistakes clean; my jump bot at 1366 (A2, 14 facts: a double stone, 0 errors) and 390 (heat 3, a double stone, 0 errors); every screen looked at.
 - **Next:** a fresh review (not me) to re-score suspense and feel; a person with real keys and a finger; Chromebook FPS.
+
+## FIX-SKY-LEVELS (2026-12-24, session_01T4M7XogVSThs6dthWizYv6)
+- g1-math/add1 hands off to A5 first, then A6 (`games/half.js`): the lesson teaches one-digit numbers past 10; A6 opened with 6 + 10 or 0 + 0.
+- `world.js`: the painted sky plane turns with the camera yaw, so the end card (camera looking sideways) no longer shows its edge and an orange slab. In play the camera looks along -z: unchanged. `sky-bridges.js` 18 ok 0 fails.

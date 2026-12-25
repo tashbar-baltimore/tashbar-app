@@ -305,6 +305,7 @@ async function pullRound(start, k, o = {}) {
       S.onDrag([ringHit, ring], plane, { start: (r, p) => { p0 = p.clone(); if (ringGlow) { ringGlow(); ringGlow = null; } }, move: (r, p) => { ring.position.copy(ringPos).add(p.clone().sub(p0).multiplyScalar(0.5)); },
         drop: async () => { const moved = ring.position.distanceTo(ringPos); ring.position.copy(ringPos); await back(!QUICK); } });   /* a pull or a plain tap on the ring both bring the boat back one buoy */
       S.onTap([aHit], () => { S.clearInput(); done(); }); });
+    G.state = 'busy';   /* FIX-G1U2-PULL 12-24: while it explains and puts the boat back, it is not waiting for a pull (pulls then were lost and the test read the boat before it went back) */
     if (pulls() === k) break;
     if (pulls() === 0) { await say('Pull the red ring first.'); G.state = 'pull'; continue; }
     G.fixes++; first = false;

@@ -26,8 +26,9 @@ module.exports = async (browser) => {
       const wide = async where => { const wd = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2 || [...document.querySelectorAll('.clab-body')].some(b => b.scrollWidth > b.clientWidth + 2)); if (wd) F('wider than the screen on ' + where); };
 
       /* the front page and the Kodesh page */
+      /* HoS 2026-12-13: all learning goes through the middle door; the Kodesh page's door is its tile in My Learning (TOOLS.kodesh), as the Chumash Lab's */
       await pg.goto(url); await pg.waitForTimeout(200);
-      if (!(await pg.$('a.door[href="/kodesh/"]'))) F('the 2.0 front page has no Kodesh door');
+      { const t = await pg.content(); if (!/\['Kodesh','[^']*',null,null,'kodesh'/.test(t) || !/TOOLS\.kodesh = \(\) => \{ location\.href = '\/kodesh\/'/.test(t)) F('the Kodesh tile in My Learning does not open the Kodesh page (/kodesh/)'); }
       await pg.goto(url + 'kodesh/'); await pg.waitForTimeout(300);
       const kd = await pg.evaluate(() => ({ urls: [...document.querySelectorAll('.kd-item[data-url]')].map(b => b.dataset.url), txt: document.body.innerText, home: !!document.querySelector('.kd-top .tlk-home.tlk-home-k3') }));
       if (kd.urls.length !== 6) F('the Kodesh page must show 6 items (got ' + kd.urls.length + ')');

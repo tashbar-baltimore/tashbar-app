@@ -459,6 +459,7 @@ svg{ display:block; }
       if (S.bonus) { var ta = $('plate').querySelectorAll('.ta'); S.layout.g[0].forEach(function (i) { ta[i].classList.add('hi'); }); S.layout.g[1].forEach(function (i) { ta[i].classList.add('hi2'); }); }
       if (!S.missed) { S.hitStreak++; S.missStreak = 0; if (S.bonus) S.bonusRight++; else S.firstTry++; if (S.hitStreak >= 2) S.flashAdj = Math.max(-300, S.flashAdj - 100); }
       if (!S.bonus) S.results[S.round] = S.missed ? 'fix' : 'ok';
+      NK.answer(!S.missed);   /* to the school server (kit.js) */
       drawDots();
       var n = NK.word(S.target);
       await Promise.all([NK.wait(1000), say(S.bonus ? NK.Word(S.parts[0]) + ' and ' + NK.word(S.parts[1]) + ' make ' + n + '!' : wasFix ? 'Yes! Now you have ' + n + '.' : pick(['Yes! ' + NK.Word(S.target) + ' ' + many(S.target) + '!', 'Right! You saw ' + n + '!', 'Good eyes! ' + NK.Word(S.target) + '!']))]);
@@ -495,7 +496,7 @@ svg{ display:block; }
   /* ---------- the end: 2 seconds of joy, then on ---------- */
   async function finish() {
     S.phase = 'end'; lock(true);
-    var stars = S.stars = NK.starsFor(S.firstTry, ROUNDS), g = NK.save('peek', stars); S.saved = g;
+    var stars = S.stars = NK.starsFor(S.firstTry, ROUNDS), g = NK.save('peek', stars); S.saved = g; NK.runEnd('peek', S.firstTry);
     var h = ''; for (var i = 0; i < 3; i++) h += i < stars ? STAR : STAR_OFF; $('stars').innerHTML = h;
     $('next').hidden = stars < 2; $('end').hidden = false; NK.sound.win(); burst();
     $('stars').querySelectorAll('svg').forEach(function (s, i) { setTimeout(function () { s.classList.add('on'); }, 150 + i * 250); });

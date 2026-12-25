@@ -1,0 +1,23 @@
+{
+  "id": "REV-RR-FIT-A (RR-FIT on board 8f5da63a3, batch A: r3-2, r3-3, r3-5, t0014, t0010, t0027, t0032, t0034, t0052, t0022, t0043, t0048, r4-7)",
+  "reviewer": "independent (built none of RR-FIT or these lessons, reviewed none of core58 batch A): session_01AAtYymA1PAu7mozDtKdmwc",
+  "date": "2026-12-24",
+  "kind": "lesson",
+  "how": "Fresh v2 build of 8f5da63a3 (V2_OUT, 5,535 files). Cold play as a made-up boy with the shared robot (docs/v2-all/pieces/live-staff/robot.js) of all 13 reading pages at 1366x768 and 390x844: 26 of 26 reached Done, 0 fails, 0 page errors. Then my own measuring script went through every screen (1,199 screens) and recorded: a question drawn as a button, answer buttons below the fold (the passage in its own scroll box, Skip and Hint left out), Next below the fold, overlaps. I looked at the screenshots of every flagged screen and of samples of review, we do, practice and check at both sizes. Narration: only checked that each screen has its speaker button; no sound was played. Headless emulation, not a real phone or Chromebook.",
+  "results": {
+    "question_as_button": "0 screens in all 13 lessons at both sizes. The question is a heading on every screen.",
+    "passage_apart": "PASS: the passage or the dialogue is in its own box (t0014, t0022 in a scroll box with 'Scroll down for more'), apart from the answers.",
+    "only_real_answer_buttons": "PASS: the dashed yellow line after a miss is a hint line, not a button; on 'Tap the sentence that tells you' screens the sentences are the answers, as the lesson asks.",
+    "t0014_phone": "PASS: 0 answer buttons below the fold on all 54 screens at 390; the screens with the passage box show every answer above 844.",
+    "rest_1366": "0 answers below the fold in 12 lessons; r3-5 1 (the sorted board at practice 4 of 6, Check under a passing 50c coin)."
+  },
+  "verdict": "PASS on Meir's 01:07 order and the t0014 phone screens, for all 13 lessons at 1366 and 390. Not checked by me: what the narration says aloud. Already a release blocker found by COORD (MONDAY 18:40 UTC), not part of this verdict: the word 'bite' in t0010, t0027, t0032, t0034, t0052 (FIX-RR-BITE, owner fixes).",
+  "notes_for_owner": [
+    "r3-5 at 390, practice (Sort them, Try it 1 of 6 and the next sort screen): the three boxes (the message, a detail from the story, not in the story) and Check are entirely below the fold under 6 cards; the boy picks a card without seeing where it goes.",
+    "r3-2 at 390, we do 2 and practice 2 of 6 (Who's right?): the third friend's answer is below the fold; r3-5 we do 2 the same.",
+    "r3-2, r3-3, r3-5 at 390, check (Tap the sentence that tells you): the right sentence is often below the fold under the picture; the page scrolls, so it can be done.",
+    "r4-7 at 390, check 3 of 6 and others: the tall portrait photo (about 440 px) pushes the sentences below the fold.",
+    "Next below the fold at 390 on 8 to 19 screens per lesson (teach screens); minor."
+  ],
+  "rule": "The owner fixes; the reviewer changed nothing."
+}

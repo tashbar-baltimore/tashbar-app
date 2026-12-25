@@ -73,12 +73,15 @@ module.exports = async function (browser) {
         if (!r1.log.ok || r1.cents <= c0 || r1.boost > 0.5 || r1.card !== 'ok')   /* G-CART part 2 (Meir 2:46 PM): a right answer no longer surges him forward; turbo is saved and fired by him */ out.fails.push(`Downhill Run ${tag}: a tap on the right answer: ${JSON.stringify(r1)}`);
         await pg.waitForFunction(() => { const g = window.__run.R.G.list.find((x) => x.q && !x.done); return g && g.i === 1; }, null, { timeout: 30000 });
         const g2 = await pg.evaluate(() => { const g = window.__run.R.G.list.find((x) => x.q && !x.done); return { rk: g.q.items.findIndex((x) => x.right), fi: window.__run.G.cur[1].fi }; });
+        /* the skid starts at the miss and runs down in about a second, but the log line can come seconds later (COORD 2026-12-24: read 4-8 s after on
+           both the board and the candidate): note the biggest skid on every frame from here, and judge that */
+        await pg.evaluate(() => { window.__skidMax = 0; const f = () => { const k = window.__run.R.P.skid; if (k > window.__skidMax) window.__skidMax = k; requestAnimationFrame(f); }; f(); });
         const wk = (g2.rk + 1) % 3, want = [-3.7, 0, 3.7][wk];
         for (let t = 0; t < 40; t++) { const o = await pg.evaluate(() => window.__run.R.P.off), d = want - o; if (Math.abs(d) < 0.5) break; const key = d < 0 ? 'ArrowLeft' : 'ArrowRight'; await pg.keyboard.down(key); await pg.waitForTimeout(Math.min(250, Math.abs(d) * 70)); await pg.keyboard.up(key); }
         await pg.keyboard.press(want < 0 ? 'ArrowLeft' : 'ArrowRight');   /* he chooses even when he is already in that lane: a gate he never steered or tapped for does not count (idle rule) */
         for (let t = 0; t < 120; t++) { const o = await pg.evaluate(() => [window.__run.R.P.off, window.__run.G.log.length]); if (o[1] > 1) break; const d = want - o[0]; if (Math.abs(d) > 0.6) { const key = d < 0 ? 'ArrowLeft' : 'ArrowRight'; await pg.keyboard.down(key); await pg.waitForTimeout(Math.min(200, Math.abs(d) * 60)); await pg.keyboard.up(key); } else await pg.waitForTimeout(150); }   /* he holds his lane through the curves until the gate */
         await pg.waitForFunction(() => window.__run.G.log.length > 1, null, { timeout: 30000 });
-        const r2 = await pg.evaluate(() => ({ log: window.__run.G.log[1], card: document.getElementById('card').className, text: document.getElementById('card').textContent, rightLane: !!document.querySelector('#lanes span.right'), skid: window.__run.R.P.skid, back: window.__run.G.back.slice() }));
+        const r2 = await pg.evaluate(() => ({ log: window.__run.G.log[1], card: document.getElementById('card').className, text: document.getElementById('card').textContent, rightLane: !!document.querySelector('#lanes span.right'), skid: window.__skidMax, back: window.__run.G.back.slice() }));
         if (r2.log.ok || r2.card !== 'why' || !/=/.test(r2.text) || !r2.rightLane || !(r2.skid > 0) || !r2.back.some((b) => b.fi === g2.fi && b.at === 4)) out.fails.push(`Downhill Run ${tag}: a wrong gate: ${JSON.stringify(r2)}`);
         await pg.keyboard.up('ArrowUp');
         /* G-CART part 2: Space = gas, B = brake, T fires a saved turbo, P pauses exactly where he is */

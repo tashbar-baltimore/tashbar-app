@@ -1,0 +1,21 @@
+{
+  "lesson": "g3-math/frac3e (FIX-FRAC3E-S1 r2)",
+  "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS (independent; did not build frac3e or this fix)",
+  "date": "2026-12-24",
+  "commit": "e9ffa2f47 (frac3e.js identical); reviewed as docs/v2-all/handoffs/fix-frac3e-s1/FRAC3E-r2.patch applied to claude/v2-all",
+  "how": "Scratch worktree of claude/v2-all, git apply --check then apply of the 2-file patch (clean). frac3e.js matches e9ffa2f47 byte for byte; the pv.js hunk is the one opt-in line (it.blind), the rest of pv.js differs from e9ffa2f47 only by later v2-all work (KREAD fix). Lesson robot v2/tests/g2-math-pv.js G2ONLY=g3-math/frac3e with screenshots at 1366 and 390 (misses), again with G2FAILB=1; every practice and check screen looked at; neighbour lessons frac3a and frac3d through the same robot; mistakes.js over all lessons. Headless Chromium, emulated only; no real data.",
+  "results": {
+    "robot": "frac3e: 0 fails; Done at 1366 (3 stars, all right) and 390 (2 stars, with misses); 0 fails with G2FAILB=1 (Look again, then Learn it again path). The robot's 8-word sentence rule passes at both sizes.",
+    "words": "Fix: 'Avi cut his cake. Not fair! Cut as many parts as Avi. Make them equal. Shade 1 for Avi.' Copy: 'Make your cake like Zeidy's. Cut and shade it the same.' Then: 'How many parts are shaded? That is the top: ?/8.' Every sentence 8 words or fewer.",
+    "no_giveaway": "On fix and copy the help line under his strip names only his own strip ('One whole piece', '4 parts', '1 of 4 parts shaded', '4 of 8 parts shaded'), never 'We need d'. In the check it shows nothing. The corner list on the board shows only earlier answers. Plain cut items still say 'One whole piece. We need 4.' as before (the number is in the question there).",
+    "avi_strip_needed": "Fix never says the number; Avi's strip (always clearly unequal, largest part at least twice the smallest) is the only place to find how many parts. Copy: Zeidy's strip on the board is the only place to find the parts and the shaded count.",
+    "teach_and_score": "Practice miss: 'Not quite. Here's the idea. 4 equal parts: the bottom is 4. 1 shaded: the top is 1. 1/4.', the streak resets, a fresh item follows. Check: copy and its top count as one question ('2 of 6' on both); 6 of 6 gives the pass; FAILB path passes the robot's pay and Done checks.",
+    "shared_stage": "Only frac3e sets it.blind (grep of v2/app). frac3a and frac3d, which use the same cut screen, reach Done at both sizes with 0 fails. mistakes.js: 772 lessons, 0 found; frac3e 0 found."
+  },
+  "verdict": "PASS: no MUST.",
+  "notes": [
+    "NICE: on fix the cut tool makes equal parts by itself, so 'Make them equal' needs no act; the thinking is counting Avi's parts and shading one. Fair for this lesson.",
+    "NICE: on fix and copy his strip is in the card beside the board, not on the board (as REV-FIX-FRAC3E-S1 noted); fine as a compare layout."
+  ],
+  "route": "FIX-FRAC3E-S1 owner session_0185JPkz9NQxTgRGsGV4c2vT / COORD: take only the 2-file patch. I do not clear or merge anything."
+}

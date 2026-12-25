@@ -68,7 +68,9 @@ module.exports = async function (browser) {
     { const { ctx, pg, errs } = await page(1366, 768, 'games/jungle/index.html?lv=L1'); const f = [];
       const g0 = await pg.evaluate(() => JR.W.state().gy); await pg.waitForTimeout(1500); await pg.keyboard.press('Space'); await pg.waitForTimeout(400);
       let s = await pg.evaluate(() => JR.state()); if (s.right || s.miss) f.push('idle + Space scored (' + s.right + ' right, ' + s.miss + ' miss)');
-      await pg.keyboard.down('ArrowUp'); await pg.waitForTimeout(900); await pg.keyboard.up('ArrowUp');
+      /* hold the arrow until he has flown up (the world caps a frame at 0.05 s, so where a machine draws few frames the same flight takes longer;
+         COORD 2026-12-24: GitHub's machines draw about 5 a second): at most 8 s, the same height to reach as before */
+      await pg.keyboard.down('ArrowUp'); { const t0 = Date.now(); await pg.waitForTimeout(900); while (Date.now() - t0 < 8000 && !(await pg.evaluate(() => JR.W.state().gy) > g0 + 0.08)) await pg.waitForTimeout(150); } await pg.keyboard.up('ArrowUp');
       const g1 = await pg.evaluate(() => JR.W.state().gy); if (!(g1 > g0 + 0.08)) f.push('a held arrow did not fly the helicopter (' + g0.toFixed(2) + ' -> ' + g1.toFixed(2) + ')');
       let it = await pg.evaluate(() => JR.state().item);
       while (it.keys || it.x === it.y) { await go(pg, true); await ready(pg); it = await pg.evaluate(() => JR.state().item); }

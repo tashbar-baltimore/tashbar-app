@@ -12,7 +12,7 @@
     'g4-math/grid5': { game: 'flight', name: 'The Valley Flight', skill: 'MATH.GEO.L05.03', lv: 'G1,G2,G3', does: 'drop crates on points of the farm grid' },
     'g4-math/shp5': { game: 'flight', name: 'The Valley Flight', skill: 'MATH.GEO.L05.02', lv: 'F1,F2,F3', does: 'land on fields by their sides, corners and folds' },
     /* Level 1 Math (seat 2L0) -> The Sky Bridges, chapter 1 (add and take away facts to 20) */
-    'g1-math/add1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.01', lv: 'A6,A5', does: 'add two numbers to 20: fill the ten, then the rest' },   /* MONDAY board 2026-12-22: add1 teaches sums to 20 (fill the first tray); it opened on A1 'Add 0, 1 and 2', a skill it does not teach */
+    'g1-math/add1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.01', lv: 'A5,A6', does: 'add two numbers to 20: fill the ten, then the rest' },   /* MONDAY board 2026-12-22: add1 teaches sums to 20 (fill the first tray); it opened on A1 'Add 0, 1 and 2', a skill it does not teach; FIX-SKY-LEVELS 2026-12-24: A5 'Add 8 and 9' first (one-digit numbers that go past 10, what the lesson's trays teach), A6 'All facts to 20' (6 + 10, 0 + 0) only after he builds A5 */
     'g1-math/addsub': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.02', does: 'take-away facts' },
     'g1-math/dbl': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.04', does: 'doubles' },
     'g1-math/half': { game: 'bakery', name: 'The Bakery', skill: 'MATH.GEO.L02.02', does: 'cut pies in halves and quarters' },

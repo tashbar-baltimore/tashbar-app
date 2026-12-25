@@ -1,0 +1,36 @@
+{
+  "game": "River Rapids gorge after REV-GORGE-2 fixes (G-WATER)",
+  "seat": "REV-GORGE-3",
+  "reviewer": "session_01T5wrcm8oP5WY38Hy7p6k1a (independent; built and fixed none of the River; lock claude/claim-rev-gorge-3)",
+  "date": "2026-12-24",
+  "commit": "537bbaa12 (branch claude/sharp-wright-njnmx4-gorge; fixes 80a8c030f + hint CSS 537bbaa12)",
+  "how": "Emulated only: my own build of the exact SHA (V2_OUT=... node v2/build.js), headless Chromium with software GL, my own driver (not the builder's, not REV-GORGE-2's): it steers with HELD keys / number pad / held touch to the channel the bank's judge calls right, rows with Space / Numpad5 / the Row button, taps every teaching card's button, misses on purpose where planned, idles 12 s on a rescue rope, pauses 3 s, and on every rescue rope samples who is on the water before commit (W.commit wrapped; man, raft, barge). Pictures before, at aim and after every rescue. No hardware, no real data, nothing published.",
+  "runs": {
+    "W9_1366_numpad": "Full mission to the end card, 375 s, 0 page errors. 4 rescue ropes sampled 116/27/79/45 times before commit: man 0, barge 0. 12 s idle on rescue 1: man stayed hidden. Pause: Tr 1005.11 -> 1005.11 over 3 s. Planned miss on rescue 2 ('0.45 x 10'): why line 'Times 10: move the point right.' (right). End 'Men you found in the spray on the first try: 3 of 4' (true).",
+    "W16_390_touch": "Full mission, 346 s, 0 page errors. 3 rescue ropes sampled 40/150/31 times: man 0, barge 0. My held-touch steering overshot several ropes (a driver limit, not counted against the game). End card true to what happened ('0 of 3').",
+    "W16_1366_keys": "Full mission, 565 s (my driver rowed slowly), 0 page errors. 3 rescue ropes sampled 154/20/63 times: man 0, barge 0. Every speech bubble logged: no Reb Mendel line and no gull line on a rescue rope before commit. Planned miss on rescue 2 (3 x (-0.5)): why line '3 jumps of -0.5 go below zero.' (right); with the boat in the middle the man reads near -1.5 (r2-after), so MUST 1 shows mostly when the boat is off to one side. End card true (1 of 3)."
+  },
+  "asked": {
+    "long_rope_shows_boards": "PASS (REV-GORGE-2 MUST 1 fixed): W9 '0.45 x 10' rope shows boards 0 1 2 3 4 5 (picture w9 r2-pre).",
+    "phone_end_boards_whole": "PASS (REV-GORGE-2 MUST 2 fixed): W16 at 390, '-5' and '5' end boards whole inside the pool (w16-390 r2-aim).",
+    "anyone_else_on_water_before_commit": "PASS: 575 samples over 10 rescue ropes in 3 runs, man 0, barge 0.",
+    "man_stands_at_decided_place": "FAIL after a miss (MUST 1 below). On right answers he reads at the right channel.",
+    "rope_numbers_true": "FAIL on quarter and eighth ropes (MUST 2 below).",
+    "mendel_lines_while_barge_hidden": "PASS (REV-GORGE-2 SHOULD 1 fixed in this run): 9 lines logged at W16 1366, none on a rescue rope before commit."
+  },
+  "scores": {
+    "fun": 4,
+    "pace": 4,
+    "depth": 3,
+    "visual_motion": 4,
+    "honesty": 3,
+    "words": 4
+  },
+  "verdict": "NOT PASSED: 2 MUSTs. REV-GORGE-2 MUST 1 and MUST 2 are fixed; nobody else is on the water before commit.",
+  "fixes": [
+    "MUST 1 (man at the wrong number after a miss): the man and raft stand at z -5.5 behind the rope (world.js:375-376 'man.position.set(0, 1.75, -5.5)'), while the boards and gold arches stand on the rope (z 0.3). His x is right (W9 rescue 2 miss: x 6.56 = the 4.5 channel), but with the boat off to the side the perspective pulls him under the 3.5 arch and board (picture w9-1366 r2-after). After a miss that is the very picture meant to show the right place, so it teaches the wrong number. Fix: stand him and the raft on the rope line (z about 0 to 0.5), or move his x by the parallax, and check it from both edges (with the boat centred it already reads about right: W16 1366 r2-after) of the river.",
+    "MUST 2 (wrong number on the rope): game.js:288 gorgeMarks, decimal boards every 5 marks use dp = ceil(-log10(tick)), which is 1 for a 0.25 tick and 1 for 0.125. So a quarter rope 0..3 reads 0, 1.3, 2.5, 3.8 (should be 1.25, 3.75) and an eighth rope reads 0.6, 1.3, 1.9 (0.625, 1.25, 1.875). Seen in play: W16 390 rescue 1 'Steer to 3/4 x 3' rope shows a '1.3' board (crop picture). Fix: count the tick's own decimals, e.g. dp = (String(+tk.toFixed(6)).split('.')[1] || '').length.",
+    "SHOULD 1: the fraction branch of the same lab() does not reduce, so a quarter rope would read '2 2/4' where '2 1/2' is meant. Reduce r/d."
+  ],
+  "pictures": "Kept in my scratch folder only (not in the project): W9 1366 r1/r2 pre-aim-after, pause, end; W16 390 r1-r3 pre-aim-after and the 3x crop of the '1.3' board."
+}

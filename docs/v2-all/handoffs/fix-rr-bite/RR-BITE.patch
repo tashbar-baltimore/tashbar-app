@@ -1,0 +1,252 @@
+diff --git a/review-room/lessons/T-0010.json b/review-room/lessons/T-0010.json
+index e6fa9abd8..fb76d15e9 100644
+--- a/review-room/lessons/T-0010.json
++++ b/review-room/lessons/T-0010.json
+@@ -250,13 +250,13 @@
+   {
+    "type": "page",
+    "pic": "g2-turtle-c2p3",
+-   "alt": "Eli holds out a piece of apple. Pickle takes a little bite, then a big bite, and the boys laugh.",
+-   "text": "Eli gave Pickle a bit of apple. Pickle took a little bite. Then he took a big bite. The boys began to giggle.",
++   "alt": "Eli holds out a piece of apple. Pickle eats a tiny piece, then a big piece, and the boys laugh.",
++   "text": "Eli gave Pickle a bit of apple. Pickle ate a tiny piece. Then he ate a big piece. The boys began to giggle.",
+    "ask": {
+     "q": "How do Shmuli and Eli feel about their new pet?",
+     "choices": [
+      "They love having him.",
+-     "They are scared he will bite.",
++     "They are scared he will hurt them.",
+      "They are surprised he eats so little."
+     ],
+     "answer": "They love having him.",
+@@ -264,7 +264,7 @@
+      "The boys began to giggle."
+     ],
+     "pickHint": "Read how the boys acted when Pickle ate.",
+-    "hint": "Tap what the boys did when Pickle took a big bite.",
++    "hint": "Tap what the boys did when Pickle ate a big piece.",
+     "twin": {
+      "text": "Zevi's new fish swam in a circle. Zevi pressed his nose to the glass. He smiled and called Ima to come and see.",
+      "q": "How does Zevi feel about his new fish?",
+@@ -472,7 +472,7 @@
+   {
+    "type": "because",
+    "pic": "g2-turtle-c2p3",
+-   "alt": "Eli holds out a piece of apple. Pickle takes a bite, and the boys smile.",
++   "alt": "Eli holds out a piece of apple. Pickle eats a piece, and the boys smile.",
+    "q": "Why did Eli let Pickle go? Say it with proof.",
+    "answers": [
+     {
+diff --git a/review-room/lessons/T-0027.json b/review-room/lessons/T-0027.json
+index 4825d054a..84b68c01e 100644
+--- a/review-room/lessons/T-0027.json
++++ b/review-room/lessons/T-0027.json
+@@ -258,7 +258,7 @@
+    "type": "page",
+    "pic": "t2c-bus-seats-rainy-window",
+    "alt": "Rows of empty red bus seats beside a foggy window.",
+-   "text": "The next morning I got on the bus and walked to the last row. I sat down next to Reuven. He looked at me the way you look at a dog that might bite.\n\n\"Good morning,\" I said.\n\n\"Good morning,\" he said, carefully.\n\nI wanted to tell him I knew. I wanted to tell him I was sorry for a hundred things he had never heard me say. Instead I said, \"Did your father hear the Orioles lost again?\"\n\nReuven stared at me. Then, for the first time since Cheshvan, he laughed. \"He said it was the best news he'd had all week,\" he said. \"He's a Yankees fan.\"",
++   "text": "The next morning I got on the bus and walked to the last row. I sat down next to Reuven. He looked at me the way you look at a dog that might snap at you.\n\n\"Good morning,\" I said.\n\n\"Good morning,\" he said, carefully.\n\nI wanted to tell him I knew. I wanted to tell him I was sorry for a hundred things he had never heard me say. Instead I said, \"Did your father hear the Orioles lost again?\"\n\nReuven stared at me. Then, for the first time since Cheshvan, he laughed. \"He said it was the best news he'd had all week,\" he said. \"He's a Yankees fan.\"",
+    "ask": {
+     "q": "How does the author show that Chaim's view of Reuven has changed?",
+     "choices": [
+diff --git a/review-room/lessons/T-0032.json b/review-room/lessons/T-0032.json
+index 188c357f4..9694180d2 100644
+--- a/review-room/lessons/T-0032.json
++++ b/review-room/lessons/T-0032.json
+@@ -669,14 +669,14 @@
+    "alt": "A round cactus covered with long, sharp spines, up close.",
+    "picAfter": true,
+    "unseen": true,
+-   "text": "A cactus has spines instead of leaves. Big, flat leaves lose a lot of water into the air. Thin, sharp spines lose very little. The spines also keep hungry and thirsty animals from biting into the juicy stem. When many spines grow close together, they even make a bit of shade for the cactus. Since the cactus has no regular leaves, its green stem does the job of making food from sunlight.",
++   "text": "A cactus has spines instead of leaves. Big, flat leaves lose a lot of water into the air. Thin, sharp spines lose very little. The spines also keep hungry and thirsty animals from eating the juicy stem. When many spines grow close together, they even make a bit of shade for the cactus. Since the cactus has no regular leaves, its green stem does the job of making food from sunlight.",
+    "asks": [
+     {
+      "q": "How are the first three sentences built?",
+      "choices": [
+       "Cause and effect: the cactus has no leaves, so its stem makes food",
+       "Compare: spines and leaves",
+-      "Problem and solution: animals bite the cactus, and spines protect it"
++      "Problem and solution: animals eat the cactus, and spines protect it"
+      ],
+      "answer": "Compare: spines and leaves",
+      "proof": [
+@@ -706,7 +706,7 @@
+      ],
+      "answer": "They protect it from being eaten.",
+      "proof": [
+-      "The spines also keep hungry and thirsty animals from biting into the juicy stem."
++      "The spines also keep hungry and thirsty animals from eating the juicy stem."
+      ],
+      "slot": "also",
+      "label": "Also:",
+diff --git a/review-room/lessons/T-0034.json b/review-room/lessons/T-0034.json
+index 108ba278e..1e35f73cd 100644
+--- a/review-room/lessons/T-0034.json
++++ b/review-room/lessons/T-0034.json
+@@ -715,7 +715,7 @@
+   "alt": "A plain golden-brown bagel.",
+   "picAfter": true,
+   "unseen": true,
+-  "text": "Why do bagels have holes?\n\nAsk a baker, and he will give you a few answers. A ring bakes evenly, because the heat reaches the middle from both sides. Long ago, bakers carried their bagels on long sticks to sell them in the street. And a ring cooks faster in the pot of boiling water.\n\nSo the next time you bite into a bagel, look at the hole. It is there for a reason.",
++  "text": "Why do bagels have holes?\n\nAsk a baker, and he will give you a few answers. A ring bakes evenly, because the heat reaches the middle from both sides. Long ago, bakers carried their bagels on long sticks to sell them in the street. And a ring cooks faster in the pot of boiling water.\n\nSo the next time you eat a bagel, look at the hole. It is there for a reason.",
+   "asks": [
+    {
+     "q": "What job does the first line do?",
+@@ -759,7 +759,7 @@
+     ],
+     "answer": "It sends you back to the start.",
+     "proof": [
+-     "So the next time you bite into a bagel, look at the hole.",
++     "So the next time you eat a bagel, look at the hole.",
+      "It is there for a reason."
+     ],
+     "slot": "end",
+diff --git a/review-room/lessons/T-0052.json b/review-room/lessons/T-0052.json
+index 597edca5d..40ded9551 100644
+--- a/review-room/lessons/T-0052.json
++++ b/review-room/lessons/T-0052.json
+@@ -207,7 +207,7 @@
+     "showWhy": "Read on: he complained a little, but only inside his head. He thought it, but did not say it.",
+     "kind": "fix-up: read on (a puzzling line)",
+     "twin": {
+-     "text": "Yanky did not eat the cake. Well, he ate one small bite, but only to taste it.",
++     "text": "Yanky did not eat the cake. Well, he ate one small piece, but only to taste it.",
+      "q": "Did Yanky eat the cake?",
+      "choices": [
+       "Just a tiny taste.",
+@@ -216,7 +216,7 @@
+      ],
+      "answer": "Just a tiny taste.",
+      "proof": [
+-      "Well, he ate one small bite, but only to taste it."
++      "Well, he ate one small piece, but only to taste it."
+      ],
+      "hint": "Read on. The next sentence changes the first."
+     }
+diff --git a/v2/app/reading/t0010.js b/v2/app/reading/t0010.js
+index 992d56c16..565ef49b8 100644
+--- a/v2/app/reading/t0010.js
++++ b/v2/app/reading/t0010.js
+@@ -196,13 +196,13 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
+   {
+    "type": "page",
+    "pic": "/pics/g2-turtle-c2p3.webp",
+-   "alt": "Eli holds out a piece of apple. Pickle takes a little bite, then a big bite, and the boys laugh.",
+-   "text": "Eli gave Pickle a bit of apple. Pickle took a little bite. Then he took a big bite. The boys began to giggle.",
++   "alt": "Eli holds out a piece of apple. Pickle eats a tiny piece, then a big piece, and the boys laugh.",
++   "text": "Eli gave Pickle a bit of apple. Pickle ate a tiny piece. Then he ate a big piece. The boys began to giggle.",
+    "ask": {
+     "q": "How do Shmuli and Eli feel about their new pet?",
+     "choices": [
+      "They love having him.",
+-     "They are scared he will bite.",
++     "They are scared he will hurt them.",
+      "They are surprised he eats so little."
+     ],
+     "answer": "They love having him.",
+@@ -210,7 +210,7 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
+      "The boys began to giggle."
+     ],
+     "pickHint": "Read how the boys acted when Pickle ate.",
+-    "hint": "Tap what the boys did when Pickle took a big bite.",
++    "hint": "Tap what the boys did when Pickle ate a big piece.",
+     "twin": {
+      "text": "Zevi's new fish swam in a circle. Zevi pressed his nose to the glass. He smiled and called Ima to come and see.",
+      "q": "How does Zevi feel about his new fish?",
+@@ -418,7 +418,7 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
+   {
+    "type": "because",
+    "pic": "/pics/g2-turtle-c2p3.webp",
+-   "alt": "Eli holds out a piece of apple. Pickle takes a bite, and the boys smile.",
++   "alt": "Eli holds out a piece of apple. Pickle eats a piece, and the boys smile.",
+    "q": "Why did Eli let Pickle go? Say it with proof.",
+    "answers": [
+     {
+diff --git a/v2/app/reading/t0027.js b/v2/app/reading/t0027.js
+index 4fb98e581..d327674c6 100644
+--- a/v2/app/reading/t0027.js
++++ b/v2/app/reading/t0027.js
+@@ -209,7 +209,7 @@ RDR(Object.assign({ code: 'RDG.RR0027.L06', game: { game: 'word-tower', skill: '
+    "type": "page",
+    "pic": "/pics/t2c-bus-seats-rainy-window.webp",
+    "alt": "Rows of empty red bus seats beside a foggy window.",
+-   "text": "The next morning I got on the bus and walked to the last row. I sat down next to Reuven. He looked at me the way you look at a dog that might bite.\n\n\"Good morning,\" I said.\n\n\"Good morning,\" he said, carefully.\n\nI wanted to tell him I knew. I wanted to tell him I was sorry for a hundred things he had never heard me say. Instead I said, \"Did your father hear the Orioles lost again?\"\n\nReuven stared at me. Then, for the first time since Cheshvan, he laughed. \"He said it was the best news he'd had all week,\" he said. \"He's a Yankees fan.\"",
++   "text": "The next morning I got on the bus and walked to the last row. I sat down next to Reuven. He looked at me the way you look at a dog that might snap at you.\n\n\"Good morning,\" I said.\n\n\"Good morning,\" he said, carefully.\n\nI wanted to tell him I knew. I wanted to tell him I was sorry for a hundred things he had never heard me say. Instead I said, \"Did your father hear the Orioles lost again?\"\n\nReuven stared at me. Then, for the first time since Cheshvan, he laughed. \"He said it was the best news he'd had all week,\" he said. \"He's a Yankees fan.\"",
+    "ask": {
+     "q": "How does the author show that Chaim's view of Reuven has changed?",
+     "choices": [
+diff --git a/v2/app/reading/t0032.js b/v2/app/reading/t0032.js
+index 8ff03b7ef..f37753c2e 100644
+--- a/v2/app/reading/t0032.js
++++ b/v2/app/reading/t0032.js
+@@ -611,14 +611,14 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
+    "alt": "A round cactus covered with long, sharp spines, up close.",
+    "picAfter": true,
+    "unseen": true,
+-   "text": "A cactus has spines instead of leaves. Big, flat leaves lose a lot of water into the air. Thin, sharp spines lose very little. The spines also keep hungry and thirsty animals from biting into the juicy stem. When many spines grow close together, they even make a bit of shade for the cactus. Since the cactus has no regular leaves, its green stem does the job of making food from sunlight.",
++   "text": "A cactus has spines instead of leaves. Big, flat leaves lose a lot of water into the air. Thin, sharp spines lose very little. The spines also keep hungry and thirsty animals from eating the juicy stem. When many spines grow close together, they even make a bit of shade for the cactus. Since the cactus has no regular leaves, its green stem does the job of making food from sunlight.",
+    "asks": [
+     {
+      "q": "How are the first three sentences built?",
+      "choices": [
+       "Cause and effect: the cactus has no leaves, so its stem makes food",
+       "Compare: spines and leaves",
+-      "Problem and solution: animals bite the cactus, and spines protect it"
++      "Problem and solution: animals eat the cactus, and spines protect it"
+      ],
+      "answer": "Compare: spines and leaves",
+      "proof": [
+@@ -648,7 +648,7 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
+      ],
+      "answer": "They protect it from being eaten.",
+      "proof": [
+-      "The spines also keep hungry and thirsty animals from biting into the juicy stem."
++      "The spines also keep hungry and thirsty animals from eating the juicy stem."
+      ],
+      "slot": "also",
+      "label": "Also:",
+diff --git a/v2/app/reading/t0034.js b/v2/app/reading/t0034.js
+index f30aeb225..7f22c2d96 100644
+--- a/v2/app/reading/t0034.js
++++ b/v2/app/reading/t0034.js
+@@ -652,7 +652,7 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
+  ],
+  "next": [
+   {
+-   "text": "Why do bagels have holes?\n\nAsk a baker, and he will give you a few answers. A ring bakes evenly, because the heat reaches the middle from both sides. Long ago, bakers carried their bagels on long sticks to sell them in the street. And a ring cooks faster in the pot of boiling water.\n\nSo the next time you bite into a bagel, look at the hole. It is there for a reason.",
++   "text": "Why do bagels have holes?\n\nAsk a baker, and he will give you a few answers. A ring bakes evenly, because the heat reaches the middle from both sides. Long ago, bakers carried their bagels on long sticks to sell them in the street. And a ring cooks faster in the pot of boiling water.\n\nSo the next time you eat a bagel, look at the hole. It is there for a reason.",
+    "pic": "/pics/plain-bagel.webp",
+    "alt": "A plain golden-brown bagel.",
+    "asks": [
+@@ -698,7 +698,7 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
+      ],
+      "answer": "It sends you back to the start.",
+      "proof": [
+-      "So the next time you bite into a bagel, look at the hole.",
++      "So the next time you eat a bagel, look at the hole.",
+       "It is there for a reason."
+      ],
+      "slot": "end",
+diff --git a/v2/app/reading/t0052.js b/v2/app/reading/t0052.js
+index 2ec71cc9a..a58d54f2e 100644
+--- a/v2/app/reading/t0052.js
++++ b/v2/app/reading/t0052.js
+@@ -153,7 +153,7 @@ RDR(Object.assign({ code: 'RDG.RR0052.L04', game: { game: 'word-tower', skill: '
+     "showWhy": "Read on: he complained a little, but only inside his head. He thought it, but did not say it.",
+     "kind": "fix-up: read on (a puzzling line)",
+     "twin": {
+-     "text": "Yanky did not eat the cake. Well, he ate one small bite, but only to taste it.",
++     "text": "Yanky did not eat the cake. Well, he ate one small piece, but only to taste it.",
+      "q": "Did Yanky eat the cake?",
+      "choices": [
+       "Just a tiny taste.",
+@@ -162,7 +162,7 @@ RDR(Object.assign({ code: 'RDG.RR0052.L04', game: { game: 'word-tower', skill: '
+      ],
+      "answer": "Just a tiny taste.",
+      "proof": [
+-      "Well, he ate one small bite, but only to taste it."
++      "Well, he ate one small piece, but only to taste it."
+      ],
+      "hint": "Read on. The next sentence changes the first."
+     }

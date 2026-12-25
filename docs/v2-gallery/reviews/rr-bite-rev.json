@@ -1,0 +1,18 @@
+{
+  "lessons": "Review Room T-0010, T-0027, T-0032, T-0034, T-0052 (FIX-RR-BITE)",
+  "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS (independent; did not build RR-BITE)",
+  "date": "2026-12-24",
+  "commit": "6f3b705b4 on claude/v2-all (COORD's integration of fbc6bbfcb; git apply -R --check of docs/v2-all/handoffs/fix-rr-bite/RR-BITE.patch passes, so the 10-file patch is exactly what is on the board)",
+  "how": "Read the 26 changed lines; tests/lib/v2check.js; grep for 'bite' in the 10 files; local build of claude/v2-all and the shared reading robot (docs/v2-all/handoffs/core58-look-r1/rdlook.js) on t0010 t0027 t0032 t0034 t0052 at 1366 all right and 390 with misses; looked at T-0010's changed page and its question at 390. Emulated only.",
+  "results": {
+    "words": "T-0010 'Pickle ate a tiny piece. Then he ate a big piece.'; wrong choice 'They are scared he will hurt them.'; T-0027 'a dog that might snap at you'; T-0032 'from eating the juicy stem' (text and proof), wrong choice 'Problem and solution: animals eat the cactus, and spines protect it' (right answer still 'Compare: spines and leaves'); T-0034 'the next time you eat a bagel'; T-0052 'he ate one small piece' (text and proof). Plain grade words; each story still says what its questions ask.",
+    "gate": "tests/lib/v2check.js: 0 fails. 'bite' appears 0 times in the 5 JSON and 5 JS files; each changed sentence is the same in T-00NN.json and t00NN.js.",
+    "robot": "All five reach Done at 1366 and 390 ('ok' x10), no page errors reported.",
+    "look": "T-0010 at 390: the page reads 'Eli gave Pickle a bit of apple. Pickle ate a tiny piece. Then he ate a big piece. The boys began to giggle.'; the three choices fit; the proof step highlights 'The boys began to giggle.'"
+  },
+  "verdict": "PASS: no MUST.",
+  "notes": [
+    "Open for COORD (not in this fix): 'biting' is still in T-0025/t0025 and T-0042/t0042 (and word-tower rr-bank.js); the gate's \\bbites?\\b does not catch it."
+  ],
+  "route": "COORD (already integrated at 6f3b705b4). I do not clear or merge anything."
+}
