@@ -56,7 +56,19 @@ module.exports = async function (browser) {
       await pg.click('#go');
       await pg.waitForSelector('.gk-open', { timeout: 8000 }).catch(() => {}); await pg.waitForTimeout(500); await shot('opening');
       const skip = await pg.$('.gk-skip'); if (skip) await skip.click();
-      await pg.waitForSelector('.wt-card .wt-ask', { timeout: 15000 });
+      if (/^R1-/.test(lv.id)) {   /* K1-TOWER: a Level 1 floor opens with Watch me: a hand shows one move on a message of its own, never scored */
+        const dm = await pg.waitForSelector('.wt-demo ~ .wt-hand.on', { timeout: 9000, state: 'attached' }).catch(() => null); if (dm) { await pg.waitForSelector('.wt-demo .wt-dv.lit', { timeout: 4000 }).catch(() => {}); await pg.waitForTimeout(400); await shot('watch-me'); }
+        const d0 = await pg.evaluate(() => ({ s: window.__tower.state(), ask: !!document.querySelector('.wt-card .wt-ask'), lit: !!document.querySelector('.wt-demo .wt-dv.ans'), mine: document.querySelectorAll('.wt-card [data-v]').length }));
+        if (!dm || !d0.lit || d0.ask || d0.mine || !(d0.s.demo && d0.s.demo.shown) || d0.s.firsts || d0.s.done) out.fails.push('Word Tower ' + tag + ': no Watch me before the first message, or it could be answered or scored ' + JSON.stringify({ hand: !!dm, ask: d0.ask, mine: d0.mine, demo: d0.s.demo, firsts: d0.s.firsts }));
+        else out.oks.push('Word Tower ' + tag + ': Watch me came first (a ' + d0.s.demo.kind + ' message of its own; nothing to tap, nothing scored)');
+      }
+      await pg.waitForSelector('.wt-card .wt-ask', { timeout: 20000 });
+      if (/^R1-/.test(lv.id)) {   /* K1-TOWER: he does nothing: the question is said again once; the boat is never bumped while he reads */
+        const i0 = await pg.evaluate(() => window.__tower.state()); await pg.waitForTimeout(13000); const i1 = await pg.evaluate(() => window.__tower.state());
+        const bumped = i0.sail && i1.sail && i1.sail.hits > i0.sail.hits;
+        if (i1.reminders !== 1 || (i1.cur || {}).seq !== (i0.cur || {}).seq || bumped) out.fails.push('Word Tower ' + tag + ': idle: ' + JSON.stringify({ reminders: i1.reminders, bumped: bumped }));
+        else out.oks.push('Word Tower ' + tag + ': 13 s with no touch: the question was said once more, the message stayed' + (i1.sail ? ', no rock bumped the boat' : ''));
+      }
       let missed = 0, seen = 0, wide = 0, steered = 0, sea = 0;
       for (let step = 0; step < 30; step++) {
         await pg.waitForFunction(() => document.querySelector('.wt-card .wt-ask') && !document.querySelector('.gk-miss') || document.querySelector('.gk-pay') || document.querySelector('.wt-end'), null, { timeout: 15000 });

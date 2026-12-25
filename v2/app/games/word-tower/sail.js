@@ -153,7 +153,8 @@ function mount(host, o) {
       LB.pin(el, new THREE.Vector3(G.lanes[j], 2.6, -G.s), { row: 'gate', minPx: innerWidth <= 760 ? 34 : 46 }); return el; });
   }
   function esc(t) { return String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
-  function say(t, ok, ms) { sayEl.hidden = false; sayEl.className = 'ws-say ' + (ok ? 'ok' : 'no'); sayEl.textContent = t; clearTimeout(say.t); say.t = setTimeout(() => { sayEl.hidden = true; }, ms || (ok ? 1600 : 2600)); }
+  function say(t, ok, ms, quiet) { if (o.onSay && !ok && !quiet) o.onSay(t);   /* K1-TOWER: the sea's own lines are said aloud for a first reader */
+  sayEl.hidden = false; sayEl.className = 'ws-say ' + (ok ? 'ok' : 'no'); sayEl.textContent = t; clearTimeout(say.t); say.t = setTimeout(() => { sayEl.hidden = true; }, ms || (ok ? 1600 : 2600)); }
   function lane() { let b = 0, bd = 99; G.lanes.forEach((x, j) => { const dd = Math.abs(st.x - x); if (dd < bd) { bd = dd; b = j; } }); return { j: b, inGap: bd < GAPH }; }
   function splash(x, z, n, col) { F.splash({ x, y: 0, z }, n, col); }
   function bump(back) { st.hits++; st.kick = calm() ? 0 : 1; st.v = -3; st.s = Math.min(st.s, G.s - (back || 4)); splash(st.x, -st.s - 1.5, 26, 0xffffff); gullFlap(); if (o.onRock) o.onRock(); }
@@ -198,7 +199,7 @@ function mount(host, o) {
     drive(t) { robot = t; },
     state() { const l = lane(); return { s: +st.s.toFixed(1), x: +st.x.toFixed(2), v: +st.v.toFixed(1), t: +st.t.toFixed(1), gate: G.s, kind: G.kind, gstate: G.state, safe: G.safe, lane: l.j, inGap: l.inGap, hits: st.hits, streak: st.streak, labels: G.labels, out: G.out, paused: paused, ready: pad.classList.contains('ready'), phase: phaseEl.textContent, turner: o.two ? +(st.turnS - st.s).toFixed(1) : null, fps: w.M.fps, q: w.Q.q, rocks: rk.map((k) => ({ s: +k.s.toFixed(1), x: +k.x.toFixed(2), reef: !!k.reef })) }; },
     time: () => st.t,
-    say: (t, ok) => say(t, ok, 2200),
+    say: (t, ok) => say(t, ok, 2200, true),
     /* one line on the sea that says what to do now (G-TOWER pass 4: the phase was unclear) */
     phase(t) { if (phaseEl.textContent !== t) { phaseEl.textContent = t; phaseEl.classList.remove('new'); void phaseEl.offsetWidth; phaseEl.classList.add('new'); } phaseEl.hidden = !t; },
     pause(on) { paused = !!on; held.L = held.R = held.U = 0; side = 0; d.classList.toggle('paused', paused); },
@@ -233,7 +234,7 @@ function mount(host, o) {
     /* free rocks: a harmless bump */
     /* G-TOWER 2026-12-23 (session_011zsETGENyZkiAU3QYzCzpR): a rock he only just steered past is a near miss: spray off the rock and a cheer, so dodging is thrilling */
     for (const k of rk) if (!k.reef && !k.hit && !k.near && k.s < st.s - 0.6 && k.s > st.s - 2 && Math.abs(k.x - st.x) < 1.15 * k.sc + 1.1 && st.v > 4) { k.near = 1; st.nears = (st.nears || 0) + 1; splash(k.x, -k.s, 16, 0xffffff); if (!G.final || st.nears % 2) say(NEAR[st.nears % NEAR.length], true, 900); st.boost = Math.max(st.boost, 0.6); }
-    for (const k of rk) if (!k.reef && !k.hit && Math.abs(k.s - st.s) < 1.2 && Math.abs(k.x - st.x) < 1.15 * k.sc) { k.hit = 1; st.hits++; st.v *= 0.35; st.kick = calm() ? 0 : 1; splash(st.x, -st.s - 1, 22, 0xffffff); gullFlap(); if (o.onRock) o.onRock(); say(st.hits === 1 ? 'Bump! Steer around the rocks.' : 'Bump!', false, 1200); }
+    for (const k of rk) if (!k.reef && !k.hit && !(o.easy && G.state === 'open' && !G.going) /* K1-TOWER: no bumps while a first reader reads */ && Math.abs(k.s - st.s) < 1.2 && Math.abs(k.x - st.x) < 1.15 * k.sc) { k.hit = 1; st.hits++; st.v *= 0.35; st.kick = calm() ? 0 : 1; splash(st.x, -st.s - 1, 22, 0xffffff); gullFlap(); if (o.onRock) o.onRock(); say(st.hits === 1 ? 'Bump! Steer around the rocks.' : 'Bump!', false, 1200); }
     /* the reef */
     if (st.s >= G.s - 1.6 && G.state !== 'passed' && G.state !== 'home' && !(G.state === 'none')) {
       const l = lane();

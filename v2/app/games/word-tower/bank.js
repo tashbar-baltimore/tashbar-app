@@ -516,14 +516,14 @@
   /* a message split into its sentences (for 'line') and its words (for 'word'); the page shows exactly these */
   /* review GAME6-ART-3: on a miss, each Level 1 message says its own reason, plainly and without the answer (item [5]) */
   var HINT = {
-    'R1-1': ['Who is a person. Tap a name.', 'What is a thing. Find the thing that naps.', 'What is a thing. Find the thing Ima has.', 'Find the word that tells what Eli does.',
-      'Who is people. Find the names of the boys who dig.', 'Who is a person. Find the name the dog runs to.', 'What is a thing. Find the thing Chaim has.', 'What is a thing. Find the thing Avi gets.'],
-    'R1-2': ['A spot is a place. Find the place Avi is in.', 'When is a time. Find the time words, not the place.', 'A spot is a place. Find the place Abba runs to.', 'When is a time. Find the time word.',
-      'When is a time. Find the time words, not the place.', 'A spot is a place. Find the place Eli naps on.', 'A spot is a place. Find the place Dov is at.', 'Read the first sentence. It tells when.'],
+    'R1-1': ['Who means a person. Tap a name.', 'What means a thing. Find the thing that naps.', 'What means a thing. Find the thing Ima has.', 'Find the word that tells what Eli does.',
+      'Who means people. Find the boys who dig.', 'Who means a person. Find the name the dog runs to.', 'What means a thing. Find the thing Chaim has.', 'What means a thing. Find the thing Avi gets.'],
+    'R1-2': ['A spot means a place. Find the place Avi is in.', 'When means a time. Find the time words, not the place.', 'A spot means a place. Find the place Abba runs to.', 'When means a time. Find the time word.',
+      'When means a time. Find the time words, not the place.', 'A spot means a place. Find the place Eli naps on.', 'A spot means a place. Find the place Dov is at.', 'Read the first sentence. It tells when.'],
     'R1-3': ['Can you swim in it? Try each word in the blank.', 'What can quack? Try each word in the blank.', 'Avi has a net. What does he get with it?', 'What can get a fish? Try each word in the blank.',
       'What can swim? Try each word in the blank.', 'Find the bank word that quacks.', 'Ducks swim in it. Try each word in the blank.', 'Look for a bank word in the message.'],
-    'R1-4': ['First is the start. Which one starts it?', 'Last is the end. Tap the end.', 'Next comes when first is done.', 'Last is the end. Which one ends it?',
-      'Find what Avi does when he has the pail.', 'First is the start. Tap the start.', 'Next comes when first is done.', 'Find the end. Where is the kite then?'],
+    'R1-4': ['First means the start. Which one starts it?', 'Last means the end. Tap the end.', 'Next comes right after first.', 'Last means the end. Which one ends it?',
+      'Find what Avi does when he has the pail.', 'First means the start. Tap the start.', 'Next comes right after first.', 'Find the end. Where is the kite then?'],
     'R1-5': ['Who is sick? Which mitzvah is it to come to him?', 'Find the thing Avi puts in the pushka.', 'Find what Chaim does with Zaidy.', 'Cash for a man in need has a name. Which one?',
       'Find what Dovid does when his pals come.', 'Is it kind to grab and run?', 'Find the line with the word sick.', 'Find the thing Naftali brings.']
   };

@@ -30,7 +30,7 @@
   var ALT = { wait: 'Tzvi Hirsch and Moishy point out to sea', happy: 'Tzvi Hirsch and Moishy cheer', sad: 'Tzvi Hirsch and Moishy duck from a wave' };
   var TWIST = { storm: 'Guide the boat home.', fog: 'Fog on the bay! Cut through it.', two: 'Two boats are out tonight!' };
   var RUN = 8, FINAL = 3;
-  var Q = new URLSearchParams(location.search), FROM = Q.get('from') === 'lesson';
+  var Q = new URLSearchParams(location.search), FROM = Q.get('from') === 'lesson'; var FASTT = Q.get('fast') === '1';
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var shuf = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
   var STARS = {}; try { STARS = JSON.parse(localStorage.getItem('wt-stars') || '{}'); } catch (e) {}
@@ -121,6 +121,8 @@
           if (b && !busy && !b.disabled) choose(b); else R.sail.miss(null); },
         onPassed: function () { if (R.waitPass) { R.waitPass = false; next(); } },
         onRock: function () { if (K) K.sound('sfx-bump-1', 0.35); },
+        easy: easy(),   /* K1-TOWER: a first reader is never bumped by rocks while he reads, and the sea's lines are said aloud */
+        onSay: function (t) { if (easy()) S.speak(t); },
         onPass: function () { if (K) K.sound('game-sfx-horn', 0.35); boy('We passed Captain Turner! He waves.', 'happy'); },
         onHome: function () { if (R.homeWait) { R.homeWait = false; end(); } } });
       if (!R.sail) return; $('#play').classList.add('wt-3d'); document.body.classList.add('wt-sail'); if (window.__wtRobot) R.sail.drive({});
@@ -207,10 +209,47 @@
   function shimon(yes) { var r = $('#shimon'); if (!r) return; r.src = yes ? PIC.shimonYes : PIC.shimon; r.alt = yes ? 'Reb Shimon cheers at the dock' : 'Reb Shimon waits at the dock with his lantern';
     r.classList.remove('go'); void r.offsetWidth; if (yes) r.classList.add('go'); }
 
+  /* K1-TOWER (pre-reader bar, docs/v2-all/K1-GAME-OVERHAUL.md): Level 1 is for first readers */
+  function easy() { return !!(R && /^R1-/.test(R.lv)); }
+  /* Watch me: before his first message on a Level 1 floor, a hand shows one move on a message of its own (never his, never scored).
+     It works with the sound off: the hand moves, the word lights, the crew boy's bubble says it. */
+  var DEMO = { word: { msg: 'Mendy has a red ball.', ask: 'Who has a red ball?', ans: 'Mendy', say: 'Who means a person. Mendy is a person. I tap Mendy.' },
+    line: { msg: 'Yossi gets up. He eats. He runs to shul.', ask: 'What does Yossi do first?', ans: 'Yossi gets up.', say: 'First means the start. I tap the first one.' },
+    pick: { msg: 'The cat naps on the mat.', ask: 'Where does the cat nap?', ans: 'on the mat', opts: ['a hat', 'on the mat', 'at noon'], say: 'Where means a place. The mat is a place. I tap on the mat.' } };
+  function demo(kind, done) {
+    var D = DEMO[kind] || DEMO.word, card = $('#card'); R.demoed = R.lv; R.demo = { kind: kind, shown: 0 };
+    if (R.sail) R.sail.pause(true);
+    var msg = kind === 'pick' ? esc(D.msg) : (kind === 'line' ? D.msg.match(/[^.]+\./g).map(function (x) { x = x.trim(); return '<span class="wt-dv' + (x === D.ans ? ' ans' : '') + '">' + esc(x) + '</span>'; }).join(' ')
+      : D.msg.split(' ').map(function (x) { var w = x.replace(/[.,]/g, ''); return '<span class="wt-dv' + (w === D.ans ? ' ans' : '') + '">' + esc(x) + '</span>'; }).join(' '));
+    card.innerHTML = '<div class="wt-demo" aria-live="polite"><div class="wt-lamprow"><img class="wt-boy" src="' + PIC.crew.wait + '" alt="' + ALT.wait + '"><span class="wt-bub on">Watch me first.</span></div>' +
+      '<div class="wt-msg"><span class="wt-from">Watch me</span>' + msg + '</div><div class="wt-dask"><b>' + esc(D.ask) + '</b></div>' +
+      (kind === 'pick' ? '<div class="wt-lanterns">' + D.opts.map(function (o, j) { return '<span class="wt-lantern c' + j + ' wt-dv' + (o === D.ans ? ' ans' : '') + '"><span>' + esc(o) + '</span></span>'; }).join('') + '</div>' : '') +
+      '<p class="wt-dsay">Watch me first.</p><button class="wt-plain wt-dgo" type="button">My turn</button></div><i class="wt-hand" aria-hidden="true"></i>';
+    var hand = card.querySelector('.wt-hand'), bub = card.querySelector('.wt-bub'), dsay = card.querySelector('.wt-dsay'), T = [], over = false;
+    var finish = function () { if (over) return; over = true; T.forEach(clearTimeout); hush(); if (R.sail) R.sail.pause(false); done(); };
+    card.querySelector('.wt-dgo').onclick = finish;
+    S.speak('Watch me first. ' + D.ask + ' ' + D.say);
+    T.push(setTimeout(function () { var a = card.querySelector('.wt-dv.ans'); if (!a) return; var c = card.getBoundingClientRect(), r = a.getBoundingClientRect();
+      hand.style.left = (r.left - c.left + r.width / 2) + 'px'; hand.style.top = (r.top - c.top + r.height * 0.6) + 'px'; hand.classList.add('on'); R.demo.shown = 1; }, FASTT ? 100 : 1200));
+    T.push(setTimeout(function () { var a = card.querySelector('.wt-dv.ans'); if (a) a.classList.add('lit'); hand.classList.add('tap'); bub.textContent = dsay.textContent = D.say; if (K) K.sound('sfx-bell-2', 0.4); }, FASTT ? 250 : 2600));
+    T.push(setTimeout(function () { bub.textContent = dsay.textContent = 'Now you do it.'; card.querySelector('.wt-dgo').classList.add('wt-gold'); }, FASTT ? 400 : 5600));
+    var t0 = Date.now(), iv = setInterval(function () { if (over) return clearInterval(iv); var dt = Date.now() - t0, talk = !S.mute && window.speechSynthesis && speechSynthesis.speaking;
+      if (dt >= (FASTT ? 700 : 8000) && (!talk || dt > 16000)) { clearInterval(iv); finish(); } }, 150);   /* the line is never cut: it ends when the voice has finished */
+  }
+  /* one reminder when he has not touched anything for a while: the question again, said aloud (never the answer) */
+  var IDLE_MS = 12000;
+  function armIdle() { if (!R) return; clearTimeout(R.idleT); var seq = cur.seq;
+    var chk = function () { if (!R || !cur || cur.seq !== seq || cur.idled) return;
+      if (busy || R.paused || boxNow() || document.querySelector('.wt-coach')) { R.idleT = setTimeout(chk, 2000); return; }
+      cur.idled = true; R.reminders = (R.reminders || 0) + 1; var hint = PHASE[cur.clue ? 'clue' : cur.d[0]] || '';
+      boy('Read it with me: ' + cur.d[2], 'wait'); S.speak(cur.d[2] + ' ' + hint.replace(/ Or steer.*$/, '')); };
+    R.idleT = setTimeout(chk, IDLE_MS); }
+  ['pointerdown', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function () { if (R && cur && !cur.idled && R.idleT && $('#play')) armIdle(); }, true); });
   function next() {
     if (R && R.paused) { R.resumeNext = true; return; }
     hush(); busy = false;
     if (!R.queue.length) return end();
+    if (easy() && R.k === 0 && R.demoed !== R.lv && !R.final) { busy = true; var k0 = R.l.items[R.queue[0]][0]; return demo(k0 === 'pick' && R.l.items[R.queue[0]][6] ? 'line' : k0, next); }
     if (!R.final && R.done >= RUN - FINAL) { R.final = true; $('#scene').classList.add('wt-storm'); if (K) K.music.play('game-music-boss'); S.banner(innerWidth < 600 ? '<b>The rocks!</b>' : '<b>The rocks!</b> Three more messages to bring them in.');
       busy = true; var oc = $('#card'), og = $('#gal'); if (oc) oc.innerHTML = ''; if (og) og.innerHTML = ''; return setTimeout(next, 1700); }   /* the banner first, then the message (review 2 MUST 1) */
     var i = R.queue.shift(), d = R.l.items[i];
@@ -230,7 +269,7 @@
     cur.say = (d[1] ? spoken(d[1]) + ' ' : '') + d[2] + (clue ? ' Tap the clue.' : '');
     card.querySelector('.wt-say').onclick = function () { S.speak(cur.say); };   /* also on clue messages (review MUST 3) */
     /* "The rocks!" banner: the message is read and the fast clock starts once it has cleared (review MUST 4) */
-    S.speak(cur.say);
+    S.speak(cur.say); armIdle();
     phase(clue ? PHASE.clue : PHASE[kind]); setTimeout(refocus, 0);
     if (clue) { cur.opts = shuf(d[3]); $('#gal').innerHTML = ''; if (R.sail) { R.sail.gate('pick', null, R.final); R.sail.resize(); } [].forEach.call(card.querySelectorAll('.wt-s'), function (b) { b.onclick = function () { clueTap(b); }; }); card.classList.remove('wt-in'); void card.offsetWidth; card.classList.add('wt-in'); return; }
     /* pick messages: three lanterns hang on the tower's gallery; he lights one (the lantern or its words) and the beam lands on it */
@@ -496,7 +535,7 @@
   function backToLesson() { hush(); window.parent.postMessage('half-done', location.origin); }
 
   window.addEventListener('resize', place);
-  window.__tower = { B: B, state: function () { return { lv: R && R.lv, done: R && R.done, firsts: R && R.firsts, cur: cur && { i: cur.i, kind: cur.d[0], missed: cur.missed, seq: cur.seq }, tricks: R && R.tricks, sail: R && R.sail ? R.sail.state() : null, secs: R && R.secs, medal: R && R.medal, goals: R && R.goals, zoom: !!document.querySelector('.wt-zoom'), pops: document.querySelectorAll('.wt-trick').length, aim: R && R.aimAt, lamp: R && { x: R.lx, y: R.ly }, stage: S.state() }; }, start: start, map: map, sail: function () { return R && R.sail; } };
+  window.__tower = { B: B, state: function () { return { lv: R && R.lv, demo: R && R.demo, reminders: R && R.reminders || 0, done: R && R.done, firsts: R && R.firsts, cur: cur && { i: cur.i, kind: cur.d[0], missed: cur.missed, seq: cur.seq }, tricks: R && R.tricks, sail: R && R.sail ? R.sail.state() : null, secs: R && R.secs, medal: R && R.medal, goals: R && R.goals, zoom: !!document.querySelector('.wt-zoom'), pops: document.querySelectorAll('.wt-trick').length, aim: R && R.aimAt, lamp: R && { x: R.lx, y: R.ly }, stage: S.state() }; }, start: start, map: map, sail: function () { return R && R.sail; } };
   /* the handoff: a 2.0 lesson opens its floor by itself (?lv=<id> or ?skill=<code>) */
   var want = Q.get('lv') || '', sk = Q.get('skill') || '';
   var lv = B.by[want] ? want : (B.levels.filter(function (l) { return l.skill === sk; })[0] || {}).id;
