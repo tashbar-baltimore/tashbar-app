@@ -1,0 +1,6 @@
+(() => { window.SpeechSynthesisUtterance = function (t) { this.text = t; this.rate = 1; this.voice = null; }; if (!window.speechSynthesis) { try { Object.defineProperty(window, 'speechSynthesis', { value: {}, configurable: true }); } catch (e) { window.speechSynthesis = {}; } } const ss = window.speechSynthesis; let busy = 0, tm = null; const T0 = performance.now(); window.__said = [];
+  const V = [{ name: 'Google US English', lang: 'en-US', default: true, localService: true, voiceURI: 'g' }];
+  ss.getVoices = () => V; Object.defineProperty(ss, 'speaking', { get: () => !!busy }); Object.defineProperty(ss, 'pending', { get: () => false });
+  ss.cancel = () => { if (busy) window.__said.push([+((performance.now() - T0) / 1000).toFixed(1), 'CUT']); busy = 0; clearTimeout(tm); };
+  ss.speak = (u) => { if (busy) window.__said.push([+((performance.now() - T0) / 1000).toFixed(1), 'OVERLAP']); clearTimeout(tm); busy = 1; window.__said.push([+((performance.now() - T0) / 1000).toFixed(1), String(u.text)]); try { u.onstart && u.onstart({}); } catch (e) {}
+    tm = setTimeout(() => { busy = 0; window.__said.push([+((performance.now() - T0) / 1000).toFixed(1), 'END']); try { u.onend && u.onend({}); } catch (e) {} }, 300 + 70 * String(u.text).length); }; })();

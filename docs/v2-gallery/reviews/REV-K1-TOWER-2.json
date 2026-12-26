@@ -1,0 +1,31 @@
+{
+  "seat": "REV-K1-TOWER-2",
+  "reviewer": "session_01T5wrco47A5hZZ6LhGnpp1T (fresh: built, fixed and reviewed none of Word Tower or K1-TOWER; drove Word Tower only by its test hook in JOURNEY-G57-GAMES)",
+  "builder": "session_013cXNjeb7kej1xYMnquy8eT",
+  "commit": "2341f69690a341510af6c8269010dace089599f5",
+  "branch": "claude/festive-thompson-de53d9",
+  "date": "2026-12-26",
+  "verdict": "NOT PASSED: 1 MUST (the HoS answer on Level 1 read-aloud is not applied). REV-K1-TOWER MUST-1 is FIXED; the SHOULD is fixed.",
+  "how": "Exact-commit checkout. Read the whole diff (game.js onSay + HOW1, sail.js assist and bumps, word-tower.js stand-in voice check). Ran v2/tests/word-tower.js twice. Cold play with the first reviewer's tower-play.js + voice.js (copied to docs/v2-all/handoffs/rev-k1-tower-2/, root from WT_ROOT): 1366 R1-1 (mouse) and 390 R1-2 (touch), 2 misses, 30 s idle at item 5, to the end. sailchk.js: the 3D sail really runs on Level 1 at 1366 and 390 (default and swiftshader), so the no-cut result is not empty.",
+  "kits": {
+    "word-tower.js run 1": "FAILS 3, all R2-5 at 1366 (a Level 2 floor): 'steering into the gap of the right lantern did not answer', 'a right answer did not light the gap', timeout",
+    "word-tower.js run 2": "FAILS 0, OKS 10 (R1-1 1366 and R1-2 390: Watch me first, idle re-ask once, 0 sea lines cut)",
+    "cold 1366 R1-1": "Watch me 8.1 s, 8 messages home, 7 first-try, 2 misses retried, idle re-ask once at 12 s, 0 sea lines, 0 lines cut, 0 page errors, 2:01 total",
+    "cold 390 R1-2": "Watch me 7.7 s, 8 home, 7 first-try, idle once, 0 sea lines, 1 line cut (the message, when his own tap moved on), 0 page errors, 1:51",
+    "sail": "body.wt-sail and __tower.sail() present on R1-2 at 390 and 1366; 0 hits"
+  },
+  "fixed": [
+    "MUST-1 (sea lines cut): on Level 1 free rocks never bump, a boy who has answered is steered to the lit gap, and any remaining sea line waits for silence and 3 s. Cold play: 0 sea lines and 0 cuts by the sea at both sizes (first review: 6/6 and 4/4 cut). The kit now fails a cut sea line with a stand-in voice.",
+    "SHOULD (How to do it on Level 1): first-reader steps ('Hear the question again. Tap the speaker.' / 'Who means a person ...')."
+  ],
+  "must": [
+    "MUST-1 (HoS answer, DEC25 23:55 UTC on the board, relayed to K1-TOWER to fold into this rework with a test): 'Word Tower Level 1: a pre-reader may hear the whole message; keep an optional listen (speaker) for capable readers; the message is NOT read aloud to everyone by force.' Not done: game.js line 276 still says S.speak(cur.say) (message + question) as each message opens, for every boy; the HANDOFF item 5 still says 'Read-aloud is left as it was' and asks the question. Cold play shows each message read in full before he taps ('The dog runs to Zeidy. He pets it. Who does the dog run to? Tap the name.'). Fix as the board suggested: on Level 1 say the question (or nothing) and the message only on the speaker tap, after a miss or on idle; or a pre-reader setting; with a test that a message is not read aloud unasked."
+  ],
+  "should": [],
+  "nit": [
+    "NIT-1: word-tower.js failed once of twice on R2-5 at 1366 (steer into the gap / light the gap / timeout), a Level 2 floor this change does not touch (o.easy is false there); likely timing in the 3D sail under load. Worth a look by the Word Tower owner so the kit does not flake on the candidate run.",
+    "NIT-2: with no bumps and the assist, Level 1 sailing is mostly automatic; fine for a first reader (the reading is the skill), noted so nobody expects steering practice there.",
+    "Note for the reading owner: line 276 reads every message aloud on Levels 2+ as well; the HoS answer was about Level 1, so it is not part of this MUST."
+  ],
+  "limits": "Emulated Chromium, not a Chromebook; stand-in voice (nobody listened); no real child."
+}
