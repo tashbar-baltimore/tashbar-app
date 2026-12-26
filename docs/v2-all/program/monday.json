@@ -268,7 +268,7 @@
   "REV-FIX-KIT-FLAKES-2": "session_01T4M7XnZTz6DF62uWZKaGGp: DONE 2026-12-26 04:36 UTC, exact 88408e523 PASSED (0 MUST, 0 SHOULD, 2 NIT); record docs/v2-gallery/reviews/rev-fix-kit-flakes-2.json",
   "REV-FIX-KIT-FLAKES-1T": "PASSED (0 MUST, 0 SHOULD, 2 NIT) by session_016N866reQwYaBYvAnTjJq5X on exact 4af851740; record docs/v2-all/reviews/REV-FIX-KIT-FLAKES-1T.md",
   "REV-FIX-SNOWLINE-SKION-2": "FREE: short fresh look (not session_01GJ5WbBinfdatYX1gBAU2uy) at docs/v2-all/handoffs/fix-snowline-skion/SNOW-SKION-2.patch on candidate 25c62f989: game.js 2 lines (R.missAt, R.skiOn) + snowline.js tap check; normal, late click, dead-button mutation; lock claude/claim-rev-fix-snowline-skion-2",
-  "FIX-FOCUS-RUN-WHY": "session_01T4M7XnZTz6DF62uWZKaGGp: TAKEN 2026-12-26 08:14 UTC at candidate 77a714a33"
+  "FIX-FOCUS-RUN-WHY": "session_01T4M7XnZTz6DF62uWZKaGGp: DONE 2026-12-26 08:43 UTC, exact dba97034d (FOCUS-RUN-WHY.patch); REV-FIX-FOCUS-RUN-WHY free"
  },
  "owner": {
   "Math": {
