@@ -1,0 +1,13 @@
+diff --git a/v2/tests/snowline.js b/v2/tests/snowline.js
+index fedfee8..67bf8f3 100644
+--- a/v2/tests/snowline.js
++++ b/v2/tests/snowline.js
+@@ -191,7 +191,7 @@ module.exports = async function (browser) {
+           const st = await pg.evaluate(() => ({ p: window.__snow.W.isPaused(), h: document.querySelector('#why').hidden }));
+           if (st.p && st.h) out.fails.push('Snowline ' + tag + ': How to do it over the miss card leaves the slope frozen with no button');
+           else { out.oks.push('Snowline ' + tag + ': How to do it over the miss card never freezes the slope'); if (!st.h) await pg.click('#gotit').catch(() => {}); }
+-        } else if (m) { await pg.waitForSelector('#skion', { timeout: 30000 }); sawWhy = sawWhy || /You skied/.test(await pg.textContent('#why')); await pg.click('#skion'); howNext = true; }
++        } else if (m) { await pg.waitForSelector('#skion', { timeout: 30000 }); sawWhy = sawWhy || /You skied/.test(await pg.textContent('#why')); await pg.click('#skion', { timeout: 5000 }).catch(async e => { if (await pg.isVisible('#skion')) throw e; });   /* the card moves on by itself after 3.5 s (game.js): on a slow runner it may have gone before the click; still there after 5 s is a real failure */ howNext = true; }
+         else await pg.waitForFunction(q => !window.__snow.state().R || window.__snow.state().seq !== q, seq0, { timeout: 30000 });
+       }
+       const wide = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
