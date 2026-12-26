@@ -1,0 +1,6 @@
+ok   Valley Flight bank: 14 levels, 290 items: one right answer each (121 crossings tried on every drop), miss lines 10 words or fewer, the up-first swap named
+ok   Valley Flight 1366 lesson run: the same slip twice opens the teaching with Back to the lesson; every turn right to the payoff painting; Back to the lesson posts half-done
+ok   Valley Flight storm boss: title painting; storm meter on screen, fills more on a miss; Zeidy's radio line (no tap, 10 words or fewer)
+ok   Valley Flight 1366 R3 (flood high): every number board on its own row or column, row 0 and (0, 0) show, boards over the water
+FAIL Valley Flight pilot: a drop over the right crossing was not right
+FAIL Valley Flight page: waitForFunction ran out (line ?): page.waitForFunction: Timeout 40000ms exceeded.: {"R":true,"lv":"R3","k":1,"armed":false,"cur":{"kind":"route","lv":"R3","ok":true},"miss":false,"why":false,"pause":false,"end":false,"goal":false}

@@ -19,7 +19,7 @@ to wait for him.
 |---|---|---|
 | 'How to do it' 2 s late (`howTo` in a 2 s timer) + every miss offers it | **FAIL 3/3**, the CI state exactly (`armed:false, why:true, miss:false, ok:false`) | ok 3/3 |
 | 'Got it' does nothing (a real break) + every miss offers it | — | **FAIL** 'no turn came back' (still caught) |
-| unchanged | — | full flight.js exit 0 (normal); under load: see below |
+| unchanged | — | full flight.js exit 0 at normal speed |
 Run 1 of the unchanged old test under 4 busy cores passed (not reproduced by chance; the mutation reproduces it every time).
 
 ## Fix (test only): `FLIGHT-TURN-WAIT.patch` (v2/tests/flight.js +6 -2, applies to `d3aa60cd8`)
@@ -27,5 +27,17 @@ After a wrong answer, wait up to 20 s for its miss card; after tapping it, wait 
 turn, and tap 'Got it' if the card is up. Nothing is skipped: a card that never comes, or a 'Got it' that does nothing, still fails
 at the next `armed()` with the same snapshot.
 
-## Next step (if this session stops)
-Under-load run of the fixed full flight.js (running), then the verdict; REV-FIX-FLIGHT-TURN-WAIT for a fresh reviewer.
+## Under load, unchanged game (full flight.js, old and fixed taking turns; logs `run-*.txt`)
+| load | old test | fixed test |
+|---|---|---|
+| 2 of 4 cores busy (like a CI shard) | run 1 **FAIL, the CI line exactly** (line 181, G1, k:3, `why:true`); run 2 exit 0 | run 1 exit 0; run 2 FAIL in the flood section (below), no line-181 |
+| 4 of 4 cores busy | run 1 exit 0 | run 1 FAIL: pilot 'a drop over the right crossing was not right' + the flood section (below) |
+So the fix removes the line-181 failure. **Two other load-only flakes remain in flight.js, in code this patch does not touch (for the owner):**
+- **F2 flood (2e, line 231 `armedAt('R3')`):** after a right 'route' answer (`ok:true`) the next part waits for the plane to fly there and
+  drop the flare; at a low frame rate that took over 40 s (`armed:false, kind:'route', ok:true`). Likely the flight moves per frame, not per second.
+- **F3 pilot drop (2d):** `putPlane` on the crossing, 60 ms, then Space: with all cores busy the plane had moved on and the drop was judged
+  elsewhere. Neither is in a CI log so far.
+
+## Verdict
+DONE: cause found (test window), tested test-only fix `FLIGHT-TURN-WAIT.patch`. **REV-FIX-FLIGHT-TURN-WAIT FREE** for a fresh reviewer
+(not me). F2 and F3 go to the G-FLIGHT owner (not fixed here). No deploy.

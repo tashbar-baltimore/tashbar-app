@@ -1,0 +1,11 @@
+ok   Valley Flight bank: 14 levels, 290 items: one right answer each (121 crossings tried on every drop), miss lines 10 words or fewer, the up-first swap named
+ok   Valley Flight 1366 lesson run: the same slip twice opens the teaching with Back to the lesson; every turn right to the payoff painting; Back to the lesson posts half-done
+ok   Valley Flight storm boss: title painting; storm meter on screen, fills more on a miss; Zeidy's radio line (no tap, 10 words or fewer)
+ok   Valley Flight pilot: a held arrow and a held finger fly the plane; the gate he flies through is judged; Space over the right crossing drops there (right)
+ok   Valley Flight 1366 R3 (flood high): every number board on its own row or column, row 0 and (0, 0) show, boards over the water
+ok   Valley Flight flood: R1 three roofs in the water, a right raft counts a family, a swap gets its line and raises the water; R3 water meter rises more on a miss; no flood in chapter 1
+ok   Valley Flight 390 R2 (flood): every number board on its own row or column, row 0 and (0, 0) show, boards over the water
+ok   Valley Flight re-teach: every turn missed at 390 (flood stage 2): 20 turns, then an honest end card on the screen (not passed, missed ones come back)
+ok   Valley Flight 390: a field miss shows the question and Got it on the screen, nothing wider than the screen
+ok   Valley Flight 1366: a tap on the drawn red roof (36, 38 px above its crossing), wrong then right, is judged at that house even with Drop and Space pressed on the way; Pause stops the world, taps and keys, and the time away is not flight time; the miss card names his drop and a ring marks it; Pause button 140x44 px
+ok   Valley Flight 390: a tap on the drawn red roof (14, 15 px above its crossing), wrong then right, is judged at that house even with Drop and Space pressed on the way; Pause stops the world, taps and keys, and the time away is not flight time; the miss card names his drop and a ring marks it; Pause button 110x44 px; up numbers 12.8-17 px
