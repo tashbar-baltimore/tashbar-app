@@ -24,6 +24,6 @@
   "notes": [
     "'Now you! <order>' is cut when he answers before it ends (his own action; acceptable). The shared stage's praise ('You really know this now!') is cut by the next order line: pre-existing in stage.js, not this change."
   ],
-  "limits": ["Sound not heard: a stand-in voice logs start, end and cuts (300 ms + 70 ms a character).", "v2/tests/bakery.js on the exact commit: see the board note (long run).", "Ticket Rush and the delivery ride not played."],
+  "limits": ["Sound not heard: a stand-in voice logs start, end and cuts (300 ms + 70 ms a character).", "v2/tests/bakery.js on the exact commit: 30 ok, FAILS 0.", "Ticket Rush and the delivery ride not played."],
   "probe": "docs/v2-all/handoffs/rev-k1-bakery/kb-play.js + voice.js: node kb-play.js W H tag missAt idleAt [reload]; MUTE=1 muted; AGAIN=1 second morning; built from the exact commit with v2/build.js"
 }
