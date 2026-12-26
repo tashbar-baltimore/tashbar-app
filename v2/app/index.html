@@ -111,7 +111,7 @@ body:not(.flat) .brand{display:none}
 body.haswork #home .tag[data-door="@today"]{display:none!important}   /* the one gold Start is the one on the step */
 #home .mstep .gold{padding:13px 34px;font-size:21px;animation:mstep 3.2s ease-in-out infinite}
 @keyframes mstep{0%,100%{box-shadow:0 4px 0 #A8740F,0 10px 22px rgba(120,80,0,.35),0 0 0 0 rgba(255,214,110,0),inset 0 1px 0 rgba(255,255,255,.7)}50%{box-shadow:0 4px 0 #A8740F,0 10px 22px rgba(120,80,0,.35),0 0 26px 8px rgba(255,214,110,.6),inset 0 1px 0 rgba(255,255,255,.7)}}
-body:not(.atdoors):not(.flat) #home .mstep{visibility:hidden!important}
+body:not(.atdoors):not(.flat):not(.stepnow) #home .mstep{visibility:hidden!important}   /* .stepnow: the road is still arriving 4 s after his work came (a slow Chromebook): his Start shows anyway */
 @media (max-aspect-ratio:1/1){ body:not(.flat) #home .mstep{position:fixed;left:50%;top:auto;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%)!important} }
 body.flat #home .mstep{position:fixed;left:50%;bottom:24px;top:auto;transform:translateX(-50%)!important}
 @media (prefers-reduced-motion:reduce){#home .mstep .gold{animation:none}}
@@ -1556,7 +1556,7 @@ function enter(b) {
  $('.halls').innerHTML = HALLS.map(h => `<div class="tag" data-door="${h.id}"><button type="button" class="hall" style="--c:${h.css}" data-go="${h.id}"><img src="${h.ic}" alt=""><b>${esc(h.name)}</b><small>${esc(h.rooms.map(r => r[0]).join(' · '))}</small></button></div>`).join('');
  if (road) { road.layout(HALLS); road.plate('@today', b.cls ? 'My Class' : 'My Learning', b.cls ? 'My Class' : 'My Learning');   /* the middle door is all his learning (HoS 2026-12-14), not one lesson */ if (road.mode === 'gate') road.enter(); else road.arrive(); }
 }
-$('#out').addEventListener('click', () => { $('#mstep').hidden = true; document.body.classList.remove('haswork'); if (road && road.morning) road.morning(null, false); boy = null; adult = null; document.body.classList.remove('adult', 'locked', 'quick'); closePage(); $('#home').hidden = true; $('#signin-ui').hidden = false; code = ''; dots(); say(''); if (road) { if (road.quick) road.quick(false); road.wait(); } });
+$('#out').addEventListener('click', () => { $('#mstep').hidden = true; document.body.classList.remove('haswork'); if (road && road.morning) road.morning(null, false); boy = null; adult = null; document.body.classList.remove('adult', 'locked', 'quick', 'stepnow'); closePage(); $('#home').hidden = true; $('#signin-ui').hidden = false; code = ''; dots(); say(''); if (road) { if (road.quick) road.quick(false); road.wait(); } });
 
 /* ---------- Lane 3: my work for today (HoS 2026-12-18, docs/world-home/PROMPT-ROYAL-ROAD-NEXT.md, lane 3; code: royal/today.js) ----------
    Only the server says what is assigned; this shows it. The Morning Door glows and its step holds the one gold Start while core work waits;
@@ -1598,7 +1598,8 @@ async function kid2Day(b) {
  return TODAY.normalizeDay({day:'mine', core, addons, lines});
 }
 function showDoor() { const d = boy && boy.day, st = TODAY && d ? TODAY.doorState(d) : {start: false, glow: false};
-$('#mstep').hidden = !st.start; if (st.glow && !document.body.classList.contains('haswork')) self.RoyalSound?.play('royal-morning-light'); document.body.classList.toggle('haswork', !!st.start); if (road && road.morning && TODAY) road.morning(TODAY.morningDoor, st.glow); }
+$('#mstep').hidden = !st.start; clearTimeout(showDoor.t); if (!st.start) document.body.classList.remove('stepnow'); else showDoor.t = setTimeout(() => { if (road && !$('#mstep').hidden && !document.body.classList.contains('atdoors') && /^(arrive|wait)$/.test(road.mode)) document.body.classList.add('stepnow'); }, 4000);   /* DESK-PATH: never a home with no Start he can press (run 13/14: the road's arrival never ended on a slow machine) */
+ if (st.glow && !document.body.classList.contains('haswork')) self.RoyalSound?.play('royal-morning-light'); document.body.classList.toggle('haswork', !!st.start); if (road && road.morning && TODAY) road.morning(TODAY.morningDoor, st.glow); }
 /* the preview school: 6666 is a boy with work today (math, reading, writing core; science, an elective, a trade as add-ons); others have none */
 const demoDay = b => b && b.code === '6666' ? TODAY.DEMO_DAY : null;
 function openToday(p, rooms) {
@@ -1741,7 +1742,7 @@ function flat() { document.body.classList.add('flat'); road = null; import('./ro
  try {
   const THREE = await import('./lib/three.module.min.js'), {createRoad} = await import('./royal/road.js'); T3 = THREE;
   road = createRoad(THREE, $('#world'), {
-   dirty(){}, flash, open: id => go(id), key: k => key(k), mode: m => { document.body.classList.toggle('atdoors', m === 'ready'); if (k1Wait && m === 'enter') setTimeout(() => k1Wait && k1Wait(), 2400); if (m === 'arrive' && k1Wait) k1Wait(); },   /* Lane 4: a K-1 boy goes from the gate to his own castle (in, halfway through the gate's zoom, before the big palace shows) */
+   dirty(){}, flash, open: id => go(id), key: k => key(k), mode: m => { document.body.classList.toggle('atdoors', m === 'ready'); if (!/^(arrive|wait)$/.test(m)) document.body.classList.remove('stepnow'); if (k1Wait && m === 'enter') setTimeout(() => k1Wait && k1Wait(), 2400); if (m === 'arrive' && k1Wait) k1Wait(); },   /* Lane 4: a K-1 boy goes from the gate to his own castle (in, halfway through the gate's zoom, before the big palace shows) */
    label: id => id === '@entry' ? null : (!$('#home').hidden && (id === '@step' ? $('#mstep') : document.querySelector(`#home [data-door="${id}"]`))) || null }, {start: boy ? 'arrive' : 'wait', fps: new URLSearchParams(location.search).has('fps')});
   road.layout(HALLS); road.start(); window.ROAD = road;
   document.querySelectorAll('.darrow').forEach(b => b.addEventListener('click', () => road && road.step(b.classList.contains('l') ? -1 : 1)));

@@ -67,6 +67,7 @@ module.exports = async function (browser) {
 
   async function open(w, h) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: w < 500 }), pg = await ctx.newPage(), errs = [];
+    pg.slow = async () => { if (+process.env.PK1SLOW > 1) await (await ctx.newCDPSession(pg)).send('Emulation.setCPUThrottlingRate', { rate: +process.env.PK1SLOW }); };   /* PK1SLOW=8: a slow Chromebook from his code on (run 13/14's 1366-only stall: the road's arrival) */
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
     await ctx.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
     await ctx.route('**/*', async r => { const u = new URL(r.request().url());
@@ -108,14 +109,14 @@ module.exports = async function (browser) {
       /* the Royal Gate: a wrong code is refused, then his own code */
       await typeCode(pg, '9999'); const said = await pg.waitForFunction(() => /didn't work/.test((document.querySelector('#say,.say,[aria-live]') || document.body).innerText), null, { timeout: 10000 }).then(() => true, () => false);
       if (!said) bad(tag + ': a wrong code shows no "didn\'t work" message');
-      await pg.waitForTimeout(1200); await typeCode(pg, b.code);
+      await pg.waitForTimeout(1200); await typeCode(pg, b.code); if (pg.slow) await pg.slow();
       const inside = await pg.waitForFunction(() => document.body.classList.contains('atdoors') || !document.querySelector('#home').hidden, null, { timeout: 25000 }).then(() => true, () => false);
       if (!inside) { bad(tag + ': his code did not bring him in'); await pg.screenshot({ path: shot('stuck-gate') }); continue; }
       await pg.waitForTimeout(2500); await pg.screenshot({ path: shot('1-home') });
       /* Start: his desk */
       let desk = null; for (let i = 0; i < 3 && !desk; i++) { await pg.locator('button[data-go="@today"]:visible', { hasText: /^\s*Start\s*$/ }).first().click({ timeout: 10000 }).catch(() => {}); desk = await pg.waitForSelector('.dktile, .dknone', { timeout: 10000 }).catch(() => null); }
       if (!desk) { const seen = await pg.evaluate(() => { const v = e => !!e && !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length);   /* what the screen showed, so a CI-only stall names its cause */
-        return { url: location.pathname + location.hash, starts: [...document.querySelectorAll('button[data-go="@today"]')].map(b => (v(b) ? 'shown ' : 'hidden ') + JSON.stringify(b.textContent.trim().slice(0, 20))), say: ((document.querySelector('#say,.say,[aria-live]') || {}).innerText || '').trim().slice(0, 80),
+        return { url: location.pathname + location.hash, body: document.body.className, road: window.ROAD ? window.ROAD.mode : null, starts: [...document.querySelectorAll('button[data-go="@today"]')].map(b => (v(b) ? 'shown ' : 'hidden ') + JSON.stringify(b.textContent.trim().slice(0, 20))), say: ((document.querySelector('#say,.say,[aria-live]') || {}).innerText || '').trim().slice(0, 80),
           text: (document.body.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 160) }; }).catch(e => ({ err: String(e).slice(0, 80) }));
       bad(tag + ': Start did not open his desk; the screen: ' + JSON.stringify(seen)); await pg.screenshot({ path: shot('stuck-start') }); continue; }
       await pg.waitForTimeout(600); await pg.screenshot({ path: shot('2-desk') });
