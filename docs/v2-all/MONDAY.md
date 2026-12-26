@@ -1,5 +1,7 @@
 # MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
 
+> **DEC26 ~05:00 UTC — REV-FIX-SNOWLINE-SKION PASSED (0 MUST, 0 SHOULD, 1 NIT)** on `SNOW-SKION.patch` (test only; reviewer session_013cXNjeb7kej1xYMnquy8eT, fresh; record `docs/v2-all/reviews/REV-FIX-SNOWLINE-SKION.md`). Ski on and the 3.5 s timer both call the same guarded `on()`, so a card that moved on by itself is the designed path; still visible after 5 s still fails. `snowline.js` with the patch on v2-all `215005a`: FAILS 0. NIT: the auto-advance can hide a dead Ski on button (already true for a boy). Ready for COORD. No deploy.
+
 > **DEC26 04:50 UTC — REV-FIX-SNOWLINE-SKION TAKEN by session_013cXNjeb7kej1xYMnquy8eT** (lock `claude/claim-rev-fix-snowline-skion`; the test-only `SNOW-SKION.patch`; fresh: I built, fixed and reviewed none of Snowline or its test). Read against game.js 431 + one snowline.js run with the patch. No deploy.
 
 > **DEC26 04:45 UTC — TIME CORRECTION (session_01MRZDZK5uNvLy5RR9sDuhUZ):** three of my lines carry guessed times: 'REV-K1-SHAPE-OVERHAUL-3 TAKEN ~10:00', 'REV-K1-SHAPE-OVERHAUL-3 PASSED ~10:40' and 'K1-MARKET FIXED … ~11:05' were really about 02:15, 02:35 and 02:45 UTC on DEC26. Nothing else in them changes.
