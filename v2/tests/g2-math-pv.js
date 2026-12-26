@@ -175,7 +175,12 @@ module.exports = async function (browser) {
         if (wrong) { const d = tl.findIndex(t => !ai.n.includes(t)); want[Math.min(1, want.length - 1)] = tl[d]; }
         for (const c of want) { const i = tl.findIndex((t, j) => t === c && !used.includes(j)); used.push(i); await pg.click(`[data-st="${i}"]`); }
         await pg.click('#spk'); await pg.waitForTimeout(60); continue; }
-      if (ai.kind === 'wbuild') { const tl = await pg.evaluate(() => window.__ai.tiles), used = []; const want = ai.want.slice(); if (wrong) { const x = want[0]; want[0] = want[1]; want[1] = x; }
+      if (ai.kind === 'wbuild') { const tl = await pg.evaluate(() => window.__ai.tiles), used = []; const want = ai.want.slice(); if (wrong) {   /* FIX-G3-67-SETB: a planned miss must be a WRONG order. Swapping the first two words can make a listed right order (g3-67: 'Hop yesterday hid in a boot.' is in alt), so the miss scored right and set B never came (run 12/13 shard 23). Swap the first pair that gives no right order. */
+          const oks = (await pg.evaluate(() => { const it = window.__ai; return [it.want.join(' ')].concat((it.alt || []).map(a => String(a).match(PV.WTOK).join(' '))); })).map(o => o.toLowerCase());
+          const isW = t => !/^[.?!,]$/.test(t); let done = false;
+          for (let i = 0; i + 1 < want.length && !done; i++) { if (!isW(want[i]) || !isW(want[i + 1])) continue; const c = want.slice(); [c[i], c[i + 1]] = [c[i + 1], c[i]];
+            if (oks.indexOf(c.join(' ').toLowerCase()) < 0) { want.splice(0, want.length, ...c); done = true; } }
+          if (!done) bad(`wbuild at ${id}: no word swap gives a wrong order (${w}px)`); }
         for (const t of want) { let i = tl.findIndex((v, j) => v === t && !used.includes(j)); if (i < 0) i = tl.findIndex((v, j) => v.toLowerCase() === t.toLowerCase() && !used.includes(j)); used.push(i); await pg.click(`[data-wb="${i}"]`); } await pg.click('#wbk'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'sort') { for (let i = 0; i < ai.cards.length; i++) { const b = wrong && i === 0 ? (ai.cards[i][1] + 1) % ai.bins.length : ai.cards[i][1]; await pg.click(`[data-so="${i}"]`); await pg.click(`[data-sb="${b}"]`); }
         await pg.click('#sok'); await pg.waitForTimeout(60); continue; }

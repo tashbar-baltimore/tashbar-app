@@ -21,10 +21,10 @@ GRU({
     'We will eat in the sukkah tomorrow.': ["We will eat tomorrow in the sukkah.", 'Tomorrow we will eat in the sukkah.'],
     'Yesterday we hung the chain.': ['We hung the chain yesterday.'],
     'Shmuli will come back soon.': ["Shmuli will soon come back.", 'Soon Shmuli will come back.'],
-    'Abba will light the candles later.': ["Abba will later light the candles.", 'Later Abba will light the candles.'],
+    'Abba will light the candles later.': ['Later Abba will light the candles.'],   /* not 'will later light': not standard at this grade (REV-FIX-G3-67-SETB) */
     'Zeidy will visit tomorrow.': ['Tomorrow Zeidy will visit.'],
-    'We will sing in the sukkah later.': ["In the sukkah we will sing later.", "We will later sing in the sukkah.", "We will sing later in the sukkah.", 'Later we will sing in the sukkah.'],
-    'Yesterday Hop hid in a boot.': ["In a boot Hop hid yesterday.", "Hop yesterday hid in a boot.", "Hop hid yesterday in a boot.", 'Hop hid in a boot yesterday.'] },
+    'We will sing in the sukkah later.': ["We will sing later in the sukkah.", 'Later we will sing in the sukkah.'],
+    'Yesterday Hop hid in a boot.': ["Hop hid yesterday in a boot.", 'Hop hid in a boot yesterday.'] },   /* never 'Hop yesterday hid' or 'In a boot Hop hid' (REV-FIX-G3-67-SETB SHOULD) */
   notRight: {"It rained hard.": "fix the time word: do not leave it out", "Abba will come soon.": "keep home: fix only the time word", "We ate in the sukkah.": "fix the time word: do not leave it out", "Abba will come home.": "fix the word: do not leave it out"},
   skill: 'I can find adverbs for where and when.',
   builds: 'Level 3, Lesson 66: adverbs that tell how',

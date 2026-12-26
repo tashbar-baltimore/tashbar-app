@@ -1352,11 +1352,19 @@
     if (it.kind === 'wbuild') {   /* GRAMMAR: build a sentence from word tiles. Tap a tile to add it to the line; tap a word in the line to take it back; Check.
          it.n = the sentence ("Eli ran to the sukkah."); it.extra = decoy tiles (optional); it.alt = other right orders (optional); it.low = show the first word small (optional); it.want (filled in) = its words and marks in order; it.tiles (filled in) = shuffled tiles */
       var wt = it.want = String(it.n).match(PV.WTOK), cap = function (w) { return w.charAt(0).toUpperCase() + w.slice(1); },
-        wtl = it.tiles = it.tiles || (function () { var b = wt.slice(), t; if (it.low) b[0] = b[0].toLowerCase(); do { t = PV.shuf(b.concat(it.extra || [])); } while (t.length > 1 && t.join(' ') === b.join(' ')); return t; })(), wl = [],
-        oks = [wt.join(' ')].concat((it.alt || []).map(function (a) { return String(a).match(PV.WTOK).join(' '); }));   /* it.alt: other right orders; it.low: the first word's tile is shown small and the line gives it its capital */
+        wtl = it.tiles = it.tiles || (function () { var b = wt.slice(), src, o; if (it.low) b[0] = b[0].toLowerCase(); src = b.concat(it.extra || []);
+          do { o = PV.shuf(src.map(function (x, i) { return i; })); } while (o.length > 1 && o.map(function (i) { return src[i]; }).join(' ') === b.join(' '));
+          it.tilesX = o.map(function (i) { return i >= b.length; }); return o.map(function (i) { return src[i]; }); })(), wl = [],   /* it.tilesX[i]: tile i is a decoy */
+        oks = [wt.join(' ')].concat((it.alt || []).map(function (a) { return String(a).match(PV.WTOK).join(' '); })),   /* it.alt: other right orders; it.low: the first word's tile is shown small and the line gives it its capital */
+        /* FIX-WBUILD-FIRST-CAP (REV-FIX-G3-67-ALTS): a sentence that starts with a name ('Shmuli will come back soon.') is not low, so its line
+           never gave a capital and a right order of its own that opens with another word ('Soon Shmuli will come back.') could never be judged
+           right. When one of its right orders opens with another word, a sentence tile put first takes its capital too. Never a decoy: a
+           capitals lesson's small decoy ('on' for 'On Monday ...', low:false) put first stays small and wrong. */
+        capF = !it.low && !!it.tilesX && oks.some(function (o) { return o.split(' ')[0] !== wt[0]; }),
+        first = function (i, k) { return k ? wtl[i] : (it.low || (capF && !it.tilesX[i])) ? cap(wtl[i]) : wtl[i]; };
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div id="wbw"></div>');
       var wlock = false, drawW = function () {
-        $('#wbw').innerHTML = '<p class="wbline">' + (wl.length ? wl.map(function (ti, k) { return '<button class="wbw' + (/^[.?!,]$/.test(wtl[ti]) ? ' wbp' : '') + '" data-wl="' + k + '">' + (it.low && !k ? cap(wtl[ti]) : wtl[ti]) + '</button>'; }).join('') : '<span class="wbph">Tap the words in order.</span>') + '</p>' +
+        $('#wbw').innerHTML = '<p class="wbline">' + (wl.length ? wl.map(function (ti, k) { return '<button class="wbw' + (/^[.?!,]$/.test(wtl[ti]) ? ' wbp' : '') + '" data-wl="' + k + '">' + first(ti, k) + '</button>'; }).join('') : '<span class="wbph">Tap the words in order.</span>') + '</p>' +
           '<div class="wbtiles">' + wtl.map(function (t, i) { return '<button class="wbt' + (/^[.?!,]$/.test(t) ? ' wbp' : '') + '" data-wb="' + i + '"' + (wl.indexOf(i) >= 0 ? ' disabled' : '') + '>' + t + '</button>'; }).join('') + '</div>' +
           '<div style="text-align:right">' + (it.undo ? '<button class="trade" id="wbu" style="font-size:20px;padding:12px 22px;margin-right:10px;background:#fff;color:#333"' + (wl.length ? '' : ' disabled') + '>Undo</button>' : '') + '<button class="trade" id="wbk" style="font-size:22px;padding:12px 26px">Check</button></div>';
         $$('[data-wb]', $('#wbw')).forEach(function (b) { b.onclick = function () { if (wlock) return; wl.push(+b.dataset.wb); STAGE.tone([[520 + 30 * wl.length, .04, .07, 'sine']]); drawW();
@@ -1364,7 +1372,7 @@
         $$('[data-wl]', $('#wbw')).forEach(function (b) { b.onclick = function () { wl.splice(+b.dataset.wl, 1); drawW(); }; });
         if (it.undo) $('#wbu').onclick = function () { if (wlock) return; wl.pop(); drawW(); };   /* it.undo (MONDAY QA, g4-11): an Undo that takes the last word back */
         $('#wbk').onclick = function (e) { if (wlock) return; if (!wl.length) { PV.info('Tap a word first.'); return; }
-          var got = wl.map(function (i, k) { return it.low && !k ? cap(wtl[i]) : wtl[i]; }), wok = oks.indexOf(got.join(' ')) >= 0;
+          var got = wl.map(function (i, k) { return first(i, k); }), wok = oks.indexOf(got.join(' ')) >= 0;
           if (wok && it.undo) { wlock = true; var ub = $('#wbu'); if (ub) ub.disabled = true; }   /* right and checked: Undo and the keys stop (fresh review, g4-11) */
           finish(wok, PV.wjoin(got), e.currentTarget, it.why); };
       };

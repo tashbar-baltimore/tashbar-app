@@ -127,13 +127,23 @@
   /* ---------- the school server (FIX-K-GAME-PAY, 2026-12-24; HoS 2026-12-20: every game pays, a little): the shared stage/server.js
      (src/V2Money.js sets every amount). Each round's real first-try result is one game answer (ok, ms since the last), the end of a run
      its score; only a signed-in 2.0 boy is paid (a preview or a test sends nothing). Game id: 'k-numbers' (V2M.GAMES). ---------- */
-  NK.gameId = 'k-numbers'; var srvT = Date.now(), srvOn = false;
+  NK.gameId = 'k-numbers'; var srvT = 0, srvOn = false, srvN = 0;
   (function () { if (window.TLS) return; var s = document.createElement('script'); s.src = '../stage/server.js'; s.async = true; document.head.appendChild(s); })();
+  /* FIX-K-GAME-PAY-2 (REV-FIX-K-GAME-PAY MUST-1): the server refuses a batch whose answers claim more time than the round has been open
+     (src/V2Money.js v2GameSave, + 5 s). So the round opens when he presses Play (NK.play, from frame.js run() and Peek's Play) and the
+     clock starts then, never at page load: time on the start screen is not play. When the round has just gone live, the clock starts again
+     there. An answer that opens the round itself (no Play seen, or server.js came late) claims at most 1 s. */
+  function srvOpen() {
+    if (srvOn || !window.TLS || !TLS.gameAuto) return false;
+    srvOn = true; TLS.gameAuto(NK.gameId, function () { if (!srvN) srvT = Date.now(); }); return true;
+  }
+  NK.play = function () { srvT = Date.now(); srvOpen(); };
   NK.answer = function (ok) {
-    var now = Date.now(), ms = now - srvT; srvT = now;
-    if (!window.TLS || !TLS.gameAuto) return;
-    if (!srvOn) { srvOn = true; TLS.gameAuto(NK.gameId); }
-    TLS.gameAnswer(!!ok, ms, 0);
+    var now = Date.now(), ms = now - (srvT || now);
+    if (srvOpen()) ms = Math.min(ms, 1000);
+    srvT = now;
+    if (!srvOn) return;
+    srvN++; TLS.gameAnswer(!!ok, ms, 0);
   };
   NK.runEnd = function (level, score) { if (window.TLS && TLS.gameEnd && srvOn) TLS.gameEnd(level, score); };
   /* ---------- the game half of a 2.0 lesson (K1M 2026-12-18, docs/v2-all/K1-MOVE.md): opened by games/half.js with ?from=lesson

@@ -367,8 +367,8 @@ export async function createWorld(canvas) {
   /* ---------- the frame ---------- */
   let last = performance.now(), paused = false;
   function frame(now) {
-    const dt0 = Math.min(0.05, (now - last) / 1000); last = now; const t = (now - t0) / 1000;
-    let dt = paused ? 0 : dt0; if (hitStop > 0) { hitStop -= dt0; dt = 0; }
+    const dt0 = Math.min(0.25, (now - last) / 1000); last = now;   /* MEIR 885d17ab natural movement: real time down to 4 frames a second (at 0.05 a slow Chromebook sailed the boat in slow motion, 21 s for a 4.5 s route); 0.25 still stops a jump after a tab switch */ const t = (now - t0) / 1000;
+    let dt = paused ? 0 : dt0; if (hitStop > 0) { hitStop -= dt0; dt = 0; } const dtP = Math.min(dt, 0.05);   /* dtP: what he steers and dodges (the plane in pilot, the birds) */
     if (prop) prop.rotation.z += dt0 * (paused ? 6 : 38);
     if (storm > 0.4 && !still && !paused && !flash && Math.random() < dt0 * 0.35 * storm) { flash = 1; if (onFlash) onFlash(); }   /* lightning far off: light only, never over his answer */
     if (flash > 0) { flash = Math.max(0, flash - dt0 * 3.5); hemi.intensity = M.hemi * (1 - storm * 0.45) + Math.sin(flash * Math.PI) * 2.4; skyU.top.value.setRGB(0.22 + flash * 0.6, 0.26 + flash * 0.6, 0.31 + flash * 0.6); if (!flash) applyMood(); }
@@ -377,13 +377,13 @@ export async function createWorld(canvas) {
       placePlane(p, f.t >= 1 ? p.clone().add(tan) : ah, bank);
       while (f.at.length && u >= f.at[0].u) f.at.shift().fn();
       if (f.t >= 1) { flightTan = tan.clone(); flight = null; rejoin(); f.done(); } }
-    else if (pilot && !paused) pilotStep(dt, t);
+    else if (pilot && !paused) pilotStep(dtP, t);   /* his own flying keeps the 0.05 s step: on a slow machine the plane he steers never jumps half a crossing in one frame */
     else if (pilot) { /* paused: the plane holds still */ }
     else { loopA += dt * 0.32 * speedK; const p = loopPos(loopA), ah = loopPos(loopA + 0.02); placePlane(p, ah, -0.32);
       if (trick) { trick.t = Math.min(1, trick.t + dt / 1.6); const k = Math.sin(trick.t * Math.PI), e = trick.t * trick.t * (3 - 2 * trick.t);   /* a trick for a run: a roll, a loop or a wing-over, never the same twice */
         if (trick.k === 0) planeRoot.rotateZ(e * Math.PI * 2); else if (trick.k === 1) { planeRoot.position.y += Math.sin(e * Math.PI) * 6; planeRoot.rotateX(-e * Math.PI * 2); } else { planeRoot.position.y += k * 4; planeRoot.rotateZ(k * 1.3); }
         if (trick.t >= 1) trick = null; } }
-    if (flock && flock.pilot) { const f = flock; f.t += dt; const k = f.t / f.secs; birds.forEach((b, i) => { b.visible = true; const side = i - 2; b.position.set(f.x0 + (f.x1 - f.x0) * k + Math.abs(side) * -1.4 * f.dir, 4 + Math.abs(side) * 0.3 + Math.sin(t * 8 + i) * 0.3, f.z + side * 1.8); b.rotation.y = f.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+    if (flock && flock.pilot) { const f = flock; f.t += dtP; const k = f.t / f.secs; birds.forEach((b, i) => { b.visible = true; const side = i - 2; b.position.set(f.x0 + (f.x1 - f.x0) * k + Math.abs(side) * -1.4 * f.dir, 4 + Math.abs(side) * 0.3 + Math.sin(t * 8 + i) * 0.3, f.z + side * 1.8); b.rotation.y = f.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
         b.traverse(o => { if (/wing/i.test(o.name)) o.rotation.z = Math.sin(t * 14 + i) * 0.6 * (/L/.test(o.name) ? 1 : -1); }); });
       if (k >= 1) { birds.forEach(b => { b.visible = false; }); const r = f.res, h = f.hit, near = f.near; flock = null; r({ hit: !!h, near }); } }
     else if (flock) { const f = flock; f.t += dt; birds.forEach((b, i) => { b.visible = true; const k = f.t / 2.6, side = i - 2; b.position.set(f.at.x - 30 + k * 60 + side * 1.5, f.at.y + Math.abs(side) * 0.8 + Math.sin(t * 8 + i) * 0.3, f.at.z + side * 2.2); b.rotation.y = Math.PI / 2; b.traverse(o => { if (/wing/i.test(o.name)) o.rotation.z = Math.sin(t * 14 + i) * 0.6 * (/L/.test(o.name) ? 1 : -1); }); });

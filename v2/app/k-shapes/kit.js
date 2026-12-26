@@ -112,13 +112,21 @@ export function startGame(cfg) {
   const facers = [], _fq = new THREE.Quaternion(), solidLabels = [];   /* solidLabels: on a phone they float over their own box, never between two rows */   /* box labels that always face the camera (a circle label never looks like an oval, K-CLARITY-RULES 9) */
   const W = window.__shp = { hasBonus: !!(cfg.bonus || cfg.bonusRounds), hasChant: false /* Esti 2026-12-02: no clap-along chant in Shapes */, nb: cfg.boxes.length, game: cfg.id, name: 'start', misses: 0, stars: 0, said: [], done: false, again: 0, found: 0, ready: false };
   /* FIX-KSHAPE-PAY: every game pays a little (HoS). Each answer goes to the school server (stage/server.js), which sets every amount:
-     the first answer opens one 'k-shapes' round, a right or wrong pick sends { ok, ms }, the stars screen sends the first-try score. */
+     a right or wrong pick sends { ok, ms }, the stars screen sends the first-try score. Every pick is sent (bonus picks and a repeated wrong
+     tap on the friend's mistake too; well under GAME_MAX_ANS 80), so the first-try score counts PICKS that were right after a right one,
+     not rounds (REV-FIX-K-GAME-PAY SHOULD-2).
+     FIX-K-GAME-PAY-2 (MUST-1): the server refuses a batch whose answers claim more time than the round has been open (src/V2Money.js
+     v2GameSave, + 5 s). So the 'k-shapes' round opens when he presses Start (payPlay) and the clock starts then, never at page load; when
+     the round goes live the clock starts again there. A pick that opens the round itself (server.js came late) claims at most 1 s. */
   if (!window.TLS) { const sv = document.createElement('script'); sv.src = '../stage/server.js'; sv.async = true; document.head.appendChild(sv); }
-  let payT = Date.now(), payOn = false, payLast = true;
+  let payT = 0, payOn = false, payLast = true, payN = 0;
   W.paid = { right: 0, wrong: 0, first: 0 };
-  const pay = ok => { const now = Date.now(), ms = now - payT; payT = now; ok = !!ok;
+  const payOpen = () => { if (payOn || !window.TLS || !TLS.gameAuto) return false; payOn = true; TLS.gameAuto('k-shapes', () => { if (!payN) payT = Date.now(); }); return true; };
+  const payPlay = () => { payT = Date.now(); payOpen(); };
+  const pay = ok => { const now = Date.now(); let ms = now - (payT || now); ok = !!ok;
     W.paid[ok ? 'right' : 'wrong']++; if (ok && payLast) W.paid.first++; payLast = ok;
-    if (!window.TLS || !TLS.gameAuto) return; if (!payOn) { payOn = true; TLS.gameAuto('k-shapes'); } TLS.gameAnswer(ok, ms, 0); };
+    if (payOpen()) ms = Math.min(ms, 1000); payT = now;
+    if (!payOn) return; payN++; TLS.gameAnswer(ok, ms, 0); };
   const wait = ms => new Promise(r => setTimeout(r, FAST ? 0 : ms));
   const NB = cfg.boxes.length;
   const sortBox = (color, scale) => cfg.boxes.findIndex(b => cfg.sortBy === 'color' ? b.acceptColor === color : (scale >= 0.85) === (b.acceptSize === 'big'));
@@ -1873,7 +1881,7 @@ export function startGame(cfg) {
       + '<path d="M470 180 L454 208 L422 208 L406 180 L422 152 L454 152Z" fill="#F2A900"/></svg>';
     [0, 1, 2, 3].forEach(i => setTimeout(() => { burst(new THREE.Vector3((i % 2 ? 1 : -1) * (1 + i * 0.6), 1.6 + i * 0.3, 0), 30); chime(true); }, FAST ? 0 : 400 + i * 650));
   }
-  $('#replay').onclick = () => { hush(); W.done = false; if (cfg.certificate) boxes.forEach(b => { b.g.visible = true; }); learn(); };
+  $('#replay').onclick = () => { hush(); W.done = false; payPlay(); if (cfg.certificate) boxes.forEach(b => { b.g.visible = true; }); learn(); };
 
   /* Tatty and Mommy (new look): they are there to welcome him, and they come back to clap at the end */
   function placeFamily(atEnd) { const f = LK.family(false), z = tall ? (atEnd ? -1.6 : -5.2) : -5.6, x = tall ? (atEnd ? 1.75 : 1.3) : 3.0;   /* phone end: below the stars */
@@ -1891,7 +1899,7 @@ export function startGame(cfg) {
   /* Esti, 2026-11-26: no Mommy and Tatty on the play screens */
   dots(0); frame(); W.ready = true;
   preload([...cfg.intro, cfg.ask, cfg.yourTurn, 'Count the sides with me.', 'Now count the corners.', 'Your turn! Tap each corner and count.', 'One!', 'Two!', 'Three!', 'Four!', 'One.', 'Two.', 'Three.', 'Four.', 'Clap it with me! Tap the hands.']);
-  $('#start').onclick = () => { ac(); $('#start').style.display = 'none'; againBtn.style.visibility = 'visible'; learn(); };
+  $('#start').onclick = () => { ac(); payPlay(); $('#start').style.display = 'none'; againBtn.style.visibility = 'visible'; learn(); };
 }
 
 /* ================= why a piece is NOT the shape (said when he puts it in the wrong box) ================= */
