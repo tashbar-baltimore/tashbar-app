@@ -214,7 +214,7 @@ index bbc67b7..5bb31f3 100644
  })();
  </script>
 diff --git a/v2/app/k-numbers/grad-mixed.html b/v2/app/k-numbers/grad-mixed.html
-index 07c659d..a65271b 100644
+index 07c659d..1cdeef8 100644
 --- a/v2/app/k-numbers/grad-mixed.html
 +++ b/v2/app/k-numbers/grad-mixed.html
 @@ -47,7 +47,9 @@ start({
@@ -223,7 +223,7 @@ index 07c659d..a65271b 100644
    plan: draw(), fresh: draw,
 -  stars: S => NK.starsFor(S.first - 1, 6), practice: 'grad-parade1.html',   /* the certificate round is not a question: stars come from the six */
 +  coach: true,   /* K1-NUMBER-OVERHAUL: together first, idle ask, helped items not his own (frame.js) */
-+  stars: S => { const q = S.results.slice(0, -1).filter(r => r !== 'help'); return NK.starsFor(q.filter(r => r === 'ok').length, Math.max(1, q.length)); },
++  stars: S => { const q = S.results.slice(S.togN ? 1 : 0, -1); return NK.starsFor(q.filter(r => r === 'ok').length, Math.max(1, q.length)); },
 +  practice: 'grad-parade1.html',   /* the certificate round is not a question: stars come from the six, his own ones only (not the one done together) */
    endSay: () => 'Mazel tov, graduate! Play again any time.'
  });
