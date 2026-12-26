@@ -1,0 +1,13 @@
+diff --git a/v2/app/stage/stage.js b/v2/app/stage/stage.js
+index 1a2a513..8a00316 100644
+--- a/v2/app/stage/stage.js
++++ b/v2/app/stage/stage.js
+@@ -208,7 +208,7 @@
+       var nb = S.cents > old && old > 0;
+       S.tone([[523, .12], [659, .12], [784, .12], [1047, .4]]);
+       return '<div class="st-stars">' + [1, 2, 3].map(function (i) { return '<span class="' + (i <= stars ? 'on' : '') + '" style="animation-delay:' + i * 0.25 + 's">★</span>'; }).join('') + '</div>' +
+-        '<p style="text-align:center;font-size:22px;margin:4px 0 14px">' + (S.noMoney ? '' : '<b>$' + (S.cents / 100).toFixed(2) + '</b> earned' + (S.rates.preview ? (S.rates.wait ? ' (saving…)' : ' (preview)') : '') + ' · ') + '<b>' + S.filled + '</b> on the ' + S.label + (nb ? ' · <span class="st-nb">New best!</span>' : '') + '</p>' + '<p class="st-cheerline" style="text-align:center;font-size:20px;margin:0 0 12px">' + S.praise((stars || 0) >= 3 ? 'mastery' : (stars || 0) >= 1 ? 'effort' : 'better', { end: true }) + '</p>' + S.dayBack();
++        '<p style="text-align:center;font-size:22px;margin:4px 0 14px">' + (S.noMoney || document.body.classList.contains('st-nomoney') ? '' : '<b>$' + (S.cents / 100).toFixed(2) + '</b> earned' + (S.rates.preview ? (S.rates.wait ? ' (saving…)' : ' (preview)') : '') + ' · ') + '<b>' + S.filled + '</b> on the ' + S.label + (nb ? ' · <span class="st-nb">New best!</span>' : '') + '</p>' + '<p class="st-cheerline" style="text-align:center;font-size:20px;margin:0 0 12px">' + S.praise((stars || 0) >= 3 ? 'mastery' : (stars || 0) >= 1 ? 'effort' : 'better', { end: true }) + '</p>' + S.dayBack();
+     },
+     /* the day (BLEND, PROMPT-V6 3.4): a lesson opened from the day page ends with the way back to it: "Day done" when Learn and Play are both done */
+     dayBack: function () {
