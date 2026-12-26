@@ -553,6 +553,7 @@ function gate(s, c){ if(s.done) return step(); const it = s.it; room(c.lesson, '
       if(n >= 3){ c.passed = false;   // REV-B-NEXT MUST-1: the lamp waits for next time, but the chapter still ends on a success: one easy sign he knows
         const NX = window.RoyalNext, e = knownToday(it.show, 1)[0] || (NX && NX.easySign ? NX.easySign(null, R().events, window.RoyalRecords ? window.RoyalRecords.dayOf(now()) : 0, it.show) : null);   // one sign he read alone today first
         if(e) c.steps.splice(c.k + 1, 0, {t:'read', it:{show:e, say:namesOf(e), kind:'name'}, easy:true});
+        else c.steps.splice(c.k + 1, 0, {t:'repair', it, n:1, last:1});   // REV-B-NEXT-4: no sign he read alone yet: the gate's sign said together once, so the day still ends on a success
         save(); return step(); }
       if(n === 2){ const backs = [...new Set(String(it.show).split(/\s+/))].map(x => teachStepOf(x, c)).filter(Boolean).slice(0, 2);   // missed twice: back to the teaching of its signs, then the gate once more (still last)
         if(backs.length){ c.steps.splice(c.k + 1, 0, ...backs.map(m => ({t:'teach', it:m, back:1})), {t:'gate', it}); save(); return step(); } }
