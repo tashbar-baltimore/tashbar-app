@@ -27,5 +27,10 @@ A boy who has read nothing alone right has no such sign (`knownToday` empty, `ea
 - The gate-last clamp looks only for `t === 'gate'`; a listen lesson ends on `eargate` (journey.js line 304). If a listen lesson gets reads
   (line 303 adds up to 3 fresh reads when it has none), a gap re-read could still land after the ear gate. Not forced here.
 
-## Next step (if this session stops)
-Suites with the fix are running (started 09:24 UTC); post the verdict: PASSED WITH ONE ADDED FIX if they are 0 FAIL.
+## With the fix (this branch): the 8 suites again, 0 FAIL
+play-royal 249, next 114, learning 66, academic-flow 111, new-reader 34, returning 28, journey-check 26, run-precision 20.
+Looked at the struggling reader's end screen (390): 'Good work today', his two signs, 'Keep going. You are close.', Next time: Meet Alef and Beis, one gold Try again.
+
+## Verdict
+PASSED WITH ONE ADDED FIX: SHOULD-1 and SHOULD-2 of REV-B-NEXT-3 are fixed; MUST-1 (new, caused by SHOULD-1's fix) is fixed on branch
+`claude/rev-b-next-4` (journey.js +1, academic-flow.js filter). COORD: take this branch's two files, not `ebeeeb627` alone. No deploy.
