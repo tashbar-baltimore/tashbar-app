@@ -15,8 +15,11 @@ module.exports = async function (browser, openPage, K) {
     const ms = Date.now() - t0;
     if (!ok) out.fails.push('K-1 FIRST: a K boy on a K-1 Chromebook did not see PLAY within 8 seconds');
     await pg.waitForFunction(() => typeof BANK_ALL !== 'undefined' && Object.keys(BANK_ALL).length > 500, null, { timeout: 120000 }); await pg.waitForTimeout(15000);
-    const k = await require('./k1home.js')(pg); k.fails.forEach(f => out.fails.push('K-1 FIRST (after everything loaded): ' + f));
+    /* the lesson count first: k1home.js ends by putting the page back (tl-k1only off, the boy it found), so he is no longer K-1, and on this
+       K-1-first load Speed.js then reloads the page within 400 ms (on purpose). An evaluate after it could meet that reload: "Execution context
+       was destroyed" (FIX-KIT-FLAKES, candidate run 13 part 1). Same check, read before the page is put back. */
     const n = await pg.evaluate(() => Object.keys(BANK_ALL).length); if (n < 1000) out.fails.push('K-1 FIRST: only ' + n + ' lessons loaded');
+    const k = await require('./k1home.js')(pg); k.fails.forEach(f => out.fails.push('K-1 FIRST (after everything loaded): ' + f));
     errs.forEach(e => out.fails.push('K-1 FIRST page: ' + e));
     if (!out.fails.length) out.oks.push('K-1 first: on a K-1 Chromebook a K boy sees PLAY in ' + (ms / 1000).toFixed(1) + ' s; after everything loads the K-1 rules still hold and all ' + n + ' lessons are there');
   } catch (e) { out.fails.push('K-1 FIRST check crashed: ' + String(e).slice(0, 200)); }
