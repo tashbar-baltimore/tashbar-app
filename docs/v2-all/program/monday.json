@@ -15,6 +15,7 @@
   "LOOK": "2026-12-27"
  },
  "seats": {
+  "HALF-EXIT": "session_01MRZDZK5uNvLy5RR9sDuhUZ (lock claude/claim-half-exit)",
   "REV-K1-SHAPE-OVERHAUL-2": "session_01MRZDZK5uNvLy5RR9sDuhUZ (lock claude/claim-rev-k1-shape-overhaul-2 at db47a96f1)",
   "K1-MARKET": "session_01MRZDZK5uNvLy5RR9sDuhUZ: Market Street pre-reader layer (K1-G1-TRANSFER); lock claude/claim-k1-market; base 7fbe51251 + MARKET-COUNTER-FIX.patch",
   "REV-K1-NUMBER-OVERHAUL": "NOT PASSED on 1688bc8d5 (session_01MRZDZK5uNvLy5RR9sDuhUZ: MUST-1 a miss wiped by waiting, SHOULD-1 bonus); fixed in proof 2, see REV-K1-NUMBER-OVERHAUL-2",
