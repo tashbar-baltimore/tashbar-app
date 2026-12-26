@@ -1,0 +1,29 @@
+{
+  "seat": "REV-K1-BAKERY",
+  "reviewer": "Enterprise session_01JPKZXDSYPw7HZBdZUg2t7c (built none of the Bakery or K1-BAKERY; wrote the K1-AUDITION 3c findings it answers)",
+  "exact": "88c773ef790382ca1323974cd548f54a0b7654bf",
+  "builder": "session_016N866reQwYaBYvAnTjJq5X",
+  "when": "2026-12-26 00:20 UTC",
+  "verdict": "NOT PASSED",
+  "must": [
+    "MUST-1 (cue lines overlap): the Watch me's own spoken lines are cut by its next step. Cut demo: 'Watch me. One cut, right through the middle.' is cut after 1.7 s by '2 pieces, the same size.' in 3 of 3 runs with sound (1366 twice, 390 once); box demo / Watch again: 'Watch me. 3 quarters are 3 pieces.' is cut after 2.0 s by the count '1' (390 run and 1366 reload run). showCut/showBox speak on fixed timers (1100-1700 ms steps) without waiting for the line. Fix: wait for the line to end (the file's own quiet()) before the next spoken step, keep the hand moving meanwhile; a test with a stand-in voice that counts cut lines (docs/v2-all/handoffs/rev-k1-bakery/voice.js logs CUT)."
+  ],
+  "checked_ok": [
+    "Watch me before the first box and the first cut, on his pie: a hand taps each piece up with big 1, 2, 3 and taps Send; the cut is drawn by the hand; muted (STAGE.mute, the Sound off flag) it shows everything and runs on its own clock (5.3-8.3 s muted, 7.2-11.9 s with sound).",
+    "Real input: cuts by real mouse drags (1366) and real touch drags (390, CDP touch events), boxes by real clicks/taps on pieces and Send; 3 runs to the end card, 0 page errors.",
+    "Guided copy never counts: after each Watch me the same order is his, firsts 0->0 on it, and no answer is sent (STAGE.report never called for it: reports = his own first tries only, 7 of 7 in a perfect run, matching firsts 7). A guided copy missed twice: reteach, then right, still firsts unchanged.",
+    "A first miss stays a miss: 1366 miss -> 16 s idle (order said once more at ~10 s) -> right: firsts unchanged, one wrong report, no right report. 390 miss twice -> Watch again (Got it disabled until the showing ends: 4.3 s muted, 10.1 s with sound) -> 16 s idle -> right: firsts unchanged.",
+    "No half-done on exit: reloading in the middle of the first Watch me leaves bk-watch unset (null before and after) and the Watch me comes again; nothing marks the kind watched until the showing ends; half-done is posted only by Back to the lesson.",
+    "Replay / next morning: a second morning on the same device shows no Watch me (bk-watch {box:1,cut:1}); the end card has Back to the lesson, Ticket Rush (2+ stars), Ride the deliveries; the card is short and said.",
+    "Stars from his own orders: a perfect run with 2 guided = 7 of 7 own first tries = 3 stars."
+  ],
+  "should": [
+    "SHOULD-1: after that perfect run the card says and shows '7 of 9 right the first time.' (two were guided copies he could not get first). Say his own: '7 of 7' or 'Every one right the first time'.",
+    "SHOULD-2 (owner depth overlap, read-only): G-BAKE's unmerged depth branch claude/vigilant-galileo-rpwtiy (74ca36da1) conflicts with this change in 4 hunks of game.js (the rush/news line, the stars line, the end card, window.__bake) and in bakery.css. Its master orders and bakery window unlock on stars computed the OLD way (firsts >= RUN+1); merged naively, a first-morning boy with 2 guided copies could never reach 3 stars. Whoever merges second keeps the own-orders star rule and decides how the depth's window/'You fixed' lines fit the short spoken card. Route: G-BAKE owner session_013cXNjfPWmyqtpC5MsJMnBS and COORD."
+  ],
+  "notes": [
+    "'Now you! <order>' is cut when he answers before it ends (his own action; acceptable). The shared stage's praise ('You really know this now!') is cut by the next order line: pre-existing in stage.js, not this change."
+  ],
+  "limits": ["Sound not heard: a stand-in voice logs start, end and cuts (300 ms + 70 ms a character).", "v2/tests/bakery.js on the exact commit: see the board note (long run).", "Ticket Rush and the delivery ride not played."],
+  "probe": "docs/v2-all/handoffs/rev-k1-bakery/kb-play.js + voice.js: node kb-play.js W H tag missAt idleAt [reload]; MUTE=1 muted; AGAIN=1 second morning; built from the exact commit with v2/build.js"
+}
