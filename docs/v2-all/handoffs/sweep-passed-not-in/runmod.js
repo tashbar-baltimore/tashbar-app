@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();let r;try{r=await require(process.argv[2])(b);}catch(e){r={fails:['crashed '+e.message],oks:[]};}await b.close();console.log('FAILS',r.fails.length,'OKS',r.oks.length);r.fails.forEach(f=>console.log('FAIL',String(f).slice(0,250)));process.exit(r.fails.length?1:0);})();
