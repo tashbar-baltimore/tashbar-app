@@ -238,7 +238,7 @@
   "K1-BAKERY": "BUILT by session_016N866reQwYaBYvAnTjJq5X at exact 88c773ef790382ca1323974cd548f54a0b7654bf (claude/loving-fermat-s5fl8q; patch docs/v2-all/handoffs/k1-bakery/KB-PRELAYER.patch): Watch me + guided copy, moving reteach, idle re-ask, short spoken end card; bakery.js FAILS 0, probe FAILS 0",
   "REV-K1-BAKERY": "FREE: a fresh session (not session_016N866reQwYaBYvAnTjJq5X); play exact 88c773ef790382ca1323974cd548f54a0b7654bf B1 (?skill=MATH.GEO.L02.02&from=lesson) muted at 1366 and 390 on a clean device: the four K1-AUDITION 3c SHOULDs, a guided order never paid; lock claude/claim-rev-k1-bakery",
   "REV-K1-NUMBER-OVERHAUL-2": "FREE: a NEW fresh session (not session_016N866reQwYaBYvAnTjJq5X, not session_01MRZDZK5uNvLy5RR9sDuhUZ); check MUST-1 and SHOULD-1 and the proof 1b additions at exact 8db7ee37e925682cbb31409aad4c53194bafa7ad at 1366 and 390 (wrong then idle then right stays a miss; graduation new item; keyboard); lock claude/claim-rev-k1-number-overhaul-2",
-  "REV-K1-SNOW-2": "session_01T4M7XnZTz6DF62uWZKaGGp (claimed 2026-12-26 00:27 UTC; lock claude/claim-rev-k1-snow-2; fresh: built, fixed and reviewed none of Snowline): re-review of exact 3f017fce3 (MUST-1 coached gates out of his run, SHOULD-1 reached board word said), cold pre-reader play 1366 keys and 390 touch, a mutation"
+  "REV-K1-SNOW-2": "session_01T4M7XnZTz6DF62uWZKaGGp: DONE 2026-12-26 00:58 UTC, exact 3f017fce3 PASSED at 390 touch + muted (0 MUST, 0 SHOULD); 1366 keys not confirmed here (test key steering stalls in the parent too); record docs/v2-gallery/reviews/rev-k1-snow-2.json"
  },
  "owner": {
   "Math": {
