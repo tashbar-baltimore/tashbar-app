@@ -1,0 +1,67 @@
+ok   a "mic" verifier is refused (no automated speech scoring)
+ok   a "auto" verifier is refused (no automated speech scoring)
+ok   a "asr" verifier is refused (no automated speech scoring)
+ok   a "listener" verifier is refused (no automated speech scoring)
+ok   a "model" verifier is refused (no automated speech scoring)
+ok   a reader key that is not made-up is refused
+ok   mode, result and date are checked
+ok   refused events change nothing and are kept for the record of refusals
+ok   three right picks: recognition 3 of 3, spoken reading still 0, status learning (never mastery)
+ok   a read with no grown-up listening is kept apart (pending), not counted
+ok   a read right with help: guided, not mastery
+ok   replay never writes
+ok   the same item right 3 times is ONE item, not mastery (a lucky or memorised answer)
+ok   3 distinct unaided reads, grown-up verified: independent
+ok   the first spaced check is due the next day, not the same day
+ok   right on the spaced day: retained
+ok   then the next check in 3 days (1, 3, 7, 14)
+ok   a Not yet later: back to learning, repair tomorrow, the look-alike named
+ok   another reader's event never mixes into his record
+ok   counts keep spoken, pointing, self-read and replay apart
+ok   the dry-run migration never changes the 1.0 record
+ok   1.0 reads map honestly: 3 days unaided -> recheck once; pointing only -> learning
+ok   chapter, placement and repair leave the approved course unchanged
+ok   the ladder is versioned (ladder-103-b205edc3)
+ok   chapter 1 is the approved lesson 0: Alef and Beis, reads and picks kept apart
+ok   no Hebrew is written in the learning code: every word comes from the approved engine
+ok   the new 4-year-old starts at lesson 0 within 3 reads (not a long exam)
+ok   the 12-year-old who mixes Beis/Kaf starts at "Side by side: Beis and Kaf", never past his hidden gap
+ok   the fluent 12-year-old goes high in at most 16 reads, all right (no babyish recap)
+ok   novice4: never placed past the full 1.0 checkup
+ok   remedial12: never placed past the full 1.0 checkup
+ok   returning: never placed past the full 1.0 checkup
+ok   novice11: never placed past the full 1.0 checkup
+ok   twin10: never placed past the full 1.0 checkup
+ok   fluent12: never placed past the full 1.0 checkup
+ok   letters7: never placed past the full 1.0 checkup
+ok   mid9: never placed past the full 1.0 checkup
+ok   nek10: never placed past the full 1.0 checkup
+ok   sheva13: never placed past the full 1.0 checkup
+ok   rule11: never placed past the full 1.0 checkup
+ok   rule12: never placed past the full 1.0 checkup
+ok   the returning reader (who has lesson 0) would place at lesson 1
+ok   order: model, teach, guided, fresh, checkpoint
+ok   a short mission: at most 4 fresh reads and 3 picks
+ok   event carries every contract field (read)
+ok   event carries every contract field (read)
+ok   event carries every contract field (recognize)
+ok   event carries every contract field (recognize)
+ok   save and load resume the exact step
+ok   event carries every contract field (read)
+ok   repair shows a specific line: "Look again, then read it with the grown-up."
+ok   event carries every contract field (read)
+ok   event carries every contract field (recognize)
+ok   event carries every contract field (read)
+ok   event carries every contract field (recognize)
+ok   event carries every contract field (recognize)
+ok   a deliberate miss -> repair -> a fresh read with no help -> the chapter ends
+ok   the checkpoint says what he read alone (2 of 3) and when his first unaided right read was
+ok   picks are verifiedBy none; reads are verifiedBy adult
+ok   honest after chapter 1: Alef is "learning" (lesson 0 has only one oral item per letter; 3 distinct items come in later lessons)
+ok   two misses in a row: shortened, and the last scored step is a success
+ok   mic ready
+ok   blocked mic: pause with a recovery card
+ok   unplugged: pause with a recovery card
+ok   guardian said no: never pauses; adult-scored teaching goes on
+ok   the learning code never touches audio capture, the network or a database
+exit 0

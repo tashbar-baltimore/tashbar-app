@@ -1,0 +1,102 @@
+ok   1366 novice4: quick start: 1 placement answers (cap 16), 6 presses before the chapter
+ok   1366 novice4: day 1: decodable: every sign shown in lesson 0 uses only what is taught by then
+ok   1366 novice4: day 1: the chapter ends (22 steps), never loops
+ok   1366 novice4: day 1: miss -> reteach of the sign itself (repair:א) -> a fresh read alone (right/right/right)
+ok   1366 novice4: day 1: the fresh read after the reteach is unaided and adult-scored, not the repair itself
+ok   1366 novice4: day 1: "reads it alone" only with 3 different reads heard by the grown-up (none yet)
+ok   1366 novice4: day 1: a sign lit in a row counts as that sign, not as a new item per place (no place-keys)
+ok   1366 novice4: day 1: every tap and flight is recognition with no grown-up verification
+ok   1366 novice4: day 1: no silent mastery from taps: a skill he only tapped stays learning (none promoted)
+ok   1366 novice4: next day: chazara starts with a skill he missed (L:א)
+ok   1366 novice4: day 2: decodable: every sign shown in lesson 1 uses only what is taught by then
+ok   1366 novice4: day 2: the chapter ends (22 steps), never loops
+ok   1366 novice4: day 2: "reads it alone" only with 3 different reads heard by the grown-up (L:א 3, L:בּ 3)
+ok   1366 novice4: day 2: a sign lit in a row counts as that sign, not as a new item per place (no place-keys)
+ok   1366 novice4: day 2: every tap and flight is recognition with no grown-up verification
+ok   1366 novice4: day 2: no silent mastery from taps: a skill he only tapped stays learning (none promoted)
+ok   1366 novice4: day 2 is the real next lesson: lamp lit, so lesson 1 (got 1), played to its end (2 lessons done)
+ok   1366 novice4: no page errors (0)
+ok   390 novice11: quick start: 1 placement answers (cap 16), 6 presses before the chapter
+ok   390 novice11: day 1: decodable: every sign shown in lesson 0 uses only what is taught by then
+ok   390 novice11: day 1: the chapter ends (22 steps), never loops
+ok   390 novice11: day 1: miss -> reteach of the sign itself (repair:א) -> a fresh read alone (right/right/right)
+ok   390 novice11: day 1: the fresh read after the reteach is unaided and adult-scored, not the repair itself
+ok   390 novice11: day 1: "reads it alone" only with 3 different reads heard by the grown-up (none yet)
+ok   390 novice11: day 1: a sign lit in a row counts as that sign, not as a new item per place (no place-keys)
+ok   390 novice11: day 1: every tap and flight is recognition with no grown-up verification
+ok   390 novice11: day 1: no silent mastery from taps: a skill he only tapped stays learning (none promoted)
+ok   390 novice11: next day: chazara starts with a skill he missed (L:א)
+ok   390 novice11: day 2: decodable: every sign shown in lesson 1 uses only what is taught by then
+ok   390 novice11: day 2: the chapter ends (22 steps), never loops
+ok   390 novice11: day 2: "reads it alone" only with 3 different reads heard by the grown-up (L:א 3, L:בּ 3)
+ok   390 novice11: day 2: a sign lit in a row counts as that sign, not as a new item per place (no place-keys)
+ok   390 novice11: day 2: every tap and flight is recognition with no grown-up verification
+ok   390 novice11: day 2: no silent mastery from taps: a skill he only tapped stays learning (none promoted)
+ok   390 novice11: day 2 is the real next lesson: lamp lit, so lesson 1 (got 1), played to its end (2 lessons done)
+ok   390 novice11: no page errors (0)
+ok   1366 twin10: quick start: 8 placement answers (cap 16), 13 presses before the chapter
+ok   1366 twin10: day 1: decodable: every sign shown in lesson 12 uses only what is taught by then
+ok   1366 twin10: day 1: the chapter ends (32 steps), never loops
+ok   1366 twin10: day 1: miss -> reteach of the sign itself (repair:ו ן) -> a fresh read alone (right/right)
+ok   1366 twin10: day 1: the fresh read after the reteach is unaided and adult-scored, not the repair itself
+ok   1366 twin10: day 1: "reads it alone" only with 3 different reads heard by the grown-up (none yet)
+ok   1366 twin10: day 1: a sign lit in a row counts as that sign, not as a new item per place (no place-keys)
+ok   1366 twin10: day 1: every tap and flight is recognition with no grown-up verification
+ok   1366 twin10: day 1: look-alike lesson: the lamp sign makes him tell a pair apart (L:ו/L:ן, L:ז/L:ן, L:ם/L:ס); lamp read: L:ו, L:ן
+ok   1366 twin10: day 1: twin miss at the lamp: the Not yet is pinned on the newer twin (L:ן); the other only as context
+ok   1366 twin10: day 1: same-day right after the reteach does not clear L:ן's repair: it comes back the next day
+ok   1366 twin10: day 1: the lamp retry after the reteach is a fresh read, not an echo of the pair just said in the same order (gate:ו ן then gate:ן ו)
+ok   1366 twin10: day 1: no silent mastery from taps: a skill he only tapped stays learning (none promoted)
+ok   1366 twin10: next day: chazara starts with a skill he missed (L:ן)
+ok   1366 twin10: day 2: decodable: every sign shown in lesson 13 uses only what is taught by then
+ok   1366 twin10: day 2: the chapter ends (24 steps), never loops
+ok   1366 twin10: day 2: "reads it alone" only with 3 different reads heard by the grown-up (L:נ 3, L:ן 3, L:ו 3, L:ס 3)
+ok   1366 twin10: day 2: a sign lit in a row counts as that sign, not as a new item per place (no place-keys)
+ok   1366 twin10: day 2: every tap and flight is recognition with no grown-up verification
+ok   1366 twin10: day 2: no silent mastery from taps: a skill he only tapped stays learning (none promoted)
+ok   1366 twin10: day 2 is the real next lesson: lamp lit, so lesson 13 (got 13), played to its end (2 lessons done)
+ok   1366 twin10: no page errors (0)
+ok   390 remedial12: quick start: 6 placement answers (cap 16), 11 presses before the chapter
+ok   390 remedial12: day 1: decodable: every sign shown in lesson 11 uses only what is taught by then
+ok   390 remedial12: day 1: the chapter ends (30 steps), never loops
+ok   390 remedial12: day 1: miss -> reteach of the sign itself (repair:כּ) -> second miss: back to its teaching, then once more
+ok   390 remedial12: day 1: the fresh read after the reteach is unaided and adult-scored, not the repair itself
+ok   390 remedial12: day 1: miss -> reteach of the sign itself (repair:בּ כּ) -> third miss: the lamp waits for next time, no loop
+ok   390 remedial12: day 1: the fresh read after the reteach is unaided and adult-scored, not the repair itself
+ok   390 remedial12: day 1: "reads it alone" only with 3 different reads heard by the grown-up (none yet)
+ok   390 remedial12: day 1: a sign lit in a row counts as that sign, not as a new item per place (no place-keys)
+ok   390 remedial12: day 1: every tap and flight is recognition with no grown-up verification
+ok   390 remedial12: day 1: look-alike lesson: the lamp sign makes him tell a pair apart (L:בּ/L:כּ, L:ג/L:נ, L:ט/L:מ); lamp read: L:בּ, L:כּ
+ok   390 remedial12: day 1: no silent mastery from taps: a skill he only tapped stays learning (none promoted)
+ok   390 remedial12: next day: chazara starts with a skill he missed (none outside today's lesson)
+ok   390 remedial12: next day: L:כּ is taught again by today's own lesson 11 (teach: בּ כּ ג נ ט מ), not asked cold as chazara first
+ok   390 remedial12: day 2: decodable: every sign shown in lesson 11 uses only what is taught by then
+ok   390 remedial12: day 2: the chapter ends (29 steps), never loops
+ok   390 remedial12: day 2: miss -> reteach of the sign itself (repair:כּ) -> second miss: back to its teaching, then once more
+ok   390 remedial12: day 2: the fresh read after the reteach is unaided and adult-scored, not the repair itself
+ok   390 remedial12: day 2: miss -> reteach of the sign itself (repair:בּ כּ) -> third miss: the lamp waits for next time, no loop
+ok   390 remedial12: day 2: the fresh read after the reteach is unaided and adult-scored, not the repair itself
+ok   390 remedial12: day 2: "reads it alone" only with 3 different reads heard by the grown-up (none yet)
+ok   390 remedial12: day 2: a sign lit in a row counts as that sign, not as a new item per place (no place-keys)
+ok   390 remedial12: day 2: every tap and flight is recognition with no grown-up verification
+ok   390 remedial12: day 2: look-alike lesson: the lamp sign makes him tell a pair apart (L:בּ/L:כּ, L:ג/L:נ, L:ט/L:מ); lamp read: L:בּ, L:כּ
+ok   390 remedial12: day 2: no silent mastery from taps: a skill he only tapped stays learning (none promoted)
+ok   390 remedial12: day 2 is the real next lesson: lamp NOT lit, so lesson 11 again (got 11), played to its end (0 lessons done)
+ok   390 remedial12: no page errors (0)
+ok   1366 sheva13: quick start: 16 placement answers (cap 16), 21 presses before the chapter
+ok   1366 sheva13: day 1: decodable: every sign shown in lesson 45 uses only what is taught by then
+ok   1366 sheva13: day 1: the chapter ends (19 steps), never loops
+ok   1366 sheva13: day 1: "reads it alone" only with 3 different reads heard by the grown-up (L:נ 3, L:שׂ 4, L:ז 4, L:ר 5, RU:quiet 9, N:shuruk 4, L:שׁ 3, N:kometz 12, B:שָׁ 3, L:בּ 6, L:מ 3, B:מָ 3, L:ל 3, RU:sheva 8)
+ok   1366 sheva13: day 1: a sign lit in a row counts as that sign, not as a new item per place (no place-keys)
+ok   1366 sheva13: day 1: every tap and flight is recognition with no grown-up verification
+ok   1366 sheva13: day 1: no silent mastery from taps: a skill he only tapped stays learning (none promoted)
+ok   1366 sheva13: next day: chazara starts with a skill he missed (none outside today's lesson)
+ok   1366 sheva13: day 2: decodable: every sign shown in lesson 46 uses only what is taught by then
+ok   1366 sheva13: day 2: the chapter ends (24 steps), never loops
+ok   1366 sheva13: day 2: "reads it alone" only with 3 different reads heard by the grown-up (L:א 6, L:נ 5, L:שׂ 4, L:ז 5, L:ר 8, N:segol 4, RU:quiet 15, N:shuruk 5, L:שׁ 5, N:kometz 17, B:שָׁ 5, L:בּ 8, N:chirik 3, RU:yud 3, L:מ 6, B:מָ 4, L:ל 4, RU:sheva 10, N:cholam 6, N:tzeirei 6, L:ק 4, L:ע 3, N:pasach 7, RU:chataf 7, L:ח 3)
+ok   1366 sheva13: day 2: a sign lit in a row counts as that sign, not as a new item per place (no place-keys)
+ok   1366 sheva13: day 2: every tap and flight is recognition with no grown-up verification
+ok   1366 sheva13: day 2: no silent mastery from taps: a skill he only tapped stays learning (none promoted)
+ok   1366 sheva13: day 2 is the real next lesson: lamp lit, so lesson 46 (got 46), played to its end (2 lessons done)
+ok   1366 sheva13: no page errors (0)
+exit 0

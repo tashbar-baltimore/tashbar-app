@@ -1,0 +1,144 @@
+ok   1366-struggle read: Hebrew, signs and buttons all on screen
+ok   1366-struggle read: the guide's bubble covers nothing he reads
+ok   1366-struggle read: Hebrew, signs and buttons all on screen
+ok   1366-struggle read: the guide's bubble covers nothing he reads
+ok   1366-struggle read: Hebrew, signs and buttons all on screen
+ok   1366-struggle read: the guide's bubble covers nothing he reads
+ok   1366-struggle teach: Hebrew, signs and buttons all on screen
+ok   1366-struggle teach: the guide's bubble covers nothing he reads
+ok   1366-struggle row: Hebrew, signs and buttons all on screen
+ok   1366-struggle row: the guide's bubble covers nothing he reads
+ok   1366-struggle row: Hebrew, signs and buttons all on screen
+ok   1366-struggle row: the guide's bubble covers nothing he reads
+ok   1366-struggle row: Hebrew, signs and buttons all on screen
+ok   1366-struggle row: the guide's bubble covers nothing he reads
+ok   1366-struggle row: Hebrew, signs and buttons all on screen
+ok   1366-struggle row: the guide's bubble covers nothing he reads
+ok   1366-struggle row: Hebrew, signs and buttons all on screen
+ok   1366-struggle row: the guide's bubble covers nothing he reads
+ok   1366-struggle row: Hebrew, signs and buttons all on screen
+ok   1366-struggle row: the guide's bubble covers nothing he reads
+ok   1366-struggle row: Hebrew, signs and buttons all on screen
+ok   1366-struggle row: the guide's bubble covers nothing he reads
+ok   1366-struggle row: Hebrew, signs and buttons all on screen
+ok   1366-struggle row: the guide's bubble covers nothing he reads
+ok   1366-struggle gate: Hebrew, signs and buttons all on screen
+ok   1366-struggle gate: the letters from right to left are the names the grown-up reads (screen Vov, Zayin; strip Vov, Zayin)
+ok   1366-struggle gate: the guide's bubble covers nothing he reads
+ok   1366-struggle repair: Hebrew, signs and buttons all on screen
+ok   1366-struggle repair: the guide's bubble covers nothing he reads
+ok   1366-struggle read: Hebrew, signs and buttons all on screen
+ok   1366-struggle read: the guide's bubble covers nothing he reads
+ok   1366-struggle repair: Hebrew, signs and buttons all on screen
+ok   1366-struggle repair: the guide's bubble covers nothing he reads
+ok   1366-struggle read: Hebrew, signs and buttons all on screen
+ok   1366-struggle read: the guide's bubble covers nothing he reads
+ok   1366-struggle repair: Hebrew, signs and buttons all on screen
+ok   1366-struggle repair: the guide's bubble covers nothing he reads
+ok   1366-struggle read: Hebrew, signs and buttons all on screen
+ok   1366-struggle read: the guide's bubble covers nothing he reads
+ok   1366-struggle repair: Hebrew, signs and buttons all on screen
+ok   1366-struggle repair: the guide's bubble covers nothing he reads
+ok   1366-struggle read: Hebrew, signs and buttons all on screen
+ok   1366-struggle read: the guide's bubble covers nothing he reads
+ok   1366-struggle repair: Hebrew, signs and buttons all on screen
+ok   1366-struggle repair: the guide's bubble covers nothing he reads
+ok   1366-struggle read: Hebrew, signs and buttons all on screen
+ok   1366-struggle read: the guide's bubble covers nothing he reads
+ok   1366-struggle repair: Hebrew, signs and buttons all on screen
+ok   1366-struggle repair: the guide's bubble covers nothing he reads
+ok   1366-struggle read: Hebrew, signs and buttons all on screen
+ok   1366-struggle read: the guide's bubble covers nothing he reads
+ok   1366-struggle gate: Hebrew, signs and buttons all on screen
+ok   1366-struggle gate: the letters from right to left are the names the grown-up reads (screen Zayin, Vov; strip Zayin, Vov)
+ok   1366-struggle gate: the guide's bubble covers nothing he reads
+ok   1366-struggle read: Hebrew, signs and buttons all on screen
+ok   1366-struggle read: the guide's bubble covers nothing he reads
+ok   1366-struggle read: Hebrew, signs and buttons all on screen
+ok   1366-struggle read: the guide's bubble covers nothing he reads
+ok   1366-struggle read: Hebrew, signs and buttons all on screen
+ok   1366-struggle read: the guide's bubble covers nothing he reads
+ok   1366-struggle read: Hebrew, signs and buttons all on screen
+ok   1366-struggle read: the guide's bubble covers nothing he reads
+ok   1366-struggle run: the sign (91px), Shmuli in front of the closed gate, Right / Not yet all on screen, nothing on top of the sign
+ok   1366-struggle road: lane C run is the one movement path (bare, on Shmuli), nothing counted yet
+ok   1366-struggle road: 3 s idle, his keys and a tap on the scene: Shmuli stays (x 68 -> 68), no event
+ok   1366-struggle road: one Right = 1 skill event(s), one attemptId, one step (x 68 -> 130); all 1 sent again: none moves (x 130, 1 dup)
+ok   1366-struggle road: Not yet, then read together (help): Shmuli does not move (x 130, 130, 130); help counted as help, never his own step
+ok   1366-struggle road: reload -> CONTINUE: Shmuli at the same place at once (x 130 -> 130), no event sent again, the same counts
+ok   1366-struggle road: grown-up panel open and closed: nothing moved or counted
+SEEN {"open":1,"read":13,"teach":1,"pick":2,"fly":1,"row":8,"gate":2,"gateMissed":1,"repair":6,"gapMissed":5,"run":8,"end":1}
+{"gap1":["repair ו ז","read:easy א","repair א","read:easy בּ","repair בּ","read:easy ג  בּ  א  ז","repair ג  בּ  א  ז","read:easy ו  ז  א  בּ","repair ו  ז  א  בּ","read:easy ג  בּ  א  ז","repair ג  בּ  א  ז","read ג  בּ  א  ז"],"said":"Welcome back! Press the gold button.","steps":["gate ז ו","read א","read ו  ז  א  בּ","read ג  בּ  א  ז","read בּ","run ו","end"],"unaidedRight":33,"reads":"right,right,right,right,right,right,right,right,right,right,right+aid,right,right,right,right,right,right,right,right,notyet,notyet,right+aid,right+aid,notyet,right+aid,notyet,right+aid,notyet,right+aid,notyet,right+aid,notyet,right+aid,right,right,right,right,right,right,right,right,notyet,right+aid,right,right,right,right,right,right,right","gates":2,"after2":false,"easy":0,"passed":true,"last":"right arcade:ו"}
+FAIL 1366 STRUGGLING (every read alone Not yet) + three gate misses: teaching again after the 2nd, the gate 3 times, the lamp waits, and he ends on an easy success read ({"gap1":["repair ו ז","read:easy א","repair א","read:easy בּ","repair בּ","read:easy ג  בּ  א  ז","repair ג  בּ  א  ז","read:easy ו  ז  א  בּ","repair ו  ז  א  בּ","read:easy ג  בּ  א  ז","repair ג  בּ  א  ז","read ג  בּ  א  ז"],"said":"Welcome back! Press the gold button.","steps":["gate ז ו","read א","read ו  ז  א  בּ","read ג  בּ  א  ז","read בּ","run ו","end"],"unaidedRight":33,"reads":"right,right,right,right,right,right,right,right,right,right,right+aid,right,right,right,right,right,right,right,right,notyet,notyet,right+aid,right+aid,notyet,right+aid,notyet,right+aid,notyet,right+aid,notyet,right+aid,notyet,right+aid,right,right,right,right,right,right,right,right,notyet,right+aid,right,right,right,right,right,right,right","gates":2,"after2":false,"easy":0,"passed":true,"last":"right arcade:ו"})
+ok   390-struggle read: Hebrew, signs and buttons all on screen
+ok   390-struggle read: the guide's bubble covers nothing he reads
+ok   390-struggle read: Hebrew, signs and buttons all on screen
+ok   390-struggle read: the guide's bubble covers nothing he reads
+ok   390-struggle read: Hebrew, signs and buttons all on screen
+ok   390-struggle read: the guide's bubble covers nothing he reads
+ok   390-struggle teach: Hebrew, signs and buttons all on screen
+ok   390-struggle teach: the guide's bubble covers nothing he reads
+ok   390-struggle row: Hebrew, signs and buttons all on screen
+ok   390-struggle row: the guide's bubble covers nothing he reads
+ok   390-struggle row: Hebrew, signs and buttons all on screen
+ok   390-struggle row: the guide's bubble covers nothing he reads
+ok   390-struggle row: Hebrew, signs and buttons all on screen
+ok   390-struggle row: the guide's bubble covers nothing he reads
+ok   390-struggle row: Hebrew, signs and buttons all on screen
+ok   390-struggle row: the guide's bubble covers nothing he reads
+ok   390-struggle row: Hebrew, signs and buttons all on screen
+ok   390-struggle row: the guide's bubble covers nothing he reads
+ok   390-struggle row: Hebrew, signs and buttons all on screen
+ok   390-struggle row: the guide's bubble covers nothing he reads
+ok   390-struggle row: Hebrew, signs and buttons all on screen
+ok   390-struggle row: the guide's bubble covers nothing he reads
+ok   390-struggle row: Hebrew, signs and buttons all on screen
+ok   390-struggle row: the guide's bubble covers nothing he reads
+ok   390-struggle gate: Hebrew, signs and buttons all on screen
+ok   390-struggle gate: the letters from right to left are the names the grown-up reads (screen Vov, Zayin; strip Vov, Zayin)
+ok   390-struggle gate: the guide's bubble covers nothing he reads
+ok   390-struggle repair: Hebrew, signs and buttons all on screen
+ok   390-struggle repair: the guide's bubble covers nothing he reads
+ok   390-struggle read: Hebrew, signs and buttons all on screen
+ok   390-struggle read: the guide's bubble covers nothing he reads
+ok   390-struggle repair: Hebrew, signs and buttons all on screen
+ok   390-struggle repair: the guide's bubble covers nothing he reads
+ok   390-struggle read: Hebrew, signs and buttons all on screen
+ok   390-struggle read: the guide's bubble covers nothing he reads
+ok   390-struggle repair: Hebrew, signs and buttons all on screen
+ok   390-struggle repair: the guide's bubble covers nothing he reads
+ok   390-struggle read: Hebrew, signs and buttons all on screen
+ok   390-struggle read: the guide's bubble covers nothing he reads
+ok   390-struggle repair: Hebrew, signs and buttons all on screen
+ok   390-struggle repair: the guide's bubble covers nothing he reads
+ok   390-struggle read: Hebrew, signs and buttons all on screen
+ok   390-struggle read: the guide's bubble covers nothing he reads
+ok   390-struggle repair: Hebrew, signs and buttons all on screen
+ok   390-struggle repair: the guide's bubble covers nothing he reads
+ok   390-struggle read: Hebrew, signs and buttons all on screen
+ok   390-struggle read: the guide's bubble covers nothing he reads
+ok   390-struggle repair: Hebrew, signs and buttons all on screen
+ok   390-struggle repair: the guide's bubble covers nothing he reads
+ok   390-struggle read: Hebrew, signs and buttons all on screen
+ok   390-struggle read: the guide's bubble covers nothing he reads
+ok   390-struggle gate: Hebrew, signs and buttons all on screen
+ok   390-struggle gate: the letters from right to left are the names the grown-up reads (screen Zayin, Vov; strip Zayin, Vov)
+ok   390-struggle gate: the guide's bubble covers nothing he reads
+ok   390-struggle read: Hebrew, signs and buttons all on screen
+ok   390-struggle read: the guide's bubble covers nothing he reads
+ok   390-struggle read: Hebrew, signs and buttons all on screen
+ok   390-struggle read: the guide's bubble covers nothing he reads
+ok   390-struggle read: Hebrew, signs and buttons all on screen
+ok   390-struggle read: the guide's bubble covers nothing he reads
+ok   390-struggle read: Hebrew, signs and buttons all on screen
+ok   390-struggle read: the guide's bubble covers nothing he reads
+ok   390-struggle run: the sign (93px), Shmuli in front of the closed gate, Right / Not yet all on screen, nothing on top of the sign
+ok   390-struggle road: lane C run is the one movement path (bare, on Shmuli), nothing counted yet
+ok   390-struggle road: 3 s idle, his keys and a tap on the scene: Shmuli stays (x 6 -> 6), no event
+ok   390-struggle road: one Right = 1 skill event(s), one attemptId, one step (x 6 -> 16); all 1 sent again: none moves (x 16, 1 dup)
+ok   390-struggle road: Not yet, then read together (help): Shmuli does not move (x 16, 16, 16); help counted as help, never his own step
+ok   390-struggle road: reload -> CONTINUE: Shmuli at the same place at once (x 16 -> 16), no event sent again, the same counts
+ok   390-struggle road: grown-up panel open and closed: nothing moved or counted
+SEEN {"open":1,"read":13,"teach":1,"pick":2,"fly":1,"row":8,"gate":2,"gateMissed":1,"repair":6,"gapMissed":5,"run":8,"end":1}
+{"gap1":["repair ו ז","read:easy א","repair א","read:easy בּ","repair בּ","read:easy ג  בּ  א  ז","repair ג  בּ  א  ז","read:easy ו  ז  א  בּ","repair ו  ז  א  בּ","read:easy ג  בּ  א  ז","repair ג  בּ  א  ז","read ג  בּ  א  ז"],"said":"Welcome back! Press the gold button.","steps":["gate ז ו","read א","read ו  ז  א  בּ","read ג  בּ  א  ז","read בּ","run ז","end"],"unaidedRight":33,"reads":"right,right,right,right,right,right,right,right,right,right,right+aid,right,right,right,right,right,right,right,right,notyet,notyet,right+aid,right+aid,notyet,right+aid,notyet,right+aid,notyet,right+aid,notyet,right+aid,notyet,right+aid,right,right,right,right,right,right,right,right,notyet,right+aid,right,right,right,right,right,right,right","gates":2,"after2":false,"easy":0,"passed":true,"last":"right arcade:ז"}
+FAIL 390 STRUGGLING (every read alone Not yet) + three gate misses: teaching again after the 2nd, the gate 3 times, the lamp waits, and he ends on an easy success read ({"gap1":["repair ו ז","read:easy א","repair א","read:easy בּ","repair בּ","read:easy ג  בּ  א  ז","repair ג  בּ  א  ז","read:easy ו  ז  א  בּ","repair ו  ז  א  בּ","read:easy ג  בּ  א  ז","repair ג  בּ  א  ז","read ג  בּ  א  ז"],"said":"Welcome back! Press the gold button.","steps":["gate ז ו","read א","read ו  ז  א  בּ","read ג  בּ  א  ז","read בּ","run ז","end"],"unaidedRight":33,"reads":"right,right,right,right,right,right,right,right,right,right,right+aid,right,right,right,right,right,right,right,right,notyet,notyet,right+aid,right+aid,notyet,right+aid,notyet,right+aid,notyet,right+aid,notyet,right+aid,notyet,right+aid,right,right,right,right,right,right,right,right,notyet,right+aid,right,right,right,right,right,right,right","gates":2,"after2":false,"easy":0,"passed":true,"last":"right arcade:ז"})

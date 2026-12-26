@@ -1,0 +1,19 @@
+{
+ "seat": "REV-B-NEXT-3",
+ "reviewer": "session_012D4Av6HF3r7TXAumKnNgpV",
+ "fresh": "built none of Royal Next; reviewed REV-B-NEXT; COORD asked for this re-check",
+ "exact": "c2c4bdb71c4bdd017fd7ce61e2b45d5fe026e2a2",
+ "verdict": "PASSED",
+ "must": [],
+ "should": [
+  "SHOULD-1 (journey.js miss()): when he misses the new gap reads after a 1st gate miss, their gap-2 re-reads land after the gate, so the gate is no longer last. A placed reader at 1366 and 390 read א, a row, a row and בּ after passing the gate. Fix: docs/v2-all/handoffs/rev-b-next-3/RN-GATE-LAST.patch (clamp a gap insert before the next gate). Tested: gate, run, end; play-royal 249, next 114, academic-flow 101 and new-reader 34 all 0 FAIL.",
+  "SHOULD-2: missed easy reads chain. After a 1st gate miss, a reader who misses them got 5 easy reads, some of them whole rows of 4 signs (easySign), and 16 steps before the gate came back. The rule says up to 2. Suggest: a missed gap read gets its repair only and no new easy read."
+ ],
+ "checked": [
+  "The 2 SHOULDs from REV-B-NEXT are done. (1) A placed reader's 1st gate miss gives the repair, then 2 signs he read alone today (א, בּ), then the gate, which he passes. In lesson 0 there are none (play-royal gap1:[] other:[]). (2) The lane B flow scripts reach consent and the mic check through For grown-ups, and the placement wrapper keeps B-NEXT's options.",
+  "The names nit (77c9e0a): the easy read's 'He should say' line uses namesOf.",
+  "All 8 suites match COORD's counts with 0 FAIL."
+ ],
+ "note": "play-royal's new gap check runs in lesson 0, where it is empty, so it cannot catch a gap bug. Add a placed-reader case.",
+ "deploy": "none"
+}

@@ -1,0 +1,115 @@
+ok   novice4: lands where the candidate placement lands (0: Meet Alef and Beis)
+ok   novice4: the first sign is the easiest one (Alef), one sign alone
+ok   novice4: never 3 misses in a row on new signs (most in a row: 1)
+ok   novice4: short: 1 placement reads, 1 signs in all
+ok   novice4: never placed past what he does not read (start 0, first gap 0)
+ok   novice4: ends on a success: together א
+ok   novice4: a breather is only a sign he already read right
+ok   remedial12: lands where the candidate placement lands (11: Side by side: Beis and Kaf)
+ok   remedial12: the first sign is the easiest one (Alef), one sign alone
+ok   remedial12: never 3 misses in a row on new signs (most in a row: 1)
+ok   remedial12: short: 5 placement reads, 6 signs in all
+ok   remedial12: never placed past what he does not read (start 11, first gap 11)
+ok   remedial12: ends on a success: read ז
+ok   remedial12: a breather is only a sign he already read right
+ok   returning: lands where the candidate placement lands (1: Meet Gimmel and Daled)
+ok   returning: the first sign is the easiest one (Alef), one sign alone
+ok   returning: never 3 misses in a row on new signs (most in a row: 1)
+ok   returning: short: 5 placement reads, 6 signs in all
+ok   returning: never placed past what he does not read (start 1, first gap 1)
+ok   returning: ends on a success: read בּ
+ok   returning: a breather is only a sign he already read right
+ok   novice11: lands where the candidate placement lands (0: Meet Alef and Beis)
+ok   novice11: the first sign is the easiest one (Alef), one sign alone
+ok   novice11: never 3 misses in a row on new signs (most in a row: 1)
+ok   novice11: short: 1 placement reads, 1 signs in all
+ok   novice11: never placed past what he does not read (start 0, first gap 0)
+ok   novice11: ends on a success: together א
+ok   novice11: a breather is only a sign he already read right
+ok   twin10: lands where the candidate placement lands (12: Side by side: Nun and Mem at the end)
+ok   twin10: the first sign is the easiest one (Alef), one sign alone
+ok   twin10: never 3 misses in a row on new signs (most in a row: 2)
+ok   twin10: short: 7 placement reads, 8 signs in all
+ok   twin10: never placed past what he does not read (start 12, first gap 12)
+ok   twin10: ends on a success: right כּ
+ok   twin10: a breather is only a sign he already read right
+ok   fluent12: lands where the candidate placement lands (102: The Chumash Hall)
+ok   fluent12: the first sign is the easiest one (Alef), one sign alone
+ok   fluent12: never 3 misses in a row on new signs (most in a row: 0)
+ok   fluent12: short: 17 placement reads, 17 signs in all
+ok   fluent12: never placed past what he does not read (start 102, first gap 1000000000)
+ok   fluent12: ends on a success: right וַיֹּאמֶר אֱלֹקִים יִקָּווּ הַמַּיִם מִתַּחַת הַשָּׁמַיִם אֶל־מָקוֹם אֶחָד וְתֵרָאֶה הַיַּבָּשָׁה וַיְהִי־כֵן
+ok   fluent12: a breather is only a sign he already read right
+ok   letters7: lands where the candidate placement lands (22: Meet Kometz and Pasach)
+ok   letters7: the first sign is the easiest one (Alef), one sign alone
+ok   letters7: never 3 misses in a row on new signs (most in a row: 2)
+ok   letters7: short: 10 placement reads, 12 signs in all
+ok   letters7: never placed past what he does not read (start 22, first gap 22)
+ok   letters7: ends on a success: read ר
+ok   letters7: a breather is only a sign he already read right
+ok   mid9: lands where the candidate placement lands (18: Side by side: Daled and Reish)
+ok   mid9: the first sign is the easiest one (Alef), one sign alone
+ok   mid9: never 3 misses in a row on new signs (most in a row: 1)
+ok   mid9: short: 7 placement reads, 8 signs in all
+ok   mid9: never placed past what he does not read (start 18, first gap 18)
+ok   mid9: ends on a success: read ן
+ok   mid9: a breather is only a sign he already read right
+ok   nek10: lands where the candidate placement lands (34: Meet Tzeirei and Segol)
+ok   nek10: the first sign is the easiest one (Alef), one sign alone
+ok   nek10: never 3 misses in a row on new signs (most in a row: 2)
+ok   nek10: short: 15 placement reads, 17 signs in all
+ok   nek10: never placed past what he does not read (start 34, first gap 34)
+ok   nek10: ends on a success: read אֵ
+ok   nek10: a breather is only a sign he already read right
+ok   sheva13: lands where the candidate placement lands (45: Meet Sheva)
+ok   sheva13: the first sign is the easiest one (Alef), one sign alone
+ok   sheva13: never 3 misses in a row on new signs (most in a row: 2)
+ok   sheva13: short: 14 placement reads, 16 signs in all
+ok   sheva13: never placed past what he does not read (start 45, first gap 45)
+ok   sheva13: ends on a success: read בִּימָה
+ok   sheva13: a breather is only a sign he already read right
+ok   rule11: lands where the candidate placement lands (70: A letter at the end)
+ok   rule11: the first sign is the easiest one (Alef), one sign alone
+ok   rule11: never 3 misses in a row on new signs (most in a row: 2)
+ok   rule11: short: 16 placement reads, 17 signs in all
+ok   rule11: never placed past what he does not read (start 70, first gap 72)
+ok   rule11: ends on a success: right אֲנִי
+ok   rule11: a breather is only a sign he already read right
+ok   rule12: lands where the candidate placement lands (32: The helper Yud)
+ok   rule12: the first sign is the easiest one (Alef), one sign alone
+ok   rule12: never 3 misses in a row on new signs (most in a row: 2)
+ok   rule12: short: 12 placement reads, 13 signs in all
+ok   rule12: never placed past what he does not read (start 32, first gap 32)
+ok   rule12: ends on a success: read שָׁנָה
+ok   rule12: a breather is only a sign he already read right
+ok   a new reader (4 or 11): ONE sign, then he starts at lesson 0 and the gate opens on reading it together
+ok   a reader who gets tired at any point (15 cases): never 3 misses in a row on new signs; a missed breather stops placement and the gate opens on reading together (5 stopped)
+ok   the candidate's own placement (no options) is unchanged: novice 2 reads, fluent 102
+ok   first miss: another way (aided), then the same sign fresh, 2 signs later
+ok   same sign missed twice: back to its teaching, then one more fresh read at once
+ok   a REVIEW sign (no teaching step today) missed twice is also taught again (the candidate only re-teaches new signs)
+ok   third miss: said together, no new try today; chazara tomorrow (at most 3 scored tries a sign a day)
+ok   2 misses in a row on different signs: the next read is one he reads alone, and the goal drops by one
+ok   the goal never drops below 2
+ok   the goal never drops below what he has already read + 1 (it is never "done" by a miss)
+ok   the easy sign: read alone today (not with help, not a miss, not the missed one)
+ok   a reader who misses every time: 3 scored tries on that sign, then aside (never a loop)
+ok   nothing yet: new, no stars
+ok   taps and flights: learning, no star (a tap is never reading)
+ok   read with help: "together", no star
+ok   read alone, grown-up heard: 1 star of 3, lit today
+ok   the same sign again the same day is still 1 different read
+ok   3 different reads alone (another item, or the same on another day): mastered, gold
+ok   right again on a later day: kept (he remembers it)
+ok   a Not yet alone later: back to learning, fix it, stars reset (honest)
+ok   the mastery rule is written in plain words for the grown-up
+ok   one line says where he is: land, lesson n of m, step
+ok   the road for him: this land now, the rest ahead (no words he must read)
+ok   trouble: a sign missed twice, and what the grown-up said he mixed it with
+ok   today's chazara: the missed sign is due the next day, as a fix
+ok   the next lesson is named
+ok   at the last lesson: every earlier land done, no next
+ok   the lands cover every lesson once
+ok   next.js touches no DOM, microphone, network, storage or machine voice
+ok   next.js writes no Hebrew of its own (every sign comes from the approved engine)
+exit 0

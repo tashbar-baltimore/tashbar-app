@@ -1,0 +1,13 @@
+diff --git a/kriah-site/public/royal/journey.js b/kriah-site/public/royal/journey.js
+index 70762d0..aafd9b9 100644
+--- a/kriah-site/public/royal/journey.js
++++ b/kriah-site/public/royal/journey.js
+@@ -502,7 +502,7 @@ function nextMiss(it, c, n){ const NX = window.RoyalNext; if(!NX) return null; c
+     : x.easy ? {t:'read', it:{show:x.show, say:namesOf(x.show), kind:'name'}, easy:true} : {t:'read', it, again:true, gap:x.gap}); }
+ function miss(it, c){ const key = it.show, n = c.misses[key] = (c.misses[key] || 0) + 1; save();
+   const nx = nextMiss(it, c, n);
+-  if(nx){ let at = c.k + 1; nx.forEach(x => { const g = x.gap || 0; delete x.gap; const j = g ? Math.min(c.steps.length, at + g) : at; c.steps.splice(j, 0, x); if(!g) at = j + 1; }); save(); return step(); }
++  if(nx){ let at = c.k + 1; nx.forEach(x => { const g = x.gap || 0; delete x.gap; const ng = c.steps.findIndex((y, i) => i > c.k && y && y.t === 'gate'), j = g ? Math.min(ng > 0 ? ng : c.steps.length, at + g) : at;   /* REV-B-NEXT-3: a gap re-read never lands after the gate (the gate stays last) */ c.steps.splice(j, 0, x); if(!g) at = j + 1; }); save(); return step(); }
+   const m2 = n === 2 && (lessonOf(c.lesson).meet || []).find(m => (m.glyph || m.t) === key);   // Royal Next: the same sign missed twice goes back to its teaching, then one more fresh read
+   if(m2){ c.steps.splice(c.k + 1, 0, {t:'teach', it:m2, back:1}, {t:'read', it, again:true}); save(); return step(); }
+   c.steps.splice(c.k + 1, 0, {t:'repair', it, n}); if(n < 2) c.steps.splice(Math.min(c.steps.length - 1, c.k + 3), 0, {t:'read', it, again:true});

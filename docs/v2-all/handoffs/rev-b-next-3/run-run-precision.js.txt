@@ -1,0 +1,21 @@
+ok   1366 keys: reached a road run
+ok   1366 keys: reload mid-run: no event sent again (6 -> 6), totals, weeks and rate unchanged
+ok   1366 keys: every run event carries its press's attemptId; all skill events of one press share one activeMs, no skill twice (7 presses, 7 skill events)
+ok   1366 keys: presses made 7 = physical reads in the log 7
+ok   1366 keys: the read-together press after the Not yet is help with no reading time (1)
+ok   1366 keys: B's totals count 6 reads alone + 1 with help (skill observations kept apart: +6)
+ok   1366 keys: hidden page and open panel are not reading time (activeMs 672, 1218, 1263, 1215, 1217, 1126 ms; on screen 515, 2726, 2794, 1215, 1222, 531 ms)
+ok   1366 keys: one rate, B's: 53.6 a minute from 6 timed reads alone in 6.7 s (5 right)
+ok   1366 keys: A's screens show no rate of their own
+ok   1366 keys: no page errors (), no offsite requests (0)
+ok   390 touch: reached a road run
+ok   390 touch: reload mid-run: no event sent again (6 -> 6), totals, weeks and rate unchanged
+ok   390 touch: every run event carries its press's attemptId; all skill events of one press share one activeMs, no skill twice (7 presses, 7 skill events)
+ok   390 touch: presses made 7 = physical reads in the log 7
+ok   390 touch: the read-together press after the Not yet is help with no reading time (1)
+ok   390 touch: B's totals count 6 reads alone + 1 with help (skill observations kept apart: +6)
+ok   390 touch: hidden page and open panel are not reading time (activeMs 705, 1257, 1285, 1263, 1265, 1177 ms; on screen 556, 2764, 2818, 1264, 1268, 585 ms)
+ok   390 touch: one rate, B's: 51.8 a minute from 6 timed reads alone in 7 s (5 right)
+ok   390 touch: A's screens show no rate of their own
+ok   390 touch: no page errors (), no offsite requests (0)
+exit 0

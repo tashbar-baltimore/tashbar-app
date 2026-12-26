@@ -1,0 +1,27 @@
+ok   records.js and ladder.js are loaded and called (placement, every event checked)
+ok   skillmap.js wired: the grown-up panel shows "n of 3 different items" per skill
+ok   1366 novice4: placed at lesson 0 (bench: 0) after 1 reads
+ok   390 remedial12: placed at lesson 11 (bench: 11) after 6 reads
+ok   1366 returning: placed at lesson 1 (bench: 1) after 6 reads
+ok   390 fluent12: placed at lesson 102 (bench: 102) after 17 reads
+ok   1366 novice4: strip held in one place on every scored screen (0,682,1366,86)
+ok   1366 novice4: strip on top and Hebrew never under it
+ok   recognition kept apart: 10 tap/flight events, all verifiedBy none
+ok   oral evidence: 19 adult-scored reads, none from the microphone
+ok   the miss: Not yet, then a repair with help, then a fresh read of it
+ok   records.js refused no event
+ok   "3 different items" counts different written items, not the same one under read:/again:/gate:
+ok   grown-up panel keeps read-aloud and tapped/flown apart
+ok   grown-up panel shows progress toward 3 different unaided reads per skill (RoyalSkillMap)
+ok   no page errors (0), no offsite requests (0)
+ok   390 remedial12: strip held in one place on every scored screen (0,726,390,118)
+ok   390 remedial12: strip on top and Hebrew never under it
+ok   390 remedial12: "3 different items" means 3 different written items
+ok   390 remedial12: every event names a real ladder skill
+ok   after 3 unaided rights then a Not yet the next day: panel says "learning", records.js says "learning"
+ok   1366: reopened on the same step (together 3 -> together 3), button "CONTINUE"
+ok   1366: a Right pressed just before closing is not asked again (before read 8, events +1; after reopen read 9)
+ok   390: reopened on the same step (together 3 -> together 3), button "CONTINUE"
+ok   390: a Right pressed just before closing is not asked again (before read 8, events +1; after reopen read 9)
+ok   every lamp sign (103 lessons) is Hebrew only and records only real skills
+exit 0

@@ -1,0 +1,253 @@
+ok   1366-novice-keys: home shows a real picture (kk-kingdom-map.webp)
+ok   1366-novice-keys: after the name he reads at once (no microphone or recording screens; the grown-up listens)
+ok   1366-novice-keys: placement never says "Good." after a Not yet or a wrong tap (REV-ROYAL-NEXT MUST-1)
+ok   1366-novice-keys: placement ends with the gate open (the picture changes)
+ok   1366-novice-keys: placed at "Meet Alef and Beis" after 1 probe reads
+ok   1366-novice-keys teach: Hebrew, signs and buttons all on screen
+ok   1366-novice-keys teach: the guide's bubble covers nothing he reads
+ok   1366-novice-keys teach: Hebrew, signs and buttons all on screen
+ok   1366-novice-keys teach: the guide's bubble covers nothing he reads
+ok   1366-novice-keys together: Hebrew, signs and buttons all on screen
+ok   1366-novice-keys together: the guide's bubble covers nothing he reads
+ok   1366-novice-keys together: Hebrew, signs and buttons all on screen
+ok   1366-novice-keys together: the guide's bubble covers nothing he reads
+ok   1366-novice-keys row: Hebrew, signs and buttons all on screen
+ok   1366-novice-keys row: the guide's bubble covers nothing he reads
+ok   1366-novice-keys repair: Hebrew, signs and buttons all on screen
+ok   1366-novice-keys repair: the guide's bubble covers nothing he reads
+ok   1366-novice-keys row: Hebrew, signs and buttons all on screen
+ok   1366-novice-keys row: the guide's bubble covers nothing he reads
+ok   1366-novice-keys teach: Hebrew, signs and buttons all on screen
+ok   1366-novice-keys teach: the guide's bubble covers nothing he reads
+ok   1366-novice-keys row: Hebrew, signs and buttons all on screen
+ok   1366-novice-keys row: the guide's bubble covers nothing he reads
+ok   1366-novice-keys row: Hebrew, signs and buttons all on screen
+ok   1366-novice-keys row: the guide's bubble covers nothing he reads
+ok   1366-novice-keys row: Hebrew, signs and buttons all on screen
+ok   1366-novice-keys row: the guide's bubble covers nothing he reads
+ok   1366-novice-keys read: Hebrew, signs and buttons all on screen
+ok   1366-novice-keys read: the guide's bubble covers nothing he reads
+ok   1366-novice-keys read: Hebrew, signs and buttons all on screen
+ok   1366-novice-keys read: the guide's bubble covers nothing he reads
+ok   1366-novice-keys gate: Hebrew, signs and buttons all on screen
+ok   1366-novice-keys gate: the letters from right to left are the names the grown-up reads (screen Alef, Beis; strip Alef, Beis)
+ok   1366-novice-keys gate: the guide's bubble covers nothing he reads
+ok   1366-novice-keys run: the sign (108px), Shmuli in front of the closed gate, Right / Not yet all on screen, nothing on top of the sign
+ok   1366-novice-keys road: lane C run is the one movement path (bare, on Shmuli), nothing counted yet
+ok   1366-novice-keys road: 3 s idle, his keys and a tap on the scene: Shmuli stays (x 68 -> 68), no event
+ok   1366-novice-keys road: one Right = 1 skill event(s), one attemptId, one step (x 68 -> 166); all 1 sent again: none moves (x 166, 1 dup)
+ok   1366-novice-keys road: Not yet, then read together (help): Shmuli does not move (x 166, 166, 166); help counted as help, never his own step
+ok   1366-novice-keys road: reload -> CONTINUE: Shmuli at the same place at once (x 166 -> 166), no event sent again, the same counts
+ok   1366-novice-keys road: grown-up panel open and closed: nothing moved or counted
+ok   1366-novice-keys: the same sign missed twice goes back to its teaching (Royal Next)
+ok   1366-novice-keys: after the road the run is gone (destroyed when the end card came)
+ok   1366-novice-keys: chapter ends with his lamp lit: "Your lamp is lit! אבּ You read 11 signs by yourself today, and you walked to the gate! NEX"
+ok   1366-novice-keys: 9 flight attempts, all recognition, not verified, aidUsed true/false (recognize/none/boolean/notyet recognize/none/boolean/right)
+ok   1366-novice-keys: voice rule: 2 lines spoken, none with a letter name or Hebrew
+ok   1366-novice-keys: the guide's picture loads
+ok   1366-novice-keys: every one of 35 events has the contract's 9 fields
+ok   1366-novice-keys: Right / Not yet at one fixed place on every scored screen (1040,694,150,62,1202,694)
+ok   1366-novice-keys: the deliberate miss got a repair card, then a fresh read
+ok   1366-novice-keys: no skill called independent without 3 unaided reads
+ok   1366-novice-keys: grown-ups panel closes with Escape
+{"tag":"1366-novice-keys","name":"Ari","placed":"Meet Alef and Beis","probes":1,"setup_s":"0.1","setup_taps":3,"first_real_read_after_setup_s":0,"first_right_unaided_read_s":"40.3","chapter_s":"59","chapter_taps":161,"reads_scored":23,"read_right":19,"unaided_right":12,"recognition":12,"resumed":null,"report":"For grown-ups Ari · started at Meet Alef and Beis · grown-up listens, no microphone He starts at the very beginning: Meet Alef and Beis. Read aloud, scored by you: 18 right of 22, reads with help included (reading alone: open \"Where he is\"). Tapped or flown (n","errors":[]}
+ok   1366-novice-keys: no page errors 
+ok   390-remedial-touch: home shows a real picture (kk-kingdom-map.webp)
+ok   390-remedial-touch: after the name he reads at once (no microphone or recording screens; the grown-up listens)
+ok   390-remedial-touch: a tap card is his own tap: Right / Not yet are off
+ok   390-remedial-touch: placement ends with the gate open (the picture changes)
+ok   390-remedial-touch: placed at "Meet Kometz and Pasach" after 12 probe reads
+ok   390-remedial-touch: reload -> CONTINUE -> same step (read #1) in 465 ms
+ok   390-remedial-touch-ret read: Hebrew, signs and buttons all on screen
+ok   390-remedial-touch-ret read: the guide's bubble covers nothing he reads
+ok   390-remedial-touch-ret read: Hebrew, signs and buttons all on screen
+ok   390-remedial-touch-ret read: the guide's bubble covers nothing he reads
+ok   390-remedial-touch-ret read: Hebrew, signs and buttons all on screen
+ok   390-remedial-touch-ret read: the guide's bubble covers nothing he reads
+ok   390-remedial-touch-ret teach: Hebrew, signs and buttons all on screen
+ok   390-remedial-touch-ret teach: the guide's bubble covers nothing he reads
+ok   390-remedial-touch-ret teach: Hebrew, signs and buttons all on screen
+ok   390-remedial-touch-ret teach: the guide's bubble covers nothing he reads
+ok   390-remedial-touch-ret together: Hebrew, signs and buttons all on screen
+ok   390-remedial-touch-ret together: the guide's bubble covers nothing he reads
+ok   390-remedial-touch-ret together: Hebrew, signs and buttons all on screen
+ok   390-remedial-touch-ret together: the guide's bubble covers nothing he reads
+ok   390-remedial-touch-ret row: Hebrew, signs and buttons all on screen
+ok   390-remedial-touch-ret row: the guide's bubble covers nothing he reads
+ok   390-remedial-touch-ret row: Hebrew, signs and buttons all on screen
+ok   390-remedial-touch-ret row: the guide's bubble covers nothing he reads
+ok   390-remedial-touch-ret row: Hebrew, signs and buttons all on screen
+ok   390-remedial-touch-ret row: the guide's bubble covers nothing he reads
+ok   390-remedial-touch-ret row: Hebrew, signs and buttons all on screen
+ok   390-remedial-touch-ret row: the guide's bubble covers nothing he reads
+ok   390-remedial-touch-ret row: Hebrew, signs and buttons all on screen
+ok   390-remedial-touch-ret row: the guide's bubble covers nothing he reads
+ok   390-remedial-touch-ret read: Hebrew, signs and buttons all on screen
+ok   390-remedial-touch-ret read: the guide's bubble covers nothing he reads
+ok   390-remedial-touch-ret read: Hebrew, signs and buttons all on screen
+ok   390-remedial-touch-ret read: the guide's bubble covers nothing he reads
+ok   390-remedial-touch-ret gate: Hebrew, signs and buttons all on screen
+ok   390-remedial-touch-ret gate: the guide's bubble covers nothing he reads
+ok   390-remedial-touch-ret run: the sign (93px), Shmuli in front of the closed gate, Right / Not yet all on screen, nothing on top of the sign
+ok   390-remedial-touch-ret road: lane C run is the one movement path (bare, on Shmuli), nothing counted yet
+ok   390-remedial-touch-ret road: 3 s idle, his keys and a tap on the scene: Shmuli stays (x 6 -> 6), no event
+ok   390-remedial-touch-ret road: one Right = 5 skill event(s), one attemptId, one step (x 6 -> 16); all 5 sent again: none moves (x 16, 5 dup)
+ok   390-remedial-touch-ret road: Not yet, then read together (help): Shmuli does not move (x 16, 16, 16); help counted as help, never his own step
+ok   390-remedial-touch-ret road: reload -> CONTINUE: Shmuli at the same place at once (x 16 -> 16), no event sent again, the same counts
+ok   390-remedial-touch-ret road: grown-up panel open and closed: nothing moved or counted
+ok   390-remedial-touch: after the road the run is gone (destroyed when the end card came)
+ok   390-remedial-touch: chapter ends with his lamp lit: "Your lamp is lit! אָאַ You read 19 signs by yourself today, and you walked to the gate! NE"
+ok   390-remedial-touch: 1 flight attempts, all recognition, not verified, aidUsed true/false (recognize/none/boolean/right)
+ok   390-remedial-touch: voice rule: 2 lines spoken, none with a letter name or Hebrew
+ok   390-remedial-touch: the guide's picture loads
+ok   390-remedial-touch: every one of 94 events has the contract's 9 fields
+ok   390-remedial-touch: Right / Not yet at one fixed place on every scored screen (147,782,118,54,273,782)
+ok   390-remedial-touch: no skill called independent without 3 unaided reads
+ok   390-remedial-touch: grown-ups panel closes with Escape
+{"tag":"390-remedial-touch","name":"Moshe","placed":"Meet Kometz and Pasach","probes":12,"setup_s":"0.2","setup_taps":3,"first_real_read_after_setup_s":0,"first_right_unaided_read_s":"1.2","chapter_s":"38","chapter_taps":38,"reads_scored":91,"read_right":78,"unaided_right":67,"recognition":3,"resumed":{"label":"CONTINUE","before":{"k":1,"t":"read","again":false,"review":"build","mile":0,"lesson":22,"shape":"blend"},"after":{"k":1,"t":"read","again":false,"review":"build","mile":0,"lesson":22,"shape":"blend"},"ms":465},"report":"For grown-ups Moshe · started at Meet Kometz and Pasach · grown-up listens, no microphone He reads everything before Meet Kometz and Pasach, not that yet; he starts there. Read aloud, scored by you: 32 right of 36, reads with help included (reading alone: open","errors":[]}
+ok   390-remedial-touch: no page errors 
+ok   1366-remedial-mouse: home shows a real picture (kk-kingdom-map.webp)
+ok   1366-remedial-mouse: after the name he reads at once (no microphone or recording screens; the grown-up listens)
+ok   1366-remedial-mouse: a tap card is his own tap: Right / Not yet are off
+ok   1366-remedial-mouse: placement ends with the gate open (the picture changes)
+ok   1366-remedial-mouse: placed at "Meet Kometz and Pasach" after 12 probe reads
+ok   1366-remedial-mouse: reload -> CONTINUE -> same step (read #1) in 443 ms
+ok   1366-remedial-mouse-ret read: Hebrew, signs and buttons all on screen
+ok   1366-remedial-mouse-ret read: the guide's bubble covers nothing he reads
+ok   1366-remedial-mouse-ret read: Hebrew, signs and buttons all on screen
+ok   1366-remedial-mouse-ret read: the guide's bubble covers nothing he reads
+ok   1366-remedial-mouse-ret read: Hebrew, signs and buttons all on screen
+ok   1366-remedial-mouse-ret read: the guide's bubble covers nothing he reads
+ok   1366-remedial-mouse-ret teach: Hebrew, signs and buttons all on screen
+ok   1366-remedial-mouse-ret teach: the guide's bubble covers nothing he reads
+ok   1366-remedial-mouse-ret teach: Hebrew, signs and buttons all on screen
+ok   1366-remedial-mouse-ret teach: the guide's bubble covers nothing he reads
+ok   1366-remedial-mouse-ret together: Hebrew, signs and buttons all on screen
+ok   1366-remedial-mouse-ret together: the guide's bubble covers nothing he reads
+ok   1366-remedial-mouse-ret together: Hebrew, signs and buttons all on screen
+ok   1366-remedial-mouse-ret together: the guide's bubble covers nothing he reads
+ok   1366-remedial-mouse-ret row: Hebrew, signs and buttons all on screen
+ok   1366-remedial-mouse-ret row: the guide's bubble covers nothing he reads
+ok   1366-remedial-mouse-ret row: Hebrew, signs and buttons all on screen
+ok   1366-remedial-mouse-ret row: the guide's bubble covers nothing he reads
+ok   1366-remedial-mouse-ret row: Hebrew, signs and buttons all on screen
+ok   1366-remedial-mouse-ret row: the guide's bubble covers nothing he reads
+ok   1366-remedial-mouse-ret row: Hebrew, signs and buttons all on screen
+ok   1366-remedial-mouse-ret row: the guide's bubble covers nothing he reads
+ok   1366-remedial-mouse-ret row: Hebrew, signs and buttons all on screen
+ok   1366-remedial-mouse-ret row: the guide's bubble covers nothing he reads
+ok   1366-remedial-mouse-ret read: Hebrew, signs and buttons all on screen
+ok   1366-remedial-mouse-ret read: the guide's bubble covers nothing he reads
+ok   1366-remedial-mouse-ret read: Hebrew, signs and buttons all on screen
+ok   1366-remedial-mouse-ret read: the guide's bubble covers nothing he reads
+ok   1366-remedial-mouse-ret gate: Hebrew, signs and buttons all on screen
+ok   1366-remedial-mouse-ret gate: the guide's bubble covers nothing he reads
+ok   1366-remedial-mouse-ret run: the sign (91px), Shmuli in front of the closed gate, Right / Not yet all on screen, nothing on top of the sign
+ok   1366-remedial-mouse-ret road: lane C run is the one movement path (bare, on Shmuli), nothing counted yet
+ok   1366-remedial-mouse-ret road: 3 s idle, his keys and a tap on the scene: Shmuli stays (x 68 -> 68), no event
+ok   1366-remedial-mouse-ret road: one Right = 3 skill event(s), one attemptId, one step (x 68 -> 130); all 3 sent again: none moves (x 130, 3 dup)
+ok   1366-remedial-mouse-ret road: Not yet, then read together (help): Shmuli does not move (x 130, 130, 130); help counted as help, never his own step
+ok   1366-remedial-mouse-ret road: reload -> CONTINUE: Shmuli at the same place at once (x 130 -> 130), no event sent again, the same counts
+ok   1366-remedial-mouse-ret road: grown-up panel open and closed: nothing moved or counted
+ok   1366-remedial-mouse: after the road the run is gone (destroyed when the end card came)
+ok   1366-remedial-mouse: chapter ends with his lamp lit: "Your lamp is lit! אָאַ You read 19 signs by yourself today, and you walked to the gate! NE"
+ok   1366-remedial-mouse: 1 flight attempts, all recognition, not verified, aidUsed true/false (recognize/none/boolean/right)
+ok   1366-remedial-mouse: voice rule: 2 lines spoken, none with a letter name or Hebrew
+ok   1366-remedial-mouse: the guide's picture loads
+ok   1366-remedial-mouse: every one of 89 events has the contract's 9 fields
+ok   1366-remedial-mouse: Right / Not yet at one fixed place on every scored screen (1040,694,150,62,1202,694)
+ok   1366-remedial-mouse: no skill called independent without 3 unaided reads
+ok   1366-remedial-mouse: grown-ups panel closes with Escape
+{"tag":"1366-remedial-mouse","name":"Dovid","placed":"Meet Kometz and Pasach","probes":12,"setup_s":"0.1","setup_taps":3,"first_real_read_after_setup_s":0,"first_right_unaided_read_s":"1.2","chapter_s":"37","chapter_taps":37,"reads_scored":86,"read_right":73,"unaided_right":62,"recognition":3,"resumed":{"label":"CONTINUE","before":{"k":1,"t":"read","again":false,"review":"build","mile":0,"lesson":22,"shape":"blend"},"after":{"k":1,"t":"read","again":false,"review":"build","mile":0,"lesson":22,"shape":"blend"},"ms":443},"report":"For grown-ups Dovid · started at Meet Kometz and Pasach · grown-up listens, no microphone He reads everything before Meet Kometz and Pasach, not that yet; he starts there. Read aloud, scored by you: 32 right of 36, reads with help included (reading alone: open","errors":[]}
+ok   1366-remedial-mouse: no page errors 
+ok   390-novice-touch: home shows a real picture (kk-kingdom-map.webp)
+ok   390-novice-touch: after the name he reads at once (no microphone or recording screens; the grown-up listens)
+ok   390-novice-touch: placement never says "Good." after a Not yet or a wrong tap (REV-ROYAL-NEXT MUST-1)
+ok   390-novice-touch: placement ends with the gate open (the picture changes)
+ok   390-novice-touch: placed at "Meet Alef and Beis" after 1 probe reads
+ok   390-novice-touch teach: Hebrew, signs and buttons all on screen
+ok   390-novice-touch teach: the guide's bubble covers nothing he reads
+ok   390-novice-touch teach: Hebrew, signs and buttons all on screen
+ok   390-novice-touch teach: the guide's bubble covers nothing he reads
+ok   390-novice-touch together: Hebrew, signs and buttons all on screen
+ok   390-novice-touch together: the guide's bubble covers nothing he reads
+ok   390-novice-touch together: Hebrew, signs and buttons all on screen
+ok   390-novice-touch together: the guide's bubble covers nothing he reads
+ok   390-novice-touch row: Hebrew, signs and buttons all on screen
+ok   390-novice-touch row: the guide's bubble covers nothing he reads
+ok   390-novice-touch repair: Hebrew, signs and buttons all on screen
+ok   390-novice-touch repair: the guide's bubble covers nothing he reads
+ok   390-novice-touch row: Hebrew, signs and buttons all on screen
+ok   390-novice-touch row: the guide's bubble covers nothing he reads
+ok   390-novice-touch row: Hebrew, signs and buttons all on screen
+ok   390-novice-touch row: the guide's bubble covers nothing he reads
+ok   390-novice-touch row: Hebrew, signs and buttons all on screen
+ok   390-novice-touch row: the guide's bubble covers nothing he reads
+ok   390-novice-touch read: Hebrew, signs and buttons all on screen
+ok   390-novice-touch read: the guide's bubble covers nothing he reads
+ok   390-novice-touch read: Hebrew, signs and buttons all on screen
+ok   390-novice-touch read: the guide's bubble covers nothing he reads
+ok   390-novice-touch gate: Hebrew, signs and buttons all on screen
+ok   390-novice-touch gate: the letters from right to left are the names the grown-up reads (screen Alef, Beis; strip Alef, Beis)
+ok   390-novice-touch gate: the guide's bubble covers nothing he reads
+ok   390-novice-touch run: the sign (93px), Shmuli in front of the closed gate, Right / Not yet all on screen, nothing on top of the sign
+ok   390-novice-touch road: lane C run is the one movement path (bare, on Shmuli), nothing counted yet
+ok   390-novice-touch road: 3 s idle, his keys and a tap on the scene: Shmuli stays (x 6 -> 6), no event
+ok   390-novice-touch road: one Right = 1 skill event(s), one attemptId, one step (x 6 -> 23); all 1 sent again: none moves (x 23, 1 dup)
+ok   390-novice-touch road: Not yet, then read together (help): Shmuli does not move (x 23, 23, 23); help counted as help, never his own step
+ok   390-novice-touch road: reload -> CONTINUE: Shmuli at the same place at once (x 23 -> 23), no event sent again, the same counts
+ok   390-novice-touch road: grown-up panel open and closed: nothing moved or counted
+ok   390-novice-touch: after the road the run is gone (destroyed when the end card came)
+ok   390-novice-touch: chapter ends with his lamp lit: "Your lamp is lit! אבּ You read 11 signs by yourself today, and you walked to the gate! NEX"
+ok   390-novice-touch: 9 flight attempts, all recognition, not verified, aidUsed true/false (recognize/none/boolean/notyet recognize/none/boolean/right)
+ok   390-novice-touch: voice rule: 2 lines spoken, none with a letter name or Hebrew
+ok   390-novice-touch: the guide's picture loads
+ok   390-novice-touch: every one of 33 events has the contract's 9 fields
+ok   390-novice-touch: Right / Not yet at one fixed place on every scored screen (147,782,118,54,273,782)
+ok   390-novice-touch: the deliberate miss got a repair card, then a fresh read
+ok   390-novice-touch: no skill called independent without 3 unaided reads
+ok   390-novice-touch: grown-ups panel closes with Escape
+{"tag":"390-novice-touch","name":"Yossi","placed":"Meet Alef and Beis","probes":1,"setup_s":"0.2","setup_taps":3,"first_real_read_after_setup_s":0,"first_right_unaided_read_s":"29.2","chapter_s":"48","chapter_taps":43,"reads_scored":21,"read_right":18,"unaided_right":12,"recognition":12,"resumed":null,"report":"For grown-ups Yossi · started at Meet Alef and Beis · grown-up listens, no microphone He starts at the very beginning: Meet Alef and Beis. Read aloud, scored by you: 17 right of 20, reads with help included (reading alone: open \"Where he is\"). Tapped or flown ","errors":[]}
+ok   390-novice-touch: no page errors 
+ok   mic blocked: "The microphone is blocked. Click the lock beside the web address, allow the microphone, then press Try again."
+ok   mic blocked: the grown-up listens, the probe starts (mic=adult)
+ok   mic unplugged: "No microphone was found. Plug one in, then press Try again."
+ok   mic unplugged: the grown-up listens, the probe starts (mic=adult)
+ok   1366-gatemiss teach: Hebrew, signs and buttons all on screen
+ok   1366-gatemiss teach: the guide's bubble covers nothing he reads
+ok   1366-gatemiss teach: Hebrew, signs and buttons all on screen
+ok   1366-gatemiss teach: the guide's bubble covers nothing he reads
+ok   1366-gatemiss together: Hebrew, signs and buttons all on screen
+ok   1366-gatemiss together: the guide's bubble covers nothing he reads
+ok   1366-gatemiss together: Hebrew, signs and buttons all on screen
+ok   1366-gatemiss together: the guide's bubble covers nothing he reads
+ok   1366-gatemiss row: Hebrew, signs and buttons all on screen
+ok   1366-gatemiss row: the guide's bubble covers nothing he reads
+ok   1366-gatemiss row: Hebrew, signs and buttons all on screen
+ok   1366-gatemiss row: the guide's bubble covers nothing he reads
+ok   1366-gatemiss row: Hebrew, signs and buttons all on screen
+ok   1366-gatemiss row: the guide's bubble covers nothing he reads
+ok   1366-gatemiss read: Hebrew, signs and buttons all on screen
+ok   1366-gatemiss read: the guide's bubble covers nothing he reads
+ok   1366-gatemiss read: Hebrew, signs and buttons all on screen
+ok   1366-gatemiss read: the guide's bubble covers nothing he reads
+ok   1366-gatemiss gate: Hebrew, signs and buttons all on screen
+ok   1366-gatemiss gate: the letters from right to left are the names the grown-up reads (screen Alef, Beis; strip Alef, Beis)
+ok   1366-gatemiss gate: the guide's bubble covers nothing he reads
+ok   1366-gatemiss repair: Hebrew, signs and buttons all on screen
+ok   1366-gatemiss repair: the guide's bubble covers nothing he reads
+ok   1366-gatemiss gate: Hebrew, signs and buttons all on screen
+ok   1366-gatemiss gate: the letters from right to left are the names the grown-up reads (screen Beis, Alef; strip Beis, Alef)
+ok   1366-gatemiss gate: the guide's bubble covers nothing he reads
+ok   1366-gatemiss teach: Hebrew, signs and buttons all on screen
+ok   1366-gatemiss teach: the guide's bubble covers nothing he reads
+ok   1366-gatemiss teach: Hebrew, signs and buttons all on screen
+ok   1366-gatemiss teach: the guide's bubble covers nothing he reads
+ok   1366-gatemiss gate: Hebrew, signs and buttons all on screen
+ok   1366-gatemiss gate: the letters from right to left are the names the grown-up reads (screen Beis, Alef; strip Beis, Alef)
+ok   1366-gatemiss gate: the guide's bubble covers nothing he reads
+ok   1366-gatemiss read: Hebrew, signs and buttons all on screen
+ok   1366-gatemiss read: the guide's bubble covers nothing he reads
+ok   1366 three gate misses: after the 1st, 1 or 2 other signs he already read alone (none when he knows no other sign) before the gate comes back; teaching again after the 2nd, the gate 3 times, the lamp waits, and he ends on an easy success read ({"gates":3,"after2":true,"gap1":[],"other":[],"gap1ok":true,"easy":1,"passed":false,"last":"right read:בּ"})
+ok   1366 parent form: Save and go on (and ask later) on screen and not covered: [{"sel":"form.rp-card .rj-go","on":true,"mine":true,"over":[]},{"sel":".rp-later","on":true,"mine":true,"over":[]}]
+ok   390 parent form: Save and go on (and ask later) on screen and not covered: [{"sel":"form.rp-card .rj-go","on":true,"mine":true,"over":[]},{"sel":".rp-later","on":true,"mine":true,"over":[]}]

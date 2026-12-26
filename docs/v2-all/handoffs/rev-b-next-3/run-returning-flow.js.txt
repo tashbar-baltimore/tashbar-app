@@ -1,0 +1,29 @@
+ok   1366 keys: day 1 (lesson 0): no chazara before anything is taught
+ok   1366 keys: day 2: 2 chazara read(s), all before the new teaching
+ok   1366 keys: day 2: chazara is scored by the grown-up like any read, with the words to hear
+ok   1366 keys: day 2: no skill's count jumps by more than the reads he did
+ok   1366 keys: day 2: statuses L:א independent 3, L:בּ independent 3, L:ג guided 2, L:ד guided 2
+ok   1366 keys: day 2: the grown-up's level goal: "This level: Meet Hei and Vov. Goal: he reads Hei, Vov alone, heard by you, 3 different reads each with no Not "
+ok   1366 keys: day 2: the saved record equals one rebuilt from his events (nothing counted twice)
+ok   1366 keys: day 3: 3 chazara read(s), all before the new teaching
+ok   1366 keys: day 3: chazara is scored by the grown-up like any read, with the words to hear
+ok   1366 keys: day 3: no skill's count jumps by more than the reads he did
+ok   1366 keys: day 3: statuses L:א retained 4, L:בּ retained 4, L:ג independent 3, L:ד independent 3, L:ה guided 2, L:ו guided 2
+ok   1366 keys: day 3: the grown-up's level goal: "This level: Meet Zayin and Ches. Goal: he reads Zayin, Ches alone, heard by you, 3 different reads each with n"
+ok   1366 keys: day 3: the saved record equals one rebuilt from his events (nothing counted twice)
+ok   1366 keys: over 3 days, no tap or flight event was counted as reading aloud
+ok   390 touch: day 1 (lesson 0): no chazara before anything is taught
+ok   390 touch: day 2: 2 chazara read(s), all before the new teaching
+ok   390 touch: day 2: chazara is scored by the grown-up like any read, with the words to hear
+ok   390 touch: day 2: no skill's count jumps by more than the reads he did
+ok   390 touch: day 2: statuses L:א independent 3, L:בּ independent 3, L:ג guided 2, L:ד guided 2
+ok   390 touch: day 2: the grown-up's level goal: "This level: Meet Hei and Vov. Goal: he reads Hei, Vov alone, heard by you, 3 different reads each with no Not "
+ok   390 touch: day 2: the saved record equals one rebuilt from his events (nothing counted twice)
+ok   390 touch: day 3: 3 chazara read(s), all before the new teaching
+ok   390 touch: day 3: chazara is scored by the grown-up like any read, with the words to hear
+ok   390 touch: day 3: no skill's count jumps by more than the reads he did
+ok   390 touch: day 3: statuses L:א retained 4, L:בּ retained 4, L:ג independent 3, L:ד independent 3, L:ה guided 2, L:ו guided 2
+ok   390 touch: day 3: the grown-up's level goal: "This level: Meet Zayin and Ches. Goal: he reads Zayin, Ches alone, heard by you, 3 different reads each with n"
+ok   390 touch: day 3: the saved record equals one rebuilt from his events (nothing counted twice)
+ok   390 touch: over 3 days, no tap or flight event was counted as reading aloud
+exit 0

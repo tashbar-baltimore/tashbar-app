@@ -1,0 +1,35 @@
+ok   1366 keys: consent screen between the name and the mic check, for a parent or guardian, says nothing is recorded in this test
+ok   1366 keys: mic blocked at set-up: "The microphone is blocked. Click the lock beside the web address, allo"
+ok   1366 keys: mic unplugged at set-up: "No microphone was found. Plug one in, then press Try again."
+ok   1366 keys: no reading recorded while the mic is off at set-up
+ok   1366 keys: mic back -> checked (ok); placed at lesson 0 after 1 reads
+ok   1366 keys: mic unplugged mid-read: recovery card "The microphone stoppedThe microphone is unplugged.", Right button paused or covered, Right pressed while off wrote 0; plugged back -> step read 8 (was read 8)
+ok   1366 keys: deliberate miss on א: Not yet -> repair with help -> fresh read alone, right
+ok   1366 keys: reward: the gate opened on his read; end card "Your lamp is lit! אבּ You read 11 signs by yourself today, a"; lesson marked done
+ok   1366 keys: flight: 8 events, all recognize/replay with no adult; spoken evidence and status identical with and without them (recognition count 2 -> 10)
+ok   1366 keys: report read-aloud total matches his events (16 of 18)
+ok   1366 keys: report keeps tapped and flown apart from reading aloud
+ok   1366 keys: report has the skill map (n of 3 different items)
+ok   1366 keys: report says the mic works and nothing is recorded
+ok   1366 keys: report has the recording part (off, teacher set him up) and Delete
+ok   1366 keys: reopen after the reward: "CONTINUE" (Zalmy · Meet Gimmel and Daled) -> lesson 1, step 0
+ok   1366 keys: storage: made-up 1.0 keys unchanged and never read; 2.0 wrote only royal-journey-v1
+ok   1366 keys: no page errors (0), nothing left the page (0)
+ok   390 touch: consent screen between the name and the mic check, for a parent or guardian, says nothing is recorded in this test
+ok   390 touch: mic blocked at set-up: "The microphone is blocked. Click the lock beside the web address, allo"
+ok   390 touch: mic unplugged at set-up: "No microphone was found. Plug one in, then press Try again."
+ok   390 touch: no reading recorded while the mic is off at set-up
+ok   390 touch: mic back -> checked (ok); placed at lesson 0 after 1 reads
+ok   390 touch: mic unplugged mid-read: recovery card "The microphone stoppedThe microphone is unplugged.", Right button paused or covered, Right pressed while off wrote 0; plugged back -> step read 8 (was read 8)
+ok   390 touch: deliberate miss on א: Not yet -> repair with help -> fresh read alone, right
+ok   390 touch: reward: the gate opened on his read; end card "Your lamp is lit! אבּ You read 11 signs by yourself today, a"; lesson marked done
+ok   390 touch: flight: 8 events, all recognize/replay with no adult; spoken evidence and status identical with and without them (recognition count 2 -> 10)
+ok   390 touch: report read-aloud total matches his events (16 of 18)
+ok   390 touch: report keeps tapped and flown apart from reading aloud
+ok   390 touch: report has the skill map (n of 3 different items)
+ok   390 touch: report says the mic works and nothing is recorded
+ok   390 touch: report has the recording part (off, teacher set him up) and Delete
+ok   390 touch: reopen after the reward: "CONTINUE" (Zalmy · Meet Gimmel and Daled) -> lesson 1, step 0
+ok   390 touch: storage: made-up 1.0 keys unchanged and never read; 2.0 wrote only royal-journey-v1
+ok   390 touch: no page errors (0), nothing left the page (0)
+exit 0
