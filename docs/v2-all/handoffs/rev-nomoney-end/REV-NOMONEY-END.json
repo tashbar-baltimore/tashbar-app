@@ -1,0 +1,20 @@
+{
+  "seat": "REV-NOMONEY-END (fresh review of JOURNEY-G24-GAMES M1 fix NOMONEY-END.patch)",
+  "reviewer": "session_01T5wrco47A5hZZ6LhGnpp1T (fresh: wrote none of stage.js, server.js or the patch)",
+  "builder": "session_012D4Av6HF3r7TXAumKnNgpV",
+  "commit": "61fc5dd38 + docs/v2-all/handoffs/journey-g24-games/NOMONEY-END.patch; reviewed-and-fixed result 48d2811+ on claude/rev-nomoney-end",
+  "date": "2026-12-26",
+  "verdict": "PASSED WITH ONE ADDED LINE (1 MUST found and fixed by the reviewer, 0 SHOULD, 1 NIT). Apply the stage.js diff on claude/rev-nomoney-end (2 lines), not the patch alone.",
+  "how": "Read stage.js mount/right/finish/passed/coin/hud and server.js (where st-nomoney is set: v2LessonStart, gameAuto, gameStart answers). Searched stage and games for every amount shown to a boy. Wrote streak-probe.js (stage only; lesson and game page; server no-pay class, ?nomoney=1, money on; 1366 and 390). Reran the builder's journey.js (G2-G4, 1366, money off, patch only) and G2 Math again with the added line.",
+  "results": {
+    "probe candidate as is": "FAILS 6 (banner amount every money-off case; end card amount on server no-pay)",
+    "probe patch only": "FAILS 6 (banner only)",
+    "probe patch + banner line": "FAILS 0; money on unchanged (jar, +$1.00 / +$0.20 banner, $6.00 / $0.40 earned)",
+    "journey 1366 money off patch only": "FAILS 0, 81 ok (was 24 FAIL)",
+    "journey G2 Math 1366 money off patch + banner line": "FAILS 0, 9 ok; Cedar Peak end shows '20 in a row!' with no amount"
+  },
+  "MUST-1": "With money off (server nopay or ?nomoney=1) the 10-in-a-row banner still says '+$1.00' (lesson) or '+$0.20' (game): seen in the real journey over Cedar Peak's end card ('20 in a row! +$0.20'). Fixed: the banner uses the same money-off test as the end card.",
+  "NIT-1": "A sitting the server never answered (offline) never gets st-nomoney, so its end card shows the local amount marked (preview).",
+  "NIT-2": "The last gate's streak banner lands over the end card title (Level done!) for 1.6 s; before and after this change.",
+  "no_deploy": true
+}
