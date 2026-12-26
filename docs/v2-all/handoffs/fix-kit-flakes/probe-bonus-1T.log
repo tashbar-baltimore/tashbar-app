@@ -1,0 +1,11 @@
+wait page.waitForFunction: Timeout 120000ms exceeded.
+quiet 0
+bonus run 0 fails 0 
+quiet 0
+bonus run 1 fails 0 
+quiet 0
+bonus run 2 fails 0 
+quiet 0
+bonus run 3 fails 0 
+quiet 1
+bonus run 4 fails 0 

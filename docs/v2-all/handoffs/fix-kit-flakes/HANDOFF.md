@@ -12,3 +12,14 @@ Seat FIX-KIT-FLAKES, lock `claude/claim-fix-kit-flakes`. The 1.0 test-kit lines 
 All three in one: `ALL-3.patch` (applies to `4bf441eb4`; `git apply --check` ok). Fix 1 is the only change outside tests/ (one line, 1.0 page code; it makes the app right, not just the test). If COORD would rather not touch 1.0 code, the test-only alternative is to wait in bonustests.js for `tl-quiet` to clear before the 390 pass; say so and I will make it.
 
 Probes: `probe-city.js` (`node probe-city.js <repo> N`; it loads a copy of shell-city.js with the three parts printed), `probe-bonus.js` (`node probe-bonus.js <repo> N`, env SKIPQ=1 THR=6), `probe-k1fast.js` (`node probe-k1fast.js <repo> N`). No check weakened. Not deployed.
+
+## Part 1, test-only (COORD 03:56 UTC: 1.0 page stays unchanged) — DEC26 05:2x UTC
+- `1T-bonus-test-only.patch` (one file, `tests/lib/bonustests.js`, +5 lines; applies to candidate `25c62f989`) replaces `1-bonus-offer.patch` (do not take that one).
+- Before each pass (1366, 390) the test waits (up to 20 s, else a named fail) until the `tl-quiet` body class is off. Why: the pass before ends on a quiet
+  lesson, OneBite keeps quiet time 15 s on any screen but a lesson (`tlQuiet`, `QZ.until`), and the class follows on OneBite's own 250 ms timer, so the
+  offer's 500 ms tick could read a stale quiet class at the next Done screen. With the class already off and a non-quiet lesson finished, tlQuiet stays
+  false, so the class can never be stale-on: the race is gone by construction. No check weakened; every card check is unchanged.
+- Probe (`probe-bonus.js <repo> 5`, THR=6, quietmode.js then bonustests.page, back to back as core.js runs them): 5 runs, 10 passes, 0 bonus fails
+  (`probe-bonus-1T.log`; before: 2 fails in 16). quietmode.js itself failed once in run 5 at 6x CPU (unchanged file; not looked into).
+- Cost: up to ~15 s more in kit part 2 when the pass follows a quiet lesson.
+- App note for 1.0 (not changed): a boy who finishes a normal lesson within 15 s of a quiet one can miss its bonus offer (same race). Meir's call.

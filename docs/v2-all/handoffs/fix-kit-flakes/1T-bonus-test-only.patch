@@ -1,0 +1,16 @@
+diff --git a/tests/lib/bonustests.js b/tests/lib/bonustests.js
+index cff6c760..f0a26475 100644
+--- a/tests/lib/bonustests.js
++++ b/tests/lib/bonustests.js
+@@ -103,6 +103,11 @@ async function page(pg) {
+   const fails = [], oks = [];
+   for (const vp of [{ width: 1366, height: 768 }, { width: 390, height: 844 }]) {
+     await pg.setViewportSize(vp); const at = 'bonus offer ' + vp.width + 'px: ';
++    /* FIX-KIT-FLAKES part 1 (test only; 1.0 page unchanged): the pass before ends with a quiet lesson, and OneBite keeps the boy in quiet time
++       for 15 s (tlQuiet, QZ.until) on any screen but a lesson. The tl-quiet body class then follows the screen on OneBite's own 250 ms timer, so a
++       Done screen opened inside that time can be read as quiet by the offer's 500 ms tick and get no card. A boy does not finish a lesson 2 s after
++       a quiet one; start each pass after his quiet time is over, as a real next lesson would. */
++    await pg.waitForFunction(() => !document.body.classList.contains('tl-quiet'), null, { timeout: 20000, polling: 250 }).catch(() => fails.push(at + 'quiet time from the lesson before did not end in 20 s'));
+     const r = await pg.evaluate(async () => {
+       const out = { bad: [] }, bad = m => out.bad.push(m), sleep = ms => new Promise(x => setTimeout(x, ms)), Q = s => document.querySelector(s);
+       if (!window.TLBT) { bad('BonusOffer.html did not load (window.TLBT missing)'); return out; }
