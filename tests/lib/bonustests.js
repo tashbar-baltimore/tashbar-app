@@ -122,7 +122,12 @@ async function page(pg) {
       window.google.script.run = chain(null, null);
       const offerCards = () => document.querySelectorAll('#bt-pop').length;
       const finish = async (id, wait) => { A.res = { id, outcome: 'mastered', payout: [] }; A.view = 'result'; await sleep(wait || 2600); };
-      const finishCard = async id => { A.res = { id, outcome: 'mastered', payout: [] }; A.view = 'result'; const t0 = Date.now(); while (!Q('#bt-pop') && Date.now() - t0 < 8000) await sleep(100); await sleep(300); };   /* a card is expected: wait for it (a slow test machine needs more than 2.6 s for the first one), then a moment more so a second card would show */
+      /* FIX-BONUS-QUIET-TEST (COORD DEC26: a test-side fix, the 1.0 page stays as it is): OneBite keeps quiet mode on for 15 s after a quiet
+         lesson (QZ.until) and syncs the body class every 250 ms. The quiet-mode check runs just before this one, so on a slow runner the 390 pass
+         finished its lesson while the class was still on: BonusOffer rightly offered nothing (got 0). A boy's real lesson comes minutes later.
+         So wait, on the hub, until quiet mode is over (at most 20 s), and let OneBite sync the class, before he finishes the lesson. */
+      const calm = async () => { const t0 = Date.now(); while (Date.now() - t0 < 20000 && (document.body.classList.contains('tl-quiet') || (typeof window.tlQuiet === 'function' && window.tlQuiet()))) { try { if (window.OB && OB.quietSync) OB.quietSync(); } catch (e) {} await sleep(100); } };
+      const finishCard = async id => { await calm(); A.res = { id, outcome: 'mastered', payout: [] }; A.view = 'result'; const t0 = Date.now(); while (!Q('#bt-pop') && Date.now() - t0 < 8000) await sleep(100); await sleep(300); };   /* a card is expected: wait for it (a slow test machine needs more than 2.6 s for the first one), then a moment more so a second card would show */
       const reset = () => { TLBT.info = null; TLBT.seen = null; TLBT.last = null; TLBT.open = null; const o = Q('#bt-pop'); if (o) o.remove(); try { Object.keys(localStorage).filter(k => /^tl-bt-skip:/.test(k)).forEach(k => localStorage.removeItem(k)); } catch (e) {} };
       try {
         SRV.token = 't'; A.overlay = null; A.st = loadStudent({ id: 'TEST-BT1', name: 'Made-up Boy' }); A.st.grade = 5; A.st.skills = {}; A.st.balance = 12.5;
