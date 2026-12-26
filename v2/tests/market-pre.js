@@ -15,7 +15,7 @@ module.exports = async function (browser) {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const VOICE = () => { window.__said = []; const sy = { speaking: false, cur: null, q: [], getVoices() { return [{ lang: 'en-US', name: 'Stand-in' }]; },
     speak(u) { if (this.cur) this.cancel(); this.q.push(u); this._n(); }, _n() { if (this.cur || !this.q.length) return; const u = this.cur = this.q.shift(); this.speaking = true; window.__said.push(String(u.text));
-      u._t = setTimeout(() => { this.cur = null; this.speaking = false; if (u.onend) u.onend({}); this._n(); }, 200 + String(u.text).split(/\s+/).length * 120); },
+      u._t = setTimeout(() => { this.cur = null; this.speaking = false; if (u.onend) u.onend({}); this._n(); }, 200 + String(u.text).split(/\s+/).length * 260); },
     cancel() { this.q = []; const u = this.cur; if (!u) return; (window.__cut = window.__cut || []).push(String(u.text)); clearTimeout(u._t); this.cur = null; this.speaking = false; if (u.onerror) u.onerror({}); } };
     Object.defineProperty(window, 'speechSynthesis', { value: sy, configurable: true }); window.SpeechSynthesisUtterance = function (t) { this.text = t; };
     window.parent.postMessage = function () {};

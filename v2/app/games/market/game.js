@@ -638,7 +638,8 @@
   function preTogether(e) {
     busy = true; say('Now you, with my help.', 'think');
     if (e.kind === 'units') { var card = $('#card'); if (card) card.addEventListener('click', function () { setTimeout(function () { if (cur && cur.e === e && cur.pre === 'together' && !busy) preHand(preEl(e)); }, 0); }); }   /* the hand moves on as he lays each cube */
-    S.speakThen('Now you, with my help. ' + e.ask, function () { busy = false; preHand(preEl(e)); }, { min: 900 });
+    busy = false;   /* REV-K1-MARKET-2 NIT: a tap while it is said counts (no silent ignore); the hand comes when the line is said */
+    S.speakThen('Now you, with my help. ' + e.ask, function () { if (cur && cur.e === e && cur.pre === 'together' && !busy) preHand(preEl(e)); }, { min: 900 });
   }
   function preAnswer(a, el) {
     if (busy || cur.pre !== 'together') return; busy = true; var e = cur.e, v = B.judge(e, a);
