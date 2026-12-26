@@ -190,7 +190,7 @@
       if (S.streak % 10 === 0) { var bonus = S.rates.streak; S.cents += bonus; S.bonuses++; S.held = (S.held || 0) + bonus; var n = S.streak;
         /* the jar shows the bonus when the banner leaves (400 ms + 1.6 s), so he sees it go up (BLEND-4 note, 2G2); S.cents is the real total */
         setTimeout(function () { S.held = Math.max(0, (S.held || 0) - bonus); S.jarUp = true; S.redraw(); S.jarUp = false; }, 2050);
-        setTimeout(function () { S.banner('<b>' + n + ' in a row!</b> +$' + (S.rates.streak / 100).toFixed(2)); S.tone([[523, .1], [659, .1], [784, .1], [1047, .3]]); }, 400); }
+        setTimeout(function () { S.banner('<b>' + n + ' in a row!</b>' + (S.noMoney || document.body.classList.contains('st-nomoney') ? '' : ' +$' + (S.rates.streak / 100).toFixed(2)));   /* REV-NOMONEY-END: money off, no amount (as the end card) */ S.tone([[523, .1], [659, .1], [784, .1], [1047, .3]]); }, 400); }
       else if (mile) setTimeout(function () { S.tone([[587, .09, .14], [740, .09, .14], [880, .09, .14], [1175, .26, .14]]); }, 380);   /* 3 and 6 in a row: a bigger cheer, no banner over the question */
       S.prevMiss = false; setTimeout(S.redraw, 420);
     },
@@ -208,7 +208,7 @@
       var nb = S.cents > old && old > 0;
       S.tone([[523, .12], [659, .12], [784, .12], [1047, .4]]);
       return '<div class="st-stars">' + [1, 2, 3].map(function (i) { return '<span class="' + (i <= stars ? 'on' : '') + '" style="animation-delay:' + i * 0.25 + 's">★</span>'; }).join('') + '</div>' +
-        '<p style="text-align:center;font-size:22px;margin:4px 0 14px">' + (S.noMoney ? '' : '<b>$' + (S.cents / 100).toFixed(2) + '</b> earned' + (S.rates.preview ? (S.rates.wait ? ' (saving…)' : ' (preview)') : '') + ' · ') + '<b>' + S.filled + '</b> on the ' + S.label + (nb ? ' · <span class="st-nb">New best!</span>' : '') + '</p>' + '<p class="st-cheerline" style="text-align:center;font-size:20px;margin:0 0 12px">' + S.praise((stars || 0) >= 3 ? 'mastery' : (stars || 0) >= 1 ? 'effort' : 'better', { end: true }) + '</p>' + S.dayBack();
+        '<p style="text-align:center;font-size:22px;margin:4px 0 14px">' + (S.noMoney || document.body.classList.contains('st-nomoney') ? '' : '<b>$' + (S.cents / 100).toFixed(2) + '</b> earned' + (S.rates.preview ? (S.rates.wait ? ' (saving…)' : ' (preview)') : '') + ' · ') + '<b>' + S.filled + '</b> on the ' + S.label + (nb ? ' · <span class="st-nb">New best!</span>' : '') + '</p>' + '<p class="st-cheerline" style="text-align:center;font-size:20px;margin:0 0 12px">' + S.praise((stars || 0) >= 3 ? 'mastery' : (stars || 0) >= 1 ? 'effort' : 'better', { end: true }) + '</p>' + S.dayBack();
     },
     /* the day (BLEND, PROMPT-V6 3.4): a lesson opened from the day page ends with the way back to it: "Day done" when Learn and Play are both done */
     dayBack: function () {
