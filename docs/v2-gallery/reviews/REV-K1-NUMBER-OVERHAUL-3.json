@@ -1,0 +1,30 @@
+{
+  "seat": "REV-K1-NUMBER-OVERHAUL-3",
+  "reviewer": "session_01T4M7XogVSThs6dthWizYv6 (fresh: built, fixed and reviewed none of K Numbers or its overhaul)",
+  "builder": "session_016N866reQwYaBYvAnTjJq5X",
+  "commit": "47cd20e8840412289c30c5b9c59f77912d1afbb7",
+  "branch": "claude/loving-fermat-s5fl8q",
+  "date": "2026-12-26",
+  "verdict": "NOT PASSED",
+  "how": "Exact-commit worktree; read the frame.js and peek.html diff; searched every k-numbers page for its own star rule (cfg.stars); built 2.0 and ran the owner's waiter.js (stand-in voice, every send recorded): MODE=wait (one own right, the rest waited out until the hand) and MODE=good (every item his own) on grad-mixed and more7 at 1366, grad-mixed at 390; v2/tests/k-numbers-peek.js.",
+  "kits": {
+    "waiter more7@1366 wait": "1 star, passed false, no Next (fixed as the owner says)",
+    "waiter grad-mixed@1366 wait (exact commit)": "3 stars, passed TRUE, sent [true] (MUST-1)",
+    "waiter grad-mixed@1366 wait (with my patch)": "1 star, passed false",
+    "waiter grad-mixed@390 wait (with my patch)": "1 star, passed false",
+    "waiter grad-mixed@1366 good (with my patch)": "3 stars, passed true, 6 sent",
+    "k-numbers-peek.js": "FAILS 0"
+  },
+  "good": [
+    "frame.js: only the together item (round 0) leaves the count (S.togN); an item he waited out stays in the count as not first try; bonus needs one slip among his items.",
+    "Peek: S.tog is set only on round 0, so togN can never grow past 1; same rule as the frame.",
+    "Answers sent to the school are his own only; nothing changed there."
+  ],
+  "must": [
+    "MUST-1: Graduation (grad-mixed.html:51) has its own star rule that drops every 'help' result, so the same hole is still open there: waiting out 5 of his 6 items and answering 1 gives 3 stars, passed: true (waiter.js MODE=wait @1366: res [help,ok,help,help,help,help,help], stars 3). Fix, 1 line, tested at 1366 and 390: count from item 1 when the together item was shown, keep every other item: `const q = S.results.slice(S.togN ? 1 : 0, -1);` (patch docs/v2-all/handoffs/rev-k1-number-overhaul-3/KN-GRAD-WAIT.patch). With it: wait gives 1 star, passed false; all his own gives 3 stars."
+  ],
+  "should": [
+    "SHOULD-1: waiter.js prints FAILS 0 even when stars are 3 after waiting on a page; make it fail when a MODE=wait run gets 2+ stars or passed, so the next page with its own star rule is caught."
+  ],
+  "not_run": "Peek with a waiting boy (read: S.tog only on round 0); a real ear; a Chromebook."
+}
