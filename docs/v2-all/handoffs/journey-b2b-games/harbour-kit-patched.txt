@@ -1,0 +1,9 @@
+ok   Harbour bank: 15 levels, 4500 items: answers, slips, gauges, steps, why lines and examples
+ok   Harbour channel: the true buoy is Left/Middle/Right 34%/33%/33% (no side habit beats chance)
+ok   Harbour channel: 1619 channels, one true buoy each, every look-alike a different number
+ok   Harbour map: 6 Math map rows and 6 lesson lines open real levels of their own skill
+ok   Harbour 1366x768 T2: 11 river stretches piloted (a held key moved the boat 8.2), 0 buoy gates, up to 1 a stretch (0 true: boost, 0 wrong: the true buoy lit, why shown)
+ok   Harbour 1366x768 T2: a whole stretch, the miss said why, taught again once, end card reached
+ok   Harbour 390x844 K1: 11 river stretches piloted (a held key moved the boat 9.4), 0 buoy gates, up to 1 a stretch (0 true: boost, 0 wrong: the true buoy lit, why shown)
+ok   Harbour 390x844 K1: a whole stretch, the miss said why, taught again once, end card reached
+ok   Harbour 1366x768 T2 (all right, buoys): 11 river stretches piloted (a held key moved the boat 7.5), 24 buoy gates, up to 3 a stretch (23 true: boost, 1 wrong: the true buoy lit, why shown)

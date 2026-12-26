@@ -1,0 +1,36 @@
+note G6-dec7 1366: his day gives 4 lessons: MATH g6-math-dec7, WORDS g6-words-ws1, GRAMMAR grammar-g6-1, READING reading-r6-1
+note G6-fdp7 1366: his day gives 4 lessons: MATH g6-math-fdp7, WORDS g6-words-ws1, GRAMMAR grammar-g6-1, READING reading-r6-1
+note G7-dec8 1366: his day gives 3 lessons: MATH g7-math-dec8, WORDS g7-words-ws1, READING reading-r7-1 | none: GRAMMAR: Not part of your work yet.
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6-dec7 1366: desk shows his 4 lessons: Math Multiply and divide decimals Start | Word Study Level 6 Word Study · Unit 1 · Greek roots Start | Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Start | Reading Level 6 Reading · Lesson 1 · Get ready to read Start
+ok   G6-dec7 1366 [Math Multiply and divide decimals Start]: g6-math/dec7 answered with taps in 57 s; its game opened: /games/harbour/index.html?skill=MATH.OPS.L07.02&lv=M1%2CM2&from=lesson
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6-dec7 1366 [Math Multiply and divide decimals Start]: harbour played to its end after 267 s, 14 answer taps, 2 screen buttons; server: 1 start, 13 saves accepted, 0 refused; save keys ok,paid,cents,balance,today
+ok   G6-dec7 1366 [Math Multiply and divide decimals Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G6-dec7 1366 [Math Multiply and divide decimals Start]: back on his desk, Math now shows the next lesson: Math Primes, GCF and LCM Start
+ok   G6-dec7 1366: the server moved him on: MATH -> g6-math-gcf7
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6-dec7 1366: fresh sign-in desk: Math Primes, GCF and LCM Start | Word Study Level 6 Word Study · Unit 1 · Greek roots Start | Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Start | Reading Level 6 Reading · Lesson 1 · Get ready to read Start
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6-fdp7 1366: desk shows his 4 lessons: Math Fractions, decimals and percents Start | Word Study Level 6 Word Study · Unit 1 · Greek roots Start | Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Start | Reading Level 6 Reading · Lesson 1 · Get ready to read Start
+ok   G6-fdp7 1366 [Math Fractions, decimals and percents Start]: g6-math/fdp7 answered with taps in 48 s; its game opened: /games/harbour/index.html?skill=MATH.ALG.L07.07&lv=P1%2CP2&from=lesson
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6-fdp7 1366 [Math Fractions, decimals and percents Start]: harbour played to its end after 316 s, 13 answer taps, 2 screen buttons; server: 1 start, 13 saves accepted, 0 refused; save keys ok,paid,cents,balance,today
+ok   G6-fdp7 1366 [Math Fractions, decimals and percents Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G6-fdp7 1366 [Math Fractions, decimals and percents Start]: back on his desk, Math now shows the next lesson: Math Multiply and divide fractions Start
+ok   G6-fdp7 1366: the server moved him on: MATH -> g6-math-frac7
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6-fdp7 1366: fresh sign-in desk: Math Multiply and divide fractions Start | Word Study Level 6 Word Study · Unit 1 · Greek roots Start | Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Start | Reading Level 6 Reading · Lesson 1 · Get ready to read Start
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G7-dec8 1366: desk shows his 3 lessons: Math Decimals that end or repeat Start | Word Study Level 7 Word Study · Unit 1 · Latin spir, flect, fract Start | Reading Level 7 Reading · Lesson 1 · A word part that unlocks new wo Start
+ok   G7-dec8 1366 [Math Decimals that end or repeat Start]: g7-math/dec8 answered with taps in 54 s; its game opened: /games/harbour/index.html?skill=MATH.NUM.L08.04&lv=N1%2CN2&from=lesson
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G7-dec8 1366 [Math Decimals that end or repeat Start]: harbour played to its end after 301 s, 14 answer taps, 2 screen buttons; server: 1 start, 13 saves accepted, 0 refused; save keys ok,paid,cents,balance,today
+ok   G7-dec8 1366 [Math Decimals that end or repeat Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G7-dec8 1366 [Math Decimals that end or repeat Start]: back on his desk, Math now shows the next lesson: Math Simplify expressions Start
+ok   G7-dec8 1366: the server moved him on: MATH -> g7-math-simp8
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G7-dec8 1366: fresh sign-in desk: Math Simplify expressions Start | Word Study Level 7 Word Study · Unit 1 · Latin spir, flect, fract Start | Reading Level 7 Reading · Lesson 1 · A word part that unlocks new wo Start
+calls: msSignInCode v2bMyDay v2Comeback v2bOpened v2LessonStart v2LessonSave v2GameStart v2GameSave v2bFinished
+FAILS 0
+OKS 21
