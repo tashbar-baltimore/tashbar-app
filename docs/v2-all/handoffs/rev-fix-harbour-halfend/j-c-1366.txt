@@ -1,0 +1,30 @@
+note G6-dec7 1366: his day gives 4 lessons: MATH g6-math-dec7, WORDS g6-words-ws1, GRAMMAR grammar-g6-1, READING reading-r6-1
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6-dec7 1366: desk shows his 4 lessons: Math Multiply and divide decimals Start | Word Study Level 6 Word Study · Unit 1 · Greek roots Start | Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Start | Reading Level 6 Reading · Lesson 1 · Get ready to read Start
+ok   G6-dec7 1366 [Math Multiply and divide decimals Start]: g6-math/dec7 answered with taps in 56 s; its game opened: /games/harbour/index.html?skill=MATH.OPS.L07.02&lv=M1%2CM2&from=lesson
+SAVE {"id":"g2e9c757cdba24e619e31","answers":[{"n":0,"ok":true,"ms":3402}]} -> {"ok":true,"paid":[{"why":"right answer","cents":2}],"cents":2,"balance":1602,"today":{"cents":2,"cap":300}}
+SAVE {"id":"g2e9c757cdba24e619e31","answers":[{"n":1,"ok":true,"ms":3145}]} -> {"ok":true,"paid":[{"why":"right answer","cents":2}],"cents":2,"balance":2204,"today":{"cents":4,"cap":300}}
+SAVE {"id":"g2e9c757cdba24e619e31","answers":[{"n":2,"ok":true,"ms":3175}]} -> {"ok":true,"paid":[{"why":"right answer","cents":2}],"cents":2,"balance":2206,"today":{"cents":6,"cap":300}}
+SAVE {"id":"g2e9c757cdba24e619e31","answers":[{"n":3,"ok":true,"ms":2858}]} -> {"ok":true,"paid":[{"why":"right answer","cents":2}],"cents":2,"balance":2208,"today":{"cents":8,"cap":300}}
+SAVE {"id":"g2e9c757cdba24e619e31","answers":[{"n":4,"ok":true,"ms":2939}]} -> {"ok":true,"paid":[{"why":"right answer","cents":2}],"cents":2,"balance":2210,"today":{"cents":10,"cap":300}}
+SAVE {"id":"g2e9c757cdba24e619e31","answers":[{"n":5,"ok":true,"ms":2960}]} -> {"ok":true,"paid":[{"why":"right answer","cents":2}],"cents":2,"balance":2212,"today":{"cents":12,"cap":300}}
+SAVE {"id":"g2e9c757cdba24e619e31","answers":[{"n":6,"ok":true,"ms":3107}]} -> {"ok":true,"paid":[{"why":"right answer","cents":2}],"cents":2,"balance":2214,"today":{"cents":14,"cap":300}}
+SAVE {"id":"g2e9c757cdba24e619e31","answers":[{"n":7,"ok":true,"ms":2917}]} -> {"ok":true,"paid":[{"why":"right answer","cents":2}],"cents":2,"balance":2216,"today":{"cents":16,"cap":300}}
+SAVE {"id":"g2e9c757cdba24e619e31","answers":[{"n":8,"ok":true,"ms":3089}]} -> {"ok":true,"paid":[{"why":"right answer","cents":2}],"cents":2,"balance":2218,"today":{"cents":18,"cap":300}}
+SAVE {"id":"g2e9c757cdba24e619e31","answers":[{"n":9,"ok":true,"ms":3176}]} -> {"ok":true,"paid":[{"why":"right answer","cents":2},{"why":"10 right in a row","cents":20}],"cents":22,"balance":2240,"today":{"cents":40,"cap":300}}
+SAVE {"id":"g2e9c757cdba24e619e31","answers":[{"n":10,"ok":true,"ms":3205}]} -> {"ok":true,"paid":[{"why":"right answer","cents":2}],"cents":2,"balance":2242,"today":{"cents":42,"cap":300}}
+SAVE {"id":"g2e9c757cdba24e619e31","answers":[{"n":11,"ok":true,"ms":3057}],"level":"harbour","score":12} -> {"ok":true,"paid":[{"why":"right answer","cents":2}],"cents":2,"balance":2244,"today":{"cents":44,"cap":300}}
+SAVE {"id":"g2e9c757cdba24e619e31","answers":[],"level":"harbour","score":12} -> {"ok":true,"paid":[],"cents":0,"balance":2244,"today":{"cents":44,"cap":300}}
+PAGEERR TypeError: Cannot read properties of null (reading 'classList') at http://v2.test/games/harbour/game.js:255:42
+SAVE {"id":"g2e9c757cdba24e619e31","answers":[],"level":"harbour","score":12} -> {"ok":true,"paid":[],"cents":0,"balance":2244,"today":{"cents":44,"cap":300}}
+note server said no to v2Comeback: v2Comeback is not defined
+FAIL G6-dec7 1366 [Math Multiply and divide decimals Start]: page errors while the game ran: TypeError: Cannot read properties of null (reading 'classList')
+ok   G6-dec7 1366 [Math Multiply and divide decimals Start]: harbour played to its end after 261 s, 14 answer taps, 4 screen buttons; server: 1 start, 14 saves accepted, 0 refused; paid 44 cents (server); save keys ok,paid,cents,balance,today
+ok   G6-dec7 1366 [Math Multiply and divide decimals Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G6-dec7 1366 [Math Multiply and divide decimals Start]: back on his desk, Math now shows the next lesson: Math Primes, GCF and LCM Start
+ok   G6-dec7 1366: the server moved him on: MATH -> g6-math-gcf7
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6-dec7 1366: fresh sign-in desk: Math Primes, GCF and LCM Start | Word Study Level 6 Word Study · Unit 1 · Greek roots Start | Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Start | Reading Level 6 Reading · Lesson 1 · Get ready to read Start
+calls: msSignInCode v2bMyDay v2Comeback v2bOpened v2LessonStart v2LessonSave v2GameStart v2GameSave v2bFinished
+FAILS 1
+OKS 7

@@ -1,0 +1,26 @@
+note G6-dec7 1366: his day gives 4 lessons: MATH g6-math-dec7, WORDS g6-words-ws1, GRAMMAR grammar-g6-1, READING reading-r6-1
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6-dec7 1366: desk shows his 4 lessons: Math Multiply and divide decimals Start | Word Study Level 6 Word Study · Unit 1 · Greek roots Start | Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Start | Reading Level 6 Reading · Lesson 1 · Get ready to read Start
+ok   G6-dec7 1366 [Math Multiply and divide decimals Start]: g6-math/dec7 answered with taps in 56 s; its game opened: /games/harbour/index.html?skill=MATH.OPS.L07.02&lv=M1%2CM2&from=lesson
+SAVE {"id":"g41f05624d5ef43249559","answers":[{"n":0,"ok":true,"ms":3536}]} -> {"ok":true,"paid":[{"why":"right answer","cents":2}],"cents":2,"balance":1652,"today":{"cents":2,"cap":300}}
+SAVE {"id":"g41f05624d5ef43249559","answers":[{"n":1,"ok":true,"ms":3143}]} -> {"ok":true,"paid":[{"why":"right answer","cents":2}],"cents":2,"balance":2304,"today":{"cents":4,"cap":300}}
+SAVE {"id":"g41f05624d5ef43249559","answers":[{"n":2,"ok":true,"ms":3138}]} -> {"ok":true,"paid":[{"why":"right answer","cents":2}],"cents":2,"balance":2306,"today":{"cents":6,"cap":300}}
+SAVE {"id":"g41f05624d5ef43249559","answers":[{"n":3,"ok":true,"ms":3049}]} -> {"ok":true,"paid":[{"why":"right answer","cents":2}],"cents":2,"balance":2308,"today":{"cents":8,"cap":300}}
+SAVE {"id":"g41f05624d5ef43249559","answers":[{"n":4,"ok":true,"ms":2906}]} -> {"ok":true,"paid":[{"why":"right answer","cents":2}],"cents":2,"balance":2310,"today":{"cents":10,"cap":300}}
+SAVE {"id":"g41f05624d5ef43249559","answers":[{"n":5,"ok":true,"ms":2849}]} -> {"ok":true,"paid":[{"why":"right answer","cents":2}],"cents":2,"balance":2312,"today":{"cents":12,"cap":300}}
+SAVE {"id":"g41f05624d5ef43249559","answers":[{"n":6,"ok":true,"ms":2924}]} -> {"ok":true,"paid":[{"why":"right answer","cents":2}],"cents":2,"balance":2314,"today":{"cents":14,"cap":300}}
+SAVE {"id":"g41f05624d5ef43249559","answers":[{"n":7,"ok":true,"ms":2986}]} -> {"ok":true,"paid":[{"why":"right answer","cents":2}],"cents":2,"balance":2316,"today":{"cents":16,"cap":300}}
+SAVE {"id":"g41f05624d5ef43249559","answers":[{"n":8,"ok":true,"ms":3029}]} -> {"ok":true,"paid":[{"why":"right answer","cents":2}],"cents":2,"balance":2318,"today":{"cents":18,"cap":300}}
+SAVE {"id":"g41f05624d5ef43249559","answers":[{"n":9,"ok":true,"ms":2826}]} -> {"ok":true,"paid":[{"why":"right answer","cents":2},{"why":"10 right in a row","cents":20}],"cents":22,"balance":2340,"today":{"cents":40,"cap":300}}
+SAVE {"id":"g41f05624d5ef43249559","answers":[{"n":10,"ok":true,"ms":3056}]} -> {"ok":true,"paid":[{"why":"right answer","cents":2}],"cents":2,"balance":2342,"today":{"cents":42,"cap":300}}
+SAVE {"id":"g41f05624d5ef43249559","answers":[{"n":11,"ok":true,"ms":2962}],"level":"harbour","score":12} -> {"ok":true,"paid":[{"why":"right answer","cents":2}],"cents":2,"balance":2344,"today":{"cents":44,"cap":300}}
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6-dec7 1366 [Math Multiply and divide decimals Start]: harbour played to its end after 249 s, 14 answer taps, 2 screen buttons; server: 1 start, 12 saves accepted, 0 refused; paid 44 cents (server); save keys ok,paid,cents,balance,today
+ok   G6-dec7 1366 [Math Multiply and divide decimals Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G6-dec7 1366 [Math Multiply and divide decimals Start]: back on his desk, Math now shows the next lesson: Math Primes, GCF and LCM Start
+ok   G6-dec7 1366: the server moved him on: MATH -> g6-math-gcf7
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6-dec7 1366: fresh sign-in desk: Math Primes, GCF and LCM Start | Word Study Level 6 Word Study · Unit 1 · Greek roots Start | Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Start | Reading Level 6 Reading · Lesson 1 · Get ready to read Start
+calls: msSignInCode v2bMyDay v2Comeback v2bOpened v2LessonStart v2LessonSave v2GameStart v2GameSave v2bFinished
+FAILS 0
+OKS 7

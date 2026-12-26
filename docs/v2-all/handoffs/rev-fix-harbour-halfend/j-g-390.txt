@@ -1,0 +1,72 @@
+note G6-dec7 390: his day gives 4 lessons: MATH g6-math-dec7, WORDS g6-words-ws1, GRAMMAR grammar-g6-1, READING reading-r6-1
+note G6-fdp7 390: his day gives 4 lessons: MATH g6-math-fdp7, WORDS g6-words-ws1, GRAMMAR grammar-g6-1, READING reading-r6-1
+note G7-dec8 390: his day gives 3 lessons: MATH g7-math-dec8, WORDS g7-words-ws1, READING reading-r7-1 | none: GRAMMAR: Not part of your work yet.
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6-dec7 390: desk shows his 4 lessons: Math Multiply and divide decimals Start | Word Study Level 6 Word Study · Unit 1 · Greek roots Start | Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Start | Reading Level 6 Reading · Lesson 1 · Get ready to read Start
+ok   G6-dec7 390 [Math Multiply and divide decimals Start]: g6-math/dec7 answered with taps in 62 s; its game opened: /games/harbour/index.html?skill=MATH.OPS.L07.02&lv=M1%2CM2&from=lesson
+SAVE {"id":"g0a7e439fb47d43f8a1e8","answers":[{"n":0,"ok":true,"ms":3077}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"g0a7e439fb47d43f8a1e8","answers":[{"n":1,"ok":true,"ms":2892}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"g0a7e439fb47d43f8a1e8","answers":[{"n":2,"ok":true,"ms":2983}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"g0a7e439fb47d43f8a1e8","answers":[{"n":3,"ok":true,"ms":2933}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"g0a7e439fb47d43f8a1e8","answers":[{"n":4,"ok":true,"ms":3213}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"g0a7e439fb47d43f8a1e8","answers":[{"n":5,"ok":true,"ms":2837}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"g0a7e439fb47d43f8a1e8","answers":[{"n":6,"ok":true,"ms":2913}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"g0a7e439fb47d43f8a1e8","answers":[{"n":7,"ok":true,"ms":2922}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"g0a7e439fb47d43f8a1e8","answers":[{"n":8,"ok":true,"ms":2964}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"g0a7e439fb47d43f8a1e8","answers":[{"n":9,"ok":true,"ms":3196}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"g0a7e439fb47d43f8a1e8","answers":[{"n":10,"ok":true,"ms":2945}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"g0a7e439fb47d43f8a1e8","answers":[{"n":11,"ok":true,"ms":2991}],"level":"harbour","score":12} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6-dec7 390 [Math Multiply and divide decimals Start]: harbour played to its end after 244 s, 14 answer taps, 2 screen buttons; server: 1 start, 12 saves accepted, 0 refused; save keys ok,paid,cents,balance,today
+ok   G6-dec7 390 [Math Multiply and divide decimals Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G6-dec7 390 [Math Multiply and divide decimals Start]: back on his desk, Math now shows the next lesson: Math Primes, GCF and LCM Start
+ok   G6-dec7 390: the server moved him on: MATH -> g6-math-gcf7
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6-dec7 390: fresh sign-in desk: Math Primes, GCF and LCM Start | Word Study Level 6 Word Study · Unit 1 · Greek roots Start | Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Start | Reading Level 6 Reading · Lesson 1 · Get ready to read Start
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6-fdp7 390: desk shows his 4 lessons: Math Fractions, decimals and percents Start | Word Study Level 6 Word Study · Unit 1 · Greek roots Start | Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Start | Reading Level 6 Reading · Lesson 1 · Get ready to read Start
+ok   G6-fdp7 390 [Math Fractions, decimals and percents Start]: g6-math/fdp7 answered with taps in 51 s; its game opened: /games/harbour/index.html?skill=MATH.ALG.L07.07&lv=P1%2CP2&from=lesson
+SAVE {"id":"gdedeef803b3d45fcb5c7","answers":[{"n":0,"ok":true,"ms":3493}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"gdedeef803b3d45fcb5c7","answers":[{"n":1,"ok":true,"ms":3030}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"gdedeef803b3d45fcb5c7","answers":[{"n":2,"ok":true,"ms":2995}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"gdedeef803b3d45fcb5c7","answers":[{"n":3,"ok":true,"ms":3129}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"gdedeef803b3d45fcb5c7","answers":[{"n":4,"ok":true,"ms":3091}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"gdedeef803b3d45fcb5c7","answers":[{"n":5,"ok":true,"ms":3056}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"gdedeef803b3d45fcb5c7","answers":[{"n":6,"ok":true,"ms":3054}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"gdedeef803b3d45fcb5c7","answers":[{"n":7,"ok":true,"ms":3075}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"gdedeef803b3d45fcb5c7","answers":[{"n":8,"ok":true,"ms":2850}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"gdedeef803b3d45fcb5c7","answers":[{"n":9,"ok":true,"ms":2974}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"gdedeef803b3d45fcb5c7","answers":[{"n":10,"ok":true,"ms":2931}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"gdedeef803b3d45fcb5c7","answers":[{"n":11,"ok":true,"ms":2891}],"level":"harbour","score":12} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6-fdp7 390 [Math Fractions, decimals and percents Start]: harbour played to its end after 253 s, 14 answer taps, 2 screen buttons; server: 1 start, 12 saves accepted, 0 refused; save keys ok,paid,cents,balance,today
+ok   G6-fdp7 390 [Math Fractions, decimals and percents Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G6-fdp7 390 [Math Fractions, decimals and percents Start]: back on his desk, Math now shows the next lesson: Math Multiply and divide fractions Start
+ok   G6-fdp7 390: the server moved him on: MATH -> g6-math-frac7
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6-fdp7 390: fresh sign-in desk: Math Multiply and divide fractions Start | Word Study Level 6 Word Study · Unit 1 · Greek roots Start | Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Start | Reading Level 6 Reading · Lesson 1 · Get ready to read Start
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G7-dec8 390: desk shows his 3 lessons: Math Decimals that end or repeat Start | Word Study Level 7 Word Study · Unit 1 · Latin spir, flect, fract Start | Reading Level 7 Reading · Lesson 1 · A word part that unlocks new wo Start
+ok   G7-dec8 390 [Math Decimals that end or repeat Start]: g7-math/dec8 answered with taps in 57 s; its game opened: /games/harbour/index.html?skill=MATH.NUM.L08.04&lv=N1%2CN2&from=lesson
+SAVE {"id":"ge56ae67422eb4681b2ef","answers":[{"n":0,"ok":true,"ms":3561}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"ge56ae67422eb4681b2ef","answers":[{"n":1,"ok":true,"ms":3090}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"ge56ae67422eb4681b2ef","answers":[{"n":2,"ok":true,"ms":2866}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"ge56ae67422eb4681b2ef","answers":[{"n":3,"ok":true,"ms":3131}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"ge56ae67422eb4681b2ef","answers":[{"n":4,"ok":true,"ms":3133}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"ge56ae67422eb4681b2ef","answers":[{"n":5,"ok":true,"ms":3154}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"ge56ae67422eb4681b2ef","answers":[{"n":6,"ok":true,"ms":2896}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"ge56ae67422eb4681b2ef","answers":[{"n":7,"ok":true,"ms":2919}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"ge56ae67422eb4681b2ef","answers":[{"n":8,"ok":true,"ms":3155}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"ge56ae67422eb4681b2ef","answers":[{"n":9,"ok":true,"ms":3194}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"ge56ae67422eb4681b2ef","answers":[{"n":10,"ok":true,"ms":3079}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"ge56ae67422eb4681b2ef","answers":[{"n":11,"ok":true,"ms":2850}],"level":"harbour","score":12} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G7-dec8 390 [Math Decimals that end or repeat Start]: harbour played to its end after 254 s, 14 answer taps, 2 screen buttons; server: 1 start, 12 saves accepted, 0 refused; save keys ok,paid,cents,balance,today
+ok   G7-dec8 390 [Math Decimals that end or repeat Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G7-dec8 390 [Math Decimals that end or repeat Start]: back on his desk, Math now shows the next lesson: Math Simplify expressions Start
+ok   G7-dec8 390: the server moved him on: MATH -> g7-math-simp8
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G7-dec8 390: fresh sign-in desk: Math Simplify expressions Start | Word Study Level 7 Word Study · Unit 1 · Latin spir, flect, fract Start | Reading Level 7 Reading · Lesson 1 · A word part that unlocks new wo Start
+calls: msSignInCode v2bMyDay v2Comeback v2bOpened v2LessonStart v2LessonSave v2GameStart v2GameSave v2bFinished
+FAILS 0
+OKS 21
