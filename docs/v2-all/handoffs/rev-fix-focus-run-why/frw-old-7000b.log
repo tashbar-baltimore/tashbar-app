@@ -1,0 +1,4 @@
+FAILS 3
+ F Downhill Run 1366x768: a wrong gate: {"log":{"gate":1,"fact":"7x8","kind":"fact","chose":"15","lane":1,"ok":false,"retry":false},"card":"story","text":"10 × 7 = 70.9 × 7 = ?","rightLane":false,"skid":0.85,"back":[{"fi":10,"at":4}]}
+ F Downhill Run 1366x768: typing 63 did not choose its gate {"acted":false,"typed":[false,false,false]}
+ F Downhill Run 390x844 calm: a wrong gate: {"log":{"gate":1,"fact":"4x8","kind":"miss","chose":"9","lane":0,"ok":false,"retry":false},"card":"hide","text":"? = 27Which fact makes 27?","rightLane":false,"skid":1.2998999999999978,"back":[{"fi":15,"at":4},{"fi":24,"at":4,"idle":true}]}

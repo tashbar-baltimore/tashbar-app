@@ -1,0 +1,3 @@
+FAILS 2
+ F Downhill Run 1366x768: a wrong gate: {"log":{"gate":1,"fact":"7x3","kind":"fact","chose":"10","lane":1,"ok":false,"retry":false},"card":"why","text":"7 × 3 = 21Not 10. That is 7 + 3.5 × 3 is 15. 2 × 3 is 6. 15 + 6 = 21.","rightLane":true,"whyMs":2826,"skid":0.8666999999999971,"back":[{"fi":1,"at":4}]}
+ F Downhill Run 390x844 calm: a wrong gate: {"log":{"gate":1,"fact":"9x6","kind":"fact","chose":"15","lane":1,"ok":false,"retry":false},"card":"why","text":"9 × 6 = 54Not 15. That is 9 + 6.10 × 6 is 60. Take away one 6: 54.","rightLane":true,"whyMs":2892,"skid":0.9,"back":[{"fi":31,"at":4}]}
