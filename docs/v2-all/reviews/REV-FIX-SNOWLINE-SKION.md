@@ -6,7 +6,7 @@
 
 ## Read
 - game.js ~431: Ski on and the 3.5 s timer both call the same `on()` (guarded by `gone` and `R !== run`), so a card that moved on by itself goes to exactly the same next gate as a click. The test's `howNext = true` after either path is right.
-- The new click waits 5 s; if `#skion` is gone the card moved on as designed and the run goes on; if it is still visible the error is thrown. A real 'Ski on does nothing' bug still fails: the card stays visible only until the 3.5 s timer, so... see NIT.
+- The new click waits 5 s; if `#skion` is gone the card moved on as designed and the run goes on; if it is still visible the error is thrown. (A dead Ski on button: see NIT.)
 - Nothing in the game changed; no rule or gate is weakened beyond the race.
 
 ## Run
