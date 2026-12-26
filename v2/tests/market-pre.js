@@ -16,7 +16,7 @@ module.exports = async function (browser) {
   const VOICE = () => { window.__said = []; const sy = { speaking: false, cur: null, q: [], getVoices() { return [{ lang: 'en-US', name: 'Stand-in' }]; },
     speak(u) { if (this.cur) this.cancel(); this.q.push(u); this._n(); }, _n() { if (this.cur || !this.q.length) return; const u = this.cur = this.q.shift(); this.speaking = true; window.__said.push(String(u.text));
       u._t = setTimeout(() => { this.cur = null; this.speaking = false; if (u.onend) u.onend({}); this._n(); }, 200 + String(u.text).split(/\s+/).length * 120); },
-    cancel() { this.q = []; const u = this.cur; if (!u) return; clearTimeout(u._t); this.cur = null; this.speaking = false; if (u.onerror) u.onerror({}); } };
+    cancel() { this.q = []; const u = this.cur; if (!u) return; (window.__cut = window.__cut || []).push(String(u.text)); clearTimeout(u._t); this.cur = null; this.speaking = false; if (u.onerror) u.onerror({}); } };
     Object.defineProperty(window, 'speechSynthesis', { value: sy, configurable: true }); window.SpeechSynthesisUtterance = function (t) { this.text = t; };
     window.parent.postMessage = function () {};
     /* steer to the right sign like a boy (the demo corner ignores keys) */
@@ -44,17 +44,20 @@ module.exports = async function (browser) {
       if (!s) bad('the first errand never opened as a Watch me');
       else {
         if (!s.demo) bad('the first corner was not a Watch me corner (stats.preDemo ' + s.demo + ')'); else ok.push('first corner a Watch me');
-        if (s.c.kind !== 'len') bad('the first Watch me is ' + s.c.kind + ', not the ribbons');
+        if (s.c.kind !== 'len') bad('the first Watch me is ' + s.c.kind + ', not the ribbons'); const sigW = s.c.sig;
         const h = await until(pg, x => x.hand || !x.c || x.c.pre !== 'watch', 9000); if (!h || !h.hand) bad('no hand during Watch me'); else ok.push('the hand shows the right ribbon');
         await tapV(pg, 'len', 0).catch(() => {});   /* a tap during Watch me does nothing */
         s = await until(pg, x => x.c && x.c.pre === 'together', 15000);
         if (!s) bad('Watch me never handed over to Together');
         else { await until(pg, x => x.hand, 6000); const w = await wrongOf(pg); await tapV(pg, 'len', w); await sleep(2500); const s2 = await cur(pg);
           if (s2.seq !== s.seq || s2.misses) bad('a wrong tap in Together moved on or counted a miss (misses ' + s2.misses + ')'); else ok.push('Together: a wrong tap costs nothing');
-          await until(pg, x => x.hand, 6000); await tapV(pg, 'len', s2.c.right);
+          const sigT = s2.c.sig; await until(pg, x => x.hand, 6000); await tapV(pg, 'len', s2.c.right);
           s = await until(pg, x => x.c && !x.c.pre && x.seq > s2.seq, 15000);
           if (!s) bad('Together never handed over to his own errand');
           else {
+            if (s.c.sig === sigW || s.c.sig === sigT) bad('his first own errand is the one he just watched or did together'); else ok.push('his first own errand is a new example');
+            const cut = await pg.evaluate(() => (window.__cut || []).filter(t => /steer|pick the way|Watch me|with my help|Now you do it/i.test(t)));
+            if (cut.length) bad('teaching lines cut off: ' + JSON.stringify(cut).slice(0, 200)); else ok.push('no teaching line cut');
             if (s.misses || s.firsts) bad('the coached errands were scored (firsts ' + s.firsts + ', misses ' + s.misses + ')'); else ok.push('Watch me and Together not scored');
             const n0 = await pg.evaluate(() => window.__said.length); await sleep(13500);
             const re = await pg.evaluate(n => window.__said.slice(n), n0), pulse = await pg.evaluate(() => document.querySelectorAll('.mk-ppulse').length);

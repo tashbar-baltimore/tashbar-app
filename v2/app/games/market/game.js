@@ -243,11 +243,13 @@
   function learned(l) { var d = {}; try { d = JSON.parse(localStorage.getItem('tl2-day') || '{}') || {}; } catch (x) {}
     return !!((d[l.lesson] || {}).learn || STARS[l.id]); }
   function next(forced, mode) {   /* K1-MARKET: forced = this errand, mode = 'watch' | 'together' (the pre-reader street) */
-    hush(); busy = false; preHand(null); var pl = $('#play'); if (pl) pl.classList.remove('mk-missing');
+    if (!preOn()) hush(); busy = false; preHand(null);   /* REV-K1-MARKET MUST-1: on the pre-reader street the line he is hearing finishes (the next one waits) */ var pl = $('#play'); if (pl) pl.classList.remove('mk-missing');
     if (R.done >= RUN) return end();
     if (!R.final && R.done >= RUN - FINAL) { R.final = true; $('#play').classList.add('mk-final'); if (K) K.music.play('game-music-boss');
       S.banner(innerWidth < 600 ? '<b>Three more!</b>' : '<b>Three more errands</b> before the clock strikes!'); }
     var e = forced || B.make(R.lv, R.done), rv = null;
+    /* REV-K1-MARKET SHOULD: his first own errand after Watch me and Together is a NEW example (not either one), a different ask when there is one */
+    if (!forced && R.preLast) { var pl2 = R.preLast; R.preLast = null; e = preNew(pl2[0].kind, pl2, e); }
     /* F1 (UPGRADE 2026-12-20, earlier skills come back): errands 3 and 7 come from the shop before this one (the final streets already mix them all) */
     if (!forced && !R.l.boss && (R.done === 2 || R.done === 6)) { var ls = B.levels.filter(function (x) { return !x.boss; }), at = ls.indexOf(R.l);
       if (at > 0 && learned(ls[at - 1])) { rv = ls[at - 1]; e = rv.make(3 + Math.floor(Math.random() * 5)); } }   /* only a skill he has learned (else today's skill again) */
@@ -262,7 +264,7 @@
     wire(e, card);
     card.classList.toggle('mk-rushcard', rush);
     if (mode) { card.classList.remove('mk-in'); void card.offsetWidth; card.classList.add('mk-in'); card.querySelector('.mk-say').onclick = function () { S.speak(e.ask); }; return mode === 'watch' ? preWatch(e) : preTogether(e); }
-    S.speak((remind ? remind + ' ' : '') + e.ask); say(rush ? (ST && !(K && K.still && K.still()) ? 'A goat on the road! Get it right to leap over!' : 'A rush errand! Get it right for a golden parcel!') : R.done === RUN - 1 ? 'Last errand! Zeidy is at the door!' : rv ? 'Zeidy needs one from ' + rv.name.replace(/^The /, 'the ').replace(/:.*$/, '') + ' too.' : e.change ? 'Eli needs his change.' : e.kind === 'pay' ? 'Zeidy wants ' + e.what + '.' : R.done ? 'Next errand!' : 'Zeidy\'s first errand!'); preIdle();
+    (preOn() ? preQuiet : function (f) { f(); })(function () { S.speak((remind ? remind + ' ' : '') + e.ask); }); say(rush ? (ST && !(K && K.still && K.still()) ? 'A goat on the road! Get it right to leap over!' : 'A rush errand! Get it right for a golden parcel!') : R.done === RUN - 1 ? 'Last errand! Zeidy is at the door!' : rv ? 'Zeidy needs one from ' + rv.name.replace(/^The /, 'the ').replace(/:.*$/, '') + ' too.' : e.change ? 'Eli needs his change.' : e.kind === 'pay' ? 'Zeidy wants ' + e.what + '.' : R.done ? 'Next errand!' : 'Zeidy\'s first errand!'); preIdle();
     if (rush && ST) ST.goatIn();
     if (rush) { R.rushed = true; if (K) K.sound('sfx-bell-1', 0.5); }   /* no banner: it covered the question (M5-REV1); Shmuli says it and the card goes gold */
     card.querySelector('.mk-say').onclick = function () { S.speak(e.ask); };
@@ -563,7 +565,7 @@
     var pl = $('#play'); if (pl && innerWidth >= 760) pl.classList.add('mk-missing');   /* the card lifts above the bar, so he sees what glows */
     /* TEACH, PRACTICE, DEEPEN (HoS 2026-12-20): the same mistake twice in a run sends him back to the teaching for it before the next errand */
     var key = howKey(e); R.mk = R.mk || {}; R.mk[key] = (R.mk[key] || 0) + 1;
-    var go = R.mk[key] >= 2 ? (preOn() && PREK[e.kind] ? function () { R.mk[key] = 0; R.taught = (R.taught || 0) + 1; R.preAgain = e.kind; try { window.parent.postMessage({ type: 'half-teach', game: 'market', skill: R.l.skill, kind: key }, location.origin); } catch (x) {} next(); }   /* K1-MARKET: shown, not a list (K1-AUDITION 3a SHOULD-3) */
+    var go = R.mk[key] >= 2 ? (preOn() && PREK[e.kind] ? function () { R.mk[key] = 0; R.taught = (R.taught || 0) + 1; R.preAgain = e.kind; next(); }   /* (REV-K1-MARKET SHOULD: no half-teach message here; nothing hears it) K1-MARKET: shown, not a list (K1-AUDITION 3a SHOULD-3) */
       : function () { R.mk[key] = 0; teachAgain(key, e); }) : function () { next(); };
     if (K) K.miss({ line: line, at: innerWidth < 760 ? 'top' : undefined, howTo: function (h) { why(h); }, onGo: go });
     else go();
@@ -594,8 +596,9 @@
        this device is a Watch me (the hand, then the wagon steers itself), not counted. No mission banner over the corner ask. */
   var PREQ = new URLSearchParams(location.search).get('pre'), PREK = { len: 1, put: 1, units: 1 };
   function preOn() { return PREQ === '1' || (PREQ !== '0' && !!(R && R.l && R.l.level === 'K')); }
-  function preSeen(k) { try { return localStorage.getItem('mk-pre-' + k) === '1'; } catch (x) { return true; } }
-  function preMark(k) { try { localStorage.setItem('mk-pre-' + k, '1'); } catch (x) {} }
+  /* REV-K1-MARKET SHOULD: once per sitting (sessionStorage), not per device: a second K boy on a shared Chromebook gets his own Watch me */
+  function preSeen(k) { try { return sessionStorage.getItem('mk-pre-' + k) === '1'; } catch (x) { return true; } }
+  function preMark(k) { try { sessionStorage.setItem('mk-pre-' + k, '1'); } catch (x) {} }
   function preWant(e) { if (!preOn() || !PREK[e.kind]) return false; if (R.preAgain === e.kind) return true; R.preRan = R.preRan || {}; return !preSeen(e.kind) && !R.preRan[e.kind]; }
   function preHand(el) { var h = document.getElementById('mkphand'); if (!el) { if (h) h.remove(); return; }
     if (!h) { h = document.createElement('div'); h.id = 'mkphand'; h.className = 'mk-phand tap'; h.setAttribute('aria-hidden', 'true'); document.body.appendChild(h); }
@@ -606,17 +609,18 @@
   function preSaid(e) { if (e.kind === 'units') return 'Cubes end to end, right to the end. ' + e.n + ' cubes.';
     return e.kind === 'len' ? (e.trap ? 'I line up the ends. ' : 'I look at the ends. ') + (e.most ? 'This one is the longest.' : 'This one is the shortest.')
     : 'The pear goes ' + e.w + (e.w === 'between' ? ' the apples.' : ' the apple.'); }
+  function preQuiet(fn) { var seq = cur && cur.seq; if (S.whenQuiet) S.whenQuiet(function () { if (cur && cur.seq === seq && R) fn(); }, 0, 9000); else fn(); }   /* REV-K1-MARKET MUST-1: wait for the line he is hearing */
   function preLater(ms, fn) { var seq = cur && cur.seq; setTimeout(function () { if (cur && cur.seq === seq && R) fn(); }, ms); }
   function preWatch(e) {
-    busy = true; R.preRan = R.preRan || {}; R.preRan[e.kind] = 1; var again = R.preAgain === e.kind; R.preAgain = null; say(again ? 'Let me show you.' : 'Watch me!', 'think');
-    S.speakThen((again ? 'Let me show you. ' : 'Watch me. ') + e.ask, function () {
+    busy = true; R.preRan = R.preRan || {}; R.preRan[e.kind] = 1; R.preWatched = e; var again = R.preAgain === e.kind; R.preAgain = null; say(again ? 'Let me show you.' : 'Watch me!', 'think');
+    preQuiet(function () { S.speakThen((again ? 'Let me show you. ' : 'Watch me. ') + e.ask, function () {
       var card = $('#card'); if (e.kind === 'len' && card) card.classList.add('mk-lined');   /* the ribbons slide to the start line */
       if (e.kind === 'units') return preCubes(e);
       var pear = document.getElementById('pear'); if (e.kind === 'put' && pear) preHand(pear);
       preLater(1100, function () { var t = preEl(e); preHand(t);
         preLater(1100, function () { if (!t) return; if (e.kind === 'put') { t.innerHTML = '<img src="' + PIC.pear + '" alt="The pear">'; if (pear) pear.style.visibility = 'hidden'; }
           t.classList.add('mk-glow'); if (K) K.sound('game-sfx-crystal', 0.5);
-          S.speakThen(preSaid(e), function () { preHand(null); preMark(e.kind); preLater(500, function () { next(preSame(e), 'together'); }); }, { min: 1600 }); }); }); }, { min: 1200 });
+          S.speakThen(preSaid(e), function () { preHand(null); preMark(e.kind); preLater(500, function () { next(preSame(e), 'together'); }); }, { min: 1600 }); }); }); }, { min: 1200 }); });
   }
   function preCubes(e) {   /* Watch me lay the cubes: the hand taps + once a cube, end to end, then Done */
     preHand($('#more')); cur.n = 0;
@@ -624,7 +628,13 @@
       preHand($('#done')); var c2 = $('#cubes'); if (c2) c2.classList.add('mk-glow'); if (K) K.sound('game-sfx-crystal', 0.5);
       S.speakThen(preSaid(e), function () { preHand(null); preMark(e.kind); preLater(500, function () { next(preSame(e), 'together'); }); }, { min: 1600 }); }); })();
   }
-  function preSame(e) { for (var t = 0; t < 30; t++) { var x = B.make(R.lv, R.done); if (x.kind === e.kind && x.ask !== e.ask) return x; } return B.make(R.lv, R.done); }
+  /* a new example of the same kind, not any of `not`: some shops deal the same errand for the same turn (the shelf), so nearby turns are tried too;
+     a different ask first, then any new one (REV-K1-MARKET SHOULD: a new example each time) */
+  function preNew(kind, not, fallback) { var sig = function (x) { return JSON.stringify(x); }, ns = not.map(sig), ok = null;
+    for (var t = 0; t < 60; t++) { var x = B.make(R.lv, (R.done + (t < 12 ? t : Math.floor(Math.random() * 8))) % 8); if (!x || x.kind !== kind || ns.indexOf(sig(x)) >= 0) continue;
+      if (not.every(function (p) { return p.ask !== x.ask; })) return x; if (!ok) ok = x; }
+    return ok || fallback; }
+  function preSame(e) { return preNew(e.kind, [e], B.make(R.lv, R.done)); }
   function preTogether(e) {
     busy = true; say('Now you, with my help.', 'think');
     if (e.kind === 'units') { var card = $('#card'); if (card) card.addEventListener('click', function () { setTimeout(function () { if (cur && cur.e === e && cur.pre === 'together' && !busy) preHand(preEl(e)); }, 0); }); }   /* the hand moves on as he lays each cube */
@@ -633,7 +643,7 @@
   function preAnswer(a, el) {
     if (busy || cur.pre !== 'together') return; busy = true; var e = cur.e, v = B.judge(e, a);
     if (v.ok) { if (el && el.classList) el.classList.add('mk-ok'); preHand(null); if (K) K.sound('game-sfx-crystal', 0.5); say('Yes!', 'happy');
-      S.speakThen('Yes! Now you do it.', function () { next(); }, { min: 900 }); return; }
+      R.preLast = [R.preWatched || e, e]; S.speakThen('Yes! Now you do it.', function () { next(); }, { min: 900 }); return; }
     if (e.kind === 'put' && el) { el.innerHTML = ''; var pr = document.getElementById('pear'); if (pr) pr.style.visibility = ''; }
     if (el && el.classList) { el.classList.remove('mk-no'); void el.offsetWidth; el.classList.add('mk-no'); }
     var no = e.kind === 'units' ? (v.have < e.n ? 'Not to the end yet.' : 'Past the end.') + ' Find the hand.' : 'That is not it. Find the hand.';
@@ -648,7 +658,7 @@
       [].forEach.call(document.querySelectorAll('#card [data-v], #card .mk-cell.sl, #card #more'), function (b) { b.classList.remove('mk-ppulse'); void b.offsetWidth; b.classList.add('mk-ppulse'); });
       tick(); }, 12000); })();
   }
-  window.__mkpre = { on: function () { return preOn(); }, cur: function () { return cur && { pre: cur.pre, kind: cur.e.kind, ask: cur.e.ask, right: preRight(cur.e) }; }, R: function () { return R; } };
+  window.__mkpre = { on: function () { return preOn(); }, cur: function () { return cur && { pre: cur.pre, kind: cur.e.kind, ask: cur.e.ask, right: preRight(cur.e), sig: JSON.stringify(cur.e) }; }, R: function () { return R; } };
 
   /* ---------- the end: the street at sunset, stars, back to the lesson ---------- */
   function end() {

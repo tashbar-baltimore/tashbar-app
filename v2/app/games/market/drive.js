@@ -155,7 +155,9 @@
     /* THE CORNER: any steer, tap or hop after the signs come into view is his own pick; standing at the corner he has a moment to settle */
     function chose() { if (cs && cs.shown && !cs.passed) { cs.chose = true; cs.settle = 0.9; } }
     /* K1-MARKET: the pre-reader corner. How to pick, said in words; Watch me: the hand on the right sign, then the wagon steers there by itself */
-    function preHow() { return touch ? 'Tap a sign to go that way.' : 'Press up or down to pick a way. Then press the right arrow to go.'; }
+    function preHow() { return touch ? 'Tap a sign.' : 'Up or down, then the right arrow.'; }   /* REV-K1-MARKET SHOULD: short (the ask + this, at most 12 words) */
+    /* REV-K1-MARKET MUST-1: on the pre-reader street a new line never cuts the one he is hearing; it waits until the voice is quiet */
+    function sayQ(t) { if (!window.STAGE || !STAGE.speak) return; if (o.pre && STAGE.whenQuiet) STAGE.whenQuiet(function () { if (!finished) STAGE.speak(t); }, 0, 9000); else STAGE.speak(t); }
     function preHand(i) { var hd = document.getElementById('mkphand'); cs && (cs.hand = i);
       if (i < 0 || !cs || !cs.at[i]) { if (hd) hd.remove(); return; }
       if (!hd) { hd = document.createElement('div'); hd.id = 'mkphand'; hd.className = 'mk-phand tap'; hd.setAttribute('aria-hidden', 'true'); document.body.appendChild(hd); }
@@ -250,7 +252,7 @@
       /* THE CORNER: the signs come into view, Zeidy's list says which way; the wagon slows, and stops at the corner until HE picks a way */
       var cEase = 1, cDist = cs ? cs.x - me : 99, STOP = 3.4;   /* he stops a few steps before the signs, so he sees all three clear of the wagon */
       if (cs && !cs.shown && cDist < (g.w - g.px) / g.ppm - 1.5) { cs.shown = true; if (CM === 'corner') D.stats.corners++; else D.stats.picks = (D.stats.picks || 0) + 1; note(CM); cs.banner = C.ask; cs.bannerT = 99; D.corner.shown = true; clearTimeout(hint._t); hint.classList.remove('on');   /* the ask banner and the steer hint never sit on top of each other */
-        if (window.STAGE && STAGE.speak) STAGE.speak(cs.demo ? 'Watch me. ' + C.ask : o.pre ? C.ask + ' ' + preHow() : C.ask); snd('sfx-bell-1', 0.3); }
+        sayQ(cs.demo ? 'Watch me. ' + C.ask : o.pre ? C.ask + ' ' + preHow() : C.ask); snd('sfx-bell-1', 0.3); }
       if (cs && cs.shown && !cs.passed) {
         if (!bBtn.hidden) tools();
         if (cs.chose && cs.settle > 0) cs.settle = Math.max(0, cs.settle - dt);
@@ -280,7 +282,7 @@
         else if (cs.ok) { D.stats.cornerRight++; note('corner-right'); L = Math.max(me + 9, L - 12); cs.banner = C.yes; cs.bannerT = 2.2; say('Shortcut!', bx + g.ppm * 3, g.h * 0.5, true); spark(bx, by - g.hS * 0.5, 22); snd('sfx-bell-1', 0.5); snd('sfx-whoosh', 0.4); }
         else if (CM === 'corner') { D.stats.cornerWrong++; note('corner-wrong'); L += 8; cs.banner = C.why(ln); cs.bannerT = 3.6; cs.glow = 3.6; cs.look = 2.8; say('The long way round!', bx + g.ppm * 3, g.h * 0.5); snd('sfx-boing-1', 0.3);
           if (window.STAGE && STAGE.speak) STAGE.speak(C.why(ln)); } }
-      if (cs && cs.passed && cs.demo && !cs.nowYou) { cs.nowYou = 1; preHand(-1); if (window.STAGE && STAGE.speak) setTimeout(function () { if (!finished) STAGE.speak('Now you pick the way at the next one.'); }, 1200); }
+      if (cs && cs.passed && cs.demo && !cs.nowYou) { cs.nowYou = 1; preHand(-1); if (window.STAGE && STAGE.speak) setTimeout(function () { if (!finished) sayQ('Now you pick the way at the next one.'); }, 1200); }
       if (cs && cs.passed && bellOk && bBtn.hidden && cs.bannerT < 0.5) tools();
       if (cs && cs.passed) { cs.bannerT = Math.max(0, cs.bannerT - dt); cs.glow = Math.max(0, cs.glow - dt); }
       S.tick(dt);
