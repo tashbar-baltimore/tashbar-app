@@ -1,0 +1,22 @@
+diff --git a/v2/app/lab/sky1/relief.html b/v2/app/lab/sky1/relief.html
+index 2f38ceab8..4722e6075 100644
+--- a/v2/app/lab/sky1/relief.html
++++ b/v2/app/lab/sky1/relief.html
+@@ -273,7 +273,7 @@ function netCut(k) { if (NET.ph !== 'split') return; NET.k = clamp(k, 1, NET.a -
+ function netDraw() { const G = $('netG'), k = NET.k, ph = NET.ph;
+   G.querySelectorAll('.cut').forEach((c) => c.classList.toggle('on', +c.dataset.k === k));
+   G.querySelectorAll('.r').forEach((d) => { const r = +d.dataset.r; d.className = 'r' + (k ? (r < k ? ' p1' : ' p2') : ''); const old = d.querySelector('.lab'); if (old) old.remove(); });
+-  if (k && ph !== 'split') { const rs = G.querySelectorAll('.r'); [[0, k], [k, NET.a - k]].forEach(([r0, n]) => { const L = document.createElement('div'); L.className = 'lab'; L.textContent = n + ' × ' + NET.b + ' = ' + n * NET.b; const mid = rs[r0 + ((n - 1) >> 1)]; mid.appendChild(L); }); }
++  if (k && ph !== 'split') { const rs = G.querySelectorAll('.r'); [[0, k], [k, NET.a - k]].forEach(([r0, n]) => { const L = document.createElement('div'); L.className = 'lab'; L.textContent = n + ' × ' + NET.b;   /* REV-SKY-DEPTH-2: he finds each part (the lessons' part step); the answer is not shown */ const mid = rs[r0 + ((n - 1) >> 1)]; mid.appendChild(L); }); }
+   $('netT').innerHTML = ph === 'total' ? 'Crates: <b>' + (NET.typed || '&nbsp;') + '</b>' : '';
+   $('netK').style.display = ph === 'total' && touch ? 'flex' : 'none'; }
+ function netSplit() {   /* both parts must be facts he knows */
+@@ -282,7 +282,7 @@ function netSplit() {   /* both parts must be facts he knows */
+   if (!ok) { snd('miss', 0.5); NET.log = (NET.log || 0) + 1; const ls = LESSON_SPLITS.find((q) => q[0] === NET.a), s = ls ? ls[1] : kn.filter((x) => x < NET.a && kn.includes(NET.a - x)).sort((x, y) => y - x)[0];   /* the lesson's own cut as the example */
+     return setCard(k + ' rows and ' + (NET.a - k) + ' rows: you do not know one of these yet.', 'Cut so both parts are facts you know, like ' + s + ' rows and ' + (NET.a - s) + ' rows.', 'bad'); }
+   NET.ph = 'total'; netDraw(); snd('right', 0.5);
+-  setCard(k * NET.b + ' and ' + (NET.a - k) * NET.b + '. How many crates in all?', touch ? 'Tap the number. Then tap Load it.' : 'Type the number. Then Enter.'); }
++  setCard(k + (k === 1 ? ' row' : ' rows') + ' of ' + NET.b + ' and ' + (NET.a - k) + (NET.a - k === 1 ? ' row' : ' rows') + ' of ' + NET.b + '. How many crates in all?', touch ? 'Tap the number. Then tap Load it.' : 'Type the number. Then Enter.'); }
+ function netKey(x) { if (NET.ph === 'split') return; if (x === 'go') return netTotal(); if (x === '⌫') NET.typed = NET.typed.slice(0, -1); else if (NET.typed.length < 3) NET.typed += x; netDraw(); }
+ function netTotal() { if (!NET.typed) return; const v = +NET.typed, c = NET.c, ok = B.judge(LV.id, c.fi, v).ok, p1 = NET.k * NET.b, p2 = (NET.a - NET.k) * NET.b;
+   if (!NET.tries && !c.re) askedFirst++; log.push({ a: c.it.a, b: c.it.b, v, ok, re: c.re || NET.tries, how: 'net', t: +P.t.toFixed(1), kind: 'net', cut: NET.k, waitS: +(P.t - NET.t0).toFixed(1) });

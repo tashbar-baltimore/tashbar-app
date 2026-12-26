@@ -1,0 +1,32 @@
+{
+ "seat": "REV-SKY-DEPTH-2",
+ "reviewer": "session_012D4Av6HF3r7TXAumKnNgpV",
+ "fresh": "built, fixed and reviewed none of Sky; not REV-SKY-DEPTH's reviewer",
+ "exact": "be4e8684bb8153bc3683b59de6ec5f4c191e55c6",
+ "also_checked": "c1661a128 (newest Sky): the net and pass code is identical; the patch applies",
+ "verdict": "NOT PASSED",
+ "must": [
+  {
+   "id": "MUST-1",
+   "what": "Split the Net checks no times fact. The A2 fix put every table up to the level's own into KNOWN, so every cut is accepted at T2, T3 and T4 (allcuts.js: 12 of 12 row counts accept every cut). The 'you do not know one of these yet' card can no longer appear, and the driver's WRONGNET bad cut finds none. After the cut, the card gives both part totals ('45 and 18. How many crates in all?') and the labels give the facts with their answers ('5 × 9 = 45'), so he only adds two given numbers. The lessons ask him to find the part himself (times2.js part: 'The 2 rows on the left: how many?'; times3.js the same). Rule: every tap is a real academic answer, and the game practises the lesson's skill. The labels were older than this fix, but with the cut no longer judged, nothing in the net asks for multiplication.",
+   "fix": "docs/v2-all/handoffs/rev-sky-depth-2/NET-PARTS.patch (2 lines): the label shows 'n × b' only; the card reads 'k rows of b and m rows of b. How many crates in all?'. The miss card still gives the parts as help. With it: Relief 1366 keys L2 net 7/7 and 390 touch L3 6/7 (one planned wrong total, then right); 3 stars; 0 errors. Owner may also judge the cut again (KNOWN before the level plus LESSON_SPLITS) if the cut should stay a choice that can be wrong."
+  }
+ ],
+ "passed": [
+  "A1: the card is in the lessons' order, e.g. '3 × 8 is 3 rows of 8.', and a turned-round crate adds '8 × 3 is the same as 3 × 8.' (1366 and 390). The Loaded card uses the same order.",
+  "A2 as asked: every lesson split is accepted (netsplits.js ok 8/8). The planned driver cut is the lesson's own (6 = 3 + 3, 7 = 5 + 2, 8 = 4 + 4, 9 = 5 + 4).",
+  "Pass facts come from the level's new tables: L2 390 3×6, 4×8, 3×8, 4×6, 8×3, 6×9; L3 1366 3×9, 8×3, 3×8, 9×9, 9×3.",
+  "A wrong height says why and gives the fact; the second miss gives the lesson's two parts ('10 × 3 is 30. Take away one 3: 27.'); the flight goes on (not inspected by picture).",
+  "Phones show no key names under the buttons (valley and relief 390: none); the laptop keeps them.",
+  "Full plays: Valley 1366 keys L3 and 390 touch L2, 3 stars, 0 errors; Relief 4 plays, 3 stars, 0 page errors."
+ ],
+ "should": [
+  "SHOULD-1: the 'not one of the last two' rule counts a turned-round fact as new. Pass 8×3 is followed by 3×8, and 3×9 is later followed by 9×3; at 390 the net gave 8 rows of 4 twice in a row (from 4×8 and 8×4). Key the recent list on the unordered pair.",
+  "SHOULD-2: once every cut is right, the wrong-cut card (relief.html netSplit) and the driver's WRONGNET bad cut are dead code. Remove them, or bring the judging back, so a test does not pass silently."
+ ],
+ "nit": [
+  "At L2 1366, 5 of 7 nets were 4 rows (2 + 2 each time)."
+ ],
+ "not_done": "Not heard by ear; emulated SwiftShader, not a Chromebook. The storm throw-out camera was not looked at frame by frame.",
+ "deploy": "none"
+}
