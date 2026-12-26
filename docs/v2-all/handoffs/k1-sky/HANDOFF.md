@@ -28,3 +28,4 @@
 - **SHOULD-1:** the mission said once after Together (or after the opening line on later roads), with the hand on its chip: "Your mission: jump over 5 stones. Press Space to jump!".
 - **SHOULD-2:** the miss line on the pre road says the fact in words ("2 planks short! 10 plus 9 is 19. ...").
 - **Test:** `sky-bridges-pre.js` adds: the mission said to its end; a stone line fired during the walk is said whole, starts with the action words, and the next fact starts after it ends; no jump line cut; no miss line with symbols. A test hook `__sky.banner(text)` (test only, like `__sky.answer`).
+- **Also (before re-review, from REV-K1-SNOW MUST-1, same class):** a fact shown in Watch me or built Together is swapped out of his road and R.again, and the miss path's "new fact" never picks one; `R.preSeen` (lv:i) records them; the test checks none waits in his road. Sky's levels are large, so this rarely mattered here (no mutation failure expected); it is a guard.

@@ -440,7 +440,7 @@ function missNow(it) {
   if (!it.again) { R.answers.push(0); P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; }
   R.streak = 0; GKIT.sound('game-sfx-soft-miss', 0.55); GKIT.music.level(0); S.wrong($('#panel') || $('#card')); setTimeout(hud, 160); W.lose();
   const d = W.storm(true); W.storm(true, d - 1);
-  if (!it.again) { const n = B.level(it.lv).count; let j = it.i; for (let t = 0; t < 10 && j === it.i; t++) j = Math.floor(Math.random() * n);   /* the same fact soon, then a new fact of the same level */
+  if (!it.again) { const n = B.level(it.lv).count; let j = it.i; for (let t = 0; t < 20 && (j === it.i || (R.preUsed || []).includes(j)); t++) j = Math.floor(Math.random() * n);   /* never a fact he was shown or helped on (as REV-K1-SNOW MUST-1) */   /* the same fact soon, then a new fact of the same level */
     R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: Object.assign(B.item(it.lv, j), { fresh: true }) }); }
   $('#panel').innerHTML = '';   /* the keypad steps aside so the whole fall shows, on a phone too */
   save();
@@ -701,7 +701,15 @@ function preItem(lv, not) {   /* a new fact of this level, not one this road sti
   const L = B.level(lv), n = L.count, inRun = new Set(R.q.filter(x => x.lv === lv).map(x => x.i).concat(R.again.map(a => a.it.lv === lv ? a.it.i : -1)));
   let c = []; for (let j = 0; j < n; j++) if (!inRun.has(j) && j !== not && !(R.preUsed || []).includes(j)) c.push(j);
   if (!c.length) for (let j = 0; j < n; j++) if (j !== not) c.push(j);
-  const j = c.length ? c[Math.floor(Math.random() * c.length)] : 0; (R.preUsed = R.preUsed || []).push(j); return B.item(lv, j);
+  const j = c.length ? c[Math.floor(Math.random() * c.length)] : 0; (R.preUsed = R.preUsed || []).push(j); (R.preSeen = R.preSeen || []).push(lv + ':' + j);
+  /* a fact shown or built together is never one of his own counted bridges later (as REV-K1-SNOW MUST-1): if it still waits in his road,
+     that place gets another fact of the level he has not been shown, and it is not asked again */
+  const left = new Set(R.q.slice(R.k).filter(x => x.lv === lv).map(x => x.i));
+  for (let qi = R.k; qi < R.q.length; qi++) if (R.q[qi].lv === lv && R.q[qi].i === j) {
+    const alt = []; for (let a = 0; a < n; a++) if (a !== j && !left.has(a) && !R.preUsed.includes(a)) alt.push(a);
+    if (alt.length) { const a = alt[Math.floor(Math.random() * alt.length)]; left.add(a); R.q[qi] = Object.assign({}, R.q[qi], { i: a }); } else { R.q.splice(qi, 1); qi--; } }
+  R.again = R.again.filter(a => !(a.it.lv === lv && a.it.i === j));
+  return B.item(lv, j);
 }
 function preTeach(lv, then, again) {   /* Watch me, then Together, then his own */
   const w = preItem(lv);

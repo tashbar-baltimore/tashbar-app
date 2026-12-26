@@ -111,6 +111,9 @@ module.exports = async function (browser) {
       if (!w2 || !t2) F('Sky pre ' + tag + ': two misses in a row did not bring Watch me then Together');
       else if (t2.answers !== a0 + 2) F('Sky pre ' + tag + ': after two misses ' + (t2.answers - a0) + ' answers counted (want 2)');
       else OK('Sky pre ' + tag + ': two misses in a row: "Let me show you", Watch me, then Together; the 2 misses counted, the shown bridges not');
+      /* as REV-K1-SNOW MUST-1: no fact he was shown or built together still waits as his own counted bridge */
+      const leak = await pg.evaluate(() => { const R = window.__sky.state().R, u = new Set(R.preSeen || []); return R.q.slice(R.k).filter(x => u.has(x.lv + ':' + x.i)).map(x => x.lv + ':' + x.i).concat(R.again.filter(a => u.has(a.it.lv + ':' + a.it.i)).map(a => a.it.lv + ':' + a.it.i)); });
+      if (leak.length) F('Sky pre ' + tag + ': facts he was shown or helped on still wait as his own: ' + leak.join(', ')); else OK('Sky pre ' + tag + ': no shown or helped fact waits in his road (' + (await pg.evaluate(() => (window.__sky.state().R.preSeen || []).length)) + ' coached)');
       const all = await said(pg), cuts = all.filter(x => x.cut && /^(Watch me|Let me show you|Now you, with my help|Yes!|Too (short|long))|The beam fits!$|jump/i.test(x.t));
       const sym = all.filter(x => /Now you\. Type \d+\.$/.test(x.t) && /[+=−×]/.test(x.t)); if (sym.length) F('Sky pre ' + tag + ': a miss line says symbols: ' + sym[0].t); else OK('Sky pre ' + tag + ': miss lines say the fact in words (' + (all.find(x => /Now you\. Type \d+\.$/.test(x.t)) || { t: 'none' }).t.slice(0, 70) + ')');
       if (cuts.length) F('Sky pre ' + tag + ': a teaching line was cut: ' + cuts.map(x => x.t).join(' | ').slice(0, 200)); else OK('Sky pre ' + tag + ': ' + all.length + ' lines said, no Watch me / Together line cut');
