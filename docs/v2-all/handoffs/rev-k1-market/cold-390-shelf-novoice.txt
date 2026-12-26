@@ -1,0 +1,52 @@
+STALL? {"b":["gk-skip:Skip"],"t":"Market Street It is Friday on Market Street. Zeidy gave Shmuli and Eli a list of errands. Be home before the clock strikes Shabbos! Skip"}
+payoff/story pressed: Market Street It is Friday on Market Street. Zeidy gave Shmuli and Eli a list of errands. Be home before the clock strik
+corner: tapped the right way, judged null
+corner: tapped the right way, judged true
+WATCH ME (put): Put the pear above the apple.
+TOGETHER (put): Put the pear above the apple. hand=false
+  together: tapped a wrong one
+  after wrong: still together=together misses=0 hand=false
+  together: tapped the right one
+OWN #1 (put): Put the pear above the apple.
+  right
+corner: tapped the right way, judged true
+OWN #2 (put): Put the pear below the apple.
+  MISS on purpose
+MISS CARD: Below is down. How to do it Got it
+  pressed Got it
+OWN #3 (put): Put the pear above the apple.
+  MISS on purpose
+MISS CARD: Above is up. How to do it Got it
+  pressed Got it
+WATCH ME (put): Put the pear above the apple.
+TOGETHER (put): Put the pear above the apple. hand=false
+  together: tapped a wrong one
+  after wrong: still together=together misses=2 hand=true
+  together: tapped the right one
+OWN #4 (put): Put the pear above the apple.
+  idle 14 s: said again [], pulsing 4
+  right
+corner: tapped the right way, judged true
+OWN #5 (put): Put the pear below the apple.
+  right
+corner: tapped the right way, judged true
+OWN #6 (put): Put the pear beside the apple.
+  right
+corner: tapped the right way, judged true
+OWN #7 (put): Put the pear above the apple.
+  right
+corner: tapped the right way, judged true
+OWN #8 (put): Put the pear below the apple.
+  right
+corner: tapped the right way, judged true
+OWN #9 (put): Bubby wants the pear between the apples.
+  right
+OWN #10 (put): Put the pear beside the apple.
+  right
+corner: tapped the right way, judged true
+OWN #11 (put): Put the pear between the apples.
+  right
+corner: tapped the right way, judged true
+payoff/story pressed: 8 in a row $0.18 earned preview 🔊 1 more errand! Yes! On to the next shop! Pause Faster now: the clock is ticking towar
+END: The wagon is home! Errand stars ★★★ $0.18 earned (preview) · 8 on the Errands Your careful work got it right. 2 misses on the way. Mission stars: ☆ The Shop Run · ⭐ The Clock-Tower Lanes · ☆ The Race 
+own 11, together 2, errors 0 

@@ -1,0 +1,56 @@
+STALL? {"b":["gk-skip:Skip"],"t":"Market Street It is Friday on Market Street. Zeidy gave Shmuli and Eli a list of errands. Be home before the clock strikes Shabbos! Skip"}
+payoff/story pressed: Market Street It is Friday on Market Street. Zeidy gave Shmuli and Eli a list of errands. Be home before the clock strik
+corner: tapped the right way, judged null
+corner: tapped the right way, judged null
+corner: tapped the right way, judged true
+WATCH ME (len): Tap the longest ribbon.
+TOGETHER (len): Tap the longest ribbon. hand=false
+  together: tapped a wrong one
+  after wrong: still together=together misses=0 hand=true
+  together: tapped the right one
+OWN #1 (len): Tap the longest ribbon.
+  right
+corner: tapped the right way, judged true
+OWN #2 (len): Tap the longest ribbon.
+  MISS on purpose
+MISS CARD: Line up the ends first! How to do it Got it
+  pressed Got it
+OWN #3 (len): Tap the longest ribbon.
+  MISS on purpose
+MISS CARD: That one is not the longest. How to do it Got it
+  pressed Got it
+WATCH ME (len): Tap the longest ribbon.
+TOGETHER (len): Tap the longest ribbon. hand=false
+  together: tapped a wrong one
+  after wrong: still together=together misses=2 hand=true
+  together: tapped the right one
+OWN #4 (len): Tap the longest ribbon.
+  idle 14 s: said again ["84.6s Tap the longest ribbon."], pulsing 3
+  right
+corner: tapped the right way, judged true
+OWN #5 (len): Tap the longest ribbon.
+  right
+corner: tapped the right way, judged true
+WATCH ME (units): Lay cubes under the ribbon.
+TOGETHER (units): Lay cubes under the ribbon. hand=false
+  together cubes: followed the hand
+OWN #6 (units): Lay cubes under the ribbon.
+  right (cubes 6)
+corner: tapped the right way, judged true
+OWN #7 (len): Tap the longest ribbon.
+  right
+corner: tapped the right way, judged true
+OWN #8 (len): Tap the shortest ribbon.
+  right
+corner: tapped the right way, judged true
+OWN #9 (units): How long is Bubby's ribbon? Lay cubes.
+  right (cubes 4)
+OWN #10 (len): Tap the longest ribbon.
+  right
+corner: tapped the right way, judged true
+OWN #11 (units): Lay cubes under the ribbon.
+  right (cubes 5)
+corner: tapped the right way, judged true
+payoff/story pressed: Errands 8 of 8 8 in a row $0.18 earned preview 🔊 1 more errand! Yes! On to the next shop! Pause Faster now: the clock i
+END: The wagon is home! Errand stars ★★★ $0.18 earned (preview) · 8 on the Errands You took your time and got it. 2 misses on the way. Mission stars: ☆ The Shop Run · ⭐ The Clock-Tower Lanes · ☆ The Race H
+own 11, together 3, errors 0 
