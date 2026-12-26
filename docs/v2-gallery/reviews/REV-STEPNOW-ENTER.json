@@ -1,0 +1,29 @@
+{
+ "seat": "REV-STEPNOW-ENTER",
+ "reviewer": "session_01T5wrco47A5hZZ6LhGnpp1T",
+ "fresh": true,
+ "builder": "Enterprise session_01JPKZXDSYPw7HZBdZUg2t7c",
+ "candidate": "25c62f989",
+ "tested": "claude/rev-stepnow-enter @ bca65113b (patch + 2 edits)",
+ "verdict": "PASSED WITH ONE ADDED FIX",
+ "must": [
+  {
+   "id": "MUST-1",
+   "what": "patch alone: Start jumps once when the road reaches ready (1366 [683,721]->[773,676] at ~19.3 s; 390 [195,797]->[195,729] at ~11.8 s)",
+   "fix": "keep stepnow through ready; pin rule without :not(.atdoors)",
+   "after": "0 moves, normal and FPS=2, 1366 and 390"
+  }
+ ],
+ "nits": [
+  "pinned Start covers the boy's legs a little at 1366",
+  "Start stays pinned at the bottom until he moves (slow machines only)"
+ ],
+ "checks": {
+  "trace_normal": "FAILS 0, 0 moves x4",
+  "trace_fps2": "FAILS 0, 0 moves x4",
+  "play_k1_full": "FAILS 0 (14 ok at 1366, 14 ok at 390)",
+  "keyboard_fps2": "FAILS 0 OKS 8, desk 4.0-4.4 s",
+  "touch_fps2": "FAILS 0 OKS 8, desk 4.0-4.4 s",
+  "physical_device": "not done"
+ }
+}
