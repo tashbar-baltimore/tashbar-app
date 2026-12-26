@@ -253,7 +253,8 @@
   "REV-K1-NUMBER-OVERHAUL-3": "FREE: a NEW fresh session (not session_016N866reQwYaBYvAnTjJq5X, not session_01MRZDZK5uNvLy5RR9sDuhUZ, not session_013cXNjeb7kej1xYMnquy8eT); exact 47cd20e8840412289c30c5b9c59f77912d1afbb7: waiting for the hand earns no stars (frame + Peek), a miss stays a miss; lock claude/claim-rev-k1-number-overhaul-3",
   "REV-K1-NUMBER-OVERHAUL-4": "FREE: a NEW fresh session (not session_016N866reQwYaBYvAnTjJq5X, session_01MRZDZK5uNvLy5RR9sDuhUZ, session_013cXNjeb7kej1xYMnquy8eT, session_01T4M7XogVSThs6dthWizYv6); short: exact 9978f0c2d14756d968575d3493564504af0f131f graduation waiter = 1 star, no pass; all own = 3 stars; lock claude/claim-rev-k1-number-overhaul-4",
   "REV-FIX-KIT-FLAKES-2": "session_01T4M7XnZTz6DF62uWZKaGGp: DONE 2026-12-26 04:36 UTC, exact 88408e523 PASSED (0 MUST, 0 SHOULD, 2 NIT); record docs/v2-gallery/reviews/rev-fix-kit-flakes-2.json",
-  "REV-FIX-KIT-FLAKES-1T": "session_016N866reQwYaBYvAnTjJq5X (taken 2026-12-26 05:12 UTC; lock claude/claim-rev-fix-kit-flakes-1t; exact 4af851740)"
+  "REV-FIX-KIT-FLAKES-1T": "session_016N866reQwYaBYvAnTjJq5X (taken 2026-12-26 05:12 UTC; lock claude/claim-rev-fix-kit-flakes-1t; exact 4af851740)",
+  "REV-FIX-SNOWLINE-SKION-2": "FREE: short fresh look (not session_01GJ5WbBinfdatYX1gBAU2uy) at docs/v2-all/handoffs/fix-snowline-skion/SNOW-SKION-2.patch on candidate 25c62f989: game.js 2 lines (R.missAt, R.skiOn) + snowline.js tap check; normal, late click, dead-button mutation; lock claude/claim-rev-fix-snowline-skion-2"
  },
  "owner": {
   "Math": {
