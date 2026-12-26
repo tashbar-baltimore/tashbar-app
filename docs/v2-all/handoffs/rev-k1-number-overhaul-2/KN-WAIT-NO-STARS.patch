@@ -1,0 +1,31 @@
+--- a/v2/app/k-numbers/frame.js
++++ b/v2/app/k-numbers/frame.js
+@@ -269,7 +269,7 @@
+   /* ---------- the flow ---------- */
+   async function run(first) {
+     var slow = !first && S.stars < 2;
+-    S.round = 0; S.results = []; S.first = 0; S.rounds = cfg.rounds; S.playing = true; S.helped = []; S.helpedN = 0; S.together = false; F.dots();
++    S.round = 0; S.results = []; S.first = 0; S.rounds = cfg.rounds; S.playing = true; S.helped = []; S.helpedN = 0; S.togN = 0; S.together = false; F.dots();
+     if (cfg.reset) cfg.reset(F, !first, slow);
+     if (first && cfg.chant) await F.chant(cfg.chant);
+     if (first && cfg.demo) { GAME.phase = 'demo'; F.lock(true); await cfg.demo(F); F.handHide(); await F.say(cfg.coach ? 'Now you! I will help you this time.' : 'Now you!'); }
+@@ -284,16 +284,17 @@
+          are not his own; the hand coming after his wrong first answer (idle in the retry) never wipes that miss out */
+       var mine = !tog && !(helped && right);
+       S.results[S.round] = !mine ? 'help' : right ? 'ok' : 'fix';
++      if (tog) S.togN = (S.togN || 0) + 1;   /* REV-K1-NUMBER-OVERHAUL-2 MUST-1: only the together item leaves the count; an item he waited out still counts, as not first try */
+       if (!mine) S.helpedN++; else { if (right) S.first++; NK.answer(right); }   /* to the school server (kit.js): his own answers only */
+       F.dots();
+     }
+     S.playing = false;
+-    if (cfg.bonus && S.first >= cfg.rounds - (S.helpedN || 0) - 1)   /* REV-K1-NUMBER-OVERHAUL SHOULD-1: one slip among HIS items, as before the together item */ { GAME.phase = 'bonus'; var bs = cfg.bonusSay != null ? cfg.bonusSay : 'Bonus! Super quick!'; if (bs) await F.say(bs); await cfg.bonus(F); }
++    if (cfg.bonus && S.first >= cfg.rounds - (S.togN || 0) - 1)   /* REV-K1-NUMBER-OVERHAUL SHOULD-1: one slip among HIS items, as before the together item */ { GAME.phase = 'bonus'; var bs = cfg.bonusSay != null ? cfg.bonusSay : 'Bonus! Super quick!'; if (bs) await F.say(bs); await cfg.bonus(F); }
+     finish();
+   }
+   async function finish() {
+     GAME.phase = 'end'; F.lock(true);
+-    var stars = S.stars = cfg.stars ? cfg.stars(S) : NK.starsFor(S.first, Math.max(1, cfg.rounds - (S.helpedN || 0)));   /* his own items only */ S.saved = NK.save(cfg.id, stars); NK.runEnd(cfg.id, S.first);
++    var stars = S.stars = cfg.stars ? cfg.stars(S) : NK.starsFor(S.first, Math.max(1, cfg.rounds - (S.togN || 0)));   /* his own items only */ S.saved = NK.save(cfg.id, stars); NK.runEnd(cfg.id, S.first);
+     var h = ''; for (var i = 0; i < 3; i++) h += '<svg class="' + (i < stars ? '' : 'off') + '" viewBox="0 0 100 100"><use href="#nkStar"/></svg>';
+     $('stars').innerHTML = h; $('next').hidden = stars < 2 && !cfg.practice; $('end').hidden = false; NK.sound.win(); burst();
+     $('stars').querySelectorAll('svg').forEach(function (s, i) { setTimeout(function () { s.classList.add('on'); }, 150 + i * 250); });
