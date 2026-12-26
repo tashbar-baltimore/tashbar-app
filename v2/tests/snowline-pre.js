@@ -96,6 +96,10 @@ module.exports = async function (browser) {
       else if (s.answers || s.asked) F('Snowline pre ' + tag + ': a wrong Together gate was counted');
       else if (!wsay) F('Snowline pre ' + tag + ': a wrong Together gate is not explained aloud ("That gate says ' + wrongW + '")');
       else OK('Snowline pre ' + tag + ': a wrong Together gate (steered, let go, no Space) costs nothing; "' + wsay.t + '"; the same word again');
+      /* REV-K1-SNOW SHOULD-1: his first own gate is a rhyme or meaning gate (the run's next place set by the test) */
+      const rig = await pg.evaluate(() => { const R = window.__snow.state().R, B = window.SNOWBANK, used = R.preUsed || []; let f = null;
+        [R.lv].concat(B.levels.map(l => l.id)).some(lv => { const L = B.level(lv); if (!L) return false; const i = L.items.findIndex((d, j) => /^(rhyme|fit)$/.test(B.item(lv, j).kind) && !used.includes(j)); if (i >= 0) { f = { lv, i }; return true; } return false; });
+        if (f) R.q[R.k] = Object.assign({}, R.q[R.k], f); return f; });
       tr = await judge(pg, s.cur); await steerTo(pg, s.gates.map(String).indexOf(tr), touch);
       /* 4. his own gates */
       s = await until(pg, x => x.cur && !x.cur.pre && x.armed && x.up, 90000, 'his own gate');
@@ -109,7 +113,13 @@ module.exports = async function (browser) {
       let own = 0, rights = 0;
       for (let g = 0; g < 3; g++) {
         s = await until(pg, x => x.cur && !x.cur.pre && x.armed && x.up, 90000, 'own gate ' + g); const a0 = s.answers, r = await judge(pg, s.cur);
+        const coached = await pg.evaluate(i => (window.__snow.state().R.preUsed || []).includes(i), s.cur.i); if (coached && s.cur.lv === (await pg.evaluate(() => window.__snow.state().R.lv))) F('Snowline pre ' + tag + ': own gate ' + (g + 1) + ' (#' + s.cur.i + ') was one he was shown or helped on');
+        const n0 = (await said(pg)).length;
         await steerTo(pg, s.gates.map(String).indexOf(r), touch);
+        if (g === 0 && rig) { await pg.waitForTimeout(500); const l = (await said(pg)).slice(n0);
+          if (!/^(rhyme|fit)$/.test(s.cur.kind)) F('Snowline pre ' + tag + ': the test could not set a rhyme/meaning gate (' + s.cur.kind + ')');
+          else if (!l.some(x => x.t === String(r))) F('Snowline pre ' + tag + ': on a ' + s.cur.kind + ' gate the word of the board he reached ("' + r + '") was not said: ' + l.map(x => x.t).join(' | ').slice(0, 160));
+          else OK('Snowline pre ' + tag + ': on a ' + s.cur.kind + ' gate the board his line reached was said: "' + r + '"'); }
         const s6 = await until(pg, x => x.answers > a0, 30000, 'own gate ' + g + ' crossed by itself').catch(() => null);
         if (!s6) { F('Snowline pre ' + tag + ': his own gate ' + (g + 1) + ' was not skied through after he steered and let go'); break; }
         own++; rights += 1;
@@ -125,6 +135,9 @@ module.exports = async function (browser) {
       if (!w2 || !t2) F('Snowline pre ' + tag + ': two misses in a row did not bring Watch me then Together');
       else if (t2.answers !== ap + 2) F('Snowline pre ' + tag + ': after two misses ' + (t2.answers - ap) + ' answers counted (want 2: the misses, not the shown gate)');
       else OK('Snowline pre ' + tag + ': two misses in a row: "' + ((await said(pg)).find(x => /Let me show you/.test(x.t)) || {}).t + '", Watch me, then Together; the 2 misses counted, the shown gate not');
+      /* REV-K1-SNOW MUST-1: no gate he was shown or helped on still waits in his run */
+      const leak = await pg.evaluate(() => { const R = window.__snow.state().R, u = new Set(R.preUsed || []); return R.q.slice(R.k).filter(x => x.lv === R.lv && u.has(x.i)).map(x => x.i).concat((R.again || []).filter(a => a.it.lv === R.lv && u.has(a.it.i)).map(a => a.it.i)); });
+      if (leak.length) F('Snowline pre ' + tag + ': gates he was shown or helped on still wait as his own: #' + leak.join(', #')); else OK('Snowline pre ' + tag + ': no shown or helped gate waits in his run (' + (await pg.evaluate(() => (window.__snow.state().R.preUsed || []).length)) + ' coached)');
       const all = await said(pg), cuts = all.filter(x => x.cut && /^(Watch me|I heard|Yes!|That gate says|Now you)/.test(x.t));
       if (cuts.length) F('Snowline pre ' + tag + ': a teaching line was cut: ' + cuts.map(x => x.t).join(' | ').slice(0, 200)); else OK('Snowline pre ' + tag + ': ' + all.length + ' lines said, no Watch me / Together line cut');
       if (all.some(x => /\bblank\b/i.test(x.t))) F('Snowline pre ' + tag + ': the word "blank" was said');

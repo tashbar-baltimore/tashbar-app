@@ -70,3 +70,8 @@ Meir 2026-12-25 (K1-GAME-OVERHAUL.md): "a child learning ABC cannot be assumed t
 - **Checks:** `node v2/tests/snowline-pre.js` (stand-in voice that logs every line, start, end, cut; real keys 1366, real taps 390, muted, `?pre=0`, every Level 1 prompt). `SNOWPRE_ONLY=prompts,1366,390,mute` picks parts. `node v2/tests/snowline.js` (Level 2 run) for the unchanged grade-level game.
 - **Not done / limits:** nobody listened by ear; no Chromebook; the Watch me "seen" mark is per device (as all Snowline progress is), so a second boy on the same Chromebook may skip it; Level 2+ boys at K reading level need `?pre=1` (no teacher switch yet, HOS QUESTION if wanted); the Start word and Go! keep their words (button kit).
 - **Next:** a fresh reviewer (REV-K1-SNOW), not this session.
+
+### K1-SNOW fix for REV-K1-SNOW (NOT PASSED on 6da51d41f: MUST-1, SHOULD-1), same builder, 2026-12-26
+- **MUST-1 (a shown or helped gate came back as his own scored gate):** the reviewer's `SNOW-PREITEM.patch` taken as given: a gate used for Watch me or Together is swapped out of his run (another gate of the level he has not been shown) and out of R.again; the miss path's "new gate" never picks a coached one.
+- **SHOULD-1 (rhyme and meaning gates):** on a rhyme or fit gate (its 3 words are said in the prompt), the word on the board his line reaches is said once he has steered (`preWordAt`, 250 ms on a board). Never on a read or spell gate (that would say the answer).
+- **Test:** `snowline-pre.js` adds: no own gate is a coached one; no coached gate waits in his run; his first own gate set to a fit/rhyme gate and the word of the board he reaches is said (1366 keys, 390 taps).

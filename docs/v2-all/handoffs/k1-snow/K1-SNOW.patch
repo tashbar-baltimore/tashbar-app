@@ -1,8 +1,8 @@
 diff --git a/v2/app/games/snowline/G-SNOW-HANDOFF.md b/v2/app/games/snowline/G-SNOW-HANDOFF.md
-index d20b9c7..ddcd4d1 100644
+index d20b9c7..5bca384 100644
 --- a/v2/app/games/snowline/G-SNOW-HANDOFF.md
 +++ b/v2/app/games/snowline/G-SNOW-HANDOFF.md
-@@ -57,3 +57,16 @@ Next: (1) SHOULD: random start x before the gates; check the send-back card's wa
+@@ -57,3 +57,21 @@ Next: (1) SHOULD: random start x before the gates; check the send-back card's wa
  - The flake "gate 1: steered to gate 2 but crossed another" was the game, not the test. Held, his target (`st.tx`) runs up to 2.5 ahead of his skis; the gate that grew was the one nearest his skis (`st.x`). He let go on the middle gate and slid on through the next one (probe at 1366, speed 40: 2 of 8 steered middle gates went to gate 3).
  - Fix (`world.js`): while the gates wait, the gate that grows (and `W.lineLane()`) is the one his skis are heading to (`st.tx`); when he lets go, his target settles on that gate's board, never on the line between two gates. Tapping still moves him gate by gate.
  - Proof: the same probe after the fix, 14 of 14 gates crossed where he steered (8 middle-gate tries from both sides, 6 outer). Full `v2/tests/snowline.js` runs: see the board line.
@@ -19,8 +19,13 @@ index d20b9c7..ddcd4d1 100644
 +- **Checks:** `node v2/tests/snowline-pre.js` (stand-in voice that logs every line, start, end, cut; real keys 1366, real taps 390, muted, `?pre=0`, every Level 1 prompt). `SNOWPRE_ONLY=prompts,1366,390,mute` picks parts. `node v2/tests/snowline.js` (Level 2 run) for the unchanged grade-level game.
 +- **Not done / limits:** nobody listened by ear; no Chromebook; the Watch me "seen" mark is per device (as all Snowline progress is), so a second boy on the same Chromebook may skip it; Level 2+ boys at K reading level need `?pre=1` (no teacher switch yet, HOS QUESTION if wanted); the Start word and Go! keep their words (button kit).
 +- **Next:** a fresh reviewer (REV-K1-SNOW), not this session.
++
++### K1-SNOW fix for REV-K1-SNOW (NOT PASSED on 6da51d41f: MUST-1, SHOULD-1), same builder, 2026-12-26
++- **MUST-1 (a shown or helped gate came back as his own scored gate):** the reviewer's `SNOW-PREITEM.patch` taken as given: a gate used for Watch me or Together is swapped out of his run (another gate of the level he has not been shown) and out of R.again; the miss path's "new gate" never picks a coached one.
++- **SHOULD-1 (rhyme and meaning gates):** on a rhyme or fit gate (its 3 words are said in the prompt), the word on the board his line reaches is said once he has steered (`preWordAt`, 250 ms on a board). Never on a read or spell gate (that would say the answer).
++- **Test:** `snowline-pre.js` adds: no own gate is a coached one; no coached gate waits in his run; his first own gate set to a fit/rhyme gate and the word of the board he reaches is said (1366 keys, 390 taps).
 diff --git a/v2/app/games/snowline/game.js b/v2/app/games/snowline/game.js
-index 2f33e83..8352194 100644
+index 2f33e83..44ab5c7 100644
 --- a/v2/app/games/snowline/game.js
 +++ b/v2/app/games/snowline/game.js
 @@ -239,6 +239,7 @@ function start(id, race) {
@@ -80,6 +85,15 @@ index 2f33e83..8352194 100644
    if (R && R.pt && R.pt.ok == null) R.pt.ok = !!ok;
    if (it.back && P.lv[it.lv]) { P.lv[it.lv].back = P.lv[it.lv].back || {}; P.lv[it.lv].back[it.back] = 1; }   /* WS7 comeback: this window is done (a miss also weighs the unit more: P.miss) */
    if (ok) {
+@@ -414,7 +419,7 @@ function passed(ok) {
+     if (!it.again) chaseStep(false);
+     R.streak = 0; W.tuck(false); SFX.wind(true, 0.04); SFX.whump(); S.wrong(spot()); setTimeout(hud, 160); SFX.level(0); if (R.stretch && !R.stretch.done) { R.stretch.faced++; R.stretch.tg = 0; SFX.bells(); }   /* the sled's bells close in after a miss in the final stretch */
+     if (!it.again) {   /* at most two more tries: the same gate soon, then a new gate with the same rule */
+-      const L = B.level(it.lv), inRun = new Set(R.q.filter(x => x.lv === it.lv).map(x => x.i).concat(R.again.filter(a => a.it.lv === it.lv).map(a => a.it.i))),   /* review 6: nor one already waiting to come back */ all = L.items.map((x, i) => i).filter(i => i !== it.i), fresh = all.filter(i => !inRun.has(i)), others = fresh.length ? fresh : all, j =   /* J4 review 1: never a gate still waiting in this run (WS1#37 came twice in a row) */ others.length ? others[Math.floor(Math.random() * others.length)] : it.i;
++      const L = B.level(it.lv), inRun = new Set(R.q.filter(x => x.lv === it.lv).map(x => x.i).concat(R.again.filter(a => a.it.lv === it.lv).map(a => a.it.i))),   /* review 6: nor one already waiting to come back */ all = L.items.map((x, i) => i).filter(i => i !== it.i), fresh = all.filter(i => !inRun.has(i) && !(R.preUsed || []).includes(i))   /* REV-K1-SNOW MUST-1: never a gate he was shown or helped on */, others = fresh.length ? fresh : all, j =   /* J4 review 1: never a gate still waiting in this run (WS1#37 came twice in a row) */ others.length ? others[Math.floor(Math.random() * others.length)] : it.i;
+       R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j), more: true });
+     }
+     const qc = $('#card'); if (qc) qc.style.visibility = 'hidden';   /* J4 review 1: the question card never peeks out under the miss card */
 @@ -422,6 +427,7 @@ function passed(ok) {
      const rem = HP.remember(it, it.right);   /* his gate crossed out beside the right one (review 2), the sounds, the real rule */
      /* THE SEND-BACK (WS7, F4): the same mistake twice in a run stops the slope and teaches it again (never a show: quiet, no tumble replay) */
@@ -88,7 +102,7 @@ index 2f33e83..8352194 100644
      if (R.mist[mk] >= 2 && R.mist[mk] % 2 === 0) {   /* review 6 SMALL 2: every second repeat */ lastMiss = null; const qc0 = $('#card'); if (qc0) qc0.style.visibility = 'hidden'; teachAgain(it, rem, mk); tag(); save(); return; }
      w.innerHTML = '<div class="sl-whyrow">' + guide([], 'tiny') + '<div><h3>' + HP.missSay(it, it.right).replace(/^./, c => c.toUpperCase()) + '</h3>'   /* a fit card says its sentence once, under the gates (re-review) */ +
        '<div class="sl-pair"><span class="sl-mine"><small>You skied</small><s>' + esc(it.chosen) + '</s></span><span class="sl-good"><small>The right gate</small><b>' + esc(it.right) + '</b></span></div></div></div>' + '<div class="sl-missgo"><button class="sl-how" id="mhow">How to do it</button>' + go('Ski on', 'skion') + '</div>';
-@@ -548,20 +554,133 @@ function endCard(r, html, say, win) {
+@@ -548,20 +554,150 @@ function endCard(r, html, say, win) {
  const FROM = new URLSearchParams(location.search).get('from') === 'lesson';
  function backToLesson() { try { SP(''); if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} window.parent.postMessage('half-done', location.origin); }
  
@@ -151,7 +165,15 @@ index 2f33e83..8352194 100644
 +  const inRun = new Set((R.q || []).filter(x => x.lv === lv).map(x => x.i).concat((R.again || []).filter(a => a.it.lv === lv).map(a => a.it.i)));
 +  const all = L.items.map((d, i) => i), reads = all.filter(i => L.items[i][0] === 'read'), pool = reads.length ? reads : all;
 +  let c = pool.filter(i => !inRun.has(i) && i !== not && !(R.preUsed || []).includes(i)); if (!c.length) c = pool.filter(i => i !== not); if (!c.length) c = pool;
-+  const j = c[Math.floor(Math.random() * c.length)]; (R.preUsed = R.preUsed || []).push(j); return B.item(lv, j);
++  const j = c[Math.floor(Math.random() * c.length)]; (R.preUsed = R.preUsed || []).push(j);
++  /* REV-K1-SNOW MUST-1: a gate shown or done together is never one of his own scored gates later (a coached answer is not mastery):
++     if it still waits in his run, that place gets another gate of the level he has not been shown, and it is not asked again */
++  const left = () => new Set(R.q.slice(R.k).filter(x => x.lv === lv).map(x => x.i));
++  for (let qi = R.k; qi < R.q.length; qi++) if (R.q[qi].lv === lv && R.q[qi].i === j) {
++    const l = left(), alt = all.filter(i => i !== j && !l.has(i) && !R.preUsed.includes(i));
++    if (alt.length) R.q[qi] = Object.assign({}, R.q[qi], { i: alt[Math.floor(Math.random() * alt.length)] }); else { R.q.splice(qi, 1); qi--; } }
++  R.again = (R.again || []).filter(a => !(a.it.lv === lv && a.it.i === j));
++  return B.item(lv, j);
 +}
 +function preTeach(it0, then) {   /* Watch me, then Together, then his own */
 +  const lv = (it0 && it0.lv) || R.lv, w = it0 || preItem(lv);
@@ -198,6 +220,15 @@ index 2f33e83..8352194 100644
 +  S.speakThen(hum(HP.missSay(it, it.right)) + ' Let me show you.', () => { if (R !== run) return; w.hidden = true; preTeach(B.item(it.lv, it.i), () => next()); }, { min: 1500 });
 +}
 +let preStill = { lane: -1, t: 0 };
++let preWord = { it: null, lane: -1, t: 0, said: -1 };
++function preWordAt() {   /* REV-K1-SNOW SHOULD-1: on a rhyme or meaning gate (its 3 words were said), the word of the board his line reaches is said,
++     so a boy who cannot read the boards can still find "hat". Never on a read or spell gate (that would say the answer); only after he steers. */
++  if (!PRE || !cur || cur.pre === 'watch' || !armed || !cur.steered || !/^(rhyme|fit)$/.test(cur.kind) || !W.gatesUp()) { if (!cur || preWord.it !== cur) preWord = { it: cur, lane: -1, t: 0, said: -1 }; else preWord.lane = -1; return; }
++  if (preWord.it !== cur) preWord = { it: cur, lane: -1, t: 0, said: -1 };
++  const l = W.lineLane(), t = performance.now(); if (l !== preWord.lane) { preWord.lane = l; preWord.t = t; return; }
++  if (l < 0 || l === preWord.said || t - preWord.t < 250) return;
++  const g = W.stats().gates; if (g[l] == null) return; preWord.said = l; S.speak(hum(String(g[l])));
++}
 +function preAuto() {   /* one step: he steered, let go, and his line stays on one gate: he skis through it */
 +  if (!PRE || !cur || cur.pre === 'watch' || !cur.steered || held.size || sides.size || !readyToGo()) { preStill.lane = -1; return; }
 +  const l = W.lineLane(), t = performance.now(); if (l !== preStill.lane) { preStill = { lane: l, t }; return; }
@@ -225,7 +256,7 @@ index 2f33e83..8352194 100644
    if (W && W.free && R && armed && /^[1-4]$/.test(e.key)) { const n = +e.key - 1; if (n < W.lanes()) { e.preventDefault(); input(); W.aim(n); push(); } return; }   /* a number: his line to that gate, and on */
    if (W && W.free && R && armed && W.gatesUp() && (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === 'Enter') && !(e.target.closest && e.target.closest('button'))) { e.preventDefault(); push(); return; }
    const l = laneFromKey(e.key); input(); if (l >= 0 && armed && !(W && W.free)) { e.preventDefault(); if (!/^Arrow/.test(e.key) || performance.now() - steerAt > 700) choose(l); }   /* an arrow still held from steering a bend never picks a gate by itself */
-@@ -571,10 +690,11 @@ addEventListener('keydown', e => {
+@@ -571,10 +707,11 @@ addEventListener('keydown', e => {
  addEventListener('keyup', e => { if (HK[e.key] && held.delete(e.key) && W) feed(); });
  addEventListener('blur', () => { held.clear(); sides.clear(); if (W) feed(); });
  $('#world').addEventListener('pointerdown', e => { if (W && W.free && R) { input();
@@ -239,16 +270,16 @@ index 2f33e83..8352194 100644
      sides.set(e.pointerId, f < 0.5 ? -1 : 1); feed(); try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} return; }
    input(); if (!armed) { if (R) { const r = e.currentTarget.getBoundingClientRect(), f = (e.clientX - r.left) / r.width;
      if (f > 0.35 && f < 0.65) W.jump(); else W.steer(f < 0.5 ? -1 : 1); } return; }   /* between gates: the middle jumps, the sides steer */
-@@ -585,7 +705,7 @@ $('#world').addEventListener('pointerdown', e => { if (W && W.free && R) { input
+@@ -585,7 +722,7 @@ $('#world').addEventListener('pointerdown', e => { if (W && W.free && R) { input
  function goBtn() { let b = $('#skigo'); if (!b) { b = document.createElement('button'); b.id = 'skigo'; b.className = 'sl-skigo'; b.textContent = 'Go!'; b.setAttribute('aria-label', 'Go! Ski through the gate you are steering to');
      b.addEventListener('pointerdown', e => { e.stopPropagation(); }); b.onclick = () => { push(); b.blur(); }; document.body.appendChild(b); }
    const sh = readyToGo(); if (b.hidden === sh) b.hidden = !sh; }
 -setInterval(() => { if (W && W.free) goBtn(); }, 150);
-+setInterval(() => { if (W && W.free) { goBtn(); preAuto(); } }, 150);
++setInterval(() => { if (W && W.free) { goBtn(); preAuto(); preWordAt(); } }, 150);
  
  /* ---------- start ---------- */
  (async function () {
-@@ -593,10 +713,10 @@ setInterval(() => { if (W && W.free) goBtn(); }, 150);
+@@ -593,10 +730,10 @@ setInterval(() => { if (W && W.free) goBtn(); }, 150);
    W.onCross((l, clipped) => { if (!armed) return; choose(l); if (clipped && cur && cur.ok != null) { R.clips = (R.clips || 0) + 1; trickPop('Close one!'); SFX.whump(); } });   /* G-SNOW: the bends, bumps and GFX kit of the shared slope */
    W.onPass(ok => passed(ok)); W.onBump(bumped); W.onJump(jumped); W.onMogul(mogul); W.onWide(wide);
    W.onTrick(trickPop);
@@ -281,10 +312,10 @@ index e1a9268..7bd78d2 100644
 +@media (prefers-reduced-motion:reduce){.sl-hand.tap{animation:none}}
 diff --git a/v2/tests/snowline-pre.js b/v2/tests/snowline-pre.js
 new file mode 100644
-index 0000000..cd4708c
+index 0000000..9f5114c
 --- /dev/null
 +++ b/v2/tests/snowline-pre.js
-@@ -0,0 +1,176 @@
+@@ -0,0 +1,189 @@
 +/* 2.0 TEST: Snowline's pre-reader slope (K1-SNOW, docs/v2-all/K1-GAME-OVERHAUL.md lane 4; game.js section "K1-SNOW").
 +   A first-grade boy who may read at K level opens Snowline from his lesson (?skill=WS.G1.U01&from=lesson). A stand-in voice records every
 +   line the game says (start, end, cut). Checks, played with real keys at 1366x768 and real taps at 390x844:
@@ -383,6 +414,10 @@ index 0000000..cd4708c
 +      else if (s.answers || s.asked) F('Snowline pre ' + tag + ': a wrong Together gate was counted');
 +      else if (!wsay) F('Snowline pre ' + tag + ': a wrong Together gate is not explained aloud ("That gate says ' + wrongW + '")');
 +      else OK('Snowline pre ' + tag + ': a wrong Together gate (steered, let go, no Space) costs nothing; "' + wsay.t + '"; the same word again');
++      /* REV-K1-SNOW SHOULD-1: his first own gate is a rhyme or meaning gate (the run's next place set by the test) */
++      const rig = await pg.evaluate(() => { const R = window.__snow.state().R, B = window.SNOWBANK, used = R.preUsed || []; let f = null;
++        [R.lv].concat(B.levels.map(l => l.id)).some(lv => { const L = B.level(lv); if (!L) return false; const i = L.items.findIndex((d, j) => /^(rhyme|fit)$/.test(B.item(lv, j).kind) && !used.includes(j)); if (i >= 0) { f = { lv, i }; return true; } return false; });
++        if (f) R.q[R.k] = Object.assign({}, R.q[R.k], f); return f; });
 +      tr = await judge(pg, s.cur); await steerTo(pg, s.gates.map(String).indexOf(tr), touch);
 +      /* 4. his own gates */
 +      s = await until(pg, x => x.cur && !x.cur.pre && x.armed && x.up, 90000, 'his own gate');
@@ -396,7 +431,13 @@ index 0000000..cd4708c
 +      let own = 0, rights = 0;
 +      for (let g = 0; g < 3; g++) {
 +        s = await until(pg, x => x.cur && !x.cur.pre && x.armed && x.up, 90000, 'own gate ' + g); const a0 = s.answers, r = await judge(pg, s.cur);
++        const coached = await pg.evaluate(i => (window.__snow.state().R.preUsed || []).includes(i), s.cur.i); if (coached && s.cur.lv === (await pg.evaluate(() => window.__snow.state().R.lv))) F('Snowline pre ' + tag + ': own gate ' + (g + 1) + ' (#' + s.cur.i + ') was one he was shown or helped on');
++        const n0 = (await said(pg)).length;
 +        await steerTo(pg, s.gates.map(String).indexOf(r), touch);
++        if (g === 0 && rig) { await pg.waitForTimeout(500); const l = (await said(pg)).slice(n0);
++          if (!/^(rhyme|fit)$/.test(s.cur.kind)) F('Snowline pre ' + tag + ': the test could not set a rhyme/meaning gate (' + s.cur.kind + ')');
++          else if (!l.some(x => x.t === String(r))) F('Snowline pre ' + tag + ': on a ' + s.cur.kind + ' gate the word of the board he reached ("' + r + '") was not said: ' + l.map(x => x.t).join(' | ').slice(0, 160));
++          else OK('Snowline pre ' + tag + ': on a ' + s.cur.kind + ' gate the board his line reached was said: "' + r + '"'); }
 +        const s6 = await until(pg, x => x.answers > a0, 30000, 'own gate ' + g + ' crossed by itself').catch(() => null);
 +        if (!s6) { F('Snowline pre ' + tag + ': his own gate ' + (g + 1) + ' was not skied through after he steered and let go'); break; }
 +        own++; rights += 1;
@@ -412,6 +453,9 @@ index 0000000..cd4708c
 +      if (!w2 || !t2) F('Snowline pre ' + tag + ': two misses in a row did not bring Watch me then Together');
 +      else if (t2.answers !== ap + 2) F('Snowline pre ' + tag + ': after two misses ' + (t2.answers - ap) + ' answers counted (want 2: the misses, not the shown gate)');
 +      else OK('Snowline pre ' + tag + ': two misses in a row: "' + ((await said(pg)).find(x => /Let me show you/.test(x.t)) || {}).t + '", Watch me, then Together; the 2 misses counted, the shown gate not');
++      /* REV-K1-SNOW MUST-1: no gate he was shown or helped on still waits in his run */
++      const leak = await pg.evaluate(() => { const R = window.__snow.state().R, u = new Set(R.preUsed || []); return R.q.slice(R.k).filter(x => x.lv === R.lv && u.has(x.i)).map(x => x.i).concat((R.again || []).filter(a => a.it.lv === R.lv && u.has(a.it.i)).map(a => a.it.i)); });
++      if (leak.length) F('Snowline pre ' + tag + ': gates he was shown or helped on still wait as his own: #' + leak.join(', #')); else OK('Snowline pre ' + tag + ': no shown or helped gate waits in his run (' + (await pg.evaluate(() => (window.__snow.state().R.preUsed || []).length)) + ' coached)');
 +      const all = await said(pg), cuts = all.filter(x => x.cut && /^(Watch me|I heard|Yes!|That gate says|Now you)/.test(x.t));
 +      if (cuts.length) F('Snowline pre ' + tag + ': a teaching line was cut: ' + cuts.map(x => x.t).join(' | ').slice(0, 200)); else OK('Snowline pre ' + tag + ': ' + all.length + ' lines said, no Watch me / Together line cut');
 +      if (all.some(x => /\bblank\b/i.test(x.t))) F('Snowline pre ' + tag + ': the word "blank" was said');

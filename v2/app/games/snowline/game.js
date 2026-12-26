@@ -419,7 +419,7 @@ function passed(ok) {
     if (!it.again) chaseStep(false);
     R.streak = 0; W.tuck(false); SFX.wind(true, 0.04); SFX.whump(); S.wrong(spot()); setTimeout(hud, 160); SFX.level(0); if (R.stretch && !R.stretch.done) { R.stretch.faced++; R.stretch.tg = 0; SFX.bells(); }   /* the sled's bells close in after a miss in the final stretch */
     if (!it.again) {   /* at most two more tries: the same gate soon, then a new gate with the same rule */
-      const L = B.level(it.lv), inRun = new Set(R.q.filter(x => x.lv === it.lv).map(x => x.i).concat(R.again.filter(a => a.it.lv === it.lv).map(a => a.it.i))),   /* review 6: nor one already waiting to come back */ all = L.items.map((x, i) => i).filter(i => i !== it.i), fresh = all.filter(i => !inRun.has(i)), others = fresh.length ? fresh : all, j =   /* J4 review 1: never a gate still waiting in this run (WS1#37 came twice in a row) */ others.length ? others[Math.floor(Math.random() * others.length)] : it.i;
+      const L = B.level(it.lv), inRun = new Set(R.q.filter(x => x.lv === it.lv).map(x => x.i).concat(R.again.filter(a => a.it.lv === it.lv).map(a => a.it.i))),   /* review 6: nor one already waiting to come back */ all = L.items.map((x, i) => i).filter(i => i !== it.i), fresh = all.filter(i => !inRun.has(i) && !(R.preUsed || []).includes(i))   /* REV-K1-SNOW MUST-1: never a gate he was shown or helped on */, others = fresh.length ? fresh : all, j =   /* J4 review 1: never a gate still waiting in this run (WS1#37 came twice in a row) */ others.length ? others[Math.floor(Math.random() * others.length)] : it.i;
       R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j), more: true });
     }
     const qc = $('#card'); if (qc) qc.style.visibility = 'hidden';   /* J4 review 1: the question card never peeks out under the miss card */
@@ -613,7 +613,15 @@ function preItem(lv, not) {   /* a new gate of this level for Watch me / Togethe
   const inRun = new Set((R.q || []).filter(x => x.lv === lv).map(x => x.i).concat((R.again || []).filter(a => a.it.lv === lv).map(a => a.it.i)));
   const all = L.items.map((d, i) => i), reads = all.filter(i => L.items[i][0] === 'read'), pool = reads.length ? reads : all;
   let c = pool.filter(i => !inRun.has(i) && i !== not && !(R.preUsed || []).includes(i)); if (!c.length) c = pool.filter(i => i !== not); if (!c.length) c = pool;
-  const j = c[Math.floor(Math.random() * c.length)]; (R.preUsed = R.preUsed || []).push(j); return B.item(lv, j);
+  const j = c[Math.floor(Math.random() * c.length)]; (R.preUsed = R.preUsed || []).push(j);
+  /* REV-K1-SNOW MUST-1: a gate shown or done together is never one of his own scored gates later (a coached answer is not mastery):
+     if it still waits in his run, that place gets another gate of the level he has not been shown, and it is not asked again */
+  const left = () => new Set(R.q.slice(R.k).filter(x => x.lv === lv).map(x => x.i));
+  for (let qi = R.k; qi < R.q.length; qi++) if (R.q[qi].lv === lv && R.q[qi].i === j) {
+    const l = left(), alt = all.filter(i => i !== j && !l.has(i) && !R.preUsed.includes(i));
+    if (alt.length) R.q[qi] = Object.assign({}, R.q[qi], { i: alt[Math.floor(Math.random() * alt.length)] }); else { R.q.splice(qi, 1); qi--; } }
+  R.again = (R.again || []).filter(a => !(a.it.lv === lv && a.it.i === j));
+  return B.item(lv, j);
 }
 function preTeach(it0, then) {   /* Watch me, then Together, then his own */
   const lv = (it0 && it0.lv) || R.lv, w = it0 || preItem(lv);
@@ -660,6 +668,15 @@ function preReteach(it) {   /* two misses: say what happened, Watch me on that g
   S.speakThen(hum(HP.missSay(it, it.right)) + ' Let me show you.', () => { if (R !== run) return; w.hidden = true; preTeach(B.item(it.lv, it.i), () => next()); }, { min: 1500 });
 }
 let preStill = { lane: -1, t: 0 };
+let preWord = { it: null, lane: -1, t: 0, said: -1 };
+function preWordAt() {   /* REV-K1-SNOW SHOULD-1: on a rhyme or meaning gate (its 3 words were said), the word of the board his line reaches is said,
+     so a boy who cannot read the boards can still find "hat". Never on a read or spell gate (that would say the answer); only after he steers. */
+  if (!PRE || !cur || cur.pre === 'watch' || !armed || !cur.steered || !/^(rhyme|fit)$/.test(cur.kind) || !W.gatesUp()) { if (!cur || preWord.it !== cur) preWord = { it: cur, lane: -1, t: 0, said: -1 }; else preWord.lane = -1; return; }
+  if (preWord.it !== cur) preWord = { it: cur, lane: -1, t: 0, said: -1 };
+  const l = W.lineLane(), t = performance.now(); if (l !== preWord.lane) { preWord.lane = l; preWord.t = t; return; }
+  if (l < 0 || l === preWord.said || t - preWord.t < 250) return;
+  const g = W.stats().gates; if (g[l] == null) return; preWord.said = l; S.speak(hum(String(g[l])));
+}
 function preAuto() {   /* one step: he steered, let go, and his line stays on one gate: he skis through it */
   if (!PRE || !cur || cur.pre === 'watch' || !cur.steered || held.size || sides.size || !readyToGo()) { preStill.lane = -1; return; }
   const l = W.lineLane(), t = performance.now(); if (l !== preStill.lane) { preStill = { lane: l, t }; return; }
@@ -705,7 +722,7 @@ $('#world').addEventListener('pointerdown', e => { if (W && W.free && R) { input
 function goBtn() { let b = $('#skigo'); if (!b) { b = document.createElement('button'); b.id = 'skigo'; b.className = 'sl-skigo'; b.textContent = 'Go!'; b.setAttribute('aria-label', 'Go! Ski through the gate you are steering to');
     b.addEventListener('pointerdown', e => { e.stopPropagation(); }); b.onclick = () => { push(); b.blur(); }; document.body.appendChild(b); }
   const sh = readyToGo(); if (b.hidden === sh) b.hidden = !sh; }
-setInterval(() => { if (W && W.free) { goBtn(); preAuto(); } }, 150);
+setInterval(() => { if (W && W.free) { goBtn(); preAuto(); preWordAt(); } }, 150);
 
 /* ---------- start ---------- */
 (async function () {
