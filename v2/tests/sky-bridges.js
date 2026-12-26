@@ -58,7 +58,10 @@ module.exports = async function (browser) {
     try {
       await pg.goto('http://v2.test/games/sky-bridges/index.html?lv=' + lv); await pg.waitForFunction(() => window.__sky, null, { timeout: 90000 });
       if (facts >= 30) await pg.evaluate(() => { (function f() { const W = window.__sky.W, d = W.dashStats(), bx = W.stats().boyX;   /* G-SKY 2: a boy who jumps when a crystal or a stone is just ahead */
-        if (W.crossing() && d.live.some(o => !o.done && o.vis && o.x - bx > (o.kind === 'rock' ? 0.5 : 0.1) && o.x - bx < (o.kind === 'rock' ? 1.5 : 0.9))) W.jump(); requestAnimationFrame(f); })(); });
+        if (W.crossing() && d.live.some(o => !o.done && o.vis && o.x - bx > (o.kind === 'rock' ? 0.9 : 0.1) && o.x - bx < (o.kind === 'rock' ? 3.2 : 0.9))) W.jump(); requestAnimationFrame(f); })(); });
+        /* FIX-KIT-FLAKES-2: a stone and the boy close at 7-11 units a second, and the world moves by real time; on a slow machine (5-10 frames a
+           second) one frame moves them 1-2.5 units, so a 0.5-1.5 window was often skipped or seen only when too close (he was still low: a bump, "cleared 0").
+           Jumping 0.9-3.2 ahead puts the stone under him 0.1-0.45 s into a 0.75 s jump, at any frame rate the kit sees. */
       let taught = false; const moves = {}, stg = []; let missed = 0, sent = 0, sawWhy = false, fitsSeen = false, keyOnPage = false, market = false; const seen = {}, drawn = {}; let twice = false;   /* a fact may come again only once every fact of its level has come */
       for (let k = 0; k < facts; k++) {
         await pg.waitForFunction(() => { const s = window.__sky.state(); return !s.R || s.armed; }, null, { timeout: 90000 });
@@ -107,8 +110,18 @@ module.exports = async function (browser) {
             if (!c || !/build it right/i.test(c.textContent) || !b || b.hidden) seen.push(c ? c.textContent : '-'); if (performance.now() - t0 < 1500) requestAnimationFrame(f); else res(seen[0] || ''); })(); }));
           if (flip) out.fails.push('Sky ' + tag + ': the fix screen jumped while he was to build it right ("' + flip + '")');
           await pg.evaluate(v => window.__sky.answer(v), right); }   /* he builds it right himself */
-        const teachUp = () => { const w = document.querySelector('#why'); return !!(w && !w.hidden && /same mistake/i.test(w.textContent)); };
+        const teachUp = () => { const w = document.querySelector('#why'); return !!(w && !w.hidden && /same mistake/i.test(w.textContent)) || !!document.querySelector('.gk-sendback'); };
         await pg.waitForFunction(([q, tf]) => !window.__sky.state().R || window.__sky.state().seq !== q || new Function('return (' + tf + ')()')(), [seq0, teachUp.toString()], { timeout: 60000 });
+        /* FIX-KIT-FLAKES-2: opened on its own, the same mistake twice sends him to the lesson's own teaching ("Learn it again", GKIT.sendBack -> alone()).
+           The kit's random wrong pick sometimes made the same mistake twice, and nothing closed that lesson: the wait hung (the 60 s timeout).
+           Now: the lesson must be a real page for this mistake; he taps back before its end, and the game's own steps come up as before. */
+        const sb = await pg.evaluate(() => { const d = document.querySelector('.gk-sendback'), f = d && d.querySelector('iframe'); return d ? (f && f.src) || '-' : null; });
+        if (sb !== null) {
+          if (!/\/[a-z0-9-]+\/[a-z0-9-]+\.html\?sendback=[a-z0-9]+&sbskill=MATH\./i.test(sb)) out.fails.push('Sky ' + tag + ': the same mistake twice opened "Learn it again" without a lesson for it: ' + sb);
+          await pg.waitForFunction(() => { const f = document.querySelector('.gk-sendback iframe'); return !f || !!(f.contentWindow && f.contentWindow.PV); }, null, { timeout: 30000 }).catch(() => out.fails.push('Sky ' + tag + ': the "Learn it again" lesson did not load: ' + sb));
+          await pg.click('.gk-sendback > button', { force: true });
+          await pg.waitForFunction(() => { const w = document.querySelector('#why'); return !document.querySelector('.gk-sendback') && w && !w.hidden && /same mistake/i.test(w.textContent); }, null, { timeout: 30000 });
+        }
         if (await pg.evaluate(teachUp)) { taught = true; await pg.click('#gotit'); await pg.waitForFunction(q => !window.__sky.state().R || window.__sky.state().seq !== q, seq0, { timeout: 60000 }); }   /* F1: the same mistake twice brings the teaching back; he taps Keep building */
       }
       const first = B.level(lv.split(',').find(x => B.level(x)));   /* review 2: from chapter 2 on, the road has a "Check the beam" turn (bridge 2) */
