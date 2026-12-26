@@ -1,0 +1,29 @@
+{
+ "seat": "REV-FIX-KIT-FLAKES-2",
+ "reviewer": "session_01T4M7XnZTz6DF62uWZKaGGp (fresh: wrote none of this change or of sky-bridges)",
+ "builder": "session_01T5wrco47A5hZZ6LhGnpp1T",
+ "commit": "88408e523dc202af43b67b817938b567188dc586",
+ "branch": "claude/fix-kit-flakes-2",
+ "date": "2026-12-26 04:36 UTC",
+ "verdict": "PASSED (0 MUST, 0 SHOULD, 2 NIT)",
+ "how": [
+  "Diff read (v2/tests/sky-bridges.js only, base 61fc5dd38). Checked against v2/app/stage/game-kit.js alone()/sendBack and sky-bridges teachAgain/ownSteps: tapping the Learn-it-again back button -> end(none) -> local() -> ownSteps (#why \"The same mistake again\", Keep building), which is exactly what the new wait expects.",
+  "Patched sky-bridges.js unloaded: FAILS 0, OKS 18 (1366: A2 CI MT TA; 390: DZ M4 PL PU RL V7 XP ZZ). A2 Sky Dash 11 stones jumped.",
+  "A copy forcing the 2nd planned miss to the same kind as the 1st: FAILS 0, OKS 18; it went through Learn it again twice (/g1-math/dbl.html?sendback=short2&sbskill=MATH.OPS.L02.04 and /g3-math/times5.html?sendback=short2&sbskill=MATH.OPS.L04.08), back, own steps, Keep building.",
+  "Under load (1 CPU burner + 3 runs side by side on 4 cores): patched FAILS 0 OKS 18 (A2 8 stones jumped).",
+  "Mutation 1 (parent test + forced same mistake, no Learn-it-again handling), same load: FAILS 1 \"Sky 1366x768 MT: TimeoutError: page.waitForFunction: Timeout 60000ms exceeded\" = the CI line.",
+  "Mutation 2 (patched test with the old 0.5-1.5 stone window), same load: passed, but A2 cleared only 2 stones vs 8 for the patch in the same load (the rule needs 1; CI saw 0). Not taken to 0 here; the drop is clear."
+ ],
+ "good": [
+  "Test only, no game change; no check weakened: it now also fails by name if Learn it again opens without a real lesson for the mistake or the lesson does not load.",
+  "The new stone window is reasoned from real speeds (7-11 units/s, 0.75 s jump) and keeps bumps possible (3-4 under load)."
+ ],
+ "notes": [
+  "NIT 1: if the lesson does not load, game-kit removes the overlay itself after 20 s; the kit then pushes its named fail but pg.click(\".gk-sendback > button\") throws a 30 s timeout after it, so the log shows a second, less clear error. Harmless (still a fail).",
+  "NIT 2: only the boy-leaves-early path is played; a finished Learn-it-again lesson (reteach-done -> back(lesson)) is not covered here.",
+  "For the Sky owner (builder GAME NOTE, agreed): jump and stone hit depend on frame rate; on a slow Chromebook a stone can pass through him in one frame. A game fix, not this seat."
+ ],
+ "not_run": [
+  "A real Chromebook. 390 under load (the A2 Dash is a 1366 road)."
+ ]
+}
