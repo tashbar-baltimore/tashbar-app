@@ -31,3 +31,7 @@ C keeps SPEECH-ENGINES and the adult-only offline kit (separate). COORD publishe
 5. **The world does not answer his reading.** Being placed is a text card ("Your journey starts here"); the lamps that grow are small, at the edge, "0 of 7" in small type.
 6. Home: title plus three lines of text a 4-year-old cannot read; the replay button is a small speaker in the corner.
 REV-ROYAL-NEXT compares the same moments (first minute, placement, teach, miss, retry, return) before and after.
+
+## Private link (COORD, 2026-12-26 00:00 UTC)
+Updated the owner-only private link https://claude.ai/artifact/TA8yQdU3QK3xHYeEVTyR2B (only Meir's account opens it) to Royal Next `77c9e0a59`, built with `royal/tests/bundle.js` (90 files, sha256 list in its MANIFEST.txt; every changed file and all 9 newly used library pictures were read first). Checked on the built folder at 1366 and 390: Start, the name, then the first sign at the shut gate, with no page errors.
+Reviews: REV-ROYAL-NEXT PASSED round 2 on `b7128bd7e` (its one nit is fixed in `77c9e0a59`). REV-B-NEXT: the MUST is fixed in `25ccc5d71`, and the **re-check is not done yet**. The link carries that fix unreviewed; the manifest says so. Candidates 7 and 8 are unchanged. No server, no release.
