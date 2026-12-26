@@ -1,0 +1,17 @@
+diff --git a/v2/tests/play-k1.js b/v2/tests/play-k1.js
+index 8884d3804..d34763d1e 100644
+--- a/v2/tests/play-k1.js
++++ b/v2/tests/play-k1.js
+@@ -113,6 +113,12 @@ module.exports = async function (browser) {
+       if (!inside) { bad(tag + ': his code did not bring him in'); await pg.screenshot({ path: shot('stuck-gate') }); continue; }
+       await pg.waitForTimeout(2500); await pg.screenshot({ path: shot('1-home') });
+       /* Start: his desk */
++      /* the walk up to the doors is a camera move timed by frames (road.js: at most 0.12 s of the walk a frame), and the gold Start shows only
++         once he stands at the doors; on a slow test machine at 1366 (about 2 frames a second) that walk takes up to a minute (run 13 shard 19).
++         Wait for Start to show (2 minutes at most, a fail of its own), then tap it as before: Start must still open his desk. */
++      const tw = Date.now(), shown = await pg.locator('button[data-go="@today"]:visible', { hasText: /^\s*Start\s*$/ }).first().waitFor({ state: 'visible', timeout: 120000 }).then(() => true, () => false);
++      if (!shown) { bad(tag + ': the gold Start never showed at the doors (2 minutes)'); await pg.screenshot({ path: shot('stuck-start') }); continue; }
++      if (Date.now() - tw > 30000) ok(tag + ': NOTE: the walk to the doors took ' + Math.round((Date.now() - tw) / 1000) + ' s on this machine');
+       let desk = null; for (let i = 0; i < 3 && !desk; i++) { await pg.locator('button[data-go="@today"]:visible', { hasText: /^\s*Start\s*$/ }).first().click({ timeout: 10000 }).catch(() => {}); desk = await pg.waitForSelector('.dktile, .dknone', { timeout: 10000 }).catch(() => null); }
+       if (!desk) { bad(tag + ': Start did not open his desk'); await pg.screenshot({ path: shot('stuck-start') }); continue; }
+       await pg.waitForTimeout(600); await pg.screenshot({ path: shot('2-desk') });
