@@ -1,0 +1,25 @@
+{
+  "seat": "REV-K1-MARKET-2",
+  "exact": "89b366220dbcb31a774019e9916d735ec6ce7f12",
+  "builder": "session_01MRZDZK5uNvLy5RR9sDuhUZ",
+  "reviewer": "Enterprise session_01JPKZXDSYPw7HZBdZUg2t7c (built, fixed and reviewed none of Market Street; wrote the K1-AUDITION Market look)",
+  "when": "2026-12-26 03:35 UTC",
+  "verdict": "PASSED",
+  "musts": [],
+  "must1_check": "No spoken line cut on the pre-reader street, with a stand-in voice at about 350 ms a word: 1366 ribbons (mouse and keys) 42 lines, 0 cut; 390 shelf (touch) 87 lines, 0 cut. Undoing the three MUST-1 waits (hush in next, sayQ in drive.js, preQuiet) brings back a cut: the steering how-to is cut by the Watch me corner ask at 13.4 s.",
+  "shoulds": [
+    "SHOULD-1 (test): market-pre.js's stand-in voice takes 120 ms a word, so lines end before the next one comes and its 'no teaching line cut' check does not catch MUST-1 coming back (the mutation passes it: FAILS 0). At 260 ms a word the mutation FAILS ('teaching lines cut off: Press up and down to steer...') and the exact commit passes 2 of 2. Patch: docs/v2-all/handoffs/rev-k1-market-2/MARKET-PRE-VOICE.patch (1 line). At 400 ms a word the test's own wait for Together runs out, so 260 is the tested value.",
+    "SHOULD-2 (the old SHOULD-4, still open): the corner ask plus the how-to is over 12 words: 'Zeidy needs the LONGEST ribbon. Steer to it! Up or down, then the right arrow.' is 15; the shelf 'Bubby wants the pear BETWEEN the apples. Steer to it! Tap a sign.' is 13. Dropping 'Steer to it!' when the how-to follows would fit."
+  ],
+  "nits": [
+    "A tap during 'Now you, with my help ...' is ignored without a sign (the hand comes when the line ends: 4.3 s muted). A second tap after the hand works."
+  ],
+  "verified": [
+    "First own errand is new: shelf watch above, together below, own beside; ribbons watch longest, together shortest, own longest with other ribbons (the shop has only two asks).",
+    "Corner ask said, then again at about 10 s gaps, then quiet; short how-to.",
+    "Muted (STAGE.mute) 1366: Watch me plays, Together hands over, cubes Together follows the hand (+ then Done) into his own errand; 0 page errors.",
+    "Watch me once per sitting: sessionStorage in code.",
+    "market-pre.js FAILS 0 and market.js FAILS 0 on the exact commit."
+  ],
+  "notes": "Made-up boys, built site, stand-in voice; nothing deployed, no real data."
+}
