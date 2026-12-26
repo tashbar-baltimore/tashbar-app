@@ -58,7 +58,7 @@ index 5c81b2d..bcee5f8 100644
 +/* K1-NUMBER-OVERHAUL keyboard: a thick, clear ring on what the keys reach */
 +.kkey:focus-visible, #game button:focus-visible{ outline:6px solid #FFC93D; outline-offset:4px; border-radius:18px; }
 diff --git a/v2/app/k-numbers/frame.js b/v2/app/k-numbers/frame.js
-index 7ef963b..7c4ddc7 100644
+index 7ef963b..edac5ca 100644
 --- a/v2/app/k-numbers/frame.js
 +++ b/v2/app/k-numbers/frame.js
 @@ -52,10 +52,11 @@
@@ -75,7 +75,7 @@ index 7ef963b..7c4ddc7 100644
      $('dots').innerHTML = h;
    };
  
-@@ -197,24 +198,102 @@
+@@ -197,24 +198,103 @@
    };
    F.fingerMoves = function (h, n) { var out = [], c = h.count(); for (var i = 0; i < 5; i++) { var up = !h.finger(i).classList.contains('down'), want = i < n; if (up !== want) out.push(i); } return out; };
  
@@ -152,7 +152,7 @@ index 7ef963b..7c4ddc7 100644
 -    S.round = 0; S.results = []; S.first = 0; S.rounds = cfg.rounds; S.playing = true; F.dots(); NK.play();   /* the school server's round and clock start now (kit.js) */
 -    if (cfg.reset) cfg.reset(F, !first, !first && S.stars < 2);
 +    var slow = !first && S.stars < 2;
-+    S.round = 0; S.results = []; S.first = 0; S.rounds = cfg.rounds; S.playing = true; S.helped = []; S.helpedN = 0; S.together = false; F.dots(); NK.play();   /* the school server's round and clock start now (kit.js) */
++    S.round = 0; S.results = []; S.first = 0; S.rounds = cfg.rounds; S.playing = true; S.helped = []; S.helpedN = 0; S.togN = 0; S.together = false; F.dots(); NK.play();   /* the school server's round and clock start now (kit.js) */
 +    if (cfg.reset) cfg.reset(F, !first, slow);
      if (first && cfg.chant) await F.chant(cfg.chant);
 -    if (first && cfg.demo) { GAME.phase = 'demo'; F.lock(true); await cfg.demo(F); F.handHide(); await F.say('Now you!'); }
@@ -170,18 +170,19 @@ index 7ef963b..7c4ddc7 100644
 +         are not his own; the hand coming after his wrong first answer (idle in the retry) never wipes that miss out */
 +      var mine = !tog && !(helped && right);
 +      S.results[S.round] = !mine ? 'help' : right ? 'ok' : 'fix';
++      if (tog) S.togN = (S.togN || 0) + 1;   /* REV-K1-NUMBER-OVERHAUL-2 MUST-1: only the together item leaves the count; an item he waited out still counts, as not first try */
 +      if (!mine) S.helpedN++; else { if (right) S.first++; NK.answer(right); }   /* to the school server (kit.js): his own answers only */
 +      F.dots();
      }
      S.playing = false;
 -    if (cfg.bonus && S.first >= cfg.rounds - 1) { GAME.phase = 'bonus'; var bs = cfg.bonusSay != null ? cfg.bonusSay : 'Bonus! Super quick!'; if (bs) await F.say(bs); await cfg.bonus(F); }
-+    if (cfg.bonus && S.first >= cfg.rounds - (S.helpedN || 0) - 1)   /* REV-K1-NUMBER-OVERHAUL SHOULD-1: one slip among HIS items, as before the together item */ { GAME.phase = 'bonus'; var bs = cfg.bonusSay != null ? cfg.bonusSay : 'Bonus! Super quick!'; if (bs) await F.say(bs); await cfg.bonus(F); }
++    if (cfg.bonus && S.first >= cfg.rounds - (S.togN || 0) - 1)   /* REV-K1-NUMBER-OVERHAUL SHOULD-1: one slip among HIS items, as before the together item */ { GAME.phase = 'bonus'; var bs = cfg.bonusSay != null ? cfg.bonusSay : 'Bonus! Super quick!'; if (bs) await F.say(bs); await cfg.bonus(F); }
      finish();
    }
    async function finish() {
      GAME.phase = 'end'; F.lock(true);
 -    var stars = S.stars = cfg.stars ? cfg.stars(S) : NK.starsFor(S.first, cfg.rounds); S.saved = NK.save(cfg.id, stars); NK.runEnd(cfg.id, S.first);
-+    var stars = S.stars = cfg.stars ? cfg.stars(S) : NK.starsFor(S.first, Math.max(1, cfg.rounds - (S.helpedN || 0)));   /* his own items only */ S.saved = NK.save(cfg.id, stars); NK.runEnd(cfg.id, S.first);
++    var stars = S.stars = cfg.stars ? cfg.stars(S) : NK.starsFor(S.first, Math.max(1, cfg.rounds - (S.togN || 0)));   /* his own items only */ S.saved = NK.save(cfg.id, stars); NK.runEnd(cfg.id, S.first);
      var h = ''; for (var i = 0; i < 3; i++) h += '<svg class="' + (i < stars ? '' : 'off') + '" viewBox="0 0 100 100"><use href="#nkStar"/></svg>';
      $('stars').innerHTML = h; $('next').hidden = stars < 2 && !cfg.practice; $('end').hidden = false; NK.sound.win(); burst();
      $('stars').querySelectorAll('svg').forEach(function (s, i) { setTimeout(function () { s.classList.add('on'); }, 150 + i * 250); });
@@ -354,7 +355,7 @@ index 04c2def..56818f8 100644
    reset() { PLAN = deal(); },
    hero: '<div class="hero6"><img src="art/shmuel-happy.png" alt=""></div>',
 diff --git a/v2/app/k-numbers/peek.html b/v2/app/k-numbers/peek.html
-index 80c32b7..37b5e21 100644
+index 80c32b7..acf6f65 100644
 --- a/v2/app/k-numbers/peek.html
 +++ b/v2/app/k-numbers/peek.html
 @@ -46,6 +46,8 @@ svg{ display:block; }
@@ -454,7 +455,7 @@ index 80c32b7..37b5e21 100644
 -      if (!S.missed) { S.hitStreak++; S.missStreak = 0; if (S.bonus) S.bonusRight++; else S.firstTry++; if (S.hitStreak >= 2) S.flashAdj = Math.max(-300, S.flashAdj - 100); }
 -      if (!S.bonus) S.results[S.round] = S.missed ? 'fix' : 'ok';
 -      NK.answer(!S.missed);   /* to the school server (kit.js) */
-+      if (!S.bonus && (S.tog || (S.helped && !S.missed))) { S.results[S.round] = 'help'; S.helpN++; }   /* REV-K1-NUMBER-OVERHAUL MUST-1: a miss stays a miss; the shape shown after his wrong basket never wipes it out */   /* looked at together: not his own, nothing sent */
++      if (!S.bonus && (S.tog || (S.helped && !S.missed))) { S.results[S.round] = 'help'; S.helpN++; if (S.tog) S.togN = (S.togN || 0) + 1; }   /* REV-K1-NUMBER-OVERHAUL-2 MUST-1: only the together item leaves the count */   /* REV-K1-NUMBER-OVERHAUL MUST-1: a miss stays a miss; the shape shown after his wrong basket never wipes it out */   /* looked at together: not his own, nothing sent */
 +      else {
 +        if (!S.missed) { S.hitStreak++; S.missStreak = 0; if (S.bonus) S.bonusRight++; else S.firstTry++; if (S.hitStreak >= 2) S.flashAdj = Math.max(-300, S.flashAdj - 100); }
 +        if (!S.bonus) S.results[S.round] = S.missed ? 'fix' : 'ok';
@@ -468,7 +469,7 @@ index 80c32b7..37b5e21 100644
      S.round++; drawDots();
      if (S.round < ROUNDS) return round();
 -    if (S.firstTry >= ROUNDS - 1) { S.bonus = true; S.bonusAt = 0; S.hitStreak = 0; var rest = [[2, 2], [2, 3], [1, 3]]; BONUS = [[3, 2], rest[Math.floor(Math.random() * 3)]]; await say('Bonus! Super quick peek!'); return round(); }
-+    if (S.firstTry >= ROUNDS - S.helpN - 1) { S.bonus = true; S.bonusAt = 0; S.hitStreak = 0; var rest = [[2, 2], [2, 3], [1, 3]]; BONUS = [[3, 2], rest[Math.floor(Math.random() * 3)]]; await say('Bonus! Super quick peek!'); return round(); }
++    if (S.firstTry >= ROUNDS - (S.togN || 0) - 1) { S.bonus = true; S.bonusAt = 0; S.hitStreak = 0; var rest = [[2, 2], [2, 3], [1, 3]]; BONUS = [[3, 2], rest[Math.floor(Math.random() * 3)]]; await say('Bonus! Super quick peek!'); return round(); }
      return finish();
    }
  
@@ -476,7 +477,7 @@ index 80c32b7..37b5e21 100644
    async function finish() {
      S.phase = 'end'; lock(true);
 -    var stars = S.stars = NK.starsFor(S.firstTry, ROUNDS), g = NK.save('peek', stars); S.saved = g; NK.runEnd('peek', S.firstTry);
-+    var stars = S.stars = NK.starsFor(S.firstTry, Math.max(1, ROUNDS - S.helpN)), g = NK.save('peek', stars);   /* his own items only */ S.saved = g; NK.runEnd('peek', S.firstTry);
++    var stars = S.stars = NK.starsFor(S.firstTry, Math.max(1, ROUNDS - (S.togN || 0))), g = NK.save('peek', stars);   /* his own items only */ S.saved = g; NK.runEnd('peek', S.firstTry);
      var h = ''; for (var i = 0; i < 3; i++) h += i < stars ? STAR : STAR_OFF; $('stars').innerHTML = h;
      $('next').hidden = stars < 2; $('end').hidden = false; NK.sound.win(); burst();
      $('stars').querySelectorAll('svg').forEach(function (s, i) { setTimeout(function () { s.classList.add('on'); }, 150 + i * 250); });
@@ -488,7 +489,7 @@ index 80c32b7..37b5e21 100644
 +  $('replay').addEventListener('click', function () { NK.unlock(); $('end').hidden = true; var slow = S.stars < 2, adj = S.flashAdj; reset(); if (slow) { S.easy = 8; S.flashAdj = Math.max(250, adj); S.together = true; } S.round = 0; drawDots(); NK.play(); round(); });
    $('next').addEventListener('click', function () { NK.hush(); location.href = './' + (/[?&]look=1/.test(location.search) ? '?look=1' : ''); });   /* on to the Numbers map: the next stop shines */
 -  function reset() { S.firstTry = 0; S.bonusRight = 0; S.results = []; S.flashAdj = 0; S.missStreak = S.hitStreak = S.easy = 0; S.easyJust = false; S.bonus = false; S.prev = 0; }
-+  function reset() { S.helpN = 0; S.helped = false; S.together = false; S.firstTry = 0; S.bonusRight = 0; S.results = []; S.flashAdj = 0; S.missStreak = S.hitStreak = S.easy = 0; S.easyJust = false; S.bonus = false; S.prev = 0; }
++  function reset() { S.helpN = 0; S.togN = 0; S.helped = false; S.together = false; S.firstTry = 0; S.bonusRight = 0; S.results = []; S.flashAdj = 0; S.missStreak = S.hitStreak = S.easy = 0; S.easyJust = false; S.bonus = false; S.prev = 0; }
  
    /* ---------- start ---------- */
    (function hero() { var h = '<div class="dish"></div>'; [[30, 52], [52, 66], [42, 38]].forEach(function (p) { h += '<svg class="ta" viewBox="0 0 100 100" style="left:' + p[0] + '%;top:' + p[1] + '%"><use href="#nkApple"/></svg>'; }); $('hero').innerHTML = h + '<div class="corner"></div>'; })();
