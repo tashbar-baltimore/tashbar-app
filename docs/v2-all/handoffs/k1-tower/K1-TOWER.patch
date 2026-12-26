@@ -1,0 +1,268 @@
+diff --git a/v2/app/games/word-tower/bank.js b/v2/app/games/word-tower/bank.js
+index d79c268..c276f5e 100644
+--- a/v2/app/games/word-tower/bank.js
++++ b/v2/app/games/word-tower/bank.js
+@@ -516,14 +516,14 @@
+   /* a message split into its sentences (for 'line') and its words (for 'word'); the page shows exactly these */
+   /* review GAME6-ART-3: on a miss, each Level 1 message says its own reason, plainly and without the answer (item [5]) */
+   var HINT = {
+-    'R1-1': ['Who is a person. Tap a name.', 'What is a thing. Find the thing that naps.', 'What is a thing. Find the thing Ima has.', 'Find the word that tells what Eli does.',
+-      'Who is people. Find the names of the boys who dig.', 'Who is a person. Find the name the dog runs to.', 'What is a thing. Find the thing Chaim has.', 'What is a thing. Find the thing Avi gets.'],
+-    'R1-2': ['A spot is a place. Find the place Avi is in.', 'When is a time. Find the time words, not the place.', 'A spot is a place. Find the place Abba runs to.', 'When is a time. Find the time word.',
+-      'When is a time. Find the time words, not the place.', 'A spot is a place. Find the place Eli naps on.', 'A spot is a place. Find the place Dov is at.', 'Read the first sentence. It tells when.'],
++    'R1-1': ['Who means a person. Tap a name.', 'What means a thing. Find the thing that naps.', 'What means a thing. Find the thing Ima has.', 'Find the word that tells what Eli does.',
++      'Who means people. Find the boys who dig.', 'Who means a person. Find the name the dog runs to.', 'What means a thing. Find the thing Chaim has.', 'What means a thing. Find the thing Avi gets.'],
++    'R1-2': ['A spot means a place. Find the place Avi is in.', 'When means a time. Find the time words, not the place.', 'A spot means a place. Find the place Abba runs to.', 'When means a time. Find the time word.',
++      'When means a time. Find the time words, not the place.', 'A spot means a place. Find the place Eli naps on.', 'A spot means a place. Find the place Dov is at.', 'Read the first sentence. It tells when.'],
+     'R1-3': ['Can you swim in it? Try each word in the blank.', 'What can quack? Try each word in the blank.', 'Avi has a net. What does he get with it?', 'What can get a fish? Try each word in the blank.',
+       'What can swim? Try each word in the blank.', 'Find the bank word that quacks.', 'Ducks swim in it. Try each word in the blank.', 'Look for a bank word in the message.'],
+-    'R1-4': ['First is the start. Which one starts it?', 'Last is the end. Tap the end.', 'Next comes when first is done.', 'Last is the end. Which one ends it?',
+-      'Find what Avi does when he has the pail.', 'First is the start. Tap the start.', 'Next comes when first is done.', 'Find the end. Where is the kite then?'],
++    'R1-4': ['First means the start. Which one starts it?', 'Last means the end. Tap the end.', 'Next comes right after first.', 'Last means the end. Which one ends it?',
++      'Find what Avi does when he has the pail.', 'First means the start. Tap the start.', 'Next comes right after first.', 'Find the end. Where is the kite then?'],
+     'R1-5': ['Who is sick? Which mitzvah is it to come to him?', 'Find the thing Avi puts in the pushka.', 'Find what Chaim does with Zaidy.', 'Cash for a man in need has a name. Which one?',
+       'Find what Dovid does when his pals come.', 'Is it kind to grab and run?', 'Find the line with the word sick.', 'Find the thing Naftali brings.']
+   };
+diff --git a/v2/app/games/word-tower/game.js b/v2/app/games/word-tower/game.js
+index 41552a9..f4bd110 100644
+--- a/v2/app/games/word-tower/game.js
++++ b/v2/app/games/word-tower/game.js
+@@ -30,7 +30,7 @@
+   var ALT = { wait: 'Tzvi Hirsch and Moishy point out to sea', happy: 'Tzvi Hirsch and Moishy cheer', sad: 'Tzvi Hirsch and Moishy duck from a wave' };
+   var TWIST = { storm: 'Guide the boat home.', fog: 'Fog on the bay! Cut through it.', two: 'Two boats are out tonight!' };
+   var RUN = 8, FINAL = 3;
+-  var Q = new URLSearchParams(location.search), FROM = Q.get('from') === 'lesson';
++  var Q = new URLSearchParams(location.search), FROM = Q.get('from') === 'lesson'; var FASTT = Q.get('fast') === '1';
+   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+   var shuf = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+   var STARS = {}; try { STARS = JSON.parse(localStorage.getItem('wt-stars') || '{}'); } catch (e) {}
+@@ -87,6 +87,9 @@
+     word: ['Read the question: what must you find?', 'Read the message word by word.', 'Tap the word that answers it.'],
+     line: ['Read the question.', 'Read each sentence. Ask: does this one show it?', 'Tap the one that does.'],
+     clue: ['Read the question first.', 'Read each sentence. Ask: does this one help answer it?', 'The clue is the sentence that shows the answer. Tap it.', 'Then light the lantern that says the same.'] };
++  /* REV-K1-TOWER SHOULD: Level 1 How to do it in a first reader's words */
++  var HOW1 = { word: ['Hear the question again. Tap the speaker.', 'Who means a person. What means a thing. A spot means a place.', 'Look at each word. Tap the one that answers.'],
++    line: ['Hear the question again. Tap the speaker.', 'Look at each sentence. Ask: does this one answer it?', 'Tap that sentence.'] };
+   function start(lv) {
+     document.body.classList.remove('wt-sail');
+     var l = B.by[lv]; if (!l) return map();
+@@ -121,6 +124,9 @@
+           if (b && !busy && !b.disabled) choose(b); else R.sail.miss(null); },
+         onPassed: function () { if (R.waitPass) { R.waitPass = false; next(); } },
+         onRock: function () { if (K) K.sound('sfx-bump-1', 0.35); },
++        easy: easy(),   /* K1-TOWER: a first reader is never bumped by rocks while he reads, and the sea's lines are said aloud */
++        onSay: function (t) { if (!easy() || S.mute) return; var now = Date.now(), ss = window.speechSynthesis;   /* REV-K1-TOWER MUST-1: a sea line never cuts another line */
++          if (!ss || ss.speaking || ss.pending || now - (R.seaT || 0) < 3000) return; R.seaT = now; R.seaSaid = (R.seaSaid || 0) + 1; S.speak(t); },
+         onPass: function () { if (K) K.sound('game-sfx-horn', 0.35); boy('We passed Captain Turner! He waves.', 'happy'); },
+         onHome: function () { if (R.homeWait) { R.homeWait = false; end(); } } });
+       if (!R.sail) return; $('#play').classList.add('wt-3d'); document.body.classList.add('wt-sail'); if (window.__wtRobot) R.sail.drive({});
+@@ -207,10 +213,47 @@
+   function shimon(yes) { var r = $('#shimon'); if (!r) return; r.src = yes ? PIC.shimonYes : PIC.shimon; r.alt = yes ? 'Reb Shimon cheers at the dock' : 'Reb Shimon waits at the dock with his lantern';
+     r.classList.remove('go'); void r.offsetWidth; if (yes) r.classList.add('go'); }
+ 
++  /* K1-TOWER (pre-reader bar, docs/v2-all/K1-GAME-OVERHAUL.md): Level 1 is for first readers */
++  function easy() { return !!(R && /^R1-/.test(R.lv)); }
++  /* Watch me: before his first message on a Level 1 floor, a hand shows one move on a message of its own (never his, never scored).
++     It works with the sound off: the hand moves, the word lights, the crew boy's bubble says it. */
++  var DEMO = { word: { msg: 'Mendy has a red ball.', ask: 'Who has a red ball?', ans: 'Mendy', say: 'Who means a person. Mendy is a person. I tap Mendy.' },
++    line: { msg: 'Yossi gets up. He eats. He runs to shul.', ask: 'What does Yossi do first?', ans: 'Yossi gets up.', say: 'First means the start. I tap the first one.' },
++    pick: { msg: 'The cat naps on the mat.', ask: 'Where does the cat nap?', ans: 'on the mat', opts: ['a hat', 'on the mat', 'at noon'], say: 'Where means a place. The mat is a place. I tap on the mat.' } };
++  function demo(kind, done) {
++    var D = DEMO[kind] || DEMO.word, card = $('#card'); R.demoed = R.lv; R.demo = { kind: kind, shown: 0 };
++    if (R.sail) R.sail.pause(true);
++    var msg = kind === 'pick' ? esc(D.msg) : (kind === 'line' ? D.msg.match(/[^.]+\./g).map(function (x) { x = x.trim(); return '<span class="wt-dv' + (x === D.ans ? ' ans' : '') + '">' + esc(x) + '</span>'; }).join(' ')
++      : D.msg.split(' ').map(function (x) { var w = x.replace(/[.,]/g, ''); return '<span class="wt-dv' + (w === D.ans ? ' ans' : '') + '">' + esc(x) + '</span>'; }).join(' '));
++    card.innerHTML = '<div class="wt-demo" aria-live="polite"><div class="wt-lamprow"><img class="wt-boy" src="' + PIC.crew.wait + '" alt="' + ALT.wait + '"><span class="wt-bub on">Watch me first.</span></div>' +
++      '<div class="wt-msg"><span class="wt-from">Watch me</span>' + msg + '</div><div class="wt-dask"><b>' + esc(D.ask) + '</b></div>' +
++      (kind === 'pick' ? '<div class="wt-lanterns">' + D.opts.map(function (o, j) { return '<span class="wt-lantern c' + j + ' wt-dv' + (o === D.ans ? ' ans' : '') + '"><span>' + esc(o) + '</span></span>'; }).join('') + '</div>' : '') +
++      '<p class="wt-dsay">Watch me first.</p><button class="wt-plain wt-dgo" type="button">My turn</button></div><i class="wt-hand" aria-hidden="true"></i>';
++    var hand = card.querySelector('.wt-hand'), bub = card.querySelector('.wt-bub'), dsay = card.querySelector('.wt-dsay'), T = [], over = false;
++    var finish = function () { if (over) return; over = true; T.forEach(clearTimeout); hush(); if (R.sail) R.sail.pause(false); done(); };
++    card.querySelector('.wt-dgo').onclick = finish;
++    S.speak('Watch me first. ' + D.ask + ' ' + D.say);
++    T.push(setTimeout(function () { var a = card.querySelector('.wt-dv.ans'); if (!a) return; var c = card.getBoundingClientRect(), r = a.getBoundingClientRect();
++      hand.style.left = (r.left - c.left + r.width / 2) + 'px'; hand.style.top = (r.top - c.top + r.height * 0.6) + 'px'; hand.classList.add('on'); R.demo.shown = 1; }, FASTT ? 100 : 1200));
++    T.push(setTimeout(function () { var a = card.querySelector('.wt-dv.ans'); if (a) a.classList.add('lit'); hand.classList.add('tap'); bub.textContent = dsay.textContent = D.say; if (K) K.sound('sfx-bell-2', 0.4); }, FASTT ? 250 : 2600));
++    T.push(setTimeout(function () { bub.textContent = dsay.textContent = 'Now you do it.'; card.querySelector('.wt-dgo').classList.add('wt-gold'); }, FASTT ? 400 : 5600));
++    var t0 = Date.now(), iv = setInterval(function () { if (over) return clearInterval(iv); var dt = Date.now() - t0, talk = !S.mute && window.speechSynthesis && speechSynthesis.speaking;
++      if (dt >= (FASTT ? 700 : 8000) && (!talk || dt > 16000)) { clearInterval(iv); finish(); } }, 150);   /* the line is never cut: it ends when the voice has finished */
++  }
++  /* one reminder when he has not touched anything for a while: the question again, said aloud (never the answer) */
++  var IDLE_MS = 12000;
++  function armIdle() { if (!R) return; clearTimeout(R.idleT); var seq = cur.seq;
++    var chk = function () { if (!R || !cur || cur.seq !== seq || cur.idled) return;
++      if (busy || R.paused || boxNow() || document.querySelector('.wt-coach')) { R.idleT = setTimeout(chk, 2000); return; }
++      cur.idled = true; R.reminders = (R.reminders || 0) + 1; var hint = PHASE[cur.clue ? 'clue' : cur.d[0]] || '';
++      boy('Read it with me: ' + cur.d[2], 'wait'); S.speak((easy() ? cur.say : cur.d[2]) + ' ' + hint.replace(/ Or steer.*$/, '')); };   /* Level 1: quiet a while, the message is read with him */
++    R.idleT = setTimeout(chk, IDLE_MS); }
++  ['pointerdown', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function () { if (R && cur && !cur.idled && R.idleT && $('#play')) armIdle(); }, true); });
+   function next() {
+     if (R && R.paused) { R.resumeNext = true; return; }
+     hush(); busy = false;
+     if (!R.queue.length) return end();
++    if (easy() && R.k === 0 && R.demoed !== R.lv && !R.final) { busy = true; var k0 = R.l.items[R.queue[0]][0]; return demo(k0 === 'pick' && R.l.items[R.queue[0]][6] ? 'line' : k0, next); }
+     if (!R.final && R.done >= RUN - FINAL) { R.final = true; $('#scene').classList.add('wt-storm'); if (K) K.music.play('game-music-boss'); S.banner(innerWidth < 600 ? '<b>The rocks!</b>' : '<b>The rocks!</b> Three more messages to bring them in.');
+       busy = true; var oc = $('#card'), og = $('#gal'); if (oc) oc.innerHTML = ''; if (og) og.innerHTML = ''; return setTimeout(next, 1700); }   /* the banner first, then the message (review 2 MUST 1) */
+     var i = R.queue.shift(), d = R.l.items[i];
+@@ -230,7 +273,9 @@
+     cur.say = (d[1] ? spoken(d[1]) + ' ' : '') + d[2] + (clue ? ' Tap the clue.' : '');
+     card.querySelector('.wt-say').onclick = function () { S.speak(cur.say); };   /* also on clue messages (review MUST 3) */
+     /* "The rocks!" banner: the message is read and the fast clock starts once it has cleared (review MUST 4) */
+-    S.speak(cur.say);
++    /* HoS (DEC25 23:55, via REV-K1-TOWER-2): Level 1 does not read the message to everyone by force. He hears the question; the message is
++       read on the speaker, after a miss, or when he has been quiet a while. Levels 2+ read it all, as before. */
++    cur.ask = d[2] + (clue ? ' Tap the clue.' : ''); S.speak(easy() ? cur.ask : cur.say); armIdle();
+     phase(clue ? PHASE.clue : PHASE[kind]); setTimeout(refocus, 0);
+     if (clue) { cur.opts = shuf(d[3]); $('#gal').innerHTML = ''; if (R.sail) { R.sail.gate('pick', null, R.final); R.sail.resize(); } [].forEach.call(card.querySelectorAll('.wt-s'), function (b) { b.onclick = function () { clueTap(b); }; }); card.classList.remove('wt-in'); void card.offsetWidth; card.classList.add('wt-in'); return; }
+     /* pick messages: three lanterns hang on the tower's gallery; he lights one (the lantern or its words) and the beam lands on it */
+@@ -440,7 +485,8 @@
+     var line = cur.d[0] === 'word' ? 'That word does not answer it. Try again.' : cur.d[0] === 'line' ? 'That sentence does not answer it. Read each one again.' : /___/.test(cur.d[1]) ? 'That word does not make sense there. Try again.' : 'That lantern does not answer it. Try again.';
+     if (cur.d[5]) line = cur.d[5];   /* the message's own reason (review GAME6-ART-3) */
+     if (cur.coached && proofLike(cur.d)) line = cur.d[0] === 'pick' ? 'That lantern does not say what the message shows. Find the sentence again.' : 'Does that one show it? No. Check the next one.';
+-    var go = function () { busy = false; S.speak(cur.d[2]); phase(cur.coached ? coachPhase() : cur.clue ? PHASE.clue : PHASE[cur.d[0]]); refocus(); };
++    var go = function () { busy = false; S.speak(easy() ? cur.say : cur.d[2]);   /* Level 1: after a miss the whole message is read to him */
++      phase(cur.coached ? coachPhase() : cur.clue ? PHASE.clue : PHASE[cur.d[0]]); refocus(); };
+     /* review GAME6-ART-2 (it teaches): the second miss on a floor opens How to do it by itself; from a lesson it offers "Back to the lesson" */
+     R.misses = (R.misses || 0) + 1;
+     if (R.misses >= 2) { if (K) K.sound('game-sfx-soft-miss', 0.4); return why(null, true); }
+@@ -449,7 +495,7 @@
+   }
+   function why(h, again, plainSteps) {
+     if (!plainSteps && (cur.clueHelp || proofLike(cur.d))) return coach(h, again);
+-    var st = (cur.clueHelp ? HOW.clue : cur.d[0] === 'pick' && /___/.test(cur.d[1]) ? HOW.fill : HOW[cur.d[0]]) || HOW.pick, d = document.createElement('div'); d.className = 'wt-why';
++    var st = (easy() && HOW1[cur.d[0]]) || (cur.clueHelp ? HOW.clue : cur.d[0] === 'pick' && /___/.test(cur.d[1]) ? HOW.fill : HOW[cur.d[0]]) || HOW.pick, d = document.createElement('div'); d.className = 'wt-why';
+     d.innerHTML = '<div><img class="wt-whyimg" src="' + PIC.shimon + '" alt="Reb Shimon holds up his lantern"><h3>How to do it</h3><ol>' + st.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><p class="wt-q">' + esc(cur.d[2]) + '</p>' + (again && FROM ? '<button class="wt-plain" id="wt-back">Back to the lesson</button>' : '') + '<button class="wt-gold">Got it</button></div>';
+     d.setAttribute('role', 'dialog'); document.body.appendChild(d); S.speak(st.join(' ')); focusIn(d);
+     var bk = d.querySelector('#wt-back'); if (bk) bk.onclick = function () { d.remove(); backToLesson(); };
+@@ -496,7 +542,7 @@
+   function backToLesson() { hush(); window.parent.postMessage('half-done', location.origin); }
+ 
+   window.addEventListener('resize', place);
+-  window.__tower = { B: B, state: function () { return { lv: R && R.lv, done: R && R.done, firsts: R && R.firsts, cur: cur && { i: cur.i, kind: cur.d[0], missed: cur.missed, seq: cur.seq }, tricks: R && R.tricks, sail: R && R.sail ? R.sail.state() : null, secs: R && R.secs, medal: R && R.medal, goals: R && R.goals, zoom: !!document.querySelector('.wt-zoom'), pops: document.querySelectorAll('.wt-trick').length, aim: R && R.aimAt, lamp: R && { x: R.lx, y: R.ly }, stage: S.state() }; }, start: start, map: map, sail: function () { return R && R.sail; } };
++  window.__tower = { B: B, state: function () { return { lv: R && R.lv, demo: R && R.demo, reminders: R && R.reminders || 0, done: R && R.done, firsts: R && R.firsts, cur: cur && { i: cur.i, kind: cur.d[0], missed: cur.missed, seq: cur.seq }, tricks: R && R.tricks, sail: R && R.sail ? R.sail.state() : null, secs: R && R.secs, medal: R && R.medal, goals: R && R.goals, zoom: !!document.querySelector('.wt-zoom'), pops: document.querySelectorAll('.wt-trick').length, aim: R && R.aimAt, lamp: R && { x: R.lx, y: R.ly }, stage: S.state() }; }, start: start, map: map, sail: function () { return R && R.sail; } };
+   /* the handoff: a 2.0 lesson opens its floor by itself (?lv=<id> or ?skill=<code>) */
+   var want = Q.get('lv') || '', sk = Q.get('skill') || '';
+   var lv = B.by[want] ? want : (B.levels.filter(function (l) { return l.skill === sk; })[0] || {}).id;
+diff --git a/v2/app/games/word-tower/sail.js b/v2/app/games/word-tower/sail.js
+index 4528ab9..e69b4cf 100644
+--- a/v2/app/games/word-tower/sail.js
++++ b/v2/app/games/word-tower/sail.js
+@@ -153,7 +153,8 @@ function mount(host, o) {
+       LB.pin(el, new THREE.Vector3(G.lanes[j], 2.6, -G.s), { row: 'gate', minPx: innerWidth <= 760 ? 34 : 46 }); return el; });
+   }
+   function esc(t) { return String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+-  function say(t, ok, ms) { sayEl.hidden = false; sayEl.className = 'ws-say ' + (ok ? 'ok' : 'no'); sayEl.textContent = t; clearTimeout(say.t); say.t = setTimeout(() => { sayEl.hidden = true; }, ms || (ok ? 1600 : 2600)); }
++  function say(t, ok, ms, quiet) { if (o.onSay && !ok && !quiet) o.onSay(t);   /* K1-TOWER: the sea's own lines are said aloud for a first reader */
++  sayEl.hidden = false; sayEl.className = 'ws-say ' + (ok ? 'ok' : 'no'); sayEl.textContent = t; clearTimeout(say.t); say.t = setTimeout(() => { sayEl.hidden = true; }, ms || (ok ? 1600 : 2600)); }
+   function lane() { let b = 0, bd = 99; G.lanes.forEach((x, j) => { const dd = Math.abs(st.x - x); if (dd < bd) { bd = dd; b = j; } }); return { j: b, inGap: bd < GAPH }; }
+   function splash(x, z, n, col) { F.splash({ x, y: 0, z }, n, col); }
+   function bump(back) { st.hits++; st.kick = calm() ? 0 : 1; st.v = -3; st.s = Math.min(st.s, G.s - (back || 4)); splash(st.x, -st.s - 1.5, 26, 0xffffff); gullFlap(); if (o.onRock) o.onRock(); }
+@@ -198,7 +199,7 @@ function mount(host, o) {
+     drive(t) { robot = t; },
+     state() { const l = lane(); return { s: +st.s.toFixed(1), x: +st.x.toFixed(2), v: +st.v.toFixed(1), t: +st.t.toFixed(1), gate: G.s, kind: G.kind, gstate: G.state, safe: G.safe, lane: l.j, inGap: l.inGap, hits: st.hits, streak: st.streak, labels: G.labels, out: G.out, paused: paused, ready: pad.classList.contains('ready'), phase: phaseEl.textContent, turner: o.two ? +(st.turnS - st.s).toFixed(1) : null, fps: w.M.fps, q: w.Q.q, rocks: rk.map((k) => ({ s: +k.s.toFixed(1), x: +k.x.toFixed(2), reef: !!k.reef })) }; },
+     time: () => st.t,
+-    say: (t, ok) => say(t, ok, 2200),
++    say: (t, ok) => say(t, ok, 2200, true),
+     /* one line on the sea that says what to do now (G-TOWER pass 4: the phase was unclear) */
+     phase(t) { if (phaseEl.textContent !== t) { phaseEl.textContent = t; phaseEl.classList.remove('new'); void phaseEl.offsetWidth; phaseEl.classList.add('new'); } phaseEl.hidden = !t; },
+     pause(on) { paused = !!on; held.L = held.R = held.U = 0; side = 0; d.classList.toggle('paused', paused); },
+@@ -218,7 +219,7 @@ function mount(host, o) {
+     st.vx += (steer * 7.5 - st.vx) * Math.min(1, dt * 8);
+     const fin = G.final, wind = (fin ? 2.2 : 1.2) * Math.sin(st.s * 0.06 + 1.7) + (fin ? 0.6 * Math.sin(st.t * 2.1) : 0);
+     const calmWater = G.state === 'open' && (G.going || st.s > G.s - HOLD - 3);   /* calm water by the reef: the gap he steered into holds while he reads */
+-    const assist = G.state === 'clear' && G.bumps >= 2 ? (G.lanes[G.safe] - st.x) * 2.2 : G.state === 'open' && G.going && !steer ? (G.lanes[G.goLane] - st.x) * 1.5 : 0;   /* after Go she holds the gap he chose */   /* after two bumps the beam's current carries her into the safe gap */
++    const assist = G.state === 'clear' && (G.bumps >= 2 || o.easy) ?   /* K1-TOWER review MUST-1: a first reader who tapped his answer is steered to the lit gap, so no rock lines pile up */ (G.lanes[G.safe] - st.x) * 2.2 : G.state === 'open' && G.going && !steer ? (G.lanes[G.goLane] - st.x) * 1.5 : 0;   /* after Go she holds the gap he chose */   /* after two bumps the beam's current carries her into the safe gap */
+     st.x = clamp(st.x + (st.vx + (calmWater ? 0 : steer ? wind : wind * 0.6) + assist) * dt, -EDGE, EDGE);
+     if (Math.abs(st.x) >= EDGE - 0.01 && Math.random() < dt * 3) splash(st.x + Math.sign(st.x), -st.s, 8, 0xffffff);
+     /* speed: she sails at her base speed, faster with a boost; she always stops before the reef until he has answered */
+@@ -233,7 +234,7 @@ function mount(host, o) {
+     /* free rocks: a harmless bump */
+     /* G-TOWER 2026-12-23 (session_011zsETGENyZkiAU3QYzCzpR): a rock he only just steered past is a near miss: spray off the rock and a cheer, so dodging is thrilling */
+     for (const k of rk) if (!k.reef && !k.hit && !k.near && k.s < st.s - 0.6 && k.s > st.s - 2 && Math.abs(k.x - st.x) < 1.15 * k.sc + 1.1 && st.v > 4) { k.near = 1; st.nears = (st.nears || 0) + 1; splash(k.x, -k.s, 16, 0xffffff); if (!G.final || st.nears % 2) say(NEAR[st.nears % NEAR.length], true, 900); st.boost = Math.max(st.boost, 0.6); }
+-    for (const k of rk) if (!k.reef && !k.hit && Math.abs(k.s - st.s) < 1.2 && Math.abs(k.x - st.x) < 1.15 * k.sc) { k.hit = 1; st.hits++; st.v *= 0.35; st.kick = calm() ? 0 : 1; splash(st.x, -st.s - 1, 22, 0xffffff); gullFlap(); if (o.onRock) o.onRock(); say(st.hits === 1 ? 'Bump! Steer around the rocks.' : 'Bump!', false, 1200); }
++    for (const k of rk) if (!k.reef && !k.hit && !o.easy /* K1-TOWER: a first reader taps his answers; the free rocks never bump him (REV-K1-TOWER MUST-1: no rock lines over the messages) */ && Math.abs(k.s - st.s) < 1.2 && Math.abs(k.x - st.x) < 1.15 * k.sc) { k.hit = 1; st.hits++; st.v *= 0.35; st.kick = calm() ? 0 : 1; splash(st.x, -st.s - 1, 22, 0xffffff); gullFlap(); if (o.onRock) o.onRock(); say(st.hits === 1 ? 'Bump! Steer around the rocks.' : 'Bump!', false, 1200); }
+     /* the reef */
+     if (st.s >= G.s - 1.6 && G.state !== 'passed' && G.state !== 'home' && !(G.state === 'none')) {
+       const l = lane();
+diff --git a/v2/app/games/word-tower/tower.css b/v2/app/games/word-tower/tower.css
+index 1fbe63b..76256c1 100644
+--- a/v2/app/games/word-tower/tower.css
++++ b/v2/app/games/word-tower/tower.css
+@@ -355,3 +355,18 @@ button{font-family:inherit}
+ .ws-pad .ws-phase{bottom:calc(100% + 12px);max-width:min(420px,94vw);width:max-content;white-space:normal}
+ @media (max-width:760px){.ws-pad .ws-phase{bottom:calc(100% + 6px)}.wt-pz{top:92px;bottom:auto;left:8px;transform:none}}
+ @media (max-width:760px){.ws-pad .ws-phase{width:min(360px,88vw);max-width:88vw}}
++/* K1-TOWER: Watch me (a hand shows one move on a message of its own, before his first message on a Level 1 floor) */
++.wt-demo .wt-msg{font-size:24px;line-height:1.5}
++.wt-dv{padding:1px 3px;border-radius:6px;transition:background .3s,box-shadow .3s}
++.wt-dv.lit{background:#ffd75a;color:#2a1e08;box-shadow:0 0 0 3px #fff3b0,0 0 18px #ffd75a}
++.wt-dask{margin:14px 0 8px;font-size:25px;color:#fff}
++.wt-demo .wt-lanterns{pointer-events:none}
++.wt-dsay{margin:6px 0 0;font-size:21px;font-weight:800;color:#ffe9a8;min-height:1.3em}
++.wt-demo .wt-lamprow .wt-bub{display:none}
++.wt-dgo{display:block;margin:10px auto 0;min-height:52px;font-size:20px}
++.wt-hand{position:absolute;left:50%;top:80%;width:46px;height:56px;margin:-6px 0 0 -14px;pointer-events:none;opacity:0;z-index:5;transition:left .9s ease-in-out,top .9s ease-in-out,opacity .3s;
++  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 56'%3E%3Cpath d='M15 4c3 0 5 2 5 5v17l2-1c2-1 5 0 6 2l1 1c2-1 5 0 6 2 2-1 5 1 5 4v9c0 7-6 13-13 13h-3c-5 0-9-2-12-6L3 37c-2-3 0-6 3-6 2 0 3 1 4 2l0-24c0-3 2-5 5-5z' fill='%23fff' stroke='%23222' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain}
++.wt-hand.on{opacity:1}
++.wt-hand.tap{animation:wt-htap .5s ease-in-out 2}
++@keyframes wt-htap{50%{transform:scale(.82) translateY(4px)}}
++@media (max-width:600px){.wt-demo .wt-msg{font-size:21px}.wt-dask{font-size:20px}}
+diff --git a/v2/tests/word-tower.js b/v2/tests/word-tower.js
+index 4b38df1..3ae2fdc 100644
+--- a/v2/tests/word-tower.js
++++ b/v2/tests/word-tower.js
+@@ -45,6 +45,12 @@ module.exports = async function (browser) {
+   const SHOTS = process.env.WT_SHOTS; if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
+   async function play(w, h, all, misses, lv, flat) {
+     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], tag = w + 'x' + h + '-' + lv.id;
++    /* REV-K1-TOWER MUST-1: on Level 1 a stand-in voice (speaks 300 ms + 70 ms a letter) logs every line and every line cut short */
++    if (/^R1-/.test(lv.id)) await pg.addInitScript(() => { window.SpeechSynthesisUtterance = function (t) { this.text = t; }; const ss = {}; let busy = 0, tm = null; window.__said = [];
++      try { Object.defineProperty(window, 'speechSynthesis', { value: ss, configurable: true }); } catch (e) { window.speechSynthesis = ss; }
++      ss.getVoices = () => [{ name: 'Google US English', lang: 'en-US', default: true }]; Object.defineProperty(ss, 'speaking', { get: () => !!busy }); Object.defineProperty(ss, 'pending', { get: () => false });
++      ss.cancel = () => { if (busy) window.__said.push('CUT'); busy = 0; clearTimeout(tm); };
++      Object.defineProperty(ss, 'speak', { writable: false, value: (u) => { if (busy) window.__said.push('CUT'); clearTimeout(tm); busy = 1; window.__said.push(String(u.text)); tm = setTimeout(() => { busy = 0; if (u.onend) u.onend({}); }, (300 + 70 * String(u.text).length) / 3); } }); });   /* not replaced by the quiet voice below; a third of real time, as the run is sped up */
+     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+     await pg.addInitScript(() => { window.GKIT_SPEED = 8; window.__wtRobot = true; window.WTSAIL_SPEED = 3; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; window.__posted = []; const p = window.parent; window.parent.postMessage = function (m) { window.__posted.push(m); }; });
+     await pg.route('**/*', r => { const u = new URL(r.request().url());
+@@ -56,7 +62,28 @@ module.exports = async function (browser) {
+       await pg.click('#go');
+       await pg.waitForSelector('.gk-open', { timeout: 8000 }).catch(() => {}); await pg.waitForTimeout(500); await shot('opening');
+       const skip = await pg.$('.gk-skip'); if (skip) await skip.click();
+-      await pg.waitForSelector('.wt-card .wt-ask', { timeout: 15000 });
++      if (/^R1-/.test(lv.id)) {   /* K1-TOWER: a Level 1 floor opens with Watch me: a hand shows one move on a message of its own, never scored */
++        const dm = await pg.waitForSelector('.wt-demo ~ .wt-hand.on', { timeout: 9000, state: 'attached' }).catch(() => null); if (dm) { await pg.waitForSelector('.wt-demo .wt-dv.lit', { timeout: 4000 }).catch(() => {}); await pg.waitForTimeout(400); await shot('watch-me'); }
++        const d0 = await pg.evaluate(() => ({ s: window.__tower.state(), ask: !!document.querySelector('.wt-card .wt-ask'), lit: !!document.querySelector('.wt-demo .wt-dv.ans'), mine: document.querySelectorAll('.wt-card [data-v]').length }));
++        if (!dm || !d0.lit || d0.ask || d0.mine || !(d0.s.demo && d0.s.demo.shown) || d0.s.firsts || d0.s.done) out.fails.push('Word Tower ' + tag + ': no Watch me before the first message, or it could be answered or scored ' + JSON.stringify({ hand: !!dm, ask: d0.ask, mine: d0.mine, demo: d0.s.demo, firsts: d0.s.firsts }));
++        else out.oks.push('Word Tower ' + tag + ': Watch me came first (a ' + d0.s.demo.kind + ' message of its own; nothing to tap, nothing scored)');
++      }
++      await pg.waitForSelector('.wt-card .wt-ask', { timeout: 20000 });
++      if (/^R1-/.test(lv.id)) {   /* K1-TOWER: he does nothing: the question is said again once; the boat is never bumped while he reads */
++        const i0 = await pg.evaluate(() => window.__tower.state()); await pg.waitForTimeout(13000); const i1 = await pg.evaluate(() => window.__tower.state());
++        const bumped = i0.sail && i1.sail && i1.sail.hits > i0.sail.hits;
++        if (i1.reminders !== 1 || (i1.cur || {}).seq !== (i0.cur || {}).seq || bumped) out.fails.push('Word Tower ' + tag + ': idle: ' + JSON.stringify({ reminders: i1.reminders, bumped: bumped }));
++        else out.oks.push('Word Tower ' + tag + ': 13 s with no touch: the question was said once more, the message stayed' + (i1.sail ? ', no rock bumped the boat' : ''));
++        /* HoS DEC25 23:55: Level 1 is not read to him by force: on opening he heard the question, not the message; the speaker reads the message */
++        const rd = await pg.evaluate(() => { const t = window.__tower.state(), d = window.__tower.B.by[t.lv].items[t.cur.i], said = (window.__said || []).filter(x => x !== 'CUT');
++          const msg = d[1] ? d[1].replace(/<[^>]+>/g, '').split(/(?<=[.!?])\s/)[0].trim() : '', open = said.filter(x => x.indexOf(d[2]) >= 0)[0] || '';
++          return { msg, open, ask: d[2] }; });
++        await pg.click('.wt-card .wt-say'); await pg.waitForTimeout(400);
++        const sp = await pg.evaluate(() => (window.__said || []).filter(x => x !== 'CUT').slice(-1)[0] || '');
++        const forced = rd.msg && rd.open.indexOf(rd.msg.split(' ').slice(0, 3).join(' ')) >= 0 && rd.open !== sp;
++        if (!rd.open || forced || (rd.msg && sp.indexOf(rd.msg.split(' ').slice(0, 3).join(' ')) < 0)) out.fails.push('Word Tower ' + tag + ': Level 1 reading: opened with "' + rd.open.slice(0, 90) + '", the speaker said "' + sp.slice(0, 90) + '"');
++        else out.oks.push('Word Tower ' + tag + ': Level 1 opens with the question only ("' + rd.open.slice(0, 50) + '"); the speaker reads the message ("' + sp.slice(0, 40) + '...")');
++      }
+       let missed = 0, seen = 0, wide = 0, steered = 0, sea = 0;
+       for (let step = 0; step < 30; step++) {
+         await pg.waitForFunction(() => document.querySelector('.wt-card .wt-ask') && !document.querySelector('.gk-miss') || document.querySelector('.gk-pay') || document.querySelector('.wt-end'), null, { timeout: 15000 });
+@@ -149,6 +176,11 @@ module.exports = async function (browser) {
+         if (posted.indexOf('half-done') < 0) out.fails.push('Word Tower ' + tag + ': Back to the lesson did not post half-done');
+         else out.oks.push('Word Tower ' + tag + ': opened at ' + lv.id + ' from the lesson, played the night with ' + missed + ' misses, ' + (steered ? 'a pick steered through its gap, ' : '') + (s.secs ? 'home in ' + s.secs + ' s, ' : '') + ' tricks ' + (s.tricks || []).join(' ') + ', (he found each one himself, the answer never shown), the beam on every pick, payoff and end card, ' + s.firsts + ' paid, Back to the lesson posts half-done');
+       } else out.oks.push('Word Tower ' + tag + ': first ' + seen + ' messages played');
++      if (/^R1-/.test(lv.id)) { const said = await pg.evaluate(() => window.__said || []), SEA = /^(Rocks!|Follow the beam|Bump!|A rock!|That lantern is out|Steer into a gap|Read it first|First tap the answer)/;
++        const sea = said.filter(x => SEA.test(x)).length, cut = said.filter((x, i) => SEA.test(x) && said[i + 1] === 'CUT').length;
++        if (said.length < 3) out.fails.push('Word Tower ' + tag + ': the stand-in voice heard ' + said.length + ' lines (the check saw nothing)');
++        else if (cut) out.fails.push('Word Tower ' + tag + ': ' + cut + ' of ' + sea + ' sea lines were cut off by the next line: ' + JSON.stringify(said.slice(0, 30)).slice(0, 400));
++        else out.oks.push('Word Tower ' + tag + ': ' + sea + ' sea lines said, none cut off (' + said.length + ' lines said; ' + said.filter(x => x === 'CUT').length + ' other lines cut, by his own taps)'); }
+       if (wide) out.fails.push('Word Tower ' + tag + ': wider than the screen on ' + wide + ' messages');
+       if (errs.length) out.fails.push('Word Tower ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
+       if (SHOTS) { await pg.goto('http://v2.test/games/word-tower/index.html'); await pg.waitForSelector('#go'); await pg.evaluate(() => window.__tower.map()); await pg.waitForTimeout(300); await shot('map'); }

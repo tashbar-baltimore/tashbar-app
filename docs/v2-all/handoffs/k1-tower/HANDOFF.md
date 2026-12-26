@@ -36,3 +36,6 @@ WT_SHOTS pictures were looked at for 1366 and 390.
 
 ## Next
 A fresh reviewer (seat REV-K1-TOWER-3), never this builder.
+
+## PASSED (REV-K1-TOWER-3, Enterprise, exact 45abe947d)
+- `K1-TOWER.patch` here: only the Word Tower files and their test. It applies clean on `claude/v2-all`, for COORD's K1/G1 transfer. Nothing in shared stage code. No deploy from this session.
