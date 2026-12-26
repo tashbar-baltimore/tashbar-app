@@ -113,6 +113,9 @@ module.exports = async function (browser) {
       const inside = await pg.waitForFunction(() => document.body.classList.contains('atdoors') || !document.querySelector('#home').hidden, null, { timeout: 25000 }).then(() => true, () => false);
       if (!inside) { bad(tag + ': his code did not bring him in'); await pg.screenshot({ path: shot('stuck-gate') }); continue; }
       await pg.waitForTimeout(2500); await pg.screenshot({ path: shot('1-home') });
+      /* REV-DESK-STEPNOW: his gold Start is on the screen to tap soon after he comes in (the stepnow guard shows it 4 s after his work came, on any machine) */
+      { const s4 = await pg.waitForFunction(() => { const m = document.querySelector('#mstep'), x = m && m.querySelector('.gold'); if (!x || m.hidden) return false; const r = x.getBoundingClientRect(); if (getComputedStyle(x).visibility !== 'visible' || !r.width || r.bottom > innerHeight || r.right > innerWidth) return false; const e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !!e && (e === x || x.contains(e)); }, null, { timeout: 12000, polling: 200 }).then(() => true, () => false);
+        if (!s4) bad(tag + ': his gold Start was not on the screen to tap 14 s after he came in (stepnow: 4 s after his work came); road ' + await pg.evaluate(() => window.ROAD && window.ROAD.mode).catch(() => '?')); }
       /* Start: his desk */
       let desk = null; for (let i = 0; i < 3 && !desk; i++) { await pg.locator('button[data-go="@today"]:visible', { hasText: /^\s*Start\s*$/ }).first().click({ timeout: 10000 }).catch(() => {}); desk = await pg.waitForSelector('.dktile, .dknone', { timeout: 10000 }).catch(() => null); }
       if (!desk) { const seen = await pg.evaluate(() => { const v = e => !!e && !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length);   /* what the screen showed, so a CI-only stall names its cause */

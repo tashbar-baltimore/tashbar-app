@@ -114,6 +114,7 @@ body.haswork #home .tag[data-door="@today"]{display:none!important}   /* the one
 body:not(.atdoors):not(.flat):not(.stepnow) #home .mstep{visibility:hidden!important}   /* .stepnow: the road is still arriving 4 s after his work came (a slow Chromebook): his Start shows anyway */
 @media (max-aspect-ratio:1/1){ body:not(.flat) #home .mstep{position:fixed;left:50%;top:auto;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%)!important} }
 body.flat #home .mstep{position:fixed;left:50%;bottom:24px;top:auto;transform:translateX(-50%)!important}
+body.stepnow:not(.flat) #home .mstep{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));top:auto;transform:translateX(-50%)!important;visibility:visible!important}   /* REV-DESK-STEPNOW candidate: while the road is still on its way, his Start waits at the bottom, still */
 @media (prefers-reduced-motion:reduce){#home .mstep .gold{animation:none}}
 .page.room3d .today-back{position:absolute;z-index:7;left:18px;top:62px}
 .page.room3d .home{z-index:8}
@@ -1598,7 +1599,7 @@ async function kid2Day(b) {
  return TODAY.normalizeDay({day:'mine', core, addons, lines});
 }
 function showDoor() { const d = boy && boy.day, st = TODAY && d ? TODAY.doorState(d) : {start: false, glow: false};
-$('#mstep').hidden = !st.start; clearTimeout(showDoor.t); if (!st.start) document.body.classList.remove('stepnow'); else showDoor.t = setTimeout(() => { if (road && !$('#mstep').hidden && !document.body.classList.contains('atdoors') && /^(arrive|wait)$/.test(road.mode)) document.body.classList.add('stepnow'); }, 4000);   /* DESK-PATH: never a home with no Start he can press (run 13/14: the road's arrival never ended on a slow machine) */
+$('#mstep').hidden = !st.start; clearTimeout(showDoor.t); if (!st.start) document.body.classList.remove('stepnow'); else showDoor.t = setTimeout(() => { if (road && !$('#mstep').hidden && /^(enter|arrive|wait|ready)$/.test(road.mode)) document.body.classList.add('stepnow'); }, 4000);   /* run 15: at 'ready' the step's Start still eases for seconds (measured 1366: 4 px in 1 s, 11 s in); pinned, it never moves under his finger */   /* DESK-PATH: never a home with no Start he can press (run 13/14: the road's arrival never ended on a slow machine) */
  if (st.glow && !document.body.classList.contains('haswork')) self.RoyalSound?.play('royal-morning-light'); document.body.classList.toggle('haswork', !!st.start); if (road && road.morning && TODAY) road.morning(TODAY.morningDoor, st.glow); }
 /* the preview school: 6666 is a boy with work today (math, reading, writing core; science, an elective, a trade as add-ons); others have none */
 const demoDay = b => b && b.code === '6666' ? TODAY.DEMO_DAY : null;
@@ -1742,7 +1743,7 @@ function flat() { document.body.classList.add('flat'); road = null; import('./ro
  try {
   const THREE = await import('./lib/three.module.min.js'), {createRoad} = await import('./royal/road.js'); T3 = THREE;
   road = createRoad(THREE, $('#world'), {
-   dirty(){}, flash, open: id => go(id), key: k => key(k), mode: m => { document.body.classList.toggle('atdoors', m === 'ready'); if (!/^(arrive|wait)$/.test(m)) document.body.classList.remove('stepnow'); if (k1Wait && m === 'enter') setTimeout(() => k1Wait && k1Wait(), 2400); if (m === 'arrive' && k1Wait) k1Wait(); },   /* Lane 4: a K-1 boy goes from the gate to his own castle (in, halfway through the gate's zoom, before the big palace shows) */
+   dirty(){}, flash, open: id => go(id), key: k => key(k), mode: m => { document.body.classList.toggle('atdoors', m === 'ready'); if (!/^(enter|arrive|wait|ready)$/.test(m)) document.body.classList.remove('stepnow'); if (k1Wait && m === 'enter') setTimeout(() => k1Wait && k1Wait(), 2400); if (m === 'arrive' && k1Wait) k1Wait(); },   /* Lane 4: a K-1 boy goes from the gate to his own castle (in, halfway through the gate's zoom, before the big palace shows) */
    label: id => id === '@entry' ? null : (!$('#home').hidden && (id === '@step' ? $('#mstep') : document.querySelector(`#home [data-door="${id}"]`))) || null }, {start: boy ? 'arrive' : 'wait', fps: new URLSearchParams(location.search).has('fps')});
   road.layout(HALLS); road.start(); window.ROAD = road;
   document.querySelectorAll('.darrow').forEach(b => b.addEventListener('click', () => road && road.step(b.classList.contains('l') ? -1 : 1)));
