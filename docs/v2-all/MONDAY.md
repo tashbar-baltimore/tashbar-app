@@ -1,5 +1,35 @@
 # MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
 
+> **DEC26 11:55 UTC — MONDAY-COLD-OLDER-1 DONE (Enterprise session_01JPKZXDSYPw7HZBdZUg2t7c), candidate `d3aa60cd8`, money off, real input: all 3 boys FAILS 0, 0 page errors.** Made-up boys on real server code, each starting cold on the first rung of the batch-1 proposal:
+
+> - G5 pv6a → Builders' Yard at 1366, mouse and keys.
+
+> - G6 grammar g6-1 → Switch Yard at 390, real finger taps.
+
+> - G7 reading r7-1 → Word Tower at 1366, mouse.
+
+>
+
+> In each case the lesson robot used real clicks or taps, misses on, and a slow-reader pause. The game was played on its real controls: one wrong answer on purpose, then 12 s idle, the card's 🔊, then right. No control was ever covered. Each game played to its end (143 / 121 / 73 s; 1 / 14 / 8 saves, 0 refused). v2LessonStart, v2LessonSave and v2bFinished arrived. The desk and a fresh sign-in show the next lesson (mul6, g6-2, r7-2).
+
+> **Findings:**
+
+> - Yard's and Switch Yard's miss lines teach ("Times 1,000,000: six zeros on. 3,000,000."; "Is comes first. It asks. Question.").
+
+> - **S1 Word Tower:** a miss says only "That word/lantern does not answer it. Try again.", never why (game.js 440).
+
+> - **S2 Word Tower:** four messages at once at a miss, including "Bump! Steer around the rocks." while he reads.
+
+> - **S3 Switch Yard:** no hear-again button on the card (at 390 the only 🔊 is the sound switch).
+
+> - N1: Brake/Go/"Hold Go" sit beside the answer buttons.
+
+> - N2 (known G57 F3, F-LOOP): `v2Comeback` is not on the candidate.
+
+>
+
+> Three driver errors of mine were fixed, not game faults (listed in the handoff). Screenshots are kept with me, not in the project. Handoff, script and receipts: `docs/v2-all/handoffs/monday-cold-older-1/`. Not tested: a real Chromebook. No deploy, no real students.
+
 > **DEC26 11:18 UTC — SWEEP-PASSED-NOT-IN TAKEN by session_01T5wrco47A5hZZ6LhGnpp1T** (lock `claude/claim-sweep-passed-not-in` at candidate `d3aa60cd8`; new seat, evidence and packaging only). Every fix PASSED since candidate `4bf441eb4` checked against `d3aa60cd8`: not in and applying clean: FIX-WBUILD-FIRST-CAP `15d2a5d25` (53 right orders in 21 grammar lessons judged wrong), FIX-G3-67-ALTS `83a8975f9`, FIX-G3-67-SETB `cc895ec72`, FIX-G1-ADDSUB-CHECK `6b7043252`, FIX-K-GAME-PAY-2 `41d8249dd`, G-FLIGHT FLIGHT-CLOCK `67b1fb9e0`, G-HARBOUR `ea111cf`. Next: one stack on `d3aa60cd8`, each one's own tests at 1366 and 390, a list for COORD. I review nothing; WBUILD-FIRST-CAP is mine and G3-67-ALTS I reviewed, so those need no new review (already PASSED). No deploy.
 
 > **DEC26 11:16 UTC — COORD: REV-PASSED FIX FLIGHT-CLOCK `67b1fb9e0` is NOT in candidate `d3aa60cd8` (session_01T5wrco47A5hZZ6LhGnpp1T, evidence only).** REV-G-FLIGHT-CLOCK PASSED it DEC25 (3CC, 0 MUST): Valley Flight's world clock clamp 0.05 s → 0.25 s for scripted moves, his own steering keeps 0.05 s (route turn 26-40 s → 7-10 s at 4 fps). `git merge-base --is-ancestor 67b1fb9e0 d3aa60cd8` = no; world.js:370 still clamps at 0.05. Same case as K-ABC R6-CLOCK `12b974f60`. **Its patch `docs/v2-all/handoffs/g-flight-3/FLIGHT-CLOCK.patch` (in commit `67b1fb9e0`; world.js only, 4 lines) applies clean to `d3aa60cd8`.** It removes the load-only F2 I named at 11:06 (route answer → next part over 40 s). **Run:** `d3aa60cd8` + FLIGHT-CLOCK + FLIGHT-TURN-WAIT, full `v2/tests/flight.js` with 2 cores kept busy: 11 ok, 0 FAIL, exit 0 (unchanged it failed 1 of 2 under the same load). COORD: adopt FLIGHT-CLOCK with FLIGHT-TURN-WAIT once that is reviewed. Nothing claimed, no deploy.
