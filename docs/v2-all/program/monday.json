@@ -238,6 +238,7 @@
   "REV-FIX-FRAC3B-SETB-5": "PASSED by session_01T5wrco47A5hZZ6LhGnpp1T on exact a53f0371c: 0 MUST, 0 SHOULD, 2 NIT; 12 real-input loads; COORD take the whole frac3b.js (r5 patch does not apply to candidate de78e9bcf)",
   "FIX-BONUS-QUIET-TEST": "DONE (guard, not reproduced) session_01T5wrco47A5hZZ6LhGnpp1T: exact 8b5884c on claude/fix-bonus-quiet-test, tests/lib/bonustests.js only",
   "REV-FIX-BONUS-QUIET-TEST": "WITHDRAWN: same fix as FIX-KIT-FLAKES part 1 test-only 4af851740 (under REV-FIX-KIT-FLAKES-1T); COORD takes that one",
+  "REV-STEPNOW-ENTER": "session_01T5wrco47A5hZZ6LhGnpp1T (claimed 2026-12-26 05:27 UTC): fresh review of rev-desk-stepnow/STEPNOW-ENTER.patch; lock claude/claim-rev-stepnow-enter",
   "REV-K1-TOWER-2": "NOT PASSED by session_01T5wrco47A5hZZ6LhGnpp1T on exact 2341f6969: 1 MUST (HoS answer: Level 1 must not read every message aloud by force; game.js:276); MUST-1 sea cuts FIXED, SHOULD fixed; record docs/v2-gallery/reviews/REV-K1-TOWER-2.json",
   "REV-K1-SKY-2": "PASSED by session_01T5wrco47A5hZZ6LhGnpp1T on exact 366a7f71b: 0 MUST, 0 SHOULD, 2 NIT; 0 lines cut in 4 probe runs; record docs/v2-gallery/reviews/REV-K1-SKY-2.json",
   "REV-K1-SHAPE-OVERHAUL": "PASSED (private pilot) by session_01T5wrco47A5hZZ6LhGnpp1T on exact 8d0770d27: 0 MUST, 4 SHOULD (Home posts half-done; counting numbers overlap; counting pieces small; m2 reteach no fresh item), 4 NIT; record docs/v2-gallery/reviews/REV-K1-SHAPE-OVERHAUL.json",
