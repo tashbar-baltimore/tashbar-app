@@ -230,7 +230,8 @@ async function mission2() {
     for (const c of carEls) { await countCar(c); }
     const r = await mostItem(carEls, round === 1 ? 'fewest' : 'most'); own++; if (r.first) right++; misses += r.misses;
     /* REV-K1-SHAPE-OVERHAUL SHOULD-4: a shape he was shown after two misses comes again as a NEW piece of his own (after the count, so the counts stay as asked) */
-    if (fresh.length) { targets = []; carEls.forEach((c) => makeTarget(c)); }   /* the most/fewest step cleared the drop targets */
+    /* the most/fewest step cleared the drop targets and rolled his car away; REV-K1-SHAPE-OVERHAUL-2 MUST-1: every car comes back so the new piece has its car */
+    if (fresh.length) { targets = []; carEls.forEach((c) => { c.classList.remove('away'); makeTarget(c); }); await wait(700); }
     while (fresh.length) { const k = fresh.shift(); await talk(['One more!']); const r2 = await loadItem({ k, v: Math.floor(rnd() * 4), rot: pick([0, 20, 45, -30]), scale: pick([0.8, 1]), color: pick(COLORS) }, carEls, 'own'); own++; if (r2.first) right++; misses += r2.misses; }
     cars.remove(); board = null;
   }

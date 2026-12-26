@@ -42,3 +42,8 @@ Fresh review (seat REV-K1-SHAPE-OVERHAUL; never me): cold play at 1366 keys/mous
 - SHOULD-4: a mission 2 piece he was shown after two misses comes again, after the count, as a new piece of his own ("One more!"). The cars are made drop targets again for it.
 - NIT: "Turned, it is still a ..." is said only when the turn shows (a square at 90 or 180, a rectangle at 180, a hexagon at 60 and a triangle at 120 look the same).
 - Test: k-shapes-pilot.js checks Home = exit, and that a mission 2 double miss is followed by a fresh piece of that shape. 1366 and 390 ok, 0 FAIL.
+
+## After REV-K1-SHAPE-OVERHAUL-2 (NOT PASSED, 1 MUST): fixed
+- MUST-1 (stuck in mission 2 when the retaught shape was the car he just picked as most/fewest: that car had rolled away): applied the reviewer's KSP-CAR-BACK fix: before 'One more!' every car comes back (`away` removed) with its drop target, then a 700 ms wait.
+- Checks: `node v2/tests/k-shapes-pilot.js` 6 runs in a row, 0 FAIL lines (the reviewer saw 5 of 6 fail before the fix).
+- Next step: a short re-look (REV-K1-SHAPE-OVERHAUL-3, fresh, not me); then COORD.
