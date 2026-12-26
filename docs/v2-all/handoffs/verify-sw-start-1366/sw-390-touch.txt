@@ -1,0 +1,8 @@
+ok   390 touch GRAM.L05.02 Start seen 5322 ms; box still 101,707,188,58; centre is the button 10/10; animations []; first live question 4555 ms after the press
+ok   390 touch GRAM.L05.03 Start seen 3986 ms; box still 101,707,188,58; centre is the button 10/10; animations []; first live question 5670 ms after the press
+ok   390 touch GRAM.L05.04 Start seen 4024 ms; box still 101,707,188,58; centre is the button 10/10; animations []; first live question 5492 ms after the press
+ok   390 touch GRAM.L06.02 Start seen 4229 ms; box still 101,707,188,58; centre is the button 10/10; animations []; first live question 4658 ms after the press
+ok   390 touch GRAM.L06.03 Start seen 3854 ms; box still 101,707,188,58; centre is the button 10/10; animations []; first live question 5377 ms after the press
+ok   390 touch GRAM.L06.04 Start seen 4768 ms; box still 101,707,188,58; centre is the button 10/10; animations []; first live question 5251 ms after the press
+ok   390 touch GRAM.L06.05 Start seen 3918 ms; box still 101,704,188,58; centre is the button 10/10; animations []; first live question 4398 ms after the press
+FAILS 0

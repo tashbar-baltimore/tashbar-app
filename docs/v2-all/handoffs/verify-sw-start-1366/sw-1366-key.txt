@@ -1,0 +1,8 @@
+ok   1366 key GRAM.L05.02 Start seen 6795 ms; box still 571,623,223,66; centre is the button 10/10; animations []; first live question 11849 ms after the press
+ok   1366 key GRAM.L05.03 Start seen 6810 ms; box still 571,623,223,66; centre is the button 10/10; animations []; first live question 14308 ms after the press
+ok   1366 key GRAM.L05.04 Start seen 5810 ms; box still 571,588,223,66; centre is the button 10/10; animations []; first live question 13983 ms after the press
+ok   1366 key GRAM.L06.02 Start seen 6731 ms; box still 571,623,223,66; centre is the button 10/10; animations []; first live question 11697 ms after the press
+ok   1366 key GRAM.L06.03 Start seen 5747 ms; box still 571,623,223,66; centre is the button 10/10; animations []; first live question 11453 ms after the press
+ok   1366 key GRAM.L06.04 Start seen 7173 ms; box still 571,619,223,66; centre is the button 10/10; animations []; first live question 13488 ms after the press
+ok   1366 key GRAM.L06.05 Start seen 5574 ms; box still 571,615,223,66; centre is the button 10/10; animations []; first live question 12686 ms after the press
+FAILS 0
