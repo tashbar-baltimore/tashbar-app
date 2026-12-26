@@ -114,7 +114,10 @@ module.exports = async function (browser) {
       await pg.waitForTimeout(2500); await pg.screenshot({ path: shot('1-home') });
       /* Start: his desk */
       let desk = null; for (let i = 0; i < 3 && !desk; i++) { await pg.locator('button[data-go="@today"]:visible', { hasText: /^\s*Start\s*$/ }).first().click({ timeout: 10000 }).catch(() => {}); desk = await pg.waitForSelector('.dktile, .dknone', { timeout: 10000 }).catch(() => null); }
-      if (!desk) { bad(tag + ': Start did not open his desk'); await pg.screenshot({ path: shot('stuck-start') }); continue; }
+      if (!desk) { const seen = await pg.evaluate(() => { const v = e => !!e && !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length);   /* what the screen showed, so a CI-only stall names its cause */
+        return { url: location.pathname + location.hash, starts: [...document.querySelectorAll('button[data-go="@today"]')].map(b => (v(b) ? 'shown ' : 'hidden ') + JSON.stringify(b.textContent.trim().slice(0, 20))), say: ((document.querySelector('#say,.say,[aria-live]') || {}).innerText || '').trim().slice(0, 80),
+          text: (document.body.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 160) }; }).catch(e => ({ err: String(e).slice(0, 80) }));
+      bad(tag + ': Start did not open his desk; the screen: ' + JSON.stringify(seen)); await pg.screenshot({ path: shot('stuck-start') }); continue; }
       await pg.waitForTimeout(600); await pg.screenshot({ path: shot('2-desk') });
       const dk = await pg.evaluate(() => ({ tiles: [...document.querySelectorAll('.dktile')].map(x => x.innerText.replace(/\s+/g, ' ')), lines: [...document.querySelectorAll('.dklines p')].map(x => x.innerText), wide: document.documentElement.scrollWidth > innerWidth + 1 }));
       if (dk.tiles.length !== 1 || !b.deskRe.test(dk.tiles[0])) bad(tag + ': his desk should show one tile, his own lesson "' + b.title + '" (saw ' + JSON.stringify(dk.tiles) + ')');
