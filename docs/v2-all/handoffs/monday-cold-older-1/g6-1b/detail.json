@@ -1,0 +1,151 @@
+{
+ "games": [
+  {
+   "boy": "G6-g6-1",
+   "W": 390,
+   "lesson": "grammar/g6-1",
+   "line": "switch-yard played to its end after 121 s, 13 answer taps, 3 screen buttons; server: 1 start, 14 saves accepted, 0 refused; save keys ok,paid,cents,balance,today",
+   "res": {
+    "how": "played to its end",
+    "answers": 13,
+    "clicks": 3,
+    "detail": {
+     "answers": 13,
+     "wrong": {
+      "s": 8.6,
+      "item": "KS6#17",
+      "wrong": "Statement",
+      "shown": [
+       "Is comes first. It asks. Question. It goes to Question. How to do it"
+      ],
+      "said": [
+       "Is comes first. It asks. Question."
+      ]
+     },
+     "retry": {
+      "s": 25.3,
+      "idleSaid": [],
+      "hear": "no sound button",
+      "stillOn": [],
+      "after": {
+       "shown": [
+        "It tells someone to do something. Command."
+       ],
+       "said": [
+        "Is the paper ready Statement, question, command, or exclamation?",
+        "Is comes first. It asks. Question.",
+        "Fold the papers in half Statement, question, command, or exclamation?"
+       ]
+      }
+     },
+     "blocked": [],
+     "clicks": [
+      "2.1 Start the line",
+      "11.2 #nextcar",
+      "120.4 Back to the lesson"
+     ],
+     "says": [],
+     "pace": [
+      2.6,
+      0.6,
+      0.6,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.6,
+      0.7,
+      0.6,
+      0.7
+     ],
+     "typed": [],
+     "how": "played to its end"
+    }
+   },
+   "saves": 14,
+   "acc": 14,
+   "ref": 0,
+   "why": {}
+  }
+ ],
+ "detail": [
+  {
+   "boy": "G6-g6-1",
+   "W": 390,
+   "input": "touch",
+   "gname": "switch-yard",
+   "detail": {
+    "answers": 13,
+    "wrong": {
+     "s": 8.6,
+     "item": "KS6#17",
+     "wrong": "Statement",
+     "shown": [
+      "Is comes first. It asks. Question. It goes to Question. How to do it"
+     ],
+     "said": [
+      "Is comes first. It asks. Question."
+     ]
+    },
+    "retry": {
+     "s": 25.3,
+     "idleSaid": [],
+     "hear": "no sound button",
+     "stillOn": [],
+     "after": {
+      "shown": [
+       "It tells someone to do something. Command."
+      ],
+      "said": [
+       "Is the paper ready Statement, question, command, or exclamation?",
+       "Is comes first. It asks. Question.",
+       "Fold the papers in half Statement, question, command, or exclamation?"
+      ]
+     }
+    },
+    "blocked": [],
+    "clicks": [
+     "2.1 Start the line",
+     "11.2 #nextcar",
+     "120.4 Back to the lesson"
+    ],
+    "says": [],
+    "pace": [
+     2.6,
+     0.6,
+     0.6,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
+     0.7,
+     0.6,
+     0.7,
+     0.6,
+     0.7
+    ],
+    "typed": [],
+    "how": "played to its end"
+   }
+  }
+ ],
+ "fails": [],
+ "oks": [
+  "G6-g6-1 390: desk shows his 4 lessons: Math Powers and the order of operations Start | Word Study Level 6 Word Study · Unit 1 · Greek roots Start | Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Start | Reading Level 6 Reading · Lesson 1 · Get ready to read Start",
+  "G6-g6-1 390 [Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Star]: grammar/g6-1 answered with 144 real finger taps (misses on, 900 ms before each) in 163 s; its game opened: /games/switch-yard/index.html?skill=GRAM.L06.01&from=lesson",
+  "G6-g6-1 390 [Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Star]: switch-yard played to its end after 121 s, 13 answer taps, 3 screen buttons; server: 1 start, 14 saves accepted, 0 refused; save keys ok,paid,cents,balance,today",
+  "G6-g6-1 390 [Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Star]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)",
+  "G6-g6-1 390 [Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Star]: back on his desk, Grammar now shows the next lesson: Grammar Level 6 Grammar · Lesson 2 · Fragments and run-ons Start",
+  "G6-g6-1 390: the server moved him on: GRAMMAR -> grammar-g6-2",
+  "G6-g6-1 390: fresh sign-in desk: Math Powers and the order of operations Start | Word Study Level 6 Word Study · Unit 1 · Greek roots Start | Grammar Level 6 Grammar · Lesson 2 · Fragments and run-ons Start | Reading Level 6 Reading · Lesson 1 · Get ready to read Start"
+ ],
+ "notes": [
+  "G6-g6-1 390: his day gives 4 lessons: MATH g6-math-exp7, WORDS g6-words-ws1, GRAMMAR grammar-g6-1, READING reading-r6-1",
+  "server said no to v2Comeback: v2Comeback is not defined",
+  "server said no to v2Comeback: v2Comeback is not defined",
+  "server said no to v2Comeback: v2Comeback is not defined"
+ ]
+}

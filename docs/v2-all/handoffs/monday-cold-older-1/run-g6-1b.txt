@@ -1,0 +1,28 @@
+note G6-g6-1 390: his day gives 4 lessons: MATH g6-math-exp7, WORDS g6-words-ws1, GRAMMAR grammar-g6-1, READING reading-r6-1
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6-g6-1 390: desk shows his 4 lessons: Math Powers and the order of operations Start | Word Study Level 6 Word Study · Unit 1 · Greek roots Start | Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Start | Reading Level 6 Reading · Lesson 1 · Get ready to read Start
+ok   G6-g6-1 390 [Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Star]: grammar/g6-1 answered with 144 real finger taps (misses on, 900 ms before each) in 163 s; its game opened: /games/switch-yard/index.html?skill=GRAM.L06.01&from=lesson
+SAVE {"id":"gd208219c42494bbf8736","answers":[{"n":0,"ok":false,"ms":4589}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"gd208219c42494bbf8736","answers":[{"n":1,"ok":true,"ms":15891}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"gd208219c42494bbf8736","answers":[{"n":2,"ok":true,"ms":4155}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"gd208219c42494bbf8736","answers":[{"n":3,"ok":true,"ms":3823}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"gd208219c42494bbf8736","answers":[{"n":4,"ok":true,"ms":4079}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"gd208219c42494bbf8736","answers":[{"n":5,"ok":true,"ms":4083}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"gd208219c42494bbf8736","answers":[{"n":6,"ok":true,"ms":3809}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"gd208219c42494bbf8736","answers":[{"n":7,"ok":true,"ms":5467}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"gd208219c42494bbf8736","answers":[{"n":8,"ok":true,"ms":3636}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"gd208219c42494bbf8736","answers":[{"n":9,"ok":true,"ms":5387}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"gd208219c42494bbf8736","answers":[{"n":10,"ok":true,"ms":4179}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"gd208219c42494bbf8736","answers":[{"n":11,"ok":true,"ms":4147}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"gd208219c42494bbf8736","answers":[{"n":12,"ok":true,"ms":5397}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"gd208219c42494bbf8736","answers":[],"level":"switch-yard","score":12} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6-g6-1 390 [Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Star]: switch-yard played to its end after 121 s, 13 answer taps, 3 screen buttons; server: 1 start, 14 saves accepted, 0 refused; save keys ok,paid,cents,balance,today
+ok   G6-g6-1 390 [Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Star]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G6-g6-1 390 [Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Star]: back on his desk, Grammar now shows the next lesson: Grammar Level 6 Grammar · Lesson 2 · Fragments and run-ons Start
+ok   G6-g6-1 390: the server moved him on: GRAMMAR -> grammar-g6-2
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6-g6-1 390: fresh sign-in desk: Math Powers and the order of operations Start | Word Study Level 6 Word Study · Unit 1 · Greek roots Start | Grammar Level 6 Grammar · Lesson 2 · Fragments and run-ons Start | Reading Level 6 Reading · Lesson 1 · Get ready to read Start
+calls: msSignInCode v2bMyDay v2Comeback v2bOpened v2LessonStart v2LessonSave v2GameStart v2GameSave v2bFinished
+FAILS 0
+OKS 7
