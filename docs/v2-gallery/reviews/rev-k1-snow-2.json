@@ -5,7 +5,7 @@
  "first_reviewer": "session_01MRZDZK5uNvLy5RR9sDuhUZ",
  "commit": "3f017fce3e4596869c73e019dfd1f7d9ccb7b155",
  "branch": "claude/sleepy-faraday-ohtytz",
- "date": "2026-12-26 00:58 UTC",
+ "date": "2026-12-26 00:52 UTC",
  "verdict": "PASSED for 390 touch and muted (0 MUST, 0 SHOULD, 2 notes); 1366 keys NOT confirmed on this machine (the test's key steering stalls in the parent tree too)",
  "how": "Exact commit checked out. Read the game.js diff 366a7f71..3f017fce (preItem swap, R.again filter, miss path skips preUsed, preWordAt). snowline-pre.js: 390 touch FAILS 0 OKS 11 (incl. 'no shown or helped gate waits in his run (3 coached)', 'on a fit gate the board his line reached was said: man', two misses -> Watch me then Together, the shown gate not counted, 25 lines none cut, 0 page errors); 390+mute+prompts FAILS 0 OKS 14. snowline.js FAILS 0 OKS 40. Mutation (only the swap loop in preItem removed): 'gates he was shown or helped on still wait as his own: #4' (1 of 2 runs; the draw is random).",
  "good": [
