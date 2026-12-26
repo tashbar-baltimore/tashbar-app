@@ -15,5 +15,13 @@ Run: `JW=1366 node docs/v2-all/handoffs/journey-b2b-games/journey-b2b.js` and `J
   so the 1.0-1.35 s timer finds no `#lock`. Fix: null-guard those timers (e.g. `var lk = $('#lock'); if (!lk) return;`).
 - Note: the page asks the server for `v2Comeback`; the candidate's server has no such function (no src/V2Loop.js), so it answers 'not defined'; the page catches it.
 
+- **F1 seen on all 3 Harbour lessons, both sizes** (dec7, fdp7 at 1366 and 390). Proposed fix for the Harbour owner: `HARBOUR-HALFEND.patch` here
+  (5 timers return early when the play screen is gone; game.js only). Test with the patch: pending.
+- **F2 (already fixed elsewhere):** with money off, Harbour's end card says "$0.00 earned" (stage.js finish reads only `S.noMoney`; the server's
+  `nopay` sets only the body class). `NOMONEY-END.patch` + REV-NOMONEY-END's added line (branch `claude/rev-nomoney-end`, `ea14e94`) fixes exactly this line;
+  it is not in candidate `77a714a33` yet.
+- Robot notes (not game faults): Harbour's `fill` hook throws if called after the end card (robot now stops at 'Back to the lesson');
+  the server pays only answers slower than FAST_MS (400 ms), so the robot waits 2.5 s on each Harbour question (then 2 cents a right answer, money on).
+
 ## Next step
-Full runs at 1366 money off and 390 money on (started 07:03 UTC; logs in the session scratchpad, copied here when done), then the verdict on the board.
+Full runs restarted 07:44 UTC (1366 money off, 390 money on, all 4 lessons, candidate as is), then one run with HARBOUR-HALFEND.patch, then the verdict.

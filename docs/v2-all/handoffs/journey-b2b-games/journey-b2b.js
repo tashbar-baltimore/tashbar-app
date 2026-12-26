@@ -76,7 +76,7 @@ module.exports = async function (browser) {
     await ctx.route('**/*', async r => { const u = new URL(r.request().url());
       if (u.host === 'api.test') { let res; try { const b = JSON.parse(r.request().postData() || '{}'); calls.push(b.fn);
           const gap = { v2LessonSave: 1600, v2GameSave: 700 }[b.fn]; if (gap) { const go = pace.then(() => new Promise(ok => setTimeout(ok, Math.max(0, gap - (Date.now() - paceAt))))); pace = go.then(() => { paceAt = Date.now(); }); await go; paceAt = Date.now(); }
-          const x = await run(b.fn, ...(b.args || [])); if (/^v2Game/.test(b.fn)) gcalls.push({ fn: b.fn, err: x.error ? String(x.error).slice(0, 80) : '', r: x.result }); res = x.error ? { ok: false, error: x.error } : { ok: true, result: x.result };
+          const x = await run(b.fn, ...(b.args || [])); if (process.env.JSAVEDBG && b.fn === 'v2GameSave') console.log('SAVE', JSON.stringify((b.args || [])[3]).slice(0, 400), '->', JSON.stringify(x.result || x.error).slice(0, 160)); if (/^v2Game/.test(b.fn)) gcalls.push({ fn: b.fn, err: x.error ? String(x.error).slice(0, 80) : '', r: x.result }); res = x.error ? { ok: false, error: x.error } : { ok: true, result: x.result };
           if (x.error && /^v2/.test(b.fn)) note('server said no to ' + b.fn + ': ' + String(x.error).slice(0, 120)); } catch (e) { res = { ok: false, error: String(e).slice(0, 200) }; }
         return r.fulfill({ contentType: 'application/json', body: JSON.stringify(res) }); }
       if (u.host === 'v2.test') { let p = decodeURIComponent(u.pathname); if (p.endsWith('/')) p += 'index.html'; const f = path.join(dist, p.slice(1));
@@ -117,10 +117,11 @@ module.exports = async function (browser) {
         if (gname === 'word-tower') { if (document.querySelector('.gk-miss')) return { wait: 'miss' }; const st = G.state(); if (!st.cur) return { wait: 'arm', live };
           const c = [...document.querySelectorAll('.wt-card [data-v]')].filter(vis).find(x => G.B.judge(st.lv, st.cur.i, x.dataset.v).ok); if (!c) return { wait: 'no key' }; c.click(); return { answer: c.dataset.v }; }
         const vb = () => [...document.querySelectorAll('button, [role=button]')].filter(vis).map(x => x.textContent.trim().slice(0, 24)).join('|');
-        if (gname === 'harbour') { const s = G.state(); if (!s.cur || s.busy || !s.cur.it) { const t = byText(/^back to the lesson/i); if (t) return { click: t, end: true }; return { wait: 'arm', live, chan: s.chan, btns: vb() }; } const a = String(s.cur.it.ans); G.answer(a); return { answer: a }; }
+        if ((gname === 'harbour' || gname === 'case') && window.__jStarted) { const t = byText(/^back to the lesson/i); if (t) return { click: t, end: true }; }
+        if (gname === 'harbour') { const s = G.state(); if (!s.cur || s.busy || !s.cur.it) { const t = byText(/^back to the lesson/i); if (t) return { click: t, end: true }; return { wait: 'arm', live, chan: s.chan, btns: vb() }; } if (window.__jCur !== s.cur) { window.__jCur = s.cur; window.__jAt = Date.now(); } if (Date.now() - window.__jAt < 2500) return { wait: 'think', live }; const a = String(s.cur.it.ans); G.answer(a); return { answer: a }; }
         if (gname === 'case') { const s = G.state(); if (!s.armed || !s.cur) { const t = byText(/^back to the lesson/i); if (t) return { click: t, end: true }; return { wait: 'arm', live, btns: vb() }; } const a = G.B.judge(s.cur.lv, s.cur.i, '__').right; G.send(a, document.body); return { answer: String(a).slice(0, 20) }; }
         return { wait: '?' };
-      }, [gname, Date.now() - lastA > 1200]); } catch (e) { if (/detached|destroyed|Target closed/i.test(String(e))) return { how: 'played to its end', answers, clicks }; r = { wait: 'err ' + String(e).slice(0, 80) }; }
+      }, [gname, Date.now() - lastA > 1200]); } catch (e) { if (/detached|destroyed|Target closed/i.test(String(e))) return { how: 'played to its end', answers, clicks }; r = { wait: 'err ' + String(e).slice(0, 80) }; if (process.env.JDBG && !playGame.es) { playGame.es = 1; console.log('EVALERR ' + String(e).slice(0, 700)); await pg.screenshot({ path: shotPath.replace('.png', '-err.png') }); } }
       if (process.env.JDBG && (r.answer || r.click || Date.now() - (playGame.lg || 0) > 15000)) { playGame.lg = Date.now(); console.log('dbg', gname, Math.round((Date.now() - t0) / 1000) + 's', JSON.stringify(r).slice(0, 160)); }
       if (r.answer) { answers++; lastA = Date.now(); if (!shotDone && answers === 3) { shotDone = true; await pg.screenshot({ path: shotPath }); } }
       if (r.click) clicks++;
