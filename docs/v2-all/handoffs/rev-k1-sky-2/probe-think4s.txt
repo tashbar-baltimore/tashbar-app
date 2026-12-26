@@ -1,0 +1,89 @@
+1366 errors 0 []
+1366 LINES 43
+  0 11337-14926 The Meadow Valley boys cannot get to cheder. Build each bridge the right length.
+  1 15284-16723 Watch me. 9 plus 5.
+  2 22706-25036 9 plus 5 is 14. The beam fits!
+  3 26653-30788 Now you, with my help. 8 plus 9. Type the number. Then press Enter, or tap Build.
+  4 35850-38434 Yes! 8 plus 9 is 17. Now you do it.
+  5 39804-42487 Your mission: jump over 5 stones. Press Space to jump!
+  6 43042-46306 9 plus 8. Type the number. Then press Enter, or tap Build.
+  7 51528-53749 Press Space to jump! Jump for the crystals!
+  8 54438-55503 6 plus 8
+  9 62414-63404 9 plus 2
+  10 67889-69562 3 in a row. Wow!
+  11 70444-71565 2 plus 8
+  12 79018-84220 2 planks too long! 2 plus 8 is 10. Adding 2? Start at 8. Now you. Type 10.
+  13 85756-86917 8 plus 2
+  14 93595-94586 5 plus 9
+  15 101752-102737 2 plus 8
+  16 108831-109893 4 plus 9
+  17 110305-113271 Pick the beam: 23, 3, 13. Tap the beam that fits.
+  18 118430-120078 You really know this now!
+  19 120804-121826 8 plus 5
+  20 122256-126780 eli says 3. dovid says 13. tzvi says 12. Who is right? Tap the friend who is right.
+  21 131484-133679 Press Space to jump! A stone is coming!
+  22 133679-136539 A stone got you! Next time, press Space to jump!
+  23 136722-137785 10 plus 9
+  24 143890-146499 A stone got you! Next time, press Space to jump!
+  25 146649-147768 9 plus 4
+  26 147768-152156 dovid says 12. tzvi says 13. ari says 11. Who is right? Tap the friend who is right.
+  27 152326-153999 You're a pro at this!
+  28 154890-155922 7 plus 8
+  29 156382-159302 Pick the beam: 13, 17, 15. Tap the beam that fits.
+  30 164997-166009 3 plus 9
+  31 173003-173997 6 plus 9
+  32 182817-184028 9 plus 10
+  33 190585-191814 8 plus 10
+  34 192228-195214 Pick the beam: 8, 18, 17. Tap the beam that fits.
+  35 200568-201605 That's real skill!
+  36 203206-204296 2 plus 9
+  37 210959-211923 3 plus 8
+  38 218980-220200 9 plus 7
+  39 227577-228728 9 plus 9
+  40 234807-236027 9 plus 6
+  41 242601-243624 8 plus 7
+  42 250029-null You reached the market! Your crystals light the lamps.
+390 errors 0 []
+390 LINES 42
+  0 4077-7533 The Meadow Valley boys cannot get to cheder. Build each bridge the right length.
+  1 7598-9037 Watch me. 9 plus 4.
+  2 13333-15462 9 plus 4 is 13. The beam fits!
+  3 16507-19920 Now you, with my help. 8 plus 5. Tap the number. Then tap Build.
+  4 25092-27596 Yes! 8 plus 5 is 13. Now you do it.
+  5 28840-31630 Your mission: jump over 5 stones. Tap the sky to jump!
+  6 31834-34114 10 plus 8. Tap the number. Then tap Build.
+  7 40245-42550 Tap the sky to jump! Jump for the crystals!
+  8 42638-43640 6 plus 8
+  9 50571-51562 8 plus 7
+  10 57012-58274 3 in a row!
+  11 59215-60206 7 plus 8
+  12 68548-73109 2 planks too long! 7 plus 8 is 15. Near doubles: double the smaller number. Now you. Type 15.
+  13 76098-77076 6 plus 9
+  14 84304-85325 9 plus 7
+  15 92815-93848 7 plus 8
+  16 100274-101268 8 plus 8
+  17 101779-104545 Pick the beam: 14, 16, 15. Tap the beam that fits.
+  18 107796-109227 You really know this now!
+  19 109684-110678 4 plus 8
+  20 111100-115432 ari says 22. eli says 12. dovid says 13. Who is right? Tap the friend who is right.
+  21 117534-119821 Tap the sky to jump! A stone is coming!
+  22 119821-122567 A stone got you! Next time, tap the sky to jump!
+  23 122658-123688 8 plus 6
+  24 129537-132280 A stone got you! Next time, tap the sky to jump!
+  25 132280-136544 eli says 11. dovid says 12. tzvi says 2. Who is right? Tap the friend who is right.
+  26 137681-138651 7 plus 9
+  27 139165-141898 Pick the beam: 16, 6, 26. Tap the beam that fits.
+  28 145522-146512 8 plus 9
+  29 154518-155538 9 plus 10
+  30 163911-164933 3 plus 8
+  31 171929-172946 4 plus 9
+  32 173354-176090 Pick the beam: 12, 13, 3. Tap the beam that fits.
+  33 179240-180668 You're a pro at this!
+  34 180668-182978 Tap the sky to jump! Jump for the island!
+  35 182978-184009 9 plus 5
+  36 189588-190567 8 plus 10
+  37 198229-199235 8 plus 4
+  38 206965-207981 9 plus 9
+  39 214607-215576 3 plus 9
+  40 222044-223040 10 plus 9
+  41 229748-null You reached the market! Your crystals light the lamps.

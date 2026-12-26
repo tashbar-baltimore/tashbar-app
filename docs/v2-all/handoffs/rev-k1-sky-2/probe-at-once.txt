@@ -1,0 +1,78 @@
+1366 errors 0 []
+1366 LINES 36
+  0 12428-16431 The Meadow Valley boys cannot get to cheder. Build each bridge the right length.
+  1 16451-18298 Watch me. 8 plus 6.
+  2 24257-26537 8 plus 6 is 14. The beam fits!
+  3 27619-32667 Now you, with my help. 8 plus 4. Type the number. Then press Enter, or tap Build.
+  4 33649-36281 Yes! 8 plus 4 is 12. Now you do it.
+  5 37974-40553 Your mission: jump over 5 stones. Press Space to jump!
+  6 41029-45124 9 plus 9. Type the number. Then press Enter, or tap Build.
+  7 45883-48128 Press Space to jump! Jump for the crystals!
+  8 48337-49624 3 plus 8
+  9 53027-54333 8 plus 3
+  10 55274-56742 3 in a row!
+  11 57560-58842 9 plus 7
+  12 63194-68131 2 planks too long! 9 plus 7 is 16. Adding 9? Add 10, then take 1 away. Now you. Type 16.
+  13 70911-72155 7 plus 9
+  14 80338-81504 9 plus 6
+  15 81802-84585 Pick the beam: 15, 16, 17. Tap the beam that fits.
+  16 86441-88037 3 in a row. Wow!
+  17 88947-90254 9 plus 10
+  18 90476-94988 tzvi says 20. ari says 19. eli says 21. Who is right? Tap the friend who is right.
+  19 96247-98363 Press Space to jump! A stone is coming!
+  20 98363-102347 A stone got you! Next time, press Space to jump!
+  21 105960-107283 8 plus 5
+  22 107450-111908 dovid says 11. tzvi says 13. ari says 15. Who is right? Tap the friend who is right.
+  23 112365-113358 7 plus 8
+  24 113691-116561 Pick the beam: 5, 14, 15. Tap the beam that fits.
+  25 117864-120512 A stone got you! Next time, press Space to jump!
+  26 124514-125694 8 plus 9
+  27 130533-131814 6 plus 8
+  28 135105-136271 9 plus 4
+  29 136558-139557 Pick the beam: 13, 11, 12. Tap the beam that fits.
+  30 141095-142439 Look at that streak!
+  31 142439-144713 Press Space to jump! Jump for the island!
+  32 152219-153323 3 plus 9
+  33 157753-158972 8 plus 2
+  34 164761-165888 9 plus 5
+  35 168338-170722 You reached the market! Your crystals light the lamps.
+390 errors 0 []
+390 LINES 38
+  0 4668-8072 The Meadow Valley boys cannot get to cheder. Build each bridge the right length.
+  1 8184-9597 Watch me. 7 plus 8.
+  2 14129-16300 7 plus 8 is 15. The beam fits!
+  3 17220-20682 Now you, with my help. 9 plus 5. Tap the number. Then tap Build.
+  4 22160-24715 Yes! 9 plus 5 is 14. Now you do it.
+  5 26068-28814 Your mission: jump over 5 stones. Tap the sky to jump!
+  6 29015-31326 9 plus 4. Tap the number. Then tap Build.
+  7 33684-36157 Tap the sky to jump! Jump for the crystals!
+  8 36157-37172 5 plus 9
+  9 40413-41402 9 plus 3
+  10 42708-43951 3 in a row!
+  11 44691-45683 10 plus 9
+  12 50126-54765 2 planks too long! 10 plus 9 is 19. Near doubles: double the smaller number. Now you. Type 19.
+  13 54765-55795 8 plus 2
+  14 58415-59421 8 plus 9
+  15 61107-63462 Tap the sky to jump! Jump for the island!
+  16 63462-64452 10 plus 9
+  17 67073-68112 4 plus 8
+  18 68535-71390 Pick the beam: 10, 2, 12. Tap the beam that fits.
+  19 72518-73534 9 plus 8
+  20 73979-78356 ari says 17. eli says 18. dovid says 27. Who is right? Tap the friend who is right.
+  21 78356-80666 Tap the sky to jump! A stone is coming!
+  22 80666-83441 A stone got you! Next time, tap the sky to jump!
+  23 85279-86295 6 plus 8
+  24 87913-89361 You're a pro at this!
+  25 90009-91036 8 plus 4
+  26 94015-96753 A stone got you! Next time, tap the sky to jump!
+  27 99933-100906 4 plus 9
+  28 105559-106530 2 plus 8
+  29 109780-110773 2 plus 9
+  30 111210-114006 Pick the beam: 12, 1, 11. Tap the beam that fits.
+  31 115157-116159 9 plus 2
+  32 119467-120526 8 plus 7
+  33 124148-125197 9 plus 6
+  34 129357-130349 7 plus 9
+  35 133150-134184 8 plus 8
+  36 136718-137745 3 plus 9
+  37 140489-null You reached the market! Your crystals light the lamps.
