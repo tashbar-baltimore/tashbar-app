@@ -332,3 +332,6 @@ button{font-family:inherit}
 .bk-show .bk-pie{ width:min(240px, 60vw); height:min(240px, 60vw); display:block; margin:6px auto; }
 .bk-show .bk-gold[disabled]{ opacity:.45; }
 @media (prefers-reduced-motion: reduce){ .bk-pie .bk-dcut{ animation-duration:.01s; } .bk-say.bk-pulse{ animation:none; outline:4px solid #FFC93D; } }
+.bk-show2 .bk-two{ display:flex; flex-direction:row; gap:10px; justify-content:center; flex:none; }
+.bk-show2 .bk-pie{ width:min(190px, 38vw); height:min(190px, 38vw); margin:6px 0; flex:none; }
+.bk-pie .bk-pc.bk-big{ stroke:#2e9e4f; stroke-width:7; filter:drop-shadow(0 0 8px rgba(46,158,79,.8)); }

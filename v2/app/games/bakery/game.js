@@ -466,7 +466,7 @@
   /* the family takes the box and walks out of the bakery */
   function walk() { var k = $('#walk'); if (!k) return; k.classList.remove('go', 'wait'); void k.offsetWidth; k.classList.add('go'); }
   function teachAgain(key, v, then) {
-    if (WATCH_KINDS[key]) return teachMove(key, then);
+    if (WATCH_KINDS[key] || (key === 'big' && R.l.id === 'B1')) return teachMove(key, then);
     var st = v.how || [], d = document.createElement('div'); d.className = 'bk-why bk-again';
     d.innerHTML = '<div><h3>Let us learn it again</h3><p class="bk-q">You missed this kind two times. Here is how.</p><ol>' + st.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><button class="bk-gold">Got it</button></div>';
     document.body.appendChild(d); S.speak('Let us learn it again. ' + st.join(' '));
@@ -521,6 +521,17 @@
     L.push([function () { handOff(); }, 200]);
     steps(L, alive, done);
   }
+  /* BIG (B1): two pies the same size; the hand lifts one piece of each; the piece of the pie in fewer parts is the bigger one */
+  function showBig(d, ns, alive, done) {
+    var L = [], big = ns[0] < ns[1] ? 0 : 1, nm = function (m) { var w = B.words(cur.lv, m); return w ? w[0] : 'piece'; };
+    L.push([function () { S.speak('Two pies, the same size.'); }, 1500]);
+    ns.forEach(function (m, j) { var svg = d.querySelector('#tpie' + j), mid = -90 + 0.5 * 360 / m;
+      L.push([function () { var p = onPie(svg, pt(mid, PR * 0.55)); handAt(p[0], p[1], j ? 600 : 0); }, j ? 750 : 400]);
+      L.push([function () { handTap(); var pc = svg.querySelector('.bk-pc'); if (pc) lift(pc, true, mid); snd('sfx-card-place-1', 0.4); S.speak('One ' + nm(m) + '.'); }, 1300]); });
+    L.push([function () { handOff(); var pc = d.querySelector('#tpie' + big + ' .bk-pc'), sm = d.querySelector('#tpie' + (1 - big) + ' .bk-pc'); if (pc) pc.classList.add('bk-big'); if (sm) lift(sm, false, -90 + 180 / ns[1 - big]);   /* the smaller piece goes back; the bigger one stays up, green */
+      S.speak('The ' + nm(ns[big]) + ' is bigger. Fewer pieces, bigger pieces.'); }, 2600]);
+    steps(L, alive, done);
+  }
   function watchMe(kind) {
     var seq = cur.seq, w = $('#work'), alive = function () { return R && cur && cur.seq === seq && $('#work') === w; };
     busy = true; cur.guided = true; R.guided = (R.guided || 0) + 1; S.paid = true;   /* S.paid: the stage sends nothing to the server for this order */
@@ -534,14 +545,14 @@
     }, 5000);
   }
   function teachMove(key, then) {
-    var n = cur.d[1], d = document.createElement('div'), open = true; d.className = 'bk-why bk-again bk-show';
-    d.innerHTML = '<div><h3>Watch again</h3>' + pieSvg('tpie', key === 'box' ? n : null) + '<p class="bk-q">' + esc(cur.say) + '</p><button class="bk-gold" disabled>Got it</button></div>';
+    var n = cur.d[1], d = document.createElement('div'), open = true; d.className = 'bk-why bk-again bk-show' + (key === 'big' ? ' bk-show2' : '');
+    d.innerHTML = '<div><h3>Watch again</h3>' + (key === 'big' ? '<div class="bk-two">' + n.map(function (m, j) { return pieSvg('tpie' + j, m); }).join('') + '</div>' : pieSvg('tpie', key === 'box' ? n : null)) + '<p class="bk-q">' + esc(cur.say) + '</p><button class="bk-gold" disabled>Got it</button></div>';
     document.body.appendChild(d); S.speak('Listen to the order. ' + cur.say);
     if (FROM) try { window.parent.postMessage({ type: 'half-teach', game: 'bakery', skill: R.l.skill, kind: key }, location.origin); } catch (x) {}   /* for the shared send-back (F4) */
     R.taught = (R.taught || 0) + 1;
     var btn = d.querySelector('button'), alive = function () { return open && d.parentNode; }, ready = function () { if (!alive()) return; handOff(); btn.disabled = false; btn.focus(); };
     btn.onclick = function () { open = false; d.remove(); handOff(); hush(); then(); };
-    quiet(function () { if (!alive()) return; var svg = d.querySelector('#tpie'); if (key === 'cut') showCut(svg, n, alive, ready); else showBox(svg, n, cur.d[2], null, alive, ready); }, 6000);
+    quiet(function () { if (!alive()) return; if (key === 'big') return showBig(d, n, alive, ready); var svg = d.querySelector('#tpie'); if (key === 'cut') showCut(svg, n, alive, ready); else showBox(svg, n, cur.d[2], null, alive, ready); }, 6000);
   }
   /* idle: one interval per morning; a tap or a key anywhere counts as doing something */
   var lastAct = 0; document.addEventListener('pointerdown', function () { lastAct = Date.now(); }, true); document.addEventListener('keydown', function () { lastAct = Date.now(); }, true);

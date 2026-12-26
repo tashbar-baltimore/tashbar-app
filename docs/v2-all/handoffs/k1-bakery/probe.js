@@ -23,14 +23,14 @@ const fails = [], oks = [];
       if (d[0] === 'cut') { if (miss) return drag([-95, -45], [95, -45]); await drag(P(200, 96), P(20, 96)); if (d[1] === 4) await drag(P(290, 96), P(110, 96)); return; }
       if (d[0] === 'box') { const n = await pg.$$eval('#pie .bk-pc', x => x.length), want = miss ? (d[2] < n ? d[2] + 1 : d[2] - 1) : d[2];
         for (let i = 0; i < want; i++) await tap('#pie .bk-pc[data-pc="' + i + '"]'); return tap('#send'); }
-      if (d[0] === 'big') { const pies = await pg.$$eval('.bk-two .bk-pie', ss => ss.map(s => s.querySelectorAll('.bk-pc').length)); return tap('#pie' + pies.indexOf(Math.min.apply(null, pies)) + ' .bk-pc'); }
+      if (d[0] === 'big') { const pies = await pg.$$eval('.bk-two .bk-pie', ss => ss.map(s => s.querySelectorAll('.bk-pc').length)); return tap('#pie' + pies.indexOf((miss ? Math.max : Math.min).apply(null, pies)) + ' .bk-pc'); }
     }
     const moved = q => pg.waitForFunction(q => (window.__bake.state().cur || {}).seq !== q || document.querySelector('.gk-pay, .bk-end'), q, { timeout: 15000 });
     const ready = () => pg.waitForFunction(() => document.querySelector('.bk-counter.bk-in .bk-work:not(.bk-out):not(.bk-crumbs)') && !document.querySelector('.gk-miss') || document.querySelector('.gk-pay, .bk-end'), null, { timeout: 30000 });
     try {
       await pg.goto('http://v2.test/games/bakery/index.html?skill=MATH.GEO.L02.02&from=lesson'); await pg.waitForSelector('#go'); await tap('#go');
       await pg.waitForTimeout(800); const sk = await pg.$('.gk-skip'); if (sk) await sk.click();
-      const watched = {}; let idleDone = false, missKind = null, misses = 0, taught = false, step = 0;
+      const watched = {}; let bigTaught = false, idleDone = false, missKind = null, misses = 0, taught = false, step = 0;
       for (; step < 40; step++) {
         await ready(); if (await pg.$('.gk-pay, .bk-end')) break;
         let s = await st(); const kind = s.cur.kind;
@@ -49,11 +49,18 @@ const fails = [], oks = [];
           const s2 = await st(), n1 = await pg.evaluate(() => window.__said.slice(-1)[0]), pulse = await pg.$('.bk-say.bk-pulse');
           if (s2.idles !== 1 || n1 !== s2.cur.d[s2.cur.d.length - 2] || !pulse) fails.push(tag + ': idle 13 s: idles ' + s2.idles + ', last said "' + n1 + '", pulse ' + !!pulse); else oks.push(tag + ': idle 13 s: the order said once more, 🔊 pulsed');
           await shot('idle'); await pg.waitForTimeout(9000); if ((await st()).idles !== 1) fails.push(tag + ': idle repeated more than once'); }
+        if (kind === 'big' && !bigTaught) {   /* the bigger piece, missed twice: the reteach must move too */
+          for (let m = 0; m < 2; m++) { await doIt(s.cur.d, true); await pg.waitForSelector('.gk-miss'); await tap('.gk-miss .gk-gotit'); await pg.waitForTimeout(900); if (m === 0) await ready(); }
+          bigTaught = true; const ok2 = await pg.$('.bk-again .bk-show2, .bk-show2');
+          await pg.waitForFunction(() => document.querySelector('.bk-again button') && !document.querySelector('.bk-again button').disabled, null, { timeout: 20000 }).catch(() => {});
+          const lifted = await pg.$$eval('.bk-again .bk-pc.up', x => x.length), big = await pg.$('.bk-again .bk-pc.bk-big'); await shot('reteach-big');
+          if (!ok2 || lifted !== 1 || !big) fails.push(tag + ': reteach big: two pies ' + !!ok2 + ', lifted ' + lifted + ', bigger marked ' + !!big); else oks.push(tag + ': reteach big moves (2 pies, one piece of each lifted, then the bigger one stays up, green)');
+          await tap('.bk-again button'); continue; }
         const miss = !taught && (kind === 'box' || kind === 'cut') && watched[kind] && (!missKind || missKind === kind);
         await doIt(s.cur.d, miss);
-        if (miss) { missKind = kind; misses++; await pg.waitForSelector('.gk-miss'); await tap('.gk-miss .gk-gotit');
+        if (miss) { missKind = kind; misses++; await pg.waitForSelector('.gk-miss'); const h0 = await pg.evaluate(() => window.__hand); await tap('.gk-miss .gk-gotit');
           await pg.waitForTimeout(900);
-          if (await pg.$('.bk-again')) { taught = true; const h0 = await pg.evaluate(() => window.__hand), dis = await pg.$eval('.bk-again button', b => b.disabled), pie = await pg.$('.bk-again #tpie');
+          if (await pg.$('.bk-again')) { taught = true; const dis = await pg.$eval('.bk-again button', b => b.disabled), pie = await pg.$('.bk-again #tpie');
             await pg.waitForSelector('.bk-hand.on', { timeout: 8000 }).catch(() => {}); await pg.waitForTimeout(1200); await shot('reteach-' + kind);
             const hand = (await pg.evaluate(() => window.__hand)) > h0; const t0 = Date.now(); await pg.waitForFunction(() => !document.querySelector('.bk-again button').disabled, null, { timeout: 20000 });
             const lifted = await pg.$$eval('.bk-again .bk-pc.up, .bk-again .bk-cnt', x => x.length), cut = await pg.$('.bk-again svg.cut');
@@ -66,7 +73,7 @@ const fails = [], oks = [];
       await pg.waitForSelector('.gk-pay', { timeout: 30000 }); await pg.waitForTimeout(1200); await tap('.gk-payok');
       await pg.waitForSelector('.bk-end #back', { timeout: 10000 }); await pg.waitForTimeout(1500); await shot('end');
       const s = await st(), words = await pg.$eval('.bk-end-in', e => { const c = e.cloneNode(true); c.querySelectorAll('button').forEach(b => b.remove()); return c.innerText.split(/\s+/).filter(Boolean).length; }), last = await pg.evaluate(() => window.__said.slice(-1)[0]);
-      oks.push(tag + ': Watch me ' + JSON.stringify(watched) + ' s; guided ' + s.guided + '; first-try ' + s.firsts + ', paid ' + s.paid + '; end card ' + words + ' words (no buttons); said "' + last + '"');
+      oks.push(tag + ': big reteach seen ' + bigTaught + '; Watch me ' + JSON.stringify(watched) + ' s; guided ' + s.guided + '; first-try ' + s.firsts + ', paid ' + s.paid + '; end card ' + words + ' words (no buttons); said "' + last + '"');
       if (!watched.cut || !watched.box) fails.push(tag + ': not both Watch me seen ' + JSON.stringify(watched));
       if (s.paid !== s.firsts) fails.push(tag + ': paid ' + s.paid + ' for ' + s.firsts + ' first tries');
       if (!/right the first time/.test(last || '')) fails.push(tag + ': end card not said');
