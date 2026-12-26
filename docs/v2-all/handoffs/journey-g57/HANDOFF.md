@@ -74,3 +74,13 @@ Game money for a whole day (390, server): G5 $1.60, G6 $1.88, G7 $1.42.
 - G2 (question, money/COORD): per-game pay differs ~10x for a similar whole game: word-tower 6-8c, snowline 80c, switch-yard 44c, sky 54-58c, yard 28c.
 - G3 (note): at 1366 snowline (~210 s) and switch-yard (~270-310 s) take about twice as long as at 390 (~105 s) for the same 20/12 answers.
 - Earlier F1-F5 stand (above); F2 (desk: no round end) means a boy must finish the game, which these runs show is possible in 1-5 minutes.
+
+---
+# JOURNEY-G8-GAMES — DONE (session_01T5wrco47A5hZZ6LhGnpp1T, DEC26 ~06:35 UTC; lock `claude/claim-journey-g8-games`)
+DOT 19:00 ET: "G8 follow-up same receipt when capacity". Same probe (`journey-games.js`, `JG=G8`), candidate `4bf441eb4`, a made-up Grade 8 boy.
+**FAILS 0 at 1366 money off and 390 money on (15 checks each).** Logs: `g8-games-1366-money-off.txt`, `g8-games-390-money-on.txt`.
+- g8-math/fn9 -> sky-bridges played to its end, 103/89 s, 15/15 saves accepted, 56c (390, server)
+- g8-words/ws1 -> snowline played to its end, 225/109 s, 20/19 saves accepted, 80c
+- reading/r8-1 -> word-tower played to its end, 65/61 s, 9/8 saves accepted, 8c
+- 0 saves refused; every lesson saved; desk and server moved on (slope9, ws2, r8-2); fresh sign-in shows them. No Grammar for Grade 8 (as G7, F1).
+Same limits as JOURNEY-G57-GAMES (hook answers, always right, stand-in voice, not a Chromebook, lesson pay not measured).

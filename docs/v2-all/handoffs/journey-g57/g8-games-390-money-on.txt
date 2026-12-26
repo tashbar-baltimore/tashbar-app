@@ -1,0 +1,18 @@
+note G8 390: his day gives 3 lessons: MATH g8-math-fn9, WORDS g8-words-ws1, READING reading-r8-1 | none: GRAMMAR: Not part of your work yet.
+ok   G8 390: desk shows his 3 lessons: Math Functions: rules and sequences Start | Word Study Level 8 Word Study · Unit 1 · Latin roots ten, tain, ver Start | Reading Level 8 Reading · Lesson 1 · Theme across a long story Start
+ok   G8 390 [Math Functions: rules and sequences Start]: g8-math/fn9 answered with taps in 43 s; its game opened: /games/sky-bridges/index.html?skill=MATH.FUNC.L09.01&from=lesson
+ok   G8 390 [Math Functions: rules and sequences Start]: sky-bridges played to its end after 89 s, 21 answer taps, 2 screen buttons; server: 1 start, 15 saves accepted, 0 refused; paid 56 cents (server); save keys ok,paid,cents,balance,today
+ok   G8 390 [Math Functions: rules and sequences Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G8 390 [Math Functions: rules and sequences Start]: back on his desk, Math now shows the next lesson: Math Slope and rate of change Start
+ok   G8 390 [Word Study Level 8 Word Study · Unit 1 · Latin roots ten, ta]: g8-words/ws1 answered with taps in 43 s; its game opened: /games/snowline/index.html?skill=WS.G8.U01&from=lesson
+ok   G8 390 [Word Study Level 8 Word Study · Unit 1 · Latin roots ten, ta]: snowline played to its end after 109 s, 20 answer taps, 2 screen buttons; server: 1 start, 19 saves accepted, 0 refused; paid 80 cents (server); save keys ok,paid,cents,balance,today
+ok   G8 390 [Word Study Level 8 Word Study · Unit 1 · Latin roots ten, ta]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G8 390 [Word Study Level 8 Word Study · Unit 1 · Latin roots ten, ta]: back on his desk, Word Study now shows the next lesson: Word Study Level 8 Word Study · Unit 2 · Latin roots grad, gress, sequ
+ok   G8 390 [Reading Level 8 Reading · Lesson 1 · Theme across a long sto]: reading/r8-1 answered with taps in 24 s; its game opened: /games/word-tower/index.html?skill=RDG.L08.01&from=lesson
+ok   G8 390 [Reading Level 8 Reading · Lesson 1 · Theme across a long sto]: word-tower played to its end after 61 s, 42 answer taps, 5 screen buttons; server: 1 start, 8 saves accepted, 0 refused; paid 8 cents (server); save keys ok,paid,cents,balance,today
+ok   G8 390 [Reading Level 8 Reading · Lesson 1 · Theme across a long sto]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G8 390 [Reading Level 8 Reading · Lesson 1 · Theme across a long sto]: back on his desk, Reading now shows the next lesson: Reading Level 8 Reading · Lesson 2 · Explain a quote Start
+ok   G8 390: the server moved him on: MATH -> g8-math-slope9, WORDS -> g8-words-ws2, READING -> reading-r8-2
+ok   G8 390: fresh sign-in desk: Math Slope and rate of change Start | Word Study Level 8 Word Study · Unit 2 · Latin roots grad, gress, sequ, Start | Reading Level 8 Reading · Lesson 2 · Explain a quote Start
+FAILS 0
+OKS 15
