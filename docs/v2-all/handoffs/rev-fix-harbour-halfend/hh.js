@@ -38,6 +38,7 @@ const DIST = process.env.DIST, W = +process.env.W || 1366, H = +process.env.H ||
     if (process.env.EXTRA && !extra.length && await fr.evaluate(() => { const s = window.__harbour && window.__harbour.state(); return !!(s && s.R && s.R.done >= 12); }).catch(() => false)) {   /* the 12th (last) answer is in: a boy taps Open the gate again with a real mouse/finger */
       for (let i = 0; i < +process.env.EXTRA; i++) { await pg.waitForTimeout(+process.env.GAP || 250); const b = await fr.$('#open'); const bb = b && await b.boundingBox();
         const top = bb && await fr.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e ? (e.id || e.className || e.tagName) : null; }, [bb.x + bb.width / 2 - (await fr.evaluate(() => 0)), bb.y + bb.height / 2]);
+        if (process.env.FASTNEXT) { const hs = await fr.$$('button'); let nb = null; for (const h of hs) { const t = (await h.textContent() || '').trim(); const b = await h.boundingBox(); if (/^next$/i.test(t) && b) { nb = b; break; } } if (nb) { await pg.mouse.click(nb.x + nb.width / 2, nb.y + nb.height / 2); extra.push({ s: Math.round((Date.now() - t0) / 100) / 10, next: 1 }); continue; } }
         if (bb) { if (W < 600) await pg.touchscreen.tap(bb.x + bb.width / 2, bb.y + bb.height / 2); else await pg.mouse.click(bb.x + bb.width / 2, bb.y + bb.height / 2); }
         extra.push({ s: Math.round((Date.now() - t0) / 100) / 10, open: !!bb, top, done: await fr.evaluate(() => window.__harbour.state().R.done) }); }
       await fr.evaluate(() => { window.__extraWait = 0; }); }

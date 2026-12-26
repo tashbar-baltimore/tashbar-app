@@ -1,0 +1,18 @@
+{
+ "cnt": "frame gone",
+ "LES": "g6-math/dec7",
+ "W": 1366,
+ "answers": 12,
+ "endS": 259.8,
+ "backS": 261,
+ "shutS": 261,
+ "card": "The boat is at the top! ★★★ 12 of 12 locks right the first time You've got this skill now! New best on this stretch! Best run: 12 in a row · Locks climbed in all: 25 · Buoys: 5 of 21 River time: 191.4 s · Rocks bumped: 16 · Shortcuts: 2 · Beat your best: 2 tim",
+ "errs": [],
+ "msgs": [
+  {
+   "s": 261,
+   "d": "half-done"
+  }
+ ],
+ "ui": "frame gone"
+}

@@ -1,0 +1,11 @@
+h dec7 1366 extra: {"cnt":{"reports":0,"rights":0,"payoffs":2,"locks":25,"done":14},"extraN":22,"extraDone":14,"LES":"g6-math/dec7","W":1366,"answers":12,"endS":250.4,"backS":251.6,"shutS":null,"errs":[],"half":[]}
+h fdp7 390 normal: {"cnt":"frame gone","extraN":0,"extraDone":null,"LES":"g6-math/fdp7","W":390,"answers":12,"endS":257.6,"backS":258.8,"shutS":258.8,"errs":[],"half":["258.8s half-done"]}
+g dec7 1366 extra: {"cnt":"frame gone","extraN":22,"extraDone":12,"LES":"g6-math/dec7","W":1366,"answers":12,"endS":251.1,"backS":252.3,"shutS":252.3,"errs":[],"half":["252.3s half-done"]}
+g fdp7 1366 normal: {"cnt":"frame gone","extraN":0,"extraDone":null,"LES":"g6-math/fdp7","W":1366,"answers":12,"endS":249.7,"backS":250.9,"shutS":251,"errs":[],"half":["250.9s half-done"]}
+g dec8 390 normal: {"cnt":"frame gone","extraN":0,"extraDone":null,"LES":"g7-math/dec8","W":390,"answers":12,"endS":244.1,"backS":245.4,"shutS":245.4,"errs":[],"half":["245.4s half-done"]}
+c dec7 390 extra: {"cnt":{"reports":0,"rights":0,"payoffs":3,"locks":39,"done":14},"extraN":22,"extraDone":14,"LES":"g6-math/dec7","W":390,"answers":12,"endS":254.4,"backS":255.6,"shutS":null,"errs":[],"half":[]}
+c dec8 1366 normal: {"cnt":"frame gone","extraN":0,"extraDone":null,"LES":"g7-math/dec8","W":1366,"answers":12,"endS":240.9,"backS":242.1,"shutS":242.1,"errs":[],"half":["242.1s half-done"]}
+g dec7 390 extra: {"cnt":"frame gone","extraN":22,"extraDone":12,"LES":"g6-math/dec7","W":390,"answers":12,"endS":257.7,"backS":258.9,"shutS":258.9,"errs":[],"half":["258.9s half-done"]}
+g fastnext 1366: {"cnt":"frame gone","extraN":40,"extraDone":12,"LES":"g6-math/dec7","W":1366,"answers":12,"endS":248.5,"backS":249.7,"shutS":249.7,"errs":[],"half":["249.7s half-done"]}
+c fastnext 1366: {"cnt":"frame gone","extraN":40,"extraDone":13,"LES":"g6-math/dec7","W":1366,"answers":12,"endS":259.8,"backS":261,"shutS":261,"errs":[],"half":["261s half-done"]}
+h fastnext 1366: {"cnt":"frame gone","extraN":40,"extraDone":14,"LES":"g6-math/dec7","W":1366,"answers":12,"endS":260.2,"backS":261.4,"shutS":261.4,"errs":[],"half":["261.4s half-done"]}

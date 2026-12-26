@@ -1,0 +1,18 @@
+{
+ "cnt": "frame gone",
+ "LES": "g6-math/dec7",
+ "W": 1366,
+ "answers": 12,
+ "endS": 248.5,
+ "backS": 249.7,
+ "shutS": 249.7,
+ "card": "The boat is at the top! ★★★ 12 of 12 locks right the first time Be proud of that work! Best run: 12 in a row · Locks climbed in all: 12 · Buoys: 7 of 21 River time: 180.1 s · Rocks bumped: 13 · Shortcuts: 1 · Beat your best: 2 times Back to the lesson Play on",
+ "errs": [],
+ "msgs": [
+  {
+   "s": 249.7,
+   "d": "half-done"
+  }
+ ],
+ "ui": "frame gone"
+}

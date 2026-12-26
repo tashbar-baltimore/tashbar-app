@@ -1,0 +1,67 @@
+{
+ "extra": [
+  {
+   "s": 241.9,
+   "open": true,
+   "top": "open",
+   "done": 12
+  },
+  {
+   "s": 242.1,
+   "open": true,
+   "top": "open",
+   "done": 12
+  },
+  {
+   "s": 242.2,
+   "open": true,
+   "top": "open",
+   "done": 12
+  },
+  {
+   "s": 242.4,
+   "open": true,
+   "top": "open",
+   "done": 12
+  },
+  {
+   "s": 242.5,
+   "open": true,
+   "top": "open",
+   "done": 12
+  },
+  {
+   "s": 242.7,
+   "open": true,
+   "top": "open",
+   "done": 12
+  },
+  {
+   "s": 242.8,
+   "open": true,
+   "top": "open",
+   "done": 12
+  },
+  {
+   "s": 243,
+   "open": true,
+   "top": "open",
+   "done": 12
+  }
+ ],
+ "LES": "g6-math/dec7",
+ "W": 1366,
+ "answers": 12,
+ "endS": 245.1,
+ "backS": 246.3,
+ "shutS": 246.3,
+ "card": "The boat is at the top! ★★★ 12 of 12 locks right the first time You mastered it! Best run: 12 in a row · Locks climbed in all: 12 · Buoys: 8 of 21 River time: 185.2 s · Rocks bumped: 10 · Shortcuts: 1 · Beat your best: 4 times Back to the lesson Play on",
+ "errs": [],
+ "msgs": [
+  {
+   "s": 246.3,
+   "d": "half-done"
+  }
+ ],
+ "ui": "frame gone"
+}
