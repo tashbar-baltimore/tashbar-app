@@ -246,7 +246,7 @@
     var chk = function () { if (!R || !cur || cur.seq !== seq || cur.idled) return;
       if (busy || R.paused || boxNow() || document.querySelector('.wt-coach')) { R.idleT = setTimeout(chk, 2000); return; }
       cur.idled = true; R.reminders = (R.reminders || 0) + 1; var hint = PHASE[cur.clue ? 'clue' : cur.d[0]] || '';
-      boy('Read it with me: ' + cur.d[2], 'wait'); S.speak(cur.d[2] + ' ' + hint.replace(/ Or steer.*$/, '')); };
+      boy('Read it with me: ' + cur.d[2], 'wait'); S.speak((easy() ? cur.say : cur.d[2]) + ' ' + hint.replace(/ Or steer.*$/, '')); };   /* Level 1: quiet a while, the message is read with him */
     R.idleT = setTimeout(chk, IDLE_MS); }
   ['pointerdown', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function () { if (R && cur && !cur.idled && R.idleT && $('#play')) armIdle(); }, true); });
   function next() {
@@ -273,7 +273,9 @@
     cur.say = (d[1] ? spoken(d[1]) + ' ' : '') + d[2] + (clue ? ' Tap the clue.' : '');
     card.querySelector('.wt-say').onclick = function () { S.speak(cur.say); };   /* also on clue messages (review MUST 3) */
     /* "The rocks!" banner: the message is read and the fast clock starts once it has cleared (review MUST 4) */
-    S.speak(cur.say); armIdle();
+    /* HoS (DEC25 23:55, via REV-K1-TOWER-2): Level 1 does not read the message to everyone by force. He hears the question; the message is
+       read on the speaker, after a miss, or when he has been quiet a while. Levels 2+ read it all, as before. */
+    cur.ask = d[2] + (clue ? ' Tap the clue.' : ''); S.speak(easy() ? cur.ask : cur.say); armIdle();
     phase(clue ? PHASE.clue : PHASE[kind]); setTimeout(refocus, 0);
     if (clue) { cur.opts = shuf(d[3]); $('#gal').innerHTML = ''; if (R.sail) { R.sail.gate('pick', null, R.final); R.sail.resize(); } [].forEach.call(card.querySelectorAll('.wt-s'), function (b) { b.onclick = function () { clueTap(b); }; }); card.classList.remove('wt-in'); void card.offsetWidth; card.classList.add('wt-in'); return; }
     /* pick messages: three lanterns hang on the tower's gallery; he lights one (the lantern or its words) and the beam lands on it */
@@ -483,7 +485,8 @@
     var line = cur.d[0] === 'word' ? 'That word does not answer it. Try again.' : cur.d[0] === 'line' ? 'That sentence does not answer it. Read each one again.' : /___/.test(cur.d[1]) ? 'That word does not make sense there. Try again.' : 'That lantern does not answer it. Try again.';
     if (cur.d[5]) line = cur.d[5];   /* the message's own reason (review GAME6-ART-3) */
     if (cur.coached && proofLike(cur.d)) line = cur.d[0] === 'pick' ? 'That lantern does not say what the message shows. Find the sentence again.' : 'Does that one show it? No. Check the next one.';
-    var go = function () { busy = false; S.speak(cur.d[2]); phase(cur.coached ? coachPhase() : cur.clue ? PHASE.clue : PHASE[cur.d[0]]); refocus(); };
+    var go = function () { busy = false; S.speak(easy() ? cur.say : cur.d[2]);   /* Level 1: after a miss the whole message is read to him */
+      phase(cur.coached ? coachPhase() : cur.clue ? PHASE.clue : PHASE[cur.d[0]]); refocus(); };
     /* review GAME6-ART-2 (it teaches): the second miss on a floor opens How to do it by itself; from a lesson it offers "Back to the lesson" */
     R.misses = (R.misses || 0) + 1;
     if (R.misses >= 2) { if (K) K.sound('game-sfx-soft-miss', 0.4); return why(null, true); }

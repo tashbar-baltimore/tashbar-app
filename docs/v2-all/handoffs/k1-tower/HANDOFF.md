@@ -26,5 +26,13 @@ WT_SHOTS pictures were looked at for 1366 and 390.
   - 390 R1-2: 32 lines, 0 sea lines, 0 cut, done 8.
   - It was 6/6 and 4/4 cut before.
 
+## REV-K1-TOWER-2 fix (MUST: HoS DEC25 23:55, "not read to everyone by force")
+- On Level 1, a message opens with **the question only** said aloud. The message itself is read:
+  - on the speaker (🔊);
+  - after a miss (when he presses Got it, the whole message and question are read);
+  - when he has been quiet 12 s (idle).
+- Levels 2+ are unchanged (the whole message is read as it opens).
+- Test: the Level 1 runs check that the opening line is the question only and that the speaker reads the message (390 R1-2, 1366 R1-1). word-tower.js FAILS 0.
+
 ## Next
-A fresh reviewer (seat REV-K1-TOWER-2), never this builder.
+A fresh reviewer (seat REV-K1-TOWER-3), never this builder.

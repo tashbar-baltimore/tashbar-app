@@ -74,6 +74,15 @@ module.exports = async function (browser) {
         const bumped = i0.sail && i1.sail && i1.sail.hits > i0.sail.hits;
         if (i1.reminders !== 1 || (i1.cur || {}).seq !== (i0.cur || {}).seq || bumped) out.fails.push('Word Tower ' + tag + ': idle: ' + JSON.stringify({ reminders: i1.reminders, bumped: bumped }));
         else out.oks.push('Word Tower ' + tag + ': 13 s with no touch: the question was said once more, the message stayed' + (i1.sail ? ', no rock bumped the boat' : ''));
+        /* HoS DEC25 23:55: Level 1 is not read to him by force: on opening he heard the question, not the message; the speaker reads the message */
+        const rd = await pg.evaluate(() => { const t = window.__tower.state(), d = window.__tower.B.by[t.lv].items[t.cur.i], said = (window.__said || []).filter(x => x !== 'CUT');
+          const msg = d[1] ? d[1].replace(/<[^>]+>/g, '').split(/(?<=[.!?])\s/)[0].trim() : '', open = said.filter(x => x.indexOf(d[2]) >= 0)[0] || '';
+          return { msg, open, ask: d[2] }; });
+        await pg.click('.wt-card .wt-say'); await pg.waitForTimeout(400);
+        const sp = await pg.evaluate(() => (window.__said || []).filter(x => x !== 'CUT').slice(-1)[0] || '');
+        const forced = rd.msg && rd.open.indexOf(rd.msg.split(' ').slice(0, 3).join(' ')) >= 0 && rd.open !== sp;
+        if (!rd.open || forced || (rd.msg && sp.indexOf(rd.msg.split(' ').slice(0, 3).join(' ')) < 0)) out.fails.push('Word Tower ' + tag + ': Level 1 reading: opened with "' + rd.open.slice(0, 90) + '", the speaker said "' + sp.slice(0, 90) + '"');
+        else out.oks.push('Word Tower ' + tag + ': Level 1 opens with the question only ("' + rd.open.slice(0, 50) + '"); the speaker reads the message ("' + sp.slice(0, 40) + '...")');
       }
       let missed = 0, seen = 0, wide = 0, steered = 0, sea = 0;
       for (let step = 0; step < 30; step++) {
