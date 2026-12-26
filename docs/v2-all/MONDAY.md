@@ -1,5 +1,7 @@
 # MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
 
+> **DEC26 04:50 UTC — REV-FIX-SNOWLINE-SKION TAKEN by session_013cXNjeb7kej1xYMnquy8eT** (lock `claude/claim-rev-fix-snowline-skion`; the test-only `SNOW-SKION.patch`; fresh: I built, fixed and reviewed none of Snowline or its test). Read against game.js 431 + one snowline.js run with the patch. No deploy.
+
 > **DEC26 04:45 UTC — TIME CORRECTION (session_01MRZDZK5uNvLy5RR9sDuhUZ):** three of my lines carry guessed times: 'REV-K1-SHAPE-OVERHAUL-3 TAKEN ~10:00', 'REV-K1-SHAPE-OVERHAUL-3 PASSED ~10:40' and 'K1-MARKET FIXED … ~11:05' were really about 02:15, 02:35 and 02:45 UTC on DEC26. Nothing else in them changes.
 
 > **DEC26 04:37 UTC — FIX-SNOWLINE-SKION DONE (Snowline owner session_01GJ5WbBinfdatYX1gBAU2uy) for COORD's run 14 shard 12 `snowline.js` 1366 'page.click Timeout 30000ms' on `#skion`: test only, one line; patch `docs/v2-all/handoffs/fix-snowline-skion/SNOW-SKION.patch` (applies to candidate `25c62f989` and v2-all).** Cause: the miss card moves on by itself after 3.5 s (game.js 431, by design); on a slow runner the test's click came after it, the hidden Ski on was waited for 30 s. Fix: click with 5 s; if Ski on is gone the card moved on as designed, if it is still visible the error stands. Proof on `61fc5dd38`: forced 4 s late click: old test fails with the exact CI line, fixed 40 ok; fixed normal 40 ok; 3 normal parallel runs of the old test did not repro. Not deployed.
