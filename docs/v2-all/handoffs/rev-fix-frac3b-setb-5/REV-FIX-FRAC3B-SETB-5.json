@@ -1,0 +1,13 @@
+{
+  "seat": "REV-FIX-FRAC3B-SETB-5 (fresh re-check of FIX-FRAC3B-SETB r5)",
+  "reviewer": "session_01T5wrco47A5hZZ6LhGnpp1T (fresh: built and reviewed none of frac3b; taken under the two-hour rule)",
+  "builder": "session_01T4M7XogVSThs6dthWizYv6",
+  "commit": "a53f0371c (claude/quirky-fermi-pp5z0f); tested as candidate de78e9bcf + that frac3b.js (claude/rev-fix-frac3b-setb-5)",
+  "date": "2026-12-26",
+  "verdict": "PASSED (0 MUST, 0 SHOULD, 2 NIT). COORD: take the whole frac3b.js from a53f0371c; the r5 patch alone does not apply to the candidate (it has frac3b from before r2).",
+  "results_12_loads": { "C answer shown in the reteach": 0, "C identical to a reteach question": 0, "same answer twice in a set (A/B/C)": "0/0/0", "more than 2 halves": 0, "C repeats B": 0, "B repeats A": 0, "page errors": 0, "C repeats an A question": "8 of 72 (known cost)" },
+  "NIT-1": "C repeats a set-A question in 8 of 72 (13-fact pool trade-off, documented by the builder).",
+  "NIT-2": "Not this fix: the reteach asks 2/3 = 4/6 twice (teach2 then we4) in every load.",
+  "how": "Real input: 6 loads at 1366 (mouse + keys) and 6 at 390 (touch), A and B missed, Learn it again, C right, on to The Bakery; REV-4 driver + JSON dump; own analyzer fran5.py.",
+  "no_deploy": true
+}

@@ -1,0 +1,63 @@
+1366-1.json  A cover 1/4/8 name 1/3/6 same 2/4/8 cover 3/4/8 name 3/5/10 cover 1/2/6
+   B cover 1/2/10 name 1/5/10 same 4/5/10 cover 1/2/8 name 3/4/8 cover 3/5/10
+   RT cover 1/2/4 cover 2/3/6 same 2/5/10 cover 2/3/6 who 1/2/6
+   C cover 1/3/6 name 2/4/8 name 1/4/8 cover 1/5/10 name 4/5/10 name 1/2/10
+1366-2.json  A cover 1/4/8 name 1/3/6 same 2/4/8 cover 3/4/8 name 3/5/10 cover 1/2/6
+   B cover 1/5/10 name 2/5/10 same 1/2/10 cover 4/5/10 name 1/4/8 cover 1/3/6
+   RT cover 1/2/4 cover 2/3/6 same 1/2/10 cover 2/3/6 who 1/2/6
+   C cover 3/5/10 name 3/4/8 same 2/5/10 name 1/5/10 name 4/5/10 cover 1/4/8
+1366-3.json  A cover 1/4/8 name 1/3/6 same 2/4/8 cover 3/4/8 name 3/5/10 cover 1/2/6
+   B cover 4/5/10 name 1/2/10 same 2/5/10 cover 1/5/10 name 3/4/8 cover 1/3/6
+   RT cover 1/2/4 cover 2/3/6 same 1/2/10 cover 2/3/6 who 1/2/6
+   C cover 3/5/10 name 1/4/8 name 2/5/10 name 1/5/10 name 4/5/10 cover 3/4/8
+1366-4.json  A cover 1/4/8 name 1/3/6 same 2/4/8 cover 3/4/8 name 3/5/10 cover 1/2/6
+   B cover 1/2/10 name 4/5/10 same 1/5/10 cover 2/5/10 name 1/4/8 cover 3/5/10
+   RT cover 1/2/4 cover 2/3/6 same 2/5/10 cover 2/3/6 who 1/2/6
+   C cover 1/3/6 name 3/4/8 same 4/5/10 name 1/5/10 name 1/2/10 cover 1/4/8
+1366-5.json  A cover 1/4/8 name 1/3/6 same 2/4/8 cover 3/4/8 name 3/5/10 cover 1/2/6
+   B cover 4/5/10 name 2/5/10 same 1/5/10 cover 1/2/8 name 1/4/8 cover 3/5/10
+   RT cover 1/2/4 cover 2/3/6 same 2/5/10 cover 2/3/6 who 1/2/6
+   C cover 1/3/6 name 3/4/8 name 2/4/8 name 4/5/10 name 1/5/10 cover 1/4/8
+1366-6.json  A cover 1/4/8 name 1/3/6 same 2/4/8 cover 3/4/8 name 3/5/10 cover 1/2/6
+   B cover 1/2/10 name 4/5/10 same 1/2/8 cover 1/5/10 name 1/4/8 cover 3/5/10
+   RT cover 1/2/4 cover 2/3/6 same 1/2/8 cover 2/3/6 who 1/2/6
+   C cover 1/3/6 name 3/4/8 same 4/5/10 name 1/2/10 name 1/5/10 cover 1/4/8
+390-1.json  A cover 1/4/8 name 1/3/6 same 2/4/8 cover 3/4/8 name 3/5/10 cover 1/2/6
+   B cover 4/5/10 name 1/5/10 same 1/2/8 cover 2/5/10 name 3/4/8 cover 3/5/10
+   RT cover 1/2/4 cover 2/3/6 same 1/2/10 cover 2/3/6 who 1/2/6
+   C cover 1/3/6 name 1/4/8 name 2/4/8 cover 1/5/10 name 2/5/10 name 4/5/10
+390-2.json  A cover 1/4/8 name 1/3/6 same 2/4/8 cover 3/4/8 name 3/5/10 cover 1/2/6
+   B cover 1/2/10 name 1/5/10 same 1/2/8 cover 4/5/10 name 1/4/8 cover 3/5/10
+   RT cover 1/2/4 cover 2/3/6 same 2/5/10 cover 2/3/6 who 1/2/6
+   C cover 1/3/6 name 3/4/8 name 2/4/8 cover 1/5/10 name 1/2/10 name 4/5/10
+390-3.json  A cover 1/4/8 name 1/3/6 same 2/4/8 cover 3/4/8 name 3/5/10 cover 1/2/6
+   B cover 1/2/10 name 2/5/10 same 4/5/10 cover 1/5/10 name 3/4/8 cover 3/5/10
+   RT cover 1/2/4 cover 2/3/6 same 1/2/10 cover 2/3/6 who 1/2/6
+   C cover 1/3/6 name 1/4/8 same 2/5/10 name 4/5/10 name 1/5/10 cover 3/4/8
+390-4.json  A cover 1/4/8 name 1/3/6 same 2/4/8 cover 3/4/8 name 3/5/10 cover 1/2/6
+   B cover 1/2/10 name 1/2/8 same 1/5/10 cover 4/5/10 name 3/4/8 cover 3/5/10
+   RT cover 1/2/4 cover 2/3/6 same 1/2/8 cover 2/3/6 who 1/2/6
+   C cover 1/3/6 name 1/4/8 name 1/2/10 name 4/5/10 name 1/5/10 cover 3/4/8
+390-5.json  A cover 1/4/8 name 1/3/6 same 2/4/8 cover 3/4/8 name 3/5/10 cover 1/2/6
+   B cover 1/2/10 name 4/5/10 same 1/5/10 cover 1/2/8 name 3/4/8 cover 1/3/6
+   RT cover 1/2/4 cover 2/3/6 same 1/2/10 cover 2/3/6 who 1/2/6
+   C cover 3/5/10 name 2/4/8 name 1/4/8 cover 4/5/10 name 1/5/10 cover 3/4/8
+390-6.json  A cover 1/4/8 name 1/3/6 same 2/4/8 cover 3/4/8 name 3/5/10 cover 1/2/6
+   B cover 1/5/10 name 2/5/10 same 1/2/10 cover 4/5/10 name 3/4/8 cover 3/5/10
+   RT cover 1/2/4 cover 2/3/6 same 1/2/8 cover 2/3/6 who 1/2/6
+   C cover 1/3/6 name 1/4/8 same 2/5/10 name 1/5/10 name 1/2/10 name 4/5/10
+{
+ "loads": 12,
+ "page errors": 0,
+ "same answer twice in set A": 0,
+ "more than 2 halves in set A": 0,
+ "same answer twice in set B": 0,
+ "more than 2 halves in set B": 0,
+ "same answer twice in set C": 0,
+ "more than 2 halves in set C": 0,
+ "C identical to a reteach question": 0,
+ "C answer shown in the reteach": 0,
+ "C repeats a B question": 0,
+ "C repeats an A question": 8,
+ "B repeats an A question": 0
+}
