@@ -1,0 +1,2 @@
+# REV-FIX-HARBOUR-HALFEND (in progress, Enterprise)
+So far on candidate 77a714a33 (no patch): played the normal way, dec7 1366 reaches the end card with 0 page errors (dec7-1366-c.json). Real mouse taps on Open the gate in the 1-3 s after the 12th lock still count: R.done 12->14, end() runs 3 times (3 payoffs), saved Locks climbed in all 39 (should be 12), Back to the lesson then does not return (extra4.json). HARBOUR-HALFEND-2.patch = the patch + check() refuses once R.done >= RUN. Before/after runs at 1366 and 390 next.

@@ -1,0 +1,32 @@
+diff --git a/v2/app/games/harbour/game.js b/v2/app/games/harbour/game.js
+index a1e367671..461fd8a40 100644
+--- a/v2/app/games/harbour/game.js
++++ b/v2/app/games/harbour/game.js
+@@ -234,7 +234,7 @@
+ 
+   /* ---------- right or wrong (only the bank judges) ---------- */
+   function check(v) {
+-    if (busy) return; var it = cur.it, j = B.judge(it, v), btn = $('#open');
++    if (busy || !R || R.done >= RUN) return;   /* REV-FIX-HARBOUR-HALFEND: the run is over (the boat is at the top); a tap on Open the gate after it counts nothing */ var it = cur.it, j = B.judge(it, v), btn = $('#open');
+     if (j.right) {
+       busy = true; R.pace.push({ ms: Date.now() - cur.t0, first: !cur.missed, lv: it.lv });
+       if (!cur.missed) R.right++;
+@@ -248,13 +248,13 @@
+       if (S.streak === 3) shout('A gull hops aboard for the ride!');
+       if (S.streak && S.streak % 10 === 0 && FX) { var pr = at($('#play')); FX.show(pr.w / 2, pr.h * 0.3, pr.w * 0.5, 4); }
+       var wave = (R.done === 4 || R.done === 8) && R.done < RUN;
+-      setTimeout(function () { $('#gate').classList.add('open'); if (FX && bt) FX.spray(bt.x + bt.w * 0.8, bt.y, bt.w * 0.3, 16, { spread: 260, up: 160 }); }, 300);
+-      setTimeout(function () { $('#boat').classList.add('out'); snd('sfx-splash-1', 0.35); if (FX && bt) FX.spray(bt.x, bt.y, bt.w, 26, { up: 140 }); }, 600);
+-      if (wave) setTimeout(function () { snd('game-sfx-horn', 0.45); shout('Hold on! The ferry\u2019s big wave!'); $('#boat').classList.add('rock');
++      setTimeout(function () { if (!$('#gate')) return; $('#gate').classList.add('open'); if (FX && bt) FX.spray(bt.x + bt.w * 0.8, bt.y, bt.w * 0.3, 16, { spread: 260, up: 160 }); }, 300);
++      setTimeout(function () { if (!$('#boat')) return; $('#boat').classList.add('out'); snd('sfx-splash-1', 0.35); if (FX && bt) FX.spray(bt.x, bt.y, bt.w, 26, { up: 140 }); }, 600);
++      if (wave) setTimeout(function () { if (!$('#boat')) return; snd('game-sfx-horn', 0.45); shout('Hold on! The ferry\u2019s big wave!'); $('#boat').classList.add('rock');
+         var pr = at($('#play')); if (FX && pr) FX.spray(0, pr.h * 0.78, pr.w, 50, { up: 300, spread: 120 }); }, 700);
+-      setTimeout(function () { $('#lock').classList.remove('hb-enter'); $('#lock').classList.add('hb-rise'); }, wave ? 1350 : 1000);
++      setTimeout(function () { if (!$('#lock')) return; $('#lock').classList.remove('hb-enter'); $('#lock').classList.add('hb-rise'); }, wave ? 1350 : 1000);
+       var str = stretchFor(it, !cur.missed);
+-      setTimeout(function () { var ln = climb(); if (str && str.run) runStretch(str, ln); else if (str && str.ch) runChannel(str.ch, ln); else next(ln); }, wave ? 1650 : 1300);
++      setTimeout(function () { if (!$('#play')) return; var ln = climb(); if (str && str.run) runStretch(str, ln); else if (str && str.ch) runChannel(str.ch, ln); else next(ln); }, wave ? 1650 : 1300);
+       return;
+     }
+     S.wrong(btn); snd('sfx-bump-1', 0.6); $('#boat').classList.remove('bump'); void $('#boat').offsetWidth; $('#boat').classList.add('bump');

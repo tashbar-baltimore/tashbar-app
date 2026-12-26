@@ -1,0 +1,159 @@
+{
+ "extra": [
+  {
+   "s": 240.1,
+   "open": true,
+   "top": "open",
+   "done": 12
+  },
+  {
+   "s": 240.3,
+   "open": true,
+   "top": "open",
+   "done": 12
+  },
+  {
+   "s": 240.4,
+   "open": true,
+   "top": "open",
+   "done": 12
+  },
+  {
+   "s": 240.5,
+   "open": true,
+   "top": "open",
+   "done": 12
+  },
+  {
+   "s": 240.7,
+   "open": true,
+   "top": "open",
+   "done": 12
+  },
+  {
+   "s": 240.8,
+   "open": true,
+   "top": "open",
+   "done": 12
+  },
+  {
+   "s": 240.9,
+   "open": true,
+   "top": "open",
+   "done": 12
+  },
+  {
+   "s": 241.1,
+   "open": true,
+   "top": "open",
+   "done": 12
+  },
+  {
+   "s": 241.2,
+   "open": true,
+   "top": "open",
+   "done": 12
+  },
+  {
+   "s": 241.3,
+   "open": true,
+   "top": "open",
+   "done": 13
+  },
+  {
+   "s": 241.5,
+   "open": true,
+   "top": "open",
+   "done": 13
+  },
+  {
+   "s": 241.6,
+   "open": true,
+   "top": "open",
+   "done": 13
+  },
+  {
+   "s": 241.7,
+   "open": true,
+   "top": "open",
+   "done": 13
+  },
+  {
+   "s": 241.9,
+   "open": true,
+   "top": "open",
+   "done": 13
+  },
+  {
+   "s": 242,
+   "open": true,
+   "top": "open",
+   "done": 13
+  },
+  {
+   "s": 242.1,
+   "open": true,
+   "top": "open",
+   "done": 13
+  },
+  {
+   "s": 242.3,
+   "open": true,
+   "top": "open",
+   "done": 13
+  },
+  {
+   "s": 242.4,
+   "open": true,
+   "top": "open",
+   "done": 13
+  },
+  {
+   "s": 242.5,
+   "open": true,
+   "top": "open",
+   "done": 13
+  },
+  {
+   "s": 242.6,
+   "open": true,
+   "top": "open",
+   "done": 14
+  },
+  {
+   "s": 242.8,
+   "open": true,
+   "top": "open",
+   "done": 14
+  },
+  {
+   "s": 242.9,
+   "open": true,
+   "top": "gk-bg",
+   "done": 14
+  }
+ ],
+ "LES": "g6-math/dec7",
+ "W": 1366,
+ "answers": 12,
+ "endS": 244.1,
+ "backS": 245.3,
+ "shutS": null,
+ "card": "The boat is at the top! ★★★ 12 of 12 locks right the first time You've got this skill now! Best run: 12 in a row · Locks climbed in all: 12 · Buoys: 9 of 21 River time: 183.1 s · Rocks bumped: 11 · Shortcuts: 2 · Beat your best: 2 times Back to the lesson Play",
+ "errs": [],
+ "msgs": [],
+ "ui": [
+  {
+   "s": 0,
+   "len": 2266,
+   "head": "<div class=\"hb-play hb-c5\" id=\"play\" sty",
+   "st": "    at start (http://v2.test/games/harbour/game.js:88:24) |     at http://v2.test/games/harbour/game.js:394:38 |     at http://v2.test/games/harbour/game.js:395:3"
+  },
+  {
+   "s": 243.8,
+   "len": 931,
+   "head": "<div class=\"hb-end\" style=\"background-im",
+   "st": "    at Object.card [as onDone] (http://v2.test/games/harbour/game.js:380:28) |     at HTMLButtonElement.close (http://v2.test/stage/game-kit.js:148:129) |     at eval (eval at evaluate (:311:30), <anonymous>:6:299)"
+  }
+ ]
+}
