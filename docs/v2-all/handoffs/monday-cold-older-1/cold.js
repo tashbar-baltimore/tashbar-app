@@ -126,11 +126,11 @@ module.exports = async function (browser) {
         if (gname === 'switch-yard') { const st = G.state ? G.state() : {}; live = !!(st.lv || (G.R && G.R())); }
         else if (gname === 'word-tower') { live = !!document.querySelector('.wt-card .wt-ask'); ended = !!document.querySelector('.wt-end'); }
         else { const st = G.state(); live = !!st.R; }
-        for (const s of ['.gk-skip', '.gk-payok', '.gk-gotit', '#gotit', '.wt-why .wt-gold']) { const e = bySel(s); if (e) return mark(e, 'btn') && { btn: s, live }; }
+        for (const s of ['.gk-skip', '.gk-payok', '.gk-gotit', '#gotit', '.wt-why .wt-gold', '#nextcar']) { const e = bySel(s); if (e) return mark(e, 'btn') && { btn: s, live }; }
         if (!live) { const t = byText(/^back to the lesson/i); if (t && (ended || window.__jStarted)) return mark(t, 'btn') && { btn: 'Back to the lesson', end: true };
           const s2 = byText(/^(start|play|go|let's go|start the line|ski|sail|build)\b/i) || bySel('#go'); if (s2) return mark(s2, 'btn') && { btn: s2.textContent.trim().slice(0, 24) }; return { wait: 'not live' }; }
         window.__jStarted = true;
-        const hear = bySel('#hear') || [...document.querySelectorAll('button')].find(x => vis(x) && /🔊|hear|again/i.test(x.textContent + (x.getAttribute('aria-label') || '')));
+        const hear = bySel('#hear, .wt-say, .sw-say, [aria-label^="Hear"]');   /* the card's own sound button, never the sound on/off switch */
         if (hear) hear.setAttribute('data-jx', 'hear');
         if (gname === 'yard') { const s = G.state(); if (!s.armed || !s.cur) return { wait: 'arm', live }; const right = String(G.B.judge(s.cur.lv, s.cur.i, '__').right);
           const q = (bySel('.yd-qt') || {}).innerText; if (bySel('.yd-pegs')) { const ks = [...document.querySelectorAll('.yd-peg[data-k]')].filter(vis).map(e => e.dataset.k); const sd = bySel('#send'); if (sd) mark(sd, 'send');

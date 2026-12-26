@@ -1,0 +1,15 @@
+note G5-pv6a 1366: his day gives 4 lessons: MATH g5-math-pv6a, WORDS g5-words-ws1, GRAMMAR grammar-g5-1, READING reading-r5-1
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G5-pv6a 1366: desk shows his 4 lessons: Math Numbers to the billions Start | Word Study Level 5 Word Study · Unit 1 · Short vowels Start | Grammar Level 5 Grammar · Lesson 1 · Sentences and fragments Start | Reading Level 5 Reading · Lesson 1 · A mashal and its nimshal Start
+ok   G5-pv6a 1366 [Math Numbers to the billions Start]: g5-math/pv6a answered with 181 real mouse clicks (misses on, 900 ms before each) in 216 s; its game opened: /games/yard/index.html?skill=MATH.PV.L06.01&from=lesson
+SAVE {"id":"gb7ce3a1cbaad40c8a29f","level":"M7","score":19,"answers":[{"n":0,"ok":false,"ms":5879},{"n":1,"ok":true,"ms":21545},{"n":2,"ok":true,"ms":3041},{"n":3,"ok":false,"ms":3910},{"n":4,"ok":true,"ms":16645},{"n":5,"ok":true,"ms":1779},{"n":6,"ok":true,"ms":3453},{"n":7,"ok":true,"ms":3968},{"n":8,"ok":true,"ms":2760},{"n":9,"ok":false,"ms":1257},{"n":10,"ok":true,"ms":2948},{"n":11,"ok":true,"ms -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G5-pv6a 1366 [Math Numbers to the billions Start]: yard played to its end after 143 s, 21 answer taps, 2 screen buttons; server: 2 start, 1 saves accepted, 0 refused; save keys ok,paid,cents,balance,today
+ok   G5-pv6a 1366 [Math Numbers to the billions Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G5-pv6a 1366 [Math Numbers to the billions Start]: back on his desk, Math now shows the next lesson: Math Multiply by 2 digits Start
+ok   G5-pv6a 1366: the server moved him on: MATH -> g5-math-mul6
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G5-pv6a 1366: fresh sign-in desk: Math Multiply by 2 digits Start | Word Study Level 5 Word Study · Unit 1 · Short vowels Start | Grammar Level 5 Grammar · Lesson 1 · Sentences and fragments Start | Reading Level 5 Reading · Lesson 1 · A mashal and its nimshal Start
+calls: msSignInCode v2bMyDay v2Comeback v2bOpened v2LessonStart v2LessonSave v2GameStart v2GameSave v2bFinished
+FAILS 0
+OKS 7

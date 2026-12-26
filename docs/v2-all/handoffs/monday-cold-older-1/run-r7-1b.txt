@@ -1,0 +1,22 @@
+note G7-r7-1 1366: his day gives 3 lessons: MATH g7-math-rat8a, WORDS g7-words-ws1, READING reading-r7-1 | none: GRAMMAR: Not part of your work yet.
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G7-r7-1 1366: desk shows his 3 lessons: Math Add and subtract rational numbers Start | Word Study Level 7 Word Study · Unit 1 · Latin spir, flect, fract Start | Reading Level 7 Reading · Lesson 1 · A word part that unlocks new wo Start
+ok   G7-r7-1 1366 [Reading Level 7 Reading · Lesson 1 · A word part that unlock]: reading/r7-1 answered with 109 real mouse clicks (misses on, 900 ms before each) in 122 s; its game opened: /games/word-tower/index.html?skill=RDG.L07.01&from=lesson
+SAVE {"id":"g9d1a1ba5a0964ec58c26","answers":[{"n":0,"ok":false,"ms":643}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"g9d1a1ba5a0964ec58c26","answers":[{"n":1,"ok":true,"ms":736}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"g9d1a1ba5a0964ec58c26","answers":[{"n":2,"ok":true,"ms":1249}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"g9d1a1ba5a0964ec58c26","answers":[{"n":3,"ok":true,"ms":240}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"g9d1a1ba5a0964ec58c26","answers":[{"n":4,"ok":true,"ms":390}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"g9d1a1ba5a0964ec58c26","answers":[{"n":5,"ok":true,"ms":359}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"g9d1a1ba5a0964ec58c26","answers":[{"n":6,"ok":true,"ms":585}]} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+SAVE {"id":"g9d1a1ba5a0964ec58c26","answers":[{"n":7,"ok":true,"ms":261}],"level":"word-tower","score":7} -> {"ok":true,"paid":[],"cents":0,"balance":0,"today":{"cents":0,"cap":300}}
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G7-r7-1 1366 [Reading Level 7 Reading · Lesson 1 · A word part that unlock]: word-tower played to its end after 73 s, 17 answer taps, 5 screen buttons; server: 1 start, 8 saves accepted, 0 refused; save keys ok,paid,cents,balance,today
+ok   G7-r7-1 1366 [Reading Level 7 Reading · Lesson 1 · A word part that unlock]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G7-r7-1 1366 [Reading Level 7 Reading · Lesson 1 · A word part that unlock]: back on his desk, Reading now shows the next lesson: Reading Level 7 Reading · Lesson 2 · How a character changes Start
+ok   G7-r7-1 1366: the server moved him on: READING -> reading-r7-2
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G7-r7-1 1366: fresh sign-in desk: Math Add and subtract rational numbers Start | Word Study Level 7 Word Study · Unit 1 · Latin spir, flect, fract Start | Reading Level 7 Reading · Lesson 2 · How a character changes Start
+calls: msSignInCode v2bMyDay v2Comeback v2bOpened v2LessonStart v2LessonSave v2GameStart v2GameSave v2bFinished
+FAILS 0
+OKS 7

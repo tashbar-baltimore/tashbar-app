@@ -1,0 +1,169 @@
+{
+ "games": [
+  {
+   "boy": "G7-r7-1",
+   "W": 1366,
+   "lesson": "reading/r7-1",
+   "line": "word-tower played to its end after 73 s, 17 answer taps, 5 screen buttons; server: 1 start, 8 saves accepted, 0 refused; save keys ok,paid,cents,balance,today",
+   "res": {
+    "how": "played to its end",
+    "answers": 17,
+    "clicks": 5,
+    "detail": {
+     "answers": 17,
+     "wrong": {
+      "s": 6.2,
+      "item": "R7-1#3",
+      "q": "What does import mean?\n🔊",
+      "wrong": "to send out",
+      "shown": [
+       "That lantern does not answer it. Try again. How to do it Got it",
+       "That lantern does not answer it. Try again.",
+       "How to do it Got it"
+      ],
+      "said": [
+       "That lantern does not answer it. Try again."
+      ]
+     },
+     "retry": {
+      "s": 23.9,
+      "idleSaid": [],
+      "hear": [
+       "The shop imports esrogim from far away. What does import mean?"
+      ],
+      "stillOn": [],
+      "after": {
+       "shown": [],
+       "said": [
+        "That lantern does not answer it. Try again.",
+        "What does import mean?",
+        "The shop imports esrogim from far away. What does import mean?"
+       ]
+      }
+     },
+     "blocked": [],
+     "clicks": [
+      "0 Start",
+      "0.8 .gk-skip",
+      "6.5 .gk-gotit",
+      "71.4 .gk-payok",
+      "72.1 Back to the lesson"
+     ],
+     "says": [],
+     "pace": [
+      2,
+      0.2,
+      0.1,
+      0.2,
+      0.2,
+      0.1,
+      0.2,
+      0.2,
+      0,
+      0.1,
+      0.2,
+      0,
+      0.2,
+      0.2,
+      0.1,
+      0.1,
+      0.1
+     ],
+     "typed": [],
+     "how": "played to its end"
+    }
+   },
+   "saves": 8,
+   "acc": 8,
+   "ref": 0,
+   "why": {}
+  }
+ ],
+ "detail": [
+  {
+   "boy": "G7-r7-1",
+   "W": 1366,
+   "input": "mouse",
+   "gname": "word-tower",
+   "detail": {
+    "answers": 17,
+    "wrong": {
+     "s": 6.2,
+     "item": "R7-1#3",
+     "q": "What does import mean?\n🔊",
+     "wrong": "to send out",
+     "shown": [
+      "That lantern does not answer it. Try again. How to do it Got it",
+      "That lantern does not answer it. Try again.",
+      "How to do it Got it"
+     ],
+     "said": [
+      "That lantern does not answer it. Try again."
+     ]
+    },
+    "retry": {
+     "s": 23.9,
+     "idleSaid": [],
+     "hear": [
+      "The shop imports esrogim from far away. What does import mean?"
+     ],
+     "stillOn": [],
+     "after": {
+      "shown": [],
+      "said": [
+       "That lantern does not answer it. Try again.",
+       "What does import mean?",
+       "The shop imports esrogim from far away. What does import mean?"
+      ]
+     }
+    },
+    "blocked": [],
+    "clicks": [
+     "0 Start",
+     "0.8 .gk-skip",
+     "6.5 .gk-gotit",
+     "71.4 .gk-payok",
+     "72.1 Back to the lesson"
+    ],
+    "says": [],
+    "pace": [
+     2,
+     0.2,
+     0.1,
+     0.2,
+     0.2,
+     0.1,
+     0.2,
+     0.2,
+     0,
+     0.1,
+     0.2,
+     0,
+     0.2,
+     0.2,
+     0.1,
+     0.1,
+     0.1
+    ],
+    "typed": [],
+    "how": "played to its end"
+   }
+  }
+ ],
+ "fails": [],
+ "oks": [
+  "G7-r7-1 1366: desk shows his 3 lessons: Math Add and subtract rational numbers Start | Word Study Level 7 Word Study · Unit 1 · Latin spir, flect, fract Start | Reading Level 7 Reading · Lesson 1 · A word part that unlocks new wo Start",
+  "G7-r7-1 1366 [Reading Level 7 Reading · Lesson 1 · A word part that unlock]: reading/r7-1 answered with 109 real mouse clicks (misses on, 900 ms before each) in 122 s; its game opened: /games/word-tower/index.html?skill=RDG.L07.01&from=lesson",
+  "G7-r7-1 1366 [Reading Level 7 Reading · Lesson 1 · A word part that unlock]: word-tower played to its end after 73 s, 17 answer taps, 5 screen buttons; server: 1 start, 8 saves accepted, 0 refused; save keys ok,paid,cents,balance,today",
+  "G7-r7-1 1366 [Reading Level 7 Reading · Lesson 1 · A word part that unlock]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)",
+  "G7-r7-1 1366 [Reading Level 7 Reading · Lesson 1 · A word part that unlock]: back on his desk, Reading now shows the next lesson: Reading Level 7 Reading · Lesson 2 · How a character changes Start",
+  "G7-r7-1 1366: the server moved him on: READING -> reading-r7-2",
+  "G7-r7-1 1366: fresh sign-in desk: Math Add and subtract rational numbers Start | Word Study Level 7 Word Study · Unit 1 · Latin spir, flect, fract Start | Reading Level 7 Reading · Lesson 2 · How a character changes Start"
+ ],
+ "notes": [
+  "G7-r7-1 1366: his day gives 3 lessons: MATH g7-math-rat8a, WORDS g7-words-ws1, READING reading-r7-1 | none: GRAMMAR: Not part of your work yet.",
+  "server said no to v2Comeback: v2Comeback is not defined",
+  "server said no to v2Comeback: v2Comeback is not defined",
+  "server said no to v2Comeback: v2Comeback is not defined"
+ ]
+}

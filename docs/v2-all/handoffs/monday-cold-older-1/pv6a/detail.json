@@ -1,0 +1,213 @@
+{
+ "games": [
+  {
+   "boy": "G5-pv6a",
+   "W": 1366,
+   "lesson": "g5-math/pv6a",
+   "line": "yard played to its end after 143 s, 21 answer taps, 2 screen buttons; server: 2 start, 1 saves accepted, 0 refused; save keys ok,paid,cents,balance,today",
+   "res": {
+    "how": "played to its end",
+    "answers": 21,
+    "clicks": 2,
+    "detail": {
+     "answers": 21,
+     "wrong": {
+      "s": 9.4,
+      "item": "M7#31",
+      "q": "POWERS OF TEN\n3 × 106 = ?",
+      "wrong": "wrong 3000003",
+      "shown": [
+       "Times 1,000,000: six zeros on. 3,000,000. Got it"
+      ],
+      "said": [
+       "Times 1,000,000: six zeros on. 3,000,000."
+      ]
+     },
+     "retry": {
+      "s": 29.7,
+      "idleSaid": [],
+      "hear": [
+       "What is fifty-two times ten to the fourth?"
+      ],
+      "stillOn": [],
+      "after": {
+       "shown": [],
+       "said": [
+        "What is fifty-two times ten to the fourth?",
+        "What is fifty-two times ten to the fourth?",
+        "What is seven times ten to the second?"
+       ]
+      }
+     },
+     "blocked": [],
+     "clicks": [
+      "13.5 #gotit",
+      "142.3 Back to the lesson"
+     ],
+     "says": [],
+     "pace": [
+      6.6,
+      0.8,
+      1.7,
+      14.7,
+      1.8,
+      1.3,
+      1.7,
+      0.4,
+      1.3,
+      1.1,
+      1.3,
+      0.4,
+      0.5,
+      1.5,
+      1.5,
+      2.1,
+      0.7,
+      0.6,
+      0.6,
+      2.3,
+      0.8
+     ],
+     "typed": [
+      "wrong 3000003",
+      "520000",
+      "700",
+      "3000000",
+      "built 10",
+      "9000000",
+      "81000",
+      "1250000",
+      "316 R 0",
+      "70000",
+      "5200",
+      "12500",
+      "7",
+      "36 R 0",
+      "350000",
+      "125000",
+      "125000000",
+      "207 R 15",
+      "52",
+      "80",
+      "4006000000",
+      "125"
+     ],
+     "how": "played to its end"
+    }
+   },
+   "saves": 1,
+   "acc": 1,
+   "ref": 0,
+   "why": {}
+  }
+ ],
+ "detail": [
+  {
+   "boy": "G5-pv6a",
+   "W": 1366,
+   "input": "keys",
+   "gname": "yard",
+   "detail": {
+    "answers": 21,
+    "wrong": {
+     "s": 9.4,
+     "item": "M7#31",
+     "q": "POWERS OF TEN\n3 × 106 = ?",
+     "wrong": "wrong 3000003",
+     "shown": [
+      "Times 1,000,000: six zeros on. 3,000,000. Got it"
+     ],
+     "said": [
+      "Times 1,000,000: six zeros on. 3,000,000."
+     ]
+    },
+    "retry": {
+     "s": 29.7,
+     "idleSaid": [],
+     "hear": [
+      "What is fifty-two times ten to the fourth?"
+     ],
+     "stillOn": [],
+     "after": {
+      "shown": [],
+      "said": [
+       "What is fifty-two times ten to the fourth?",
+       "What is fifty-two times ten to the fourth?",
+       "What is seven times ten to the second?"
+      ]
+     }
+    },
+    "blocked": [],
+    "clicks": [
+     "13.5 #gotit",
+     "142.3 Back to the lesson"
+    ],
+    "says": [],
+    "pace": [
+     6.6,
+     0.8,
+     1.7,
+     14.7,
+     1.8,
+     1.3,
+     1.7,
+     0.4,
+     1.3,
+     1.1,
+     1.3,
+     0.4,
+     0.5,
+     1.5,
+     1.5,
+     2.1,
+     0.7,
+     0.6,
+     0.6,
+     2.3,
+     0.8
+    ],
+    "typed": [
+     "wrong 3000003",
+     "520000",
+     "700",
+     "3000000",
+     "built 10",
+     "9000000",
+     "81000",
+     "1250000",
+     "316 R 0",
+     "70000",
+     "5200",
+     "12500",
+     "7",
+     "36 R 0",
+     "350000",
+     "125000",
+     "125000000",
+     "207 R 15",
+     "52",
+     "80",
+     "4006000000",
+     "125"
+    ],
+    "how": "played to its end"
+   }
+  }
+ ],
+ "fails": [],
+ "oks": [
+  "G5-pv6a 1366: desk shows his 4 lessons: Math Numbers to the billions Start | Word Study Level 5 Word Study · Unit 1 · Short vowels Start | Grammar Level 5 Grammar · Lesson 1 · Sentences and fragments Start | Reading Level 5 Reading · Lesson 1 · A mashal and its nimshal Start",
+  "G5-pv6a 1366 [Math Numbers to the billions Start]: g5-math/pv6a answered with 181 real mouse clicks (misses on, 900 ms before each) in 216 s; its game opened: /games/yard/index.html?skill=MATH.PV.L06.01&from=lesson",
+  "G5-pv6a 1366 [Math Numbers to the billions Start]: yard played to its end after 143 s, 21 answer taps, 2 screen buttons; server: 2 start, 1 saves accepted, 0 refused; save keys ok,paid,cents,balance,today",
+  "G5-pv6a 1366 [Math Numbers to the billions Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)",
+  "G5-pv6a 1366 [Math Numbers to the billions Start]: back on his desk, Math now shows the next lesson: Math Multiply by 2 digits Start",
+  "G5-pv6a 1366: the server moved him on: MATH -> g5-math-mul6",
+  "G5-pv6a 1366: fresh sign-in desk: Math Multiply by 2 digits Start | Word Study Level 5 Word Study · Unit 1 · Short vowels Start | Grammar Level 5 Grammar · Lesson 1 · Sentences and fragments Start | Reading Level 5 Reading · Lesson 1 · A mashal and its nimshal Start"
+ ],
+ "notes": [
+  "G5-pv6a 1366: his day gives 4 lessons: MATH g5-math-pv6a, WORDS g5-words-ws1, GRAMMAR grammar-g5-1, READING reading-r5-1",
+  "server said no to v2Comeback: v2Comeback is not defined",
+  "server said no to v2Comeback: v2Comeback is not defined",
+  "server said no to v2Comeback: v2Comeback is not defined"
+ ]
+}
