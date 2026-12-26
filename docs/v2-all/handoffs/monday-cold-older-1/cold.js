@@ -108,6 +108,10 @@ module.exports = async function (browser) {
     const said = () => gfr.evaluate(() => (window.__said || []).slice()).catch(() => []);
     const shown = () => gfr.evaluate(() => [...document.querySelectorAll('[class*=why], [class*=miss], [class*=hint], [class*=fix], [id*=why], [class*=teach], [class*=help]')]
       .filter(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && !e.hidden).map(e => e.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean).filter((t, i, a) => a.indexOf(t) === i).slice(0, 4)).catch(() => []);
+    const build = async (r, num) => { const PV = { m: 1000, h: 100, t: 10, o: 1 }; let left = Number(num);
+      for (const k of r.ks) { for (let i = 0; i < 9; i++) { const h = await gfr.$('.yd-pm[data-k="' + k + '"][data-d="-1"]'); if (!h || await h.evaluate(e => e.disabled)) break; await press(h, 'less ' + k); } }
+      for (const k of r.ks) { const n = Math.floor(left / PV[k]); left -= n * PV[k]; for (let i = 0; i < n; i++) { const h = await gfr.$('.yd-pm[data-k="' + k + '"][data-d="1"]'); if (h) await press(h, 'more ' + k); } }
+      const sd = await gfr.$('#send'); if (sd) await press(sd, 'Send the slip'); d.typed.push('built ' + num); return true; };
     let lastA = 0, phase = 'first';
     while (Date.now() - t0 < GAME_MS) {
       if (gfr.isDetached() || !pg.frames().includes(gfr)) { d.how = 'played to its end'; break; }
@@ -129,7 +133,9 @@ module.exports = async function (browser) {
         const hear = bySel('#hear') || [...document.querySelectorAll('button')].find(x => vis(x) && /🔊|hear|again/i.test(x.textContent + (x.getAttribute('aria-label') || '')));
         if (hear) hear.setAttribute('data-jx', 'hear');
         if (gname === 'yard') { const s = G.state(); if (!s.armed || !s.cur) return { wait: 'arm', live }; const right = String(G.B.judge(s.cur.lv, s.cur.i, '__').right);
-          return { kind: 'type', right, item: s.cur.lv + '#' + s.cur.i, op: s.cur.op, pad: !!document.querySelector('.yd-pad'), q: (bySel('.yd-qt') || {}).innerText }; }
+          const q = (bySel('.yd-qt') || {}).innerText; if (bySel('.yd-pegs')) { const ks = [...document.querySelectorAll('.yd-peg[data-k]')].filter(vis).map(e => e.dataset.k); const sd = bySel('#send'); if (sd) mark(sd, 'send');
+            return { kind: 'pegs', right, ks, item: s.cur.lv + '#' + s.cur.i, op: s.cur.op, q }; }
+          return { kind: 'type', right, item: s.cur.lv + '#' + s.cur.i, op: s.cur.op, pad: !!document.querySelector('.yd-pad'), q }; }
         if (gname === 'switch-yard') { const s = G.state(); if (!s.armed || !s.cur) return { wait: 'arm', live }; const right = G.B.judge(s.cur.lv, s.cur.i, '').right, it = G.B.item(s.cur.lv, s.cur.i), k = it.levers.indexOf(right);
           const ok = bySel('.sw-lv[data-k="' + k + '"]'), no = [...document.querySelectorAll('.sw-lv[data-k]')].find(e => vis(e) && e !== ok && !e.disabled);
           if (!ok) return { wait: 'no lever' }; mark(ok, 'right'); if (no) mark(no, 'wrong'); return { kind: 'tap', right: String(right), item: s.cur.lv + '#' + s.cur.i, wrongText: no && no.textContent.trim() }; }
@@ -144,7 +150,8 @@ module.exports = async function (browser) {
       const n0 = (await said()).length;
       if (phase === 'first') {   /* one wrong answer on purpose */
         await snap('1-item'); let did = false;
-        if (r.kind === 'type') { const wr = r.right.replace(/\d(?=\D*$)/, m => String((+m + 3) % 10)); for (const c of wr.replace(/[^0-9.]/g, '')) await pg.keyboard.press(c === '.' ? 'Period' : c); await pg.keyboard.press('Enter'); d.typed.push('wrong ' + wr); did = true; }
+        if (r.kind === 'pegs') { did = await build(r, Number(r.right) + 1); }
+        else if (r.kind === 'type') { const wr = r.right.replace(/\d(?=\D*$)/, m => String((+m + 3) % 10)); for (const c of wr.replace(/[^0-9.]/g, '')) await pg.keyboard.press(c === '.' ? 'Period' : c); await pg.keyboard.press('Enter'); d.typed.push('wrong ' + wr); did = true; }
         else { const h = await handle('wrong'); if (h) { did = await press(h, 'wrong answer ' + r.wrongText); } }
         if (!did) { d.wrong = { s: sec(), note: 'no wrong control found', item: r.item }; phase = 'done'; continue; }
         await pg.waitForTimeout(2500); const sh = await shown(), sp = (await said()).slice(n0);
@@ -156,7 +163,8 @@ module.exports = async function (browser) {
         d.retry = { s: sec(), idleSaid, hear: hh ? (hearOk && hearOk.length ? hearOk : ['(no line)']) : 'no sound button', stillOn: (await shown()) }; await snap('3-slow-retry');
         phase = 'right'; }
       const p0 = Date.now();
-      if (r.kind === 'type') { if (phase === 'right') { for (let i = 0; i < 14; i++) await pg.keyboard.press('Backspace'); }
+      if (r.kind === 'pegs') await build(r, r.right);
+      else if (r.kind === 'type') { if (phase === 'right') { for (let i = 0; i < 14; i++) await pg.keyboard.press('Backspace'); }
         for (const c of r.right.replace(/[^0-9.]/g, '')) await pg.keyboard.press(c === '.' ? 'Period' : c); await pg.keyboard.press('Enter'); d.typed.push(r.right); }
       else { const h = await handle('right'); if (!h) { await pg.waitForTimeout(300); continue; } await press(h, 'right answer ' + r.right); }
       d.answers++; lastA = Date.now(); if (phase === 'right') { phase = 'done'; await pg.waitForTimeout(1800); d.retry.after = { shown: await shown(), said: (await said()).slice(-3) }; }

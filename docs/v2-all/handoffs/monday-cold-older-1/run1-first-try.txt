@@ -1,0 +1,19 @@
+note G5-pv6a 1366: his day gives 4 lessons: MATH g5-math-pv6a, WORDS g5-words-ws1, GRAMMAR grammar-g5-1, READING reading-r5-1
+note G6-g6-1 390: his day gives 4 lessons: MATH g6-math-exp7, WORDS g6-words-ws1, GRAMMAR grammar-g6-1, READING reading-r6-1
+note G7-r7-1 1366: his day gives 3 lessons: MATH g7-math-rat8a, WORDS g7-words-ws1, READING reading-r7-1 | none: GRAMMAR: Not part of your work yet.
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G5-pv6a 1366: desk shows his 4 lessons: Math Numbers to the billions Start | Word Study Level 5 Word Study · Unit 1 · Short vowels Start | Grammar Level 5 Grammar · Lesson 1 · Sentences and fragments Start | Reading Level 5 Reading · Lesson 1 · A mashal and its nimshal Start
+ok   G5-pv6a 1366 [Math Numbers to the billions Start]: g5-math/pv6a answered with 181 real mouse clicks (misses on, 900 ms before each) in 214 s; its game opened: /games/yard/index.html?skill=MATH.PV.L06.01&from=lesson
+FAIL G5-pv6a 1366 [Math Numbers to the billions Start]: yard did not end in 25 min after 1502 s, 465 answer taps, 1 screen buttons; server: 2 start, 0 saves accepted, 0 refused
+FAIL G5-pv6a 1366 [Math Numbers to the billions Start]: the server never got v2bFinished
+FAIL G5-pv6a 1366 [Math Numbers to the billions Start]: back on his desk the Math tile did not move on: "Math Numbers to the billions Start"
+ok   G5-pv6a 1366: the server moved him on: MATH -> g5-math-mul6
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G5-pv6a 1366: fresh sign-in desk: Math Multiply by 2 digits Start | Word Study Level 5 Word Study · Unit 1 · Short vowels Start | Grammar Level 5 Grammar · Lesson 1 · Sentences and fragments Start | Reading Level 5 Reading · Lesson 1 · A mashal and its nimshal Start
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6-g6-1 390: desk shows his 4 lessons: Math Powers and the order of operations Start | Word Study Level 6 Word Study · Unit 1 · Greek roots Start | Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Start | Reading Level 6 Reading · Lesson 1 · Get ready to read Start
+FAIL G6-g6-1 390: crashed: Error: page.waitForTimeout: Target page, context or browser has been closed
+FAIL G7-r7-1 1366: crashed: Error: browser.newContext: Target page, context or browser has been closed
+calls: msSignInCode v2bMyDay v2Comeback v2bOpened v2LessonStart v2LessonSave v2GameStart
+FAILS 5
+OKS 5
