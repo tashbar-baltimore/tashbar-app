@@ -58,5 +58,9 @@
 - `waiter.js` (the reviewer's probe, copied here; MODE=wait: one own right, every other item waited out) @1366: more7, giveme, jump each **1 star, passed false, no Next**, sent [true]: FAILS 0.
 - miss-stays.js more7, giveme @1366 FAILS 0; k-numbers-peek.js FAILS 0.
 
+## Proof 4 (after REV-K1-NUMBER-OVERHAUL-3 NOT PASSED, MUST-1 + SHOULD)
+- **Graduation:** `grad-mixed.html` had its own star rule that dropped every 'help'; the reviewer's `KN-GRAD-WAIT.patch` applied (only the together item left out). waiter MODE=wait grad-mixed @1366 and @390: 1 star, passed false (its Next goes to the practice page, not ahead). k-numbers-games grad-mixed FAILS 0. No other scored page has its own star rule (openers are not scored).
+- **waiter.js now fails** when waiting out 2+ items earns 2+ stars or the pass (REV-3 SHOULD).
+
 ## Next
 - Fresh review seat REV-K1-NUMBER-OVERHAUL (not me), on the newest exact commit in the seat row.

@@ -43,6 +43,7 @@ const handAt = pg => pg.evaluate(() => { const r = document.getElementById('hand
       await pg.waitForTimeout(1500);
       const s = await pg.evaluate(() => ({ res: FR.S.results.slice(), first: FR.S.first, helpedN: FR.S.helpedN, rounds: FR.S.rounds, stars: FR.S.stars, saved: FR.S.saved, sent: window.__sent.slice(), end: window.__end, next: !document.getElementById('next').hidden }));
       console.log(tag + ' ' + Math.round((Date.now() - t0) / 1000) + 's own-answered ' + own + ' waited ' + waited + ' ' + JSON.stringify(s));
+      if ((process.env.MODE || 'wait') === 'wait' && waited >= 2 && (s.stars >= 2 || (s.saved && s.saved.passed))) bad(tag + ' waiting for the hand earned ' + s.stars + ' stars / passed ' + !!(s.saved && s.saved.passed) + ' (REV-3 SHOULD: the probe fails on it)');
     } catch (e) { bad(tag + ' ' + String(e).slice(0, 200)); }
     if (errs.length) bad(tag + ' page errors ' + errs.join('; '));
     await ctx.close();
