@@ -1,0 +1,8 @@
+Probe: hh.js from docs/v2-all/handoffs/rev-fix-harbour-halfend/ (lesson opens Harbour via HALF.open, made-up boy, EXTRA=22 real taps on Open the gate 120 ms apart once the 12th lock counts), FAST=700. Builds on candidate 77a714a33: c = candidate, g = + HARBOUR-HALFEND-2.patch, m = g with the guard mutated to R.done > RUN.
+c-1366-x: {"cnt":{"reports":0,"rights":0,"payoffs":2,"locks":25,"done":13},"extraN":22,"extraDone":13,"LES":"g6-math/dec7","W":1366,"answers":12,"errs":[],"half":[]}
+g-1366-x: {"cnt":"frame gone","extraN":22,"extraDone":12,"LES":"g6-math/dec7","W":1366,"answers":12,"errs":[],"half":["296.8s half-done"]}
+m-1366-x: {"cnt":{"reports":0,"rights":0,"payoffs":2,"locks":25,"done":13},"extraN":22,"extraDone":13,"LES":"g6-math/dec7","W":1366,"answers":12,"errs":[],"half":[]}
+g-390-x: {"cnt":"frame gone","extraN":22,"extraDone":12,"LES":"g6-math/dec7","W":390,"answers":12,"errs":[],"half":["227.2s half-done"]}
+g-390-dec8-x: {"cnt":"frame gone","extraN":22,"extraDone":12,"LES":"g7-math/dec8","W":390,"answers":12,"errs":[],"half":["236.5s half-done"]}
+g-1366-replay (replay-probe.js, fdp7): end card -> "Play on" -> first right answer of the new run counts: {"done":1,"lv":"P2"}
+harbour.js kit on g: FAILS 0

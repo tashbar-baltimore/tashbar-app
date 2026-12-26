@@ -1,0 +1,32 @@
+{
+ "cnt": {
+  "reports": 0,
+  "rights": 0,
+  "payoffs": 2,
+  "locks": 25,
+  "done": 13
+ },
+ "LES": "g6-math/dec7",
+ "W": 1366,
+ "answers": 12,
+ "endS": 286.6,
+ "backS": 287.8,
+ "shutS": null,
+ "card": "The boat is at the top! ★★★ 12 of 12 locks right the first time You mastered it! Best run: 12 in a row · Locks climbed in all: 12 · Buoys: 3 of 21 River time: 193.5 s · Rocks bumped: 9 · Shortcuts: 1 · Beat your best: 3 times Back to the lesson Play on",
+ "errs": [],
+ "msgs": [],
+ "ui": [
+  {
+   "s": -0.1,
+   "len": 2266,
+   "head": "<div class=\"hb-play hb-c5\" id=\"play\" sty",
+   "st": "    at start (http://v2.test/games/harbour/game.js:88:24) |     at http://v2.test/games/harbour/game.js:394:38 |     at http://v2.test/games/harbour/game.js:395:3"
+  },
+  {
+   "s": 286.3,
+   "len": 920,
+   "head": "<div class=\"hb-end\" style=\"background-im",
+   "st": "    at Object.card [as onDone] (http://v2.test/games/harbour/game.js:380:28) |     at HTMLButtonElement.close (http://v2.test/stage/game-kit.js:148:129) |     at eval (eval at evaluate (:311:30), <anonymous>:6:299)"
+  }
+ ]
+}

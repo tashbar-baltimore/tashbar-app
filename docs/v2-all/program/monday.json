@@ -303,9 +303,10 @@
   },
   "REV-DESK-STEPNOW-3": "session_01T4M7XnZTz6DF62uWZKaGGp: DONE 2026-12-26 11:12 UTC, exact d650fee9b NOT PASSED (1 MUST with tested fix STEPNOW-HERE.patch, 1 SHOULD); record docs/v2-gallery/reviews/rev-desk-stepnow-3.json",
   "REV-FIX-HARBOUR-HALFEND-2": {
-   "status": "TAKEN",
+   "status": "PASSED",
    "by": "session_016N866reQwYaBYvAnTjJq5X",
-   "at": "2026-12-26T10:53Z"
+   "at": "2026-12-26T11:14Z",
+   "record": "docs/v2-all/reviews/REV-FIX-HARBOUR-HALFEND-2.md"
   }
  },
  "owner": {
