@@ -1,0 +1,12 @@
+{
+  "seat": "REV-KABC-HOME-EXIT (fresh review of JOURNEY-K1 MUST-1 fix KABC-HOME-EXIT.patch)",
+  "reviewer": "session_01T5wrco47A5hZZ6LhGnpp1T (fresh: wrote none of K ABC, half.js or the patch)",
+  "builder": "session_012D4Av6HF3r7TXAumKnNgpV",
+  "commit": "de78e9bcf (claude/v2-core-candidate) + docs/v2-all/handoffs/journey-k1/KABC-HOME-EXIT.patch; reviewed-and-fixed result on claude/rev-kabc-home-exit",
+  "date": "2026-12-26",
+  "verdict": "PASSED WITH ONE ADDED CONDITION (1 MUST found and fixed by the reviewer, 0 SHOULD, 0 NIT).",
+  "MUST-1": "Finished, Home during the last spoken praise (stars up, __abc.name 'end', #end not on yet) posted {half:'exit'}: the lesson asks him to play the whole game again. Fixed: also done when window.__abc.name === 'end'.",
+  "results": { "patch only 1366": "FAILS 1 (the MUST)", "patch + fix 1366 and 390": "FAILS 0, 10 ok" },
+  "how": "Read play.html, game.js G.done, half.js close/exit. home-probe.js plays the real Picture Train (u1 train) in a full-screen lesson frame with the kit's play() and a real mouse; Home early, Home in the praise window, Home and Next on the end card, and the game on its own.",
+  "no_deploy": true
+}
