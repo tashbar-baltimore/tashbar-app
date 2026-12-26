@@ -53,5 +53,10 @@
 - peek-coach.js FAILS 0; k-numbers-peek.js FAILS 0; k-numbers-games on the 12 coached pages: see the board row.
 - Patches refreshed: `KN-COACH.patch` (k-numbers files, v2-all unchanged there since c2599b1) and `KN-COACH-on-fix-k-game-pay-2.patch` (both apply clean).
 
+## Proof 3 (after REV-K1-NUMBER-OVERHAUL-2 NOT PASSED, MUST-1)
+- **Waiting for the hand earns no stars:** the reviewer's `KN-WAIT-NO-STARS.patch` applied as given (frame.js): only the together item leaves the star count and the bonus count (`togN`); an item he waited out stays in the count as not first try. **Peek** the same (peek.html: `togN` in stars and bonus).
+- `waiter.js` (the reviewer's probe, copied here; MODE=wait: one own right, every other item waited out) @1366: more7, giveme, jump each **1 star, passed false, no Next**, sent [true]: FAILS 0.
+- miss-stays.js more7, giveme @1366 FAILS 0; k-numbers-peek.js FAILS 0.
+
 ## Next
 - Fresh review seat REV-K1-NUMBER-OVERHAUL (not me), on the newest exact commit in the seat row.
