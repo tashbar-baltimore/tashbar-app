@@ -1,0 +1,17 @@
+{
+  "seat": "REV-DESK-STEPNOW",
+  "exact": "25c62f989e67e2a869d985675e874cb37a3057a9",
+  "builder": "COORD session_01JPKZXHCAZ6Jw2Y2MzeX8iG",
+  "reviewer": "Enterprise session_01JPKZXDSYPw7HZBdZUg2t7c. Disclosure: I wrote DIAG-RUN13-DESK (diagnosed the earlier timing failure, proposed a test-only patch); I did not build this guard.",
+  "when": "2026-12-26 04:25 UTC",
+  "verdict": "NOT PASSED",
+  "musts": [
+    "MUST-1: the guard does not fire on a slow machine. His work comes during the road's 'enter' mode (the gate zoom), at about 0.05 to 2 s. The one-shot 4 s timer then finds mode 'enter', and the test /^(arrive|wait)$/ fails, so 'stepnow' is never set. Frames held at 2 a second, made-up K and G1 boys, real sign-in: modes enter at 0.05 s, arrive at 25.6 s, ready at 61.5 s. The gold Start is first on screen at 62.1 s (1366) and 54.2 s (390). The unchanged play-k1 Start check FAILS 4 of 4 (K and G1 at 1366 and 390). CPU slowed 8 times: Start at 17.3 s after sign-in (15 s after his work), desk at 26 s. Normal speed, 1366: the timer happened to fire as 'arrive' began, so Start showed at 5.8 s but slid with the camera (36 moves). Playwright's first click timed out on it ('not stable'), and the desk opened at 25.4 s. Adding 'enter' to the test alone is not enough: during 'enter' the road does not place the step (door hidden), so Start is still off screen at 5 s."
+  ],
+  "fix_tested": "STEPNOW-ENTER.patch (index.html +3 -2, play-k1.js +3): 'enter' joins arrive/wait in the timer and in the mode hook; while body.stepnow and not at the doors, the step Start is pinned bottom centre (position fixed, like the phone and flat layouts) and visible. play-k1 gains a check that his gold Start is on screen and hit-testable within 14 s of coming in. Results: 2 frames a second, K and G1 at 1366 and 390: Start shown and hit at 4.0 s after sign-in (work at 0.05 s), steady by 4.3 to 4.5 s, desk by a real click at 5.2 to 5.3 s; CPU slowed 8 times: Start 4.2 s after his work, desk 5.8 to 8.1 s; normal speed: desk at 5.4 to 6.8 s; full play-k1.js at normal speed with the patch: 32 ok, FAILS 0. Mutations: go() ignoring @today on the patch, 2 frames a second: 'Start did not open his desk' FAIL; the new check on the exact index.html at 2 frames a second: FAIL 'his gold Start was not on the screen to tap 14 s after he came in ... road enter'.",
+  "shoulds": [
+    "On a slow machine the pinned Start sits over the code coins, which are still drawn while the gate zooms. It is on top and a tap reaches it (hit test), but it would look cleaner if the coins hid when his code is accepted.",
+    "With the patch, on a normal machine Start shows at the bottom from 4 s, then moves up to the step when he reaches the doors. That is one move, not a slide."
+  ],
+  "notes": "1.0 untouched. Made-up boys from the test only. Nothing deployed. Probe: play-k1-mon.js (FPS=2 holds requestAnimationFrame; PK1SLOW=8 is the candidate's own CPU slow-down; STOPDESK=1 stops after the desk)."
+}
