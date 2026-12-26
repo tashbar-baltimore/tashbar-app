@@ -46,6 +46,7 @@ function sfx(k, rate) { W.sfx.push(k); if (FAST || muted) return; try { const a 
 const TTS = 'https:' + '/' + '/' + 'tts-q26c275eaa-uk.a.run.app', vcache = {};
 let vtok = 0, audio = null, talking = false;
 function hush() { vtok++; if (talking) W.cuts.push(W.said[W.said.length - 1]); talking = false; try { if (audio) audio.pause(); } catch (e) {} audio = null; try { speechSynthesis.cancel(); } catch (e) {} }
+function hushNum() { if (!talking || !/^\d+$/.test(W.said[W.said.length - 1] || '')) return; vtok++; talking = false; try { if (audio) audio.pause(); } catch (e) {} audio = null; try { speechSynthesis.cancel(); } catch (e) {} }   /* a number he has counted past: stopped quietly */
 function say(t) {   /* one line, in the school's teacher voice, else the device voice; resolves when it ends (or a safe time) */
   W.said.push(t); if (FAST) return Promise.resolve();
   const my = vtok; talking = true; $('guide').classList.add('talk'); $('guide').src = '../art/mendy-talk.png';
@@ -67,7 +68,7 @@ async function talk(lines, keepAsk) {   /* a new set of lines stops the old set;
 }
 const W = window.__pilot = { mission: 0, phase: 'start', said: [], cuts: [], sfx: [], ask: [], items: [], stars: [0, 0, 0], idle: 0, again: 0, misses: 0, streak: 0, lights: 0, done: false, target: null };
 $('again').onclick = () => { W.again++; if (W.ask.length) talk(W.ask); };   /* the TASK again, never the last praise */
-$('home').onclick = () => { hush(); try { window.parent.postMessage('half-done', location.origin); } catch (e) {} if (window.parent === window) history.back(); };
+$('home').onclick = () => { hush(); try { window.parent.postMessage(W.result ? 'half-done' : { half: 'exit' }, location.origin); } catch (e) {} if (window.parent === window) history.back(); };   /* REV-K1-SHAPE-OVERHAUL SHOULD-1: before the end card, Home is an exit, never 'played' */
 
 /* ================= the hand, the guide, sparks ================= */
 const hand = $('hand');
@@ -185,7 +186,7 @@ function buildItem(svg, B, p, mode, drawn) {
     const fill = (b, how) => { b.classList.add('gone'); slot.remove(); outline.remove(); if (qm) qm.remove(); slotGeom(p.k, p.g, svg, 'fill', b._d.color); };
     const finish = async (b, how) => { onDrop = null; idleFn = null; targets = []; handOff(); fill(b, how); const m = mid(board);
       if (how === 'own') { sfx('right'); earned(m.x, m.y); } else { sfx('right'); cheer(m.x, m.y); }
-      const turned = b._d.rot && Math.abs(b._d.rot) % 360 !== 0 && p.k !== 'circle';
+      const SYM = { circle: 1, square: 90, rect: 180, hex: 60, tri: 120 }, turned = b._d.rot && SYM[p.k] !== 1 && Math.abs(b._d.rot) % (SYM[p.k] || 360) !== 0;   /* REV NIT: a square turned 90 looks the same: not 'turned' */
       await talk(how === 'own' ? [praise() + ' A ' + nm + '.', ...(turned ? ['Turned, it is still a ' + nm + '.'] : [])] : how === 'demo' ? ['A ' + nm + '.'] : ['A ' + nm + '!']);
       resolve(item); };
     const show = async (lines) => {   /* the hand takes the right piece to the spot (demo, guided help, reteach) */
@@ -211,7 +212,7 @@ function starsFor(misses, own, right) { if (!own) return 1; return misses <= 1 &
 
 /* ================= mission 2: load the train, count, which car has the most ================= */
 async function mission2() {
-  W.mission = 2; setStars(); if (board) board.remove(); board = null; let misses = 0, own = 0, right = 0;
+  W.mission = 2; setStars(); if (board) board.remove(); board = null; let misses = 0, own = 0, right = 0; const fresh = [];
   for (let round = 0; round < 2; round++) {
     const kinds = shuffle(['tri', 'square', 'circle', 'rect', 'hex']).slice(0, 3);
     const counts = shuffle([3, 2, 1]);
@@ -223,11 +224,14 @@ async function mission2() {
     if (round === 0) await talk(['Load the train.', 'Same shape, same car.']);
     for (let i = 0; i < pieces.length; i++) {
       const mode = round === 0 && i === 0 ? 'demo' : round === 0 && i === 1 ? 'guided' : 'own';
-      const r = await loadItem(pieces[i], carEls, mode); if (mode === 'own') { own++; if (r.first) right++; misses += r.misses; }
+      const r = await loadItem(pieces[i], carEls, mode); if (mode === 'own') { own++; if (r.first) right++; misses += r.misses; if (r.helped) fresh.push(pieces[i].k); }
     }
     /* count each car by touching each piece */
     for (const c of carEls) { await countCar(c); }
     const r = await mostItem(carEls, round === 1 ? 'fewest' : 'most'); own++; if (r.first) right++; misses += r.misses;
+    /* REV-K1-SHAPE-OVERHAUL SHOULD-4: a shape he was shown after two misses comes again as a NEW piece of his own (after the count, so the counts stay as asked) */
+    if (fresh.length) { targets = []; carEls.forEach((c) => makeTarget(c)); }   /* the most/fewest step cleared the drop targets */
+    while (fresh.length) { const k = fresh.shift(); await talk(['One more!']); const r2 = await loadItem({ k, v: Math.floor(rnd() * 4), rot: pick([0, 20, 45, -30]), scale: pick([0.8, 1]), color: pick(COLORS) }, carEls, 'own'); own++; if (r2.first) right++; misses += r2.misses; }
     cars.remove(); board = null;
   }
   if (tray) tray.remove(); tray = null; W.stars[1] = starsFor(misses, own, right); setStars(); return { own, right, misses };
@@ -263,7 +267,7 @@ function countCar(c) {   /* he touches each piece once; each touch says the next
     W.ask = ['Count the ' + nm + '.', 'Touch each one.']; await talk(W.ask);
     W.pts = () => ({ count: ins.map((x) => Object.assign(mid(x), { done: !!x._c })) });
     ins.forEach((x) => { x._car = c; x.style.cursor = 'pointer'; x.setAttribute('tabindex', '0'); x.setAttribute('role', 'button');
-      const tap = async (e) => { if (W.phase !== 'count' || x._car !== c) return; e.stopPropagation(); act(); if (x._c) { talk(['We counted that one.']); return; } x._c = ++n; el('b', { text: n }, x); sfx('count', 0.9 + n * 0.1); say(String(n));
+      const tap = async (e) => { if (W.phase !== 'count' || x._car !== c) return; e.stopPropagation(); act(); if (x._c) { talk(['We counted that one.']); return; } x._c = ++n; el('b', { text: n }, x); sfx('count', 0.9 + n * 0.1); hushNum(); say(String(n));   /* REV-K1-SHAPE-OVERHAUL SHOULD-2: a new number stops the last one, never on top of it */
         if (n === ins.length) { idleFn = null; c.classList.remove('glow'); ins.forEach((y) => { y.removeAttribute('tabindex'); y.style.cursor = ''; }); await wait(700); c._count = n; await talk([cap(WORDS[n] || String(n)) + ' ' + nm + '.']); resolve(); } };
       x.addEventListener('click', tap); x.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(e); } }); });
     idleFn = () => { const nx = ins.find((x) => !x._c); if (nx) { const m = mid(nx); handTo(m.x, m.y, true); } talk(W.ask); };   /* counting is taught, not judged */

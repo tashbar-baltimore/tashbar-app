@@ -37,6 +37,9 @@ module.exports = async function (browser) {
       const words0 = await pg.evaluate(() => document.body.innerText.split(/\s+/).filter(Boolean).length);
       if (words0 > 6) bad(L + ': the first screen has ' + words0 + ' words for a boy who cannot read');
       if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, 'ksp-' + w + '-0-start.png') });
+      if (!touch) {   /* REV-K1-SHAPE-OVERHAUL SHOULD-1: Home before the end is an exit ({half:'exit'}), never 'half-done' (played) */
+        const hm = await pg.evaluate(() => new Promise((res) => { const got = []; addEventListener('message', (e) => got.push(e.data)); history.back = () => {}; document.getElementById('home').click(); setTimeout(() => res(got), 300); }));
+        if (JSON.stringify(hm) !== JSON.stringify([{ half: 'exit' }])) bad(L + ": Home before the end posted " + JSON.stringify(hm)); }
       if (touch) { const b = await pg.locator('#start').boundingBox(); await pg.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); } else { await pg.focus('#start'); await pg.keyboard.press('Enter'); }
       /* ---------- mission 1 ---------- */
       let planned = { m1miss: false, idleDone: false, againDone: false, keysDone: false }, shot1 = false;
@@ -80,7 +83,7 @@ module.exports = async function (browser) {
       if (new Set(pos).size < 2) bad(L + ': the right piece is always in the same place');
       if (s.stars[0] < 1) bad(L + ': mission 1 has no stars');
       /* ---------- mission 2 ---------- */
-      let carMiss = false, shot2 = false;
+      let m2dbl = false, carMiss = false, shot2 = false;
       for (let guard = 0; guard < 80; guard++) {
         s = await S(); if (s.mission === 3 || s.done) break; if (s.mission !== 2) { await pg.waitForTimeout(60); continue; }
         const pt = await P(); if (process.env.KSP_DEBUG) console.error(s.phase, s.items.length, JSON.stringify(s.items.at(-1)), JSON.stringify(pt).slice(0, 200));
@@ -90,12 +93,17 @@ module.exports = async function (browser) {
           const it = s.items.at(-1); if (it.m !== 2 || it.mode === 'demo' || pt.pieces[0].gone) { await pg.waitForTimeout(60); continue; }
           if (SHOTS && !shot2 && it.mode === 'own') { shot2 = true; await pg.screenshot({ path: path.join(SHOTS, 'ksp-' + w + '-2-train.png') }); }
           const car = pt.cars.find((c) => c.k === pt.pieces[0].k), wc = pt.cars.find((c) => c.k !== pt.pieces[0].k), n0 = s.items.length;
+          if (it.mode === 'own' && carMiss && !m2dbl && it.misses === 0) {   /* REV-K1-SHAPE-OVERHAUL SHOULD-4: two misses in mission 2: the hand shows it, then a NEW piece of that shape later */
+            m2dbl = true; await drag(pt.pieces[0], wc); await pg.waitForTimeout(150); await until(() => !window.__pilot.talking, null, 8000).catch(() => {}); await pg.waitForTimeout(300); const p2 = await P(); if (!p2.pieces[0].gone) await drag(p2.pieces[0], wc);
+            await until((n) => window.__pilot.items.length > n || window.__pilot.phase === 'count', n0, 15000).catch(() => bad(L + ': the reteach in mission 2 did not go on')); continue; }
           if (it.mode === 'own' && !carMiss) { carMiss = true; await drag(pt.pieces[0], wc); await pg.waitForTimeout(120); const s2 = await S(); if (s2.items.at(-1).misses !== 1) bad(L + ': a wrong car was not a miss'); }
           await drag((await P()).pieces[0], car); await until((n) => window.__pilot.items.length > n || window.__pilot.phase === 'count', n0, 6000).catch(() => bad(L + ': a piece did not load'));
           continue; }
         await pg.waitForTimeout(60);
       }
       s = await S(); const m2 = s.items.filter((i) => i.m === 2);
+      { const hi = m2.findIndex((i) => i.helped), ci = m2.findIndex((i, n) => n > hi && (i.kind === 'most' || i.kind === 'fewest'));
+        if (hi < 0) bad(L + ': mission 2 had no reteach to check'); else if (!m2.slice(ci + 1).some((i) => i.kind === m2[hi].kind && i.mode === 'own' && !i.helped)) bad(L + ': no fresh ' + m2[hi].kind + ' piece after the mission 2 reteach'); }
       if (m2[0].mode !== 'demo' || m2[1].mode !== 'guided') bad(L + ': mission 2 does not start with a demo and a guided try');
       const cmp = m2.filter((i) => i.kind === 'most' || i.kind === 'fewest'); if (cmp.map((i) => i.kind).join() !== 'most,fewest' || !cmp.every((i) => i.first)) bad(L + ': most then fewest not asked, or the right car was not counted right: ' + JSON.stringify(cmp));
       const firstOwn = m2.find((i) => i.mode === 'own' && i.kind !== 'most'); if (!firstOwn || firstOwn.first) bad(L + ': the missed load counted as right');

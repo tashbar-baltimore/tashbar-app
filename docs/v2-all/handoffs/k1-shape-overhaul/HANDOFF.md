@@ -34,3 +34,11 @@ Fresh review (seat REV-K1-SHAPE-OVERHAUL; never me): cold play at 1366 keys/mous
 ## Open / waits
 - Not heard by ear (TTS teacher voice blocked here; device voice fallback). Not on a Chromebook.
 - No lesson opens it (private pilot). Routing g0-math/sort to mission 2 is COORD's call after review.
+
+## After REV-K1-SHAPE-OVERHAUL (PASSED as a pilot, 4 SHOULD): fixed
+- SHOULD-1: Home before the end card posts `{half:'exit'}`, never `'half-done'` (which half.js and the desk count as played). After the end card it is still `'half-done'`. COORD: half.js does not close on `{half:'exit'}` yet (shared code, not touched here). Until it does, the half.js safety exit stays the way out inside a lesson.
+- SHOULD-2: a new counting number stops the last number quietly (hushNum), so numbers never overlap.
+- SHOULD-3: counting pieces in the cars are 64 px at 1366 (were 50) and 46 px on the phone (were 40).
+- SHOULD-4: a mission 2 piece he was shown after two misses comes again, after the count, as a new piece of his own ("One more!"). The cars are made drop targets again for it.
+- NIT: "Turned, it is still a ..." is said only when the turn shows (a square at 90 or 180, a rectangle at 180, a hexagon at 60 and a triangle at 120 look the same).
+- Test: k-shapes-pilot.js checks Home = exit, and that a mission 2 double miss is followed by a fresh piece of that shape. 1366 and 390 ok, 0 FAIL.
