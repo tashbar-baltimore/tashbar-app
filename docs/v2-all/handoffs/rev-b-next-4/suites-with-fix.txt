@@ -1,0 +1,8 @@
+play-royal: 249 ok 0 fail
+journey-check: 26 ok 0 fail
+next.test: 114 ok 0 fail
+learning.test: 66 ok 0 fail
+academic-flow: 111 ok 0 fail
+new-reader-flow: 34 ok 0 fail
+returning-flow: 28 ok 0 fail
+run-precision: 20 ok 0 fail

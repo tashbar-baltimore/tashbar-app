@@ -1,0 +1,25 @@
+diff --git a/kriah-site/public/royal/journey.js b/kriah-site/public/royal/journey.js
+index be0e64f7..b4757d72 100644
+--- a/kriah-site/public/royal/journey.js
++++ b/kriah-site/public/royal/journey.js
+@@ -553,6 +553,7 @@ function gate(s, c){ if(s.done) return step(); const it = s.it; room(c.lesson, '
+       if(n >= 3){ c.passed = false;   // REV-B-NEXT MUST-1: the lamp waits for next time, but the chapter still ends on a success: one easy sign he knows
+         const NX = window.RoyalNext, e = knownToday(it.show, 1)[0] || (NX && NX.easySign ? NX.easySign(null, R().events, window.RoyalRecords ? window.RoyalRecords.dayOf(now()) : 0, it.show) : null);   // one sign he read alone today first
+         if(e) c.steps.splice(c.k + 1, 0, {t:'read', it:{show:e, say:namesOf(e), kind:'name'}, easy:true});
++        else c.steps.splice(c.k + 1, 0, {t:'repair', it, n:1, last:1});   // REV-B-NEXT-4: no sign he read alone yet: the gate's sign said together once, so the day still ends on a success
+         save(); return step(); }
+       if(n === 2){ const backs = [...new Set(String(it.show).split(/\s+/))].map(x => teachStepOf(x, c)).filter(Boolean).slice(0, 2);   // missed twice: back to the teaching of its signs, then the gate once more (still last)
+         if(backs.length){ c.steps.splice(c.k + 1, 0, ...backs.map(m => ({t:'teach', it:m, back:1})), {t:'gate', it}); save(); return step(); } }
+diff --git a/kriah-site/public/royal/learning/tests/academic-flow.js b/kriah-site/public/royal/learning/tests/academic-flow.js
+index 47836624..b1643296 100644
+--- a/kriah-site/public/royal/learning/tests/academic-flow.js
++++ b/kriah-site/public/royal/learning/tests/academic-flow.js
+@@ -66,7 +66,7 @@ async function run(b, profile, phone){ const W = phone ? 390 : 1366, T = s => `$
+   ok(!notTaught.length, Td(`decodable: every sign shown in lesson ${lesson} uses only what is taught by then` + (notTaught.length ? ' (' + [...new Set(notTaught)].slice(0, 4).join('; ') + ')' : '')));
+   ok(!loops, Td(`the chapter ends (${seen.length} steps), never loops`));
+   { const chx = await p.evaluate(() => window.RoyalJourney.reader().ch || {}), st = chx.steps || [], lg = st.map((x, i) => x && (x.t === 'gate' || x.t === 'eargate') ? i : -1).filter(i => i >= 0).pop();   // REV-B-NEXT-3: the gate stays last; a missed easy sign starts no chain
+-    const after = lg == null ? [] : st.slice(lg + 1).filter(x => x && /^(read|row|repair|teach|together)$/.test(x.t) && !(chx.passed === false && x.t === 'read' && x.easy))   /* after a third gate miss: one easy sign he knows, so the day ends on a success (MUST-1) */.map(x => x.t + ':' + (x.it && x.it.show));
++    const after = lg == null ? [] : st.slice(lg + 1).filter(x => x && /^(read|row|repair|teach|together)$/.test(x.t) && !(chx.passed === false && ((x.t === 'read' && x.easy) || (x.t === 'repair' && x.last))))   /* after a third gate miss: one easy sign he knows, so the day ends on a success (MUST-1) */.map(x => x.t + ':' + (x.it && x.it.show));
+     const easy = st.filter(x => x && x.t === 'read' && x.easy), rows = easy.filter(x => /\s/.test(String(x.it && x.it.show)));
+     ok(!after.length && !rows.length && easy.length <= 6, Td(`the gate is the last reading step (after it: ${after.join(' ') || 'nothing'}); easy signs: ${easy.length}, whole rows among them: ${rows.length}`)); }
+   const ev = (await p.evaluate(() => window.RoyalJourney.reader().events)).slice(ev0), ch = await p.evaluate(() => window.RoyalJourney.reader().ch);

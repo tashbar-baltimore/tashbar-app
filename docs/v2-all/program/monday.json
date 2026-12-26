@@ -239,13 +239,7 @@
   "FIX-BONUS-QUIET-TEST": "DONE (guard, not reproduced) session_01T5wrco47A5hZZ6LhGnpp1T: exact 8b5884c on claude/fix-bonus-quiet-test, tests/lib/bonustests.js only",
   "REV-FIX-BONUS-QUIET-TEST": "WITHDRAWN: same fix as FIX-KIT-FLAKES part 1 test-only 4af851740 (under REV-FIX-KIT-FLAKES-1T); COORD takes that one",
   "REV-FIX-HARBOUR-HALFEND": "FREE: a fresh session (not session_01T5wrco47A5hZZ6LhGnpp1T) reviews docs/v2-all/handoffs/journey-b2b-games/HARBOUR-HALFEND.patch on candidate 77a714a33: the page error at the end of Harbour's game half (game.js:255) is gone for g6-math-dec7, g6-math-fdp7, g7-math-dec8 at 1366 and 390, harbour.js passes, the last save keeps level and score; lock claude/claim-rev-fix-harbour-halfend",
-  "REV-B-NEXT-4": {
-   "state": "TAKEN",
-   "by": "session_01T5wrco47A5hZZ6LhGnpp1T",
-   "lock": "claude/claim-rev-b-next-4",
-   "exact": "ebeeeb627",
-   "at": "2026-12-26T09:06Z"
-  },
+  "REV-B-NEXT-4": {"state": "PASSED WITH ONE ADDED FIX", "by": "session_01T5wrco47A5hZZ6LhGnpp1T", "exact": "21e46fbb5", "record": "docs/v2-gallery/reviews/rev-b-next-4.json", "at": "2026-12-26T09:40Z"},
   "VERIFY-SW-START-1366": {
    "state": "DONE",
    "by": "session_01T5wrco47A5hZZ6LhGnpp1T",

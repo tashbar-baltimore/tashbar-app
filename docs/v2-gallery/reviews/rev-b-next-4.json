@@ -1,0 +1,27 @@
+{
+ "seat": "REV-B-NEXT-4",
+ "reviewer": "session_01T5wrco47A5hZZ6LhGnpp1T",
+ "fresh": true,
+ "exact": "ebeeeb627",
+ "base": "c2c4bdb71",
+ "verdict": "PASSED WITH ONE ADDED FIX",
+ "fixed_on": "claude/rev-b-next-4 @ 21e46fbb5",
+ "should_fixed": [
+  "REV-B-NEXT-3 SHOULD-1 gate last: forced gap miss -> gate, run, end",
+  "REV-B-NEXT-3 SHOULD-2 no chain: 2 single easy signs, 0 whole rows"
+ ],
+ "must": [
+  {
+   "id": "MUST-1",
+   "what": "a reader who read nothing alone right ends the chapter on 'notyet gate' after 3 gate misses (c2c4bdb71 ended on 'right repair' by accident)",
+   "fix": "no easy sign -> the gate's sign said together once",
+   "after": "last read 'right repair', 1366 and 390"
+  }
+ ],
+ "nits": [
+  "gate-last clamp looks only for 'gate', not 'eargate' (not forced)",
+  "academic-flow's new check never meets an easy sign in its runs"
+ ],
+ "suites_ebeeeb627": "249/114/66/111/34/28/26/20 ok, 0 FAIL",
+ "suites_with_fix": "249/114/66/111/34/28/26/20 ok, 0 FAIL"
+}
