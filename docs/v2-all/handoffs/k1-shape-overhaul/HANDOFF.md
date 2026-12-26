@@ -46,4 +46,4 @@ Fresh review (seat REV-K1-SHAPE-OVERHAUL; never me): cold play at 1366 keys/mous
 ## After REV-K1-SHAPE-OVERHAUL-2 (NOT PASSED, 1 MUST): fixed
 - MUST-1 (stuck in mission 2 when the retaught shape was the car he just picked as most/fewest: that car had rolled away): applied the reviewer's KSP-CAR-BACK fix: before 'One more!' every car comes back (`away` removed) with its drop target, then a 700 ms wait.
 - Checks: `node v2/tests/k-shapes-pilot.js` 6 runs in a row, 0 FAIL lines (the reviewer saw 5 of 6 fail before the fix).
-- Next step: a short re-look (REV-K1-SHAPE-OVERHAUL-3, fresh, not me); then COORD.
+- REV-K1-SHAPE-OVERHAUL-3 PASSED (0 MUST, 0 SHOULD) on 8652892da. Patch for COORD: `K1-SHAPE-PILOT.patch` (only the pilot folder and its test; applies clean on claude/v2-all). Open: half.js does not yet close on {half:'exit'} (COORD).
