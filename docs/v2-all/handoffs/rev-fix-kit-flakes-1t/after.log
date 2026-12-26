@@ -1,0 +1,10 @@
+pass 0: quiet fails 0, tl-quiet at bonus start true, bonus fails 0 (62 s) 
+pass 1: quiet fails 0, tl-quiet at bonus start true, bonus fails 0 (62 s) 
+pass 2: quiet fails 4, tl-quiet at bonus start true, bonus fails 0 (62 s)  QUIET: Solemn lesson SS.JHIST.L09.01 (390 px): Show me, right answer: tlSolemn() is false || Solemn lesson SS.JHIST.L09.01 (390 px): Show me, right answer: the page is not in the dark look (body.tl-solemn and body.tlk-dark) || Solemn lesson SS.JHIST.L09.01 (390 px): Show me, right answer: the page background is not dark (rgb(245, 230, 192)) || Solemn lesson SS.JHIST.L09.01 (390 px): crashed: TypeError: Cannot read properties of null (reading 'skills')
+    at mastered (http://app.te
+pass 3: quiet fails 0, tl-quiet at bonus start true, bonus fails 0 (62 s) 
+pass 4: quiet fails 0, tl-quiet at bonus start true, bonus fails 0 (62 s) 
+pass 5: quiet fails 0, tl-quiet at bonus start true, bonus fails 0 (63 s) 
+pass 6: quiet fails 0, tl-quiet at bonus start true, bonus fails 0 (62 s) 
+pass 7: quiet fails 0, tl-quiet at bonus start true, bonus fails 0 (62 s) 
+pass 8: quiet fails 0, tl-quiet at bonus start true, bonus fails 0 (62 s) 

@@ -1,0 +1,9 @@
+pass 0: quiet fails 0, tl-quiet at bonus start true, bonus fails 0 (32 s) 
+pass 1: quiet fails 0, tl-quiet at bonus start true, bonus fails 0 (32 s) 
+pass 2: quiet fails 0, tl-quiet at bonus start true, bonus fails 0 (32 s) 
+pass 3: quiet fails 3, tl-quiet at bonus start true, bonus fails 0 (32 s)  QUIET: Quiet mode (390 px): SS.JHIST.L08.03: quiet mode is on in a lesson that is not quiet || Quiet mode (390 px): SS.JHIST.L08.03: no ching and no money meter going up in a normal lesson (this test could not see a reward, so it prove || Quiet mode (390 px): SS.JHIST.L08.03: no show on the Done screen of a normal lesson (the celebration moved to Done)
+pass 4: quiet fails 0, tl-quiet at bonus start true, bonus fails 0 (32 s) 
+pass 5: quiet fails 0, tl-quiet at bonus start true, bonus fails 0 (32 s) 
+pass 6: quiet fails 0, tl-quiet at bonus start true, bonus fails 0 (32 s) 
+pass 7: quiet fails 0, tl-quiet at bonus start true, bonus fails 0 (32 s) 
+TOTAL passes 8 THR 6: quietmode fails 3, bonus fails 0, tl-quiet on at bonus start 8
