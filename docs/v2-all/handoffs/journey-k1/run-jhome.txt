@@ -1,0 +1,20 @@
+note G0 1366: his day gives 2 lessons: MATH g0-math-look5, WORDS k-read-r1 | none: GRAMMAR: Not part of your work yet.; READING: Not part of your work yet.
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G0 1366: desk shows his 2 lessons: Math Level K Math · See how many, 1 to 5 Start | Word Study Kindergarten Reading · K-R1 Start
+ok   G0 1366 [Math Level K Math · See how many, 1 to 5 Start]: g0-math/look5 answered with taps in 32 s; its game opened: /k-numbers/peek.html?from=lesson
+note G0 1366 [Math Level K Math · See how many, 1 to 5 Start]: JHOME tapped the game's home 3 s after it opened: {"log":{"practiceMiss":0,"checkA":6,"checkB":null,"product":[],"half":"k-numbers"},"done":"Apples 9 of 24 9 in a row 🔊 ON YOUR OWN You got 6 of 6. You've got this skill now! 🔊 On to K Numbers"}
+ok   G0 1366 [Math Level K Math · See how many, 1 to 5 Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G0 1366 [Math Level K Math · See how many, 1 to 5 Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G0 1366 [Math Level K Math · See how many, 1 to 5 Start]: back on his desk, Math now shows the next lesson: Math Level K Math · Count to 10 from any number Start
+ok   G0 1366 [Word Study Kindergarten Reading · K-R1 Start]: k-read/r1 answered with taps in 20 s; its game opened: /k-abc/play.html?u=1&g=train&from=lesson
+note server said no to v2Comeback: v2Comeback is not defined
+note G0 1366 [Word Study Kindergarten Reading · K-R1 Start]: JHOME tapped the game's home 3 s after it opened: {"log":{"practiceMiss":0,"checkA":6,"checkB":null,"product":[],"half":"k-abc","game":"played"},"done":"Stars 10 of 24 10 in a row 🔊 DONE I read from left to right! 🔊 ★★★ $0.00 earned · 10 on the Stars Wonderful work today! At home: Point to the words in a book as Abba reads: left to right."}
+FAIL G0 1366 [Word Study Kindergarten Reading · K-R1 Start]: the game's day-round never ended with "Great playing!"
+ok   G0 1366 [Word Study Kindergarten Reading · K-R1 Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G0 1366 [Word Study Kindergarten Reading · K-R1 Start]: back on his desk, Word Study now shows the next lesson: Word Study Kindergarten Reading · K-R2 Start
+ok   G0 1366: the server moved him on: MATH -> g0-math-say10, WORDS -> k-read-r2
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G0 1366: fresh sign-in desk: Math Level K Math · Count to 10 from any number Start | Word Study Kindergarten Reading · K-R2 Start
+FAILS 1
+OKS 10

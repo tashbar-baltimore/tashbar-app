@@ -1,0 +1,11 @@
+{
+ "seat": "JOURNEY-K1",
+ "reviewer": "session_012D4Av6HF3r7TXAumKnNgpV",
+ "exact": "de78e9bcf (claude/v2-core-candidate)",
+ "kind": "independent QA, built none of the K/G1 path",
+ "verdict": "1 MUST; otherwise FAILS 0",
+ "must": [{ "id": "MUST-1", "where": "v2/app/k-abc/play.html", "what": "From a lesson, K ABC's Home sends 'half-done', so leaving the game counts as playing it: tapping home 3 s in gives the lesson Done with 3 stars, v2bFinished and the next lesson.", "fix": "docs/v2-all/handoffs/journey-k1/KABC-HOME-EXIT.patch (Home before the end card sends {half:'exit'}); tested: exit is not counted, and the end card still sends half-done" }],
+ "passed": ["K and G1 first day at 1366 and 390: FAILS 0, 26 ok each; every lesson -> its game -> saved -> next lesson -> fresh sign-in", "play-k1.js on the candidate: FAILS 0 (castle included) on a full checkout"],
+ "nit": ["K tile name 'Kindergarten Reading · K-R1'", "'$0.00 earned' with money off (known M1)", "v2Comeback undefined"],
+ "deploy": "none"
+}

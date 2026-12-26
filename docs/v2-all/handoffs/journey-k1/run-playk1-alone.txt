@@ -1,0 +1,19 @@
+ok   2.0 K-1 at the door: G1 1366: desk shows only his own lesson: Math Grade 1 Math · Add with counters Start
+ok   2.0 K-1 at the door: G1 1366: lesson answered with taps; its game opened: /games/sky-bridges/index.html?skill=MATH.OPS.L02.01&lv=A5%2CA6&from=lesson
+ok   2.0 K-1 at the door: G1 1366: The Sky Bridges played to its end card in 103 s
+ok   2.0 K-1 at the door: G1 1366: the server saved the lesson as done; his Math now says: No lesson is ready at your level yet.
+ok   2.0 K-1 at the door: G1 1366: the server paid him: $5.30 in his 2.0 jar
+ok   2.0 K-1 at the door: G1 1366: The Sky Bridges sent his round to the server (v2GameSave)
+ok   2.0 K-1 at the door: G1 1366: Sign out returns to the Royal Gate code screen
+ok   2.0 K-1 at the door: G1 390: desk shows only his own lesson: Math Grade 1 Math · Add with counters Start
+ok   2.0 K-1 at the door: G1 390: lesson answered with taps; its game opened: /games/sky-bridges/index.html?skill=MATH.OPS.L02.01&lv=A5%2CA6&from=lesson
+ok   2.0 K-1 at the door: G1 390: The Sky Bridges played to its end card in 92 s
+ok   2.0 K-1 at the door: G1 390: the server saved the lesson as done; his Math now says: No lesson is ready at your level yet.
+ok   2.0 K-1 at the door: G1 390: the server paid him: $5.30 in his 2.0 jar
+ok   2.0 K-1 at the door: G1 390: The Sky Bridges sent his round to the server (v2GameSave)
+ok   2.0 K-1 at the door: G1 390: Sign out returns to the Royal Gate code screen
+FAIL 2.0 K-1 at the door: 1.0 K boy 1366: he did not reach the K-1 castle
+FAIL 2.0 K-1 at the door: 1.0 K boy 1366: Sign out in the castle did not return to the code screen
+FAIL 2.0 K-1 at the door: 1.0 K boy 390: he did not reach the K-1 castle
+FAIL 2.0 K-1 at the door: 1.0 K boy 390: Sign out in the castle did not return to the code screen
+FAILS 4

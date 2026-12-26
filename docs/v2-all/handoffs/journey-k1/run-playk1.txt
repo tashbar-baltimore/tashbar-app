@@ -1,0 +1,30 @@
+ok   2.0 K-1 at the door: K 1366: desk shows only his own lesson: Math Level K Math · See how many, 1 to 5 Start
+ok   2.0 K-1 at the door: K 1366: lesson answered with taps; its game opened: /k-numbers/peek.html?from=lesson
+ok   2.0 K-1 at the door: K 1366: K Numbers: Peek played to its end card in 170 s
+ok   2.0 K-1 at the door: K 1366: the server saved the lesson as done; his Math now says: No lesson is ready at your level yet.
+ok   2.0 K-1 at the door: K 1366: the server paid him: $4.50 in his 2.0 jar
+ok   2.0 K-1 at the door: K 1366: NOTE (gap, not a fail here): the K Numbers games keep his stars only on this computer and pay nothing (no v2GameStart/v2GameSave; k-numbers/kit.js does not load stage/server.js) (but a save was seen)
+ok   2.0 K-1 at the door: K 1366: Sign out returns to the Royal Gate code screen
+ok   2.0 K-1 at the door: G1 1366: desk shows only his own lesson: Math Grade 1 Math · Add with counters Start
+ok   2.0 K-1 at the door: G1 1366: lesson answered with taps; its game opened: /games/sky-bridges/index.html?skill=MATH.OPS.L02.01&lv=A5%2CA6&from=lesson
+ok   2.0 K-1 at the door: G1 1366: The Sky Bridges played to its end card in 106 s
+ok   2.0 K-1 at the door: G1 1366: the server saved the lesson as done; his Math now says: No lesson is ready at your level yet.
+ok   2.0 K-1 at the door: G1 1366: the server paid him: $5.30 in his 2.0 jar
+ok   2.0 K-1 at the door: G1 1366: The Sky Bridges sent his round to the server (v2GameSave)
+ok   2.0 K-1 at the door: G1 1366: Sign out returns to the Royal Gate code screen
+ok   2.0 K-1 at the door: K 390: desk shows only his own lesson: Math Level K Math · See how many, 1 to 5 Start
+ok   2.0 K-1 at the door: K 390: lesson answered with taps; its game opened: /k-numbers/peek.html?from=lesson
+ok   2.0 K-1 at the door: K 390: K Numbers: Peek played to its end card in 169 s
+ok   2.0 K-1 at the door: K 390: the server saved the lesson as done; his Math now says: No lesson is ready at your level yet.
+ok   2.0 K-1 at the door: K 390: the server paid him: $4.50 in his 2.0 jar
+ok   2.0 K-1 at the door: K 390: NOTE (gap, not a fail here): the K Numbers games keep his stars only on this computer and pay nothing (no v2GameStart/v2GameSave; k-numbers/kit.js does not load stage/server.js) (but a save was seen)
+ok   2.0 K-1 at the door: K 390: Sign out returns to the Royal Gate code screen
+ok   2.0 K-1 at the door: G1 390: desk shows only his own lesson: Math Grade 1 Math · Add with counters Start
+ok   2.0 K-1 at the door: G1 390: lesson answered with taps; its game opened: /games/sky-bridges/index.html?skill=MATH.OPS.L02.01&lv=A5%2CA6&from=lesson
+FAIL 2.0 K-1 at the door: 1.0 K boy 1366: he did not reach the K-1 castle
+FAIL 2.0 K-1 at the door: 1.0 K boy 1366: Sign out in the castle did not return to the code screen
+FAIL 2.0 K-1 at the door: 1.0 K boy 390: he did not reach the K-1 castle
+FAIL 2.0 K-1 at the door: 1.0 K boy 390: Sign out in the castle did not return to the code screen
+FAIL 2.0 K-1 at the door: G1 390: the game did not play to its end: crashed: frame.evaluate: Target page, context or browser has been closed
+FAIL 2.0 K-1 at the door: G1 390: crashed: Error: page.screenshot: Target page, context or browser has been closed
+FAILS 6

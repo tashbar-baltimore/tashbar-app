@@ -1,0 +1,17 @@
+diff --git a/v2/app/k-abc/play.html b/v2/app/k-abc/play.html
+index 58a2db77a..4837a21f4 100644
+--- a/v2/app/k-abc/play.html
++++ b/v2/app/k-abc/play.html
+@@ -81,8 +81,10 @@ G.start(def.world, def.play);
+ /* THE GAME HALF (Word Study K, 2026-12-20): opened from a Kindergarten reading lesson (?from=lesson, inside its frame), Home and Next
+    go back to the lesson ('half-done', games/half.js), never to the K ABC map. Opened on its own, nothing changes. */
+ if (/[?&]from=lesson\b/.test(location.search) && window.parent !== window) {
+-  let sent = false; const back = () => { if (sent) return; sent = true; try { speechSynthesis.cancel(); } catch (e) {} window.parent.postMessage('half-done', location.origin); };
+-  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#home, #next'); if (!b) return; e.preventDefault(); e.stopPropagation(); back(); }, true);
++  let sent = false; const back = (msg) => { if (sent) return; sent = true; try { speechSynthesis.cancel(); } catch (e) {} window.parent.postMessage(msg, location.origin); };
++  /* JOURNEY-K1: Home before the end card is leaving, not playing ({half:'exit'}: the lesson does not count the game); Next, or Home on the end card, is done */
++  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#home, #next'); if (!b) return; e.preventDefault(); e.stopPropagation();
++    const fin = b.id === 'next' || document.getElementById('end').classList.contains('on'); back(fin ? 'half-done' : { half: 'exit' }); }, true);
+ }
+ </script>
+ </body>

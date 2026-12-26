@@ -1,0 +1,39 @@
+note G0 390: his day gives 2 lessons: MATH g0-math-look5, WORDS k-read-r1 | none: GRAMMAR: Not part of your work yet.; READING: Not part of your work yet.
+note G1 390: his day gives 3 lessons: MATH g1-math-add1, WORDS g1-words-ws1, READING reading-r1-1 | none: GRAMMAR: Not part of your work yet.
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G0 390: desk shows his 2 lessons: Math Level K Math · See how many, 1 to 5 Start | Word Study Kindergarten Reading · K-R1 Start
+ok   G0 390 [Math Level K Math · See how many, 1 to 5 Start]: g0-math/look5 answered with taps in 38 s; its game opened: /k-numbers/peek.html?from=lesson
+ok   G0 390 [Math Level K Math · See how many, 1 to 5 Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G0 390 [Math Level K Math · See how many, 1 to 5 Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G0 390 [Math Level K Math · See how many, 1 to 5 Start]: back on his desk, Math now shows the next lesson: Math Level K Math · Count to 10 from any number Start
+ok   G0 390 [Word Study Kindergarten Reading · K-R1 Start]: k-read/r1 answered with taps in 22 s; its game opened: /k-abc/play.html?u=1&g=train&from=lesson
+ok   G0 390 [Word Study Kindergarten Reading · K-R1 Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G0 390 [Word Study Kindergarten Reading · K-R1 Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G0 390 [Word Study Kindergarten Reading · K-R1 Start]: back on his desk, Word Study now shows the next lesson: Word Study Kindergarten Reading · K-R2 Start
+ok   G0 390: the server moved him on: MATH -> g0-math-say10, WORDS -> k-read-r2
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G0 390: fresh sign-in desk: Math Level K Math · Count to 10 from any number Start | Word Study Kindergarten Reading · K-R2 Start
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G1 390: desk shows his 3 lessons: Math Level 1 Math · Add with counters Start | Word Study Level 1 Word Study · Unit 1 · Short a Start | Reading Level 1 Reading · Lesson 1 · Who and what Start
+ok   G1 390 [Math Level 1 Math · Add with counters Start]: g1-math/add1 answered with taps in 38 s; its game opened: /games/sky-bridges/index.html?skill=MATH.OPS.L02.01&lv=A5%2CA6&from=lesson
+ok   G1 390 [Math Level 1 Math · Add with counters Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G1 390 [Math Level 1 Math · Add with counters Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G1 390 [Math Level 1 Math · Add with counters Start]: back on his desk, Math now shows the next lesson: Math Level 1 Math · Add and take away Start
+ok   G1 390 [Word Study Level 1 Word Study · Unit 1 · Short a Start]: g1-words/ws1 answered with taps in 46 s; its game opened: /games/snowline/index.html?skill=WS.G1.U01&from=lesson
+ok   G1 390 [Word Study Level 1 Word Study · Unit 1 · Short a Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G1 390 [Word Study Level 1 Word Study · Unit 1 · Short a Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G1 390 [Word Study Level 1 Word Study · Unit 1 · Short a Start]: back on his desk, Word Study now shows the next lesson: Word Study Level 1 Word Study · Unit 2 · Short i Start
+ok   G1 390 [Reading Level 1 Reading · Lesson 1 · Who and what Start]: reading/r1-1 answered with taps in 38 s; its game opened: /games/word-tower/index.html?skill=RDG.L01.01&from=lesson
+ok   G1 390 [Reading Level 1 Reading · Lesson 1 · Who and what Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G1 390 [Reading Level 1 Reading · Lesson 1 · Who and what Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G1 390 [Reading Level 1 Reading · Lesson 1 · Who and what Start]: back on his desk, Reading now shows the next lesson: Reading Level 1 Reading · Lesson 2 · Where and when Start
+ok   G1 390: the server moved him on: MATH -> g1-math-addsub, WORDS -> g1-words-ws2, READING -> reading-r1-2
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G1 390: fresh sign-in desk: Math Level 1 Math · Add and take away Start | Word Study Level 1 Word Study · Unit 2 · Short i Start | Reading Level 1 Reading · Lesson 2 · Where and when Start
+FAILS 0
+OKS 26
