@@ -1,22 +1,8 @@
-From 88c773ef790382ca1323974cd548f54a0b7654bf Mon Sep 17 00:00:00 2001
-From: Claude <noreply@anthropic.com>
-Date: Fri, 25 Dec 2026 23:15:17 +0000
-Subject: [PATCH] K1-BAKERY: pre-reader layer for Bakery B1 (Watch me + guided
- copy, moving reteach, idle repeat, short spoken end card), probe, handoff
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_016N866reQwYaBYvAnTjJq5X
----
- v2/app/games/bakery/bakery.css | 15 ++++++
- v2/app/games/bakery/game.js    | 89 +++++++++++++++++++++++++++++++---
- v2/tests/bakery.js             |  4 +-
- 3 files changed, 100 insertions(+), 8 deletions(-)
-
 diff --git a/v2/app/games/bakery/bakery.css b/v2/app/games/bakery/bakery.css
-index 7665490..962210a 100644
+index 7665490..93c8230 100644
 --- a/v2/app/games/bakery/bakery.css
 +++ b/v2/app/games/bakery/bakery.css
-@@ -317,3 +317,18 @@ button{font-family:inherit}
+@@ -317,3 +317,21 @@ button{font-family:inherit}
  .bk-rshow{font-size:17px;color:#5a3410;line-height:1.1}
  .bk-rbm .bk-tp{border-right-color:#fff3d6}
  @media (max-width:760px){.bk-trays .bk-bar{height:22px}.bk-trays.n1 .bk-bar{height:28px}.bk-rbm>.bk-bar{height:40px}.bk-rshow{font-size:14px}}
@@ -35,8 +21,11 @@ index 7665490..962210a 100644
 +.bk-show .bk-pie{ width:min(240px, 60vw); height:min(240px, 60vw); display:block; margin:6px auto; }
 +.bk-show .bk-gold[disabled]{ opacity:.45; }
 +@media (prefers-reduced-motion: reduce){ .bk-pie .bk-dcut{ animation-duration:.01s; } .bk-say.bk-pulse{ animation:none; outline:4px solid #FFC93D; } }
++.bk-show2 .bk-two{ display:flex; flex-direction:row; gap:10px; justify-content:center; flex:none; }
++.bk-show2 .bk-pie{ width:min(190px, 38vw); height:min(190px, 38vw); margin:6px 0; flex:none; }
++.bk-pie .bk-pc.bk-big{ stroke:#2e9e4f; stroke-width:7; filter:drop-shadow(0 0 8px rgba(46,158,79,.8)); }
 diff --git a/v2/app/games/bakery/game.js b/v2/app/games/bakery/game.js
-index 670e80a..dc14065 100644
+index 670e80a..9c3c316 100644
 --- a/v2/app/games/bakery/game.js
 +++ b/v2/app/games/bakery/game.js
 @@ -160,6 +160,7 @@
@@ -69,11 +58,11 @@ index 670e80a..dc14065 100644
    /* the family takes the box and walks out of the bakery */
    function walk() { var k = $('#walk'); if (!k) return; k.classList.remove('go', 'wait'); void k.offsetWidth; k.classList.add('go'); }
    function teachAgain(key, v, then) {
-+    if (WATCH_KINDS[key]) return teachMove(key, then);
++    if (WATCH_KINDS[key] || (key === 'big' && R.l.id === 'B1')) return teachMove(key, then);
      var st = v.how || [], d = document.createElement('div'); d.className = 'bk-why bk-again';
      d.innerHTML = '<div><h3>Let us learn it again</h3><p class="bk-q">You missed this kind two times. Here is how.</p><ol>' + st.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><button class="bk-gold">Got it</button></div>';
      document.body.appendChild(d); S.speak('Let us learn it again. ' + st.join(' '));
-@@ -477,10 +481,84 @@
+@@ -477,10 +481,95 @@
      d.querySelector('button').onclick = function () { d.remove(); hush(); if (h) h.close(false); };
    }
  
@@ -117,6 +106,17 @@ index 670e80a..dc14065 100644
 +    L.push([function () { handOff(); }, 200]);
 +    steps(L, alive, done);
 +  }
++  /* BIG (B1): two pies the same size; the hand lifts one piece of each; the piece of the pie in fewer parts is the bigger one */
++  function showBig(d, ns, alive, done) {
++    var L = [], big = ns[0] < ns[1] ? 0 : 1, nm = function (m) { var w = B.words(cur.lv, m); return w ? w[0] : 'piece'; };
++    L.push([function () { S.speak('Two pies, the same size.'); }, 1500]);
++    ns.forEach(function (m, j) { var svg = d.querySelector('#tpie' + j), mid = -90 + 0.5 * 360 / m;
++      L.push([function () { var p = onPie(svg, pt(mid, PR * 0.55)); handAt(p[0], p[1], j ? 600 : 0); }, j ? 750 : 400]);
++      L.push([function () { handTap(); var pc = svg.querySelector('.bk-pc'); if (pc) lift(pc, true, mid); snd('sfx-card-place-1', 0.4); S.speak('One ' + nm(m) + '.'); }, 1300]); });
++    L.push([function () { handOff(); var pc = d.querySelector('#tpie' + big + ' .bk-pc'), sm = d.querySelector('#tpie' + (1 - big) + ' .bk-pc'); if (pc) pc.classList.add('bk-big'); if (sm) lift(sm, false, -90 + 180 / ns[1 - big]);   /* the smaller piece goes back; the bigger one stays up, green */
++      S.speak('The ' + nm(ns[big]) + ' is bigger. Fewer pieces, bigger pieces.'); }, 2600]);
++    steps(L, alive, done);
++  }
 +  function watchMe(kind) {
 +    var seq = cur.seq, w = $('#work'), alive = function () { return R && cur && cur.seq === seq && $('#work') === w; };
 +    busy = true; cur.guided = true; R.guided = (R.guided || 0) + 1; S.paid = true;   /* S.paid: the stage sends nothing to the server for this order */
@@ -130,14 +130,14 @@ index 670e80a..dc14065 100644
 +    }, 5000);
 +  }
 +  function teachMove(key, then) {
-+    var n = cur.d[1], d = document.createElement('div'), open = true; d.className = 'bk-why bk-again bk-show';
-+    d.innerHTML = '<div><h3>Watch again</h3>' + pieSvg('tpie', key === 'box' ? n : null) + '<p class="bk-q">' + esc(cur.say) + '</p><button class="bk-gold" disabled>Got it</button></div>';
++    var n = cur.d[1], d = document.createElement('div'), open = true; d.className = 'bk-why bk-again bk-show' + (key === 'big' ? ' bk-show2' : '');
++    d.innerHTML = '<div><h3>Watch again</h3>' + (key === 'big' ? '<div class="bk-two">' + n.map(function (m, j) { return pieSvg('tpie' + j, m); }).join('') + '</div>' : pieSvg('tpie', key === 'box' ? n : null)) + '<p class="bk-q">' + esc(cur.say) + '</p><button class="bk-gold" disabled>Got it</button></div>';
 +    document.body.appendChild(d); S.speak('Listen to the order. ' + cur.say);
 +    if (FROM) try { window.parent.postMessage({ type: 'half-teach', game: 'bakery', skill: R.l.skill, kind: key }, location.origin); } catch (x) {}   /* for the shared send-back (F4) */
 +    R.taught = (R.taught || 0) + 1;
 +    var btn = d.querySelector('button'), alive = function () { return open && d.parentNode; }, ready = function () { if (!alive()) return; handOff(); btn.disabled = false; btn.focus(); };
 +    btn.onclick = function () { open = false; d.remove(); handOff(); hush(); then(); };
-+    quiet(function () { if (!alive()) return; var svg = d.querySelector('#tpie'); if (key === 'cut') showCut(svg, n, alive, ready); else showBox(svg, n, cur.d[2], null, alive, ready); }, 6000);
++    quiet(function () { if (!alive()) return; if (key === 'big') return showBig(d, n, alive, ready); var svg = d.querySelector('#tpie'); if (key === 'cut') showCut(svg, n, alive, ready); else showBox(svg, n, cur.d[2], null, alive, ready); }, 6000);
 +  }
 +  /* idle: one interval per morning; a tap or a key anywhere counts as doing something */
 +  var lastAct = 0; document.addEventListener('pointerdown', function () { lastAct = Date.now(); }, true); document.addEventListener('keydown', function () { lastAct = Date.now(); }, true);
@@ -159,7 +159,7 @@ index 670e80a..dc14065 100644
      if ((STARS[R.lv] || 0) < stars) { STARS[R.lv] = stars; try { localStorage.setItem('bk-stars', JSON.stringify(STARS)); } catch (e) {} }
      if (K) K.music.play(null);
      /* G-BAKE: the delivery bike rides through with the boxes (1.4 s), sprinkles over the tower, then Shabbos comes in on the street */
-@@ -490,11 +568,10 @@
+@@ -490,11 +579,10 @@
        snd('game-jingle-summit', 0.6);
        var l = R.l, nx = B.levels[l.n + 1];
        $('#ui').innerHTML = '<div class="bk-end" style="background-image:url(' + PIC.street + ')"><div class="bk-end-in"><h1>' + (stars === 3 ? 'Every order was fair!' : 'All the orders went out!') + '</h1>' + S.finish(stars) +
@@ -173,7 +173,7 @@ index 670e80a..dc14065 100644
        if ($('#rushgo')) $('#rushgo').onclick = function () { rush(R.lv); };
        $('#ridego').onclick = function () { ride(R.lv); };
        if (FROM) $('#back').onclick = function () { hush(); window.parent.postMessage('half-done', location.origin); };
-@@ -585,7 +662,7 @@
+@@ -585,7 +673,7 @@
  
    window.addEventListener('resize', place);
    var HELP = { map: function () { map(); }, hud: hud, burst: burst, pieSvg: pieSvg, bar: bar, resetFx: function () { FX.pool = null; } };
@@ -204,6 +204,3 @@ index e50520c..25ac642 100644
          await pg.click('#back'); const posted = await pg.evaluate(() => window.__posted);
          if (posted.indexOf('half-done') < 0) out.fails.push('Bakery ' + tag + ': Back to the lesson did not post half-done');
          else out.oks.push('Bakery ' + tag + ': opened at ' + lv.id + ' from the lesson, played the morning (' + Object.keys(kinds).join(', ') + ') with ' + missed + ' misses (each cost crumbs and came back), payoff and end card, ' + s.firsts + ' paid, tricks: ' + (s.tricks || []).join(' ') + ', Back to the lesson');
--- 
-2.43.0
-
