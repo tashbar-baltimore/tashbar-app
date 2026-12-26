@@ -1,0 +1,28 @@
+diff --git a/v2/tests/focus-run.js b/v2/tests/focus-run.js
+index 01983dcde..7dfec6325 100644
+--- a/v2/tests/focus-run.js
++++ b/v2/tests/focus-run.js
+@@ -83,14 +83,21 @@ module.exports = async function (browser) {
+         const g2 = await pg.evaluate(() => { const g = window.__run.R.G.list.find((x) => x.q && !x.done); return { rk: g.q.items.findIndex((x) => x.right), fi: window.__run.G.cur[1].fi }; });
+         /* the skid starts at the miss and runs down in about a second, but the log line can come seconds later (COORD 2026-12-24: read 4-8 s after on
+            both the board and the candidate): note the biggest skid on every frame from here, and judge that */
++        /* FIX-FOCUS-RUN-WHY: on a slow runner the read below came 3-5 s after the miss (local repro 4.7 s under load; CI run 15 1366), when the game had rightly
++           hidden the why card (3.2 s) and opened the next gate's card. So the card is judged as it stood right after the game's own miss step (pickGate logs, then
++           draws the card in the same task: a microtask after the log line sees it), and the why card must then stay up at least 3 s (feedUntil 3200 ms). */
++        await pg.evaluate(() => { const L = window.__run.G.log, op = L.push, c = document.getElementById('card'); window.__miss = null;
++          L.push = function () { const r = op.apply(this, arguments); if (L.length === 2) { const at = performance.now(); queueMicrotask(() => { window.__miss = { at, card: c.className, text: c.textContent, rightLane: !!document.querySelector('#lanes span.right'), left: 0 };
++            new MutationObserver((ms, ob) => { if (c.className !== 'why') { window.__miss.left = Math.round(performance.now() - at); ob.disconnect(); } }).observe(c, { attributes: true, attributeFilter: ['class'] }); }); } return r; }; });
+         await pg.evaluate(() => { window.__skidMax = 0; const f = () => { const k = window.__run.R.P.skid; if (k > window.__skidMax) window.__skidMax = k; requestAnimationFrame(f); }; f(); });
+         const wk = (g2.rk + 1) % 3, want = [-3.7, 0, 3.7][wk];
+         for (let t = 0; t < 40; t++) { const o = await pg.evaluate(() => window.__run.R.P.off), d = want - o; if (Math.abs(d) < 0.5) break; const key = d < 0 ? 'ArrowLeft' : 'ArrowRight'; await pg.keyboard.down(key); await pg.waitForTimeout(Math.min(250, Math.abs(d) * 70)); await pg.keyboard.up(key); }
+         await pg.keyboard.press(want < 0 ? 'ArrowLeft' : 'ArrowRight');   /* he chooses even when he is already in that lane: a gate he never steered or tapped for does not count (idle rule) */
+         for (let t = 0; t < 120; t++) { const o = await pg.evaluate(() => [window.__run.R.P.off, window.__run.G.log.length]); if (o[1] > 1) break; const d = want - o[0]; if (Math.abs(d) > 0.6) { const key = d < 0 ? 'ArrowLeft' : 'ArrowRight'; await pg.keyboard.down(key); await pg.waitForTimeout(Math.min(200, Math.abs(d) * 60)); await pg.keyboard.up(key); } else await pg.waitForTimeout(150); }   /* he holds his lane through the curves until the gate */
+         await pg.waitForFunction(() => window.__run.G.log.length > 1, null, { timeout: 30000 });
+-        const r2 = await pg.evaluate(() => ({ log: window.__run.G.log[1], card: document.getElementById('card').className, text: document.getElementById('card').textContent, rightLane: !!document.querySelector('#lanes span.right'), skid: window.__skidMax, back: window.__run.G.back.slice() }));
+-        if (r2.log.ok || r2.card !== 'why' || !/=/.test(r2.text) || !r2.rightLane || !(r2.skid > 0) || !r2.back.some((b) => b.fi === g2.fi && b.at === 4)) out.fails.push(`Downhill Run ${tag}: a wrong gate: ${JSON.stringify(r2)}`);
++        await pg.waitForFunction(() => window.__miss && window.__miss.left > 0, null, { timeout: 30000 }).catch(() => {});   /* the why card has left (or the check below names it) */
++        const r2 = await pg.evaluate(() => ({ log: window.__run.G.log[1], card: (window.__miss || {}).card, text: (window.__miss || {}).text, rightLane: (window.__miss || {}).rightLane, whyMs: (window.__miss || {}).left, skid: window.__skidMax, back: window.__run.G.back.slice() }));
++        if (r2.log.ok || r2.card !== 'why' || !(r2.whyMs >= 3000) || !/=/.test(r2.text) || !r2.rightLane || !(r2.skid > 0) || !r2.back.some((b) => b.fi === g2.fi && b.at === 4)) out.fails.push(`Downhill Run ${tag}: a wrong gate: ${JSON.stringify(r2)}`);
+         /* typing the answer (top-row digits) steers to the gate with that number, like a tap; a stray digit first does not stop it */
+         if (W > 900) { await pg.waitForFunction(() => window.__run.G.open && ![...document.querySelectorAll('#lanes span')].some((e) => /×/.test(e.textContent)), null, { timeout: 40000 }).catch(() => {});
+           const tv = await pg.evaluate(() => { const g = window.__run.R.G.list.find((x) => x.q && !x.done), k = g.q.items.findIndex((x) => x.right); return { k, v: document.querySelectorAll('#lanes span')[k].textContent, open: window.__run.G.open }; });
