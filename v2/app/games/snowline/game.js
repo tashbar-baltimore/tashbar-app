@@ -427,8 +427,8 @@ function passed(ok) {
       '<div class="sl-pair"><span class="sl-mine"><small>You skied</small><s>' + esc(it.chosen) + '</s></span><span class="sl-good"><small>The right gate</small><b>' + esc(it.right) + '</b></span></div></div></div>' + '<div class="sl-missgo"><button class="sl-how" id="mhow">How to do it</button>' + go('Ski on', 'skion') + '</div>';
     lastMiss = { it, rem };   /* GDIR 1: the sounds and the rule wait behind How to do it; the card is one line and the two gates */
     SP(HP.missSay(it, it.right));
-    const run = R; let gone = false; const on = () => { if (gone || R !== run) return; gone = true; next(); };
-    $('#skion').onclick = on; const auto = setTimeout(on, 3500);   /* J4 review 3 SMALL 20: a miss is short; Ski on is there sooner */
+    const run = R; R.missAt = performance.now(); let gone = false; const on = (how) => { if (gone || R !== run) return; gone = true; R.skiOn = how || 'tap'; next(); };   /* R.skiOn: 'tap' or 'auto' (a test can tell a working Ski on from the timer) */
+    $('#skion').onclick = () => on('tap'); const auto = setTimeout(() => on('auto'), 3500);   /* J4 review 3 SMALL 20: a miss is short; Ski on is there sooner */
     $('#mhow').onclick = () => { clearTimeout(auto); howTo(it, on); };   /* on the card itself, so a phone can reach it (the question's button is under the card); he reads at his pace, Got it skis on */
     tag();
   }

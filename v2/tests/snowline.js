@@ -125,7 +125,7 @@ module.exports = async function (browser) {
       await pg.click('.gk-skip').catch(() => {});
       await pg.waitForFunction(() => window.__snow.state().R, null, { timeout: 15000 });
       await pg.evaluate(() => window.__snow.W.speed(40));
-      let missed = 0, moreN = 0, paidN = 0, rightN = 0, sawWhy = false, sawRem = false, openedHow = false, sawAgain = false, keyOnPage = false, howNext = false, sawSled = false, sawTwist = '';
+      let tapOn = 0, missed = 0, moreN = 0, paidN = 0, rightN = 0, sawWhy = false, sawRem = false, openedHow = false, sawAgain = false, keyOnPage = false, howNext = false, sawSled = false, sawTwist = '';
       for (let g = 0; g < gates; g++) {
         await pg.waitForFunction(() => { const s = window.__snow.state(); return !s.R || (s.armed && window.__snow.W.gatesUp()); }, null, { timeout: 60000 });
         if (await pg.evaluate(() => { const s = window.__snow.state(); return !!(s.R && s.R.stretch && !s.R.stretch.done && window.__snow.W.stats().sled); })) sawSled = true;
@@ -191,7 +191,10 @@ module.exports = async function (browser) {
           const st = await pg.evaluate(() => ({ p: window.__snow.W.isPaused(), h: document.querySelector('#why').hidden }));
           if (st.p && st.h) out.fails.push('Snowline ' + tag + ': How to do it over the miss card leaves the slope frozen with no button');
           else { out.oks.push('Snowline ' + tag + ': How to do it over the miss card never freezes the slope'); if (!st.h) await pg.click('#gotit').catch(() => {}); }
-        } else if (m) { await pg.waitForSelector('#skion', { timeout: 30000 }); sawWhy = sawWhy || /You skied/.test(await pg.textContent('#why')); await pg.click('#skion'); howNext = true; }
+        } else if (m) { await pg.waitForSelector('#skion', { timeout: 30000 }); sawWhy = sawWhy || /You skied/.test(await pg.textContent('#why')); await pg.evaluate(() => { window.__skionAt = 0; if (!window.__skionL) { window.__skionL = 1; document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#skion')) window.__skionAt = performance.now(); }, true); } });
+          const tapped = await pg.click('#skion', { timeout: 5000 }).then(() => true, async e => { if (await pg.isVisible('#skion')) throw e; return false; }); await pg.waitForFunction(q => !window.__snow.state().R || window.__snow.state().seq !== q, seq0, { timeout: 15000 }).catch(() => {});
+          const so = await pg.evaluate(() => { const R = window.__snow.state().R || {}; return { how: R.skiOn, early: !!window.__skionAt && window.__skionAt - R.missAt < 3300 }; });
+          if (tapped && so.early && so.how !== 'tap') out.fails.push('Snowline ' + tag + ': a tap on Ski on did not move on (the card left by ' + so.how + ')'); else if (so.how === 'tap') tapOn++;   /* a dead Ski on is not hidden by the card's own 3.5 s timer */   /* the card moves on by itself after 3.5 s (game.js): on a slow runner it may have gone before the click; still there after 5 s is a real failure */ howNext = true; }
         else await pg.waitForFunction(q => !window.__snow.state().R || window.__snow.state().seq !== q, seq0, { timeout: 30000 });
       }
       const wide = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
@@ -219,6 +222,7 @@ module.exports = async function (browser) {
       }
       if (errs.length) out.fails.push('Snowline ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
       else out.oks.push('Snowline ' + tag + ': played ' + (rightN + missed) + ' gates (' + missed + ' missed on purpose), no errors');
+      if (tapOn) out.oks.push('Snowline ' + tag + ': a tap on Ski on moved on ' + tapOn + ' time(s) (not the card\u2019s own 3.5 s timer)');
     } catch (e) { out.fails.push('Snowline ' + tag + ': ' + String(e).slice(0, 200)); }
     await ctx.close();
   }
