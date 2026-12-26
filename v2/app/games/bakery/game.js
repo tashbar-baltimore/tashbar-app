@@ -486,17 +486,18 @@
      then the same order is his, a guided copy: not paid, not a first try, left out of the stars. A reteach shows it moving (the cut is
      drawn; the pieces lift one by one with 1, 2, 3) instead of a list read aloud, and Got it comes when the showing ends. IDLE: about
      10 s of quiet after the order was said, the order is said once more and the 🔊 pulses. Nothing here is a free answer. */
-  var WATCH_KINDS = { cut: 1, box: 1 }, WATCHED = {}; try { WATCHED = JSON.parse(localStorage.getItem('bk-watch') || '{}'); } catch (e) {}
+  /* REV-K1-BAKERY SHOULD-3: once per sitting (sessionStorage), not once per device: on a shared cart each boy's own session gets it */
+  var WATCH_KINDS = { cut: 1, box: 1 }, WATCHED = {}, WKEY = 'bk-watch'; try { WATCHED = JSON.parse(sessionStorage.getItem(WKEY) || '{}'); } catch (e) {}
   var HAND = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M38 8 c6 0 9 4 9 10 v30 l4-2 c5-2 9 0 10 4 l1 2 c5-2 9 0 10 4 l1 2 c5-1 9 2 9 7 v18 c0 12-10 22-24 22 h-8 c-9 0-15-4-20-11 L16 72 c-3-5-1-10 4-11 c4-1 8 2 10 5 V18 c0-6 3-10 8-10z" fill="#F6C9A2" stroke="#7A4A2B" stroke-width="3.5" stroke-linejoin="round"/></svg>';
   function hand() { var h = $('.bk-hand'); if (!h) { h = document.createElement('div'); h.className = 'bk-hand'; h.innerHTML = HAND; document.body.appendChild(h); } return h; }
   function handOff() { var h = $('.bk-hand'); if (h) h.remove(); }
   function handAt(x, y, ms) { var h = hand(); h.style.transition = ms ? 'left ' + ms + 'ms ease-in-out, top ' + ms + 'ms ease-in-out' : 'none'; h.style.left = (x - 32) + 'px'; h.style.top = (y - 6) + 'px'; h.classList.add('on'); }
   function handTap() { var h = $('.bk-hand'); if (!h) return; h.classList.remove('tap'); void h.offsetWidth; h.classList.add('tap'); }
   function onPie(svg, p) { var r = svg.getBoundingClientRect(), k = Math.min(r.width, r.height) / 230; return [r.left + r.width / 2 + p[0] * k, r.top + r.height / 2 + p[1] * k]; }
-  function quiet(fn, max) { var t0 = Date.now(), iv = setInterval(function () { var talk = !S.mute && window.speechSynthesis && speechSynthesis.speaking;
+  function quiet(fn, max) { var t0 = Date.now(), iv = setInterval(function () { var talk = !S.mute && window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending);
     if (!talk || Date.now() - t0 > (max || 6000)) { clearInterval(iv); fn(); } }, 150); }
   /* the moves themselves, on any pie: steps run one after another; alive() false stops them (a new order, a closed reteach) */
-  function steps(list, alive, done) { var i = 0; (function go() { if (!alive()) return; if (i >= list.length) return done(); var s = list[i++]; s[0](); setTimeout(go, s[1]); })(); }
+  function steps(list, alive, done) { var i = 0; (function go() { if (!alive()) return; if (i >= list.length) return quiet(function () { if (alive()) done(); }, 9000); var s = list[i++]; s[0](); setTimeout(function () { quiet(go, 9000); }, s[1]); })(); }   /* REV-K1-BAKERY MUST-1: a spoken line is never cut by the next step */
   function showCut(svg, n, alive, done) {
     var L = [], g, half = n % 2 === 0, k = half ? n / 2 : n;
     L.push([function () { S.speak(n === 2 ? 'Watch me. One cut, right through the middle.' : n === 4 ? 'Watch me. One cut down the middle. One cut across.' : 'Watch me. Cut from the middle to the edge, ' + n + ' times.'); }, 300]);
@@ -538,7 +539,7 @@
     if (w) w.classList.add('bk-watch');
     quiet(function () { if (!alive()) return; say('Watch me!', 'happy');
       var svg = $('#pie'), n = cur.d[1], fin = function () { if (!alive()) return; handOff();
-        WATCHED[kind] = 1; try { localStorage.setItem('bk-watch', JSON.stringify(WATCHED)); } catch (e) {}
+        WATCHED[kind] = 1; try { sessionStorage.setItem(WKEY, JSON.stringify(WATCHED)); } catch (e) {}
         setTimeout(function () { if (!alive()) return; (kind === 'cut' ? cutOrder : boxOrder)(); w.classList.remove('bk-watch'); busy = false; cur.t0 = Date.now(); idleOn();
           say('Now you!', 'happy'); S.speak('Now you! ' + cur.say); }, 900); };
       if (kind === 'cut') showCut(svg, n, alive, fin); else showBox(svg, n, cur.d[2], $('#send'), alive, fin);
@@ -579,10 +580,10 @@
       snd('game-jingle-summit', 0.6);
       var l = R.l, nx = B.levels[l.n + 1];
       $('#ui').innerHTML = '<div class="bk-end" style="background-image:url(' + PIC.street + ')"><div class="bk-end-in"><h1>' + (stars === 3 ? 'Every order was fair!' : 'All the orders went out!') + '</h1>' + S.finish(stars) +
-        '<p class="bk-sub">' + R.firsts + ' of ' + (RUN + 1) + ' right the first time.</p>' + (R.newBest ? '<p class="bk-sub bk-rec"><b>New record!</b> ' + (BEST[R.lv] || 0) + ' in a row.</p>' : '') +   /* K1-BAKERY: a short card, and it is said */
+        '<p class="bk-sub">' + R.firsts + ' of ' + own + ' right the first time.</p>' + (R.newBest ? '<p class="bk-sub bk-rec"><b>New record!</b> ' + (BEST[R.lv] || 0) + ' in a row.</p>' : '') +   /* K1-BAKERY: a short card, and it is said */
         (FROM ? '<button class="bk-gold" id="back">Back to the lesson</button>' + (stars >= 2 ? '<button class="bk-plain" id="rushgo">Ticket Rush</button>' : '') + '<button class="bk-plain" id="ridego">Ride the deliveries</button>' :
           (nx ? '<button class="bk-gold" id="nx">Next: ' + esc(nx.name) + '</button>' : '') + '<button class="bk-plain" id="ridego">Ride the deliveries</button>' + (stars >= 2 ? '<button class="bk-plain" id="rushgo">Ticket Rush</button>' : '') + '<button class="bk-plain" id="street">The bakery</button><button class="bk-plain" id="redo">Play this morning again</button>') + '</div></div>';
-      S.speak((stars === 3 ? 'Every order was fair! ' : 'All the orders went out! ') + R.firsts + ' of ' + (RUN + 1) + ' right the first time.');
+      quiet(function () { if ($('.bk-end')) S.speak((stars === 3 ? 'Every order was fair! ' : 'All the orders went out! ') + R.firsts + ' of ' + own + ' right the first time.'); }, 6000);   /* REV-K1-BAKERY: never over 'Good Shabbos!'; his own orders */
       if ($('#rushgo')) $('#rushgo').onclick = function () { rush(R.lv); };
       $('#ridego').onclick = function () { ride(R.lv); };
       if (FROM) $('#back').onclick = function () { hush(); window.parent.postMessage('half-done', location.origin); };

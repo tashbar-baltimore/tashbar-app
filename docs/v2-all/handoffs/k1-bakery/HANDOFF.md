@@ -27,5 +27,13 @@ Lock: `claude/claim-k1-bakery`. Code: branch `claude/loving-fermat-s5fl8q`, patc
 - The owner's unmerged depth branch `claude/vigilant-galileo-rpwtiy` (+522 lines in Bakery) will overlap `next()`, `right()`, `end()`: merge by hand if both land.
 - Sound not heard by ear; Chromebook speed not measured. Other levels (B2+) also get the Watch me on their first cut/box if B1 was never played on the device (same code; thirds draw 3 cuts from the middle).
 
+## Proof 2 (after REV-K1-BAKERY NOT PASSED by two fresh reviewers, MUST-1 + SHOULDs)
+- **MUST-1 no cut teaching lines:** every step of a Watch me / Watch again waits for the voice to finish (`quiet()` after each step; `speechSynthesis.pending` counted too) before the next one.
+- **SHOULD own orders:** the end card says and shows 'N of <own> right the first time' (own = 9 minus guided copies), the same count the stars use.
+- **SHOULD end line:** said only after the payoff's 'Good Shabbos!' has finished.
+- **SHOULD-3 per boy:** Watch me is once per sitting (sessionStorage), not once per device, so each boy's session on a shared cart gets it.
+- probe.js now has a stand-in voice that logs every cut line: 1366 + 390 FAILS 0, no Watch me / reteach / end line cut (the other cuts logged are the opening line cut by the first order, a NIT from before this job, and miss lines the probe's quick taps cut); `BK_LV=B1 bakery.js` FAILS 0.
+- SHOULD-2 (G-BAKE depth branch overlap): whoever merges second keeps the own-orders star rule (G-BAKE owner and COORD); not code here.
+
 ## Next step
 Fresh review seat `REV-K1-BAKERY` (not the builder): play `?skill=MATH.GEO.L02.02&from=lesson` muted at 1366 and 390 on a clean device; check the four SHOULDs above and that a guided order is never paid.
