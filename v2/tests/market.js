@@ -6,6 +6,7 @@
       with 2 misses on purpose, and the first 3 errands at 390x844. Checks: no page errors; a miss rolls the wagon back one shop and shows
       the bar; a new errand comes; the run ends on the payoff and the end card; "Back to the lesson" posts half-done; one pay (preview) per
       first-try right; nothing wider than the screen. MK_SHOTS=<dir> saves pictures.
+   K1-MARKET: the runs here open with ?pre=0 (the street as before); the K pre-reader street (Watch me, Together) is tested in v2/tests/market-pre.js.
    Run alone: node v2/tests/market.js. Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..');
@@ -130,7 +131,7 @@ module.exports = async function (browser) {
       return r.abort(); });
     let k = 0; const shot = async n => { if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, tag + '-' + String(k++).padStart(2, '0') + '-' + n + '.png') }); };
     try {
-      await pg.goto('http://v2.test/games/market/index.html?skill=' + lv.skill + '&from=lesson'); await pg.waitForSelector('#go', { timeout: 20000 }); await shot('title');
+      await pg.goto('http://v2.test/games/market/index.html?skill=' + lv.skill + '&from=lesson&pre=0'); await pg.waitForSelector('#go', { timeout: 20000 }); await shot('title');
       await pg.click('#go');
       await pg.waitForSelector('.gk-open', { timeout: 8000 }).catch(() => {}); await pg.waitForTimeout(500); await shot('opening');
       const skip = await pg.$('.gk-skip'); if (skip) await skip.click();
@@ -215,7 +216,7 @@ module.exports = async function (browser) {
       if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
       return r.abort(); });
     try {
-      await pg.goto('http://v2.test/games/market/index.html?skill=MATH.MEAS.L02.03&from=lesson' + (calm ? '&calm=1' : '')); await pg.waitForSelector('#go', { timeout: 20000 }); await pg.click('#go');
+      await pg.goto('http://v2.test/games/market/index.html?skill=MATH.MEAS.L02.03&from=lesson&pre=0' + (calm ? '&calm=1' : '')); await pg.waitForSelector('#go', { timeout: 20000 }); await pg.click('#go');
       await pg.waitForTimeout(800); const skip = await pg.$('.gk-skip'); if (skip) await skip.click();
       await pg.waitForFunction(() => window.MKDRIVE && window.MKDRIVE.running, null, { timeout: 15000 });
       const vis = await pg.evaluate(() => { const c = document.querySelector('.mk-drive'), card = document.querySelector('.mk-card'); return { c: c && getComputedStyle(c).display !== 'none', card: card && +getComputedStyle(card).opacity }; });
@@ -256,7 +257,7 @@ module.exports = async function (browser) {
     const st = () => pg.evaluate(() => window.__market.state()), D = () => pg.evaluate(() => ({ s: window.MKDRIVE.stats, c: window.MKDRIVE.corner, r: window.MKDRIVE.race, run: window.MKDRIVE.running }));
     const bad = m => out.fails.push('Market Street ' + tag + ': ' + m);
     try {
-      await pg.goto('http://v2.test/games/market/index.html?lv=' + lvId + '&from=lesson'); await pg.waitForSelector('#go', { timeout: 20000 }); await pg.click('#go');
+      await pg.goto('http://v2.test/games/market/index.html?lv=' + lvId + '&from=lesson&pre=0'); await pg.waitForSelector('#go', { timeout: 20000 }); await pg.click('#go');
       await pg.waitForTimeout(800); const skip = await pg.$('.gk-skip'); if (skip) await skip.click();
       await pg.waitForFunction(() => window.MKDRIVE && window.MKDRIVE.running, null, { timeout: 15000 }); await pg.waitForTimeout(400);
       /* Pause on the street: nothing moves for 1.5 s, no key works, Keep going goes on */
@@ -330,7 +331,7 @@ module.exports = async function (browser) {
     const bad = m => out.fails.push('Market Street ' + tag + ': ' + m);
     let corners = 0, sure = 0, picks = { stall: 0, gate: 0 }, shotChip = 0, lastSeq = null, bgs = [], runSeen = false, cards = 0;
     try {
-      await pg.goto('http://v2.test/games/market/index.html?lv=' + lvId + '&from=lesson'); await pg.waitForSelector('#go', { timeout: 20000 }); await pg.click('#go');
+      await pg.goto('http://v2.test/games/market/index.html?lv=' + lvId + '&from=lesson&pre=0'); await pg.waitForSelector('#go', { timeout: 20000 }); await pg.click('#go');
       await pg.waitForTimeout(800); const skip = await pg.$('.gk-skip'); if (skip) await skip.click();
       for (let guard = 0; guard < 400; guard++) {
         if (await pg.$('.gk-pay, .mk-end')) break;
@@ -387,7 +388,7 @@ module.exports = async function (browser) {
     const bad = m => out.fails.push('Market Street ' + tag + ': ' + m);
     let lastSeq = null, stalls = 0, idleOk = '', whyOk = false;
     try {
-      await pg.goto('http://v2.test/games/market/index.html?lv=' + lvId + '&from=lesson'); await pg.waitForSelector('#go', { timeout: 20000 }); await pg.click('#go');
+      await pg.goto('http://v2.test/games/market/index.html?lv=' + lvId + '&from=lesson&pre=0'); await pg.waitForSelector('#go', { timeout: 20000 }); await pg.click('#go');
       await pg.waitForTimeout(800); const skip = await pg.$('.gk-skip'); if (skip) await skip.click();
       for (let guard = 0; guard < 300 && stalls < 2; guard++) {
         const s = await pg.evaluate(() => window.__market.state());

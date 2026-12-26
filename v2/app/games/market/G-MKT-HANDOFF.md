@@ -180,4 +180,5 @@ HoS ask (kickoff 08:20 ET): "rich, immersive, skill-driven games ... not flat qu
 - Idle: the ask is said again every 12 s (up to 6) and every choice pulses. Idle never earns.
 - Corners: the first corner is a Watch me (input locked, the car steers itself, not counted); then "Now you pick the way at the next one." A waiting corner says its ask again after 10 s of idle and pulses the signs. The steer how-to is spoken.
 - Checked by real play (probe `docs/v2-all/handoffs/k1-market/mk.cjs`): 1366 mouse/keys (Watch me, Together wrong tap = same errand, 0 misses; own wrong twice = Watch me again; idle 26 s = 2 re-asks, 3 pulsing), 390 touch muted with the shelf skill MATH.GEO.L01.02 and an idle corner (2 re-asks, passed after he steered); 0 page errors.
+- Owner test `v2/tests/market.js` now opens its runs with `?pre=0` (the street as before): FAILS 0 locally. `v2/tests/market-pre.js`: FAILS 0.
 - Next: a fresh review (REV-K1-MARKET).
