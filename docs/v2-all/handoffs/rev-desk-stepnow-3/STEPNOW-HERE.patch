@@ -1,0 +1,64 @@
+diff --git a/v2/app/index.html b/v2/app/index.html
+index bf954bd5..c28e7c19 100644
+--- a/v2/app/index.html
++++ b/v2/app/index.html
+@@ -115,6 +115,8 @@ body:not(.atdoors):not(.flat):not(.stepnow) #home .mstep{visibility:hidden!impor
+ @media (max-aspect-ratio:1/1){ body:not(.flat) #home .mstep{position:fixed;left:50%;top:auto;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%)!important} }
+ body.flat #home .mstep{position:fixed;left:50%;bottom:24px;top:auto;transform:translateX(-50%)!important}
+ body.stepnow:not(.flat) #home .mstep{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));top:auto;transform:translateX(-50%)!important;visibility:visible!important}   /* REV-DESK-STEPNOW candidate: while the road is still on its way, his Start waits at the bottom, still */
++@media (max-aspect-ratio:1/1){ body.stepnow:not(.flat) #home .mstep{bottom:calc(92px + env(safe-area-inset-bottom))} }   /* REV-DESK-STEPNOW-3: on a phone his Start is already fixed at this spot; the pin keeps it there (it jumped 68 px down) */
++body.stepnow.stephere:not(.flat) #home .mstep{left:var(--msx);top:var(--msy);bottom:auto;transform:none!important}   /* REV-DESK-STEPNOW-3: pinned at the doors, his Start stays where he already sees it (it jumped about 106 px) */
+ @media (prefers-reduced-motion:reduce){#home .mstep .gold{animation:none}}
+ .page.room3d .today-back{position:absolute;z-index:7;left:18px;top:62px}
+ .page.room3d .home{z-index:8}
+@@ -1599,7 +1601,7 @@ async function kid2Day(b) {
+  return TODAY.normalizeDay({day:'mine', core, addons, lines});
+ }
+ function showDoor() { const d = boy && boy.day, st = TODAY && d ? TODAY.doorState(d) : {start: false, glow: false};
+-$('#mstep').hidden = !st.start; clearTimeout(showDoor.t); if (!st.start) document.body.classList.remove('stepnow'); else showDoor.t = setTimeout(() => { if (road && !$('#mstep').hidden && /^(enter|arrive|wait|ready)$/.test(road.mode)) document.body.classList.add('stepnow'); }, 4000);   /* run 15: at 'ready' the step's Start still eases for seconds (measured 1366: 4 px in 1 s, 11 s in); pinned, it never moves under his finger */   /* DESK-PATH: never a home with no Start he can press (run 13/14: the road's arrival never ended on a slow machine) */
++$('#mstep').hidden = !st.start; clearTimeout(showDoor.t); if (!st.start) document.body.classList.remove('stepnow', 'stephere'); else showDoor.t = setTimeout(() => { if (road && !$('#mstep').hidden && /^(enter|arrive|wait|ready)$/.test(road.mode)) { const bd = document.body, m = $('#mstep'); if (bd.classList.contains('atdoors') && getComputedStyle(m).visibility === 'visible' && !matchMedia('(max-aspect-ratio:1/1)').matches) { const r = m.getBoundingClientRect(); bd.style.setProperty('--msx', r.left + 'px'); bd.style.setProperty('--msy', r.top + 'px'); bd.classList.add('stephere'); } bd.classList.add('stepnow'); } }, 4000);   /* run 15: at 'ready' the step's Start still eases for seconds (measured 1366: 4 px in 1 s, 11 s in); pinned, it never moves under his finger */   /* DESK-PATH: never a home with no Start he can press (run 13/14: the road's arrival never ended on a slow machine) */
+  if (st.glow && !document.body.classList.contains('haswork')) self.RoyalSound?.play('royal-morning-light'); document.body.classList.toggle('haswork', !!st.start); if (road && road.morning && TODAY) road.morning(TODAY.morningDoor, st.glow); }
+ /* the preview school: 6666 is a boy with work today (math, reading, writing core; science, an elective, a trade as add-ons); others have none */
+ const demoDay = b => b && b.code === '6666' ? TODAY.DEMO_DAY : null;
+@@ -1743,7 +1745,7 @@ function flat() { document.body.classList.add('flat'); road = null; import('./ro
+  try {
+   const THREE = await import('./lib/three.module.min.js'), {createRoad} = await import('./royal/road.js'); T3 = THREE;
+   road = createRoad(THREE, $('#world'), {
+-   dirty(){}, flash, open: id => go(id), key: k => key(k), mode: m => { document.body.classList.toggle('atdoors', m === 'ready'); if (!/^(enter|arrive|wait|ready)$/.test(m)) document.body.classList.remove('stepnow'); if (k1Wait && m === 'enter') setTimeout(() => k1Wait && k1Wait(), 2400); if (m === 'arrive' && k1Wait) k1Wait(); },   /* Lane 4: a K-1 boy goes from the gate to his own castle (in, halfway through the gate's zoom, before the big palace shows) */
++   dirty(){}, flash, open: id => go(id), key: k => key(k), mode: m => { document.body.classList.toggle('atdoors', m === 'ready'); if (!/^(enter|arrive|wait|ready)$/.test(m)) document.body.classList.remove('stepnow', 'stephere'); if (k1Wait && m === 'enter') setTimeout(() => k1Wait && k1Wait(), 2400); if (m === 'arrive' && k1Wait) k1Wait(); },   /* Lane 4: a K-1 boy goes from the gate to his own castle (in, halfway through the gate's zoom, before the big palace shows) */
+    label: id => id === '@entry' ? null : (!$('#home').hidden && (id === '@step' ? $('#mstep') : document.querySelector(`#home [data-door="${id}"]`))) || null }, {start: boy ? 'arrive' : 'wait', fps: new URLSearchParams(location.search).has('fps')});
+   road.layout(HALLS); road.start(); window.ROAD = road;
+   document.querySelectorAll('.darrow').forEach(b => b.addEventListener('click', () => road && road.step(b.classList.contains('l') ? -1 : 1)));
+diff --git a/v2/tests/play-k1.js b/v2/tests/play-k1.js
+index a8994b9f..05808a24 100644
+--- a/v2/tests/play-k1.js
++++ b/v2/tests/play-k1.js
+@@ -66,7 +66,8 @@ module.exports = async function (browser) {
+   const AF = (async () => {}).constructor, robot = new AF('pg', 'page', 'w', 'h', 'miss', 'bad', 'out', 'long', RB.slice(a0, a1).join('\n') + '\nreturn { wide };');
+ 
+   async function open(w, h) {
+-    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: w < 500 }), pg = await ctx.newPage(), errs = [];
++    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: w < 500, reducedMotion: process.env.PK1PRM ? 'reduce' : 'no-preference' }),   /* PK1PRM=1: reduced motion (the road arrives at once) */
++    pg = await ctx.newPage(), errs = [];
+     pg.slow = async () => { if (+process.env.PK1SLOW > 1) await (await ctx.newCDPSession(pg)).send('Emulation.setCPUThrottlingRate', { rate: +process.env.PK1SLOW }); };   /* PK1SLOW=8: a slow Chromebook from his code on (run 13/14's 1366-only stall: the road's arrival) */
+     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+     await ctx.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
+@@ -112,7 +113,17 @@ module.exports = async function (browser) {
+       await pg.waitForTimeout(1200); await typeCode(pg, b.code); if (pg.slow) await pg.slow();
+       const inside = await pg.waitForFunction(() => document.body.classList.contains('atdoors') || !document.querySelector('#home').hidden, null, { timeout: 25000 }).then(() => true, () => false);
+       if (!inside) { bad(tag + ': his code did not bring him in'); await pg.screenshot({ path: shot('stuck-gate') }); continue; }
+-      await pg.waitForTimeout(2500); await pg.screenshot({ path: shot('1-home') });
++      /* REV-DESK-STEPNOW-3: his gold Start never jumps while he reaches for it. For 9 s from coming in, every 100 ms: where Start is; a jump of more
++         than 12 px between two looks fails (slow easing is fine). It caught the 4 s pin moving a Start he could already see (reduced motion, PK1PRM=1: the road
++         arrives at once, as on a fast machine): 106 px at 1366, 68 px on the phone. */
++      { const jump = await pg.evaluate(async () => { let prev = null, worst = null; const t0 = performance.now();
++          while (performance.now() - t0 < 9000) { const m = document.querySelector('#mstep'), x = m && m.querySelector('.gold'); let at = null;
++            if (x && !m.hidden && getComputedStyle(x).visibility === 'visible') { const r = x.getBoundingClientRect(); if (r.width) at = [r.x + r.width / 2, r.y + r.height / 2]; }
++            if (at && prev) { const d = Math.hypot(at[0] - prev[0], at[1] - prev[1]); if (d > 12 && (!worst || d > worst.d)) worst = { d: Math.round(d), from: prev.map(Math.round), to: at.map(Math.round), at: Math.round(performance.now() - t0), mode: window.ROAD && window.ROAD.mode }; }
++            prev = at; await new Promise(z => setTimeout(z, 100)); }
++          return worst; });
++        if (jump) bad(tag + ': his gold Start jumped while he could see it: ' + JSON.stringify(jump)); }
++      await pg.screenshot({ path: shot('1-home') });
+       /* REV-DESK-STEPNOW: his gold Start is on the screen to tap soon after he comes in (the stepnow guard shows it 4 s after his work came, on any machine) */
+       { const s4 = await pg.waitForFunction(() => { const m = document.querySelector('#mstep'), x = m && m.querySelector('.gold'); if (!x || m.hidden) return false; const r = x.getBoundingClientRect(); if (getComputedStyle(x).visibility !== 'visible' || !r.width || r.bottom > innerHeight || r.right > innerWidth) return false; const e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !!e && (e === x || x.contains(e)); }, null, { timeout: 12000, polling: 200 }).then(() => true, () => false);
+         if (!s4) bad(tag + ': his gold Start was not on the screen to tap 14 s after he came in (stepnow: 4 s after his work came); road ' + await pg.evaluate(() => window.ROAD && window.ROAD.mode).catch(() => '?')); }

@@ -1,0 +1,29 @@
+{
+ "seat": "REV-DESK-STEPNOW-3",
+ "reviewer": "session_01T4M7XnZTz6DF62uWZKaGGp (fresh: not COORD, Enterprise or session_01T5wrco47A5hZZ6LhGnpp1T; wrote none of the desk guard, STEPNOW-ENTER or this edit)",
+ "builder": "COORD session_01JPKZXHCAZ6Jw2Y2MzeX8iG (on STEPNOW-ENTER by Enterprise)",
+ "commit": "d650fee9b17b1d902eb4955e10a8aacc7cb3468c",
+ "branch": "claude/desk-stepnow-3",
+ "date": "2026-12-26 11:12 UTC",
+ "verdict": "NOT PASSED (1 MUST, with a tested fix; 1 SHOULD, in the same patch)",
+ "how": [
+  "Diff read (index.html: the 4 s timer pins at enter/arrive/wait/ready; play-k1.js: Start on screen to tap). A probe copy of play-k1 logged his gold Start every 100 ms for 12 s from coming in (centre, covered or not, road mode, stepnow/atdoors), K and G1 at 1366 and 390.",
+  "Normal motion, d650fee9b: Start hidden until the pin (4-6 s), then still: 683,721 (1366) and 195,797 (390) through enter/arrive/ready. play-k1 FAILS 0 OKS 32.",
+  "Reduced motion (a real Chromebook setting; road.js arrive speed 99, so the road is ready at once, as on a fast machine): Start shows on the castle step at 787,699 (1366) / 195,729 (390); at 4.1-4.5 s the pin moves it to 683,721 (106 px) / 195,797 (68 px down), all 4 boys. The parent d3aa60cd8 never pins at ready, so this comes with this diff."
+ ],
+ "must": [
+  "MUST-1: the pin moves a Start he already sees (fast arrival / reduced motion, every boy, both sizes): exactly the moving target the seat forbids. Fix in docs/v2-all/handoffs/rev-desk-stepnow-3/STEPNOW-HERE.patch (on d650fee9b): at the doors on a wide screen the pin freezes Start where it is (CSS vars --msx/--msy, class stephere, removed with stepnow); on a phone it keeps the bottom 92 px spot it already has. After: Start 787,699 -> 787,699 and 195,729 -> 195,729 through the pin; normal motion 683,721 / 195,729 still; play-k1 FAILS 0 (normal, PK1PRM=1, PK1SLOW=6; 28-32 ok)."
+ ],
+ "should": [
+  "SHOULD-1 (in the patch): play-k1 had no check that Start stays still. Added: for 9 s from coming in, a jump > 12 px between two looks 100 ms apart fails; PK1PRM=1 runs with reduced motion. Mutation: the new test on d650fee9b index.html with PK1PRM=1 FAILS 4 by name (106 px at 1366, 68 px at 390, mode ready); with the fix FAILS 0; normal motion with the fix FAILS 0 OKS 28."
+ ],
+ "good": [
+  "Keyboard: Tab focus + Enter on the pinned Start opens his desk (K 1366, reduced motion). Slowed (PK1SLOW=6) with the fix: Start hidden then still at the pin, FAILS 0. Start was never covered at its centre in any trace."
+ ],
+ "notes": [
+  "390 runs use hasTouch contexts with Playwright clicks (no real finger). The pinned 1366 spot (bottom centre) differs from the doors spot when the pin comes before ready; it then stays there through ready (no move). COORD may consider PK1PRM=1 as one extra CI boy."
+ ],
+ "not_run": [
+  "A real Chromebook or phone; real touch gestures."
+ ]
+}

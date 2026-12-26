@@ -240,7 +240,14 @@
   "REV-FIX-BONUS-QUIET-TEST": "WITHDRAWN: same fix as FIX-KIT-FLAKES part 1 test-only 4af851740 (under REV-FIX-KIT-FLAKES-1T); COORD takes that one",
   "REV-FIX-HARBOUR-HALFEND": "FREE: a fresh session (not session_01T5wrco47A5hZZ6LhGnpp1T) reviews docs/v2-all/handoffs/journey-b2b-games/HARBOUR-HALFEND.patch on candidate 77a714a33: the page error at the end of Harbour's game half (game.js:255) is gone for g6-math-dec7, g6-math-fdp7, g7-math-dec8 at 1366 and 390, harbour.js passes, the last save keeps level and score; lock claude/claim-rev-fix-harbour-halfend",
   "REV-FIX-FLIGHT-TURN-WAIT": "FREE: a fresh session (not session_01T5wrco47A5hZZ6LhGnpp1T) reviews docs/v2-all/handoffs/diag-flight-turn-r15/FLIGHT-TURN-WAIT.patch (v2/tests/flight.js only) on candidate d3aa60cd8: the line-181 'no turn came back' under load, the 2 s late card mutation, a dead Got it still fails; lock claude/claim-rev-fix-flight-turn-wait",
-  "DIAG-FLIGHT-TURN-R15": {"state": "DONE", "by": "session_01T5wrco47A5hZZ6LhGnpp1T", "exact": "242e4f003", "candidate": "d3aa60cd8", "handoff": "docs/v2-all/handoffs/diag-flight-turn-r15/HANDOFF.md", "at": "2026-12-26T11:06Z"},
+  "DIAG-FLIGHT-TURN-R15": {
+   "state": "DONE",
+   "by": "session_01T5wrco47A5hZZ6LhGnpp1T",
+   "exact": "242e4f003",
+   "candidate": "d3aa60cd8",
+   "handoff": "docs/v2-all/handoffs/diag-flight-turn-r15/HANDOFF.md",
+   "at": "2026-12-26T11:06Z"
+  },
   "REV-B-NEXT-4": {
    "state": "PASSED WITH ONE ADDED FIX",
    "by": "session_01T5wrco47A5hZZ6LhGnpp1T",
@@ -294,7 +301,7 @@
    "at": "2026-12-26T09:07Z",
    "record": "docs/v2-all/reviews/REV-FIX-FOCUS-RUN-WHY.md"
   },
-  "REV-DESK-STEPNOW-3": "session_01T4M7XnZTz6DF62uWZKaGGp: TAKEN 2026-12-26 09:45 UTC, exact d650fee9b",
+  "REV-DESK-STEPNOW-3": "session_01T4M7XnZTz6DF62uWZKaGGp: DONE 2026-12-26 11:12 UTC, exact d650fee9b NOT PASSED (1 MUST with tested fix STEPNOW-HERE.patch, 1 SHOULD); record docs/v2-gallery/reviews/rev-desk-stepnow-3.json",
   "REV-FIX-HARBOUR-HALFEND-2": {
    "status": "TAKEN",
    "by": "session_016N866reQwYaBYvAnTjJq5X",
