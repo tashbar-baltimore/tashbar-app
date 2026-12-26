@@ -1,6 +1,6 @@
 # MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
 
-> **DEC26 UTC — K1-SHAPE-OVERHAUL DONE (PASSED by REV-K1-SHAPE-OVERHAUL-3 at `8652892da`): patch for COORD** `docs/v2-all/handoffs/k1-shape-overhaul/K1-SHAPE-PILOT.patch` (only `v2/app/k-shapes/pilot/` and `v2/tests/k-shapes-pilot.js`; applies clean on claude/v2-all now). Shape Train Town stays a private pilot until COORD wires it; open for COORD: half.js does not yet close on {half:'exit'}. Lock `claude/claim-k1-shape-overhaul` released. No deploy.
+> **DEC26 UTC — K1-SHAPE-OVERHAUL DONE (PASSED by REV-K1-SHAPE-OVERHAUL-3 at `8652892da`): patch for COORD** `docs/v2-all/handoffs/k1-shape-overhaul/K1-SHAPE-PILOT.patch` (only `v2/app/k-shapes/pilot/` and `v2/tests/k-shapes-pilot.js`; applies clean on claude/v2-all now). Shape Train Town stays a private pilot until COORD wires it; open for COORD: half.js does not yet close on {half:'exit'}. (Lock `claude/claim-k1-shape-overhaul` stays: this session can't delete branches; the seat is done.) No deploy.
 
 > **DEC26 02:47 UTC — REV-K1-MARKET-2 TAKEN by Enterprise session_01JPKZXDSYPw7HZBdZUg2t7c** (lock `claude/claim-rev-k1-market-2` at exact `89b366220`). Fresh: I built and fixed none of Market Street or its K layer, and I did not review round 1. I wrote the K1-AUDITION Market look that listed its 5 SHOULDs. Checks: MUST-1 (no line cuts the one he hears) with a stand-in voice, and SHOULDs 1-4. Cold pre-reader play at 1366 (mouse and keys) and 390 (touch), and muted. market-pre.js and market.js on the exact commit, plus a mutation. No deploy.
 
