@@ -7,9 +7,11 @@ const H = require('./rj-helpers.js'), {chromium, srv, open, press, score, step, 
 const KEY = 'royal-journey-v1';
 async function setup(p, phone, URL){ await p.goto(URL); await p.evaluate(() => window.RoyalJourney.reset()); await p.waitForSelector('.rj-go'); await press(p, phone, '.rj-go');
   await p.waitForSelector('#rjname'); await p.fill('#rjname', 'Ephraim'); await press(p, phone, '.rj-go');
+  if(!(await p.waitForSelector('.rp-card, .rj-meter', {timeout:2500}).catch(() => null))){ await p.waitForSelector('.rj-grown'); await p.click('.rj-grown'); await p.waitForSelector('.rj-panel'); await p.evaluate(() => document.querySelector('[data-mic]').click()); }   // Royal Next: the name leads straight to reading; the consent and the microphone check are in For grown-ups
+  
   await p.waitForSelector('.rp-card, .rj-meter'); if(await p.$('.rp-card')) await press(p, phone, (await p.$('.rp-teacher')) ? '.rp-teacher' : '.rp-later');
   await p.waitForSelector('.rj-meter'); await p.evaluate(() => window.__micSet('granted', true)); await press(p, phone, '.rj-go');
-  for(let n = 0; n < 20; n++){ await p.waitForSelector('.rj-card .rj-big, .rj-strip.on', {timeout:20000}); if(await p.$('.rj-card .rj-big')) break; await score(p, phone, false); await p.waitForTimeout(120); }
+  for(let n = 0; n < 20; n++){ await p.waitForSelector('.rj-big, .rj-strip.on', {timeout:20000}); if(await p.$('.rj-big')) break; await score(p, phone, false); await p.waitForTimeout(120); }
   await press(p, phone, '.rj-go'); }
 async function chapter(p, phone, o){ o = o || {}; const seen = []; let missed = false;
   for(let n = 0; n < 90; n++){ const s = await step(p); if(!s || !s.t) break; const cur = await p.evaluate(() => { const c = window.RoyalJourney.reader().ch; return c.steps[c.k]; });

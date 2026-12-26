@@ -187,8 +187,11 @@ async function playChapter(p, how, tag, o){ o = o || {}; const seen = {}, positi
     const g = await p.evaluate(() => { const c = window.RoyalJourney.reader().ch, st = c.steps, gi = st.map((x, i) => x && x.t === 'gate' ? i : -1).filter(i => i >= 0), lastGate = gi[gi.length - 1];
       const after2 = st.slice(gi[1] - 3 < 0 ? 0 : gi[0] + 1, gi[2] || st.length).some(x => x && x.t === 'teach' && x.back), easy = st.slice(lastGate + 1).filter(x => x && x.t === 'read' && x.easy);
       const ev = window.RoyalJourney.reader().events, lastRead = ev.filter(e => e.mode === 'read').slice(-1)[0];
-      return {gates:gi.length, after2, easy:easy.length, passed:c.passed, last:lastRead ? lastRead.result + ' ' + lastRead.itemId : null}; });
-    ok(g.gates === 3 && g.after2 && g.passed === false && g.easy >= 1 && /^right/.test(g.last || ''), `1366 three gate misses: teaching again after the 2nd, the gate 3 times, the lamp waits, and he ends on an easy success read (${JSON.stringify(g)})`);
+      const gap1 = st.slice(gi[0] + 1, gi[1]).filter(x => x && x.t === 'read' && x.easy).map(x => x.it.show), gs = String(st[gi[0]].it.show).split(/\s+/);
+      return {gates:gi.length, after2, gap1, other:(() => { const ev0 = window.RoyalJourney.reader().events.slice(0, window.RoyalJourney.reader().events.findIndex(e => /^gate:/.test(e.itemId) && e.result === 'notyet'));   // signs he read alone before the 1st gate miss, outside the gate
+        return [...new Set(ev0.filter(e => e.mode === 'read' && !e.aidUsed && e.result === 'right').map(e => { const m = String(e.itemId).match(/^[a-z]+:(.*?)(?:#(\d+))?(?:\|[a-z]+)?$/); return m ? (m[2] != null ? m[1].split(/\s+/)[+m[2]] : m[1]) : ''; }).filter(x => x && !/\s/.test(x) && !gs.includes(x)))]; })(),
+      gap1ok:gap1.length <= 2 && gap1.every(x => !gs.includes(x)), easy:easy.length, passed:c.passed, last:lastRead ? lastRead.result + ' ' + lastRead.itemId : null}; });
+    ok(g.gates === 3 && g.after2 && g.gap1ok && (g.gap1.length >= Math.min(1, g.other.length)) && g.gap1.every(x => g.other.includes(x)) && g.passed === false && g.easy >= 1 && /^right/.test(g.last || ''), `1366 three gate misses: after the 1st, 1 or 2 other signs he already read alone (none when he knows no other sign) before the gate comes back; teaching again after the 2nd, the gate 3 times, the lamp waits, and he ends on an easy success read (${JSON.stringify(g)})`);
     await shot(p, '1366-gatemiss-end'); await ctx.close(); }
 
   // REV-ROYAL-NEXT MUST-2: the parent's form from For grown-ups: "Save and go on" is on screen and nothing covers it, at both sizes

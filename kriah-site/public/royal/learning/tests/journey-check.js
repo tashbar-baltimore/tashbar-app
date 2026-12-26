@@ -25,12 +25,16 @@ const stripLook = p => p.evaluate(() => { const s = document.querySelector('.rj-
 
 async function begin(p, phone, name, profile){
   await p.goto(URL); await p.evaluate(() => window.RoyalJourney.reset()); await p.waitForSelector('.rj-go'); await press(p, phone, '.rj-go');
-  await p.waitForSelector('#rjname'); await p.fill('#rjname', name); await press(p, phone, '.rj-go'); if(await p.waitForSelector('.rp-card', {timeout:2500}).catch(() => null)) await press(p, phone, (await p.$('.rp-teacher')) ? '.rp-teacher' : '.rp-later');   // seat D's consent, when wired
+  await p.waitForSelector('#rjname'); await p.fill('#rjname', name); await press(p, phone, '.rj-go');
+  if(!(await p.waitForSelector('.rp-card, .rj-meter', {timeout:2500}).catch(() => null))){ await p.waitForSelector('.rj-grown'); await p.click('.rj-grown'); await p.waitForSelector('.rj-panel'); await p.evaluate(() => document.querySelector('[data-mic]').click()); }   // Royal Next: the name leads straight to reading; the consent and the microphone check are in For grown-ups
+  if(await p.waitForSelector('.rp-card', {timeout:2500}).catch(() => null)) await press(p, phone, (await p.$('.rp-teacher')) ? '.rp-teacher' : '.rp-later');   // seat D's consent, when wired
   await p.waitForSelector('.rj-adult'); await press(p, phone, '.rj-adult');
   return place(p, phone, profile); }
 // placement through the page: the made-up reader answers exactly what quickPlace asks (the item is read from the ladder, not guessed)
 async function place(p, phone, profile){
-  let n = 0; for(; n < 20; n++){ await p.waitForSelector('.rj-card .rj-big, .rj-strip.on', {timeout:20000}); if(await p.$('.rj-card .rj-big')) break;
+  let n = 0; for(; n < 20; n++){ await p.waitForSelector('.rj-big, .rj-strip.on, .rj-sign:not([disabled])', {timeout:20000}); if(await p.$('.rj-big')) break;
+    if(await p.$('.rj-sign:not([disabled])')){ const it = await p.evaluate(() => window.__rjItem), knows = await p.evaluate(([id, it]) => window.RoyalProfiles[id].answers(it), [profile, it]);   // Royal Next: a look-alike card is his own tap (Right / Not yet are off)
+      const pick = knows ? it.answer : (await p.$$eval('.rj-sign', a => a.map(x => x.dataset.o))).find(x => x !== it.answer); await press(p, phone, `.rj-sign[data-o="${pick}"]`); await p.waitForTimeout(700); continue; }
     const right = await p.evaluate(id => { const it = window.__rjItem; return !!it && window.RoyalProfiles[id].answers(it); }, profile); await score(p, phone, right); await p.waitForTimeout(120); }
   return {start:await p.evaluate(() => window.RoyalJourney.reader().place.start), probes:n}; }
 
@@ -62,7 +66,8 @@ let URL;
   info(`build ${sha}; Chromium ${b.version()} emulation; no physical Chromebook`);
   const hook = async p => { await p.addInitScript(() => {   // test-only: expose the item quickPlace asks and load the made-up profiles
     document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('script'); s.src = 'learning/profiles.js'; document.head.appendChild(s); });
-    const wrap = () => { const L = window.RoyalLadder; if(!L || L.__w) return; const q = L.quickPlace; L.quickPlace = ask => q(it => { window.__rjItem = it; return ask(it); }); L.__w = 1; };
+    const wrap = () => { const L = window.RoyalLadder, N = window.RoyalNext, tag = ask => it => { window.__rjItem = it; return ask(it); };   // keeps the placement options (B-NEXT) and sees the landing read too
+      if(L && !L.__w){ const q = L.quickPlace; L.quickPlace = (ask, o) => q(tag(ask), o); L.__w = 1; } if(N && !N.__w){ const pl = N.place; N.place = (ask, o) => pl(tag(ask), o); N.__w = 1; } };
     addEventListener('load', wrap); setInterval(wrap, 20); }); };
 
   // 1. which lane B modules the combined page actually loads and calls

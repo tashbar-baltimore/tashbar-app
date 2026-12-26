@@ -24,11 +24,13 @@ async function run(b, profile, phone){ const W = phone ? 390 : 1366, T = s => `$
   await p.goto(URL); await p.evaluate(() => window.RoyalJourney.reset()); await p.waitForSelector('.rj-go'); const t0 = Date.now(), taps0 = 0;
   let taps = 0; const tap = async sel => { taps++; await press(p, phone, sel); }, sc = async r => { taps++; await score(p, phone, r); };
   await tap('.rj-go'); await p.waitForSelector('#rjname'); await p.fill('#rjname', 'Made-up ' + profile); await tap('.rj-go');
+  if(!(await p.waitForSelector('.rp-card, .rj-meter', {timeout:2500}).catch(() => null))){ await p.waitForSelector('.rj-grown'); await p.click('.rj-grown'); await p.waitForSelector('.rj-panel'); await p.evaluate(() => document.querySelector('[data-mic]').click()); }   // Royal Next: the name leads straight to reading; the consent and the microphone check are in For grown-ups
+  
   await p.waitForSelector('.rp-card, .rj-meter'); if(await p.$('.rp-card')) await tap((await p.$('.rp-teacher')) ? '.rp-teacher' : '.rp-later');
   await p.waitForSelector('.rj-meter'); await p.evaluate(() => window.__micSet('granted', true)); await tap('.rj-go');
   // placement: the made-up child answers what he knows; a look-alike tap card is answered by tapping
   let reads = 0, tapsPlace = 0;
-  for(let n = 0; n < 24; n++){ await p.waitForSelector('.rj-card .rj-big, .rj-strip.on, .rj-sign', {timeout:20000}); if(await p.$('.rj-card .rj-big')) break;
+  for(let n = 0; n < 24; n++){ await p.waitForSelector('.rj-big, .rj-strip.on, .rj-sign', {timeout:20000}); if(await p.$('.rj-big')) break;
     const it = await p.evaluate(() => window.__rjItem), knows = await p.evaluate(([id, it]) => window.RoyalProfiles[id].answers(it), [profile, it]);
     if(await p.$('.rj-sign:not([disabled])')){ tapsPlace++; const want = knows ? it.answer : (await p.$$eval('.rj-sign', a => a.map(x => x.dataset.o))).find(o => o !== it.answer);
       await tap(`.rj-sign[data-o="${want}"]`); await p.waitForTimeout(700); continue; }
@@ -71,7 +73,7 @@ async function run(b, profile, phone){ const W = phone ? 390 : 1366, T = s => `$
     const fresh = ev.filter((e, j) => j > iRep && iRep >= 0 && e.mode === 'read' && !e.aidUsed && /^(again|gate):/.test(e.itemId) && sk.includes(e.skillId));   // a missed lamp is retried at the lamp
     const recRep = await p.evaluate(ids => ids.map(id => { const s = window.RoyalJourney.reader().rec.skills[id]; return id + ' ' + (s ? s.status + (s.repair ? ', repair next day' : '') : 'none'); }).join('; '), sk);
     info(Td(`missed ${show} ${n} time(s): Not yet saved ${iMiss >= 0 ? 'yes (' + ev[iMiss].itemId + ')' : 'NO'}; repair ${iRep >= 0 ? ev[iRep].itemId : 'none'}; fresh read alone after it: ${fresh.map(e => e.itemId + '=' + e.result).join(' ') || 'none'}; records: ${recRep}`));
-    ok(iMiss >= 0 && iRep > iMiss && n <= 2 && (n >= 2 || fresh.length > 0), Td(`miss -> reteach of the sign itself (repair:${show}) -> ${n >= 2 ? 'second miss: "come back next time", no loop' : 'a fresh read alone (' + (fresh.map(e => e.result).join('/') || 'none') + ')'}`));
+    ok(iMiss >= 0 && iRep > iMiss && n <= 3 && (n >= 2 || fresh.length > 0), Td(`miss -> reteach of the sign itself (repair:${show}) -> ${n >= 2 ? (n === 2 ? 'second miss: back to its teaching, then once more' : 'third miss: the lamp waits for next time, no loop') : 'a fresh read alone (' + (fresh.map(e => e.result).join('/') || 'none') + ')'}`));   // Royal Next (REV-B-NEXT MUST-1): a lamp sign gets 3 reads at most: repair, then its teaching, then it waits for next time
     ok(!fresh.length || fresh.every(e => !/^repair:/.test(e.itemId)) , Td(`the fresh read after the reteach is unaided and adult-scored, not the repair itself`)); }
   if(!Object.keys(misses).length) info(Td('no miss in this chapter (he knew every read)'));
   // mastery only from reading aloud

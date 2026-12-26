@@ -490,6 +490,11 @@ function teachStepOf(key, c){ const here = (lessonOf(c.lesson).meet || []).find(
   return t >= 0 ? (lessonOf(t).meet || []).find(m => (m.glyph || m.t) === key) || null : null; }
 /* the grown-up's 'He should say' line in names, never in letters (round 2 nit): one name per sign, in reading order */
 const namesOf = show => String(show).split(/\s+/).filter(Boolean).map(x => (P.letters[x] || {}).name || (C.NAME && (C.NAME[x] || C.NAME[x.replace(/\u05BC/g, '')])) || x).join(', ');
+/* signs he read alone today (a grown-up heard them, no help), newest first, one sign each (a row's part, never a whole row), never the missed ones */
+function knownToday(not, k){ const RR = window.RoyalRecords, d0 = RR ? RR.dayOf(now()) : null, skip = new Set(String(not).split(/\s+/).concat([String(not)])), out = [];
+  for(const e of [...R().events].reverse()){ if(out.length >= k) break; if(e.mode !== 'read' || e.verifiedBy !== 'adult' || e.aidUsed || e.result !== 'right' || (RR && RR.dayOf(e.at) !== d0)) continue;
+    const m = String(e.itemId).match(/^[a-z]+:(.*?)(?:#(\d+))?(?:\|[a-z]+)?$/); if(!m) continue; const x = m[2] != null ? m[1].split(/\s+/)[+m[2]] : m[1];
+    if(x && !/\s/.test(x) && !skip.has(x) && !out.includes(x)) out.push(x); } return out; }
 function nextMiss(it, c, n){ const NX = window.RoyalNext; if(!NX) return null; c.inRow = (c.inRow || 0) + 1;
   const easy = c.inRow >= 2 ? NX.easySign(null, R().events, window.RoyalRecords ? window.RoyalRecords.dayOf(now()) : 0, it.show) : null;
   const res = NX.afterMiss({show:it.show, missesToday:n, inRow:c.inRow, teachStep:n === 2 ? teachStepOf(it.show, c) : null, easy});
@@ -550,7 +555,8 @@ function gate(s, c){ if(s.done) return step(); const it = s.it; room(c.lesson, '
       if(n === 2){ const backs = [...new Set(String(it.show).split(/\s+/))].map(x => teachStepOf(x, c)).filter(Boolean).slice(0, 2);   // missed twice: back to the teaching of its signs, then the gate once more (still last)
         if(backs.length){ c.steps.splice(c.k + 1, 0, ...backs.map(m => ({t:'teach', it:m, back:1})), {t:'gate', it}); save(); return step(); } }
       const fresh = it.skills && it.skills.length === 2 && /\s/.test(it.show) ? Object.assign({}, it, {show:it.show.split(/\s+/).reverse().join(' '), say:String(it.say).split(', ').reverse().join(', '), skills:it.skills.slice().reverse()}) : it;   // lane B: a look-alike pair comes back in the other order, so the retry is a fresh read, not an echo of what was just said
-      c.steps.splice(c.k + 1, 0, {t:'repair', it, n:1}, {t:'gate', it:fresh}); save(); step(); } }); }
+      const gap = knownToday(it.show, 2).map(x => ({t:'read', it:{show:x, say:namesOf(x), kind:'name'}, easy:true}));   // REV-B-NEXT SHOULD: the gate comes back after up to 2 signs he read alone today (the gap-2 rule), never at once; none made up
+      c.steps.splice(c.k + 1, 0, {t:'repair', it, n:1}, ...gap, {t:'gate', it:fresh}); save(); step(); } }); }
 
 /* ---------------- the road run (blueprint Dec 24, item 1): once the lamp is lit he reads a short, steady stream of signs he has
    learned, out loud. Each one the grown-up marks Right moves Shmuli one step down the land's road at once (no waiting animation);

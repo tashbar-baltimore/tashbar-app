@@ -29,7 +29,8 @@ async function open(b, phone){ const ctx = await b.newContext({viewport:phone ? 
     if(!g.call(localStorage, 'kriahsite:db')) Object.entries(old).forEach(([k, v]) => s.call(localStorage, k, v));   // made-up 1.0 keys on the same site
     try{ Object.defineProperty(window, 'speechSynthesis', {value:{speak(){}, cancel(){}, getVoices:() => [], speaking:false}, configurable:true}); }catch(e){}
     document.addEventListener('DOMContentLoaded', () => { const x = document.createElement('script'); x.src = 'learning/profiles.js'; document.head.appendChild(x); });
-    const wrap = () => { const L = window.RoyalLadder; if(!L || L.__w) return; const q = L.quickPlace; L.quickPlace = ask => q(it => { window.__rjItem = it; return ask(it); }); L.__w = 1; }; setInterval(wrap, 20);
+    const wrap = () => { const L = window.RoyalLadder, N = window.RoyalNext, tag = ask => it => { window.__rjItem = it; return ask(it); };   // keeps the placement options (B-NEXT) and sees the landing read too
+      if(L && !L.__w){ const q = L.quickPlace; L.quickPlace = (ask, o) => q(tag(ask), o); L.__w = 1; } if(N && !N.__w){ const pl = N.place; N.place = (ask, o) => pl(tag(ask), o); N.__w = 1; } }; setInterval(wrap, 20);
   }, [OLD]);
   const p = await ctx.newPage(); p.errs = []; p.off = []; p.on('pageerror', e => { p.errs.push(e.message); errs++; });
   p.fonts = 0; p.on('request', q => { if(/fonts\.(googleapis|gstatic)/.test(q.url())) p.fonts++; else if(!/^(http:\/\/localhost|data:|blob:)/.test(q.url())) p.off.push(q.url().slice(0, 60)); }); await p.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
@@ -51,6 +52,8 @@ async function run(b, phone){ const W = phone ? 390 : 1366, T = s => `${W} ${pho
   const URL = 'http://localhost:' + srv.address().port + '/royal/index.html';
   await p.goto(URL); await p.evaluate(() => window.RoyalJourney.reset()); await p.waitForSelector('.rj-go'); await press(p, phone, '.rj-go');
   await p.waitForSelector('#rjname'); await p.fill('#rjname', 'Zalmy'); await press(p, phone, '.rj-go');
+  if(!(await p.waitForSelector('.rp-card, .rj-meter', {timeout:2500}).catch(() => null))){ await p.waitForSelector('.rj-grown'); await p.click('.rj-grown'); await p.waitForSelector('.rj-panel'); await p.evaluate(() => document.querySelector('[data-mic]').click()); }   // Royal Next: the name leads straight to reading; the consent and the microphone check are in For grown-ups
+  
   // consent (seat D), if wired
   await p.waitForSelector('.rp-card, .rj-meter', {timeout:8000}); const consent = !!(await p.$('.rp-card'));
   if(consent){ const t = await text(p, '.rp-card'); ok(/parent or guardian/i.test(t) && /nothing is recorded or sent/i.test(t), T('consent screen between the name and the mic check, for a parent or guardian, says nothing is recorded in this test'));
@@ -63,7 +66,7 @@ async function run(b, phone){ const W = phone ? 390 : 1366, T = s => `${W} ${pho
   ok(await nev(p) === 0, T('no reading recorded while the mic is off at set-up'));
   await p.evaluate(() => window.__micSet('granted', true)); await press(p, phone, '.rj-go');
   // placement (made-up new reader: knows nothing yet)
-  for(let n = 0; n < 20; n++){ await p.waitForSelector('.rj-card .rj-big, .rj-strip.on', {timeout:20000}); if(await p.$('.rj-card .rj-big')) break; await score(p, phone, false); await p.waitForTimeout(120); }
+  for(let n = 0; n < 20; n++){ await p.waitForSelector('.rj-big, .rj-strip.on', {timeout:20000}); if(await p.$('.rj-big')) break; await score(p, phone, false); await p.waitForTimeout(120); }
   const r0 = await p.evaluate(() => window.RoyalJourney.reader()); ok(r0.mic === 'ok' && r0.place.start === 0, T(`mic back -> checked (${r0.mic}); placed at lesson ${r0.place.start} after ${r0.place.probes.length} reads`));
   await press(p, phone, '.rj-go');
   // chapter

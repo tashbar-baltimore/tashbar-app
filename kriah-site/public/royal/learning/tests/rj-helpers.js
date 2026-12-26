@@ -23,7 +23,8 @@ async function open(b, phone){ const ctx = await b.newContext({viewport:phone ? 
     if(!g.call(localStorage, 'kriahsite:db')) Object.entries(old).forEach(([k, v]) => s.call(localStorage, k, v));   // made-up 1.0 keys on the same site
     try{ Object.defineProperty(window, 'speechSynthesis', {value:{speak(){}, cancel(){}, getVoices:() => [], speaking:false}, configurable:true}); }catch(e){}
     document.addEventListener('DOMContentLoaded', () => { const x = document.createElement('script'); x.src = 'learning/profiles.js'; document.head.appendChild(x); });
-    const wrap = () => { const L = window.RoyalLadder; if(!L || L.__w) return; const q = L.quickPlace; L.quickPlace = ask => q(it => { window.__rjItem = it; return ask(it); }); L.__w = 1; }; setInterval(wrap, 20);
+    const wrap = () => { const L = window.RoyalLadder, N = window.RoyalNext, tag = ask => it => { window.__rjItem = it; return ask(it); };   // keeps the placement options (B-NEXT) and sees the landing read too
+      if(L && !L.__w){ const q = L.quickPlace; L.quickPlace = (ask, o) => q(tag(ask), o); L.__w = 1; } if(N && !N.__w){ const pl = N.place; N.place = (ask, o) => pl(tag(ask), o); N.__w = 1; } }; setInterval(wrap, 20);
   }, [OLD]);
   const p = await ctx.newPage(); p.errs = []; p.off = []; p.on('pageerror', e => { p.errs.push(e.message); errs++; });
   p.fonts = 0; p.on('request', q => { if(/fonts\.(googleapis|gstatic)/.test(q.url())) p.fonts++; else if(!/^(http:\/\/localhost|data:|blob:)/.test(q.url())) p.off.push(q.url().slice(0, 60)); }); await p.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
