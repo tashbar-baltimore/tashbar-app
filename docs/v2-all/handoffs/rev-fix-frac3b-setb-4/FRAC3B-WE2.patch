@@ -1,0 +1,11 @@
+--- fr/v2/app/g3-math/frac3b.js	2026-12-25 16:38:26.261800466 +0000
++++ frp/v2/app/g3-math/frac3b.js	2026-12-25 16:52:24.223889728 +0000
+@@ -100,7 +100,7 @@
+       { line: '2 thirds: 2 × 2 = 4 pieces. I shade 4.', sel: ['[data-fb="1"]', '[data-fb="2"]', '[data-fb="3"]', '[data-fb="4"]'] },
+       { line: 'They cover the same: <b>2/3 = 4/6</b>.', wait: 1800 }]);
+   } });
+-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Each half is cut in 3. Count the pieces.', true];
++  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { we3seen.push([1, 2, 6]);   /* REV-FIX-FRAC3B-SETB-4: Who's right? works out 1/2 = 3/6; it has no short, so name its pair here */ PV.nextHint = ['Each half is cut in 3. Count the pieces.', true];
+     PV.ask(sc, { kind: 'who', say: 'Each half is cut in 3 pieces. What is the same as 1/2? Who\'s right?', show: bars(2, 1, 6, 0),
+       opts: [{ name: 'Avi', say: '4/5: add 3 to each', pic: PIC.avi }, { name: 'Shmuli', say: '3/6: times 3', pic: PIC.shmuli }, { name: 'Eli', say: '1/6: one piece of 6', pic: PIC.eli }], right: 1,
+       why: 'Each half becomes 3 pieces: <b>3/6</b>. 3 times as many pieces. Avi added 3. Eli counted only one piece.', pay: 'Shmuli multiplied!' }, 'learn', PV.go);

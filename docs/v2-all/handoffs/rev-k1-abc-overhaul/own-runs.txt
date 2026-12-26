@@ -1,0 +1,64 @@
+hear 1366
+demo frames differ: true
+demo lasted 4.6 s with no voice
+hear-it-again said: ["Now on your own. Listen for mmm."]
+visible words in his own part: []
+28.1 wrong on own item 0
+36.6 wrong on own item 1
+39.9 wrong on own item 1
+time 70.4 s; done true stars 3 own 5 first 4 helped 1 reteach 1 guided 1 misses 3 engine 4/5 TLS true
+lines (21): Listen. Mmm. | This crate is for things that start with mmm. | Magnet. Mmm... magnet. | Watch. | Magnet starts with mmm. In the crate! | Your turn. Find the one that starts with mmm. | Yes! moon. Mmm. | Now on your own. Listen for mmm. | Now on your own. Listen for mmm. | Wig. Listen: wig. We need mmm. | Yes. mouse. Mmm. | Hen. Listen: hen. We need mmm. | Hen. Listen: hen. We need mmm. | Watch. | mop. Mmm... mop. | Mug. Mmm! | Magnet. Mmm! | Muffin. Mmm! | Three in a row! Hooray! | Mug. Mmm! | The crate is full of mmm things!
+long lines: []
+errors 0 ; outside hosts []; other requests ["GET http://v2.test/lib/fonts/andika-latin-700-normal.woff2","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/"]
+build 1366
+demo frames differ: true
+demo lasted 10.6 s with no voice
+hear-it-again said: ["Now build it on your own."]
+visible words in his own part: []
+40.6 wrong on own item 0
+time 61.1 s; done true stars 2 own 3 first 2 helped 1 reteach 0 guided 1 misses 1 engine 2/3 TLS true
+lines (21): This is the letter for mmm. | It has three parts. | Watch. Down. Hump. Hump. | Mmm. You see it? | Your turn. Build it with me. | Now the hump. | One more hump. | Mmm. | Yes! | Now build it on your own. | Now build it on your own. | Not yet. First the tall stick. | Now the hump. | One more hump. | Mmm. | You built it. Mmm. | Find the letter for mmm. | Yes. That says mmm. | Find the letter for mmm. | Yes. That says mmm. | Good work. We will build more next time.
+long lines: []
+errors 0 ; outside hosts []; other requests ["GET http://v2.test/lib/fonts/andika-latin-700-normal.woff2","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/"]
+blend 1366
+demo frames differ: true
+demo lasted 4.3 s with no voice
+hear-it-again said: ["Now new words, on your own."]
+visible words in his own part: []
+32.7 wrong on own item 0
+time 42.2 s; done true stars 2 own 2 first 1 helped 1 reteach 0 guided 1 misses 1 engine 1/2 TLS true
+lines (22): On this road, sounds join to make a word. | Watch. | Mmm... op. | Mop. | This is a mop. | Your turn. Push the sounds together. | Mmm... op. | Mop. | Which picture is mop? | Yes! Mop. | Now new words, on your own. | Now new words, on your own. | Mmm... ug. | Mug. | Which picture is mug? | That is mop. We made mug. | Yes, mug. | Mmm... ap. | Map. | Which picture is map? | Yes! Map! | Good work. We will join more next time.
+long lines: []
+errors 0 ; outside hosts []; other requests ["GET http://v2.test/lib/fonts/andika-latin-700-normal.woff2","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/"]
+hear 390 touch
+demo frames differ: true
+demo lasted 3.8 s with no voice
+hear-it-again said: ["Now on your own. Listen for mmm."]
+visible words in his own part: []
+16.6 wrong on own item 0
+18.5 wrong on own item 1
+19.1 wrong on own item 1
+time 31.4 s; done true stars 3 own 5 first 4 helped 1 reteach 1 guided 1 misses 3 engine 4/5 TLS true
+lines (21): Listen. Mmm. | This crate is for things that start with mmm. | Magnet. Mmm... magnet. | Watch. | Magnet starts with mmm. In the crate! | Your turn. Find the one that starts with mmm. | Yes! moon. Mmm. | Now on your own. Listen for mmm. | Now on your own. Listen for mmm. | Wig. Listen: wig. We need mmm. | Yes. muffin. Mmm. | Rrr... rug. We need mmm. | Rrr... rug. We need mmm. | Watch. | mug. Mmm... mug. | Magnet. Mmm! | Mop. Mmm! | Mouse. Mmm! | Three in a row! Yes! | Mop. Mmm! | The crate is full of mmm things!
+long lines: []
+errors 0 ; outside hosts []; other requests ["GET http://v2.test/lib/fonts/andika-latin-700-normal.woff2","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/"]
+build 390 touch
+demo frames differ: true
+demo lasted 5.1 s with no voice
+hear-it-again said: ["Now build it on your own."]
+visible words in his own part: []
+18.5 wrong on own item 0
+time 24.7 s; done true stars 2 own 3 first 2 helped 1 reteach 0 guided 1 misses 1 engine 2/3 TLS true
+lines (21): This is the letter for mmm. | It has three parts. | Watch. Down. Hump. Hump. | Mmm. You see it? | Your turn. Build it with me. | Now the hump. | One more hump. | Mmm. | Yes! | Now build it on your own. | Now build it on your own. | Not yet. First the tall stick. | Now the hump. | One more hump. | Mmm. | You built it. Mmm. | Find the letter for mmm. | Yes. That says mmm. | Find the letter for mmm. | Yes. That says mmm. | Good work. We will build more next time.
+long lines: []
+errors 0 ; outside hosts []; other requests ["GET http://v2.test/lib/fonts/andika-latin-700-normal.woff2","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/"]
+blend 390 touch
+demo frames differ: true
+demo lasted 3.8 s with no voice
+hear-it-again said: ["Now new words, on your own."]
+visible words in his own part: []
+18.3 wrong on own item 0
+time 23.0 s; done true stars 2 own 2 first 1 helped 1 reteach 0 guided 1 misses 1 engine 1/2 TLS true
+lines (22): On this road, sounds join to make a word. | Watch. | Mmm... op. | Mop. | This is a mop. | Your turn. Push the sounds together. | Mmm... op. | Mop. | Which picture is mop? | Yes! Mop. | Now new words, on your own. | Now new words, on your own. | Mmm... ug. | Mug. | Which picture is mug? | That is mop. We made mug. | Yes, mug. | Mmm... ap. | Map. | Which picture is map? | Yes! Map! | Good work. We will join more next time.
+long lines: []
+errors 0 ; outside hosts []; other requests ["GET http://v2.test/lib/fonts/andika-latin-700-normal.woff2","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/","POST https://tts-q26c275eaa-uk.a.run.app/"]

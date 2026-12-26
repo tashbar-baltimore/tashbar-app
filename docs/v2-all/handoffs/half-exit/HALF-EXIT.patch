@@ -1,0 +1,76 @@
+diff --git a/v2/app/games/half.js b/v2/app/games/half.js
+index bebd945..f3a2945 100644
+--- a/v2/app/games/half.js
++++ b/v2/app/games/half.js
+@@ -949,6 +949,9 @@
+           });
+           return;
+         }
++        /* HALF-EXIT (REV-K1-SHAPE-OVERHAUL SHOULD-1): a game's Home before its end says {half:'exit'}: the game closes like the safety
++           button, and the lesson log says he left it early (half 'game:exit'), never that he finished it. */
++        if (m && typeof m === 'object' && m.half === 'exit') { try { if (window.PV && PV.log && PV.log.half === h.game) PV.log.half = h.game + ':exit'; } catch (y) {} close(); return; }
+         if (m !== 'half-done') return;
+         close();
+       };
+diff --git a/v2/tests/half-exit.js b/v2/tests/half-exit.js
+new file mode 100644
+index 0000000..b13f42d
+--- /dev/null
++++ b/v2/tests/half-exit.js
+@@ -0,0 +1,56 @@
++/* v2/tests/half-exit.js: HALF-EXIT. The lesson's game frame (v2/app/games/half.js) with a stand-in game page:
++   - 'half-done' closes the game and runs the lesson's next step (as before);
++   - {half:'exit'} (a game's Home before its end) closes it too, and the lesson log says 'game:exit', not a finished game;
++   - any other message (or one from another frame) leaves the game open.
++   No build: the real half.js is served alone on a blank page. Run alone: node v2/tests/half-exit.js. Returns { fails, oks }. */
++const fs = require('fs'), path = require('path');
++const R = path.join(__dirname, '..', '..');
++module.exports = async function (browser) {
++  const out = { fails: [], oks: [] }; if (!browser) return out;
++  const HALF = fs.readFileSync(path.join(R, 'v2', 'app', 'games', 'half.js'), 'utf8');
++  const PAGE = '<!doctype html><body><script>window.PV={log:{}};</script><script src="/games/half.js"></script></body>';
++  const GAME = '<!doctype html><body><script>addEventListener("message",function(e){ if (e.data && e.data.say) parent.postMessage(e.data.say, location.origin); });</script></body>';
++  const cases = [
++    { msg: 'half-done', closes: true, log: 'tg' },
++    { msg: { half: 'exit' }, closes: true, log: 'tg:exit' },
++    { msg: { half: 'quit' }, closes: false, log: 'tg' },
++    { msg: 'played', closes: false, log: 'tg' }];
++  const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 } });
++  try {
++    for (const c of cases) {
++      const pg = await ctx.newPage(), errs = []; pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
++      await pg.route('**/*', r => { const u = new URL(r.request().url());
++        if (u.host !== 'h.test') return r.abort();
++        if (u.pathname === '/games/half.js') return r.fulfill({ body: HALF, contentType: 'text/javascript' });
++        if (u.pathname === '/g.html') return r.fulfill({ body: GAME, contentType: 'text/html' });
++        return r.fulfill({ body: PAGE, contentType: 'text/html' }); });
++      await pg.goto('http://h.test/x/lesson.html');
++      const got = await pg.evaluate(async (msg) => {
++        let back = 0; PV.log.half = 'tg';
++        const ok = window.HALF.open({ game: 'tg', name: 'Test game', page: '/g.html' }, () => { back++; });
++        const f = document.querySelector('.half-game iframe'); await new Promise(r => { if (f.contentDocument && f.contentDocument.readyState === 'complete' && f.contentWindow.location.pathname === '/g.html') r(); else f.addEventListener('load', r); });
++        /* a message from another frame is never heard */
++        window.postMessage(msg, location.origin); await new Promise(r => setTimeout(r, 150));
++        const before = back;
++        f.contentWindow.postMessage({ say: msg }, location.origin); await new Promise(r => setTimeout(r, 300));
++        return { ok, before, back, open: !!document.querySelector('.half-game'), log: PV.log.half };
++      }, c.msg);
++      const tag = 'Lesson game frame ' + JSON.stringify(c.msg) + ': ';
++      if (!got.ok) out.fails.push(tag + 'HALF.open did not open the game');
++      else if (got.before) out.fails.push(tag + 'a message from outside the game frame closed it');
++      else if (c.closes && (got.open || got.back !== 1)) out.fails.push(tag + 'the game did not close and hand back (open ' + got.open + ', back ' + got.back + ')');
++      else if (!c.closes && (!got.open || got.back)) out.fails.push(tag + 'the game closed on a message it must not hear');
++      else if (got.log !== c.log) out.fails.push(tag + 'lesson log half = ' + got.log + ', want ' + c.log);
++      else if (errs.length) out.fails.push(tag + 'page errors: ' + errs.join(' | '));
++      else out.oks.push(tag + (c.closes ? 'closes, back to the lesson, log ' + got.log : 'stays open'));
++      await pg.close();
++    }
++  } catch (e) { out.fails.push('Lesson game frame: ' + String(e).slice(0, 200)); }
++  await ctx.close();
++  return out;
++};
++if (require.main === module) {
++  (async () => { let browser = null; try { browser = await require('playwright').chromium.launch(); } catch (e) {}
++    const r = await module.exports(browser); if (browser) await browser.close();
++    r.oks.forEach(x => console.log(' ok ' + x)); r.fails.forEach(x => console.log(' FAIL ' + x)); console.log('FAILS ' + r.fails.length); process.exit(r.fails.length ? 1 : 0); })();
++}

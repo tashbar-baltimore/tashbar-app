@@ -1,0 +1,80 @@
+note G2 1366: his day gives 4 lessons: MATH g2-math-pv1, WORDS g2-words-ws1, GRAMMAR grammar-g2-1, READING reading-r2-1
+note G3 1366: his day gives 4 lessons: MATH g3-math-times1, WORDS g3-words-ws1, GRAMMAR grammar-g3-1, READING reading-r3-1
+note G4 1366: his day gives 4 lessons: MATH g4-math-pv5a, WORDS g4-words-ws1, GRAMMAR grammar-g4-1, READING reading-r4-1
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G2 1366: desk shows his 4 lessons: Math Zeidy's Kiddush Start | Word Study Short a and short i Start | Grammar Sentences and fragments Start | Reading Level 2 Reading · Lesson 1 · Who, what, where, when Start
+ok   G2 1366 [Math Zeidy's Kiddush Start]: g2-math/pv1 answered with taps in 33 s; its game opened: /games/cedar-peak/index.html?skill=MATH.PV.L03.02&lv=P1&from=lesson
+ok   G2 1366 [Math Zeidy's Kiddush Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G2 1366 [Math Zeidy's Kiddush Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G2 1366 [Math Zeidy's Kiddush Start]: back on his desk, Math now shows the next lesson: Math Zeidy's Slips Start
+ok   G2 1366 [Word Study Short a and short i Start]: g2-words/ws1 answered with taps in 40 s; its game opened: /games/snowline/index.html?skill=WS.G2.U01&from=lesson
+ok   G2 1366 [Word Study Short a and short i Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G2 1366 [Word Study Short a and short i Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G2 1366 [Word Study Short a and short i Start]: back on his desk, Word Study now shows the next lesson: Word Study Short e, o and u Start
+ok   G2 1366 [Grammar Sentences and fragments Start]: grammar/g2-1 answered with taps in 28 s; its game opened: /games/switch-yard/index.html?skill=GRAM.L02.01&from=lesson
+ok   G2 1366 [Grammar Sentences and fragments Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G2 1366 [Grammar Sentences and fragments Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G2 1366 [Grammar Sentences and fragments Start]: back on his desk, Grammar now shows the next lesson: Grammar Statements and questions Start
+ok   G2 1366 [Reading Level 2 Reading · Lesson 1 · Who, what, where, when ]: reading/r2-1 answered with taps in 16 s; its game opened: /games/word-tower/index.html?skill=RDG.L02.01&from=lesson
+ok   G2 1366 [Reading Level 2 Reading · Lesson 1 · Who, what, where, when ]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G2 1366 [Reading Level 2 Reading · Lesson 1 · Who, what, where, when ]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G2 1366 [Reading Level 2 Reading · Lesson 1 · Who, what, where, when ]: back on his desk, Reading now shows the next lesson: Reading Level 2 Reading · Lesson 2 · Why did he do it? Start
+ok   G2 1366: the server moved him on: MATH -> g2-math-pv2, WORDS -> g2-words-ws2, GRAMMAR -> grammar-g2-2, READING -> reading-r2-2
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G2 1366: fresh sign-in desk: Math Zeidy's Slips Start | Word Study Short e, o and u Start | Grammar Statements and questions Start | Reading Level 2 Reading · Lesson 2 · Why did he do it? Start
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G3 1366: desk shows his 4 lessons: Math Times 0, 1, 2, 5 and 10 Start | Word Study Level 3 Word Study · Unit 1 · Short vowels in words with ble Start | Grammar Sentences and fragments Start | Reading Find the detail Start
+ok   G3 1366 [Math Times 0, 1, 2, 5 and 10 Start]: g3-math/times1 answered with taps in 44 s; its game opened: /games/focus-cart/index.html?skill=MATH.OPS.L04.04&from=lesson
+ok   G3 1366 [Math Times 0, 1, 2, 5 and 10 Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G3 1366 [Math Times 0, 1, 2, 5 and 10 Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G3 1366 [Math Times 0, 1, 2, 5 and 10 Start]: back on his desk, Math now shows the next lesson: Math Times 3, 4 and 6 Start
+ok   G3 1366 [Word Study Level 3 Word Study · Unit 1 · Short vowels in wor]: g3-words/ws1 answered with taps in 41 s; its game opened: /games/snowline/index.html?skill=WS.G3.U01&from=lesson
+ok   G3 1366 [Word Study Level 3 Word Study · Unit 1 · Short vowels in wor]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G3 1366 [Word Study Level 3 Word Study · Unit 1 · Short vowels in wor]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G3 1366 [Word Study Level 3 Word Study · Unit 1 · Short vowels in wor]: back on his desk, Word Study now shows the next lesson: Word Study Level 3 Word Study · Unit 2 · Long a: a_e, ai, ay Start
+ok   G3 1366 [Grammar Sentences and fragments Start]: grammar/g3-1 answered with taps in 28 s; its game opened: /games/switch-yard/index.html?skill=GRAM.L03.01&from=lesson
+ok   G3 1366 [Grammar Sentences and fragments Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G3 1366 [Grammar Sentences and fragments Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G3 1366 [Grammar Sentences and fragments Start]: back on his desk, Grammar now shows the next lesson: Grammar Statements and questions Start
+ok   G3 1366 [Reading Find the detail Start]: reading/r3-1 answered with taps in 35 s; its game opened: /games/word-tower/index.html?skill=RDG.L03.01&from=lesson
+ok   G3 1366 [Reading Find the detail Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G3 1366 [Reading Find the detail Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G3 1366 [Reading Find the detail Start]: back on his desk, Reading now shows the next lesson: Reading Why did it happen? Start
+ok   G3 1366: the server moved him on: MATH -> g3-math-times2, WORDS -> g3-words-ws2, GRAMMAR -> grammar-g3-2, READING -> reading-r3-2
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G3 1366: fresh sign-in desk: Math Times 3, 4 and 6 Start | Word Study Level 3 Word Study · Unit 2 · Long a: a_e, ai, ay Start | Grammar Statements and questions Start | Reading Why did it happen? Start
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G4 1366: desk shows his 4 lessons: Math Numbers to a million Start | Word Study Short vowels Start | Grammar The four kinds of sentences Start | Reading Level 4 Reading · Lesson 1 · Prove it Start
+ok   G4 1366 [Math Numbers to a million Start]: g4-math/pv5a answered with taps in 37 s; its game opened: /games/yard/index.html?skill=MATH.PV.L05.01&lv=M1&from=lesson
+ok   G4 1366 [Math Numbers to a million Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G4 1366 [Math Numbers to a million Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G4 1366 [Math Numbers to a million Start]: back on his desk, Math now shows the next lesson: Math Ten times the place to the right Start
+ok   G4 1366 [Word Study Short vowels Start]: g4-words/ws1 answered with taps in 43 s; its game opened: /games/snowline/index.html?skill=WS.G4.U01&from=lesson
+ok   G4 1366 [Word Study Short vowels Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G4 1366 [Word Study Short vowels Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G4 1366 [Word Study Short vowels Start]: back on his desk, Word Study now shows the next lesson: Word Study Long a Start
+ok   G4 1366 [Grammar The four kinds of sentences Start]: grammar/g4-1 answered with taps in 29 s; its game opened: /games/switch-yard/index.html?skill=GRAM.L04.01&from=lesson
+ok   G4 1366 [Grammar The four kinds of sentences Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G4 1366 [Grammar The four kinds of sentences Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G4 1366 [Grammar The four kinds of sentences Start]: back on his desk, Grammar now shows the next lesson: Grammar Subjects and predicates Start
+ok   G4 1366 [Reading Level 4 Reading · Lesson 1 · Prove it Start]: reading/r4-1 answered with taps in 34 s; its game opened: /games/word-tower/index.html?skill=RDG.L04.01&from=lesson
+ok   G4 1366 [Reading Level 4 Reading · Lesson 1 · Prove it Start]: the game ran one round with no page error and handed back
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G4 1366 [Reading Level 4 Reading · Lesson 1 · Prove it Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G4 1366 [Reading Level 4 Reading · Lesson 1 · Prove it Start]: back on his desk, Reading now shows the next lesson: Reading Level 4 Reading · Lesson 2 · Why did he do it? Start
+ok   G4 1366: the server moved him on: MATH -> g4-math-pv5b, WORDS -> g4-words-ws2, GRAMMAR -> grammar-g4-2, READING -> reading-r4-2
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G4 1366: fresh sign-in desk: Math Ten times the place to the right Start | Word Study Long a Start | Grammar Subjects and predicates Start | Reading Level 4 Reading · Lesson 2 · Why did he do it? Start
+FAILS 0
+OKS 57

@@ -1,0 +1,23 @@
+{
+ "id": "REV-G-MARKET-7",
+ "reviewer": "independent reviewer, session_01RmCu9qcGssSV74pdeFWcUt (built, fixed and reviewed none of Market Street before)",
+ "date": "2026-12-25",
+ "exact": "bc4551e02d6b492bba562b5c8cc94b5cf8feb205 (claude/quirky-fermi-pp5z0f), v2/app/games/market/ + v2/tests/market.js",
+ "kind": "fresh review of the G-MARKET-6 fix (REV-G-MARKET-6 MUST 1 + SHOULD 1) and the OPEN race question",
+ "how": "Cold play at real speed (GKIT_SPEED 1, no speed-up) with real input, driver docs/v2-all/handoffs/rev-g-market-7/mk-drv.js: errands answered right; on the street he holds Go (ArrowRight) and steers with ArrowUp/Down away from goats, pumpkins and ducks, toward apples; corners: the lane Zeidy's list says. 390x844: CDP touch, one finger holds Fast, the other taps the lanes and the signs. The driver reads where things are through a one-line hook added to a COPY of the built drive.js (D._st); the game files reviewed are unchanged. Kit: MK_RUNONLY=1 MK_ONLY=g2 run-test.js v2/tests/market.js.",
+ "verdict": "PASSED, 0 MUST, 3 SHOULD.",
+ "open_answer": "Yes: a boy who answers right and steers clean beats Dovi. 6 of 6 clean runs won: k-long 1366 keys x3 (2, 2, 3 bumps), k-long 1366 keys without holding Go (3 bumps), c-clock 1366 keys (2 bumps), k-long 390 touch (1 bump). Each end card: ⭐ The Shop Run · ⭐ The Clock-Tower Lanes · ⭐ The Race Home + 'You beat Dovi to Zeidy's door!', corners 3 of 3. The kit's player that never steers (10-12 bumps) loses and gets ☆ The Race Home, so the star now means what its words say.",
+ "fix_checked": [
+  "MUST 1: mStar(3) = raceWon() && at most 1 miss, and the end card's race line reads the same raceWon(): they agree in every run above and in the kit's lost (k-long) and forced-won (m2-coins 390) runs.",
+  "SHOULD 1: mStar(2) needs every corner right (R.mCorner[1] === R.mCorner[0]); 3 of 3 corners right gave ⭐ each time."
+ ],
+ "should": [
+  "The race is easy for a careful boy: even without ever pressing Go he won with 3 bumps. Fine for K-2, but Go then means little; let Dovi finish closer (e.g. rvBase a little higher on the last mission) so holding Go and dodging both matter.",
+  "Apples: 40-63 picked up per run; the street goal 'Pick up 3 apples' is done without trying. Fewer apples, placed in the lane he must leave to dodge, makes it a choice.",
+  "A whole run is under a minute of play (0.7-0.8 min including 8 errands at real speed). The builder's open SHOULD 2 (a longer run) stands."
+ ],
+ "tests": {
+  "kit": "MK_RUNONLY=1 MK_ONLY=g2 market.js: 5 ok, 0 fails (bank, corners, k-long 1366, m2-coins 390 forced win, c-clock 1366 with 2 misses)",
+  "page errors": "0 in all 6 cold runs"
+ }
+}

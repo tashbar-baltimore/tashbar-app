@@ -1,0 +1,23 @@
+{
+ "seat": "REV-ADV-ROYAL-QUEST-2",
+ "reviewer": "session_01T4M7XogVSThs6dthWizYv6",
+ "builder": "session_01GJ5WbCc9qXsQuKPZe1z4ev",
+ "commit": "4c0517d",
+ "branch": "claude/blissful-cerf-5glgf2",
+ "date": "2026-12-25 15:21 UTC",
+ "verdict": "PASSED (0 MUST, 3 SHOULD); the mill house and wheel are WAITING FOR ART (ROYAL-QUEST-ART-1)",
+ "how": "Exact-commit worktree. royal-quest.js 11 ok, 0 fails. Round-1 probe re-run (rev-adv-royal-quest-2-probe.js): each realm walked, asked and missed on purpose at 1366x768 (keys) and 390x844 (touch), 14 ok, no page errors; 20 screenshots looked at. Diff 57e88c0..4c0517d read for royal-quest/*.",
+ "kits": "GameKit stage, library art: kk-walk-a-side, dash-gate, dash-gate-gold, dash-great-gate-1/-3, game-e5-wagon-side, game-wheel-wagon, g1y-apple-box, game-e3-crates, panoramas",
+ "good": [
+  "MUST-W1 fixed: g11 now 'Eli did more than his job to help the boy' (plain, no idiom); the gate goal line is now 'Walk through the gateway with the proof.'",
+  "MUST-V1 fixed for the hero and the play pieces: Shmuli walks (8 frames), each sentence is a numbered sandstone gateway, the proof one turns gold and the great gate opens; the fort's three doors are the road's choices; the wagon, crates and boxes are library pictures",
+  "Wrong answers say why in plain words ('He did that too, but it is not the reason. Find who was coming.'; 'That happened after the lamp was lit. Find what was wrong before.')",
+  "At 1366 the gateways, the fort and the cart stay in view beside the card while he chooses"
+ ],
+ "must": [],
+ "should": [
+  "Still drawn in code: the trees on the road (pines and round trees), the clouds, the red seals and the stone grid on the ground; the mill house and wheel are drawn too and are waiting for art (ROYAL-QUEST-ART-1). Label the mill realm 'waiting for art' until that art is in, then swap the trees for library trees.",
+  "At 390x844 the card covers the gateways when the gate question is asked: he sees only sky and the question (gate-2ask). Lift the camera or shrink the card so at least the numbered gateways show, as the road does.",
+  "The branch also changes src/V2Money.js (adds 'speedway' to the 2.0 game list); that belongs to the Speedway piece, not Royal Quest. Keep it out of Royal Quest's change list."
+ ]
+}

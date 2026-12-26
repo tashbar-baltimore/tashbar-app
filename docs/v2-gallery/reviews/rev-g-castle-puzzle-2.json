@@ -1,0 +1,27 @@
+{
+  "seat": "REV-G-CASTLE-PUZZLE-2",
+  "exact": "1db56ebea3811492d77ebe11fdb3cd18fbb1975f",
+  "page": "v2/app/lab/castle-puzzle-2/",
+  "builder": "session_01884AzBShwfLS2xY1WsYWLJ",
+  "reviewer": "3CC session_01F5TiTzfjSzVZdqsPzEGgCU (built, fixed and reviewed none of the Castle before)",
+  "how": "Cold browser context each run, real Chromium (swiftshader; not a Chromebook, no sound), 1366x768 mouse+keys and 390x844 (iPhone 13) touch; my own driver docs/v2-all/handoffs/rev-g-castle-puzzle-2/castle-rev.cjs reads CASTLE.snap() and never changes the game; a fake computer voice records every line the page asks it to say.",
+  "verdict": "NOT PASSED (3 MUST)",
+  "must": [
+    "MUST A (new, false mastery, Gate Wing, both sizes): stones go up to 19 and the plate judges only the total, so a boy who does not know tens and ones gets a key and a first-try, unhelped mastery record: 85 built as 7 beams + 15 stones (1366) and 60 as 5 beams + 10 stones (390) both gave 'Right, first try. You earned a key.' and log {first:true, helped:false}. The previous review's SHOULD is a MUST now: it is false credit on the very skill. Patch CASTLE-STONES.patch (1 line): at most 9 stones; a 10th turn says '10 stones make 1 beam. Take the stones off and turn the tens crank.' After: stones stop at 9 at both sizes; the builder's own qa2.cjs with the patch, fluent + struggle at 1366 and 390, all three wings: 202 ok, FAILS 0.",
+    "MUST 2 (prior, still open): with a working computer voice, nothing in the Gate Wing is said aloud at either size: not the task ('Load the lift with 33.'), not Zeidy's worked example ('Watch me. 67 is 6 tens and 7 ones.' ...), not the miss line. speak() is called only for the spelling word (castle.js 44, 210, 219, 418); say() and setTask() never speak. The miss line is 33 words in 3 sentences ('Not yet. Your lift holds 3 tens and 4 ones. That is 34. In 33, the first digit says how many beams of ten. The last digit says how many stones. Try again.'). Still in the text: 'first sound first', 'restored' (5), 'those do not count as mastered'; the courtyard task is 5 lines on a phone ('The Gate Wing raises the Great Hall gate; The Rune Bridge builds ...'). Fix: speak the task, Zeidy's lines and the miss line (say() and setTask() through speak()); one short line each.",
+    "MUST 1 (prior, partly fixed): courtyard captions now readable at 390 (fixed); no keyboard words on the phone (fixed); the rail pad (46 px steps) is in. Still open: at 390 the castle view is 378x229 with 204 px of empty screen under the controls; Show me and Pause are 32 px tall at both sizes (button kit sizes)."
+  ],
+  "should": [
+    "Zeidy's worked example says '61 is 6 tens and 1 ones' (castle.js, ones plural): '1 one'.",
+    "End card still counts only his own items: '9 of 9 right on the first try' plus 'We did 2 together'. Count every item he met (the helped ones as not first try).",
+    "Not covered by me: Rune Bridge and Drawbridge Tower play (the builder's qa2 covers them and passes with the patch); a person playing; a Chromebook frame rate."
+  ],
+  "ok": [
+    "Pause 2.5 s: nothing moves or counts (both sizes)",
+    "A wrong answer never opens the gate (both sizes)",
+    "No page errors; nothing wider than the screen (both sizes)",
+    "Zeidy works an example first in the wing"
+  ],
+  "scores": { "feel": 4, "words": 2, "fair": 2, "answers": 5 },
+  "shots": "1366-3-miss, 1366-4-trade (85 as 7 beams + 15 stones, 'Right, first try. You earned a key.'), 390-1-court: local only, not stored (CLAUDE.md)."
+}

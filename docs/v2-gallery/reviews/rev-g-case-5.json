@@ -1,0 +1,34 @@
+{
+  "seat": "REV-G-CASE-5",
+  "reviewer": "session_01AAtYymA1PAu7mozDtKdmwc",
+  "builder": "session_012D4Av5Bh9jDPnjBu8vZejf",
+  "commit": "5dbdb646fab69fb62435d7c2c655953a339a61c8",
+  "date": "2026-12-25",
+  "independence": "Built none of Case Run and reviewed none of the earlier G-CASE seats. My own driver, written cold (not v2/tests/case.js, not the owner's in-page driver).",
+  "verdict": "NOT PASSED (1 MUST)",
+  "how": "Built site from the exact commit, Chromium with swiftshader GL (emulation, NOT a Chromebook). 1366x768: real arrows + Enter at the gates, real letter keys for typing, real mouse clicks at the page's element rects for words, stamps and Send. 390x844 (hasTouch, isMobile): taps only (3D gate labels, words, stamps, blocks). M1, fresh progress. Fluent (1.5 s think, no misses) and struggling (4.5 s think, a wrong answer every 4th or 5th) paths, a P pause mid-run, 'Got it' after misses, 'Keep reading' after the repeat-mistake teaching.",
+  "results": [
+    "390 struggling, whole mission to the end card: 362 s, 28 answers (7 wrong), 0 page errors, ~40 fps (emulated). Teaching came back twice after the same mistake twice ('The same mistake again. Let's look at how.' with 3 steps and an example), then the run went on. End card: 16 of 20 first try, one star, 'Get 17 of 20 to pass. Try again!'.",
+    "1366 fluent, whole mission earlier: 20 notes in ~190 s (~6 decisions a minute), end screen reached; ~13 fps under swiftshader at 1366.",
+    "Movement: boys poses run 1479 / bump 114 / leap 42 on the phone run; never backwards (Reb Tzvi backwards 0). Pause holds exactly: stride frames 347 -> 347, drift 0.04 m.",
+    "Progress you can see: the place's distance shrinks with right answers (95 m -> 83 m in the first 6), case-note scrap picked up (picked 1 by note 6). I did not myself see the catch at the door or the witness step out: my 1366 fluent run with the trace on was stopped by MUST-1 below at note 7; the owner reports them at 1366.",
+    "MUST-1 cause found in the code: game.js:95 focuses #pz (the Pause button) on every resume. Probe at 1366: P, P -> document.activeElement = BUTTON#pz; then Enter -> the pause card opens again (activeElement BUTTON#pzgo); ArrowLeft after that does nothing (paused). game.js:593 also refuses Enter at a gate while a BUTTON has focus, and :592 refuses Space/Enter on a find-the-word note the same way."
+  ],
+  "must": [
+    "MUST-1 (keyboard path breaks after any pause): after a pause (P, Escape, Enter, Space or the Pause button) and Keep going, focus stays on the Pause button (game.js:95). From then on Enter or Space at a gate, and Space/Enter on the magnifier of a find-the-word note, press the Pause button and open 'Taking a break' again instead of answering. A boy already standing in the right lane has no keyboard way through: in my 1366 run the boys stood at the gates (wait, z unchanged) for 400 s while every Enter toggled the pause. Fix: on resume, do not leave focus on a button (e.g. blur it / focus the stage), and add a test: pause, resume, Enter at a fix gate in the current lane runs through it."
+  ],
+  "should": [
+    "SHOULD-1: the end card of a run that did not pass is headed 'Good work!' over 'Get 17 of 20 to pass. Try again!' (plain-words rule: the title should say what is true, e.g. 'Almost!').",
+    "SHOULD-2: one 390 run reported button.cf-gate[data-lane=0] partly off the screen while it was tapped; a second full 390 run did not. Not reproduced, worth a glance at the 3D label clamp on narrow screens."
+  ],
+  "depth": {
+    "skill_actions": "2: steer/run through the right punctuation gate; magnifier on the wrong word or stamp Clean; type and order notes",
+    "mission_states": "1: chase with gates, wait at gates, repeat-mistake teaching seen; catch at the door and witness not seen by me (blocked by MUST-1 on the 1366 fluent run)",
+    "replay_progression": "2: stars, Lantern row, pass line 17 of 20, Try again",
+    "movement": "2: run, leap, bump, steering lanes",
+    "scenery_sound": "1: authentic market street art; sound not judged (headless)",
+    "performance": "not judged: swiftshader only, no Chromebook"
+  },
+  "would_continue": "Yes on the phone (lively, a decision every ~13 s). No at a keyboard after a pause until MUST-1 is fixed.",
+  "fun_pass": "Not given: MUST-1 first; catch/witness and Chromebook frame rate still to be seen by a reviewer."
+}

@@ -1,0 +1,25 @@
+{
+  "seat": "REV-FIX-RR19-ART",
+  "reviewer": "3CC session_01F5TiTzfjSzVZdqsPzEGgCU, lock claude/claim-rev-fix-rr19-art at 083b08731; built none of RR19 / RR-FIT / this fix",
+  "owner": "03 session_0185JPkz9NQxTgRGsGV4c2vT (FIX-RR19-ART, b1e7bde37 + patch commit 083b08731)",
+  "date": "2026-12-25",
+  "verdict": "NOT PASSED: 1 MUST with a tested 6-line patch (remove one picture). Everything else fits.",
+  "how": "Read the 15-file diff. Listed every picture in the 7 pages with its twin story, question and answer (script). Contact sheets of all 18 distinct pictures from art/pics at full colour; looked at each against its story. g2-math-pv G2ONLY the 7 pages at 1366 and 390 with screenshots (scale 1), looked at the twin screens in t0021 (teach, we, practice) and t0014 practice at 390.",
+  "count": "Reconciled: 20 distinct twins got a picture (the handoff table is right: T-0005 1, T-0014 4, T-0021 4, T-0033 2, T-0040 4, T-0041 1, T-0050 4 = 20 pic+alt pairs in the JSON). The pages carry 22, because rr2stage.js also copies two of them into a later lesson's review: T-0014 twin 9 (dough) into t0021 and T-0033 twin 9 (block tower) into t0040. '22' counts places, not twins.",
+  "robot": "7 lessons: 14 ok, FAILS 0 (Done at 1366 3 stars, 390 with misses 2 stars), same as the owner. With the patch: t0014 + t0021 4 ok, FAILS 0.",
+  "passes": [
+    "No picture shows the answer to its question (checked each of the 20 against its choices).",
+    "Nothing unfit: boys and men only, modest, kosher food (cheese pizza, challah), no other religions' symbols, no text in pictures.",
+    "Cut-out pictures (mx-shul-dark, bake-abba-poses-1) show cleanly on the page (light card); the snowy shul fits the smooth-snow twin.",
+    "Good fits: hot yard + fountain, flooded bridge, golden challah, tower of blocks, relay race (Chesed Run), storm branch on the wire, flooded river, fish tank, Zeidy's clocks, the pizza, the new boy, the bake sale."
+  ],
+  "musts": [
+    "MUST-1 (picture contradicts the story): T-0014 twin 9 'Yitzy wanted to bake challah ALONE for the first time ...' got core-math-meas0404-today: a boy kneading dough with his grandfather beside him and three boys watching. One of the choices is 'He bakes challah alone for the first time', so the picture argues with the text he must read (seen at 390, t0014 practice 2 of 6; also in t0021's review). Same standard the owner used to drop the sunny picture for the rainy story. Patch RR19-ART-DOUGH.patch: remove its pic/alt from review-room/lessons/T-0014.json and regenerate (node docs/v2-all/program/rr2stage.js T-0014 T-0021): 3 files, 6 lines removed, nothing else changes; this twin goes back to the stand-in and joins the art order."
+  ],
+  "shoulds": [
+    "Loose fits a boy may notice (no answer given away): T-0014 twin 10 (Rebbi has Shmuli read one Mishnah line) shows two boys on a couch in a garage reading a paper, no Rebbi, no sefer; T-0014 twin 5 (Naftali's crooked letters, sign painted again) shows a neat finished sign; T-0021 twin 10 (Dovid at camp, three friends) shows Zaidy teaching him to float in a lake; T-0005 twin 2 (Yisroel salted the steps) shows a salt truck on the street.",
+    "t0040 uses g7-essay-storm-branch for two twins (4 and 9) in the same lesson."
+  ],
+  "art_order": "Twins still without a picture: 52 listed in the handoff + the dough twin after this patch = 53 (checked by script). None of them is in docs/art-orders/RR-TWINS.md (its 50 orders are for t0010 t0022 t0026 t0027 t0030 t0032 t0034 t0043 t0047 t0048 t0052) and none of their stories is shared with another lesson, so a new order duplicates nothing. Asked of 03: one numbered order file (like RR-TWINS.md) for the 53, 1100x620 webp landscape, file names rr-twin-t00NN-<place>.webp, the screen, and an exact prompt that shows the story's place, not the answer.",
+  "files": "docs/v2-all/handoffs/rev-fix-rr19-art/RR19-ART-DOUGH.patch"
+}

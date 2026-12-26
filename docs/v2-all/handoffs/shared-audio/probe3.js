@@ -1,0 +1,17 @@
+const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
+const ROOT = process.env.WTB; let reqs = [];
+const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); reqs.push(p); let f = path.join(ROOT, p); if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
+  if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } const t = { '.js': 'text/javascript', '.html': 'text/html', '.mp3': 'audio/mpeg', '.css': 'text/css' }[path.extname(f)] || 'application/octet-stream'; r.writeHead(200, { 'content-type': t }); fs.createReadStream(f).pipe(r); }).listen(0);
+(async () => { const b = await chromium.launch({ args: ['--autoplay-policy=user-gesture-required'] });
+  const pg = await b.newPage({ viewport: { width: 1366, height: 768 } }), errs = []; pg.on('pageerror', e => errs.push(String(e)));
+  await pg.addInitScript(() => { window.__aud = []; const A = window.Audio; window.Audio = function (u) { const a = new A(u); window.__aud.push(a); return a; }; window.Audio.prototype = A.prototype; });
+  await pg.addInitScript(() => { window.__talk = false; try { Object.defineProperty(speechSynthesis, 'speaking', { get: () => window.__talk }); } catch (e) {} });
+  await pg.goto(`http://127.0.0.1:${srv.address().port}/games/flight/?nomoney=1`); await pg.waitForTimeout(2000);
+  const R = {}, E = f => pg.evaluate(f);
+  await pg.mouse.click(5, 5); await pg.waitForTimeout(500);
+  await E(() => { GKIT.music.play('game-music-play'); }); await pg.waitForTimeout(1500);
+  const v = () => E(() => { const a = window.__aud.filter(x => /game-music-play/.test(x.src))[0]; return a ? +a.volume.toFixed(3) : null; });
+  R.music = await v();
+  await E(() => { window.__talk = true; }); await pg.waitForTimeout(1200); R.talking = await v();
+  await E(() => { window.__talk = false; }); await pg.waitForTimeout(1200); R.after = await v();
+  R.errs = errs; console.log(JSON.stringify(R, null, 0).replace(/,"/g, ',\n"')); await b.close(); srv.close(); })();

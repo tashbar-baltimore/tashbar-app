@@ -1,0 +1,6 @@
+const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path'); const ROOT = '/tmp/claude-0/s/324797888978/scratchpad/ydb';
+(async () => { const srv = http.createServer((q, r) => { let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html'; if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': f.endsWith('.js') ? 'text/javascript' : f.endsWith('.html') ? 'text/html' : 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0);
+  const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
+  for (let n = 0; n < 4; n++) { const p = await (await b.newContext({ viewport: { width: 1366, height: 768 } })).newPage(); await p.goto(`http://localhost:${srv.address().port}/games/yard/index.html?lv=${process.argv[2] || 'K1'}`); await p.waitForFunction(() => window.__yard && window.__yard.state().R && window.__yard.state().R.q, null, { timeout: 90000 });
+    console.log(await p.evaluate(() => { const R = window.__yard.state().R, B = window.__yard.B; return R.q.map((x) => x.lv + ':' + (B.item(x.lv, x.i).op)).join(' '); })); await p.close(); }
+  await b.close(); srv.close(); })();

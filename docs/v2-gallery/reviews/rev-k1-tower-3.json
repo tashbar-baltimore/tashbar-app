@@ -1,0 +1,20 @@
+{
+  "seat": "REV-K1-TOWER-3",
+  "exact": "45abe947d5e2379e6688d6ccf22c02b8cbdba4d7",
+  "reviewer": "session_01JPKZXDSYPw7HZBdZUg2t7c (independent of builder session_013cXNjeb7kej1xYMnquy8eT)",
+  "when": "2026-12-26 00:33 UTC",
+  "verdict": "PASSED",
+  "against": "HoS DEC25: Level 1 pre-reader may hear the whole message; keep optional listen for capable readers; not read to everyone by force",
+  "musts": [],
+  "shoulds": [
+    "The Watch me does not show the speaker button, so a pre-reader may not learn he can tap it to hear the message; the 12 s idle read covers him."
+  ],
+  "runs": [
+    "1366 Level 1 cold mouse: openings are the question only; speaker tap reads the whole message; idle re-reads message once at 12 s; 7 of 8 first try; 0 page errors",
+    "390 Level 1 cold touch: openings question only; speaker reads message; after a miss the message is read; only cut is by his own Got it tap; 7 of 8; 0 errors",
+    "390 Level 1 muted: Watch me shown 8 s, 8 of 8, end reached, 0 errors",
+    "1366 Level 2: openings still read the whole message (unchanged); 8 of 8; end reached",
+    "v2/tests/word-tower.js on exact: FAILS 0 (0 sea lines cut)"
+  ],
+  "notes": "Praise line cut by the next question is the shared stage, pre-existing. Synthetic boys only; nothing deployed."
+}

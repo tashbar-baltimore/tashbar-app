@@ -1,0 +1,15 @@
+{
+  "seat": "REV-FIX-KABC-PATHS-SPLIT",
+  "reviewer": "session_01T4M7XogVSThs6dthWizYv6",
+  "builder": "session_0185JPkz9NQxTgRGsGV4c2vT",
+  "commit": "c15808f95",
+  "date": "2026-12-25T08:26:00Z",
+  "verdict": "PASS",
+  "evidence": {
+    "parts": "PARTS has 104 entries, all different (103 doors + 'returning').",
+    "split": "With the candidate's tests/v2shard.js slice (i % n === k-1) and the V2SHARD-KPATH line, 24 shards cover 104 of 104, each once, every share non-empty.",
+    "shares_run": "Real Chromium on the exact commit: shard 8's share (k-read/r4#2, r10#3, r16#1, r24, returning) 1 ok 0 fails, 8 walks; shard 13's share (r5#3, r12#1, r17#2, r28) 1 ok 0 fails, 8 walks. Each a few minutes (whole file was 70+ min).",
+    "nothing_loosened": "Same walk per door at 1366 and 390; unit checks and new-then-returning walk only gated to the share holding 'returning'; with no KPATHONLY every door and check runs as before (mine() true, whole true)."
+  },
+  "should": ["If a shard's share were ever empty (more than 104 shards), KPATHONLY='' reads as unset and that shard would run the whole file; not reachable at 24 shards."]
+}

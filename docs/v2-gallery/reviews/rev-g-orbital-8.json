@@ -1,0 +1,21 @@
+{
+"seat": "REV-G-ORBITAL-8",
+"reviewer": "session_01MRZDZHQx3q5grcXoHrQ65T (fresh: built, fixed and reviewed none of Orbital Expedition)",
+"exact": "05fdd8279711d1bfc4b27c02550ee934b2344cc1 (game); handoff 3d51c6ee0dec41a413ee22df7676a36f07f28d60 PROOF-8.md, game file unchanged between them",
+"verdict": "PASSED: 0 MUST, 3 SHOULD. REV-G-ORBITAL-7's keyboard MUST K1 and SHOULDs S1/S2 are fixed.",
+"how": "Real headless Chromium (Playwright), page served from the exact tree with the flight bank. (1) The owner's test-controls8.cjs: run for the first time in a real browser. (2) REV-7's orbplay.js: whole expedition by real map clicks/taps at 5 sizes. (3) orbkeys.js (here): whole expedition by keyboard only (arrow keys pressed 70 ms each, Enter on the button) at 1366x768, 911x512 and 1024x576. (4) orbblur.js / focus: held key then window blur, idle 8 s, focus after Launch. Emulated, not a Chromebook; no sound in the game.",
+"results": {
+"test-controls8.cjs": "passes at 1366x768, 911x512, 1024x576, 390x844 and 260x563: five short holds (40-160 ms) each move exactly one square, five 90 ms Up taps move five, five pad taps move five (no double), native repeat before 200 ms adds nothing, continuous flight after the hold, pause clears held input; 0 decisions, 0 credit, 0 page errors.",
+"keyboard whole expedition": "1366, 911x512, 1024x576: 12 jobs each, 9 first try, 3 deliberate misses named; 110-157 arrow presses, every press landed exactly on its square (no second pass needed), receipts 12, 0 page errors.",
+"map/touch whole expedition": "all 5 sizes: 12 jobs, 9 first try, 3 misses named, 0 page errors; no page scroll or overflow before or after flight at any size. 260x563: after flight the answer row is swapped for Next, so REV-7's S2 scroll is gone.",
+"blur and idle": "Up held 500 ms then window blur: flight stops and settles on the whole square (2.14 -> 2); release adds nothing; the next Right tap steps one square. Idle 8 s: no movement, no credit, 0 decisions. Launch puts focus on the map, so arrows work without a click.",
+"help": "Corner reteach: 'Follow the bottom-right corner straight up. Follow the top-left corner straight across.' Checked both examples: (1,1),(4,1),(1,3) meet at (4,3) and (1,1),(3,1),(1,4) at (3,4); the example is never the job's own answer. Cargo example counts from the green dot, not from zero; right."
+},
+"MUST": [],
+"SHOULD": [
+"S1 Known, owner-listed, not new: the ship, station, crates and rocks are drawn in code and there is no sound. Real art and sound are needed before this leaves the lab (real-art rule).",
+"S2 Not measured: Chromebook frame rate and a real touch device. Everything above was emulated.",
+"S3 After a miss, the ship stays where he put it. A faint marker on the right square after the second miss would make the recovery easier to see. Polish only."
+],
+"deploy": "none"
+}

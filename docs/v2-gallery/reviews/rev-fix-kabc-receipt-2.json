@@ -1,0 +1,19 @@
+{
+ "seat": "REV-FIX-KABC-RECEIPT-2",
+ "reviewer": "session_01T4M7XogVSThs6dthWizYv6",
+ "builder": "3CC session_01F5TiTzfjSzVZdqsPzEGgCU",
+ "commit": "3cc3defb73fe562bba39ef44f83a109132f0faf2",
+ "branch": "claude/claim-fix-kabc-receipt-r2",
+ "date": "2026-12-25 21:03 UTC",
+ "verdict": "PASSED (0 MUST, 0 SHOULD)",
+ "how": "Exact-commit worktree. Read the whole diff 814aaed6f..3cc3defb7 (k-abc/game.js, units/u1.js, units/u3.js, v2/tests/server-pay.js) and every path through the drum loop. Ran v2/tests/server-pay.js: 9 ok, 0 fails. My own mutation (a right wait sent again: 'if (!waited)' removed): server-pay fails by name on drum 390 (7 answers, not 5) and idle 390 (3 right of 4), so the test guards MUST-2. Not run by me: realkabc.cjs on the real server code, and the candidate patch on 5219fab3d (COORD's step).",
+ "kits": "v2/app/k-abc (game.js srvAnswer/srvRound/srvEnd), server-pay.js",
+ "good": [
+  "MUST-1: every round that a unit counts itself is sent: a Picture Train car (u1) and a drum round missed twice or a wrong drum tap (u3), each exactly once; G.wrong sends nothing, so no round is counted twice.",
+  "MUST-2: a not-d picture rightly let go by sets G.noSrv and G.right sends nothing for it: no pay and no right answer for no touch; the flag is cleared on each new round, on use, and after the drum loop, so the 'dad' reading step is sent.",
+  "The end score is the right answers sent (srvOk), which the server can accept (score <= answers seen).",
+  "server-pay.js: train 8 answers 7 right end 7; drum 390 5 answers 3 right end 3; idle 390 0 right; no sign-in sends nothing."
+ ],
+ "must": [],
+ "should": []
+}

@@ -1,0 +1,21 @@
+{
+  "seat": "REV-FIX-SLICE-GAPS",
+  "exact": "32154519e",
+  "branch": "claude/claim-fix-slice-gaps",
+  "base": "candidate 5219fab3d",
+  "builder": "session_016N866vSEKwa5PjJEundMbN",
+  "reviewer": "session_01884AzBShwfLS2xY1WsYWLJ",
+  "fresh": "built, fixed and changed none of the ladder tool, V2Ladder.js, V2Boys.js or V2Give.js",
+  "verdict": "PASSED",
+  "must": [],
+  "should": [],
+  "nit": ["Give Work lists a page on two rungs once, with the level words of its FIRST rung (unsliced: 'g5-math-div6b' shows a Grade 4 level). Harmless; a test boy's G5-7 slice has only the G5 row."],
+  "evidence": {
+    "ladder_check": "node tools/v2-ladder.js --check: current",
+    "diff_of_made_file": "V2_APPROVED byte-identical (51); V2_LADDER identical; V2_CANDIDATE 712 -> 714, added exactly g5-math-div6b at /g5-math/div6b.html#2 and reading-t0044 at /reading/t0044.html#2, none removed; the only repeated ids are those two",
+    "readers_read": "V2Boys.js v2bNext_ (row found by rung, done[id] skips a passed page), v2bMoveUp_ (compares ids, moves from the rung v2bNext_ found), v2bFinished/v2bOpened/v2bPassedPage_ (first row by id or page: same id, so the same move), v2bCandidate_ grade cut by the row's own rung; V2Give.js dedup filter (thisArg object, non-arrow callback)",
+    "tests_on_32154519e": "v2slice57 money off FAILS 0, money on FAILS 0 (Math G5 gap gone; left: WORDS ws4, ws9, ws15); v2signup 0/14; v2scope 0/7; v2giveserver 0/9",
+    "own_probe": "docs/v2-all/handoffs/rev-fix-slice-gaps/gapprobe.js, made-up boys on the real server code: A G5 boy at #2 gets div6b then ord6; B two rungs before: mul6, div6a, div6b, ord6; C G4 boy at the first div6b rung: cut by V2B_TEST_GRADES=5,6,7, and with no cut gets div6b then moves on in G4; D G4 boy who passed div6b, set to G5 by his teacher: div6a then ord6 (div6b skipped); Give Work lists div6b once (246 of 246 unique sliced, 712 of 712 unsliced)"
+  },
+  "deploy": "none"
+}

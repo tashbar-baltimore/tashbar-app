@@ -1,0 +1,20 @@
+{
+ "seat": "REV-K1-SNOW-2",
+ "reviewer": "session_01T4M7XnZTz6DF62uWZKaGGp",
+ "builder": "session_01GJ5WbBinfdatYX1gBAU2uy",
+ "first_reviewer": "session_01MRZDZK5uNvLy5RR9sDuhUZ",
+ "commit": "3f017fce3e4596869c73e019dfd1f7d9ccb7b155",
+ "branch": "claude/sleepy-faraday-ohtytz",
+ "date": "2026-12-26 00:58 UTC",
+ "verdict": "PASSED for 390 touch and muted (0 MUST, 0 SHOULD, 2 notes); 1366 keys NOT confirmed on this machine (the test's key steering stalls in the parent tree too)",
+ "how": "Exact commit checked out. Read the game.js diff 366a7f71..3f017fce (preItem swap, R.again filter, miss path skips preUsed, preWordAt). snowline-pre.js: 390 touch FAILS 0 OKS 11 (incl. 'no shown or helped gate waits in his run (3 coached)', 'on a fit gate the board his line reached was said: man', two misses -> Watch me then Together, the shown gate not counted, 25 lines none cut, 0 page errors); 390+mute+prompts FAILS 0 OKS 14. snowline.js FAILS 0 OKS 40. Mutation (only the swap loop in preItem removed): 'gates he was shown or helped on still wait as his own: #4' (1 of 2 runs; the draw is random).",
+ "good": [
+  "MUST-1 fixed: a gate used for Watch me or Together is swapped out of his remaining run and out of R.again; the miss path's new gate skips coached gates.",
+  "SHOULD-1 fixed: on a rhyme or fit gate, once he steers and his line rests 250 ms on a board, that board's word is said; never on read or spell gates."
+ ],
+ "notes": [
+  "1366 keys: snowline-pre.js SNOWPRE_ONLY=1366 failed 3 of 3 here ('waited ... for Together again after a wrong gate' / 'a wrong Together gate is not explained aloud', then 'waited for his own gate'), and the PARENT 366a7f71 fails the same way 2 of 2, so it is not this diff: the test's planned wrong Together gate by held arrows does not land as wrong on this machine. Owner: steer by keys until the line is on the lane AND stays there before letting the game judge, or read the crossed gate. I could not confirm 1366 keys play by test.",
+  "Two misses in a row on two DIFFERENT gates: the second gate's 'same gate soon' retry is queued before the reteach shows that gate in Watch me, so he meets it once more after being shown it. A retry is not counted in his score, streak or asked (it.again), so this is a note, not mastery credit."
+ ],
+ "not_run": "1366 keys (see note), a real Chromebook, listening by ear."
+}

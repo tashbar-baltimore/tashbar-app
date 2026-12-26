@@ -1,0 +1,16 @@
+{
+  "seat": "REV-G-FLIGHT-3-R4",
+  "reviewer": "session_01T4M7XogVSThs6dthWizYv6",
+  "builder": "session_0185JPkz9NQxTgRGsGV4c2vT",
+  "commit": "e841ca8fd (flight.css, game.js, world.js, v2/tests/flight.js)",
+  "date": "2026-12-25T11:25:00Z",
+  "verdict": "PASSED (0 MUST, 1 SHOULD)",
+  "checks": [
+    "v2/tests/flight.js on the exact commit: 11 ok, 0 fails (roof taps 41/33 px above the crossing at 1366, 15/14 px at 390; miss card and ring; Pause 44 px).",
+    "My probe (rev-g-flight-3-r4-probe.js), real flood stages R1, R2, R3, 7 turns each, 1366 and 390: for every drawn house, pickAt at its roof top and 15 points from wall to roof. Roof top picked its own house on 27 of 28 houses at 1366 and all at 390; no right answer (route turns included) ever lay under a house; no page errors. R2 (island) draws no houses.",
+    "Mutation: the house hit-test switched off in the built page: every roof tap is judged one row up (7,8 -> 7,9; 9,8 -> 9,9; 7,3 -> 7,4), the R3 bug. With the fix, each is its own house."
+  ],
+  "should": [
+    "The one miss (1366, R1: right 6,9, decoy 6,8): bank.js offOf puts the third house one row IN FRONT when the right house is in row 9 (or column 9), and the front house covers most of it. Forced layouts: the right house's tappable area is 837 px at 1366 (other houses about 2400) and 337 px at 390 (about 18 x 18; others about 600). Its roof and boy still show above the front roof. Put that decoy beside or behind (y+1 is behind; for row 9 use x-1 or x+1), so the right house is never mostly hidden."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "seat": "REV-TIMES-RECEIPT",
+  "reviewer": "Enterprise session_01JPKZXDSYPw7HZBdZUg2t7c (no role in FIX-TIMES-ROUTE 92e6d07d6 or g3-math)",
+  "exact": "5219fab3d41f83533c36adccaaa8b41e6ba9dbfb",
+  "when": "2026-12-25 21:42 UTC",
+  "verdict": "PASSED",
+  "must": [],
+  "setup": "Local stand-in school (server/runtime.js on server/fakefs.js, SELFTEST_ book); a made-up teacher signs up 4 made-up Grade 3 boys (v2bSignUp: two at /g3-math/times1, two at /g3-math/times3), V2B_TEST_BOYS = their ids, money OFF (no V2B_TEST_MONEY), the real approved list (LESSONS.json; no test approved list). Built site with V2_API_URL=http://api.test/. 1366x768 and 390x844 (touch).",
+  "results": {
+    "1366": "16 ok, 0 fail",
+    "390": "16 ok, 0 fail",
+    "each_boy": [
+      "code at the Royal Gate (a wrong code refused first), Start, desk shows only his lesson",
+      "lesson answered with real taps (stage robot from g2-math-pv.js); passing the check opened /games/focus-cart/index.html?skill=MATH.OPS.L04.04 (times1) / L04.06 (times3)&from=lesson",
+      "The Downhill Run: Go, gas held, each gate answered by a real tap on its answer: 15 of 15 right, end card in 126-129 s, real click on Back to the lesson, handed back",
+      "server: v2LessonStart nopay:true, v2LessonSave received (cents 0, balance 0), v2GameStart nopay:true, v2GameSave received (paid [], cents 0), v2bFinished; v2Money balance 0; no jar in the lesson",
+      "Sign out returns to the code screen; a fresh browser context, same code: desk shows the next lesson (times1 -> 'Times 3, 4 and 6' g3-math-times2; times3 -> 'Every fact to 10 x 10' g3-math-times4); server v2bMyDay agrees"
+    ]
+  },
+  "should": [
+    "G-CART (390): the touch buttons still print keyboard keys under their names (Brake 'B', Gas 'Space', Turbo 'T'); a phone boy has no keyboard. Same kind as River proof 9 SHOULD-1."
+  ],
+  "info": [
+    "The first v2LessonSave of each lesson came back {ok:false, why:'time'} (two answers closer than the server's 1.5 s gap at this test's pace); stage/server.js re-sent it and later saves were received. Not a defect seen by the boy.",
+    "Money ON was not tested (seat asks money off)."
+  ],
+  "limits": [
+    "Lesson answers were all right (stage robot); wrong answers and the reteach were not part of this seat.",
+    "Downhill steering was by tapped answers with ArrowUp held for gas; no misses or idle gates played.",
+    "Sound not heard; speech stubbed silent.",
+    "Pictures in the scratchpad only (no screenshots stored in the project); looked at 390 gate and re-sign-in desk."
+  ],
+  "probe": "docs/v2-all/handoffs/rev-times-receipt/rev-times.js, results.txt"
+}

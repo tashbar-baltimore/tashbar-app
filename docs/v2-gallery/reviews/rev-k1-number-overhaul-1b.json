@@ -1,0 +1,21 @@
+{
+ "seat": "REV-K1-NUMBER-OVERHAUL-1B",
+ "reviewer": "session_01CJTs1fWAqW8q387SbUjyK9 (fresh: built, fixed and reviewed none of K Numbers)",
+ "exact": "8bcde7f4a0758d98f81ba27e08e5c2fe251bf5c8 (K1-NUMBER-OVERHAUL proof 1b by session_016N866reQwYaBYvAnTjJq5X)",
+ "verdict": "PASSED: 0 MUST, 2 SHOULD.",
+ "how": "Site built from the exact tree (node v2/build.js, 5537 files), real headless Chromium. Owner checks re-run: kb.js on all 12 coached pages (beads, chart14, giveme, grad-mixed, jump, match4, more7, race13, race6, shake8, shake9, story12) by keys only with a wrong answer each: 24 ok, 0 fails; peek-kb.js 0 fails. Own driver gradprobe.js: grad-mixed, grad-chant, grad-parade1 at 1366 (mouse) and grad-mixed, grad-parade2 at 390 (real taps): on 3 items per page two misses in a row, item signature (fact, right move, cards) taken before and after each miss; then the right answer. Arrow order on card items measured from no focus.",
+ "good": [
+  "Every miss on a graduation page gives a NEW item of the same kind (new numbers, same hands-or-cards), 'Here is a new one.'; 0 repeats over 26 misses on 5 pages and 2 sizes.",
+  "The missed item stays a miss: grad-mixed help,fix,fix,ok,ok,ok,ok 1 star; parade1/parade2 fix,fix,fix,ok... 1 star; chant ok,ok,ok,fix,fix; never counted as right.",
+  "Keyboard on coached pages: arrows walk the choices in screen order (grad-mixed cards 50 60 61 -> focus 50,60,61 in turn after the shuffle), so the order never points to the right one; Enter is one tap; the check button is in the ring.",
+  "Looked at the new item after a second miss: 1366 (4 + 1 on hands, cupcakes in the tins) and 390 (five pink and four blue, hands and check in reach). 0 page errors everywhere."
+ ],
+ "MUST": [],
+ "SHOULD": [
+  "S1 grad.js variant() for 'after' with n >= 20 picks rnd(2,9)*10+rnd(0,9), so it can ask 'after 99' (answer 100) with cards 90, 100, 101: past the K count-to-100 line on the slip item. Keep it 21..88 (e.g. rnd(2,8)*10+rnd(1,8)).",
+  "S2 grad.js:91 the second-slip glow is put on the old item's right card during help(), and again() replaces the cards right after, so it no longer does anything on a new item; drop it or move it into again() if a glow is still wanted."
+ ],
+ "note": "grad-parade1/2 and grad-chant are not coach pages, so arrows do nothing there (Tab still reaches the number cards, which are buttons); outside this proof's claim.",
+ "limits": "Headless Chromium, not a Chromebook; stand-in voice; grad pages driven by GAME.right()/GAME.wrong() targets with real clicks/taps; shake/story/race only through the owner's kb.js.",
+ "no": "No merge, no deploy, no approval line."
+}

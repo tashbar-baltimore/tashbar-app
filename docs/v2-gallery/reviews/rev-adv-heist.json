@@ -1,0 +1,36 @@
+{
+  "seat": "REV-ADV-HEIST (rev2 cold review)",
+  "exact": "75c88b8e3",
+  "branch": "claude/lucid-brown-c27fjh",
+  "game": "The Great Heist Mystery (v2/app/games/heist), adventure #9",
+  "reviewer": "session_013cXNjcWtSdwoUcTKJdD8a4 (fresh; not the builder session_01T5wrckFSCrPUyjnVgCnvHP, not the rev1 reviewer)",
+  "date": "2026-12-25",
+  "kind": "emulation only (headless Chromium on the built v2, real keys at 1366x768, real touch taps at 390x844); no hardware, no deploy",
+  "verdict": "NOT PASSED: 1 MUST (a one-line story fix), 4 SHOULD",
+  "evidence": {
+    "own test": "node v2/tests/heist.js: 5 ok, 0 fails (bank 28 cases one right choice at every step; stages 1, 2, 4 at 1366; stage 3 at 390 from the lesson)",
+    "rev1 MUSTs": {
+      "1 phone pad over pier answers": "FIXED: at 390 touch every sentence and inference button receives its own tap (elementFromPoint at each button centre = the button); all 5 pier stops played by touch to the finale",
+      "2 trail gives the door away": "FIXED: in his own docks cases no trail is drawn after the clue (looked at 1366)",
+      "3 card hides a choice label": "FIXED as asked: no visible door or arch label sits under the case card at 1366 or 390 (see SHOULD 1 for the off-screen door)",
+      "4 umbrella teaching case": "FIXED: 'Berel just came here in the rain. He is dry.'"
+    },
+    "academics": "Read all 28 cases (9 docks, 7 market, 6 pier, 6 night watch): every marked answer is supported by the text; the pier sentences and inferences are sound (RDG.L04.01/L04.04); the docks clue-to-door steps are fair inferences (saw -> tool shed, cold air -> ice house)."
+  },
+  "must": [
+    "M1 (evidence contradicts itself): Stage 2 'lamp2' proves Berel with 'Big wet boot prints go in. Only Berel wears big boots.', but Stage 4 'bell' lists 'Yossi (big boots, no flour)'. In a game about evidence, a fact the game states as proof must stay true. Fix one line: e.g. lamp2 'Big wet boot prints go in, Berel's size.' or give the bell's second choice someone else."
+  ],
+  "should": [
+    "S1: at the door step one of the three doors is off screen from where he stands in most docks and night-watch cases (1366 and 390: e.g. '3 Boat house', '3 Harbour office', '3 Cold cellar'); a boy can think there are only two choices. Turn the camera to show all three doors when the door step opens, or say 'Three doors.'",
+    "S2: Stage 4 is 'two clues together', but in 'paint' the paint smell alone decides (Sail loft is ruled out by paint, Bakery by both) and in 'whistle' the anchor alone decides. Make the second clue needed in every case (e.g. a second painter who paints houses; a watchman's whistle also on a string, so the anchor must be added).",
+    "S3 (RULES 17): the lighthouse is built in code (cylinders with library textures) and is not in GAME-HEIST-1; that order is written but not sent. List the lighthouse as a stand-in, add it to the order, and send the order.",
+    "S4 (plain words): the pier card says 'Walk to A note on the glass shop door.' (capital A mid-sentence); use the name with a small article ('Walk to the note on the glass shop door.')."
+  ],
+  "nit": [
+    "Stage 2 'smoke': the choice 'It snowed last night' is silly next to a smoke smell; use a real wrong guess (e.g. 'A fire started')."
+  ],
+  "not_checked": [
+    "Real Chromebook frame rate",
+    "Stage 4 played by me (the test plays it: 6 cases, two clues before any door)"
+  ]
+}

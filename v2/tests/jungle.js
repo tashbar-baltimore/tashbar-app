@@ -112,7 +112,11 @@ module.exports = async function (browser) {
     { const { ctx, pg, errs } = await page(1366, 768, 'games/jungle/index.html?lv=L3'); const f = [];
       const step = () => pg.waitForFunction(() => { const s = JR.state(); return s.phase === 'model' || s.phase === 'end' || (s.phase === 'play' || s.phase === 'check') && s.item && !JR.W.busy() && !document.querySelector('.jr-radio.ok'); }, null, { timeout: 40000 });
       const who = () => pg.evaluate(() => (document.querySelector('.jr-radio .who span') || {}).textContent || '');
-      const skip = async () => { await pg.click('#skip'); await ready(pg); };
+      /* Skip ends the demo at once: the flight stops, not after it lands (a leg takes many seconds where a machine draws few frames) */
+      const skip = async () => { const t0 = Date.now(); await pg.click('#skip');
+        const gone = await pg.waitForFunction(() => JR.state().phase !== 'model', null, { timeout: 8000 }).then(() => true, () => false);
+        if (!gone) f.push('Skip did not end the demo in 8 s'); else if (Date.now() - t0 > slowest) slowest = Date.now() - t0; await ready(pg); };
+      let slowest = 0;
       let it = await pg.evaluate(() => JR.state().item), guard = 0, shown = '';
       while (guard++ < 10) { await go(pg, true); await step(); if (await pg.evaluate(() => JR.state().phase === 'model')) { shown = await who(); await skip(); break; } }
       it = await pg.evaluate(() => JR.state().item);
@@ -132,7 +136,7 @@ module.exports = async function (browser) {
       if (!/Watch me again/.test(again)) f.push('the same mistake on two points did not send him back to watch (card "' + again + '")');
       else { await skip(); const c = await pg.evaluate(() => JR.state().item); if (!c || !c.coach || c.kind !== 'rescue4') f.push('after watching again, his own point is not coached'); }
       if (errs.length) f.push('page errors: ' + errs.slice(0, 2).join(' | '));
-      f.length ? out.fails.push('Jungle Rescue teach again: ' + f.join('; ')) : out.oks.push('Jungle Rescue teach again: the first mirror point is shown first and then coached; the wrong mirror line is said with his numbers; a lost minus on two points sends him back to watch, then his point is coached');
+      f.length ? out.fails.push('Jungle Rescue teach again: ' + f.join('; ')) : out.oks.push('Jungle Rescue teach again: the first mirror point is shown first and then coached; the wrong mirror line is said with his numbers; a lost minus on two points sends him back to watch, then his point is coached; Skip ends each demo at once (slowest ' + (slowest / 1000).toFixed(1) + ' s)');
       await ctx.close(); }
     /* 2d. the lesson run to its end: Back to the lesson posts half-done */
     { const { ctx, pg, errs } = await page(1366, 768, 'games/jungle/index.html?lv=L1&from=lesson'); const f = [];

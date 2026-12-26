@@ -1,0 +1,24 @@
+{
+  "seat": "REV-G-HARBOUR-CANAL-2",
+  "exact": "ea111cf",
+  "page": "v2/app/games/harbour/ (The Harbour Pilot, decimals; bank.js, game.js, run.js) + v2/tests/harbour.js",
+  "builder": "G-HARBOUR session_01MRZDZHQx3q5grcXoHrQ65T",
+  "reviewer": "session_012D4Av6HF3r7TXAumKnNgpV (fresh: not REV-1 session_01T5wrcksQfsfWNhLYhMvfid, not the owner; built nothing in Harbour)",
+  "date": "2026-12-25",
+  "how": "Built v2 at the exact commit (worktree). Owner's harbour.js once in full, then its 390 K1 part alone twice. My own cold play (handoffs/rev-g-harbour-canal-2/cold.js): each of T3 Q2 C1 C2 M1 M2 P2 from a cold page, ?nodemo=1; 1366x768 by real keyboard (typed digits, Enter), 390x844 by real touch (tap on the place buttons and Open the gate); one miss (one step too high), then right. Bank sweep of taps needed per item (hpress.js). SwiftShader, not a Chromebook.",
+  "verdict": "PASSED (0 MUST, 3 SHOULD, 2 NIT)",
+  "must": [],
+  "must_d1_fixed": "In all 7 levels (T3 Q2 C1 C2 M1 M2 P2) the lock question is a fill: the answer is the chamber water on a post that fits it ($0-$5 / $0-$10 by the cent, 0-1 in thousandths/hundredths/tenths, 0-10, 0-20, 0-100, 0-100%). Bank: 300 items each, all fills. 1366: typing the number moves the water and the card's blank shows it; 390: the place buttons move it. A miss names his water ('You filled to $3.07 ...'), surges at the gate and lights the right mark gold; the right answer opens the gate and he steers up the river to the next lock. 0 page errors in 14 plays; nothing wider than the screen; Open the gate on screen at both sizes.",
+  "owner_test": "harbour.js full run at ea111cf: 13 ok, 1 FAIL '390x844 K1: page.waitForFunction 60000ms' (8 min run, one browser); that part alone, twice: 2 of 2 ok (3.5 min). Timing under load, not a game fault seen in play.",
+  "should": [
+    "SHOULD-1 Phone place buttons drop the ones: at <600 px only the 3 finest ▲▼ are kept, so for answers past 1 with thousandths or cents the ones button is gone. By buttons alone the most taps a lock needs is 26/31/31/27 on desk (T3/Q2/C1/C2) but 29/31/112/54 on the phone; e.g. C1 9.462 on a 0-20 post: 102 taps (places 0.1/0.01/0.001). Drag can get near, but a 0-20 post to the thousandth is not reachable by drag alone. Fix idea: keep the ones (or the biggest needed place) and drop the finest place the item does not use.",
+    "SHOULD-2 harbour.js's 390 K1 play waits 60 s for the stretch to end; in a full run on one browser it timed out once (1 of 3 runs). Make the wait follow progress (fail by name when the boat stops moving), not raise it.",
+    "SHOULD-3 The miss line is the item's worked method, not his mistake: one cent too much on '3 dollars 6 cents' says 'Cents take 2 places: 3 dollars, point, 06'; one tenth too much on 0.85 × 10 says 'the point moves 1 place right'. It names his number (good) but a boy who was one mark off reads a reason for a different mistake. When the mistake is one mark over/under (judge already knows overK/underH...), say that: '$3.07 is 1 cent too much.'"
+  ],
+  "nit": [
+    "At 390 the 3D post's numbers are small and slanted when no up-close panel shows (M2, 0-20); and at T3 390 the up-close panel sits over the boat's back.",
+    "Desk Water readout shows the typed text ('3.07') while the phone shows '$4.55' for the same kind of item."
+  ],
+  "known_open_not_rechecked": ["Chromebook FPS (owner: pending)", "percent up-close on P1 read items, quay dead end, lock art order (owner's Open list)"],
+  "next": "No MUST: COORD may take ea111cf into the board/candidate per its own gates. SHOULDs back to the G-HARBOUR owner. No approval line, no deploy."
+}

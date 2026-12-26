@@ -315,3 +315,14 @@ is a lit float + a plank board, same as the rope's own).
 - **Next step:** wait for REV-RIVER-FLAG-1 (fresh cold review); meanwhile, if useful, Stage 1 as a cargo run with a dock at each stage end. Fix what the review sends back on the same branch.
 - **Why:** Meir 19:43 ET asked for distinct stages, rewarded route choice and visible progression; the fork is the route choice, earned by skill, never by time.
 - **Checks:** build `V2_OUT=<dir> node v2/build.js`; scratch driver river8.js (`JUMP`, `NP`, `Q`, `MISSRES=all`, `FAR`, `SLOW`, `FORK=calm`, `SHUTTRY`); gorge boards: `window.__river.gm(lv, i)` returns the boards for any rope.
+
+## 2026-12-25 05:47 UTC — candidate f4e53c200 (06:15: now e3de862e7, old-rope cargo check after each fork; surge flows into the fork) (branch claude/festive-wright-71rmhk-river5)
+- Done: REV-RIVER-FLAG-2 MUST (repeat bar drawn over the digit, world.js drawNum) in 7d6586bcf; cargo check for negative answers (game.js otherForm: −3 → '1 − 4') in f4e53c200. 471/771 items get a cargo check, 0 wrong pairs.
+- Kept exact for review: fc16892f9, 671c558f4, f72e9dd6e, 8e053a7ad (REV-RIVER-FLAG-3). Review seat for this one: REV-RIVER-FLAG-4.
+- Next step: cut fork + flood-surge overhead (about 34 s a mission) and add a second real math choice per ride, without a clock; target 15+ choices a minute fluent (now about 9-11). Then the REV-RIVER-FLAG-2 SHOULDs: 'Whoosh!' banner over the rope bar at 1366; a rock clipping the camera (white wedge).
+- Checks: build with V2_OUT=<dir> node v2/build.js; play a full mission with a driver at 1366 and 390 (keys, number pad, touch), idle 10 s at a fork, a planned miss, Pause.
+
+## 2026-12-25 07:54 UTC — proof 4b844148b (branch claude/festive-wright-71rmhk-river6, on e3de862e7)
+- Done: the old-rope crate check comes with the fork ride (game.js fork(): early()); on the rocky way it fires after the second rock, its crates past both rocks.
+- Frozen for review: e3de862e7 (REV-RIVER-FLAG-4). This one: REV-RIVER-FLAG-5.
+- Measured: fork gap gone, mission rate about 10.5 a minute (both builds within noise). Next step: steady play costs about 3 s a choice; try two answers on one stretch or a second question on the same rope. Never a clock, never credit for waiting.

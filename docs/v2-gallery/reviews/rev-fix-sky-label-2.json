@@ -1,0 +1,18 @@
+{
+ "seat": "REV-FIX-SKY-LABEL-2",
+ "reviewer": "session_01T4M7XogVSThs6dthWizYv6",
+ "builder": "session_015qUdtmpGrUMuMvnC96qe7r",
+ "commit": "d903d0e65 (docs/v2-all/handoffs/fix-sky-label/SKY-LABEL.patch)",
+ "branch": "claude/vigilant-newton-uzx0a5",
+ "date": "2026-12-25 20:03 UTC",
+ "verdict": "PASSED (0 MUST, 0 SHOULD)",
+ "how": "Applied SKY-LABEL.patch cleanly to the current claude/v2-all in a scratch worktree, then python3 docs/v2-all/program/mk.py (exit 0; it also updates plan.js and program/data.js, as the builder notes). Tests: sky-bridges-label.js 7 ok, sky-bridges.js 18 ok, half.js 7 ok, 0 fails. Ran the test's ORDER pattern on every old and new name.",
+ "kits": "v2/app/games/sky-bridges bank.js, program.json",
+ "good": [
+  "MUST-1 fixed: M1 'Times facts with 0 or 1', M3 'Times facts with 5 or 10', D1 'Divide facts with 1, 2, 5 or 10' no longer read as an order with other numbers over the fact; ids and facts unchanged.",
+  "The ORDER pattern catches all 5 old names (Add 0, 1 and 2; Add 8 and 9; Times 0 and 1; Times 5 and 10; Divide by 1, 2, 5 and 10) and passes the new ones and the one-number names (Times 7, Divide by 9).",
+  "SHOULD-1: the boost check passed on a loaded machine (sky-bridges-label ran while other browsers ran)."
+ ],
+ "must": [],
+ "should": []
+}

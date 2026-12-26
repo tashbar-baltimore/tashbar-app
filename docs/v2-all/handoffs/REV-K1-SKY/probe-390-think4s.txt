@@ -1,0 +1,44 @@
+THINK=4000 ONLY=390 (stand-in voice: s-e ms, [CUT] = cancelled before its end)
+390 LINES 42
+  0 3604-6987 The Meadow Valley boys cannot get to cheder. Build each bridge the right length.
+  1 7119-8585 Watch me. 10 plus 9.
+  2 12920-15002 10 plus 9 is 19. The beam fits!
+  3 16061-19506 Now you, with my help. 5 plus 9. Tap the number. Then tap Build.
+  4 24627-27131 Yes! 5 plus 9 is 14. Now you do it.
+  5 28285-30597 9 plus 5. Tap the number. Then tap Build.
+  6 [CUT] 36463-38328 Crystals on your bridge! Tap the sky to jump for them.
+  7 38328-39295 7 plus 9
+  8 46327-47299 8 plus 7
+  9 52592-53782 Look at that streak!
+  10 54560-55576 4 plus 8
+  11 63663-68596 2 planks too long! 4 + 8 = 12. Adding 8? Add 10, then take 2 away. Now you. Type 12.
+  12 70792-71753 9 plus 3
+  13 78703-79704 2 plus 9
+  14 86763-87777 4 plus 8
+  15 93998-95019 9 plus 6
+  16 95438-98174 Pick the beam: 15, 5, 13. Tap the beam that fits.
+  17 101579-102822 3 in a row!
+  18 103542-104505 3 plus 8
+  19 104999-109286 eli says 10. dovid says 11. tzvi says 9. Who is right? Tap the friend who is right.
+  20 [CUT] 111676-113245 A stone is rolling at you! Tap the sky to jump!
+  21 113245-114216 5 plus 8
+  22 123968-124974 9 plus 4
+  23 125375-129663 tzvi says 13. ari says 14. eli says 11. Who is right? Tap the friend who is right.
+  24 131252-132220 8 plus 3
+  25 132664-135430 Pick the beam: 11, 9, 13. Tap the beam that fits.
+  26 [CUT] 138199-138986 Bonk! The stone won! Next time, jump!
+  27 138986-139981 2 plus 8
+  28 147085-148101 7 plus 8
+  29 156434-157401 8 plus 4
+  30 164401-165361 8 plus 2
+  31 165816-168563 Pick the beam: 8, 10, 20. Tap the beam that fits.
+  32 171664-173085 You really know this now!
+  33 [CUT] 173085-173785 Wobble! Wobble! Jump for the island!
+  34 173785-174785 6 plus 8
+  35 181823-182846 9 plus 9
+  36 189996-191001 10 plus 8
+  37 [CUT] 198028-198777 Oof! A stone! Jump it next time.
+  38 198777-199752 8 plus 9
+  39 206248-207211 8 plus 8
+  40 213841-214829 8 plus 10
+  41 221519-null You reached the market! Your crystals light the lamps.

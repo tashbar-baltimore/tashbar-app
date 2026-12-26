@@ -1,0 +1,20 @@
+{
+  "seat": "REV-FIX-YARD-OPENING",
+  "candidate": "85a57d4a9 (FIX-YARD-OPENING, v2/app/games/yard/game.js CH_STORY only)",
+  "reviewer": "session_01JPKZXDSYPw7HZBdZUg2t7c (built and fixed none of the Builders' Yard)",
+  "date_utc": "2026-12-25",
+  "how": "Real Chromium, emulated (not a Chromebook, no sound heard). Built the exact commit in its own worktree.",
+  "verdict": "PASS",
+  "evidence": [
+    "The run-7 fail (shard 2, job 159922993043): 'Yard 1366x768 opening: GKIT warnings: opening has 2 scenes (want 3) | opening line has 14 words'. On 85a57d4a9, YARD_ONLY=race node v2/tests/yard.js: 8 ok, 0 FAIL, including 'Yard 1366x768 opening' and 'Yard 390x844 opening' with no GKIT warnings, plus order, bank (8549 items), trades, K3 at 390 and the Gate Raising at both sizes.",
+    "All three yard stories played by my own probe at 1366x768 and 390x844 (K1 Tiny Yard, A1 Little Yard, Q1 Quarry): each shows 3 scenes, 0 GKIT warnings, the first level starts after, 0 page errors (6 of 6).",
+    "Every line 12 words or fewer (longest 11). All pictures are already in the library with catalog rows (game-e5-title, -family, -reb-avraham, -quarry, -gate-arch); no new art or sound.",
+    "Looked at the new third scenes at both sizes: the caption is whole at 390, nothing covers it, the Skip button is clear."
+  ],
+  "must": [],
+  "should": [
+    "Tiny Yard (Kindergarten) line 1 keeps 'the new quarter': a young boy knows a quarter as 25 cents. Plainer: 'The children in the new houses need a sand box and toys.'",
+    "Tiny Yard and Little Yard use the same title painting for all 3 scenes (only the zoom changes), and the cut-out father and son float over the wagon wheel in Tiny Yard scene 3 at 390. Fine during the art hold; worth a better picture later."
+  ],
+  "not_checked": "The full yard.js (about 40 minutes; GitHub runs it). Sound."
+}

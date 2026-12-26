@@ -1,0 +1,43 @@
+{
+  "seat": "REV-G-CASTLE-PUZZLE-4",
+  "exact": "253dd1f733d5ca82715b613483d5ab1b92f06809",
+  "game": "The Castle of Keys, proof 4 (v2/app/lab/castle-puzzle-4)",
+  "reviewer": "session_01RanvkmNQFv2F4bBDimMPvS (not the builder session_01884AzBShwfLS2xY1WsYWLJ)",
+  "date": "2026-12-25",
+  "kind": "emulation only (headless Chromium, synthetic play, stand-in voice that records spoken text); no hardware, no real child, no recording, no deploy",
+  "verdict": "PASS",
+  "must": [],
+  "evidence": {
+    "builder_qa4_as_given": {
+      "fluent all sizes": "112 ok, 0 FAIL",
+      "struggle all sizes": "185 ok, 1 FAIL (390: 'timeout: enter A', hero stuck at 4.5,1.5); reproduced alone at 390 (3 ok, 1 FAIL), so the struggle 390 path never ran",
+      "CROSS=1 fluent 1366": "28 ok, 2 FAIL ('Crank Gear used: holding kept the crank turning'; 'timeout: ones 1')",
+      "CROSS=1 all 1366 (parallel run)": "98 ok, 3 FAIL"
+    },
+    "cause_of_qa_fails": {
+      "enter A at 390": "After the court opens the phone camera eases; gate A screen x moves 111 -> 81 -> 73 -> 70 -> 69 px over about 0.6 s. qa4 tapT computes the point before the ease ends, so the tap lands on tile (4,1) and the hero walks to 4.5,1.5. Computing the point just before the tap entered A 3/3 (probe cdoor2). A boy taps what he sees, so this is QA timing, not a game fault.",
+      "CROSS ones/gear": "CROSS items start at 9 stones (e.g. [39,1] 'It holds 39. Make it 1 more.'), so a ones turn is refused, which is exactly the proof-2 MUST (ones stop at 9). The two qa checks cannot pass on such items."
+    },
+    "struggle_390_with_800ms_settle": "scratch copy of qa4 with an 800 ms wait at the start of tapT: FAILS 0 (546 s, keys 24): ones stop at 9, 10th-stone line said, 7 beams + 15 stones not accepted for 49 (no key, door shut), idle 27 s gives no credit and a calm reminder, pause freezes, 23 px off-tap still turns the crank, buttons >= 44x44, phone view 378x287 with 32 px tiles, nothing saved, no page errors, every file loaded, nothing wider than the screen",
+    "independent_probe_cprobe (1366 / 390 / 150%)": {
+      "voice": "82 / 96 / 89 lines said; no raw fraction (n/d) sent to the voice at any size; fractions said in words ('Set the anchor at 1 and 2 thirds plus 2 thirds.'); the line under the task is said (the matcher showed 2 of 3 at 1366/150 only because the lamp line is spoken as words; cSpoken shows 'The lamp is at 1 and 2 thirds. Walk the rail and drop the anchor. Then pull the lever.')",
+      "show_me (each wing, each size)": "Zeidy demos a twin item ('Watch me do another one like it.', e.g. 'Watch me. 52 is 5 beams and 2 stones.'), 6-9 s, then returns to the boy's own item: keys unchanged (0 -> 0), helped true, same item, guided steps present (A 3 steps, B 4, C 4), no log entry added (no credit)",
+      "zeidy_picture": "title picture present at every size; the demo Zeidy picture is 66x66 at every size including 150%",
+      "width": "1366: canvas x 9, w 1348 of 1366; 1280: x 9, w 1262; 1920: x 219, w 1482, centred; 390: x 6, w 378; 150% (911x512 CSS): world left 553 px with the task, Zeidy and buttons on the right, scrollWidth 911 (an intended short-landscape layout, nothing cut off)",
+      "390_room_look": "crank labels '10' and '1' fully visible, beam and stone markers beside them, task and sub lines fit, Show me / Pause / pad / Take back / Use all on screen",
+      "page_errors": "none at any size"
+    }
+  },
+  "should": [
+    "QA (builder's qa4.cjs): tapT should wait for the camera to settle (CASTLE.snap().camStill, or compute the point right before the tap); as given, the struggle 390 path never enters wing A, so the handoff's struggle 390 result was not exercised.",
+    "QA: in CROSS=1 mode the 'ones 1' and 'held gear keeps turning' checks cannot pass on items that start at 9 stones; pick a non-9 start for those two checks or skip them for crossing items with a stated reason (no weakening of the ones-stop-at-9 rule).",
+    "HANDOFF claim 'CROSS=1 fluent and struggle FAILS 0' does not reproduce at 253dd1f73 (2-3 FAILs, both QA artifacts above); correct the claim when the QA is fixed."
+  ],
+  "nit": [
+    "The worked fraction line 'Here: 2. 1 and 1 half plus 1 half is 1 and 2 halves is 2.' is 14 words when said aloud (the 10-word check counts the written form '1 1/2'); consider splitting it in two."
+  ],
+  "not_checked": [
+    "real hardware, real voices, real children (emulation only)",
+    "Kodesh/rebbe review not applicable"
+  ]
+}

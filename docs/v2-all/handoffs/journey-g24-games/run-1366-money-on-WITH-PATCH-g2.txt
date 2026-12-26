@@ -1,0 +1,27 @@
+note G2 1366: his day gives 4 lessons: MATH g2-math-pv1, WORDS g2-words-ws1, GRAMMAR grammar-g2-1, READING reading-r2-1
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G2 1366: desk shows his 4 lessons: Math Zeidy's Kiddush Start | Word Study Short a and short i Start | Grammar Sentences and fragments Start | Reading Level 2 Reading · Lesson 1 · Who, what, where, when Start
+ok   G2 1366 [Math Zeidy's Kiddush Start]: g2-math/pv1 answered with taps in 35 s; its game opened: /games/cedar-peak/index.html?skill=MATH.PV.L03.02&lv=P1&from=lesson
+ok   G2 1366 [Math Zeidy's Kiddush Start]: cedar-peak PLAYED to its end in 224 s (22 answers, 19 right, end: Level done! ★★★ $0.80 earned · 20 on the Course You mastered it! 20 of 20 gates right on t)
+ok   G2 1366 [Math Zeidy's Kiddush Start]: 20 of 20 game saves accepted (1 start), paid [2,2,2,2,2,2,2,2,2,22,2,2,2,2,2,2,2,2,2,22]
+note G2 1366 [Math Zeidy's Kiddush Start]: game calls Start Save Save Save Save Save Save Save Save Save Save Save Save Save Save Save Save Save Save Save Save
+ok   G2 1366 [Math Zeidy's Kiddush Start]: the game handed back to the lesson
+note server said no to v2Comeback: v2Comeback is not defined
+note G2 1366 [Math Zeidy's Kiddush Start]: lesson Done shows $4.50 earned (money ON)
+ok   G2 1366 [Math Zeidy's Kiddush Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G2 1366 [Math Zeidy's Kiddush Start]: back on his desk, Math now shows the next lesson: Math Zeidy's Slips Start
+ok   G2 1366 [Grammar Sentences and fragments Start]: grammar/g2-1 answered with taps in 26 s; its game opened: /games/switch-yard/index.html?skill=GRAM.L02.01&from=lesson
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G2 1366 [Grammar Sentences and fragments Start]: switch-yard PLAYED to its end in 151 s (15 answers, end: Cars on the trains 15 of 15 3 in a row $0.06 earned 🔊 On time! ★★★ $0.06 earned Wonderful)
+ok   G2 1366 [Grammar Sentences and fragments Start]: 4 of 4 game saves accepted (1 start), paid [2,2,2,[]]
+note G2 1366 [Grammar Sentences and fragments Start]: game calls Start Save Save Save Save
+ok   G2 1366 [Grammar Sentences and fragments Start]: the game handed back to the lesson
+note G2 1366 [Grammar Sentences and fragments Start]: lesson Done shows $7.50 earned (money ON)
+ok   G2 1366 [Grammar Sentences and fragments Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G2 1366 [Grammar Sentences and fragments Start]: back on his desk, Grammar now shows the next lesson: Grammar Statements and questions Start
+ok   G2 1366: the server moved him on: MATH -> g2-math-pv2, GRAMMAR -> grammar-g2-2
+note G2 1366: his jar (money ON): {"ok":true,"balance":1286,"today":1286,"gamesToday":{"cents":86,"cap":300},"pay":{"lesson":{"right":50,"streak":100,"passed":1000,"clean":500},"game":{"right":2,"streak":20,"best":50,"cap":300}},"week":{"days":[{"day":"2026-12-20","cents":0},{"day":"2026-12-21","cents":0},{"day":"2026-12-22","cents"
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G2 1366: fresh sign-in desk: Math Zeidy's Slips Start | Word Study Short a and short i Start | Grammar Statements and questions Start | Reading Level 2 Reading · Lesson 1 · Who, what, where, when Start
+FAILS 0
+OKS 15

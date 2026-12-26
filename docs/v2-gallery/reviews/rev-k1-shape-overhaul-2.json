@@ -1,0 +1,26 @@
+{
+  "seat": "REV-K1-SHAPE-OVERHAUL-2",
+  "piece": "Shape Train Town (v2/app/k-shapes/pilot), review SHOULDs fixed",
+  "exact": "db47a96f1883c4953d5df562b6432e637a27f6a4",
+  "builder": "session_013cXNjeb7kej1xYMnquy8eT",
+  "reviewer": "session_01MRZDZK5uNvLy5RR9sDuhUZ (fresh: built, fixed and reviewed none of Shape Train Town)",
+  "date": "2026-12-26",
+  "verdict": "NOT PASSED: 1 MUST",
+  "checked": {
+    "SHOULD-1": "PASS: Home before the end, inside a parent frame, posts {half:'exit'} (1366 and 390); 'half-done' only after W.result.",
+    "SHOULD-2": "PASS: real-speed play with a stand-in voice that records overlaps: overlaps 0 at 1366 and 390 (the first review heard 6 a run).",
+    "SHOULD-3": "PASS: counting pieces about 45-55 px on screen at 1366 (box 64 px), 46 px box at 390.",
+    "SHOULD-4": "PASS when the retaught shape's car is still on the street: 'One more!' and a fresh piece of that shape, his own, scored.",
+    "NIT": "PASS: 'Turned' uses each shape's symmetry (square 90, rect 180, hex 60, tri 120); the deal's turns (0,15,20,30,45,90,180,-20,-30) never hide a real turn."
+  },
+  "must": [
+    {
+      "id": "MUST-1",
+      "what": "The game stops for good in mission 2 when the shape he was retaught is the shape of the car he just picked as 'most' (round 1) or 'fewest' (round 2). That car rolls away (.car.away = translateX(120vw)) before the SHOULD-4 'One more!' piece, so the new piece has no car on the screen: no drop, no way on, Home is the only way out.",
+      "how_often": "Whenever the retaught shape is the picked car's shape: about 1 reteach in 3, any size. The builder's own v2/tests/k-shapes-pilot.js failed 5 of 6 runs here at 1366 ('a piece did not load'); my 390 real-speed play stuck the same way (picture: the triangle car gone, the triangle waiting).",
+      "fix": "KSP-CAR-BACK.patch (one line in mission2): before the fresh pieces, every car comes back (remove 'away') and gets its drop target, then a short wait. With it the builder test passed 6 of 6, and the 390 real-speed play finished all 3 missions (stars 2,2,2, overlaps 0, 0 page errors)."
+    }
+  ],
+  "not_checked": "Not heard by ear; not a real Chromebook; the school voice is blocked here (stand-in voice).",
+  "files": "docs/v2-all/handoffs/rev-k1-shape-overhaul-2/ (patch, runs); probe docs/v2-all/handoffs/rev-k1-shape-overhaul/play.js"
+}

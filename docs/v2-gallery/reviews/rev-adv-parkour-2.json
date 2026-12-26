@@ -1,0 +1,34 @@
+{
+ "seat": "REV-ADV-PARKOUR-2",
+ "sha": "db9ec232bf6dcab3564fe55715175bffc5f59a17",
+ "base_reviewed": "1863ceb (REV-ADV-PARKOUR PASSED)",
+ "builder": "session_016N866vSEKwa5PjJEundMbN",
+ "reviewer": "3CC session_01F5TiTzfjSzVZdqsPzEGgCU (built, fixed and reviewed none of Skyline Parkour)",
+ "when": "2026-12-25",
+ "verdict": "PASSED",
+ "musts": [],
+ "evidence": {
+  "kit": "v2/tests/parkour.js at exact: FAILS 0, OKS 13.",
+  "fuzz": "pkfuzz.cjs (own): 198,000 dealt calls (3 missions x 3000 shifts), 19,526,225 too-high/too-low lines: 0 wrong; every lift/run line ends 'From a, go up/down n.' with a + move = the answer; zip lines say 'Change = end − start.'; longest line 9 words. Wrong doors: sizes 31.6, sign 28.2, count 23.8 (was 38.9 at 1863ceb), both 9.0, twominus 7.5 %; never two off-by-one doors; answer place 27.6/35.1/37.3 %.",
+  "play": "pkplay.cjs (own, not the builder's harness), whole shift each, one deliberate wrong per job: 1366x768 real keys Runner 238 s; 390x844 touch (game buttons, keypad, Got it) Rookie 200 s; 1366x768 at 150% keys Free Runner 201 s. Each 13/16 first try, 2 stars, wrong lines true (e.g. '−8 is too low. From 3, go down 8.', 'Up and down cancel. Take the smaller size away.' for −31 + 6 → 37, 'Going up is positive. Change = end − start.' for 12 typed −12), the missed call came back as Try again with the sum shown, no page errors. About 11 min of play in all.",
+  "should1": "Zip alone calls show only 'From −12 to −18' (no end − start written); Together and Try again show the sum. Seen in all runs.",
+  "idle": "35 s with no input on a Runner lift call: first/total/misses 0/16/0 before and after, still asking: no credit.",
+  "should4": "At 911x512 the door plates (37, −25, −37) are drawn clear of the storeys and the miss bar."
+ },
+ "depth_scores": {
+  "skill_action": 2,
+  "mission_variety": 2,
+  "input_movement": 2,
+  "art_readability": 1,
+  "sound": "not heard (emulated)",
+  "progression_replay": 1,
+  "access_perf": 2,
+  "competition": "N/A (no rival by design)"
+ },
+ "would_continue": "Yes for the run and the zip line: the floor he stops on, the door he leaps into and the number he types are the answer, and a wrong number really sends him to the wrong place. Art is clean flat drawing (art order ADV-PARKOUR written, not sent).",
+ "shoulds": [
+  "Pre-existing, 911x512: the green 'Street 0' tag covers the top runway level plate on the left during the run (door plates are fine).",
+  "Pre-existing: at 911x512 during the run the bottom runway plate sits under the Vault/Leap button until the door building comes in."
+ ],
+ "no_publish": true
+}

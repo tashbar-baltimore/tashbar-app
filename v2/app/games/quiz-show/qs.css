@@ -50,6 +50,8 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .btn.sm{font-size:clamp(12px,1.1vw,16px);padding:.45em .9em;border-width:2px}
 .btn.ghost{background:rgba(0,0,0,.35);border-color:rgba(255,255,255,.35);box-shadow:none;font-family:inherit;font-weight:700}
 .btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;align-items:center;margin-top:1.5vh}
+/* G-QS-FIX (REV-QUIZ-SHOW SHOULD, 2026-12-25): on a 1366x768 Chromebook START THE SHOW! was below the fold; it now stays at the bottom of the screen while the teacher scrolls the settings */
+.go-row{position:sticky;bottom:0;z-index:3;padding:1.4vh 0 1.2vh;background:linear-gradient(rgba(5,15,22,0),rgba(5,15,22,.96) 35%)}
 .btn.judge{font-size:clamp(24px,3vw,48px);padding:.4em 1.4em;border-width:4px}
 .btn.judge.yes{background:linear-gradient(#5ee07a,#1f8f43);border-color:#c9ffd6;box-shadow:0 6px 0 #0d4a20,0 10px 25px rgba(0,0,0,.5)}
 .btn.judge.no{background:linear-gradient(#ff7b7b,#b8262b);border-color:#ffd1d1;box-shadow:0 6px 0 #5e0f12,0 10px 25px rgba(0,0,0,.5)}

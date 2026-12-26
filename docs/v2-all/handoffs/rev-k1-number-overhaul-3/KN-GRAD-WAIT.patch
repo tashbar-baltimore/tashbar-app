@@ -1,0 +1,13 @@
+diff --git a/v2/app/k-numbers/grad-mixed.html b/v2/app/k-numbers/grad-mixed.html
+index a65271b23..1cdeef8fa 100644
+--- a/v2/app/k-numbers/grad-mixed.html
++++ b/v2/app/k-numbers/grad-mixed.html
+@@ -48,7 +48,7 @@ start({
+   },
+   plan: draw(), fresh: draw,
+   coach: true,   /* K1-NUMBER-OVERHAUL: together first, idle ask, helped items not his own (frame.js) */
+-  stars: S => { const q = S.results.slice(0, -1).filter(r => r !== 'help'); return NK.starsFor(q.filter(r => r === 'ok').length, Math.max(1, q.length)); },
++  stars: S => { const q = S.results.slice(S.togN ? 1 : 0, -1); return NK.starsFor(q.filter(r => r === 'ok').length, Math.max(1, q.length)); },
+   practice: 'grad-parade1.html',   /* the certificate round is not a question: stars come from the six, his own ones only (not the one done together) */
+   endSay: () => 'Mazel tov, graduate! Play again any time.'
+ });

@@ -1,0 +1,8 @@
+STUCK at own m2 item {"m":2,"mode":"own","kind":"tri","pos":2,"misses":0,"first":false,"helped":false}
+390 touch: total 211 s; first touch 10.7 s; first own 15.5 s; stars 2,0,0; result undefined
+  m1: d:square g:tri o:rect(helped) o:circle o:rect o:rect o:tri o:circle o:square
+  m2: d:tri g:square o:tri(helped) o:circle o:circle o:tri o:most o:tri
+  m3: 
+  voice: most at once 1, overlaps 0; game cuts 1: This is a triangle.
+  page errors: none
+  Home pressed 3 s after Start, inside a parent: parent heard [{"half":"exit"}]

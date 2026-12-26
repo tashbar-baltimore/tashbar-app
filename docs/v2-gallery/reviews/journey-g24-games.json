@@ -1,0 +1,5 @@
+{"seat":"JOURNEY-G24-GAMES","by":"session_012D4Av6HF3r7TXAumKnNgpV","date":"2026-12-26","on":"claude/v2-core-candidate 4bf441eb4",
+ "result":"games PLAYED to their end for G2-4 first day, every game save accepted; 390 money on FAILS 0; 1366 money off 24 FAIL all M1; with NOMONEY-END.patch money off FAILS 0",
+ "must":["M1 stage: money off but end cards say '$0.22 earned' / '$0.00 earned' (stage.js finish ignores server nopay). Patch docs/v2-all/handoffs/journey-g24-games/NOMONEY-END.patch, tested"],
+ "nits":["N1 focus-cart: from a lesson, 'Back to the lesson' is not the gold button","N2 yard 2 v2GameStart per play (=G57-GAMES G1)","N3 per-game pay differs widely (=G57-GAMES G2)"],
+ "proof":"docs/v2-all/handoffs/journey-g24-games/"}

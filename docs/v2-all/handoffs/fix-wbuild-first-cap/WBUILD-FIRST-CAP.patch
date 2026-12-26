@@ -1,0 +1,145 @@
+From 15d2a5d25ce1ed368af331e4880cc2a51fdc11cf Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 25 Dec 2026 22:16:37 +0000
+Subject: [PATCH] FIX-WBUILD-FIRST-CAP: a build line gives a sentence tile put
+ first its capital when a right order opens with another word (never a decoy)
+
+Found in REV-FIX-G3-67-ALTS: a name-first sentence is not low, so 'Soon Shmuli will come back.' (in its alt) showed as
+'soon Shmuli ...' and was judged wrong; 53 right orders in 21 grammar lessons could never be judged right (47 now can;
+the rest use other words). Decoys never take the new capital, so a capitals lesson's small 'on'/'in'/'rabbi' stays wrong.
+New test v2/tests/wbuild-cap.js (real taps, 1366 + 390): FAILS 0; old pv.js fails 5 a size; capital-on-decoys fails 2 a size.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01T5wrco47A5hZZ6LhGnpp1T
+---
+ v2/app/stage/pv.js     | 16 ++++++---
+ v2/tests/wbuild-cap.js | 81 ++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 93 insertions(+), 4 deletions(-)
+ create mode 100644 v2/tests/wbuild-cap.js
+
+diff --git a/v2/app/stage/pv.js b/v2/app/stage/pv.js
+index 721c585..36bcea8 100644
+--- a/v2/app/stage/pv.js
++++ b/v2/app/stage/pv.js
+@@ -1352,11 +1352,19 @@
+     if (it.kind === 'wbuild') {   /* GRAMMAR: build a sentence from word tiles. Tap a tile to add it to the line; tap a word in the line to take it back; Check.
+          it.n = the sentence ("Eli ran to the sukkah."); it.extra = decoy tiles (optional); it.alt = other right orders (optional); it.low = show the first word small (optional); it.want (filled in) = its words and marks in order; it.tiles (filled in) = shuffled tiles */
+       var wt = it.want = String(it.n).match(PV.WTOK), cap = function (w) { return w.charAt(0).toUpperCase() + w.slice(1); },
+-        wtl = it.tiles = it.tiles || (function () { var b = wt.slice(), t; if (it.low) b[0] = b[0].toLowerCase(); do { t = PV.shuf(b.concat(it.extra || [])); } while (t.length > 1 && t.join(' ') === b.join(' ')); return t; })(), wl = [],
+-        oks = [wt.join(' ')].concat((it.alt || []).map(function (a) { return String(a).match(PV.WTOK).join(' '); }));   /* it.alt: other right orders; it.low: the first word's tile is shown small and the line gives it its capital */
++        wtl = it.tiles = it.tiles || (function () { var b = wt.slice(), src, o; if (it.low) b[0] = b[0].toLowerCase(); src = b.concat(it.extra || []);
++          do { o = PV.shuf(src.map(function (x, i) { return i; })); } while (o.length > 1 && o.map(function (i) { return src[i]; }).join(' ') === b.join(' '));
++          it.tilesX = o.map(function (i) { return i >= b.length; }); return o.map(function (i) { return src[i]; }); })(), wl = [],   /* it.tilesX[i]: tile i is a decoy */
++        oks = [wt.join(' ')].concat((it.alt || []).map(function (a) { return String(a).match(PV.WTOK).join(' '); })),   /* it.alt: other right orders; it.low: the first word's tile is shown small and the line gives it its capital */
++        /* FIX-WBUILD-FIRST-CAP (REV-FIX-G3-67-ALTS): a sentence that starts with a name ('Shmuli will come back soon.') is not low, so its line
++           never gave a capital and a right order of its own that opens with another word ('Soon Shmuli will come back.') could never be judged
++           right. When one of its right orders opens with another word, a sentence tile put first takes its capital too. Never a decoy: a
++           capitals lesson's small decoy ('on' for 'On Monday ...', low:false) put first stays small and wrong. */
++        capF = !it.low && !!it.tilesX && oks.some(function (o) { return o.split(' ')[0] !== wt[0]; }),
++        first = function (i, k) { return k ? wtl[i] : (it.low || (capF && !it.tilesX[i])) ? cap(wtl[i]) : wtl[i]; };
+       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div id="wbw"></div>');
+       var wlock = false, drawW = function () {
+-        $('#wbw').innerHTML = '<p class="wbline">' + (wl.length ? wl.map(function (ti, k) { return '<button class="wbw' + (/^[.?!,]$/.test(wtl[ti]) ? ' wbp' : '') + '" data-wl="' + k + '">' + (it.low && !k ? cap(wtl[ti]) : wtl[ti]) + '</button>'; }).join('') : '<span class="wbph">Tap the words in order.</span>') + '</p>' +
++        $('#wbw').innerHTML = '<p class="wbline">' + (wl.length ? wl.map(function (ti, k) { return '<button class="wbw' + (/^[.?!,]$/.test(wtl[ti]) ? ' wbp' : '') + '" data-wl="' + k + '">' + first(ti, k) + '</button>'; }).join('') : '<span class="wbph">Tap the words in order.</span>') + '</p>' +
+           '<div class="wbtiles">' + wtl.map(function (t, i) { return '<button class="wbt' + (/^[.?!,]$/.test(t) ? ' wbp' : '') + '" data-wb="' + i + '"' + (wl.indexOf(i) >= 0 ? ' disabled' : '') + '>' + t + '</button>'; }).join('') + '</div>' +
+           '<div style="text-align:right">' + (it.undo ? '<button class="trade" id="wbu" style="font-size:20px;padding:12px 22px;margin-right:10px;background:#fff;color:#333"' + (wl.length ? '' : ' disabled') + '>Undo</button>' : '') + '<button class="trade" id="wbk" style="font-size:22px;padding:12px 26px">Check</button></div>';
+         $$('[data-wb]', $('#wbw')).forEach(function (b) { b.onclick = function () { if (wlock) return; wl.push(+b.dataset.wb); STAGE.tone([[520 + 30 * wl.length, .04, .07, 'sine']]); drawW();
+@@ -1364,7 +1372,7 @@
+         $$('[data-wl]', $('#wbw')).forEach(function (b) { b.onclick = function () { wl.splice(+b.dataset.wl, 1); drawW(); }; });
+         if (it.undo) $('#wbu').onclick = function () { if (wlock) return; wl.pop(); drawW(); };   /* it.undo (MONDAY QA, g4-11): an Undo that takes the last word back */
+         $('#wbk').onclick = function (e) { if (wlock) return; if (!wl.length) { PV.info('Tap a word first.'); return; }
+-          var got = wl.map(function (i, k) { return it.low && !k ? cap(wtl[i]) : wtl[i]; }), wok = oks.indexOf(got.join(' ')) >= 0;
++          var got = wl.map(function (i, k) { return first(i, k); }), wok = oks.indexOf(got.join(' ')) >= 0;
+           if (wok && it.undo) { wlock = true; var ub = $('#wbu'); if (ub) ub.disabled = true; }   /* right and checked: Undo and the keys stop (fresh review, g4-11) */
+           finish(wok, PV.wjoin(got), e.currentTarget, it.why); };
+       };
+diff --git a/v2/tests/wbuild-cap.js b/v2/tests/wbuild-cap.js
+new file mode 100644
+index 0000000..c150096
+--- /dev/null
++++ b/v2/tests/wbuild-cap.js
+@@ -0,0 +1,81 @@
++/* 2.0 TEST (FIX-WBUILD-FIRST-CAP, found in REV-FIX-G3-67-ALTS 2026-12-25): a "build the sentence" line (stage/pv.js wbuild) gives its first word a
++   capital when one of the item's own right orders opens with another word. Before, a sentence that starts with a name ('Shmuli will come back
++   soon.') never capitalized its line, so 'Soon Shmuli will come back.' (in its alt) showed as 'soon Shmuli ...' and was judged wrong: 53 right
++   orders in 21 grammar lessons could never be judged right.
++   1. Static: how many grammar builds the new capital reaches (shown, not judged).
++   2. On the built page grammar/g3-67 (1366 keys-free taps, 390 touch): its four name-first builds, built with real taps time word first, are
++      judged right; the base order is right; a wrong order is wrong; in g6-35 'rabbi Gold came too.' built with the small decoy is wrong;
++      in g5-54 (capitals, low:false) 'We visit Zeidy in the spring.' is right and the small decoys 'in' / 'on' put first stay small and wrong.
++   Returns { fails, oks }. Run alone: node v2/tests/wbuild-cap.js */
++const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
++const R = path.join(__dirname, '..', '..'), G = path.join(R, 'v2', 'app', 'grammar');
++const WTOK = /[A-Za-z0-9'\u2019]+|[.?!,]/g, cap = w => w.charAt(0).toUpperCase() + w.slice(1);
++function lessonBuilds(f) {   /* the lesson's own build items (n, decoys, its alt lists), read from its file the way gr-unit.js makes them */
++  const NAMES = eval(fs.readFileSync(path.join(G, 'gr-unit.js'), 'utf8').match(/NAMES *= *(\/[^\n]*?\/[a-z]*)[,;]/)[1]);
++  let C = null; const its = [];
++  const GR = new Proxy({}, { get: (t, k) => k === 'build' ? (n, s, w, extra, o) => { const it = Object.assign({ n, extra: extra || [], low: !NAMES.test(String(n).split(' ')[0]) }, o || {}); its.push(it); return it; } : function () { return {}; } });
++  new Function('GR', 'GRU', 'PV', 'STAGE', fs.readFileSync(path.join(G, f), 'utf8'))(GR, c => { C = c; }, {}, {});
++  return [...new Map(its.map(i => [i.n, i])).values()].map(i => Object.assign(i, { alt: [].concat(C && C.alt && C.alt[i.n] || [], C && C.alt2 && C.alt2[i.n] || [], i.alt || []) }));
++}
++module.exports = async function (browser) {
++  const out = { fails: [], oks: [] }, bad = m => out.fails.push('2.0 build line first capital: ' + m), ok = m => out.oks.push('2.0 build line first capital: ' + m);
++  /* 1. static: how many builds the new capital reaches (a sentence that does not start small, with a right order that opens with another word) */
++  let newly = 0;
++  for (const f of fs.readdirSync(G).filter(f => /^g\d-\d+\.js$/.test(f))) {
++    let its; try { its = lessonBuilds(f); } catch (e) { continue; }
++    for (const it of its) { const wt = String(it.n).match(WTOK); if (!wt || it.low) continue;
++      if ([wt.join(' ')].concat(it.alt.map(a => (String(a).match(WTOK) || []).join(' '))).some(o => o.split(' ')[0] !== wt[0])) newly++; }
++  }
++  ok('static: ' + newly + ' builds in the grammar lessons now give a sentence tile put first its capital (decoys never)');
++  if (!browser) return out;
++  /* 2. real taps on the built page */
++  const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2wbcap-'));
++  try { cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' }); }
++  catch (e) { bad('build failed: ' + String(e.stderr || e).slice(0, 200)); return out; }
++  const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg' };
++  const CASES = [
++    ['g3-67', 'Shmuli will come back soon.', 'Soon Shmuli will come back.', true], ['g3-67', 'Shmuli will come back soon.', 'Shmuli will come back soon.', true],
++    ['g3-67', 'Shmuli will come back soon.', 'Soon will Shmuli come back.', false], ['g3-67', 'Abba will light the candles later.', 'Later Abba will light the candles.', true],
++    ['g3-67', 'Abba will come home soon.', 'Soon Abba will come home.', true], ['g3-67', 'Zeidy will visit tomorrow.', 'Tomorrow Zeidy will visit.', true],
++    ['g3-67', 'Yesterday Hop hid in a boot.', 'Hop hid in a boot yesterday.', true], ['g6-35', 'Rabbi Gold came too.', 'rabbi Gold came too.', false],
++    /* a capitals lesson (low:false, small decoys): the sentence tile 'we' first takes its capital; the small decoys 'in' and 'on' first stay small and wrong */
++    ['g5-54', 'In the spring we visit Zeidy.', 'We visit Zeidy in the spring.', true], ['g5-54', 'In the spring we visit Zeidy.', 'in the spring we visit Zeidy.', false],
++    ['g5-54', 'On Monday Cody went to Baltimore.', 'on Monday Cody went to Baltimore.', false], ['g5-54', 'On Monday Cody went to Baltimore.', 'On Monday Cody went to Baltimore.', true]];
++  for (const W of [1366, 390]) {
++    const ctx = await browser.newContext({ viewport: { width: W, height: W < 500 ? 844 : 768 }, hasTouch: W < 500, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
++    pg.on('pageerror', e => errs.push(String(e).slice(0, 150)));
++    await ctx.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
++    await ctx.route('**/*', r => { const u = new URL(r.request().url()); if (u.host !== 'v2.test') return r.abort();
++      let p = decodeURIComponent(u.pathname); if (p.endsWith('/')) p += 'index.html'; const f = path.join(dist, p.slice(1));
++      return f.startsWith(dist) && fs.existsSync(f) && fs.statSync(f).isFile() ? r.fulfill({ body: fs.readFileSync(f), contentType: T[path.extname(f)] || 'application/octet-stream' }) : r.fulfill({ status: 404, body: '' }); });
++    let page = '';
++    try {
++      for (const [lesson, n, order, want] of CASES) {
++        const tag = W + ' ' + lesson + ' "' + order + '"';
++        if (page !== lesson) { page = lesson; await pg.goto('http://v2.test/grammar/' + lesson + '.html'); await pg.waitForFunction(() => window.PV && window.__pv && window.GR, null, { timeout: 30000 });
++          for (let s = 0; s < 40 && await pg.evaluate(() => window.__pv.id !== 'practice'); s++) { await pg.evaluate(() => PV.go()); await pg.waitForTimeout(120); } }
++        const it = lessonBuilds(lesson + '.js').find(x => x.n === n), low = it ? it.low : true; if (!it) { bad(tag + ': the lesson has no build "' + n + '"'); continue; }
++        await pg.evaluate(x => { const o = GR.build(x.n, 'Build it.', 'The sentence.', x.extra, { low: x.low }); o.alt = x.alt; window.__res = null;   /* 'check': judged at Check */
++          PV.ask(PV.L.screens.find(s => s.id === 'practice'), o, 'check', function (r) { window.__res = r; }); }, { n: it.n, extra: it.extra, alt: it.alt, low: it.low });
++        await pg.waitForSelector('#wbw [data-wb]', { timeout: 8000 });
++        const tiles = await pg.evaluate(() => [...document.querySelectorAll('#wbw [data-wb]')].map(b => b.innerText.trim())), used = new Set();
++        let miss = null;
++        for (const w of order.match(WTOK)) { let i = tiles.findIndex((t, j) => !used.has(j) && t === w); if (i < 0) i = tiles.findIndex((t, j) => !used.has(j) && t.toLowerCase() === w.toLowerCase());
++          if (i < 0) { miss = w; break; } used.add(i); await pg.locator('#wbw [data-wb="' + i + '"]').click(); await pg.waitForTimeout(50); }
++        if (miss) { bad(tag + ': no tile "' + miss + '" (tiles ' + JSON.stringify(tiles) + ')'); continue; }
++        const line = await pg.evaluate(() => document.querySelector('.wbline').innerText.replace(/\s+/g, ' ').trim());
++        await pg.locator('#wbk').click(); await pg.waitForFunction(() => window.__res !== null, null, { timeout: 8000 }).catch(() => {});
++        const got = await pg.evaluate(() => window.__res);
++        if (got !== want) bad(tag + ': judged ' + (got === true ? 'right' : got === false ? 'wrong' : 'nothing') + ', should be ' + (want ? 'right' : 'wrong') + ' (his line: ' + line + ')');
++        else ok(tag + ': judged ' + (want ? 'right' : 'wrong') + ' (his line: ' + line + ')');
++        await pg.waitForTimeout(250);
++      }
++      if (errs.length) bad(W + ': page errors ' + errs.slice(0, 2).join(' | '));
++    } catch (e) { bad(W + ': ' + String(e).split('\n')[0].slice(0, 200)); }
++    await ctx.close();
++  }
++  fs.rmSync(dist, { recursive: true, force: true });
++  return out;
++};
++if (require.main === module) (async () => { const { chromium } = require('playwright'); const b = await chromium.launch(); const r = await module.exports(b); await b.close();
++  r.fails.forEach(x => console.log(' F ' + x)); r.oks.forEach(x => console.log(' ok ' + x)); console.log('FAILS ' + r.fails.length); console.log('OKS ' + r.oks.length); process.exit(r.fails.length ? 1 : 0); })();
+-- 
+2.43.0
+

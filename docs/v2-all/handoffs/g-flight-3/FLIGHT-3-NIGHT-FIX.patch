@@ -1,0 +1,73 @@
+From affe3c5203dfa7a4277313999f9a30fff0fbaa44 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 25 Dec 2026 02:51:08 +0000
+Subject: [PATCH] Valley Flight night boat: landmarks he can read at night; a
+ reminder when he waits
+
+Found in the miss and idle play of 8d95bebbf at 390: at night the fallen
+tree and the boat's path were too dark to read, and the how-far answer
+needs both. The tree gets a red beam; the boat leaves one bright piece of
+wake per jump, so he counts them. If he waits 12 s with no answer, the
+what-to-do line comes back once; nothing is counted or lost.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0185JPkz9NQxTgRGsGV4c2vT
+---
+ v2/app/games/flight/game.js  | 6 ++++--
+ v2/app/games/flight/world.js | 7 +++++--
+ 2 files changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/v2/app/games/flight/game.js b/v2/app/games/flight/game.js
+index 7fc841bc8..a9bf053a2 100644
+--- a/v2/app/games/flight/game.js
++++ b/v2/app/games/flight/game.js
+@@ -183,9 +183,11 @@ function next() {
+   build(it);
+   W.boosts(P.calm ? 1 : 2 + (R.streak >= 3 ? 1 : 0));
+   if (MOOD[it.lv] === 'storm' && !P.calm && (B.level(it.lv).ch !== 'c4' || B.level(it.lv).boss)) W.squalls(2 + Math.min(2, R.pressure));   /* the storm: dark clouds drift across his route */   /* tailwind rings: a burst of speed for the boy who flies through one */
+-  setTimeout(() => { if (cur === it && R) { armed = true; steered = finger != null || tapAt != null || Object.keys(held).some(k => held[k]); it.t0 = performance.now(); if (!P['taught_' + it.kind]) hint(TAP[it.kind]); else if (!P.flew) hint(FLY); overNow(W.over()); birdsLater(it); } }, 700);
++  setTimeout(() => { if (cur === it && R) { armed = true; steered = finger != null || tapAt != null || Object.keys(held).some(k => held[k]); it.t0 = performance.now(); if (!P['taught_' + it.kind]) hint(TAP[it.kind]); else if (!P.flew) hint(FLY); overNow(W.over()); birdsLater(it); nudge(it); } }, 700);
+ }
+ const FLY = 'Steer: arrow keys, or hold your finger where to fly.';
++/* REV look 12-25: if he waits 12 s with no answer, the what-to-do line comes back once (nothing is counted, nothing is lost) */
++function nudge(it) { const t0 = it.t0; setTimeout(() => { if (R && cur === it && armed && it.ok == null && it.t0 === t0) hint(TAP[it.kind] || GATE_T); }, 12000); }
+ /* the second job (FOCUS-TRAINING): birds cross the farm while he flies to his answer; he steers round them. A bump only slows him. */
+ function birdsLater(it) {
+   if (P.calm || !R || R.asked < 2) return;
+@@ -285,7 +287,7 @@ function stepOn(it, note, ask) {
+   if (ask) { const h = document.querySelector('.fl-qt h2'); if (h) h.innerHTML = HP.nums(ask.t); const tg = document.querySelector('.fl-qt small'); if (tg) tg.textContent = HP.prompt(it).tag; SP(ask.say); $('#hear').onclick = () => SP(ask.say); }
+   else { const h = document.querySelector('.fl-qt h2'), n = parseInt(note, 10) || 1, t = it.t.replace(/Drop the other \d+\./, 'Drop ' + n + ' more.'); if (h) h.innerHTML = HP.nums(t); SP(t.split('. ').slice(-1)[0]); $('#hear').onclick = () => SP(t); hint('Right! ' + note); }
+   it.ok = null; it.t0 = performance.now(); steered = false;
+-  setTimeout(() => { if (cur === it && R) { armed = true; steered = finger != null || tapAt != null || Object.keys(held).some(k => held[k]); overNow(W.over()); } }, 500);
++  setTimeout(() => { if (cur === it && R) { armed = true; steered = finger != null || tapAt != null || Object.keys(held).some(k => held[k]); overNow(W.over()); nudge(it); } }, 500);
+ }
+ const TRICKS = ['Fast and right!', 'Quick and right!', 'Right on the point!', 'A clean drop!', 'Fast thinking!', 'Quick work!'];   /* plain words (no figures of speech) */
+ const WHAT = { island: 'the corners', route: 'the open turn', routefar: 'how far', roof: 'the point', roofwalk: 'the point', wall: 'the last corner', boatfar: 'how far', gate: 'the point', what: 'the point', far: 'how far', count: 'the number', roads: 'the roads', drop: 'the point', corner: 'the last corner', walk: 'the point', land: 'the field' };
+diff --git a/v2/app/games/flight/world.js b/v2/app/games/flight/world.js
+index 3f8ce4e6e..1ef2d106a 100644
+--- a/v2/app/games/flight/world.js
++++ b/v2/app/games/flight/world.js
+@@ -460,7 +460,8 @@ export async function createWorld(canvas) {
+      closed, and a boy steps onto the dry island. */
+   let boat3 = null;
+   function fallen(p) { const g = new THREE.Group(), t = copy('pine-2', 5.2); t.rotation.z = Math.PI / 2 - 0.15; t.position.set(-1.6, 0.6, 0); g.add(t);
+-    const r = copy('rock-2', 1.2); r.position.set(1.2, 0, 0.8); g.add(r); const w = glow('red', 6); w.position.y = 2.2; g.add(w);   /* a red light: no way through here (seen at night) */
++    const r = copy('rock-2', 1.2); r.position.set(1.2, 0, 0.8); g.add(r); const w = glow('red', 9); w.position.y = 2.2; g.add(w);   /* a red light: no way through here (seen at night) */
++    const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 1, 12, 12, 1, true), new THREE.MeshBasicMaterial({ color: 0xff3a22, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide })); beam.position.y = 6; g.add(beam);   /* REV look 12-25: a red beam over the tree, readable on a phone at night */
+     live.push({ obj: g, tick(dt, t) { if (!g.parent) return false; w.material.opacity = 0.6 + Math.sin(t * 4) * 0.35; } });
+     g.position.set(gx(p[0]), 0, gz(p[1])); g.rotation.y = 0.7; turn.add(g); return g; }
+   function sail(pts) { const b = boat3; if (!b) return Promise.resolve();
+@@ -469,7 +470,9 @@ export async function createWorld(canvas) {
+       b.rotation.y = Math.atan2(gx(z[0]) - gx(a[0]), gz(z[1]) - gz(a[1]));   /* faces where it sails (the rescue boat: -x is -PI/2) */
+       live.push({ obj: b, tick(dt) { if (!b.parent) { res(); return false; } t += dt / (still ? 0.05 : 0.45 * n); const k = Math.min(1, t), u = k * n;
+         b.position.x = gx(a[0] + (z[0] - a[0]) * k); b.position.z = gz(a[1] + (z[1] - a[1]) * k);
+-        while (lit < Math.floor(u + 1e-6) && lit < n) { lit++; const q = [a[0] + Math.sign(z[0] - a[0]) * lit, a[1] + Math.sign(z[1] - a[1]) * lit], gw = glow('blue', 3.2); gw.position.set(gx(q[0]), 0.5, gz(q[1])); turn.add(gw); }
++        while (lit < Math.floor(u + 1e-6) && lit < n) { lit++; const q = [a[0] + Math.sign(z[0] - a[0]) * lit, a[1] + Math.sign(z[1] - a[1]) * lit], gw = glow('blue', 4.5); gw.position.set(gx(q[0]), 0.5, gz(q[1])); turn.add(gw);
++          const p0 = [q[0] - Math.sign(z[0] - a[0]), q[1] - Math.sign(z[1] - a[1])], x0 = gx(p0[0]), z0 = gz(p0[1]), x1 = gx(q[0]), z1 = gz(q[1]), L = Math.hypot(x1 - x0, z1 - z0);   /* one bright piece of wake per jump: he counts them (lit the same day or night) */
++          const wk = new THREE.Mesh(new THREE.BoxGeometry(Math.max(0.5, L - 0.7), 0.3, 1), new THREE.MeshBasicMaterial({ color: 0x8fd0ff, transparent: true, opacity: 0.95 })); wk.position.set((x0 + x1) / 2, 1, (z0 + z1) / 2); wk.rotation.y = -Math.atan2(z1 - z0, x1 - x0); turn.add(wk); }
+         if (k >= 1) { res(); return false; } } }); })), Promise.resolve()); }
+   function wallUp(C) { for (let i = 0; i < 4; i++) { const a = C[i], z = C[(i + 1) % 4], n = Math.abs(z[0] - a[0]) + Math.abs(z[1] - a[1]);
+       for (let j = 1; j < n; j++) { const q = [a[0] + Math.sign(z[0] - a[0]) * j, a[1] + Math.sign(z[1] - a[1]) * j], g = crate('crate'); g.userData.chute.forEach(c => { c.visible = false; }); g.scale.setScalar(0.7); g.position.set(gx(q[0]), 0, gz(q[1])); turn.add(g); } }
+-- 
+2.43.0
+

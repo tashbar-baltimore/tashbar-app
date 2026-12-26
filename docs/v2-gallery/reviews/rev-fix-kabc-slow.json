@@ -1,0 +1,16 @@
+{
+  "seat": "REV-FIX-KABC-SLOW",
+  "reviewer": "session_01T4M7XogVSThs6dthWizYv6",
+  "builder": "session_0185JPkz9NQxTgRGsGV4c2vT",
+  "commit": "7045783d8 (v2/tests/k-abc-paths.js, v2/tests/k-abc-unit1.js)",
+  "date": "2026-12-25T12:39:00Z",
+  "verdict": "PASSED (0 MUST, 1 SHOULD)",
+  "read": "No check is weakened: the only verdict is still that the game reaches its end screen and Next goes back. 480 s is a cap the loop leaves as soon as the game ends. The new throw is slightly stricter than before (no 30 s grace after the loop) and names where the game was.",
+  "checks": [
+    "KPATHONLY run 8 shard 10 share, one door at a time on this machine: r25#1 148 s (both sizes, whole game, Next back), r5 82 s, r11#1 9 s, r16#3 9 s; all 1 ok, 0 fails.",
+    "Mutation (limit 20 s): fails both sizes by name: 'did not reach its end in 21 s (still play, round 2, step 2, next drag)' at 1366, '23 s (round 4, step 7)' at 390."
+  ],
+  "should": [
+    "Slow runner or a stall is not settled. The runner (job 160012116155) took 620 s for this share, with r25 at 1366 cut at 240 + 30 s. From my local times the runner is about 2.3 times slower overall, so r25 at 1366 should have taken about 160 s there, not over 240. That door ran about 1.5 times slower than the others. Keep FIX-KABC-R25-STALL (session_01JPKZXD) open to find where; with this patch the next slow run names the round and step."
+  ]
+}

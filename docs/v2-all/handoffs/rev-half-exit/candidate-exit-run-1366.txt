@@ -1,0 +1,26 @@
+note G2 1366: his day gives 4 lessons: MATH g2-math-pv1, WORDS g2-words-ws1, GRAMMAR grammar-g2-1, READING reading-r2-1
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G2 1366: desk shows his 4 lessons: Math Zeidy's Kiddush Start | Word Study Short a and short i Start | Grammar Sentences and fragments Start | Reading Level 2 Reading · Lesson 1 · Who, what, where, when Start
+ok   G2 1366 [Math Zeidy's Kiddush Start]: g2-math/pv1 answered with taps in 33 s; its game opened: /games/cedar-peak/index.html?skill=MATH.PV.L03.02&lv=P1&from=lesson
+ok   G2 1366 [Math Zeidy's Kiddush Start]: cedar-peak PLAYED to its end in 8 s (? answers, end: sent {half:exit} (his Home) after 6 s)
+FAIL G2 1366 [Math Zeidy's Kiddush Start]: the game never sent v2GameSave
+note G2 1366 [Math Zeidy's Kiddush Start]: game calls Start
+ok   G2 1366 [Math Zeidy's Kiddush Start]: the game handed back to the lesson
+FAIL G2 1366 [Math Zeidy's Kiddush Start]: money is OFF but the lesson Done says "$0.00 earned"
+FAIL G2 1366 [Math Zeidy's Kiddush Start]: the server never got v2bFinished
+FAIL G2 1366 [Math Zeidy's Kiddush Start]: back on his desk the Math tile did not move on: "Math Zeidy's Kiddush Start"
+ok   G2 1366 [Reading Level 2 Reading · Lesson 1 · Who, what, where, when ]: reading/r2-1 answered with taps in 16 s; its game opened: /games/word-tower/index.html?skill=RDG.L02.01&from=lesson
+ok   G2 1366 [Reading Level 2 Reading · Lesson 1 · Who, what, where, when ]: word-tower PLAYED to its end in 8 s (? answers, end: sent {half:exit} (his Home) after 6 s)
+FAIL G2 1366 [Reading Level 2 Reading · Lesson 1 · Who, what, where, when ]: the game never sent v2GameStart
+FAIL G2 1366 [Reading Level 2 Reading · Lesson 1 · Who, what, where, when ]: the game never sent v2GameSave
+note G2 1366 [Reading Level 2 Reading · Lesson 1 · Who, what, where, when ]: game calls 
+ok   G2 1366 [Reading Level 2 Reading · Lesson 1 · Who, what, where, when ]: the game handed back to the lesson
+FAIL G2 1366 [Reading Level 2 Reading · Lesson 1 · Who, what, where, when ]: money is OFF but the lesson Done says "$0.00 earned"
+FAIL G2 1366 [Reading Level 2 Reading · Lesson 1 · Who, what, where, when ]: the server never got v2bFinished
+FAIL G2 1366 [Reading Level 2 Reading · Lesson 1 · Who, what, where, when ]: back on his desk the Reading tile did not move on: "Reading Level 2 Reading · Lesson 1 · Who, what, where, when Start"
+FAIL G2 1366: after finishing, his day still gives MATH g2-math-pv1, READING reading-r2-1
+note G2 1366: his jar (money off): {"ok":true,"balance":0,"today":0,"gamesToday":{"cents":0,"cap":300},"pay":{"lesson":{"right":50,"streak":100,"passed":1000,"clean":500},"game":{"right":2,"streak":20,"best":50,"cap":300}},"week":{"days":[{"day":"2026-12-20","cents":0},{"day":"2026-12-21","cents":0},{"day":"2026-12-22","cents":0},{"d
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G2 1366: fresh sign-in desk: Math Zeidy's Kiddush Start | Word Study Short a and short i Start | Grammar Sentences and fragments Start | Reading Level 2 Reading · Lesson 1 · Who, what, where, when Start
+FAILS 10
+OKS 8

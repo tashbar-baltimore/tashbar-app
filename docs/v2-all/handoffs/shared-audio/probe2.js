@@ -1,0 +1,18 @@
+const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
+const ROOT = process.env.WTB; let reqs = [];
+const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); reqs.push(p); let f = path.join(ROOT, p); if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
+  if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } const t = { '.js': 'text/javascript', '.html': 'text/html', '.mp3': 'audio/mpeg', '.css': 'text/css' }[path.extname(f)] || 'application/octet-stream'; r.writeHead(200, { 'content-type': t }); fs.createReadStream(f).pipe(r); }).listen(0);
+(async () => { const b = await chromium.launch({ args: ['--autoplay-policy=user-gesture-required'] });
+  const pg = await b.newPage({ viewport: { width: 1366, height: 768 } }), errs = []; pg.on('pageerror', e => errs.push(String(e)));
+  await pg.addInitScript(() => { window.__talk = false; try { Object.defineProperty(speechSynthesis, 'speaking', { get: () => window.__talk }); } catch (e) {} });
+  await pg.goto(`http://127.0.0.1:${srv.address().port}/games/flight/?nomoney=1`); await pg.waitForTimeout(2000);
+  const R = {}, E = f => pg.evaluate(f);
+  await pg.mouse.click(5, 5); await pg.waitForTimeout(1500);
+  await E(() => { const C = AudioContext.prototype.createBufferSource, G = AudioContext.prototype.createGain; AudioContext.prototype.createBufferSource = function () { return window.__src = C.call(this); }; AudioContext.prototype.createGain = function () { return window.__g = G.call(this); }; window.__eng = GKIT.loop('engine'); });
+  const rd = () => E(() => ({ rate: +window.__src.playbackRate.value.toFixed(2), gain: +window.__g.gain.value.toFixed(3) }));
+  await pg.waitForTimeout(900); R.idle = await rd();
+  await E(() => window.__eng.set(0.5)); await pg.waitForTimeout(900); R.half = await rd();
+  await E(() => window.__eng.set(1)); await pg.waitForTimeout(900); R.full = await rd();
+  await E(() => { STAGE.mute = true; }); await pg.waitForTimeout(900); R.muted = await rd();
+  await E(() => { STAGE.mute = false; }); await pg.waitForTimeout(900); R.unmuted = await rd();
+  R.errs = errs; console.log(JSON.stringify(R, null, 0).replace(/,"/g, ',\n"')); await b.close(); srv.close(); })();

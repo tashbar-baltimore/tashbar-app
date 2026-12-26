@@ -1,0 +1,25 @@
+{
+  "seat": "REV-K1-BAKERY-2",
+  "reviewer": "session_01GJ5WbBinfdatYX1gBAU2uy (fresh: built, fixed and reviewed none of The Bakery or K1-BAKERY)",
+  "builder": "session_016N866reQwYaBYvAnTjJq5X",
+  "commit": "c1cf5eac37c23e017c798dc828e705e7b3561ea7 (claude/loving-fermat-s5fl8q)",
+  "date": "2026-12-26",
+  "verdict": "PASSED",
+  "how": "Read the game.js diff 88c773ef7..c1cf5eac3 (steps() waits for the voice, incl. pending, before each next step and before done; end line waits for quiet and counts his own orders; Watch me per sitting in sessionStorage; B1 'big' reteach shows two pies). Ran BK_LV=B1 v2/tests/bakery.js. Wrote my own probe from the builder's (docs/v2-all/handoffs/rev-k1-bakery-2/rprobe.js): game at real speed (GKIT_SPEED 1, not 8), a slower stand-in voice (400 ms + 330 ms a word) that logs every cut, B1 from the lesson at 1366 mouse and 390 touch, both Watch me kinds, a big reteach after two misses, a cut/box reteach, idle 16 s, end card, a second morning in the same tab, and a new tab. Two passes: acting at once, and LISTEN=1 (he waits for each line to end before acting, as a pre-reader would). Mutation: steps() put back to fixed timers.",
+  "results": {
+    "bakery.js BK_LV=B1": "FAILS 0, EXIT 0",
+    "probe 1366 + 390, acting at once": "no Watch me / reteach / end line cut; 15 other cuts each size, all order or miss lines cut by the probe's own instant taps or its intro skip",
+    "probe 1366 + 390, LISTEN=1": "FAILS 0; no teaching or end line cut; 3 other cuts each size: 'Reuven is very hungry...' x2 (the probe's two instant misses on the big order, no wait there) and one streak cheer ('You really know this now!' / 'Look at that streak!') cut at ~0.9 s by the next order",
+    "own orders": "both sizes: guided 2, first tries 5, paid 5; end card and its spoken line '5 of 7 right the first time.' (9 orders less 2 guided)",
+    "Watch me per sitting": "second morning in the same tab: no Watch me (4 orders); a new tab: sessionStorage bk-watch null and Watch me comes again (both sizes)",
+    "mutation steps() on fixed timers": "FAILS 2: 'Watch me. One cut, right through the middle.' @1.75 s, '2 pieces, the same size.', 'Two pies, the same size.', 'The half is bigger...' cut at both sizes"
+  },
+  "musts": [],
+  "shoulds": [],
+  "nits": [
+    "A streak cheer ('You really know this now!', 'Look at that streak!') is cut at ~0.9 s by the next order's line, both sizes; praise only, no instruction lost.",
+    "My first new-tab check at 1366 timed out because that tab's first orders were 'big' and the probe did not play them; the LISTEN pass confirms it by storage and by the Watch me."
+  ],
+  "not_run": "A Chromebook, a real ear; muted (the first review ran it).",
+  "screens": "Probe shots at 1366 and 390 looked at (scale 1) for Watch me, reteach big, end card. Not stored."
+}

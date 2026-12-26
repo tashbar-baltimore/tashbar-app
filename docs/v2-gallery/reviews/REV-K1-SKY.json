@@ -1,0 +1,34 @@
+{
+  "seat": "REV-K1-SKY",
+  "reviewer": "session_01T4M7XogVSThs6dthWizYv6 (fresh: built and fixed none of Sky Bridges or K1-SKY; earlier reviewed SKY-DEPTH and FIX-SKY-LABEL-2, not this layer)",
+  "builder": "session_01GJ5WbBinfdatYX1gBAU2uy",
+  "commit": "e9c0246f6e2d90d2fef0833bdffe01713ba870b4",
+  "branch": "claude/sleepy-faraday-ohtytz",
+  "date": "2026-12-25",
+  "verdict": "NOT PASSED",
+  "how": "Exact-commit worktree. Read the game.js diff (K1-SKY section and hooks). Ran sky-bridges-pre.js. Then my own whole-road probe (docs/v2-all/handoffs/REV-K1-SKY/skprobe.js, the builder's stand-in voice that logs each line's start, end and cut): skill=MATH.OPS.L02.01&lv=A5,A6&from=lesson, a G1 boy at 1366 (keys) and 390 (touch), Start tap, Watch me, Together, all 20 own bridges (type, pick, who turns) to the market, one miss; first answering at once, then with a 4 s think before each answer (THINK=4000) at both sizes. Looked at Start, Watch me, Together and own turns at both sizes (scale 1).",
+  "kits": {
+    "sky-bridges-pre.js": "FAILS 0, OKS 24",
+    "probe 1366 keys, answers at once": "0 page errors; 41 lines; jump lines cut 4 of 4",
+    "probe 390 touch, answers at once": "0 page errors; 41 lines; jump lines cut 5 of 5",
+    "probe 1366 keys, 4 s think": "0 page errors; 43 lines; jump lines cut 4 of 4",
+    "probe 390 touch, 4 s think": "0 page errors; jump lines cut 5 of 5; the miss line said whole"
+  },
+  "good": [
+    "Nothing is said before his tap; the big Start with a hand, then one 14-word line said to its end.",
+    "Watch me: the hand presses each digit and Build; his keys and taps do nothing; nothing counted, paid or sent (right()/missNow() return before any count).",
+    "Together: the hand on the empty answer, never on a digit; a wrong beam falls, 'Too short! 9 plus 4 is 13. Type 13.', he builds it; nothing counted.",
+    "How to answer is said with the first turn of each kind (type, pick, who), and again with the fact every 12 s while he waits. The math is never said for him.",
+    "Facts are said as words ('7 plus 9'). Grade 2+ and pre=0 roads unchanged (the test checks both).",
+    "Real art and the real road at both sizes; the keypad and the hand fit at 390."
+  ],
+  "must": [
+    "MUST-1: the jump lines he must act on are cut every time. 'A stone is rolling at you! Press Space to jump!' / 'Tap the sky to jump!' and 'Crystals on your bridge! ... jump for them.' start during the walk (preTell queues them), and the next fact's S.speak cancels them about 0.7-2 s in, before the action words ('Press Space', 'Tap the sky'). 18 of 18 jump lines in four whole roads were cut, at both sizes, also with a 4 s think per answer; 'Wobble! Wobble! Jump for the island!' and the 'Oof!/Bonk!' lines too. A pre-reader never hears how to jump, and the mission chip 'Jump 5 stones' is not said either, so the road's own mission is out of his reach. Suggested fix (builder's choice): on the pre road, say the action first ('Tap the sky to jump! A stone!'), and let next() hold the fact until a jump line ends (S.whenQuiet, as preRight already does), with a test that fails on a cut jump line."
+  ],
+  "should": [
+    "SHOULD-1: say the mission once on the pre road ('Jump over 5 stones.'), with the hand on the chip, after Together.",
+    "SHOULD-2: the miss line keeps the older road's words 'Adding 9? Add 10, then take 1 away.' with symbols ('9 + 4 = 13'); on the pre road say the fact as words ('9 plus 4 is 13') like the Together line does."
+  ],
+  "screens": "Looked at 1366 and 390 (scale 1): Start, Watch me (hand on the digit it presses), Together (hand on the ?), own type/pick/who turns, the market at the end. Not stored.",
+  "not_run": "A real ear, a Chromebook."
+}

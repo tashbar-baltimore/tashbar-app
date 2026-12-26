@@ -230,7 +230,7 @@ export async function createWorld(canvas) {
   addEventListener('resize', resize);
   const cam = { x: 0, y: 3, look: new THREE.Vector3() };
   function camGoal() { const X = st.j >= 0 ? JX(st.j) : st.x + 12;
-    let fx; if (st.mode === 'wait' || st.mode === 'ride') fx = narrow ? Math.min(st.x + 3.2, X + GATEU) : Math.min(st.x + 9, X - 3); else fx = st.x + (narrow ? 2.5 : 5);
+    let fx; if (st.mode === 'wait' || st.mode === 'ride') fx = narrow ? Math.min(st.x + 3.2, X + GATEU) : Math.min(st.x + 9, X - 3); else if (st.mode === 'idle' && TR.on) fx = st.x + (narrow ? -1.2 : 2); else fx = st.x + (narrow ? 2.5 : 5);   /* at a stop the trailer is in view too */
     return fx; }
 
   /* ---------- the loop ---------- */
@@ -260,7 +260,7 @@ export async function createWorld(canvas) {
     sun.position.set(camera.position.x + 30, 50, 40); sun.target.position.set(camera.position.x, 0, 0);
     if (wall.visible) { wall.position.x = cam.x; wall.position.y = 14 + rise(cam.x); }
     townFrame(dt);
-    if (!st.paused) { F.tick(dt); boxFrame(dt); crossFrame(dt); } Q.tick(dt);   /* Pause stops everything that moves: the box in flight, the animal, the sparks */
+    if (!st.paused) { F.tick(dt); boxFrame(dt); crossFrame(dt); trailerFrame(dt); if (st.sputter > 0) { st.sputter -= dt; st.speed = Math.min(st.speed, 1.1); if (Math.random() < 0.3) puff(st.x - 1.4, H(st.x) + 0.7, 2, 0.4, 0.9, 0x6d6d6d); } }   /* G-MOTO DEPTH: the trailer; out of fuel the engine coughs grey and the bike crawls */ Q.tick(dt);   /* Pause stops everything that moves: the box in flight, the animal, the sparks */
     placeChunks(st.x);
     if (Math.floor(st.t * 4) !== Math.floor((st.t - dt) * 4)) placeDeco(st.x);
     renderer.render(scene, camera);
@@ -339,6 +339,32 @@ export async function createWorld(canvas) {
     if (cb.landed) cb.landed(f.land === 'ok', f.land);
   }
 
+  /* G-MOTO DEPTH (2026-12-25, session_01RanvkmNQ): THE CARGO TRAILER and THE FUEL HUT. Library models only (game-plank-2 bed, game-crate-chute-2
+     crates with the chute hidden, game-house-2 hut); code moves them. The trailer is hitched behind the bike: it follows the trail on its own
+     spring (it lags, bounces on a landing, tilts with the slope), the crates jiggle with it; a crate he loads drops in from above; on a hard
+     landing an extra crate can fly off the back and tumble into the dirt. The game says what happens (trailer(n), trailerDrop()); it never judges. */
+  const TR = { on: false, n: 0, g: new THREE.Group(), box: new THREE.Group(), crates: [], y: 0, vy: 0, tilt: 0, fall: [], crateM: null, hut: null };
+  TR.g.add(TR.box); TR.g.visible = false; TR.g.renderOrder = 4; scene.add(TR.g);
+  loadGLB('/models/game-plank-2.glb').then(m => { const b = fit(m, 2.5); if (!b) return; b.position.y = 0.32; TR.g.add(b); });
+  loadGLB('/models/game-crate-chute-2.glb').then(m => { if (!m) return; let k = null; m.traverse(c => { if (!k && /^crate/i.test(c.name) && c.isMesh) k = c; }); if (!k) return; const g = new THREE.Group(); g.add(k.clone()); TR.crateM = g; trailerBuild(); });   /* the crate alone (its chute and cords would count in fit's size) */
+  loadGLB('/models/game-house-2.glb').then(m => { const h = fit(m, 5.2); if (!h) return; h.visible = false; scene.add(h); TR.hut = h; });
+  const CR = 0.55, slot = (i) => ({ x: -0.86 + (i % 4) * 0.57, y: 0.5 + Math.floor(i / 4) * CR });
+  function trailerBuild() { if (!TR.crateM) return;
+    while (TR.crates.length < TR.n) { const i = TR.crates.length, c = fit(TR.crateM.clone(true), CR), s = slot(i); c.position.set(s.x, s.y + 2.2, 0); c.userData = { y: s.y, dy: 2.2 }; TR.box.add(c); TR.crates.push(c); }
+    while (TR.crates.length > TR.n) TR.box.remove(TR.crates.pop()); }
+  function trailerFrame(dt) { if (!TR.on) { TR.g.visible = false; return; }
+    const tx = st.x - 2.95, gy = H(tx), by = st.air ? st.y - 0.15 : gy;
+    TR.vy += ((by - TR.y) * 95 - TR.vy * 11) * dt; TR.y += TR.vy * dt; if (!st.air && TR.y < gy - 0.05) { TR.y = gy - 0.05; TR.vy = Math.abs(TR.vy) * 0.35; }
+    const slope = Math.atan2(H(tx + 0.8) - H(tx - 0.8), 1.6), want = slope + (still ? 0 : TR.vy * 0.025);
+    TR.tilt += (want - TR.tilt) * Math.min(1, dt * 7); TR.g.visible = true; TR.g.position.set(tx, TR.y, 0.35); TR.g.rotation.z = TR.tilt;
+    TR.crates.forEach((c, i) => { const u = c.userData; if (u.dy > 0) { u.dy = Math.max(0, u.dy - dt * 9); if (u.dy === 0) puff(tx, TR.y + 0.6, 4, 0.5, 0.6, 0xc9a26a); }
+      c.position.y = u.y + u.dy + (still ? 0 : Math.max(0, -TR.vy) * 0.012 * (1 + i % 3)); c.rotation.z = still ? 0 : Math.sin(st.t * 23 + i) * Math.min(0.12, Math.abs(TR.vy) * 0.01); });
+    for (let k = TR.fall.length - 1; k >= 0; k--) { const f = TR.fall[k]; f.vy -= 22 * dt; f.o.position.x += f.vx * dt; f.o.position.y += f.vy * dt; f.o.rotation.z += f.spin * dt;
+      const g = H(f.o.position.x); if (f.o.position.y < g) { f.o.position.y = g; if (f.vy < -3) { puff(f.o.position.x, g, 10, 1.4, 1.6, 0xd9c49a); f.vy = -f.vy * 0.3; f.vx *= 0.5; f.spin *= 0.5; } else { f.vy = 0; f.vx *= 0.9; f.spin = 0; f.rest = (f.rest || 0) + dt; } }
+      if (f.rest > 4 || f.o.position.x < st.x - 40) { scene.remove(f.o); TR.fall.splice(k, 1); } } }
+  function trailerDrop() { const c = TR.crates.pop(); if (!c) return false; TR.n = TR.crates.length; const w = new THREE.Vector3(); c.getWorldPosition(w); TR.box.remove(c);
+    c.position.copy(w); c.rotation.z = TR.tilt; scene.add(c); TR.fall.push({ o: c, vx: -2.5 - Math.random() * 1.5, vy: 5.5, spin: 6 }); return true; }
+  function hutAt(on) { if (!TR.hut) return; TR.hut.visible = !!on; if (on) TR.hut.position.set(st.x + 3.2, H(st.x + 3.2) - 0.2, -3.6); }
   resize(); setMood('R1'); placeChunks(0); placeDeco(0); requestAnimationFrame(frame);
 
   const proj = new THREE.Vector3();
@@ -398,6 +424,11 @@ export async function createWorld(canvas) {
     deliver() { setTimeout(deliver, 250); },
     onDelivered(f) { cb.delivered = f; },
     onNear(f) { cb.near = f; }, onLanded(f) { cb.landed = f; }, onFlag(f) { cb.flag = f; },
+    /* G-MOTO DEPTH: the trailer (n crates on it, 0 = unhitched), a crate off the back, the fuel hut beside him, stop and go on, out of fuel */
+    trailer(n) { TR.on = n != null && n >= 0; TR.n = Math.max(0, Math.min(24, n || 0)); if (TR.on && !TR.g.visible) { TR.y = H(st.x - 2.95); TR.vy = 0; } trailerBuild(); },
+    trailerN: () => TR.n, trailerDrop, trailerOn: () => TR.on && TR.g.visible, trailerScreen() { return screenOf(st.x - 2.95, TR.y + 1.2, 0.35); },
+    hut: hutAt, halt() { st.mode = 'idle'; st.speed = 0; st.ride = false; st.turbo = 0; }, rollOn() { st.mode = 'roll'; st.ride = true; },
+    sputter(sec) { st.sputter = sec || 4; }, sputtering: () => st.sputter > 0,
     clear() { st.turbo = 0; st.fork = null; st.mode = 'idle'; st.ride = false; st.flag = null; flagPost.visible = false; xs.on = false; xs.mesh.visible = false; xs.done = null; }
   };
 }

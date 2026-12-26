@@ -1,0 +1,20 @@
+{
+  "id": "REV-FIX-G1U2-TEACH: cold review of FIX-G1U2-TEACH (G1 Math unit 2 opener, the 'Now you' sign and hatch) at exact 97e22e59c",
+  "reviewer": "independent (built, fixed and reviewed none of G1 Math unit 2 before): session_01AAtYymA1PAu7mozDtKdmwc, lock claude/claim-rev-fix-g1u2-teach",
+  "date": "2026-12-25",
+  "kind": "lesson fix (one screen)",
+  "how": "Diff a47f3a8fe..97e22e59c: v2/app/g1-math/u2.js (sign set to '6 + 3 = ?' at 'Now you', the boat hatch shows '?' while he taps, then '6 + 3 = 9' and hatch 9 after he writes 9) and the handoff. Ran v2/tests/g1-math-unit2.js once on the exact commit (all 7 games, both sizes). My own driver with ?quick=1 (real flow, short speech) at 1366x768 mouse and 390x844 touch: wait for 'Now you', tap the 3 barrels one by one, write 8, then 9; screenshots at each step.",
+  "verdict": "PASSES",
+  "evidence": [
+    "v2/tests/g1-math-unit2.js on 97e22e59c: 0 fails.",
+    "Both sizes: at 'Now you' the sign reads '6 + 3 = ?' (no longer the Watch me '8 + 3 = 11') and the hatch shows 6; after his taps the hatch shows '?', so at 'How many in the boat now? Write it.' there is no number on screen to copy: the 9 he writes is his own count on (his taps are said 7, 8, 9).",
+    "Wrong answer 8: '6 in your head, then 7, 8, 9.' (fixes 1), and the pad stays for another try; 9 gives 'Yes! 9. You counted on!' and the lesson moves to count back. No page errors at either size.",
+    "Phone 390x844: the pad sits below the boat and sign; sign, hatch and line all readable; nothing covered."
+  ],
+  "must": [],
+  "should": [],
+  "notes": [
+    "I did not catch the short '6 + 3 = 9' frame in a screenshot (quick speech moves on fast); the code sets it (bt.setHatch(9); os.set('6 + 3 = 9')) before the cheer line, and the next screens show the right flow.",
+    "Reviewed only this one screen as the seat asked; the rest of unit 2 was covered by earlier seats."
+  ]
+}

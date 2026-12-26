@@ -1,0 +1,22 @@
+{
+ "seat": "REV-FIX-KABC-RECEIPT",
+ "sha": "3befdc0181147496c860f6a4672e2c1814958654",
+ "builder": "03 session_0185JPkz9NQxTgRGsGV4c2vT (branch claude/gifted-franklin-3i71t7)",
+ "reviewer": "3CC session_01F5TiTzfjSzVZdqsPzEGgCU (lock claude/claim-rev-fix-kabc-receipt at exact; built and patched none of K ABC before this review)",
+ "when": "2026-12-25",
+ "verdict": "NOT PASSED: 2 MUST, one tested patch for both (KABC-RECEIPT-ROUNDS-AND-WAIT.patch, 5 lines: game.js, units/u1.js, units/u3.js)",
+ "musts": [
+  "MUST-1 (the receipt leaves out rounds): only rounds that end in G.right are sent (game.js:131). Two places count a round themselves and send nothing: units/u1.js:253 (every Picture Train car) and units/u3.js:160 (a drum round missed twice, or a drum tap on a not-d picture). Played, signed-in made-up boy, recorder in place of the server: u1 train at 1366, 8 rounds, 7 first try -> 2 answers sent (true, true) but end score 7; u3 drum at 390, 7 rounds -> 6 answers, the round he let go by twice never sent. The server's record and streak skip his misses. Patch: G.srvRound(ok) in game.js, called at u1.js:253 with G.missed() === 0 and at u3.js:160 with false. With it: train 8 answers (1 false, 7 true) = end 7; drum 7 answers = 7 rounds, right count = end score.",
+  "MUST-2 (pay for no touch): in the drum game the right move on a not-d picture is to wait, and a waited round is sent as a right game answer. A boy who never touches the screen (390, 4 min): game not over, 6 rounds, server got 3 answers, all right, nothing wrong (with MUST-1 fixed: 3 right + 3 wrong). At 10 cents a right answer with money on, he is paid for doing nothing, and staff see right answers he did not make. Patch: G.noSrv = !yes before G.expect in u3.js:151, and G.right sends only when !G.noSrv (a wrong tap on a wait round is still sent as wrong through MUST-1's line). With it: idle boy sends 3 wrong, 0 right; a playing boy at 390 sends 5 answers (4 drum rounds + 1 wrong tap) and the end score stays his first tries on the level. Owner's call if he prefers another rule (e.g., send a wait round only after a tap round), but no money or right answer for no touch."
+ ],
+ "evidence": [
+  "Driver kpay.cjs (own; Picture Train played by the kit's K ABC robot with one slip, the drum game by real touch taps on the drum at the game's own screen point, 4 fps cap): built 2.0 with V2_API_URL=https://api.v2.test/x, every call to the server recorded and answered with made-up ids. No real server, no real data.",
+  "No sign-in (1366): drum game played, nothing sent. Sign in / sign out / sign back in (kresign.cjs, 390): first: v2GameStart k-abc + a save; signed out: nothing; signed in again: a new v2GameStart k-abc + a save. No page errors in any run.",
+  "server-pay.js with the MUST-1 patch: FAILS 0, OKS 6 (K ABC rhyme: 6 rounds, 1 slipped, end 5; no sign-in sends nothing). The test's rhyme game has no self-counted rounds, which is why it did not catch MUST-1; a 5f with u1 train or u3 d-hunt would.",
+  "Not run by me at exact: server-pay.js (builder reports 0/6)."
+ ],
+ "shoulds": [
+  "SHOULD-1: add the train or drum game to server-pay.js (answers sent == rounds; right answers == end score; an idle boy gets no right answer)."
+ ],
+ "drivers": "docs/v2-all/handoffs/rev-fix-kabc-receipt/{kpay.cjs (node kpay.cjs drum|idle|train|nosign 390|1366), kresign.cjs, KABC-RECEIPT-ROUNDS-AND-WAIT.patch}"
+}

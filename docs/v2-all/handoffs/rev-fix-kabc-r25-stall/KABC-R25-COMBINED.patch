@@ -1,0 +1,59 @@
+diff --git a/v2/tests/k-abc-paths.js b/v2/tests/k-abc-paths.js
+index d045c17db..104cb208e 100644
+--- a/v2/tests/k-abc-paths.js
++++ b/v2/tests/k-abc-paths.js
+@@ -18,6 +18,15 @@ const R = path.join(__dirname, '..', '..'), APP = path.join(R, 'v2', 'app');
+ /* games taken out on purpose: { 'u1:paths': 'approved by <name>, <date>, <where>' }. Empty: nobody has approved retiring a game. */
+ const RETIRED = {};
+ const doorId = d => d.lesson + (d.turn ? '#' + d.turn : '');
++/* FIX-KABC-R25-STALL (run 8 shard 10: 'k-read/r25 at 1366: #end.on 30 s'): open() aborts the voice server, so every line falls to the device voice; on GitHub's
++   runners that voice never answers, each line waits its whole fallback timer (letters x 85 ms + 2.5 s) and a full game took longer than play()'s 240 s
++   (the same door: 124 s here, 364 s with a silent device voice). A steady stand-in device voice (a short pause, then "done", as a working voice does)
++   makes the walk the same on every machine. The door, the game, every move and every check are unchanged. */
++const steadyVoice = ctx => ctx.addInitScript(() => { try { const ss = window.speechSynthesis; if (!ss) return; let tm = [];
++  ss.speak = u => { tm.push(setTimeout(() => { if (u && u.onend) u.onend({}); }, 200 + 20 * String((u && u.text) || '').length)); };
++  ss.cancel = () => { tm.forEach(clearTimeout); tm = []; }; } catch (e) {} });
++/* where the game stood when it did not end (so a run names the round and step, not only the 30 s wait for the end screen) */
++const stood = async (fr, t0) => { try { return ' [' + await fr.evaluate(() => { const a = window.__abc || {}; return 'game ' + a.name + ' round ' + a.round + ' step ' + a.step; }) + ', ' + Math.round((Date.now() - t0) / 1000) + ' s]'; } catch (e) { return ''; } };
+ function doorsAndOrders() {
+   const win = { location: { pathname: '/', search: '' } }; new Function('window', 'location', fs.readFileSync(path.join(APP, 'games', 'half.js'), 'utf8'))(win, win.location);
+   const doors = [];
+@@ -50,6 +59,7 @@ module.exports = async function (browser) {
+       if (!fs.existsSync(path.join(dist, d.lesson + '.html'))) { bad(d.lesson + ': the lesson page ' + page + ' is not in the built site'); continue; }
+       const { ctx, pg, errs } = await open(browser, dist, w, h, page + '?nomoney=1');
+       try {
++        await steadyVoice(ctx);
+         await pg.waitForFunction(() => window.HALF && typeof window.HALF.open === 'function', null, { timeout: 20000 });
+         await pg.waitForFunction(() => window.PV && window.PV.L, null, { timeout: 20000 });
+         const shut = await pg.evaluate(([k, t]) => new Promise(res => { window.__shut = 0; if (t) localStorage.setItem('tl2-more', JSON.stringify({ [k]: t }));
+@@ -63,7 +73,7 @@ module.exports = async function (browser) {
+         if (!full.has(d)) { walked++; continue; }   /* the other doors: the right game opens over the lesson and starts */
+         /* the first door of each unit: he plays the game to its end (the same player the unit tests use), and Next on the end screen takes him back */
+         const fpg = new Proxy(fr, { get: (t, k) => (k === 'mouse' ? pg.mouse : k === 'keyboard' ? pg.keyboard : typeof t[k] === 'function' ? t[k].bind(t) : t[k]) });
+-        await play(fpg, { limit: 240000 });
++        const tp = Date.now(); try { await play(fpg, { limit: 240000 }); } catch (e) { throw new Error(String(e && e.message || e).split('\n')[0] + await stood(fr, tp)); }
+         const nx = await fr.$('#end.on #next'), box = nx && await nx.boundingBox();
+         if (!box || box.x < 0 || box.y < 0 || box.x + box.width > w || box.y + box.height > h) { bad(d.lesson + ' at ' + w + ': the Next button is not on the end screen'); continue; }
+         await nx.click({ force: true });   /* it bobs, so it is never "still" */
+@@ -77,6 +87,7 @@ module.exports = async function (browser) {
+     if (rl && whole) for (const [w, h, how] of [[1366, 768, 'key'], [390, 844, 'touch']]) {
+       const { ctx, pg, errs } = await open(browser, dist, w, h, '/' + rl + '.html?nomoney=1', how === 'touch' ? { hasTouch: true, isMobile: true } : undefined);
+       try {
++        await steadyVoice(ctx);
+         await pg.waitForFunction(() => window.HALF && window.PV && window.PV.L, null, { timeout: 20000 });
+         for (const d of seq.concat([seq[0]])) {
+           await pg.evaluate(k => { window.__shut = 0; window.HALF.open(window.HALF.pick(k, window.PV.L.game), () => { window.__shut = 1; }); }, rl);
+diff --git a/v2/tests/k-abc-unit1.js b/v2/tests/k-abc-unit1.js
+index af33593fe..4e1ba73d1 100644
+--- a/v2/tests/k-abc-unit1.js
++++ b/v2/tests/k-abc-unit1.js
+@@ -57,6 +57,9 @@ async function play(pg, opt = {}) {
+     await act(pg, st.next);
+     await pg.waitForFunction(s => window.__abc.step !== s || window.__abc.name === 'end', st.step, { timeout: 5000, polling: 50 }).catch(() => {});
+   }
++  /* run 8 (k-read/r25 at 1366): on a slow runner the game ran past the limit and the 30 s end wait hid where it was; say it */
++  const last = await pg.evaluate(() => ({ name: window.__abc.name, round: window.__abc.round || 0, step: window.__abc.step || 0, next: window.__abc.nextScreen() }));
++  if (last.name !== 'end') throw new Error('the game did not reach its end in ' + Math.round((Date.now() - t0) / 1000) + ' s (still ' + last.name + ', round ' + last.round + ', step ' + last.step + ', next ' + (last.next ? last.next.kind : 'none') + ')');
+   await pg.waitForSelector('#end.on', { timeout: 30000 });
+   if (opt.shot) await opt.shot('end');
+   return Object.assign(await pg.evaluate(() => ({ stars: window.__abc.stars, fixes: window.__abc.fixes, rounds: window.__abc.rounds, said: window.__abc.said.slice(), helps: window.__abc.helps })), { wrongs: wrongN });

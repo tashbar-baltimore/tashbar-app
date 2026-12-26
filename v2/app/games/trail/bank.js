@@ -250,7 +250,7 @@
       var what = rnd() < 0.5 ? ['The ride took ' + a + ' minutes. Now it takes ' + b + '.', 'minutes'] : ['A trail pass cost $' + a + '. Now it costs $' + b + '.', 'dollars'];
       keep(out, item('chg', tier, what[0] + ' What is the percent of change?', what[0] + ' What is the percent of change? Up is plus, down is minus.',
         { cbar: { a: a, b: b } }, sgn(pc), pc, wr,
-        (d < 0 ? 'Down ' : 'Up ') + Math.abs(d) + ' from ' + a + '. ' + Math.abs(d) + ' ÷ ' + a + ' = ' + (Math.abs(pc) / 100) + ' = ' + Math.abs(pc) + '%. So ' + sgn(pc) + '.', { good: Math.abs(d) + ' ÷ ' + a, bad: Math.abs(d) + ' ÷ ' + b }));
+        (d < 0 ? 'Down ' : 'Up ') + Math.abs(d) + ' from ' + a + '. ' + Math.abs(d) + ' ÷ ' + a + ' = ' + (Math.abs(pc) / 100) + ' = ' + Math.abs(pc) + '%. So ' + sgn(pc) + '.', { good: (d < 0 ? 'down ' : 'up ') + Math.abs(d) + ' of ' + a, bad: (d < 0 ? 'down ' : 'up ') + Math.abs(d) + ' of ' + b }));   /* REV-G-MOTO-DEPTH SHOULD-3: the flag carries the sign ('down 35 of 70' is −50%), the look-alike cuts on the new number */
     }
     return out;
   }

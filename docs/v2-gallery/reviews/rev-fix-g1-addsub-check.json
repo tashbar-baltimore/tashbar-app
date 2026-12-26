@@ -1,0 +1,23 @@
+{
+  "seat": "REV-FIX-G1-ADDSUB-CHECK",
+  "reviewer": "Enterprise session_01JPKZXDSYPw7HZBdZUg2t7c (fresh: built, fixed and reviewed none of g1-math/addsub or its test)",
+  "exact": "6b7043252fa87b28fc52cce30610c06cc7eeba1a",
+  "builder": "session_01T4M7XnZTz6DF62uWZKaGGp",
+  "when": "2026-12-25 22:54 UTC",
+  "verdict": "PASSED",
+  "must": [],
+  "change": "v2/app/g1-math/addsub.js it.auto only (the test robot's hook; it.auto is called only by the test robot, stage/pv.js:710): on a 10 - b item with a full board, the planned miss takes one too few (b-1; b+1 when b is 1) instead of putting (which changes nothing and gets 'Read the sign').",
+  "checks": [
+    "Cause reproduced independently: every subtraction forced to start at 10 (local edit only, pair(): a = 10), G2ONLY=g1-math/addsub on the PARENT 6b7043252~1: 4 of 9 runs FAIL with the CI text ('no new question at check (390px)', kind pumps, '10 − 7', fb info; then 'did not reach Done (390px with misses)').",
+    "Fix, same forced setting on the exact commit: 0 of 9 runs fail (each run 2 ok, FAILS 0).",
+    "Unforced on the exact commit: 4 of 4 runs FAILS 0.",
+    "The miss is still a real miss: mutation on the exact commit (forced 10 - b, and the pumpkin Check made to grade every answer right) fails by name 2 of 2: 'a failed check (4 of 6) should give set B'. The fix cannot hide a lesson that grades a wrong pumpkin answer right.",
+    "As a boy at 390 (G2SHOTS, forced run): 'Show 10 − 4 with pumpkins.' on a full board of 10, 'Tap the pile to put. Tap one to take.', Check; a failed check shows 'You got 4 of 6. Let's look.' with the two missed items and Try a new set. Nothing changed for a boy (the change is in the robot hook)."
+  ],
+  "should": [],
+  "nit": [
+    "Lesson owner, not this fix: at 390 the pumpkin board is a thin strip inside the picture at the top of the card while the card below is mostly empty; a bigger board would be easier to tap."
+  ],
+  "limits": ["1366 not run separately here (the failure and the fix are at 390 with misses; the test's other runs passed in every run).", "Runs in parallel on one machine; timings not judged."],
+  "probe": "docs/v2-all/handoffs/rev-fix-g1-addsub-check/g2run.js (runner for v2/tests/g2-math-pv.js: node g2run.js <checkout dir>, with G2ONLY=g1-math/addsub)"
+}

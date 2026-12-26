@@ -1,0 +1,34 @@
+{
+ "game": "yard (Builders' Yard), K1-YARD pre-reader slice",
+ "reviewer": "fresh (no commit of mine touches Yard): REV-K1-YARD / K1-AUDITION owner, Enterprise session_01JPKZXDSYPw7HZBdZUg2t7c",
+ "date": "2026-12-25",
+ "branch": "claude/sleepy-davinci-3sltz0",
+ "commit": "4f1d489f33a2672c74d2b4c1c7bf945cb365440a",
+ "verdict": "NOT PASSED",
+ "how": "Built with v2/build.js, served over http, /games/yard/index.html?lv=K1 with an EMPTY save (a true first-time boy: the story opening plays; the builder's test skips it). Real keys (arrows drive the crane, Space grab/drop, Backspace, Enter) at 1366x768; real touch taps at 390x844. A stand-in voice (voice.js) records every line with its start, end and any cut, and takes a realistic time per line (the builder's test ends every line after 0.25 s). Sound off = the game's own sound button (#st-mute). Probes in docs/v2-all/handoffs/rev-k1-yard/ (yk.js the player, q.js the run list). Screen text was not used to play.",
+ "results": {
+  "first_time_flow": "No reading needed to start: the 4-line story (real art) plays by itself with a Skip, then 'Today: build a wall around the sand box. The job: 1 to 10.', then Watch me. 18-21 s from open to the first Watch me, no tap needed.",
+  "watch_me": "1366 and 390: 'Watch me. Load 3 blocks.', then '1', '2', '3' as each block lands, about 2.5-3 s apart, never cut, then '3. Just right! Now you.'. Order as a picture (3 + ten-frame), an eye tag, a hand at the stack then the wagon, the wagon's own tally. Not scored: answers [], wins 0, cents 0.",
+  "watch_me_sound_off": "390 with Sound off: Watch me runs on its own clock (about 13 s) and shows every step (hand, lit block button, tally); Together, own orders, misses and Got it all work, no stall, SEND waits 0.0-0.1 s.",
+  "together": "One too many: 'You have 6. The order is 5. Take 1 off.' (1366) / 'You have 2. The order is 1. Take 1 off.' (390), load kept, not a miss (answers []). Right: 'Just right! Now you do one.' Not scored.",
+  "own_vs_helped": "First own right: answers [1], P.pre.K1.wins 0 -> 1, stage preview 2 cents, streak 1 (1366, 390 and Sound off). Watch me and Together never counted. Own misses push 0: answers [1,0,0].",
+  "idle": "25 s idle on an own order at 1366, 390 and Sound off: right unchanged, nothing loaded, nothing paid.",
+  "miss": "'You have 3. The order is 2. 1 block too many.' The extra block tumbles off the wagon (seen), one gold 'Got it'.",
+  "layout": "0 page errors in 4 runs. 390: card, crane, wagon and the three buttons fit; Pause sits just under the card."
+ },
+ "must": [
+  {
+   "id": "MUST-1",
+   "what": "The reteach after the same mistake twice teaches a different skill. preNext() builds Watch me and Together from the NEXT queued order (R.q[R.k]), not from the order he missed. After two 'one too many' misses on K1 count orders (load 2 and load 1): at 1366 the reteach was 'Watch me. You have 2. Put on 3 more.' then 'You have 3. Take away 1.' (K4); at 390 it was 'Watch me. You have 10. Put on 10 more.' then 'You have 40. Put on 10 more.' (K5, count by tens). A first-time K boy who miscounted 2 blocks is shown 40 + 10.",
+   "fix": "On a twice-miss, build the reteach from the missed order's level (preItem(it.lv, 'demo') then preItem(it.lv, 'together')), and test it: two misses on K1, then the Watch me and Together are K1 count orders."
+  }
+ ],
+ "should": [
+  {"id": "SHOULD-1", "what": "A first-time K1 run mixes in later skills: 4 of 20 orders are K3 (make ten), K4 (put together / take away) or K5 (count by tens), in 4 of 4 fresh runs (q.js). For a boy who has only met K1 that is new teaching, not review. Review should come only from levels he has done (older pickRun rule, made sharper by MUST-1)."},
+  {"id": "SHOULD-2", "what": "The fix line says 'Take 1 off.', but the obvious Undo (and Backspace) empties the whole wagon: the voice then counts down '5, 4, 3, 2, 1, 0'. Make one tap take one block off, or say what Undo does."},
+  {"id": "SHOULD-3", "what": "When he drops several blocks at once, each landing number cuts the one before ('1' CUT '2' CUT '3', 0.2 s apart). The big number shows the count, but the voice is garbled. Queue the numbers, or land the pieces about 0.6 s apart in pre mode."},
+  {"id": "SHOULD-4", "what": "With Sound off, I could not confirm that the reteach came back after two misses (4.5 s later the order was a normal one, 6). Check it in the sound-off test."}
+ ],
+ "honest_limits": "SwiftShader in a container, not a Chromebook; a stand-in voice, not real speech (cue lengths are estimates); no person listened; one K level (K1) played; K3/K8/K9 kinds not in this slice. A test that removed the browser's speech engine entirely froze the card, but no real Chrome lacks one, so it is not reported.",
+ "would_continue": "Yes, for the first part: the story plays itself, Watch me really shows and counts, Together is safe, and loading real blocks onto a wagon is the counting itself. But a boy who misses twice is taught the wrong thing (MUST-1), and that is exactly the boy this mode is for."
+}
