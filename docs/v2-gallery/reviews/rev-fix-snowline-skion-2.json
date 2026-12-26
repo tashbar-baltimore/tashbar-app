@@ -1,0 +1,23 @@
+{
+  "seat": "REV-FIX-SNOWLINE-SKION-2",
+  "exact": "docs/v2-all/handoffs/fix-snowline-skion/SNOW-SKION-2.patch (git blob 626539d40), applied to candidate 25c62f989",
+  "builder": "Snowline owner session_01GJ5WbBinfdatYX1gBAU2uy",
+  "reviewer": "Enterprise session_01JPKZXDSYPw7HZBdZUg2t7c (built, fixed and reviewed none of Snowline or its test; my only Snowline work is the K1-AUDITION look before K1-SNOW)",
+  "when": "2026-12-26 06:07 UTC",
+  "verdict": "PASSED",
+  "musts": [],
+  "shoulds": [],
+  "checks": [
+    "Read: game.js now records R.missAt and how the miss card left (on('tap') from Ski on, on('auto') from the 3.5 s timer; How to do it's Got it calls on() with no argument, so it counts as 'tap'). Behaviour unchanged: same guarded on(), same 3.5 s timer.",
+    "snowline.js with the patch on 25c62f989: EXIT 0, 'a tap on Ski on moved on 2 time(s)' at 1366.",
+    "Mutation, dead Ski on (onclick does nothing): EXIT 1, 'a tap on Ski on did not move on (the card left by auto)' twice.",
+    "Mutation, click 4 s late (after the timer): EXIT 0, no tap credited (the designed path).",
+    "390 with Ski on tapped (a copy of the test with play(390, 844, 8, [1, 4]); the real test's 390 pass uses How to do it): EXIT 0, a tap moved on 1 time, no errors.",
+    "K1 pre-reader: SNOW-SKION-2 then K1-SNOW.patch (from claude/sleepy-faraday-ohtytz) apply clean together; snowline-pre.js 26 ok EXIT 0; snowline.js with both 41 ok EXIT 0, Ski on tap credited 2 times."
+  ],
+  "nits": [
+    "The real test checks a tapped Ski on only at 1366; its 390 pass goes through How to do it. My 390 copy shows the same check holds there.",
+    "If a future test missed the LAST gate, state().R may be null after Ski on, so how is undefined and a working tap would be reported as a fail. The current misses (2, 9 of 40) never hit this."
+  ],
+  "notes": "Made-up play only; nothing deployed."
+}
