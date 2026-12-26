@@ -1,0 +1,7 @@
+390 touch: total 270 s; first touch 10.7 s; first own 15.5 s; stars 2,2,2; result {"missions":[{"own":7,"right":6,"misses":2},{"own":13,"right":12,"misses":2},{"own":5,"right":4,"misses":2}],"stars":6,"of":9,"ownRight":22,"own":25}
+  m1: d:square g:tri o:rect(helped) o:circle o:rect o:rect o:tri o:circle o:square
+  m2: d:hex g:tri o:tri(helped) o:hex o:rect o:hex o:most o:tri o:tri o:hex o:tri o:rect o:tri o:rect o:fewest
+  m3: d:tri g:square o:rect(helped) o:square o:rect o:tri o:tri
+  voice: most at once 1, overlaps 0; game cuts 2: Make a rectangle. | Then touch the first one again.
+  page errors: none
+  Home pressed 3 s after Start, inside a parent: parent heard [{"half":"exit"}]

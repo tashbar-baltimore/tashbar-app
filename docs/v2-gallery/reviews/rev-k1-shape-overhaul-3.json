@@ -1,0 +1,16 @@
+{
+  "seat": "REV-K1-SHAPE-OVERHAUL-3",
+  "piece": "Shape Train Town (v2/app/k-shapes/pilot), REV-2 MUST-1 fix",
+  "exact": "8652892dacdaf2e36d02d764567bda7a72975d26",
+  "builder": "session_013cXNjeb7kej1xYMnquy8eT",
+  "reviewer": "session_01MRZDZK5uNvLy5RR9sDuhUZ (wrote REV-2's MUST and its patch; built none of Shape Train Town)",
+  "date": "2026-12-26",
+  "verdict": "PASSED (0 MUST, 0 SHOULD)",
+  "checked": {
+    "MUST-1": "FIXED: the change is exactly KSP-CAR-BACK (every car comes back with its drop target, then 700 ms, before 'One more!'). v2/tests/k-shapes-pilot.js 8 runs in a row FAILS 0 at 1366 and 390 (before the fix: 5 of 6 failed here, 'a piece did not load').",
+    "real_play": "REV-1's real-speed probe (stand-in voice, overlaps recorded) at 1366 mouse and 390 touch: all 3 missions to the end card, stars 2,2,2, voice overlaps 0, 0 page errors, Home before the end posts {half:'exit'}.",
+    "REV-2 SHOULDs": "still in place (exit message, no overlaps, piece size, fresh piece, 'Turned' by symmetry)."
+  },
+  "not_checked": "Not heard by ear; not a real Chromebook; school voice blocked here.",
+  "files": "docs/v2-all/handoffs/rev-k1-shape-overhaul-3/"
+}
