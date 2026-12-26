@@ -1,0 +1,19 @@
+{
+ "seat": "REV-K1-NUMBER-OVERHAUL-4",
+ "reviewer": "session_012D4Av6HF3r7TXAumKnNgpV",
+ "fresh": "built, fixed and reviewed none of K Numbers; not an excluded session",
+ "exact": "9978f0c2d14756d968575d3493564504af0f131f",
+ "verdict": "PASSED",
+ "must": [],
+ "should": [],
+ "checked": [
+  "REV-3 MUST-1 fixed. grad-mixed.html's star rule leaves out only the together item (slice(S.togN ? 1 : 0, -1)), and frame.js puts the together item first. Wait results: 1366 res help,ok,help x5 gives 1 star, passed false, sent [true], and Next goes to the practice page (grad-parade1). 390 gives the same. A miss then waiting gives 1 star, passed false, sent [false].",
+  "more7 @1366 with waiting: 1 star, passed false, no Next (the rule from proof 3 still holds).",
+  "REV-3 SHOULD fixed. With the old rule put back in the built page, waiter.js prints 'FAIL ... earned 3 stars / passed true' (FAILS 1); with the fix, FAILS 0.",
+  "k-numbers-games on grad-mixed: FAILS 0 (loads, explains a mistake, can be won, one slip still passes, fits a phone).",
+  "Only one other kind of page sets its own stars: opener1-5 give 3 by design (teaching slides, not scored)."
+ ],
+ "note": "This exact commit also carries K1-BAKERY changes to bakery/game.js; REV-K1-BAKERY-2 reviewed those separately, and they are not part of this seat.",
+ "not_done": "The made-up boy was driven by the owner's probe with a speech stub; no real voice; emulated, not a Chromebook.",
+ "deploy": "none"
+}

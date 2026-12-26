@@ -1,0 +1,2 @@
+grad-mixed.html@390 wait 180s own-answered 1 waited 5 {"res":["help","ok","help","help","help","help","help"],"first":1,"helpedN":6,"rounds":7,"stars":1,"saved":{"best":1,"plays":1,"last":1,"passed":false,"at":1798252076836},"sent":[true],"end":1,"next":true}
+FAILS 0

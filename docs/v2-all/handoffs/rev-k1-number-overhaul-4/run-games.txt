@@ -1,0 +1,2 @@
+ok   2.0 K Numbers: 1 games load, show first, explain a mistake, can be won, save stars, fit a phone; the map opens stops in order
+FAILS 0

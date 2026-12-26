@@ -1,0 +1,2 @@
+grad-mixed.html@1366 miss 251s own-answered 0 waited 6 {"res":["help","fix","help","help","help","help","help"],"first":0,"helpedN":6,"rounds":7,"stars":1,"saved":{"best":1,"plays":1,"last":1,"passed":false,"at":1798252327588},"sent":[false],"end":0,"next":true}
+FAILS 0
