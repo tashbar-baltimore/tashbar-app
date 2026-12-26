@@ -43,6 +43,7 @@ module.exports = async function (browser) {
     await pg.route('**/*', r => { const u = new URL(r.request().url());
       if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.fulfill({ status: 404, body: '' }); }
       return r.abort(); });
+    if (process.env.SNOWPRE_THR) { const cdp = await ctx.newCDPSession(pg); await cdp.send('Emulation.setCPUThrottlingRate', { rate: +process.env.SNOWPRE_THR }); }   /* a slower machine, on request */
     await pg.goto('http://v2.test/games/snowline/index.html?' + q);
     await pg.waitForFunction(() => window.__snow && document.body.classList.contains('sl-ready'), null, { timeout: 60000 });
     return { ctx, pg, errs };
@@ -54,7 +55,13 @@ module.exports = async function (browser) {
   async function steerTo(pg, lane, touch) {   /* real input: hold an arrow until his line is on that gate, then let go (touch: tap the board) */
     if (touch) { const p = await pg.evaluate(l => window.__snow.W.screenOf(l), lane); await pg.touchscreen.tap(p.x, p.y); return; }
     let s = await st(pg); if (s.line === lane) { const away = lane > 0 ? 'ArrowLeft' : 'ArrowRight'; await pg.keyboard.down(away); await pg.waitForTimeout(160); await pg.keyboard.up(away); await pg.waitForTimeout(200); }
-    for (let k = 0; k < 40; k++) { s = await st(pg); if (s.line === lane) break; const key = s.line > lane ? 'ArrowLeft' : 'ArrowRight'; await pg.keyboard.down(key); await pg.waitForTimeout(140); await pg.keyboard.up(key); await pg.waitForTimeout(120); }
+    /* REV-K1-SNOW-2 note 1: hold the arrow until his line is on that lane (while an arrow is held nothing pushes him on), then let go and
+       check it stays there; a slow machine's drift is steered back the same way */
+    for (let k = 0; k < 12; k++) { s = await st(pg); if (!s.up) return;
+      if (s.line !== lane) { const key = s.line > lane ? 'ArrowLeft' : 'ArrowRight'; await pg.keyboard.down(key);
+        const t0 = Date.now(); while (Date.now() - t0 < 4000) { const x = await st(pg); if (x.line === lane || !x.up) break; await pg.waitForTimeout(40); }
+        await pg.keyboard.up(key); }
+      await pg.waitForTimeout(200); s = await st(pg); if (!s.up || s.line === lane) return; }
   }
   async function gateUp(pg, what) { return until(pg, s => s.armed && s.up && s.cur, 90000, what); }
   async function run(w, h, touch) {
