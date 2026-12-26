@@ -1,0 +1,17 @@
+--- a/v2/tests/flight.js
++++ b/v2/tests/flight.js
+@@ -190,8 +190,12 @@
+           await pg.evaluate(() => window.dispatchEvent(new KeyboardEvent('keydown', { key: ' ' })));
+           await pg.waitForFunction(() => window.__flight.state().cur.ok != null, null, { timeout: 8000 }).catch(() => f.push('Space over the crossing did not drop'));
+           if (await pg.evaluate(() => window.__flight.state().cur.ok) !== true) f.push('a drop over the right crossing was not right'); c.drop = true; }
+-        const miss = await pg.waitForSelector('.gk-miss .gk-gotit, .gk-miss .st-go', { timeout: 3000 }).catch(() => null);
+-        if (miss) { await miss.click(); const why = await pg.waitForSelector('#why:not([hidden]) #gotit', { timeout: 1500 }).catch(() => null); if (why) await why.click(); }
++        /* a wrong answer: its miss card, and after the same mistake twice the 'How to do it' card, wait for his tap; a slow machine shows them late,
++           so wait for each (or for the next turn) instead of a short window that leaves a card up (DIAG-FLIGHT-TURN-R15, run 15 shard 24) */
++        const wrong = await pg.evaluate(() => window.__flight.state().cur.ok === false);
++        const miss = await pg.waitForSelector('.gk-miss .gk-gotit, .gk-miss .st-go', { timeout: wrong ? 20000 : 3000 }).catch(() => null);
++        if (miss) { await miss.click(); await pg.waitForFunction(() => { const w = document.querySelector('#why'), s = window.__flight.state(); return (w && !w.hidden) || (s.armed && s.cur && s.cur.ok == null); }, null, { timeout: 20000 }).catch(() => {});
++          const why = await pg.$('#why:not([hidden]) #gotit'); if (why) await why.click(); }
+         if (k >= 3 && c.drop) break; }
+       await armed(pg); await pg.evaluate(() => window.__flight.W.putPlane(6, 4, 0)); const box = await pg.evaluate(() => { const r = document.querySelector('#world').getBoundingClientRect(); return { x: r.left + 60, y: r.top + r.height * 0.75 }; });
+       await pg.mouse.move(box.x, box.y); await pg.mouse.down(); await pg.waitForTimeout(1200); const p2 = await st(); await pg.mouse.up();
