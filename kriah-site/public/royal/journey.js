@@ -482,6 +482,7 @@ function read(s, c){ if(s.done) return step(); const it = s.it; inRoom(c); guide
   score(`He reads it alone. He should say: <b>${esc(it.say)}</b>`, ok => { c.reads++; if(ok) c.right++;
     attempt(it, {mode:'read', ok, itemId:(s.again ? 'again:' : 'read:') + it.show});
     if(ok){ s.done = 1; c.inRow = 0; save(); sparks($('.rj-on'), 10); grow(); guide('cheer', CHEER[(c.right + c.k) % CHEER.length]); return setTimeout(step, RM() ? 100 : 500); }
+    if(s.easy){ s.done = 1; c.steps.splice(c.k + 1, 0, {t:'repair', it, n:1}); save(); return step(); }   // REV-B-NEXT-3 SHOULD-2: a missed easy sign is said together once, then on: no new easy read, no chain
     miss(it, c); }); }
 
 /* a specific miss: the feature named, said together, then a fresh read of the same thing two steps later */
@@ -496,13 +497,14 @@ function knownToday(not, k){ const RR = window.RoyalRecords, d0 = RR ? RR.dayOf(
     const m = String(e.itemId).match(/^[a-z]+:(.*?)(?:#(\d+))?(?:\|[a-z]+)?$/); if(!m) continue; const x = m[2] != null ? m[1].split(/\s+/)[+m[2]] : m[1];
     if(x && !/\s/.test(x) && !skip.has(x) && !out.includes(x)) out.push(x); } return out; }
 function nextMiss(it, c, n){ const NX = window.RoyalNext; if(!NX) return null; c.inRow = (c.inRow || 0) + 1;
-  const easy = c.inRow >= 2 ? NX.easySign(null, R().events, window.RoyalRecords ? window.RoyalRecords.dayOf(now()) : 0, it.show) : null;
+  const easy = c.inRow >= 2 ? (knownToday(it.show, 1)[0] || null) : null;   // one sign he read alone today (never a whole row; REV-B-NEXT-3)
   const res = NX.afterMiss({show:it.show, missesToday:n, inRow:c.inRow, teachStep:n === 2 ? teachStepOf(it.show, c) : null, easy});
   return res.steps.map(x => x.t === 'teach' ? {t:'teach', it:x.it, back:1} : x.t === 'repair' ? {t:'repair', it, n:x.teach ? 1 : n} : x.t === 'aside' ? {t:'repair', it, n:2}
     : x.easy ? {t:'read', it:{show:x.show, say:namesOf(x.show), kind:'name'}, easy:true} : {t:'read', it, again:true, gap:x.gap}); }
 function miss(it, c){ const key = it.show, n = c.misses[key] = (c.misses[key] || 0) + 1; save();
   const nx = nextMiss(it, c, n);
-  if(nx){ let at = c.k + 1; nx.forEach(x => { const g = x.gap || 0; delete x.gap; const j = g ? Math.min(c.steps.length, at + g) : at; c.steps.splice(j, 0, x); if(!g) at = j + 1; }); save(); return step(); }
+  if(nx){ let at = c.k + 1; const gi = c.steps.findIndex((y, i) => i > c.k && y && y.t === 'gate'), end = gi > 0 ? gi : c.steps.length;   // REV-B-NEXT-3 SHOULD-1: a re-read never lands after the gate (the gate stays last)
+    nx.forEach(x => { const g = x.gap || 0; delete x.gap; const j = g ? Math.min(end, at + g) : at; c.steps.splice(j, 0, x); if(!g) at = j + 1; }); save(); return step(); }
   const m2 = n === 2 && (lessonOf(c.lesson).meet || []).find(m => (m.glyph || m.t) === key);   // Royal Next: the same sign missed twice goes back to its teaching, then one more fresh read
   if(m2){ c.steps.splice(c.k + 1, 0, {t:'teach', it:m2, back:1}, {t:'read', it, again:true}); save(); return step(); }
   c.steps.splice(c.k + 1, 0, {t:'repair', it, n}); if(n < 2) c.steps.splice(Math.min(c.steps.length - 1, c.k + 3), 0, {t:'read', it, again:true});
@@ -549,7 +551,7 @@ function gate(s, c){ if(s.done) return step(); const it = s.it; room(c.lesson, '
       $('.rj-gatesign').classList.add('open'); setTimeout(step, RM() ? 300 : 1750); }
     else { const n = c.misses['gate'] = (c.misses['gate'] || 0) + 1; save();
       if(n >= 3){ c.passed = false;   // REV-B-NEXT MUST-1: the lamp waits for next time, but the chapter still ends on a success: one easy sign he knows
-        const NX = window.RoyalNext, e = NX && NX.easySign ? NX.easySign(null, R().events, window.RoyalRecords ? window.RoyalRecords.dayOf(now()) : 0, it.show) : null;
+        const NX = window.RoyalNext, e = knownToday(it.show, 1)[0] || (NX && NX.easySign ? NX.easySign(null, R().events, window.RoyalRecords ? window.RoyalRecords.dayOf(now()) : 0, it.show) : null);   // one sign he read alone today first
         if(e) c.steps.splice(c.k + 1, 0, {t:'read', it:{show:e, say:namesOf(e), kind:'name'}, easy:true});
         save(); return step(); }
       if(n === 2){ const backs = [...new Set(String(it.show).split(/\s+/))].map(x => teachStepOf(x, c)).filter(Boolean).slice(0, 2);   // missed twice: back to the teaching of its signs, then the gate once more (still last)
