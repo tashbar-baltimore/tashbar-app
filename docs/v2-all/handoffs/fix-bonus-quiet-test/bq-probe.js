@@ -19,6 +19,7 @@ const B = require(path.join(R, 'tests', 'lib', 'build.js'));
   for (let i = 0; i < N; i++) {
     await pg.setViewportSize({ width: 1366, height: 768 });
     const qm = await require(path.join(R, 'tests', 'lib', 'quietmode.js'))(pg).catch(e => ({ fails: ['quietmode crashed ' + e], oks: [] }));
+    if (process.env.FORCE) await pg.evaluate(() => { A.res = { id: 'SS.JHIST.L08.04', outcome: 'mastered', payout: [] }; A.view = 'result'; window.tlQuiet(); A.view = 'hub'; A.res = null; OB.quietSync(); });   /* FORCE=1: the CI moment, a quiet lesson ended just now (OneBite's own 15 s linger) */
     const bo = await require(process.env.BQ_LIB || path.join(R, 'tests', 'lib', 'bonustests.js')).page(pg).catch(e => ({ fails: ['bonus crashed ' + e], oks: [] }));
     const f = qm.fails.concat(bo.fails); if (f.length) bad++;
     console.log('round ' + (i + 1) + ': ' + (f.length ? 'FAIL ' + f.map(x => x.slice(0, 240)).join(' || ') : 'ok'));
