@@ -1,0 +1,53 @@
+note G5-g5-5 390: his day gives 4 lessons: MATH g5-math-pv6a, WORDS g5-words-ws1, GRAMMAR grammar-g5-5, READING reading-r5-1
+note G6-dec7 390: his day gives 4 lessons: MATH g6-math-dec7, WORDS g6-words-ws1, GRAMMAR grammar-g6-1, READING reading-r6-1
+note G6-fdp7 390: his day gives 4 lessons: MATH g6-math-fdp7, WORDS g6-words-ws1, GRAMMAR grammar-g6-1, READING reading-r6-1
+note G7-dec8 390: his day gives 3 lessons: MATH g7-math-dec8, WORDS g7-words-ws1, READING reading-r7-1 | none: GRAMMAR: Not part of your work yet.
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G5-g5-5 390: desk shows his 4 lessons: Math Numbers to the billions Start | Word Study Level 5 Word Study · Unit 1 · Short vowels Start | Grammar Level 5 Grammar · Lesson 5 · Commas Start | Reading Level 5 Reading · Lesson 1 · A mashal and its nimshal Start
+ok   G5-g5-5 390 [Grammar Level 5 Grammar · Lesson 5 · Commas Start]: grammar/g5-5 answered with taps in 30 s; its game opened: /games/case/index.html?skill=MECH.L05.01&from=lesson
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G5-g5-5 390 [Grammar Level 5 Grammar · Lesson 5 · Commas Start]: case played to its end after 92 s, 20 answer taps, 2 screen buttons; server: 1 start, 12 saves accepted, 0 refused; paid 16 cents (server); save keys ok,paid,cents,balance,today
+ok   G5-g5-5 390 [Grammar Level 5 Grammar · Lesson 5 · Commas Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G5-g5-5 390 [Grammar Level 5 Grammar · Lesson 5 · Commas Start]: back on his desk, Grammar now shows the next lesson: Grammar Level 5 Grammar · Lesson 6 · Compound sentences Start
+ok   G5-g5-5 390: the server moved him on: GRAMMAR -> grammar-g5-6
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G5-g5-5 390: fresh sign-in desk: Math Numbers to the billions Start | Word Study Level 5 Word Study · Unit 1 · Short vowels Start | Grammar Level 5 Grammar · Lesson 6 · Compound sentences Start | Reading Level 5 Reading · Lesson 1 · A mashal and its nimshal Start
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6-dec7 390: desk shows his 4 lessons: Math Multiply and divide decimals Start | Word Study Level 6 Word Study · Unit 1 · Greek roots Start | Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Start | Reading Level 6 Reading · Lesson 1 · Get ready to read Start
+ok   G6-dec7 390 [Math Multiply and divide decimals Start]: g6-math/dec7 answered with taps in 63 s; its game opened: /games/harbour/index.html?skill=MATH.OPS.L07.02&lv=M1%2CM2&from=lesson
+PAGEERR TypeError: Cannot read properties of null (reading 'classList') at http://v2.test/games/harbour/game.js:255:42
+note server said no to v2Comeback: v2Comeback is not defined
+FAIL G6-dec7 390 [Math Multiply and divide decimals Start]: page errors while the game ran: TypeError: Cannot read properties of null (reading 'classList')
+ok   G6-dec7 390 [Math Multiply and divide decimals Start]: harbour played to its end after 256 s, 14 answer taps, 4 screen buttons; server: 1 start, 14 saves accepted, 0 refused; paid 44 cents (server); save keys ok,paid,cents,balance,today
+ok   G6-dec7 390 [Math Multiply and divide decimals Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G6-dec7 390 [Math Multiply and divide decimals Start]: back on his desk, Math now shows the next lesson: Math Primes, GCF and LCM Start
+ok   G6-dec7 390: the server moved him on: MATH -> g6-math-gcf7
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6-dec7 390: fresh sign-in desk: Math Primes, GCF and LCM Start | Word Study Level 6 Word Study · Unit 1 · Greek roots Start | Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Start | Reading Level 6 Reading · Lesson 1 · Get ready to read Start
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6-fdp7 390: desk shows his 4 lessons: Math Fractions, decimals and percents Start | Word Study Level 6 Word Study · Unit 1 · Greek roots Start | Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Start | Reading Level 6 Reading · Lesson 1 · Get ready to read Start
+ok   G6-fdp7 390 [Math Fractions, decimals and percents Start]: g6-math/fdp7 answered with taps in 52 s; its game opened: /games/harbour/index.html?skill=MATH.ALG.L07.07&lv=P1%2CP2&from=lesson
+PAGEERR TypeError: Cannot read properties of null (reading 'classList') at http://v2.test/games/harbour/game.js:255:42
+note server said no to v2Comeback: v2Comeback is not defined
+FAIL G6-fdp7 390 [Math Fractions, decimals and percents Start]: page errors while the game ran: TypeError: Cannot read properties of null (reading 'classList')
+ok   G6-fdp7 390 [Math Fractions, decimals and percents Start]: harbour played to its end after 253 s, 14 answer taps, 4 screen buttons; server: 1 start, 14 saves accepted, 0 refused; paid 44 cents (server); save keys ok,paid,cents,balance,today
+ok   G6-fdp7 390 [Math Fractions, decimals and percents Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G6-fdp7 390 [Math Fractions, decimals and percents Start]: back on his desk, Math now shows the next lesson: Math Multiply and divide fractions Start
+ok   G6-fdp7 390: the server moved him on: MATH -> g6-math-frac7
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G6-fdp7 390: fresh sign-in desk: Math Multiply and divide fractions Start | Word Study Level 6 Word Study · Unit 1 · Greek roots Start | Grammar Level 6 Grammar · Lesson 1 · Kinds of sentences Start | Reading Level 6 Reading · Lesson 1 · Get ready to read Start
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G7-dec8 390: desk shows his 3 lessons: Math Decimals that end or repeat Start | Word Study Level 7 Word Study · Unit 1 · Latin spir, flect, fract Start | Reading Level 7 Reading · Lesson 1 · A word part that unlocks new wo Start
+ok   G7-dec8 390 [Math Decimals that end or repeat Start]: g7-math/dec8 answered with taps in 59 s; its game opened: /games/harbour/index.html?skill=MATH.NUM.L08.04&lv=N1%2CN2&from=lesson
+PAGEERR TypeError: Cannot read properties of null (reading 'classList') at http://v2.test/games/harbour/game.js:255:42
+note server said no to v2Comeback: v2Comeback is not defined
+FAIL G7-dec8 390 [Math Decimals that end or repeat Start]: page errors while the game ran: TypeError: Cannot read properties of null (reading 'classList')
+ok   G7-dec8 390 [Math Decimals that end or repeat Start]: harbour played to its end after 257 s, 14 answer taps, 4 screen buttons; server: 1 start, 14 saves accepted, 0 refused; paid 44 cents (server); save keys ok,paid,cents,balance,today
+ok   G7-dec8 390 [Math Decimals that end or repeat Start]: the server received his lesson and saved it (v2LessonStart, v2LessonSave, v2bFinished)
+ok   G7-dec8 390 [Math Decimals that end or repeat Start]: back on his desk, Math now shows the next lesson: Math Simplify expressions Start
+ok   G7-dec8 390: the server moved him on: MATH -> g7-math-simp8
+note server said no to v2Comeback: v2Comeback is not defined
+ok   G7-dec8 390: fresh sign-in desk: Math Simplify expressions Start | Word Study Level 7 Word Study · Unit 1 · Latin spir, flect, fract Start | Reading Level 7 Reading · Lesson 1 · A word part that unlocks new wo Start
+calls: msSignInCode v2bMyDay v2Comeback v2bOpened v2LessonStart v2LessonSave v2GameStart v2GameSave v2bFinished
+FAILS 3
+OKS 28

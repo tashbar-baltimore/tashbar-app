@@ -1,0 +1,3 @@
+SAVE {"id":"g697a1f7cb67346e88746","answers":[{"n":11,"ok":true,"ms":2941}],"level":"harbour","score":12} -> {"ok":true,"paid":[{"why":"right answer","cents":2}],"cents":2,"balance":2344,"today":{"cents":44,"cap":300}}
+SAVE {"id":"g697a1f7cb67346e88746","answers":[],"level":"harbour","score":12} -> {"ok":true,"paid":[],"cents":0,"balance":2344,"today":{"cents":44,"cap":300}}
+SAVE {"id":"g697a1f7cb67346e88746","answers":[],"level":"harbour","score":12} -> {"ok":true,"paid":[],"cents":0,"balance":2344,"today":{"cents":44,"cap":300}}
