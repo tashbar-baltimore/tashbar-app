@@ -1,0 +1,74 @@
+{
+ "url": "/k-abc/play.html?u=5&g=f-hunt&nomoney=1",
+ "W": 1366,
+ "H": 768,
+ "FPS": 2,
+ "fpsReal": 1,
+ "touch": false,
+ "endedIn": 23,
+ "last": {
+  "name": "end",
+  "round": 3,
+  "step": 3
+ },
+ "dragsTaken": 3,
+ "dragsLost": 0,
+ "idleWaitS": 10,
+ "rounds": {
+  "0": 1,
+  "1": 15121,
+  "2": 17854,
+  "3": 19921
+ },
+ "errs": [],
+ "log": [
+  {
+   "t": 15121,
+   "r": 1,
+   "s": 1,
+   "k": "drag",
+   "ms": 2731,
+   "moved": true,
+   "from": [
+    609,
+    527
+   ],
+   "to": [
+    1169,
+    569
+   ]
+  },
+  {
+   "t": 17854,
+   "r": 2,
+   "s": 2,
+   "k": "drag",
+   "ms": 2066,
+   "moved": true,
+   "from": [
+    275,
+    335
+   ],
+   "to": [
+    1172,
+    572
+   ]
+  },
+  {
+   "t": 19921,
+   "r": 3,
+   "s": 3,
+   "k": "drag",
+   "ms": 3100,
+   "moved": true,
+   "from": [
+    617,
+    338
+   ],
+   "to": [
+    1172,
+    572
+   ]
+  }
+ ]
+}
